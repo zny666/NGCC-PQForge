@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(PQForgeConsumer LANGUAGES C)
+find_package(PQForge 0.1 REQUIRED CONFIG)
+add_executable(kem_example kem.c)
+target_link_libraries(kem_example PRIVATE PQForge::Crypto)

@@ -1,0 +1,24 @@
+{
+  "algorithm": "MAMBA-Frost",
+  "revision": "NGCC-2026",
+  "variant": "AES matrix expansion, API_PKC SM3 pseudoXOF auxiliary layer",
+  "identity_pattern": "mamba-frost-ngcc2026-{level}-aes-apipkc",
+  "source": "https://github.com/ngcc-dev/ngcc-harness",
+  "commit": "dc66c6cb3c06e75bdea0048e21fa4e13c63f00af",
+  "source_subdirectory": "kem-20/Implementations/Reference_Implementation",
+  "integration": "external checkout; source not redistributed",
+  "license": "No repository-wide or Frost-specific license found at this commit. Submission auxiliary code includes ICCS usage notices. Upstream rights are separate from PQForge's Apache-2.0 license.",
+  "backends": ["scalar"],
+  "levels": [128, 192, 256, 384, 512],
+  "status": "experimental integration",
+  "kat": "Reconstruct ten canonical submission records and compare SHA-256 to kem-20/kat.sha256; blank separators dropped as specified in api/README.md.",
+  "primitive_adapter": "PQForge implements the byte-aligned SM3(input||counter_be32) pseudoXOF using OpenSSL. The external SHAKE-named shim calls this adapter.",
+  "matrix_configuration": "FROST_U16_STREAMING_MATMUL enabled for all levels: encapsulation/decapsulation use rows instead of a full matrix on the caller's stack. Key generation still allocates a full matrix on the heap.",
+  "known_limitations": [
+    "This identity is the API_PKC variant and is not the native SHAKE variant.",
+    "The external Frost reference code is retained as the arithmetic/AES baseline.",
+    "Side-channel hardening and a dedicated SIMD kernel remain future work.",
+    "Submitted software AES uses a global state pointer. Core operations are serialized per parameter DSO to ensure correctness; parallel throughput acceleration is not supported on this reference path.",
+    "Reference allocations and all failure cleanup paths have not been audited."
+  ]
+}

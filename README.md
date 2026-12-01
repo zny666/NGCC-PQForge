@@ -4,7 +4,11 @@
 
 PQForge（后量子工坊）面向 NGCC 后量子候选方案，规划提供统一 C API、标量 / AVX2 / NEON / RVV 实现、OpenSSL Provider，以及功能验证和可复现性能测试。
 
-**当前状态：顶层设计阶段。仓库尚未提供密码算法实现、可运行命令行或 OpenSSL Provider。**下面列出的能力与范围均为规划。
+**当前状态：首版可运行的 C 库与命令行。**已接入 Scloud+ 的五组 AES 参数（scalar / NEON / AVX2）和 MAMBA-Frost 的五组 API_PKC AES 参数（scalar），提供算法/后端选择、密钥生成与 raw 导入导出、KEM、测试和 JSON 性能采样。OpenSSL Provider 与 RVV 在后续路线中。
+
+构建命令和测试口径见 [构建与验证](docs/build.md)，可直接编译的 C 程序见 [集成示例](examples/kem.c)。本机和 x86 虚拟机验证结果、ARM 原始性能样本见 [验证报告](docs/verification-20261201.md)。
+
+对象生命周期、raw 密钥格式和失败语义见 [C API 契约](docs/api.md)。
 
 ## 设计
 
@@ -16,21 +20,21 @@ PQForge（后量子工坊）面向 NGCC 后量子候选方案，规划提供统�
 | 命令行 | `pqforge` | 算法查询、密钥操作、验证、性能测试 |
 | OpenSSL Provider | `pqforge` | 通过 OpenSSL 3.x EVP 使用算法 |
 
-C API 前缀为 `pqf_`，对象类型前缀为 `PQF_`，CMake target 规划为 `PQForge::Crypto`。
+C API 前缀为 `pqf_`，对象类型前缀为 `PQF_`，已安装的 CMake target 为 `PQForge::Crypto`。
 
 完整架构、接口契约、后端选择与评测方法见 [顶层设计](docs/architecture.md)。
 
 ## 首批范围
 
-首批计划接入 **Scloud+ 和 MAMBA-Frost**，先建立标量基线和验证系统，再逐项实现 AVX2、NEON、RVV 优化及 OpenSSL 集成。
+首批已接入 **Scloud+ 和 MAMBA-Frost**。Scloud+ 向量路径沿用固定上游内核；Frost 先提供参考算术基线，API_PKC 的 SM3 扩展由本库适配 OpenSSL。下一步开展自研内核优化与阶段性能归因。
 
 算法、规范修订、参数集和 AES / SHAKE 等规范变体共同确定算法身份；执行后端单独选择。同一算法身份的密钥和字节格式保持跨后端兼容。
 
 ## 验证与性能
 
-规划包含上游 KAT、后端差分、API 边界与并发验证、实现质量检查，以及 native API 与 OpenSSL EVP 之间的互操作验证。
+现有验证覆盖上游 KAT、后端差分、API 边界、隐式拒绝、随机源失败、生命周期、并发和 sanitizer。EVP 互操作随 Provider 实现补充。
 
-性能结果分别记录完整 native API、完整 EVP API和阶段内核的测量范围，并保留算法身份、上游版本、实际后端、CPU、编译参数与原始样本。
+`pqforge speed` 当前记录完整 native API，保留算法身份、上游版本、实际后端、CPU、编译参数、环境标签与原始样本。
 
 ## 路线
 
@@ -42,4 +46,4 @@ C API 前缀为 `pqf_`，对象类型前缀为 `PQF_`，CMake target 规划为 `
 
 ## 许可证
 
-本项目自有内容采用 [Apache License 2.0](LICENSE)。后续引入的第三方代码保留其原始许可证和版权声明，逐项记录来源、版本及授权范围。
+本项目自有内容采用 [Apache License 2.0](LICENSE)。算法源码通过外部固定 checkout 编译，第三方源码不随本仓库分发；来源和授权状态见 [Scloud+ 元数据](metadata/scloudplus.json) 与 [Frost 元数据](metadata/frost.json)。

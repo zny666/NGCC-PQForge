@@ -1,12 +1,10 @@
-# Operating system
-.DS_Store
-
-# Local build outputs
-/build/
-/build-*/
+/build*/
 /cmake-build-*/
-
-# Local benchmark runs and temporary files
 /benchmark-runs/
 *.log
 *.tmp
+*.dylib
+*.so
+*.o
+__pycache__/
+.DS_Store
