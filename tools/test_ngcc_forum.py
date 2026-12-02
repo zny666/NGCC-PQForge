@@ -116,11 +116,34 @@ def sqi(source):
     return {"regression": "SQIsign2D2 primed verifier controls", "modules": rows}
 
 
+def phoenix(source):
+    rows = []
+    for level in ("384f", "384s", "512f", "512s"):
+        path = source / f"sign-19/lib/libPhoenix-SM3-{level}.so"
+        lib = C.CDLL(str(path))
+        lib.sig_keygen.argtypes = [PTR, C.POINTER(ULL), PTR, C.POINTER(ULL)]
+        lib.sig_sign.argtypes = [PTR, ULL, PTR, ULL, PTR, C.POINTER(ULL)]
+        lib.sig_verify.argtypes = [PTR, ULL, PTR, ULL, PTR, ULL]
+        for n in ("pk", "sk", "sn"):
+            getattr(lib, f"sig_get_{n}_len_bytes").restype = ULL
+        pl, sl, nl = [int(getattr(lib, f"sig_get_{n}_len_bytes")()) for n in ("pk", "sk", "sn")]
+        # One-byte buffers verify rejection before any key/signature processing.
+        tiny, length = (U8 * 1)(), ULL()
+        codes = [lib.sig_keygen(tiny, C.byref(length), tiny, C.byref(length)),
+                 lib.sig_sign(tiny, sl, tiny, 1, tiny, C.byref(length)),
+                 lib.sig_verify(tiny, pl, tiny, nl, tiny, 1)]
+        assert codes == [-4, -4, -4], (path.name, codes)
+        rows.append({"module": path.name, "api_codes": codes,
+                     "module_sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+    return {"regression": "Phoenix reference SM3 digest-capacity guard",
+            "operation_rejections": 12, "modules": rows}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source", type=Path, required=True)
     p.add_argument("--dkem-vectors", type=Path)
-    p.add_argument("--only", nargs="+", choices=["dkem", "zc", "sqi"], required=True)
+    p.add_argument("--only", nargs="+", choices=["dkem", "zc", "sqi", "phoenix"], required=True)
     p.add_argument("--baseline", action="store_true")
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
@@ -132,6 +155,8 @@ def main():
             row = dkem(a.source, a.dkem_vectors, not a.baseline)
         elif name == "zc":
             row = zc(a.source, not a.baseline)
+        elif name == "phoenix":
+            row = phoenix(a.source)
         else:
             row = sqi(a.source)
         results.append(row)

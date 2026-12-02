@@ -5,14 +5,14 @@
   "summary": {
     "complete_threads": 118,
     "captured_messages": 556,
-    "rebuilt_candidates": 24,
-    "rebuilt_modules": 131,
+    "rebuilt_candidates": 25,
+    "rebuilt_modules": 151,
     "native_statuses": {
-      "PASS": 131
+      "PASS": 147,
+      "FAIL": 4
     },
     "latest_kat_statuses": {
-      "PASS": 49,
-      "MISMATCH": 3
+      "PASS": 58
     }
   },
   "receipts": [
@@ -31,6 +31,26 @@
     {
       "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-second-kat-manifests.json",
       "sha256": "35221cc9a16cb327606ddcc46ff67a4b0c6cf448ed266de51c8b6af435d7100b"
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage2-final/ledger.json",
+      "sha256": "988066d14326563fcdd857d6cc54f408fe22577614f0f1ce21f97f41db754a74"
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/ledger.json",
+      "sha256": "45a6c251b72d0526b7310d43fbe59049e4fb3542c04e5bd6a12e0aeff2a2318d"
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/ledger.json",
+      "sha256": "d2e5e739eb417c55d58bb3b4565be59126718d13ac76a4b26669f1de92ea52fb"
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/shuttle-refresh-stage2/ledger.json",
+      "sha256": "c275d56cf04986c511d435d56dad67ed6e289a0918e007e00e288e40a4cd5a7a"
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/independent-author-driver-stage2/manifest-ledger.json",
+      "sha256": "cb9b9911e9c158c66246ac9c22cfc9e6400b326df48309de2b196b5a9a0decae"
     }
   ],
   "candidates": [
@@ -99,7 +119,7 @@
         }
       ],
       "handling": "source_revision_or_local_patch",
-      "changed_file_records": 51,
+      "changed_file_records": 52,
       "modules": [
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-01/lib/libAigis-sig1.so",
@@ -128,6 +148,26 @@
             "RESULT sign-01 Aigis-sig1 MISMATCH KAT_SIG_Aigis-sig1.txt: sha256 aa43f5c4d0c30dbe9b6285d30f637ae699727f37013622330e134a8dde98ee5c != manifest 5b10ba5db167a463ced24039be008a16b90738ba8dabc015e70f71c36f635e1b"
           ],
           "log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-baseline-kat/sign-01.kat.log"
+        },
+        {
+          "id": "sign-01",
+          "exit": 2,
+          "results": [
+            "RESULT sign-01 Aigis-sig1 MISMATCH KAT_SIG_Aigis-sig1.txt: sha256 aa43f5c4d0c30dbe9b6285d30f637ae699727f37013622330e134a8dde98ee5c != manifest 5b10ba5db167a463ced24039be008a16b90738ba8dabc015e70f71c36f635e1b",
+            "RESULT sign-01 Aigis-sig2 MISMATCH KAT_SIG_Aigis-sig2.txt: sha256 dcf913e2ad37547b69b7cba235970b1e37ab780b60285aee31a5544d7f21dbcc != manifest f8de042b1e324ebef5b5cb0846ee23b01707885233ea65577bb18d0a86146edf",
+            "RESULT sign-01 Aigis-sig3 MISMATCH KAT_SIG_Aigis-sig3.txt: sha256 c477345de2ac69cb6479b77d6362cc9490591dc9cdb004cc4dfbeabae2579b25 != manifest c4ce128116a2501c0bb92adead7f30db9fdc6a4e83ceed8df17eabbf30b86986"
+          ],
+          "log": "/Users/bytedance/Library/Caches/pqforge/remaining-validation-stage2/kat-original/sign-01.kat.log"
+        },
+        {
+          "id": "sign-01",
+          "exit": 0,
+          "results": [
+            "RESULT sign-01 Aigis-sig1 PASS ",
+            "RESULT sign-01 Aigis-sig2 PASS ",
+            "RESULT sign-01 Aigis-sig3 PASS "
+          ],
+          "log": "/Users/bytedance/Library/Caches/pqforge/remaining-validation-stage2/kat-refreshed/sign-01.kat.log"
         }
       ]
     },
@@ -1087,9 +1127,130 @@
           "url": "https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/HVWF4FETH3YWXDV4F42FLWEDB47XINMU/"
         }
       ],
-      "handling": "no_patch_selected",
-      "changed_file_records": 0,
-      "modules": [],
+      "handling": "source_revision_or_local_patch",
+      "changed_file_records": 10,
+      "modules": [
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-128f.so",
+          "sha256": "c8e706901c1c94944d786a1dfd17a5419a968c99c61a198795725bd83ce26e3c",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SHAKE-128f.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-128s.so",
+          "sha256": "1a2a2aaebfa1dccb4901267d3d310e0efbb5f7c1eae05245a3bebbe206bcc733",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SHAKE-128s.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-192f.so",
+          "sha256": "7e4eef6f3385d31c474bbab671e65814f5cd35cfd7e16e2afcc84172c2804c0a",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SHAKE-192f.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-192s.so",
+          "sha256": "6132443cb88eb60917d07625053eb6f07b6b2566c7b7e8b4ce8960a99f4dfb51",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SHAKE-192s.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-256f.so",
+          "sha256": "4403b13eee3988a59844b020995c480dfb300a9e137ac16df49b92fcfc64bc81",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SHAKE-256f.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-256s.so",
+          "sha256": "50a82090ee60c2f2da4b82f202fc9a7226bc8ac41ac77a26a7f805091039ba36",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SHAKE-256s.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-384f.so",
+          "sha256": "4eaa78b26cef663cd16bbdac8733596cece7240d642473a07621e8f70bb02753",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SHAKE-384f.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-384s.so",
+          "sha256": "5db6478a4ec9cf5749756e6e221d52ad16dec731763212da1a54c99ea818d1eb",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SHAKE-384s.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-512f.so",
+          "sha256": "b011b154fbcd55354d738f79d6f6eb4c529fe1b406c92dabc95d9d803c1d368e",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SHAKE-512f.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-512s.so",
+          "sha256": "3c03df4af530d8ce6cc28c22a9a2bca72fcb791b62415703e4a26fcd7a96ff55",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SHAKE-512s.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-128f.so",
+          "sha256": "f199b635884feb555ada9969f538af71163a005a9141d392903053d5cecedd16",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SM3-128f.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-128s.so",
+          "sha256": "e74f2b5bf3f5bfd48112ae367e4aa73d8b65c42dea9325b7cc4ab1c077adcf73",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SM3-128s.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-192f.so",
+          "sha256": "212579e1ee7dbfbca0278f4a852101cb1b1ac5fd416681f07194d6db903922b3",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SM3-192f.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-192s.so",
+          "sha256": "cefadc35274477fa6da343ea10811a534aecae4fe40f8adcb1992002b027eee2",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SM3-192s.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-256f.so",
+          "sha256": "a1a977aee8926176c38ec4653efeca0ac2be660eb1dc59daf9bd74bc970086ce",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SM3-256f.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-256s.so",
+          "sha256": "ce0098a78211c5e2bf030f2db115f604ae9c37f97a73b15c8ba66fb9d9585db0",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SM3-256s.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-384f.so",
+          "sha256": "58258ec6110ffeff3cef822f04c90e4d51ec912c4c9f5364830058b04f17103b",
+          "native_status": "FAIL",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SM3-384f.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-384s.so",
+          "sha256": "ef33d5d587ffbb4b7e8a1ae4e3cf9d3789d9104511e6ba5f71c0ac4b715d1372",
+          "native_status": "FAIL",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SM3-384s.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-512f.so",
+          "sha256": "e896cc52b884469d34e78ae619145142698c571d6a6f6151c58f9cd375a38499",
+          "native_status": "FAIL",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SM3-512f.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-512s.so",
+          "sha256": "bb93ec9f2cfd6a8411da1d3474422035a2aa34c0950a0d25b9db053e321af21b",
+          "native_status": "FAIL",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/native/sign-19.libPhoenix-SM3-512s.native.log"
+        }
+      ],
       "kat_runs": []
     },
     {
@@ -1240,25 +1401,25 @@
         }
       ],
       "handling": "source_revision_or_local_patch",
-      "changed_file_records": 86,
+      "changed_file_records": 107,
       "modules": [
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-23/lib/libSHUTTLE-128.so",
           "sha256": "06c1dcdd973bd23be0cf5c2de0a556d732e3e33efde539eda2543d483598ec37",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-stable/sign-23.libSHUTTLE-128.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/shuttle-refresh-stage2/native/sign-23.libSHUTTLE-128.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-23/lib/libSHUTTLE-256.so",
           "sha256": "f803e28c231d6951bdf9400f7bd28fe8949494926c0fd32ebe0f637203711340",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-stable/sign-23.libSHUTTLE-256.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/shuttle-refresh-stage2/native/sign-23.libSHUTTLE-256.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-23/lib/libSHUTTLE-512.so",
-          "sha256": "7019620c6baf51721e0313dd78eb4065a8b6a34ddb04eb6e15fc493db27c3927",
+          "sha256": "fed8d3a9f330a3ef4522050966e7b2198615ee6e06e8b23431d6ef4548c75a64",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-stable/sign-23.libSHUTTLE-512.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/shuttle-refresh-stage2/native/sign-23.libSHUTTLE-512.native.log"
         }
       ],
       "kat_runs": [
@@ -1269,6 +1430,36 @@
             "RESULT sign-23 SHUTTLE-128 MISMATCH KAT_SIG_SHUTTLE-128.txt: sha256 b71a6de0b7d09387fe71d5daff16a2cb591291b01e42a3f1ca18fd92fbdd2b71 != manifest b316014dc638e6de1cd7fd46987587eb9e11a390460791704899a56b212b8bc4"
           ],
           "log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-baseline-kat/sign-23.kat.log"
+        },
+        {
+          "id": "sign-23",
+          "exit": 2,
+          "results": [
+            "RESULT sign-23 SHUTTLE-128 MISMATCH KAT_SIG_SHUTTLE-128.txt: sha256 b71a6de0b7d09387fe71d5daff16a2cb591291b01e42a3f1ca18fd92fbdd2b71 != manifest b316014dc638e6de1cd7fd46987587eb9e11a390460791704899a56b212b8bc4",
+            "RESULT sign-23 SHUTTLE-256 MISMATCH KAT_SIG_SHUTTLE-256.txt: sha256 b19ec8ccffc75d41c42ca0db7d06660d9268dd1ef7ed5e16a5d1e370c74b5a62 != manifest 40f7ca87972fcd3d62dccd100f11e56cf8adb0f59621caf4f49ea3c1446ffcf3",
+            "RESULT sign-23 SHUTTLE-512 PASS "
+          ],
+          "log": "/Users/bytedance/Library/Caches/pqforge/remaining-validation-stage2/kat-original/sign-23.kat.log"
+        },
+        {
+          "id": "sign-23",
+          "exit": 2,
+          "results": [
+            "RESULT sign-23 SHUTTLE-128 MISMATCH KAT_SIG_SHUTTLE-128.txt: sha256 b71a6de0b7d09387fe71d5daff16a2cb591291b01e42a3f1ca18fd92fbdd2b71 != manifest b316014dc638e6de1cd7fd46987587eb9e11a390460791704899a56b212b8bc4",
+            "RESULT sign-23 SHUTTLE-256 MISMATCH KAT_SIG_SHUTTLE-256.txt: sha256 b19ec8ccffc75d41c42ca0db7d06660d9268dd1ef7ed5e16a5d1e370c74b5a62 != manifest 40f7ca87972fcd3d62dccd100f11e56cf8adb0f59621caf4f49ea3c1446ffcf3",
+            "RESULT sign-23 SHUTTLE-512 MISMATCH KAT_SIG_SHUTTLE-512.txt: sha256 2eb025db9e17c436a3de0769a7a2a6d5b3e4b81275b5eb96346ddd9091a0067c != manifest 1e205e3cd4c44f27eb483311b0fedd728646c91dc7a88b4597aeb4bfe2e5ad7f"
+          ],
+          "log": "/Users/bytedance/Library/Caches/pqforge/remaining-validation-stage2/kat-after-shuttle/sign-23.kat.log"
+        },
+        {
+          "id": "sign-23",
+          "exit": 0,
+          "results": [
+            "RESULT sign-23 SHUTTLE-128 PASS ",
+            "RESULT sign-23 SHUTTLE-256 PASS ",
+            "RESULT sign-23 SHUTTLE-512 PASS "
+          ],
+          "log": "/Users/bytedance/Library/Caches/pqforge/remaining-validation-stage2/kat-refreshed/sign-23.kat.log"
         }
       ]
     },
@@ -1378,103 +1569,103 @@
         }
       ],
       "handling": "source_revision_or_local_patch",
-      "changed_file_records": 40,
+      "changed_file_records": 104,
       "modules": [
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level1-eff_compressed.so",
-          "sha256": "a2740db0dc5a1ac6f995ba0876f215acf8e8735235fe6b7d646cbd1ff159c745",
+          "sha256": "d932f2cf7291e4eb9c9bdcaf6058dfbd1d24fce252863707ce5bc9f05a47e852",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level1-eff_compressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level1-eff_compressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level1-eff_uncompressed.so",
-          "sha256": "13f668b522be56b0eabe38ca160123799e4034aa21ea5ed91bbf9e8683bd5124",
+          "sha256": "e19f33bf46b088f3ac062dea2dda0c96cb6e2a50cb982038e15b855e787739c0",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level1-eff_uncompressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level1-eff_uncompressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level1-sec_compressed.so",
-          "sha256": "d32505204e6c2a8d9c2227d7b9d0f57a076cd2745483328dbad060f12532bc42",
+          "sha256": "f2b71c68554f3d2f0cd7581c494b4c42bb1820b4fb04d89df2362906c9d2fdeb",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level1-sec_compressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level1-sec_compressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level1-sec_uncompressed.so",
-          "sha256": "d13fb0214d7127808bea13b521c2fb9d7fefe2990dbec20fb3bb68d2100f340b",
+          "sha256": "26b70a3418a47f51eff610ffa68e584f81fa323d83943a666e11955c3f255052",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level1-sec_uncompressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level1-sec_uncompressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level2-eff_compressed.so",
-          "sha256": "8b834c1b32aa52becc5638c4ea479ff55ced150450baeab7f3d98f3b57be67e1",
+          "sha256": "2aac3390c47aa0ca7eb62ef87c733e4c1852472f8e1eb86a83ec4308bade5aa1",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level2-eff_compressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level2-eff_compressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level2-eff_uncompressed.so",
-          "sha256": "7caabb1d7a28071d9220a08b52b5f1850bd60cc80fdf8bd7ac4ff098ed901fe6",
+          "sha256": "baa19db9343f6068b6366b93522cd5b8ae3fa4472e39b2f6665a3b0acd77dd5e",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level2-eff_uncompressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level2-eff_uncompressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level2-sec_compressed.so",
-          "sha256": "5dce8d244df7765fed862f925b8ab078ce0a1aacc29c2b75f3636faecbfcc2f5",
+          "sha256": "f29dd01f5e2790c4cc389e539b2938574c1f6e20edf065351f3891a081d93678",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level2-sec_compressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level2-sec_compressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level2-sec_uncompressed.so",
-          "sha256": "46a7da542e8cf8df4e3708d5c5a53b5d4f5543ee5cbb8528040bfa375d925564",
+          "sha256": "ab142630c25c97413c042ef574e154026669dcb6b9083f93d9cd0ddfc878d5f9",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level2-sec_uncompressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level2-sec_uncompressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level3-eff_compressed.so",
-          "sha256": "557abf792cc99040b33b515627bca8b9aa29b2be45e96164cce42075e573e75d",
+          "sha256": "fff797952a9d54f6c6252d29ca3731187892d1ad938bd2842bbec5210aff2cfb",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level3-eff_compressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level3-eff_compressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level3-eff_uncompressed.so",
-          "sha256": "e0858e2f98c1973521a5771fbd8282162c1f2a0123bad884bbc7d5bb9e73ddc7",
+          "sha256": "34170a9f56200d98d2cc58db5628113f8af67abe9a5528acf7b1b5d6b9dde65d",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level3-eff_uncompressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level3-eff_uncompressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level3-sec_compressed.so",
-          "sha256": "208218fcd9ad45f2bfa2fb947a41bfe94e2a34cc6a550436e6859b4c1dc72047",
+          "sha256": "e26800999e2f4013182d241e549b15905b1aaa0042797142a5bed7593e62c503",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level3-sec_compressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level3-sec_compressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level3-sec_uncompressed.so",
-          "sha256": "832b63bf75cb582d8b012b59242e54cf41bc15a779c6fa62d26676b550b49606",
+          "sha256": "8274dc1369e6eef1b7912aec6e2f8e9a0ffc6f03bed760424dcf33748e2e7f50",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level3-sec_uncompressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level3-sec_uncompressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level5-eff_compressed.so",
-          "sha256": "b5e797e883de5f02c616f33983125b8fef86a49914253ff728bf7e7f72c2834f",
+          "sha256": "59c821a9c266c60d1ebe08d54cd83c77f79d50591a8fd1d978eb38a4533cfa03",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level5-eff_compressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level5-eff_compressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level5-eff_uncompressed.so",
-          "sha256": "000a5cdf3556b0e428afab1172c0742f657527da79622ebbabba6e045f8aeb9e",
+          "sha256": "9f9804c0b5368708c037e77f656207b024cb31c47f72119a587a98906ac32aab",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level5-eff_uncompressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level5-eff_uncompressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level5-sec_compressed.so",
-          "sha256": "7c8ab4b8fef67106b16cd7ae75a3ba0796d17649b0f7e646f5a10658aaab0d0c",
+          "sha256": "2a48c4d05f4c8dbe8d58de61c68465d602bc6835f57fba3d721131ac375b3f2e",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level5-sec_compressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level5-sec_compressed.native.log"
         },
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level5-sec_uncompressed.so",
-          "sha256": "9cd7debdd1b7573fe4b30a8b776f45eb9a4fdc7fb80266f3fdf75353b1e93f36",
+          "sha256": "6fc285abf77672c29091eefc3ca7849b9c081be1682810da6a0b47408553efbe",
           "native_status": "PASS",
-          "native_log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-native-sqi-final/sign-25.libSQISign2Dsquare-Level5-sec_uncompressed.native.log"
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/native/sign-25.libSQISign2Dsquare-Level5-sec_uncompressed.native.log"
         }
       ],
       "kat_runs": [
@@ -1508,6 +1699,29 @@
             "RESULT sign-25 SQISign2Dsquare-Level5-sec_compressed PASS "
           ],
           "log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-sqi-kat-final/sign-25.kat.log"
+        },
+        {
+          "id": "sign-25",
+          "exit": 0,
+          "results": [
+            "RESULT sign-25 SQISign2Dsquare-Level1-eff_uncompressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level1-eff_compressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level1-sec_uncompressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level1-sec_compressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level2-eff_uncompressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level2-eff_compressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level2-sec_uncompressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level2-sec_compressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level3-eff_uncompressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level3-eff_compressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level3-sec_uncompressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level3-sec_compressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level5-eff_uncompressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level5-eff_compressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level5-sec_uncompressed PASS ",
+            "RESULT sign-25 SQISign2Dsquare-Level5-sec_compressed PASS "
+          ],
+          "log": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/kat/sign-25.kat.log"
         }
       ]
     },
@@ -1788,7 +2002,7 @@
         }
       ],
       "handling": "source_revision_or_local_patch",
-      "changed_file_records": 150,
+      "changed_file_records": 151,
       "modules": [
         {
           "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-01/lib/libAigis-enc1.so",
@@ -1817,6 +2031,26 @@
             "RESULT kem-01 Aigis-enc1 MISMATCH KAT_KEM_Aigis-enc1.txt: sha256 7962a66aa23febb9839ddf26720905fa63b34e1c276f994ecfa105ec46fdb81a != manifest 0fb8cf4a8f97abaa782f5023409de35eb65e8d73a9b8fc4b5c7c18f78d4685f7"
           ],
           "log": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-baseline-kat/kem-01.kat.log"
+        },
+        {
+          "id": "kem-01",
+          "exit": 2,
+          "results": [
+            "RESULT kem-01 Aigis-enc1 MISMATCH KAT_KEM_Aigis-enc1.txt: sha256 7962a66aa23febb9839ddf26720905fa63b34e1c276f994ecfa105ec46fdb81a != manifest 0fb8cf4a8f97abaa782f5023409de35eb65e8d73a9b8fc4b5c7c18f78d4685f7",
+            "RESULT kem-01 Aigis-enc2 MISMATCH KAT_KEM_Aigis-enc2.txt: sha256 da615388ef4356a5094ba88072d50d8269f6438d9161cc547a011c8d9c208653 != manifest c175228c4748e0d7e353a4ea552f5fd15e90ff3da51a1baecfef2583c9a65602",
+            "RESULT kem-01 Aigis-enc3 MISMATCH KAT_KEM_Aigis-enc3.txt: sha256 5c26f473644bd71753a227fe103fe5d3b0f988b9a9a6c393d592dc6a539cc4b9 != manifest 670ae3bd432d2144dd768884131208541bf2da6e43e7f8fd8b244b633d028057"
+          ],
+          "log": "/Users/bytedance/Library/Caches/pqforge/remaining-validation-stage2/kat-original/kem-01.kat.log"
+        },
+        {
+          "id": "kem-01",
+          "exit": 0,
+          "results": [
+            "RESULT kem-01 Aigis-enc1 PASS ",
+            "RESULT kem-01 Aigis-enc2 PASS ",
+            "RESULT kem-01 Aigis-enc3 PASS "
+          ],
+          "log": "/Users/bytedance/Library/Caches/pqforge/remaining-validation-stage2/kat-refreshed/kem-01.kat.log"
         }
       ]
     },
@@ -4865,6 +5099,6 @@
   ],
   "final_source_receipt": {
     "file": "forum-source-receipt.json",
-    "sha256": "39ec268b3ec9d041a7982095fe18d04dc79528d4855b1fe09bd9839545131347"
+    "sha256": "be98758dc79c8e53faabde81996961d40a07a0cb2b935924ecda4b5c504c35ed"
   }
 }

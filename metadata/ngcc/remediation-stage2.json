@@ -1,0 +1,1323 @@
+{
+  "schema": 1,
+  "collected_at": "2026-12-02T04:21:34.000348+00:00",
+  "scope": "File snapshots at collection time; active batch logs can grow.",
+  "records": [
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage2-final/ledger.json",
+      "sha256": "988066d14326563fcdd857d6cc54f408fe22577614f0f1ce21f97f41db754a74",
+      "record": {
+        "schema": 1,
+        "changes": [
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-eff/isog_chains.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cba0b68801832b4b65869c0738616550f41f278f1f9b948a47f074b8d5e22760",
+            "after_sha256": "edbc04020197fd8c206246fb3a92716259b29f1d4bc173010b30fea66bcee006"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-eff/biextension.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "5642bf3fac652c8550122c6c4045cb2e1a2b99ccc2dbc7748c76862dae317deb",
+            "after_sha256": "ad9ac49f5fc5bbb7d3c0942c12a7d5d74b3df25a09054b208e0b656de60d2f24"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-eff/theta_isogenies.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "6b36a34eadbc8c728a514c8aef1311aeb2a861962f235852ce07fb3b4070dc86",
+            "after_sha256": "c6b276636d63ac54c95c461e6cf716117f4a45568798eb8c2db28a0d9c4da895"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-eff/sqisign/keygen.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "911fd17d9743940b4b392abe1633f1f6f25b12c6468b80b2bea1ca8d5405c5bf",
+            "after_sha256": "e397924f63f3f600b8d39854901d0f8429d156a1feee595d156b3b30c9678add"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-eff/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "1e3eb31505ddd5cc9953003a3212d16bb7730a22373193d48a1c1f4519e68406",
+            "after_sha256": "d08af6138e0f41aa1c32bf6f7f3a50482bf54ddef6d8be39975158a95c81d068"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-sec/isog_chains.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cba0b68801832b4b65869c0738616550f41f278f1f9b948a47f074b8d5e22760",
+            "after_sha256": "edbc04020197fd8c206246fb3a92716259b29f1d4bc173010b30fea66bcee006"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-sec/biextension.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "5642bf3fac652c8550122c6c4045cb2e1a2b99ccc2dbc7748c76862dae317deb",
+            "after_sha256": "ad9ac49f5fc5bbb7d3c0942c12a7d5d74b3df25a09054b208e0b656de60d2f24"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-sec/theta_isogenies.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "6b36a34eadbc8c728a514c8aef1311aeb2a861962f235852ce07fb3b4070dc86",
+            "after_sha256": "c6b276636d63ac54c95c461e6cf716117f4a45568798eb8c2db28a0d9c4da895"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-sec/sqisign/keygen.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "911fd17d9743940b4b392abe1633f1f6f25b12c6468b80b2bea1ca8d5405c5bf",
+            "after_sha256": "e397924f63f3f600b8d39854901d0f8429d156a1feee595d156b3b30c9678add"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-sec/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cf5d6a55a95720ff4859b3196cc859dddd0a53f9c5bc8bca42c68e9343aed217",
+            "after_sha256": "4f60815c7d66855047671a751c66c0cf1da7f678021cef3b7af65b9de323d22f"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-eff/isog_chains.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cba0b68801832b4b65869c0738616550f41f278f1f9b948a47f074b8d5e22760",
+            "after_sha256": "edbc04020197fd8c206246fb3a92716259b29f1d4bc173010b30fea66bcee006"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-eff/biextension.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "5642bf3fac652c8550122c6c4045cb2e1a2b99ccc2dbc7748c76862dae317deb",
+            "after_sha256": "ad9ac49f5fc5bbb7d3c0942c12a7d5d74b3df25a09054b208e0b656de60d2f24"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-eff/theta_isogenies.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "6b36a34eadbc8c728a514c8aef1311aeb2a861962f235852ce07fb3b4070dc86",
+            "after_sha256": "c6b276636d63ac54c95c461e6cf716117f4a45568798eb8c2db28a0d9c4da895"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-eff/sqisign/keygen.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "911fd17d9743940b4b392abe1633f1f6f25b12c6468b80b2bea1ca8d5405c5bf",
+            "after_sha256": "e397924f63f3f600b8d39854901d0f8429d156a1feee595d156b3b30c9678add"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-eff/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cf5d6a55a95720ff4859b3196cc859dddd0a53f9c5bc8bca42c68e9343aed217",
+            "after_sha256": "4f60815c7d66855047671a751c66c0cf1da7f678021cef3b7af65b9de323d22f"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/isog_chains.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cba0b68801832b4b65869c0738616550f41f278f1f9b948a47f074b8d5e22760",
+            "after_sha256": "edbc04020197fd8c206246fb3a92716259b29f1d4bc173010b30fea66bcee006"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/biextension.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "5642bf3fac652c8550122c6c4045cb2e1a2b99ccc2dbc7748c76862dae317deb",
+            "after_sha256": "ad9ac49f5fc5bbb7d3c0942c12a7d5d74b3df25a09054b208e0b656de60d2f24"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/theta_isogenies.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "6b36a34eadbc8c728a514c8aef1311aeb2a861962f235852ce07fb3b4070dc86",
+            "after_sha256": "c6b276636d63ac54c95c461e6cf716117f4a45568798eb8c2db28a0d9c4da895"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/sqisign/keygen.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "911fd17d9743940b4b392abe1633f1f6f25b12c6468b80b2bea1ca8d5405c5bf",
+            "after_sha256": "e397924f63f3f600b8d39854901d0f8429d156a1feee595d156b3b30c9678add"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cf5d6a55a95720ff4859b3196cc859dddd0a53f9c5bc8bca42c68e9343aed217",
+            "after_sha256": "4f60815c7d66855047671a751c66c0cf1da7f678021cef3b7af65b9de323d22f"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-eff/isog_chains.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cba0b68801832b4b65869c0738616550f41f278f1f9b948a47f074b8d5e22760",
+            "after_sha256": "edbc04020197fd8c206246fb3a92716259b29f1d4bc173010b30fea66bcee006"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-eff/biextension.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "5642bf3fac652c8550122c6c4045cb2e1a2b99ccc2dbc7748c76862dae317deb",
+            "after_sha256": "ad9ac49f5fc5bbb7d3c0942c12a7d5d74b3df25a09054b208e0b656de60d2f24"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-eff/theta_isogenies.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "6b36a34eadbc8c728a514c8aef1311aeb2a861962f235852ce07fb3b4070dc86",
+            "after_sha256": "c6b276636d63ac54c95c461e6cf716117f4a45568798eb8c2db28a0d9c4da895"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-eff/sqisign/keygen.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "911fd17d9743940b4b392abe1633f1f6f25b12c6468b80b2bea1ca8d5405c5bf",
+            "after_sha256": "e397924f63f3f600b8d39854901d0f8429d156a1feee595d156b3b30c9678add"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-eff/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cf5d6a55a95720ff4859b3196cc859dddd0a53f9c5bc8bca42c68e9343aed217",
+            "after_sha256": "4f60815c7d66855047671a751c66c0cf1da7f678021cef3b7af65b9de323d22f"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/isog_chains.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cba0b68801832b4b65869c0738616550f41f278f1f9b948a47f074b8d5e22760",
+            "after_sha256": "edbc04020197fd8c206246fb3a92716259b29f1d4bc173010b30fea66bcee006"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/biextension.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "5642bf3fac652c8550122c6c4045cb2e1a2b99ccc2dbc7748c76862dae317deb",
+            "after_sha256": "ad9ac49f5fc5bbb7d3c0942c12a7d5d74b3df25a09054b208e0b656de60d2f24"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/theta_isogenies.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "6b36a34eadbc8c728a514c8aef1311aeb2a861962f235852ce07fb3b4070dc86",
+            "after_sha256": "c6b276636d63ac54c95c461e6cf716117f4a45568798eb8c2db28a0d9c4da895"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/sqisign/keygen.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "911fd17d9743940b4b392abe1633f1f6f25b12c6468b80b2bea1ca8d5405c5bf",
+            "after_sha256": "e397924f63f3f600b8d39854901d0f8429d156a1feee595d156b3b30c9678add"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cf5d6a55a95720ff4859b3196cc859dddd0a53f9c5bc8bca42c68e9343aed217",
+            "after_sha256": "4f60815c7d66855047671a751c66c0cf1da7f678021cef3b7af65b9de323d22f"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-eff/isog_chains.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cba0b68801832b4b65869c0738616550f41f278f1f9b948a47f074b8d5e22760",
+            "after_sha256": "edbc04020197fd8c206246fb3a92716259b29f1d4bc173010b30fea66bcee006"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-eff/biextension.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "5642bf3fac652c8550122c6c4045cb2e1a2b99ccc2dbc7748c76862dae317deb",
+            "after_sha256": "ad9ac49f5fc5bbb7d3c0942c12a7d5d74b3df25a09054b208e0b656de60d2f24"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-eff/theta_isogenies.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "6b36a34eadbc8c728a514c8aef1311aeb2a861962f235852ce07fb3b4070dc86",
+            "after_sha256": "c6b276636d63ac54c95c461e6cf716117f4a45568798eb8c2db28a0d9c4da895"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-eff/sqisign/keygen.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "911fd17d9743940b4b392abe1633f1f6f25b12c6468b80b2bea1ca8d5405c5bf",
+            "after_sha256": "e397924f63f3f600b8d39854901d0f8429d156a1feee595d156b3b30c9678add"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-eff/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cf5d6a55a95720ff4859b3196cc859dddd0a53f9c5bc8bca42c68e9343aed217",
+            "after_sha256": "4f60815c7d66855047671a751c66c0cf1da7f678021cef3b7af65b9de323d22f"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-sec/isog_chains.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cba0b68801832b4b65869c0738616550f41f278f1f9b948a47f074b8d5e22760",
+            "after_sha256": "edbc04020197fd8c206246fb3a92716259b29f1d4bc173010b30fea66bcee006"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-sec/biextension.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "5642bf3fac652c8550122c6c4045cb2e1a2b99ccc2dbc7748c76862dae317deb",
+            "after_sha256": "ad9ac49f5fc5bbb7d3c0942c12a7d5d74b3df25a09054b208e0b656de60d2f24"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-sec/theta_isogenies.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "6b36a34eadbc8c728a514c8aef1311aeb2a861962f235852ce07fb3b4070dc86",
+            "after_sha256": "c6b276636d63ac54c95c461e6cf716117f4a45568798eb8c2db28a0d9c4da895"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-sec/sqisign/keygen.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "911fd17d9743940b4b392abe1633f1f6f25b12c6468b80b2bea1ca8d5405c5bf",
+            "after_sha256": "e397924f63f3f600b8d39854901d0f8429d156a1feee595d156b3b30c9678add"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-sec/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "cf5d6a55a95720ff4859b3196cc859dddd0a53f9c5bc8bca42c68e9343aed217",
+            "after_sha256": "4f60815c7d66855047671a751c66c0cf1da7f678021cef3b7af65b9de323d22f"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/ledger.json",
+      "sha256": "45a6c251b72d0526b7310d43fbe59049e4fb3542c04e5bd6a12e0aeff2a2318d",
+      "record": {
+        "schema": 1,
+        "changes": [
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-eff/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "d08af6138e0f41aa1c32bf6f7f3a50482bf54ddef6d8be39975158a95c81d068",
+            "after_sha256": "7982cf781a1368218038ebcdccce9023578ce15a1fe9f6e2098fff9a7b32716e"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-eff/pack.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "8bd1542a9e749868852ec723ce155c2acef11729c77746d428f1799822c1fad0",
+            "after_sha256": "c5437fd74602e91946deac3f8c9c58f9fed86167395f96d618547ffdec205cdd"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-eff/id2iso.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4e79daf2a5bab7a010b0e4a3b6713d8e479e8e307856251f8d7923a81b6098bd",
+            "after_sha256": "d1dbe65db314883b589e9666c0188d9513146a4f49b3d821e608028438e88db6"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-sec/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4f60815c7d66855047671a751c66c0cf1da7f678021cef3b7af65b9de323d22f",
+            "after_sha256": "b7e3be961ad29ee624fc58e3adbea713cd8a19551aa58611d7057321bbb732a4"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-sec/pack.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "8bd1542a9e749868852ec723ce155c2acef11729c77746d428f1799822c1fad0",
+            "after_sha256": "c5437fd74602e91946deac3f8c9c58f9fed86167395f96d618547ffdec205cdd"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level1-sec/id2iso.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4e79daf2a5bab7a010b0e4a3b6713d8e479e8e307856251f8d7923a81b6098bd",
+            "after_sha256": "d1dbe65db314883b589e9666c0188d9513146a4f49b3d821e608028438e88db6"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-eff/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4f60815c7d66855047671a751c66c0cf1da7f678021cef3b7af65b9de323d22f",
+            "after_sha256": "b7e3be961ad29ee624fc58e3adbea713cd8a19551aa58611d7057321bbb732a4"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-eff/pack.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "8bd1542a9e749868852ec723ce155c2acef11729c77746d428f1799822c1fad0",
+            "after_sha256": "c5437fd74602e91946deac3f8c9c58f9fed86167395f96d618547ffdec205cdd"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-eff/id2iso.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4e79daf2a5bab7a010b0e4a3b6713d8e479e8e307856251f8d7923a81b6098bd",
+            "after_sha256": "d1dbe65db314883b589e9666c0188d9513146a4f49b3d821e608028438e88db6"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4f60815c7d66855047671a751c66c0cf1da7f678021cef3b7af65b9de323d22f",
+            "after_sha256": "b7e3be961ad29ee624fc58e3adbea713cd8a19551aa58611d7057321bbb732a4"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/pack.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "8bd1542a9e749868852ec723ce155c2acef11729c77746d428f1799822c1fad0",
+            "after_sha256": "c5437fd74602e91946deac3f8c9c58f9fed86167395f96d618547ffdec205cdd"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/id2iso.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4e79daf2a5bab7a010b0e4a3b6713d8e479e8e307856251f8d7923a81b6098bd",
+            "after_sha256": "d1dbe65db314883b589e9666c0188d9513146a4f49b3d821e608028438e88db6"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-eff/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4f60815c7d66855047671a751c66c0cf1da7f678021cef3b7af65b9de323d22f",
+            "after_sha256": "b7e3be961ad29ee624fc58e3adbea713cd8a19551aa58611d7057321bbb732a4"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-eff/pack.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "8bd1542a9e749868852ec723ce155c2acef11729c77746d428f1799822c1fad0",
+            "after_sha256": "c5437fd74602e91946deac3f8c9c58f9fed86167395f96d618547ffdec205cdd"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-eff/id2iso.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4e79daf2a5bab7a010b0e4a3b6713d8e479e8e307856251f8d7923a81b6098bd",
+            "after_sha256": "d1dbe65db314883b589e9666c0188d9513146a4f49b3d821e608028438e88db6"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4f60815c7d66855047671a751c66c0cf1da7f678021cef3b7af65b9de323d22f",
+            "after_sha256": "b7e3be961ad29ee624fc58e3adbea713cd8a19551aa58611d7057321bbb732a4"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/pack.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "8bd1542a9e749868852ec723ce155c2acef11729c77746d428f1799822c1fad0",
+            "after_sha256": "c5437fd74602e91946deac3f8c9c58f9fed86167395f96d618547ffdec205cdd"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/id2iso.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4e79daf2a5bab7a010b0e4a3b6713d8e479e8e307856251f8d7923a81b6098bd",
+            "after_sha256": "d1dbe65db314883b589e9666c0188d9513146a4f49b3d821e608028438e88db6"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-eff/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4f60815c7d66855047671a751c66c0cf1da7f678021cef3b7af65b9de323d22f",
+            "after_sha256": "b7e3be961ad29ee624fc58e3adbea713cd8a19551aa58611d7057321bbb732a4"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-eff/pack.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "8bd1542a9e749868852ec723ce155c2acef11729c77746d428f1799822c1fad0",
+            "after_sha256": "c5437fd74602e91946deac3f8c9c58f9fed86167395f96d618547ffdec205cdd"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-eff/id2iso.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4e79daf2a5bab7a010b0e4a3b6713d8e479e8e307856251f8d7923a81b6098bd",
+            "after_sha256": "d1dbe65db314883b589e9666c0188d9513146a4f49b3d821e608028438e88db6"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-sec/sqisign/sign.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4f60815c7d66855047671a751c66c0cf1da7f678021cef3b7af65b9de323d22f",
+            "after_sha256": "b7e3be961ad29ee624fc58e3adbea713cd8a19551aa58611d7057321bbb732a4"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-sec/pack.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "8bd1542a9e749868852ec723ce155c2acef11729c77746d428f1799822c1fad0",
+            "after_sha256": "c5437fd74602e91946deac3f8c9c58f9fed86167395f96d618547ffdec205cdd"
+          },
+          {
+            "path": "sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level5-sec/id2iso.c",
+            "reason": "Release locally owned scratch and completed chains",
+            "before_sha256": "4e79daf2a5bab7a010b0e4a3b6713d8e479e8e307856251f8d7923a81b6098bd",
+            "after_sha256": "d1dbe65db314883b589e9666c0188d9513146a4f49b3d821e608028438e88db6"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/ledger.json",
+      "sha256": "d2e5e739eb417c55d58bb3b4565be59126718d13ac76a4b26669f1de92ea52fb",
+      "record": {
+        "changes": [
+          {
+            "path": "sign-19/Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SM3-128f/SIG_AlgorithmInstance.c",
+            "reason": "Reject SM3 node sizes exceeding 32-byte reference digest capacity",
+            "before_sha256": "bf2226eb0548e5341c92ffa58b51620695bf3b3f2daab26254f7748f540f0eea",
+            "after_sha256": "648579a922c29f21fc27f111faeb947e25548c5fe0f523325d63e26bb1d1ab47"
+          },
+          {
+            "path": "sign-19/Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SM3-128s/SIG_AlgorithmInstance.c",
+            "reason": "Reject SM3 node sizes exceeding 32-byte reference digest capacity",
+            "before_sha256": "bf2226eb0548e5341c92ffa58b51620695bf3b3f2daab26254f7748f540f0eea",
+            "after_sha256": "648579a922c29f21fc27f111faeb947e25548c5fe0f523325d63e26bb1d1ab47"
+          },
+          {
+            "path": "sign-19/Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SM3-192f/SIG_AlgorithmInstance.c",
+            "reason": "Reject SM3 node sizes exceeding 32-byte reference digest capacity",
+            "before_sha256": "bf2226eb0548e5341c92ffa58b51620695bf3b3f2daab26254f7748f540f0eea",
+            "after_sha256": "648579a922c29f21fc27f111faeb947e25548c5fe0f523325d63e26bb1d1ab47"
+          },
+          {
+            "path": "sign-19/Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SM3-192s/SIG_AlgorithmInstance.c",
+            "reason": "Reject SM3 node sizes exceeding 32-byte reference digest capacity",
+            "before_sha256": "bf2226eb0548e5341c92ffa58b51620695bf3b3f2daab26254f7748f540f0eea",
+            "after_sha256": "648579a922c29f21fc27f111faeb947e25548c5fe0f523325d63e26bb1d1ab47"
+          },
+          {
+            "path": "sign-19/Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SM3-256f/SIG_AlgorithmInstance.c",
+            "reason": "Reject SM3 node sizes exceeding 32-byte reference digest capacity",
+            "before_sha256": "bf2226eb0548e5341c92ffa58b51620695bf3b3f2daab26254f7748f540f0eea",
+            "after_sha256": "648579a922c29f21fc27f111faeb947e25548c5fe0f523325d63e26bb1d1ab47"
+          },
+          {
+            "path": "sign-19/Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SM3-256s/SIG_AlgorithmInstance.c",
+            "reason": "Reject SM3 node sizes exceeding 32-byte reference digest capacity",
+            "before_sha256": "bf2226eb0548e5341c92ffa58b51620695bf3b3f2daab26254f7748f540f0eea",
+            "after_sha256": "648579a922c29f21fc27f111faeb947e25548c5fe0f523325d63e26bb1d1ab47"
+          },
+          {
+            "path": "sign-19/Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SM3-384f/SIG_AlgorithmInstance.c",
+            "reason": "Reject SM3 node sizes exceeding 32-byte reference digest capacity",
+            "before_sha256": "bf2226eb0548e5341c92ffa58b51620695bf3b3f2daab26254f7748f540f0eea",
+            "after_sha256": "648579a922c29f21fc27f111faeb947e25548c5fe0f523325d63e26bb1d1ab47"
+          },
+          {
+            "path": "sign-19/Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SM3-384s/SIG_AlgorithmInstance.c",
+            "reason": "Reject SM3 node sizes exceeding 32-byte reference digest capacity",
+            "before_sha256": "bf2226eb0548e5341c92ffa58b51620695bf3b3f2daab26254f7748f540f0eea",
+            "after_sha256": "648579a922c29f21fc27f111faeb947e25548c5fe0f523325d63e26bb1d1ab47"
+          },
+          {
+            "path": "sign-19/Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SM3-512f/SIG_AlgorithmInstance.c",
+            "reason": "Reject SM3 node sizes exceeding 32-byte reference digest capacity",
+            "before_sha256": "bf2226eb0548e5341c92ffa58b51620695bf3b3f2daab26254f7748f540f0eea",
+            "after_sha256": "648579a922c29f21fc27f111faeb947e25548c5fe0f523325d63e26bb1d1ab47"
+          },
+          {
+            "path": "sign-19/Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SM3-512s/SIG_AlgorithmInstance.c",
+            "reason": "Reject SM3 node sizes exceeding 32-byte reference digest capacity",
+            "before_sha256": "bf2226eb0548e5341c92ffa58b51620695bf3b3f2daab26254f7748f540f0eea",
+            "after_sha256": "648579a922c29f21fc27f111faeb947e25548c5fe0f523325d63e26bb1d1ab47"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/shuttle-refresh-stage2/ledger.json",
+      "sha256": "c275d56cf04986c511d435d56dad67ed6e289a0918e007e00e288e40a4cd5a7a",
+      "record": {
+        "schema": 1,
+        "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+        "changes": [
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/params.h",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "14f39e94da87a4be9da31d3720769361a1da24a2a010d48a9680220d81c2cc51",
+            "after_sha256": "6e56f8fbe3938df020fa0c44c0c03c2cff036e671655e192112bd7c85d07f3bb"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/polyvec.h",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "a8e1e9d6871a82c030cdf1679525ca1c960f01de5a7081d17ed762dc15e65bff",
+            "after_sha256": "8eeab473c7d0fe8d2e8ff43914b86d7cb21842d1cd1d14b51c4f799bf039c5d1"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/sampler.h",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "8e7d8c6b3535b47f687eb7374c9454dc8e1e9c09dd0128c6893e61aee1da4568",
+            "after_sha256": "f9ba16f2b7073fd0dca14a0b1ab785ce1323a1e8a90d33df478d1a4e094430cc"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/irs.h",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "0a377fc91f3ffce23e7d50dec00a75a52dd0ee1c193be8636bcc96abfeded6c2",
+            "after_sha256": "4cddf8c2ee1537d066c85a62daa280abed0a42c5a77885b786e9f79206e834a3"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/rans.h",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "ba279d8d2a1bc8735d40b76eced8256361b1d5658a600e3a0a34c2ff5a7962c8",
+            "after_sha256": "adb82d6ea425d0b0e90f69f43e4970e5ad944d2fef4ba555e895ac69e6b75017"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/irs.c",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "a8c0fb9ce11b7253439fd371f398fdfdba58cea8c8c392457c7cd5f0c0e9814d",
+            "after_sha256": "d51946a8afe1a6a893bdc974305e396495f7bead843f4ef772af77ee103c4871"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/sampler.c",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "ec457bb0937197b6ef182e0c6d14657c76e8c799ca89946f20c686da1272629d",
+            "after_sha256": "9b2b08592a5b7ef82ba634755fff37dd16d19860441d24578e9ea5339174bcb3"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/polyvec.c",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "01dc5402f2d47e872296950bb9f305636087ef348250c92d55a2f95d9c5ba683",
+            "after_sha256": "25d65cd6a887b3aeed53c7bfd18176b6b72afc70827a8b348ae2d70b625e2dc0"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/packing.c",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "0f3210c126718d7882e048e8264827f4475eef7d4cadefe464f4144b6e3a4c3a",
+            "after_sha256": "e9016db6df472d7d72835d089250190981ab38b09776a0bc430e0dc2361c105b"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/ntt/q15361n256/ntt_ref.c",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "after_sha256": "5fac3d4868e6b8c0ae3e8b403e1dc1abc94cc24f970b9362d7d164fc2b44c2ba"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/ntt/q15361n256/ntt_ref.h",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "after_sha256": "d8279b37788b8b3dddd1d485e334ee1db583e18d622f115ba0046b46091319a9"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/ntt/q61441n512/ntt_ref.c",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "after_sha256": "9024966a0ad35e40f4ab1c6e6a177379d8e252d4f34f504087c925bc450d0549"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/ntt/q61441n512/ntt_ref.h",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "after_sha256": "afd498a0416bd46a4640ad2a83519e866047efb67a6184fea1443c4db78f8a0f"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/explore/cpucycles.c",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "after_sha256": "d1339112d7af233bfc1a0bce1000438216afb24a956243dd427b483b4c527117"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/explore/speed_approx_exp_batch.c",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "after_sha256": "bbf5cf51ca0730d1e70974f729f382051ff972ae349dad615c2aa61084aeeee3"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/explore/cpucycles.h",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "after_sha256": "4112c6d9d179be377b42f03afabe54d2fcf65335f7bfdffc9e4bb659f48fa61d"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/explore/approx_exp_schemes.h",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "after_sha256": "6ca6c71aebc86e14a06fdbaf77ffd16ff7b2578d060c327eb0f79ce6632fa863"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/explore/speed_approx_log.c",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "after_sha256": "fdcfa6a10606472133265cbb5ee365b35d6ea4330f6f0a15bb33dd627bbcf946"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/explore/approx_log_schemes.h",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "after_sha256": "f5fdc4ce44ee2af6a82ce3937aa755099ed32a9f6b63680aa3ef5da04f2609a1"
+          },
+          {
+            "path": "sign-23/Implementation codes and test vectors/Shuttle 算法实现源代码及测试向量/Implementations/Reference_Implementation/SHUTTLE-512/explore/speed_approx_log_batch.c",
+            "reason": "Pinned scalar author release",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "after_sha256": "f01111f6812d91d6c44e55fd1f99a399811e35b8cc4e8f9d2283d330cca42c04"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/independent-author-driver-stage2/manifest-ledger.json",
+      "sha256": "cb9b9911e9c158c66246ac9c22cfc9e6400b326df48309de2b196b5a9a0decae",
+      "record": {
+        "changes": [
+          {
+            "path": "kem-01/kat.sha256",
+            "reason": "Independent pinned author-driver vectors match harness generation",
+            "before_sha256": "a09f7c4601c66b2df6f644c9bff1f0c2b51b2087ef1634e57e4f4edf471f465e",
+            "after_sha256": "fee91fd13b02ca5ca06295d5c9c8b5b21dc97386261ff73c5ede2f7272362e51"
+          },
+          {
+            "path": "sign-01/kat.sha256",
+            "reason": "Independent pinned author-driver vectors match harness generation",
+            "before_sha256": "09cb4a2556f8057b3ae3d643c943595e6d16343e06fc4ad9cdd5db609467485f",
+            "after_sha256": "400bb78558f23ac6c281abb1fcbe76f6fb30ba8be931aef5b1cf628ac415e91d"
+          },
+          {
+            "path": "sign-23/kat.sha256",
+            "reason": "Independent pinned author-driver vectors match harness generation",
+            "before_sha256": "59d215a26abfc72289ec4db2dc80416eeef992416dde007831db1396887a403b",
+            "after_sha256": "2b30a0e509ee6eb29e0b84ff1804d12602fd71881539d210d8e42ff81c8f0c68"
+          }
+        ],
+        "vector_kind": "independent-author-driver-generated",
+        "comparisons": [
+          {
+            "id": "kem-01",
+            "instance": "Aigis-enc1",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "6ef9711fe594882eed5a524b635d42f91ed463d0c88a24cc708ff847967f1189",
+            "canonical_author_sha256": "7962a66aa23febb9839ddf26720905fa63b34e1c276f994ecfa105ec46fdb81a",
+            "canonical_harness_sha256": "7962a66aa23febb9839ddf26720905fa63b34e1c276f994ecfa105ec46fdb81a",
+            "original_manifest_sha256": "0fb8cf4a8f97abaa782f5023409de35eb65e8d73a9b8fc4b5c7c18f78d4685f7",
+            "source_commit": null,
+            "source_archive_sha256": "86b916ff61a0605715b2e764fdc6f52a4ee3db9c1d94bf0155304101876d17bb"
+          },
+          {
+            "id": "kem-01",
+            "instance": "Aigis-enc2",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "d92ff5e5f700a028f09f67d0b7539f330f84d696f0b6faec5b59b3bc63597728",
+            "canonical_author_sha256": "da615388ef4356a5094ba88072d50d8269f6438d9161cc547a011c8d9c208653",
+            "canonical_harness_sha256": "da615388ef4356a5094ba88072d50d8269f6438d9161cc547a011c8d9c208653",
+            "original_manifest_sha256": "c175228c4748e0d7e353a4ea552f5fd15e90ff3da51a1baecfef2583c9a65602",
+            "source_commit": null,
+            "source_archive_sha256": "86b916ff61a0605715b2e764fdc6f52a4ee3db9c1d94bf0155304101876d17bb"
+          },
+          {
+            "id": "kem-01",
+            "instance": "Aigis-enc3",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "a828292cddfa06b80c93e118005c4d4c1f70086084e762d0ae5c5ab67606c33f",
+            "canonical_author_sha256": "5c26f473644bd71753a227fe103fe5d3b0f988b9a9a6c393d592dc6a539cc4b9",
+            "canonical_harness_sha256": "5c26f473644bd71753a227fe103fe5d3b0f988b9a9a6c393d592dc6a539cc4b9",
+            "original_manifest_sha256": "670ae3bd432d2144dd768884131208541bf2da6e43e7f8fd8b244b633d028057",
+            "source_commit": null,
+            "source_archive_sha256": "86b916ff61a0605715b2e764fdc6f52a4ee3db9c1d94bf0155304101876d17bb"
+          },
+          {
+            "id": "sign-01",
+            "instance": "Aigis-sig1",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "812ba77312e7270ae090e6f1a6a6d15da9af2afb4b9172f6a94a980db507ee9a",
+            "canonical_author_sha256": "aa43f5c4d0c30dbe9b6285d30f637ae699727f37013622330e134a8dde98ee5c",
+            "canonical_harness_sha256": "aa43f5c4d0c30dbe9b6285d30f637ae699727f37013622330e134a8dde98ee5c",
+            "original_manifest_sha256": "5b10ba5db167a463ced24039be008a16b90738ba8dabc015e70f71c36f635e1b",
+            "source_commit": null,
+            "source_archive_sha256": "45f43eaadfb263b916f988804bd7d6b803ca5000086fef828971ff0fdd6db253"
+          },
+          {
+            "id": "sign-01",
+            "instance": "Aigis-sig2",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "4ca728485201f4e6254aba14eeed23323612f7251ff1f1dc80ee2be936f21f29",
+            "canonical_author_sha256": "dcf913e2ad37547b69b7cba235970b1e37ab780b60285aee31a5544d7f21dbcc",
+            "canonical_harness_sha256": "dcf913e2ad37547b69b7cba235970b1e37ab780b60285aee31a5544d7f21dbcc",
+            "original_manifest_sha256": "f8de042b1e324ebef5b5cb0846ee23b01707885233ea65577bb18d0a86146edf",
+            "source_commit": null,
+            "source_archive_sha256": "45f43eaadfb263b916f988804bd7d6b803ca5000086fef828971ff0fdd6db253"
+          },
+          {
+            "id": "sign-01",
+            "instance": "Aigis-sig3",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "df512a370d67a33fda4b93d77827c8dd541f87210e35f1fba6c1b7796eab5513",
+            "canonical_author_sha256": "c477345de2ac69cb6479b77d6362cc9490591dc9cdb004cc4dfbeabae2579b25",
+            "canonical_harness_sha256": "c477345de2ac69cb6479b77d6362cc9490591dc9cdb004cc4dfbeabae2579b25",
+            "original_manifest_sha256": "c4ce128116a2501c0bb92adead7f30db9fdc6a4e83ceed8df17eabbf30b86986",
+            "source_commit": null,
+            "source_archive_sha256": "45f43eaadfb263b916f988804bd7d6b803ca5000086fef828971ff0fdd6db253"
+          },
+          {
+            "id": "sign-23",
+            "instance": "SHUTTLE-128",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "ee73d91012bf94f00bcf731de7be7fc12590969b817b3f3ef799da9fbb318edd",
+            "canonical_author_sha256": "b71a6de0b7d09387fe71d5daff16a2cb591291b01e42a3f1ca18fd92fbdd2b71",
+            "canonical_harness_sha256": "b71a6de0b7d09387fe71d5daff16a2cb591291b01e42a3f1ca18fd92fbdd2b71",
+            "original_manifest_sha256": "b316014dc638e6de1cd7fd46987587eb9e11a390460791704899a56b212b8bc4",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "source_archive_sha256": null
+          },
+          {
+            "id": "sign-23",
+            "instance": "SHUTTLE-256",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "c1f7c67b47d746ce5b5110bb042a9ef4a9152aae4970c7736650697bccc95077",
+            "canonical_author_sha256": "b19ec8ccffc75d41c42ca0db7d06660d9268dd1ef7ed5e16a5d1e370c74b5a62",
+            "canonical_harness_sha256": "b19ec8ccffc75d41c42ca0db7d06660d9268dd1ef7ed5e16a5d1e370c74b5a62",
+            "original_manifest_sha256": "40f7ca87972fcd3d62dccd100f11e56cf8adb0f59621caf4f49ea3c1446ffcf3",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "source_archive_sha256": null
+          },
+          {
+            "id": "sign-23",
+            "instance": "SHUTTLE-512",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "e4444b91bc49881ce5cc195f09bfac2232157b99a74624a8f7279df58c209283",
+            "canonical_author_sha256": "2eb025db9e17c436a3de0769a7a2a6d5b3e4b81275b5eb96346ddd9091a0067c",
+            "canonical_harness_sha256": "2eb025db9e17c436a3de0769a7a2a6d5b3e4b81275b5eb96346ddd9091a0067c",
+            "original_manifest_sha256": "1e205e3cd4c44f27eb483311b0fedd728646c91dc7a88b4597aeb4bfe2e5ad7f",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "source_archive_sha256": null
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/memory/measure.json",
+      "sha256": "ef080338db364c36bcd5df01b054b6cd8a1807f999f8055d342fc50507e22e86",
+      "record": {
+        "instance": "SQISign2Dsquare-Level1-eff",
+        "compressed": 0,
+        "measurements": [
+          {
+            "call": "sig_keygen",
+            "candidate_blocks": 0,
+            "gmp_blocks": 0,
+            "candidate_bytes": 0,
+            "gmp_bytes": 0,
+            "total_bytes": 0
+          },
+          {
+            "call": "sig_sign",
+            "candidate_blocks": 0,
+            "gmp_blocks": 0,
+            "candidate_bytes": 0,
+            "gmp_bytes": 0,
+            "total_bytes": 0
+          },
+          {
+            "call": "sig_verify (honest)",
+            "candidate_blocks": 0,
+            "gmp_blocks": 0,
+            "candidate_bytes": 0,
+            "gmp_bytes": 0,
+            "total_bytes": 0
+          },
+          {
+            "call": "sig_verify (bit-flipped)",
+            "candidate_blocks": 0,
+            "gmp_blocks": 0,
+            "candidate_bytes": 0,
+            "gmp_bytes": 0,
+            "total_bytes": 0
+          }
+        ],
+        "all_zero": true,
+        "verdict_controls_pass": true,
+        "binary_sha256": "5a496e3ca67a1d2eb131c6e99afccb3c4a6760e8ad2a293d23c55af8db1e1714",
+        "driver_sha256": "7bf2a6b5d196b02a94a2256b15b3a1900ec3f02baea620066e01e6cb35930c6e"
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/memory-compressed/measure.json",
+      "sha256": "d945d9bc37be7e5c23f88d94bd8387b9f5e173ccc3b164bb15e4350700863ea9",
+      "record": {
+        "instance": "SQISign2Dsquare-Level1-eff",
+        "compressed": 1,
+        "measurements": [
+          {
+            "call": "sig_keygen",
+            "candidate_blocks": 0,
+            "gmp_blocks": 0,
+            "candidate_bytes": 0,
+            "gmp_bytes": 0,
+            "total_bytes": 0
+          },
+          {
+            "call": "sig_sign",
+            "candidate_blocks": 0,
+            "gmp_blocks": 0,
+            "candidate_bytes": 0,
+            "gmp_bytes": 0,
+            "total_bytes": 0
+          },
+          {
+            "call": "sig_verify (honest)",
+            "candidate_blocks": 0,
+            "gmp_blocks": 0,
+            "candidate_bytes": 0,
+            "gmp_bytes": 0,
+            "total_bytes": 0
+          },
+          {
+            "call": "sig_verify (bit-flipped)",
+            "candidate_blocks": 0,
+            "gmp_blocks": 0,
+            "candidate_bytes": 0,
+            "gmp_bytes": 0,
+            "total_bytes": 0
+          }
+        ],
+        "all_zero": true,
+        "verdict_controls_pass": true,
+        "binary_sha256": "75ef1d91b4cda8d7e88b4527d694a41bc1b1331aa4f080b30f5f8dfa12d2eb17",
+        "driver_sha256": "7bf2a6b5d196b02a94a2256b15b3a1900ec3f02baea620066e01e6cb35930c6e"
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/negative.json",
+      "sha256": "8e42b97d98c80203f87b058f499e9f46525d17e94d2e47e9c35b093d1fe64e40",
+      "record": [
+        {
+          "regression": "SQIsign2D2 primed verifier controls",
+          "modules": [
+            {
+              "module": "libSQISign2Dsquare-Level1-eff_compressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level1-eff_uncompressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level1-sec_compressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level1-sec_uncompressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level2-eff_compressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level2-eff_uncompressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level2-sec_compressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level2-sec_uncompressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level3-eff_compressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level3-eff_uncompressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level3-sec_compressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level3-sec_uncompressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level5-eff_compressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level5-eff_uncompressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level5-sec_compressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            },
+            {
+              "module": "libSQISign2Dsquare-Level5-sec_uncompressed.so",
+              "honest": 0,
+              "primed_other_message": -1,
+              "primed_zero": -1,
+              "length_rejections": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/phoenix-guard-stage2-final/guard.json",
+      "sha256": "d8cfc815539b714db4f50decb413b78a60b5dce772e843bba156b56d16909480",
+      "record": [
+        {
+          "regression": "Phoenix reference SM3 digest-capacity guard",
+          "operation_rejections": 12,
+          "modules": [
+            {
+              "module": "libPhoenix-SM3-384f.so",
+              "api_codes": [
+                -4,
+                -4,
+                -4
+              ],
+              "module_sha256": "58258ec6110ffeff3cef822f04c90e4d51ec912c4c9f5364830058b04f17103b"
+            },
+            {
+              "module": "libPhoenix-SM3-384s.so",
+              "api_codes": [
+                -4,
+                -4,
+                -4
+              ],
+              "module_sha256": "ef33d5d587ffbb4b7e8a1ae4e3cf9d3789d9104511e6ba5f71c0ac4b715d1372"
+            },
+            {
+              "module": "libPhoenix-SM3-512f.so",
+              "api_codes": [
+                -4,
+                -4,
+                -4
+              ],
+              "module_sha256": "e896cc52b884469d34e78ae619145142698c571d6a6f6151c58f9cd375a38499"
+            },
+            {
+              "module": "libPhoenix-SM3-512s.so",
+              "api_codes": [
+                -4,
+                -4,
+                -4
+              ],
+              "module_sha256": "bb93ec9f2cfd6a8411da1d3474422035a2aa34c0950a0d25b9db053e321af21b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/independent-author-driver-stage2/receipt.json",
+      "sha256": "4195bc9f77586bc15e67735604a6164f7795b4b054468bcd932a7047a4341629",
+      "record": [
+        {
+          "id": "kem-01",
+          "level": 128,
+          "path": "/Users/bytedance/Library/Caches/pqforge/independent-author-driver-stage2/kem-01/Reference_Implementation/Aigis-Enc+-I/output/KAT_KEM_Aigis-enc1.txt",
+          "source_archive_sha256": "86b916ff61a0605715b2e764fdc6f52a4ee3db9c1d94bf0155304101876d17bb",
+          "sha256": "6ef9711fe594882eed5a524b635d42f91ed463d0c88a24cc708ff847967f1189",
+          "kind": "independent-author-driver-generated"
+        },
+        {
+          "id": "kem-01",
+          "level": 256,
+          "path": "/Users/bytedance/Library/Caches/pqforge/independent-author-driver-stage2/kem-01/Reference_Implementation/Aigis-Enc+-II/output/KAT_KEM_Aigis-enc2.txt",
+          "source_archive_sha256": "86b916ff61a0605715b2e764fdc6f52a4ee3db9c1d94bf0155304101876d17bb",
+          "sha256": "d92ff5e5f700a028f09f67d0b7539f330f84d696f0b6faec5b59b3bc63597728",
+          "kind": "independent-author-driver-generated"
+        },
+        {
+          "id": "kem-01",
+          "level": 512,
+          "path": "/Users/bytedance/Library/Caches/pqforge/independent-author-driver-stage2/kem-01/Reference_Implementation/Aigis-Enc+-III/output/KAT_KEM_Aigis-enc3.txt",
+          "source_archive_sha256": "86b916ff61a0605715b2e764fdc6f52a4ee3db9c1d94bf0155304101876d17bb",
+          "sha256": "a828292cddfa06b80c93e118005c4d4c1f70086084e762d0ae5c5ab67606c33f",
+          "kind": "independent-author-driver-generated"
+        },
+        {
+          "id": "sign-01",
+          "level": 128,
+          "path": "/Users/bytedance/Library/Caches/pqforge/independent-author-driver-stage2/sign-01/Reference_Implementation/Aigis-Sig+-I/output/KAT_SIG_Aigis-sig1.txt",
+          "source_archive_sha256": "45f43eaadfb263b916f988804bd7d6b803ca5000086fef828971ff0fdd6db253",
+          "sha256": "812ba77312e7270ae090e6f1a6a6d15da9af2afb4b9172f6a94a980db507ee9a",
+          "kind": "independent-author-driver-generated"
+        },
+        {
+          "id": "sign-01",
+          "level": 256,
+          "path": "/Users/bytedance/Library/Caches/pqforge/independent-author-driver-stage2/sign-01/Reference_Implementation/Aigis-Sig+-II/output/KAT_SIG_Aigis-sig2.txt",
+          "source_archive_sha256": "45f43eaadfb263b916f988804bd7d6b803ca5000086fef828971ff0fdd6db253",
+          "sha256": "4ca728485201f4e6254aba14eeed23323612f7251ff1f1dc80ee2be936f21f29",
+          "kind": "independent-author-driver-generated"
+        },
+        {
+          "id": "sign-01",
+          "level": 512,
+          "path": "/Users/bytedance/Library/Caches/pqforge/independent-author-driver-stage2/sign-01/Reference_Implementation/Aigis-Sig+-III/output/KAT_SIG_Aigis-sig3.txt",
+          "source_archive_sha256": "45f43eaadfb263b916f988804bd7d6b803ca5000086fef828971ff0fdd6db253",
+          "sha256": "df512a370d67a33fda4b93d77827c8dd541f87210e35f1fba6c1b7796eab5513",
+          "kind": "independent-author-driver-generated"
+        },
+        {
+          "id": "sign-23",
+          "level": 128,
+          "path": "/Users/bytedance/Library/Caches/pqforge/independent-author-driver-stage2/sign-23/vectors/KAT_SIG_SHUTTLE-128.txt",
+          "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+          "sha256": "ee73d91012bf94f00bcf731de7be7fc12590969b817b3f3ef799da9fbb318edd",
+          "kind": "independent-author-driver-generated"
+        },
+        {
+          "id": "sign-23",
+          "level": 256,
+          "path": "/Users/bytedance/Library/Caches/pqforge/independent-author-driver-stage2/sign-23/vectors/KAT_SIG_SHUTTLE-256.txt",
+          "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+          "sha256": "c1f7c67b47d746ce5b5110bb042a9ef4a9152aae4970c7736650697bccc95077",
+          "kind": "independent-author-driver-generated"
+        },
+        {
+          "id": "sign-23",
+          "level": 512,
+          "path": "/Users/bytedance/Library/Caches/pqforge/independent-author-driver-stage2/sign-23/vectors/KAT_SIG_SHUTTLE-512.txt",
+          "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+          "sha256": "e4444b91bc49881ce5cc195f09bfac2232157b99a74624a8f7279df58c209283",
+          "kind": "independent-author-driver-generated"
+        }
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/independent-author-driver-stage2/comparison-final.json",
+      "sha256": "c75167e7f195904c010b94176be1815f509f900afc897d7538ed82a37472338a",
+      "record": {
+        "results": [
+          {
+            "id": "kem-01",
+            "instance": "Aigis-enc1",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "6ef9711fe594882eed5a524b635d42f91ed463d0c88a24cc708ff847967f1189",
+            "canonical_author_sha256": "7962a66aa23febb9839ddf26720905fa63b34e1c276f994ecfa105ec46fdb81a",
+            "canonical_harness_sha256": "7962a66aa23febb9839ddf26720905fa63b34e1c276f994ecfa105ec46fdb81a",
+            "original_manifest_sha256": "0fb8cf4a8f97abaa782f5023409de35eb65e8d73a9b8fc4b5c7c18f78d4685f7",
+            "source_commit": null,
+            "source_archive_sha256": "86b916ff61a0605715b2e764fdc6f52a4ee3db9c1d94bf0155304101876d17bb"
+          },
+          {
+            "id": "kem-01",
+            "instance": "Aigis-enc2",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "d92ff5e5f700a028f09f67d0b7539f330f84d696f0b6faec5b59b3bc63597728",
+            "canonical_author_sha256": "da615388ef4356a5094ba88072d50d8269f6438d9161cc547a011c8d9c208653",
+            "canonical_harness_sha256": "da615388ef4356a5094ba88072d50d8269f6438d9161cc547a011c8d9c208653",
+            "original_manifest_sha256": "c175228c4748e0d7e353a4ea552f5fd15e90ff3da51a1baecfef2583c9a65602",
+            "source_commit": null,
+            "source_archive_sha256": "86b916ff61a0605715b2e764fdc6f52a4ee3db9c1d94bf0155304101876d17bb"
+          },
+          {
+            "id": "kem-01",
+            "instance": "Aigis-enc3",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "a828292cddfa06b80c93e118005c4d4c1f70086084e762d0ae5c5ab67606c33f",
+            "canonical_author_sha256": "5c26f473644bd71753a227fe103fe5d3b0f988b9a9a6c393d592dc6a539cc4b9",
+            "canonical_harness_sha256": "5c26f473644bd71753a227fe103fe5d3b0f988b9a9a6c393d592dc6a539cc4b9",
+            "original_manifest_sha256": "670ae3bd432d2144dd768884131208541bf2da6e43e7f8fd8b244b633d028057",
+            "source_commit": null,
+            "source_archive_sha256": "86b916ff61a0605715b2e764fdc6f52a4ee3db9c1d94bf0155304101876d17bb"
+          },
+          {
+            "id": "sign-01",
+            "instance": "Aigis-sig1",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "812ba77312e7270ae090e6f1a6a6d15da9af2afb4b9172f6a94a980db507ee9a",
+            "canonical_author_sha256": "aa43f5c4d0c30dbe9b6285d30f637ae699727f37013622330e134a8dde98ee5c",
+            "canonical_harness_sha256": "aa43f5c4d0c30dbe9b6285d30f637ae699727f37013622330e134a8dde98ee5c",
+            "original_manifest_sha256": "5b10ba5db167a463ced24039be008a16b90738ba8dabc015e70f71c36f635e1b",
+            "source_commit": null,
+            "source_archive_sha256": "45f43eaadfb263b916f988804bd7d6b803ca5000086fef828971ff0fdd6db253"
+          },
+          {
+            "id": "sign-01",
+            "instance": "Aigis-sig2",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "4ca728485201f4e6254aba14eeed23323612f7251ff1f1dc80ee2be936f21f29",
+            "canonical_author_sha256": "dcf913e2ad37547b69b7cba235970b1e37ab780b60285aee31a5544d7f21dbcc",
+            "canonical_harness_sha256": "dcf913e2ad37547b69b7cba235970b1e37ab780b60285aee31a5544d7f21dbcc",
+            "original_manifest_sha256": "f8de042b1e324ebef5b5cb0846ee23b01707885233ea65577bb18d0a86146edf",
+            "source_commit": null,
+            "source_archive_sha256": "45f43eaadfb263b916f988804bd7d6b803ca5000086fef828971ff0fdd6db253"
+          },
+          {
+            "id": "sign-01",
+            "instance": "Aigis-sig3",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "df512a370d67a33fda4b93d77827c8dd541f87210e35f1fba6c1b7796eab5513",
+            "canonical_author_sha256": "c477345de2ac69cb6479b77d6362cc9490591dc9cdb004cc4dfbeabae2579b25",
+            "canonical_harness_sha256": "c477345de2ac69cb6479b77d6362cc9490591dc9cdb004cc4dfbeabae2579b25",
+            "original_manifest_sha256": "c4ce128116a2501c0bb92adead7f30db9fdc6a4e83ceed8df17eabbf30b86986",
+            "source_commit": null,
+            "source_archive_sha256": "45f43eaadfb263b916f988804bd7d6b803ca5000086fef828971ff0fdd6db253"
+          },
+          {
+            "id": "sign-23",
+            "instance": "SHUTTLE-128",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "ee73d91012bf94f00bcf731de7be7fc12590969b817b3f3ef799da9fbb318edd",
+            "canonical_author_sha256": "b71a6de0b7d09387fe71d5daff16a2cb591291b01e42a3f1ca18fd92fbdd2b71",
+            "canonical_harness_sha256": "b71a6de0b7d09387fe71d5daff16a2cb591291b01e42a3f1ca18fd92fbdd2b71",
+            "original_manifest_sha256": "b316014dc638e6de1cd7fd46987587eb9e11a390460791704899a56b212b8bc4",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "source_archive_sha256": null
+          },
+          {
+            "id": "sign-23",
+            "instance": "SHUTTLE-256",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "c1f7c67b47d746ce5b5110bb042a9ef4a9152aae4970c7736650697bccc95077",
+            "canonical_author_sha256": "b19ec8ccffc75d41c42ca0db7d06660d9268dd1ef7ed5e16a5d1e370c74b5a62",
+            "canonical_harness_sha256": "b19ec8ccffc75d41c42ca0db7d06660d9268dd1ef7ed5e16a5d1e370c74b5a62",
+            "original_manifest_sha256": "40f7ca87972fcd3d62dccd100f11e56cf8adb0f59621caf4f49ea3c1446ffcf3",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "source_archive_sha256": null
+          },
+          {
+            "id": "sign-23",
+            "instance": "SHUTTLE-512",
+            "kind": "independent-author-driver-generated",
+            "pass": true,
+            "author_vector_sha256": "e4444b91bc49881ce5cc195f09bfac2232157b99a74624a8f7279df58c209283",
+            "canonical_author_sha256": "2eb025db9e17c436a3de0769a7a2a6d5b3e4b81275b5eb96346ddd9091a0067c",
+            "canonical_harness_sha256": "2eb025db9e17c436a3de0769a7a2a6d5b3e4b81275b5eb96346ddd9091a0067c",
+            "original_manifest_sha256": "1e205e3cd4c44f27eb483311b0fedd728646c91dc7a88b4597aeb4bfe2e5ad7f",
+            "source_commit": "5169f625ff582f6f05db2c0f11de25453b89db4e",
+            "source_archive_sha256": null
+          }
+        ]
+      }
+    }
+  ],
+  "logs": [
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/memory/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/memory/measure.log",
+      "bytes": 383,
+      "sha256": "b2e141033f2bdf1aac46fea4bdc8dfa72527c8bfa54f361b7eaecc2a03061917",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/memory-compressed/build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/sqi-cleanup-stage3/memory-compressed/measure.log",
+      "bytes": 383,
+      "sha256": "b2e141033f2bdf1aac46fea4bdc8dfa72527c8bfa54f361b7eaecc2a03061917",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/remaining-validation-stage2/kat-original/kem-01.kat.log",
+      "bytes": 808,
+      "sha256": "168b1b9ae36ff80c8a0d497e5fbe5b3c916023f5580cf566e2da76ee7d9bd59f",
+      "results": [
+        "RESULT kem-01 Aigis-enc1 MISMATCH KAT_KEM_Aigis-enc1.txt: sha256 7962a66aa23febb9839ddf26720905fa63b34e1c276f994ecfa105ec46fdb81a != manifest 0fb8cf4a8f97abaa782f5023409de35eb65e8d73a9b8fc4b5c7c18f78d4685f7",
+        "RESULT kem-01 Aigis-enc2 MISMATCH KAT_KEM_Aigis-enc2.txt: sha256 da615388ef4356a5094ba88072d50d8269f6438d9161cc547a011c8d9c208653 != manifest c175228c4748e0d7e353a4ea552f5fd15e90ff3da51a1baecfef2583c9a65602",
+        "RESULT kem-01 Aigis-enc3 MISMATCH KAT_KEM_Aigis-enc3.txt: sha256 5c26f473644bd71753a227fe103fe5d3b0f988b9a9a6c393d592dc6a539cc4b9 != manifest 670ae3bd432d2144dd768884131208541bf2da6e43e7f8fd8b244b633d028057"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/remaining-validation-stage2/kat-original/sign-01.kat.log",
+      "bytes": 812,
+      "sha256": "40b9e7eb1622b08fb6ef89ab89efc1d0de7388f8c90b5aecc6cbe89c5bb8766f",
+      "results": [
+        "RESULT sign-01 Aigis-sig1 MISMATCH KAT_SIG_Aigis-sig1.txt: sha256 aa43f5c4d0c30dbe9b6285d30f637ae699727f37013622330e134a8dde98ee5c != manifest 5b10ba5db167a463ced24039be008a16b90738ba8dabc015e70f71c36f635e1b",
+        "RESULT sign-01 Aigis-sig2 MISMATCH KAT_SIG_Aigis-sig2.txt: sha256 dcf913e2ad37547b69b7cba235970b1e37ab780b60285aee31a5544d7f21dbcc != manifest f8de042b1e324ebef5b5cb0846ee23b01707885233ea65577bb18d0a86146edf",
+        "RESULT sign-01 Aigis-sig3 MISMATCH KAT_SIG_Aigis-sig3.txt: sha256 c477345de2ac69cb6479b77d6362cc9490591dc9cdb004cc4dfbeabae2579b25 != manifest c4ce128116a2501c0bb92adead7f30db9fdc6a4e83ceed8df17eabbf30b86986"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/remaining-validation-stage2/kat-original/sign-23.kat.log",
+      "bytes": 604,
+      "sha256": "0aa8d8199140b1396e80b43835b88829256e5258032846479352b807834de907",
+      "results": [
+        "RESULT sign-23 SHUTTLE-128 MISMATCH KAT_SIG_SHUTTLE-128.txt: sha256 b71a6de0b7d09387fe71d5daff16a2cb591291b01e42a3f1ca18fd92fbdd2b71 != manifest b316014dc638e6de1cd7fd46987587eb9e11a390460791704899a56b212b8bc4",
+        "RESULT sign-23 SHUTTLE-256 MISMATCH KAT_SIG_SHUTTLE-256.txt: sha256 b19ec8ccffc75d41c42ca0db7d06660d9268dd1ef7ed5e16a5d1e370c74b5a62 != manifest 40f7ca87972fcd3d62dccd100f11e56cf8adb0f59621caf4f49ea3c1446ffcf3",
+        "RESULT sign-23 SHUTTLE-512 PASS "
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/remaining-validation-stage2/kat-after-shuttle/sign-23.kat.log",
+      "bytes": 821,
+      "sha256": "031bce1c31c158b145ec824eebdc98b256eebcb3ddf80ee10902a69c39cc6466",
+      "results": [
+        "RESULT sign-23 SHUTTLE-128 MISMATCH KAT_SIG_SHUTTLE-128.txt: sha256 b71a6de0b7d09387fe71d5daff16a2cb591291b01e42a3f1ca18fd92fbdd2b71 != manifest b316014dc638e6de1cd7fd46987587eb9e11a390460791704899a56b212b8bc4",
+        "RESULT sign-23 SHUTTLE-256 MISMATCH KAT_SIG_SHUTTLE-256.txt: sha256 b19ec8ccffc75d41c42ca0db7d06660d9268dd1ef7ed5e16a5d1e370c74b5a62 != manifest 40f7ca87972fcd3d62dccd100f11e56cf8adb0f59621caf4f49ea3c1446ffcf3",
+        "RESULT sign-23 SHUTTLE-512 MISMATCH KAT_SIG_SHUTTLE-512.txt: sha256 2eb025db9e17c436a3de0769a7a2a6d5b3e4b81275b5eb96346ddd9091a0067c != manifest 1e205e3cd4c44f27eb483311b0fedd728646c91dc7a88b4597aeb4bfe2e5ad7f"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/remaining-validation-stage2/kat-refreshed/kem-01.kat.log",
+      "bytes": 138,
+      "sha256": "242b4ff0d6eea96c20e93088385dab1ef62888f1dc9ae0bddebec57316ebd354",
+      "results": [
+        "RESULT kem-01 Aigis-enc1 PASS ",
+        "RESULT kem-01 Aigis-enc2 PASS ",
+        "RESULT kem-01 Aigis-enc3 PASS "
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/remaining-validation-stage2/kat-refreshed/sign-01.kat.log",
+      "bytes": 142,
+      "sha256": "5fd33803937a97fff99eee3b81dc4d50a1f70480bd0ca2225374f80024dfd7e6",
+      "results": [
+        "RESULT sign-01 Aigis-sig1 PASS ",
+        "RESULT sign-01 Aigis-sig2 PASS ",
+        "RESULT sign-01 Aigis-sig3 PASS "
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/remaining-validation-stage2/kat-refreshed/sign-23.kat.log",
+      "bytes": 145,
+      "sha256": "2f99e3e0f071bec7e344f3e5d3036beedbca77c60e75580b49f7cb7b045e0319",
+      "results": [
+        "RESULT sign-23 SHUTTLE-128 PASS ",
+        "RESULT sign-23 SHUTTLE-256 PASS ",
+        "RESULT sign-23 SHUTTLE-512 PASS "
+      ]
+    },
+    {
+      "path": "/tmp/pqforge-arm-release/Testing/Temporary/LastTest.log",
+      "bytes": 14128,
+      "sha256": "4ff9e5d3a7550fcdf899e6049a1508e360535012bcd6c65d09800bca8797f7e2",
+      "results": []
+    }
+  ]
+}
