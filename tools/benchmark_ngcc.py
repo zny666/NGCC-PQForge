@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Collect one candidate's native API baseline after the repair gate is closed."""
+"""Collect native API baselines with explicit CPU binding and validation scope."""
 import argparse
 import csv
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import platform
 import statistics
@@ -14,6 +15,22 @@ import datetime
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def prepare_cpu_binding(cpu):
+    if cpu is None:
+        return None
+    if not hasattr(os, "sched_setaffinity") or not hasattr(os, "sched_getaffinity"):
+        raise ValueError("Strict CPU binding is unavailable on this host; affinity hints are not CPU binding")
+    if cpu not in os.sched_getaffinity(0):
+        raise ValueError("Requested CPU is outside the host's allowed affinity mask")
+
+    def bind():
+        os.sched_setaffinity(0, {cpu})
+        if os.sched_getaffinity(0) != {cpu}:
+            raise RuntimeError("Single-CPU affinity verification failed")
+
+    return bind
 
 
 def main():
@@ -27,11 +44,18 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--samples", type=int, default=30)
     p.add_argument("--message-bytes", type=int, default=56)
+    p.add_argument("--cpu", type=int, help="Strict Linux CPU binding, verified in the child before exec")
+    p.add_argument("--allow-pending-validation", action="store_true",
+                   help="Collect native-checked baseline before complete KAT/control validation; record that scope")
     a = p.parse_args()
     if not 1 <= a.samples <= 10000 or not 1 <= a.message_bytes <= 16777216:
         p.error("sample count or message size is out of range")
+    try:
+        bind_cpu = prepare_cpu_binding(a.cpu)
+    except ValueError as error:
+        p.error(str(error))
     queue = json.loads(a.queue.read_text())
-    if queue["gate"]["state"] != "ready":
+    if queue["gate"]["state"] != "ready" and not a.allow_pending_validation:
         p.error("complete the recorded repair gate before collecting baselines")
     if a.id not in {r["id"] for r in queue["candidates"]}:
         p.error("candidate is not in the retained optimization queue")
@@ -56,6 +80,10 @@ def main():
         if built_hashes.get(Path(row["path"]).name) != row["sha256"]:
             p.error(f"module hash differs from the native build: {row['path']}")
     runner = a.runner.resolve(strict=True)
+    env = dict(os.environ)
+    for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
+                 "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+        env[name] = "1"
     a.output.mkdir(parents=True, exist_ok=True)
     data, summary = [], []
     for row in modules:
@@ -69,7 +97,8 @@ def main():
             code = subprocess.run(
                 [str(runner), "speed", str(module), str(a.samples),
                  str(result_path), str(a.message_bytes)],
-                stdout=log, stderr=subprocess.STDOUT).returncode
+                stdout=log, stderr=subprocess.STDOUT, env=env,
+                preexec_fn=bind_cpu).returncode
         if code:
             raise RuntimeError(f"candidate validation failed; inspect {log_path}")
         record = json.loads(result_path.read_text())
@@ -109,8 +138,18 @@ def main():
     document = {
         "schema": 1, "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "environment": {"cpu": cpu, "architecture": platform.machine(),
-                        "worker_threads": 1, "cpu_affinity": "not pinned",
+                        "worker_threads": 1,
+                        "cpu_affinity": "single CPU, verified before exec" if bind_cpu else "not pinned",
+                        "cpu_id": a.cpu, "core_isolation": "not asserted",
+                        "thread_environment": {name: env[name] for name in
+                            ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
+                             "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS")},
                         "timer": "CLOCK_MONOTONIC", "cycles": None},
+        "validation_scope": {
+            "batch_gate_state": queue["gate"]["state"],
+            "pending_validation_explicitly_allowed": a.allow_pending_validation,
+            "sample_validation": "native API warmup and per-sample correctness checks",
+        },
         "scope": "native PQForge reference API; allocation, loading, seeding and validation excluded; "
                  "complete_protocol includes both peers and protocol bookkeeping",
         "runner_sha256": sha(runner), "package_manifest_sha256": sha(a.package / "modules.json"),

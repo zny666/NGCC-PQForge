@@ -6,11 +6,22 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from promote_ngcc_sources import compiled_file, selected_kats
+from promote_ngcc_sources import compiled_file, selected_kats, snapshot_source_ignore
 from refresh_ngcc_author_kats import canonical
 
 
 class SourcePromotionTest(unittest.TestCase):
+    def test_author_kat_api_directory_is_retained(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "kat").mkdir()
+            (root / "kat/KEM_AlgorithmInstance.c").write_text("int kem(void) { return 0; }\n")
+            (root / "compiled").write_bytes(b"\x7fELF" + b"\0" * 20)
+            ignored = snapshot_source_ignore(root, ["kat", "compiled", "Test_Vectors"])
+            self.assertNotIn("kat", ignored)
+            self.assertIn("compiled", ignored)
+            self.assertIn("Test_Vectors", ignored)
+
     def test_extensionless_compiled_outputs_are_not_source_tables(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

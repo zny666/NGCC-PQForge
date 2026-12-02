@@ -1,0 +1,74 @@
+{
+  "reason": "Preserve nested author kat API C/H inputs; candidate-root generated kat remains excluded",
+  "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+  "files": [
+    {
+      "path": "kem-04/Implementations/Reference_Implementation/bag_piglet128/src/kat/KAT_KEM.c",
+      "sha256": "62e33b3557c1d7bdb1f16fea4ffa050829a502c4edd0104813a0192fada4213d"
+    },
+    {
+      "path": "kem-04/Implementations/Reference_Implementation/bag_piglet128/src/kat/KEM_AlgorithmInstance.c",
+      "sha256": "060c4ebc6b5e6c22af51056fa68cdb7d88853604fe094f9a89461c1520f0b6a0"
+    },
+    {
+      "path": "kem-04/Implementations/Reference_Implementation/bag_piglet128/src/kat/KEM_AlgorithmInstance.h",
+      "sha256": "e3d8c552da1d5db6037da74304825b0e1d3f69b50c5c508b4bff47f5f786075a"
+    },
+    {
+      "path": "kem-04/Implementations/Reference_Implementation/bag_piglet256/src/kat/KAT_KEM.c",
+      "sha256": "62e33b3557c1d7bdb1f16fea4ffa050829a502c4edd0104813a0192fada4213d"
+    },
+    {
+      "path": "kem-04/Implementations/Reference_Implementation/bag_piglet256/src/kat/KEM_AlgorithmInstance.c",
+      "sha256": "060c4ebc6b5e6c22af51056fa68cdb7d88853604fe094f9a89461c1520f0b6a0"
+    },
+    {
+      "path": "kem-04/Implementations/Reference_Implementation/bag_piglet256/src/kat/KEM_AlgorithmInstance.h",
+      "sha256": "929bdb25ac121f8b29d8fe3b3a9337b79f763cb830fe93386bba0e8ef89e1233"
+    },
+    {
+      "path": "kem-04/Implementations/Reference_Implementation/bag_piglet384/src/kat/KAT_KEM.c",
+      "sha256": "62e33b3557c1d7bdb1f16fea4ffa050829a502c4edd0104813a0192fada4213d"
+    },
+    {
+      "path": "kem-04/Implementations/Reference_Implementation/bag_piglet384/src/kat/KEM_AlgorithmInstance.c",
+      "sha256": "060c4ebc6b5e6c22af51056fa68cdb7d88853604fe094f9a89461c1520f0b6a0"
+    },
+    {
+      "path": "kem-04/Implementations/Reference_Implementation/bag_piglet384/src/kat/KEM_AlgorithmInstance.h",
+      "sha256": "60593ab900184b42a28674a41a57feac0cadf32df26b6fa464c304481c8017a9"
+    },
+    {
+      "path": "kem-04/Implementations/Reference_Implementation/bag_piglet512/src/kat/KAT_KEM.c",
+      "sha256": "62e33b3557c1d7bdb1f16fea4ffa050829a502c4edd0104813a0192fada4213d"
+    },
+    {
+      "path": "kem-04/Implementations/Reference_Implementation/bag_piglet512/src/kat/KEM_AlgorithmInstance.c",
+      "sha256": "060c4ebc6b5e6c22af51056fa68cdb7d88853604fe094f9a89461c1520f0b6a0"
+    },
+    {
+      "path": "kem-04/Implementations/Reference_Implementation/bag_piglet512/src/kat/KEM_AlgorithmInstance.h",
+      "sha256": "19bca03ef79d2b314d87e19246f7540b362a5053c2c607b50274ea4a9383264b"
+    },
+    {
+      "path": "kem-05/Implementations/reference/kat/KAT_KEM.c",
+      "sha256": "62e33b3557c1d7bdb1f16fea4ffa050829a502c4edd0104813a0192fada4213d"
+    },
+    {
+      "path": "kem-05/Implementations/reference/kat/KEM_AlgorithmInstance.c",
+      "sha256": "7dcdc610b5aee93e562e69202a0aa4ed623be6c9f6ac6fa0431192659f59e139"
+    },
+    {
+      "path": "kem-05/Implementations/reference/kat/KEM_AlgorithmInstance.h",
+      "sha256": "519a49f0ad9c3f2badf443ab5f3dbbf55c4f51644a2c1ca34638bdf8ad4f47ae"
+    },
+    {
+      "path": "kem-05/Implementations/reference/kat/drng.c",
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e"
+    },
+    {
+      "path": "kem-05/Implementations/reference/kat/drng.h",
+      "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7"
+    }
+  ]
+}
