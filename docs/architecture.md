@@ -235,7 +235,10 @@ PQForge/
   integrations/openssl/  Provider
   tools/                 CLI
   tests/                 KAT、差分、API和回归
-  benchmarks/            native、EVP、上游与内核驱动
+  benchmarks/            性能结果、原始样本与证据
+    ngcc/<target>/       按实测目标区分的参考性能
+    ngcc-opt-<target>/   对应架构优化及同接口scalar对照
+    data/<target>/       原始样本、环境和摘要
   metadata/              参数、版本、来源、许可证与状态
   docs/                  API、集成、评测方法与设计
 ```

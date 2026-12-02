@@ -30,14 +30,14 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 | 调用示例 | [C 示例](examples/kem.c)、[OpenSSL EVP 示例](examples/evp.c) |
 | OpenSSL Provider | [集成说明](docs/provider.md) |
 | 功能验证与 KAT | `tests/`、`tools/test_ngcc.py`、`tools/test_ngcc_kats.py`、[KAT 口径](docs/ngcc-kat-policy.md) |
-| 性能测试与数据 | [全部 119 个候选参考 baseline](benchmarks/COMPARISON.md)、[按架构划分的优化表](benchmarks/optimized/README.md)、[采集说明](docs/performance-collection.md) |
+| 性能测试与数据 | [全部 119 个候选参考 baseline](benchmarks/ngcc/aarch64/COMPARISON.md)、[性能目录入口](benchmarks/README.md)、[采集说明](docs/performance-collection.md) |
 | 实现与后端设计 | [架构说明](docs/architecture.md) |
 
 干净检出已完成 119 个候选、589 个模块的编译验收；框架回归 15/15、安装后的全部模块加载、六组选定流程及独立 C 消费程序通过。摘要见 [源码交付验收](metadata/source-delivery.json)。
 
 逐参数完整验证仍有待完成项：当前记录为 582 个 KAT PASS、四个官方 Phoenix-SM3 宽输出参数受限、三个 UVW 参数的完整验证待收齐。四个独立 Phoenix 实验实例使用独立名称和本地 KAT，安全等级待评估。最新逐参数证据见 [验证记录](metadata/ngcc/remediation-stage4-verification.json)；这些状态与“可编译、可加载”的验收分别记录。
 
-完整的 [参考 baseline](benchmarks/COMPARISON.md)统一使用 Reference_Implementation / reference，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限。Scloud+ 的 NEON 性能放在独立的 [ARM64 优化表](benchmarks/optimized/arm64/COMPARISON.md)，native 与 EVP 分开展示，并提供同接口 scalar 对照。Apple M4 Pro/macOS 的测量口径为单线程、未硬绑核，完整 KAT 覆盖按独立验证记录追踪。
+完整的 [AArch64 参考 baseline](benchmarks/ngcc/aarch64/COMPARISON.md)统一使用 Reference_Implementation / reference，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限。Scloud+ 的 NEON 性能放在独立的 [AArch64 优化表](benchmarks/ngcc-opt-aarch64/COMPARISON.md)，native 与 EVP 分开展示，并提供同接口 scalar 对照。Apple M4 Pro/macOS 的测量口径为单线程、未硬绑核，完整 KAT 覆盖按独立验证记录追踪。
 
 完成快速开始中的构建后，用以下命令采集新结果，默认每参数 30 次，输出 JSON 原始样本、CSV 操作统计和状态表：
 

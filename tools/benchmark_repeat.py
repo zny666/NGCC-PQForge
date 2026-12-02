@@ -139,7 +139,7 @@ def main():
     for name in ("runner", "binary", "package", "provider-path", "build-receipt", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     repo = Path(__file__).resolve().parents[1]
-    parser.add_argument("--baseline", type=Path, default=repo / "benchmarks/results/final/performance.json")
+    parser.add_argument("--baseline", type=Path, default=repo / "benchmarks/data/aarch64/performance.json")
     parser.add_argument("--batches", type=int, default=3)
     parser.add_argument("--samples", type=int, default=30)
     parser.add_argument("--fixed-samples", type=int, default=90)
@@ -179,7 +179,7 @@ def main():
     env.update({name: "1" for name in THREAD_KEYS})
     document = {
         "schema": 1, "status": "running", "baseline_sha256": sha(a.baseline),
-        "baseline": "benchmarks/results/final/performance.json",
+        "baseline": str(a.baseline.resolve().relative_to(repo)) if a.baseline.resolve().is_relative_to(repo) else str(a.baseline.resolve()),
         "environment": {**baseline["evidence"]["environment"], "os": platform.platform(),
                         "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID", "cpu_affinity": "not pinned"},
         "protocol": {"batches": a.batches, "samples_per_batch": a.samples,

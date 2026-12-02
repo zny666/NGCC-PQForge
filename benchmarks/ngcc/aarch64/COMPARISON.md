@@ -2,13 +2,13 @@
 
 **全部 119 个候选、589 个参考参数条目的最终结果。** 580 项有成功采样，5 项按范围排除，4 项官方受限。
 
-主表统一使用 Reference_Implementation / reference。优化实现按实测架构放在独立表中，见 [优化表入口](optimized/README.md)。
+主表统一使用 Reference_Implementation / reference。优化实现按实测目标放在独立表中，见 [性能入口](../../README.md)。
 
 耗时单元格为 **均值 / 中位数，单位 ms**。CSV 保留所有操作的均值、中位数、P95、标准差、最大/最小值和样本数，单位 µs。
 
 环境：Apple M4 Pro/macOS，1 线程执行、未硬绑核。实验参数单独标识；参数名称不直接作为安全等级声明。
 
-[完整 CSV](comparison.csv) · [样本与证据](results/final/performance.json) · [数据质量](results/final/data-quality.md)
+[完整 CSV](comparison.csv) · [样本与证据](../../data/aarch64/performance.json) · [数据质量](../../data/aarch64/data-quality.md) · [候选名称与源码索引](../../../vendor/CANDIDATES.md)
 
 ## KEM（189 条目）
 

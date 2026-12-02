@@ -4,7 +4,7 @@
 
 均值、中位数、P95、样本标准差及样本数均由最终样本计算。计时单位为 ns；主表展示 ms，CSV 展示 µs。排除项和受限项的耗时为空。
 
-公开对比按实现范围划分：参考主表保留 589 个 Reference_Implementation / reference 参数，ARM64 优化表独立保留 20 个 Scloud+ scalar/NEON、native/EVP 组合。优化表中的 scalar 是同接口对照。Frost 标量集成采样保留在证据数据中。
+公开对比按实现范围划分：AArch64 参考表保留 589 个 Reference_Implementation / reference 参数，AArch64 优化表独立保留 20 个 Scloud+ scalar/NEON、native/EVP 组合。优化表中的 scalar 是同接口对照。Frost 标量集成采样保留在证据数据中。
 
 SQIsign2D-lvl2 签名、CTL-3329-2048 密钥生成、Origami-256 签名都存在可重复的计算长尾，慢样本的 CPU 时间同步变长，保留这些样本才能反映实际成本。Scloud+128 scalar/EVP 解封装的典型耗时约为 2.6–2.7 ms；非 CPU 执行时间可能影响个别响应。
 

@@ -13,9 +13,20 @@ import statistics
 ORDER = {"kem": 0, "sign": 1, "kex": 2, "hash": 3}
 LABELS = {"kem": "KEM", "sign": "签名", "kex": "密钥交换", "hash": "哈希"}
 
-ARCHITECTURES = {"arm64": "arm64", "aarch64": "arm64", "x86_64": "x86_64",
-                 "AMD64": "x86_64", "riscv64": "riscv64"}
-SIMD_ARCHITECTURES = {"neon": "arm64", "avx2": "x86_64", "rvv": "riscv64"}
+ARCHITECTURES = {"arm64": "aarch64", "aarch64": "aarch64", "x86_64": "x86_64",
+                 "AMD64": "x86_64", "amd64": "x86_64", "riscv64": "riscv64"}
+SIMD_ARCHITECTURES = {"neon": "aarch64", "avx2": "x86_64", "rvv": "rva23"}
+
+
+def measured_target(environment):
+    architecture = ARCHITECTURES.get(environment["architecture"])
+    if architecture == "riscv64":
+        if environment.get("isa_profile") != "RVA23U64":
+            raise ValueError("RISC-V results require explicit RVA23U64 profile evidence")
+        return "rva23"
+    if architecture not in ("aarch64", "x86_64"):
+        raise ValueError("unknown measured architecture")
+    return architecture
 
 
 def write_csv(path, rows):
@@ -34,7 +45,7 @@ def environment_label(environment):
 
 
 def optimized_tables(profiles, rows, environment, output):
-    architecture = ARCHITECTURES.get(environment["architecture"])
+    architecture = measured_target(environment)
     optimized = [r for r in profiles if r["backend"] in SIMD_ARCHITECTURES]
     if any(SIMD_ARCHITECTURES[r["backend"]] != architecture for r in optimized):
         raise ValueError("optimized backend does not match measured architecture")
@@ -45,7 +56,8 @@ def optimized_tables(profiles, rows, environment, output):
             f"环境：{environment_label(environment)}。", "",
             "只收录该架构实测 SIMD 实现，并列出同算法、同参数、同接口的 scalar 对照。",
             "native 与 EVP 分表；耗时为 **均值 / 中位数，单位 ms**，加速比为 scalar 均值 / 优化均值。", "",
-            "[完整 CSV](comparison.csv) · [原始样本与证据](../../results/final/performance.json)", ""]
+            f"[完整 CSV](comparison.csv) · [原始样本与证据](../data/{architecture}/performance.json) · "
+            "[候选名称与源码索引](../../vendor/CANDIDATES.md)", ""]
     for api in sorted({r["api"] for r in optimized}):
         text += [f"## {api}", "",
                  "| 候选 | 参数 | 后端 | N | 密钥生成 | 封装 | 解封装 | 均值加速比（生成 / 封装 / 解封装） |",
@@ -73,7 +85,7 @@ def optimized_tables(profiles, rows, environment, output):
         text += [""]
     identities = {(r["candidate_id"], r["parameter"], r["backend"], r["api"]) for r in selected}
     selected_rows = [r for r in rows if (r["candidate_id"], r["parameter"], r["backend"], r["api"]) in identities]
-    target = output / "optimized" / architecture
+    target = output / ("ngcc-opt-" + architecture)
     target.mkdir(parents=True, exist_ok=True)
     write_csv(target / "comparison.csv", selected_rows)
     (target / "COMPARISON.md").write_text("\n".join(text), encoding="utf-8")
@@ -189,8 +201,9 @@ def generate(data_path, inventory_path, output):
     rows.sort(key=lambda r: (*sort_key(r), r["operation"]))
     output = Path(output)
     environment = data["evidence"]["environment"]
+    architecture = measured_target(environment)
     # Validate architecture before writing any published output.
-    if any(SIMD_ARCHITECTURES[r["backend"]] != ARCHITECTURES.get(environment["architecture"])
+    if any(SIMD_ARCHITECTURES[r["backend"]] != architecture
            for r in profiles if r["backend"] in SIMD_ARCHITECTURES):
         raise ValueError("optimized backend does not match measured architecture")
     output.mkdir(parents=True, exist_ok=True)
@@ -203,13 +216,17 @@ def generate(data_path, inventory_path, output):
             and r["api"] == "reference"]
     if len(profiles) != 589 or len(rows) != 1707:
         raise ValueError("reference comparison coverage differs")
-    write_csv(output / "comparison.csv", rows)
+    baseline = output / "ngcc" / architecture
+    baseline.mkdir(parents=True, exist_ok=True)
+    write_csv(baseline / "comparison.csv", rows)
     text = ["# 全部候选参考实现性能对比", "",
             "**全部 119 个候选、589 个参考参数条目的最终结果。** 580 项有成功采样，5 项按范围排除，4 项官方受限。", "",
-            "主表统一使用 Reference_Implementation / reference。优化实现按实测架构放在独立表中，见 [优化表入口](optimized/README.md)。", "",
+            "主表统一使用 Reference_Implementation / reference。优化实现按实测目标放在独立表中，见 [性能入口](../../README.md)。", "",
             "耗时单元格为 **均值 / 中位数，单位 ms**。CSV 保留所有操作的均值、中位数、P95、标准差、最大/最小值和样本数，单位 µs。", "",
             f"环境：{environment_label(environment)}。实验参数单独标识；参数名称不直接作为安全等级声明。", "",
-            "[完整 CSV](comparison.csv) · [样本与证据](results/final/performance.json) · [数据质量](results/final/data-quality.md)", ""]
+            f"[完整 CSV](comparison.csv) · [样本与证据](../../data/{architecture}/performance.json) · "
+            f"[数据质量](../../data/{architecture}/data-quality.md) · "
+            "[候选名称与源码索引](../../../vendor/CANDIDATES.md)", ""]
     groups = {"kem": [("keygen", "密钥生成"), ("encaps", "封装"), ("decaps", "解封装")],
               "sign": [("keygen", "密钥生成"), ("sign", "签名"), ("verify", "验签")],
               "kex": [("complete_protocol", "完整协议")], "hash": [("hash", "哈希")]}
@@ -229,7 +246,7 @@ def generate(data_path, inventory_path, output):
         text += [""]
     text += ["未测量和受限项的耗时为空。KEX 各轮及导出步骤在 CSV 中保留；极短步骤按计时分辨率受限解读。", "",
              "部分 NGCC 参数的 90 次测量重复了 30 种输入案例，不等同于 90 个独立随机输入。", ""]
-    (output / "COMPARISON.md").write_text("\n".join(text), encoding="utf-8")
+    (baseline / "COMPARISON.md").write_text("\n".join(text), encoding="utf-8")
     return {"candidates": 119, "profiles": len(profiles), "operation_rows": len(rows),
             "samples": sum(r.get("samples", 0) for r in profiles),
             "statuses": dict(collections.Counter(r["status"] for r in profiles)),
@@ -239,7 +256,7 @@ def generate(data_path, inventory_path, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     repo = Path(__file__).resolve().parents[1]
-    parser.add_argument("--data", type=Path, default=repo / "benchmarks/results/final/performance.json")
+    parser.add_argument("--data", type=Path, default=repo / "benchmarks/data/aarch64/performance.json")
     parser.add_argument("--inventory", type=Path, default=repo / "metadata/ngcc/candidates.json")
     parser.add_argument("--output", type=Path, default=repo / "benchmarks")
     a = parser.parse_args()

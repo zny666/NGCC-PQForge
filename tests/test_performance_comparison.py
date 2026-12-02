@@ -8,13 +8,13 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from generate_performance_comparison import generate
+from generate_performance_comparison import generate, measured_target
 
 
 class ComparisonTests(unittest.TestCase):
     def paths(self):
         root = Path(__file__).resolve().parents[1]
-        return root / "benchmarks/results/final/performance.json", root / "metadata/ngcc/candidates.json"
+        return root / "benchmarks/data/aarch64/performance.json", root / "metadata/ngcc/candidates.json"
 
     def test_final_data_is_the_only_source_and_covers_all_candidates(self):
         data, inventory = self.paths()
@@ -22,23 +22,26 @@ class ComparisonTests(unittest.TestCase):
             result = generate(data, inventory, output)
             self.assertEqual((result["candidates"], result["profiles"], result["operation_rows"]), (119, 589, 1707))
             self.assertEqual(result["samples"], 15472)
-            self.assertEqual(result["optimized"], {"arm64": {"profiles": 20, "operation_rows": 60}})
-            with (Path(output) / "comparison.csv").open() as file:
+            self.assertEqual(result["optimized"], {"aarch64": {"profiles": 20, "operation_rows": 60}})
+            baseline = Path(output) / "ngcc/aarch64"
+            with (baseline / "comparison.csv").open() as file:
                 rows = list(csv.DictReader(file))
             self.assertEqual(len({r["candidate_id"] for r in rows}), 119)
             self.assertEqual(len({(r["candidate_id"], r["parameter"], r["backend"], r["api"]) for r in rows}), 589)
             self.assertEqual({r["backend"] for r in rows}, {"Reference_Implementation"})
             self.assertEqual({r["api"] for r in rows}, {"reference"})
-            with (Path(output) / "optimized/arm64/comparison.csv").open() as file:
+            with (Path(output) / "ngcc-opt-aarch64/comparison.csv").open() as file:
                 optimized = list(csv.DictReader(file))
             self.assertEqual(len(optimized), 60)
             self.assertEqual({r["candidate_id"] for r in optimized}, {"kem-35"})
             self.assertEqual({r["backend"] for r in optimized}, {"scalar", "neon"})
             self.assertEqual({r["api"] for r in optimized}, {"native", "evp"})
-            self.assertFalse((Path(output) / "optimized/x86_64").exists())
+            self.assertFalse((Path(output) / "ngcc-opt-x86_64").exists())
+            for old in ("COMPARISON.md", "comparison.csv", "optimized", "results"):
+                self.assertFalse((Path(output) / old).exists())
             self.assertFalse({"source", "batch", "key", "api_parameter_label"} & set(rows[0]))
-            self.assertNotIn("recheck", (Path(output) / "COMPARISON.md").read_text())
-            self.assertNotIn("202612", (Path(output) / "comparison.csv").read_text())
+            self.assertNotIn("recheck", (baseline / "COMPARISON.md").read_text())
+            self.assertNotIn("202612", (baseline / "comparison.csv").read_text())
             skipped = [r for r in rows if r["operation"] == "not_measured"]
             self.assertEqual(len(skipped), 9)
             self.assertTrue(all(r["mean_us"] == "" for r in skipped))
@@ -81,6 +84,13 @@ class ComparisonTests(unittest.TestCase):
             path.write_text(json.dumps(document))
             with self.assertRaisesRegex(ValueError, "baseline must use"):
                 generate(path, inventory, Path(directory) / "output")
+
+    def test_target_aliases_and_rva23_profile_requirement(self):
+        self.assertEqual(measured_target({"architecture": "arm64"}), "aarch64")
+        self.assertEqual(measured_target({"architecture": "aarch64"}), "aarch64")
+        with self.assertRaisesRegex(ValueError, "RVA23U64"):
+            measured_target({"architecture": "riscv64"})
+        self.assertEqual(measured_target({"architecture": "riscv64", "isa_profile": "RVA23U64"}), "rva23")
 
 
 if __name__ == "__main__":

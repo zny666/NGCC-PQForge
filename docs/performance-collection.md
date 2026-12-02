@@ -34,7 +34,14 @@ python3 tools/performance.py baseline --id kem-01 \
 python3 tools/generate_performance_comparison.py
 ```
 
-生成器将全部参考 baseline 写入 `benchmarks/COMPARISON.md` 和 `comparison.csv`，将实测优化及 scalar 对照写入 `benchmarks/optimized/<architecture>/`；native 与 EVP 分表。优化后端与记录的测量架构不匹配时拒绝生成。
+生成器按实测目标写入结果：参考 baseline 放在 `benchmarks/ngcc/<target>/COMPARISON.md` 和 `comparison.csv`，优化及同接口 scalar 对照放在 `benchmarks/ngcc-opt-<target>/`；native 与 EVP 分表。本机目标使用 `aarch64`，另选定 `x86_64` 与 `rva23`。优化后端与记录的测量架构不匹配时拒绝生成；RVA23 需要测量环境明确记录 `isa_profile: RVA23U64`。
+
+当前表格的唯一输入为 `benchmarks/data/aarch64/performance.json`。其他目标实测后可指定数据文件，生成器从测量证据选择输出目录：
+
+```sh
+python3 tools/generate_performance_comparison.py \
+  --data benchmarks/data/x86_64/performance.json
+```
 
 以下工具用于需要额外构建证据或完整续跑控制的采集：
 
@@ -62,7 +69,7 @@ python3 tools/benchmark_all.py \
 
 Apple M4 Pro/macOS 共 10 个性能核、4 个能效核。公开 affinity 接口未提供本机硬绑核，实际口径为单线程、未硬绑核，核心隔离不作断言。常见并行运行库的线程环境设为 1；采样进程线程数按 PID 匹配数据行，排除 macOS `ps -M` 的表头。短任务可能来不及观察；观察到多线程的结果不进入单线程成功汇总。
 
-本机原始时钟分辨率为 42 ns，普通单调时钟为 1000 ns。源码范围保留全部 589 个参考模块。主表保留 589 个参考条目，其中 580 个成功、5 个排除、4 个官方受限；ARM64 优化表保留 20 个 Scloud+ scalar/NEON、native/EVP 组合。完整证据还包含 Frost 标量集成采样。UVW 签名三参数仅作源码和功能集成；TRINE-512 的 Balanced、ShortSig 两参数暂不测量，其他 TRINE 参数继续测量。五个排除项的性能记为 `excluded`，样本数为 0。UVW 的完整 KAT 待完成记录不阻塞其他候选性能与优化。每项单独处理，失败和受限项继续保留；实验参数独立标识。样本成功表示 API 校验通过，完整 KAT 仍按验证记录分别追踪。
+本机原始时钟分辨率为 42 ns，普通单调时钟为 1000 ns。源码范围保留全部 589 个参考模块。AArch64 参考表保留 589 个参考条目，其中 580 个成功、5 个排除、4 个官方受限；AArch64 优化表保留 20 个 Scloud+ scalar/NEON、native/EVP 组合。完整证据还包含 Frost 标量集成采样。UVW 签名三参数仅作源码和功能集成；TRINE-512 的 Balanced、ShortSig 两参数暂不测量，其他 TRINE 参数继续测量。五个排除项的性能记为 `excluded`，样本数为 0。UVW 的完整 KAT 待完成记录不阻塞其他候选性能与优化。每项单独处理，失败和受限项继续保留；实验参数独立标识。样本成功表示 API 校验通过，完整 KAT 仍按验证记录分别追踪。
 
 候选的采集范围由 `metadata/ngcc/optimization-queue.json` 中的 `performance_collection` 决定；`performance_excluded_modules` 可按模块排除个别参数。全量工具在参数之间读取策略更新，当前操作运行至结束。被排除的参数保留状态，不执行性能命令。续跑保持测量程序、模块包、构建报告与源码收据一致；更新采集程序须提供 `--collector-update-reason`，记录采集工具新旧摘要和已有样本来源。
 
@@ -72,9 +79,9 @@ Apple M4 Pro/macOS 共 10 个性能核、4 个能效核。公开 affinity 接口
 
 运行输出包含原始样本、JSON/CSV 汇总、状态表及进程恢复记录。正式仓库保留必要原始样本、统计表、环境和源码/二进制摘要；完整日志、逐次检查点、进程信息及失效测量留在本地缓存。数据入口见 [benchmarks](../benchmarks/README.md)。
 
-`tools/publish_benchmark_results.py` 仅接受已完成且恢复了验证进程的运行目录；检查参数覆盖与原始样本摘要后导出正式数据：
+`tools/publish_benchmark_results.py` 仅接受已完成且恢复了验证进程的运行目录；检查参数覆盖与原始样本摘要后导出到新的暂存目录。核对后将确认的数据纳入对应目标的 `benchmarks/data/<target>/`，重新生成表格：
 
 ```sh
 python3 tools/publish_benchmark_results.py \
-  --source /tmp/pqforge-performance --output benchmarks/results/final
+  --source /tmp/pqforge-performance --output /tmp/pqforge-publication
 ```

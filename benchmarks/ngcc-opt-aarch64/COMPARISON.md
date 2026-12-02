@@ -1,11 +1,11 @@
-# arm64 优化实现性能
+# aarch64 优化实现性能
 
 环境：Apple M4 Pro/macOS，1 线程执行、未硬绑核。
 
 只收录该架构实测 SIMD 实现，并列出同算法、同参数、同接口的 scalar 对照。
 native 与 EVP 分表；耗时为 **均值 / 中位数，单位 ms**，加速比为 scalar 均值 / 优化均值。
 
-[完整 CSV](comparison.csv) · [原始样本与证据](../../results/final/performance.json)
+[完整 CSV](comparison.csv) · [原始样本与证据](../data/aarch64/performance.json) · [候选名称与源码索引](../../vendor/CANDIDATES.md)
 
 ## evp
 

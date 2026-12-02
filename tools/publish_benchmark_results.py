@@ -58,7 +58,7 @@ def publish(source, output):
         "sampling", "source_commit", "source_receipt_sha256", "build_report_sha256",
         "package_manifest_sha256", "compile_flags", "runner_compile_flags",
         "runner_source_sha256", "runner_sha256", "binary_sha256", "measurement_source_sha256",
-        "tool_sha256", "performance_policy")
+        "tool_sha256", "performance_policy", "integration_source_sha256")
     evidence = {key: batch[key] for key in evidence_keys if key in batch}
     libraries = {}
     for path, digest in batch.get("runtime_libraries_sha256", {}).items():
