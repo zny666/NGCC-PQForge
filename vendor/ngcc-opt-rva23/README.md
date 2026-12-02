@@ -1,5 +1,7 @@
 # RVA23 optimization target
 
+候选编号与算法名称见 [完整索引](../CANDIDATES.md)。未来接入使用与 `ngcc/` 相同的候选编号。
+
 Selected RISC-V target: the ratified RVA23 application profile, using the
 RVA23U64 user-mode ISA requirements for this user-space cryptography library.
 An implementation must declare its compiler ISA/ABI settings and optional

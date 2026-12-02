@@ -23,6 +23,7 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 
 | 内容 | 入口 |
 |---|---|
+| 算法名称与目录编号对照 | [全部 119 个候选索引](vendor/CANDIDATES.md)，按名称排序，可直接进入源码目录 |
 | 算法基线源码与参数 | `vendor/ngcc/`，候选适配代码在各候选的 `pqforge/` |
 | 目标架构优化源码 | `vendor/ngcc-opt-x86_64/`、`vendor/ngcc-opt-aarch64/`、`vendor/ngcc-opt-rva23/` |
 | C 接口及失败语义 | [API 契约](docs/api.md)、[NGCC 接口](docs/ngcc.md) |

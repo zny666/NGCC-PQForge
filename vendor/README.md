@@ -1,5 +1,9 @@
 # Bundled algorithm source
 
+算法名称与编号的完整对照见 [全部 119 个候选索引](CANDIDATES.md)，包含名称、编号、基线源码和已接入的架构优化源码链接。`kem`、`sign`、`kex`、`hash` 分别表示密钥封装、数字签名、密钥交换和哈希。数字部分沿用 NGCC harness 的候选标识。
+
+常用对应为 **Scloud+ = `kem-35`**、**MAMBA-Frost = `kem-20`**。同一候选在基线与优化目录中使用同一编号，例如 `ngcc/kem-35/` 与 `ngcc-opt-aarch64/kem-35/neon/` 都对应 Scloud+。
+
 `ngcc/` contains the actual reference source, PQForge repairs, parameter tables,
 compatibility code and per-candidate Makefiles for all 119 retained candidates.
 It also contains the four separately named Phoenix Wide v1 experimental
