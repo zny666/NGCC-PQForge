@@ -139,7 +139,7 @@ def main():
     for name in ("runner", "binary", "package", "provider-path", "build-receipt", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     repo = Path(__file__).resolve().parents[1]
-    parser.add_argument("--baseline", type=Path, default=repo / "benchmarks/results/20261202-macos-reference/performance.json")
+    parser.add_argument("--baseline", type=Path, default=repo / "benchmarks/results/final/performance.json")
     parser.add_argument("--batches", type=int, default=3)
     parser.add_argument("--samples", type=int, default=30)
     parser.add_argument("--fixed-samples", type=int, default=90)
@@ -179,7 +179,7 @@ def main():
     env.update({name: "1" for name in THREAD_KEYS})
     document = {
         "schema": 1, "status": "running", "baseline_sha256": sha(a.baseline),
-        "baseline": "benchmarks/results/20261202-macos-reference/performance.json",
+        "baseline": "benchmarks/results/final/performance.json",
         "environment": {**baseline["evidence"]["environment"], "os": platform.platform(),
                         "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID", "cpu_affinity": "not pinned"},
         "protocol": {"batches": a.batches, "samples_per_batch": a.samples,
@@ -218,7 +218,7 @@ def main():
             else:
                 command = [str(a.binary), "speed", "--algorithm", case["id"], "--backend", "scalar", "--api", "evp",
                            "--provider-path", str(a.provider_path), "--samples", str(samples),
-                           "--environment", "single-thread-unpinned-outlier-recheck", "--cpu-time", "1"]
+                           "--environment", "single-thread-unpinned-paired-timing", "--cpu-time", "1"]
                 if fixed:
                     command += ["--fixed-decaps-input", "1"]
             for attempt in range(3):

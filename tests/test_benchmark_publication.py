@@ -58,7 +58,8 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(data["summary"][0]["timing_status"], "below_clock_resolution")
             self.assertNotIn("process_recovery", data["evidence"])
             self.assertEqual(data["evidence"]["sleep_audits"], [{"status": "fixture"}])
-            self.assertIn("result_file_mtime_utc", data["statuses"][0])
+            self.assertNotIn("result_file_mtime_utc", data["statuses"][0])
+            self.assertIn("data_sha256", data["records"][0])
             self.assertEqual(data["records"][0]["data"]["measurements"][0]["derive_a"], 0)
 
 

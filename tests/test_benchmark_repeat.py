@@ -5,11 +5,11 @@ import json
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from benchmark_recheck import describe, validate, publish, CASES
+from benchmark_repeat import describe, validate, publish, CASES
 from benchmark_all import sha, write
 
 
-class RecheckTests(unittest.TestCase):
+class RepeatTests(unittest.TestCase):
     def data(self):
         return {"schema": 1, "validation": "pass", "unit": "ns", "samples": 3,
                 "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID", "id": "fixture",

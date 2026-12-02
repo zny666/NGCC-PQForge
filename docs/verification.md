@@ -1,7 +1,7 @@
-PQForge 0.2 框架完善与验证
-==========================
+框架与接口验证
+==============
 
-日期：2026-12-02。当前版本为 `0.2.0-dev`。本轮将 OpenSSL Provider 从接口设计落地为可加载模块，并补齐 native/EVP 双向互操作、操作级后端选择、安装后的独立应用示例、pkg-config 与可裁剪参数构建。
+OpenSSL Provider 支持可加载模块、native/EVP 双向互操作、操作级后端选择、安装后的独立应用示例、pkg-config 与可裁剪参数构建。
 
 本页记录 Scloud+/Frost 的 Provider 功能验证，性能交付以 [全部 119 个候选对比表](../benchmarks/COMPARISON.md)为入口。Provider 当前注册两类算法，其他候选通过 `pqf_ngcc_*` 参考接口参与全量测量。
 

@@ -3,7 +3,7 @@
 import argparse
 import collections
 import csv
-import datetime
+import hashlib
 import json
 from pathlib import Path
 
@@ -46,20 +46,19 @@ def publish(source, output):
                 raise ValueError("NGCC sample identity mismatch")
         elif data["algorithm"] != row["id"] or data["actual_backend"] != row["backend"]:
             raise ValueError("integrated sample identity mismatch")
-        status["result_file_mtime_utc"] = datetime.datetime.fromtimestamp(
-            raw.stat().st_mtime, datetime.timezone.utc).isoformat()
         identity = {key: row[key] for key in ("key", "id", "instance", "backend", "api", "profile_origin")}
         summary.extend(summarize(data, identity))
         records.append({**status, "raw_sha256": row["raw_sha256"],
+                        "data_sha256": hashlib.sha256(json.dumps(data, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
                         "collector_sha256": row.get("collector_sha256", batch["tool_sha256"]),
                         "data": data})
     evidence_keys = (
-        "started_at", "finished_at", "expected_profiles", "expected_measured_profiles",
+        "expected_profiles", "expected_measured_profiles",
         "ngcc_modules", "ngcc_candidates", "environment", "validation_scope", "timing_scope",
         "sampling", "source_commit", "source_receipt_sha256", "build_report_sha256",
         "package_manifest_sha256", "compile_flags", "runner_compile_flags",
         "runner_source_sha256", "runner_sha256", "binary_sha256", "measurement_source_sha256",
-        "tool_sha256", "collector_updates", "performance_policy", "runtime_sessions")
+        "tool_sha256", "performance_policy")
     evidence = {key: batch[key] for key in evidence_keys if key in batch}
     libraries = {}
     for path, digest in batch.get("runtime_libraries_sha256", {}).items():
