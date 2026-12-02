@@ -1,13 +1,35 @@
-# 单线程、单核性能采集口径
+# 性能采集
 
-本轮目标是逐一测量全部 119 个候选的参数模块，并把已有 Scloud+、Frost 的 native/EVP 接口作为分别标识的测量对象。全部实例串行执行；同一时间只运行一个测量进程。参考实现、SIMD 后端和接口类型分别记录。
+测量按算法参数、实际后端和接口分别记录。每个实例先暖机，再执行带正确性检查的独立样本；KEM 测密钥生成、封装和解封装，签名测密钥生成、签名和验签，KEX 测各轮及完整协议，哈希测调用耗时和吞吐。
 
-每个实例先执行暖机和正确性检查，再保留逐操作的原始纳秒样本。默认每实例 30 次，签名和哈希的默认消息为 56 字节；实际样本数和消息长度必须写入结果。KEM 记录密钥生成、封装、解封装；签名记录密钥生成、签名、验签；KEX 记录各轮与完整协议；哈希记录耗时与吞吐。摘要保留中位数、均值、P95 和标准差。
+计时范围为 API 操作，加载、缓冲区分配、播种、正确性比较及结果落盘位于操作计时外。KEX 的 `complete_protocol` 包含双方和协议组织开销。优先使用 `CLOCK_MONOTONIC_RAW`，不可用时使用 `CLOCK_MONOTONIC`；原始记录保存实际计时器及分辨率。摘要提供中位数、均值、P95、标准差和实际样本数；未读取硬件周期时 `cycles` 为 null。
 
-结果绑定源码来源、参数模块摘要、框架二进制摘要、编译选项、CPU、操作系统和实际后端。单独记录是否硬绑核、CPU 编号、核心隔离情况和功能验证范围。现有未绑核性能数据继续保留其原口径。
+## 工具
 
-`tools/benchmark_ngcc.py --cpu <CPU编号>` 使用 Linux 的 CPU affinity 接口，在测量子进程执行前设置并核对单 CPU 掩码；同时把常见并行运行库的线程环境设置为 1。此选项在不支持硬绑核的系统上明确失败，不自动降级。它本身不证明其他进程已离开测量核；核心隔离还需在测试主机上单独核对。
+- `tools/benchmark.py`：批量测量已集成的 Scloud+/Frost native 或 EVP 接口。
+- `tools/benchmark_ngcc.py`：按候选采集参考接口，可通过 Linux `--cpu` 设置并核对单 CPU affinity；不支持时明确失败。
+- `tools/benchmark_all.py`：macOS 全量串行采集，逐模块校验构建摘要并保存检查点。它暂停本机 PQForge 验证任务，退出时恢复；独立 watchdog 处理监督进程意外退出。
 
-用户已授权开始采集性能。完整 KAT 或控制验证尚未完成时，可显式使用 `--allow-pending-validation`，结果会保留待完成状态，并将样本验证限定为测量程序执行的 native API 正确性检查。受限或失败参数单列结果，不能生成成功性能记录。
+全量采集使用新输出目录；原始运行目录建议放在 `/tmp` 或系统缓存中：
 
-当前测试主机是 Apple M4 Pro、macOS，共 10 个性能核和 4 个能效核。官方 SDK 明确将 `THREAD_AFFINITY_POLICY` 定义为线程放置的调度提示；本机 API 探针返回 `(os/kern) service not supported`（46）。因此当前主机无法通过这些公开接口满足严格绑核要求。本轮尚未采集符合严格绑核口径的性能样本，待确定可执行的测试环境或明确调整口径后启动。
+```sh
+python3 tools/package_ngcc.py \
+  --build-reports /tmp/pqforge-ngcc-build/build.json --output /tmp/pqforge-modules
+python3 tools/benchmark_all.py \
+  --runner "$PWD/build/pqforge-ngcc" --binary "$PWD/build/pqforge" \
+  --package /tmp/pqforge-modules --build-report /tmp/pqforge-ngcc-build/build.json \
+  --source-receipt vendor/ngcc/upstream.json \
+  --provider-path "$PWD/build/ossl-modules" --output /tmp/pqforge-performance
+```
+
+默认固定采样为 30 次。全量 NGCC 使用 `auto`：至少 3 次、最多 30 次；在至少完成 3 次后，采样阶段墙钟时间达到 15 秒便停止。该预算包含阶段内校验和落盘，暖机不计入；一次完整慢操作可能超过预算。Scloud+/Frost 每组合 30 次，NGCC 签名和哈希消息为 56 字节。小样本 P95 需结合 N 解读。
+
+## 当前本机条件
+
+Apple M4 Pro/macOS 共 10 个性能核、4 个能效核。公开 affinity 接口未提供本机硬绑核，实际口径为单线程、未硬绑核，核心隔离不作断言。常见并行运行库的线程环境设为 1；采样进程线程数按 PID 匹配数据行，排除 macOS `ps -M` 的表头。短任务可能来不及观察；观察到多线程的结果不进入单线程成功汇总。
+
+本机原始时钟分辨率为 42 ns，普通单调时钟为 1000 ns。全量测量覆盖 589 个参考模块及 30 个集成后端/接口组合，UVW 放在最后。每项单独处理，失败和受限项继续保留；实验参数独立标识。样本成功表示 API 校验通过，完整 KAT 仍按验证记录分别追踪。
+
+## 发布数据
+
+运行输出包含原始样本、JSON/CSV 汇总、状态表及进程恢复记录。正式仓库保留必要原始样本、统计表、环境和源码/二进制摘要；完整日志、逐次检查点、进程信息及失效测量留在本地缓存。数据入口见 [benchmarks](../benchmarks/README.md)。

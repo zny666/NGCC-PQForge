@@ -255,8 +255,9 @@ def main():
         "UVW" in r["path"], "Phoenix" in r["path"],
         {"hash": 0, "kem": 1, "kex": 2, "sign": 3}[r["id"].split("-")[0]], r["path"]))
     jobs.extend({"kind": "ngcc", **row} for row in modules)
-    preflight = Path(__file__).resolve().parent.parent / "benchmarks/plans/20261202-macos-strict-single-core-preflight.json"
-    plan = json.loads(preflight.read_text())
+    preflight = a.output / "plan.json"
+    plan = {"schema": 1, "requested_measurement": {"execution_order": "serial", "worker_threads": 1},
+            "profiles": [{"id": row["id"], "module": row["path"]} for row in modules]}
     plan.update(performance_run_status="running_single_thread_unpinned_user_approved",
                 approved_adjustment={"cpu_affinity": "not pinned", "other_repair_jobs": "paused",
                                      "sampling": "3..30 samples, stop after >=3 and >=15s sampling wall time"},
