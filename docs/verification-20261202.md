@@ -3,6 +3,8 @@ PQForge 0.2 框架完善与验证
 
 日期：2026-12-02。当前版本为 `0.2.0-dev`。本轮将 OpenSSL Provider 从接口设计落地为可加载模块，并补齐 native/EVP 双向互操作、操作级后端选择、安装后的独立应用示例、pkg-config 与可裁剪参数构建。
 
+本页记录 Scloud+/Frost 的 Provider 功能验证，性能交付以 [全部 119 个候选对比表](../benchmarks/COMPARISON.md)为入口。Provider 当前注册两类算法，其他候选通过 `pqf_ngcc_*` 参考接口参与全量测量。
+
 **本轮交付**
 
 | 能力 | 已实现行为 |
@@ -36,31 +38,11 @@ PQForge 0.2 框架完善与验证
 
 外部 `examples/evp.c` 只链接OpenSSL。macOS的动态依赖核对显示libcrypto与系统库，不直接链接libpqforge；核心库由Provider引入。Provider安装在 `lib/ossl-modules`，通过相对RPATH查找同一安装包中的核心库。GitHub Actions已增加安装后EVP应用与CLI检查，上表是本地实际执行证据。
 
-**同机native/EVP基准**
+**完整候选性能对比**
 
-CPU：Apple M4 Pro；Apple LLVM21.0.0，Release `-O3 -DNDEBUG`；OpenSSL3.6.5。Scloud+ NEON仍采用固定上游矩阵/AES内核，标量算法禁用编译器向量化。单线程、未绑核，每实例30次采样，先执行暖机与正常/隐式拒绝检查；在构建和测试结束后独立采样。
+性能数据已经扩展为全部 119 个候选、619 个参数/后端/接口条目，包含 KEM、签名、密钥交换和哈希。请查看 [完整对比表](../benchmarks/COMPARISON.md)或 [完整 CSV](../benchmarks/comparison.csv)。表中均值和中位数分别保留，复测条目注明来源；测量环境、接口范围、统计精度和原始样本见 [采集说明](performance-collection.md)及 [数据目录](../benchmarks/README.md)。
 
-两入口都在计时外建立算法/生成上下文及操作上下文；KeyGen计时包括本入口的密钥分配和随机调用，Encaps/Decaps包含完整算法操作及其内部临时分配。每次使用新密钥，秘密比对和对象释放位于计时之外。
-
-下表为平均时间，单位µs：
-
-| 算法与后端 | 入口 | KeyGen | Encaps | Decaps |
-|---|---|---:|---:|---:|
-| Scloud+128 scalar | native | 2623.43 | 2654.23 | 2647.73 |
-| Scloud+128 scalar | EVP | 2663.00 | 2650.57 | 2662.97 |
-| Scloud+128 NEON | native | 103.93 | 101.03 | 87.07 |
-| Scloud+128 NEON | EVP | 108.03 | 100.80 | 87.83 |
-| Frost128 API_PKC scalar | native | 3193.23 | 3155.20 | 3244.70 |
-| Frost128 API_PKC scalar | EVP | 3258.37 | 3233.10 | 3303.07 |
-
-这两批样本来自先后独立的采样时段，受未绑核、系统负载及调频影响；其中部分EVP均值低于native。当前已测得两入口完整耗时，Provider固定开销尚未通过交错配对或阶段计时辨识。表中差值按两批实测保留，不解释成固定接入成本或优化收益。
-
-全部15个实例、两种入口，共2700次计时操作的原始纳秒样本与统计保存在：
-
-- [native JSON](../benchmarks/results/20261202-arm64-native.json) / [native CSV](../benchmarks/results/20261202-arm64-native.csv)
-- [EVP JSON](../benchmarks/results/20261202-arm64-evp.json) / [EVP CSV](../benchmarks/results/20261202-arm64-evp.csv)
-
-两批记录的源码指纹一致：`7777df0459d651f48fcd736a41e2376ae3199a20306d97c0e8b12dd4c7116f92`。JSON记录本轮自有源码文件SHA-256、构建目录二进制哈希、上游commit、实际后端、CPU/编译与采样信息。采样在本轮实现提交前完成，`base_git_commit`指向此前首版提交，具体源码由文件哈希标识。
+原先仅有 Scloud+/Frost 的局部性能表保存在本地历史归档，当前性能入口使用完整候选对比表。不同入口的差值仍受编译配置、随机源、系统负载和调频影响，不直接解释成固定 Provider 开销。
 
 **保留的后续工作**
 
