@@ -1,22 +1,19 @@
 # 性能数据
 
-本目录保存正式性能结果及其复现说明。数据区分算法参数、实际后端和 native/EVP 接口，保留操作范围、样本数、CPU、计时器、源码与二进制摘要，以及是否绑核。
+**查看完整的 [119 个候选性能对比表](COMPARISON.md)，或下载 [完整对比 CSV](comparison.csv)。**
 
-现有 Scloud+/Frost 对照：
+主表覆盖 119 个候选、619 个参数/后端/接口条目，涵盖 KEM、签名、密钥交换和哈希。610 项有成功采样，5 项按范围排除，4 项为 Phoenix 官方受限参数；排除和受限项同样保留在表中。
 
-- `results/20261202-arm64-native.json` / `.csv`
-- `results/20261202-arm64-evp.json` / `.csv`
+Markdown 表中每个耗时单元格为“均值 / 中位数”，均值放在前，单位 ms。CSV 包含全部操作，保留均值、中位数、P95、标准差、最大/最小值、样本数、输入长度、后端、接口和来源，耗时单位 µs。
 
-本机采集已完成，共处理 619 个状态条目：610 项通过样本校验、5 项按范围排除、4 项为 Phoenix 官方受限参数。成功结果含 16,165 个有效样本和 1,788 行逐操作统计。原定测量范围为 118 个候选的 584 个参考模块及 30 个集成后端/接口组合；受限参数单列，不产生成功性能记录。
+四个完成追加复测的条目采用三批合计 90 次测量，明确标记为 `20261203-recheck-3x30`，其他条目沿用原基线。Scloud+ 固定输入对照独立保留，没有混入普通新密钥采样。
 
-正式结果：
+原始数据与核对依据：
 
-- [性能统计 CSV](results/20261202-macos-reference/performance.csv)
-- [原始样本与来源证据 JSON](results/20261202-macos-reference/performance.json)
-- [逐参数状态 CSV](results/20261202-macos-reference/statuses.csv)
+- [全量原始样本及来源证据](results/20261202-macos-reference/performance.json)
+- [原始数据质量核对](results/20261202-macos-reference/data-quality.md)
+- [追加复测与成对 CPU 时间](results/20261203-macos-recheck/README.md)
 
-UVW 签名三参数、TRINE-512 的 Balanced 和 ShortSig 两组参数保留源码与功能验证，性能状态为 `excluded`。测量使用 Apple M4 Pro/macOS、单线程、未硬绑核；合盖影响的 NIIKE-lv256 样本已作废并重测。具体口径见 [性能采集说明](../docs/performance-collection.md)。
+环境为 Apple M4 Pro/macOS，单线程执行、未硬绑核。UVW 签名三参数和两组 TRINE-512 仅保留源码及功能验证；四个官方 Phoenix 宽输出参数受限，独立实验参数另行标识。详细口径见 [性能采集说明](../docs/performance-collection.md)。
 
-逐次运行目录、日志、进程恢复记录及失效测量不纳入 Git；它们保存在本地缓存。正式数据中的原始样本用于核对统计结果，来源摘要用于确认测量对象。
-
-针对四个异常波动项目的[复测结果](results/20261203-macos-recheck/README.md)已完成：三批重复采样及固定输入对照共 450 个样本，包含成对的操作耗时与进程 CPU 时间。原基线保留，复测结论单独记录。
+生成主表：`python3 tools/generate_performance_comparison.py`。旧 Scloud+/Frost 局部性能表已移出当前仓库目录；日志、进程记录、失效样本和历史局部表保存在工作区外的本地缓存。
