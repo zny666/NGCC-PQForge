@@ -18,3 +18,5 @@
 UVW 签名三参数、TRINE-512 的 Balanced 和 ShortSig 两组参数保留源码与功能验证，性能状态为 `excluded`。测量使用 Apple M4 Pro/macOS、单线程、未硬绑核；合盖影响的 NIIKE-lv256 样本已作废并重测。具体口径见 [性能采集说明](../docs/performance-collection.md)。
 
 逐次运行目录、日志、进程恢复记录及失效测量不纳入 Git；它们保存在本地缓存。正式数据中的原始样本用于核对统计结果，来源摘要用于确认测量对象。
+
+针对四个异常波动项目的[复测结果](results/20261203-macos-recheck/README.md)已完成：三批重复采样及固定输入对照共 450 个样本，包含成对的操作耗时与进程 CPU 时间。原基线保留，复测结论单独记录。

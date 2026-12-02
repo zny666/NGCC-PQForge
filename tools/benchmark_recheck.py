@@ -10,6 +10,7 @@ from pathlib import Path
 import platform
 import statistics
 import subprocess
+import sys
 
 from benchmark_all import THREAD_KEYS, pause_repairs, resume, run_command, sha, write
 
@@ -76,7 +77,64 @@ def export(output, document):
             writer.writerows(data)
 
 
+def publish(source, output):
+    source, output = Path(source), Path(output)
+    data = json.loads((source / "performance.json").read_text())
+    if data["status"] != "complete" or not data.get("process_recovery", {}).get("restored_at"):
+        raise ValueError("repeat collection must complete and restore paused tasks before publication")
+    if output.exists():
+        raise ValueError("use a fresh publication directory")
+    expected = data["protocol"]["batches"] * len(CASES) + 1
+    if len(data["records"]) != expected or len({r["key"] for r in data["records"]}) != expected:
+        raise ValueError("incomplete or duplicate repeat profiles")
+    if (len(data["statuses"]) != expected or not all(row["status"] == "pass" for row in data["statuses"])
+            or {row["key"] for row in data["statuses"]} != {row["key"] for row in data["records"]}):
+        raise ValueError("repeat status coverage differs")
+    summary = {row["key"]: row for row in data["summary"]}
+    if len(summary) != expected:
+        raise ValueError("repeat summary coverage differs")
+    for record in data["records"]:
+        raw = source / "raw" / (record["key"] + ".json")
+        if sha(raw) != record["raw_sha256"] or json.loads(raw.read_text()) != record["data"]:
+            raise ValueError("repeat sample bytes differ")
+        case = next(case for case in CASES if case["id"] == record["id"])
+        count = data["protocol"]["fixed_decapsulation_control_samples"] if record["fixed_input"] else data["protocol"]["samples_per_batch"]
+        validate(record["data"], case, count, record["fixed_input"])
+        for field, value in describe(record["data"], case["operation"]).items():
+            if not math.isclose(summary[record["key"]][field], value, rel_tol=1e-10, abs_tol=1e-9):
+                raise ValueError("repeat statistics differ from paired samples")
+    data.pop("process_recovery")
+    data["repair_processes_restored"] = True
+    output.mkdir(parents=True)
+    export(output, data)
+    (output / "README.md").write_text(
+        "# 异常波动复测\n\n"
+        "复测四个项目：SQIsign2D-lvl2 签名、CTL-3329-2048 密钥生成、"
+        "Origami-256 签名、Scloud+128 scalar/EVP 解封装。"
+        f"每项目 {data['protocol']['batches']} 批，每批 {data['protocol']['samples_per_batch']} 次；"
+        f"另有 {data['protocol']['fixed_decapsulation_control_samples']} 次固定输入解封装对照。\n\n"
+        "原始操作耗时与进程 CPU 时间成对保存在 `performance.json`；"
+        "`performance.csv` 是逐批统计，`statuses.csv` 是流程校验状态。"
+        "NGCC 各批使用相同种子序列，并记录公开输出的 FNV-1a64 校验值；"
+        "此校验值用于核对重复案例，不作密码学安全用途。"
+        "EVP 常规采样每次生成新随机密钥，固定输入对照在同一进程内复用密钥、密文和上下文。\n\n"
+        "操作耗时使用 CLOCK_MONOTONIC_RAW，CPU 时间使用 CLOCK_PROCESS_CPUTIME_ID；"
+        "CPU 计时间隔包围操作计时间隔，包含两次操作时钟读取。"
+        "测量仍为单线程、未硬绑核；其他 PQForge 计算任务在测量期间暂停并已恢复。"
+        "跨睡眠运行被丢弃后重试；运行日志、进程记录和失效样本保留在本地缓存。\n",
+        encoding="utf-8")
+    return {"records": len(data["records"]), "samples": sum(r["data"]["samples"] for r in data["records"]),
+            "output": str(output), "checksums": data["deterministic_case_checksums"]}
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "publish":
+        parser = argparse.ArgumentParser(description="Publish completed recheck samples")
+        parser.add_argument("--source", type=Path, required=True)
+        parser.add_argument("--output", type=Path, required=True)
+        args = parser.parse_args(sys.argv[2:])
+        print(json.dumps(publish(args.source, args.output), indent=2))
+        return
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("runner", "binary", "package", "provider-path", "build-receipt", "output"):
         parser.add_argument("--" + name, type=Path, required=True)

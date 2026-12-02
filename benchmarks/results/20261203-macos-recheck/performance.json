@@ -1,0 +1,5608 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "baseline_sha256": "cb153564e32a394e038d9ece4be125702ea691c0c1ce4fde9a2bb8760e8abc07",
+  "baseline": "benchmarks/results/20261202-macos-reference/performance.json",
+  "environment": {
+    "cpu": "Apple M4 Pro",
+    "os": "macOS-26.5.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "worker_threads": 1,
+    "cpu_affinity": "not pinned",
+    "core_isolation": "not asserted",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "thread_observation": "ps -M at startup and every 5 seconds; short runs may exit before observation",
+    "timer": "reported by each raw record; raw hardware clock where available",
+    "cycles": null,
+    "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID"
+  },
+  "protocol": {
+    "batches": 3,
+    "samples_per_batch": 30,
+    "fixed_decapsulation_control_samples": 90,
+    "reference_inputs": "same sample-index seed schedule in each process; public output FNV-1a64 checksums",
+    "EVP_inputs": "fresh random key per sample; separate one-process fixed key/ciphertext control",
+    "timing": "CPU interval surrounds wall interval; CPU includes the two wall-clock reads",
+    "warmup": "one unmeasured complete flow per process"
+  },
+  "fingerprints": {
+    "runner_sha256": "8a5b9a7ca533d036b4d98b61b79564192f4d261ffe95e8790e2f6b8e2ceb196b",
+    "binary_sha256": "579288b214a7164cd7c8d229497979d18b86f091fc8ef74cf3d66b1628656243",
+    "collector_sha256": "7960ab449afc38f6049c15666bb5bc26beaf154bc8f83646b27a715522776627",
+    "build_receipt_sha256": "84487c3358e147c93d78bc8e479d5cdb51b63de05a42140c5fea50b984dbeac6",
+    "measurement_source_sha256": {
+      "tools/pqforge.c": "15ec8b2f0764d8d51af9b2960e2d4d97a16f603e43f63e5b722dd77766faf6c6",
+      "tools/evp_runner.c": "b7e7fcc0c104a986d44069931a54eaa2572c003673e328874d944db2484f7e53",
+      "tools/runner.h": "0d09a8109436abdffb7eec2201c48943bed11d3a88fb39ed863eb6a01cb4a67c",
+      "tools/ngcc_runner.c": "91b02bac2b09cbb53ffbd91fa5be263dbfdfb20bce3117ad2c6d36e910abc89a",
+      "tools/ngcc_main.c": "d7acb84d03a7cf314bfd8b90c990cb10fe26511d408ba4db73123118905601a6",
+      "tools/benchmark_clock.h": "ab497bbe49cd1adc45e8a4948efafa61432d17a05815abf094f86c04ab64bc8a",
+      "tests/selftest.c": "cd8e579537cb186c0ff494d2690626d09c461ee99bc350e71f381fe3c34540b8"
+    },
+    "runtime_libraries_sha256": {
+      "libpqf_frost_128_scalar.dylib": "7ff1c0ea30e7fb017d66fb4c0c39b86a0508cd1bb0e2952370df18c667121eb1",
+      "libpqf_frost_512_scalar.dylib": "36acca775e8325bb7e75ae62181f5cfb282440c997eda031f193033055c7ebd4",
+      "libpqf_scloud_192_neon.dylib": "56b229e01e67c8625652cf1811c6496177c181018c9d0fa86cf8d69e14599ddd",
+      "libpqf_scloud_256_scalar.dylib": "a76ac83e73f6f8986cec2969c7f10a689872e4ac41e91211a8b55b011743c707",
+      "libpqf_scloud_256_neon.dylib": "570f201d391244d88b275e3fe25efe20cf45a55f018c8be0aa9ab6a58977eabd",
+      "libpqf_scloud_512_neon.dylib": "455a3b823ba0b19797cbb40bc294fced45c467950abe55e77bfb231432296267",
+      "libpqf_frost_384_scalar.dylib": "0c9037479e7354d272c376528580f312a9fc3041a5bcdbccb6c08e27429537bb",
+      "libpqf_scloud_192_scalar.dylib": "fdf2d65b510e38700e6ec73d77373370ef929ff2e6f0e76da793fcd7863bc37b",
+      "libpqf_scloud_128_scalar.dylib": "e05ab70f1d30f6ab942f370acf47aa7bd04bf659f128c83dbbe36db0b30f9368",
+      "libpqf_scloud_128_neon.dylib": "d530c450b8cc9c3bff9fc28f62f813bc8876ee7e8894fc51e62fbb27ec673641",
+      "libpqf_scloud_512_scalar.dylib": "919614fe2f8f23409f21309955036124a16550dac42daed16694d5ec0f6987a9",
+      "libpqforge.dylib": "4387fb4c1fb0a31cc17f68b30c8cd1e0427328fbed8e18aeab38a60f7dc0da6c",
+      "libpqf_scloud_384_neon.dylib": "1766338c8090b7bdcae7bc2eb0df1ce9235f072dc13499ec63b5b2e2a73963d2",
+      "libpqforge.0.dylib": "4387fb4c1fb0a31cc17f68b30c8cd1e0427328fbed8e18aeab38a60f7dc0da6c",
+      "libpqf_frost_256_scalar.dylib": "a040f5110c79660d7814ea1d11eb21e861387e01db00e5a6e4e41d0f3c422bee",
+      "libpqforge.0.2.0.dylib": "4387fb4c1fb0a31cc17f68b30c8cd1e0427328fbed8e18aeab38a60f7dc0da6c",
+      "libpqf_scloud_384_scalar.dylib": "05be293fb5b26cda225024abb814650f58e085a3578aee1f7099df60e3cbbe77",
+      "libpqf_frost_192_scalar.dylib": "5fe6cb69e7eb1d883b8073535636a97b7cb1375fdb67565ae9cd6ce61f7b4a6a",
+      "pqforge.dylib": "bfbe35c69edac8ad3859fca2120cdfbcf73d1022408ddee202c30007c8744eba",
+      "libcrypto.dylib": "31180b62269748133aaa870deedce8037a9b51547887c6c0be56a58e3a6a9a4a"
+    },
+    "module_manifest_sha256": "1ff1cc613b39b0d20871c495e50de9a726ab48a0e246e49ebc451daa2a531bc1"
+  },
+  "records": [
+    {
+      "key": "sign-26-batch-1",
+      "id": "sign-26",
+      "batch": 1,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "instance": "SQIsign2D-lvl2",
+      "operation": "sign",
+      "module": "sign-26/lib/libSQIsign2D-lvl2.so",
+      "module_sha256": "e1fca7bc74b440b9c5af701994c673e1ae008a5f1ea035c9383bbe96363a5eca",
+      "data": {
+        "schema": 1,
+        "validation": "pass",
+        "complete": true,
+        "sampling_policy": "fixed",
+        "scope": "pqforge-reference-api",
+        "unit": "ns",
+        "cycles": null,
+        "worker_threads": 1,
+        "id": "sign-26",
+        "instance": "SQIsign2D-lvl2",
+        "actual_backend": "Reference_Implementation",
+        "timer": "CLOCK_MONOTONIC_RAW",
+        "timer_resolution_ns": 42,
+        "type": 2,
+        "message_bytes": 56,
+        "message_bits": 448,
+        "samples": 30,
+        "measurements": [
+          {
+            "keygen": 53434041,
+            "sign": 82622167,
+            "verify": 11992208
+          },
+          {
+            "keygen": 57722291,
+            "sign": 105620750,
+            "verify": 12095833
+          },
+          {
+            "keygen": 55330250,
+            "sign": 86640709,
+            "verify": 11319708
+          },
+          {
+            "keygen": 54321083,
+            "sign": 75471708,
+            "verify": 11780667
+          },
+          {
+            "keygen": 93151583,
+            "sign": 104295416,
+            "verify": 10895708
+          },
+          {
+            "keygen": 51092583,
+            "sign": 89315834,
+            "verify": 12434791
+          },
+          {
+            "keygen": 59489750,
+            "sign": 92305958,
+            "verify": 13686541
+          },
+          {
+            "keygen": 57455042,
+            "sign": 83005666,
+            "verify": 10736042
+          },
+          {
+            "keygen": 57315750,
+            "sign": 83460000,
+            "verify": 11414958
+          },
+          {
+            "keygen": 64075708,
+            "sign": 181062292,
+            "verify": 13248875
+          },
+          {
+            "keygen": 54513041,
+            "sign": 2166302834,
+            "verify": 11702000
+          },
+          {
+            "keygen": 54149959,
+            "sign": 92857709,
+            "verify": 12120875
+          },
+          {
+            "keygen": 53818625,
+            "sign": 104297375,
+            "verify": 11579459
+          },
+          {
+            "keygen": 51874250,
+            "sign": 84901083,
+            "verify": 12392291
+          },
+          {
+            "keygen": 53561000,
+            "sign": 80484792,
+            "verify": 11154167
+          },
+          {
+            "keygen": 54482959,
+            "sign": 77767708,
+            "verify": 12915542
+          },
+          {
+            "keygen": 51028166,
+            "sign": 136741917,
+            "verify": 12195417
+          },
+          {
+            "keygen": 50363625,
+            "sign": 1982858750,
+            "verify": 12105292
+          },
+          {
+            "keygen": 60953875,
+            "sign": 89061958,
+            "verify": 12291042
+          },
+          {
+            "keygen": 63090750,
+            "sign": 84454083,
+            "verify": 11083958
+          },
+          {
+            "keygen": 74761125,
+            "sign": 98654375,
+            "verify": 11083167
+          },
+          {
+            "keygen": 51792250,
+            "sign": 1082868208,
+            "verify": 12665583
+          },
+          {
+            "keygen": 66595458,
+            "sign": 133876666,
+            "verify": 10750375
+          },
+          {
+            "keygen": 63388708,
+            "sign": 77815583,
+            "verify": 11308917
+          },
+          {
+            "keygen": 52542375,
+            "sign": 79891792,
+            "verify": 12086083
+          },
+          {
+            "keygen": 53544750,
+            "sign": 93610875,
+            "verify": 11758458
+          },
+          {
+            "keygen": 54392917,
+            "sign": 82744333,
+            "verify": 11721417
+          },
+          {
+            "keygen": 62058709,
+            "sign": 90079458,
+            "verify": 11701750
+          },
+          {
+            "keygen": 58712708,
+            "sign": 81672042,
+            "verify": 11457334
+          },
+          {
+            "keygen": 55256417,
+            "sign": 85178208,
+            "verify": 13224917
+          }
+        ],
+        "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID",
+        "cpu_timer_resolution_ns": 1000,
+        "seed_schedule": "original-48-byte-sample-index-v1",
+        "cpu_measurements": [
+          {
+            "keygen": 53110000,
+            "sign": 81948000,
+            "verify": 11933000
+          },
+          {
+            "keygen": 57201000,
+            "sign": 96792000,
+            "verify": 11761000
+          },
+          {
+            "keygen": 54947000,
+            "sign": 85948000,
+            "verify": 11162000
+          },
+          {
+            "keygen": 53943000,
+            "sign": 75050000,
+            "verify": 11772000
+          },
+          {
+            "keygen": 73477000,
+            "sign": 90991000,
+            "verify": 10863000
+          },
+          {
+            "keygen": 50391000,
+            "sign": 89000000,
+            "verify": 12138000
+          },
+          {
+            "keygen": 58990000,
+            "sign": 91317000,
+            "verify": 13585000
+          },
+          {
+            "keygen": 57139000,
+            "sign": 81819000,
+            "verify": 10718000
+          },
+          {
+            "keygen": 56817000,
+            "sign": 83044000,
+            "verify": 11072000
+          },
+          {
+            "keygen": 63620000,
+            "sign": 151993000,
+            "verify": 13199000
+          },
+          {
+            "keygen": 53952000,
+            "sign": 2122932000,
+            "verify": 11697000
+          },
+          {
+            "keygen": 54043000,
+            "sign": 92749000,
+            "verify": 12106000
+          },
+          {
+            "keygen": 53776000,
+            "sign": 104154000,
+            "verify": 11564000
+          },
+          {
+            "keygen": 51821000,
+            "sign": 84785000,
+            "verify": 11862000
+          },
+          {
+            "keygen": 53316000,
+            "sign": 80174000,
+            "verify": 11154000
+          },
+          {
+            "keygen": 54402000,
+            "sign": 77563000,
+            "verify": 12856000
+          },
+          {
+            "keygen": 50965000,
+            "sign": 136350000,
+            "verify": 12130000
+          },
+          {
+            "keygen": 50188000,
+            "sign": 1977242000,
+            "verify": 12081000
+          },
+          {
+            "keygen": 60734000,
+            "sign": 88692000,
+            "verify": 12244000
+          },
+          {
+            "keygen": 62947000,
+            "sign": 84095000,
+            "verify": 11034000
+          },
+          {
+            "keygen": 74469000,
+            "sign": 98384000,
+            "verify": 11067000
+          },
+          {
+            "keygen": 51651000,
+            "sign": 1076289000,
+            "verify": 12646000
+          },
+          {
+            "keygen": 66519000,
+            "sign": 133704000,
+            "verify": 10731000
+          },
+          {
+            "keygen": 63296000,
+            "sign": 77705000,
+            "verify": 11299000
+          },
+          {
+            "keygen": 52482000,
+            "sign": 79763000,
+            "verify": 12075000
+          },
+          {
+            "keygen": 53482000,
+            "sign": 93495000,
+            "verify": 11751000
+          },
+          {
+            "keygen": 54301000,
+            "sign": 82462000,
+            "verify": 11712000
+          },
+          {
+            "keygen": 61979000,
+            "sign": 89912000,
+            "verify": 11695000
+          },
+          {
+            "keygen": 58620000,
+            "sign": 81592000,
+            "verify": 11438000
+          },
+          {
+            "keygen": 55172000,
+            "sign": 85068000,
+            "verify": 13217000
+          }
+        ],
+        "public_case_fnv1a64": [
+          "5b406a793db79517",
+          "98418818383a5fb3",
+          "a52bbf10f38f17e0",
+          "0d646d9f0268d135",
+          "df543500a7569185",
+          "0a52a0a24aad3c7d",
+          "4019e1315733abfb",
+          "0f8075450e774a63",
+          "91a20c94ef53378b",
+          "df9df48512d6abf6",
+          "39480ec6cb66b54c",
+          "5f88482fbd92478a",
+          "06367481fb855abf",
+          "72360c3b86ffaa64",
+          "63234bf50573602d",
+          "3b021d3ab6203b44",
+          "83ca526bda6d328e",
+          "1ff7195ecb855b56",
+          "8b6a8bde5a791a2b",
+          "ae61c33641d574e8",
+          "4a1bc46277fc3743",
+          "bb81a55ceeb0d84b",
+          "6b1ba28a2bb711ea",
+          "29c4bc5abcdc8dfd",
+          "35a30149f376b7e3",
+          "07a1fb70a0e3a6ab",
+          "cc5b556ce721a502",
+          "2bbe7fb4d008f4d1",
+          "635ad8327c730c5a",
+          "b1c13c142e89bce6"
+        ]
+      },
+      "raw_sha256": "d4e276f0be976ac1730c3d2541b4757a0eb8fe1292d70bd7e7118f7cbee466a9"
+    },
+    {
+      "key": "kem-12-batch-1",
+      "id": "kem-12",
+      "batch": 1,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "instance": "CTL-3329-2048",
+      "operation": "keygen",
+      "module": "kem-12/lib/libCTL-3329-2048.so",
+      "module_sha256": "9ddad1701674d20ff4dc5f832bc19e9d0953442e1717b99deb99fa69df810d9a",
+      "data": {
+        "schema": 1,
+        "validation": "pass",
+        "complete": true,
+        "sampling_policy": "fixed",
+        "scope": "pqforge-reference-api",
+        "unit": "ns",
+        "cycles": null,
+        "worker_threads": 1,
+        "id": "kem-12",
+        "instance": "CTL-3329-2048",
+        "actual_backend": "Reference_Implementation",
+        "timer": "CLOCK_MONOTONIC_RAW",
+        "timer_resolution_ns": 42,
+        "type": 1,
+        "message_bytes": 56,
+        "message_bits": 448,
+        "samples": 30,
+        "measurements": [
+          {
+            "keygen": 640447458,
+            "encaps": 2202667,
+            "decaps": 19641542
+          },
+          {
+            "keygen": 323396834,
+            "encaps": 2381167,
+            "decaps": 17757417
+          },
+          {
+            "keygen": 505229250,
+            "encaps": 2251791,
+            "decaps": 17061083
+          },
+          {
+            "keygen": 556848416,
+            "encaps": 2336542,
+            "decaps": 18201208
+          },
+          {
+            "keygen": 328491000,
+            "encaps": 2905041,
+            "decaps": 17299791
+          },
+          {
+            "keygen": 348478041,
+            "encaps": 2414500,
+            "decaps": 18376084
+          },
+          {
+            "keygen": 402762083,
+            "encaps": 2328166,
+            "decaps": 19511000
+          },
+          {
+            "keygen": 313369209,
+            "encaps": 2276458,
+            "decaps": 19604375
+          },
+          {
+            "keygen": 312683084,
+            "encaps": 2403709,
+            "decaps": 18982458
+          },
+          {
+            "keygen": 437745708,
+            "encaps": 2277083,
+            "decaps": 17488375
+          },
+          {
+            "keygen": 808268584,
+            "encaps": 2464000,
+            "decaps": 17459292
+          },
+          {
+            "keygen": 344695833,
+            "encaps": 2323709,
+            "decaps": 18532000
+          },
+          {
+            "keygen": 717596500,
+            "encaps": 2308000,
+            "decaps": 17691583
+          },
+          {
+            "keygen": 305197708,
+            "encaps": 2181625,
+            "decaps": 18138125
+          },
+          {
+            "keygen": 322192583,
+            "encaps": 2268291,
+            "decaps": 16292083
+          },
+          {
+            "keygen": 323890041,
+            "encaps": 2321333,
+            "decaps": 19218667
+          },
+          {
+            "keygen": 405935167,
+            "encaps": 2167333,
+            "decaps": 19303958
+          },
+          {
+            "keygen": 318449167,
+            "encaps": 2267041,
+            "decaps": 18691250
+          },
+          {
+            "keygen": 305437166,
+            "encaps": 2274792,
+            "decaps": 18564208
+          },
+          {
+            "keygen": 6119897584,
+            "encaps": 2058500,
+            "decaps": 16495250
+          },
+          {
+            "keygen": 358983792,
+            "encaps": 2379041,
+            "decaps": 18880166
+          },
+          {
+            "keygen": 310677667,
+            "encaps": 2340083,
+            "decaps": 17266792
+          },
+          {
+            "keygen": 705090791,
+            "encaps": 2262750,
+            "decaps": 17379250
+          },
+          {
+            "keygen": 685231875,
+            "encaps": 2317667,
+            "decaps": 17714791
+          },
+          {
+            "keygen": 293937667,
+            "encaps": 2247042,
+            "decaps": 17520917
+          },
+          {
+            "keygen": 326648958,
+            "encaps": 2339750,
+            "decaps": 18228500
+          },
+          {
+            "keygen": 307080125,
+            "encaps": 2285375,
+            "decaps": 19358083
+          },
+          {
+            "keygen": 328272667,
+            "encaps": 2302125,
+            "decaps": 17933000
+          },
+          {
+            "keygen": 462689208,
+            "encaps": 2291083,
+            "decaps": 18952083
+          },
+          {
+            "keygen": 298617625,
+            "encaps": 2546459,
+            "decaps": 16929375
+          }
+        ],
+        "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID",
+        "cpu_timer_resolution_ns": 1000,
+        "seed_schedule": "original-48-byte-sample-index-v1",
+        "cpu_measurements": [
+          {
+            "keygen": 639299000,
+            "encaps": 2202000,
+            "decaps": 19606000
+          },
+          {
+            "keygen": 322370000,
+            "encaps": 2355000,
+            "decaps": 17674000
+          },
+          {
+            "keygen": 503901000,
+            "encaps": 2252000,
+            "decaps": 17025000
+          },
+          {
+            "keygen": 555830000,
+            "encaps": 2321000,
+            "decaps": 18164000
+          },
+          {
+            "keygen": 327618000,
+            "encaps": 2881000,
+            "decaps": 17217000
+          },
+          {
+            "keygen": 347507000,
+            "encaps": 2415000,
+            "decaps": 18305000
+          },
+          {
+            "keygen": 401483000,
+            "encaps": 2330000,
+            "decaps": 19414000
+          },
+          {
+            "keygen": 312276000,
+            "encaps": 2271000,
+            "decaps": 19500000
+          },
+          {
+            "keygen": 311128000,
+            "encaps": 2405000,
+            "decaps": 18944000
+          },
+          {
+            "keygen": 436675000,
+            "encaps": 2278000,
+            "decaps": 17431000
+          },
+          {
+            "keygen": 757576000,
+            "encaps": 2449000,
+            "decaps": 17432000
+          },
+          {
+            "keygen": 341558000,
+            "encaps": 2324000,
+            "decaps": 18533000
+          },
+          {
+            "keygen": 716269000,
+            "encaps": 2308000,
+            "decaps": 17688000
+          },
+          {
+            "keygen": 304864000,
+            "encaps": 2182000,
+            "decaps": 18129000
+          },
+          {
+            "keygen": 321677000,
+            "encaps": 2269000,
+            "decaps": 16184000
+          },
+          {
+            "keygen": 322994000,
+            "encaps": 2322000,
+            "decaps": 19016000
+          },
+          {
+            "keygen": 401598000,
+            "encaps": 2167000,
+            "decaps": 19272000
+          },
+          {
+            "keygen": 317594000,
+            "encaps": 2268000,
+            "decaps": 18641000
+          },
+          {
+            "keygen": 304923000,
+            "encaps": 2275000,
+            "decaps": 18564000
+          },
+          {
+            "keygen": 6103367000,
+            "encaps": 2059000,
+            "decaps": 16480000
+          },
+          {
+            "keygen": 357278000,
+            "encaps": 2380000,
+            "decaps": 18881000
+          },
+          {
+            "keygen": 310107000,
+            "encaps": 2340000,
+            "decaps": 17223000
+          },
+          {
+            "keygen": 704327000,
+            "encaps": 2262000,
+            "decaps": 17360000
+          },
+          {
+            "keygen": 679545000,
+            "encaps": 2318000,
+            "decaps": 17714000
+          },
+          {
+            "keygen": 293858000,
+            "encaps": 2247000,
+            "decaps": 17508000
+          },
+          {
+            "keygen": 309849000,
+            "encaps": 2340000,
+            "decaps": 18185000
+          },
+          {
+            "keygen": 296946000,
+            "encaps": 2285000,
+            "decaps": 19358000
+          },
+          {
+            "keygen": 328223000,
+            "encaps": 2302000,
+            "decaps": 17933000
+          },
+          {
+            "keygen": 462494000,
+            "encaps": 2291000,
+            "decaps": 18850000
+          },
+          {
+            "keygen": 297086000,
+            "encaps": 2535000,
+            "decaps": 16862000
+          }
+        ],
+        "public_case_fnv1a64": [
+          "44488fd4df1c2518",
+          "add71fe4e2c067a7",
+          "e8930a7cd81bad81",
+          "b648899bcf48e03e",
+          "5b12a2237747ebc1",
+          "0773a1375834e5e1",
+          "d19383a6b9fffa9c",
+          "6530fdc71c4bdba5",
+          "381ba8968d99f84b",
+          "9ef6e0ef8c38a6cd",
+          "dd9cc7b6ebdf6985",
+          "ddc60d5754b69b99",
+          "2a6c9ba92e2a29d3",
+          "1f983d9df675c91b",
+          "da297608fb9bf39a",
+          "4d57c0422c3401ac",
+          "0564907a59fc5f46",
+          "6e2583f22c4442eb",
+          "44d3cb9dcf50c6ce",
+          "b009799b68b401b2",
+          "6c4c0fbdd7ca7ba4",
+          "de87ba5361a58add",
+          "9530ac3e96c77bb9",
+          "4e9ece02e5809e9f",
+          "f7702cebadf4753f",
+          "1c3497e4e3a77742",
+          "fb6d9cc3c58b3471",
+          "ffbf768ac4841d82",
+          "0d810a78cd99560a",
+          "45942f7c0d49aeec"
+        ]
+      },
+      "raw_sha256": "1f5d6a62b059227fa7cca7be7d2caed975127ecc3c8218390e438fea0c847078"
+    },
+    {
+      "key": "sign-18-batch-1",
+      "id": "sign-18",
+      "batch": 1,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "instance": "Origami-256",
+      "operation": "sign",
+      "module": "sign-18/lib/libOrigami-256.so",
+      "module_sha256": "60a7c6318f023bf56ee39dfcf5443b006db9bc9e650d8edea619ce2a910ba46c",
+      "data": {
+        "schema": 1,
+        "validation": "pass",
+        "complete": true,
+        "sampling_policy": "fixed",
+        "scope": "pqforge-reference-api",
+        "unit": "ns",
+        "cycles": null,
+        "worker_threads": 1,
+        "id": "sign-18",
+        "instance": "Origami-256",
+        "actual_backend": "Reference_Implementation",
+        "timer": "CLOCK_MONOTONIC_RAW",
+        "timer_resolution_ns": 42,
+        "type": 2,
+        "message_bytes": 56,
+        "message_bits": 448,
+        "samples": 30,
+        "measurements": [
+          {
+            "keygen": 10903583,
+            "sign": 4558695625,
+            "verify": 195183583
+          },
+          {
+            "keygen": 10988333,
+            "sign": 4573955666,
+            "verify": 193471416
+          },
+          {
+            "keygen": 11045708,
+            "sign": 199786500,
+            "verify": 190718917
+          },
+          {
+            "keygen": 11181292,
+            "sign": 194693917,
+            "verify": 193902333
+          },
+          {
+            "keygen": 11051458,
+            "sign": 208816333,
+            "verify": 192210833
+          },
+          {
+            "keygen": 11257250,
+            "sign": 205141917,
+            "verify": 224184000
+          },
+          {
+            "keygen": 11045375,
+            "sign": 230238875,
+            "verify": 196199625
+          },
+          {
+            "keygen": 10999375,
+            "sign": 195947834,
+            "verify": 192006625
+          },
+          {
+            "keygen": 10979000,
+            "sign": 193585667,
+            "verify": 194712750
+          },
+          {
+            "keygen": 11331334,
+            "sign": 211307333,
+            "verify": 201060667
+          },
+          {
+            "keygen": 11327000,
+            "sign": 262321542,
+            "verify": 198107042
+          },
+          {
+            "keygen": 10948208,
+            "sign": 4626955459,
+            "verify": 194703541
+          },
+          {
+            "keygen": 12081292,
+            "sign": 195580834,
+            "verify": 193881708
+          },
+          {
+            "keygen": 11251958,
+            "sign": 202537250,
+            "verify": 196265208
+          },
+          {
+            "keygen": 11053750,
+            "sign": 4489887584,
+            "verify": 206253083
+          },
+          {
+            "keygen": 11012084,
+            "sign": 214879250,
+            "verify": 206554583
+          },
+          {
+            "keygen": 10977125,
+            "sign": 234691250,
+            "verify": 202502667
+          },
+          {
+            "keygen": 11531666,
+            "sign": 267219208,
+            "verify": 199414667
+          },
+          {
+            "keygen": 11334834,
+            "sign": 4551494167,
+            "verify": 191223083
+          },
+          {
+            "keygen": 11132041,
+            "sign": 221189292,
+            "verify": 195538459
+          },
+          {
+            "keygen": 11153000,
+            "sign": 197280167,
+            "verify": 195028333
+          },
+          {
+            "keygen": 11106708,
+            "sign": 194427208,
+            "verify": 209697208
+          },
+          {
+            "keygen": 11662750,
+            "sign": 200360000,
+            "verify": 194821500
+          },
+          {
+            "keygen": 11151375,
+            "sign": 198084958,
+            "verify": 194127209
+          },
+          {
+            "keygen": 11110333,
+            "sign": 221996959,
+            "verify": 192422709
+          },
+          {
+            "keygen": 11093292,
+            "sign": 193853666,
+            "verify": 194121375
+          },
+          {
+            "keygen": 11201958,
+            "sign": 197949958,
+            "verify": 195920084
+          },
+          {
+            "keygen": 11165292,
+            "sign": 201221000,
+            "verify": 193589084
+          },
+          {
+            "keygen": 11119417,
+            "sign": 242280875,
+            "verify": 192833750
+          },
+          {
+            "keygen": 11265375,
+            "sign": 197850125,
+            "verify": 196075542
+          }
+        ],
+        "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID",
+        "cpu_timer_resolution_ns": 1000,
+        "seed_schedule": "original-48-byte-sample-index-v1",
+        "cpu_measurements": [
+          {
+            "keygen": 10906000,
+            "sign": 4501238000,
+            "verify": 194147000
+          },
+          {
+            "keygen": 10990000,
+            "sign": 4570903000,
+            "verify": 193275000
+          },
+          {
+            "keygen": 11046000,
+            "sign": 198859000,
+            "verify": 190666000
+          },
+          {
+            "keygen": 11180000,
+            "sign": 194332000,
+            "verify": 193566000
+          },
+          {
+            "keygen": 11030000,
+            "sign": 208677000,
+            "verify": 192192000
+          },
+          {
+            "keygen": 11260000,
+            "sign": 202800000,
+            "verify": 209761000
+          },
+          {
+            "keygen": 11048000,
+            "sign": 229992000,
+            "verify": 193973000
+          },
+          {
+            "keygen": 11001000,
+            "sign": 195522000,
+            "verify": 191944000
+          },
+          {
+            "keygen": 10981000,
+            "sign": 193395000,
+            "verify": 194655000
+          },
+          {
+            "keygen": 11325000,
+            "sign": 203004000,
+            "verify": 197309000
+          },
+          {
+            "keygen": 11309000,
+            "sign": 261231000,
+            "verify": 197659000
+          },
+          {
+            "keygen": 10906000,
+            "sign": 4557547000,
+            "verify": 193787000
+          },
+          {
+            "keygen": 12076000,
+            "sign": 195129000,
+            "verify": 193611000
+          },
+          {
+            "keygen": 11233000,
+            "sign": 201248000,
+            "verify": 195777000
+          },
+          {
+            "keygen": 11046000,
+            "sign": 4480284000,
+            "verify": 206044000
+          },
+          {
+            "keygen": 11009000,
+            "sign": 214640000,
+            "verify": 206297000
+          },
+          {
+            "keygen": 10966000,
+            "sign": 234466000,
+            "verify": 202341000
+          },
+          {
+            "keygen": 11505000,
+            "sign": 266681000,
+            "verify": 199277000
+          },
+          {
+            "keygen": 11318000,
+            "sign": 4547046000,
+            "verify": 191106000
+          },
+          {
+            "keygen": 11132000,
+            "sign": 220994000,
+            "verify": 195410000
+          },
+          {
+            "keygen": 11155000,
+            "sign": 196050000,
+            "verify": 194299000
+          },
+          {
+            "keygen": 11104000,
+            "sign": 194306000,
+            "verify": 203040000
+          },
+          {
+            "keygen": 11632000,
+            "sign": 200127000,
+            "verify": 194628000
+          },
+          {
+            "keygen": 11150000,
+            "sign": 195659000,
+            "verify": 193867000
+          },
+          {
+            "keygen": 11108000,
+            "sign": 217882000,
+            "verify": 192314000
+          },
+          {
+            "keygen": 11096000,
+            "sign": 193749000,
+            "verify": 193930000
+          },
+          {
+            "keygen": 11200000,
+            "sign": 197844000,
+            "verify": 195804000
+          },
+          {
+            "keygen": 11167000,
+            "sign": 200957000,
+            "verify": 193437000
+          },
+          {
+            "keygen": 11103000,
+            "sign": 242118000,
+            "verify": 192714000
+          },
+          {
+            "keygen": 11262000,
+            "sign": 197687000,
+            "verify": 195932000
+          }
+        ],
+        "public_case_fnv1a64": [
+          "ce5bbbe1093a3ed3",
+          "9d61f6b43218bd23",
+          "41c7e51d63cef388",
+          "a4dc80743b47accd",
+          "7ef87496c9937068",
+          "734576529b9e3514",
+          "a0c25a750948065a",
+          "0a07cba7705d4c76",
+          "24322a3f18c2aeb8",
+          "1853ab1cdaf2eefc",
+          "b85361a227b36182",
+          "7af861e501635ca1",
+          "ce1bebe274a117d5",
+          "1510b2c768202fcb",
+          "4b004e68799b36e5",
+          "af884ae8ab615710",
+          "f3b8d1ffa776dc62",
+          "7c79ce54cf4bdae8",
+          "3d5784eb68838377",
+          "875ce77c63991cb2",
+          "b109ca41da13b94e",
+          "41aede1dab3103e3",
+          "4552a0681530dbd1",
+          "2fae3c77d37a32c1",
+          "21d2d389f819e745",
+          "e37824ae869d9133",
+          "9a7b8b9d28ff5e2a",
+          "5aa169c478020fbc",
+          "a4171492a8a37dbe",
+          "429f0863d2372c57"
+        ]
+      },
+      "raw_sha256": "a5a4c21431674a634c5856d8b9d7c6e874386a5a8e8148b4a309489a8063981b"
+    },
+    {
+      "key": "scloudplus-ngcc2026-128-aes-batch-1",
+      "id": "scloudplus-ngcc2026-128-aes",
+      "batch": 1,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "instance": "scloudplus-ngcc2026-128-aes",
+      "operation": "decaps",
+      "module": null,
+      "module_sha256": null,
+      "data": {
+        "timer": "CLOCK_MONOTONIC_RAW",
+        "timer_resolution_ns": 42,
+        "schema": 1,
+        "version": "0.2.0-dev",
+        "algorithm": "scloudplus-ngcc2026-128-aes",
+        "requested_backend": "scalar",
+        "actual_backend": "scalar",
+        "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+        "architecture": "arm64",
+        "scope": "evp-api",
+        "rng": "OpenSSL host RAND_bytes_ex",
+        "threads": 1,
+        "warmup": 1,
+        "samples": 30,
+        "unit": "ns",
+        "public_key_bytes": 6096,
+        "ciphertext_bytes": 6160,
+        "validation": "pass",
+        "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+        "secret_key_bytes": 7440,
+        "shared_secret_bytes": 16,
+        "cpu": "Apple M4 Pro",
+        "os": "Darwin",
+        "os_release": "25.5.0",
+        "build_type": "Release",
+        "base_c_flags": " -O3 -DNDEBUG",
+        "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+        "environment": "single-thread-unpinned-outlier-recheck",
+        "affinity": "unbound",
+        "cache": "fresh key per sample",
+        "scalar_vectorization": "disabled",
+        "hardware_cycles": null,
+        "measurements": [
+          {
+            "keygen": 2717459,
+            "encaps": 2734334,
+            "decaps": 2737333
+          },
+          {
+            "keygen": 2622625,
+            "encaps": 2604875,
+            "decaps": 2603458
+          },
+          {
+            "keygen": 2678500,
+            "encaps": 2725000,
+            "decaps": 2712000
+          },
+          {
+            "keygen": 2712000,
+            "encaps": 2710333,
+            "decaps": 2701625
+          },
+          {
+            "keygen": 2715583,
+            "encaps": 2710916,
+            "decaps": 2711334
+          },
+          {
+            "keygen": 2753583,
+            "encaps": 2714792,
+            "decaps": 2721083
+          },
+          {
+            "keygen": 2736750,
+            "encaps": 2722083,
+            "decaps": 2708417
+          },
+          {
+            "keygen": 2724375,
+            "encaps": 2726875,
+            "decaps": 2692209
+          },
+          {
+            "keygen": 2679250,
+            "encaps": 2693917,
+            "decaps": 2688750
+          },
+          {
+            "keygen": 2678833,
+            "encaps": 2719375,
+            "decaps": 2715209
+          },
+          {
+            "keygen": 2692375,
+            "encaps": 2668125,
+            "decaps": 2633667
+          },
+          {
+            "keygen": 2605750,
+            "encaps": 2605083,
+            "decaps": 2597542
+          },
+          {
+            "keygen": 2589292,
+            "encaps": 2700583,
+            "decaps": 2721458
+          },
+          {
+            "keygen": 2754708,
+            "encaps": 2659083,
+            "decaps": 2692084
+          },
+          {
+            "keygen": 2720750,
+            "encaps": 2702333,
+            "decaps": 2707375
+          },
+          {
+            "keygen": 2724167,
+            "encaps": 2662875,
+            "decaps": 2711750
+          },
+          {
+            "keygen": 2744750,
+            "encaps": 2738500,
+            "decaps": 2729375
+          },
+          {
+            "keygen": 2730292,
+            "encaps": 2830625,
+            "decaps": 2663625
+          },
+          {
+            "keygen": 2623542,
+            "encaps": 2647083,
+            "decaps": 2699875
+          },
+          {
+            "keygen": 2730458,
+            "encaps": 2857792,
+            "decaps": 2679625
+          },
+          {
+            "keygen": 2728167,
+            "encaps": 2735125,
+            "decaps": 2719917
+          },
+          {
+            "keygen": 2767292,
+            "encaps": 2760875,
+            "decaps": 2623208
+          },
+          {
+            "keygen": 2615959,
+            "encaps": 2692458,
+            "decaps": 2716666
+          },
+          {
+            "keygen": 2690500,
+            "encaps": 2716667,
+            "decaps": 2691875
+          },
+          {
+            "keygen": 2700625,
+            "encaps": 2729542,
+            "decaps": 2716125
+          },
+          {
+            "keygen": 2721625,
+            "encaps": 2721125,
+            "decaps": 2692083
+          },
+          {
+            "keygen": 2660459,
+            "encaps": 2626750,
+            "decaps": 2626709
+          },
+          {
+            "keygen": 2712292,
+            "encaps": 2727250,
+            "decaps": 2728042
+          },
+          {
+            "keygen": 2713708,
+            "encaps": 2718667,
+            "decaps": 2603459
+          },
+          {
+            "keygen": 2603584,
+            "encaps": 2631583,
+            "decaps": 2708458
+          }
+        ],
+        "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID",
+        "cpu_timer_resolution_ns": 1000,
+        "cpu_measurements": [
+          {
+            "keygen": 2719000,
+            "encaps": 2734000,
+            "decaps": 2732000
+          },
+          {
+            "keygen": 2623000,
+            "encaps": 2606000,
+            "decaps": 2604000
+          },
+          {
+            "keygen": 2675000,
+            "encaps": 2725000,
+            "decaps": 2709000
+          },
+          {
+            "keygen": 2713000,
+            "encaps": 2711000,
+            "decaps": 2702000
+          },
+          {
+            "keygen": 2716000,
+            "encaps": 2710000,
+            "decaps": 2712000
+          },
+          {
+            "keygen": 2742000,
+            "encaps": 2715000,
+            "decaps": 2720000
+          },
+          {
+            "keygen": 2734000,
+            "encaps": 2722000,
+            "decaps": 2709000
+          },
+          {
+            "keygen": 2725000,
+            "encaps": 2726000,
+            "decaps": 2692000
+          },
+          {
+            "keygen": 2680000,
+            "encaps": 2695000,
+            "decaps": 2689000
+          },
+          {
+            "keygen": 2679000,
+            "encaps": 2720000,
+            "decaps": 2715000
+          },
+          {
+            "keygen": 2693000,
+            "encaps": 2668000,
+            "decaps": 2633000
+          },
+          {
+            "keygen": 2591000,
+            "encaps": 2606000,
+            "decaps": 2597000
+          },
+          {
+            "keygen": 2590000,
+            "encaps": 2696000,
+            "decaps": 2721000
+          },
+          {
+            "keygen": 2747000,
+            "encaps": 2659000,
+            "decaps": 2692000
+          },
+          {
+            "keygen": 2720000,
+            "encaps": 2703000,
+            "decaps": 2704000
+          },
+          {
+            "keygen": 2720000,
+            "encaps": 2663000,
+            "decaps": 2712000
+          },
+          {
+            "keygen": 2736000,
+            "encaps": 2740000,
+            "decaps": 2730000
+          },
+          {
+            "keygen": 2730000,
+            "encaps": 2745000,
+            "decaps": 2664000
+          },
+          {
+            "keygen": 2624000,
+            "encaps": 2641000,
+            "decaps": 2700000
+          },
+          {
+            "keygen": 2731000,
+            "encaps": 2743000,
+            "decaps": 2673000
+          },
+          {
+            "keygen": 2728000,
+            "encaps": 2732000,
+            "decaps": 2721000
+          },
+          {
+            "keygen": 2757000,
+            "encaps": 2761000,
+            "decaps": 2624000
+          },
+          {
+            "keygen": 2616000,
+            "encaps": 2689000,
+            "decaps": 2717000
+          },
+          {
+            "keygen": 2691000,
+            "encaps": 2718000,
+            "decaps": 2692000
+          },
+          {
+            "keygen": 2701000,
+            "encaps": 2726000,
+            "decaps": 2716000
+          },
+          {
+            "keygen": 2721000,
+            "encaps": 2716000,
+            "decaps": 2690000
+          },
+          {
+            "keygen": 2655000,
+            "encaps": 2628000,
+            "decaps": 2624000
+          },
+          {
+            "keygen": 2713000,
+            "encaps": 2727000,
+            "decaps": 2728000
+          },
+          {
+            "keygen": 2714000,
+            "encaps": 2719000,
+            "decaps": 2597000
+          },
+          {
+            "keygen": 2605000,
+            "encaps": 2632000,
+            "decaps": 2701000
+          }
+        ]
+      },
+      "raw_sha256": "b66b3a807ca52c32645ab05b01625ae415648d603d3419d6c9ff5a24eaf304de"
+    },
+    {
+      "key": "sign-26-batch-2",
+      "id": "sign-26",
+      "batch": 2,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "instance": "SQIsign2D-lvl2",
+      "operation": "sign",
+      "module": "sign-26/lib/libSQIsign2D-lvl2.so",
+      "module_sha256": "e1fca7bc74b440b9c5af701994c673e1ae008a5f1ea035c9383bbe96363a5eca",
+      "data": {
+        "schema": 1,
+        "validation": "pass",
+        "complete": true,
+        "sampling_policy": "fixed",
+        "scope": "pqforge-reference-api",
+        "unit": "ns",
+        "cycles": null,
+        "worker_threads": 1,
+        "id": "sign-26",
+        "instance": "SQIsign2D-lvl2",
+        "actual_backend": "Reference_Implementation",
+        "timer": "CLOCK_MONOTONIC_RAW",
+        "timer_resolution_ns": 42,
+        "type": 2,
+        "message_bytes": 56,
+        "message_bits": 448,
+        "samples": 30,
+        "measurements": [
+          {
+            "keygen": 50102334,
+            "sign": 78967917,
+            "verify": 11636583
+          },
+          {
+            "keygen": 55144584,
+            "sign": 90098916,
+            "verify": 10883167
+          },
+          {
+            "keygen": 52505292,
+            "sign": 83006208,
+            "verify": 10721875
+          },
+          {
+            "keygen": 52208834,
+            "sign": 72736375,
+            "verify": 11451709
+          },
+          {
+            "keygen": 56979625,
+            "sign": 70937083,
+            "verify": 10431375
+          },
+          {
+            "keygen": 46508459,
+            "sign": 82561000,
+            "verify": 10825209
+          },
+          {
+            "keygen": 53288125,
+            "sign": 83658458,
+            "verify": 12777042
+          },
+          {
+            "keygen": 54445791,
+            "sign": 77127542,
+            "verify": 9884208
+          },
+          {
+            "keygen": 54108500,
+            "sign": 78123958,
+            "verify": 10680167
+          },
+          {
+            "keygen": 59720500,
+            "sign": 112882875,
+            "verify": 11586750
+          },
+          {
+            "keygen": 48961875,
+            "sign": 1995186792,
+            "verify": 10899250
+          },
+          {
+            "keygen": 50056750,
+            "sign": 88778875,
+            "verify": 11547500
+          },
+          {
+            "keygen": 51653791,
+            "sign": 99178666,
+            "verify": 10815959
+          },
+          {
+            "keygen": 49259792,
+            "sign": 81541000,
+            "verify": 11251042
+          },
+          {
+            "keygen": 49285541,
+            "sign": 77290458,
+            "verify": 10928500
+          },
+          {
+            "keygen": 53888875,
+            "sign": 75271167,
+            "verify": 13030917
+          },
+          {
+            "keygen": 50708792,
+            "sign": 130412333,
+            "verify": 10957834
+          },
+          {
+            "keygen": 47779792,
+            "sign": 1888220333,
+            "verify": 11508750
+          },
+          {
+            "keygen": 57520125,
+            "sign": 82749958,
+            "verify": 11744125
+          },
+          {
+            "keygen": 61086833,
+            "sign": 79780042,
+            "verify": 10765709
+          },
+          {
+            "keygen": 70866500,
+            "sign": 94218417,
+            "verify": 10444791
+          },
+          {
+            "keygen": 49200417,
+            "sign": 1007112000,
+            "verify": 11491959
+          },
+          {
+            "keygen": 62479417,
+            "sign": 124597708,
+            "verify": 10756500
+          },
+          {
+            "keygen": 60228916,
+            "sign": 72329083,
+            "verify": 11074416
+          },
+          {
+            "keygen": 48562458,
+            "sign": 74719583,
+            "verify": 11639500
+          },
+          {
+            "keygen": 50561750,
+            "sign": 88867417,
+            "verify": 11644542
+          },
+          {
+            "keygen": 50310791,
+            "sign": 74234583,
+            "verify": 10048417
+          },
+          {
+            "keygen": 58243209,
+            "sign": 84084791,
+            "verify": 10809292
+          },
+          {
+            "keygen": 54271125,
+            "sign": 77100208,
+            "verify": 10941958
+          },
+          {
+            "keygen": 50827750,
+            "sign": 80622291,
+            "verify": 11552041
+          }
+        ],
+        "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID",
+        "cpu_timer_resolution_ns": 1000,
+        "seed_schedule": "original-48-byte-sample-index-v1",
+        "cpu_measurements": [
+          {
+            "keygen": 50045000,
+            "sign": 78774000,
+            "verify": 11630000
+          },
+          {
+            "keygen": 55075000,
+            "sign": 89968000,
+            "verify": 10882000
+          },
+          {
+            "keygen": 52485000,
+            "sign": 82826000,
+            "verify": 10714000
+          },
+          {
+            "keygen": 52189000,
+            "sign": 72732000,
+            "verify": 11453000
+          },
+          {
+            "keygen": 56966000,
+            "sign": 70923000,
+            "verify": 10431000
+          },
+          {
+            "keygen": 46494000,
+            "sign": 82504000,
+            "verify": 10823000
+          },
+          {
+            "keygen": 53280000,
+            "sign": 83587000,
+            "verify": 12767000
+          },
+          {
+            "keygen": 54208000,
+            "sign": 77115000,
+            "verify": 9885000
+          },
+          {
+            "keygen": 54092000,
+            "sign": 78106000,
+            "verify": 10681000
+          },
+          {
+            "keygen": 58774000,
+            "sign": 112860000,
+            "verify": 11582000
+          },
+          {
+            "keygen": 48949000,
+            "sign": 1946026000,
+            "verify": 10872000
+          },
+          {
+            "keygen": 49882000,
+            "sign": 88698000,
+            "verify": 11549000
+          },
+          {
+            "keygen": 51626000,
+            "sign": 99118000,
+            "verify": 10814000
+          },
+          {
+            "keygen": 49245000,
+            "sign": 81534000,
+            "verify": 11251000
+          },
+          {
+            "keygen": 49256000,
+            "sign": 77164000,
+            "verify": 10884000
+          },
+          {
+            "keygen": 53718000,
+            "sign": 75042000,
+            "verify": 12565000
+          },
+          {
+            "keygen": 50536000,
+            "sign": 130359000,
+            "verify": 10958000
+          },
+          {
+            "keygen": 47767000,
+            "sign": 1885384000,
+            "verify": 11496000
+          },
+          {
+            "keygen": 57490000,
+            "sign": 82688000,
+            "verify": 11739000
+          },
+          {
+            "keygen": 61075000,
+            "sign": 79762000,
+            "verify": 10766000
+          },
+          {
+            "keygen": 70860000,
+            "sign": 94201000,
+            "verify": 10445000
+          },
+          {
+            "keygen": 49077000,
+            "sign": 1004295000,
+            "verify": 11492000
+          },
+          {
+            "keygen": 62463000,
+            "sign": 124571000,
+            "verify": 10757000
+          },
+          {
+            "keygen": 59833000,
+            "sign": 72320000,
+            "verify": 11066000
+          },
+          {
+            "keygen": 48557000,
+            "sign": 74694000,
+            "verify": 11635000
+          },
+          {
+            "keygen": 50563000,
+            "sign": 88846000,
+            "verify": 11645000
+          },
+          {
+            "keygen": 50301000,
+            "sign": 74213000,
+            "verify": 10049000
+          },
+          {
+            "keygen": 58205000,
+            "sign": 84051000,
+            "verify": 10732000
+          },
+          {
+            "keygen": 54247000,
+            "sign": 77062000,
+            "verify": 10942000
+          },
+          {
+            "keygen": 50810000,
+            "sign": 80343000,
+            "verify": 11550000
+          }
+        ],
+        "public_case_fnv1a64": [
+          "5b406a793db79517",
+          "98418818383a5fb3",
+          "a52bbf10f38f17e0",
+          "0d646d9f0268d135",
+          "df543500a7569185",
+          "0a52a0a24aad3c7d",
+          "4019e1315733abfb",
+          "0f8075450e774a63",
+          "91a20c94ef53378b",
+          "df9df48512d6abf6",
+          "39480ec6cb66b54c",
+          "5f88482fbd92478a",
+          "06367481fb855abf",
+          "72360c3b86ffaa64",
+          "63234bf50573602d",
+          "3b021d3ab6203b44",
+          "83ca526bda6d328e",
+          "1ff7195ecb855b56",
+          "8b6a8bde5a791a2b",
+          "ae61c33641d574e8",
+          "4a1bc46277fc3743",
+          "bb81a55ceeb0d84b",
+          "6b1ba28a2bb711ea",
+          "29c4bc5abcdc8dfd",
+          "35a30149f376b7e3",
+          "07a1fb70a0e3a6ab",
+          "cc5b556ce721a502",
+          "2bbe7fb4d008f4d1",
+          "635ad8327c730c5a",
+          "b1c13c142e89bce6"
+        ]
+      },
+      "raw_sha256": "39c757f6859d631a763cee8c819b65268fa65c627d6c4d7ac033748a451528eb"
+    },
+    {
+      "key": "kem-12-batch-2",
+      "id": "kem-12",
+      "batch": 2,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "instance": "CTL-3329-2048",
+      "operation": "keygen",
+      "module": "kem-12/lib/libCTL-3329-2048.so",
+      "module_sha256": "9ddad1701674d20ff4dc5f832bc19e9d0953442e1717b99deb99fa69df810d9a",
+      "data": {
+        "schema": 1,
+        "validation": "pass",
+        "complete": true,
+        "sampling_policy": "fixed",
+        "scope": "pqforge-reference-api",
+        "unit": "ns",
+        "cycles": null,
+        "worker_threads": 1,
+        "id": "kem-12",
+        "instance": "CTL-3329-2048",
+        "actual_backend": "Reference_Implementation",
+        "timer": "CLOCK_MONOTONIC_RAW",
+        "timer_resolution_ns": 42,
+        "type": 1,
+        "message_bytes": 56,
+        "message_bits": 448,
+        "samples": 30,
+        "measurements": [
+          {
+            "keygen": 607171334,
+            "encaps": 2237000,
+            "decaps": 19079041
+          },
+          {
+            "keygen": 310738083,
+            "encaps": 2264333,
+            "decaps": 15808375
+          },
+          {
+            "keygen": 477878875,
+            "encaps": 2282250,
+            "decaps": 16070958
+          },
+          {
+            "keygen": 530488584,
+            "encaps": 2412750,
+            "decaps": 18520625
+          },
+          {
+            "keygen": 321401458,
+            "encaps": 2369542,
+            "decaps": 17667833
+          },
+          {
+            "keygen": 339735250,
+            "encaps": 2514375,
+            "decaps": 16659792
+          },
+          {
+            "keygen": 389183500,
+            "encaps": 2334459,
+            "decaps": 19000125
+          },
+          {
+            "keygen": 298536542,
+            "encaps": 2332833,
+            "decaps": 17749542
+          },
+          {
+            "keygen": 303453291,
+            "encaps": 2398042,
+            "decaps": 20425083
+          },
+          {
+            "keygen": 414117541,
+            "encaps": 2266291,
+            "decaps": 17833459
+          },
+          {
+            "keygen": 726104834,
+            "encaps": 2431209,
+            "decaps": 20716000
+          },
+          {
+            "keygen": 339972333,
+            "encaps": 2338375,
+            "decaps": 18942291
+          },
+          {
+            "keygen": 720577833,
+            "encaps": 2690209,
+            "decaps": 18807334
+          },
+          {
+            "keygen": 304458417,
+            "encaps": 2314167,
+            "decaps": 16278125
+          },
+          {
+            "keygen": 319177750,
+            "encaps": 2352458,
+            "decaps": 16256958
+          },
+          {
+            "keygen": 319091042,
+            "encaps": 2275125,
+            "decaps": 18071500
+          },
+          {
+            "keygen": 397612667,
+            "encaps": 2559125,
+            "decaps": 17407583
+          },
+          {
+            "keygen": 331793292,
+            "encaps": 2416000,
+            "decaps": 18610000
+          },
+          {
+            "keygen": 305880417,
+            "encaps": 2374709,
+            "decaps": 17775792
+          },
+          {
+            "keygen": 6067527208,
+            "encaps": 2280209,
+            "decaps": 18388000
+          },
+          {
+            "keygen": 359995541,
+            "encaps": 2332708,
+            "decaps": 18118125
+          },
+          {
+            "keygen": 309654208,
+            "encaps": 2275542,
+            "decaps": 16392625
+          },
+          {
+            "keygen": 701809000,
+            "encaps": 2314417,
+            "decaps": 19107375
+          },
+          {
+            "keygen": 670575250,
+            "encaps": 2443208,
+            "decaps": 16688167
+          },
+          {
+            "keygen": 294778458,
+            "encaps": 2333959,
+            "decaps": 17153375
+          },
+          {
+            "keygen": 300539750,
+            "encaps": 2419625,
+            "decaps": 16967333
+          },
+          {
+            "keygen": 305154458,
+            "encaps": 2348917,
+            "decaps": 16997291
+          },
+          {
+            "keygen": 337726584,
+            "encaps": 2306042,
+            "decaps": 17397459
+          },
+          {
+            "keygen": 467994083,
+            "encaps": 2303041,
+            "decaps": 17309042
+          },
+          {
+            "keygen": 286189833,
+            "encaps": 2303333,
+            "decaps": 18070584
+          }
+        ],
+        "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID",
+        "cpu_timer_resolution_ns": 1000,
+        "seed_schedule": "original-48-byte-sample-index-v1",
+        "cpu_measurements": [
+          {
+            "keygen": 606373000,
+            "encaps": 2237000,
+            "decaps": 19077000
+          },
+          {
+            "keygen": 310664000,
+            "encaps": 2264000,
+            "decaps": 15806000
+          },
+          {
+            "keygen": 477643000,
+            "encaps": 2282000,
+            "decaps": 16067000
+          },
+          {
+            "keygen": 529359000,
+            "encaps": 2413000,
+            "decaps": 18483000
+          },
+          {
+            "keygen": 320894000,
+            "encaps": 2370000,
+            "decaps": 17647000
+          },
+          {
+            "keygen": 338893000,
+            "encaps": 2515000,
+            "decaps": 16657000
+          },
+          {
+            "keygen": 388320000,
+            "encaps": 2334000,
+            "decaps": 18998000
+          },
+          {
+            "keygen": 297864000,
+            "encaps": 2334000,
+            "decaps": 17729000
+          },
+          {
+            "keygen": 302413000,
+            "encaps": 2399000,
+            "decaps": 20425000
+          },
+          {
+            "keygen": 413910000,
+            "encaps": 2267000,
+            "decaps": 17802000
+          },
+          {
+            "keygen": 725312000,
+            "encaps": 2432000,
+            "decaps": 20657000
+          },
+          {
+            "keygen": 339608000,
+            "encaps": 2338000,
+            "decaps": 18943000
+          },
+          {
+            "keygen": 719633000,
+            "encaps": 2648000,
+            "decaps": 18777000
+          },
+          {
+            "keygen": 304276000,
+            "encaps": 2315000,
+            "decaps": 16278000
+          },
+          {
+            "keygen": 317631000,
+            "encaps": 2335000,
+            "decaps": 16257000
+          },
+          {
+            "keygen": 318917000,
+            "encaps": 2276000,
+            "decaps": 18073000
+          },
+          {
+            "keygen": 397060000,
+            "encaps": 2513000,
+            "decaps": 17376000
+          },
+          {
+            "keygen": 323617000,
+            "encaps": 2390000,
+            "decaps": 18596000
+          },
+          {
+            "keygen": 305470000,
+            "encaps": 2355000,
+            "decaps": 17771000
+          },
+          {
+            "keygen": 6055204000,
+            "encaps": 2281000,
+            "decaps": 18388000
+          },
+          {
+            "keygen": 359629000,
+            "encaps": 2332000,
+            "decaps": 18118000
+          },
+          {
+            "keygen": 309425000,
+            "encaps": 2276000,
+            "decaps": 16383000
+          },
+          {
+            "keygen": 699698000,
+            "encaps": 2314000,
+            "decaps": 19028000
+          },
+          {
+            "keygen": 669870000,
+            "encaps": 2439000,
+            "decaps": 16689000
+          },
+          {
+            "keygen": 294518000,
+            "encaps": 2334000,
+            "decaps": 17140000
+          },
+          {
+            "keygen": 300281000,
+            "encaps": 2420000,
+            "decaps": 16967000
+          },
+          {
+            "keygen": 304882000,
+            "encaps": 2349000,
+            "decaps": 16995000
+          },
+          {
+            "keygen": 336826000,
+            "encaps": 2307000,
+            "decaps": 17370000
+          },
+          {
+            "keygen": 467475000,
+            "encaps": 2303000,
+            "decaps": 17293000
+          },
+          {
+            "keygen": 285931000,
+            "encaps": 2304000,
+            "decaps": 18068000
+          }
+        ],
+        "public_case_fnv1a64": [
+          "44488fd4df1c2518",
+          "add71fe4e2c067a7",
+          "e8930a7cd81bad81",
+          "b648899bcf48e03e",
+          "5b12a2237747ebc1",
+          "0773a1375834e5e1",
+          "d19383a6b9fffa9c",
+          "6530fdc71c4bdba5",
+          "381ba8968d99f84b",
+          "9ef6e0ef8c38a6cd",
+          "dd9cc7b6ebdf6985",
+          "ddc60d5754b69b99",
+          "2a6c9ba92e2a29d3",
+          "1f983d9df675c91b",
+          "da297608fb9bf39a",
+          "4d57c0422c3401ac",
+          "0564907a59fc5f46",
+          "6e2583f22c4442eb",
+          "44d3cb9dcf50c6ce",
+          "b009799b68b401b2",
+          "6c4c0fbdd7ca7ba4",
+          "de87ba5361a58add",
+          "9530ac3e96c77bb9",
+          "4e9ece02e5809e9f",
+          "f7702cebadf4753f",
+          "1c3497e4e3a77742",
+          "fb6d9cc3c58b3471",
+          "ffbf768ac4841d82",
+          "0d810a78cd99560a",
+          "45942f7c0d49aeec"
+        ]
+      },
+      "raw_sha256": "6d57b473a7b7a763ce69c794938a9ece4ae479849b3d1364ecd7f2968c8af86f"
+    },
+    {
+      "key": "sign-18-batch-2",
+      "id": "sign-18",
+      "batch": 2,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "instance": "Origami-256",
+      "operation": "sign",
+      "module": "sign-18/lib/libOrigami-256.so",
+      "module_sha256": "60a7c6318f023bf56ee39dfcf5443b006db9bc9e650d8edea619ce2a910ba46c",
+      "data": {
+        "schema": 1,
+        "validation": "pass",
+        "complete": true,
+        "sampling_policy": "fixed",
+        "scope": "pqforge-reference-api",
+        "unit": "ns",
+        "cycles": null,
+        "worker_threads": 1,
+        "id": "sign-18",
+        "instance": "Origami-256",
+        "actual_backend": "Reference_Implementation",
+        "timer": "CLOCK_MONOTONIC_RAW",
+        "timer_resolution_ns": 42,
+        "type": 2,
+        "message_bytes": 56,
+        "message_bits": 448,
+        "samples": 30,
+        "measurements": [
+          {
+            "keygen": 10998791,
+            "sign": 4479329958,
+            "verify": 193179167
+          },
+          {
+            "keygen": 11144791,
+            "sign": 4583269125,
+            "verify": 191805333
+          },
+          {
+            "keygen": 10929375,
+            "sign": 194886291,
+            "verify": 194573000
+          },
+          {
+            "keygen": 11490125,
+            "sign": 195187167,
+            "verify": 194322625
+          },
+          {
+            "keygen": 10910750,
+            "sign": 213813291,
+            "verify": 194543875
+          },
+          {
+            "keygen": 11021917,
+            "sign": 192651834,
+            "verify": 191646041
+          },
+          {
+            "keygen": 10870542,
+            "sign": 230227042,
+            "verify": 192234750
+          },
+          {
+            "keygen": 10816750,
+            "sign": 193525125,
+            "verify": 192225292
+          },
+          {
+            "keygen": 10961666,
+            "sign": 196057084,
+            "verify": 193720958
+          },
+          {
+            "keygen": 10910292,
+            "sign": 192716334,
+            "verify": 193188583
+          },
+          {
+            "keygen": 10983542,
+            "sign": 259298083,
+            "verify": 194226875
+          },
+          {
+            "keygen": 11143000,
+            "sign": 4442602666,
+            "verify": 190091583
+          },
+          {
+            "keygen": 10858500,
+            "sign": 193044583,
+            "verify": 192814250
+          },
+          {
+            "keygen": 11240500,
+            "sign": 193145083,
+            "verify": 200944792
+          },
+          {
+            "keygen": 10978041,
+            "sign": 4507168833,
+            "verify": 192773083
+          },
+          {
+            "keygen": 10964625,
+            "sign": 211167916,
+            "verify": 195697292
+          },
+          {
+            "keygen": 11118416,
+            "sign": 225231458,
+            "verify": 209833250
+          },
+          {
+            "keygen": 12201125,
+            "sign": 289110709,
+            "verify": 197144375
+          },
+          {
+            "keygen": 11083083,
+            "sign": 4531723833,
+            "verify": 189099375
+          },
+          {
+            "keygen": 10851500,
+            "sign": 219022459,
+            "verify": 195184500
+          },
+          {
+            "keygen": 10886667,
+            "sign": 194368375,
+            "verify": 197260000
+          },
+          {
+            "keygen": 12509750,
+            "sign": 201246041,
+            "verify": 197561458
+          },
+          {
+            "keygen": 11027042,
+            "sign": 196554334,
+            "verify": 192599875
+          },
+          {
+            "keygen": 10912750,
+            "sign": 191135042,
+            "verify": 191195833
+          },
+          {
+            "keygen": 10972958,
+            "sign": 213378709,
+            "verify": 195645917
+          },
+          {
+            "keygen": 10957834,
+            "sign": 191572959,
+            "verify": 188266125
+          },
+          {
+            "keygen": 11752834,
+            "sign": 191594500,
+            "verify": 192844375
+          },
+          {
+            "keygen": 11029500,
+            "sign": 195034000,
+            "verify": 192484042
+          },
+          {
+            "keygen": 10941625,
+            "sign": 240332000,
+            "verify": 189826792
+          },
+          {
+            "keygen": 11032166,
+            "sign": 198490000,
+            "verify": 194325625
+          }
+        ],
+        "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID",
+        "cpu_timer_resolution_ns": 1000,
+        "seed_schedule": "original-48-byte-sample-index-v1",
+        "cpu_measurements": [
+          {
+            "keygen": 10999000,
+            "sign": 4468796000,
+            "verify": 192737000
+          },
+          {
+            "keygen": 11058000,
+            "sign": 4577180000,
+            "verify": 191610000
+          },
+          {
+            "keygen": 10932000,
+            "sign": 194787000,
+            "verify": 194364000
+          },
+          {
+            "keygen": 11488000,
+            "sign": 194974000,
+            "verify": 193858000
+          },
+          {
+            "keygen": 10913000,
+            "sign": 213640000,
+            "verify": 194358000
+          },
+          {
+            "keygen": 11025000,
+            "sign": 192508000,
+            "verify": 191551000
+          },
+          {
+            "keygen": 10871000,
+            "sign": 229837000,
+            "verify": 192117000
+          },
+          {
+            "keygen": 10819000,
+            "sign": 193430000,
+            "verify": 191865000
+          },
+          {
+            "keygen": 10963000,
+            "sign": 195835000,
+            "verify": 193657000
+          },
+          {
+            "keygen": 10913000,
+            "sign": 192655000,
+            "verify": 192280000
+          },
+          {
+            "keygen": 10986000,
+            "sign": 258956000,
+            "verify": 194124000
+          },
+          {
+            "keygen": 11101000,
+            "sign": 4437717000,
+            "verify": 189837000
+          },
+          {
+            "keygen": 10861000,
+            "sign": 192835000,
+            "verify": 192746000
+          },
+          {
+            "keygen": 11196000,
+            "sign": 192942000,
+            "verify": 197727000
+          },
+          {
+            "keygen": 10960000,
+            "sign": 4483783000,
+            "verify": 192689000
+          },
+          {
+            "keygen": 10966000,
+            "sign": 209466000,
+            "verify": 194513000
+          },
+          {
+            "keygen": 11120000,
+            "sign": 224442000,
+            "verify": 199885000
+          },
+          {
+            "keygen": 12203000,
+            "sign": 277867000,
+            "verify": 196915000
+          },
+          {
+            "keygen": 11085000,
+            "sign": 4501222000,
+            "verify": 188993000
+          },
+          {
+            "keygen": 10853000,
+            "sign": 218910000,
+            "verify": 195169000
+          },
+          {
+            "keygen": 10888000,
+            "sign": 194020000,
+            "verify": 196749000
+          },
+          {
+            "keygen": 11704000,
+            "sign": 199202000,
+            "verify": 196537000
+          },
+          {
+            "keygen": 11026000,
+            "sign": 196429000,
+            "verify": 191488000
+          },
+          {
+            "keygen": 10915000,
+            "sign": 191122000,
+            "verify": 191160000
+          },
+          {
+            "keygen": 10977000,
+            "sign": 212294000,
+            "verify": 195613000
+          },
+          {
+            "keygen": 10920000,
+            "sign": 191562000,
+            "verify": 188250000
+          },
+          {
+            "keygen": 11744000,
+            "sign": 191566000,
+            "verify": 192760000
+          },
+          {
+            "keygen": 11004000,
+            "sign": 194647000,
+            "verify": 191014000
+          },
+          {
+            "keygen": 10947000,
+            "sign": 240232000,
+            "verify": 189815000
+          },
+          {
+            "keygen": 11034000,
+            "sign": 198328000,
+            "verify": 194305000
+          }
+        ],
+        "public_case_fnv1a64": [
+          "ce5bbbe1093a3ed3",
+          "9d61f6b43218bd23",
+          "41c7e51d63cef388",
+          "a4dc80743b47accd",
+          "7ef87496c9937068",
+          "734576529b9e3514",
+          "a0c25a750948065a",
+          "0a07cba7705d4c76",
+          "24322a3f18c2aeb8",
+          "1853ab1cdaf2eefc",
+          "b85361a227b36182",
+          "7af861e501635ca1",
+          "ce1bebe274a117d5",
+          "1510b2c768202fcb",
+          "4b004e68799b36e5",
+          "af884ae8ab615710",
+          "f3b8d1ffa776dc62",
+          "7c79ce54cf4bdae8",
+          "3d5784eb68838377",
+          "875ce77c63991cb2",
+          "b109ca41da13b94e",
+          "41aede1dab3103e3",
+          "4552a0681530dbd1",
+          "2fae3c77d37a32c1",
+          "21d2d389f819e745",
+          "e37824ae869d9133",
+          "9a7b8b9d28ff5e2a",
+          "5aa169c478020fbc",
+          "a4171492a8a37dbe",
+          "429f0863d2372c57"
+        ]
+      },
+      "raw_sha256": "2fb2cfe202aa36e3269be80bd6723ab9719c883f647a2e892fcbb0b3c1f6ffee"
+    },
+    {
+      "key": "scloudplus-ngcc2026-128-aes-batch-2",
+      "id": "scloudplus-ngcc2026-128-aes",
+      "batch": 2,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "instance": "scloudplus-ngcc2026-128-aes",
+      "operation": "decaps",
+      "module": null,
+      "module_sha256": null,
+      "data": {
+        "timer": "CLOCK_MONOTONIC_RAW",
+        "timer_resolution_ns": 42,
+        "schema": 1,
+        "version": "0.2.0-dev",
+        "algorithm": "scloudplus-ngcc2026-128-aes",
+        "requested_backend": "scalar",
+        "actual_backend": "scalar",
+        "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+        "architecture": "arm64",
+        "scope": "evp-api",
+        "rng": "OpenSSL host RAND_bytes_ex",
+        "threads": 1,
+        "warmup": 1,
+        "samples": 30,
+        "unit": "ns",
+        "public_key_bytes": 6096,
+        "ciphertext_bytes": 6160,
+        "validation": "pass",
+        "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+        "secret_key_bytes": 7440,
+        "shared_secret_bytes": 16,
+        "cpu": "Apple M4 Pro",
+        "os": "Darwin",
+        "os_release": "25.5.0",
+        "build_type": "Release",
+        "base_c_flags": " -O3 -DNDEBUG",
+        "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+        "environment": "single-thread-unpinned-outlier-recheck",
+        "affinity": "unbound",
+        "cache": "fresh key per sample",
+        "scalar_vectorization": "disabled",
+        "hardware_cycles": null,
+        "measurements": [
+          {
+            "keygen": 2634084,
+            "encaps": 2653250,
+            "decaps": 2634083
+          },
+          {
+            "keygen": 2633208,
+            "encaps": 2637208,
+            "decaps": 2663834
+          },
+          {
+            "keygen": 2657958,
+            "encaps": 2638833,
+            "decaps": 2600458
+          },
+          {
+            "keygen": 2594416,
+            "encaps": 2635000,
+            "decaps": 2650583
+          },
+          {
+            "keygen": 2604291,
+            "encaps": 2611500,
+            "decaps": 2627500
+          },
+          {
+            "keygen": 2594458,
+            "encaps": 2611958,
+            "decaps": 2610959
+          },
+          {
+            "keygen": 2590917,
+            "encaps": 2603750,
+            "decaps": 2608417
+          },
+          {
+            "keygen": 2598917,
+            "encaps": 2603542,
+            "decaps": 2599458
+          },
+          {
+            "keygen": 2632959,
+            "encaps": 2613208,
+            "decaps": 2600791
+          },
+          {
+            "keygen": 2584250,
+            "encaps": 2606958,
+            "decaps": 2612083
+          },
+          {
+            "keygen": 2616000,
+            "encaps": 2630416,
+            "decaps": 2601000
+          },
+          {
+            "keygen": 2619458,
+            "encaps": 2613500,
+            "decaps": 2602750
+          },
+          {
+            "keygen": 2599417,
+            "encaps": 2643750,
+            "decaps": 2608208
+          },
+          {
+            "keygen": 2594875,
+            "encaps": 2612042,
+            "decaps": 2599541
+          },
+          {
+            "keygen": 2587375,
+            "encaps": 2622709,
+            "decaps": 2595042
+          },
+          {
+            "keygen": 2589125,
+            "encaps": 2607750,
+            "decaps": 2604167
+          },
+          {
+            "keygen": 2588500,
+            "encaps": 2607500,
+            "decaps": 2610000
+          },
+          {
+            "keygen": 2597125,
+            "encaps": 2602917,
+            "decaps": 2603792
+          },
+          {
+            "keygen": 2594792,
+            "encaps": 2610917,
+            "decaps": 2608666
+          },
+          {
+            "keygen": 2593583,
+            "encaps": 2607541,
+            "decaps": 2611084
+          },
+          {
+            "keygen": 2589875,
+            "encaps": 2607333,
+            "decaps": 2637417
+          },
+          {
+            "keygen": 2585334,
+            "encaps": 2601750,
+            "decaps": 2615375
+          },
+          {
+            "keygen": 2596125,
+            "encaps": 2606375,
+            "decaps": 2595459
+          },
+          {
+            "keygen": 2588125,
+            "encaps": 2633083,
+            "decaps": 2602917
+          },
+          {
+            "keygen": 2632708,
+            "encaps": 2604959,
+            "decaps": 2600250
+          },
+          {
+            "keygen": 2613333,
+            "encaps": 2605750,
+            "decaps": 2604208
+          },
+          {
+            "keygen": 2602083,
+            "encaps": 2614875,
+            "decaps": 2599583
+          },
+          {
+            "keygen": 2589833,
+            "encaps": 2603834,
+            "decaps": 2598916
+          },
+          {
+            "keygen": 2593250,
+            "encaps": 2608792,
+            "decaps": 2603084
+          },
+          {
+            "keygen": 2585958,
+            "encaps": 2676791,
+            "decaps": 2609084
+          }
+        ],
+        "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID",
+        "cpu_timer_resolution_ns": 1000,
+        "cpu_measurements": [
+          {
+            "keygen": 2636000,
+            "encaps": 2654000,
+            "decaps": 2634000
+          },
+          {
+            "keygen": 2633000,
+            "encaps": 2637000,
+            "decaps": 2664000
+          },
+          {
+            "keygen": 2658000,
+            "encaps": 2639000,
+            "decaps": 2601000
+          },
+          {
+            "keygen": 2595000,
+            "encaps": 2635000,
+            "decaps": 2651000
+          },
+          {
+            "keygen": 2604000,
+            "encaps": 2612000,
+            "decaps": 2628000
+          },
+          {
+            "keygen": 2595000,
+            "encaps": 2612000,
+            "decaps": 2612000
+          },
+          {
+            "keygen": 2592000,
+            "encaps": 2604000,
+            "decaps": 2609000
+          },
+          {
+            "keygen": 2599000,
+            "encaps": 2604000,
+            "decaps": 2600000
+          },
+          {
+            "keygen": 2634000,
+            "encaps": 2615000,
+            "decaps": 2600000
+          },
+          {
+            "keygen": 2584000,
+            "encaps": 2608000,
+            "decaps": 2613000
+          },
+          {
+            "keygen": 2610000,
+            "encaps": 2631000,
+            "decaps": 2601000
+          },
+          {
+            "keygen": 2620000,
+            "encaps": 2614000,
+            "decaps": 2603000
+          },
+          {
+            "keygen": 2601000,
+            "encaps": 2644000,
+            "decaps": 2609000
+          },
+          {
+            "keygen": 2596000,
+            "encaps": 2612000,
+            "decaps": 2601000
+          },
+          {
+            "keygen": 2588000,
+            "encaps": 2622000,
+            "decaps": 2595000
+          },
+          {
+            "keygen": 2589000,
+            "encaps": 2608000,
+            "decaps": 2605000
+          },
+          {
+            "keygen": 2589000,
+            "encaps": 2607000,
+            "decaps": 2610000
+          },
+          {
+            "keygen": 2597000,
+            "encaps": 2602000,
+            "decaps": 2603000
+          },
+          {
+            "keygen": 2595000,
+            "encaps": 2611000,
+            "decaps": 2609000
+          },
+          {
+            "keygen": 2594000,
+            "encaps": 2609000,
+            "decaps": 2611000
+          },
+          {
+            "keygen": 2589000,
+            "encaps": 2607000,
+            "decaps": 2637000
+          },
+          {
+            "keygen": 2586000,
+            "encaps": 2602000,
+            "decaps": 2616000
+          },
+          {
+            "keygen": 2597000,
+            "encaps": 2607000,
+            "decaps": 2595000
+          },
+          {
+            "keygen": 2589000,
+            "encaps": 2633000,
+            "decaps": 2603000
+          },
+          {
+            "keygen": 2623000,
+            "encaps": 2605000,
+            "decaps": 2600000
+          },
+          {
+            "keygen": 2613000,
+            "encaps": 2607000,
+            "decaps": 2604000
+          },
+          {
+            "keygen": 2603000,
+            "encaps": 2615000,
+            "decaps": 2599000
+          },
+          {
+            "keygen": 2589000,
+            "encaps": 2604000,
+            "decaps": 2599000
+          },
+          {
+            "keygen": 2594000,
+            "encaps": 2609000,
+            "decaps": 2603000
+          },
+          {
+            "keygen": 2586000,
+            "encaps": 2677000,
+            "decaps": 2609000
+          }
+        ]
+      },
+      "raw_sha256": "b7033fbbf631ab84a0d949a08fe3b2382b73a8bc7609db8bc8fa48515803797d"
+    },
+    {
+      "key": "sign-26-batch-3",
+      "id": "sign-26",
+      "batch": 3,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "instance": "SQIsign2D-lvl2",
+      "operation": "sign",
+      "module": "sign-26/lib/libSQIsign2D-lvl2.so",
+      "module_sha256": "e1fca7bc74b440b9c5af701994c673e1ae008a5f1ea035c9383bbe96363a5eca",
+      "data": {
+        "schema": 1,
+        "validation": "pass",
+        "complete": true,
+        "sampling_policy": "fixed",
+        "scope": "pqforge-reference-api",
+        "unit": "ns",
+        "cycles": null,
+        "worker_threads": 1,
+        "id": "sign-26",
+        "instance": "SQIsign2D-lvl2",
+        "actual_backend": "Reference_Implementation",
+        "timer": "CLOCK_MONOTONIC_RAW",
+        "timer_resolution_ns": 42,
+        "type": 2,
+        "message_bytes": 56,
+        "message_bits": 448,
+        "samples": 30,
+        "measurements": [
+          {
+            "keygen": 48837042,
+            "sign": 76298375,
+            "verify": 11406792
+          },
+          {
+            "keygen": 55590583,
+            "sign": 88328166,
+            "verify": 10877917
+          },
+          {
+            "keygen": 51981542,
+            "sign": 81046833,
+            "verify": 10551833
+          },
+          {
+            "keygen": 52270458,
+            "sign": 72242000,
+            "verify": 11502958
+          },
+          {
+            "keygen": 56656042,
+            "sign": 71546000,
+            "verify": 10633583
+          },
+          {
+            "keygen": 47156792,
+            "sign": 84071792,
+            "verify": 12015084
+          },
+          {
+            "keygen": 53652959,
+            "sign": 84903792,
+            "verify": 12935833
+          },
+          {
+            "keygen": 53449250,
+            "sign": 78730292,
+            "verify": 10092417
+          },
+          {
+            "keygen": 54313750,
+            "sign": 78546667,
+            "verify": 10889792
+          },
+          {
+            "keygen": 58396458,
+            "sign": 112945666,
+            "verify": 11646250
+          },
+          {
+            "keygen": 49028250,
+            "sign": 1933829833,
+            "verify": 10792958
+          },
+          {
+            "keygen": 49580334,
+            "sign": 89221208,
+            "verify": 11490375
+          },
+          {
+            "keygen": 51943625,
+            "sign": 101487667,
+            "verify": 11156916
+          },
+          {
+            "keygen": 49814750,
+            "sign": 83652834,
+            "verify": 11025541
+          },
+          {
+            "keygen": 49900500,
+            "sign": 78080750,
+            "verify": 11060541
+          },
+          {
+            "keygen": 53914334,
+            "sign": 74862541,
+            "verify": 12347709
+          },
+          {
+            "keygen": 50819625,
+            "sign": 130959834,
+            "verify": 11096458
+          },
+          {
+            "keygen": 48004166,
+            "sign": 1908241125,
+            "verify": 11901084
+          },
+          {
+            "keygen": 58502292,
+            "sign": 83382000,
+            "verify": 11680667
+          },
+          {
+            "keygen": 61507167,
+            "sign": 79998834,
+            "verify": 11284958
+          },
+          {
+            "keygen": 71540042,
+            "sign": 94072667,
+            "verify": 10460292
+          },
+          {
+            "keygen": 48520542,
+            "sign": 1030458875,
+            "verify": 11722375
+          },
+          {
+            "keygen": 84268875,
+            "sign": 130491167,
+            "verify": 11472708
+          },
+          {
+            "keygen": 59957000,
+            "sign": 73622083,
+            "verify": 11128417
+          },
+          {
+            "keygen": 48984125,
+            "sign": 75888666,
+            "verify": 11705542
+          },
+          {
+            "keygen": 53896542,
+            "sign": 90586750,
+            "verify": 12251500
+          },
+          {
+            "keygen": 50258792,
+            "sign": 74131292,
+            "verify": 10044625
+          },
+          {
+            "keygen": 58081541,
+            "sign": 84051000,
+            "verify": 10266500
+          },
+          {
+            "keygen": 54209959,
+            "sign": 76903292,
+            "verify": 10997458
+          },
+          {
+            "keygen": 50733542,
+            "sign": 79608416,
+            "verify": 11673542
+          }
+        ],
+        "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID",
+        "cpu_timer_resolution_ns": 1000,
+        "seed_schedule": "original-48-byte-sample-index-v1",
+        "cpu_measurements": [
+          {
+            "keygen": 48834000,
+            "sign": 76293000,
+            "verify": 11407000
+          },
+          {
+            "keygen": 55574000,
+            "sign": 88309000,
+            "verify": 10879000
+          },
+          {
+            "keygen": 51975000,
+            "sign": 81048000,
+            "verify": 10552000
+          },
+          {
+            "keygen": 52254000,
+            "sign": 72234000,
+            "verify": 11504000
+          },
+          {
+            "keygen": 56657000,
+            "sign": 71508000,
+            "verify": 10590000
+          },
+          {
+            "keygen": 47084000,
+            "sign": 83915000,
+            "verify": 11125000
+          },
+          {
+            "keygen": 53605000,
+            "sign": 84813000,
+            "verify": 12931000
+          },
+          {
+            "keygen": 53390000,
+            "sign": 78644000,
+            "verify": 10074000
+          },
+          {
+            "keygen": 54277000,
+            "sign": 78491000,
+            "verify": 10886000
+          },
+          {
+            "keygen": 58390000,
+            "sign": 112922000,
+            "verify": 11647000
+          },
+          {
+            "keygen": 49009000,
+            "sign": 1933349000,
+            "verify": 10785000
+          },
+          {
+            "keygen": 49583000,
+            "sign": 89183000,
+            "verify": 11490000
+          },
+          {
+            "keygen": 51945000,
+            "sign": 100220000,
+            "verify": 11139000
+          },
+          {
+            "keygen": 49789000,
+            "sign": 83640000,
+            "verify": 11012000
+          },
+          {
+            "keygen": 49902000,
+            "sign": 78074000,
+            "verify": 11062000
+          },
+          {
+            "keygen": 53891000,
+            "sign": 74859000,
+            "verify": 12349000
+          },
+          {
+            "keygen": 50820000,
+            "sign": 130937000,
+            "verify": 11096000
+          },
+          {
+            "keygen": 48006000,
+            "sign": 1903713000,
+            "verify": 11881000
+          },
+          {
+            "keygen": 58403000,
+            "sign": 83197000,
+            "verify": 11672000
+          },
+          {
+            "keygen": 61477000,
+            "sign": 79987000,
+            "verify": 11008000
+          },
+          {
+            "keygen": 71294000,
+            "sign": 94058000,
+            "verify": 10446000
+          },
+          {
+            "keygen": 48521000,
+            "sign": 1020543000,
+            "verify": 11723000
+          },
+          {
+            "keygen": 73797000,
+            "sign": 128421000,
+            "verify": 11317000
+          },
+          {
+            "keygen": 59812000,
+            "sign": 73175000,
+            "verify": 11109000
+          },
+          {
+            "keygen": 48955000,
+            "sign": 75512000,
+            "verify": 11706000
+          },
+          {
+            "keygen": 53293000,
+            "sign": 90172000,
+            "verify": 12044000
+          },
+          {
+            "keygen": 50219000,
+            "sign": 74114000,
+            "verify": 10041000
+          },
+          {
+            "keygen": 58075000,
+            "sign": 84043000,
+            "verify": 10267000
+          },
+          {
+            "keygen": 54197000,
+            "sign": 76900000,
+            "verify": 10998000
+          },
+          {
+            "keygen": 50713000,
+            "sign": 79553000,
+            "verify": 11666000
+          }
+        ],
+        "public_case_fnv1a64": [
+          "5b406a793db79517",
+          "98418818383a5fb3",
+          "a52bbf10f38f17e0",
+          "0d646d9f0268d135",
+          "df543500a7569185",
+          "0a52a0a24aad3c7d",
+          "4019e1315733abfb",
+          "0f8075450e774a63",
+          "91a20c94ef53378b",
+          "df9df48512d6abf6",
+          "39480ec6cb66b54c",
+          "5f88482fbd92478a",
+          "06367481fb855abf",
+          "72360c3b86ffaa64",
+          "63234bf50573602d",
+          "3b021d3ab6203b44",
+          "83ca526bda6d328e",
+          "1ff7195ecb855b56",
+          "8b6a8bde5a791a2b",
+          "ae61c33641d574e8",
+          "4a1bc46277fc3743",
+          "bb81a55ceeb0d84b",
+          "6b1ba28a2bb711ea",
+          "29c4bc5abcdc8dfd",
+          "35a30149f376b7e3",
+          "07a1fb70a0e3a6ab",
+          "cc5b556ce721a502",
+          "2bbe7fb4d008f4d1",
+          "635ad8327c730c5a",
+          "b1c13c142e89bce6"
+        ]
+      },
+      "raw_sha256": "eff8008f2d70e037bb133b215bfa27809729bcea0c2b264777d04b442d4a5b47"
+    },
+    {
+      "key": "kem-12-batch-3",
+      "id": "kem-12",
+      "batch": 3,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "instance": "CTL-3329-2048",
+      "operation": "keygen",
+      "module": "kem-12/lib/libCTL-3329-2048.so",
+      "module_sha256": "9ddad1701674d20ff4dc5f832bc19e9d0953442e1717b99deb99fa69df810d9a",
+      "data": {
+        "schema": 1,
+        "validation": "pass",
+        "complete": true,
+        "sampling_policy": "fixed",
+        "scope": "pqforge-reference-api",
+        "unit": "ns",
+        "cycles": null,
+        "worker_threads": 1,
+        "id": "kem-12",
+        "instance": "CTL-3329-2048",
+        "actual_backend": "Reference_Implementation",
+        "timer": "CLOCK_MONOTONIC_RAW",
+        "timer_resolution_ns": 42,
+        "type": 1,
+        "message_bytes": 56,
+        "message_bits": 448,
+        "samples": 30,
+        "measurements": [
+          {
+            "keygen": 606334542,
+            "encaps": 2309500,
+            "decaps": 20845875
+          },
+          {
+            "keygen": 311993791,
+            "encaps": 2273750,
+            "decaps": 17104667
+          },
+          {
+            "keygen": 480725125,
+            "encaps": 2304208,
+            "decaps": 18363417
+          },
+          {
+            "keygen": 523335042,
+            "encaps": 2341583,
+            "decaps": 17710417
+          },
+          {
+            "keygen": 315866167,
+            "encaps": 2405541,
+            "decaps": 20339750
+          },
+          {
+            "keygen": 334818041,
+            "encaps": 2345167,
+            "decaps": 18945375
+          },
+          {
+            "keygen": 382834375,
+            "encaps": 2353208,
+            "decaps": 18484542
+          },
+          {
+            "keygen": 296491875,
+            "encaps": 2254125,
+            "decaps": 19118834
+          },
+          {
+            "keygen": 304259416,
+            "encaps": 2294292,
+            "decaps": 18748625
+          },
+          {
+            "keygen": 416972375,
+            "encaps": 2288958,
+            "decaps": 16385791
+          },
+          {
+            "keygen": 727231833,
+            "encaps": 2362500,
+            "decaps": 18776750
+          },
+          {
+            "keygen": 340282542,
+            "encaps": 2125334,
+            "decaps": 17178834
+          },
+          {
+            "keygen": 728876583,
+            "encaps": 2326083,
+            "decaps": 17457625
+          },
+          {
+            "keygen": 304611416,
+            "encaps": 2320000,
+            "decaps": 18922000
+          },
+          {
+            "keygen": 321456083,
+            "encaps": 2235833,
+            "decaps": 18664708
+          },
+          {
+            "keygen": 320049792,
+            "encaps": 2272208,
+            "decaps": 16334125
+          },
+          {
+            "keygen": 405926625,
+            "encaps": 2351750,
+            "decaps": 20503959
+          },
+          {
+            "keygen": 317127791,
+            "encaps": 2268666,
+            "decaps": 19945083
+          },
+          {
+            "keygen": 301717333,
+            "encaps": 2316750,
+            "decaps": 16214959
+          },
+          {
+            "keygen": 6053893375,
+            "encaps": 2289667,
+            "decaps": 17683833
+          },
+          {
+            "keygen": 363396542,
+            "encaps": 2326541,
+            "decaps": 17821958
+          },
+          {
+            "keygen": 322096125,
+            "encaps": 2383167,
+            "decaps": 18146292
+          },
+          {
+            "keygen": 703289959,
+            "encaps": 2460333,
+            "decaps": 19396208
+          },
+          {
+            "keygen": 669094875,
+            "encaps": 2334833,
+            "decaps": 19653416
+          },
+          {
+            "keygen": 293300917,
+            "encaps": 2341000,
+            "decaps": 20112041
+          },
+          {
+            "keygen": 300640417,
+            "encaps": 2337417,
+            "decaps": 17710291
+          },
+          {
+            "keygen": 296278583,
+            "encaps": 2270333,
+            "decaps": 16118708
+          },
+          {
+            "keygen": 332941958,
+            "encaps": 2438583,
+            "decaps": 17092625
+          },
+          {
+            "keygen": 466568291,
+            "encaps": 2278375,
+            "decaps": 18919083
+          },
+          {
+            "keygen": 285167959,
+            "encaps": 2329834,
+            "decaps": 18104166
+          }
+        ],
+        "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID",
+        "cpu_timer_resolution_ns": 1000,
+        "seed_schedule": "original-48-byte-sample-index-v1",
+        "cpu_measurements": [
+          {
+            "keygen": 606047000,
+            "encaps": 2310000,
+            "decaps": 20446000
+          },
+          {
+            "keygen": 311826000,
+            "encaps": 2274000,
+            "decaps": 17094000
+          },
+          {
+            "keygen": 480252000,
+            "encaps": 2304000,
+            "decaps": 18356000
+          },
+          {
+            "keygen": 522805000,
+            "encaps": 2342000,
+            "decaps": 17705000
+          },
+          {
+            "keygen": 315782000,
+            "encaps": 2406000,
+            "decaps": 20339000
+          },
+          {
+            "keygen": 333080000,
+            "encaps": 2346000,
+            "decaps": 18946000
+          },
+          {
+            "keygen": 382256000,
+            "encaps": 2353000,
+            "decaps": 18485000
+          },
+          {
+            "keygen": 296189000,
+            "encaps": 2254000,
+            "decaps": 19066000
+          },
+          {
+            "keygen": 303196000,
+            "encaps": 2295000,
+            "decaps": 18729000
+          },
+          {
+            "keygen": 416547000,
+            "encaps": 2290000,
+            "decaps": 16386000
+          },
+          {
+            "keygen": 726330000,
+            "encaps": 2362000,
+            "decaps": 18777000
+          },
+          {
+            "keygen": 339518000,
+            "encaps": 2126000,
+            "decaps": 17168000
+          },
+          {
+            "keygen": 724278000,
+            "encaps": 2327000,
+            "decaps": 17456000
+          },
+          {
+            "keygen": 304228000,
+            "encaps": 2320000,
+            "decaps": 18922000
+          },
+          {
+            "keygen": 321115000,
+            "encaps": 2236000,
+            "decaps": 18665000
+          },
+          {
+            "keygen": 319850000,
+            "encaps": 2273000,
+            "decaps": 16244000
+          },
+          {
+            "keygen": 405600000,
+            "encaps": 2352000,
+            "decaps": 20498000
+          },
+          {
+            "keygen": 316745000,
+            "encaps": 2270000,
+            "decaps": 19937000
+          },
+          {
+            "keygen": 301522000,
+            "encaps": 2318000,
+            "decaps": 16196000
+          },
+          {
+            "keygen": 6043621000,
+            "encaps": 2290000,
+            "decaps": 17684000
+          },
+          {
+            "keygen": 362481000,
+            "encaps": 2326000,
+            "decaps": 17000000
+          },
+          {
+            "keygen": 317538000,
+            "encaps": 2383000,
+            "decaps": 18128000
+          },
+          {
+            "keygen": 702626000,
+            "encaps": 2461000,
+            "decaps": 19369000
+          },
+          {
+            "keygen": 668542000,
+            "encaps": 2335000,
+            "decaps": 19644000
+          },
+          {
+            "keygen": 292927000,
+            "encaps": 2341000,
+            "decaps": 20097000
+          },
+          {
+            "keygen": 300542000,
+            "encaps": 2338000,
+            "decaps": 17699000
+          },
+          {
+            "keygen": 295312000,
+            "encaps": 2271000,
+            "decaps": 16116000
+          },
+          {
+            "keygen": 331593000,
+            "encaps": 2432000,
+            "decaps": 17064000
+          },
+          {
+            "keygen": 466258000,
+            "encaps": 2278000,
+            "decaps": 18891000
+          },
+          {
+            "keygen": 285053000,
+            "encaps": 2330000,
+            "decaps": 18101000
+          }
+        ],
+        "public_case_fnv1a64": [
+          "44488fd4df1c2518",
+          "add71fe4e2c067a7",
+          "e8930a7cd81bad81",
+          "b648899bcf48e03e",
+          "5b12a2237747ebc1",
+          "0773a1375834e5e1",
+          "d19383a6b9fffa9c",
+          "6530fdc71c4bdba5",
+          "381ba8968d99f84b",
+          "9ef6e0ef8c38a6cd",
+          "dd9cc7b6ebdf6985",
+          "ddc60d5754b69b99",
+          "2a6c9ba92e2a29d3",
+          "1f983d9df675c91b",
+          "da297608fb9bf39a",
+          "4d57c0422c3401ac",
+          "0564907a59fc5f46",
+          "6e2583f22c4442eb",
+          "44d3cb9dcf50c6ce",
+          "b009799b68b401b2",
+          "6c4c0fbdd7ca7ba4",
+          "de87ba5361a58add",
+          "9530ac3e96c77bb9",
+          "4e9ece02e5809e9f",
+          "f7702cebadf4753f",
+          "1c3497e4e3a77742",
+          "fb6d9cc3c58b3471",
+          "ffbf768ac4841d82",
+          "0d810a78cd99560a",
+          "45942f7c0d49aeec"
+        ]
+      },
+      "raw_sha256": "7b7a98f9ee8800a47f9c9ca7912bafe782165b8585fce4a193390dae3ff5872a"
+    },
+    {
+      "key": "sign-18-batch-3",
+      "id": "sign-18",
+      "batch": 3,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "instance": "Origami-256",
+      "operation": "sign",
+      "module": "sign-18/lib/libOrigami-256.so",
+      "module_sha256": "60a7c6318f023bf56ee39dfcf5443b006db9bc9e650d8edea619ce2a910ba46c",
+      "data": {
+        "schema": 1,
+        "validation": "pass",
+        "complete": true,
+        "sampling_policy": "fixed",
+        "scope": "pqforge-reference-api",
+        "unit": "ns",
+        "cycles": null,
+        "worker_threads": 1,
+        "id": "sign-18",
+        "instance": "Origami-256",
+        "actual_backend": "Reference_Implementation",
+        "timer": "CLOCK_MONOTONIC_RAW",
+        "timer_resolution_ns": 42,
+        "type": 2,
+        "message_bytes": 56,
+        "message_bits": 448,
+        "samples": 30,
+        "measurements": [
+          {
+            "keygen": 10899750,
+            "sign": 4423548833,
+            "verify": 195218750
+          },
+          {
+            "keygen": 11613375,
+            "sign": 4578619375,
+            "verify": 191608375
+          },
+          {
+            "keygen": 11480709,
+            "sign": 193539208,
+            "verify": 192330750
+          },
+          {
+            "keygen": 10799583,
+            "sign": 194066167,
+            "verify": 190897708
+          },
+          {
+            "keygen": 10817250,
+            "sign": 206064792,
+            "verify": 190031208
+          },
+          {
+            "keygen": 11027875,
+            "sign": 201420375,
+            "verify": 189965958
+          },
+          {
+            "keygen": 10969083,
+            "sign": 232265417,
+            "verify": 193904083
+          },
+          {
+            "keygen": 10829083,
+            "sign": 195022292,
+            "verify": 194777208
+          },
+          {
+            "keygen": 10727000,
+            "sign": 195252417,
+            "verify": 198495500
+          },
+          {
+            "keygen": 12284958,
+            "sign": 199980959,
+            "verify": 193647208
+          },
+          {
+            "keygen": 10904250,
+            "sign": 255941333,
+            "verify": 192963167
+          },
+          {
+            "keygen": 10857958,
+            "sign": 4451189292,
+            "verify": 193192167
+          },
+          {
+            "keygen": 10909875,
+            "sign": 192828375,
+            "verify": 191103958
+          },
+          {
+            "keygen": 10796000,
+            "sign": 201025500,
+            "verify": 189553209
+          },
+          {
+            "keygen": 10907167,
+            "sign": 4535323333,
+            "verify": 191581708
+          },
+          {
+            "keygen": 12376917,
+            "sign": 209324792,
+            "verify": 192716500
+          },
+          {
+            "keygen": 16443833,
+            "sign": 227071416,
+            "verify": 192284792
+          },
+          {
+            "keygen": 11293333,
+            "sign": 254469709,
+            "verify": 195174250
+          },
+          {
+            "keygen": 12235959,
+            "sign": 4431559500,
+            "verify": 189391500
+          },
+          {
+            "keygen": 11587417,
+            "sign": 223243292,
+            "verify": 199919125
+          },
+          {
+            "keygen": 10702084,
+            "sign": 193581833,
+            "verify": 193596250
+          },
+          {
+            "keygen": 10942208,
+            "sign": 191285958,
+            "verify": 198793417
+          },
+          {
+            "keygen": 10795875,
+            "sign": 197930750,
+            "verify": 193784541
+          },
+          {
+            "keygen": 10892042,
+            "sign": 201741959,
+            "verify": 204997375
+          },
+          {
+            "keygen": 11235542,
+            "sign": 211848417,
+            "verify": 193249125
+          },
+          {
+            "keygen": 10987416,
+            "sign": 200546542,
+            "verify": 193867375
+          },
+          {
+            "keygen": 11033833,
+            "sign": 199257833,
+            "verify": 195164833
+          },
+          {
+            "keygen": 10896625,
+            "sign": 200892208,
+            "verify": 196145375
+          },
+          {
+            "keygen": 11126583,
+            "sign": 239366000,
+            "verify": 198483042
+          },
+          {
+            "keygen": 10904208,
+            "sign": 194213917,
+            "verify": 194950833
+          }
+        ],
+        "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID",
+        "cpu_timer_resolution_ns": 1000,
+        "seed_schedule": "original-48-byte-sample-index-v1",
+        "cpu_measurements": [
+          {
+            "keygen": 10903000,
+            "sign": 4420086000,
+            "verify": 193659000
+          },
+          {
+            "keygen": 11581000,
+            "sign": 4570020000,
+            "verify": 191494000
+          },
+          {
+            "keygen": 11478000,
+            "sign": 193218000,
+            "verify": 191567000
+          },
+          {
+            "keygen": 10802000,
+            "sign": 193543000,
+            "verify": 190375000
+          },
+          {
+            "keygen": 10821000,
+            "sign": 205985000,
+            "verify": 189992000
+          },
+          {
+            "keygen": 11009000,
+            "sign": 198842000,
+            "verify": 189854000
+          },
+          {
+            "keygen": 10971000,
+            "sign": 231627000,
+            "verify": 193321000
+          },
+          {
+            "keygen": 10831000,
+            "sign": 194882000,
+            "verify": 194748000
+          },
+          {
+            "keygen": 10718000,
+            "sign": 194564000,
+            "verify": 198463000
+          },
+          {
+            "keygen": 12287000,
+            "sign": 199780000,
+            "verify": 193609000
+          },
+          {
+            "keygen": 10910000,
+            "sign": 255807000,
+            "verify": 192882000
+          },
+          {
+            "keygen": 10859000,
+            "sign": 4442468000,
+            "verify": 193083000
+          },
+          {
+            "keygen": 10909000,
+            "sign": 192742000,
+            "verify": 191050000
+          },
+          {
+            "keygen": 10786000,
+            "sign": 200920000,
+            "verify": 189509000
+          },
+          {
+            "keygen": 10906000,
+            "sign": 4461463000,
+            "verify": 191447000
+          },
+          {
+            "keygen": 12379000,
+            "sign": 209053000,
+            "verify": 191461000
+          },
+          {
+            "keygen": 12568000,
+            "sign": 225076000,
+            "verify": 192106000
+          },
+          {
+            "keygen": 11217000,
+            "sign": 254022000,
+            "verify": 193490000
+          },
+          {
+            "keygen": 12238000,
+            "sign": 4423494000,
+            "verify": 189337000
+          },
+          {
+            "keygen": 11463000,
+            "sign": 222201000,
+            "verify": 197066000
+          },
+          {
+            "keygen": 10686000,
+            "sign": 193348000,
+            "verify": 193438000
+          },
+          {
+            "keygen": 10944000,
+            "sign": 191208000,
+            "verify": 197424000
+          },
+          {
+            "keygen": 10798000,
+            "sign": 197676000,
+            "verify": 193737000
+          },
+          {
+            "keygen": 10894000,
+            "sign": 199697000,
+            "verify": 198993000
+          },
+          {
+            "keygen": 11218000,
+            "sign": 211454000,
+            "verify": 193005000
+          },
+          {
+            "keygen": 10986000,
+            "sign": 199789000,
+            "verify": 193216000
+          },
+          {
+            "keygen": 11000000,
+            "sign": 198736000,
+            "verify": 194554000
+          },
+          {
+            "keygen": 10899000,
+            "sign": 197830000,
+            "verify": 195853000
+          },
+          {
+            "keygen": 11093000,
+            "sign": 239008000,
+            "verify": 198023000
+          },
+          {
+            "keygen": 10893000,
+            "sign": 193941000,
+            "verify": 194147000
+          }
+        ],
+        "public_case_fnv1a64": [
+          "ce5bbbe1093a3ed3",
+          "9d61f6b43218bd23",
+          "41c7e51d63cef388",
+          "a4dc80743b47accd",
+          "7ef87496c9937068",
+          "734576529b9e3514",
+          "a0c25a750948065a",
+          "0a07cba7705d4c76",
+          "24322a3f18c2aeb8",
+          "1853ab1cdaf2eefc",
+          "b85361a227b36182",
+          "7af861e501635ca1",
+          "ce1bebe274a117d5",
+          "1510b2c768202fcb",
+          "4b004e68799b36e5",
+          "af884ae8ab615710",
+          "f3b8d1ffa776dc62",
+          "7c79ce54cf4bdae8",
+          "3d5784eb68838377",
+          "875ce77c63991cb2",
+          "b109ca41da13b94e",
+          "41aede1dab3103e3",
+          "4552a0681530dbd1",
+          "2fae3c77d37a32c1",
+          "21d2d389f819e745",
+          "e37824ae869d9133",
+          "9a7b8b9d28ff5e2a",
+          "5aa169c478020fbc",
+          "a4171492a8a37dbe",
+          "429f0863d2372c57"
+        ]
+      },
+      "raw_sha256": "083e3ef20e418ed373b7388af6928e9b83a93b8870aaca23b97ccf7fd8345c4a"
+    },
+    {
+      "key": "scloudplus-ngcc2026-128-aes-batch-3",
+      "id": "scloudplus-ngcc2026-128-aes",
+      "batch": 3,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "instance": "scloudplus-ngcc2026-128-aes",
+      "operation": "decaps",
+      "module": null,
+      "module_sha256": null,
+      "data": {
+        "timer": "CLOCK_MONOTONIC_RAW",
+        "timer_resolution_ns": 42,
+        "schema": 1,
+        "version": "0.2.0-dev",
+        "algorithm": "scloudplus-ngcc2026-128-aes",
+        "requested_backend": "scalar",
+        "actual_backend": "scalar",
+        "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+        "architecture": "arm64",
+        "scope": "evp-api",
+        "rng": "OpenSSL host RAND_bytes_ex",
+        "threads": 1,
+        "warmup": 1,
+        "samples": 30,
+        "unit": "ns",
+        "public_key_bytes": 6096,
+        "ciphertext_bytes": 6160,
+        "validation": "pass",
+        "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+        "secret_key_bytes": 7440,
+        "shared_secret_bytes": 16,
+        "cpu": "Apple M4 Pro",
+        "os": "Darwin",
+        "os_release": "25.5.0",
+        "build_type": "Release",
+        "base_c_flags": " -O3 -DNDEBUG",
+        "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+        "environment": "single-thread-unpinned-outlier-recheck",
+        "affinity": "unbound",
+        "cache": "fresh key per sample",
+        "scalar_vectorization": "disabled",
+        "hardware_cycles": null,
+        "measurements": [
+          {
+            "keygen": 2692083,
+            "encaps": 2737250,
+            "decaps": 2692208
+          },
+          {
+            "keygen": 2694542,
+            "encaps": 3856667,
+            "decaps": 2662000
+          },
+          {
+            "keygen": 2703417,
+            "encaps": 2706750,
+            "decaps": 2700209
+          },
+          {
+            "keygen": 2640833,
+            "encaps": 2662042,
+            "decaps": 2633541
+          },
+          {
+            "keygen": 2635292,
+            "encaps": 2672709,
+            "decaps": 2640958
+          },
+          {
+            "keygen": 2634250,
+            "encaps": 2668958,
+            "decaps": 2618500
+          },
+          {
+            "keygen": 2606041,
+            "encaps": 2668833,
+            "decaps": 2622583
+          },
+          {
+            "keygen": 2603750,
+            "encaps": 2662791,
+            "decaps": 2654083
+          },
+          {
+            "keygen": 2595333,
+            "encaps": 2615916,
+            "decaps": 2751500
+          },
+          {
+            "keygen": 2615167,
+            "encaps": 2623834,
+            "decaps": 2610583
+          },
+          {
+            "keygen": 2594667,
+            "encaps": 2609750,
+            "decaps": 2608958
+          },
+          {
+            "keygen": 2598708,
+            "encaps": 2606083,
+            "decaps": 2628334
+          },
+          {
+            "keygen": 2595500,
+            "encaps": 2613250,
+            "decaps": 2680333
+          },
+          {
+            "keygen": 2598458,
+            "encaps": 2610125,
+            "decaps": 2688875
+          },
+          {
+            "keygen": 2614458,
+            "encaps": 2603792,
+            "decaps": 2635041
+          },
+          {
+            "keygen": 2635375,
+            "encaps": 2610500,
+            "decaps": 2607417
+          },
+          {
+            "keygen": 2628125,
+            "encaps": 2609625,
+            "decaps": 2597833
+          },
+          {
+            "keygen": 2607709,
+            "encaps": 2688542,
+            "decaps": 2615042
+          },
+          {
+            "keygen": 2641959,
+            "encaps": 2540750,
+            "decaps": 2616667
+          },
+          {
+            "keygen": 2623000,
+            "encaps": 2644042,
+            "decaps": 2630417
+          },
+          {
+            "keygen": 2668167,
+            "encaps": 3407958,
+            "decaps": 2730792
+          },
+          {
+            "keygen": 2841417,
+            "encaps": 2630541,
+            "decaps": 2632125
+          },
+          {
+            "keygen": 2670125,
+            "encaps": 2615875,
+            "decaps": 2645459
+          },
+          {
+            "keygen": 2654042,
+            "encaps": 2642333,
+            "decaps": 2661375
+          },
+          {
+            "keygen": 2628125,
+            "encaps": 2676292,
+            "decaps": 2632875
+          },
+          {
+            "keygen": 2615208,
+            "encaps": 2712375,
+            "decaps": 2600000
+          },
+          {
+            "keygen": 2596250,
+            "encaps": 2719292,
+            "decaps": 2599875
+          },
+          {
+            "keygen": 2590500,
+            "encaps": 2636208,
+            "decaps": 2603417
+          },
+          {
+            "keygen": 2601500,
+            "encaps": 2648958,
+            "decaps": 2602750
+          },
+          {
+            "keygen": 2593834,
+            "encaps": 2628292,
+            "decaps": 2602584
+          }
+        ],
+        "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID",
+        "cpu_timer_resolution_ns": 1000,
+        "cpu_measurements": [
+          {
+            "keygen": 2693000,
+            "encaps": 2720000,
+            "decaps": 2693000
+          },
+          {
+            "keygen": 2695000,
+            "encaps": 3205000,
+            "decaps": 2662000
+          },
+          {
+            "keygen": 2705000,
+            "encaps": 2699000,
+            "decaps": 2695000
+          },
+          {
+            "keygen": 2641000,
+            "encaps": 2659000,
+            "decaps": 2633000
+          },
+          {
+            "keygen": 2636000,
+            "encaps": 2667000,
+            "decaps": 2641000
+          },
+          {
+            "keygen": 2634000,
+            "encaps": 2664000,
+            "decaps": 2618000
+          },
+          {
+            "keygen": 2606000,
+            "encaps": 2663000,
+            "decaps": 2623000
+          },
+          {
+            "keygen": 2605000,
+            "encaps": 2663000,
+            "decaps": 2647000
+          },
+          {
+            "keygen": 2595000,
+            "encaps": 2617000,
+            "decaps": 2703000
+          },
+          {
+            "keygen": 2616000,
+            "encaps": 2625000,
+            "decaps": 2611000
+          },
+          {
+            "keygen": 2595000,
+            "encaps": 2611000,
+            "decaps": 2609000
+          },
+          {
+            "keygen": 2599000,
+            "encaps": 2606000,
+            "decaps": 2628000
+          },
+          {
+            "keygen": 2596000,
+            "encaps": 2615000,
+            "decaps": 2669000
+          },
+          {
+            "keygen": 2599000,
+            "encaps": 2610000,
+            "decaps": 2661000
+          },
+          {
+            "keygen": 2615000,
+            "encaps": 2605000,
+            "decaps": 2635000
+          },
+          {
+            "keygen": 2635000,
+            "encaps": 2611000,
+            "decaps": 2607000
+          },
+          {
+            "keygen": 2628000,
+            "encaps": 2611000,
+            "decaps": 2598000
+          },
+          {
+            "keygen": 2608000,
+            "encaps": 2688000,
+            "decaps": 2616000
+          },
+          {
+            "keygen": 2626000,
+            "encaps": 2533000,
+            "decaps": 2618000
+          },
+          {
+            "keygen": 2623000,
+            "encaps": 2646000,
+            "decaps": 2630000
+          },
+          {
+            "keygen": 2659000,
+            "encaps": 3050000,
+            "decaps": 2706000
+          },
+          {
+            "keygen": 2785000,
+            "encaps": 2626000,
+            "decaps": 2633000
+          },
+          {
+            "keygen": 2662000,
+            "encaps": 2616000,
+            "decaps": 2639000
+          },
+          {
+            "keygen": 2652000,
+            "encaps": 2644000,
+            "decaps": 2661000
+          },
+          {
+            "keygen": 2628000,
+            "encaps": 2671000,
+            "decaps": 2632000
+          },
+          {
+            "keygen": 2616000,
+            "encaps": 2712000,
+            "decaps": 2601000
+          },
+          {
+            "keygen": 2596000,
+            "encaps": 2719000,
+            "decaps": 2601000
+          },
+          {
+            "keygen": 2590000,
+            "encaps": 2636000,
+            "decaps": 2604000
+          },
+          {
+            "keygen": 2603000,
+            "encaps": 2650000,
+            "decaps": 2602000
+          },
+          {
+            "keygen": 2594000,
+            "encaps": 2628000,
+            "decaps": 2604000
+          }
+        ]
+      },
+      "raw_sha256": "16faaa79c257a1f64b017c8288537fc56ef5210151b76e7e97bc31db51ea370f"
+    },
+    {
+      "key": "scloudplus-ngcc2026-128-aes-batch-1-fixed-input",
+      "id": "scloudplus-ngcc2026-128-aes",
+      "batch": 1,
+      "fixed_input": true,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "instance": "scloudplus-ngcc2026-128-aes",
+      "operation": "decaps",
+      "module": null,
+      "module_sha256": null,
+      "data": {
+        "timer": "CLOCK_MONOTONIC_RAW",
+        "timer_resolution_ns": 42,
+        "schema": 1,
+        "version": "0.2.0-dev",
+        "algorithm": "scloudplus-ngcc2026-128-aes",
+        "requested_backend": "scalar",
+        "actual_backend": "scalar",
+        "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+        "architecture": "arm64",
+        "scope": "evp-fixed-input-decaps",
+        "rng": "OpenSSL host RAND_bytes_ex",
+        "threads": 1,
+        "warmup": 1,
+        "samples": 90,
+        "unit": "ns",
+        "public_key_bytes": 6096,
+        "ciphertext_bytes": 6160,
+        "validation": "pass",
+        "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+        "secret_key_bytes": 7440,
+        "shared_secret_bytes": 16,
+        "cpu": "Apple M4 Pro",
+        "os": "Darwin",
+        "os_release": "25.5.0",
+        "build_type": "Release",
+        "base_c_flags": " -O3 -DNDEBUG",
+        "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+        "environment": "single-thread-unpinned-outlier-recheck",
+        "affinity": "unbound",
+        "cache": "fixed key and ciphertext within process",
+        "scalar_vectorization": "disabled",
+        "hardware_cycles": null,
+        "measurements": [
+          {
+            "decaps": 2691458
+          },
+          {
+            "decaps": 2697917
+          },
+          {
+            "decaps": 2680375
+          },
+          {
+            "decaps": 2711125
+          },
+          {
+            "decaps": 2690833
+          },
+          {
+            "decaps": 2684125
+          },
+          {
+            "decaps": 2983542
+          },
+          {
+            "decaps": 2664542
+          },
+          {
+            "decaps": 2702708
+          },
+          {
+            "decaps": 2701834
+          },
+          {
+            "decaps": 2705291
+          },
+          {
+            "decaps": 2616000
+          },
+          {
+            "decaps": 2639667
+          },
+          {
+            "decaps": 2656500
+          },
+          {
+            "decaps": 2636292
+          },
+          {
+            "decaps": 2656375
+          },
+          {
+            "decaps": 2642750
+          },
+          {
+            "decaps": 2644458
+          },
+          {
+            "decaps": 2680750
+          },
+          {
+            "decaps": 2660833
+          },
+          {
+            "decaps": 2610000
+          },
+          {
+            "decaps": 2617375
+          },
+          {
+            "decaps": 2605583
+          },
+          {
+            "decaps": 2612916
+          },
+          {
+            "decaps": 2609500
+          },
+          {
+            "decaps": 2667708
+          },
+          {
+            "decaps": 2593709
+          },
+          {
+            "decaps": 2595500
+          },
+          {
+            "decaps": 2655000
+          },
+          {
+            "decaps": 2608875
+          },
+          {
+            "decaps": 2602417
+          },
+          {
+            "decaps": 2755500
+          },
+          {
+            "decaps": 2625542
+          },
+          {
+            "decaps": 2598792
+          },
+          {
+            "decaps": 2694625
+          },
+          {
+            "decaps": 2584416
+          },
+          {
+            "decaps": 2609792
+          },
+          {
+            "decaps": 2618792
+          },
+          {
+            "decaps": 2644125
+          },
+          {
+            "decaps": 2627167
+          },
+          {
+            "decaps": 2596334
+          },
+          {
+            "decaps": 2695417
+          },
+          {
+            "decaps": 2608875
+          },
+          {
+            "decaps": 2607583
+          },
+          {
+            "decaps": 2664958
+          },
+          {
+            "decaps": 2595125
+          },
+          {
+            "decaps": 2606625
+          },
+          {
+            "decaps": 2621292
+          },
+          {
+            "decaps": 2604041
+          },
+          {
+            "decaps": 2598292
+          },
+          {
+            "decaps": 2607375
+          },
+          {
+            "decaps": 2606083
+          },
+          {
+            "decaps": 2637291
+          },
+          {
+            "decaps": 2697583
+          },
+          {
+            "decaps": 2605792
+          },
+          {
+            "decaps": 2687000
+          },
+          {
+            "decaps": 2678333
+          },
+          {
+            "decaps": 2680583
+          },
+          {
+            "decaps": 2637791
+          },
+          {
+            "decaps": 2654292
+          },
+          {
+            "decaps": 2627584
+          },
+          {
+            "decaps": 2638292
+          },
+          {
+            "decaps": 2667666
+          },
+          {
+            "decaps": 2746583
+          },
+          {
+            "decaps": 2632375
+          },
+          {
+            "decaps": 2679083
+          },
+          {
+            "decaps": 2687916
+          },
+          {
+            "decaps": 2636500
+          },
+          {
+            "decaps": 2657042
+          },
+          {
+            "decaps": 2771084
+          },
+          {
+            "decaps": 2664167
+          },
+          {
+            "decaps": 3337666
+          },
+          {
+            "decaps": 2697500
+          },
+          {
+            "decaps": 7124875
+          },
+          {
+            "decaps": 2727708
+          },
+          {
+            "decaps": 2692125
+          },
+          {
+            "decaps": 2744000
+          },
+          {
+            "decaps": 2771625
+          },
+          {
+            "decaps": 2697333
+          },
+          {
+            "decaps": 2750250
+          },
+          {
+            "decaps": 2773042
+          },
+          {
+            "decaps": 2715750
+          },
+          {
+            "decaps": 2783458
+          },
+          {
+            "decaps": 2707250
+          },
+          {
+            "decaps": 2756583
+          },
+          {
+            "decaps": 2686750
+          },
+          {
+            "decaps": 3443292
+          },
+          {
+            "decaps": 2676792
+          },
+          {
+            "decaps": 2707792
+          },
+          {
+            "decaps": 2715750
+          }
+        ],
+        "cpu_timer": "CLOCK_PROCESS_CPUTIME_ID",
+        "cpu_timer_resolution_ns": 1000,
+        "cpu_measurements": [
+          {
+            "decaps": 2692000
+          },
+          {
+            "decaps": 2698000
+          },
+          {
+            "decaps": 2681000
+          },
+          {
+            "decaps": 2701000
+          },
+          {
+            "decaps": 2691000
+          },
+          {
+            "decaps": 2685000
+          },
+          {
+            "decaps": 2888000
+          },
+          {
+            "decaps": 2665000
+          },
+          {
+            "decaps": 2701000
+          },
+          {
+            "decaps": 2702000
+          },
+          {
+            "decaps": 2680000
+          },
+          {
+            "decaps": 2608000
+          },
+          {
+            "decaps": 2640000
+          },
+          {
+            "decaps": 2657000
+          },
+          {
+            "decaps": 2637000
+          },
+          {
+            "decaps": 2642000
+          },
+          {
+            "decaps": 2607000
+          },
+          {
+            "decaps": 2645000
+          },
+          {
+            "decaps": 2677000
+          },
+          {
+            "decaps": 2661000
+          },
+          {
+            "decaps": 2611000
+          },
+          {
+            "decaps": 2618000
+          },
+          {
+            "decaps": 2606000
+          },
+          {
+            "decaps": 2614000
+          },
+          {
+            "decaps": 2609000
+          },
+          {
+            "decaps": 2668000
+          },
+          {
+            "decaps": 2594000
+          },
+          {
+            "decaps": 2596000
+          },
+          {
+            "decaps": 2651000
+          },
+          {
+            "decaps": 2609000
+          },
+          {
+            "decaps": 2603000
+          },
+          {
+            "decaps": 2720000
+          },
+          {
+            "decaps": 2625000
+          },
+          {
+            "decaps": 2599000
+          },
+          {
+            "decaps": 2681000
+          },
+          {
+            "decaps": 2584000
+          },
+          {
+            "decaps": 2610000
+          },
+          {
+            "decaps": 2618000
+          },
+          {
+            "decaps": 2644000
+          },
+          {
+            "decaps": 2627000
+          },
+          {
+            "decaps": 2596000
+          },
+          {
+            "decaps": 2696000
+          },
+          {
+            "decaps": 2609000
+          },
+          {
+            "decaps": 2607000
+          },
+          {
+            "decaps": 2661000
+          },
+          {
+            "decaps": 2596000
+          },
+          {
+            "decaps": 2607000
+          },
+          {
+            "decaps": 2621000
+          },
+          {
+            "decaps": 2604000
+          },
+          {
+            "decaps": 2600000
+          },
+          {
+            "decaps": 2607000
+          },
+          {
+            "decaps": 2607000
+          },
+          {
+            "decaps": 2638000
+          },
+          {
+            "decaps": 2697000
+          },
+          {
+            "decaps": 2605000
+          },
+          {
+            "decaps": 2687000
+          },
+          {
+            "decaps": 2666000
+          },
+          {
+            "decaps": 2671000
+          },
+          {
+            "decaps": 2638000
+          },
+          {
+            "decaps": 2653000
+          },
+          {
+            "decaps": 2628000
+          },
+          {
+            "decaps": 2638000
+          },
+          {
+            "decaps": 2667000
+          },
+          {
+            "decaps": 2725000
+          },
+          {
+            "decaps": 2634000
+          },
+          {
+            "decaps": 2679000
+          },
+          {
+            "decaps": 2688000
+          },
+          {
+            "decaps": 2637000
+          },
+          {
+            "decaps": 2657000
+          },
+          {
+            "decaps": 2743000
+          },
+          {
+            "decaps": 2664000
+          },
+          {
+            "decaps": 2766000
+          },
+          {
+            "decaps": 2689000
+          },
+          {
+            "decaps": 2946000
+          },
+          {
+            "decaps": 2729000
+          },
+          {
+            "decaps": 2692000
+          },
+          {
+            "decaps": 2720000
+          },
+          {
+            "decaps": 2746000
+          },
+          {
+            "decaps": 2688000
+          },
+          {
+            "decaps": 2724000
+          },
+          {
+            "decaps": 2746000
+          },
+          {
+            "decaps": 2716000
+          },
+          {
+            "decaps": 2761000
+          },
+          {
+            "decaps": 2707000
+          },
+          {
+            "decaps": 2721000
+          },
+          {
+            "decaps": 2687000
+          },
+          {
+            "decaps": 2819000
+          },
+          {
+            "decaps": 2677000
+          },
+          {
+            "decaps": 2708000
+          },
+          {
+            "decaps": 2716000
+          }
+        ]
+      },
+      "raw_sha256": "3a24847188e3be93c08556a724c99432e1c8b213ffbcfdc9e2d7b2d44fb77f7a"
+    }
+  ],
+  "summary": [
+    {
+      "key": "sign-26-batch-1",
+      "id": "sign-26",
+      "batch": 1,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "instance": "SQIsign2D-lvl2",
+      "operation": "sign",
+      "samples": 30,
+      "median_wall_ms": 89.188896,
+      "mean_wall_ms": 259.66400830000003,
+      "p95_wall_ms": 1982.85875,
+      "max_wall_ms": 2166.302834,
+      "min_wall_ms": 75.471708,
+      "stdev_wall_ms": 526.2219890002905,
+      "median_cpu_ms": 88.846,
+      "mean_cpu_ms": 255.83373333333336,
+      "p95_cpu_ms": 1977.242,
+      "max_cpu_ms": 2122.932,
+      "min_cpu_ms": 75.05,
+      "stdev_cpu_ms": 520.332144917597,
+      "median_wall_minus_cpu_ms": 0.3374585,
+      "max_wall_minus_cpu_ms": 43.370834,
+      "max_wall_sample_index": 10,
+      "cpu_at_max_wall_ms": 2122.932,
+      "original_median_ms": 81.54022900000001,
+      "original_mean_ms": 237.07959303333334,
+      "original_p95_ms": 1878.997042
+    },
+    {
+      "key": "kem-12-batch-1",
+      "id": "kem-12",
+      "batch": 1,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "instance": "CTL-3329-2048",
+      "operation": "keygen",
+      "samples": 30,
+      "median_wall_ms": 336.5934165,
+      "mean_wall_ms": 607.2747263666666,
+      "p95_wall_ms": 808.268584,
+      "max_wall_ms": 6119.897584,
+      "min_wall_ms": 293.937667,
+      "stdev_wall_ms": 1051.8918567581,
+      "median_cpu_ms": 334.8905,
+      "mean_cpu_ms": 603.0073333333333,
+      "p95_cpu_ms": 757.576,
+      "max_cpu_ms": 6103.367,
+      "min_cpu_ms": 293.858,
+      "stdev_cpu_ms": 1049.0376393921908,
+      "median_wall_minus_cpu_ms": 1.0819585,
+      "max_wall_minus_cpu_ms": 50.692584,
+      "max_wall_sample_index": 19,
+      "cpu_at_max_wall_ms": 6103.367,
+      "original_median_ms": 337.9258335,
+      "original_mean_ms": 669.4912103181819,
+      "original_p95_ms": 740.433875
+    },
+    {
+      "key": "sign-18-batch-1",
+      "id": "sign-18",
+      "batch": 1,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "instance": "Origami-256",
+      "operation": "sign",
+      "samples": 30,
+      "median_wall_ms": 206.979125,
+      "mean_wall_ms": 936.1410139666667,
+      "p95_wall_ms": 4573.955666,
+      "max_wall_ms": 4626.955459,
+      "min_wall_ms": 193.585667,
+      "stdev_wall_ms": 1648.647050675607,
+      "median_cpu_ms": 202.902,
+      "mean_cpu_ms": 930.4789,
+      "p95_cpu_ms": 4557.547,
+      "max_cpu_ms": 4570.903,
+      "min_cpu_ms": 193.395,
+      "stdev_cpu_ms": 1638.0884336397828,
+      "median_wall_minus_cpu_ms": 0.438834,
+      "max_wall_minus_cpu_ms": 69.408459,
+      "max_wall_sample_index": 11,
+      "cpu_at_max_wall_ms": 4557.547,
+      "original_median_ms": 206.615584,
+      "original_mean_ms": 991.6730834545455,
+      "original_p95_ms": 4554.13625
+    },
+    {
+      "key": "scloudplus-ngcc2026-128-aes-batch-1",
+      "id": "scloudplus-ngcc2026-128-aes",
+      "batch": 1,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "instance": "scloudplus-ngcc2026-128-aes",
+      "operation": "decaps",
+      "samples": 30,
+      "median_wall_ms": 2.7045,
+      "mean_wall_ms": 2.6884778666666667,
+      "p95_wall_ms": 2.729375,
+      "max_wall_ms": 2.737333,
+      "min_wall_ms": 2.597542,
+      "stdev_wall_ms": 0.04096448740129156,
+      "median_cpu_ms": 2.7015,
+      "mean_cpu_ms": 2.6873333333333336,
+      "p95_cpu_ms": 2.73,
+      "max_cpu_ms": 2.732,
+      "min_cpu_ms": 2.597,
+      "stdev_cpu_ms": 0.04124387798527641,
+      "median_wall_minus_cpu_ms": 0.0001045,
+      "max_wall_minus_cpu_ms": 0.007458,
+      "max_wall_sample_index": 0,
+      "cpu_at_max_wall_ms": 2.732,
+      "original_median_ms": 2.6933960000000003,
+      "original_mean_ms": 4.0016347,
+      "original_p95_ms": 11.760583
+    },
+    {
+      "key": "sign-26-batch-2",
+      "id": "sign-26",
+      "batch": 2,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "instance": "SQIsign2D-lvl2",
+      "operation": "sign",
+      "samples": 30,
+      "median_wall_ms": 82.655479,
+      "mean_wall_ms": 240.2132012333333,
+      "p95_wall_ms": 1888.220333,
+      "max_wall_ms": 1995.186792,
+      "min_wall_ms": 70.937083,
+      "stdev_wall_ms": 492.49158752593434,
+      "median_cpu_ms": 82.596,
+      "mean_cpu_ms": 238.32553333333334,
+      "p95_cpu_ms": 1885.384,
+      "max_cpu_ms": 1946.026,
+      "min_cpu_ms": 70.923,
+      "stdev_cpu_ms": 486.03118412240786,
+      "median_wall_minus_cpu_ms": 0.0457705,
+      "max_wall_minus_cpu_ms": 49.160792,
+      "max_wall_sample_index": 10,
+      "cpu_at_max_wall_ms": 1946.026,
+      "original_median_ms": 81.54022900000001,
+      "original_mean_ms": 237.07959303333334,
+      "original_p95_ms": 1878.997042
+    },
+    {
+      "key": "kem-12-batch-2",
+      "id": "kem-12",
+      "batch": 2,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "instance": "CTL-3329-2048",
+      "operation": "keygen",
+      "samples": 30,
+      "median_wall_ms": 338.730917,
+      "mean_wall_ms": 595.3105805333333,
+      "p95_wall_ms": 726.104834,
+      "max_wall_ms": 6067.527208,
+      "min_wall_ms": 286.189833,
+      "stdev_wall_ms": 1043.1073725279412,
+      "median_cpu_ms": 337.8595,
+      "mean_cpu_ms": 594.0532,
+      "p95_cpu_ms": 725.312,
+      "max_cpu_ms": 6055.204,
+      "min_cpu_ms": 285.931,
+      "stdev_cpu_ms": 1041.026346045538,
+      "median_wall_minus_cpu_ms": 0.535875,
+      "max_wall_minus_cpu_ms": 12.323208,
+      "max_wall_sample_index": 19,
+      "cpu_at_max_wall_ms": 6055.204,
+      "original_median_ms": 337.9258335,
+      "original_mean_ms": 669.4912103181819,
+      "original_p95_ms": 740.433875
+    },
+    {
+      "key": "sign-18-batch-2",
+      "id": "sign-18",
+      "batch": 2,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "instance": "Origami-256",
+      "operation": "sign",
+      "samples": 30,
+      "median_wall_ms": 199.8680205,
+      "mean_wall_ms": 925.2294944666667,
+      "p95_wall_ms": 4531.723833,
+      "max_wall_ms": 4583.269125,
+      "min_wall_ms": 191.135042,
+      "stdev_wall_ms": 1630.2980739290674,
+      "median_cpu_ms": 198.765,
+      "mean_cpu_ms": 922.0394666666666,
+      "p95_cpu_ms": 4501.222,
+      "max_cpu_ms": 4577.18,
+      "min_cpu_ms": 191.122,
+      "stdev_cpu_ms": 1624.8681943658826,
+      "median_wall_minus_cpu_ms": 0.2176255,
+      "max_wall_minus_cpu_ms": 30.501833,
+      "max_wall_sample_index": 1,
+      "cpu_at_max_wall_ms": 4577.18,
+      "original_median_ms": 206.615584,
+      "original_mean_ms": 991.6730834545455,
+      "original_p95_ms": 4554.13625
+    },
+    {
+      "key": "scloudplus-ngcc2026-128-aes-batch-2",
+      "id": "scloudplus-ngcc2026-128-aes",
+      "batch": 2,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "instance": "scloudplus-ngcc2026-128-aes",
+      "operation": "decaps",
+      "samples": 30,
+      "median_wall_ms": 2.6041875,
+      "mean_wall_ms": 2.6106236333333332,
+      "p95_wall_ms": 2.650583,
+      "max_wall_ms": 2.663834,
+      "min_wall_ms": 2.595042,
+      "stdev_wall_ms": 0.01630598718576397,
+      "median_cpu_ms": 2.6045,
+      "mean_cpu_ms": 2.6108,
+      "p95_cpu_ms": 2.651,
+      "max_cpu_ms": 2.664,
+      "min_cpu_ms": 2.595,
+      "stdev_cpu_ms": 0.016350471890269183,
+      "median_wall_minus_cpu_ms": -8.35e-05,
+      "max_wall_minus_cpu_ms": 0.000792,
+      "max_wall_sample_index": 1,
+      "cpu_at_max_wall_ms": 2.664,
+      "original_median_ms": 2.6933960000000003,
+      "original_mean_ms": 4.0016347,
+      "original_p95_ms": 11.760583
+    },
+    {
+      "key": "sign-26-batch-3",
+      "id": "sign-26",
+      "batch": 3,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "instance": "SQIsign2D-lvl2",
+      "operation": "sign",
+      "samples": 30,
+      "median_wall_ms": 83.517417,
+      "mean_wall_ms": 240.0730139,
+      "p95_wall_ms": 1908.241125,
+      "max_wall_ms": 1933.829833,
+      "min_wall_ms": 71.546,
+      "stdev_wall_ms": 488.5355804655655,
+      "median_cpu_ms": 83.4185,
+      "mean_cpu_ms": 239.39423333333335,
+      "p95_cpu_ms": 1903.713,
+      "max_cpu_ms": 1933.349,
+      "min_cpu_ms": 71.508,
+      "stdev_cpu_ms": 487.4463527113157,
+      "median_wall_minus_cpu_ms": 0.038104,
+      "max_wall_minus_cpu_ms": 9.915875,
+      "max_wall_sample_index": 10,
+      "cpu_at_max_wall_ms": 1933.349,
+      "original_median_ms": 81.54022900000001,
+      "original_mean_ms": 237.07959303333334,
+      "original_p95_ms": 1878.997042
+    },
+    {
+      "key": "kem-12-batch-3",
+      "id": "kem-12",
+      "batch": 3,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "instance": "CTL-3329-2048",
+      "operation": "keygen",
+      "samples": 30,
+      "median_wall_ms": 333.8799995,
+      "mean_wall_ms": 594.2526582666667,
+      "p95_wall_ms": 728.876583,
+      "max_wall_ms": 6053.893375,
+      "min_wall_ms": 285.167959,
+      "stdev_wall_ms": 1040.909569605023,
+      "median_cpu_ms": 332.3365,
+      "mean_cpu_ms": 593.1219666666666,
+      "p95_cpu_ms": 726.33,
+      "max_cpu_ms": 6043.621,
+      "min_cpu_ms": 285.053,
+      "stdev_cpu_ms": 1039.1628407424057,
+      "median_wall_minus_cpu_ms": 0.44925,
+      "max_wall_minus_cpu_ms": 10.272375,
+      "max_wall_sample_index": 19,
+      "cpu_at_max_wall_ms": 6043.621,
+      "original_median_ms": 337.9258335,
+      "original_mean_ms": 669.4912103181819,
+      "original_p95_ms": 740.433875
+    },
+    {
+      "key": "sign-18-batch-3",
+      "id": "sign-18",
+      "batch": 3,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "instance": "Origami-256",
+      "operation": "sign",
+      "samples": 30,
+      "median_wall_ms": 201.581167,
+      "mean_wall_ms": 921.0807264666666,
+      "p95_wall_ms": 4535.323333,
+      "max_wall_ms": 4578.619375,
+      "min_wall_ms": 191.285958,
+      "stdev_wall_ms": 1620.943182693578,
+      "median_cpu_ms": 200.3545,
+      "mean_cpu_ms": 917.0826666666667,
+      "p95_cpu_ms": 4461.463,
+      "max_cpu_ms": 4570.02,
+      "min_cpu_ms": 191.208,
+      "stdev_cpu_ms": 1613.37909608606,
+      "median_wall_minus_cpu_ms": 0.484771,
+      "max_wall_minus_cpu_ms": 73.860333,
+      "max_wall_sample_index": 1,
+      "cpu_at_max_wall_ms": 4570.02,
+      "original_median_ms": 206.615584,
+      "original_mean_ms": 991.6730834545455,
+      "original_p95_ms": 4554.13625
+    },
+    {
+      "key": "scloudplus-ngcc2026-128-aes-batch-3",
+      "id": "scloudplus-ngcc2026-128-aes",
+      "batch": 3,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "instance": "scloudplus-ngcc2026-128-aes",
+      "operation": "decaps",
+      "samples": 30,
+      "median_wall_ms": 2.631271,
+      "mean_wall_ms": 2.640211133333333,
+      "p95_wall_ms": 2.730792,
+      "max_wall_ms": 2.7515,
+      "min_wall_ms": 2.597833,
+      "stdev_wall_ms": 0.04006668297909283,
+      "median_cpu_ms": 2.631,
+      "mean_cpu_ms": 2.636,
+      "p95_cpu_ms": 2.703,
+      "max_cpu_ms": 2.706,
+      "min_cpu_ms": 2.598,
+      "stdev_cpu_ms": 0.03212797685120749,
+      "median_wall_minus_cpu_ms": 0.0001875,
+      "max_wall_minus_cpu_ms": 0.0485,
+      "max_wall_sample_index": 8,
+      "cpu_at_max_wall_ms": 2.703,
+      "original_median_ms": 2.6933960000000003,
+      "original_mean_ms": 4.0016347,
+      "original_p95_ms": 11.760583
+    },
+    {
+      "key": "scloudplus-ngcc2026-128-aes-batch-1-fixed-input",
+      "id": "scloudplus-ngcc2026-128-aes",
+      "batch": 1,
+      "fixed_input": true,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "instance": "scloudplus-ngcc2026-128-aes",
+      "operation": "decaps",
+      "samples": 90,
+      "median_wall_ms": 2.6643545,
+      "mean_wall_ms": 2.7321467444444445,
+      "p95_wall_ms": 2.783458,
+      "max_wall_ms": 7.124875,
+      "min_wall_ms": 2.584416,
+      "stdev_wall_ms": 0.48414848313432834,
+      "median_cpu_ms": 2.6625,
+      "mean_cpu_ms": 2.666988888888889,
+      "p95_cpu_ms": 2.761,
+      "max_cpu_ms": 2.946,
+      "min_cpu_ms": 2.584,
+      "stdev_cpu_ms": 0.06166263677489359,
+      "median_wall_minus_cpu_ms": 0.000104,
+      "max_wall_minus_cpu_ms": 4.178875,
+      "max_wall_sample_index": 73,
+      "cpu_at_max_wall_ms": 2.946,
+      "original_median_ms": 2.6933960000000003,
+      "original_mean_ms": 4.0016347,
+      "original_p95_ms": 11.760583
+    }
+  ],
+  "statuses": [
+    {
+      "key": "sign-26-batch-1",
+      "id": "sign-26",
+      "batch": 1,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "samples": 30
+    },
+    {
+      "key": "kem-12-batch-1",
+      "id": "kem-12",
+      "batch": 1,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "samples": 30
+    },
+    {
+      "key": "sign-18-batch-1",
+      "id": "sign-18",
+      "batch": 1,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "samples": 30
+    },
+    {
+      "key": "scloudplus-ngcc2026-128-aes-batch-1",
+      "id": "scloudplus-ngcc2026-128-aes",
+      "batch": 1,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "samples": 30
+    },
+    {
+      "key": "sign-26-batch-2",
+      "id": "sign-26",
+      "batch": 2,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "samples": 30
+    },
+    {
+      "key": "kem-12-batch-2",
+      "id": "kem-12",
+      "batch": 2,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "samples": 30
+    },
+    {
+      "key": "sign-18-batch-2",
+      "id": "sign-18",
+      "batch": 2,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "samples": 30
+    },
+    {
+      "key": "scloudplus-ngcc2026-128-aes-batch-2",
+      "id": "scloudplus-ngcc2026-128-aes",
+      "batch": 2,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "samples": 30
+    },
+    {
+      "key": "sign-26-batch-3",
+      "id": "sign-26",
+      "batch": 3,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "samples": 30
+    },
+    {
+      "key": "kem-12-batch-3",
+      "id": "kem-12",
+      "batch": 3,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "samples": 30
+    },
+    {
+      "key": "sign-18-batch-3",
+      "id": "sign-18",
+      "batch": 3,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "samples": 30
+    },
+    {
+      "key": "scloudplus-ngcc2026-128-aes-batch-3",
+      "id": "scloudplus-ngcc2026-128-aes",
+      "batch": 3,
+      "fixed_input": false,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "samples": 30
+    },
+    {
+      "key": "scloudplus-ngcc2026-128-aes-batch-1-fixed-input",
+      "id": "scloudplus-ngcc2026-128-aes",
+      "batch": 1,
+      "fixed_input": true,
+      "exit_code": 0,
+      "observed_max_threads": 1,
+      "status": "pass",
+      "samples": 90
+    }
+  ],
+  "deterministic_case_checksums": {
+    "sign-26": true,
+    "kem-12": true,
+    "sign-18": true
+  },
+  "repair_processes_restored": true
+}
