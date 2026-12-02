@@ -35,11 +35,11 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 
 逐参数完整验证仍有待完成项：当前记录为 582 个 KAT PASS、四个官方 Phoenix-SM3 宽输出参数受限、三个 UVW 参数的完整验证待收齐。四个独立 Phoenix 实验实例使用独立名称和本地 KAT，安全等级待评估。最新逐参数证据见 [验证记录](metadata/ngcc/remediation-stage4-verification.json)；这些状态与“可编译、可加载”的验收分别记录。
 
-本机全量性能采集正在进行。Apple M4 Pro/macOS 的本轮口径为单线程、未硬绑核，原始数据记录实际条件。既有 Scloud+/Frost native/EVP 对照见 [框架验证与性能报告](docs/verification-20261202.md)。
+本机性能采集已完成：619 个状态条目中，610 项通过样本校验、5 项按范围排除、4 项为 Phoenix 官方受限参数，共保留 16,165 个有效样本。Apple M4 Pro/macOS 的测量口径为单线程、未硬绑核。统计表、原始样本和来源摘要见 [正式性能数据](benchmarks/results/20261202-macos-reference/README.md)；完整 KAT 覆盖仍按逐参数验证记录分别追踪。
 
 UVW 签名仅要求源码随仓库提供、统一接口可调用并保留现有正常流程验证；其 128/256/512 三参数已通过 native API 流程。UVW 不采集原始性能基线，也不开展性能优化，性能状态记为 `excluded`。完整 KAT 的待完成记录保持原有状态，不作为其他候选性能与优化的前置条件。
 
-TRINE-512 的 Balanced、ShortSig 两组参数暂不采集性能，保留源码与功能验证；其余 TRINE 参数继续测量。
+TRINE-512 的 Balanced、ShortSig 两组参数暂不采集性能，保留源码与功能验证；其余 TRINE 参数已完成本轮测量。
 
 ## 仓库内容
 
