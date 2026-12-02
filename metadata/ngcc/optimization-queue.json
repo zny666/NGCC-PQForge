@@ -17,10 +17,12 @@
       "Restricted parameters resolved before claiming complete repair"
     ],
     "pending_categories": [
-      "UVW full KAT",
       "Phoenix restricted parameters",
       "Phoenix validated isolated repairs: promote after active main batches finish",
-      "All 119 candidates: complete parameter validation"
+      "Remaining performance/optimization candidates: complete parameter validation"
+    ],
+    "excluded_from_optimization_gate": [
+      "UVW signature: source and recorded functional integration only; no baseline or optimization"
     ],
     "reconciled_vector_categories": [
       "LWR detached signature prefix",
@@ -615,8 +617,11 @@
       "id": "sign-32",
       "name": "UVW signature",
       "type": "sign",
-      "optimization_status": "queued",
-      "native_baseline_requirement": "Verified native ARM64 baseline required"
+      "optimization_status": "excluded",
+      "performance_collection": false,
+      "native_baseline_requirement": "not required",
+      "integration_requirement": "bundled source and recorded working native API",
+      "exclusion_reason": "UVW signature is retained for source and functional integration only; baseline measurement and optimization are excluded by project scope"
     },
     {
       "position": 74,
