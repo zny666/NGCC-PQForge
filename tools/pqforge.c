@@ -127,8 +127,16 @@ done:
 }
 int main(int argc, char **argv)
 {
+#ifdef PQF_HAVE_NGCC
+    extern int pqf_ngcc_cli(int argc, char **argv);
+    if (argc > 1 && !strcmp(argv[1], "ngcc")) return pqf_ngcc_cli(argc - 1, argv + 1);
+#endif
     if (argc < 2 || !strcmp(argv[1], "--help")) {
         fprintf(stderr, "Usage: pqforge list|info|test|speed [--algorithm NAME] [--backend auto|scalar|neon|avx2|rvv]\n"
+#ifdef PQF_HAVE_NGCC
+                "       pqforge ngcc list MODULE_ROOT\n"
+                "       pqforge ngcc info|test MODULE_PATH\n"
+#endif
                 "       test|speed [--api native|evp] [--provider-path DIRECTORY]\n"
                 "       speed [--samples N] [--environment LABEL]\n");
         return argc < 2 ? 2 : 0;
