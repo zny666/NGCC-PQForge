@@ -67,6 +67,9 @@ def main():
     if native.get(platform.machine()) != native.get(package["architecture"]):
         p.error("package architecture does not match the native host")
     modules = [r for r in package["modules"] if r["id"] == a.id]
+    excluded_paths = {row["path"] for row in policy.get("performance_excluded_modules", [])}
+    excluded_modules = [row for row in modules if row["path"] in excluded_paths]
+    modules = [row for row in modules if row["path"] not in excluded_paths]
     if not modules:
         p.error("candidate has no native modules in this package")
     build = json.loads(a.build_report.read_text())
@@ -119,7 +122,7 @@ def main():
             raise ValueError("operation sets differ between samples")
         for operation in sorted(operations):
             times = [sample[operation] for sample in samples]
-            if not all(isinstance(t, (int, float)) and math.isfinite(t) and t > 0 for t in times):
+            if not all(isinstance(t, (int, float)) and math.isfinite(t) and t >= 0 for t in times):
                 raise ValueError("invalid operation timing")
             median = statistics.median(times) / 1000
             summary.append({
@@ -127,11 +130,14 @@ def main():
                 "backend": record["actual_backend"], "operation": operation,
                 "samples": a.samples, "message_bytes": a.message_bytes,
                 "median_us": median, "mean_us": statistics.mean(times) / 1000,
+                "zero_duration_samples": times.count(0),
+                "timing_status": "below_clock_resolution" if median == 0 else
+                "contains_zero_duration_samples" if 0 in times else "measured",
                 "p95_us": sorted(times)[math.ceil(a.samples * .95) - 1] / 1000,
                 "stdev_us": statistics.stdev(times) / 1000 if a.samples > 1 else 0,
                 "cycle": None,
                 "throughput_bytes_per_second": a.message_bytes * 1e6 / median
-                if record["type"] == 4 and operation == "hash" else None,
+                if record["type"] == 4 and operation == "hash" and median > 0 else None,
             })
         data.append({**record, "module_sha256": row["sha256"], "log_sha256": sha(log_path)})
         print(f"{a.id} {record['instance']}: {a.samples} verified samples", flush=True)
@@ -162,6 +168,7 @@ def main():
         "compile_flags": {"c": build["cflags"], "cxx": build["cxxflags"]},
         "source_commit": build["source_commit"],
         "queue_sha256": sha(a.queue), "records": data, "summary": summary,
+        "excluded_modules": excluded_modules,
     }
     (a.output / "baseline.json").write_text(json.dumps(document, indent=2) + "\n")
     with (a.output / "baseline.csv").open("w", newline="") as f:
