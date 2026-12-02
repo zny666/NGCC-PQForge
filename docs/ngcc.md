@@ -1,9 +1,7 @@
 NGCC 参考实现接入
 ================
 
-本轮按 2026-12-02 官网展示的全部 119 项候选开展修复：KEM 41、签名 34、密钥交换 9、哈希 35。官网公钥名单共 9 页、84 项，哈希名单共 4 页、35 项，仍列有 Tins；本轮未找到明确撤稿标记或批量撤稿公告。候选范围采用官网列表，社区目录中的撤回标记保留为历史来源信息。Tins（sign-29）已补入编译与修复流程，三个参数的正常流程、原始 KAT 与针对性异常输入检查通过。完整逐项来源、检查日期和固定提交见 `metadata/ngcc/candidates.json`。当前 585 个 ARM64 官方模块全部编译通过，另有四个独立实验实例；589 个模块摘要和框架加载检查通过，120 个修复模块有完整三模式收据。当前 KAT 已通过 582 个模块，四个官方 Phoenix 宽输出参数单列受限，三个 UVW 修正版仍在完成验证。当前逐参数总表为 `metadata/ngcc/remediation-stage4-verification.tsv`，历史验证总表保留其原测量范围。
-
-此前依据公开讨论完成的参考代码修订覆盖 24 个候选、131 个重建模块，全部通过正常流程，详细改动及当时的独立 KAT 状态见 `docs/ngcc-forum-adaptation-20261202.md`。当前源码直接位于 `vendor/ngcc/`，包含当前 UVW 修正版，其完整验收仍在后台进行。后续修复和本地 KAT 依据见 `docs/ngcc-remediation-stage4-20261202.md` 与 `docs/ngcc-kat-policy.md`。
+接入范围为 119 个候选：41 个 KEM、34 个签名、9 个密钥交换和 35 个哈希。逐项来源与固定提交见 `metadata/ngcc/candidates.json`。当前 585 个官方模块及四个独立实验实例全部编译、加载通过。完整 KAT 记录为 582 个 PASS、四个官方 Phoenix 宽输出参数受限、三个 UVW 修正版待完成。参数状态见 [最新验证记录](../metadata/ngcc/remediation-stage4-verification.json)，本地修复预期的依据见 [KAT 口径](ngcc-kat-policy.md)。
 
 实现基于 `ngcc-harness` 的参考源码和逐参数构建规则，固定提交 `455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999`。PQForge 自己提供 C 库接口、模块加载、随机状态隔离、命令入口、批量构建与验证工具。修订后的算法源码、构建规则、作者声明和 KAT 摘要清单直接纳入 `vendor/ngcc/`；编译产物由用户本机构建。源码来源、摘要和待验收修订分别记录在该目录的 `upstream.json`、`pqforge-source-promotion.json`、`pending-source-revisions.json`。本轮采用参考实现和常规 `-O2`，没有开发新的 SIMD 或密码内核优化。
 
@@ -40,9 +38,9 @@ cmake --build /path/to/pqforge-build --parallel 4
 
 **验证与修复记录**
 
-当前 ARM64 框架回归 15/15，安装后的 CLI 加载全部 589 个模块，KEM、签名、密钥交换和三组哈希流程及独立 C 消费程序验证通过。当前逐参数结果包含 119 个候选，修正版 UVW 的长时测试收齐后执行最终完成门禁。此前 118 候选快照覆盖 ARM 117 个、CTL 在 Linux x86 虚拟机中通过，安装包为 579 个模块；x86 框架以 128 级标量配置执行既有回归 5/5。这些旧快照结果继续保留。
+当前 ARM64 框架回归 15/15，安装后的 CLI 加载全部 589 个模块，KEM、签名、密钥交换和三组哈希流程及独立 C 消费程序验证通过。逐参数结果包含 119 个候选，修正版 UVW 的长时测试收齐后执行最终完成门禁。
 
-当前逐候选、逐参数结果见 `metadata/ngcc/remediation-stage4-verification.json`，可导入表格的汇总见 `remediation-stage4-verification.tsv`；`verification.json`/`verification.tsv` 为历史快照。正常流程 PASS 的判据含共享秘密一致、签名验签及修改消息拒绝、密钥交换双方结果一致或哈希基本一致性检查。KAT 区分发布记录与本地修复记录，批量验证的未完成项保留为缺项。
+当前逐候选、逐参数结果见 `metadata/ngcc/remediation-stage4-verification.json`，表格汇总见 `metadata/ngcc/remediation-stage4-verification.tsv`。正常流程 PASS 的判据含共享秘密一致、签名验签及修改消息拒绝、密钥交换双方结果一致或哈希基本一致性检查。KAT 区分发布记录与本地修复记录，批量验证的未完成项保留为缺项。
 
 ```sh
 python3 tools/test_ngcc.py --source /path/to/ngcc \
@@ -58,9 +56,7 @@ ctest --test-dir /path/to/pqforge-build --output-on-failure
 
 正常流程和官方 KAT 分别记录。KAT 采用候选自己的名称、清单标签与测试配置；清单摘要通过说明生成的测试文本与该固定清单一致。原始参考文件或清单本身有问题时保留具体差异。签名负例失败也单独保留日志，不能据此把算法删除出候选清单。
 
-兼容修复覆盖 ARM 平台选择、x86 计时/位扫描、无实际使用的 x86 头文件、Linux 专用头及安全清零函数。功能修复目前包括 MORNING-ATLAS 的独立签名长度与越界消息复制，以及 UVW 接口未返回实际验签结果。修复由 `patch_ngcc.py` 明确执行并记录哈希；MORNING-ATLAS 的修正结果会与原提交中错误长度的测试文本存在差异。
-
-原始基线中的失败包括 Phoenix-SM3 的 384/512 参数、SQIsign2D² 的八组非压缩参数，以及部分 UVW 参数。SQIsign2D² 在本轮修订后，16 个模块均通过正常流程与原始 KAT，并通过追加的异常输入检查。Phoenix 和 UVW 继续保留原有逐项结果。原始集成快照与修订后的结果分别记录。
+随仓库分发的源码已应用兼容修复，覆盖 ARM 平台选择、x86 计时/位扫描、无实际使用的 x86 头文件、Linux 专用头及安全清零函数。功能修复包括 MORNING-ATLAS 的独立签名长度与越界消息复制，以及 UVW 接口未返回实际验签结果。源码来源及输入摘要保存在 `vendor/ngcc/` 的清单中；MORNING-ATLAS 的修正结果会与原提交中错误长度的测试文本存在差异。
 
 `archive_ngcc_evidence.py` 将构建记录、修复账本和完整日志的 SHA-256 写入证据文件。仓库保存实际源码、摘要清单和结果；完整历史日志与编译二进制留在外部缓存。原始大体积 KAT 文本未全部纳入，用户可由源码生成并与已冻结摘要比较。
 
