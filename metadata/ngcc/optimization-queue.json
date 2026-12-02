@@ -602,6 +602,18 @@
       "name": "TRINE",
       "type": "sign",
       "optimization_status": "queued",
+      "performance_excluded_modules": [
+        {
+          "path": "sign-30/lib/libTRINE-512-Balanced.so",
+          "reason": "Temporarily excluded from performance collection due to high runtime; source and functional coverage retained",
+          "temporary": true
+        },
+        {
+          "path": "sign-30/lib/libTRINE-512-ShortSig.so",
+          "reason": "Temporarily excluded from performance collection due to high runtime; source and functional coverage retained",
+          "temporary": true
+        }
+      ],
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {

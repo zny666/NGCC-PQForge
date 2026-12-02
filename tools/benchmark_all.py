@@ -181,6 +181,15 @@ def performance_exclusions(queue):
             for row in queue["candidates"] if row.get("performance_collection") is False}
 
 
+def module_performance_exclusions(queue):
+    return {module["path"]: module["reason"] for row in queue["candidates"]
+            for module in row.get("performance_excluded_modules", [])}
+
+
+def exclusion_reason(job, candidates, modules):
+    return (candidates.get(job["id"]) or modules.get(job["path"])) if job["kind"] == "ngcc" else None
+
+
 def resume_document(prior, current, update_reason):
     for key in ("runner_sha256", "binary_sha256", "package_manifest_sha256",
                 "build_report_sha256", "source_receipt_sha256", "compile_flags", "source_commit"):
@@ -211,18 +220,21 @@ def summarize(record, identity):
     summary = []
     for op in sorted(operations):
         times = [row[op] for row in samples]
-        if not all(isinstance(t, (int, float)) and math.isfinite(t) and t > 0 for t in times):
+        if not all(isinstance(t, (int, float)) and math.isfinite(t) and t >= 0 for t in times):
             raise ValueError("invalid timing")
         median = statistics.median(times) / 1000
         summary.append({**identity, "operation": op, "samples": len(times),
                         "message_bytes": record.get("message_bytes"),
                         "timer": record.get("timer"), "timer_resolution_ns": record.get("timer_resolution_ns"),
+                        "zero_duration_samples": times.count(0),
+                        "timing_status": "below_clock_resolution" if median == 0 else
+                        "contains_zero_duration_samples" if 0 in times else "measured",
                         "median_us": median, "mean_us": statistics.mean(times) / 1000,
                         "p95_us": sorted(times)[math.ceil(len(times) * .95) - 1] / 1000,
                         "stdev_us": statistics.stdev(times) / 1000 if len(times) > 1 else 0,
                         "cycles": None,
                         "throughput_bytes_per_second": record["message_bytes"] * 1e6 / median
-                        if record.get("type") == 4 and op == "hash" else None})
+                        if record.get("type") == 4 and op == "hash" and median > 0 else None})
     return summary
 
 
@@ -284,7 +296,9 @@ def main():
         "UVW" in r["path"], "Phoenix" in r["path"],
         {"hash": 0, "kem": 1, "kex": 2, "sign": 3}[r["id"].split("-")[0]], r["path"]))
     jobs.extend({"kind": "ngcc", **row} for row in modules)
-    exclusions = performance_exclusions(json.loads(a.policy.read_text()))
+    queue = json.loads(a.policy.read_text())
+    exclusions = performance_exclusions(queue)
+    module_exclusions = module_performance_exclusions(queue)
     preflight = a.output / "plan.json"
     plan = {"schema": 1, "requested_measurement": {"execution_order": "serial", "worker_threads": 1},
             "profiles": [{"id": row["id"], "module": row["path"]} for row in modules]}
@@ -333,20 +347,36 @@ def main():
         except ValueError as error:
             parser.error(str(error))
     document["performance_policy"] = {"excluded_candidates": exclusions,
+                                      "excluded_modules": module_exclusions,
                                       "policy_sha256": sha(a.policy)}
     document["expected_measured_profiles"] = sum(
-        job["kind"] != "ngcc" or job["id"] not in exclusions for job in jobs)
+        not exclusion_reason(job, exclusions, module_exclusions) for job in jobs)
+    # Reclassify clock-limited summaries without rerunning already verified operations.
+    for row in document["records"]:
+        if row["status"] != "failed" or row.get("exit_code") != 0 or row.get("error") != "invalid timing":
+            continue
+        result = a.output / row["raw_path"]
+        record = json.loads(result.read_text())
+        if record.get("validation") != "pass" or record.get("id") != row["id"] or record.get("unit") != "ns":
+            raise ValueError("cannot reclassify unverified samples")
+        document["summary"].extend(summarize(record, {k: row[k] for k in
+            ("key", "id", "instance", "backend", "api", "profile_origin")}))
+        row.update(status="pass", samples=record["samples"], raw_sha256=sha(result),
+                   summary_recheck="zero durations retained as clock-limited samples",
+                   summary_collector_sha256=document["tool_sha256"])
+        row.pop("error")
     # Record deliberate exclusions immediately; they are not failed or missing measurements.
     recorded = {r["key"] for r in document["records"]}
     for job in jobs:
-        if job["kind"] != "ngcc" or job["id"] not in exclusions:
+        reason = exclusion_reason(job, exclusions, module_exclusions)
+        if not reason:
             continue
         key = job["path"].replace("/", "__")
         if key not in recorded:
             document["records"].append({
                 "key": key, "id": job["id"], "kind": "ngcc", "module": job["path"],
                 "module_sha256": job["sha256"], "status": "excluded",
-                "reason": exclusions[job["id"]], "samples": 0,
+                "reason": reason, "samples": 0,
                 "collector_sha256": document["tool_sha256"]})
     completed = {r["key"] for r in document["records"]}
     receipt = a.output / "process-suspension.json"
@@ -361,9 +391,30 @@ def main():
         guard = pause_repairs(receipt)
         export(a.output, document)
         for index, job in enumerate(jobs):
+            # Pick up exclusions between parameters without interrupting the current operation.
+            digest = sha(a.policy)
+            if digest != document["performance_policy"]["policy_sha256"]:
+                queue = json.loads(a.policy.read_text())
+                exclusions = performance_exclusions(queue)
+                module_exclusions = module_performance_exclusions(queue)
+                document["performance_policy"] = {
+                    "excluded_candidates": exclusions, "excluded_modules": module_exclusions,
+                    "policy_sha256": digest}
+                document.setdefault("policy_updates", []).append({"at": now(), "sha256": digest})
+                document["expected_measured_profiles"] = sum(
+                    not exclusion_reason(item, exclusions, module_exclusions) for item in jobs)
             key = (job["path"].replace("/", "__") if job["kind"] == "ngcc" else
                    f"{job['id']}__{job['backend']}__{job['api']}")
             if key in completed:
+                continue
+            reason = exclusion_reason(job, exclusions, module_exclusions)
+            if reason:
+                document["records"].append({
+                    "key": key, "id": job["id"], "kind": "ngcc", "module": job["path"],
+                    "module_sha256": job["sha256"], "status": "excluded", "reason": reason,
+                    "samples": 0, "collector_sha256": document["tool_sha256"]})
+                completed.add(key)
+                export(a.output, document)
                 continue
             result = raw / (key + ".samples.json")
             log = raw / (key + ".log")

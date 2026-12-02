@@ -13,6 +13,23 @@ import benchmark_all as batch
 
 
 class BatchTests(unittest.TestCase):
+    def test_trine_exclusion_is_parameter_specific(self):
+        queue = json.loads((Path(__file__).resolve().parents[1] /
+                            "metadata/ngcc/optimization-queue.json").read_text())
+        candidates, modules = batch.performance_exclusions(queue), batch.module_performance_exclusions(queue)
+        self.assertEqual(set(modules), {"sign-30/lib/libTRINE-512-Balanced.so",
+                                       "sign-30/lib/libTRINE-512-ShortSig.so"})
+        for name in ("TRINE-128-Balanced", "TRINE-256-ShortSig"):
+            self.assertIsNone(batch.exclusion_reason(
+                {"kind": "ngcc", "id": "sign-30", "path": f"sign-30/lib/lib{name}.so"}, candidates, modules))
+
+    def test_zero_duration_is_clock_limited_and_negative_duration_is_rejected(self):
+        row = batch.summarize({"measurements": [{"derive_a": 0}] * 3,
+                               "samples": 3, "timer_resolution_ns": 42}, {})[0]
+        self.assertEqual(row["zero_duration_samples"], 3)
+        self.assertEqual(row["timing_status"], "below_clock_resolution")
+        self.assertEqual(row["median_us"], 0)
+
     def test_uvw_source_candidate_is_excluded_from_performance(self):
         queue = json.loads((Path(__file__).resolve().parents[1] /
                             "metadata/ngcc/optimization-queue.json").read_text())
