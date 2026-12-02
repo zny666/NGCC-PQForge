@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "package": "/Users/bytedance/Library/Caches/pqforge/ngcc-arm-stage4-local-kat-integrated-modules",
+  "manifest_sha256": "87ede70dcf4929f2c81d3cb1e92b6e3d152e54a388f42479dc2f4ca754232742",
+  "framework_load_checks": 589,
+  "installed_cli_sha256": "34b804ca2b122609fefaf51458291f733f578294af88490c696b12afff7d7756",
+  "installed_library_sha256": "0d57bfdaa5873bbbf536c3c6f204fbe650bc560ce445bb2003c54afb59abcaa2",
+  "consumer_source_sha256": "7c16c8bee7504486ec0d77a03c82e2286ae802abfa28bf47b0c99cf2e1323577",
+  "selected_parameters": {
+    "kem-01": {
+      "path": "kem-01/lib/libAigis-enc1.so",
+      "sha256": "c6edde26b95ae3431949222ea0e0200309db659097506305527fcc21fdf47f86"
+    },
+    "sign-29": {
+      "path": "sign-29/lib/libTins128.so",
+      "sha256": "4ac4575ef73a8df887889b0341d25a57949ca6512310e6471969ed93749f3fe5"
+    },
+    "kex-01": {
+      "path": "kex-01/lib/libADKEX-128.so",
+      "sha256": "132182831428a3908e546abf4807704012275b0924fe849ef956bb540d065073"
+    },
+    "hash-11": {
+      "path": "hash-11/lib/libGarnet_1024.so",
+      "sha256": "4ce104c69f6c99a9329bab27afcf2bd0518dff911851e30a4b6e889ac15a0b42"
+    },
+    "hash-19": {
+      "path": "hash-19/lib/libMoFang-1024.so",
+      "sha256": "0a8db8e3f071140614f44c1911f23b09fc13651ef7efe3a98a100d9cb9195de9"
+    },
+    "hash-31": {
+      "path": "hash-31/lib/libZC-DMC-1280-1024.so",
+      "sha256": "b8251a1dbc6d130da363f833231bf08d8a90dfdf91b70ea90b73c4123ce2544d"
+    }
+  },
+  "records": [
+    {
+      "name": "enumeration",
+      "command": [
+        "/Users/bytedance/Library/Caches/pqforge/install-integration-stage4/bin/pqforge",
+        "ngcc",
+        "list",
+        "/Users/bytedance/Library/Caches/pqforge/ngcc-arm-stage4-local-kat-integrated-modules"
+      ],
+      "exit": 0,
+      "log": "/Users/bytedance/Library/Caches/pqforge/deployment-local-kat-stage4/enumeration.log",
+      "log_sha256": "e0cee0999863a9915a4fbcf39dbdad98de99a7f1b6721a242dee8e117797c24b"
+    },
+    {
+      "name": "kem-01",
+      "command": [
+        "/Users/bytedance/Library/Caches/pqforge/install-integration-stage4/bin/pqforge",
+        "ngcc",
+        "test",
+        "/Users/bytedance/Library/Caches/pqforge/ngcc-arm-stage4-local-kat-integrated-modules/kem-01/lib/libAigis-enc1.so"
+      ],
+      "exit": 0,
+      "log": "/Users/bytedance/Library/Caches/pqforge/deployment-local-kat-stage4/kem-01.log",
+      "log_sha256": "d2e8a188da7123091136ea25ed904f7544680d614e12643afefb9a20c6fad3cd"
+    },
+    {
+      "name": "sign-29",
+      "command": [
+        "/Users/bytedance/Library/Caches/pqforge/install-integration-stage4/bin/pqforge",
+        "ngcc",
+        "test",
+        "/Users/bytedance/Library/Caches/pqforge/ngcc-arm-stage4-local-kat-integrated-modules/sign-29/lib/libTins128.so"
+      ],
+      "exit": 0,
+      "log": "/Users/bytedance/Library/Caches/pqforge/deployment-local-kat-stage4/sign-29.log",
+      "log_sha256": "52ce23bf61a097bd1b9fbba108293bfc235665064ad9d6dff563bfd61fc694bf"
+    },
+    {
+      "name": "kex-01",
+      "command": [
+        "/Users/bytedance/Library/Caches/pqforge/install-integration-stage4/bin/pqforge",
+        "ngcc",
+        "test",
+        "/Users/bytedance/Library/Caches/pqforge/ngcc-arm-stage4-local-kat-integrated-modules/kex-01/lib/libADKEX-128.so"
+      ],
+      "exit": 0,
+      "log": "/Users/bytedance/Library/Caches/pqforge/deployment-local-kat-stage4/kex-01.log",
+      "log_sha256": "d188345acc2599be2241676a852040e48f140c5ee01d81c2874c20d1e5ec12d8"
+    },
+    {
+      "name": "hash-11",
+      "command": [
+        "/Users/bytedance/Library/Caches/pqforge/install-integration-stage4/bin/pqforge",
+        "ngcc",
+        "test",
+        "/Users/bytedance/Library/Caches/pqforge/ngcc-arm-stage4-local-kat-integrated-modules/hash-11/lib/libGarnet_1024.so"
+      ],
+      "exit": 0,
+      "log": "/Users/bytedance/Library/Caches/pqforge/deployment-local-kat-stage4/hash-11.log",
+      "log_sha256": "b9d95b510dc8a10f5361e6d60aaa8e37c1d3ad688cc2c2ed186b580d6cdc6539"
+    },
+    {
+      "name": "hash-19",
+      "command": [
+        "/Users/bytedance/Library/Caches/pqforge/install-integration-stage4/bin/pqforge",
+        "ngcc",
+        "test",
+        "/Users/bytedance/Library/Caches/pqforge/ngcc-arm-stage4-local-kat-integrated-modules/hash-19/lib/libMoFang-1024.so"
+      ],
+      "exit": 0,
+      "log": "/Users/bytedance/Library/Caches/pqforge/deployment-local-kat-stage4/hash-19.log",
+      "log_sha256": "f9e3054c575067e254c058759d558583285a1a326bd3477d3c9646c553aca3ce"
+    },
+    {
+      "name": "hash-31",
+      "command": [
+        "/Users/bytedance/Library/Caches/pqforge/install-integration-stage4/bin/pqforge",
+        "ngcc",
+        "test",
+        "/Users/bytedance/Library/Caches/pqforge/ngcc-arm-stage4-local-kat-integrated-modules/hash-31/lib/libZC-DMC-1280-1024.so"
+      ],
+      "exit": 0,
+      "log": "/Users/bytedance/Library/Caches/pqforge/deployment-local-kat-stage4/hash-31.log",
+      "log_sha256": "b41b1aad5573dc7f3eb038444caa4d29619054ae0e5a6db2e636e6fad98cda0e"
+    },
+    {
+      "name": "compile-consumer",
+      "command": [
+        "cc",
+        "/Users/bytedance/dev/PQForge/tests/test_ngcc_api.c",
+        "-I/Users/bytedance/Library/Caches/pqforge/install-integration-stage4/include",
+        "-L/Users/bytedance/Library/Caches/pqforge/install-integration-stage4/lib",
+        "-lpqforge",
+        "-pthread",
+        "-Wl,-rpath,/Users/bytedance/Library/Caches/pqforge/install-integration-stage4/lib",
+        "-o",
+        "/Users/bytedance/Library/Caches/pqforge/deployment-local-kat-stage4/installed-c-consumer"
+      ],
+      "exit": 0,
+      "log": "/Users/bytedance/Library/Caches/pqforge/deployment-local-kat-stage4/compile-consumer.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "c-api-consumer",
+      "command": [
+        "/Users/bytedance/Library/Caches/pqforge/deployment-local-kat-stage4/installed-c-consumer",
+        "/Users/bytedance/Library/Caches/pqforge/ngcc-arm-stage4-local-kat-integrated-modules/kem-01/lib/libAigis-enc1.so"
+      ],
+      "exit": 0,
+      "log": "/Users/bytedance/Library/Caches/pqforge/deployment-local-kat-stage4/c-api-consumer.log",
+      "log_sha256": "bad88ccd2504b0dc882e41c2c80259aab09ad23719ed1437329a1acd90dfeb5f"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "scope": "Completed full native reference-API batch, before isolated repairs are promoted",
+  "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+  "architecture": "arm64",
+  "evidence_path": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/native/native.json",
+  "evidence_sha256": "6a188f2b854c232e66b52e9f14f31a655d6000a3068a152a5469ac9ac62e2b54",
+  "candidate_count": 119,
+  "module_count": 585,
+  "native_pass_count": 580,
+  "native_fail_count": 5,
+  "failures": [
+    {"id": "sign-18", "module": "libOrigami-256.so"},
+    {"id": "sign-19", "module": "libPhoenix-SM3-384f.so"},
+    {"id": "sign-19", "module": "libPhoenix-SM3-384s.so"},
+    {"id": "sign-19", "module": "libPhoenix-SM3-512f.so"},
+    {"id": "sign-19", "module": "libPhoenix-SM3-512s.so"}
+  ],
+  "isolated_repair_notes": {
+    "sign-18": "All four Origami profiles passed isolated native, control and original KAT checks; the main batch still used the earlier modules",
+    "sign-19": "The four wide SM3 profiles retain explicit failure behavior pending a defined wide-output instantiation"
+  },
+  "controls_status": "Separate full batch still running",
+  "kat_status": "Separate full batch still running"
+}

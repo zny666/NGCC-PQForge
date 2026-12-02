@@ -4,6 +4,8 @@ import argparse
 import collections
 import hashlib
 import json
+import shlex
+import subprocess
 from pathlib import Path
 
 
@@ -14,11 +16,16 @@ def main():
     p.add_argument("--native-dirs", nargs="*", type=Path, default=[])
     p.add_argument("--kat-dirs", nargs="*", type=Path, default=[])
     p.add_argument("--current-kat-dirs", nargs="*", type=Path, default=[])
+    p.add_argument("--local-kat-receipts", nargs="*", type=Path, default=[],
+                   help="Completed local KATs with independently frozen expected outputs")
     p.add_argument("--control-dirs", nargs="*", type=Path, default=[])
+    p.add_argument("--info-runner", type=Path,
+                   help="Read authoritative instance labels from current module APIs")
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
     inventory = json.loads(a.inventory.read_text())
     builds = {}
+    build_api_evidence = {}
     architectures = set()
     for path in a.build_reports:
         report = json.loads(path.read_text())
@@ -27,6 +34,7 @@ def main():
         architectures.add(report["architecture"])
         for row in report["candidates"]:
             builds[(report["architecture"], row["id"])] = row
+            build_api_evidence[(report["architecture"], row["id"])] = report.get("api_identity_evidence")
 
     expected = {}
     for (arch, identity), row in builds.items():
@@ -35,6 +43,20 @@ def main():
             expected[(arch, identity, path.stem)] = {
                 "architecture": arch, "module": module,
                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None}
+            if build_api_evidence[(arch, identity)]:
+                label = row.get("api_instances", {}).get(path.name)
+                if not label:
+                    p.error("composed build lacks a verified API label")
+                expected[(arch, identity, path.stem)]["api_instance"] = label
+    if a.info_runner:
+        for (arch, identity, instance), row in expected.items():
+            if row["sha256"] is None:
+                continue
+            output = subprocess.check_output(
+                [str(a.info_runner), "info", row["module"]], text=True).split()
+            if len(output) < 3 or output[:2] != ["INFO", identity]:
+                p.error("current module API identity differs from build manifest")
+            row["api_instance"] = output[2]
 
     def evidence(dirs, current=False, mode="native"):
         rows = {}
@@ -60,8 +82,35 @@ def main():
                     status = lines[-1].split()[3] if lines and len(lines[-1].split()) >= 4 else "PROCESSFAIL"
                     if lines:
                         words = lines[-1].split()
+                        expected_label = record.get("expected_result_label", instance.removeprefix("lib"))
+                        if mode == "kat" and "expected_result_label" not in record:
+                            # Older receipts predate the explicit label field.
+                            # Their archived dry-run recipe retains the author
+                            # label, which may differ from the module filename.
+                            recipe = Path(record["log"]).with_name(
+                                Path(record["log"]).name.replace(".kat.log", ".recipe.log"))
+                            if recipe.is_file():
+                                commands = [s for s in recipe.read_text().splitlines()
+                                            if s.startswith("../bin/ngcc_kat ")]
+                                if len(commands) == 1:
+                                    args = shlex.split(commands[0].split(" > ", 1)[0])
+                                    if "--label" in args:
+                                        expected_label = args[args.index("--label") + 1]
+                        labels = {expected_label.removeprefix("lib")}
+                        if target and target.get("api_instance"):
+                            api_label = target["api_instance"].removeprefix("lib")
+                            labels = labels | {api_label} if mode == "kat" else {api_label}
                         if (len(lines) != 1 or len(words) < 4 or words[1] != record["id"]
-                                or words[2].removeprefix("lib") != instance.removeprefix("lib")):
+                                or words[2].removeprefix("lib") not in labels):
+                            status = "EVIDENCEFAIL"
+                    if mode == "kat":
+                        module_source = Path(record["module"]).resolve().parents[2]
+                        harness = module_source / "bin/ngcc_kat"
+                        manifest = module_source / record["id"] / "kat.sha256"
+                        if (not record.get("evidence_intact") or
+                                not harness.is_file() or not manifest.is_file() or
+                                record.get("harness_sha256") != hashlib.sha256(harness.read_bytes()).hexdigest() or
+                                record.get("manifest_sha256") != hashlib.sha256(manifest.read_bytes()).hexdigest()):
                             status = "EVIDENCEFAIL"
                     if status == "PASS" and record["exit"] != 0:
                         status = "PROCESSFAIL"
@@ -102,6 +151,50 @@ def main():
     native, kat = evidence(a.native_dirs, current=True), evidence(a.kat_dirs)
     current_kat = evidence(a.current_kat_dirs, current=True, mode="kat")
     controls = evidence(a.control_dirs, current=True, mode="controls")
+    for path in a.local_kat_receipts:
+        local = json.loads(path.read_text())
+        records = local.get("results", [])
+        if (local.get("status") != "PASS" or local.get("published_vector") is not False or
+                local.get("parameters") != 4 or len(records) != 4 or
+                local.get("record_count_per_parameter") != 1 or
+                len({row["instance"] for row in records}) != 4):
+            p.error("local KAT receipt must cover four unique completed experimental profiles")
+        package = Path(records[0]["module"]).parents[2]
+        manifest_path = package / "modules.json"
+        manifest = json.loads(manifest_path.read_text())
+        if (hashlib.sha256(manifest_path.read_bytes()).hexdigest() != local["manifest_sha256"] or
+                manifest["source_commit"] != inventory["harness_commit"]):
+            p.error("local KAT package provenance changed")
+        for record in records:
+            module = Path(record["module"])
+            oracle_path = Path(record["oracle_receipt"])
+            oracle = json.loads(oracle_path.read_text())
+            key = manifest["architecture"], record["id"], module.stem
+            target = expected.get(key)
+            if (record["kind"] != "pqforge-local-kat-independent-openssl-expansion" or
+                    record["status"] != "PASS" or record["records"] != 1 or
+                    record["instance"] != module.stem.removeprefix("lib") or
+                    record["expected_pk_signature_sha256"] != record["actual_pk_signature_sha256"] or
+                    hashlib.sha256(module.read_bytes()).hexdigest() != record["module_sha256"] or
+                    hashlib.sha256(oracle_path.read_bytes()).hexdigest() != record["oracle_receipt_sha256"] or
+                    oracle["status"] != "PASS" or oracle["deterministic_cross_check"] != "PASS" or
+                    oracle["module_sha256"] != record["module_sha256"] or
+                    {r["mode"] for r in oracle["records"]} != {"asan", "openssl"} or
+                    any(r["exit"] or r["golden"].split()[1] != record["expected_pk_signature_sha256"]
+                        for r in oracle["records"]) or
+                    any(hashlib.sha256(Path(name).read_bytes()).hexdigest() != digest
+                        for r in oracle["records"] for name, digest in r["source_sha256"].items()) or
+                    not target or target["sha256"] != record["module_sha256"]):
+                p.error("local KAT has stale module, oracle or expected-output evidence")
+            current_kat[record["id"]] = [
+                row for row in current_kat[record["id"]]
+                if (row["architecture"], row["instance"]) != (key[0], key[2])]
+            current_kat[record["id"]].append({
+                "instance": module.stem, "status": "PASS", "architecture": key[0],
+                "detail": f"RESULT {record['id']} {record['instance']} PASS local-kat records=1",
+                "log": str(path), "module_sha256": record["module_sha256"],
+                "module_hash_verified": True, "evidence_kind": record["kind"],
+                "records": 1, "oracle_receipt": str(oracle_path)})
     for collection in (native, current_kat, controls):
         for (arch, identity, instance), module in expected.items():
             if not any(r["instance"] == instance and r["architecture"] == arch for r in collection[identity]):

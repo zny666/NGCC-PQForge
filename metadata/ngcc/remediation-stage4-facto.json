@@ -1,0 +1,357 @@
+{
+  "scope": "Facto official-driver golden plus three-mode validation",
+  "three_mode_status": "PASS",
+  "parameter_count": 3,
+  "published_kat_parameters": [
+    128,
+    256
+  ],
+  "independent_author_generated_kat_parameters": [
+    512
+  ],
+  "author_records_per_parameter": 10,
+  "records": [
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/facto-independent-author-stage4/receipt.json",
+      "sha256": "9ed669348fd799257d0009fb83c5423deeb5268fb66e418352fc57ed8f46881e",
+      "document": [
+        {
+          "id": "sign-10",
+          "instance": "Facto-DSA-128",
+          "kind": "independent-author-driver-generated",
+          "source_archive_sha256": "b3de38fcc2d92ce83290d17cb250dde61f95d3326a49ada36fad3c578f2fc509",
+          "source_files": {
+            "drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+            "Makefile": "1b820baf3fb8403d41a39f230378ab2ccb70100eca9af447d63f00cf33d3ab9f",
+            "auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+            "KAT_SIG.c": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd",
+            "SIG_AlgorithmInstance.c": "b76d3aa728cbc3d8e247129d326872a857143aa2e2ed4c8c7daca607f415a698",
+            "drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+            "README.txt": "d87c0329f15d9b0b0a34b42664350c9db056024bb8912515d3b4a814174bd8f1",
+            "test.c": "92391d1929f29377b94f33871134eed9d32b9e0c612f92fc4e3d4b8d3b163fe9",
+            "auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+            "run_benchmarks.c": "667e593a972462d753e6e714cb123d5808a6cf5d7ec90430fe6b24f07cd530ec",
+            "SIG_AlgorithmInstance.h": "d1ff0df1e12ee725f8c31b0def204745f66f5486c7389e28dd516c8568366431"
+          },
+          "source_directory": "/Users/bytedance/Library/Caches/pqforge/facto-independent-author-stage4/Facto-DSA-128",
+          "build_exit": 0,
+          "build_log": "/Users/bytedance/Library/Caches/pqforge/facto-independent-author-stage4/Facto-DSA-128.build.log",
+          "exit": 0,
+          "run_log": "/Users/bytedance/Library/Caches/pqforge/facto-independent-author-stage4/Facto-DSA-128.run.log",
+          "path": "/Users/bytedance/Library/Caches/pqforge/facto-independent-author-stage4/Facto-DSA-128/output/KAT_SIG_Facto-DSA-128.txt",
+          "sha256": "d80c26116d6f0940ad57993af12a4932983bddf052afa07606840db8a73f95a5",
+          "canonical_sha256": "afe629220bc671a2a170e9434cd8e7fa8f553d32efaa7cd164cfe86b96b08505",
+          "record_count": 10,
+          "published_vector_available": true,
+          "matches_published_vector": true,
+          "source_unchanged": true
+        },
+        {
+          "id": "sign-10",
+          "instance": "Facto-DSA-256",
+          "kind": "independent-author-driver-generated",
+          "source_archive_sha256": "b3de38fcc2d92ce83290d17cb250dde61f95d3326a49ada36fad3c578f2fc509",
+          "source_files": {
+            "drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+            "Makefile": "1bd608190ec74ed9b7f9ae65f0cbda823454c6719363cab14c9f0bfb69923450",
+            "auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+            "KAT_SIG.c": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd",
+            "SIG_AlgorithmInstance.c": "20706939fa9f66348e8e701156ae949e4578e3a67aac67a111534fa2fcd2fbec",
+            "drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+            "README.txt": "adf9fffdde5563826c5903d2a99568acf94fc2df69820ef235a7c167b6d33427",
+            "test.c": "92391d1929f29377b94f33871134eed9d32b9e0c612f92fc4e3d4b8d3b163fe9",
+            "auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+            "run_benchmarks.c": "667e593a972462d753e6e714cb123d5808a6cf5d7ec90430fe6b24f07cd530ec",
+            "SIG_AlgorithmInstance.h": "a69af0167ba2dfa4d1b4693541186f8b371429585014077efa0b7d8e3ffe8539"
+          },
+          "source_directory": "/Users/bytedance/Library/Caches/pqforge/facto-independent-author-stage4/Facto-DSA-256",
+          "build_exit": 0,
+          "build_log": "/Users/bytedance/Library/Caches/pqforge/facto-independent-author-stage4/Facto-DSA-256.build.log",
+          "exit": 0,
+          "run_log": "/Users/bytedance/Library/Caches/pqforge/facto-independent-author-stage4/Facto-DSA-256.run.log",
+          "path": "/Users/bytedance/Library/Caches/pqforge/facto-independent-author-stage4/Facto-DSA-256/output/KAT_SIG_Facto-DSA-256.txt",
+          "sha256": "7863c23b59af62b695a0e574209404c75720ab4da41781d5ecb404bb4128a836",
+          "canonical_sha256": "066acd4b036c7e2973b53171ff579897724e9818149e1b8909c49b1c3869ce94",
+          "record_count": 10,
+          "published_vector_available": true,
+          "matches_published_vector": true,
+          "source_unchanged": true
+        },
+        {
+          "id": "sign-10",
+          "instance": "Facto-DSA-512",
+          "kind": "independent-author-driver-generated",
+          "source_archive_sha256": "b3de38fcc2d92ce83290d17cb250dde61f95d3326a49ada36fad3c578f2fc509",
+          "source_files": {
+            "drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+            "Makefile": "8adbb6c9de2f32343867c1b3d136f7a631717271d737641fe5bc554fa739c916",
+            "auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+            "KAT_SIG.c": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd",
+            "SIG_AlgorithmInstance.c": "b5ff22af04f510f1d680e7b58a6e423eceb2a0329f0db81e9cb80332c7ce3ab3",
+            "drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+            "README.txt": "e30fe94f44ca8816e53630f20a1f29aec6264ff236c64d9d6ac6190aca17d3bc",
+            "test.c": "92391d1929f29377b94f33871134eed9d32b9e0c612f92fc4e3d4b8d3b163fe9",
+            "auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+            "run_benchmarks.c": "667e593a972462d753e6e714cb123d5808a6cf5d7ec90430fe6b24f07cd530ec",
+            "SIG_AlgorithmInstance.h": "847b7485077c7e11ce95fa442be7bf311d5f2f7a6957c238116fbcde2a31b1bb"
+          },
+          "source_directory": "/Users/bytedance/Library/Caches/pqforge/facto-independent-author-stage4/Facto-DSA-512",
+          "build_exit": 0,
+          "build_log": "/Users/bytedance/Library/Caches/pqforge/facto-independent-author-stage4/Facto-DSA-512.build.log",
+          "exit": 0,
+          "run_log": "/Users/bytedance/Library/Caches/pqforge/facto-independent-author-stage4/Facto-DSA-512.run.log",
+          "path": "/Users/bytedance/Library/Caches/pqforge/facto-independent-author-stage4/Facto-DSA-512/output/KAT_SIG_Facto-DSA-512.txt",
+          "sha256": "192bca21b8e1f83c5a3e31b051eb662853c72709576737daf637e210d58ee5e3",
+          "canonical_sha256": "fd169414ea3c317404d7c0f5c63255845feef46f039030e3cafd8d7923529214",
+          "record_count": 10,
+          "published_vector_available": false,
+          "source_unchanged": true
+        }
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/vector-binding/ledger.json",
+      "sha256": "65abce316e61bc673a74b24cd19de1ec76e2467d633a6a8fc3a910919a468562",
+      "document": {
+        "basis": "independent untouched author-driver generation",
+        "published_vector": false,
+        "changes": [
+          {
+            "id": "sign-10",
+            "instance": "Facto-DSA-512",
+            "key": "Facto-DSA-512/KAT_SIG_Facto-DSA-512.txt",
+            "old": null,
+            "new": "fd169414ea3c317404d7c0f5c63255845feef46f039030e3cafd8d7923529214",
+            "kind": "independent-author-driver-generated",
+            "source_archive_sha256": "b3de38fcc2d92ce83290d17cb250dde61f95d3326a49ada36fad3c578f2fc509",
+            "vector_sha256": "192bca21b8e1f83c5a3e31b051eb662853c72709576737daf637e210d58ee5e3"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/validation-complete.json",
+      "sha256": "41b8403e49ff6518442d00f0100839d0ea9d1570f9ba41d406dd572c14874362",
+      "document": {
+        "status": "PASS",
+        "expected_parameters": 3,
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "module_evidence_verified": true,
+        "modules": [
+          {
+            "id": "sign-10",
+            "file": "libFacto-DSA-128.so",
+            "sha256": "eb604e4507beb3d4331e7e020674373545d3d1031fed743a8da8778c8c8e51b4"
+          },
+          {
+            "id": "sign-10",
+            "file": "libFacto-DSA-256.so",
+            "sha256": "95c322cbc8228b62fc5e8e8a86d3eee14847e03763e6c6bb9e0f121ca921d1f2"
+          },
+          {
+            "id": "sign-10",
+            "file": "libFacto-DSA-512.so",
+            "sha256": "dd7cd31d3c1086d0cc8f6f93085416de1c373b5bb373ca9df929d8c8d2d09255"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/build.json",
+      "sha256": "d0f11075e43377895b140881bdbcdca32838f9b631322240fe8713f41c97ad3e",
+      "document": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "system": "macOS-26.5.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "cflags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h",
+        "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h",
+        "candidates": [
+          {
+            "id": "sign-10",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/source/sign-10/lib/libFacto-DSA-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/source/sign-10/lib/libFacto-DSA-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/source/sign-10/lib/libFacto-DSA-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/sign-10.build.log"
+          }
+        ],
+        "source_origin": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/source"
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/validated-native/native.json",
+      "sha256": "5a9ceb29a42a25c5f7996c842a47a3b1ea99e199709ec43ba36fcc0fef27519b",
+      "document": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "architecture": "arm64",
+        "mode": "native",
+        "results": [
+          {
+            "id": "sign-10",
+            "module": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/source/sign-10/lib/libFacto-DSA-128.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-10 Facto-DSA-128 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/validated-native/sign-10.libFacto-DSA-128.native.log",
+            "module_sha256": "eb604e4507beb3d4331e7e020674373545d3d1031fed743a8da8778c8c8e51b4",
+            "mode": "native"
+          },
+          {
+            "id": "sign-10",
+            "module": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/source/sign-10/lib/libFacto-DSA-256.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-10 Facto-DSA-256 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/validated-native/sign-10.libFacto-DSA-256.native.log",
+            "module_sha256": "95c322cbc8228b62fc5e8e8a86d3eee14847e03763e6c6bb9e0f121ca921d1f2",
+            "mode": "native"
+          },
+          {
+            "id": "sign-10",
+            "module": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/source/sign-10/lib/libFacto-DSA-512.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-10 Facto-DSA-512 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/validated-native/sign-10.libFacto-DSA-512.native.log",
+            "module_sha256": "dd7cd31d3c1086d0cc8f6f93085416de1c373b5bb373ca9df929d8c8d2d09255",
+            "mode": "native"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/validated-controls/controls.json",
+      "sha256": "2ce52deaae67ea35fc5c3878837ea801462ca35907df8d42ae417cf7605d4454",
+      "document": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "architecture": "arm64",
+        "mode": "controls",
+        "results": [
+          {
+            "id": "sign-10",
+            "module": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/source/sign-10/lib/libFacto-DSA-128.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-10 Facto-DSA-128 PASS scope=parameter-controls checks=10"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/validated-controls/sign-10.libFacto-DSA-128.controls.log",
+            "module_sha256": "eb604e4507beb3d4331e7e020674373545d3d1031fed743a8da8778c8c8e51b4",
+            "mode": "controls"
+          },
+          {
+            "id": "sign-10",
+            "module": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/source/sign-10/lib/libFacto-DSA-256.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-10 Facto-DSA-256 PASS scope=parameter-controls checks=10"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/validated-controls/sign-10.libFacto-DSA-256.controls.log",
+            "module_sha256": "95c322cbc8228b62fc5e8e8a86d3eee14847e03763e6c6bb9e0f121ca921d1f2",
+            "mode": "controls"
+          },
+          {
+            "id": "sign-10",
+            "module": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/source/sign-10/lib/libFacto-DSA-512.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-10 Facto-DSA-512 PASS scope=parameter-controls checks=10"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/validated-controls/sign-10.libFacto-DSA-512.controls.log",
+            "module_sha256": "dd7cd31d3c1086d0cc8f6f93085416de1c373b5bb373ca9df929d8c8d2d09255",
+            "mode": "controls"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/validated-kat/kat.json",
+      "sha256": "e8af22d5852234e25f304df05e5b809995716345a92c7f26d871224171dcfa6b",
+      "document": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "architecture": "arm64",
+        "mode": "kat",
+        "existing_modules_only": true,
+        "results": [
+          {
+            "id": "sign-10",
+            "module": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/source/sign-10/lib/libFacto-DSA-128.so",
+            "module_sha256": "eb604e4507beb3d4331e7e020674373545d3d1031fed743a8da8778c8c8e51b4",
+            "architecture": "arm64",
+            "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+            "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+            "manifest_sha256": "c2d1afa5baa54dfdadaae1d1697d18d25e53720059c3c0c54db6091dd9e199ad",
+            "exit": 0,
+            "results": [
+              "RESULT sign-10 Facto-DSA-128 PASS "
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/validated-kat/sign-10.libFacto-DSA-128.kat.log",
+            "expected_result_label": "Facto-DSA-128",
+            "generated_files": [
+              {
+                "file": "KAT_SIG_Facto-DSA-128.txt",
+                "bytes": 867684,
+                "sha256": "d80c26116d6f0940ad57993af12a4932983bddf052afa07606840db8a73f95a5"
+              }
+            ],
+            "evidence_intact": true
+          },
+          {
+            "id": "sign-10",
+            "module": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/source/sign-10/lib/libFacto-DSA-256.so",
+            "module_sha256": "95c322cbc8228b62fc5e8e8a86d3eee14847e03763e6c6bb9e0f121ca921d1f2",
+            "architecture": "arm64",
+            "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+            "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+            "manifest_sha256": "c2d1afa5baa54dfdadaae1d1697d18d25e53720059c3c0c54db6091dd9e199ad",
+            "exit": 0,
+            "results": [
+              "RESULT sign-10 Facto-DSA-256 PASS "
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/validated-kat/sign-10.libFacto-DSA-256.kat.log",
+            "expected_result_label": "Facto-DSA-256",
+            "generated_files": [
+              {
+                "file": "KAT_SIG_Facto-DSA-256.txt",
+                "bytes": 9378024,
+                "sha256": "7863c23b59af62b695a0e574209404c75720ab4da41781d5ecb404bb4128a836"
+              }
+            ],
+            "evidence_intact": true
+          },
+          {
+            "id": "sign-10",
+            "module": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/source/sign-10/lib/libFacto-DSA-512.so",
+            "module_sha256": "dd7cd31d3c1086d0cc8f6f93085416de1c373b5bb373ca9df929d8c8d2d09255",
+            "architecture": "arm64",
+            "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+            "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+            "manifest_sha256": "c2d1afa5baa54dfdadaae1d1697d18d25e53720059c3c0c54db6091dd9e199ad",
+            "exit": 0,
+            "results": [
+              "RESULT sign-10 Facto-DSA-512 PASS "
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/facto-author-golden-stage4/validated-kat/sign-10.libFacto-DSA-512.kat.log",
+            "expected_result_label": "Facto-DSA-512",
+            "generated_files": [
+              {
+                "file": "KAT_SIG_Facto-DSA-512.txt",
+                "bytes": 114730044,
+                "sha256": "192bca21b8e1f83c5a3e31b051eb662853c72709576737daf637e210d58ee5e3"
+              }
+            ],
+            "evidence_intact": true
+          }
+        ]
+      }
+    }
+  ]
+}

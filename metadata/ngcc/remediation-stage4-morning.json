@@ -1,0 +1,407 @@
+{
+  "scope": "MORNING full detached-signature projection of published vectors",
+  "parameter_count": 4,
+  "three_mode_status": "PASS",
+  "published_detached_signatures": 40,
+  "original_full_file_match": false,
+  "projection": "Sn_Len corrected to fixed API size; bytes after complete detached signature removed; all other fields retained",
+  "records": [
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/vector-projection-complete/ledger.json",
+      "sha256": "298c88b6525f5afef16ace991cf3eef39e9b3ca8aeb66d7aa6a5f3c679d293b8",
+      "document": {
+        "basis": "Published records projected to the fixed detached-signature API format",
+        "original_full_file_match": false,
+        "changes": [
+          {
+            "id": "sign-15",
+            "instance": "lwrdsa128",
+            "key": "lwrdsa128/KAT_SIG_lwrdsa128.txt",
+            "old": "491fde2361530395716e6b2b8e518cb45dd37fff18293a8176e037eb88836d58",
+            "new": "55457119bc0d0f8dd2186f4f4d3da404bc34ace4d451815b4bb06c69f5ff8405",
+            "kind": "published-record-detached-projection",
+            "published_vector_sha256": "42fc86b63bbbe2d47accf62aa3f7e806261f7a99c89772960de629978585181d",
+            "source_url": "https://www.niccs.org.cn/niccs/Proposal/Public-Key%20Cryptographic%20Algorithms/Round%201%20candidates/MORNING-ATLAS.zip",
+            "module_sha256": "e51c5719461846032f35a5ba45889f86026ff0782e968cfda500b54000a1787a",
+            "pk_bytes": 1328,
+            "sk_bytes": 2128,
+            "detached_signature_bytes": 2081,
+            "records": 10,
+            "discarded_tail_bytes": [
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104,
+              112,
+              120,
+              128
+            ],
+            "retained_fields": "All fields except Sn_Len and excess bytes after detached Sn"
+          },
+          {
+            "id": "sign-15",
+            "instance": "lwrdsa192",
+            "key": "lwrdsa192/KAT_SIG_lwrdsa192.txt",
+            "old": "57c3f8704f8a7660afb295e8d260c435825fb01e9d7ab97171f2394a37a53f9b",
+            "new": "3e4835ec821aaba8eff69637466d2aaedf678b8f2744cf4e6bb8a72855935fa6",
+            "kind": "published-record-detached-projection",
+            "published_vector_sha256": "ea4fda163912481e08b049563d79a688da872420afa85713b814693332d717aa",
+            "source_url": "https://www.niccs.org.cn/niccs/Proposal/Public-Key%20Cryptographic%20Algorithms/Round%201%20candidates/MORNING-ATLAS.zip",
+            "module_sha256": "aaa211e9132a21c670fccd3141e88be0ffdb7b643a6c7b5a621879811ea91a8b",
+            "pk_bytes": 2112,
+            "sk_bytes": 3152,
+            "detached_signature_bytes": 3365,
+            "records": 10,
+            "discarded_tail_bytes": [
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104,
+              112,
+              120,
+              128
+            ],
+            "retained_fields": "All fields except Sn_Len and excess bytes after detached Sn"
+          },
+          {
+            "id": "sign-15",
+            "instance": "lwrdsa256",
+            "key": "lwrdsa256/KAT_SIG_lwrdsa256.txt",
+            "old": "a3ed249ffbd4dbc653b4d8b41cfd99f058af6142b09453e7ef931c97cbb3b206",
+            "new": "8ebed164004da5cde21aef7526912c27d2dc6fed1c71018fa6cc30d67d68e739",
+            "kind": "published-record-detached-projection",
+            "published_vector_sha256": "b4e986fef316dae6d1377fc7ee185c2ab2c891122dc0cf414ea452a57c54cd63",
+            "source_url": "https://www.niccs.org.cn/niccs/Proposal/Public-Key%20Cryptographic%20Algorithms/Round%201%20candidates/MORNING-ATLAS.zip",
+            "module_sha256": "840bfeccc73cacd3df058bdb90ade23bce66d93ff2ae627ce97947879913e9ab",
+            "pk_bytes": 2848,
+            "sk_bytes": 4016,
+            "detached_signature_bytes": 4656,
+            "records": 10,
+            "discarded_tail_bytes": [
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104,
+              112,
+              120,
+              128
+            ],
+            "retained_fields": "All fields except Sn_Len and excess bytes after detached Sn"
+          },
+          {
+            "id": "sign-15",
+            "instance": "lwrdsa512",
+            "key": "lwrdsa512/KAT_SIG_lwrdsa512.txt",
+            "old": "b315f2ab4382a06f944484262a75e325957b9d7ba21989d3c91432d79c36efad",
+            "new": "98617c8d4bd62805c362cd498af0c7191cd29240d80e0c7261f0475b4447d3cf",
+            "kind": "published-record-detached-projection",
+            "published_vector_sha256": "de430ab782462704b1b3f6fad188a2c70771a0e2c6ae31b4b6e81334acf65867",
+            "source_url": "https://www.niccs.org.cn/niccs/Proposal/Public-Key%20Cryptographic%20Algorithms/Round%201%20candidates/MORNING-ATLAS.zip",
+            "module_sha256": "17afab1d6718817f906fca551bccbba2a0e4a86c2fb75bd612b1caf9bc70456d",
+            "pk_bytes": 6688,
+            "sk_bytes": 7920,
+            "detached_signature_bytes": 10081,
+            "records": 10,
+            "discarded_tail_bytes": [
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104,
+              112,
+              120,
+              128
+            ],
+            "retained_fields": "All fields except Sn_Len and excess bytes after detached Sn"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validation-complete.json",
+      "sha256": "40f9b9491f484e886f2c51beb3458fc395bc2c25ab1e42961ce2a78394e02f12",
+      "document": {
+        "status": "PASS",
+        "expected_parameters": 4,
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "module_evidence_verified": true,
+        "modules": [
+          {
+            "id": "sign-15",
+            "file": "liblwrdsa128.so",
+            "sha256": "e51c5719461846032f35a5ba45889f86026ff0782e968cfda500b54000a1787a"
+          },
+          {
+            "id": "sign-15",
+            "file": "liblwrdsa192.so",
+            "sha256": "aaa211e9132a21c670fccd3141e88be0ffdb7b643a6c7b5a621879811ea91a8b"
+          },
+          {
+            "id": "sign-15",
+            "file": "liblwrdsa256.so",
+            "sha256": "840bfeccc73cacd3df058bdb90ade23bce66d93ff2ae627ce97947879913e9ab"
+          },
+          {
+            "id": "sign-15",
+            "file": "liblwrdsa512.so",
+            "sha256": "17afab1d6718817f906fca551bccbba2a0e4a86c2fb75bd612b1caf9bc70456d"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/build.json",
+      "sha256": "1197481ff6139449c0df687d074e01524c935a02f79ee78deb7a122c89c664da",
+      "document": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "system": "macOS-26.5.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "cflags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h",
+        "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h",
+        "candidates": [
+          {
+            "id": "sign-15",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa128.so",
+              "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa192.so",
+              "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa256.so",
+              "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/sign-15.build.log"
+          }
+        ],
+        "source_origin": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source"
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-native/native.json",
+      "sha256": "b36177ee563612f400a4ba5fa32517df6eb451cdc0c37c9a9111283459fe8f1c",
+      "document": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "architecture": "arm64",
+        "mode": "native",
+        "results": [
+          {
+            "id": "sign-15",
+            "module": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa128.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-15 lwrdsa128 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-native/sign-15.liblwrdsa128.native.log",
+            "module_sha256": "e51c5719461846032f35a5ba45889f86026ff0782e968cfda500b54000a1787a",
+            "mode": "native"
+          },
+          {
+            "id": "sign-15",
+            "module": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa192.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-15 lwrdsa192 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-native/sign-15.liblwrdsa192.native.log",
+            "module_sha256": "aaa211e9132a21c670fccd3141e88be0ffdb7b643a6c7b5a621879811ea91a8b",
+            "mode": "native"
+          },
+          {
+            "id": "sign-15",
+            "module": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa256.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-15 lwrdsa256 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-native/sign-15.liblwrdsa256.native.log",
+            "module_sha256": "840bfeccc73cacd3df058bdb90ade23bce66d93ff2ae627ce97947879913e9ab",
+            "mode": "native"
+          },
+          {
+            "id": "sign-15",
+            "module": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa512.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-15 lwrdsa512 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-native/sign-15.liblwrdsa512.native.log",
+            "module_sha256": "17afab1d6718817f906fca551bccbba2a0e4a86c2fb75bd612b1caf9bc70456d",
+            "mode": "native"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-controls/controls.json",
+      "sha256": "20f891d4c808d5a21e02b1c8b545386e01f3e82556fa9b55868a3f447c233c68",
+      "document": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "architecture": "arm64",
+        "mode": "controls",
+        "results": [
+          {
+            "id": "sign-15",
+            "module": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa128.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-15 lwrdsa128 PASS scope=parameter-controls checks=10"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-controls/sign-15.liblwrdsa128.controls.log",
+            "module_sha256": "e51c5719461846032f35a5ba45889f86026ff0782e968cfda500b54000a1787a",
+            "mode": "controls"
+          },
+          {
+            "id": "sign-15",
+            "module": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa192.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-15 lwrdsa192 PASS scope=parameter-controls checks=10"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-controls/sign-15.liblwrdsa192.controls.log",
+            "module_sha256": "aaa211e9132a21c670fccd3141e88be0ffdb7b643a6c7b5a621879811ea91a8b",
+            "mode": "controls"
+          },
+          {
+            "id": "sign-15",
+            "module": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa256.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-15 lwrdsa256 PASS scope=parameter-controls checks=10"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-controls/sign-15.liblwrdsa256.controls.log",
+            "module_sha256": "840bfeccc73cacd3df058bdb90ade23bce66d93ff2ae627ce97947879913e9ab",
+            "mode": "controls"
+          },
+          {
+            "id": "sign-15",
+            "module": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa512.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-15 lwrdsa512 PASS scope=parameter-controls checks=10"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-controls/sign-15.liblwrdsa512.controls.log",
+            "module_sha256": "17afab1d6718817f906fca551bccbba2a0e4a86c2fb75bd612b1caf9bc70456d",
+            "mode": "controls"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-kat/kat.json",
+      "sha256": "c4b84f5052c19e11d4531518e5558569070e83e6b9349bb3c155398b2200172a",
+      "document": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "architecture": "arm64",
+        "mode": "kat",
+        "existing_modules_only": true,
+        "results": [
+          {
+            "id": "sign-15",
+            "module": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa128.so",
+            "module_sha256": "e51c5719461846032f35a5ba45889f86026ff0782e968cfda500b54000a1787a",
+            "architecture": "arm64",
+            "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+            "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+            "manifest_sha256": "14f2f12e329931fb56c365b4b38174b65898b874c1eb097568b7f0af03daa88f",
+            "exit": 0,
+            "results": [
+              "RESULT sign-15 lwrdsa128 PASS "
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-kat/sign-15.liblwrdsa128.kat.log",
+            "expected_result_label": "lwrdsa128",
+            "generated_files": [
+              {
+                "file": "KAT_SIG_lwrdsa128.txt",
+                "bytes": 114954,
+                "sha256": "3e7b3e48067cd2a9110212f9538c167e07270b021aca5d769a94072997948793"
+              }
+            ],
+            "evidence_intact": true
+          },
+          {
+            "id": "sign-15",
+            "module": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa192.so",
+            "module_sha256": "aaa211e9132a21c670fccd3141e88be0ffdb7b643a6c7b5a621879811ea91a8b",
+            "architecture": "arm64",
+            "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+            "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+            "manifest_sha256": "14f2f12e329931fb56c365b4b38174b65898b874c1eb097568b7f0af03daa88f",
+            "exit": 0,
+            "results": [
+              "RESULT sign-15 lwrdsa192 PASS "
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-kat/sign-15.liblwrdsa192.kat.log",
+            "expected_result_label": "lwrdsa192",
+            "generated_files": [
+              {
+                "file": "KAT_SIG_lwrdsa192.txt",
+                "bytes": 176794,
+                "sha256": "86d30fbeeff9adc6e20546eb2c0ea5fdfae5d5c0ce6e0ea4a0591b4bb13a50b8"
+              }
+            ],
+            "evidence_intact": true
+          },
+          {
+            "id": "sign-15",
+            "module": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa256.so",
+            "module_sha256": "840bfeccc73cacd3df058bdb90ade23bce66d93ff2ae627ce97947879913e9ab",
+            "architecture": "arm64",
+            "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+            "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+            "manifest_sha256": "14f2f12e329931fb56c365b4b38174b65898b874c1eb097568b7f0af03daa88f",
+            "exit": 0,
+            "results": [
+              "RESULT sign-15 lwrdsa256 PASS "
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-kat/sign-15.liblwrdsa256.kat.log",
+            "expected_result_label": "lwrdsa256",
+            "generated_files": [
+              {
+                "file": "KAT_SIG_lwrdsa256.txt",
+                "bytes": 234614,
+                "sha256": "b47e755a57b74649dc1afa120186582658a23105ba48a44f86c42cfae2a5b983"
+              }
+            ],
+            "evidence_intact": true
+          },
+          {
+            "id": "sign-15",
+            "module": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/source/sign-15/lib/liblwrdsa512.so",
+            "module_sha256": "17afab1d6718817f906fca551bccbba2a0e4a86c2fb75bd612b1caf9bc70456d",
+            "architecture": "arm64",
+            "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+            "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+            "manifest_sha256": "14f2f12e329931fb56c365b4b38174b65898b874c1eb097568b7f0af03daa88f",
+            "exit": 0,
+            "results": [
+              "RESULT sign-15 lwrdsa512 PASS "
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/morning-detached-stage4/validated-kat/sign-15.liblwrdsa512.kat.log",
+            "expected_result_label": "lwrdsa512",
+            "generated_files": [
+              {
+                "file": "KAT_SIG_lwrdsa512.txt",
+                "bytes": 498004,
+                "sha256": "8d70e2544c852caf4037ad6ae23b3fc54d3aed15aa9e6de2a16ca05a4b37343d"
+              }
+            ],
+            "evidence_intact": true
+          }
+        ]
+      }
+    }
+  ]
+}

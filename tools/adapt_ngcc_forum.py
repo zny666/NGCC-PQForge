@@ -8,6 +8,9 @@ import re
 import shutil
 import subprocess
 
+from audit_ngcc_snapshot_coverage import audit
+from restore_ngcc_snapshot_profiles import prepare
+
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -17,6 +20,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source", type=Path, required=True)
     p.add_argument("--authors", type=Path, required=True)
+    p.add_argument("--author-archives", nargs="+", type=Path,
+                   help="Independently downloaded pinned ZIPs or author repositories")
     p.add_argument("--ledger", type=Path, required=True)
     a = p.parse_args()
     root, authors = a.source.resolve(), a.authors.resolve()
@@ -45,9 +50,13 @@ def main():
         identity = row["id"]
         if row["source_kind"] != "latest-author-revision" or row.get("withdrawn"):
             continue
-        matched, unmatched = [], []
+        matched, unmatched, target_only = [], [], []
         for ref in (authors / identity).rglob("Reference_Implementation"):
             target = root / ref.relative_to(authors)
+            author_directories = {d.name for d in ref.iterdir() if d.is_dir()}
+            if target.is_dir():
+                target_only.extend(str(d.relative_to(root)) for d in target.iterdir()
+                                   if d.is_dir() and d.name not in author_directories)
             for directory in ref.iterdir():
                 if not directory.is_dir():
                     continue
@@ -62,7 +71,18 @@ def main():
                               "Pinned author reference release", row["source_url"])
         releases.append({"id": identity, "source_url": row["source_url"],
                          "matched_reference_directories": matched,
-                         "unmatched_reference_directories": unmatched})
+                         "unmatched_reference_directories": unmatched,
+                         "target_only_reference_directories": sorted(target_only)})
+
+    archive_coverage = None
+    if a.author_archives:
+        archive_coverage = audit(root, authors, catalog, a.author_archives)
+        verified = [row for row in archive_coverage["findings"]
+                    if row["archive_status"] in ("pin_verified", "commit_verified")]
+        # Check all archive paths and source pins before applying this overlay.
+        for path, row in prepare(root, verified).items():
+            write(path, row["data"], "Restore directory omitted from author snapshot",
+                  row["source_url"])
 
     inventory = json.loads((Path(__file__).resolve().parents[1] /
                             "metadata/ngcc/candidates.json").read_text())
@@ -156,7 +176,8 @@ def main():
     a.ledger.write_text(json.dumps({
         "schema": 1, "author_repository_commit": subprocess.check_output(
             ["git", "-C", str(authors), "rev-parse", "HEAD"], text=True).strip(),
-        "releases": releases, "changes": changes}, ensure_ascii=False, indent=2) + "\n")
+        "releases": releases, "archive_coverage": archive_coverage,
+        "changes": changes}, ensure_ascii=False, indent=2) + "\n")
     print(f"Applied {len(changes)} file changes from {len(releases)} author releases and local repairs")
 
 

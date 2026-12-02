@@ -1,15 +1,15 @@
 NGCC 参考实现接入
 ================
 
-本轮按 2026-12-02 官网展示的全部 119 项候选开展修复：KEM 41、签名 34、密钥交换 9、哈希 35。官网公钥名单共 9 页、84 项，哈希名单共 4 页、35 项，仍列有 Tins；本轮未找到明确撤稿标记或批量撤稿公告。候选范围采用官网列表，社区目录中的撤回标记保留为历史来源信息。Tins（sign-29）已补入编译与修复流程，三个参数的正常流程、原始 KAT 与针对性异常输入检查通过。完整逐项来源、检查日期和固定提交见 `metadata/ngcc/candidates.json`。当前 585 个 ARM64 模块全部编译通过，逐参数统一验证正在进行，历史验证总表仍保留其原测量范围。
+本轮按 2026-12-02 官网展示的全部 119 项候选开展修复：KEM 41、签名 34、密钥交换 9、哈希 35。官网公钥名单共 9 页、84 项，哈希名单共 4 页、35 项，仍列有 Tins；本轮未找到明确撤稿标记或批量撤稿公告。候选范围采用官网列表，社区目录中的撤回标记保留为历史来源信息。Tins（sign-29）已补入编译与修复流程，三个参数的正常流程、原始 KAT 与针对性异常输入检查通过。完整逐项来源、检查日期和固定提交见 `metadata/ngcc/candidates.json`。当前 585 个 ARM64 官方模块全部编译通过，另有四个独立实验实例；589 个模块摘要和框架加载检查通过，120 个修复模块有完整三模式收据。当前 KAT 已通过 582 个模块，四个官方 Phoenix 宽输出参数单列受限，三个 UVW 修正版仍在完成验证。当前逐参数总表为 `metadata/ngcc/remediation-stage4-verification.tsv`，历史验证总表保留其原测量范围。
 
-随后已依据公开讨论完成一批参考代码修订：24 个候选的 131 个重建模块全部通过正常流程，详细改动及独立 KAT 状态见 `docs/ngcc-forum-adaptation-20261202.md`。本轮更新后的模块包为 `/Users/bytedance/Library/Caches/pqforge/ngcc-arm-forum-modules`。
+此前依据公开讨论完成的参考代码修订覆盖 24 个候选、131 个重建模块，全部通过正常流程，详细改动及当时的独立 KAT 状态见 `docs/ngcc-forum-adaptation-20261202.md`。当前包为 `/Users/bytedance/Library/Caches/pqforge/ngcc-arm-stage4-local-kat-integrated-modules`，后续修复和本地 KAT 依据见 `docs/ngcc-remediation-stage4-20261202.md` 与 `docs/ngcc-kat-policy.md`。
 
 实现使用外部 `ngcc-harness` 的参考源码和逐参数构建规则，固定提交 `455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999`。PQForge 自己提供 C 库接口、模块加载、随机状态隔离、命令入口、批量构建与验证工具。上游源码和编译产物放在外部目录，版本库保留适配代码与证据清单。本轮采用参考实现和常规 `-O2`，没有开发新的 SIMD 或密码内核优化。
 
 **构建**
 
-需要 C/C++ 编译器、make、CMake、OpenSSL 3、GMP。Linux 上 CTL 还需要 GCC 的 `libquadmath`。macOS/Apple Clang 的 CTL 路径尚需支持 IEEE binary128 的软件浮点实现；macOS 的 `long double` 精度不足，不能直接替换上游四倍精度类型。
+需要 C/C++ 编译器、make、CMake、OpenSSL 3、GMP。Linux 上 CTL 还需要 GCC 的 `libquadmath`。macOS/Apple Clang 的 CTL 适配已采用 IEEE binary128 软件浮点实现；macOS 的 `long double` 精度不足，不能直接替换上游四倍精度类型。
 
 ```sh
 git clone https://github.com/ngcc-dev/ngcc-harness.git /path/to/ngcc
@@ -46,9 +46,9 @@ cmake --build /path/to/pqforge-build --parallel 4
 
 **验证与修复记录**
 
-截至本轮验证，118 个纳入候选均已编译并至少有一组参数通过 PQForge C API 的完整流程：ARM 覆盖 117 个，CTL 在 Linux x86 虚拟机中通过。ARM 框架回归 15/15，通过安装目录加载的参数包包含 579 个模块；x86 框架以 128 级标量配置执行既有回归 5/5。虚拟机结果用于功能验证。
+当前 ARM64 框架回归 15/15，安装后的 CLI 加载全部 589 个模块，KEM、签名、密钥交换和三组哈希流程及独立 C 消费程序验证通过。当前逐参数结果包含 119 个候选，修正版 UVW 的长时测试收齐后执行最终完成门禁。此前 118 候选快照覆盖 ARM 117 个、CTL 在 Linux x86 虚拟机中通过，安装包为 579 个模块；x86 框架以 128 级标量配置执行既有回归 5/5。这些旧快照结果继续保留。
 
-逐候选、逐参数结果见 `metadata/ngcc/verification.json`，可导入表格的汇总见 `verification.tsv`。正常流程 PASS 的判据含共享秘密一致、签名验签及修改消息拒绝、密钥交换双方结果一致或哈希基本一致性检查。官方 KAT 单列状态，批量验证的未完成项保留为缺项。
+当前逐候选、逐参数结果见 `metadata/ngcc/remediation-stage4-verification.json`，可导入表格的汇总见 `remediation-stage4-verification.tsv`；`verification.json`/`verification.tsv` 为历史快照。正常流程 PASS 的判据含共享秘密一致、签名验签及修改消息拒绝、密钥交换双方结果一致或哈希基本一致性检查。KAT 区分发布记录与本地修复记录，批量验证的未完成项保留为缺项。
 
 ```sh
 python3 tools/test_ngcc.py --source /path/to/ngcc \

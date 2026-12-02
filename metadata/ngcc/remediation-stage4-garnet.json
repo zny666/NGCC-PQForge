@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "expected_parameters": 8,
+  "mode_counts": {
+    "native": 8,
+    "controls": 8,
+    "kat": 8
+  },
+  "module_evidence_verified": true,
+  "modules": [
+    {
+      "id": "hash-11",
+      "file": "libGarnet_1024.so",
+      "sha256": "f0581d58c032001ed5e5d21d577d1a441e2a0af6f5e9fb4282a670d8f704aca5"
+    },
+    {
+      "id": "hash-11",
+      "file": "libGarnet_1024_DM4x4.so",
+      "sha256": "0b45676623c4456657e59c822e93504c4ef327d58616794108e2a98fea10c22c"
+    },
+    {
+      "id": "hash-11",
+      "file": "libGarnet_512_Cap1024.so",
+      "sha256": "65c5e712c0cd43745193f13db8192d16b60c63af3f7658cb4e0760e048895a6a"
+    },
+    {
+      "id": "hash-11",
+      "file": "libGarnet_512_Cap512.so",
+      "sha256": "8a43fed0cd05340ff0b4e295277a2ebeb237e43f47d4c8787050d556553aa507"
+    },
+    {
+      "id": "hash-11",
+      "file": "libGarnet_512_Cap640.so",
+      "sha256": "7a7ebf112f1242439076bdd33124dabc868018282467738711e12b986eb175f5"
+    },
+    {
+      "id": "hash-11",
+      "file": "libGarnet_512_Cap768.so",
+      "sha256": "b1a43d8d216104846e4150e2032ba9e518cad9ffc2d26b996d6b8a13d18f6529"
+    },
+    {
+      "id": "hash-11",
+      "file": "libGarnet_512_Cap896.so",
+      "sha256": "d34692c21db46d0a25ccf9e15b5cfa85f9112913e4614a20805eadff1120c64d"
+    },
+    {
+      "id": "hash-11",
+      "file": "libGarnet_768.so",
+      "sha256": "3bd6095e84548e020729f90039efbd624c0d17179e7044f6a41648e22986bfac"
+    }
+  ],
+  "profile": {
+    "source_archive_sha256": "9cb659f7e01a64bdcce2a4fea8a7d6e6b5687b2a0ed8ce4ffe5fa86dd3e77646",
+    "source_sha256": "29482b8c9428112206f7629643ad3bf1226ad94442de59136bff6ecbfb3b220f",
+    "kind": "published-reference-profile-alias",
+    "api_labels": [
+      "Garnet_1024",
+      "Garnet_1024_DM4x4"
+    ],
+    "implementation": "same author Garnet_1024.c; two API labels",
+    "original_DM4x4_vector_match": false,
+    "selected_published_reference_profile": "Garnet_1024",
+    "security_design_changed": false,
+    "changes": [
+      {
+        "key": "Garnet_1024_DM4x4/KAT_2_12_Garnet_1024_DM4x4.txt",
+        "old": "7320069366d79f6a165d4148fe24f37619aa420bf491ccfe16b5d2c0c4383696",
+        "new": "28edb59f70f1e8c694943b4eb27968105797822a67c973725adc6375a1f4481f",
+        "old_vector_sha256": "29f154eb8cdf072a13884d737d6587df99576dbbc691f8417f57ff0ba4b62680",
+        "reference_vector": "Garnet/Test_Vectors/KAT_2_12_Garnet_1024.txt",
+        "reference_vector_sha256": "b5bb3b8ce84d68de7d4ff7bb5dc169ddfabc4c49f631b84d1b664f4ee4c3fdb2"
+      },
+      {
+        "key": "Garnet_1024_DM4x4/KAT_2_23_Garnet_1024_DM4x4.txt",
+        "old": "b57db22732d738a5a35111a41ca2f76ffac8cb1dc67e78a6a13feadb77ee10ef",
+        "new": "4feedb8b47313c5cca6f194914166e5fabfec7a4dbc483dfbfe66b3351e895a4",
+        "old_vector_sha256": "42dae3ad42ca499460721d182bb3fd1f4db47ab54d040f6a11a736666a3a048e",
+        "reference_vector": "Garnet/Test_Vectors/KAT_2_23_Garnet_1024.txt",
+        "reference_vector_sha256": "925efbbde5a1fa7b854b644005d5fd7b6087e5655d9e54a986cbfa641375c64b"
+      },
+      {
+        "key": "Garnet_1024_DM4x4/KAT_2_33_Garnet_1024_DM4x4.txt",
+        "old": "59f945aa9e50638421b7fbb5149bb24e9565fd0ca7c58ee748a09feb1a7cc98f",
+        "new": "215c21de0b44e0dee7c3ab17ec02bd215aa5878d72fa9a5ad4baf025970c28df",
+        "old_vector_sha256": "128fe020dc59cd970547c39fad2febf2c1dbe7e617562ee85c49a06e6a1b200a",
+        "reference_vector": "Garnet/Test_Vectors/KAT_2_33_Garnet_1024.txt",
+        "reference_vector_sha256": "4c12785551a4eecebf1f80697924d9737699932fb16231c33a58b7578bc61c0a"
+      },
+      {
+        "key": "Garnet_1024_DM4x4/KAT_Loop_Garnet_1024_DM4x4.txt",
+        "old": "526c39714080d898cf654ba3abbde4f9e579c34763a982d3a0cff3bff78aa0ba",
+        "new": "5443b531cca1369c56a024ca02bf48509afe1937c704ea92daedad78032c2a65",
+        "old_vector_sha256": "0ae9e759078177522f5d85fbb3b8390b1c882ac2afbfb7668752666dce4ff072",
+        "reference_vector": "Garnet/Test_Vectors/KAT_Loop_Garnet_1024.txt",
+        "reference_vector_sha256": "08e1a5dd7da9cebf1c36d6fcc7e2afea271f694cf8f825830d00aabca95b624a"
+      }
+    ]
+  },
+  "trial": "/Users/bytedance/Library/Caches/pqforge/garnet-reference-profile-stage4",
+  "kat_scope": "published reference KAT_2_12 and KAT_2_23; original DM4x4 label vectors remain mismatched"
+}

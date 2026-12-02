@@ -1,0 +1,614 @@
+{
+  "schema": 1,
+  "collected_at": "2026-12-02T07:03:24.887520+00:00",
+  "scope": "File snapshots at collection time; active batch logs can grow.",
+  "records": [
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/pike-decode-stage4/validation-complete.json",
+      "sha256": "d299c636f9f0e78f1c8f09f73ce97ee821fef34bbb91f2f3166df2fd535e9444",
+      "record": {
+        "status": "PASS",
+        "expected_parameters": 3,
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "module_evidence_verified": true,
+        "modules": [
+          {
+            "id": "kem-31",
+            "file": "libNGCC-1.so",
+            "sha256": "231e49796045e2d81e3378fb24051048538915096f8eddeafb5c63b74ced986e"
+          },
+          {
+            "id": "kem-31",
+            "file": "libNGCC-2.so",
+            "sha256": "170e2c90ed4d6d09f81518517bc3458ca2a841feba704f673c3184f4dc2a15a5"
+          },
+          {
+            "id": "kem-31",
+            "file": "libNGCC-3.so",
+            "sha256": "8eb3cf56a8a9f7d7b0d95189457fd7f0417c22813c313be0b68e74173de879b8"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/validation-complete.json",
+      "sha256": "f1e9fca4d4cea2cc162ce7dffbbd1fe90bef00e6c328de076dfe4d5add1a2076",
+      "record": {
+        "status": "PASS",
+        "expected_parameters": 3,
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "module_evidence_verified": true,
+        "modules": [
+          {
+            "id": "kem-10",
+            "file": "libCMultiURAG-128.so",
+            "sha256": "5a2a1e2ef549ff0b5c13020e6d95709b79230437289b6d30667248c27daeaaf4"
+          },
+          {
+            "id": "kem-10",
+            "file": "libCMultiURAG-256.so",
+            "sha256": "a1b24c1b2c8dd31571bdb6717eca4af9725e7ca27aea7f3a536cbeefaf9c8777"
+          },
+          {
+            "id": "kem-10",
+            "file": "libCMultiURAG-512.so",
+            "sha256": "60fa37630b5c78f8af478856b76cfacb003c283df5f5929de6597b3a3ee43d78"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/sigurd-author-stage4/validation-complete.json",
+      "sha256": "fa6923438a320fb202d6bd1b9833b02e70440f6efbaa965d7a13a26d8bc58b44",
+      "record": {
+        "status": "PASS",
+        "expected_parameters": 3,
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "module_evidence_verified": true,
+        "modules": [
+          {
+            "id": "sign-24",
+            "file": "libSigurd-128.so",
+            "sha256": "ae4d292bccc357c878bbb6372e15d8f0aa9ef06ec71c6318f8622ed82aed1e16"
+          },
+          {
+            "id": "sign-24",
+            "file": "libSigurd-256.so",
+            "sha256": "aa3defc7b7a6fc5b0df128ed8d81d7bfd3f65072f8f7e228437c84cd6f29a885"
+          },
+          {
+            "id": "sign-24",
+            "file": "libSigurd-512.so",
+            "sha256": "6536ea2980e5573c7288edbd933c7f1d1dde60396d31ab35e682d5b99dec9ab0"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/lore-author-stage4/validation-complete.json",
+      "sha256": "0b1fd7e02ff0be23c2809fd17e97b723ed7945cb384401012a30fd078f63e0c1",
+      "record": {
+        "status": "PASS",
+        "expected_parameters": 8,
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "module_evidence_verified": true,
+        "modules": [
+          {
+            "id": "kem-19",
+            "file": "libLore-SHAKE-L1.so",
+            "sha256": "900ca975bafee23d2981d99c314b78ef05d6d4db47e40b8beb4bff286f575c82"
+          },
+          {
+            "id": "kem-19",
+            "file": "libLore-SHAKE-L2.so",
+            "sha256": "fdd239187b7ca04bd182ce674d292262b7a51e1be05b33f7e31110dd09ab157d"
+          },
+          {
+            "id": "kem-19",
+            "file": "libLore-SHAKE-L3.so",
+            "sha256": "8ad1752b4a2abb91edc90e9801f2ccba719a6f459c7d54da398bc5926f43dc8f"
+          },
+          {
+            "id": "kem-19",
+            "file": "libLore-SHAKE-L4.so",
+            "sha256": "d621b97591a46507b7ed1c41861dbf5ab03fc2da96cf9fda217dbcca0dbd3dd9"
+          },
+          {
+            "id": "kem-19",
+            "file": "libLore-SM3-L1.so",
+            "sha256": "473224ad02b0c69cc1ec906cf6826f006dd95c86a4c7afa1ec36ba8f59dc850a"
+          },
+          {
+            "id": "kem-19",
+            "file": "libLore-SM3-L2.so",
+            "sha256": "b272d74f313768e2553dc6d8f87af7abe9575367ce1c8635109e81ad3f82093d"
+          },
+          {
+            "id": "kem-19",
+            "file": "libLore-SM3-L3.so",
+            "sha256": "37a91f722568b4770670ccc2143b3775c50caf4f831438e3d29c2d7874e04f49"
+          },
+          {
+            "id": "kem-19",
+            "file": "libLore-SM3-L4.so",
+            "sha256": "058e969c6d356279912b7f9615403b3a577bcd17ab2e69f8b86cb7e7f14434e9"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/bit-author-stage4/validation-complete.json",
+      "sha256": "c1bce6078d619273326374bb6f26feef28036be9c7ccad44fed9625924917ffe",
+      "record": {
+        "status": "PASS",
+        "expected_parameters": 3,
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "module_evidence_verified": true,
+        "modules": [
+          {
+            "id": "sign-02",
+            "file": "libBiT-128.so",
+            "sha256": "72bfa43c7d52b6b26db83596237b6714a988ebe68eca6655a370a913fd44f910"
+          },
+          {
+            "id": "sign-02",
+            "file": "libBiT-256.so",
+            "sha256": "1be9c3fadaebb8d4b005fc585ee3f5d821cbc5a5fa22ab7f54a4a87bd58d8b0f"
+          },
+          {
+            "id": "sign-02",
+            "file": "libBiT-512.so",
+            "sha256": "4d7f529384d493fe183d352a347763f3d0274866326792d2981c6b6f25466ace"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/rhyme-clean-stage4/validation-complete.json",
+      "sha256": "310f79c91b9c73f563256e8949ae6a5433468d0db501b2cb95fca79582fd59b6",
+      "record": {
+        "status": "PASS",
+        "expected_parameters": 8,
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "module_evidence_verified": true,
+        "modules": [
+          {
+            "id": "sign-22",
+            "file": "libRhyme-SHAKE-128.so",
+            "sha256": "1bbb3ae40f0e2de6a9105b89130115e333761f8d0512d1c60f4c2f1a8f1e6f28"
+          },
+          {
+            "id": "sign-22",
+            "file": "libRhyme-SHAKE-256.so",
+            "sha256": "0793976d9318d6638e4c43e9c80739fc607de58b6fc4f2d65dc633ee129dc455"
+          },
+          {
+            "id": "sign-22",
+            "file": "libRhyme-SHAKE-384.so",
+            "sha256": "5da1e7baee612e34429f3b3145f49861586364e457eef6188a550883f86a1860"
+          },
+          {
+            "id": "sign-22",
+            "file": "libRhyme-SHAKE-512.so",
+            "sha256": "226d23850ef63e1587b6153f1dd7ebc7c83e153b59d948e7793517301b981812"
+          },
+          {
+            "id": "sign-22",
+            "file": "libRhyme-SM3-128.so",
+            "sha256": "f694c90c881f3d9734662f3b6c268b03b99d723954154e55ea640e6f1f0ede0e"
+          },
+          {
+            "id": "sign-22",
+            "file": "libRhyme-SM3-256.so",
+            "sha256": "6690357c317042e3f167193e434432fcf64cdc77762b23a52116b78af993282a"
+          },
+          {
+            "id": "sign-22",
+            "file": "libRhyme-SM3-384.so",
+            "sha256": "ba6b411f12988609bfc5110d630988f2f57c167965d5b405966ac31a1777c157"
+          },
+          {
+            "id": "sign-22",
+            "file": "libRhyme-SM3-512.so",
+            "sha256": "f79d7219cb9f677165b3c8ff237251881fb722c33c2690ea19d75cd8594fac5a"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/receipt.json",
+      "sha256": "4f26c7b45653a11013810016894c324800b7fd5a32307176c56dd72d951a9e33",
+      "record": [
+        {
+          "id": "sign-02",
+          "instance": "BiT-128",
+          "source_archive_sha256": "78c81637e99c33485167a9545ffa28e3ecb928a08c38a3e93bedaf8b3c7c4be9",
+          "kind": "independent-author-driver-generated",
+          "build_exit": 0,
+          "build_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-02.BiT-128.build.log",
+          "run_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-02.BiT-128.run.log",
+          "exit": 0,
+          "path": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-02/BiT-release-20261106/BiT/ref/BiT-128/output/KAT_SIG_BiT-128.txt",
+          "sha256": "fe956ca45525b0aa6e5a656e2c04f786d9ddefc9eedbe66b9c4e0ed323f45751",
+          "canonical_sha256": "47c2f75a590eb71f5e45d757f3c39cf50f5851b4b5dda2c350321f05881f98fa",
+          "manifest_sha256": "294c774baf60b96309b21b3b8dccf95a04887e449a705efcbd73c0212c9fc318",
+          "matches_current_manifest": false
+        },
+        {
+          "id": "sign-02",
+          "instance": "BiT-256",
+          "source_archive_sha256": "78c81637e99c33485167a9545ffa28e3ecb928a08c38a3e93bedaf8b3c7c4be9",
+          "kind": "independent-author-driver-generated",
+          "build_exit": 0,
+          "build_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-02.BiT-256.build.log",
+          "run_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-02.BiT-256.run.log",
+          "exit": 0,
+          "path": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-02/BiT-release-20261106/BiT/ref/BiT-256/output/KAT_SIG_BiT-256.txt",
+          "sha256": "62424c19ff3f1c8ffdb495c709219729f5d389b5e06778b6c0263eb65e006077",
+          "canonical_sha256": "120ce8923da5ef3f17495decc47723af6e42da1e77aca0324a6b1c5086fbcaf0",
+          "manifest_sha256": "16a641e1db1fdfa1d441a8566706083237dacead5f51dee7da20f9659ae2b677",
+          "matches_current_manifest": false
+        },
+        {
+          "id": "sign-02",
+          "instance": "BiT-512",
+          "source_archive_sha256": "78c81637e99c33485167a9545ffa28e3ecb928a08c38a3e93bedaf8b3c7c4be9",
+          "kind": "independent-author-driver-generated",
+          "build_exit": 0,
+          "build_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-02.BiT-512.build.log",
+          "run_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-02.BiT-512.run.log",
+          "exit": 0,
+          "path": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-02/BiT-release-20261106/BiT/ref/BiT-512/output/KAT_SIG_BiT-512.txt",
+          "sha256": "f79b14732db3e3b7d895b08ea78ba4d16ebfef97f11bbb80d33e8da5caf3f99f",
+          "canonical_sha256": "a89daf8cce1062f02a3a20624ab9bf7506c5b74987cd5025f5953c2f0949895c",
+          "manifest_sha256": "7d5e997a890ea513827bd22f03991219f995bd8655998b973900b8073cd860f5",
+          "matches_current_manifest": false
+        },
+        {
+          "id": "sign-13",
+          "instance": "GreatWall128f",
+          "source_commit": "4732e167cb219eeba9d8852a6a67840f28f3a28e",
+          "hash_backend": "author-default-sm3",
+          "kind": "independent-author-driver-generated",
+          "build_exit": 0,
+          "build_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall128f.build.log",
+          "run_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall128f.run.log",
+          "exit": 0,
+          "path": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13/Reference_Implementation/GreatWall128f/output/KAT_SIG_GreatWall128f.txt",
+          "sha256": "45de3727e6a0a576c0212c00853bfccde2c76ab4bfa15369ae5ce98a61fb7994",
+          "canonical_sha256": "e43bacb2ca5a3443ea50c18dbd292af1cc2e6d76b19c5ab5f1e4ceb27b9c0e59",
+          "manifest_sha256": "42cd20d3250e8e0740675628dc627c193bbdb0bc9715aaa6c494dc7889d2ba43",
+          "matches_current_manifest": false
+        },
+        {
+          "id": "sign-13",
+          "instance": "GreatWall128s",
+          "source_commit": "4732e167cb219eeba9d8852a6a67840f28f3a28e",
+          "hash_backend": "author-default-sm3",
+          "kind": "independent-author-driver-generated",
+          "build_exit": 0,
+          "build_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall128s.build.log",
+          "run_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall128s.run.log",
+          "exit": 0,
+          "path": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13/Reference_Implementation/GreatWall128s/output/KAT_SIG_GreatWall128s.txt",
+          "sha256": "7c9a95fc3654401b415326c1bd5708b670c565d6ffe20dee531070a1dc69c7a7",
+          "canonical_sha256": "eebd902e57d296003abf6609ce8fe490ab1a8c18ad8ea9862395f959311f7c97",
+          "manifest_sha256": "7b8093dfc9a992ca7d66bd9d1b63a30850965e6e7d7c9d369ab510b268af3a92",
+          "matches_current_manifest": false
+        },
+        {
+          "id": "sign-13",
+          "instance": "GreatWall192f",
+          "source_commit": "4732e167cb219eeba9d8852a6a67840f28f3a28e",
+          "hash_backend": "author-default-sm3",
+          "kind": "independent-author-driver-generated",
+          "build_exit": 0,
+          "build_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall192f.build.log",
+          "run_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall192f.run.log",
+          "exit": 0,
+          "path": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13/Reference_Implementation/GreatWall192f/output/KAT_SIG_GreatWall192f.txt",
+          "sha256": "fb7f99a409aa512743cc1aa3fd567eb62e999ebb8eb446f9ac2940813a79c8ac",
+          "canonical_sha256": "f90d3502cf921474da4688d0e89a65bfde7ccbd99ea14ff63a5948b3962fe3d8",
+          "manifest_sha256": "189cfe30cd8aafcc9eeb435d5b84423098301c2457d3f59caf642816b7675527",
+          "matches_current_manifest": false
+        },
+        {
+          "id": "sign-13",
+          "instance": "GreatWall192s",
+          "source_commit": "4732e167cb219eeba9d8852a6a67840f28f3a28e",
+          "hash_backend": "author-default-sm3",
+          "kind": "independent-author-driver-generated",
+          "build_exit": 0,
+          "build_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall192s.build.log",
+          "run_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall192s.run.log",
+          "exit": 0,
+          "path": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13/Reference_Implementation/GreatWall192s/output/KAT_SIG_GreatWall192s.txt",
+          "sha256": "c88e513e94a308c661a306478bddd04b109484f01ac1f917a1be54053d729c76",
+          "canonical_sha256": "b0a79315cf11d095187912d99dadb8f5b04f0bfb89265d8459a822be32fcae25",
+          "manifest_sha256": "3e69c532625fb563bcf4ed86753ab793465edd8971bee1116f7f7b92e05bfddc",
+          "matches_current_manifest": false
+        },
+        {
+          "id": "sign-13",
+          "instance": "GreatWall256f",
+          "source_commit": "4732e167cb219eeba9d8852a6a67840f28f3a28e",
+          "hash_backend": "author-default-sm3",
+          "kind": "independent-author-driver-generated",
+          "build_exit": 0,
+          "build_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall256f.build.log",
+          "run_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall256f.run.log",
+          "exit": 0,
+          "path": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13/Reference_Implementation/GreatWall256f/output/KAT_SIG_GreatWall256f.txt",
+          "sha256": "baabf6001f2df523605dbd3d8d459b2125e93f456ab2d796163c9a80286c0c32",
+          "canonical_sha256": "0b43bb9bc2c1f49612201a6df1e3fbc12046e4756317f0617deef6575aedaf51",
+          "manifest_sha256": "35a5591a0ed602dbf83bd8d2ae67b00a7b2b7f0243815a8e8aa849ff3fb3148a",
+          "matches_current_manifest": false
+        },
+        {
+          "id": "sign-13",
+          "instance": "GreatWall256s",
+          "source_commit": "4732e167cb219eeba9d8852a6a67840f28f3a28e",
+          "hash_backend": "author-default-sm3",
+          "kind": "independent-author-driver-generated",
+          "build_exit": 0,
+          "build_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall256s.build.log",
+          "run_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall256s.run.log",
+          "exit": 0,
+          "path": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13/Reference_Implementation/GreatWall256s/output/KAT_SIG_GreatWall256s.txt",
+          "sha256": "9fb29c62600af141e03e9a0fbadaa6086329619194abd9e19e47c25f79281fe0",
+          "canonical_sha256": "fdf2efd98a11de16421d68c8930ac75526d4a777ae14b5e9f7c2328a81421956",
+          "manifest_sha256": "e4b9910ae51b2b250de442a3b3de4af9fa61a3d36f02352e9a982e3e26d88c93",
+          "matches_current_manifest": false
+        },
+        {
+          "id": "sign-13",
+          "instance": "GreatWall512f",
+          "source_commit": "4732e167cb219eeba9d8852a6a67840f28f3a28e",
+          "hash_backend": "author-default-sm3",
+          "kind": "independent-author-driver-generated",
+          "build_exit": 0,
+          "build_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall512f.build.log",
+          "run_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall512f.run.log",
+          "exit": 0,
+          "path": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13/Reference_Implementation/GreatWall512f/output/KAT_SIG_GreatWall512f.txt",
+          "sha256": "f7ea18f144b98e7a099d839766d444fed3422870c0da68dd1965aafa4ddad335",
+          "canonical_sha256": "a60d822d78c1fe24fe432023fff57c24230aae672c126fa42a51d1b7bf757d00",
+          "manifest_sha256": "3ac02f89a2de1ea6801c28eec294ecbbcd325711f0e01c14418d5d25dc393b87",
+          "matches_current_manifest": false
+        },
+        {
+          "id": "sign-13",
+          "instance": "GreatWall512s",
+          "source_commit": "4732e167cb219eeba9d8852a6a67840f28f3a28e",
+          "hash_backend": "author-default-sm3",
+          "kind": "independent-author-driver-generated",
+          "build_exit": 0,
+          "build_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall512s.build.log",
+          "run_log": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13.GreatWall512s.run.log",
+          "exit": 0,
+          "path": "/Users/bytedance/Library/Caches/pqforge/selected-author-drivers-stage4/sign-13/Reference_Implementation/GreatWall512s/output/KAT_SIG_GreatWall512s.txt",
+          "sha256": "d962702c0a5d3a0458fe125b5a40edf4329c842135b3ab3a83c1a82fd01a6a1f",
+          "canonical_sha256": "77837fd7f31685478ee9ec050907d85e41ae458e3657858d0133a77eac2314ea",
+          "manifest_sha256": "7c432dddf72ed34a0c50a23a5a2bd791f1f2f9c3e6758bf45880cc7f92916a2a",
+          "matches_current_manifest": false
+        }
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/mithril-author-driver-stage4/receipt.json",
+      "sha256": "4319a4108bd25977a572b996203b58b06b615578d98ab6db2158c85e383ff44d",
+      "record": {
+        "id": "kem-22",
+        "instance": "Mithril-256",
+        "kind": "independent-author-driver-generated",
+        "source_archive_sha256": "5e0760538bb4e0d3f9bdcb271f8c3b407f3d465696785e7f6fbcc1ee35f97fcb",
+        "build_exit": 0,
+        "source_files": {
+          "pke.c": "96c941eef5d90b989b927bedf65bc4ae10d7e971090c798ecbb425b934b1e094",
+          "Makefile": "5b640df016bbfaf42402679365ff2eb33c37cba4ca141fb55f0ee4a9d0d925a1",
+          "kem.c": "b8562f1c2f0af3f09e34d8303926090b0e5f40d78acf018c826d14defa0385a1",
+          "hash_domain.h": "ac3a0d36336337006c78e2e9b2625fa19f768d929226c46aac393feddef42f95",
+          "README.md": "defafd0dcc0bf89132f3248864e003235c7b8690645933778d228677f8fdd74e",
+          "parameters.h": "de5c1080ab38ed8038529820ec0c7ef974e894859d5b83f460a30b1733d91e56",
+          ".gitignore": "d6fbb405954d453337132deeaed18d025618efe8e689ac6a3d436088ad4de28a",
+          "pke.h": "0e8cce1f306bd32c3b9b36d30ccfea44736e098762fa1001cc842e84acc392d3",
+          "kem.h": "b6b37127e7f46d787a27270f6f130e77f0396b72bbf6e127090930a8ee470f5a",
+          "test/cpucycles.c": "8844981cc986c84f9ed029484e77f570326916b812636d1d0d26972ba7d9854f",
+          "test/speed_print.c": "533fc7bd12204078a5390cfb58c05d550b214850876609f8e98f7377b9d4f1b3",
+          "test/test_KEM.c": "84c8636875167938f81e99886ca21864ad8607919ef7672eca446b2cf21a1f48",
+          "test/cpucycles.h": "7013fcad55992cefd1a4c800a84df269005209ba525cf9f988441982e8f77758",
+          "test/speed_print.h": "bf71105f8e28e23bd83c0f359bbd2707859f818ea7cc84b6012de37befcf64de",
+          "test/unit_tests_KEM.c": "91412f5b6066821e352133b3f69413618d4ae15da3656f97052cf2451bbc053c",
+          "test/test_speed_KEM.c": "6d056bcf6c8487e006212ec983a2f87308fce4b1716b3df592147b16ab508e0e",
+          "test/correctness/arith_correctness.c": "9c8abb8792a62bc8db1802ae92686242fd8c523140a592423b65b8c5f195efc0",
+          "test/correctness/.gitignore": "f4068fc25e2bff915e55d57f3d86bbe0dbcf0efef101f9fe96d2a54f287f503c",
+          "utils/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+          "utils/auxfunc.h": "44fc920b1ed84e7781711a1f09df8b36b2b3bdadde87281d87a2bd3f10f02175",
+          "utils/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+          "utils/auxfunc.c": "9b99c0bb3807c9661938a8aca227132d80ec762f85ebd8f67ea91c6161302b82",
+          "arith/poly.c": "3ee81f0d59f24aac7d1215d6717c88ccbee0f4d6debdce2463d3fd4149e2c882",
+          "arith/ring.h": "18e6185c821bdbbe6a99a4a48c612b2d229b20e0457a3edfe3913c7c825b95d7",
+          "arith/uniform.c": "70b1529841b257b28a6d50b7ff9d1329798e6600848350335b3f94f1684a5b2d",
+          "arith/packing.h": "d22315b87eda4d4707c97e87e9e7e8fd49cab843ee617310d7d4cc8aa10a2a06",
+          "arith/ring.c": "2914d58ef701df87999b7c814b53ad3292f403ca7c1fe0929ddea6f6ac78cd84",
+          "arith/poly.h": "846976e0ad16e7abf62dcdb568a87d26f04641341778a965ff05b5febd9e033b",
+          "arith/uniform.h": "dc44746e869d89a9812408eff66fd03abfffdee48c078b1c087283b6fc6ed7b3",
+          "arith/packing.c": "aa816a560e2e1a4a27b9f4767511734054d059798fa9450e1c8e1b8e898bfabe",
+          "KAT/KAT_KEM.c": "3407c0486b10963b16ab885e6d6efbaf02945dd28ada09a1460707ade89c7783"
+        },
+        "exit": 0,
+        "path": "/Users/bytedance/Library/Caches/pqforge/mithril-author-driver-stage4/Mithril-source-codes/Reference_Implementation/Mithril-256/output/KAT_KEM_KEM_RRLWR256.txt",
+        "sha256": "4f03783ef26238c1d18bdae74f768861e223d773980460981deafd7c51ee779e",
+        "canonical_sha256": "6451fb395a68b3db689cb66a69e449f5773e1c25acd2ae2d3fc88de40bc569cf",
+        "manifest_sha256": "635babbe484a6534705c992406d16e86f7b54b1f080b6300be0358e57f4b4337",
+        "matches_current_manifest": false,
+        "source_unchanged": true
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/kat-diagnostics-stage4/NEV2048.json",
+      "sha256": "71d97538e2952ee705c0035092dbd30d919c8b9d707adbf7dd4ac2c9a2fca53e",
+      "record": {
+        "module_sha256": "a2a736b5502343b42322d7acf62fd73c408483ebcc40167f2483fcd58dc91293",
+        "vector_sha256": "1e773e8c88f6ff19dd09e699f540d73e82e3038093ce78128791aaaa33b65edd",
+        "records": [
+          {
+            "count": 0,
+            "keygen_exit": 0,
+            "encaps_exit": 0,
+            "reference_decaps_exit": 1,
+            "different_bytes": {
+              "PK": 2451,
+              "SK": 4962,
+              "CT": 2453,
+              "SS": 64
+            },
+            "reference_secret_matches": false
+          },
+          {
+            "count": 1,
+            "keygen_exit": 0,
+            "encaps_exit": 0,
+            "reference_decaps_exit": 1,
+            "different_bytes": {
+              "PK": 2445,
+              "SK": 4956,
+              "CT": 2449,
+              "SS": 64
+            },
+            "reference_secret_matches": false
+          },
+          {
+            "count": 2,
+            "keygen_exit": 0,
+            "encaps_exit": 0,
+            "reference_decaps_exit": 1,
+            "different_bytes": {
+              "PK": 2449,
+              "SK": 4962,
+              "CT": 2452,
+              "SS": 64
+            },
+            "reference_secret_matches": false
+          },
+          {
+            "count": 3,
+            "keygen_exit": 0,
+            "encaps_exit": 0,
+            "reference_decaps_exit": 1,
+            "different_bytes": {
+              "PK": 2448,
+              "SK": 4959,
+              "CT": 2449,
+              "SS": 64
+            },
+            "reference_secret_matches": false
+          },
+          {
+            "count": 4,
+            "keygen_exit": 0,
+            "encaps_exit": 0,
+            "reference_decaps_exit": 1,
+            "different_bytes": {
+              "PK": 2449,
+              "SK": 4955,
+              "CT": 2450,
+              "SS": 64
+            },
+            "reference_secret_matches": false
+          },
+          {
+            "count": 5,
+            "keygen_exit": 0,
+            "encaps_exit": 0,
+            "reference_decaps_exit": 1,
+            "different_bytes": {
+              "PK": 2449,
+              "SK": 4961,
+              "CT": 2450,
+              "SS": 64
+            },
+            "reference_secret_matches": false
+          },
+          {
+            "count": 6,
+            "keygen_exit": 0,
+            "encaps_exit": 0,
+            "reference_decaps_exit": 1,
+            "different_bytes": {
+              "PK": 2446,
+              "SK": 4960,
+              "CT": 2448,
+              "SS": 64
+            },
+            "reference_secret_matches": false
+          },
+          {
+            "count": 7,
+            "keygen_exit": 0,
+            "encaps_exit": 0,
+            "reference_decaps_exit": 1,
+            "different_bytes": {
+              "PK": 2449,
+              "SK": 4964,
+              "CT": 2450,
+              "SS": 64
+            },
+            "reference_secret_matches": false
+          },
+          {
+            "count": 8,
+            "keygen_exit": 0,
+            "encaps_exit": 0,
+            "reference_decaps_exit": 1,
+            "different_bytes": {
+              "PK": 2447,
+              "SK": 4959,
+              "CT": 2450,
+              "SS": 64
+            },
+            "reference_secret_matches": false
+          },
+          {
+            "count": 9,
+            "keygen_exit": 0,
+            "encaps_exit": 0,
+            "reference_decaps_exit": 1,
+            "different_bytes": {
+              "PK": 2448,
+              "SK": 4962,
+              "CT": 2454,
+              "SS": 64
+            },
+            "reference_secret_matches": false
+          }
+        ]
+      }
+    }
+  ],
+  "logs": []
+}

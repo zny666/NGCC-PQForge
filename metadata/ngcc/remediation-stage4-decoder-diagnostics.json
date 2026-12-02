@@ -1,0 +1,336 @@
+{
+  "scope": "completed isolated controls and CMultiURAG inversion diagnosis",
+  "main_modules_promoted": false,
+  "interrupted_batch": {
+    "reason": "CMultiURAG capacity repair still loops in polynomial division; inversion aliasing independently fails",
+    "completed_parameter_records": 12,
+    "cmultiurag_controls_status": "INCOMPLETE",
+    "sample_sha256": "3ee85dc71df9c17338b325f174af4c95936b5a195087f2b789bd3923fe4edbd4",
+    "sample_seconds": 1,
+    "sample_count": 92,
+    "division_multiplication_samples": 91
+  },
+  "controls": [
+    {
+      "id": "sign-22",
+      "module": "/Users/bytedance/Library/Caches/pqforge/remaining-repair-stage4/source/sign-22/lib/libRhyme-SHAKE-128.so",
+      "module_sha256": "b453193ce4c805d69c1480c222b49ffd470f5e472a687409d400c3cd380b6abd",
+      "exit": 0,
+      "results": [
+        "RESULT sign-22 Rhyme-SHAKE-128 PASS scope=parameter-controls checks=10"
+      ],
+      "mode": "controls"
+    },
+    {
+      "id": "sign-22",
+      "module": "/Users/bytedance/Library/Caches/pqforge/remaining-repair-stage4/source/sign-22/lib/libRhyme-SHAKE-256.so",
+      "module_sha256": "1f392e95b6daa8d22497e8a097d6e1d00cc99ae4c788286f47c4b97b9b2accb3",
+      "exit": 0,
+      "results": [
+        "RESULT sign-22 Rhyme-SHAKE-256 PASS scope=parameter-controls checks=10"
+      ],
+      "mode": "controls"
+    },
+    {
+      "id": "sign-22",
+      "module": "/Users/bytedance/Library/Caches/pqforge/remaining-repair-stage4/source/sign-22/lib/libRhyme-SHAKE-384.so",
+      "module_sha256": "30baca3a565fe30077509c5bed4efa1020347359616c1a364178c577da06a70a",
+      "exit": 0,
+      "results": [
+        "RESULT sign-22 Rhyme-SHAKE-384 PASS scope=parameter-controls checks=10"
+      ],
+      "mode": "controls"
+    },
+    {
+      "id": "sign-22",
+      "module": "/Users/bytedance/Library/Caches/pqforge/remaining-repair-stage4/source/sign-22/lib/libRhyme-SHAKE-512.so",
+      "module_sha256": "3f2caaedc20422c3b0121839fd13b7ca445b747010d2e86dbd3179a5c86e0eac",
+      "exit": 0,
+      "results": [
+        "RESULT sign-22 Rhyme-SHAKE-512 PASS scope=parameter-controls checks=10"
+      ],
+      "mode": "controls"
+    },
+    {
+      "id": "sign-22",
+      "module": "/Users/bytedance/Library/Caches/pqforge/remaining-repair-stage4/source/sign-22/lib/libRhyme-SM3-128.so",
+      "module_sha256": "f694c90c881f3d9734662f3b6c268b03b99d723954154e55ea640e6f1f0ede0e",
+      "exit": 0,
+      "results": [
+        "RESULT sign-22 Rhyme-SM3-128 PASS scope=parameter-controls checks=10"
+      ],
+      "mode": "controls"
+    },
+    {
+      "id": "sign-22",
+      "module": "/Users/bytedance/Library/Caches/pqforge/remaining-repair-stage4/source/sign-22/lib/libRhyme-SM3-256.so",
+      "module_sha256": "6690357c317042e3f167193e434432fcf64cdc77762b23a52116b78af993282a",
+      "exit": 0,
+      "results": [
+        "RESULT sign-22 Rhyme-SM3-256 PASS scope=parameter-controls checks=10"
+      ],
+      "mode": "controls"
+    },
+    {
+      "id": "sign-22",
+      "module": "/Users/bytedance/Library/Caches/pqforge/remaining-repair-stage4/source/sign-22/lib/libRhyme-SM3-384.so",
+      "module_sha256": "ba6b411f12988609bfc5110d630988f2f57c167965d5b405966ac31a1777c157",
+      "exit": 0,
+      "results": [
+        "RESULT sign-22 Rhyme-SM3-384 PASS scope=parameter-controls checks=10"
+      ],
+      "mode": "controls"
+    },
+    {
+      "id": "sign-22",
+      "module": "/Users/bytedance/Library/Caches/pqforge/remaining-repair-stage4/source/sign-22/lib/libRhyme-SM3-512.so",
+      "module_sha256": "f79d7219cb9f677165b3c8ff237251881fb722c33c2690ea19d75cd8594fac5a",
+      "exit": 0,
+      "results": [
+        "RESULT sign-22 Rhyme-SM3-512 PASS scope=parameter-controls checks=10"
+      ],
+      "mode": "controls"
+    },
+    {
+      "id": "sign-26",
+      "module": "/Users/bytedance/Library/Caches/pqforge/remaining-repair-stage4/source/sign-26/lib/libSQIsign2D-lvl1.so",
+      "module_sha256": "37910c80ddd0ae3a40fce89ac925f20ea8e460b9544b5569ce05a3f83cd4da58",
+      "exit": 0,
+      "results": [
+        "RESULT sign-26 SQIsign2D-lvl1 PASS scope=parameter-controls checks=10"
+      ],
+      "mode": "controls"
+    },
+    {
+      "id": "sign-26",
+      "module": "/Users/bytedance/Library/Caches/pqforge/remaining-repair-stage4/source/sign-26/lib/libSQIsign2D-lvl2.so",
+      "module_sha256": "9ea1d49b0a6bcf91ff1a54d49299494d22b83e0c0d28590ef4d71a17c9f376bc",
+      "exit": 0,
+      "results": [
+        "RESULT sign-26 SQIsign2D-lvl2 PASS scope=parameter-controls checks=10"
+      ],
+      "mode": "controls"
+    },
+    {
+      "id": "sign-26",
+      "module": "/Users/bytedance/Library/Caches/pqforge/remaining-repair-stage4/source/sign-26/lib/libSQIsign2D-lvl3.so",
+      "module_sha256": "da9ad74de013c74a3abdc6bc8b9adb218d0020f19c3010145dcb3235ac7b5eae",
+      "exit": 0,
+      "results": [
+        "RESULT sign-26 SQIsign2D-lvl3 PASS scope=parameter-controls checks=10"
+      ],
+      "mode": "controls"
+    },
+    {
+      "id": "sign-26",
+      "module": "/Users/bytedance/Library/Caches/pqforge/remaining-repair-stage4/source/sign-26/lib/libSQIsign2D-lvl4.so",
+      "module_sha256": "024278eddc58d8a239c575557d665caf6ea7d95df580c4ec7c2698d5ceb06f62",
+      "exit": 0,
+      "results": [
+        "RESULT sign-26 SQIsign2D-lvl4 PASS scope=parameter-controls checks=10"
+      ],
+      "mode": "controls"
+    }
+  ],
+  "cmultiurag_inversion_before": {
+    "results": [
+      {
+        "profile": 128,
+        "module_sha256": "31d736dab2e2f7b38c3ca808424f0f568a3151d685c53a6fa0cc1cee160725e4",
+        "inputs": 32,
+        "separate_operand_failures": 0,
+        "aliased_operand_failures": 31,
+        "status": "FAIL"
+      },
+      {
+        "profile": 256,
+        "module_sha256": "c63580a63a01cc2eed42ee69dfbbeb83320fc05feb229a19aab6a091cd01aeed",
+        "inputs": 32,
+        "separate_operand_failures": 0,
+        "aliased_operand_failures": 31,
+        "status": "FAIL"
+      },
+      {
+        "profile": 512,
+        "module_sha256": "d20376f3a69dc448de4f294cc634d8db501f9c80e049f5e21960e30d2bcdecf3",
+        "inputs": 32,
+        "separate_operand_failures": 0,
+        "aliased_operand_failures": 31,
+        "status": "FAIL"
+      }
+    ]
+  },
+  "inversion_repair_status": "ISOLATED_PASS",
+  "normal_and_original_kat_status": "CMULTIURAG_PASS_RHYME_SQI_PENDING",
+  "cmultiurag_inversion_after": {
+    "results": [
+      {
+        "profile": 128,
+        "module_sha256": "5a2a1e2ef549ff0b5c13020e6d95709b79230437289b6d30667248c27daeaaf4",
+        "inputs": 32,
+        "separate_operand_failures": 0,
+        "aliased_operand_failures": 0,
+        "status": "PASS"
+      },
+      {
+        "profile": 256,
+        "module_sha256": "a1b24c1b2c8dd31571bdb6717eca4af9725e7ca27aea7f3a536cbeefaf9c8777",
+        "inputs": 32,
+        "separate_operand_failures": 0,
+        "aliased_operand_failures": 0,
+        "status": "PASS"
+      },
+      {
+        "profile": 512,
+        "module_sha256": "60fa37630b5c78f8af478856b76cfacb003c283df5f5929de6597b3a3ee43d78",
+        "inputs": 32,
+        "separate_operand_failures": 0,
+        "aliased_operand_failures": 0,
+        "status": "PASS"
+      }
+    ]
+  },
+  "cmultiurag_verified": {
+    "native": [
+      {
+        "id": "kem-10",
+        "module": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/source/kem-10/lib/libCMultiURAG-128.so",
+        "exit": 0,
+        "results": [
+          "RESULT kem-10 CMultiURAG-128 PASS scope=pqforge-reference-api"
+        ],
+        "log": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/native/kem-10.libCMultiURAG-128.native.log",
+        "module_sha256": "5a2a1e2ef549ff0b5c13020e6d95709b79230437289b6d30667248c27daeaaf4",
+        "mode": "native"
+      },
+      {
+        "id": "kem-10",
+        "module": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/source/kem-10/lib/libCMultiURAG-256.so",
+        "exit": 0,
+        "results": [
+          "RESULT kem-10 CMultiURAG-256 PASS scope=pqforge-reference-api"
+        ],
+        "log": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/native/kem-10.libCMultiURAG-256.native.log",
+        "module_sha256": "a1b24c1b2c8dd31571bdb6717eca4af9725e7ca27aea7f3a536cbeefaf9c8777",
+        "mode": "native"
+      },
+      {
+        "id": "kem-10",
+        "module": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/source/kem-10/lib/libCMultiURAG-512.so",
+        "exit": 0,
+        "results": [
+          "RESULT kem-10 CMultiURAG-512 PASS scope=pqforge-reference-api"
+        ],
+        "log": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/native/kem-10.libCMultiURAG-512.native.log",
+        "module_sha256": "60fa37630b5c78f8af478856b76cfacb003c283df5f5929de6597b3a3ee43d78",
+        "mode": "native"
+      }
+    ],
+    "controls": [
+      {
+        "id": "kem-10",
+        "module": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/source/kem-10/lib/libCMultiURAG-128.so",
+        "exit": 0,
+        "results": [
+          "RESULT kem-10 CMultiURAG-128 PASS scope=parameter-controls checks=7"
+        ],
+        "log": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/controls/kem-10.libCMultiURAG-128.controls.log",
+        "module_sha256": "5a2a1e2ef549ff0b5c13020e6d95709b79230437289b6d30667248c27daeaaf4",
+        "mode": "controls"
+      },
+      {
+        "id": "kem-10",
+        "module": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/source/kem-10/lib/libCMultiURAG-256.so",
+        "exit": 0,
+        "results": [
+          "RESULT kem-10 CMultiURAG-256 PASS scope=parameter-controls checks=7"
+        ],
+        "log": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/controls/kem-10.libCMultiURAG-256.controls.log",
+        "module_sha256": "a1b24c1b2c8dd31571bdb6717eca4af9725e7ca27aea7f3a536cbeefaf9c8777",
+        "mode": "controls"
+      },
+      {
+        "id": "kem-10",
+        "module": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/source/kem-10/lib/libCMultiURAG-512.so",
+        "exit": 0,
+        "results": [
+          "RESULT kem-10 CMultiURAG-512 PASS scope=parameter-controls checks=7"
+        ],
+        "log": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/controls/kem-10.libCMultiURAG-512.controls.log",
+        "module_sha256": "60fa37630b5c78f8af478856b76cfacb003c283df5f5929de6597b3a3ee43d78",
+        "mode": "controls"
+      }
+    ],
+    "kat": [
+      {
+        "id": "kem-10",
+        "module": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/source/kem-10/lib/libCMultiURAG-128.so",
+        "module_sha256": "5a2a1e2ef549ff0b5c13020e6d95709b79230437289b6d30667248c27daeaaf4",
+        "architecture": "arm64",
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+        "manifest_sha256": "43314e0041179a16c75f7e0eeab0d819938bce906ac0bdf1f4973b499b192a19",
+        "exit": 0,
+        "results": [
+          "RESULT kem-10 CMultiURAG-128 PASS "
+        ],
+        "log": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/kat/kem-10.libCMultiURAG-128.kat.log",
+        "expected_result_label": "CMultiURAG-128",
+        "generated_files": [
+          {
+            "file": "KAT_KEM_CMultiURAG-128.txt",
+            "bytes": 306830,
+            "sha256": "eaf73fdf9598f43d42ded703f7e47aa66bd8951c18075c0679d61447aeb2200d"
+          }
+        ],
+        "evidence_intact": true
+      },
+      {
+        "id": "kem-10",
+        "module": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/source/kem-10/lib/libCMultiURAG-256.so",
+        "module_sha256": "a1b24c1b2c8dd31571bdb6717eca4af9725e7ca27aea7f3a536cbeefaf9c8777",
+        "architecture": "arm64",
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+        "manifest_sha256": "43314e0041179a16c75f7e0eeab0d819938bce906ac0bdf1f4973b499b192a19",
+        "exit": 0,
+        "results": [
+          "RESULT kem-10 CMultiURAG-256 PASS "
+        ],
+        "log": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/kat/kem-10.libCMultiURAG-256.kat.log",
+        "expected_result_label": "CMultiURAG-256",
+        "generated_files": [
+          {
+            "file": "KAT_KEM_CMultiURAG-256.txt",
+            "bytes": 743220,
+            "sha256": "c8495a8c29e92a3bda93841462a84e053ea542d2e1c8e1b2781963c2d6df8104"
+          }
+        ],
+        "evidence_intact": true
+      },
+      {
+        "id": "kem-10",
+        "module": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/source/kem-10/lib/libCMultiURAG-512.so",
+        "module_sha256": "60fa37630b5c78f8af478856b76cfacb003c283df5f5929de6597b3a3ee43d78",
+        "architecture": "arm64",
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+        "manifest_sha256": "43314e0041179a16c75f7e0eeab0d819938bce906ac0bdf1f4973b499b192a19",
+        "exit": 0,
+        "results": [
+          "RESULT kem-10 CMultiURAG-512 PASS "
+        ],
+        "log": "/Users/bytedance/Library/Caches/pqforge/cmultiurag-inverse-stage4/kat/kem-10.libCMultiURAG-512.kat.log",
+        "expected_result_label": "CMultiURAG-512",
+        "generated_files": [
+          {
+            "file": "KAT_KEM_CMultiURAG-512.txt",
+            "bytes": 1979960,
+            "sha256": "ff5d174e4733890c258134de9368c7ab2016b4d482d7d034aa0a147f6a6f6f90"
+          }
+        ],
+        "evidence_intact": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "collected_at": "2026-12-02T07:43:13.275865+00:00",
+  "scope": "Official-source refresh, completed isolated repair receipts and public algebra diagnostic",
+  "official_archives": [
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/phoenix-official-current-20261202.zip",
+      "sha256": "ec801791976a10baffa852c479afd12362af3b5fb6420104254fb48814d99918",
+      "unchanged_from_pinned_release": true
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/sqisign2d-official-current-20261202.zip",
+      "sha256": "98b7e4ffddfe31b5fb0f448345b49228c8d8a7c87078688ba1656b28631448c5",
+      "unchanged_from_pinned_release": true
+    }
+  ],
+  "completed_repairs": [
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/greatwall-author-stage4/validation-complete.json",
+      "sha256": "f36d9d569692060c8a3cb74a282d32b32e9cb8b061e8ce5b72271a57fbdd50b5",
+      "record": {
+        "status": "PASS",
+        "expected_parameters": 8,
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "module_evidence_verified": true,
+        "modules": [
+          {
+            "id": "sign-13",
+            "file": "libGreatWall128f.so",
+            "sha256": "1de97c3435117956df60d32d790ceaf6235020bd26cabde18a22e0da48db5aae"
+          },
+          {
+            "id": "sign-13",
+            "file": "libGreatWall128s.so",
+            "sha256": "d2ba60b87a53be5cfb234d59c30da25d6dbd7765a1d0c8d6283b5ecc420e8855"
+          },
+          {
+            "id": "sign-13",
+            "file": "libGreatWall192f.so",
+            "sha256": "3e7c5582e44d455fde65b63e68c7c4f0c5601ae6822a93334e3dad772d96b453"
+          },
+          {
+            "id": "sign-13",
+            "file": "libGreatWall192s.so",
+            "sha256": "757fdde63322917adba95a2ba135f8e3e221c46aa8b0824b9da889a1cca20258"
+          },
+          {
+            "id": "sign-13",
+            "file": "libGreatWall256f.so",
+            "sha256": "bafaa1099b7da910da438ebec21bff60f37709704fa095148717f5f14f3ea6fc"
+          },
+          {
+            "id": "sign-13",
+            "file": "libGreatWall256s.so",
+            "sha256": "8350498687a0009e10f8373584bba93f33582ca02acc24f866147e81d9c447de"
+          },
+          {
+            "id": "sign-13",
+            "file": "libGreatWall512f.so",
+            "sha256": "3ee8c6aad79b7e851406873ad31269310891a34b1b2a76b75a78a75a59f72c16"
+          },
+          {
+            "id": "sign-13",
+            "file": "libGreatWall512s.so",
+            "sha256": "909cad0f8f4bbfdeda6dd57eae689d00deb6b9d30c745e0fdaa907e148d0368f"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/oaep-snapshot-restoration-stage4/validation-complete.json",
+      "sha256": "f76f5f1bc058c88d38ddab084e9b848e6eb14c4dd457bd082fc1ffd3c4d123d3",
+      "record": {
+        "status": "PASS",
+        "expected_parameters": 3,
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "module_evidence_verified": true,
+        "modules": [
+          {
+            "id": "kem-28",
+            "file": "libOAEP-NTRU-1296.so",
+            "sha256": "445287ac54141c13a22f914a7c6b7a4f3081916427c516e7374ac46683c495c1"
+          },
+          {
+            "id": "kem-28",
+            "file": "libOAEP-NTRU-2592.so",
+            "sha256": "6aaac2d447e617a6d7023474047a5024a53a848417772c43c8bdec73219f1394"
+          },
+          {
+            "id": "kem-28",
+            "file": "libOAEP-NTRU-648.so",
+            "sha256": "977c514813aba9c50ceda8b9a97d32d21b55c2261a938dd30598e895b6db66e9"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/nev-author-stage4/validation-complete.json",
+      "sha256": "5b28be8949fea6d93fe3151bd827f79be637089df5cb926d2c0f87c884ecea0a",
+      "record": {
+        "status": "PASS",
+        "expected_parameters": 12,
+        "mode_counts": {
+          "native": 12,
+          "controls": 12,
+          "kat": 12
+        },
+        "module_evidence_verified": true,
+        "modules": [
+          {
+            "id": "kem-25",
+            "file": "libNEV_1024_1409_ICCS.so",
+            "sha256": "e8ff6567a59418fb21d05c99c67c7d9849445fa9f221cc44ba11982bd32469ba"
+          },
+          {
+            "id": "kem-25",
+            "file": "libNEV_1024_3329_ICCS.so",
+            "sha256": "1cd75efd456dce11c761eceb267b2ed6eeee280c1962fa0c1fbc2828885633b2"
+          },
+          {
+            "id": "kem-25",
+            "file": "libNEV_1024_769_C_ICCS.so",
+            "sha256": "3c84755854df7626f0ad7eb6705dde0a900b0a134b410acbafe06b94c75ccb8e"
+          },
+          {
+            "id": "kem-25",
+            "file": "libNEV_1024_769_ICCS.so",
+            "sha256": "ad2998b40fbb34173ce7864b86733095de4c050e8d2c21f43eab7e1befbc258d"
+          },
+          {
+            "id": "kem-25",
+            "file": "libNEV_2048_1409_ICCS.so",
+            "sha256": "58578a9a2f7fec04c72541f2945e815c054e9fa6be03100a4b9409f944d5516e"
+          },
+          {
+            "id": "kem-25",
+            "file": "libNEV_2048_3329_ICCS.so",
+            "sha256": "8d5acd6bed8638c04631d9b29cb3efdd030fac8e19091b32c102afb3d5ad30fc"
+          },
+          {
+            "id": "kem-25",
+            "file": "libNEV_2048_769_C_ICCS.so",
+            "sha256": "e645dd7130aa79a04ef610dc3b05c0f25519db0ffe9d27f9060bd6fc6a2f4adc"
+          },
+          {
+            "id": "kem-25",
+            "file": "libNEV_2048_769_ICCS.so",
+            "sha256": "988567e44570f078448e324ba0a8864e1250efecc3f036598bab7ae5d2db8ed5"
+          },
+          {
+            "id": "kem-25",
+            "file": "libNEV_512_1409_ICCS.so",
+            "sha256": "6d1b837d9e30ecd5017d558ecf29ba324cff7c8e2ae4ff85280d69f6d5b577b9"
+          },
+          {
+            "id": "kem-25",
+            "file": "libNEV_512_3329_ICCS.so",
+            "sha256": "2b0ad66cf99692016aa8408746f8dc20e4ebbc897492cd81cc2d02c318d76dfc"
+          },
+          {
+            "id": "kem-25",
+            "file": "libNEV_512_769_C_ICCS.so",
+            "sha256": "7128941e75cd0faf7034b85c709186c7cb8796e72eb7d7beb86bcfdaa295551e"
+          },
+          {
+            "id": "kem-25",
+            "file": "libNEV_512_769_ICCS.so",
+            "sha256": "93412a3ef608157f94543f05cbc45900b80c79c583bf4d6757436f56f9754117"
+          }
+        ]
+      }
+    }
+  ],
+  "trine": {
+    "path": "/Users/bytedance/Library/Caches/pqforge/trine-rank-diagnostic-fixed-stage4.json",
+    "sha256": "7ca1d8d681bdf57a30acad9faadf750852ad6a2935a29ad2f5da4f43d2d58aad",
+    "record": {
+      "scope": "Public synthetic algebra diagnostics; no full API or KAT pass claim",
+      "records": [
+        {
+          "module": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-30/lib/libTRINE-128-Balanced.so",
+          "module_sha256": "f1054202bf1c751eb6e96fe2022af60bda4dc839bc7ec02429063d5109d6655d",
+          "n": 22,
+          "q": 4093,
+          "samples": 16384,
+          "input_kind": "fixed-public-synthetic-seed",
+          "build_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h ",
+          "backend_evidence": "pseudoXOF export present; shake256_init export absent",
+          "inverse_identity_failures": 0,
+          "expansion_seconds": 0.007360916999999967,
+          "rank_histogram": {
+            "22": 16379,
+            "21": 5
+          },
+          "first_corank_one_attempt": 9056,
+          "contraction_identity_failures": 0,
+          "canonical_successes": 5,
+          "canonical_failures": 0,
+          "sampling_and_algebra_seconds": 4.023565875,
+          "xof_bytes_consumed": 721446
+        },
+        {
+          "module": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-30/lib/libTRINE-256-Balanced.so",
+          "module_sha256": "cddcafa18a20360b579d00a33db005182465c8ae3b105843ab6fc13d595b055d",
+          "n": 40,
+          "q": 4093,
+          "samples": 16384,
+          "input_kind": "fixed-public-synthetic-seed",
+          "build_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h ",
+          "backend_evidence": "pseudoXOF export present; shake256_init export absent",
+          "inverse_identity_failures": 0,
+          "expansion_seconds": 0.0186863749999997,
+          "rank_histogram": {
+            "40": 16379,
+            "39": 5
+          },
+          "first_corank_one_attempt": 4019,
+          "contraction_identity_failures": 0,
+          "canonical_successes": 5,
+          "canonical_failures": 0,
+          "sampling_and_algebra_seconds": 10.933962584,
+          "xof_bytes_consumed": 1311698
+        },
+        {
+          "module": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-30/lib/libTRINE-512-Balanced.so",
+          "module_sha256": "9f31a0da763789183b9fa097c954d8aad5e358f83ceebc2470e4955f9e01d930",
+          "n": 81,
+          "q": 4093,
+          "samples": 16384,
+          "input_kind": "fixed-public-synthetic-seed",
+          "build_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h ",
+          "backend_evidence": "pseudoXOF export present; shake256_init export absent",
+          "inverse_identity_failures": 0,
+          "expansion_seconds": 0.8173579999999987,
+          "rank_histogram": {
+            "81": 16380,
+            "80": 4
+          },
+          "first_corank_one_attempt": 5079,
+          "contraction_identity_failures": 0,
+          "canonical_successes": 4,
+          "canonical_failures": 0,
+          "sampling_and_algebra_seconds": 67.827519125,
+          "xof_bytes_consumed": 2656200
+        }
+      ]
+    }
+  },
+  "phoenix_author_checked_commits": {
+    "main": "85b5f2c8634b0523fbbe9fce3b090632185cecd8",
+    "api_sig": "ac3237f29783f3342cfca7ee475574ab203c4e08",
+    "fix": "5d0eac3920fa728b4b9bd0f5080951a46a2081d6",
+    "check-zch0605": "b72301c744422296ee5481b0aff0aff7f78e2efa",
+    "sm3-avx": "a159e936955405b48cb34a2b168782a1a237509b"
+  }
+}

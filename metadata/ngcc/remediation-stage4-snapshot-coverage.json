@@ -1,0 +1,92 @@
+{
+  "scope": "Author snapshot directory coverage; no parameter execution or KAT claims",
+  "omitted_profile_count": 12,
+  "profiles_available_in_pinned_archives": 6,
+  "findings": [
+    {
+      "id": "kem-16",
+      "reference_path": "kem-16/Implementations and Test_Vectors/Implementations/Reference_Implementation",
+      "source_url": "https://pqc-hare.info/downloads/hare-implementations-v1.5.zip",
+      "snapshot_omits_target_profiles": [
+        "HARE-384"
+      ],
+      "archive_status": "not_available",
+      "profiles_in_pinned_archive": [],
+      "profiles_absent_from_pinned_archive": []
+    },
+    {
+      "id": "kem-19",
+      "reference_path": "kem-19/Implementations and Test_Vectors/Implementations/Reference_Implementation",
+      "source_url": "https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/W6XIOQDXGIUZPVKR3MZW4HZCDJEVYRMR/attachment/4/Lore-Reference-Implementations-20260927.zip",
+      "snapshot_omits_target_profiles": [
+        "Lore-SHAKE"
+      ],
+      "archive_status": "not_available",
+      "profiles_in_pinned_archive": [],
+      "profiles_absent_from_pinned_archive": []
+    },
+    {
+      "id": "kem-25",
+      "reference_path": "kem-25/Implementations/Reference_Implementation",
+      "source_url": "https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/UZPNPPDYL5APZLO573LFHXX2ZLPVLZDE/attachment/4/NEV_Implementations.zip",
+      "snapshot_omits_target_profiles": [
+        "NEV-C3",
+        "NEV-C3-c",
+        "NEV-D3",
+        "NEV-R3"
+      ],
+      "archive_status": "pin_verified",
+      "profiles_in_pinned_archive": [
+        "NEV-C3",
+        "NEV-C3-c",
+        "NEV-D3",
+        "NEV-R3"
+      ],
+      "profiles_absent_from_pinned_archive": [],
+      "archive_path": "/Users/bytedance/Library/Caches/pqforge/forum-author-vectors/kem-25/release.zip",
+      "archive_sha256": "48e6bc5a3b814dc901ac8176c21b6d2460d36380c8f82f06e68134e40b83ebb9"
+    },
+    {
+      "id": "kem-28",
+      "reference_path": "kem-28/Implementations/Reference_Implementation",
+      "source_url": "https://github.com/oaep-ntru/oaepntru/tree/f846d6ebda76af62278f408a6ebff36f1dfc207b",
+      "snapshot_omits_target_profiles": [
+        "OAEP-NTRU-2592"
+      ],
+      "archive_status": "not_available",
+      "profiles_in_pinned_archive": [],
+      "profiles_absent_from_pinned_archive": []
+    },
+    {
+      "id": "kem-36",
+      "reference_path": "kem-36/Implementations and Test_Vectors/Implementations/Reference_Implementation",
+      "source_url": "https://pqc-trike.info/downloads/trike-implementations-iccs-v1.6.zip",
+      "snapshot_omits_target_profiles": [
+        "TRIKE-2",
+        "TRIKE-7",
+        "TRIKE-9"
+      ],
+      "archive_status": "not_available",
+      "profiles_in_pinned_archive": [],
+      "profiles_absent_from_pinned_archive": []
+    },
+    {
+      "id": "sign-03",
+      "reference_path": "sign-03/Implementations/Reference_Implementation",
+      "source_url": "https://github.com/zhong-h/CEDRUSPLUSC-SM3/commit/81e737ebee3985c19ea052a6f958d536fd6d44ca",
+      "snapshot_omits_target_profiles": [
+        "CEDRUSC-384f",
+        "CEDRUSC-384s"
+      ],
+      "archive_status": "commit_verified",
+      "profiles_in_pinned_archive": [
+        "CEDRUSC-384f",
+        "CEDRUSC-384s"
+      ],
+      "profiles_absent_from_pinned_archive": [],
+      "repository_path": "/Users/bytedance/Library/Caches/pqforge/forum-author-vectors/sign-03/repository",
+      "author_commit": "81e737ebee3985c19ea052a6f958d536fd6d44ca"
+    }
+  ],
+  "catalog_sha256": "33eb059982204ca4b889ce772b286b371a9fbba299e5d40f2752fa96b96fe763"
+}

@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "expected_parameters": 6,
+  "mode_counts": {
+    "native": 6,
+    "controls": 6,
+    "kat": 6
+  },
+  "module_evidence_verified": true,
+  "modules": [
+    {
+      "id": "hash-19",
+      "file": "libMoFang-1024.so",
+      "sha256": "0a8db8e3f071140614f44c1911f23b09fc13651ef7efe3a98a100d9cb9195de9"
+    },
+    {
+      "id": "hash-19",
+      "file": "libMoFang-256-XOF.so",
+      "sha256": "5fb18e7e6f628c5b9e338937124b20cd4ca91da3d583cebc5d7e3ab2335dbb83"
+    },
+    {
+      "id": "hash-19",
+      "file": "libMoFang-256.so",
+      "sha256": "3fd4c180b36c7b8d0c2af9a35f2fa0e0da8e420c9fc656533730d7a4e1aac4c4"
+    },
+    {
+      "id": "hash-19",
+      "file": "libMoFang-512.so",
+      "sha256": "e40d966907d14f58a16241e1fbe64bcbf54418d38fb1d51ba08ce34f3380361f"
+    },
+    {
+      "id": "hash-19",
+      "file": "libMoFang-768-XOF.so",
+      "sha256": "a6c3088ab1fbcba70e88ef63d24fca6c4f2e1fd9d60da4fe2560bc1fef7a9fe5"
+    },
+    {
+      "id": "hash-19",
+      "file": "libMoFang-768.so",
+      "sha256": "7c56edc2e274fe20f8abef8b52c9c3fdf948edad529dac9f0cec0b87f02db9de"
+    }
+  ],
+  "repair": {
+    "source_archive_sha256": "dfdd7dd54361fb09e6d0bc47ae6245a9f992f284c56b04ff55d528e2339c9acc",
+    "kind": "defined-zero-rotation",
+    "published_expectations_changed": false,
+    "changes": [
+      {
+        "id": "hash-19",
+        "instance": "MoFang-256",
+        "file": "MoFang/Implementations/Reference_Implementation/MoFang-256/CryptHash_AlgorithmInstance.c",
+        "before_sha256": "6e923a832b2a965c1243150e9dfb5c412b96e1c7ce80147cc92a05732e4f09d6",
+        "after_sha256": "fd6ccc9e5d505db5d560db72885ecf4c6ef0cdb2782a143ff4921a4170e14440"
+      },
+      {
+        "id": "hash-19",
+        "instance": "MoFang-512",
+        "file": "MoFang/Implementations/Reference_Implementation/MoFang-512/CryptHash_AlgorithmInstance.c",
+        "before_sha256": "8376018f087d71fd4c46f4691b23911426b68647343aabc3594d717404ba5e9f",
+        "after_sha256": "d35a3404c43111b5c46367c9bf36dc9102f4685379de2dd0c1c0efa698278833"
+      },
+      {
+        "id": "hash-19",
+        "instance": "MoFang-768",
+        "file": "MoFang/Implementations/Reference_Implementation/MoFang-768/CryptHash_AlgorithmInstance.c",
+        "before_sha256": "5e165aeabdede75d8ec15736549a23b5d00dca8ec3b722564110bf3a64786707",
+        "after_sha256": "63f650d8f38fc0dcf9a2505397f591f729c5e3dd59770da11c2cdc902c9da0d7"
+      },
+      {
+        "id": "hash-19",
+        "instance": "MoFang-1024",
+        "file": "MoFang/Implementations/Reference_Implementation/MoFang-1024/CryptHash_AlgorithmInstance.c",
+        "before_sha256": "afe905221489006f016e6e1f3b572b4701293e3fb3e60e5583adb3b555cd4414",
+        "after_sha256": "05df412143c5ddc133577ae660f57d0410c7045fcf629f0421cd2536a7ba3bce"
+      },
+      {
+        "id": "hash-19",
+        "instance": "MoFang-256-XOF",
+        "file": "MoFang/Implementations/Reference_Implementation/MoFang-256-XOF/CryptHash_AlgorithmInstance.c",
+        "before_sha256": "fd3d8a5054ab02da42feadf257d40da96499e23a881c5f4068a06f437965ad05",
+        "after_sha256": "9a585f1bbcd6cbbc95fb9814efb6cdc9972461b72a491f8a029c34334b4a4c57"
+      },
+      {
+        "id": "hash-19",
+        "instance": "MoFang-768-XOF",
+        "file": "MoFang/Implementations/Reference_Implementation/MoFang-768-XOF/CryptHash_AlgorithmInstance.c",
+        "before_sha256": "4062c8486e7c5193d9357e6a0ec0209838a754bd6d89a23985eb68d5812f79bd",
+        "after_sha256": "34431ad5839dfd068a199e119ee42a22e3ec561fd62b9ff031c1ed2308e52422"
+      }
+    ]
+  },
+  "trial": "/Users/bytedance/Library/Caches/pqforge/mofang-defined-rotations-stage4",
+  "kat_scope": "published KAT_2_12 (4097 records) and KAT_2_23 (1 MiB); KAT_2_33 and Loop not executed"
+}

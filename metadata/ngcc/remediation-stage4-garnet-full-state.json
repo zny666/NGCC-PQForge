@@ -1,0 +1,479 @@
+{
+  "schema": 1,
+  "collected_at": "2026-12-02T09:19:38.584834+00:00",
+  "scope": "File snapshots at collection time; active batch logs can grow.",
+  "records": [
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/repair/ledger.json",
+      "sha256": "6f4f3962b0d5dfcd502652823b88998a1099a6936f715083690bfc9d0f03b3f4",
+      "record": {
+        "kind": "specification-full-state-davies-meyer-repair",
+        "source_archive_sha256": "9cb659f7e01a64bdcce2a4fea8a7d6e6b5687b2a0ed8ce4ffe5fa86dd3e77646",
+        "basis": "Garnet specification page 10: X=S XOR I_r(M), S_next=P_b(X) XOR X",
+        "api_labels": [
+          "Garnet_1024",
+          "Garnet_1024_DM4x4"
+        ],
+        "published_expectations_retained_separately": true,
+        "changes": [
+          {
+            "path": "hash-11/Garnet/Implementations/API_CryptHash/Implementations/Reference_Implementation/Garnet/Garnet_1024.c",
+            "before_sha256": "29482b8c9428112206f7629643ad3bf1226ad94442de59136bff6ecbfb3b220f",
+            "after_sha256": "c7eca62cad5a5a167b85b336e1231e01846b4129209347e490c664a06ae870ad"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4/receipt.json",
+      "sha256": "37693ae6f9a05ce1d284682dbe40b5d15189bc4ecf56fc8975fdee454967fed4",
+      "record": {
+        "id": "hash-11",
+        "kind": "pqforge-full-state-dm-portable-author-driver",
+        "source_archive_sha256": "9cb659f7e01a64bdcce2a4fea8a7d6e6b5687b2a0ed8ce4ffe5fa86dd3e77646",
+        "published_vector": false,
+        "basis": "Garnet specification page 10: S_next=P(S XOR I_r(M)) XOR (S XOR I_r(M))",
+        "published_baseline_cross_check": true,
+        "tested_implementation": "Garnet_1024.c permutation_p_4x4_st",
+        "oracle": "Garnet_512_896.c permutation_p_4x4 with independent absorbing transcription",
+        "primitive_sha256": "9902d3b5dcd891334b1f6f33875f804b9891522c8f0bb117b3a94ce8ad726842",
+        "assembly_sha256": "69ea964f1a3731217013c8044de47666442172e3a8cb822c4a25d19d2c1f4245",
+        "profile_script_sha256": "a8f236b91da59000250028eb9cf37fcaa2e206e3e8cf694985b51cc0229acf29",
+        "original_source_files": {
+          "KAT_CryptHash.c": "d6ed9e54dacf46c248856d5fd9d1563aaf718ca292518bbe86bc573c599df35b",
+          "drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+          "drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+          "CryptHash_Garnet.h": "8122ac4b53dfad3d17e676ac021ac88579bef8d8f16b3df8cc83924de2458e7d",
+          "Garnet_512.h": "0ec18c9105bf8ae5395986cfea13b1553378998ac84bacf094995bca93d9491f"
+        },
+        "source_directory": "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4",
+        "source_files": {
+          "CryptHash_Garnet.h": "0a092940d80edf34dc6ada384bae6ae7a33cb192d8f69d718f53880b1a530c26",
+          "drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+          "full.c": "c715d2192d9075905f6bf9ba124f0341ccc31f168f0823e83b51a04c5eda4921",
+          "KAT_CryptHash.c": "d6ed9e54dacf46c248856d5fd9d1563aaf718ca292518bbe86bc573c599df35b",
+          "Garnet_512.h": "0ec18c9105bf8ae5395986cfea13b1553378998ac84bacf094995bca93d9491f",
+          "wrapper.c": "fcf9b198f2621de0e4494a38ebef2d7463248083d7b47ce9cb2c39f94473aff6",
+          "baseline.c": "681e6c9eb12c22f5ffe5b37de8935c848adf45249d9dbd240d9129155c965609",
+          "drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e"
+        },
+        "build_commands": [
+          [
+            "clang",
+            "-O2",
+            "-std=gnu11",
+            "-fwrapv",
+            "-fno-strict-aliasing",
+            "-I",
+            "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4",
+            "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4/baseline.c",
+            "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4/drng.c",
+            "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4/wrapper.c",
+            "-o",
+            "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4/baseline/oracle"
+          ],
+          [
+            "clang",
+            "-O0",
+            "-std=gnu11",
+            "-fwrapv",
+            "-fno-strict-aliasing",
+            "-I",
+            "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4",
+            "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4/full.c",
+            "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4/drng.c",
+            "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4/wrapper.c",
+            "-o",
+            "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4/full/oracle"
+          ]
+        ],
+        "build_exit": 0,
+        "exit": 0,
+        "vectors": [
+          {
+            "path": "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4/full/output/KAT_2_12_Garnet_1024.txt",
+            "sha256": "cb22e5d56fc84b39b0a510b445407046c3793524fe316b658d8725382e280e1d",
+            "canonical_sha256": "bba8b7293ef95d3da94abb143332c9f184d3e553ffb15ccc9fae34b5659c3ca2",
+            "records": 4097
+          },
+          {
+            "path": "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4/full/output/KAT_2_23_Garnet_1024.txt",
+            "sha256": "80b50f171b0956fd66edff11d9d51ecaa56c9d06312a5ba7f607a4890f548dca",
+            "canonical_sha256": "192e43dd8bf95b740a8f2756679bffa95db08dfd6e5b7d7ca69dc8b0a0d26ae7",
+            "records": 3
+          }
+        ],
+        "scope": "0..4096 message bits and three 1-MiB messages; 1-GiB/loop not regenerated"
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/vector-evidence/ledger.json",
+      "sha256": "63875cc5c04473bd4770d9d139400396cf5dcc841ec9ed24103603b522f32f4e",
+      "record": {
+        "kind": "pqforge-full-state-dm-portable-author-driver",
+        "published_vector": false,
+        "source_archive_sha256": "9cb659f7e01a64bdcce2a4fea8a7d6e6b5687b2a0ed8ce4ffe5fa86dd3e77646",
+        "basis": "Garnet specification page 10: S_next=P(S XOR I_r(M)) XOR (S XOR I_r(M))",
+        "source_sha256": "c7eca62cad5a5a167b85b336e1231e01846b4129209347e490c664a06ae870ad",
+        "receipt_path": "/Users/bytedance/Library/Caches/pqforge/garnet-own-kat-v3-stage4/receipt.json",
+        "receipt_sha256": "37693ae6f9a05ce1d284682dbe40b5d15189bc4ecf56fc8975fdee454967fed4",
+        "changes": [
+          {
+            "key": "Garnet_1024/KAT_2_12_Garnet_1024.txt",
+            "old": "28edb59f70f1e8c694943b4eb27968105797822a67c973725adc6375a1f4481f",
+            "new": "bba8b7293ef95d3da94abb143332c9f184d3e553ffb15ccc9fae34b5659c3ca2",
+            "records": 4097,
+            "oracle_vector_sha256": "cb22e5d56fc84b39b0a510b445407046c3793524fe316b658d8725382e280e1d",
+            "original_vector_sha256": "b5bb3b8ce84d68de7d4ff7bb5dc169ddfabc4c49f631b84d1b664f4ee4c3fdb2"
+          },
+          {
+            "key": "Garnet_1024/KAT_2_23_Garnet_1024.txt",
+            "old": "4feedb8b47313c5cca6f194914166e5fabfec7a4dbc483dfbfe66b3351e895a4",
+            "new": "192e43dd8bf95b740a8f2756679bffa95db08dfd6e5b7d7ca69dc8b0a0d26ae7",
+            "records": 3,
+            "oracle_vector_sha256": "80b50f171b0956fd66edff11d9d51ecaa56c9d06312a5ba7f607a4890f548dca",
+            "original_vector_sha256": "925efbbde5a1fa7b854b644005d5fd7b6087e5655d9e54a986cbfa641375c64b"
+          },
+          {
+            "key": "Garnet_1024_DM4x4/KAT_2_12_Garnet_1024_DM4x4.txt",
+            "old": "28edb59f70f1e8c694943b4eb27968105797822a67c973725adc6375a1f4481f",
+            "new": "bba8b7293ef95d3da94abb143332c9f184d3e553ffb15ccc9fae34b5659c3ca2",
+            "records": 4097,
+            "oracle_vector_sha256": "cb22e5d56fc84b39b0a510b445407046c3793524fe316b658d8725382e280e1d",
+            "original_vector_sha256": "29f154eb8cdf072a13884d737d6587df99576dbbc691f8417f57ff0ba4b62680"
+          },
+          {
+            "key": "Garnet_1024_DM4x4/KAT_2_23_Garnet_1024_DM4x4.txt",
+            "old": "4feedb8b47313c5cca6f194914166e5fabfec7a4dbc483dfbfe66b3351e895a4",
+            "new": "192e43dd8bf95b740a8f2756679bffa95db08dfd6e5b7d7ca69dc8b0a0d26ae7",
+            "records": 3,
+            "oracle_vector_sha256": "80b50f171b0956fd66edff11d9d51ecaa56c9d06312a5ba7f607a4890f548dca",
+            "original_vector_sha256": "42dae3ad42ca499460721d182bb3fd1f4db47ab54d040f6a11a736666a3a048e"
+          }
+        ],
+        "removed_current_expectations": [
+          {
+            "key": "Garnet_1024/KAT_2_33_Garnet_1024.txt",
+            "old": "215c21de0b44e0dee7c3ab17ec02bd215aa5878d72fa9a5ad4baf025970c28df",
+            "reason": "1-GiB/loop not regenerated for the corrected construction"
+          },
+          {
+            "key": "Garnet_1024/KAT_Loop_Garnet_1024.txt",
+            "old": "5443b531cca1369c56a024ca02bf48509afe1937c704ea92daedad78032c2a65",
+            "reason": "1-GiB/loop not regenerated for the corrected construction"
+          },
+          {
+            "key": "Garnet_1024_DM4x4/KAT_2_33_Garnet_1024_DM4x4.txt",
+            "old": "215c21de0b44e0dee7c3ab17ec02bd215aa5878d72fa9a5ad4baf025970c28df",
+            "reason": "1-GiB/loop not regenerated for the corrected construction"
+          },
+          {
+            "key": "Garnet_1024_DM4x4/KAT_Loop_Garnet_1024_DM4x4.txt",
+            "old": "5443b531cca1369c56a024ca02bf48509afe1937c704ea92daedad78032c2a65",
+            "reason": "1-GiB/loop not regenerated for the corrected construction"
+          }
+        ],
+        "scope": "0..4096 message bits and three 1-MiB messages; 1-GiB/loop not regenerated",
+        "original_vectors_retained": true
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validation-complete.json",
+      "sha256": "13bf45560c820fe71b8e5d61dda06986ef89769c022b04a1c0546d3cd476e0bd",
+      "record": {
+        "status": "PASS",
+        "expected_parameters": 8,
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "module_evidence_verified": true,
+        "modules": [
+          {
+            "id": "hash-11",
+            "file": "libGarnet_1024.so",
+            "sha256": "4ce104c69f6c99a9329bab27afcf2bd0518dff911851e30a4b6e889ac15a0b42"
+          },
+          {
+            "id": "hash-11",
+            "file": "libGarnet_1024_DM4x4.so",
+            "sha256": "ef4d0664c30370470edfa2cc35ea3dcc209420a7be2d8940ec716f9326fedc92"
+          },
+          {
+            "id": "hash-11",
+            "file": "libGarnet_512_Cap1024.so",
+            "sha256": "f71bd031cf160b17ce9b3dc5128cef504321a41a6029002125d84573e51cd7c5"
+          },
+          {
+            "id": "hash-11",
+            "file": "libGarnet_512_Cap512.so",
+            "sha256": "cec32665af4505073df3a713978ff46bd50f6116229f7f5a2d71ece26fe1f4a2"
+          },
+          {
+            "id": "hash-11",
+            "file": "libGarnet_512_Cap640.so",
+            "sha256": "a859f55f5c71f449c4ea6a9af5f159fabe7d45ea79a6f7ad490c77108bbb9ead"
+          },
+          {
+            "id": "hash-11",
+            "file": "libGarnet_512_Cap768.so",
+            "sha256": "b65c1de8219a98023fe77c23e3aab770d8d2b9013009f638d2460f8e6f2194c4"
+          },
+          {
+            "id": "hash-11",
+            "file": "libGarnet_512_Cap896.so",
+            "sha256": "1fbeae1a049dc191d12bc5732c1212040ec782214e6c0e0f740b9456ab5f56d0"
+          },
+          {
+            "id": "hash-11",
+            "file": "libGarnet_768.so",
+            "sha256": "75a3c3ee42776bfee98da5a2ae45b7cb6e7a67cb54fed83edb3234d9a3ae3b40"
+          }
+        ]
+      }
+    }
+  ],
+  "logs": [
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-native/hash-11.libGarnet_1024.native.log",
+      "bytes": 60,
+      "sha256": "b9d95b510dc8a10f5361e6d60aaa8e37c1d3ad688cc2c2ed186b580d6cdc6539",
+      "results": [
+        "RESULT hash-11 Garnet_1024 PASS scope=pqforge-reference-api"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-native/hash-11.libGarnet_1024_DM4x4.native.log",
+      "bytes": 66,
+      "sha256": "890defb7da36bc91e1507b4fef88b1722b57eb68c533f95ab5d25acaa60ba1d7",
+      "results": [
+        "RESULT hash-11 Garnet_1024_DM4x4 PASS scope=pqforge-reference-api"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-native/hash-11.libGarnet_512_Cap1024.native.log",
+      "bytes": 67,
+      "sha256": "177e4e38ec582055f36ca647ff6abde5ee3185016dc3a94edce67aadbfb5ac9f",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap1024 PASS scope=pqforge-reference-api"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-native/hash-11.libGarnet_512_Cap512.native.log",
+      "bytes": 66,
+      "sha256": "103cdaf5fa862a41ae70c14cdd128a08ffad1cfa5fd01d87b26c5dec781a5ab9",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap512 PASS scope=pqforge-reference-api"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-native/hash-11.libGarnet_512_Cap640.native.log",
+      "bytes": 66,
+      "sha256": "e2efc858af7c4fc2d70aaa8a6a01d9f59ec3bea9207ef5e701ca9e654a1c7054",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap640 PASS scope=pqforge-reference-api"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-native/hash-11.libGarnet_512_Cap768.native.log",
+      "bytes": 66,
+      "sha256": "f87a48acd570ee74a49d03490c60377e81efa2ccd06088423d618cd141aa7c21",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap768 PASS scope=pqforge-reference-api"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-native/hash-11.libGarnet_512_Cap896.native.log",
+      "bytes": 66,
+      "sha256": "be8288eb2a71f808ba65cebeead46f23ee0101084970b50edb7289809e46be06",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap896 PASS scope=pqforge-reference-api"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-native/hash-11.libGarnet_768.native.log",
+      "bytes": 59,
+      "sha256": "f294bd02cc93fec18a8023988a188f5bb3344b678e8502fe8f31ba3abec9576e",
+      "results": [
+        "RESULT hash-11 Garnet_768 PASS scope=pqforge-reference-api"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-controls/hash-11.libGarnet_1024.controls.log",
+      "bytes": 102,
+      "sha256": "0a8f20a69657b9929a7ce9e6568ce67d3b7277cab10e27cd9634ca2ec83ca2a9",
+      "results": [
+        "RESULT hash-11 Garnet_1024 PASS scope=parameter-controls checks=3"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-controls/hash-11.libGarnet_1024_DM4x4.controls.log",
+      "bytes": 114,
+      "sha256": "d2e66ec70b98c4ff3bb39976bec4540d398cd8d294dcf80e97bfc5f300b6320c",
+      "results": [
+        "RESULT hash-11 Garnet_1024_DM4x4 PASS scope=parameter-controls checks=3"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-controls/hash-11.libGarnet_512_Cap1024.controls.log",
+      "bytes": 116,
+      "sha256": "ada1990f8845b27feb5f5c54ee71a5d917c399cfc1e10cc2ec9a5e071686b98f",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap1024 PASS scope=parameter-controls checks=3"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-controls/hash-11.libGarnet_512_Cap512.controls.log",
+      "bytes": 114,
+      "sha256": "8d06bacb1def918b2a8ed05fb36c9a1be980da7cd0efd1cf97355ce687071889",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap512 PASS scope=parameter-controls checks=3"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-controls/hash-11.libGarnet_512_Cap640.controls.log",
+      "bytes": 114,
+      "sha256": "6b6dced29868e71eb1a7df10e8eaf52132fe7d856fa406f3f844b9e39201077e",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap640 PASS scope=parameter-controls checks=3"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-controls/hash-11.libGarnet_512_Cap768.controls.log",
+      "bytes": 114,
+      "sha256": "7072e9651ea6561d3628cf26058f02a8def2309c1f073846a7edd54b246ddf8a",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap768 PASS scope=parameter-controls checks=3"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-controls/hash-11.libGarnet_512_Cap896.controls.log",
+      "bytes": 114,
+      "sha256": "98f12809a1f3dd088fc341a46cee3ba956a523779685adb30a2d94d7b1cf67b2",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap896 PASS scope=parameter-controls checks=3"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-controls/hash-11.libGarnet_768.controls.log",
+      "bytes": 100,
+      "sha256": "d4f64f820db104bae86e057993632049aad8b61bc9bb9a740f753b75c3edc47a",
+      "results": [
+        "RESULT hash-11 Garnet_768 PASS scope=parameter-controls checks=3"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_1024.kat.log",
+      "bytes": 1153,
+      "sha256": "665944316cbd576df33e2a627f77fff47d550e26f00cc9e0f8c909b0f82b9736",
+      "results": [
+        "RESULT hash-11 Garnet_1024 PASS "
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_1024.recipe.log",
+      "bytes": 444,
+      "sha256": "599d98670e2d6fd767a57ae0ca862b6a1ec42d62ae1f9355273278db43955894",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_1024_DM4x4.kat.log",
+      "bytes": 1195,
+      "sha256": "22cee480fd6214b0d141c3957f7f6f5ea1fcf257a3ea5d7e79ab9ffd3baebf54",
+      "results": [
+        "RESULT hash-11 Garnet_1024_DM4x4 PASS "
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_1024_DM4x4.recipe.log",
+      "bytes": 486,
+      "sha256": "960da8f9411e4aacbaa6bd454b3927770180d12933c56dee72d139998b21d921",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_512_Cap1024.kat.log",
+      "bytes": 1199,
+      "sha256": "a6298eb4826d6965409eaffb1f40050f3ec9460a1c4faa39f6ec913dd0583335",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap1024 PASS "
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_512_Cap1024.recipe.log",
+      "bytes": 493,
+      "sha256": "3537a7c53adb918752fb4104ac55c7becd270cbbd9bef02d5390ac0d7082b502",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_512_Cap512.kat.log",
+      "bytes": 1192,
+      "sha256": "77346383df9f90f74cb4409a16f73d2ecbfe9a961c07925fb648a99e2556436f",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap512 PASS "
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_512_Cap512.recipe.log",
+      "bytes": 486,
+      "sha256": "34d286c750314ca361499ce942522d872f3f713d8e1c941261e018bdf7d85faf",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_512_Cap640.kat.log",
+      "bytes": 1192,
+      "sha256": "2f73a8e86255564061d373fb6dc5b742492cdb499d2046ca7c799d35f90374d0",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap640 PASS "
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_512_Cap640.recipe.log",
+      "bytes": 486,
+      "sha256": "1141e8e92dda875bba47e141a39e551f3b364059257a45cc3229c42f7805779a",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_512_Cap768.kat.log",
+      "bytes": 1192,
+      "sha256": "c209a645102cc7407709227eb6b270be1f10c3f7955dfa6e651652385e2a7602",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap768 PASS "
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_512_Cap768.recipe.log",
+      "bytes": 486,
+      "sha256": "f3972cad3523f025a363a79ce578c56dd194c69250ad91c38fa564ed3b0e577a",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_512_Cap896.kat.log",
+      "bytes": 1192,
+      "sha256": "fcf2043eb2b42b7c7871e97f560df025abeca77725758c75dd5978d52cc68c80",
+      "results": [
+        "RESULT hash-11 Garnet_512_Cap896 PASS "
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_512_Cap896.recipe.log",
+      "bytes": 486,
+      "sha256": "a7c219364303faeb915f27cdbd1b991d2a7de3123ce3fae3a13ab3a4dead0ea7",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_768.kat.log",
+      "bytes": 1144,
+      "sha256": "6e28fded78e402faf5ec8a9572f93dfa21d5c82c5bf8d8d77304c6533589d4d5",
+      "results": [
+        "RESULT hash-11 Garnet_768 PASS "
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/garnet-full-state-stage4/validated-kat/hash-11.libGarnet_768.recipe.log",
+      "bytes": 437,
+      "sha256": "cf54b35ae3a7d2470f20ad7b8ca1528eb809ebe75f6ec699200da9a87e689224",
+      "results": []
+    }
+  ]
+}

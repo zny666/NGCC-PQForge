@@ -1,0 +1,1125 @@
+{
+  "scope": "QUBE official reference-vector binding; isolated verification complete",
+  "official_archive_sha256": "f5eedd8a4bf786cd5a56a21f2c7ad5cf3307939a1bf0aeca5041920067880396",
+  "parameter_count": 5,
+  "three_mode_status": "PASS",
+  "unchanged_author_source_files": 180,
+  "reference_vectors_published": true,
+  "records_per_parameter": 10,
+  "records": [
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/vector-binding/ledger.json",
+      "sha256": "8c2f51b817dce6fdd3ac87c69f7c6c042b750b77d0260fb18807a6814d099e8f",
+      "document": {
+        "basis": "Official published reference vectors for unchanged reference implementation",
+        "source_archive_sha256": "f5eedd8a4bf786cd5a56a21f2c7ad5cf3307939a1bf0aeca5041920067880396",
+        "changes": [
+          {
+            "id": "kem-33",
+            "instance": "qube_128",
+            "key": "qube-128/KAT_KEM_qube_128.txt",
+            "old": "50f4b90c1fd0dce4d84d3cb86246d5e495c915d700b6af11a133a759738a82e4",
+            "new": "d20b25b8aa925c2b6204d70bb666cf48a12cd3b416c4d9f16bf93fd7eccf41a1",
+            "published_vector": true,
+            "archive_entry": "Implementations/Reference_Implementation/qube-128/KAT/KAT_KEM_qube_128.txt",
+            "vector_sha256": "235acb463df6d6645faffbcba9b7f339724d10d2655e27c76dca9772016637fe",
+            "source_url": "https://www.niccs.org.cn/niccs/Proposal/Public-Key%20Cryptographic%20Algorithms/Round%201%20candidates/QUBE.zip"
+          },
+          {
+            "id": "kem-33",
+            "instance": "qube_192",
+            "key": "qube-192/KAT_KEM_qube_192.txt",
+            "old": null,
+            "new": "e4da6201e84a908774a96bf59991dfbf276a7a1357a045f1255471b9b436c8ac",
+            "published_vector": true,
+            "archive_entry": "Implementations/Reference_Implementation/qube-192/KAT/KAT_KEM_qube_192.txt",
+            "vector_sha256": "d433296d3a3b823adb1aa5af4d1f322201b7abf8059530985af3cf2ad704fe7b",
+            "source_url": "https://www.niccs.org.cn/niccs/Proposal/Public-Key%20Cryptographic%20Algorithms/Round%201%20candidates/QUBE.zip"
+          },
+          {
+            "id": "kem-33",
+            "instance": "qube_256",
+            "key": "qube-256/KAT_KEM_qube_256.txt",
+            "old": "66bbe7a27cb2aad21690d0a8c6814352c4c45eaf4fcbaececfd1480456036994",
+            "new": "045d07249b7c0065c0e0bc7f46943f19727545be1ca2c4811eac23c710f2e892",
+            "published_vector": true,
+            "archive_entry": "Implementations/Reference_Implementation/qube-256/KAT/KAT_KEM_qube_256.txt",
+            "vector_sha256": "cb09a438eda66d929e7f691c8cea19e08f1d4d65cf7bb33d7773977bea8b42e2",
+            "source_url": "https://www.niccs.org.cn/niccs/Proposal/Public-Key%20Cryptographic%20Algorithms/Round%201%20candidates/QUBE.zip"
+          },
+          {
+            "id": "kem-33",
+            "instance": "qube_384",
+            "key": "qube-384/KAT_KEM_qube_384.txt",
+            "old": "029ebad98209867992e10fb00ea5e4966b770eda05a92d96f85b5375ac762cfe",
+            "new": "a3b0b7e9265a78413ba0b6d8751ff7fe99172a995bb3970ca78e2ad550807255",
+            "published_vector": true,
+            "archive_entry": "Implementations/Reference_Implementation/qube-384/KAT/KAT_KEM_qube_384.txt",
+            "vector_sha256": "453e76da5bb0787421552886c4991246b4348c61c9e1a0d79af3b8774906b54d",
+            "source_url": "https://www.niccs.org.cn/niccs/Proposal/Public-Key%20Cryptographic%20Algorithms/Round%201%20candidates/QUBE.zip"
+          },
+          {
+            "id": "kem-33",
+            "instance": "qube_512",
+            "key": "qube-512/KAT_KEM_qube_512.txt",
+            "old": "ba7c070da57ff0c51cd447c858a65b9790cef33b7db4c6f6491a176ee2711ce9",
+            "new": "7301fce13ab68a72b59101ca0e2702186effc8a9ab07cf77621002af844ddc67",
+            "published_vector": true,
+            "archive_entry": "Implementations/Reference_Implementation/qube-512/KAT/KAT_KEM_qube_512.txt",
+            "vector_sha256": "4c9ce16b674475007f83a3d1dcf07df187d1c82f2150669be19b5303e4a5372f",
+            "source_url": "https://www.niccs.org.cn/niccs/Proposal/Public-Key%20Cryptographic%20Algorithms/Round%201%20candidates/QUBE.zip"
+          }
+        ],
+        "unchanged_reference_source_files": [
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/lib/api_pkc/auxfunc.c",
+            "sha256": "9b99c0bb3807c9661938a8aca227132d80ec762f85ebd8f67ea91c6161302b82"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/lib/api_pkc/auxfunc.h",
+            "sha256": "44fc920b1ed84e7781711a1f09df8b36b2b3bdadde87281d87a2bd3f10f02175"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/lib/api_pkc/drng.c",
+            "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/lib/api_pkc/drng.h",
+            "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/common/code.c",
+            "sha256": "31dd5eb9d0ee9a0c8423a8e3fd2887003cca2b7ff85b37baabfdd97567a19955"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/common/code.h",
+            "sha256": "9b7bbd59042abc3b8b34671ba31577ebeea76adef639b97132dbb049f418536e"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/common/crypto_memset.c",
+            "sha256": "906d712f2e4b67f172c7cc5596c23d618c3004eb9173e1f4f94cc8bbf2b89c24"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/common/crypto_memset.h",
+            "sha256": "95094245695db2847fc591523467f7005c0c32f1d663d52737a48a29b39bda6d"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/common/fft.c",
+            "sha256": "0c9b38595954cb53433ba63fcf2f112eb7f15774028cbd09648ba26bed004844"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/common/fft.h",
+            "sha256": "35582ebecd5ff2fb8be628453178d4672e1bdec4532b699a06e9d6b6c85f60da"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/common/kem.c",
+            "sha256": "f61fb2b5c55d2418a21af04a4dbc090bdda2477e31bf9d97050c3e118feef001"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/common/kem_qube.c",
+            "sha256": "39a8b193c7e9b2a91d6e2b2325f953b35e33d85cababe87aff7a5bcdfd8c15b6"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/common/kem_qube.h",
+            "sha256": "870531d2a3220973c94bdde1c30b8a239f75b6d638a88c2be7bf5631e82610f3"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/common/reed_muller.h",
+            "sha256": "05a4f24eee801f55507f41e1f9e4550b81c35710227fa8ca8faf7918595cd18b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/common/symmetric.c",
+            "sha256": "1aa1ac8db4bdc56cb1bc1e42dd153942bec54fda6b1bf31eb35de1d183efac58"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/common/symmetric.h",
+            "sha256": "7eba1a6f513433d9fb284a81cca5dddd6b3668674c6a2a2637bf4616a6d569ad"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/api.h",
+            "sha256": "0b1aa96e9e107c4cde4a60bc0554006c0f9a660e5a520c5dfac8b911f3063a12"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/data_structures.h",
+            "sha256": "03e8dfcac381f615fe2088a2c99d333f98853e02800e83fa6ecd4c5521f9ca34"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/gf.c",
+            "sha256": "1a754338d50cdd5f723e3067d593a3d969fa412e9e0b0df9cd2b97f51ca9d278"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/gf.h",
+            "sha256": "6ba59951c78ae9909f6d4aacd10d6f7147ef8d836b283ec9a97e998d5d1300f3"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/gf2x.c",
+            "sha256": "0e332cdebceb325308028992ee194e4677dc6d114f45345a9866f30d6c352ca7"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/gf2x.h",
+            "sha256": "29eae1c746a02904c7b964035afefd3dddc694159e95c3eeff5862478dab05a8"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/parameters.h",
+            "sha256": "9df11bf6dcfc3bb5c7b5eeb9bb7cd9f7f2edb0bfee18276c99ff60ea0cb9dcaf"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/parsing.c",
+            "sha256": "6dbdad3ef7d3bcf3d1b7657fcf09788846c4d71c0fd792cd0733b6dbf493aa66"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/parsing.h",
+            "sha256": "2b5cd520ba9b7c06a395ea035b4ccf553adc3a43e317e8503c5498f127fcf449"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/qube.c",
+            "sha256": "a29a7cd1255e94de925502718eacbf59686690db6804faee34618894409fe295"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/qube.h",
+            "sha256": "8d1cda5e684e252c1fc3de91dab404b468a7b948cc277cb2eb3503eec27b5a40"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/reed_muller.c",
+            "sha256": "9c81e85b45c1e3d8a9e8288e9c25d538ca1574a740665c41c522b8ccbfafe1ad"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/reed_solomon.c",
+            "sha256": "8b0830fe4bb0c960d17045b82c2fc506a884f9539fbb3955043981b1ff7ea8fa"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/reed_solomon.h",
+            "sha256": "8d8ad9384de7ec58a2be1cef5e0dd3ed49d8d45191f6e087ab5732dd2aefeb0f"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/vector.c",
+            "sha256": "ea2cf9bb4066e034b70691cf31037fd570ff68c0955866af5b369d15f113c6c5"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/src/ref/vector.h",
+            "sha256": "fc44b79f56c21481e29489ad24134b9d3e1c39b573c5179eaad79cabb542e07b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/test/KAT_KEM.c",
+            "sha256": "2042c359d2157f5696a71a0925be2fa81c09906f96c2732dcba7dc76e42ff207"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/test/test_components.c",
+            "sha256": "ee09a4f1bab92717e2aae2e0510c7d27984711376fad3f33925153d4b6f8d167"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/test/test_kem.c",
+            "sha256": "ca198a731e073beb8218ffc27cc1da4730fe91c941ad016bcd69b898b481c12b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-128/test/test_soak.c",
+            "sha256": "f6c4b4ae9bd570a942e5c25c3dc4da4276eccb9ac11763bdb61d7d1d578d803b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/lib/api_pkc/auxfunc.c",
+            "sha256": "9b99c0bb3807c9661938a8aca227132d80ec762f85ebd8f67ea91c6161302b82"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/lib/api_pkc/auxfunc.h",
+            "sha256": "44fc920b1ed84e7781711a1f09df8b36b2b3bdadde87281d87a2bd3f10f02175"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/lib/api_pkc/drng.c",
+            "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/lib/api_pkc/drng.h",
+            "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/common/code.c",
+            "sha256": "31dd5eb9d0ee9a0c8423a8e3fd2887003cca2b7ff85b37baabfdd97567a19955"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/common/code.h",
+            "sha256": "9b7bbd59042abc3b8b34671ba31577ebeea76adef639b97132dbb049f418536e"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/common/crypto_memset.c",
+            "sha256": "906d712f2e4b67f172c7cc5596c23d618c3004eb9173e1f4f94cc8bbf2b89c24"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/common/crypto_memset.h",
+            "sha256": "95094245695db2847fc591523467f7005c0c32f1d663d52737a48a29b39bda6d"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/common/fft.c",
+            "sha256": "0c9b38595954cb53433ba63fcf2f112eb7f15774028cbd09648ba26bed004844"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/common/fft.h",
+            "sha256": "35582ebecd5ff2fb8be628453178d4672e1bdec4532b699a06e9d6b6c85f60da"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/common/kem.c",
+            "sha256": "f61fb2b5c55d2418a21af04a4dbc090bdda2477e31bf9d97050c3e118feef001"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/common/kem_qube.c",
+            "sha256": "39a8b193c7e9b2a91d6e2b2325f953b35e33d85cababe87aff7a5bcdfd8c15b6"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/common/kem_qube.h",
+            "sha256": "870531d2a3220973c94bdde1c30b8a239f75b6d638a88c2be7bf5631e82610f3"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/common/reed_muller.h",
+            "sha256": "05a4f24eee801f55507f41e1f9e4550b81c35710227fa8ca8faf7918595cd18b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/common/symmetric.c",
+            "sha256": "1aa1ac8db4bdc56cb1bc1e42dd153942bec54fda6b1bf31eb35de1d183efac58"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/common/symmetric.h",
+            "sha256": "7eba1a6f513433d9fb284a81cca5dddd6b3668674c6a2a2637bf4616a6d569ad"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/api.h",
+            "sha256": "c5828bc10a868a97a7afa08d66b8fe2d142731bf20042ca986c68ef305b75a25"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/data_structures.h",
+            "sha256": "03e8dfcac381f615fe2088a2c99d333f98853e02800e83fa6ecd4c5521f9ca34"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/gf.c",
+            "sha256": "1a754338d50cdd5f723e3067d593a3d969fa412e9e0b0df9cd2b97f51ca9d278"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/gf.h",
+            "sha256": "6ba59951c78ae9909f6d4aacd10d6f7147ef8d836b283ec9a97e998d5d1300f3"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/gf2x.c",
+            "sha256": "0e332cdebceb325308028992ee194e4677dc6d114f45345a9866f30d6c352ca7"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/gf2x.h",
+            "sha256": "29eae1c746a02904c7b964035afefd3dddc694159e95c3eeff5862478dab05a8"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/parameters.h",
+            "sha256": "8c805655bf0f2c20b1a98eb10c4a555c3e63bb7eb4517cba08a96a9c0afa9434"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/parsing.c",
+            "sha256": "6dbdad3ef7d3bcf3d1b7657fcf09788846c4d71c0fd792cd0733b6dbf493aa66"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/parsing.h",
+            "sha256": "2b5cd520ba9b7c06a395ea035b4ccf553adc3a43e317e8503c5498f127fcf449"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/qube.c",
+            "sha256": "a29a7cd1255e94de925502718eacbf59686690db6804faee34618894409fe295"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/qube.h",
+            "sha256": "8d1cda5e684e252c1fc3de91dab404b468a7b948cc277cb2eb3503eec27b5a40"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/reed_muller.c",
+            "sha256": "9c81e85b45c1e3d8a9e8288e9c25d538ca1574a740665c41c522b8ccbfafe1ad"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/reed_solomon.c",
+            "sha256": "8b0830fe4bb0c960d17045b82c2fc506a884f9539fbb3955043981b1ff7ea8fa"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/reed_solomon.h",
+            "sha256": "8d8ad9384de7ec58a2be1cef5e0dd3ed49d8d45191f6e087ab5732dd2aefeb0f"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/vector.c",
+            "sha256": "ea2cf9bb4066e034b70691cf31037fd570ff68c0955866af5b369d15f113c6c5"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/src/ref/vector.h",
+            "sha256": "fc44b79f56c21481e29489ad24134b9d3e1c39b573c5179eaad79cabb542e07b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/test/KAT_KEM.c",
+            "sha256": "2042c359d2157f5696a71a0925be2fa81c09906f96c2732dcba7dc76e42ff207"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/test/test_components.c",
+            "sha256": "ee09a4f1bab92717e2aae2e0510c7d27984711376fad3f33925153d4b6f8d167"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/test/test_kem.c",
+            "sha256": "ca198a731e073beb8218ffc27cc1da4730fe91c941ad016bcd69b898b481c12b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-192/test/test_soak.c",
+            "sha256": "f6c4b4ae9bd570a942e5c25c3dc4da4276eccb9ac11763bdb61d7d1d578d803b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/lib/api_pkc/auxfunc.c",
+            "sha256": "9b99c0bb3807c9661938a8aca227132d80ec762f85ebd8f67ea91c6161302b82"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/lib/api_pkc/auxfunc.h",
+            "sha256": "44fc920b1ed84e7781711a1f09df8b36b2b3bdadde87281d87a2bd3f10f02175"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/lib/api_pkc/drng.c",
+            "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/lib/api_pkc/drng.h",
+            "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/common/code.c",
+            "sha256": "31dd5eb9d0ee9a0c8423a8e3fd2887003cca2b7ff85b37baabfdd97567a19955"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/common/code.h",
+            "sha256": "9b7bbd59042abc3b8b34671ba31577ebeea76adef639b97132dbb049f418536e"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/common/crypto_memset.c",
+            "sha256": "906d712f2e4b67f172c7cc5596c23d618c3004eb9173e1f4f94cc8bbf2b89c24"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/common/crypto_memset.h",
+            "sha256": "95094245695db2847fc591523467f7005c0c32f1d663d52737a48a29b39bda6d"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/common/fft.c",
+            "sha256": "0c9b38595954cb53433ba63fcf2f112eb7f15774028cbd09648ba26bed004844"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/common/fft.h",
+            "sha256": "35582ebecd5ff2fb8be628453178d4672e1bdec4532b699a06e9d6b6c85f60da"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/common/kem.c",
+            "sha256": "f61fb2b5c55d2418a21af04a4dbc090bdda2477e31bf9d97050c3e118feef001"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/common/kem_qube.c",
+            "sha256": "39a8b193c7e9b2a91d6e2b2325f953b35e33d85cababe87aff7a5bcdfd8c15b6"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/common/kem_qube.h",
+            "sha256": "870531d2a3220973c94bdde1c30b8a239f75b6d638a88c2be7bf5631e82610f3"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/common/reed_muller.h",
+            "sha256": "05a4f24eee801f55507f41e1f9e4550b81c35710227fa8ca8faf7918595cd18b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/common/symmetric.c",
+            "sha256": "1aa1ac8db4bdc56cb1bc1e42dd153942bec54fda6b1bf31eb35de1d183efac58"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/common/symmetric.h",
+            "sha256": "7eba1a6f513433d9fb284a81cca5dddd6b3668674c6a2a2637bf4616a6d569ad"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/api.h",
+            "sha256": "3b618dc9c35751d694d9da593f55693bab53f7f33dc5eb808a40a7aa003c43cc"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/data_structures.h",
+            "sha256": "03e8dfcac381f615fe2088a2c99d333f98853e02800e83fa6ecd4c5521f9ca34"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/gf.c",
+            "sha256": "1a754338d50cdd5f723e3067d593a3d969fa412e9e0b0df9cd2b97f51ca9d278"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/gf.h",
+            "sha256": "6ba59951c78ae9909f6d4aacd10d6f7147ef8d836b283ec9a97e998d5d1300f3"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/gf2x.c",
+            "sha256": "0e332cdebceb325308028992ee194e4677dc6d114f45345a9866f30d6c352ca7"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/gf2x.h",
+            "sha256": "29eae1c746a02904c7b964035afefd3dddc694159e95c3eeff5862478dab05a8"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/parameters.h",
+            "sha256": "66c953f304cd0a8b4946817cd081532a6eaf5118a82b0bfc457189a2514db564"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/parsing.c",
+            "sha256": "6dbdad3ef7d3bcf3d1b7657fcf09788846c4d71c0fd792cd0733b6dbf493aa66"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/parsing.h",
+            "sha256": "2b5cd520ba9b7c06a395ea035b4ccf553adc3a43e317e8503c5498f127fcf449"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/qube.c",
+            "sha256": "a29a7cd1255e94de925502718eacbf59686690db6804faee34618894409fe295"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/qube.h",
+            "sha256": "8d1cda5e684e252c1fc3de91dab404b468a7b948cc277cb2eb3503eec27b5a40"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/reed_muller.c",
+            "sha256": "9c81e85b45c1e3d8a9e8288e9c25d538ca1574a740665c41c522b8ccbfafe1ad"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/reed_solomon.c",
+            "sha256": "8b0830fe4bb0c960d17045b82c2fc506a884f9539fbb3955043981b1ff7ea8fa"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/reed_solomon.h",
+            "sha256": "8d8ad9384de7ec58a2be1cef5e0dd3ed49d8d45191f6e087ab5732dd2aefeb0f"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/vector.c",
+            "sha256": "ea2cf9bb4066e034b70691cf31037fd570ff68c0955866af5b369d15f113c6c5"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/src/ref/vector.h",
+            "sha256": "fc44b79f56c21481e29489ad24134b9d3e1c39b573c5179eaad79cabb542e07b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/test/KAT_KEM.c",
+            "sha256": "2042c359d2157f5696a71a0925be2fa81c09906f96c2732dcba7dc76e42ff207"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/test/test_components.c",
+            "sha256": "ee09a4f1bab92717e2aae2e0510c7d27984711376fad3f33925153d4b6f8d167"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/test/test_kem.c",
+            "sha256": "ca198a731e073beb8218ffc27cc1da4730fe91c941ad016bcd69b898b481c12b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-256/test/test_soak.c",
+            "sha256": "f6c4b4ae9bd570a942e5c25c3dc4da4276eccb9ac11763bdb61d7d1d578d803b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/lib/api_pkc/auxfunc.c",
+            "sha256": "9b99c0bb3807c9661938a8aca227132d80ec762f85ebd8f67ea91c6161302b82"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/lib/api_pkc/auxfunc.h",
+            "sha256": "44fc920b1ed84e7781711a1f09df8b36b2b3bdadde87281d87a2bd3f10f02175"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/lib/api_pkc/drng.c",
+            "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/lib/api_pkc/drng.h",
+            "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/common/code.c",
+            "sha256": "31dd5eb9d0ee9a0c8423a8e3fd2887003cca2b7ff85b37baabfdd97567a19955"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/common/code.h",
+            "sha256": "9b7bbd59042abc3b8b34671ba31577ebeea76adef639b97132dbb049f418536e"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/common/crypto_memset.c",
+            "sha256": "906d712f2e4b67f172c7cc5596c23d618c3004eb9173e1f4f94cc8bbf2b89c24"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/common/crypto_memset.h",
+            "sha256": "95094245695db2847fc591523467f7005c0c32f1d663d52737a48a29b39bda6d"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/common/fft.c",
+            "sha256": "0c9b38595954cb53433ba63fcf2f112eb7f15774028cbd09648ba26bed004844"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/common/fft.h",
+            "sha256": "35582ebecd5ff2fb8be628453178d4672e1bdec4532b699a06e9d6b6c85f60da"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/common/kem.c",
+            "sha256": "f61fb2b5c55d2418a21af04a4dbc090bdda2477e31bf9d97050c3e118feef001"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/common/kem_qube.c",
+            "sha256": "39a8b193c7e9b2a91d6e2b2325f953b35e33d85cababe87aff7a5bcdfd8c15b6"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/common/kem_qube.h",
+            "sha256": "870531d2a3220973c94bdde1c30b8a239f75b6d638a88c2be7bf5631e82610f3"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/common/reed_muller.h",
+            "sha256": "05a4f24eee801f55507f41e1f9e4550b81c35710227fa8ca8faf7918595cd18b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/common/symmetric.c",
+            "sha256": "1aa1ac8db4bdc56cb1bc1e42dd153942bec54fda6b1bf31eb35de1d183efac58"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/common/symmetric.h",
+            "sha256": "7eba1a6f513433d9fb284a81cca5dddd6b3668674c6a2a2637bf4616a6d569ad"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/api.h",
+            "sha256": "960ef22dfa79cf4ff69eaf294ae0827164c93ac1c97aaeb78540065786ef8394"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/data_structures.h",
+            "sha256": "03e8dfcac381f615fe2088a2c99d333f98853e02800e83fa6ecd4c5521f9ca34"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/gf.c",
+            "sha256": "1a754338d50cdd5f723e3067d593a3d969fa412e9e0b0df9cd2b97f51ca9d278"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/gf.h",
+            "sha256": "6ba59951c78ae9909f6d4aacd10d6f7147ef8d836b283ec9a97e998d5d1300f3"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/gf2x.c",
+            "sha256": "0e332cdebceb325308028992ee194e4677dc6d114f45345a9866f30d6c352ca7"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/gf2x.h",
+            "sha256": "29eae1c746a02904c7b964035afefd3dddc694159e95c3eeff5862478dab05a8"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/parameters.h",
+            "sha256": "c6de6fed9de5034b5358e630f1a331680802d592b84f88b0f968f35e6d0ca346"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/parsing.c",
+            "sha256": "6dbdad3ef7d3bcf3d1b7657fcf09788846c4d71c0fd792cd0733b6dbf493aa66"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/parsing.h",
+            "sha256": "2b5cd520ba9b7c06a395ea035b4ccf553adc3a43e317e8503c5498f127fcf449"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/qube.c",
+            "sha256": "a29a7cd1255e94de925502718eacbf59686690db6804faee34618894409fe295"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/qube.h",
+            "sha256": "8d1cda5e684e252c1fc3de91dab404b468a7b948cc277cb2eb3503eec27b5a40"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/reed_muller.c",
+            "sha256": "9c81e85b45c1e3d8a9e8288e9c25d538ca1574a740665c41c522b8ccbfafe1ad"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/reed_solomon.c",
+            "sha256": "8b0830fe4bb0c960d17045b82c2fc506a884f9539fbb3955043981b1ff7ea8fa"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/reed_solomon.h",
+            "sha256": "8d8ad9384de7ec58a2be1cef5e0dd3ed49d8d45191f6e087ab5732dd2aefeb0f"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/vector.c",
+            "sha256": "ea2cf9bb4066e034b70691cf31037fd570ff68c0955866af5b369d15f113c6c5"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/src/ref/vector.h",
+            "sha256": "fc44b79f56c21481e29489ad24134b9d3e1c39b573c5179eaad79cabb542e07b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/test/KAT_KEM.c",
+            "sha256": "2042c359d2157f5696a71a0925be2fa81c09906f96c2732dcba7dc76e42ff207"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/test/test_components.c",
+            "sha256": "ee09a4f1bab92717e2aae2e0510c7d27984711376fad3f33925153d4b6f8d167"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/test/test_kem.c",
+            "sha256": "ca198a731e073beb8218ffc27cc1da4730fe91c941ad016bcd69b898b481c12b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-384/test/test_soak.c",
+            "sha256": "f6c4b4ae9bd570a942e5c25c3dc4da4276eccb9ac11763bdb61d7d1d578d803b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/lib/api_pkc/auxfunc.c",
+            "sha256": "9b99c0bb3807c9661938a8aca227132d80ec762f85ebd8f67ea91c6161302b82"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/lib/api_pkc/auxfunc.h",
+            "sha256": "44fc920b1ed84e7781711a1f09df8b36b2b3bdadde87281d87a2bd3f10f02175"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/lib/api_pkc/drng.c",
+            "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/lib/api_pkc/drng.h",
+            "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/common/code.c",
+            "sha256": "31dd5eb9d0ee9a0c8423a8e3fd2887003cca2b7ff85b37baabfdd97567a19955"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/common/code.h",
+            "sha256": "9b7bbd59042abc3b8b34671ba31577ebeea76adef639b97132dbb049f418536e"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/common/crypto_memset.c",
+            "sha256": "906d712f2e4b67f172c7cc5596c23d618c3004eb9173e1f4f94cc8bbf2b89c24"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/common/crypto_memset.h",
+            "sha256": "95094245695db2847fc591523467f7005c0c32f1d663d52737a48a29b39bda6d"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/common/fft.c",
+            "sha256": "0c9b38595954cb53433ba63fcf2f112eb7f15774028cbd09648ba26bed004844"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/common/fft.h",
+            "sha256": "35582ebecd5ff2fb8be628453178d4672e1bdec4532b699a06e9d6b6c85f60da"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/common/kem.c",
+            "sha256": "f61fb2b5c55d2418a21af04a4dbc090bdda2477e31bf9d97050c3e118feef001"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/common/kem_qube.c",
+            "sha256": "39a8b193c7e9b2a91d6e2b2325f953b35e33d85cababe87aff7a5bcdfd8c15b6"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/common/kem_qube.h",
+            "sha256": "870531d2a3220973c94bdde1c30b8a239f75b6d638a88c2be7bf5631e82610f3"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/common/reed_muller.h",
+            "sha256": "05a4f24eee801f55507f41e1f9e4550b81c35710227fa8ca8faf7918595cd18b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/common/symmetric.c",
+            "sha256": "1aa1ac8db4bdc56cb1bc1e42dd153942bec54fda6b1bf31eb35de1d183efac58"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/common/symmetric.h",
+            "sha256": "7eba1a6f513433d9fb284a81cca5dddd6b3668674c6a2a2637bf4616a6d569ad"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/api.h",
+            "sha256": "840fce5705600d1de3c9a7fc9bdde18fc3e4864478ad7be6f5413434fef503d5"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/data_structures.h",
+            "sha256": "03e8dfcac381f615fe2088a2c99d333f98853e02800e83fa6ecd4c5521f9ca34"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/gf.c",
+            "sha256": "1a754338d50cdd5f723e3067d593a3d969fa412e9e0b0df9cd2b97f51ca9d278"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/gf.h",
+            "sha256": "6ba59951c78ae9909f6d4aacd10d6f7147ef8d836b283ec9a97e998d5d1300f3"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/gf2x.c",
+            "sha256": "0e332cdebceb325308028992ee194e4677dc6d114f45345a9866f30d6c352ca7"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/gf2x.h",
+            "sha256": "29eae1c746a02904c7b964035afefd3dddc694159e95c3eeff5862478dab05a8"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/parameters.h",
+            "sha256": "15977f0ca77e4133707a5a46953d4ddbd3f06f511423445d8ba48583a5985387"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/parsing.c",
+            "sha256": "6dbdad3ef7d3bcf3d1b7657fcf09788846c4d71c0fd792cd0733b6dbf493aa66"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/parsing.h",
+            "sha256": "2b5cd520ba9b7c06a395ea035b4ccf553adc3a43e317e8503c5498f127fcf449"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/qube.c",
+            "sha256": "a29a7cd1255e94de925502718eacbf59686690db6804faee34618894409fe295"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/qube.h",
+            "sha256": "8d1cda5e684e252c1fc3de91dab404b468a7b948cc277cb2eb3503eec27b5a40"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/reed_muller.c",
+            "sha256": "9c81e85b45c1e3d8a9e8288e9c25d538ca1574a740665c41c522b8ccbfafe1ad"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/reed_solomon.c",
+            "sha256": "8b0830fe4bb0c960d17045b82c2fc506a884f9539fbb3955043981b1ff7ea8fa"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/reed_solomon.h",
+            "sha256": "8d8ad9384de7ec58a2be1cef5e0dd3ed49d8d45191f6e087ab5732dd2aefeb0f"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/vector.c",
+            "sha256": "ea2cf9bb4066e034b70691cf31037fd570ff68c0955866af5b369d15f113c6c5"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/src/ref/vector.h",
+            "sha256": "fc44b79f56c21481e29489ad24134b9d3e1c39b573c5179eaad79cabb542e07b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/test/KAT_KEM.c",
+            "sha256": "2042c359d2157f5696a71a0925be2fa81c09906f96c2732dcba7dc76e42ff207"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/test/test_components.c",
+            "sha256": "ee09a4f1bab92717e2aae2e0510c7d27984711376fad3f33925153d4b6f8d167"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/test/test_kem.c",
+            "sha256": "ca198a731e073beb8218ffc27cc1da4730fe91c941ad016bcd69b898b481c12b"
+          },
+          {
+            "path": "Implementations/Reference_Implementation/qube-512/test/test_soak.c",
+            "sha256": "f6c4b4ae9bd570a942e5c25c3dc4da4276eccb9ac11763bdb61d7d1d578d803b"
+          }
+        ],
+        "top_level_optimized_vector_scope": "Different implementation profile; archived separately"
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validation-complete.json",
+      "sha256": "0f78a3d213a2d102ef56349f4eb910b864c570e1fde54f8f895c1714e9cacd5b",
+      "document": {
+        "status": "PASS",
+        "expected_parameters": 5,
+        "mode_counts": {
+          "native": 5,
+          "controls": 5,
+          "kat": 5
+        },
+        "module_evidence_verified": true,
+        "modules": [
+          {
+            "id": "kem-33",
+            "file": "libqube-128.so",
+            "sha256": "072f0c90bf7879a4789bc9bc12304ccf21377cd51983f3cecae51cd495d1ea37"
+          },
+          {
+            "id": "kem-33",
+            "file": "libqube-192.so",
+            "sha256": "d8b3269d1603bbef8581bc0a9ccc7b03a3721c4763557182f20c87518e4bfa81"
+          },
+          {
+            "id": "kem-33",
+            "file": "libqube-256.so",
+            "sha256": "89a4109b6fec23937e409691fd5523e7dffb25b362eca2e8926f3dacde3a3b4c"
+          },
+          {
+            "id": "kem-33",
+            "file": "libqube-384.so",
+            "sha256": "acaa2397244a05aea5c32e8eae3dc83c7f69d8c0f24fd00905cf4acdb4100b86"
+          },
+          {
+            "id": "kem-33",
+            "file": "libqube-512.so",
+            "sha256": "3238bb810bbc5b24ccd30b4f091ceacd404eed0ac3fcdc2ed5119159eb61d27a"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/build.json",
+      "sha256": "8cd41d55a6d6b0755193b4343cb548281d9bf54a717b069bce6bbeed4b25379e",
+      "document": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "system": "macOS-26.5.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "cflags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h",
+        "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h",
+        "candidates": [
+          {
+            "id": "kem-33",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-192.so",
+              "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/kem-33.build.log"
+          }
+        ],
+        "source_origin": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source"
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-native/native.json",
+      "sha256": "67c8e7dc097c503262ad2f79c0fb8672ed99c1b92db3de33af5979cb001577c7",
+      "document": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "architecture": "arm64",
+        "mode": "native",
+        "results": [
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-128.so",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_128 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-native/kem-33.libqube-128.native.log",
+            "module_sha256": "072f0c90bf7879a4789bc9bc12304ccf21377cd51983f3cecae51cd495d1ea37",
+            "mode": "native"
+          },
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-192.so",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_192 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-native/kem-33.libqube-192.native.log",
+            "module_sha256": "d8b3269d1603bbef8581bc0a9ccc7b03a3721c4763557182f20c87518e4bfa81",
+            "mode": "native"
+          },
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-256.so",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_256 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-native/kem-33.libqube-256.native.log",
+            "module_sha256": "89a4109b6fec23937e409691fd5523e7dffb25b362eca2e8926f3dacde3a3b4c",
+            "mode": "native"
+          },
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-384.so",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_384 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-native/kem-33.libqube-384.native.log",
+            "module_sha256": "acaa2397244a05aea5c32e8eae3dc83c7f69d8c0f24fd00905cf4acdb4100b86",
+            "mode": "native"
+          },
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-512.so",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_512 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-native/kem-33.libqube-512.native.log",
+            "module_sha256": "3238bb810bbc5b24ccd30b4f091ceacd404eed0ac3fcdc2ed5119159eb61d27a",
+            "mode": "native"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-controls/controls.json",
+      "sha256": "ba7875c5a5473901a1e6e0fc4620a43b5519b11433a1312b679f0215c44204b8",
+      "document": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "architecture": "arm64",
+        "mode": "controls",
+        "results": [
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-128.so",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_128 PASS scope=parameter-controls checks=7"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-controls/kem-33.libqube-128.controls.log",
+            "module_sha256": "072f0c90bf7879a4789bc9bc12304ccf21377cd51983f3cecae51cd495d1ea37",
+            "mode": "controls"
+          },
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-192.so",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_192 PASS scope=parameter-controls checks=7"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-controls/kem-33.libqube-192.controls.log",
+            "module_sha256": "d8b3269d1603bbef8581bc0a9ccc7b03a3721c4763557182f20c87518e4bfa81",
+            "mode": "controls"
+          },
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-256.so",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_256 PASS scope=parameter-controls checks=7"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-controls/kem-33.libqube-256.controls.log",
+            "module_sha256": "89a4109b6fec23937e409691fd5523e7dffb25b362eca2e8926f3dacde3a3b4c",
+            "mode": "controls"
+          },
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-384.so",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_384 PASS scope=parameter-controls checks=7"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-controls/kem-33.libqube-384.controls.log",
+            "module_sha256": "acaa2397244a05aea5c32e8eae3dc83c7f69d8c0f24fd00905cf4acdb4100b86",
+            "mode": "controls"
+          },
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-512.so",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_512 PASS scope=parameter-controls checks=7"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-controls/kem-33.libqube-512.controls.log",
+            "module_sha256": "3238bb810bbc5b24ccd30b4f091ceacd404eed0ac3fcdc2ed5119159eb61d27a",
+            "mode": "controls"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-kat/kat.json",
+      "sha256": "634e92f3880bc32a349f60350bdfde4827d90cd6202d3148d3c59b7e62772ea5",
+      "document": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "architecture": "arm64",
+        "mode": "kat",
+        "existing_modules_only": true,
+        "results": [
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-128.so",
+            "module_sha256": "072f0c90bf7879a4789bc9bc12304ccf21377cd51983f3cecae51cd495d1ea37",
+            "architecture": "arm64",
+            "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+            "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+            "manifest_sha256": "0c27f4ab37046786f46f4a2f3fd4e21a06bd043bba19a371527d429f8c384122",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_128 PASS "
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-kat/kem-33.libqube-128.kat.log",
+            "expected_result_label": "qube-128",
+            "generated_files": [
+              {
+                "file": "KAT_KEM_qube_128.txt",
+                "bytes": 200850,
+                "sha256": "235acb463df6d6645faffbcba9b7f339724d10d2655e27c76dca9772016637fe"
+              }
+            ],
+            "evidence_intact": true
+          },
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-192.so",
+            "module_sha256": "d8b3269d1603bbef8581bc0a9ccc7b03a3721c4763557182f20c87518e4bfa81",
+            "architecture": "arm64",
+            "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+            "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+            "manifest_sha256": "0c27f4ab37046786f46f4a2f3fd4e21a06bd043bba19a371527d429f8c384122",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_192 PASS "
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-kat/kem-33.libqube-192.kat.log",
+            "expected_result_label": "qube-192",
+            "generated_files": [
+              {
+                "file": "KAT_KEM_qube_192.txt",
+                "bytes": 385630,
+                "sha256": "d433296d3a3b823adb1aa5af4d1f322201b7abf8059530985af3cf2ad704fe7b"
+              }
+            ],
+            "evidence_intact": true
+          },
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-256.so",
+            "module_sha256": "89a4109b6fec23937e409691fd5523e7dffb25b362eca2e8926f3dacde3a3b4c",
+            "architecture": "arm64",
+            "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+            "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+            "manifest_sha256": "0c27f4ab37046786f46f4a2f3fd4e21a06bd043bba19a371527d429f8c384122",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_256 PASS "
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-kat/kem-33.libqube-256.kat.log",
+            "expected_result_label": "qube-256",
+            "generated_files": [
+              {
+                "file": "KAT_KEM_qube_256.txt",
+                "bytes": 630640,
+                "sha256": "cb09a438eda66d929e7f691c8cea19e08f1d4d65cf7bb33d7773977bea8b42e2"
+              }
+            ],
+            "evidence_intact": true
+          },
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-384.so",
+            "module_sha256": "acaa2397244a05aea5c32e8eae3dc83c7f69d8c0f24fd00905cf4acdb4100b86",
+            "architecture": "arm64",
+            "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+            "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+            "manifest_sha256": "0c27f4ab37046786f46f4a2f3fd4e21a06bd043bba19a371527d429f8c384122",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_384 PASS "
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-kat/kem-33.libqube-384.kat.log",
+            "expected_result_label": "qube-384",
+            "generated_files": [
+              {
+                "file": "KAT_KEM_qube_384.txt",
+                "bytes": 1247480,
+                "sha256": "453e76da5bb0787421552886c4991246b4348c61c9e1a0d79af3b8774906b54d"
+              }
+            ],
+            "evidence_intact": true
+          },
+          {
+            "id": "kem-33",
+            "module": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/source/kem-33/lib/libqube-512.so",
+            "module_sha256": "3238bb810bbc5b24ccd30b4f091ceacd404eed0ac3fcdc2ed5119159eb61d27a",
+            "architecture": "arm64",
+            "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+            "harness_sha256": "9a20125b61a718eb19933180d3bd0b3769427dbe38f30e1f7c8a897dd7c1efbf",
+            "manifest_sha256": "0c27f4ab37046786f46f4a2f3fd4e21a06bd043bba19a371527d429f8c384122",
+            "exit": 0,
+            "results": [
+              "RESULT kem-33 qube_512 PASS "
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/qube-reference-stage4/validated-kat/kem-33.libqube-512.kat.log",
+            "expected_result_label": "qube-512",
+            "generated_files": [
+              {
+                "file": "KAT_KEM_qube_512.txt",
+                "bytes": 2044300,
+                "sha256": "4c9ce16b674475007f83a3d1dcf07df187d1c82f2150669be19b5303e4a5372f"
+              }
+            ],
+            "evidence_intact": true
+          }
+        ]
+      }
+    }
+  ]
+}
