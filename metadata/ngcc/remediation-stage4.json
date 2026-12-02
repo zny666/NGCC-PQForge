@@ -1,0 +1,1898 @@
+{
+  "schema": 1,
+  "collected_at": "2026-12-02T05:26:07.486433+00:00",
+  "scope": "File snapshots at collection time; active batch logs can grow.",
+  "records": [
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/build.json",
+      "sha256": "44c7a12df6279a68f8f2fafe95153b2e9dc7e23e8c4799d73ddff47ad2292741",
+      "record": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "system": "macOS-26.5.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "cflags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h",
+        "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h",
+        "candidates": [
+          {
+            "id": "sign-01",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-01/lib/libAigis-sig1.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-01/lib/libAigis-sig2.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-01/lib/libAigis-sig3.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-01.build.log"
+          },
+          {
+            "id": "sign-02",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-02/lib/libBiT-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-02/lib/libBiT-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-02/lib/libBiT-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-02.build.log"
+          },
+          {
+            "id": "sign-03",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-03/lib/libCEDRUSC-160f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-03/lib/libCEDRUSC-160s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-03/lib/libCEDRUSC-256f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-03/lib/libCEDRUSC-256s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-03/lib/libCEDRUSC-384f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-03/lib/libCEDRUSC-384s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-03/lib/libCEDRUSC-512f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-03/lib/libCEDRUSC-512s.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-03.build.log"
+          },
+          {
+            "id": "sign-04",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-04/lib/libCEDRUSALPHA-160f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-04/lib/libCEDRUSALPHA-160s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-04/lib/libCEDRUSALPHA-256f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-04/lib/libCEDRUSALPHA-256s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-04/lib/libCEDRUSALPHA-384f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-04/lib/libCEDRUSALPHA-384s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-04/lib/libCEDRUSALPHA-512f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-04/lib/libCEDRUSALPHA-512s.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-04.build.log"
+          },
+          {
+            "id": "sign-05",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-05/lib/libsm4th_d3_128f_loose.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-05/lib/libsm4th_d3_128f_tight.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-05/lib/libsm4th_d3_128s_loose.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-05/lib/libsm4th_d3_128s_tight.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-05/lib/libsm4th_em_d2_128f_loose.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-05/lib/libsm4th_em_d2_128f_tight.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-05/lib/libsm4th_em_d2_128s_loose.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-05/lib/libsm4th_em_d2_128s_tight.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-05/lib/libublockith_d3_256f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-05/lib/libublockith_d3_256s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-05/lib/libublockith_em_d3_256f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-05/lib/libublockith_em_d3_256s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-05/lib/libvistrutith_d3_512f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-05/lib/libvistrutith_d3_512s.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-05.build.log"
+          },
+          {
+            "id": "sign-06",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-06/lib/libCOMPASS-SIG-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-06/lib/libCOMPASS-SIG-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-06/lib/libCOMPASS-SIG-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-06/lib/libCOMPASS-SIG-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-06.build.log"
+          },
+          {
+            "id": "sign-07",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-07/lib/libCS-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-07/lib/libCS-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-07/lib/libCS-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-07.build.log"
+          },
+          {
+            "id": "sign-08",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-08/lib/libDARTS128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-08/lib/libDARTS256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-08/lib/libDARTS512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-08.build.log"
+          },
+          {
+            "id": "sign-09",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-09/lib/libdove_classic_128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-09/lib/libdove_classic_256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-09/lib/libdove_classic_512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-09/lib/libdove_pkc_skc_128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-09/lib/libdove_pkc_skc_256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-09/lib/libdove_pkc_skc_512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-09.build.log"
+          },
+          {
+            "id": "sign-10",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-10/lib/libFacto-DSA-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-10/lib/libFacto-DSA-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-10/lib/libFacto-DSA-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-10.build.log"
+          },
+          {
+            "id": "sign-11",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-11/lib/libFlextree-160f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-11/lib/libFlextree-160s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-11/lib/libFlextree-256f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-11/lib/libFlextree-256s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-11/lib/libFlextree-384f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-11/lib/libFlextree-384s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-11/lib/libFlextree-512f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-11/lib/libFlextree-512s.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-11.build.log"
+          },
+          {
+            "id": "sign-12",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-160F.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-160S.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-256F.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-256S.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-384F.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-384S.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-512F.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-512S.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-12.build.log"
+          },
+          {
+            "id": "sign-13",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-13/lib/libGreatWall128f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-13/lib/libGreatWall128s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-13/lib/libGreatWall192f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-13/lib/libGreatWall192s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-13/lib/libGreatWall256f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-13/lib/libGreatWall256s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-13/lib/libGreatWall512f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-13/lib/libGreatWall512s.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-13.build.log"
+          },
+          {
+            "id": "sign-14",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-14/lib/libLynxer-160f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-14/lib/libLynxer-160s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-14/lib/libLynxer-256f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-14/lib/libLynxer-256s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-14/lib/libLynxer-384f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-14/lib/libLynxer-384s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-14/lib/libLynxer-512f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-14/lib/libLynxer-512s.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-14.build.log"
+          },
+          {
+            "id": "sign-15",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-15/lib/liblwrdsa128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-15/lib/liblwrdsa192.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-15/lib/liblwrdsa256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-15/lib/liblwrdsa512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-15.build.log"
+          },
+          {
+            "id": "sign-16",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-16/lib/libOctarine-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-16/lib/libOctarine-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-16/lib/libOctarine-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-16.build.log"
+          },
+          {
+            "id": "sign-17",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-17/lib/libOPSsig-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-17/lib/libOPSsig-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-17/lib/libOPSsig-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-17.build.log"
+          },
+          {
+            "id": "sign-18",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-18/lib/libOrigami-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-18/lib/libOrigami-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-18/lib/libOrigami-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-18/lib/libOrigami-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-18.build.log"
+          },
+          {
+            "id": "sign-19",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-128f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-128s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-192f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-192s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-256f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-256s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-384f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-384s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-512f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SHAKE-512s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-128f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-128s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-192f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-192s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-256f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-256s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-384f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-384s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-512f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-19/lib/libPhoenix-SM3-512s.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-19.build.log"
+          },
+          {
+            "id": "sign-20",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-20/lib/libQingLuan-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-20/lib/libQingLuan-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-20/lib/libQingLuan-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-20/lib/libQingLuan-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-20.build.log"
+          },
+          {
+            "id": "sign-21",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-21/lib/libReSolveD-alpha-160f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-21/lib/libReSolveD-alpha-160s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-21/lib/libReSolveD-alpha-256f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-21/lib/libReSolveD-alpha-256s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-21/lib/libReSolveD-alpha-384f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-21/lib/libReSolveD-alpha-384s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-21/lib/libReSolveD-alpha-512f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-21/lib/libReSolveD-alpha-512s.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-21.build.log"
+          },
+          {
+            "id": "sign-22",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-22/lib/libRhyme-SHAKE-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-22/lib/libRhyme-SHAKE-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-22/lib/libRhyme-SHAKE-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-22/lib/libRhyme-SHAKE-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-22/lib/libRhyme-SM3-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-22/lib/libRhyme-SM3-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-22/lib/libRhyme-SM3-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-22/lib/libRhyme-SM3-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-22.build.log"
+          },
+          {
+            "id": "sign-23",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-23/lib/libSHUTTLE-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-23/lib/libSHUTTLE-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-23/lib/libSHUTTLE-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-23.build.log"
+          },
+          {
+            "id": "sign-24",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-24/lib/libSigurd-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-24/lib/libSigurd-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-24/lib/libSigurd-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-24.build.log"
+          },
+          {
+            "id": "sign-25",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level1-eff_compressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level1-eff_uncompressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level1-sec_compressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level1-sec_uncompressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level2-eff_compressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level2-eff_uncompressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level2-sec_compressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level2-sec_uncompressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level3-eff_compressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level3-eff_uncompressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level3-sec_compressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level3-sec_uncompressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level5-eff_compressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level5-eff_uncompressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level5-sec_compressed.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-25/lib/libSQISign2Dsquare-Level5-sec_uncompressed.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-25.build.log"
+          },
+          {
+            "id": "sign-26",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-26/lib/libSQIsign2D-lvl1.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-26/lib/libSQIsign2D-lvl2.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-26/lib/libSQIsign2D-lvl3.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-26/lib/libSQIsign2D-lvl4.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-26.build.log"
+          },
+          {
+            "id": "sign-27",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-27/lib/libSQIsignTriangle_lvl1.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-27/lib/libSQIsignTriangle_lvl2.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-27/lib/libSQIsignTriangle_lvl5.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-27/lib/libSQIsignTriangle_lvl6.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-27.build.log"
+          },
+          {
+            "id": "sign-28",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-28/lib/libsydo_160f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-28/lib/libsydo_160s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-28/lib/libsydo_256f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-28/lib/libsydo_256s.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-28/lib/libsydo_512f.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-28/lib/libsydo_512s.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-28.build.log"
+          },
+          {
+            "id": "sign-29",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-29.build.log"
+          },
+          {
+            "id": "sign-30",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-30/lib/libTRINE-128-Balanced.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-30/lib/libTRINE-128-ShortSig.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-30/lib/libTRINE-256-Balanced.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-30/lib/libTRINE-256-ShortSig.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-30/lib/libTRINE-512-Balanced.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-30/lib/libTRINE-512-ShortSig.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-30.build.log"
+          },
+          {
+            "id": "sign-31",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-31/lib/libTSUOV_128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-31/lib/libTSUOV_256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-31/lib/libTSUOV_512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-31.build.log"
+          },
+          {
+            "id": "sign-32",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-32/lib/libUVW-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-32/lib/libUVW-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-32/lib/libUVW-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-32.build.log"
+          },
+          {
+            "id": "sign-33",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-33/lib/libvdoo_128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-33/lib/libvdoo_256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-33/lib/libvdoo_512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-33.build.log"
+          },
+          {
+            "id": "sign-34",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-34/lib/libyuanyang-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-34/lib/libyuanyang-2048.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-34/lib/libyuanyang-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/sign-34.build.log"
+          },
+          {
+            "id": "kem-01",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-01/lib/libAigis-enc1.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-01/lib/libAigis-enc2.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-01/lib/libAigis-enc3.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-01.build.log"
+          },
+          {
+            "id": "kem-02",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-02/lib/libAmoeba128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-02/lib/libAmoeba192.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-02/lib/libAmoeba256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-02/lib/libAmoeba384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-02/lib/libAmoeba512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-02.build.log"
+          },
+          {
+            "id": "kem-03",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-03/lib/libBAG-Loong-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-03/lib/libBAG-Loong-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-03/lib/libBAG-Loong-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-03/lib/libBAG-Loong-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-03.build.log"
+          },
+          {
+            "id": "kem-04",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-04/lib/libbag_piglet_128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-04/lib/libbag_piglet_256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-04/lib/libbag_piglet_384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-04/lib/libbag_piglet_512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-04.build.log"
+          },
+          {
+            "id": "kem-05",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-05/lib/libBIKE_v2_128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-05/lib/libBIKE_v2_256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-05/lib/libBIKE_v2_512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-05.build.log"
+          },
+          {
+            "id": "kem-06",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-06/lib/libBRA-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-06/lib/libBRA-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-06/lib/libBRA-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-06.build.log"
+          },
+          {
+            "id": "kem-07",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-07/lib/libBRQC-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-07/lib/libBRQC-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-07/lib/libBRQC-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-07.build.log"
+          },
+          {
+            "id": "kem-08",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-08/lib/libBW_KEM_C128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-08/lib/libBW_KEM_C256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-08/lib/libBW_KEM_C512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-08.build.log"
+          },
+          {
+            "id": "kem-09",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-09/lib/libCheetah128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-09/lib/libCheetah256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-09/lib/libCheetah384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-09/lib/libCheetah512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-09.build.log"
+          },
+          {
+            "id": "kem-10",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-10/lib/libCMultiURAG-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-10/lib/libCMultiURAG-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-10/lib/libCMultiURAG-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-10.build.log"
+          },
+          {
+            "id": "kem-11",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-11/lib/libCOMPASS-KEM-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-11/lib/libCOMPASS-KEM-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-11/lib/libCOMPASS-KEM-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-11/lib/libCOMPASS-KEM-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-11.build.log"
+          },
+          {
+            "id": "kem-12",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-12/lib/libCTL-257-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-12/lib/libCTL-3329-2048.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-12/lib/libCTL-769-1024.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-12.build.log"
+          },
+          {
+            "id": "kem-13",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-13/lib/libDKEM-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-13/lib/libDKEM-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-13/lib/libDKEM-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-13.build.log"
+          },
+          {
+            "id": "kem-14",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-14/lib/libDTRU-1024-PACK_PK.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-14/lib/libDTRU-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-14/lib/libDTRU-1536-PACK_PK.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-14/lib/libDTRU-1536.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-14/lib/libDTRU-2048-PACK_PK.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-14/lib/libDTRU-2048.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-14/lib/libDTRU-648-PACK_PK.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-14/lib/libDTRU-648.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-14/lib/libDTRU-768-PACK_PK.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-14/lib/libDTRU-768.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-14/lib/libDTRU-Light.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-14/lib/libDTRU-Prime.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-14.build.log"
+          },
+          {
+            "id": "kem-15",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-15/lib/libFLIT128_REF.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-15/lib/libFLIT256_REF.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-15/lib/libFLIT512_REF.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-15.build.log"
+          },
+          {
+            "id": "kem-16",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-16/lib/libHARE-128-kr.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-16/lib/libHARE-256-kr.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-16/lib/libHARE-384-kr.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-16/lib/libHARE-512-kr.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-16.build.log"
+          },
+          {
+            "id": "kem-17",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-17/lib/libhep-qc-1.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-17/lib/libhep-qc-3.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-17/lib/libhep-qc-5.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-17/lib/libhep-qc-7.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-17.build.log"
+          },
+          {
+            "id": "kem-18",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-18/lib/libLoong128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-18/lib/libLoong256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-18/lib/libLoong384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-18/lib/libLoong512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-18.build.log"
+          },
+          {
+            "id": "kem-19",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-19/lib/libLore-SHAKE-L1.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-19/lib/libLore-SHAKE-L2.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-19/lib/libLore-SHAKE-L3.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-19/lib/libLore-SHAKE-L4.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-19/lib/libLore-SM3-L1.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-19/lib/libLore-SM3-L2.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-19/lib/libLore-SM3-L3.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-19/lib/libLore-SM3-L4.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-19.build.log"
+          },
+          {
+            "id": "kem-20",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-20/lib/libMAMBA-Frost-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-20/lib/libMAMBA-Frost-192.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-20/lib/libMAMBA-Frost-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-20/lib/libMAMBA-Frost-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-20/lib/libMAMBA-Frost-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-20/lib/libMAMBA-Frost-CC-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-20/lib/libMAMBA-Frost-CC-192.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-20/lib/libMAMBA-Frost-CC-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-20/lib/libMAMBA-Frost-CC-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-20/lib/libMAMBA-Frost-CC-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-20.build.log"
+          },
+          {
+            "id": "kem-21",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-21/lib/libMAMBA-Viper-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-21/lib/libMAMBA-Viper-192.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-21/lib/libMAMBA-Viper-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-21/lib/libMAMBA-Viper-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-21/lib/libMAMBA-Viper-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-21.build.log"
+          },
+          {
+            "id": "kem-22",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-22/lib/libMithril-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-22/lib/libMithril-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-22/lib/libMithril-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-22.build.log"
+          },
+          {
+            "id": "kem-23",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-23/lib/libMito-1-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-23/lib/libMito-1-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-23/lib/libMito-1-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-23/lib/libMito-1-E-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-23/lib/libMito-1-E-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-23/lib/libMito-1-E-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-23/lib/libMito-2-E-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-23/lib/libMito-2-E-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-23/lib/libMito-2-E-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-23.build.log"
+          },
+          {
+            "id": "kem-24",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-24/lib/libscabbard128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-24/lib/libscabbard256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-24/lib/libscabbard512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-24.build.log"
+          },
+          {
+            "id": "kem-25",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-25/lib/libNEV_1024_1409_ICCS.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-25/lib/libNEV_1024_3329_ICCS.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-25/lib/libNEV_1024_769_C_ICCS.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-25/lib/libNEV_1024_769_ICCS.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-25/lib/libNEV_2048_1409_ICCS.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-25/lib/libNEV_2048_3329_ICCS.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-25/lib/libNEV_2048_769_C_ICCS.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-25/lib/libNEV_2048_769_ICCS.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-25/lib/libNEV_512_1409_ICCS.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-25/lib/libNEV_512_3329_ICCS.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-25/lib/libNEV_512_769_C_ICCS.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-25/lib/libNEV_512_769_ICCS.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-25.build.log"
+          },
+          {
+            "id": "kem-26",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-26/lib/libHQC-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-26/lib/libHQC-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-26/lib/libHQC-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-26/lib/libHQC-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-26.build.log"
+          },
+          {
+            "id": "kem-27",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-27/lib/libNTRE-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-27/lib/libNTRE-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-27/lib/libNTRE-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-27.build.log"
+          },
+          {
+            "id": "kem-28",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-28/lib/libOAEP-NTRU-1296.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-28/lib/libOAEP-NTRU-2592.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-28/lib/libOAEP-NTRU-648.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-28.build.log"
+          },
+          {
+            "id": "kem-29",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-29/lib/libPolarKEM-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-29/lib/libPolarKEM-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-29/lib/libPolarKEM-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-29.build.log"
+          },
+          {
+            "id": "kem-30",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-30/lib/libPOLARLAC-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-30/lib/libPOLARLAC-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-30/lib/libPOLARLAC-512-Star.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-30/lib/libPOLARLAC-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-30/lib/libPOLARLAC-Light.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-30.build.log"
+          },
+          {
+            "id": "kem-31",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-31/lib/libNGCC-1.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-31/lib/libNGCC-2.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-31/lib/libNGCC-3.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-31.build.log"
+          },
+          {
+            "id": "kem-32",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-32/lib/libQCTM128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-32/lib/libQCTM256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-32/lib/libQCTM512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-32.build.log"
+          },
+          {
+            "id": "kem-33",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-33/lib/libqube-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-33/lib/libqube-192.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-33/lib/libqube-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-33/lib/libqube-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-33/lib/libqube-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-33.build.log"
+          },
+          {
+            "id": "kem-34",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-34/lib/liblwekem128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-34/lib/liblwekem256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-34/lib/liblwekem512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-34.build.log"
+          },
+          {
+            "id": "kem-35",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-128-AES-packed10.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-128-SHAKE-packed10.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-128-SM3-packed10.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-192-AES-packed10.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-192-SHAKE-packed10.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-192-SM3-packed10.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-256-AES-packed10.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-256-SHAKE-packed10.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-256-SM3-packed10.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-384-AES-packed10.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-384-SHAKE-packed10.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-384-SM3-packed10.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-512-AES-packed10.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-512-SHAKE-packed10.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-35/lib/libScloudplus-512-SM3-packed10.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-35.build.log"
+          },
+          {
+            "id": "kem-36",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-36/lib/libTRIKE-2.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-36/lib/libTRIKE-5.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-36/lib/libTRIKE-7.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-36/lib/libTRIKE-9.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-36.build.log"
+          },
+          {
+            "id": "kem-37",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-37/lib/libTriQ-KEM-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-37/lib/libTriQ-KEM-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-37/lib/libTriQ-KEM-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-37/lib/libTriQ-KEM-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-37.build.log"
+          },
+          {
+            "id": "kem-38",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-38/lib/libUVW-KEM-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-38/lib/libUVW-KEM-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-38/lib/libUVW-KEM-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-38.build.log"
+          },
+          {
+            "id": "kem-39",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-39/lib/libWeaverKEM-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-39/lib/libWeaverKEM-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-39/lib/libWeaverKEM-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-39.build.log"
+          },
+          {
+            "id": "kem-40",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-40/lib/libyuanyang-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-40/lib/libyuanyang-2048.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-40/lib/libyuanyang-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-40.build.log"
+          },
+          {
+            "id": "kem-41",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-41/lib/libZEN_128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-41/lib/libZEN_256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-41/lib/libZEN_512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kem-41.build.log"
+          },
+          {
+            "id": "kex-01",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-01/lib/libADKEX-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-01/lib/libADKEX-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-01/lib/libADKEX-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kex-01.build.log"
+          },
+          {
+            "id": "kex-02",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-02/lib/libAFS_KEX_C128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-02/lib/libAFS_KEX_C256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-02/lib/libAFS_KEX_C512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kex-02.build.log"
+          },
+          {
+            "id": "kex-03",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-K2K-PLAC128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-K2K-PLAC256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-K2K-PLAC512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-K2K-PLAC512Star.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-K2K-ZEN128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-K2K-ZEN256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-K2K-ZEN512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-K2S-PLAC128-BiT128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-K2S-PLAC256-BiT256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-K2S-PLAC512-BiT512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-K2S-ZEN128-BiT128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-K2S-ZEN256-BiT256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-K2S-ZEN512-BiT512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-S2K-BiT128-PLAC128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-S2K-BiT128-ZEN128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-S2K-BiT256-PLAC256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-S2K-BiT256-ZEN256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-S2K-BiT512-PLAC512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-S2K-BiT512-ZEN512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-S2S-BiT128-ePLAC128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-S2S-BiT128-eZEN128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-S2S-BiT256-ePLAC256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-S2S-BiT256-eZEN256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-S2S-BiT512-ePLAC512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-03/lib/libCreTAKE-S2S-BiT512-eZEN512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kex-03.build.log"
+          },
+          {
+            "id": "kex-04",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-04/lib/libDKEX-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-04/lib/libDKEX-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-04/lib/libDKEX-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kex-04.build.log"
+          },
+          {
+            "id": "kex-05",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-05/lib/libLoomKEX-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-05/lib/libLoomKEX-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-05/lib/libLoomKEX-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kex-05.build.log"
+          },
+          {
+            "id": "kex-06",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-06/lib/libMAMBA-NIKE-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-06/lib/libMAMBA-NIKE-192.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-06/lib/libMAMBA-NIKE-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-06/lib/libMAMBA-NIKE-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-06/lib/libMAMBA-NIKE-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kex-06.build.log"
+          },
+          {
+            "id": "kex-07",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-07/lib/libNEV_AKE_1024_1409.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-07/lib/libNEV_AKE_1024_769.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-07/lib/libNEV_AKE_1024_769_C.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-07/lib/libNEV_AKE_2048_1409.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-07/lib/libNEV_AKE_2048_769.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-07/lib/libNEV_AKE_2048_769_C.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-07/lib/libNEV_AKE_512_1409.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-07/lib/libNEV_AKE_512_769.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-07/lib/libNEV_AKE_512_769_C.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kex-07.build.log"
+          },
+          {
+            "id": "kex-08",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-08/lib/libNIIKE-lv128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-08/lib/libNIIKE-lv256.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kex-08.build.log"
+          },
+          {
+            "id": "kex-09",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-09/lib/libTriQ-KEX-128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-09/lib/libTriQ-KEX-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-09/lib/libTriQ-KEX-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kex-09/lib/libTriQ-KEX-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/kex-09.build.log"
+          },
+          {
+            "id": "hash-01",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-01/lib/libAFS-TrEDM-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-01/lib/libAFS-TrEDM-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-01/lib/libAFS-TrEDM-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-01.build.log"
+          },
+          {
+            "id": "hash-02",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-02/lib/libAXIS-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-02/lib/libAXIS-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-02/lib/libAXIS-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-02.build.log"
+          },
+          {
+            "id": "hash-03",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-03/lib/libCHash_1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-03/lib/libCHash_512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-03.build.log"
+          },
+          {
+            "id": "hash-04",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-04/lib/libCHAMP-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-04/lib/libCHAMP-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-04.build.log"
+          },
+          {
+            "id": "hash-05",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-05/lib/libuHash-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-05/lib/libuHash-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-05/lib/libuHash-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-05.build.log"
+          },
+          {
+            "id": "hash-06",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-06/lib/libCuishen-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-06/lib/libCuishen-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-06/lib/libCuishen-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-06.build.log"
+          },
+          {
+            "id": "hash-07",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-07/lib/libDragon-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-07/lib/libDragon-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-07/lib/libDragon-768.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-07/lib/libDragon-XOF-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-07/lib/libDragon-XOF-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-07/lib/libDragon-XOF-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-07.build.log"
+          },
+          {
+            "id": "hash-08",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-08/lib/libDuet-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-08/lib/libDuet-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-08/lib/libDuet-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-08.build.log"
+          },
+          {
+            "id": "hash-09",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-09/lib/libEijen-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-09/lib/libEijen-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-09/lib/libEijen-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-09/lib/libEijen-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-09/lib/libEijen-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-09.build.log"
+          },
+          {
+            "id": "hash-10",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-10/lib/libFEILIAN1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-10/lib/libFEILIAN512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-10/lib/libFEILIAN768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-10.build.log"
+          },
+          {
+            "id": "hash-11",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-11/lib/libGarnet_1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-11/lib/libGarnet_1024_DM4x4.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-11/lib/libGarnet_512_Cap1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-11/lib/libGarnet_512_Cap512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-11/lib/libGarnet_512_Cap640.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-11/lib/libGarnet_512_Cap768.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-11/lib/libGarnet_512_Cap896.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-11/lib/libGarnet_768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-11.build.log"
+          },
+          {
+            "id": "hash-12",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-12/lib/libIphe-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-12/lib/libIphe-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-12/lib/libIphe-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-12.build.log"
+          },
+          {
+            "id": "hash-13",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-13/lib/libJuziHash-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-13/lib/libJuziHash-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-13.build.log"
+          },
+          {
+            "id": "hash-14",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-14/lib/libLaurus-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-14/lib/libLaurus-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-14/lib/libLaurus-768.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-14/lib/libLaurus-XOF.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-14.build.log"
+          },
+          {
+            "id": "hash-15",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-15/lib/liblitchi_1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-15/lib/liblitchi_512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-15/lib/liblitchi_768.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-15/lib/liblitchi_xof.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-15.build.log"
+          },
+          {
+            "id": "hash-16",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-16/lib/libLLH-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-16/lib/libLLH-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-16/lib/libLLH-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-16/lib/libLLH-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-16.build.log"
+          },
+          {
+            "id": "hash-17",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-17/lib/libMasterCube-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-17/lib/libMasterCube-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-17/lib/libMasterCube-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-17.build.log"
+          },
+          {
+            "id": "hash-18",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-18/lib/libMEGASCON-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-18/lib/libMEGASCON-384-XOF-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-18/lib/libMEGASCON-384-XOF-2048.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-18/lib/libMEGASCON-384-XOF-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-18/lib/libMEGASCON-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-18/lib/libMEGASCON-512-XOF-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-18/lib/libMEGASCON-512-XOF-2048.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-18/lib/libMEGASCON-512-XOF-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-18/lib/libMEGASCON-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-18/lib/libMEGASCON-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-18.build.log"
+          },
+          {
+            "id": "hash-19",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-19/lib/libMoFang-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-19/lib/libMoFang-256-XOF.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-19/lib/libMoFang-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-19/lib/libMoFang-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-19/lib/libMoFang-768-XOF.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-19/lib/libMoFang-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-19.build.log"
+          },
+          {
+            "id": "hash-20",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-20/lib/libMOZI-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-20/lib/libMOZI-384-XOF-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-20/lib/libMOZI-384-XOF-2048.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-20/lib/libMOZI-384-XOF-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-20/lib/libMOZI-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-20/lib/libMOZI-512-XOF-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-20/lib/libMOZI-512-XOF-2048.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-20/lib/libMOZI-512-XOF-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-20/lib/libMOZI-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-20/lib/libMOZI-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-20.build.log"
+          },
+          {
+            "id": "hash-21",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-21/lib/libNeulaser-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-21/lib/libNeulaser-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-21/lib/libNeulaser-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-21.build.log"
+          },
+          {
+            "id": "hash-22",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-22/lib/libPavelor-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-22/lib/libPavelor-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-22/lib/libPavelor-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-22.build.log"
+          },
+          {
+            "id": "hash-23",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-23/lib/libQILIN-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-23/lib/libQILIN-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-23/lib/libQILIN-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-23.build.log"
+          },
+          {
+            "id": "hash-24",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-24/lib/libQSH-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-24/lib/libQSH-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-24/lib/libQSH-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-24.build.log"
+          },
+          {
+            "id": "hash-25",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-25/lib/libTaiChi-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-25/lib/libTaiChi-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-25/lib/libTaiChi-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-25.build.log"
+          },
+          {
+            "id": "hash-26",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-26/lib/libCHIME-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-26/lib/libCHIME-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-26.build.log"
+          },
+          {
+            "id": "hash-27",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-27/lib/libVedak-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-27/lib/libVedak-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-27/lib/libVedak-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-27.build.log"
+          },
+          {
+            "id": "hash-28",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-28/lib/libXRH-1-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-28/lib/libXRH-1-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-28/lib/libXRH-1-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-28.build.log"
+          },
+          {
+            "id": "hash-29",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-29/lib/libXRH-2-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-29/lib/libXRH-2-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-29/lib/libXRH-2-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-29.build.log"
+          },
+          {
+            "id": "hash-30",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-30/lib/libZC-DM-1280-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-30/lib/libZC-DM-1280-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-30/lib/libZC-DM-1280-768.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-30/lib/libZC-DM-1536-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-30/lib/libZC-DM-1536-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-30/lib/libZC-DM-1536-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-30.build.log"
+          },
+          {
+            "id": "hash-31",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-31/lib/libZC-DMC-1280-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-31/lib/libZC-DMC-1280-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-31/lib/libZC-DMC-1280-768.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-31/lib/libZC-DMC-1536-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-31/lib/libZC-DMC-1536-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-31/lib/libZC-DMC-1536-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-31.build.log"
+          },
+          {
+            "id": "hash-32",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-32/lib/libZC-EDMC-1280-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-32/lib/libZC-EDMC-1280-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-32/lib/libZC-EDMC-1280-768.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-32/lib/libZC-EDMC-1536-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-32/lib/libZC-EDMC-1536-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-32/lib/libZC-EDMC-1536-768.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-32.build.log"
+          },
+          {
+            "id": "hash-33",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-33/lib/libThunder-1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-33/lib/libThunder-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-33/lib/libThunder-768.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-33/lib/libThunder-XOF-256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-33/lib/libThunder-XOF-384.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-33/lib/libThunder-XOF-512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-33.build.log"
+          },
+          {
+            "id": "hash-34",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-34/lib/libWChain-V1-512.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-34/lib/libWChain-V2-1024.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-34.build.log"
+          },
+          {
+            "id": "hash-35",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-35/lib/libWish1024.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/hash-35/lib/libWish512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/all119-stage4/build/hash-35.build.log"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/build/build.json",
+      "sha256": "d2d832d236703d14ea54339f59b3cae2053410e7c18e3ed9fe84dca3b0a66dfa",
+      "record": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "system": "macOS-26.5.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "cflags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h",
+        "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h",
+        "candidates": [
+          {
+            "id": "sign-29",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/build/sign-29.build.log"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/native/native.json",
+      "sha256": "29b5820e8e07c9bbcf535168ec237322076b55f30bfa09085da47b62d59af311",
+      "record": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "architecture": "arm64",
+        "mode": "native",
+        "results": [
+          {
+            "id": "sign-29",
+            "module": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins128.so",
+            "exit": 1,
+            "results": [
+              "RESULT sign-29 Tins128 FAIL scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/native/sign-29.libTins128.native.log",
+            "module_sha256": "9d3a0e09715b2266843dd8a0e20491c622295ac1fb65f76ed44e542d817060fb"
+          },
+          {
+            "id": "sign-29",
+            "module": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins256.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-29 Tins256 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/native/sign-29.libTins256.native.log",
+            "module_sha256": "5801593276537a7a3e467f32f220ca81f5b83df6b5ca29da980ccabf82958a73"
+          },
+          {
+            "id": "sign-29",
+            "module": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins512.so",
+            "exit": -6,
+            "results": [
+              "RESULT sign-29 libTins512 PROCESSFAIL exit=-6"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/native/sign-29.libTins512.native.log",
+            "module_sha256": "8e78f74318bb5d256e7964a60811005785aeda324fa70344f196e8c1fa357f71"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/kat/kat.json",
+      "sha256": "e74c64842d3c781d5d3d4ed9c3c58697f161b993a8f81106a08c2fdc81d46f30",
+      "record": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "architecture": "arm64",
+        "mode": "kat",
+        "results": [
+          {
+            "id": "sign-29",
+            "exit": 2,
+            "results": [
+              "RESULT sign-29 Tins128 CRYPTOFAIL sig_verify returned 1 at count 0",
+              "RESULT sign-29 Tins256 PASS ",
+              "RESULT sign-29 Tins512 CRASH exit=134"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/kat/sign-29.kat.log"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/repair/ledger.json",
+      "sha256": "11f30c0deeed4cb5f4ec348c6ae0a62b2312bc89f2775313c4d202faceb7c98e",
+      "record": {
+        "changes": [
+          {
+            "path": "sign-29/Implementations/Reference_Implementation/Tins128/SIG_TINS128.c",
+            "reason": "Correct verification transcript buffers and enforce API lengths, allocation checks and bounded message arithmetic",
+            "before_sha256": "ef248e7fbb3e281e9524fb82ba7e8c7a4ad3ef87867dbfb352ac5ae4d89404ad",
+            "after_sha256": "cc8a0996cdb33263cef196d59845d013ee41fcfc3f4ede43a8731c0b141570a2"
+          },
+          {
+            "path": "sign-29/Implementations/Reference_Implementation/Tins128/bavc_commit.c",
+            "reason": "Bound odd challenge-pair decoding and require exact encoded tree path size",
+            "before_sha256": "9d48840785070de5d734cb659a838a1d3de804ce57b6978afcbd8923bef6ac5d",
+            "after_sha256": "0dc115df6ee8b23b0063ed00147deb4d626b4e174216eedd0114a2dc46a5ed62"
+          },
+          {
+            "path": "sign-29/Implementations/Reference_Implementation/Tins256/SIG_TINS256.c",
+            "reason": "Correct verification transcript buffers and enforce API lengths, allocation checks and bounded message arithmetic",
+            "before_sha256": "e16015f1e6de7c5ca903b92bab530badadbdabecccd32da0178800f92183b9be",
+            "after_sha256": "e1fdf47af9ad98eaa8e0626a0986ff69071c2aeeec72f48bafb85de1db3dc8d3"
+          },
+          {
+            "path": "sign-29/Implementations/Reference_Implementation/Tins256/bavc_commit.c",
+            "reason": "Bound odd challenge-pair decoding and require exact encoded tree path size",
+            "before_sha256": "118f6e11d3d4866d6957d28fdc961193abe2d66013c9db557d702e2988ec061b",
+            "after_sha256": "5f0fbbd69afb3380cf7d6b5058069e7000fb08c2c94b4954fc0f7069a83e248d"
+          },
+          {
+            "path": "sign-29/Implementations/Reference_Implementation/Tins512/SIG_TINS512.c",
+            "reason": "Correct verification transcript buffers and enforce API lengths, allocation checks and bounded message arithmetic",
+            "before_sha256": "634ecf2fe62e768e22270da78fc835f054913ab2d807c64e176c16b958c350ef",
+            "after_sha256": "b3e1887bce4158b78b261f70d62231c7acbf0efcff9c1c441fa03c6728969a4b"
+          },
+          {
+            "path": "sign-29/Implementations/Reference_Implementation/Tins512/bavc_commit.c",
+            "reason": "Bound odd challenge-pair decoding and require exact encoded tree path size",
+            "before_sha256": "1e1fdfe1b5c85f816255ca9b1d9e7810abfc371de3b3020ab910a06d41dac9c7",
+            "after_sha256": "47e651e9716d6755d31228de607c4a618e19ed4af027d2d7f7cb497c31e4326b"
+          }
+        ],
+        "validation": "pending",
+        "signature_encoding": "original byte and nibble layout retained"
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/fixed-build/build.json",
+      "sha256": "5b6fe2722c67a13b9a1278ca48c08e6b48b109d518c78b916cfe02a990a1863a",
+      "record": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "system": "macOS-26.5.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "cflags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h",
+        "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/Users/bytedance/dev/PQForge/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/dev/PQForge/tools/compat/macos -include /Users/bytedance/dev/PQForge/tools/compat/macos/zero.h",
+        "candidates": [
+          {
+            "id": "sign-29",
+            "build_exit": 0,
+            "libraries": [
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins128.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins256.so",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins512.so"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/fixed-build/sign-29.build.log"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/fixed-native/native.json",
+      "sha256": "39e0422e79a3a23313925395b396e7514320f22c4f865b37dfaad4701287fa0a",
+      "record": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "architecture": "arm64",
+        "mode": "native",
+        "results": [
+          {
+            "id": "sign-29",
+            "module": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins128.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-29 Tins128 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/fixed-native/sign-29.libTins128.native.log",
+            "module_sha256": "4ac4575ef73a8df887889b0341d25a57949ca6512310e6471969ed93749f3fe5"
+          },
+          {
+            "id": "sign-29",
+            "module": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins256.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-29 Tins256 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/fixed-native/sign-29.libTins256.native.log",
+            "module_sha256": "af50891d3f99d3ddbf22e717e4d70288aaf83285bb90b3e4918ad5739db98e3b"
+          },
+          {
+            "id": "sign-29",
+            "module": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/lib/libTins512.so",
+            "exit": 0,
+            "results": [
+              "RESULT sign-29 Tins512 PASS scope=pqforge-reference-api"
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/fixed-native/sign-29.libTins512.native.log",
+            "module_sha256": "a2a62e2327b5ed5cfd36a35720f10209ca328ec4766607e4b6ccae0bf31440e1"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/fixed-kat/kat.json",
+      "sha256": "3eae18a0c6adf0398aca7bd16861fdae36d27298abd3a9868564b6d080d1db30",
+      "record": {
+        "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+        "architecture": "arm64",
+        "mode": "kat",
+        "results": [
+          {
+            "id": "sign-29",
+            "exit": 0,
+            "results": [
+              "RESULT sign-29 Tins128 PASS ",
+              "RESULT sign-29 Tins256 PASS ",
+              "RESULT sign-29 Tins512 PASS "
+            ],
+            "log": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/fixed-kat/sign-29.kat.log"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/controls.json",
+      "sha256": "3804843c40a8e5fcf2b3d593154472468a42f87e3aafecaf3771f370d5dd88a3",
+      "record": {
+        "schema": 1,
+        "modules": [
+          {
+            "module": "libTins128.so",
+            "sha256": "4ac4575ef73a8df887889b0341d25a57949ca6512310e6471969ed93749f3fe5",
+            "status": "PASS",
+            "honest": true,
+            "input_signature_unchanged": true,
+            "changed_message_rejected": true,
+            "changed_signature_rejected": true,
+            "zero_signature_rejected": true,
+            "invalid_length_rejections": 9,
+            "shortened_path_rejected": true,
+            "oversized_message_rejections": 2
+          },
+          {
+            "module": "libTins256.so",
+            "sha256": "af50891d3f99d3ddbf22e717e4d70288aaf83285bb90b3e4918ad5739db98e3b",
+            "status": "PASS",
+            "honest": true,
+            "input_signature_unchanged": true,
+            "changed_message_rejected": true,
+            "changed_signature_rejected": true,
+            "zero_signature_rejected": true,
+            "invalid_length_rejections": 9,
+            "shortened_path_rejected": true,
+            "oversized_message_rejections": 2
+          },
+          {
+            "module": "libTins512.so",
+            "sha256": "a2a62e2327b5ed5cfd36a35720f10209ca328ec4766607e4b6ccae0bf31440e1",
+            "status": "PASS",
+            "honest": true,
+            "input_signature_unchanged": true,
+            "changed_message_rejected": true,
+            "changed_signature_rejected": true,
+            "zero_signature_rejected": true,
+            "invalid_length_rejections": 9,
+            "shortened_path_rejected": true,
+            "oversized_message_rejections": 2
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/results/memory.json",
+      "sha256": "21f1034ff5e7abcb96f30ba4609de23e9d5864c0d18c2e41afbeb26dc21e921b",
+      "record": {
+        "schema": 1,
+        "scope": "standalone AddressSanitizer access checks; leak detection disabled on Darwin",
+        "records": [
+          {
+            "instance": "Tins128",
+            "exit": 0,
+            "command": [
+              "clang",
+              "-O1",
+              "-g",
+              "-fsanitize=address",
+              "-fno-omit-frame-pointer",
+              "-fwrapv",
+              "-fno-strict-aliasing",
+              "-std=gnu11",
+              "-I/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins128",
+              "-DTINS_API=\"SIG_TINS128.h\"",
+              "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/driver.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins128/SIG_TINS128.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins128/ff_arith.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins128/bavc_commit.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins128/drng.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins128/auxfunc.c",
+              "-o",
+              "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/results/tins128-asan"
+            ],
+            "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run_log_sha256": "90bcc359ccfff88d725013d8231f68c2b59420aac8ce3c8d17dfe9066e5c1f66",
+            "source_sha256": {
+              "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/driver.c": "63e4d15486820df7556367807056974bc920a5524cfb205824349a166044f959",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins128/SIG_TINS128.c": "cc8a0996cdb33263cef196d59845d013ee41fcfc3f4ede43a8731c0b141570a2",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins128/ff_arith.c": "ed9b97ab2d7064cbcd075532c5b46ecf52472749febe60a8f5190031a50a9365",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins128/bavc_commit.c": "0dc115df6ee8b23b0063ed00147deb4d626b4e174216eedd0114a2dc46a5ed62",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins128/drng.c": "c8d1b6fa5be8ecad01f6ebdd9bc21c99511f5bcd097279bc5b98f7ef13ee713a",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins128/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368"
+            }
+          },
+          {
+            "instance": "Tins256",
+            "exit": 0,
+            "command": [
+              "clang",
+              "-O1",
+              "-g",
+              "-fsanitize=address",
+              "-fno-omit-frame-pointer",
+              "-fwrapv",
+              "-fno-strict-aliasing",
+              "-std=gnu11",
+              "-I/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins256",
+              "-DTINS_API=\"SIG_TINS256.h\"",
+              "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/driver.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins256/SIG_TINS256.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins256/ff_arith.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins256/bavc_commit.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins256/drng.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins256/auxfunc.c",
+              "-o",
+              "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/results/tins256-asan"
+            ],
+            "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run_log_sha256": "90bcc359ccfff88d725013d8231f68c2b59420aac8ce3c8d17dfe9066e5c1f66",
+            "source_sha256": {
+              "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/driver.c": "63e4d15486820df7556367807056974bc920a5524cfb205824349a166044f959",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins256/SIG_TINS256.c": "e1fdf47af9ad98eaa8e0626a0986ff69071c2aeeec72f48bafb85de1db3dc8d3",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins256/ff_arith.c": "314cd5cc20950a18eb765e69bbae49f1da59cf8b2844e94ccf9542fb1f5e42f0",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins256/bavc_commit.c": "5f0fbbd69afb3380cf7d6b5058069e7000fb08c2c94b4954fc0f7069a83e248d",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins256/drng.c": "c8d1b6fa5be8ecad01f6ebdd9bc21c99511f5bcd097279bc5b98f7ef13ee713a",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins256/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368"
+            }
+          },
+          {
+            "instance": "Tins512",
+            "exit": 0,
+            "command": [
+              "clang",
+              "-O1",
+              "-g",
+              "-fsanitize=address",
+              "-fno-omit-frame-pointer",
+              "-fwrapv",
+              "-fno-strict-aliasing",
+              "-std=gnu11",
+              "-I/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins512",
+              "-DTINS_API=\"SIG_TINS512.h\"",
+              "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/driver.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins512/SIG_TINS512.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins512/ff_arith.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins512/bavc_commit.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins512/drng.c",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins512/auxfunc.c",
+              "-o",
+              "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/results/tins512-asan"
+            ],
+            "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run_log_sha256": "90bcc359ccfff88d725013d8231f68c2b59420aac8ce3c8d17dfe9066e5c1f66",
+            "source_sha256": {
+              "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/driver.c": "63e4d15486820df7556367807056974bc920a5524cfb205824349a166044f959",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins512/SIG_TINS512.c": "b3e1887bce4158b78b261f70d62231c7acbf0efcff9c1c441fa03c6728969a4b",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins512/ff_arith.c": "d6d77a82dd621afcfcb7ccb6c9fc4b690414eb024f231cd78bc023c65483f7b8",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins512/bavc_commit.c": "47e651e9716d6755d31228de607c4a618e19ed4af027d2d7f7cb497c31e4326b",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins512/drng.c": "c8d1b6fa5be8ecad01f6ebdd9bc21c99511f5bcd097279bc5b98f7ef13ee713a",
+              "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-29/Implementations/Reference_Implementation/Tins512/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "logs": [
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/fixed-build/sign-29.build.log",
+      "bytes": 4392,
+      "sha256": "34b8b8ec82f4bd8abe6930e5b99b6d3822806c0f67d7c2bc336e04a3ff4da9b0",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/fixed-native/sign-29.libTins128.native.log",
+      "bytes": 56,
+      "sha256": "52ce23bf61a097bd1b9fbba108293bfc235665064ad9d6dff563bfd61fc694bf",
+      "results": [
+        "RESULT sign-29 Tins128 PASS scope=pqforge-reference-api"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/fixed-native/sign-29.libTins256.native.log",
+      "bytes": 56,
+      "sha256": "c2242219b31b0ef305ae75b62a53f33581ecc83fd0f996c6481708e87ffe1bf5",
+      "results": [
+        "RESULT sign-29 Tins256 PASS scope=pqforge-reference-api"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/fixed-native/sign-29.libTins512.native.log",
+      "bytes": 56,
+      "sha256": "606ad7b507205000c4728e72cb6005a4696c0efcfccf50293852c4af459fe8a7",
+      "results": [
+        "RESULT sign-29 Tins512 PASS scope=pqforge-reference-api"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/fixed-kat/sign-29.kat.log",
+      "bytes": 133,
+      "sha256": "6fa5cc1fcd561d4482ed3e14b9f7d431306d6912332378da670ce318132f7650",
+      "results": [
+        "RESULT sign-29 Tins128 PASS ",
+        "RESULT sign-29 Tins256 PASS ",
+        "RESULT sign-29 Tins512 PASS "
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/results/128.build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/results/128.run.log",
+      "bytes": 33,
+      "sha256": "90bcc359ccfff88d725013d8231f68c2b59420aac8ce3c8d17dfe9066e5c1f66",
+      "results": [
+        "RESULT Tins memory controls PASS"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/results/256.build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/results/256.run.log",
+      "bytes": 33,
+      "sha256": "90bcc359ccfff88d725013d8231f68c2b59420aac8ce3c8d17dfe9066e5c1f66",
+      "results": [
+        "RESULT Tins memory controls PASS"
+      ]
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/results/512.build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results": []
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/tins-stage4/memory/results/512.run.log",
+      "bytes": 33,
+      "sha256": "90bcc359ccfff88d725013d8231f68c2b59420aac8ce3c8d17dfe9066e5c1f66",
+      "results": [
+        "RESULT Tins memory controls PASS"
+      ]
+    }
+  ]
+}

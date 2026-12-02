@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-02",
-  "selection_rule": "Include listed candidates without an identified withdrawal; do not exclude on vulnerability findings.",
+  "selection_rule": "Repair all 119 candidates displayed on the official NGCC first-round pages; do not exclude candidates using a community withdrawal catalog.",
   "implementation_rule": "Reference implementation first; no new SIMD/kernel optimization.",
   "harness_source": "https://github.com/ngcc-dev/ngcc-harness",
   "harness_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
@@ -12,7 +12,7 @@
     "https://www.niccs.org.cn/symmbzyjy/tzgg/pc/content/2100870458917867520/content_2100870458917867520.html"
   ],
   "included_counts": {
-    "sign": 33,
+    "sign": 34,
     "kem": 41,
     "kex": 9,
     "hash": 35
@@ -946,8 +946,8 @@
       "id": "sign-29",
       "type": "sign",
       "name": "Tins",
-      "included": false,
-      "status": "withdrawn",
+      "included": true,
+      "status": "officially_listed_withdrawal_not_confirmed",
       "status_date": "2026-12-02",
       "official_page": "https://www.niccs.org.cn/niccs/Round1Additional/pc/content/content_2101561105320595456.html",
       "official_archive": "https://www.niccs.org.cn/niccs/Proposal/Public-Key%20Cryptographic%20Algorithms/Round%201%20candidates/Tins.zip",

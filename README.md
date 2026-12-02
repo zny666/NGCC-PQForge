@@ -6,7 +6,7 @@ PQForge（后量子工坊）面向 NGCC 后量子候选方案，提供统一 C A
 
 **当前状态：0.2.0 开发版，核心库、命令行与 OpenSSL KEYMGMT/KEM Provider 已实现。**已接入 Scloud+ 的五组 AES 参数（scalar / NEON / AVX2）和 MAMBA-Frost 的五组 API_PKC AES 参数（scalar），提供算法/后端选择、密钥生成与 raw 导入导出、KEM、原生/EVP 测试和 JSON 性能采样。
 
-全候选参考接入已覆盖 **118 个仍列出且未发现公开撤稿声明的 NGCC 候选**：41 个 KEM、33 个签名、9 个密钥交换、35 个哈希。每个候选至少一组参数通过完整流程，ARM 覆盖 117 个，CTL 三参数在 x86 虚拟机中通过。本轮提供 `pqf_ngcc_*` C API 与 `pqforge ngcc` 命令，采用参考实现，未新增内核优化；OpenSSL Provider 当前注册 Scloud+/Frost。完整步骤与逐参数结果见 [NGCC 接入说明](docs/ngcc.md) 和 [验证清单](metadata/ngcc/verification.tsv)。
+当前按 **NGCC 官网展示的全部 119 个候选**开展整体修复：41 个 KEM、34 个签名、9 个密钥交换、35 个哈希。585 个本机 ARM64 模块全部编译通过，当前逐参数统一验证正在进行。CTL 三参数已完成本机移植；Tins 已补入，三个参数的正常流程、原始 KAT 和针对性异常输入检查通过。Phoenix 四个参数仍受限，完整修复与验证尚未闭环。本轮提供 `pqf_ngcc_*` C API 与 `pqforge ngcc` 命令，采用参考实现，未新增内核优化；OpenSSL Provider 当前注册 Scloud+/Frost。阶段记录见 [第三轮修复](docs/ngcc-remediation-stage3-20261202.md)，既有 [验证清单](metadata/ngcc/verification.tsv)保留其原测量范围。
 
 构建命令见 [构建与验证](docs/build.md)，调用方式见 [C 示例](examples/kem.c) 与 [仅链接 OpenSSL 的 EVP 示例](examples/evp.c)。当前验证结果与 native/EVP 性能对照见 [0.2 框架报告](docs/verification-20261202.md)，首版结果保留在 [历史报告](docs/verification-20261201.md)。
 
