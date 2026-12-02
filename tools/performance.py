@@ -279,7 +279,7 @@ def main():
                 raise ValueError("--provider-path requires --api evp")
             if args.api == "evp":
                 args.provider_path = (args.provider_path or build_file(
-                    build, "ossl-modules", "lib/ossl-modules")).resolve(strict=True)
+                    build, "ossl-modules", "lib/ossl-modules")).resolve()
                 if not any(args.provider_path.glob("pqforge.*")):
                     raise ValueError("build the PQForge provider first")
         if not jobs:
