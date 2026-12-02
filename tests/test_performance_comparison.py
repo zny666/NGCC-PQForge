@@ -22,7 +22,7 @@ class ComparisonTests(unittest.TestCase):
             result = generate(data, inventory, output)
             self.assertEqual((result["candidates"], result["profiles"], result["operation_rows"]), (119, 589, 1707))
             self.assertEqual(result["samples"], 15472)
-            self.assertEqual(result["optimized"], {"aarch64": {"profiles": 20, "operation_rows": 60}})
+            self.assertEqual(result["optimized"], {})
             baseline = Path(output) / "ngcc/aarch64"
             with (baseline / "comparison.csv").open() as file:
                 rows = list(csv.DictReader(file))
@@ -30,12 +30,7 @@ class ComparisonTests(unittest.TestCase):
             self.assertEqual(len({(r["candidate_id"], r["parameter"], r["backend"], r["api"]) for r in rows}), 589)
             self.assertEqual({r["backend"] for r in rows}, {"Reference_Implementation"})
             self.assertEqual({r["api"] for r in rows}, {"reference"})
-            with (Path(output) / "ngcc-opt-aarch64/comparison.csv").open() as file:
-                optimized = list(csv.DictReader(file))
-            self.assertEqual(len(optimized), 60)
-            self.assertEqual({r["candidate_id"] for r in optimized}, {"kem-35"})
-            self.assertEqual({r["backend"] for r in optimized}, {"scalar", "neon"})
-            self.assertEqual({r["api"] for r in optimized}, {"native", "evp"})
+            self.assertFalse((Path(output) / "ngcc-opt-aarch64").exists())
             self.assertFalse((Path(output) / "ngcc-opt-x86_64").exists())
             for old in ("COMPARISON.md", "comparison.csv", "optimized", "results"):
                 self.assertFalse((Path(output) / old).exists())
@@ -46,6 +41,11 @@ class ComparisonTests(unittest.TestCase):
             self.assertEqual(len(skipped), 9)
             self.assertTrue(all(r["mean_us"] == "" for r in skipped))
             document = json.loads(data.read_text())
+            self.assertEqual(len(document["statuses"]), 589)
+            self.assertEqual(len(document["records"]), 580)
+            self.assertEqual(document["evidence"]["sample_count"], 15472)
+            self.assertNotIn("evp", data.read_text().lower())
+            self.assertNotIn("native", data.read_text().lower())
             record = next(r for r in document["records"] if r.get("module") == "kem-12/lib/libCTL-3329-2048.so")
             row = next(r for r in rows if r["candidate_id"] == "kem-12" and r["parameter"] == "CTL-3329-2048" and r["operation"] == "keygen")
             self.assertEqual(row["samples"], "90")
@@ -59,18 +59,19 @@ class ComparisonTests(unittest.TestCase):
             document["statuses"][-1] = document["statuses"][0]
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(document))
-            with self.assertRaisesRegex(ValueError, "619 unique"):
+            with self.assertRaisesRegex(ValueError, "589 unique"):
                 generate(path, inventory, Path(directory) / "output")
             self.assertFalse((Path(directory) / "output").exists())
 
-    def test_optimized_samples_cannot_be_relabelled_as_another_architecture(self):
+    def test_integrated_profiles_cannot_reenter_published_data(self):
         data, inventory = self.paths()
         with tempfile.TemporaryDirectory() as directory:
             document = json.loads(data.read_text())
-            document["evidence"]["environment"]["architecture"] = "x86_64"
+            document["statuses"].append({"key": "integrated-fixture", "kind": "integrated",
+                                         "api": "evp", "status": "pass"})
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(document))
-            with self.assertRaisesRegex(ValueError, "measured architecture"):
+            with self.assertRaisesRegex(ValueError, "reference profiles only"):
                 generate(path, inventory, Path(directory) / "output")
             self.assertFalse((Path(directory) / "output").exists())
 

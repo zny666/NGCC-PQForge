@@ -23,6 +23,11 @@ def publish(source, output):
         raise ValueError("collection has missing or duplicate profiles")
     if sum(r["status"] != "excluded" for r in rows) != batch["expected_measured_profiles"]:
         raise ValueError("measurement policy and profile coverage differ")
+    rows = [row for row in rows if row["kind"] == "ngcc"]
+    if not rows or any(row.get("api") not in (None, "reference") or
+                       (row["status"] == "pass" and row.get("backend") not in
+                        ("Reference_Implementation", "reference")) for row in rows):
+        raise ValueError("publication requires reference profiles")
     if output.exists():
         raise ValueError("use a fresh publication directory")
     summary, records, statuses = [], [], []
@@ -41,6 +46,9 @@ def publish(source, output):
         data = json.loads(raw.read_text())
         if data.get("validation") != "pass" or data.get("unit") != "ns" or data["samples"] != row["samples"]:
             raise ValueError("raw sample validation or count mismatch")
+        if (data.get("scope") not in (None, "pqforge-reference-api") or
+                data.get("actual_backend") not in (None, "Reference_Implementation", "reference")):
+            raise ValueError("raw samples must use the reference implementation and API")
         if row["kind"] == "ngcc":
             if data["id"] != row["id"] or data["instance"] != row["instance"]:
                 raise ValueError("NGCC sample identity mismatch")
@@ -57,12 +65,20 @@ def publish(source, output):
         "ngcc_modules", "ngcc_candidates", "environment", "validation_scope", "timing_scope",
         "sampling", "source_commit", "source_receipt_sha256", "build_report_sha256",
         "package_manifest_sha256", "compile_flags", "runner_compile_flags",
-        "runner_source_sha256", "runner_sha256", "binary_sha256", "measurement_source_sha256",
-        "tool_sha256", "performance_policy", "integration_source_sha256")
+        "runner_source_sha256", "runner_sha256", "tool_sha256", "performance_policy")
     evidence = {key: batch[key] for key in evidence_keys if key in batch}
+    evidence.update(expected_profiles=len(rows),
+                    expected_measured_profiles=sum(row["status"] != "excluded" for row in rows),
+                    ngcc_candidates=len({row["id"] for row in rows}),
+                    ngcc_modules=len(rows),
+                    sample_count=sum(row["samples"] for row in rows if row["status"] == "pass"))
+    if "sampling" in evidence:
+        evidence["sampling"] = {key: value for key, value in evidence["sampling"].items() if key != "integrated"}
     libraries = {}
     for path, digest in batch.get("runtime_libraries_sha256", {}).items():
         name = Path(path).name
+        if not (name.startswith("libpqforge") or name.startswith("libcrypto")):
+            continue
         if name in libraries and libraries[name] != digest:
             raise ValueError("runtime library names are ambiguous")
         libraries[name] = digest
@@ -87,7 +103,7 @@ def publish(source, output):
             writer.writerows(data)
     counts = evidence["status_counts"]
     (output / "README.md").write_text(
-        "# Native performance results\n\n"
+        "# Reference performance results\n\n"
         f"Processed {len(rows)} profiles: " + ", ".join(f"{n} {status}" for status, n in sorted(counts.items())) +
         ".\n\n`performance.json` retains verified raw operation samples and source/binary fingerprints. "
         "`performance.csv` provides per-operation statistics; `statuses.csv` includes exclusions and failures.\n\n"

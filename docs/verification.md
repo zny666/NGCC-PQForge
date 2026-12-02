@@ -40,9 +40,9 @@ OpenSSL Provider 支持可加载模块、native/EVP 双向互操作、操作级�
 
 **完整候选性能对比**
 
-性能数据覆盖全部 119 个候选、619 个参数/后端/接口条目，包含 KEM、签名、密钥交换和哈希。全部参考参数见 [AArch64 参考表](../benchmarks/ngcc/aarch64/COMPARISON.md)及 [CSV](../benchmarks/ngcc/aarch64/comparison.csv)；Scloud+ SIMD 与同接口 scalar 对照见 [AArch64 优化表](../benchmarks/ngcc-opt-aarch64/COMPARISON.md)。表中均值和中位数分别保留，确认后的样本直接覆盖对应条目；测量环境、接口范围、统计精度和原始样本见 [采集说明](performance-collection.md)及 [数据目录](../benchmarks/README.md)。
+性能数据覆盖全部 119 个候选、589 个参考参数条目，包含 KEM、签名、密钥交换和哈希，统一使用 Reference_Implementation / reference。全部参数见 [AArch64 参考表](../benchmarks/ngcc/aarch64/COMPARISON.md)及 [CSV](../benchmarks/ngcc/aarch64/comparison.csv)。表中均值和中位数分别保留，确认后的样本直接覆盖对应条目；测量环境、接口范围、统计精度和原始样本见 [采集说明](performance-collection.md)及 [数据目录](../benchmarks/README.md)。
 
-原先仅有 Scloud+/Frost 的局部性能表保存在本地历史归档，当前性能入口使用完整候选对比表。不同入口的差值仍受编译配置、随机源、系统负载和调频影响，不直接解释成固定 Provider 开销。
+当前性能入口使用全部候选的参考实现对比表。接口功能验证与算法性能数据分别记录。
 
 **保留的后续工作**
 

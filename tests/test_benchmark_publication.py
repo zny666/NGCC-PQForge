@@ -62,6 +62,36 @@ class PublicationTests(unittest.TestCase):
             self.assertIn("data_sha256", data["records"][0])
             self.assertEqual(data["records"][0]["data"]["measurements"][0]["derive_a"], 0)
 
+    def test_integrated_api_records_are_not_published(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source, batch = self.fixture(folder)
+            for api in ("native", "evp"):
+                batch["records"].append({"key": api, "id": api, "kind": "integrated",
+                                         "api": api, "status": "pass", "samples": 30})
+            batch.update(expected_profiles=3, expected_measured_profiles=3)
+            write(source / "baseline.json", batch)
+            output = Path(folder) / "published"
+            publish(source, output)
+            data = json.loads((output / "performance.json").read_text())
+            self.assertEqual(len(data["statuses"]), 1)
+            self.assertEqual(len(data["records"]), 1)
+            self.assertEqual(data["evidence"]["expected_profiles"], 1)
+            self.assertEqual(data["evidence"]["sample_count"], 3)
+
+    def test_reference_label_cannot_hide_other_api_samples(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source, batch = self.fixture(folder)
+            raw = source / "samples.json"
+            data = json.loads(raw.read_text())
+            data["scope"] = "evp-api"
+            write(raw, data)
+            batch["records"][0]["raw_sha256"] = sha(raw)
+            write(source / "baseline.json", batch)
+            output = Path(folder) / "published"
+            with self.assertRaisesRegex(ValueError, "reference implementation and API"):
+                publish(source, output)
+            self.assertFalse(output.exists())
+
 
 if __name__ == "__main__":
     unittest.main()
