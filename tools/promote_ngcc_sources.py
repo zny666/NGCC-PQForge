@@ -38,6 +38,18 @@ def compiled_file(path):
             or header == b"!<arch>\n" or header[:2] == b"MZ")
 
 
+def snapshot_source_ignore(directory, names):
+    """Keep author kat API source directories; candidate-root kat is excluded separately."""
+    binary_suffixes = {".o", ".so", ".a", ".dylib", ".dll", ".exe", ".zip", ".7z",
+                       ".gz", ".xz", ".tar", ".pdf", ".png", ".jpg", ".jpeg", ".pyc",
+                       ".log", ".tmp"}
+    return {name for name in names if
+            name in {".git", ".DS_Store", "__pycache__", "build", "results", "output"} or
+            name.lower().startswith("test_vector") or
+            Path(name).suffix.lower() in binary_suffixes or
+            compiled_file(Path(directory) / name)}
+
+
 def tree(path):
     result = {}
     for file in sorted(path.rglob("*")):
@@ -156,18 +168,10 @@ def main():
         subprocess.run(["git", "-C", str(a.source), "worktree", "add", "--detach",
                         str(a.output.resolve()), pin], check=True)
     output = a.output.resolve()
-    binary_suffixes = {".o", ".so", ".a", ".dylib", ".dll", ".exe", ".zip", ".7z",
-                       ".gz", ".xz", ".tar", ".pdf", ".png", ".jpg", ".jpeg", ".pyc",
-                       ".log", ".tmp"}
-
     def source_ignore(directory, names):
         if not a.snapshot:
             return set()
-        return {name for name in names if
-                name in {".git", ".DS_Store", "__pycache__", "build", "results", "output", "kat"} or
-                name.lower().startswith("test_vector") or
-                Path(name).suffix.lower() in binary_suffixes or
-                compiled_file(Path(directory) / name)}
+        return snapshot_source_ignore(directory, names)
 
     for name in (("api",) if a.snapshot else ("api", "bin")):
         target = output / name
