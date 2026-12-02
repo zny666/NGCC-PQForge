@@ -18,14 +18,16 @@
     ],
     "pending_categories": [
       "UVW full KAT",
-      "Phoenix restricted parameters"
+      "Phoenix restricted parameters",
+      "All 119 candidates: complete parameter validation"
     ],
     "reconciled_vector_categories": [
       "LWR detached signature prefix",
       "SQIsign2D Level 3 mixed-parameter records",
       "CTL Darwin 113-bit arithmetic: three native flows, 30 original KAT records and negative controls pass",
       "Galas: eight native flows, 80 original KAT records and seeded randomness regressions pass",
-      "UVW: three native flows pass; full original KAT pending"
+      "UVW: three native flows pass; full original KAT pending",
+      "Tins: three native flows, 30 original KAT records and verifier/ASan controls pass"
     ]
   },
   "candidates": [
@@ -582,7 +584,15 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
+      "optimization_status": "queued",
+      "native_baseline_requirement": "Verified native ARM64 baseline required",
       "position": 70,
+      "id": "sign-29",
+      "name": "Tins",
+      "type": "sign"
+    },
+    {
+      "position": 71,
       "id": "sign-30",
       "name": "TRINE",
       "type": "sign",
@@ -590,7 +600,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 71,
+      "position": 72,
       "id": "sign-31",
       "name": "TSUOV",
       "type": "sign",
@@ -598,7 +608,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 72,
+      "position": 73,
       "id": "sign-32",
       "name": "UVW signature",
       "type": "sign",
@@ -606,7 +616,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 73,
+      "position": 74,
       "id": "sign-33",
       "name": "VDOO: Vinegar-Diagonal-Oil-Oil",
       "type": "sign",
@@ -614,7 +624,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 74,
+      "position": 75,
       "id": "sign-34",
       "name": "YuanYang.DSA",
       "type": "sign",
@@ -622,7 +632,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 75,
+      "position": 76,
       "id": "kex-01",
       "name": "ADKEX (Authenticated Ding Key Exchange)",
       "type": "kex",
@@ -630,7 +640,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 76,
+      "position": 77,
       "id": "kex-02",
       "name": "AFS-KEX",
       "type": "kex",
@@ -638,7 +648,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 77,
+      "position": 78,
       "id": "kex-03",
       "name": "CreTAKE",
       "type": "kex",
@@ -646,7 +656,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 78,
+      "position": 79,
       "id": "kex-04",
       "name": "DKEX (Ding Key Exchange)",
       "type": "kex",
@@ -654,7 +664,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 79,
+      "position": 80,
       "id": "kex-05",
       "name": "Loom",
       "type": "kex",
@@ -662,7 +672,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 80,
+      "position": 81,
       "id": "kex-06",
       "name": "MAMBA-NIKE",
       "type": "kex",
@@ -670,7 +680,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 81,
+      "position": 82,
       "id": "kex-07",
       "name": "NEV-AKE",
       "type": "kex",
@@ -678,7 +688,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 82,
+      "position": 83,
       "id": "kex-08",
       "name": "NIIKE",
       "type": "kex",
@@ -686,7 +696,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 83,
+      "position": 84,
       "id": "kex-09",
       "name": "TriQ-KEX",
       "type": "kex",
@@ -694,7 +704,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 84,
+      "position": 85,
       "id": "hash-01",
       "name": "AFS-TrEDM",
       "type": "hash",
@@ -702,7 +712,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 85,
+      "position": 86,
       "id": "hash-02",
       "name": "AXIS: Advanced eXpandable Iterative Stream-based Hash",
       "type": "hash",
@@ -710,7 +720,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 86,
+      "position": 87,
       "id": "hash-03",
       "name": "C Hash",
       "type": "hash",
@@ -718,7 +728,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 87,
+      "position": 88,
       "id": "hash-04",
       "name": "CHAMP",
       "type": "hash",
@@ -726,7 +736,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 88,
+      "position": 89,
       "id": "hash-05",
       "name": "Cryptographic Hash Algorithm uHash",
       "type": "hash",
@@ -734,7 +744,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 89,
+      "position": 90,
       "id": "hash-06",
       "name": "Cuishen",
       "type": "hash",
@@ -742,7 +752,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 90,
+      "position": 91,
       "id": "hash-07",
       "name": "Dragon Hash Family",
       "type": "hash",
@@ -750,7 +760,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 91,
+      "position": 92,
       "id": "hash-08",
       "name": "Duet",
       "type": "hash",
@@ -758,7 +768,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 92,
+      "position": 93,
       "id": "hash-09",
       "name": "Eijen Hash Function",
       "type": "hash",
@@ -766,7 +776,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 93,
+      "position": 94,
       "id": "hash-10",
       "name": "FEILIAN",
       "type": "hash",
@@ -774,7 +784,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 94,
+      "position": 95,
       "id": "hash-11",
       "name": "Garnet",
       "type": "hash",
@@ -782,7 +792,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 95,
+      "position": 96,
       "id": "hash-12",
       "name": "Iphe",
       "type": "hash",
@@ -790,7 +800,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 96,
+      "position": 97,
       "id": "hash-13",
       "name": "JuziHash",
       "type": "hash",
@@ -798,7 +808,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 97,
+      "position": 98,
       "id": "hash-14",
       "name": "Laurus",
       "type": "hash",
@@ -806,7 +816,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 98,
+      "position": 99,
       "id": "hash-15",
       "name": "Litchi",
       "type": "hash",
@@ -814,7 +824,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 99,
+      "position": 100,
       "id": "hash-16",
       "name": "LLH",
       "type": "hash",
@@ -822,7 +832,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 100,
+      "position": 101,
       "id": "hash-17",
       "name": "MasterCube",
       "type": "hash",
@@ -830,7 +840,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 101,
+      "position": 102,
       "id": "hash-18",
       "name": "Megascon Hash Function",
       "type": "hash",
@@ -838,7 +848,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 102,
+      "position": 103,
       "id": "hash-19",
       "name": "MoFang Hash Function",
       "type": "hash",
@@ -846,7 +856,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 103,
+      "position": 104,
       "id": "hash-20",
       "name": "Mozi Hash Function",
       "type": "hash",
@@ -854,7 +864,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 104,
+      "position": 105,
       "id": "hash-21",
       "name": "Neulaser",
       "type": "hash",
@@ -862,7 +872,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 105,
+      "position": 106,
       "id": "hash-22",
       "name": "Pavelor: A Highly Secure Hash Algorithm for Software Implementation",
       "type": "hash",
@@ -870,7 +880,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 106,
+      "position": 107,
       "id": "hash-23",
       "name": "QILIN",
       "type": "hash",
@@ -878,7 +888,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 107,
+      "position": 108,
       "id": "hash-24",
       "name": "QuantaSylva Hash",
       "type": "hash",
@@ -886,7 +896,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 108,
+      "position": 109,
       "id": "hash-25",
       "name": "TaiChi",
       "type": "hash",
@@ -894,7 +904,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 109,
+      "position": 110,
       "id": "hash-26",
       "name": "The Hash Function CHIME",
       "type": "hash",
@@ -902,7 +912,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 110,
+      "position": 111,
       "id": "hash-27",
       "name": "The Vedak Hash Function Family",
       "type": "hash",
@@ -910,7 +920,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 111,
+      "position": 112,
       "id": "hash-28",
       "name": "The XRH-1 Hash Function",
       "type": "hash",
@@ -918,7 +928,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 112,
+      "position": 113,
       "id": "hash-29",
       "name": "The XRH-2 Hash Function",
       "type": "hash",
@@ -926,7 +936,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 113,
+      "position": 114,
       "id": "hash-30",
       "name": "The ZC-DM Hash Function",
       "type": "hash",
@@ -934,7 +944,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 114,
+      "position": 115,
       "id": "hash-31",
       "name": "The ZC-DMC Hash Function",
       "type": "hash",
@@ -942,7 +952,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 115,
+      "position": 116,
       "id": "hash-32",
       "name": "The ZC-EDMC Hash Function",
       "type": "hash",
@@ -950,7 +960,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 116,
+      "position": 117,
       "id": "hash-33",
       "name": "Thunder Hash Family",
       "type": "hash",
@@ -958,7 +968,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 117,
+      "position": 118,
       "id": "hash-34",
       "name": "WChain Hash Function",
       "type": "hash",
@@ -966,7 +976,7 @@
       "native_baseline_requirement": "Verified native ARM64 baseline required"
     },
     {
-      "position": 118,
+      "position": 119,
       "id": "hash-35",
       "name": "Wish Hash Function",
       "type": "hash",

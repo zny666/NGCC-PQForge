@@ -31,16 +31,15 @@ def main():
     for row in official:
         identity = row["ID"]
         author = authors.get(identity, {})
-        withdrawn = author.get("withdrawn", False)
         entries.append({
             "id": identity, "type": row["Category"], "name": row["Algorithm"],
-            "included": not withdrawn,
-            "status": "withdrawn" if withdrawn else "listed_no_public_withdrawal_identified",
+            "included": True,
+            "status": "officially_listed_withdrawal_not_confirmed",
             "status_date": scan["date"],
             "official_page": row["PageURL"], "official_archive": row["DownloadURL"],
             "official_forum": row["ForumThread"],
             "page_checks": pages.get(identity, []),
-            "withdrawal_catalog_record": author if withdrawn else None,
+            "withdrawal_catalog_record": author if author.get("withdrawn", False) else None,
             "author_revision_available": author.get("source_kind") == "latest-author-revision",
             "author_source_url": author.get("source_url"),
             "author_source_checked_date": author.get("source_checked_date"),
@@ -50,7 +49,7 @@ def main():
     included = collections.Counter(row["type"] for row in entries if row["included"])
     document = {
         "schema": 1, "as_of": scan["date"],
-        "selection_rule": "Include listed candidates without an identified withdrawal; do not exclude on vulnerability findings.",
+        "selection_rule": "Repair all 119 candidates displayed on the official NGCC first-round pages; do not exclude candidates using a community withdrawal catalog.",
         "implementation_rule": "Reference implementation first; no new SIMD/kernel optimization.",
         "harness_source": "https://github.com/ngcc-dev/ngcc-harness",
         "harness_commit": commit(args.harness),
