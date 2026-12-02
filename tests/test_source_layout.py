@@ -28,7 +28,7 @@ class SourceLayoutTest(unittest.TestCase):
         self.assertFalse(list((ROOT / "vendor/ngcc-opt-rva23").rglob("*.c")))
 
     def test_preserved_input_bytes(self):
-        receipt = json.loads((ROOT / "metadata/source-layout.json").read_text())
+        receipt = json.loads((ROOT / "vendor/source-layout.json").read_text())
         for row in receipt["relocations"] + receipt["deduplicated_inputs"]:
             target = ROOT / row["to"]
             self.assertTrue(target.is_file(), row)

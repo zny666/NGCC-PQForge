@@ -117,22 +117,22 @@ def main():
     command("install-framework", [cmake, "--install", framework, "--prefix", prefix])
     tool("deployment", "check_ngcc_deployment.py", "--prefix", prefix,
          "--package", package, "--output", root / "deployment")
-    metadata = repo / "metadata/ngcc"
+    results = repo / "tests/results/ngcc"
+    results.mkdir(parents=True, exist_ok=True)
     for origin, target in (
-        (integration, "remediation-stage4-integration.json"),
-        (integration.with_suffix(".list.log"), "remediation-stage4-integration.list.log"),
-        (verification.with_suffix(".json"), "remediation-stage4-verification.json"),
-        (verification.with_suffix(".tsv"), "remediation-stage4-verification.tsv"),
-        (completion, "remediation-stage4-completion.json"),
-        (source / "pqforge-source-promotion.json", "remediation-stage4-source-promotion.json"),
-        (root / "deployment/deployment.json", "remediation-stage4-deployment.json"),
+        (integration, "integration.json"),
+        (verification.with_suffix(".json"), "verification.json"),
+        (verification.with_suffix(".tsv"), "verification.tsv"),
+        (completion, "completion.json"),
+        (source / "pqforge-source-promotion.json", "source-promotion.json"),
+        (root / "deployment/deployment.json", "deployment.json"),
     ):
-        shutil.copy2(origin, metadata / target)
+        shutil.copy2(origin, results / target)
     tool("archive-uvw", "archive_ngcc_evidence.py", "--records",
          trial / "validation-complete.json", trial / "build.json",
          "--log-dirs", trial / "validated-native", trial / "validated-controls",
          trial / "validated-kat", root / "test-framework.log",
-         "--output", metadata / "remediation-stage4-uvw.json")
+         "--output", results / "uvw.json")
     command("git-whitespace", ["git", "diff", "--check"], quiet=False)
     print(f"FINAL VALIDATION PASS: package={package}, source={source}; documentation and Git publication remain",
           flush=True)

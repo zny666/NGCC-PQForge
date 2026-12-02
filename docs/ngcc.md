@@ -1,7 +1,7 @@
 NGCC 参考实现接入
 ================
 
-接入范围为 119 个候选：41 个 KEM、34 个签名、9 个密钥交换和 35 个哈希。逐项来源与固定提交见 `metadata/ngcc/candidates.json`。当前 585 个官方模块及四个独立实验实例全部编译、加载通过。完整 KAT 记录为 582 个 PASS、四个官方 Phoenix 宽输出参数受限、三个 UVW 修正版待完成。参数状态见 [最新验证记录](../metadata/ngcc/remediation-stage4-verification.json)，本地修复预期的依据见 [KAT 口径](ngcc-kat-policy.md)。
+接入范围为 119 个候选：41 个 KEM、34 个签名、9 个密钥交换和 35 个哈希。逐项来源与固定提交见 `metadata/ngcc/candidates.json`。当前 585 个官方模块及四个独立实验实例全部编译、加载通过。完整 KAT 记录为 582 个 PASS、四个官方 Phoenix 宽输出参数受限、三个 UVW 修正版待完成。参数状态见 [最新验证记录](../tests/results/ngcc/verification.json)，本地修复预期的依据见 [KAT 口径](ngcc-kat-policy.md)。
 
 算法名称与源码目录编号见 [全部候选索引](../vendor/CANDIDATES.md)。`kem/sign/kex/hash` 是算法类别，后面的数字沿用 harness 的候选标识。例如 `kem-01` 是 Aigis-Enc+、`kem-20` 是 MAMBA-Frost、`kem-35` 是 Scloud+；局部构建和性能命令的 `--only`、`--id` 使用这套编号。
 
@@ -42,7 +42,7 @@ cmake --build /path/to/pqforge-build --parallel 4
 
 当前 ARM64 框架回归 15/15，安装后的 CLI 加载全部 589 个模块，KEM、签名、密钥交换和三组哈希流程及独立 C 消费程序验证通过。逐参数结果包含 119 个候选，修正版 UVW 的长时测试收齐后执行最终完成门禁。
 
-当前逐候选、逐参数结果见 `metadata/ngcc/remediation-stage4-verification.json`，表格汇总见 `metadata/ngcc/remediation-stage4-verification.tsv`。正常流程 PASS 的判据含共享秘密一致、签名验签及修改消息拒绝、密钥交换双方结果一致或哈希基本一致性检查。KAT 区分发布记录与本地修复记录，批量验证的未完成项保留为缺项。
+当前逐候选、逐参数结果见 [验证记录](../tests/results/ngcc/verification.json)，表格汇总见 [验证表](../tests/results/ngcc/verification.tsv)。正常流程 PASS 的判据含共享秘密一致、签名验签及修改消息拒绝、密钥交换双方结果一致或哈希基本一致性检查。KAT 区分发布记录与本地修复记录，批量验证的未完成项保留为缺项。
 
 ```sh
 python3 tools/test_ngcc.py --source /path/to/ngcc \

@@ -26,7 +26,7 @@ Ubuntu 可安装 `build-essential cmake libssl-dev libgmp-dev libmpfr-dev python
 
 构建后可用 `/tmp/pqforge-build/pqforge ngcc list vendor/ngcc` 列举全部模块，或用 `ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so` 执行一组 KEM 完整流程。四个官方 Phoenix 宽输出参数仍返回明确受限错误，实验实例通过独立名称标识。UVW 修正版源码已提供，当前完整验收状态见逐参数验证总表。
 
-`upstream.json` 保存来源提交和逐文件摘要，CMake 与批量构建入口都会核对。`PQFORGE_NGCC_SOURCE` 指定包含候选适配代码的完整基线快照；`PQFORGE_OPT_SOURCE` 指定目标架构优化快照，默认按构建目标选择 `vendor/ngcc-opt-aarch64` 或 `vendor/ngcc-opt-x86_64`。优化快照的架构必须与构建目标匹配。Scloud+、Frost 的公共源码统一读取 `vendor/ngcc/`，目录迁移来源见 `metadata/source-layout.json`。
+`upstream.json` 保存来源提交和逐文件摘要，CMake 与批量构建入口都会核对。`PQFORGE_NGCC_SOURCE` 指定包含候选适配代码的完整基线快照；`PQFORGE_OPT_SOURCE` 指定目标架构优化快照，默认按构建目标选择 `vendor/ngcc-opt-aarch64` 或 `vendor/ngcc-opt-x86_64`。优化快照的架构必须与构建目标匹配。Scloud+、Frost 的公共源码统一读取 `vendor/ngcc/`，目录迁移来源见 `vendor/source-layout.json`。
 
 AArch64 当前后端为 NEON，需要 Advanced SIMD 与 AES 扩展；x86_64 当前后端为 AVX2，需要 AVX2、AES-NI、BMI2、POPCNT 以及 OS 向量寄存器状态支持。RISC-V 的优化目标选定 RVA23（用户态采用 RVA23U64 要求），实现待开发；`riscv64` 的处理器名称只用于识别平台，启用 RVA23 后端前还需验证工具链和实际扩展能力。
 
@@ -68,7 +68,7 @@ cmake --build /tmp/pqforge-asan --parallel 4
 ctest --test-dir /tmp/pqforge-asan --output-on-failure
 ```
 
-验证结果证明的是固定实现的兼容性与执行行为。上游采样/译码仍有公开的侧信道问题，本次集成没有声称消除这些问题；来源与实现状态见 `metadata/scloudplus.json`。
+验证结果证明的是固定实现的兼容性与执行行为。上游采样/译码仍有公开的侧信道问题，本次集成没有声称消除这些问题；来源与实现状态见 [候选源码元数据](../vendor/ngcc/kem-35/pqforge/metadata.json)。
 
 **安装与外部程序集成**
 

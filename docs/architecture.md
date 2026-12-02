@@ -235,11 +235,12 @@ PQForge/
   integrations/openssl/  Provider
   tools/                 CLI
   tests/                 KAT、差分、API和回归
+    results/             功能验证与源码交付证据
   benchmarks/            性能结果、原始样本与证据
     ngcc/<target>/       按实测目标区分的参考性能
     ngcc-opt-<target>/   对应架构优化及同接口scalar对照
     data/<target>/       原始样本、环境和摘要
-  metadata/              参数、版本、来源、许可证与状态
+  metadata/              候选清单与性能采集规则
   docs/                  API、集成、评测方法与设计
 ```
 
@@ -261,7 +262,7 @@ PQForge/
 
 M0包含Provider接口契约；M3的KEYMGMT/KEM与EVP基准首版已经实现并完成本地验证。算法目录可以展示待接入项，但只有实现和验证完成的项才报告为可执行。
 
-当前已提供两算法五参数的 C API、CLI、Provider、KAT、native/EVP互操作与后端验证，Scloud+ 复用固定上游的 NEON/AVX2。实现来源、原语差异、授权状态和测试范围记录在 `metadata/` 与验证报告中。自研优化、RVV与密钥文件容器按后续里程碑推进。
+当前已提供两算法五参数的 C API、CLI、Provider、KAT、native/EVP互操作与后端验证，Scloud+ 复用固定上游的 NEON/AVX2。实现来源、原语差异和授权状态记录在 `vendor/` 的候选源码目录中，测试范围记录在 `tests/results/` 的验证报告中。自研优化、RVV与密钥文件容器按后续里程碑推进。
 
 **官方接口依据**
 

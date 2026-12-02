@@ -19,4 +19,4 @@
 
 本轮实施状态：四参数的 OpenSSL 原语对照各 129 个用例全部通过，共 516 个；框架正常签名与验签、异常输入控制全部通过。四参数的独立 AddressSanitizer 访问检查、重复播种签名一致性，以及 OpenSSL 扩展实现的完整确定性流程对照全部通过。打包工具要求全部收据与模块摘要匹配才集成。实验版使用固定标签 `PRF`、`R`、`THASH`；这三个标签分别对应伪随机函数、消息随机化、树节点哈希。AddressSanitizer 检查关闭 Darwin 泄漏检测。
 
-来源与参数清单见 `vendor/ngcc/` 的来源清单；当前验证结果见 [逐参数证据](../metadata/ngcc/remediation-stage4-verification.json)及 [KAT 口径](ngcc-kat-policy.md)。历史诊断日志保存在本地缓存。
+来源与参数清单见 `vendor/ngcc/` 的来源清单；当前验证结果见 [逐参数证据](../tests/results/ngcc/verification.json)及 [KAT 口径](ngcc-kat-policy.md)。历史诊断日志保存在本地缓存。
