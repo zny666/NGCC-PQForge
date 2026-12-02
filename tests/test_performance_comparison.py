@@ -30,7 +30,8 @@ class ComparisonTests(unittest.TestCase):
             self.assertEqual(len({(r["candidate_id"], r["parameter"], r["backend"], r["api"]) for r in rows}), 589)
             self.assertEqual({r["backend"] for r in rows}, {"Reference_Implementation"})
             self.assertEqual({r["api"] for r in rows}, {"reference"})
-            self.assertFalse((Path(output) / "ngcc-opt-aarch64").exists())
+            with (Path(output) / "ngcc-opt-aarch64/comparison.csv").open() as file:
+                self.assertEqual(list(csv.DictReader(file)), [])
             self.assertFalse((Path(output) / "ngcc-opt-x86_64").exists())
             for old in ("COMPARISON.md", "comparison.csv", "optimized", "results"):
                 self.assertFalse((Path(output) / old).exists())
