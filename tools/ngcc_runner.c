@@ -4,6 +4,21 @@
 #include <string.h>
 #include <dirent.h>
 #include <limits.h>
+#include <stdint.h>
+#include <time.h>
+#include <errno.h>
+
+typedef struct {
+    const char *operation[40];
+    uint64_t ns[40];
+    unsigned count;
+} measurements;
+static uint64_t monotonic_ns(void)
+{
+    struct timespec t;
+    if (clock_gettime(CLOCK_MONOTONIC, &t)) { perror("clock_gettime"); exit(2); }
+    return (uint64_t)t.tv_sec * UINT64_C(1000000000) + (uint64_t)t.tv_nsec;
+}
 
 static PQF_BUFFER alloc_buffer(size_t n)
 {
@@ -16,7 +31,17 @@ static void release(PQF_BUFFER *b)
     pqf_cleanse(b->data, b->capacity); free(b->data);
 }
 #define CHECK(call) do { status = (call); if (status) { fprintf(stderr, "%s: %s\n", #call, pqf_error_string(status)); goto done; } } while (0)
-static int selftest(PQF_NGCC *c, const PQF_NGCC_INFO *i)
+#define MEASURE(name, call) do { \
+    uint64_t started = timing ? monotonic_ns() : 0; \
+    status = (call); \
+    if (timing) { \
+        if (timing->count >= 40) { status = PQF_ERR_INTERNAL; goto done; } \
+        timing->operation[timing->count] = (name); \
+        timing->ns[timing->count++] = monotonic_ns() - started; \
+    } \
+    if (status) { fprintf(stderr, "%s: %s\n", #call, pqf_error_string(status)); goto done; } \
+} while (0)
+static int selftest(PQF_NGCC *c, const PQF_NGCC_INFO *i, measurements *timing, size_t message_bytes)
 {
     int status = 0;
     PQF_BUFFER pk = alloc_buffer(i->pk_bytes), sk = alloc_buffer(i->sk_bytes);
@@ -27,27 +52,27 @@ static int selftest(PQF_NGCC *c, const PQF_NGCC_INFO *i)
     PQF_BUFFER sta = alloc_buffer(i->state_a_bytes), stb = alloc_buffer(i->state_b_bytes);
     PQF_BUFFER messages[17] = {{0}};
     for (unsigned j = 0; j < 17; ++j) messages[j] = alloc_buffer(i->message_bytes);
-    unsigned char bytes[56];
-    for (size_t j = 0; j < sizeof(bytes); ++j) bytes[j] = (unsigned char)j;
-    PQF_BUFFER message = {bytes, sizeof(bytes), sizeof(bytes)};
+    PQF_BUFFER message = alloc_buffer(message_bytes);
+    message.length = message_bytes;
+    for (size_t j = 0; j < message_bytes; ++j) message.data[j] = (unsigned char)j;
     if (i->type == PQF_NGCC_KEM || i->type == PQF_NGCC_SIGNATURE) {
-        CHECK(pqf_ngcc_keygen(c, &pk, &sk));
+        MEASURE("keygen", pqf_ngcc_keygen(c, &pk, &sk));
         if (i->type == PQF_NGCC_KEM) {
-            CHECK(pqf_ngcc_encaps(c, &pk, &ct, &ss));
-            CHECK(pqf_ngcc_decaps(c, &sk, &ct, &received));
+            MEASURE("encaps", pqf_ngcc_encaps(c, &pk, &ct, &ss));
+            MEASURE("decaps", pqf_ngcc_decaps(c, &sk, &ct, &received));
             if (!ss.length || ss.length != received.length || memcmp(ss.data, received.data, ss.length)) {
                 status = PQF_ERR_INTERNAL; goto done;
             }
         } else {
-            CHECK(pqf_ngcc_sign(c, &sk, &message, &sig));
-            CHECK(pqf_ngcc_verify(c, &pk, &message, &sig));
+            MEASURE("sign", pqf_ngcc_sign(c, &sk, &message, &sig));
+            MEASURE("verify", pqf_ngcc_verify(c, &pk, &message, &sig));
             message.data[0] ^= 0x80;
             if (pqf_ngcc_verify(c, &pk, &message, &sig) == PQF_OK) {
                 fprintf(stderr, "modified message accepted\n"); status = PQF_ERR_KEY; goto done;
             }
         }
     } else if (i->type == PQF_NGCC_HASH) {
-        CHECK(pqf_ngcc_hash(c, &message, 8 * message.length, &digest));
+        MEASURE("hash", pqf_ngcc_hash(c, &message, 8 * message.length, &digest));
         CHECK(pqf_ngcc_hash(c, &message, 8 * message.length, &digest2));
         if (!digest.length || digest.length != digest2.length || memcmp(digest.data, digest2.data, digest.length)) {
             status = PQF_ERR_INTERNAL; goto done;
@@ -56,31 +81,111 @@ static int selftest(PQF_NGCC *c, const PQF_NGCC_INFO *i)
         CHECK(pqf_ngcc_hash(c, &message, 8 * message.length, &digest2));
         if (!memcmp(digest.data, digest2.data, digest.length)) { status = PQF_ERR_INTERNAL; goto done; }
     } else if (i->type == PQF_NGCC_KEX) {
-        CHECK(pqf_ngcc_kex_init(c, 1, &pk, &sk, &sta));
-        CHECK(pqf_ngcc_kex_init(c, 0, &pkb, &skb, &stb));
+        uint64_t protocol_started = timing ? monotonic_ns() : 0;
+        MEASURE("init_a", pqf_ngcc_kex_init(c, 1, &pk, &sk, &sta));
+        MEASURE("init_b", pqf_ngcc_kex_init(c, 0, &pkb, &skb, &stb));
         const PQF_BUFFER *last_a = NULL, *last_b = NULL;
         unsigned need = i->passes < 3 ? 3 : i->passes;
         for (unsigned pass = 1; pass <= need; ++pass) {
             int finished = 0, a = pass & 1;
+            uint64_t pass_started = timing ? monotonic_ns() : 0;
             status = pqf_ngcc_kex_pass(c, pass, a ? &sk : &skb, a ? &pkb : &pk,
                 &messages[pass - 1], a ? &sta : &stb, &messages[pass], &finished);
             if (status == PQF_ERR_UNAVAILABLE && pass > i->passes) { status = 0; break; }
             if (status) goto done;
+            if (timing) {
+                static const char *names[17] = {NULL, "pass_1", "pass_2", "pass_3", "pass_4",
+                    "pass_5", "pass_6", "pass_7", "pass_8", "pass_9", "pass_10", "pass_11",
+                    "pass_12", "pass_13", "pass_14", "pass_15", "pass_16"};
+                timing->operation[timing->count] = names[pass];
+                timing->ns[timing->count++] = monotonic_ns() - pass_started;
+            }
             if (a) last_a = &messages[pass]; else last_b = &messages[pass];
             if (finished) {
                 if (pass != i->passes) { status = PQF_ERR_INTERNAL; goto done; }
                 break;
             }
         }
-        CHECK(pqf_ngcc_kex_derive(c, 1, &sk, &pkb, last_b, &sta, &ss));
-        CHECK(pqf_ngcc_kex_derive(c, 0, &skb, &pk, last_a, &stb, &received));
+        MEASURE("derive_a", pqf_ngcc_kex_derive(c, 1, &sk, &pkb, last_b, &sta, &ss));
+        MEASURE("derive_b", pqf_ngcc_kex_derive(c, 0, &skb, &pk, last_a, &stb, &received));
+        if (timing) {
+            timing->operation[timing->count] = "complete_protocol";
+            timing->ns[timing->count++] = monotonic_ns() - protocol_started;
+        }
         if (!ss.length || ss.length != received.length || memcmp(ss.data, received.data, ss.length)) status = PQF_ERR_INTERNAL;
     } else status = PQF_ERR_ALGORITHM;
 done:
     release(&pk); release(&sk); release(&ct); release(&ss); release(&received); release(&sig);
     release(&digest); release(&digest2); release(&pkb); release(&skb); release(&sta); release(&stb);
+    release(&message);
     for (unsigned j = 0; j < 17; ++j) release(&messages[j]);
     return status;
+}
+static void json_string(FILE *out, const char *s)
+{
+    fputc('"', out);
+    for (const unsigned char *p = (const unsigned char *)s; *p; ++p) {
+        if (*p == '"' || *p == '\\') { fputc('\\', out); fputc(*p, out); }
+        else if (*p < 32) fprintf(out, "\\u%04x", *p);
+        else fputc(*p, out);
+    }
+    fputc('"', out);
+}
+static int speed(const char *module, const char *samples_text, const char *output, const char *bytes_text)
+{
+    char *end = NULL;
+    errno = 0;
+    unsigned long samples = strtoul(samples_text, &end, 10);
+    if (errno || !*samples_text || *end || samples < 1 || samples > 10000) return 2;
+    errno = 0;
+    unsigned long bytes = strtoul(bytes_text, &end, 10);
+    if (errno || !*bytes_text || *end || bytes < 1 || bytes > 16777216) return 2;
+    PQF_NGCC *ctx = NULL;
+    int status = pqf_ngcc_open(module, NULL, &ctx);
+    if (status) return 1;
+    PQF_NGCC_INFO info;
+    pqf_ngcc_info(ctx, &info);
+    measurements *rows = calloc(samples, sizeof(*rows));
+    if (!rows) { pqf_ngcc_close(ctx); return 2; }
+    /* Warm-up and all comparisons run before emitting a successful result. */
+    status = selftest(ctx, &info, NULL, bytes);
+    for (unsigned long sample = 0; !status && sample < samples; ++sample) {
+        unsigned char seed[48];
+        for (unsigned j = 0; j < sizeof(seed); ++j)
+            seed[j] = (unsigned char)(j + ((uint64_t)sample >> ((j % 8) * 8)));
+        status = pqf_ngcc_seed(ctx, seed, sizeof(seed));
+        if (!status) status = selftest(ctx, &info, &rows[sample], bytes);
+        pqf_cleanse(seed, sizeof(seed));
+    }
+    if (!status) {
+        FILE *out = fopen(output, "w");
+        if (!out) { perror(output); status = PQF_ERR_INTERNAL; }
+        else {
+            fprintf(out, "{\"schema\":1,\"validation\":\"pass\",\"scope\":\"pqforge-reference-api\","
+                    "\"unit\":\"ns\",\"cycles\":null,\"worker_threads\":1,\"id\":");
+            json_string(out, info.id);
+            fputs(",\"instance\":", out); json_string(out, info.instance);
+            fputs(",\"actual_backend\":", out); json_string(out, info.variant);
+            fprintf(out, ",\"type\":%u,\"message_bytes\":%lu,\"message_bits\":%lu,\"samples\":%lu,"
+                    "\"measurements\":[", info.type, bytes, bytes * 8, samples);
+            for (unsigned long sample = 0; sample < samples; ++sample) {
+                fputs(sample ? ",{" : "{", out);
+                for (unsigned j = 0; j < rows[sample].count; ++j) {
+                    if (j) fputc(',', out);
+                    json_string(out, rows[sample].operation[j]);
+                    fprintf(out, ":%llu", (unsigned long long)rows[sample].ns[j]);
+                }
+                fputc('}', out);
+            }
+            fputs("]}\n", out);
+            int write_failed = ferror(out);
+            if (fclose(out) || write_failed) status = PQF_ERR_INTERNAL;
+        }
+    }
+    if (status) fprintf(stderr, "Benchmark validation failed: %s\n", pqf_error_string(status));
+    free(rows);
+    pqf_ngcc_close(ctx);
+    return status ? 1 : 0;
 }
 static int print_info(const char *path)
 {
@@ -126,9 +231,12 @@ static int list(const char *root)
 }
 int pqf_ngcc_cli(int argc, char **argv)
 {
+    if (argc == 6 && !strcmp(argv[1], "speed"))
+        return speed(argv[2], argv[3], argv[4], argv[5]);
     if (argc != 3 || (strcmp(argv[1], "info") && strcmp(argv[1], "test") && strcmp(argv[1], "list"))) {
         fprintf(stderr, "Usage: pqforge ngcc info|test /absolute/path/to/reference-module.so\n"
-                        "       pqforge ngcc list /absolute/path/to/ngcc-module-root\n"); return 2;
+                        "       pqforge ngcc list /absolute/path/to/ngcc-module-root\n"
+                        "       pqforge ngcc speed module.so samples output.json message_bytes\n"); return 2;
     }
     if (!strcmp(argv[1], "list")) return list(argv[2]);
     if (!strcmp(argv[1], "info")) return print_info(argv[2]);
@@ -137,7 +245,7 @@ int pqf_ngcc_cli(int argc, char **argv)
     if (status) { fprintf(stderr, "LOAD_FAIL %s: %s\n", argv[2], pqf_error_string(status)); return 1; }
     PQF_NGCC_INFO info;
     pqf_ngcc_info(ctx, &info);
-    status = selftest(ctx, &info);
+    status = selftest(ctx, &info, NULL, 56);
     printf("RESULT %s %s %s scope=pqforge-reference-api\n", info.id, info.instance, status ? "FAIL" : "PASS");
     pqf_ngcc_close(ctx);
     return status ? 1 : 0;
