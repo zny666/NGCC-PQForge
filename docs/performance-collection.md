@@ -39,3 +39,10 @@ Apple M4 Pro/macOS 共 10 个性能核、4 个能效核。公开 affinity 接口
 ## 发布数据
 
 运行输出包含原始样本、JSON/CSV 汇总、状态表及进程恢复记录。正式仓库保留必要原始样本、统计表、环境和源码/二进制摘要；完整日志、逐次检查点、进程信息及失效测量留在本地缓存。数据入口见 [benchmarks](../benchmarks/README.md)。
+
+`tools/publish_benchmark_results.py` 仅接受已完成且恢复了验证进程的运行目录；检查参数覆盖与原始样本摘要后导出正式数据：
+
+```sh
+python3 tools/publish_benchmark_results.py \
+  --source /tmp/pqforge-performance --output benchmarks/results/<date>-macos-reference
+```
