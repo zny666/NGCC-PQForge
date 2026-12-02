@@ -3,6 +3,8 @@ NGCC 参考实现接入
 
 接入范围为 119 个候选：41 个 KEM、34 个签名、9 个密钥交换和 35 个哈希。逐项来源与固定提交见 `metadata/ngcc/candidates.json`。当前 585 个官方模块及四个独立实验实例全部编译、加载通过。完整 KAT 记录为 582 个 PASS、四个官方 Phoenix 宽输出参数受限、三个 UVW 修正版待完成。参数状态见 [最新验证记录](../metadata/ngcc/remediation-stage4-verification.json)，本地修复预期的依据见 [KAT 口径](ngcc-kat-policy.md)。
 
+算法名称与源码目录编号见 [全部候选索引](../vendor/CANDIDATES.md)。`kem/sign/kex/hash` 是算法类别，后面的数字沿用 harness 的候选标识。例如 `kem-01` 是 Aigis-Enc+、`kem-20` 是 MAMBA-Frost、`kem-35` 是 Scloud+；局部构建和性能命令的 `--only`、`--id` 使用这套编号。
+
 实现基于 `ngcc-harness` 的参考源码和逐参数构建规则，固定提交 `455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999`。PQForge 自己提供 C 库接口、模块加载、随机状态隔离、命令入口、批量构建与验证工具。修订后的算法源码、构建规则、作者声明和 KAT 摘要清单直接纳入 `vendor/ngcc/`；编译产物由用户本机构建。源码来源、摘要和待验收修订分别记录在该目录的 `upstream.json`、`pqforge-source-promotion.json`、`pending-source-revisions.json`。本轮采用参考实现和常规 `-O2`，没有开发新的 SIMD 或密码内核优化。
 
 **构建**
@@ -16,7 +18,7 @@ cmake -S . -B /path/to/pqforge-build -DCMAKE_BUILD_TYPE=Release
 cmake --build /path/to/pqforge-build --parallel 4
 ```
 
-默认使用仓库内的 NGCC、Scloud+ 和 Frost 源码，见 `docs/build.md`。原有外部源码参数继续支持，显式设置 `PQFORGE_NGCC_SOURCE` 为空可关闭四类参考接口。新候选目前通过 `pqf_ngcc_*` 接口调用，OpenSSL Provider 尚未注册全部新候选。
+默认使用仓库内 `vendor/ngcc/` 的统一基线源码，以及对应目标的架构优化源码，见 [构建说明](build.md)。`PQFORGE_NGCC_SOURCE` 可指定包含候选适配代码的完整基线快照，`PQFORGE_OPT_SOURCE` 指定匹配构建目标的优化快照。新候选目前通过 `pqf_ngcc_*` 接口调用，OpenSSL Provider 尚未注册全部新候选。
 
 `build_ngcc.py` 构建所有纳入候选的参数模块，逐项保存完整日志、退出码、模块路径、架构和编译选项。`--only kem-01 sign-01` 可用于局部复测。修改编译选项或兼容头后使用 `--rebuild`，避免 make 复用旧对象。构建和测试默认持续运行；官方 KAT 驱动由批量测试工具传入 `--timeout 0`。
 
