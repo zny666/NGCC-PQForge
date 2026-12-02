@@ -35,7 +35,7 @@ macOS 采集使用临时 `caffeinate -i` 阻止空闲睡眠。强制睡眠通过
 
 [参考表](../benchmarks/ngcc/aarch64/COMPARISON.md) 保留 589 个参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。成功操作统计为 1,698 行，CSV 加上未测量状态共 1,707 行。
 
-采集范围由 `metadata/ngcc/optimization-queue.json` 中的 `performance_collection` 决定，个别模块由 `performance_excluded_modules` 排除。UVW 签名三参数以及 TRINE-512 的 Balanced、ShortSig 两参数不采集性能，保留源码与功能验证。排除项样本数为 0；其他 TRINE 参数继续测量。
+候选默认纳入采集；`metadata/ngcc/performance-policy.json` 仅记录例外，通过 `performance_collection` 排除候选，通过 `performance_excluded_modules` 排除个别模块。UVW 签名三参数以及 TRINE-512 的 Balanced、ShortSig 两参数不采集性能，保留源码与功能验证。排除项样本数为 0；其他 TRINE 参数继续测量。
 
 表格展示均值 / 中位数，单位 ms。CSV 保存全部操作的均值、中位数、P95、样本标准差、最大/最小值与样本数，单位 µs。未测量与受限项耗时为空。实验参数独立标识。
 

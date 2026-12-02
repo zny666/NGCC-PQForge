@@ -20,7 +20,7 @@ class BatchTests(unittest.TestCase):
 
     def test_trine_exclusion_is_parameter_specific(self):
         queue = json.loads((Path(__file__).resolve().parents[1] /
-                            "metadata/ngcc/optimization-queue.json").read_text())
+                            "metadata/ngcc/performance-policy.json").read_text())
         candidates, modules = batch.performance_exclusions(queue), batch.module_performance_exclusions(queue)
         self.assertEqual(set(modules), {"sign-30/lib/libTRINE-512-Balanced.so",
                                        "sign-30/lib/libTRINE-512-ShortSig.so"})
@@ -37,11 +37,10 @@ class BatchTests(unittest.TestCase):
 
     def test_uvw_source_candidate_is_excluded_from_performance(self):
         queue = json.loads((Path(__file__).resolve().parents[1] /
-                            "metadata/ngcc/optimization-queue.json").read_text())
+                            "metadata/ngcc/performance-policy.json").read_text())
         self.assertEqual(set(batch.performance_exclusions(queue)), {"sign-32"})
         row = next(r for r in queue["candidates"] if r["id"] == "sign-32")
-        self.assertEqual(row["optimization_status"], "excluded")
-        self.assertEqual(row["native_baseline_requirement"], "not required")
+        self.assertFalse(row["performance_collection"])
         inventory = json.loads((Path(__file__).resolve().parents[1] /
                                 "metadata/ngcc/candidates.json").read_text())
         self.assertTrue(next(r for r in inventory["candidates"] if r["id"] == "sign-32")["included"])

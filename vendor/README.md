@@ -42,7 +42,7 @@ of every distributed input. The build checks those hashes. Author notices and
 required precomputed source tables are retained. Generated objects, libraries,
 local source symlinks and build logs are not versioned.
 
-`metadata/source-layout.json` records byte-identical deduplication, moved
+`vendor/source-layout.json` records byte-identical deduplication, moved
 inputs and original snapshot identities. Scloud+ KAT text inputs are now at
 `ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/`.
 Unique ancillary upstream build files and author notes are retained in
@@ -62,6 +62,11 @@ Frozen KAT digest manifests are distributed. The harness regenerates vectors
 from source and compares those digests, so the large original text files are
 not required for ordinary replay of NGCC modules. Scloud+ native API tests use
 the retained text inputs. Local repaired KAT provenance is retained in
-`metadata/ngcc/` and the generation tools. The experimental profiles use their
+`tests/results/ngcc/` and the generation tools. The experimental profiles use their
 separate local KAT workflow rather than claiming compatibility with the
 original guarded profiles.
+
+Candidate integration metadata lives with its source under
+`<candidate>/pqforge/metadata.json` where available. These descriptors retain
+source pins, author/license status and implementation limitations; the shared
+candidate inventory remains in `metadata/ngcc/candidates.json`.

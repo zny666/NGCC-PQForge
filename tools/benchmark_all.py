@@ -285,7 +285,7 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--provider-path", type=Path, required=True)
     parser.add_argument("--policy", type=Path, default=Path(__file__).resolve().parent.parent /
-                        "metadata/ngcc/optimization-queue.json")
+                        "metadata/ngcc/performance-policy.json")
     parser.add_argument("--collector-update-reason",
                         help="Permit an attributed collector policy update; measured binaries and inputs must match")
     a = parser.parse_args()

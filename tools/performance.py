@@ -164,7 +164,7 @@ def main():
                 raise ValueError("baseline always uses the reference API")
             binary = (build / "pqforge-ngcc").resolve(strict=True)
             inventory = json.loads((ROOT / "metadata/ngcc/candidates.json").read_text())
-            queue = json.loads((ROOT / "metadata/ngcc/optimization-queue.json").read_text())
+            queue = json.loads((ROOT / "metadata/ngcc/performance-policy.json").read_text())
             jobs, evidence = baseline_jobs(args.modules.resolve(), inventory, queue, args.id, args.parameter)
         else:
             binary = (build / "pqforge").resolve(strict=True)
