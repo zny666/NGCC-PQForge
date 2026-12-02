@@ -6,6 +6,8 @@ PQForge（后量子工坊）面向 NGCC 后量子候选方案，提供统一 C A
 
 **当前状态：0.2.0 开发版，核心库、命令行与 OpenSSL KEYMGMT/KEM Provider 已实现。**已接入 Scloud+ 的五组 AES 参数（scalar / NEON / AVX2）和 MAMBA-Frost 的五组 API_PKC AES 参数（scalar），提供算法/后端选择、密钥生成与 raw 导入导出、KEM、原生/EVP 测试和 JSON 性能采样。
 
+全候选参考接入已覆盖 **118 个仍列出且未发现公开撤稿声明的 NGCC 候选**：41 个 KEM、33 个签名、9 个密钥交换、35 个哈希。每个候选至少一组参数通过完整流程，ARM 覆盖 117 个，CTL 三参数在 x86 虚拟机中通过。本轮提供 `pqf_ngcc_*` C API 与 `pqforge ngcc` 命令，采用参考实现，未新增内核优化；OpenSSL Provider 当前注册 Scloud+/Frost。完整步骤与逐参数结果见 [NGCC 接入说明](docs/ngcc.md) 和 [验证清单](metadata/ngcc/verification.tsv)。
+
 构建命令见 [构建与验证](docs/build.md)，调用方式见 [C 示例](examples/kem.c) 与 [仅链接 OpenSSL 的 EVP 示例](examples/evp.c)。当前验证结果与 native/EVP 性能对照见 [0.2 框架报告](docs/verification-20261202.md)，首版结果保留在 [历史报告](docs/verification-20261201.md)。
 
 对象生命周期、raw 密钥格式和失败语义见 [C API 契约](docs/api.md)。
@@ -43,7 +45,7 @@ C API 前缀为 `pqf_`，对象类型前缀为 `PQF_`，已安装的 CMake targe
 2. AVX2 / NEON 优化及同机基线对照。
 3. 可变向量长度的 RVV 实现与目标硬件实测。
 4. OpenSSL KEYMGMT / KEM Provider 与 EVP 基准（已完成首版），后续增加文件编码与应用集成。
-5. 更多 NGCC 方案、语言绑定和应用示例。
+5. 全 NGCC 候选参考接入（已完成每候选至少一参数的流程验证），后续补齐全部参数/KAT、Provider 注册、语言绑定和应用示例。
 
 ## 许可证
 
