@@ -1,6 +1,8 @@
 PQForge 构建与验证
 =================
 
+NGCC 全候选参考接入与四类 C 接口、批量构建及测试步骤见 [NGCC 接入说明](ngcc.md)。
+
 本实现里程碑接入 Scloud+ NGCC-2026 的五组 AES 参数。标量实现与本机对应的 NEON 或 AVX2 后端同时存在，由公共 API 显式选择或自动调度。它们目前调用固定上游的矩阵与编码实现，性能不能归为 PQForge 自研内核的独立收益。
 
 另接入 MAMBA-Frost 五参数的标量参考路径，身份为 `mamba-frost-ngcc2026-{level}-aes-apipkc`。提交包的 SHAKE 名称接口实际使用 API_PKC 的 SM3 pseudoXOF；本库使用 OpenSSL SM3 重现该扩展函数，并用固定摘要核对兼容性。OpenSSL Provider 已实现 KEYMGMT/KEM，可通过 EVP 生成/导入/导出密钥、封装和解封装。原生 SHAKE 变体、Frost SIMD、RVV、文件密钥容器及语言绑定属于后续实现范围。
