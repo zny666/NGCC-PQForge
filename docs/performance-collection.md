@@ -44,5 +44,5 @@ Apple M4 Pro/macOS 共 10 个性能核、4 个能效核。公开 affinity 接口
 
 ```sh
 python3 tools/publish_benchmark_results.py \
-  --source /tmp/pqforge-performance --output benchmarks/results/<date>-macos-reference
+  --source /tmp/pqforge-performance --output benchmarks/results/final
 ```
