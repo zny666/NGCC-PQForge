@@ -1,6 +1,7 @@
 #define _DARWIN_C_SOURCE
 #define _POSIX_C_SOURCE 200809L
 #include "internal.h"
+#include "runner.h"
 #include <openssl/crypto.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -44,11 +45,40 @@ static void cpu_name(char *out, size_t cap)
     out[cap-1] = 0;
 }
 
-static double now_ns(void)
+double pqf_now_ns(void)
 {
     struct timespec t;
     clock_gettime(CLOCK_MONOTONIC, &t);
     return (double)t.tv_sec * 1e9 + t.tv_nsec;
+}
+void pqf_print_measurements(const PQF_IMPL_INFO *info, const char *backend, unsigned samples,
+                             const char *environment, const char *scope, const char *rng, const double *times)
+{
+    struct utsname host = {0}; uname(&host);
+    char cpu[256]; cpu_name(cpu, sizeof(cpu));
+    printf("{\"schema\":1,\"version\":\"%s\",\"algorithm\":\"%s\","
+           "\"requested_backend\":\"%s\",\"actual_backend\":\"%s\","
+           "\"source_commit\":\"%s\",\"architecture\":\"%s\","
+           "\"scope\":\"%s\",\"rng\":\"%s\","
+           "\"threads\":1,\"warmup\":1,\"samples\":%u,\"unit\":\"ns\","
+           "\"public_key_bytes\":%zu,\"ciphertext_bytes\":%zu,\"validation\":\"pass\","
+           "\"compiler\":\"%s\",\"secret_key_bytes\":%zu,\"shared_secret_bytes\":%zu,",
+           pqf_version(), info->name, backend, info->backend, info->source_commit,
+           host.machine, scope, rng, samples, info->public_key_bytes, info->ciphertext_bytes, __VERSION__,
+           info->secret_key_bytes, info->shared_secret_bytes);
+    printf("\"cpu\":"); json_string(cpu);
+    printf(",\"os\":"); json_string(host.sysname);
+    printf(",\"os_release\":"); json_string(host.release);
+    printf(",\"build_type\":"); json_string(PQF_BUILD_TYPE);
+    printf(",\"base_c_flags\":"); json_string(PQF_BUILD_FLAGS);
+    printf(",\"openssl\":"); json_string(OpenSSL_version(OPENSSL_VERSION));
+    printf(",\"environment\":"); json_string(environment);
+    printf(",\"affinity\":\"unbound\",\"cache\":\"fresh key per sample\","
+           "\"scalar_vectorization\":\"disabled\",\"hardware_cycles\":null,\"measurements\":[");
+    for (unsigned i = 0; i < samples; ++i)
+        printf("%s{\"keygen\":%.0f,\"encaps\":%.0f,\"decaps\":%.0f}",
+               i ? "," : "", times[3*i], times[3*i+1], times[3*i+2]);
+    puts("]}");
 }
 static const char *option(int argc, char **argv, const char *key, const char *fallback)
 {
@@ -71,45 +101,22 @@ static int speed(const char *name, const char *backend, unsigned samples, const 
     /* Warmup and validation use the same complete API path as timed calls. */
     if (pqf_selftest(name, backend, 1)) goto buffers;
     for (unsigned i = 0; i < samples; ++i) {
-        double start = now_ns();
+        double start = pqf_now_ns();
         status = pqf_key_generate(kem, &key);
-        times[3*i] = now_ns()-start;
+        times[3*i] = pqf_now_ns()-start;
         if (status || pqf_opctx_new(kem, key, &op)) goto buffers;
-        start = now_ns();
+        start = pqf_now_ns();
         status = pqf_kem_encapsulate(op, ct, info.ciphertext_bytes, ss, info.shared_secret_bytes);
-        times[3*i+1] = now_ns()-start;
+        times[3*i+1] = pqf_now_ns()-start;
         if (status) goto buffers;
-        start = now_ns();
+        start = pqf_now_ns();
         status = pqf_kem_decapsulate(op, ct, info.ciphertext_bytes, received, info.shared_secret_bytes);
-        times[3*i+2] = now_ns()-start;
+        times[3*i+2] = pqf_now_ns()-start;
         if (status || CRYPTO_memcmp(ss, received, info.shared_secret_bytes)) goto buffers;
         pqf_opctx_free(op); op = NULL; pqf_key_free(key); key = NULL;
     }
-    struct utsname host = {0}; uname(&host);
-    char cpu[256]; cpu_name(cpu, sizeof(cpu));
-    printf("{\"schema\":1,\"version\":\"%s\",\"algorithm\":\"%s\","
-           "\"requested_backend\":\"%s\",\"actual_backend\":\"%s\","
-           "\"source_commit\":\"%s\",\"architecture\":\"%s\","
-           "\"scope\":\"native-api\",\"rng\":\"OpenSSL RAND_bytes\","
-           "\"threads\":1,\"warmup\":1,\"samples\":%u,\"unit\":\"ns\","
-           "\"public_key_bytes\":%zu,\"ciphertext_bytes\":%zu,\"validation\":\"pass\","
-           "\"compiler\":\"%s\",\"secret_key_bytes\":%zu,\"shared_secret_bytes\":%zu,",
-           pqf_version(), info.name, backend, info.backend, info.source_commit,
-           host.machine, samples, info.public_key_bytes, info.ciphertext_bytes, __VERSION__,
-           info.secret_key_bytes, info.shared_secret_bytes);
-    printf("\"cpu\":"); json_string(cpu);
-    printf(",\"os\":"); json_string(host.sysname);
-    printf(",\"os_release\":"); json_string(host.release);
-    printf(",\"build_type\":"); json_string(PQF_BUILD_TYPE);
-    printf(",\"base_c_flags\":"); json_string(PQF_BUILD_FLAGS);
-    printf(",\"openssl\":"); json_string(OpenSSL_version(OPENSSL_VERSION));
-    printf(",\"environment\":"); json_string(environment);
-    printf(",\"affinity\":\"unbound\",\"cache\":\"fresh key per sample\","
-           "\"scalar_vectorization\":\"disabled\",\"hardware_cycles\":null,\"measurements\":[");
-    for (unsigned i = 0; i < samples; ++i)
-        printf("%s{\"keygen\":%.0f,\"encaps\":%.0f,\"decaps\":%.0f}",
-               i ? "," : "", times[3*i], times[3*i+1], times[3*i+2]);
-    puts("]}"); result = 0;
+    pqf_print_measurements(&info, backend, samples, environment, "native-api", "OpenSSL RAND_bytes", times);
+    result = 0;
 buffers:
     if (ss) { pqf_cleanse(ss, info.shared_secret_bytes); free(ss); }
     if (received) { pqf_cleanse(received, info.shared_secret_bytes); free(received); }
@@ -120,11 +127,27 @@ done:
 }
 int main(int argc, char **argv)
 {
-    if (argc < 2) {
-        fprintf(stderr, "Usage: pqforge list|info|test|speed [--algorithm NAME] [--backend auto|scalar|neon|avx2] [--samples N]\n");
-        return 2;
+    if (argc < 2 || !strcmp(argv[1], "--help")) {
+        fprintf(stderr, "Usage: pqforge list|info|test|speed [--algorithm NAME] [--backend auto|scalar|neon|avx2|rvv]\n"
+                "       test|speed [--api native|evp] [--provider-path DIRECTORY]\n"
+                "       speed [--samples N] [--environment LABEL]\n");
+        return argc < 2 ? 2 : 0;
+    }
+    const char *allowed[] = {"--algorithm", "--backend", "--samples", "--environment", "--api", "--provider-path"};
+    for (int i = 2; i < argc; i += 2) {
+        size_t j;
+        for (j = 0; j < sizeof(allowed)/sizeof(allowed[0]); ++j) if (!strcmp(argv[i], allowed[j])) break;
+        if (j == sizeof(allowed)/sizeof(allowed[0]) || i+1 >= argc || !strncmp(argv[i+1], "--", 2)) {
+            fprintf(stderr, "Unknown option or missing value: %s\n", argv[i]); return 2;
+        }
+        for (int k = 2; k < i; k += 2)
+            if (!strcmp(argv[i], argv[k])) { fprintf(stderr, "Duplicate option: %s\n", argv[i]); return 2; }
+        if ((!strcmp(argv[i], "--samples") || !strcmp(argv[i], "--environment")) && strcmp(argv[1], "speed")) {
+            fprintf(stderr, "%s is only valid for speed\n", argv[i]); return 2;
+        }
     }
     if (!strcmp(argv[1], "list")) {
+        if (argc != 2) { fprintf(stderr, "list takes no options\n"); return 2; }
         for (size_t i = 0; i < pqf_impl_count(); ++i) {
             PQF_IMPL_INFO info; pqf_impl_info(i, &info);
             printf("%s backend=%s available=%s pk=%zu sk=%zu ct=%zu ss=%zu\n",
@@ -133,10 +156,17 @@ int main(int argc, char **argv)
         }
         return 0;
     }
-    const char *name = option(argc, argv, "--algorithm", "scloudplus-ngcc2026-128-aes");
+    PQF_IMPL_INFO first;
+    const char *default_name = pqf_impl_info(0, &first) == PQF_OK ? first.name : NULL;
+    const char *name = option(argc, argv, "--algorithm", default_name);
     const char *backend = option(argc, argv, "--backend", "auto");
+    const char *api = option(argc, argv, "--api", "native");
+    const char *provider_path = option(argc, argv, "--provider-path", NULL);
+    if (strcmp(api, "native") && strcmp(api, "evp")) { fprintf(stderr, "Unknown API: %s\n", api); return 2; }
+    if (provider_path && strcmp(api, "evp")) { fprintf(stderr, "--provider-path requires --api evp\n"); return 2; }
     if (!name || !backend) return 2;
     if (!strcmp(argv[1], "info")) {
+        if (strcmp(api, "native")) { fprintf(stderr, "info queries the native registry\n"); return 2; }
         PQF_LIBCTX *lib = pqf_libctx_new(NULL); PQF_KEM *kem = NULL;
         int rc = pqf_kem_fetch(lib, name, backend, &kem);
         if (!rc) { PQF_IMPL_INFO info; pqf_kem_info(kem, &info); printf("%s actual_backend=%s source=%s\n", info.name, info.backend, info.source_commit); }
@@ -144,6 +174,7 @@ int main(int argc, char **argv)
         pqf_kem_free(kem); pqf_libctx_free(lib); return rc ? 1 : 0;
     }
     if (!strcmp(argv[1], "test")) {
+        if (!strcmp(api, "evp")) return pqf_evp_run(name, backend, 4, "unspecified", provider_path, 0);
         int rc = pqf_selftest(name, backend, 4);
         printf("%s %s backend=%s: %s\n", rc ? "FAIL" : "PASS", name, backend, pqf_error_string(rc));
         return rc ? 1 : 0;
@@ -155,6 +186,7 @@ int main(int argc, char **argv)
         if (end == text || *end || !n || n > 100000) return 2;
         const char *environment = option(argc, argv, "--environment", "unspecified");
         if (!environment) return 2;
+        if (!strcmp(api, "evp")) return pqf_evp_run(name, backend, (unsigned)n, environment, provider_path, 1);
         return speed(name, backend, (unsigned)n, environment);
     }
     fprintf(stderr, "Unknown command: %s\n", argv[1]); return 2;

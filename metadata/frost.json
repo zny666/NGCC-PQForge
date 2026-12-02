@@ -10,6 +10,7 @@
   "license": "No repository-wide or Frost-specific license found at this commit. Submission auxiliary code includes ICCS usage notices. Upstream rights are separate from PQForge's Apache-2.0 license.",
   "backends": ["scalar"],
   "levels": [128, 192, 256, 384, 512],
+  "entrypoints": ["native C API", "OpenSSL KEYMGMT/KEM Provider"],
   "status": "experimental integration",
   "kat": "Reconstruct ten canonical submission records and compare SHA-256 to kem-20/kat.sha256; blank separators dropped as specified in api/README.md.",
   "primitive_adapter": "PQForge implements the byte-aligned SM3(input||counter_be32) pseudoXOF using OpenSSL. The external SHAKE-named shim calls this adapter.",

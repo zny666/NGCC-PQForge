@@ -30,6 +30,10 @@ jobs:
           cmake --build consumer
           consumer/kem_example
           consumer/kem_example mamba-frost-ngcc2026-128-aes-apipkc
+          consumer/evp_example "$RUNNER_TEMP/pqforge-install/lib/ossl-modules"
+          consumer/evp_example "$RUNNER_TEMP/pqforge-install/lib/ossl-modules" mamba-frost-ngcc2026-128-aes-apipkc
+          "$RUNNER_TEMP/pqforge-install/bin/pqforge" test --api evp \
+            --provider-path "$RUNNER_TEMP/pqforge-install/lib/ossl-modules"
       - name: Sanitizers
         run: |
           cmake -S . -B asan -G Ninja -DCMAKE_BUILD_TYPE=Debug -DPQFORGE_SANITIZE=ON \

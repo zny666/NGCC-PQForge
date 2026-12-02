@@ -61,6 +61,10 @@ PQF_API int pqf_key_export_public(const PQF_KEY *key, uint8_t *out,
 PQF_API int pqf_key_export_private(const PQF_KEY *key, uint8_t *out,
                                    size_t capacity, size_t *written);
 PQF_API void pqf_key_free(PQF_KEY *key);
+/* Retain an immutable key; identity and private-key presence are queryable. */
+PQF_API int pqf_key_up_ref(PQF_KEY *key);
+PQF_API int pqf_key_info(const PQF_KEY *key, PQF_IMPL_INFO *info);
+PQF_API int pqf_key_has_private(const PQF_KEY *key);
 /* An operation retains its algorithm, library context, and immutable key. */
 PQF_API int pqf_opctx_new(PQF_KEM *kem, PQF_KEY *key, PQF_OPCTX **out);
 PQF_API void pqf_opctx_free(PQF_OPCTX *op);

@@ -9,10 +9,11 @@
   "status": "experimental integration",
   "backends": ["scalar", "neon", "avx2"],
   "levels": [128, 192, 256, 384, 512],
+  "entrypoints": ["native C API", "OpenSSL KEYMGMT/KEM Provider"],
   "known_limitations": [
     "Upstream samplers and codecs are not claimed constant-time.",
     "NEON and AVX2 matrix/AES kernels are upstream implementations, not new PQForge optimization results.",
-    "RVV and the OpenSSL Provider are not implemented."
+    "RVV is not implemented."
   ],
   "review": "https://ngcc.dev/reports/kem-35.html"
 }

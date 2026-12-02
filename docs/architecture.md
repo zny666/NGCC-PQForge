@@ -1,7 +1,7 @@
 PQForge 顶层设计
 ===================
 
-日期：2026-12-01。项目名为 PQForge（后量子工坊）。本文保留完整目标架构；首版已实现的 API 以 `include/pqforge/crypto.h` 为准，交付范围见 `docs/build.md`。
+更新：2026-12-02。项目名为 PQForge（后量子工坊）。本文保留完整目标架构；已实现的 API 以 `include/pqforge/crypto.h` 为准，交付范围见 `docs/build.md`，Provider 契约见 `docs/provider.md`。
 
 目标是一个可链接、可选择算法和实现、可接入 OpenSSL、可复现评测的 NGCC 密码库。首批算法建议为 Scloud+ 与 MAMBA-Frost；架构为后续模格 KEM、签名和密钥交换预留独立接口。
 
@@ -142,7 +142,7 @@ AES-NI 加速 AES 与软件 AES 属于同一原语的不同实现。把 AES 矩�
 
 **7. OpenSSL 集成**
 
-基于 OpenSSL 3.x Provider 接口，首版验证目标建议固定为 OpenSSL 3.5.x，随后扩大实际测试过的兼容版本。
+已基于 OpenSSL 3.x Provider 接口实现 KEYMGMT/KEM，当前本地验证版本为 macOS OpenSSL 3.6.5 与 Linux x86 OpenSSL 3.0.13。
 
 KEM Provider 最少需要：
 
@@ -152,9 +152,9 @@ KEM Provider 最少需要：
 
 KEYMGMT 与对应 KEM 在同一个 Provider 内共享密钥对象表示。Provider 调用核心库，不包含另一个算法实现副本。
 
-应用使用 `EVP_PKEY` 和 `EVP_PKEY_encapsulate` / `EVP_PKEY_decapsulate`。通过 OpenSSL 属性查询选择 `provider=pqforge`；后端选择拟通过自定义 `OSSL_PARAM`（暂定 `pqforge-backend`）传递，并提供实际后端查询。该参数为本项目设计，不是 OpenSSL 内置参数。
+应用使用 `EVP_PKEY` 和 `EVP_PKEY_encapsulate` / `EVP_PKEY_decapsulate`。通过 OpenSSL 属性查询选择 `provider=pqforge`；后端通过已实现的自定义 `OSSL_PARAM` `pqforge-backend` 传递，`pqforge-actual-backend` 查询实际后端。参数定义在 `include/pqforge/provider.h`。
 
-Provider 创建核心 LIBCTX 时接入宿主随机源；如使用宿主 EVP 的 AES/SHAKE，明确指定基础原语来源，避免回到本 Provider 产生递归查询。
+Provider 通过 `OSSL_LIB_CTX_new_child()` 创建与宿主 Provider 集合关联的子上下文，以 `RAND_bytes_ex()` 接入宿主随机服务，再注入核心 LIBCTX；宿主随机服务不可用时明确失败。Frost 的 SM3 原语适配仍使用核心实现既有的 OpenSSL 调用路径。
 
 OpenSSL 接入首先完成 EVP 层的密钥与 KEM 互操作、功能和评测。TLS 集成另需协议组标识、协商与线格式支持；Provider 能调用 KEM并不自动建立 TLS 支持。签名 Provider 和文件编码适配随后按独立里程碑推进。
 
@@ -253,9 +253,9 @@ PQForge/
 | M3：OpenSSL | KEYMGMT/KEM Provider、原生与EVP互操作、EVP完整基准 |
 | M4：扩展 | 其他NGCC KEM/签名、语言绑定、编码适配与应用示例 |
 
-M0即包含Provider接口契约；M3进行实际实现。优先通过一个参数集贯通调用、导入导出和测试，再扩展该方案其余参数集。算法目录可以展示待接入项，但只有实现和验证完成的项才报告为可执行。
+M0包含Provider接口契约；M3的KEYMGMT/KEM与EVP基准首版已经实现并完成本地验证。算法目录可以展示待接入项，但只有实现和验证完成的项才报告为可执行。
 
-首版已提供两算法五参数的 C API、CLI、KAT 与后端验证，Scloud+ 复用固定上游的 NEON/AVX2。实现来源、原语差异、授权状态和测试范围记录在 `metadata/` 与验证报告中。自研优化、RVV、Provider 与密钥文件容器按后续里程碑推进。
+当前已提供两算法五参数的 C API、CLI、Provider、KAT、native/EVP互操作与后端验证，Scloud+ 复用固定上游的 NEON/AVX2。实现来源、原语差异、授权状态和测试范围记录在 `metadata/` 与验证报告中。自研优化、RVV与密钥文件容器按后续里程碑推进。
 
 **官方接口依据**
 

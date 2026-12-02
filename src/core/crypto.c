@@ -9,7 +9,7 @@ struct pqf_kem { atomic_uint refs; PQF_LIBCTX *ctx; const PQF_IMPL *impl; };
 struct pqf_key { atomic_uint refs; const PQF_IMPL *impl; uint8_t *pk, *sk; };
 struct pqf_opctx { PQF_KEM *kem; PQF_KEY *key; };
 
-const char *pqf_version(void) { return "0.1.0-dev"; }
+const char *pqf_version(void) { return PQF_VERSION; }
 const char *pqf_error_string(int e)
 {
     switch (e) {
@@ -62,7 +62,8 @@ int pqf_kem_fetch(PQF_LIBCTX *ctx, const char *name, const char *backend, PQF_KE
         found = 1;
         if (!strcmp(backend, "auto")) {
             if (pqf_backend_available(impl->info.backend) &&
-                (!chosen || strcmp(impl->info.backend, "scalar"))) chosen = impl;
+                (!chosen || (!strcmp(chosen->info.backend, "scalar") &&
+                             strcmp(impl->info.backend, "scalar")))) chosen = impl;
         } else if (!strcmp(backend, impl->info.backend) && pqf_backend_available(backend)) chosen = impl;
     }
     if (!chosen) return found ? PQF_ERR_UNAVAILABLE : PQF_ERR_ALGORITHM;
@@ -155,6 +156,20 @@ void pqf_key_free(PQF_KEY *key)
         free(key->pk); free(key);
     }
 }
+int pqf_key_up_ref(PQF_KEY *key)
+{
+    if (!key) return PQF_ERR_ARGUMENT;
+    atomic_fetch_add(&key->refs, 1);
+    return PQF_OK;
+}
+int pqf_key_info(const PQF_KEY *key, PQF_IMPL_INFO *info)
+{
+    if (!key || !info) return PQF_ERR_ARGUMENT;
+    *info = key->impl->info;
+    info->available = pqf_backend_available(info->backend);
+    return PQF_OK;
+}
+int pqf_key_has_private(const PQF_KEY *key) { return key && key->sk != NULL; }
 int pqf_opctx_new(PQF_KEM *kem, PQF_KEY *key, PQF_OPCTX **out)
 {
     if (!out) return PQF_ERR_ARGUMENT;

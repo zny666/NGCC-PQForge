@@ -130,9 +130,11 @@ int main(void)
     PQF_LIBCTX *lib = pqf_libctx_new(NULL);
     PQF_KEM *kem = NULL;
     REQUIRE(lib);
+    PQF_IMPL_INFO first; REQUIRE(pqf_impl_info(0, &first) == PQF_OK);
+    const char *name = first.name;
     REQUIRE(pqf_kem_fetch(lib, "unknown", "auto", &kem) == PQF_ERR_ALGORITHM && !kem);
-    REQUIRE(pqf_kem_fetch(lib, "scloudplus-ngcc2026-128-aes", "rvv", &kem) == PQF_ERR_UNAVAILABLE && !kem);
-    REQUIRE(pqf_kem_fetch(lib, "scloudplus-ngcc2026-128-aes", "typo", &kem) == PQF_ERR_UNAVAILABLE && !kem);
+    REQUIRE(pqf_kem_fetch(lib, name, "rvv", &kem) == PQF_ERR_UNAVAILABLE && !kem);
+    REQUIRE(pqf_kem_fetch(lib, name, "typo", &kem) == PQF_ERR_UNAVAILABLE && !kem);
     REQUIRE(pqf_impl_info(pqf_impl_count(), NULL) == PQF_ERR_ARGUMENT);
     REQUIRE(pqf_key_generate(NULL, NULL) == PQF_ERR_ARGUMENT);
     for (size_t i = 0; i < pqf_impl_count(); ++i) {
@@ -147,11 +149,11 @@ int main(void)
     }
     PQF_CONFIG config = {failing, NULL};
     PQF_LIBCTX *bad = pqf_libctx_new(&config);
-    REQUIRE(pqf_kem_fetch(bad, "scloudplus-ngcc2026-128-aes", "auto", &kem) == PQF_OK);
+    REQUIRE(pqf_kem_fetch(bad, name, "auto", &kem) == PQF_OK);
     PQF_KEY *key = NULL;
     REQUIRE(pqf_key_generate(kem, &key) == PQF_ERR_RANDOM && !key);
     pqf_kem_free(kem); pqf_libctx_free(bad);
-    REQUIRE(pqf_kem_fetch(lib, "scloudplus-ngcc2026-128-aes", "scalar", &kem) == PQF_OK);
+    REQUIRE(pqf_kem_fetch(lib, name, "scalar", &kem) == PQF_OK);
     REQUIRE(pqf_key_generate(kem, &key) == PQF_OK);
     PQF_IMPL_INFO info; pqf_kem_info(kem, &info);
     uint8_t *sk = malloc(info.secret_key_bytes); size_t n;
@@ -166,8 +168,7 @@ int main(void)
     pqf_cleanse(sk, n); free(sk);
     pqf_key_free(key); pqf_kem_free(kem); pqf_libctx_free(lib);
     pthread_t threads[4];
-    const char *thread_names[4] = {"scloudplus-ngcc2026-128-aes", "scloudplus-ngcc2026-128-aes",
-                                  "scloudplus-ngcc2026-128-aes", "scloudplus-ngcc2026-128-aes"};
+    const char *thread_names[4] = {name, name, name, name};
     for (size_t i = 0; i < pqf_impl_count(); ++i) {
         PQF_IMPL_INFO candidate; REQUIRE(pqf_impl_info(i, &candidate) == PQF_OK);
         if (candidate.available && !strncmp(candidate.name, "mamba-frost-", 12)) {

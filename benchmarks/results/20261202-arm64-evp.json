@@ -1,0 +1,3314 @@
+{
+  "schema": 1,
+  "timestamp_utc": "2026-12-02T02:53:08.979708+00:00",
+  "base_git_commit": "60e24f29037fbc27accbfcd6686886e1862a7015",
+  "source_fingerprint_sha256": "7777df0459d651f48fcd736a41e2376ae3199a20306d97c0e8b12dd4c7116f92",
+  "source_files_sha256": {
+    "CMakeLists.txt": "ad11180ac697544c09d4988127ad34d56867690d0321c8cc21b390f9126230e4",
+    "cmake/PQForgeConfig.cmake.in": "453d343133006fd28b6fec0ed3d51fd72b5d44a28ae58dbd3e6269787fbc961b",
+    "cmake/pqforge.pc.in": "95d73968936ac5cb1aa3587c15c68fdfdaa5aa7df16902adaf9d86aadebaf216",
+    "examples/CMakeLists.txt": "830a6e2af684aa66f6c6692b9d265cef8e4b7feea6625c913a7398f88e7b0d92",
+    "examples/evp.c": "42066e0b04a26f1a4574517fe61afa06c4bf75d8d6df43caf52c2d63fa24c2fa",
+    "examples/kem.c": "93d5aeeecd99c1dbb67538385f88d41d7f5f1ad09daaf87bf993e8a5d2e4c7c7",
+    "include/pqforge/crypto.h": "ca2af9ac150e9663b42f3e5df495325a5007bcca5ee4c7a33abe7bdbb9723688",
+    "include/pqforge/provider.h": "1ab21b3217ea0941518920f2551b5a2b3c3e7768b82c6e7e29cdeaee6f580337",
+    "integrations/openssl/provider.c": "cf61568b38139fe8a8ce5a7cbbf309b97a2fc52e5e96b711a75580120b6650f6",
+    "src/algorithms/frost_bridge.c": "0da3b50c581b826272697776621d48ef34c253b2825425e69a6dca63b23d9302",
+    "src/algorithms/scloud_bridge.c": "9366dc3940491e40e557f8dcd012a164927fccae1f566c64e372b42e7404dca5",
+    "src/core/crypto.c": "8fecfb7040e09988f67181c3053b9b15545a0b4506b5a137bcdbfb987a0fac88",
+    "src/core/internal.h": "be91a051c5ec473d326cc553f484c6c843f60dde13ab4b31b24930792665bd2b",
+    "src/core/platform.c": "bec641c4d3bb72ba7d2e66f4e4cb49d55e9943a17d627add52bb7e204ff9ea00",
+    "tests/selftest.c": "cd8e579537cb186c0ff494d2690626d09c461ee99bc350e71f381fe3c34540b8",
+    "tests/test_api.c": "b2b6f93dd87b4d7ef246e63db8114ae2261a123c381e72ab201f02f3484dc459",
+    "tests/test_frost_kat.c": "5a107c5712c829e1808981067a0968ac977704294840750666dc06778e51d546",
+    "tests/test_kat.c": "b3f5cc0ce0ae0eea0b555d2ead599f06efd48b2f860f709a815dad328a139886",
+    "tests/test_provider.c": "f8955ffe369d895ab6dffb08a014995033d21ae8c0cb1cb9521051ed188fde98",
+    "tools/benchmark.py": "2a6b47cf1e8911eeabb5388e2472ecbca34ae462e0dd5784a6c106efca85d214",
+    "tools/evp_runner.c": "248ba0c0b8f17a233058526885da913145b81b6d308fcdce7896949c66ce8dd9",
+    "tools/pqforge.c": "0635c33dab23386ac59aa154c3387a85e28c0433a13079cdcfb7b74ed1b16efa",
+    "tools/runner.h": "f1a601a2affdb3cacfe6bc50706b9da477609113499dcaf50ff5d7f74c84d803"
+  },
+  "binary_sha256": "925f9c8c6ac28c2269c59c48579e2a2a00820268ad109e38ac0b01b31da34ca1",
+  "libraries_sha256": {
+    "libpqf_frost_128_scalar.dylib": "7ff1c0ea30e7fb017d66fb4c0c39b86a0508cd1bb0e2952370df18c667121eb1",
+    "libpqf_frost_192_scalar.dylib": "5fe6cb69e7eb1d883b8073535636a97b7cb1375fdb67565ae9cd6ce61f7b4a6a",
+    "libpqf_frost_256_scalar.dylib": "a040f5110c79660d7814ea1d11eb21e861387e01db00e5a6e4e41d0f3c422bee",
+    "libpqf_frost_384_scalar.dylib": "0c9037479e7354d272c376528580f312a9fc3041a5bcdbccb6c08e27429537bb",
+    "libpqf_frost_512_scalar.dylib": "36acca775e8325bb7e75ae62181f5cfb282440c997eda031f193033055c7ebd4",
+    "libpqf_scloud_128_neon.dylib": "d530c450b8cc9c3bff9fc28f62f813bc8876ee7e8894fc51e62fbb27ec673641",
+    "libpqf_scloud_128_scalar.dylib": "e05ab70f1d30f6ab942f370acf47aa7bd04bf659f128c83dbbe36db0b30f9368",
+    "libpqf_scloud_192_neon.dylib": "56b229e01e67c8625652cf1811c6496177c181018c9d0fa86cf8d69e14599ddd",
+    "libpqf_scloud_192_scalar.dylib": "fdf2d65b510e38700e6ec73d77373370ef929ff2e6f0e76da793fcd7863bc37b",
+    "libpqf_scloud_256_neon.dylib": "570f201d391244d88b275e3fe25efe20cf45a55f018c8be0aa9ab6a58977eabd",
+    "libpqf_scloud_256_scalar.dylib": "a76ac83e73f6f8986cec2969c7f10a689872e4ac41e91211a8b55b011743c707",
+    "libpqf_scloud_384_neon.dylib": "1766338c8090b7bdcae7bc2eb0df1ce9235f072dc13499ec63b5b2e2a73963d2",
+    "libpqf_scloud_384_scalar.dylib": "05be293fb5b26cda225024abb814650f58e085a3578aee1f7099df60e3cbbe77",
+    "libpqf_scloud_512_neon.dylib": "455a3b823ba0b19797cbb40bc294fced45c467950abe55e77bfb231432296267",
+    "libpqf_scloud_512_scalar.dylib": "919614fe2f8f23409f21309955036124a16550dac42daed16694d5ec0f6987a9",
+    "libpqforge.0.1.0.dylib": "3eb28261c3c9b87d9c3bec0bf975be16305d8726f234f6b7ee546ed85ed8d6e6",
+    "libpqforge.0.2.0.dylib": "948dc8e81d3da551d472bab62e2b78f9094b7f926d28890a4ee1e3e8ec6083fa",
+    "libpqforge.0.dylib": "948dc8e81d3da551d472bab62e2b78f9094b7f926d28890a4ee1e3e8ec6083fa",
+    "libpqforge.dylib": "948dc8e81d3da551d472bab62e2b78f9094b7f926d28890a4ee1e3e8ec6083fa",
+    "pqforge.dylib": "b904485e197c50abb588d34864a335005e9e08b5bb654e06c16f30602a90ac05",
+    "pqforge.so": "ae5fe78028a6831b84175a6812934f7147e96faa56fcc27f32bebf252528aa81"
+  },
+  "records": [
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "scloudplus-ngcc2026-128-aes",
+      "requested_backend": "scalar",
+      "actual_backend": "scalar",
+      "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 6096,
+      "ciphertext_bytes": 6160,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 7440,
+      "shared_secret_bytes": 16,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 2598000,
+          "encaps": 2621000,
+          "decaps": 2594000
+        },
+        {
+          "keygen": 2618000,
+          "encaps": 2622000,
+          "decaps": 2627000
+        },
+        {
+          "keygen": 2583000,
+          "encaps": 2615000,
+          "decaps": 2601000
+        },
+        {
+          "keygen": 2847000,
+          "encaps": 2605000,
+          "decaps": 2637000
+        },
+        {
+          "keygen": 2796000,
+          "encaps": 2688000,
+          "decaps": 2781000
+        },
+        {
+          "keygen": 2702000,
+          "encaps": 2618000,
+          "decaps": 2607000
+        },
+        {
+          "keygen": 2700000,
+          "encaps": 2626000,
+          "decaps": 2755000
+        },
+        {
+          "keygen": 2646000,
+          "encaps": 2619000,
+          "decaps": 2619000
+        },
+        {
+          "keygen": 2861000,
+          "encaps": 2639000,
+          "decaps": 2630000
+        },
+        {
+          "keygen": 2596000,
+          "encaps": 2616000,
+          "decaps": 2662000
+        },
+        {
+          "keygen": 2632000,
+          "encaps": 2643000,
+          "decaps": 2871000
+        },
+        {
+          "keygen": 2671000,
+          "encaps": 2596000,
+          "decaps": 2624000
+        },
+        {
+          "keygen": 2604000,
+          "encaps": 2846000,
+          "decaps": 2635000
+        },
+        {
+          "keygen": 2626000,
+          "encaps": 2777000,
+          "decaps": 2577000
+        },
+        {
+          "keygen": 2607000,
+          "encaps": 2613000,
+          "decaps": 2627000
+        },
+        {
+          "keygen": 2692000,
+          "encaps": 2636000,
+          "decaps": 2627000
+        },
+        {
+          "keygen": 2588000,
+          "encaps": 2677000,
+          "decaps": 2603000
+        },
+        {
+          "keygen": 2609000,
+          "encaps": 2712000,
+          "decaps": 2610000
+        },
+        {
+          "keygen": 2632000,
+          "encaps": 2645000,
+          "decaps": 2692000
+        },
+        {
+          "keygen": 2833000,
+          "encaps": 2644000,
+          "decaps": 2643000
+        },
+        {
+          "keygen": 2678000,
+          "encaps": 2641000,
+          "decaps": 2774000
+        },
+        {
+          "keygen": 2595000,
+          "encaps": 2690000,
+          "decaps": 2668000
+        },
+        {
+          "keygen": 2658000,
+          "encaps": 2722000,
+          "decaps": 2647000
+        },
+        {
+          "keygen": 2691000,
+          "encaps": 2663000,
+          "decaps": 2814000
+        },
+        {
+          "keygen": 2650000,
+          "encaps": 2621000,
+          "decaps": 2628000
+        },
+        {
+          "keygen": 2645000,
+          "encaps": 2608000,
+          "decaps": 2859000
+        },
+        {
+          "keygen": 2614000,
+          "encaps": 2588000,
+          "decaps": 2665000
+        },
+        {
+          "keygen": 2547000,
+          "encaps": 2674000,
+          "decaps": 2562000
+        },
+        {
+          "keygen": 2598000,
+          "encaps": 2646000,
+          "decaps": 2622000
+        },
+        {
+          "keygen": 2773000,
+          "encaps": 2606000,
+          "decaps": 2628000
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "scloudplus-ngcc2026-128-aes",
+      "requested_backend": "neon",
+      "actual_backend": "neon",
+      "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 6096,
+      "ciphertext_bytes": 6160,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 7440,
+      "shared_secret_bytes": 16,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 101000,
+          "encaps": 93000,
+          "decaps": 87000
+        },
+        {
+          "keygen": 106000,
+          "encaps": 99000,
+          "decaps": 83000
+        },
+        {
+          "keygen": 101000,
+          "encaps": 99000,
+          "decaps": 87000
+        },
+        {
+          "keygen": 105000,
+          "encaps": 96000,
+          "decaps": 84000
+        },
+        {
+          "keygen": 105000,
+          "encaps": 106000,
+          "decaps": 96000
+        },
+        {
+          "keygen": 101000,
+          "encaps": 99000,
+          "decaps": 95000
+        },
+        {
+          "keygen": 115000,
+          "encaps": 98000,
+          "decaps": 84000
+        },
+        {
+          "keygen": 103000,
+          "encaps": 99000,
+          "decaps": 87000
+        },
+        {
+          "keygen": 105000,
+          "encaps": 96000,
+          "decaps": 87000
+        },
+        {
+          "keygen": 109000,
+          "encaps": 100000,
+          "decaps": 88000
+        },
+        {
+          "keygen": 105000,
+          "encaps": 100000,
+          "decaps": 87000
+        },
+        {
+          "keygen": 105000,
+          "encaps": 99000,
+          "decaps": 87000
+        },
+        {
+          "keygen": 105000,
+          "encaps": 99000,
+          "decaps": 88000
+        },
+        {
+          "keygen": 105000,
+          "encaps": 98000,
+          "decaps": 90000
+        },
+        {
+          "keygen": 105000,
+          "encaps": 100000,
+          "decaps": 87000
+        },
+        {
+          "keygen": 111000,
+          "encaps": 133000,
+          "decaps": 104000
+        },
+        {
+          "keygen": 163000,
+          "encaps": 109000,
+          "decaps": 91000
+        },
+        {
+          "keygen": 109000,
+          "encaps": 121000,
+          "decaps": 91000
+        },
+        {
+          "keygen": 138000,
+          "encaps": 96000,
+          "decaps": 87000
+        },
+        {
+          "keygen": 109000,
+          "encaps": 96000,
+          "decaps": 79000
+        },
+        {
+          "keygen": 102000,
+          "encaps": 99000,
+          "decaps": 87000
+        },
+        {
+          "keygen": 106000,
+          "encaps": 89000,
+          "decaps": 83000
+        },
+        {
+          "keygen": 105000,
+          "encaps": 99000,
+          "decaps": 93000
+        },
+        {
+          "keygen": 96000,
+          "encaps": 98000,
+          "decaps": 87000
+        },
+        {
+          "keygen": 105000,
+          "encaps": 99000,
+          "decaps": 81000
+        },
+        {
+          "keygen": 104000,
+          "encaps": 103000,
+          "decaps": 87000
+        },
+        {
+          "keygen": 105000,
+          "encaps": 99000,
+          "decaps": 90000
+        },
+        {
+          "keygen": 106000,
+          "encaps": 102000,
+          "decaps": 87000
+        },
+        {
+          "keygen": 101000,
+          "encaps": 100000,
+          "decaps": 87000
+        },
+        {
+          "keygen": 105000,
+          "encaps": 100000,
+          "decaps": 84000
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "scloudplus-ngcc2026-192-aes",
+      "requested_backend": "scalar",
+      "actual_backend": "scalar",
+      "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 11456,
+      "ciphertext_bytes": 12645,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 13872,
+      "shared_secret_bytes": 24,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 5372000,
+          "encaps": 5698000,
+          "decaps": 5760000
+        },
+        {
+          "keygen": 5527000,
+          "encaps": 5601000,
+          "decaps": 5717000
+        },
+        {
+          "keygen": 5499000,
+          "encaps": 5630000,
+          "decaps": 5651000
+        },
+        {
+          "keygen": 5395000,
+          "encaps": 5645000,
+          "decaps": 5737000
+        },
+        {
+          "keygen": 5671000,
+          "encaps": 5691000,
+          "decaps": 6130000
+        },
+        {
+          "keygen": 5441000,
+          "encaps": 5604000,
+          "decaps": 5644000
+        },
+        {
+          "keygen": 5405000,
+          "encaps": 5599000,
+          "decaps": 5668000
+        },
+        {
+          "keygen": 5403000,
+          "encaps": 5645000,
+          "decaps": 5617000
+        },
+        {
+          "keygen": 5610000,
+          "encaps": 5631000,
+          "decaps": 5659000
+        },
+        {
+          "keygen": 5508000,
+          "encaps": 5694000,
+          "decaps": 5708000
+        },
+        {
+          "keygen": 5490000,
+          "encaps": 5777000,
+          "decaps": 5579000
+        },
+        {
+          "keygen": 5472000,
+          "encaps": 5849000,
+          "decaps": 5716000
+        },
+        {
+          "keygen": 5470000,
+          "encaps": 5667000,
+          "decaps": 5620000
+        },
+        {
+          "keygen": 5628000,
+          "encaps": 5969000,
+          "decaps": 5719000
+        },
+        {
+          "keygen": 5562000,
+          "encaps": 5701000,
+          "decaps": 5761000
+        },
+        {
+          "keygen": 5443000,
+          "encaps": 5775000,
+          "decaps": 5887000
+        },
+        {
+          "keygen": 5381000,
+          "encaps": 5854000,
+          "decaps": 5637000
+        },
+        {
+          "keygen": 5559000,
+          "encaps": 5756000,
+          "decaps": 5603000
+        },
+        {
+          "keygen": 5717000,
+          "encaps": 5844000,
+          "decaps": 5664000
+        },
+        {
+          "keygen": 5442000,
+          "encaps": 5808000,
+          "decaps": 5747000
+        },
+        {
+          "keygen": 5540000,
+          "encaps": 5745000,
+          "decaps": 5777000
+        },
+        {
+          "keygen": 5426000,
+          "encaps": 5725000,
+          "decaps": 5810000
+        },
+        {
+          "keygen": 5441000,
+          "encaps": 5716000,
+          "decaps": 5663000
+        },
+        {
+          "keygen": 5450000,
+          "encaps": 5649000,
+          "decaps": 5724000
+        },
+        {
+          "keygen": 5391000,
+          "encaps": 5624000,
+          "decaps": 5757000
+        },
+        {
+          "keygen": 5385000,
+          "encaps": 5723000,
+          "decaps": 5784000
+        },
+        {
+          "keygen": 5453000,
+          "encaps": 5728000,
+          "decaps": 5665000
+        },
+        {
+          "keygen": 5452000,
+          "encaps": 5679000,
+          "decaps": 5709000
+        },
+        {
+          "keygen": 5467000,
+          "encaps": 5744000,
+          "decaps": 5764000
+        },
+        {
+          "keygen": 5448000,
+          "encaps": 5743000,
+          "decaps": 5732000
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "scloudplus-ngcc2026-192-aes",
+      "requested_backend": "neon",
+      "actual_backend": "neon",
+      "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 11456,
+      "ciphertext_bytes": 12645,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 13872,
+      "shared_secret_bytes": 24,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 231000,
+          "encaps": 220000,
+          "decaps": 218000
+        },
+        {
+          "keygen": 222000,
+          "encaps": 218000,
+          "decaps": 220000
+        },
+        {
+          "keygen": 220000,
+          "encaps": 218000,
+          "decaps": 224000
+        },
+        {
+          "keygen": 221000,
+          "encaps": 218000,
+          "decaps": 220000
+        },
+        {
+          "keygen": 221000,
+          "encaps": 218000,
+          "decaps": 221000
+        },
+        {
+          "keygen": 221000,
+          "encaps": 218000,
+          "decaps": 223000
+        },
+        {
+          "keygen": 224000,
+          "encaps": 227000,
+          "decaps": 220000
+        },
+        {
+          "keygen": 220000,
+          "encaps": 222000,
+          "decaps": 221000
+        },
+        {
+          "keygen": 220000,
+          "encaps": 218000,
+          "decaps": 221000
+        },
+        {
+          "keygen": 223000,
+          "encaps": 226000,
+          "decaps": 222000
+        },
+        {
+          "keygen": 220000,
+          "encaps": 219000,
+          "decaps": 312000
+        },
+        {
+          "keygen": 231000,
+          "encaps": 213000,
+          "decaps": 298000
+        },
+        {
+          "keygen": 247000,
+          "encaps": 218000,
+          "decaps": 220000
+        },
+        {
+          "keygen": 224000,
+          "encaps": 218000,
+          "decaps": 224000
+        },
+        {
+          "keygen": 222000,
+          "encaps": 218000,
+          "decaps": 221000
+        },
+        {
+          "keygen": 220000,
+          "encaps": 221000,
+          "decaps": 220000
+        },
+        {
+          "keygen": 221000,
+          "encaps": 217000,
+          "decaps": 221000
+        },
+        {
+          "keygen": 219000,
+          "encaps": 223000,
+          "decaps": 220000
+        },
+        {
+          "keygen": 220000,
+          "encaps": 230000,
+          "decaps": 220000
+        },
+        {
+          "keygen": 220000,
+          "encaps": 217000,
+          "decaps": 221000
+        },
+        {
+          "keygen": 222000,
+          "encaps": 218000,
+          "decaps": 220000
+        },
+        {
+          "keygen": 220000,
+          "encaps": 218000,
+          "decaps": 221000
+        },
+        {
+          "keygen": 220000,
+          "encaps": 218000,
+          "decaps": 225000
+        },
+        {
+          "keygen": 260000,
+          "encaps": 237000,
+          "decaps": 251000
+        },
+        {
+          "keygen": 230000,
+          "encaps": 211000,
+          "decaps": 223000
+        },
+        {
+          "keygen": 210000,
+          "encaps": 220000,
+          "decaps": 209000
+        },
+        {
+          "keygen": 222000,
+          "encaps": 210000,
+          "decaps": 215000
+        },
+        {
+          "keygen": 220000,
+          "encaps": 216000,
+          "decaps": 221000
+        },
+        {
+          "keygen": 217000,
+          "encaps": 218000,
+          "decaps": 218000
+        },
+        {
+          "keygen": 222000,
+          "encaps": 216000,
+          "decaps": 220000
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "scloudplus-ngcc2026-256-aes",
+      "requested_backend": "scalar",
+      "actual_backend": "scalar",
+      "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 16296,
+      "ciphertext_bytes": 17925,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 19680,
+      "shared_secret_bytes": 32,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 11240000,
+          "encaps": 11520000,
+          "decaps": 11541000
+        },
+        {
+          "keygen": 11200000,
+          "encaps": 11474000,
+          "decaps": 11812000
+        },
+        {
+          "keygen": 11205000,
+          "encaps": 11568000,
+          "decaps": 11749000
+        },
+        {
+          "keygen": 11093000,
+          "encaps": 11645000,
+          "decaps": 11537000
+        },
+        {
+          "keygen": 11073000,
+          "encaps": 11693000,
+          "decaps": 11523000
+        },
+        {
+          "keygen": 11070000,
+          "encaps": 11683000,
+          "decaps": 12465000
+        },
+        {
+          "keygen": 13970000,
+          "encaps": 17355000,
+          "decaps": 15266000
+        },
+        {
+          "keygen": 12638000,
+          "encaps": 15633000,
+          "decaps": 15503000
+        },
+        {
+          "keygen": 12884000,
+          "encaps": 12384000,
+          "decaps": 11518000
+        },
+        {
+          "keygen": 11029000,
+          "encaps": 11413000,
+          "decaps": 11660000
+        },
+        {
+          "keygen": 11201000,
+          "encaps": 11750000,
+          "decaps": 11628000
+        },
+        {
+          "keygen": 11109000,
+          "encaps": 11375000,
+          "decaps": 11553000
+        },
+        {
+          "keygen": 10940000,
+          "encaps": 11480000,
+          "decaps": 11577000
+        },
+        {
+          "keygen": 11211000,
+          "encaps": 11931000,
+          "decaps": 11646000
+        },
+        {
+          "keygen": 11465000,
+          "encaps": 11487000,
+          "decaps": 11636000
+        },
+        {
+          "keygen": 11108000,
+          "encaps": 11629000,
+          "decaps": 11504000
+        },
+        {
+          "keygen": 10941000,
+          "encaps": 11479000,
+          "decaps": 11644000
+        },
+        {
+          "keygen": 11051000,
+          "encaps": 11354000,
+          "decaps": 11632000
+        },
+        {
+          "keygen": 10987000,
+          "encaps": 11513000,
+          "decaps": 11504000
+        },
+        {
+          "keygen": 11047000,
+          "encaps": 11603000,
+          "decaps": 11599000
+        },
+        {
+          "keygen": 10987000,
+          "encaps": 11575000,
+          "decaps": 11535000
+        },
+        {
+          "keygen": 11283000,
+          "encaps": 17135000,
+          "decaps": 13351000
+        },
+        {
+          "keygen": 14076000,
+          "encaps": 13632000,
+          "decaps": 13633000
+        },
+        {
+          "keygen": 11093000,
+          "encaps": 13531000,
+          "decaps": 12123000
+        },
+        {
+          "keygen": 11009000,
+          "encaps": 11475000,
+          "decaps": 11456000
+        },
+        {
+          "keygen": 11006000,
+          "encaps": 11381000,
+          "decaps": 11681000
+        },
+        {
+          "keygen": 11067000,
+          "encaps": 11536000,
+          "decaps": 11534000
+        },
+        {
+          "keygen": 11068000,
+          "encaps": 11501000,
+          "decaps": 11523000
+        },
+        {
+          "keygen": 11104000,
+          "encaps": 11396000,
+          "decaps": 11381000
+        },
+        {
+          "keygen": 10908000,
+          "encaps": 11512000,
+          "decaps": 11623000
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "scloudplus-ngcc2026-256-aes",
+      "requested_backend": "neon",
+      "actual_backend": "neon",
+      "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 16296,
+      "ciphertext_bytes": 17925,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 19680,
+      "shared_secret_bytes": 32,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 492000,
+          "encaps": 521000,
+          "decaps": 514000
+        },
+        {
+          "keygen": 452000,
+          "encaps": 428000,
+          "decaps": 429000
+        },
+        {
+          "keygen": 457000,
+          "encaps": 450000,
+          "decaps": 443000
+        },
+        {
+          "keygen": 466000,
+          "encaps": 471000,
+          "decaps": 404000
+        },
+        {
+          "keygen": 476000,
+          "encaps": 453000,
+          "decaps": 456000
+        },
+        {
+          "keygen": 495000,
+          "encaps": 493000,
+          "decaps": 453000
+        },
+        {
+          "keygen": 490000,
+          "encaps": 519000,
+          "decaps": 477000
+        },
+        {
+          "keygen": 487000,
+          "encaps": 471000,
+          "decaps": 457000
+        },
+        {
+          "keygen": 491000,
+          "encaps": 462000,
+          "decaps": 453000
+        },
+        {
+          "keygen": 472000,
+          "encaps": 468000,
+          "decaps": 448000
+        },
+        {
+          "keygen": 470000,
+          "encaps": 463000,
+          "decaps": 450000
+        },
+        {
+          "keygen": 482000,
+          "encaps": 464000,
+          "decaps": 456000
+        },
+        {
+          "keygen": 528000,
+          "encaps": 490000,
+          "decaps": 486000
+        },
+        {
+          "keygen": 484000,
+          "encaps": 457000,
+          "decaps": 445000
+        },
+        {
+          "keygen": 474000,
+          "encaps": 473000,
+          "decaps": 453000
+        },
+        {
+          "keygen": 477000,
+          "encaps": 461000,
+          "decaps": 452000
+        },
+        {
+          "keygen": 476000,
+          "encaps": 465000,
+          "decaps": 456000
+        },
+        {
+          "keygen": 476000,
+          "encaps": 464000,
+          "decaps": 472000
+        },
+        {
+          "keygen": 494000,
+          "encaps": 472000,
+          "decaps": 500000
+        },
+        {
+          "keygen": 637000,
+          "encaps": 489000,
+          "decaps": 471000
+        },
+        {
+          "keygen": 432000,
+          "encaps": 439000,
+          "decaps": 432000
+        },
+        {
+          "keygen": 458000,
+          "encaps": 446000,
+          "decaps": 442000
+        },
+        {
+          "keygen": 467000,
+          "encaps": 454000,
+          "decaps": 448000
+        },
+        {
+          "keygen": 471000,
+          "encaps": 458000,
+          "decaps": 453000
+        },
+        {
+          "keygen": 472000,
+          "encaps": 458000,
+          "decaps": 451000
+        },
+        {
+          "keygen": 472000,
+          "encaps": 461000,
+          "decaps": 448000
+        },
+        {
+          "keygen": 504000,
+          "encaps": 470000,
+          "decaps": 456000
+        },
+        {
+          "keygen": 480000,
+          "encaps": 463000,
+          "decaps": 455000
+        },
+        {
+          "keygen": 486000,
+          "encaps": 466000,
+          "decaps": 450000
+        },
+        {
+          "keygen": 488000,
+          "encaps": 477000,
+          "decaps": 477000
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "scloudplus-ngcc2026-384-aes",
+      "requested_backend": "scalar",
+      "actual_backend": "scalar",
+      "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 33296,
+      "ciphertext_bytes": 33600,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 40144,
+      "shared_secret_bytes": 48,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 25497000,
+          "encaps": 25697000,
+          "decaps": 26124000
+        },
+        {
+          "keygen": 26399000,
+          "encaps": 26213000,
+          "decaps": 25908000
+        },
+        {
+          "keygen": 25129000,
+          "encaps": 25945000,
+          "decaps": 26223000
+        },
+        {
+          "keygen": 25786000,
+          "encaps": 25939000,
+          "decaps": 26067000
+        },
+        {
+          "keygen": 25621000,
+          "encaps": 25778000,
+          "decaps": 25933000
+        },
+        {
+          "keygen": 25678000,
+          "encaps": 25799000,
+          "decaps": 26647000
+        },
+        {
+          "keygen": 25830000,
+          "encaps": 25912000,
+          "decaps": 26019000
+        },
+        {
+          "keygen": 25619000,
+          "encaps": 25832000,
+          "decaps": 26012000
+        },
+        {
+          "keygen": 25688000,
+          "encaps": 25941000,
+          "decaps": 25688000
+        },
+        {
+          "keygen": 25729000,
+          "encaps": 26679000,
+          "decaps": 25932000
+        },
+        {
+          "keygen": 25503000,
+          "encaps": 25866000,
+          "decaps": 26014000
+        },
+        {
+          "keygen": 26805000,
+          "encaps": 26190000,
+          "decaps": 27122000
+        },
+        {
+          "keygen": 25405000,
+          "encaps": 25780000,
+          "decaps": 25883000
+        },
+        {
+          "keygen": 25545000,
+          "encaps": 26043000,
+          "decaps": 26481000
+        },
+        {
+          "keygen": 26719000,
+          "encaps": 25842000,
+          "decaps": 25828000
+        },
+        {
+          "keygen": 25973000,
+          "encaps": 29996000,
+          "decaps": 48499000
+        },
+        {
+          "keygen": 46800000,
+          "encaps": 31171000,
+          "decaps": 25933000
+        },
+        {
+          "keygen": 25750000,
+          "encaps": 26035000,
+          "decaps": 25889000
+        },
+        {
+          "keygen": 25364000,
+          "encaps": 25868000,
+          "decaps": 25956000
+        },
+        {
+          "keygen": 25817000,
+          "encaps": 25834000,
+          "decaps": 26521000
+        },
+        {
+          "keygen": 25303000,
+          "encaps": 25566000,
+          "decaps": 25626000
+        },
+        {
+          "keygen": 25393000,
+          "encaps": 25821000,
+          "decaps": 25766000
+        },
+        {
+          "keygen": 25729000,
+          "encaps": 26112000,
+          "decaps": 26551000
+        },
+        {
+          "keygen": 25981000,
+          "encaps": 26377000,
+          "decaps": 26808000
+        },
+        {
+          "keygen": 27624000,
+          "encaps": 25898000,
+          "decaps": 26007000
+        },
+        {
+          "keygen": 25315000,
+          "encaps": 25528000,
+          "decaps": 26130000
+        },
+        {
+          "keygen": 25332000,
+          "encaps": 25692000,
+          "decaps": 25775000
+        },
+        {
+          "keygen": 25639000,
+          "encaps": 25638000,
+          "decaps": 25699000
+        },
+        {
+          "keygen": 25790000,
+          "encaps": 26123000,
+          "decaps": 25690000
+        },
+        {
+          "keygen": 25210000,
+          "encaps": 25455000,
+          "decaps": 25654000
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "scloudplus-ngcc2026-384-aes",
+      "requested_backend": "neon",
+      "actual_backend": "neon",
+      "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 33296,
+      "ciphertext_bytes": 33600,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 40144,
+      "shared_secret_bytes": 48,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 1151000,
+          "encaps": 956000,
+          "decaps": 969000
+        },
+        {
+          "keygen": 1173000,
+          "encaps": 954000,
+          "decaps": 965000
+        },
+        {
+          "keygen": 1155000,
+          "encaps": 954000,
+          "decaps": 971000
+        },
+        {
+          "keygen": 1146000,
+          "encaps": 956000,
+          "decaps": 972000
+        },
+        {
+          "keygen": 1153000,
+          "encaps": 957000,
+          "decaps": 971000
+        },
+        {
+          "keygen": 1153000,
+          "encaps": 964000,
+          "decaps": 972000
+        },
+        {
+          "keygen": 1163000,
+          "encaps": 966000,
+          "decaps": 1027000
+        },
+        {
+          "keygen": 1188000,
+          "encaps": 952000,
+          "decaps": 968000
+        },
+        {
+          "keygen": 1147000,
+          "encaps": 960000,
+          "decaps": 966000
+        },
+        {
+          "keygen": 1164000,
+          "encaps": 955000,
+          "decaps": 984000
+        },
+        {
+          "keygen": 1154000,
+          "encaps": 958000,
+          "decaps": 971000
+        },
+        {
+          "keygen": 1145000,
+          "encaps": 959000,
+          "decaps": 985000
+        },
+        {
+          "keygen": 1180000,
+          "encaps": 954000,
+          "decaps": 965000
+        },
+        {
+          "keygen": 1149000,
+          "encaps": 956000,
+          "decaps": 973000
+        },
+        {
+          "keygen": 1150000,
+          "encaps": 957000,
+          "decaps": 985000
+        },
+        {
+          "keygen": 1164000,
+          "encaps": 1057000,
+          "decaps": 967000
+        },
+        {
+          "keygen": 1147000,
+          "encaps": 957000,
+          "decaps": 971000
+        },
+        {
+          "keygen": 1164000,
+          "encaps": 969000,
+          "decaps": 988000
+        },
+        {
+          "keygen": 1225000,
+          "encaps": 968000,
+          "decaps": 966000
+        },
+        {
+          "keygen": 1146000,
+          "encaps": 956000,
+          "decaps": 976000
+        },
+        {
+          "keygen": 1295000,
+          "encaps": 1077000,
+          "decaps": 1011000
+        },
+        {
+          "keygen": 1120000,
+          "encaps": 947000,
+          "decaps": 964000
+        },
+        {
+          "keygen": 1150000,
+          "encaps": 987000,
+          "decaps": 1028000
+        },
+        {
+          "keygen": 1277000,
+          "encaps": 1010000,
+          "decaps": 966000
+        },
+        {
+          "keygen": 1163000,
+          "encaps": 955000,
+          "decaps": 999000
+        },
+        {
+          "keygen": 1285000,
+          "encaps": 1073000,
+          "decaps": 1031000
+        },
+        {
+          "keygen": 1179000,
+          "encaps": 963000,
+          "decaps": 967000
+        },
+        {
+          "keygen": 1177000,
+          "encaps": 971000,
+          "decaps": 996000
+        },
+        {
+          "keygen": 1163000,
+          "encaps": 955000,
+          "decaps": 972000
+        },
+        {
+          "keygen": 1146000,
+          "encaps": 962000,
+          "decaps": 967000
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "scloudplus-ngcc2026-512-aes",
+      "requested_backend": "scalar",
+      "actual_backend": "scalar",
+      "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 48016,
+      "ciphertext_bytes": 48320,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 57872,
+      "shared_secret_bytes": 64,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 52666000,
+          "encaps": 54375000,
+          "decaps": 55400000
+        },
+        {
+          "keygen": 52847000,
+          "encaps": 53156000,
+          "decaps": 52198000
+        },
+        {
+          "keygen": 52015000,
+          "encaps": 52168000,
+          "decaps": 52271000
+        },
+        {
+          "keygen": 53500000,
+          "encaps": 54007000,
+          "decaps": 53072000
+        },
+        {
+          "keygen": 53461000,
+          "encaps": 53298000,
+          "decaps": 53442000
+        },
+        {
+          "keygen": 54224000,
+          "encaps": 53144000,
+          "decaps": 52949000
+        },
+        {
+          "keygen": 52064000,
+          "encaps": 52088000,
+          "decaps": 52418000
+        },
+        {
+          "keygen": 52819000,
+          "encaps": 53223000,
+          "decaps": 54153000
+        },
+        {
+          "keygen": 54872000,
+          "encaps": 54307000,
+          "decaps": 54054000
+        },
+        {
+          "keygen": 52806000,
+          "encaps": 53037000,
+          "decaps": 52861000
+        },
+        {
+          "keygen": 58835000,
+          "encaps": 57574000,
+          "decaps": 53948000
+        },
+        {
+          "keygen": 53163000,
+          "encaps": 52318000,
+          "decaps": 52172000
+        },
+        {
+          "keygen": 52080000,
+          "encaps": 53149000,
+          "decaps": 53600000
+        },
+        {
+          "keygen": 52990000,
+          "encaps": 53865000,
+          "decaps": 53124000
+        },
+        {
+          "keygen": 52324000,
+          "encaps": 52887000,
+          "decaps": 53810000
+        },
+        {
+          "keygen": 52976000,
+          "encaps": 57908000,
+          "decaps": 58637000
+        },
+        {
+          "keygen": 54087000,
+          "encaps": 53798000,
+          "decaps": 54016000
+        },
+        {
+          "keygen": 55191000,
+          "encaps": 53646000,
+          "decaps": 53242000
+        },
+        {
+          "keygen": 53120000,
+          "encaps": 52963000,
+          "decaps": 52653000
+        },
+        {
+          "keygen": 53135000,
+          "encaps": 52444000,
+          "decaps": 52801000
+        },
+        {
+          "keygen": 52249000,
+          "encaps": 52537000,
+          "decaps": 53131000
+        },
+        {
+          "keygen": 53386000,
+          "encaps": 54000000,
+          "decaps": 53297000
+        },
+        {
+          "keygen": 53460000,
+          "encaps": 52642000,
+          "decaps": 52628000
+        },
+        {
+          "keygen": 52791000,
+          "encaps": 53399000,
+          "decaps": 54318000
+        },
+        {
+          "keygen": 54616000,
+          "encaps": 55185000,
+          "decaps": 54846000
+        },
+        {
+          "keygen": 53836000,
+          "encaps": 52927000,
+          "decaps": 53309000
+        },
+        {
+          "keygen": 52659000,
+          "encaps": 53280000,
+          "decaps": 53460000
+        },
+        {
+          "keygen": 52868000,
+          "encaps": 53505000,
+          "decaps": 52899000
+        },
+        {
+          "keygen": 53378000,
+          "encaps": 54199000,
+          "decaps": 52421000
+        },
+        {
+          "keygen": 53013000,
+          "encaps": 85321000,
+          "decaps": 56353000
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "scloudplus-ngcc2026-512-aes",
+      "requested_backend": "neon",
+      "actual_backend": "neon",
+      "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 48016,
+      "ciphertext_bytes": 48320,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 57872,
+      "shared_secret_bytes": 64,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 2478000,
+          "encaps": 1997000,
+          "decaps": 1818000
+        },
+        {
+          "keygen": 2330000,
+          "encaps": 1840000,
+          "decaps": 1928000
+        },
+        {
+          "keygen": 2701000,
+          "encaps": 2114000,
+          "decaps": 1889000
+        },
+        {
+          "keygen": 2391000,
+          "encaps": 1910000,
+          "decaps": 1835000
+        },
+        {
+          "keygen": 2370000,
+          "encaps": 1833000,
+          "decaps": 1943000
+        },
+        {
+          "keygen": 2370000,
+          "encaps": 1839000,
+          "decaps": 1831000
+        },
+        {
+          "keygen": 2417000,
+          "encaps": 1985000,
+          "decaps": 2017000
+        },
+        {
+          "keygen": 2382000,
+          "encaps": 2134000,
+          "decaps": 1914000
+        },
+        {
+          "keygen": 2546000,
+          "encaps": 1926000,
+          "decaps": 2591000
+        },
+        {
+          "keygen": 2768000,
+          "encaps": 2196000,
+          "decaps": 2902000
+        },
+        {
+          "keygen": 3549000,
+          "encaps": 2077000,
+          "decaps": 2272000
+        },
+        {
+          "keygen": 2624000,
+          "encaps": 2047000,
+          "decaps": 2278000
+        },
+        {
+          "keygen": 2829000,
+          "encaps": 1924000,
+          "decaps": 2034000
+        },
+        {
+          "keygen": 2717000,
+          "encaps": 1914000,
+          "decaps": 1969000
+        },
+        {
+          "keygen": 2520000,
+          "encaps": 1945000,
+          "decaps": 1913000
+        },
+        {
+          "keygen": 2342000,
+          "encaps": 1931000,
+          "decaps": 2128000
+        },
+        {
+          "keygen": 2432000,
+          "encaps": 1889000,
+          "decaps": 1833000
+        },
+        {
+          "keygen": 2411000,
+          "encaps": 1987000,
+          "decaps": 1897000
+        },
+        {
+          "keygen": 2334000,
+          "encaps": 1999000,
+          "decaps": 1980000
+        },
+        {
+          "keygen": 2420000,
+          "encaps": 1847000,
+          "decaps": 1873000
+        },
+        {
+          "keygen": 2486000,
+          "encaps": 1927000,
+          "decaps": 1815000
+        },
+        {
+          "keygen": 2485000,
+          "encaps": 1901000,
+          "decaps": 1857000
+        },
+        {
+          "keygen": 2437000,
+          "encaps": 1920000,
+          "decaps": 1845000
+        },
+        {
+          "keygen": 2342000,
+          "encaps": 1867000,
+          "decaps": 1937000
+        },
+        {
+          "keygen": 2303000,
+          "encaps": 1856000,
+          "decaps": 1824000
+        },
+        {
+          "keygen": 2389000,
+          "encaps": 1898000,
+          "decaps": 1839000
+        },
+        {
+          "keygen": 2315000,
+          "encaps": 1887000,
+          "decaps": 1834000
+        },
+        {
+          "keygen": 2498000,
+          "encaps": 1839000,
+          "decaps": 1850000
+        },
+        {
+          "keygen": 2326000,
+          "encaps": 1831000,
+          "decaps": 1885000
+        },
+        {
+          "keygen": 2347000,
+          "encaps": 1840000,
+          "decaps": 1854000
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "mamba-frost-ngcc2026-128-aes-apipkc",
+      "requested_backend": "scalar",
+      "actual_backend": "scalar",
+      "source_commit": "dc66c6cb3c06e75bdea0048e21fa4e13c63f00af",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 5152,
+      "ciphertext_bytes": 5192,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 6736,
+      "shared_secret_bytes": 16,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 3335000,
+          "encaps": 3133000,
+          "decaps": 3253000
+        },
+        {
+          "keygen": 3215000,
+          "encaps": 3164000,
+          "decaps": 3264000
+        },
+        {
+          "keygen": 3224000,
+          "encaps": 3257000,
+          "decaps": 3223000
+        },
+        {
+          "keygen": 3235000,
+          "encaps": 3246000,
+          "decaps": 3254000
+        },
+        {
+          "keygen": 3304000,
+          "encaps": 3300000,
+          "decaps": 3344000
+        },
+        {
+          "keygen": 3280000,
+          "encaps": 3257000,
+          "decaps": 3371000
+        },
+        {
+          "keygen": 3241000,
+          "encaps": 3220000,
+          "decaps": 3286000
+        },
+        {
+          "keygen": 3259000,
+          "encaps": 3166000,
+          "decaps": 3334000
+        },
+        {
+          "keygen": 3195000,
+          "encaps": 3321000,
+          "decaps": 3233000
+        },
+        {
+          "keygen": 3171000,
+          "encaps": 3369000,
+          "decaps": 3310000
+        },
+        {
+          "keygen": 3229000,
+          "encaps": 3239000,
+          "decaps": 3256000
+        },
+        {
+          "keygen": 3188000,
+          "encaps": 3152000,
+          "decaps": 3356000
+        },
+        {
+          "keygen": 3240000,
+          "encaps": 3216000,
+          "decaps": 3284000
+        },
+        {
+          "keygen": 3367000,
+          "encaps": 3464000,
+          "decaps": 3196000
+        },
+        {
+          "keygen": 3183000,
+          "encaps": 3192000,
+          "decaps": 3231000
+        },
+        {
+          "keygen": 3176000,
+          "encaps": 3251000,
+          "decaps": 3528000
+        },
+        {
+          "keygen": 3127000,
+          "encaps": 3136000,
+          "decaps": 3288000
+        },
+        {
+          "keygen": 3337000,
+          "encaps": 3175000,
+          "decaps": 3288000
+        },
+        {
+          "keygen": 3177000,
+          "encaps": 3204000,
+          "decaps": 3370000
+        },
+        {
+          "keygen": 3208000,
+          "encaps": 3196000,
+          "decaps": 3352000
+        },
+        {
+          "keygen": 3174000,
+          "encaps": 3149000,
+          "decaps": 3252000
+        },
+        {
+          "keygen": 3297000,
+          "encaps": 3251000,
+          "decaps": 3219000
+        },
+        {
+          "keygen": 3395000,
+          "encaps": 3185000,
+          "decaps": 3309000
+        },
+        {
+          "keygen": 3389000,
+          "encaps": 3213000,
+          "decaps": 3345000
+        },
+        {
+          "keygen": 3232000,
+          "encaps": 3357000,
+          "decaps": 3360000
+        },
+        {
+          "keygen": 3330000,
+          "encaps": 3238000,
+          "decaps": 3305000
+        },
+        {
+          "keygen": 3212000,
+          "encaps": 3237000,
+          "decaps": 3379000
+        },
+        {
+          "keygen": 3332000,
+          "encaps": 3265000,
+          "decaps": 3247000
+        },
+        {
+          "keygen": 3319000,
+          "encaps": 3282000,
+          "decaps": 3331000
+        },
+        {
+          "keygen": 3380000,
+          "encaps": 3158000,
+          "decaps": 3324000
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "mamba-frost-ngcc2026-192-aes-apipkc",
+      "requested_backend": "scalar",
+      "actual_backend": "scalar",
+      "source_commit": "dc66c6cb3c06e75bdea0048e21fa4e13c63f00af",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 9712,
+      "ciphertext_bytes": 9760,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 11528,
+      "shared_secret_bytes": 24,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 9341000,
+          "encaps": 9152000,
+          "decaps": 9245000
+        },
+        {
+          "keygen": 9260000,
+          "encaps": 9125000,
+          "decaps": 9221000
+        },
+        {
+          "keygen": 9300000,
+          "encaps": 9057000,
+          "decaps": 9126000
+        },
+        {
+          "keygen": 9180000,
+          "encaps": 8978000,
+          "decaps": 9107000
+        },
+        {
+          "keygen": 9216000,
+          "encaps": 8925000,
+          "decaps": 9136000
+        },
+        {
+          "keygen": 9185000,
+          "encaps": 8923000,
+          "decaps": 9177000
+        },
+        {
+          "keygen": 9256000,
+          "encaps": 8928000,
+          "decaps": 9080000
+        },
+        {
+          "keygen": 9247000,
+          "encaps": 8973000,
+          "decaps": 9095000
+        },
+        {
+          "keygen": 9193000,
+          "encaps": 9008000,
+          "decaps": 9087000
+        },
+        {
+          "keygen": 9205000,
+          "encaps": 8956000,
+          "decaps": 9144000
+        },
+        {
+          "keygen": 9223000,
+          "encaps": 9284000,
+          "decaps": 9317000
+        },
+        {
+          "keygen": 9368000,
+          "encaps": 9004000,
+          "decaps": 9230000
+        },
+        {
+          "keygen": 9356000,
+          "encaps": 8979000,
+          "decaps": 9218000
+        },
+        {
+          "keygen": 9304000,
+          "encaps": 8956000,
+          "decaps": 9114000
+        },
+        {
+          "keygen": 9316000,
+          "encaps": 8937000,
+          "decaps": 9127000
+        },
+        {
+          "keygen": 9178000,
+          "encaps": 8959000,
+          "decaps": 9167000
+        },
+        {
+          "keygen": 9326000,
+          "encaps": 8975000,
+          "decaps": 9145000
+        },
+        {
+          "keygen": 9272000,
+          "encaps": 8996000,
+          "decaps": 9151000
+        },
+        {
+          "keygen": 9257000,
+          "encaps": 9005000,
+          "decaps": 9103000
+        },
+        {
+          "keygen": 9207000,
+          "encaps": 8977000,
+          "decaps": 9106000
+        },
+        {
+          "keygen": 9269000,
+          "encaps": 8964000,
+          "decaps": 9081000
+        },
+        {
+          "keygen": 9176000,
+          "encaps": 8907000,
+          "decaps": 9150000
+        },
+        {
+          "keygen": 9288000,
+          "encaps": 8929000,
+          "decaps": 9154000
+        },
+        {
+          "keygen": 9209000,
+          "encaps": 8936000,
+          "decaps": 9170000
+        },
+        {
+          "keygen": 9281000,
+          "encaps": 9002000,
+          "decaps": 9156000
+        },
+        {
+          "keygen": 9321000,
+          "encaps": 8973000,
+          "decaps": 9060000
+        },
+        {
+          "keygen": 9700000,
+          "encaps": 9128000,
+          "decaps": 9415000
+        },
+        {
+          "keygen": 9613000,
+          "encaps": 9307000,
+          "decaps": 9290000
+        },
+        {
+          "keygen": 9529000,
+          "encaps": 9011000,
+          "decaps": 9314000
+        },
+        {
+          "keygen": 9264000,
+          "encaps": 9437000,
+          "decaps": 9190000
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "mamba-frost-ngcc2026-256-aes-apipkc",
+      "requested_backend": "scalar",
+      "actual_backend": "scalar",
+      "source_commit": "dc66c6cb3c06e75bdea0048e21fa4e13c63f00af",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 16776,
+      "ciphertext_bytes": 15552,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 19416,
+      "shared_secret_bytes": 32,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 19506000,
+          "encaps": 18857000,
+          "decaps": 19034000
+        },
+        {
+          "keygen": 19545000,
+          "encaps": 18846000,
+          "decaps": 19011000
+        },
+        {
+          "keygen": 19612000,
+          "encaps": 18802000,
+          "decaps": 19099000
+        },
+        {
+          "keygen": 19576000,
+          "encaps": 18899000,
+          "decaps": 19180000
+        },
+        {
+          "keygen": 19580000,
+          "encaps": 18768000,
+          "decaps": 19046000
+        },
+        {
+          "keygen": 19570000,
+          "encaps": 18897000,
+          "decaps": 18994000
+        },
+        {
+          "keygen": 19535000,
+          "encaps": 18970000,
+          "decaps": 19030000
+        },
+        {
+          "keygen": 19457000,
+          "encaps": 18841000,
+          "decaps": 19081000
+        },
+        {
+          "keygen": 19465000,
+          "encaps": 18877000,
+          "decaps": 19068000
+        },
+        {
+          "keygen": 19555000,
+          "encaps": 18802000,
+          "decaps": 19066000
+        },
+        {
+          "keygen": 19476000,
+          "encaps": 18799000,
+          "decaps": 19083000
+        },
+        {
+          "keygen": 19544000,
+          "encaps": 19116000,
+          "decaps": 19081000
+        },
+        {
+          "keygen": 19543000,
+          "encaps": 18927000,
+          "decaps": 18994000
+        },
+        {
+          "keygen": 19651000,
+          "encaps": 18929000,
+          "decaps": 19045000
+        },
+        {
+          "keygen": 19633000,
+          "encaps": 18787000,
+          "decaps": 19105000
+        },
+        {
+          "keygen": 19481000,
+          "encaps": 18991000,
+          "decaps": 19081000
+        },
+        {
+          "keygen": 19410000,
+          "encaps": 18911000,
+          "decaps": 19010000
+        },
+        {
+          "keygen": 19611000,
+          "encaps": 19181000,
+          "decaps": 19151000
+        },
+        {
+          "keygen": 19894000,
+          "encaps": 19556000,
+          "decaps": 19385000
+        },
+        {
+          "keygen": 20085000,
+          "encaps": 19259000,
+          "decaps": 19905000
+        },
+        {
+          "keygen": 20341000,
+          "encaps": 19251000,
+          "decaps": 19382000
+        },
+        {
+          "keygen": 20256000,
+          "encaps": 19871000,
+          "decaps": 19200000
+        },
+        {
+          "keygen": 19731000,
+          "encaps": 19016000,
+          "decaps": 19402000
+        },
+        {
+          "keygen": 20460000,
+          "encaps": 18964000,
+          "decaps": 19139000
+        },
+        {
+          "keygen": 19875000,
+          "encaps": 19387000,
+          "decaps": 19095000
+        },
+        {
+          "keygen": 19797000,
+          "encaps": 18907000,
+          "decaps": 19099000
+        },
+        {
+          "keygen": 20026000,
+          "encaps": 19300000,
+          "decaps": 19594000
+        },
+        {
+          "keygen": 20098000,
+          "encaps": 19316000,
+          "decaps": 19251000
+        },
+        {
+          "keygen": 20060000,
+          "encaps": 19278000,
+          "decaps": 19494000
+        },
+        {
+          "keygen": 19723000,
+          "encaps": 19167000,
+          "decaps": 19698000
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "mamba-frost-ngcc2026-384-aes-apipkc",
+      "requested_backend": "scalar",
+      "actual_backend": "scalar",
+      "source_commit": "dc66c6cb3c06e75bdea0048e21fa4e13c63f00af",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 25096,
+      "ciphertext_bytes": 37736,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 29032,
+      "shared_secret_bytes": 48,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 45382000,
+          "encaps": 48597000,
+          "decaps": 50367000
+        },
+        {
+          "keygen": 45932000,
+          "encaps": 46712000,
+          "decaps": 46964000
+        },
+        {
+          "keygen": 43669000,
+          "encaps": 47275000,
+          "decaps": 47474000
+        },
+        {
+          "keygen": 44771000,
+          "encaps": 47559000,
+          "decaps": 47358000
+        },
+        {
+          "keygen": 44292000,
+          "encaps": 47778000,
+          "decaps": 48286000
+        },
+        {
+          "keygen": 44722000,
+          "encaps": 48396000,
+          "decaps": 47094000
+        },
+        {
+          "keygen": 43905000,
+          "encaps": 46403000,
+          "decaps": 46825000
+        },
+        {
+          "keygen": 43649000,
+          "encaps": 46707000,
+          "decaps": 46615000
+        },
+        {
+          "keygen": 43469000,
+          "encaps": 46525000,
+          "decaps": 46946000
+        },
+        {
+          "keygen": 43530000,
+          "encaps": 47084000,
+          "decaps": 47713000
+        },
+        {
+          "keygen": 44136000,
+          "encaps": 46055000,
+          "decaps": 46896000
+        },
+        {
+          "keygen": 45006000,
+          "encaps": 48587000,
+          "decaps": 47395000
+        },
+        {
+          "keygen": 43684000,
+          "encaps": 46271000,
+          "decaps": 47656000
+        },
+        {
+          "keygen": 43736000,
+          "encaps": 46920000,
+          "decaps": 49189000
+        },
+        {
+          "keygen": 43952000,
+          "encaps": 46926000,
+          "decaps": 48631000
+        },
+        {
+          "keygen": 44397000,
+          "encaps": 46779000,
+          "decaps": 47138000
+        },
+        {
+          "keygen": 43815000,
+          "encaps": 46064000,
+          "decaps": 48050000
+        },
+        {
+          "keygen": 43205000,
+          "encaps": 46213000,
+          "decaps": 46592000
+        },
+        {
+          "keygen": 43954000,
+          "encaps": 46162000,
+          "decaps": 46545000
+        },
+        {
+          "keygen": 43384000,
+          "encaps": 46391000,
+          "decaps": 49962000
+        },
+        {
+          "keygen": 45741000,
+          "encaps": 47781000,
+          "decaps": 47515000
+        },
+        {
+          "keygen": 43709000,
+          "encaps": 46664000,
+          "decaps": 47105000
+        },
+        {
+          "keygen": 44516000,
+          "encaps": 46386000,
+          "decaps": 46860000
+        },
+        {
+          "keygen": 43406000,
+          "encaps": 46181000,
+          "decaps": 47089000
+        },
+        {
+          "keygen": 44256000,
+          "encaps": 47570000,
+          "decaps": 47383000
+        },
+        {
+          "keygen": 43358000,
+          "encaps": 46008000,
+          "decaps": 46439000
+        },
+        {
+          "keygen": 43104000,
+          "encaps": 46026000,
+          "decaps": 47556000
+        },
+        {
+          "keygen": 91558000,
+          "encaps": 48809000,
+          "decaps": 48109000
+        },
+        {
+          "keygen": 43639000,
+          "encaps": 46298000,
+          "decaps": 47090000
+        },
+        {
+          "keygen": 43558000,
+          "encaps": 47231000,
+          "decaps": 46900000
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "version": "0.2.0-dev",
+      "algorithm": "mamba-frost-ngcc2026-512-aes-apipkc",
+      "requested_backend": "scalar",
+      "actual_backend": "scalar",
+      "source_commit": "dc66c6cb3c06e75bdea0048e21fa4e13c63f00af",
+      "architecture": "arm64",
+      "scope": "evp-api",
+      "rng": "OpenSSL host RAND_bytes_ex",
+      "threads": 1,
+      "warmup": 1,
+      "samples": 30,
+      "unit": "ns",
+      "public_key_bytes": 36432,
+      "ciphertext_bytes": 72944,
+      "validation": "pass",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "secret_key_bytes": 41728,
+      "shared_secret_bytes": 64,
+      "cpu": "Apple M4 Pro",
+      "os": "Darwin",
+      "os_release": "25.5.0",
+      "build_type": "Release",
+      "base_c_flags": " -O3 -DNDEBUG",
+      "openssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "environment": "native",
+      "affinity": "unbound",
+      "cache": "fresh key per sample",
+      "scalar_vectorization": "disabled",
+      "hardware_cycles": null,
+      "measurements": [
+        {
+          "keygen": 78577000,
+          "encaps": 92855000,
+          "decaps": 99953000
+        },
+        {
+          "keygen": 80584000,
+          "encaps": 91491000,
+          "decaps": 93722000
+        },
+        {
+          "keygen": 79951000,
+          "encaps": 93578000,
+          "decaps": 93363000
+        },
+        {
+          "keygen": 80069000,
+          "encaps": 92690000,
+          "decaps": 93286000
+        },
+        {
+          "keygen": 85932000,
+          "encaps": 94991000,
+          "decaps": 93535000
+        },
+        {
+          "keygen": 79423000,
+          "encaps": 92931000,
+          "decaps": 104222000
+        },
+        {
+          "keygen": 91055000,
+          "encaps": 92182000,
+          "decaps": 92699000
+        },
+        {
+          "keygen": 79473000,
+          "encaps": 93586000,
+          "decaps": 94913000
+        },
+        {
+          "keygen": 80072000,
+          "encaps": 93855000,
+          "decaps": 94848000
+        },
+        {
+          "keygen": 79331000,
+          "encaps": 99303000,
+          "decaps": 94378000
+        },
+        {
+          "keygen": 80484000,
+          "encaps": 92487000,
+          "decaps": 93677000
+        },
+        {
+          "keygen": 80871000,
+          "encaps": 92558000,
+          "decaps": 93905000
+        },
+        {
+          "keygen": 79921000,
+          "encaps": 92354000,
+          "decaps": 93541000
+        },
+        {
+          "keygen": 79907000,
+          "encaps": 93030000,
+          "decaps": 93250000
+        },
+        {
+          "keygen": 79356000,
+          "encaps": 92908000,
+          "decaps": 93219000
+        },
+        {
+          "keygen": 79226000,
+          "encaps": 92725000,
+          "decaps": 93463000
+        },
+        {
+          "keygen": 79944000,
+          "encaps": 92747000,
+          "decaps": 93680000
+        },
+        {
+          "keygen": 79326000,
+          "encaps": 93069000,
+          "decaps": 93140000
+        },
+        {
+          "keygen": 79826000,
+          "encaps": 92654000,
+          "decaps": 93458000
+        },
+        {
+          "keygen": 80245000,
+          "encaps": 92511000,
+          "decaps": 93711000
+        },
+        {
+          "keygen": 79986000,
+          "encaps": 92709000,
+          "decaps": 93828000
+        },
+        {
+          "keygen": 80196000,
+          "encaps": 92591000,
+          "decaps": 105808000
+        },
+        {
+          "keygen": 80250000,
+          "encaps": 92791000,
+          "decaps": 94090000
+        },
+        {
+          "keygen": 80421000,
+          "encaps": 92693000,
+          "decaps": 92870000
+        },
+        {
+          "keygen": 80453000,
+          "encaps": 92928000,
+          "decaps": 94148000
+        },
+        {
+          "keygen": 79812000,
+          "encaps": 91884000,
+          "decaps": 94214000
+        },
+        {
+          "keygen": 79652000,
+          "encaps": 93682000,
+          "decaps": 92705000
+        },
+        {
+          "keygen": 78581000,
+          "encaps": 91891000,
+          "decaps": 92361000
+        },
+        {
+          "keygen": 78649000,
+          "encaps": 91596000,
+          "decaps": 92342000
+        },
+        {
+          "keygen": 78160000,
+          "encaps": 91438000,
+          "decaps": 93123000
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "algorithm": "scloudplus-ngcc2026-128-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 2663.0,
+      "median_us": 2638.5,
+      "p95_us": 2847.0,
+      "stdev_us": 82.55698136689468
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-128-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 2650.5666666666666,
+      "median_us": 2637.5,
+      "p95_us": 2777.0,
+      "stdev_us": 55.66753733230596
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-128-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 2662.9666666666667,
+      "median_us": 2629.0,
+      "p95_us": 2859.0,
+      "stdev_us": 81.04680781789781
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-128-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 108.03333333333333,
+      "median_us": 105.0,
+      "p95_us": 138.0,
+      "stdev_us": 12.488569486378012
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-128-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 100.8,
+      "median_us": 99.0,
+      "p95_us": 121.0,
+      "stdev_us": 8.087453032427709
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-128-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 87.83333333333333,
+      "median_us": 87.0,
+      "p95_us": 96.0,
+      "stdev_us": 4.7712019257302405
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-192-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 5481.6,
+      "median_us": 5452.5,
+      "p95_us": 5671.0,
+      "stdev_us": 87.32168036672775
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-192-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 5717.133333333333,
+      "median_us": 5708.5,
+      "p95_us": 5854.0,
+      "stdev_us": 87.00445225759242
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-192-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 5720.3,
+      "median_us": 5716.5,
+      "p95_us": 5887.0,
+      "stdev_us": 102.87694356483078
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-192-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 223.66666666666666,
+      "median_us": 221.0,
+      "p95_us": 247.0,
+      "stdev_us": 9.177684079192925
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-192-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 219.3,
+      "median_us": 218.0,
+      "p95_us": 230.0,
+      "stdev_us": 5.2728975218433805
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-192-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 227.0,
+      "median_us": 221.0,
+      "p95_us": 298.0,
+      "stdev_us": 22.190398669322015
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-256-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 11402.1,
+      "median_us": 11093.0,
+      "p95_us": 13970.0,
+      "stdev_us": 836.2097719822585
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-256-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 12221.433333333334,
+      "median_us": 11552.0,
+      "p95_us": 17135.0,
+      "stdev_us": 1633.7510189603624
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-256-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 12011.233333333334,
+      "median_us": 11625.5,
+      "p95_us": 15266.0,
+      "stdev_us": 1050.9420300733589
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-256-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 483.5333333333333,
+      "median_us": 476.5,
+      "p95_us": 528.0,
+      "stdev_us": 33.75442074070047
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-256-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 467.5333333333333,
+      "median_us": 464.0,
+      "p95_us": 519.0,
+      "stdev_us": 19.754935364722606
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-256-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 456.2333333333333,
+      "median_us": 453.0,
+      "p95_us": 500.0,
+      "stdev_us": 20.67762964694193
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-384-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 26465.766666666666,
+      "median_us": 25683.0,
+      "p95_us": 27624.0,
+      "stdev_us": 3876.0730454963036
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-384-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 26219.0,
+      "median_us": 25883.0,
+      "p95_us": 29996.0,
+      "stdev_us": 1222.269229329413
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-384-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 26812.833333333332,
+      "median_us": 25981.5,
+      "p95_us": 27122.0,
+      "stdev_us": 4111.9534671603415
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-384-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 1172.4,
+      "median_us": 1159.0,
+      "p95_us": 1285.0,
+      "stdev_us": 42.5648389782151
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-384-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 972.1666666666666,
+      "median_us": 957.5,
+      "p95_us": 1073.0,
+      "stdev_us": 34.98677911216862
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-384-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 980.4333333333334,
+      "median_us": 971.5,
+      "p95_us": 1028.0,
+      "stdev_us": 19.881863739275712
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-512-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 53381.03333333333,
+      "median_us": 53066.5,
+      "p95_us": 55191.0,
+      "stdev_us": 1301.3134076991105
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-512-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 54678.333333333336,
+      "median_us": 53289.0,
+      "p95_us": 57908.0,
+      "stdev_us": 5936.851658008258
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-512-aes",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 53582.76666666666,
+      "median_us": 53269.5,
+      "p95_us": 56353.0,
+      "stdev_us": 1347.715095322791
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-512-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 2495.3,
+      "median_us": 2418.5,
+      "p95_us": 2829.0,
+      "stdev_us": 243.60272208433253
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-512-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 1936.6666666666667,
+      "median_us": 1917.0,
+      "p95_us": 2134.0,
+      "stdev_us": 96.57240747261855
+    },
+    {
+      "algorithm": "scloudplus-ngcc2026-512-aes",
+      "backend": "neon",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 1979.5,
+      "median_us": 1893.0,
+      "p95_us": 2591.0,
+      "stdev_us": 243.83102543670944
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-128-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 3258.3666666666663,
+      "median_us": 3237.5,
+      "p95_us": 3389.0,
+      "stdev_us": 75.01930019867454
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-128-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 3233.1,
+      "median_us": 3228.5,
+      "p95_us": 3369.0,
+      "stdev_us": 75.02981016764672
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-128-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 3303.0666666666666,
+      "median_us": 3296.5,
+      "p95_us": 3379.0,
+      "stdev_us": 66.99198785512795
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-192-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 9294.666666666666,
+      "median_us": 9266.5,
+      "p95_us": 9613.0,
+      "stdev_us": 123.23242221533046
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-192-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 9023.033333333335,
+      "median_us": 8977.5,
+      "p95_us": 9307.0,
+      "stdev_us": 125.59444401650931
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-192-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 9169.2,
+      "median_us": 9150.5,
+      "p95_us": 9317.0,
+      "stdev_us": 82.02581595301946
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-256-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 19736.533333333333,
+      "median_us": 19611.5,
+      "p95_us": 20341.0,
+      "stdev_us": 287.91039474513394
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-256-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 19049.06666666667,
+      "median_us": 18946.5,
+      "p95_us": 19556.0,
+      "stdev_us": 260.603270063551
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-256-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 19193.43333333333,
+      "median_us": 19097.0,
+      "p95_us": 19698.0,
+      "stdev_us": 227.09388660493116
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-384-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 45647.833333333336,
+      "median_us": 43860.0,
+      "p95_us": 45932.0,
+      "stdev_us": 8701.247992468481
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-384-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 46945.26666666666,
+      "median_us": 46709.5,
+      "p95_us": 48597.0,
+      "stdev_us": 842.4076305993162
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-384-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 47524.73333333334,
+      "median_us": 47248.0,
+      "p95_us": 49962.0,
+      "stdev_us": 954.5367872224305
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-512-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "keygen",
+      "samples": 30,
+      "mean_us": 80324.43333333333,
+      "median_us": 79932.5,
+      "p95_us": 85932.0,
+      "stdev_us": 2407.704396498777
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-512-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "encaps",
+      "samples": 30,
+      "mean_us": 92956.93333333333,
+      "median_us": 92717.0,
+      "p95_us": 94991.0,
+      "stdev_us": 1405.0142454384786
+    },
+    {
+      "algorithm": "mamba-frost-ngcc2026-512-aes-apipkc",
+      "backend": "scalar",
+      "scope": "evp-api",
+      "operation": "decaps",
+      "samples": 30,
+      "mean_us": 94515.06666666667,
+      "median_us": 93609.0,
+      "p95_us": 104222.0,
+      "stdev_us": 3152.791056140283
+    }
+  ]
+}

@@ -2,13 +2,14 @@
 
 **A post-quantum cryptography library for multi-architecture optimization and application integration.**
 
-PQForge（后量子工坊）面向 NGCC 后量子候选方案，规划提供统一 C API、标量 / AVX2 / NEON / RVV 实现、OpenSSL Provider，以及功能验证和可复现性能测试。
+PQForge（后量子工坊）面向 NGCC 后量子候选方案，提供统一 C API、标量 / AVX2 / NEON 后端、OpenSSL Provider，以及功能验证和可复现性能测试；RVV 在后续路线中。
 
-**当前状态：首版可运行的 C 库与命令行。**已接入 Scloud+ 的五组 AES 参数（scalar / NEON / AVX2）和 MAMBA-Frost 的五组 API_PKC AES 参数（scalar），提供算法/后端选择、密钥生成与 raw 导入导出、KEM、测试和 JSON 性能采样。OpenSSL Provider 与 RVV 在后续路线中。
+**当前状态：0.2.0 开发版，核心库、命令行与 OpenSSL KEYMGMT/KEM Provider 已实现。**已接入 Scloud+ 的五组 AES 参数（scalar / NEON / AVX2）和 MAMBA-Frost 的五组 API_PKC AES 参数（scalar），提供算法/后端选择、密钥生成与 raw 导入导出、KEM、原生/EVP 测试和 JSON 性能采样。
 
-构建命令和测试口径见 [构建与验证](docs/build.md)，可直接编译的 C 程序见 [集成示例](examples/kem.c)。本机和 x86 虚拟机验证结果、ARM 原始性能样本见 [验证报告](docs/verification-20261201.md)。
+构建命令见 [构建与验证](docs/build.md)，调用方式见 [C 示例](examples/kem.c) 与 [仅链接 OpenSSL 的 EVP 示例](examples/evp.c)。当前验证结果与 native/EVP 性能对照见 [0.2 框架报告](docs/verification-20261202.md)，首版结果保留在 [历史报告](docs/verification-20261201.md)。
 
 对象生命周期、raw 密钥格式和失败语义见 [C API 契约](docs/api.md)。
+Provider 参数与加载方式见 [OpenSSL 集成](docs/provider.md)。
 
 ## 设计
 
@@ -32,16 +33,16 @@ C API 前缀为 `pqf_`，对象类型前缀为 `PQF_`，已安装的 CMake targe
 
 ## 验证与性能
 
-现有验证覆盖上游 KAT、后端差分、API 边界、隐式拒绝、随机源失败、生命周期、并发和 sanitizer。EVP 互操作随 Provider 实现补充。
+现有验证覆盖上游 KAT、后端差分、API 边界、隐式拒绝、随机源失败、生命周期、并发、sanitizer，以及 native/EVP 双向密钥与操作互操作。
 
-`pqforge speed` 当前记录完整 native API，保留算法身份、上游版本、实际后端、CPU、编译参数、环境标签与原始样本。
+`pqforge speed --api native|evp` 分别记录完整 native/EVP API，保留算法身份、上游版本、实际后端、CPU、编译参数、环境标签与原始样本。`tools/benchmark.py` 批量采集本机可执行实例，并输出 JSON 与 CSV。
 
 ## 路线
 
 1. 核心对象、算法身份、两算法标量基线、KAT 和命令行基准。
 2. AVX2 / NEON 优化及同机基线对照。
 3. 可变向量长度的 RVV 实现与目标硬件实测。
-4. OpenSSL KEYMGMT / KEM Provider 与 EVP 基准。
+4. OpenSSL KEYMGMT / KEM Provider 与 EVP 基准（已完成首版），后续增加文件编码与应用集成。
 5. 更多 NGCC 方案、语言绑定和应用示例。
 
 ## 许可证
