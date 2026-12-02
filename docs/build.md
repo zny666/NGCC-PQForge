@@ -32,7 +32,7 @@ AArch64 当前后端为 NEON，需要 Advanced SIMD 与 AES 扩展；x86_64 当�
 
 macOS/Homebrew 可额外传入 `-DOPENSSL_ROOT_DIR=/opt/homebrew/opt/openssl@3`。为避免多参数的上游全局符号冲突，本里程碑以隐藏符号的私有动态库隔离算法实例，并在核心注册表中静态登记；安装时需要一并安装这些私有动态库。静态单库打包留待后续符号命名空间改造。
 
-`PQFORGE_LEVELS` 控制参数集，例如 `-DPQFORGE_LEVELS=128` 用于慢速模拟环境。测试与默认 CLI 算法从注册表选择，支持不含128级的配置；空参数集被拒绝，重复参数去重。`-DPQFORGE_SIMD=OFF` 只构建标量后端，`-DPQFORGE_PROVIDER=OFF` 关闭 Provider 模块构建。
+候选、各自参数和后端可独立裁剪，见 [构建选择配置](build-selection.md)。`PQFORGE_CANDIDATES=kem-20` 可只保留 Frost，`PQFORGE_KEM_35_BACKENDS=neon` 可只保留 Scloud+ 的 NEON 后端；JSON 文件可统一配置多个候选。`PQFORGE_LEVELS` 提供适配后端的默认参数集，`PQFORGE_SIMD=OFF` 关闭默认 SIMD 后端，`PQFORGE_PROVIDER=OFF` 关闭 Provider 模块构建。测试与默认 CLI 算法从实际注册表选择。
 
 **使用与基准**
 

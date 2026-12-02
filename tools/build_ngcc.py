@@ -4,11 +4,13 @@ import argparse
 import concurrent.futures
 import json
 import platform
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 from source_snapshot import source_commit
+from build_selection import candidate_workspace, resolve_selection
 
 
 def main():
@@ -19,6 +21,11 @@ def main():
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--jobs", type=int, default=1)
     p.add_argument("--only", nargs="*")
+    p.add_argument("--selection", type=Path, help="Candidate/parameter/backend JSON selection")
+    p.add_argument("--work-dir", type=Path, help="Isolated Make workspace (required with selection)")
+    p.add_argument("--module-output", type=Path, help="Copy only selected reference libraries here")
+    p.add_argument("--cc", help="C compiler for the native reference build")
+    p.add_argument("--cxx", help="C++ compiler for the native reference build")
     p.add_argument("--rebuild", action="store_true")
     p.add_argument("--quiet-slots", type=int, choices=range(1, 5),
                    help="Run each candidate in a shared low-priority CPU slot")
@@ -29,6 +36,18 @@ def main():
     commit = source_commit(a.source, inventory["harness_commit"])
     if commit != inventory["harness_commit"]:
         p.error("source commit does not match inventory")
+    selected = {}
+    if a.selection:
+        if a.only or not a.work_dir:
+            p.error("--selection requires --work-dir and cannot be combined with --only")
+        try:
+            plan = resolve_selection(json.loads(a.selection.read_text()), a.source, a.work_dir)
+        except (ValueError, OSError, subprocess.CalledProcessError) as error:
+            p.error(str(error))
+        selected = {row["id"]: row["parameters"] for row in plan["candidates"]
+                    if "reference" in row["backends"]}
+        if not selected:
+            p.error("selection contains no reference modules")
     flags = "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int"
     cppflags = "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing"
     options = []
@@ -44,14 +63,23 @@ def main():
         options = ["CC=clang", "CXX=clang++",
                    "NGCC_LDFLAGS=-dynamiclib -Wl,-undefined,error",
                    "NGCC_LDLIBS=-lm -L/opt/homebrew/opt/openssl@3/lib -L/opt/homebrew/opt/gmp/lib"]
-    candidates = [r for r in inventory["candidates"] if r["included"] and (not a.only or r["id"] in a.only)]
+    if a.cc:
+        options = [option for option in options if not option.startswith("CC=")]
+        options.append("CC=" + a.cc)
+    if a.cxx:
+        options = [option for option in options if not option.startswith("CXX=")]
+        options.append("CXX=" + a.cxx)
+    candidates = [r for r in inventory["candidates"] if r["included"] and
+                  (r["id"] in selected if a.selection else (not a.only or r["id"] in a.only))]
     if not candidates or set(a.only or []) - {row["id"] for row in candidates}:
         p.error("select at least one known candidate")
 
     def build(row):
         identity = row["id"]
         log = a.output / (identity + ".build.log")
-        command = ["make", "-k", "-C", str(a.source / identity), "libs", f"-j{a.jobs}",
+        directory = candidate_workspace(a.source, a.work_dir, identity) if a.work_dir else a.source / identity
+        targets = [f"lib/lib{parameter}.so" for parameter in selected[identity]] if a.selection else ["libs"]
+        command = ["make", "-k", "-C", str(directory), *targets, f"-j{a.jobs}",
                    f"NGCC_CFLAGS={flags}", f"NGCC_CXXFLAGS={cppflags}", *options]
         if a.rebuild:
             command.append("-B")
@@ -60,7 +88,16 @@ def main():
                        "--cores", str(a.quiet_slots), "--duty", "1", "--", *command]
         with log.open("w") as f:
             result = subprocess.run(command, stdout=f, stderr=subprocess.STDOUT)
-        libraries = sorted(str(x) for x in (a.source / identity / "lib").glob("*.so"))
+        libraries = ([str(directory / target) for target in targets
+                      if (directory / target).is_file()] if a.selection
+                     else sorted(str(x) for x in (directory / "lib").glob("*.so")))
+        if a.selection and len(libraries) != len(targets):
+            result.returncode = result.returncode or 1
+        if a.module_output and not result.returncode:
+            output = a.module_output / identity / "lib"
+            output.mkdir(parents=True, exist_ok=True)
+            for library in libraries:
+                shutil.copy2(library, output / Path(library).name)
         record = {"id": identity, "build_exit": result.returncode, "libraries": libraries, "log": str(log)}
         print(f"{identity}: exit={result.returncode}, modules={len(libraries)}", flush=True)
         return record
@@ -69,6 +106,8 @@ def main():
         results = list(pool.map(build, candidates))
     report = {"source_commit": commit, "system": platform.platform(), "architecture": platform.machine(),
               "cflags": flags, "cxxflags": cppflags, "candidates": results}
+    if a.selection:
+        report["selection"] = plan
     (a.output / "build.json").write_text(json.dumps(report, indent=2) + "\n")
     print(f"Built {sum(len(x['libraries']) for x in results)} modules; report: {a.output / 'build.json'}")
     if any(row["build_exit"] or not row["libraries"] for row in results):
