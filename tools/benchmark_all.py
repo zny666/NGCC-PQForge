@@ -176,6 +176,31 @@ def count_thread_rows(text, pid):
     return sum(str(pid) in line.split() for line in text.splitlines())
 
 
+def performance_exclusions(queue):
+    return {row["id"]: row.get("exclusion_reason", "excluded by collection policy")
+            for row in queue["candidates"] if row.get("performance_collection") is False}
+
+
+def resume_document(prior, current, update_reason):
+    for key in ("runner_sha256", "binary_sha256", "package_manifest_sha256",
+                "build_report_sha256", "source_receipt_sha256", "compile_flags", "source_commit"):
+        if prior[key] != current[key]:
+            raise ValueError("cannot resume with changed measured inputs: " + key)
+    old_tool = prior["tool_sha256"]
+    if old_tool != current["tool_sha256"]:
+        if not update_reason:
+            raise ValueError("changed collector requires --collector-update-reason")
+        for row in prior["records"]:
+            row.setdefault("collector_sha256", old_tool)
+        prior.setdefault("collector_updates", []).append({
+            "previous_sha256": old_tool, "current_sha256": current["tool_sha256"],
+            "reason": update_reason, "at": now(), "existing_records": len(prior["records"])})
+        prior["tool_sha256"] = current["tool_sha256"]
+    prior["status"] = "running"
+    prior.pop("active_profile", None)
+    return prior
+
+
 def summarize(record, identity):
     samples = record["measurements"]
     if not samples or record["samples"] != len(samples):
@@ -219,6 +244,10 @@ def main():
     for name in ("runner", "binary", "package", "build-report", "source-receipt", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--provider-path", type=Path, required=True)
+    parser.add_argument("--policy", type=Path, default=Path(__file__).resolve().parent.parent /
+                        "metadata/ngcc/optimization-queue.json")
+    parser.add_argument("--collector-update-reason",
+                        help="Permit an attributed collector policy update; measured binaries and inputs must match")
     a = parser.parse_args()
     a.output = a.output.resolve()
     a.output.mkdir(parents=True, exist_ok=True)
@@ -255,6 +284,7 @@ def main():
         "UVW" in r["path"], "Phoenix" in r["path"],
         {"hash": 0, "kem": 1, "kex": 2, "sign": 3}[r["id"].split("-")[0]], r["path"]))
     jobs.extend({"kind": "ngcc", **row} for row in modules)
+    exclusions = performance_exclusions(json.loads(a.policy.read_text()))
     preflight = a.output / "plan.json"
     plan = {"schema": 1, "requested_measurement": {"execution_order": "serial", "worker_threads": 1},
             "profiles": [{"id": row["id"], "module": row["path"]} for row in modules]}
@@ -298,11 +328,26 @@ def main():
                 "records": [], "summary": []}
     if (a.output / "baseline.json").exists():
         prior = json.loads((a.output / "baseline.json").read_text())
-        for key in ("runner_sha256", "binary_sha256", "tool_sha256", "package_manifest_sha256"):
-            if prior[key] != document[key]:
-                parser.error("cannot resume with changed inputs")
-        document = prior
-        document["status"] = "running"
+        try:
+            document = resume_document(prior, document, a.collector_update_reason)
+        except ValueError as error:
+            parser.error(str(error))
+    document["performance_policy"] = {"excluded_candidates": exclusions,
+                                      "policy_sha256": sha(a.policy)}
+    document["expected_measured_profiles"] = sum(
+        job["kind"] != "ngcc" or job["id"] not in exclusions for job in jobs)
+    # Record deliberate exclusions immediately; they are not failed or missing measurements.
+    recorded = {r["key"] for r in document["records"]}
+    for job in jobs:
+        if job["kind"] != "ngcc" or job["id"] not in exclusions:
+            continue
+        key = job["path"].replace("/", "__")
+        if key not in recorded:
+            document["records"].append({
+                "key": key, "id": job["id"], "kind": "ngcc", "module": job["path"],
+                "module_sha256": job["sha256"], "status": "excluded",
+                "reason": exclusions[job["id"]], "samples": 0,
+                "collector_sha256": document["tool_sha256"]})
     completed = {r["key"] for r in document["records"]}
     receipt = a.output / "process-suspension.json"
     if receipt.exists() and not json.loads(receipt.read_text()).get("restored_at"):
@@ -342,7 +387,8 @@ def main():
             start = time.monotonic()
             code, threads, probes = run_command(command, log, receipt, env)
             write(raw / (key + ".threads.json"), probes)
-            row = {**identity, "exit_code": code, "elapsed_seconds": time.monotonic() - start,
+            row = {**identity, "collector_sha256": document["tool_sha256"],
+                   "exit_code": code, "elapsed_seconds": time.monotonic() - start,
                    "observed_max_threads": threads or None, "raw_path": str(result.relative_to(a.output)),
                    "log_path": str(log.relative_to(a.output)), "log_sha256": sha(log)}
             row["status"] = "failed"

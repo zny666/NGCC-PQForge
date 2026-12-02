@@ -59,6 +59,9 @@ def main():
         p.error("complete the recorded repair gate before collecting baselines")
     if a.id not in {r["id"] for r in queue["candidates"]}:
         p.error("candidate is not in the retained optimization queue")
+    policy = next(r for r in queue["candidates"] if r["id"] == a.id)
+    if policy.get("performance_collection") is False:
+        p.error(policy.get("exclusion_reason", "candidate is excluded from performance collection"))
     package = json.loads((a.package / "modules.json").read_text())
     native = {"arm64": "arm64", "aarch64": "arm64", "x86_64": "x86_64", "AMD64": "x86_64"}
     if native.get(platform.machine()) != native.get(package["architecture"]):

@@ -1,5 +1,6 @@
 """Check recovery ownership, valid timing summaries and checkpoint atomicity."""
 import json
+import copy
 from pathlib import Path
 import signal
 import sys
@@ -12,6 +13,33 @@ import benchmark_all as batch
 
 
 class BatchTests(unittest.TestCase):
+    def test_uvw_source_candidate_is_excluded_from_performance(self):
+        queue = json.loads((Path(__file__).resolve().parents[1] /
+                            "metadata/ngcc/optimization-queue.json").read_text())
+        self.assertEqual(set(batch.performance_exclusions(queue)), {"sign-32"})
+        row = next(r for r in queue["candidates"] if r["id"] == "sign-32")
+        self.assertEqual(row["optimization_status"], "excluded")
+        self.assertEqual(row["native_baseline_requirement"], "not required")
+        inventory = json.loads((Path(__file__).resolve().parents[1] /
+                                "metadata/ngcc/candidates.json").read_text())
+        self.assertTrue(next(r for r in inventory["candidates"] if r["id"] == "sign-32")["included"])
+
+    def test_resume_policy_update_retains_samples_and_rejects_changed_binary(self):
+        prior = {key: "unchanged" for key in (
+            "runner_sha256", "binary_sha256", "package_manifest_sha256", "build_report_sha256",
+            "source_receipt_sha256", "compile_flags", "source_commit")}
+        prior.update(tool_sha256="old", status="interrupted",
+                     records=[{"key": "previous", "status": "pass"}], summary=[{"median_us": 1}])
+        current = {**prior, "tool_sha256": "new"}
+        with self.assertRaisesRegex(ValueError, "collector-update-reason"):
+            batch.resume_document(copy.deepcopy(prior), current, None)
+        result = batch.resume_document(copy.deepcopy(prior), current, "exclude UVW")
+        self.assertEqual(result["records"][0]["collector_sha256"], "old")
+        self.assertEqual(result["summary"], prior["summary"])
+        self.assertEqual(result["collector_updates"][0]["existing_records"], 1)
+        with self.assertRaisesRegex(ValueError, "changed measured inputs"):
+            batch.resume_document(copy.deepcopy(prior), {**current, "runner_sha256": "different"}, "exclude UVW")
+
     def test_darwin_thread_header_is_not_a_thread(self):
         text = "USER PID TT %CPU STAT PRI STIME UTIME COMMAND\nbytedance 123 ?? 0 S 31T 0 0 /bin/sleep 123\n"
         self.assertEqual(batch.count_thread_rows(text, 123), 1)
