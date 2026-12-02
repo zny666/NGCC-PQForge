@@ -12,8 +12,31 @@
 typedef struct {
     const char *operation[40];
     uint64_t ns[40];
+    uint64_t cpu_ns[40];
+    uint64_t case_checksum;
     unsigned count;
 } measurements;
+static int cpu_timing;
+static uint64_t process_ns(void)
+{
+    struct timespec t;
+    if (clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &t)) { perror("CPU clock"); exit(2); }
+    return (uint64_t)t.tv_sec * UINT64_C(1000000000) + t.tv_nsec;
+}
+static uint64_t case_checksum(PQF_BUFFER *buffers[], unsigned count)
+{
+    uint64_t value = UINT64_C(14695981039346656037);
+    for (unsigned i = 0; i < count; ++i) {
+        for (unsigned j = 0; j < 8; ++j) {
+            value ^= (buffers[i]->length >> (j * 8)) & 255;
+            value *= UINT64_C(1099511628211);
+        }
+        for (size_t j = 0; j < buffers[i]->length; ++j) {
+            value ^= buffers[i]->data[j]; value *= UINT64_C(1099511628211);
+        }
+    }
+    return value;
+}
 static uint64_t monotonic_ns(void)
 {
     struct timespec t;
@@ -33,12 +56,15 @@ static void release(PQF_BUFFER *b)
 }
 #define CHECK(call) do { status = (call); if (status) { fprintf(stderr, "%s: %s\n", #call, pqf_error_string(status)); goto done; } } while (0)
 #define MEASURE(name, call) do { \
+    uint64_t cpu_started = timing && cpu_timing ? process_ns() : 0; \
     uint64_t started = timing ? monotonic_ns() : 0; \
     status = (call); \
     if (timing) { \
         if (timing->count >= 40) { status = PQF_ERR_INTERNAL; goto done; } \
         timing->operation[timing->count] = (name); \
-        timing->ns[timing->count++] = monotonic_ns() - started; \
+        timing->ns[timing->count] = monotonic_ns() - started; \
+        if (cpu_timing) timing->cpu_ns[timing->count] = process_ns() - cpu_started; \
+        timing->count++; \
     } \
     if (status) { fprintf(stderr, "%s: %s\n", #call, pqf_error_string(status)); goto done; } \
 } while (0)
@@ -82,6 +108,7 @@ static int selftest(PQF_NGCC *c, const PQF_NGCC_INFO *i, measurements *timing, s
         CHECK(pqf_ngcc_hash(c, &message, 8 * message.length, &digest2));
         if (!memcmp(digest.data, digest2.data, digest.length)) { status = PQF_ERR_INTERNAL; goto done; }
     } else if (i->type == PQF_NGCC_KEX) {
+        uint64_t protocol_cpu = timing && cpu_timing ? process_ns() : 0;
         uint64_t protocol_started = timing ? monotonic_ns() : 0;
         MEASURE("init_a", pqf_ngcc_kex_init(c, 1, &pk, &sk, &sta));
         MEASURE("init_b", pqf_ngcc_kex_init(c, 0, &pkb, &skb, &stb));
@@ -89,6 +116,7 @@ static int selftest(PQF_NGCC *c, const PQF_NGCC_INFO *i, measurements *timing, s
         unsigned need = i->passes < 3 ? 3 : i->passes;
         for (unsigned pass = 1; pass <= need; ++pass) {
             int finished = 0, a = pass & 1;
+            uint64_t pass_cpu = timing && cpu_timing ? process_ns() : 0;
             uint64_t pass_started = timing ? monotonic_ns() : 0;
             status = pqf_ngcc_kex_pass(c, pass, a ? &sk : &skb, a ? &pkb : &pk,
                 &messages[pass - 1], a ? &sta : &stb, &messages[pass], &finished);
@@ -99,7 +127,9 @@ static int selftest(PQF_NGCC *c, const PQF_NGCC_INFO *i, measurements *timing, s
                     "pass_5", "pass_6", "pass_7", "pass_8", "pass_9", "pass_10", "pass_11",
                     "pass_12", "pass_13", "pass_14", "pass_15", "pass_16"};
                 timing->operation[timing->count] = names[pass];
-                timing->ns[timing->count++] = monotonic_ns() - pass_started;
+                timing->ns[timing->count] = monotonic_ns() - pass_started;
+                if (cpu_timing) timing->cpu_ns[timing->count] = process_ns() - pass_cpu;
+                timing->count++;
             }
             if (a) last_a = &messages[pass]; else last_b = &messages[pass];
             if (finished) {
@@ -111,11 +141,17 @@ static int selftest(PQF_NGCC *c, const PQF_NGCC_INFO *i, measurements *timing, s
         MEASURE("derive_b", pqf_ngcc_kex_derive(c, 0, &skb, &pk, last_a, &stb, &received));
         if (timing) {
             timing->operation[timing->count] = "complete_protocol";
-            timing->ns[timing->count++] = monotonic_ns() - protocol_started;
+            timing->ns[timing->count] = monotonic_ns() - protocol_started;
+            if (cpu_timing) timing->cpu_ns[timing->count] = process_ns() - protocol_cpu;
+            timing->count++;
         }
         if (!ss.length || ss.length != received.length || memcmp(ss.data, received.data, ss.length)) status = PQF_ERR_INTERNAL;
     } else status = PQF_ERR_ALGORITHM;
 done:
+    if (!status && timing && cpu_timing) {
+        PQF_BUFFER *public_buffers[] = {&pk, &message, &sig, &ct};
+        timing->case_checksum = case_checksum(public_buffers, 4);
+    }
     release(&pk); release(&sk); release(&ct); release(&ss); release(&received); release(&sig);
     release(&digest); release(&digest2); release(&pkb); release(&skb); release(&sta); release(&stb);
     release(&message);
@@ -161,7 +197,28 @@ static int save_measurements(const char *output, const PQF_NGCC_INFO *info,
         }
         fputc('}', out);
     }
-    fputs("]}\n", out);
+    fputc(']', out);
+    if (cpu_timing) {
+        struct timespec resolution;
+        if (clock_getres(CLOCK_PROCESS_CPUTIME_ID, &resolution)) { fclose(out); return 1; }
+        fprintf(out, ",\"cpu_timer\":\"CLOCK_PROCESS_CPUTIME_ID\",\"cpu_timer_resolution_ns\":%llu,"
+                "\"seed_schedule\":\"original-48-byte-sample-index-v1\",\"cpu_measurements\":[",
+                (unsigned long long)resolution.tv_sec * 1000000000ULL + resolution.tv_nsec);
+        for (unsigned long sample = 0; sample < count; ++sample) {
+            fputs(sample ? ",{" : "{", out);
+            for (unsigned j = 0; j < rows[sample].count; ++j) {
+                if (j) fputc(',', out);
+                json_string(out, rows[sample].operation[j]);
+                fprintf(out, ":%llu", (unsigned long long)rows[sample].cpu_ns[j]);
+            }
+            fputc('}', out);
+        }
+        fputs("],\"public_case_fnv1a64\":[", out);
+        for (unsigned long sample = 0; sample < count; ++sample)
+            fprintf(out, "%s\"%016llx\"", sample ? "," : "", (unsigned long long)rows[sample].case_checksum);
+        fputc(']', out);
+    }
+    fputs("}\n", out);
     int failed = ferror(out);
     if (fclose(out) || failed) return 1;
     if (rename(temporary, output)) { perror(output); return 1; }
@@ -256,12 +313,13 @@ static int list(const char *root)
 }
 int pqf_ngcc_cli(int argc, char **argv)
 {
-    if (argc == 6 && !strcmp(argv[1], "speed"))
+    cpu_timing = argc > 1 && !strcmp(argv[1], "speed-cpu");
+    if (argc == 6 && (!strcmp(argv[1], "speed") || cpu_timing))
         return speed(argv[2], argv[3], argv[4], argv[5]);
     if (argc != 3 || (strcmp(argv[1], "info") && strcmp(argv[1], "test") && strcmp(argv[1], "list"))) {
         fprintf(stderr, "Usage: pqforge ngcc info|test /absolute/path/to/reference-module.so\n"
                         "       pqforge ngcc list /absolute/path/to/ngcc-module-root\n"
-                        "       pqforge ngcc speed module.so samples|auto output.json message_bytes\n"); return 2;
+                        "       pqforge ngcc speed|speed-cpu module.so samples|auto output.json message_bytes\n"); return 2;
     }
     if (!strcmp(argv[1], "list")) return list(argv[2]);
     if (!strcmp(argv[1], "info")) return print_info(argv[2]);
