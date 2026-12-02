@@ -223,6 +223,17 @@ def resume_document(prior, current, update_reason):
                 "build_report_sha256", "source_receipt_sha256", "compile_flags", "source_commit"):
         if prior[key] != current[key]:
             raise ValueError("cannot resume with changed measured inputs: " + key)
+    for key in ("collection_scope", "runtime_libraries_sha256"):
+        if prior.get(key) != current.get(key):
+            if key == "collection_scope" and key not in prior:
+                profiles = current[key]["profiles"]
+                keys = {r["path"].replace("/", "__") if r["kind"] == "ngcc" else
+                        f"{r['id']}__{r['backend']}__{r['api']}" for r in profiles}
+                if (prior.get("expected_profiles") == len(keys)
+                        and {r["key"] for r in prior["records"]} <= keys):
+                    prior[key] = current[key]
+                    continue
+            raise ValueError("cannot resume with changed measured inputs: " + key)
     old_tool = prior["tool_sha256"]
     if old_tool != current["tool_sha256"]:
         if not update_reason:
@@ -283,7 +294,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("runner", "binary", "package", "build-report", "source-receipt", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--provider-path", type=Path, required=True)
+    parser.add_argument("--provider-path", type=Path)
     parser.add_argument("--policy", type=Path, default=Path(__file__).resolve().parent.parent /
                         "metadata/ngcc/performance-policy.json")
     parser.add_argument("--collector-update-reason",
@@ -294,6 +305,17 @@ def main():
     raw = a.output / "raw"
     raw.mkdir(exist_ok=True)
     manifest = json.loads((a.package / "modules.json").read_text())
+    # Use the same scoped module and hash checks as the one-command collector.
+    from performance import baseline_jobs
+    repository = Path(__file__).resolve().parents[1]
+    try:
+        checked, _ = baseline_jobs(
+            a.package, json.loads((repository / "metadata/ngcc/candidates.json").read_text()),
+            json.loads(a.policy.read_text()))
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+    selected_paths = {job["module"] for job in checked}
+    manifest["modules"] = [row for row in manifest["modules"] if row["path"] in selected_paths]
     build = json.loads(a.build_report.read_text())
     if manifest["source_commit"] != build["source_commit"] or platform.machine() != manifest["architecture"]:
         parser.error("package/build/host identity mismatch")
@@ -311,12 +333,19 @@ def main():
     env.update({key: "1" for key in THREAD_KEYS})
     env["MAKEFLAGS"] = "-j1"
     available = subprocess.check_output([str(a.binary), "list"], text=True, env=env)
+    if a.provider_path:
+        if not any(a.provider_path.glob("pqforge.*")):
+            parser.error("provider path contains no PQForge provider")
+    else:
+        a.provider_path = next((path for path in (
+            a.binary.parent / "ossl-modules", a.binary.parent.parent / "lib/ossl-modules")
+            if any(path.glob("pqforge.*"))), None)
     jobs = []
     for line in available.splitlines():
         fields = line.split()
         if len(fields) < 3 or fields[2] != "available=yes":
             continue
-        for api in ("native", "evp"):
+        for api in (("native", "evp") if a.provider_path else ("native",)):
             jobs.append({"kind": "integrated", "id": fields[0],
                          "backend": fields[1].removeprefix("backend="), "api": api})
     # All modules are attempted; restricted ones fail through their real API checks.
@@ -340,9 +369,12 @@ def main():
     write(preflight, plan)
     document = {"schema": 1, "status": "running", "started_at": now(),
                 "expected_profiles": len(jobs), "ngcc_modules": len(modules),
+                "collection_scope": {"reference_selection": manifest.get("selection"),
+                                     "profiles": jobs, "evp": a.provider_path is not None},
                 "ngcc_candidates": len({r["id"] for r in modules}),
                 "environment": {"cpu": subprocess.check_output(
-                    ["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip(),
+                    ["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip()
+                    if platform.system() == "Darwin" else platform.processor(),
                     "os": platform.platform(), "architecture": platform.machine(),
                     "worker_threads": 1, "cpu_affinity": "not pinned",
                     "core_isolation": "not asserted", "thread_environment": {k: env[k] for k in THREAD_KEYS},
@@ -364,7 +396,7 @@ def main():
                 "runner_sha256": sha(a.runner), "binary_sha256": sha(a.binary),
                 "tool_sha256": sha(__file__),
                 "runtime_libraries_sha256": {str(p): sha(p) for directory in
-                    (a.binary.parent / "lib", a.binary.parent.parent / "lib", a.provider_path)
+                    (a.binary.parent / "lib", a.binary.parent.parent / "lib", a.provider_path) if directory
                     for p in directory.glob("*") if p.is_file() and p.suffix in (".so", ".dylib")},
                 "integration_source_sha256": {str(p.relative_to(Path(__file__).resolve().parents[1])): sha(p)
                     for p in integrated_source_paths(Path(__file__).resolve().parents[1])},
@@ -505,12 +537,19 @@ def main():
                     if record.get("validation") != "pass" or record.get("schema") != 1 or record.get("unit") != "ns":
                         raise ValueError("missing success identity")
                     if job["kind"] == "ngcc":
-                        if record["id"] != job["id"] or record["message_bytes"] != 56:
+                        if (record["id"] != job["id"] or record["message_bytes"] != 56
+                                or record.get("instance") != Path(job["path"]).stem.removeprefix("lib")
+                                or record.get("actual_backend") != "Reference_Implementation"
+                                or record.get("scope") != "pqforge-reference-api"):
                             raise ValueError("NGCC identity mismatch")
+                        if not 3 <= record["samples"] <= 30:
+                            raise ValueError("NGCC sample count mismatch")
                         row.update(instance=record["instance"], backend=record["actual_backend"])
                     else:
                         if record["algorithm"] != job["id"] or record["actual_backend"] != job["backend"] or record["scope"] != job["api"] + "-api":
                             raise ValueError("integrated identity mismatch")
+                        if record["samples"] != 30:
+                            raise ValueError("integrated sample count mismatch")
                         write(result, record)
                         row["instance"] = job["id"]
                     if threads > 1:

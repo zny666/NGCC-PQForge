@@ -37,7 +37,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--runner", type=Path, required=True)
     p.add_argument("--package", type=Path, required=True)
-    p.add_argument("--queue", type=Path, required=True)
+    p.add_argument("--queue", type=Path, default=Path(__file__).resolve().parents[1] /
+                   "metadata/ngcc/performance-policy.json")
     p.add_argument("--build-report", type=Path, required=True)
     p.add_argument("--source-receipt", type=Path, required=True)
     p.add_argument("--id", required=True)
@@ -55,18 +56,27 @@ def main():
     except ValueError as error:
         p.error(str(error))
     queue = json.loads(a.queue.read_text())
-    if queue["gate"]["state"] != "ready" and not a.allow_pending_validation:
+    gate_state = queue.get("gate", {}).get("state", "tracked_separately")
+    if gate_state not in ("ready", "tracked_separately") and not a.allow_pending_validation:
         p.error("complete the recorded repair gate before collecting baselines")
-    if a.id not in {r["id"] for r in queue["candidates"]}:
-        p.error("candidate is not in the retained optimization queue")
-    policy = next(r for r in queue["candidates"] if r["id"] == a.id)
+    inventory = json.loads((Path(__file__).resolve().parents[1] /
+                            "metadata/ngcc/candidates.json").read_text())
+    if a.id not in {r["id"] for r in inventory["candidates"] if r["included"]}:
+        p.error("candidate is not in the retained inventory")
+    policy = next((r for r in queue["candidates"] if r["id"] == a.id), {})
     if policy.get("performance_collection") is False:
         p.error(policy.get("exclusion_reason", "candidate is excluded from performance collection"))
     package = json.loads((a.package / "modules.json").read_text())
+    from performance import baseline_jobs
+    try:
+        checked, _ = baseline_jobs(a.package, inventory, queue, a.id)
+    except (ValueError, OSError) as error:
+        p.error(str(error))
+    selected_paths = {job["module"] for job in checked}
     native = {"arm64": "arm64", "aarch64": "arm64", "x86_64": "x86_64", "AMD64": "x86_64"}
     if native.get(platform.machine()) != native.get(package["architecture"]):
         p.error("package architecture does not match the native host")
-    modules = [r for r in package["modules"] if r["id"] == a.id]
+    modules = [r for r in package["modules"] if r["id"] == a.id and r["path"] in selected_paths]
     excluded_paths = {row["path"] for row in policy.get("performance_excluded_modules", [])}
     excluded_modules = [row for row in modules if row["path"] in excluded_paths]
     modules = [row for row in modules if row["path"] not in excluded_paths]
@@ -111,6 +121,8 @@ def main():
         if (record.get("schema") != 1 or record.get("validation") != "pass"
                 or record.get("id") != a.id or record.get("unit") != "ns"
                 or record.get("scope") != "pqforge-reference-api"
+                or record.get("instance") != Path(row["path"]).stem.removeprefix("lib")
+                or record.get("actual_backend") != "Reference_Implementation"
                 or record.get("samples") != a.samples
                 or record.get("message_bytes") != a.message_bytes):
             raise ValueError("benchmark identity or validation mismatch")
@@ -155,19 +167,22 @@ def main():
                              "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS")},
                         "timer": data[0].get("timer", "CLOCK_MONOTONIC"), "cycles": None},
         "validation_scope": {
-            "batch_gate_state": queue["gate"]["state"],
+            "batch_gate_state": gate_state,
             "pending_validation_explicitly_allowed": a.allow_pending_validation,
             "sample_validation": "native API warmup and per-sample correctness checks",
         },
         "scope": "native PQForge reference API; allocation, loading, seeding and validation excluded; "
                  "complete_protocol includes both peers and protocol bookkeeping",
         "runner_sha256": sha(runner), "package_manifest_sha256": sha(a.package / "modules.json"),
-        "runtime_libraries_sha256": {path.name: sha(path) for path in sorted((runner.parent / "lib").glob("*"))
+        "runtime_libraries_sha256": {path.name: sha(path) for directory in
+                                    (runner.parent / "lib", runner.parent.parent / "lib")
+                                    for path in sorted(directory.glob("*"))
                                     if path.is_file() and path.suffix in (".so", ".dylib")},
         "build_report_sha256": sha(a.build_report), "source_receipt_sha256": sha(a.source_receipt),
         "compile_flags": {"c": build["cflags"], "cxx": build["cxxflags"]},
         "source_commit": build["source_commit"],
         "queue_sha256": sha(a.queue), "records": data, "summary": summary,
+        "collection_scope": package.get("selection"),
         "excluded_modules": excluded_modules,
     }
     (a.output / "baseline.json").write_text(json.dumps(document, indent=2) + "\n")

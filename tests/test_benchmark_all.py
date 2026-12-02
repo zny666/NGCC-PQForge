@@ -60,6 +60,12 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(result["collector_updates"][0]["existing_records"], 1)
         with self.assertRaisesRegex(ValueError, "changed measured inputs"):
             batch.resume_document(copy.deepcopy(prior), {**current, "runner_sha256": "different"}, "exclude UVW")
+        scoped = {**prior, "collection_scope": {"profiles": ["scalar"]},
+                  "runtime_libraries_sha256": {"provider": "hash"}}
+        for key, value in (("collection_scope", {"profiles": ["neon"]}),
+                           ("runtime_libraries_sha256", {})):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "changed measured inputs"):
+                batch.resume_document(copy.deepcopy(scoped), {**scoped, key: value}, None)
 
     def test_darwin_thread_header_is_not_a_thread(self):
         text = "USER PID TT %CPU STAT PRI STIME UTIME COMMAND\nbytedance 123 ?? 0 S 31T 0 0 /bin/sleep 123\n"

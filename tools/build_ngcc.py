@@ -2,6 +2,7 @@
 """Build retained NGCC reference modules; preserve full per-candidate logs."""
 import argparse
 import concurrent.futures
+import hashlib
 import json
 import platform
 import shutil
@@ -73,6 +74,8 @@ def main():
                   (r["id"] in selected if a.selection else (not a.only or r["id"] in a.only))]
     if not candidates or set(a.only or []) - {row["id"] for row in candidates}:
         p.error("select at least one known candidate")
+    if a.module_output:
+        (a.module_output / "modules.json").unlink(missing_ok=True)
 
     def build(row):
         identity = row["id"]
@@ -112,6 +115,23 @@ def main():
     print(f"Built {sum(len(x['libraries']) for x in results)} modules; report: {a.output / 'build.json'}")
     if any(row["build_exit"] or not row["libraries"] for row in results):
         raise SystemExit(1)
+    if a.module_output:
+        modules = []
+        for row in results:
+            for library in row["libraries"]:
+                relative = f"{row['id']}/lib/{Path(library).name}"
+                path = a.module_output / relative
+                modules.append({"id": row["id"], "path": relative,
+                                "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+        scope = {"schema": 1, "candidates": [
+            {"id": row["id"],
+             "parameters": [Path(path).stem.removeprefix("lib") for path in row["libraries"]],
+             "backends": ["reference"]} for row in results]}
+        manifest = {"schema": 1, "source_commit": commit, "architecture": platform.machine(),
+                    "selection": scope, "modules": modules}
+        temporary = a.module_output / "modules.json.tmp"
+        temporary.write_text(json.dumps(manifest, indent=2) + "\n")
+        temporary.replace(a.module_output / "modules.json")
 
 
 if __name__ == "__main__":
