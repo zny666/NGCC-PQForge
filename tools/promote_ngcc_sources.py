@@ -2,6 +2,7 @@
 """Promote exact selected source profiles into a fresh pinned source worktree."""
 import argparse
 import ctypes as C
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
@@ -25,6 +26,18 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def compiled_file(path):
+    """Recognize author build outputs even when they have no file suffix."""
+    if not path.is_file():
+        return False
+    with path.open("rb") as stream:
+        header = stream.read(8)
+    return (header[:4] in {b"\x7fELF", b"\xcf\xfa\xed\xfe", b"\xce\xfa\xed\xfe",
+                          b"\xfe\xed\xfa\xcf", b"\xfe\xed\xfa\xce",
+                          b"\xca\xfe\xba\xbe", b"\xbe\xba\xfe\xca"}
+            or header == b"!<arch>\n" or header[:2] == b"MZ")
+
+
 def tree(path):
     result = {}
     for file in sorted(path.rglob("*")):
@@ -35,7 +48,17 @@ def tree(path):
     return result
 
 
-def selected_kats(identity, modules, api_instances):
+@lru_cache(maxsize=None)
+def vector_files(candidate):
+    """Index each read-only origin once rather than walking it per parameter."""
+    result = {}
+    for path in sorted(candidate.rglob("*")):
+        if path.is_file() and "Test_Vectors" in path.parts:
+            result.setdefault(path.name, []).append(path)
+    return result
+
+
+def selected_kats(identity, modules, api_instances, collect_vectors=True):
     entries, vectors = {}, {}
     for row in modules:
         if row["id"] != identity:
@@ -53,10 +76,11 @@ def selected_kats(identity, modules, api_instances):
             if name in entries and entries[name] != line:
                 raise ValueError("conflicting selected KAT expectations")
             entries[name] = line
+            if not collect_vectors:
+                continue
             # Repaired vectors may be outside the implementation profile.
-            for vector in sorted(candidate.rglob(Path(name).name)):
-                if (vector.is_file() and "Test_Vectors" in vector.parts and
-                        canonical(vector.read_text(), mode) == digest):
+            for vector in vector_files(candidate).get(Path(name).name, []):
+                if canonical(vector.read_text(), mode) == digest:
                     relative = vector.relative_to(candidate)
                     data = vector.read_bytes()
                     if relative in vectors and vectors[relative] != data:
@@ -73,6 +97,8 @@ def main():
     p.add_argument("--package", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--audit-only", action="store_true")
+    p.add_argument("--snapshot", action="store_true",
+                   help="Export buildable source files without nested Git or compiled modules")
     a = p.parse_args()
     build = json.loads(a.composition.read_text())
     manifest = json.loads((a.package / "modules.json").read_text())
@@ -124,21 +150,47 @@ def main():
         return
     if a.output.exists():
         p.error("use a fresh promotion worktree")
-    subprocess.run(["git", "-C", str(a.source), "worktree", "add", "--detach",
-                    str(a.output.resolve()), pin], check=True)
+    if a.snapshot:
+        a.output.mkdir(parents=True)
+    else:
+        subprocess.run(["git", "-C", str(a.source), "worktree", "add", "--detach",
+                        str(a.output.resolve()), pin], check=True)
     output = a.output.resolve()
-    for name in ("api", "bin"):
+    binary_suffixes = {".o", ".so", ".a", ".dylib", ".dll", ".exe", ".zip", ".7z",
+                       ".gz", ".xz", ".tar", ".pdf", ".png", ".jpg", ".jpeg", ".pyc",
+                       ".log", ".tmp"}
+
+    def source_ignore(directory, names):
+        if not a.snapshot:
+            return set()
+        return {name for name in names if
+                name in {".git", ".DS_Store", "__pycache__", "build", "results", "output", "kat"} or
+                name.lower().startswith("test_vector") or
+                Path(name).suffix.lower() in binary_suffixes or
+                compiled_file(Path(directory) / name)}
+
+    for name in (("api",) if a.snapshot else ("api", "bin")):
         target = output / name
         if target.exists():
             shutil.rmtree(target)
-        shutil.copytree(a.source / name, target, symlinks=True)
+        shutil.copytree(a.source / name, target, symlinks=True, ignore=source_ignore)
+    if a.snapshot:
+        for name in ("README.md", "LICENSE", "LICENSE.md", "COPYING"):
+            if (a.source / name).is_file():
+                shutil.copy2(a.source / name, output / ("UPSTREAM-" + name))
     # Generated candidate-root folders are excluded; nested author src/lib
     # folders contain implementation inputs and remain part of the source.
     for identity, source in candidates.items():
         def ignore(directory, names):
+            excluded = source_ignore(directory, names)
             if Path(directory) == source:
-                return set(names) & {"build", "lib", "src", "kat", "results"}
-            return set()
+                excluded |= set(names) & {"build", "lib", "src", "kat", "results"}
+            if a.snapshot:
+                # The selected profile is copied explicitly below if a
+                # parameter actually uses one of these implementation tiers.
+                excluded |= set(names) & {"Optimized_Implementation", "Additional_Implementation",
+                                         "Others", "Self_Evaluation", "Self_Assessment"}
+            return excluded
         target = output / identity
         if target.exists():
             shutil.rmtree(target)
@@ -147,8 +199,10 @@ def main():
         target = output / identity / relative
         if target.exists():
             shutil.rmtree(target)
-        shutil.copytree(profile["source"], target, symlinks=True)
-        if tree(target) != profile["files"]:
+        shutil.copytree(profile["source"], target, symlinks=True, ignore=source_ignore)
+        copied = tree(target)
+        if ((not a.snapshot and copied != profile["files"]) or
+                any(profile["files"].get(name) != digest for name, digest in copied.items())):
             raise ValueError("source bytes changed during promotion")
     # A single candidate manifest can combine parameter-specific provenance.
     # Keep the exact applicable entry from each selected origin.
@@ -159,30 +213,41 @@ def main():
             entries = {line.split(maxsplit=2)[2]: line
                        for line in target_manifest.read_text().splitlines()}
         instances = next(c["api_instances"] for c in build["candidates"] if c["id"] == identity)
-        selected_entries, selected_vectors = selected_kats(identity, modules, instances)
+        selected_entries, selected_vectors = selected_kats(
+            identity, modules, instances, collect_vectors=not a.snapshot)
         entries.update(selected_entries)
         if entries:
             (output / identity / "kat.sha256").write_text(
                 "\n".join(entries[name] for name in sorted(entries)) + "\n")
-        for relative, data in selected_vectors.items():
-            target = output / identity / relative
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
-    for row in manifest["modules"]:
+        if not a.snapshot:
+            for relative, data in selected_vectors.items():
+                target = output / identity / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+    for row in ([] if a.snapshot else manifest["modules"]):
         target = output / row["path"]
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(a.package / row["path"], target)
         if sha(target) != row["sha256"]:
             raise ValueError("module bytes changed during promotion")
-    shutil.copy2(a.package / "modules.json", output / "modules.json")
+    shutil.copy2(a.package / "modules.json", output / ("validated-modules.json" if a.snapshot else "modules.json"))
     (output / "pqforge-source-promotion.json").write_text(json.dumps({
         "schema": 1, "scope": "Selected source profiles and previously validated module bytes; no rebuild",
-        "source_commit": pin, "package_manifest_sha256": sha(output / "modules.json"),
+        "source_commit": pin, "package_manifest_sha256": sha(a.package / "modules.json"),
         "composition_sha256": sha(a.composition), "modules": modules,
         "profiles": [{"id": identity, "source_dir": relative,
                       "origin": str(profile["source"]), "files": profile["files"]}
                      for (identity, relative), profile in sorted(profiles.items())],
     }, indent=2) + "\n")
+    if a.snapshot:
+        (output / "upstream.json").write_text(json.dumps({
+            "schema": 1, "repository": "https://github.com/ngcc-dev/ngcc-harness",
+            "source_commit": pin, "kind": "pqforge-repaired-source-snapshot",
+            "candidate_count": len(candidates), "module_count": len(modules),
+            "files": tree(output),
+            "validation_scope": "120 complete repair receipts; corrected UVW trial remains pending",
+            "kat_scope": "Frozen digest manifests included; original bulky vector text remains in upstream archives",
+        }, indent=2) + "\n")
     print(f"Promoted exact source profiles and {len(modules)} modules into {output}")
 
 

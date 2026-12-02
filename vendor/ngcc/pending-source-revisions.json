@@ -1,0 +1,42 @@
+{
+  "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+  "trial_build_sha256": "330583b214ba8c4b187de5a8b65418e8e475e77339b833e47a1650b403be2919",
+  "scope": "Built corrected source included; complete three-mode validation remains pending",
+  "modules": [
+    {
+      "id": "sign-32",
+      "instance": "UVW-128",
+      "module_sha256": "a6451f9b8f4d759748b8b83aa35e7fab4d70b6a42e50e6e5c1621b93774146d7",
+      "status": "validation-pending"
+    },
+    {
+      "id": "sign-32",
+      "instance": "UVW-256",
+      "module_sha256": "ae86fd7afc0ead3ddd0e70694918fed780c58fe662384dad3d25b846ac16cd39",
+      "status": "validation-pending"
+    },
+    {
+      "id": "sign-32",
+      "instance": "UVW-512",
+      "module_sha256": "0bcb2705e90574730d91cc057b6212b477e1c4dd65421ff5a526613c74ecc4ea",
+      "status": "validation-pending"
+    }
+  ],
+  "changes": [
+    {
+      "path": "sign-32/Implementations/Reference_Implementation/UVW-128/SIG_AlgorithmInstance.c",
+      "before_sha256": "9ec805fb27bbb1619b3bfab041d0fd6fe07870c8693fb662581a5dbdbb515741",
+      "after_sha256": "9ca6fd2f25b0805fde2bd2c7471c769f5c7915a521e7a0d58be5f1a24e586677"
+    },
+    {
+      "path": "sign-32/Implementations/Reference_Implementation/UVW-256/SIG_AlgorithmInstance.c",
+      "before_sha256": "0cfec10c3ba176cebf85e5062d8070de39cb960b83535e0d70ef1b235c85e9e8",
+      "after_sha256": "d982cdfb9a871bcf2d2afe4699c19f12c974518fdcdafbb7c389db07f19fec0c"
+    },
+    {
+      "path": "sign-32/Implementations/Reference_Implementation/UVW-512/SIG_AlgorithmInstance.c",
+      "before_sha256": "1b4362147a487ea81dc507657a364109e60903bb79e2048d5955228b3ed14df9",
+      "after_sha256": "2933fc92e6a19955a2cabe51f81805560045e6149bec6a75f326aea5bddc8f1e"
+    }
+  ]
+}

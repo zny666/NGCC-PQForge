@@ -5,7 +5,10 @@ import concurrent.futures
 import json
 import platform
 import subprocess
+import sys
 from pathlib import Path
+
+from source_snapshot import source_commit
 
 
 def main():
@@ -17,11 +20,13 @@ def main():
     p.add_argument("--jobs", type=int, default=1)
     p.add_argument("--only", nargs="*")
     p.add_argument("--rebuild", action="store_true")
+    p.add_argument("--quiet-slots", type=int, choices=range(1, 5),
+                   help="Run each candidate in a shared low-priority CPU slot")
     a = p.parse_args()
     a.source = a.source.resolve()
     a.output.mkdir(parents=True, exist_ok=True)
     inventory = json.loads(a.inventory.read_text())
-    commit = subprocess.check_output(["git", "-C", str(a.source), "rev-parse", "HEAD"], text=True).strip()
+    commit = source_commit(a.source, inventory["harness_commit"])
     if commit != inventory["harness_commit"]:
         p.error("source commit does not match inventory")
     flags = "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int"
@@ -40,6 +45,8 @@ def main():
                    "NGCC_LDFLAGS=-dynamiclib -Wl,-undefined,error",
                    "NGCC_LDLIBS=-lm -L/opt/homebrew/opt/openssl@3/lib -L/opt/homebrew/opt/gmp/lib"]
     candidates = [r for r in inventory["candidates"] if r["included"] and (not a.only or r["id"] in a.only)]
+    if not candidates or set(a.only or []) - {row["id"] for row in candidates}:
+        p.error("select at least one known candidate")
 
     def build(row):
         identity = row["id"]
@@ -48,6 +55,9 @@ def main():
                    f"NGCC_CFLAGS={flags}", f"NGCC_CXXFLAGS={cppflags}", *options]
         if a.rebuild:
             command.append("-B")
+        if a.quiet_slots:
+            command = [sys.executable, str(Path(__file__).with_name("quiet_command.py")),
+                       "--cores", str(a.quiet_slots), "--duty", "1", "--", *command]
         with log.open("w") as f:
             result = subprocess.run(command, stdout=f, stderr=subprocess.STDOUT)
         libraries = sorted(str(x) for x in (a.source / identity / "lib").glob("*.so"))
@@ -61,6 +71,8 @@ def main():
               "cflags": flags, "cxxflags": cppflags, "candidates": results}
     (a.output / "build.json").write_text(json.dumps(report, indent=2) + "\n")
     print(f"Built {sum(len(x['libraries']) for x in results)} modules; report: {a.output / 'build.json'}")
+    if any(row["build_exit"] or not row["libraries"] for row in results):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

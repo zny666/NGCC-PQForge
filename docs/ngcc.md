@@ -3,28 +3,22 @@ NGCC 参考实现接入
 
 本轮按 2026-12-02 官网展示的全部 119 项候选开展修复：KEM 41、签名 34、密钥交换 9、哈希 35。官网公钥名单共 9 页、84 项，哈希名单共 4 页、35 项，仍列有 Tins；本轮未找到明确撤稿标记或批量撤稿公告。候选范围采用官网列表，社区目录中的撤回标记保留为历史来源信息。Tins（sign-29）已补入编译与修复流程，三个参数的正常流程、原始 KAT 与针对性异常输入检查通过。完整逐项来源、检查日期和固定提交见 `metadata/ngcc/candidates.json`。当前 585 个 ARM64 官方模块全部编译通过，另有四个独立实验实例；589 个模块摘要和框架加载检查通过，120 个修复模块有完整三模式收据。当前 KAT 已通过 582 个模块，四个官方 Phoenix 宽输出参数单列受限，三个 UVW 修正版仍在完成验证。当前逐参数总表为 `metadata/ngcc/remediation-stage4-verification.tsv`，历史验证总表保留其原测量范围。
 
-此前依据公开讨论完成的参考代码修订覆盖 24 个候选、131 个重建模块，全部通过正常流程，详细改动及当时的独立 KAT 状态见 `docs/ngcc-forum-adaptation-20261202.md`。当前包为 `/Users/bytedance/Library/Caches/pqforge/ngcc-arm-stage4-local-kat-integrated-modules`，后续修复和本地 KAT 依据见 `docs/ngcc-remediation-stage4-20261202.md` 与 `docs/ngcc-kat-policy.md`。
+此前依据公开讨论完成的参考代码修订覆盖 24 个候选、131 个重建模块，全部通过正常流程，详细改动及当时的独立 KAT 状态见 `docs/ngcc-forum-adaptation-20261202.md`。当前源码直接位于 `vendor/ngcc/`，包含当前 UVW 修正版，其完整验收仍在后台进行。后续修复和本地 KAT 依据见 `docs/ngcc-remediation-stage4-20261202.md` 与 `docs/ngcc-kat-policy.md`。
 
-实现使用外部 `ngcc-harness` 的参考源码和逐参数构建规则，固定提交 `455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999`。PQForge 自己提供 C 库接口、模块加载、随机状态隔离、命令入口、批量构建与验证工具。上游源码和编译产物放在外部目录，版本库保留适配代码与证据清单。本轮采用参考实现和常规 `-O2`，没有开发新的 SIMD 或密码内核优化。
+实现基于 `ngcc-harness` 的参考源码和逐参数构建规则，固定提交 `455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999`。PQForge 自己提供 C 库接口、模块加载、随机状态隔离、命令入口、批量构建与验证工具。修订后的算法源码、构建规则、作者声明和 KAT 摘要清单直接纳入 `vendor/ngcc/`；编译产物由用户本机构建。源码来源、摘要和待验收修订分别记录在该目录的 `upstream.json`、`pqforge-source-promotion.json`、`pending-source-revisions.json`。本轮采用参考实现和常规 `-O2`，没有开发新的 SIMD 或密码内核优化。
 
 **构建**
 
 需要 C/C++ 编译器、make、CMake、OpenSSL 3、GMP。Linux 上 CTL 还需要 GCC 的 `libquadmath`。macOS/Apple Clang 的 CTL 适配已采用 IEEE binary128 软件浮点实现；macOS 的 `long double` 精度不足，不能直接替换上游四倍精度类型。
 
 ```sh
-git clone https://github.com/ngcc-dev/ngcc-harness.git /path/to/ngcc
-git -C /path/to/ngcc checkout 455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999
-python3 tools/patch_ngcc.py --source /path/to/ngcc \
-  --ledger /path/to/results/repairs.json --functional
-python3 tools/build_ngcc.py --source /path/to/ngcc \
+python3 tools/build_ngcc.py --source vendor/ngcc \
   --output /path/to/results/build --rebuild
-cmake -S . -B /path/to/pqforge-build -DCMAKE_BUILD_TYPE=Release \
-  -DPQFORGE_SCLOUD_SOURCE=/path/to/pinned-scloud \
-  -DPQFORGE_NGCC_SOURCE=/path/to/ngcc
+cmake -S . -B /path/to/pqforge-build -DCMAKE_BUILD_TYPE=Release
 cmake --build /path/to/pqforge-build --parallel 4
 ```
 
-`PQFORGE_SCLOUD_SOURCE` 沿用原有固定版本，见 `docs/build.md`。`PQFORGE_NGCC_SOURCE` 启用四类参考接口；原有 Scloud+/Frost API 与 OpenSSL Provider 继续工作。新候选目前通过 `pqf_ngcc_*` 接口调用，OpenSSL Provider 尚未注册全部新候选。
+默认使用仓库内的 NGCC、Scloud+ 和 Frost 源码，见 `docs/build.md`。原有外部源码参数继续支持，显式设置 `PQFORGE_NGCC_SOURCE` 为空可关闭四类参考接口。新候选目前通过 `pqf_ngcc_*` 接口调用，OpenSSL Provider 尚未注册全部新候选。
 
 `build_ngcc.py` 构建所有纳入候选的参数模块，逐项保存完整日志、退出码、模块路径、架构和编译选项。`--only kem-01 sign-01` 可用于局部复测。修改编译选项或兼容头后使用 `--rebuild`，避免 make 复用旧对象。构建和测试默认持续运行；官方 KAT 驱动由批量测试工具传入 `--timeout 0`。
 
@@ -68,7 +62,7 @@ ctest --test-dir /path/to/pqforge-build --output-on-failure
 
 原始基线中的失败包括 Phoenix-SM3 的 384/512 参数、SQIsign2D² 的八组非压缩参数，以及部分 UVW 参数。SQIsign2D² 在本轮修订后，16 个模块均通过正常流程与原始 KAT，并通过追加的异常输入检查。Phoenix 和 UVW 继续保留原有逐项结果。原始集成快照与修订后的结果分别记录。
 
-`archive_ngcc_evidence.py` 将构建记录、修复账本和完整日志的 SHA-256 写入证据文件。完整编译/测试日志留在本机外部缓存目录；仓库保存轻量清单和结果，避免纳入大体积源码与二进制。
+`archive_ngcc_evidence.py` 将构建记录、修复账本和完整日志的 SHA-256 写入证据文件。仓库保存实际源码、摘要清单和结果；完整历史日志与编译二进制留在外部缓存。原始大体积 KAT 文本未全部纳入，用户可由源码生成并与已冻结摘要比较。
 
 **部署**
 
