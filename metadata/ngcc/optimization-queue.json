@@ -17,14 +17,15 @@
       "Restricted parameters resolved before claiming complete repair"
     ],
     "pending_categories": [
-      "UVW validation",
-      "Phoenix restricted parameters",
-      "Galas full KAT",
-      "CTL native binary128 portability"
+      "UVW full KAT",
+      "Phoenix restricted parameters"
     ],
     "reconciled_vector_categories": [
       "LWR detached signature prefix",
-      "SQIsign2D Level 3 mixed-parameter records"
+      "SQIsign2D Level 3 mixed-parameter records",
+      "CTL Darwin 113-bit arithmetic: three native flows, 30 original KAT records and negative controls pass",
+      "Galas: eight native flows, 80 original KAT records and seeded randomness regressions pass",
+      "UVW: three native flows pass; full original KAT pending"
     ]
   },
   "candidates": [

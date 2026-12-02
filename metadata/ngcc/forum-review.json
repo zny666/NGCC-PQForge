@@ -5,14 +5,14 @@
   "summary": {
     "complete_threads": 118,
     "captured_messages": 556,
-    "rebuilt_candidates": 25,
-    "rebuilt_modules": 151,
+    "rebuilt_candidates": 29,
+    "rebuilt_modules": 170,
     "native_statuses": {
-      "PASS": 147,
+      "PASS": 166,
       "FAIL": 4
     },
     "latest_kat_statuses": {
-      "PASS": 58
+      "PASS": 69
     }
   },
   "receipts": [
@@ -51,6 +51,14 @@
     {
       "path": "/Users/bytedance/Library/Caches/pqforge/independent-author-driver-stage2/manifest-ledger.json",
       "sha256": "cb9b9911e9c158c66246ac9c22cfc9e6400b326df48309de2b196b5a9a0decae"
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/galas-rng-stage3/ledger.json",
+      "sha256": "b94369427401183335690d598240812f4586e478c5586deb6b397f2727972f3a"
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge/ctl-port-stage3/revision2/ledger.json",
+      "sha256": "6c2580712fdabfdf990baf6d18397d8b72a0f343ffd66b47c3e33e0e696ddd13"
     }
   ],
   "candidates": [
@@ -790,10 +798,75 @@
           "url": "https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/RTIH2ZHFETWODD3W4KX3LIYX5YKSWOFA/"
         }
       ],
-      "handling": "no_patch_selected",
-      "changed_file_records": 0,
-      "modules": [],
-      "kat_runs": []
+      "handling": "source_revision_or_local_patch",
+      "changed_file_records": 8,
+      "modules": [
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-160F.so",
+          "sha256": "d32a437037201c3d63f77af2e9c9a52de0f222d68caa027bf7ba2d205903bdb0",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/galas-rng-stage3/native/sign-12.libGalas-160F.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-160S.so",
+          "sha256": "69b34ab6aeb15564fa8dfd7800f36f946b7f711d14faa1d6bc472b326a44b36f",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/galas-rng-stage3/native/sign-12.libGalas-160S.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-256F.so",
+          "sha256": "e9d7f55150e25e616c6cf126a0f6b4a1ee74aca2032d64da06b8ad314f5fe031",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/galas-rng-stage3/native/sign-12.libGalas-256F.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-256S.so",
+          "sha256": "4b19841a3850387650b54beec8e6b57c3d278851e812acf247b17d867222805a",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/galas-rng-stage3/native/sign-12.libGalas-256S.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-384F.so",
+          "sha256": "cc33d20cb1b63e18499986a7416115e6e54d734f6dd2af36f382b25b1026692f",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/galas-rng-stage3/native/sign-12.libGalas-384F.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-384S.so",
+          "sha256": "0bc9fea38f1ec8e4733a0a25869ed76af2ad7bd273bff7ad775909d9beb5d8f8",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/galas-rng-stage3/native/sign-12.libGalas-384S.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-512F.so",
+          "sha256": "494ea811e0edbeeed3d6f4d185752223f11d6e5d125937688fde3a57ca890f45",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/galas-rng-stage3/native/sign-12.libGalas-512F.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-12/lib/libGalas-512S.so",
+          "sha256": "9a1ade6707be05581f70ab89c3c392aa3f361f0435eb00a30b2db870d8d67780",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/galas-rng-stage3/native/sign-12.libGalas-512S.native.log"
+        }
+      ],
+      "kat_runs": [
+        {
+          "id": "sign-12",
+          "exit": 0,
+          "results": [
+            "RESULT sign-12 Galas-160S PASS ",
+            "RESULT sign-12 Galas-160F PASS ",
+            "RESULT sign-12 Galas-256S PASS ",
+            "RESULT sign-12 Galas-256F PASS ",
+            "RESULT sign-12 Galas-384S PASS ",
+            "RESULT sign-12 Galas-384F PASS ",
+            "RESULT sign-12 Galas-512S PASS ",
+            "RESULT sign-12 Galas-512F PASS "
+          ],
+          "log": "/Users/bytedance/Library/Caches/pqforge/galas-rng-stage3/kat/sign-12.kat.log"
+        }
+      ]
     },
     {
       "id": "sign-13",
@@ -965,7 +1038,32 @@
       ],
       "handling": "no_patch_selected",
       "changed_file_records": 0,
-      "modules": [],
+      "modules": [
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-15/lib/liblwrdsa128.so",
+          "sha256": "e51c5719461846032f35a5ba45889f86026ff0782e968cfda500b54000a1787a",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/remaining-signature-stage3/native/sign-15.liblwrdsa128.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-15/lib/liblwrdsa192.so",
+          "sha256": "aaa211e9132a21c670fccd3141e88be0ffdb7b643a6c7b5a621879811ea91a8b",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/remaining-signature-stage3/native/sign-15.liblwrdsa192.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-15/lib/liblwrdsa256.so",
+          "sha256": "840bfeccc73cacd3df058bdb90ade23bce66d93ff2ae627ce97947879913e9ab",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/remaining-signature-stage3/native/sign-15.liblwrdsa256.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-15/lib/liblwrdsa512.so",
+          "sha256": "17afab1d6718817f906fca551bccbba2a0e4a86c2fb75bd612b1caf9bc70456d",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/remaining-signature-stage3/native/sign-15.liblwrdsa512.native.log"
+        }
+      ],
       "kat_runs": []
     },
     {
@@ -1755,7 +1853,32 @@
       ],
       "handling": "no_patch_selected",
       "changed_file_records": 0,
-      "modules": [],
+      "modules": [
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-26/lib/libSQIsign2D-lvl1.so",
+          "sha256": "5271e568995ae6d408cc8d8792b217dd3f7d98fc2e405b52a7487bda29a309ee",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/remaining-signature-stage3/native/sign-26.libSQIsign2D-lvl1.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-26/lib/libSQIsign2D-lvl2.so",
+          "sha256": "da715bce793b21140b421f371eafbe0e216f1264f8cf9c0f25e954c9ef154bc1",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/remaining-signature-stage3/native/sign-26.libSQIsign2D-lvl2.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-26/lib/libSQIsign2D-lvl3.so",
+          "sha256": "8e07c4809767eefde1cae6f3ec0079319d133b2a99643247b1c3786e3a92934f",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/remaining-signature-stage3/native/sign-26.libSQIsign2D-lvl3.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/sign-26/lib/libSQIsign2D-lvl4.so",
+          "sha256": "a062c8d860f35794921a87c9446af0d93fb1ac2c6250b7696ff21ed4abed21af",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/remaining-signature-stage3/native/sign-26.libSQIsign2D-lvl4.native.log"
+        }
+      ],
       "kat_runs": []
     },
     {
@@ -2356,10 +2479,40 @@
           "url": "https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/QDLZPMZEON24PZVKMOH3BHWGXOIZGDBD/"
         }
       ],
-      "handling": "no_patch_selected",
-      "changed_file_records": 0,
-      "modules": [],
-      "kat_runs": []
+      "handling": "source_revision_or_local_patch",
+      "changed_file_records": 5,
+      "modules": [
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-12/lib/libCTL-257-512.so",
+          "sha256": "a159673b4a89576a07935a17bfbd3f63cfe626433fe0989a5fadbb7e052fa456",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/ctl-port-stage3/native/kem-12.libCTL-257-512.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-12/lib/libCTL-3329-2048.so",
+          "sha256": "a056ecb3b7a50266dee58a31cc6fa3a4fefd564ef455d578055072a0c106c922",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/ctl-port-stage3/native/kem-12.libCTL-3329-2048.native.log"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge/ngcc-forum-fixed/kem-12/lib/libCTL-769-1024.so",
+          "sha256": "ef9827a8cff5709dbc0157258d6fd50744234516cde4a3097cac80d42ca70031",
+          "native_status": "PASS",
+          "native_log": "/Users/bytedance/Library/Caches/pqforge/ctl-port-stage3/native/kem-12.libCTL-769-1024.native.log"
+        }
+      ],
+      "kat_runs": [
+        {
+          "id": "kem-12",
+          "exit": 0,
+          "results": [
+            "RESULT kem-12 CTL-257-512 PASS ",
+            "RESULT kem-12 CTL-769-1024 PASS ",
+            "RESULT kem-12 CTL-3329-2048 PASS "
+          ],
+          "log": "/Users/bytedance/Library/Caches/pqforge/ctl-port-stage3/kat/kem-12.kat.log"
+        }
+      ]
     },
     {
       "id": "kem-13",
@@ -5099,6 +5252,6 @@
   ],
   "final_source_receipt": {
     "file": "forum-source-receipt.json",
-    "sha256": "be98758dc79c8e53faabde81996961d40a07a0cb2b935924ecda4b5c504c35ed"
+    "sha256": "55788730886ecf9692eb753b6694efbe6981cb00f87e57d9060160e2de8a3b2a"
   }
 }
