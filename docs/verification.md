@@ -3,7 +3,7 @@
 
 OpenSSL Provider 支持可加载模块、native/EVP 双向互操作、操作级后端选择、安装后的独立应用示例、pkg-config 与可裁剪参数构建。
 
-本页记录 Scloud+/Frost 的 Provider 功能验证，性能交付以 [全部 119 个候选对比表](../benchmarks/COMPARISON.md)为入口。Provider 当前注册两类算法，其他候选通过 `pqf_ngcc_*` 参考接口参与全量测量。
+本页记录 Scloud+/Frost 的 Provider 功能验证，性能交付以 [性能目录](../benchmarks/README.md)为入口。Provider 当前注册两类算法，其他候选通过 `pqf_ngcc_*` 参考接口参与全量测量。
 
 **本轮交付**
 
@@ -40,7 +40,7 @@ OpenSSL Provider 支持可加载模块、native/EVP 双向互操作、操作级�
 
 **完整候选性能对比**
 
-性能数据已经扩展为全部 119 个候选、619 个参数/后端/接口条目，包含 KEM、签名、密钥交换和哈希。请查看 [完整对比表](../benchmarks/COMPARISON.md)或 [完整 CSV](../benchmarks/comparison.csv)。表中均值和中位数分别保留，复测条目注明来源；测量环境、接口范围、统计精度和原始样本见 [采集说明](performance-collection.md)及 [数据目录](../benchmarks/README.md)。
+性能数据覆盖全部 119 个候选、619 个参数/后端/接口条目，包含 KEM、签名、密钥交换和哈希。全部参考参数见 [AArch64 参考表](../benchmarks/ngcc/aarch64/COMPARISON.md)及 [CSV](../benchmarks/ngcc/aarch64/comparison.csv)；Scloud+ SIMD 与同接口 scalar 对照见 [AArch64 优化表](../benchmarks/ngcc-opt-aarch64/COMPARISON.md)。表中均值和中位数分别保留，确认后的样本直接覆盖对应条目；测量环境、接口范围、统计精度和原始样本见 [采集说明](performance-collection.md)及 [数据目录](../benchmarks/README.md)。
 
 原先仅有 Scloud+/Frost 的局部性能表保存在本地历史归档，当前性能入口使用完整候选对比表。不同入口的差值仍受编译配置、随机源、系统负载和调频影响，不直接解释成固定 Provider 开销。
 
