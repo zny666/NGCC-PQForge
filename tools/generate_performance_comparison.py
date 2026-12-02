@@ -13,6 +13,72 @@ import statistics
 ORDER = {"kem": 0, "sign": 1, "kex": 2, "hash": 3}
 LABELS = {"kem": "KEM", "sign": "签名", "kex": "密钥交换", "hash": "哈希"}
 
+ARCHITECTURES = {"arm64": "arm64", "aarch64": "arm64", "x86_64": "x86_64",
+                 "AMD64": "x86_64", "riscv64": "riscv64"}
+SIMD_ARCHITECTURES = {"neon": "arm64", "avx2": "x86_64", "rvv": "riscv64"}
+
+
+def write_csv(path, rows):
+    first = ["category", "candidate_id", "algorithm", "parameter", "backend", "api", "operation",
+             "status", "samples", "mean_us", "median_us", "p95_us", "stdev_us", "min_us", "max_us"]
+    fields = first + sorted({k for r in rows for k in r} - set(first))
+    with path.open("w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def environment_label(environment):
+    affinity = "未硬绑核" if environment["cpu_affinity"] == "not pinned" else environment["cpu_affinity"]
+    return f"{environment['cpu']}/{environment['os']}，{environment['worker_threads']} 线程执行、{affinity}"
+
+
+def optimized_tables(profiles, rows, environment, output):
+    architecture = ARCHITECTURES.get(environment["architecture"])
+    optimized = [r for r in profiles if r["backend"] in SIMD_ARCHITECTURES]
+    if any(SIMD_ARCHITECTURES[r["backend"]] != architecture for r in optimized):
+        raise ValueError("optimized backend does not match measured architecture")
+    if not optimized:
+        return {}
+    selected = []
+    text = [f"# {architecture} 优化实现性能", "",
+            f"环境：{environment_label(environment)}。", "",
+            "只收录该架构实测 SIMD 实现，并列出同算法、同参数、同接口的 scalar 对照。",
+            "native 与 EVP 分表；耗时为 **均值 / 中位数，单位 ms**，加速比为 scalar 均值 / 优化均值。", "",
+            "[完整 CSV](comparison.csv) · [原始样本与证据](../../results/final/performance.json)", ""]
+    for api in sorted({r["api"] for r in optimized}):
+        text += [f"## {api}", "",
+                 "| 候选 | 参数 | 后端 | N | 密钥生成 | 封装 | 解封装 | 均值加速比（生成 / 封装 / 解封装） |",
+                 "|---|---|---|---|---|---|---|---|"]
+        for fast in [r for r in optimized if r["api"] == api]:
+            controls = [r for r in profiles if r["candidate_id"] == fast["candidate_id"]
+                        and r["parameter"] == fast["parameter"] and r["api"] == api
+                        and r["backend"] == "scalar"]
+            if len(controls) != 1 or controls[0]["status"] != "pass" or fast["status"] != "pass":
+                raise ValueError("optimized profile needs a successful matching scalar control")
+            control = controls[0]
+            for profile in (control, fast):
+                if profile not in selected:
+                    selected.append(profile)
+                times, ratios = [], []
+                for op in ("keygen", "encaps", "decaps"):
+                    stat = profile["statistics"][op]
+                    times.append(f"{stat['mean_us']/1000:.6g} / {stat['median_us']/1000:.6g}")
+                    mean = fast["statistics"][op]["mean_us"]
+                    ratios.append(f"{control['statistics'][op]['mean_us']/mean:.3g}×" if mean > 0 else "—")
+                values = [profile["candidate_id"] + " " + profile["algorithm"], profile["parameter"],
+                          profile["backend"], str(profile["samples"]), *times,
+                          " / ".join(ratios) if profile is fast else "对照"]
+                text.append("| " + " | ".join(values) + " |")
+        text += [""]
+    identities = {(r["candidate_id"], r["parameter"], r["backend"], r["api"]) for r in selected}
+    selected_rows = [r for r in rows if (r["candidate_id"], r["parameter"], r["backend"], r["api"]) in identities]
+    target = output / "optimized" / architecture
+    target.mkdir(parents=True, exist_ok=True)
+    write_csv(target / "comparison.csv", selected_rows)
+    (target / "COMPARISON.md").write_text("\n".join(text), encoding="utf-8")
+    return {architecture: {"profiles": len(selected), "operation_rows": len(selected_rows)}}
+
 
 def candidate_id(row):
     if row["kind"] == "ngcc":
@@ -54,6 +120,9 @@ def generate(data_path, inventory_path, output):
         raise ValueError("successful records do not match statuses")
     rows, profiles = [], []
     for status in statuses:
+        if status["kind"] == "ngcc" and status["status"] == "pass" and (
+                status.get("backend") != "Reference_Implementation" or status.get("api") != "reference"):
+            raise ValueError("baseline must use the reference implementation and reference API")
         identity = candidate_id(status)
         category = inventory[identity]["type"]
         if category not in ORDER:
@@ -69,7 +138,8 @@ def generate(data_path, inventory_path, output):
             note = "仅源码与功能集成" if status["id"] == "sign-32" else "暂不采集性能"
         base = {"category": category, "candidate_id": identity,
                 "algorithm": display_label(inventory[identity]["name"]), "parameter": parameter,
-                "backend": status.get("backend", "未测量"), "api": status.get("api", "reference"),
+                "backend": "Reference_Implementation" if status["kind"] == "ngcc" else status["backend"],
+                "api": "reference" if status["kind"] == "ngcc" else status["api"],
                 "status": status["status"], "note": note}
         profile = {**base, "statistics": {}}
         if status["status"] != "pass":
@@ -81,6 +151,10 @@ def generate(data_path, inventory_path, output):
         digest = hashlib.sha256(json.dumps(raw, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         if digest != record["data_sha256"] or raw["validation"] != "pass":
             raise ValueError("final sample integrity mismatch")
+        if (raw.get("actual_backend") != base["backend"]
+                or raw.get("scope") != ("pqforge-reference-api" if status["kind"] == "ngcc" else base["api"] + "-api")
+                or raw.get("id", raw.get("algorithm")) != status["id"]):
+            raise ValueError("measured backend or API identity differs from the table")
         samples, cpu_samples = raw["measurements"], raw.get("cpu_measurements")
         if len(samples) != raw["samples"] or len(samples) != record["samples"]:
             raise ValueError("sample count mismatch")
@@ -114,17 +188,27 @@ def generate(data_path, inventory_path, output):
     profiles.sort(key=sort_key)
     rows.sort(key=lambda r: (*sort_key(r), r["operation"]))
     output = Path(output)
+    environment = data["evidence"]["environment"]
+    # Validate architecture before writing any published output.
+    if any(SIMD_ARCHITECTURES[r["backend"]] != ARCHITECTURES.get(environment["architecture"])
+           for r in profiles if r["backend"] in SIMD_ARCHITECTURES):
+        raise ValueError("optimized backend does not match measured architecture")
     output.mkdir(parents=True, exist_ok=True)
-    first = ["category", "candidate_id", "algorithm", "parameter", "backend", "api", "operation",
-             "status", "samples", "mean_us", "median_us", "p95_us", "stdev_us", "min_us", "max_us"]
-    fields = first + sorted({k for r in rows for k in r} - set(first))
-    with (output / "comparison.csv").open("w", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=fields, lineterminator="\n")
-        writer.writeheader(); writer.writerows(rows)
-    text = ["# 全部候选性能对比", "",
-            "**全部 119 个候选、619 个参数/后端/接口条目的最终结果。** 610 项有成功采样，5 项按范围排除，4 项官方受限。", "",
+    optimized_result = optimized_tables(profiles, rows, environment, output)
+    baseline_identities = {(candidate_id(r), display_label(Path(r["module"]).stem.removeprefix("lib")))
+                           for r in statuses if r["kind"] == "ngcc"}
+    profiles = [r for r in profiles if (r["candidate_id"], r["parameter"]) in baseline_identities
+                and r["api"] == "reference"]
+    rows = [r for r in rows if (r["candidate_id"], r["parameter"]) in baseline_identities
+            and r["api"] == "reference"]
+    if len(profiles) != 589 or len(rows) != 1707:
+        raise ValueError("reference comparison coverage differs")
+    write_csv(output / "comparison.csv", rows)
+    text = ["# 全部候选参考实现性能对比", "",
+            "**全部 119 个候选、589 个参考参数条目的最终结果。** 580 项有成功采样，5 项按范围排除，4 项官方受限。", "",
+            "主表统一使用 Reference_Implementation / reference。优化实现按实测架构放在独立表中，见 [优化表入口](optimized/README.md)。", "",
             "耗时单元格为 **均值 / 中位数，单位 ms**。CSV 保留所有操作的均值、中位数、P95、标准差、最大/最小值和样本数，单位 µs。", "",
-            "环境：Apple M4 Pro/macOS，单线程执行、未硬绑核。实验参数单独标识；参数名称不直接作为安全等级声明。", "",
+            f"环境：{environment_label(environment)}。实验参数单独标识；参数名称不直接作为安全等级声明。", "",
             "[完整 CSV](comparison.csv) · [样本与证据](results/final/performance.json) · [数据质量](results/final/data-quality.md)", ""]
     groups = {"kem": [("keygen", "密钥生成"), ("encaps", "封装"), ("decaps", "解封装")],
               "sign": [("keygen", "密钥生成"), ("sign", "签名"), ("verify", "验签")],
@@ -146,9 +230,10 @@ def generate(data_path, inventory_path, output):
     text += ["未测量和受限项的耗时为空。KEX 各轮及导出步骤在 CSV 中保留；极短步骤按计时分辨率受限解读。", "",
              "部分 NGCC 参数的 90 次测量重复了 30 种输入案例，不等同于 90 个独立随机输入。", ""]
     (output / "COMPARISON.md").write_text("\n".join(text), encoding="utf-8")
-    return {"candidates": 119, "profiles": 619, "operation_rows": 1797,
+    return {"candidates": 119, "profiles": len(profiles), "operation_rows": len(rows),
             "samples": sum(r.get("samples", 0) for r in profiles),
-            "statuses": dict(collections.Counter(r["status"] for r in profiles))}
+            "statuses": dict(collections.Counter(r["status"] for r in profiles)),
+            "optimized": optimized_result}
 
 
 def main():

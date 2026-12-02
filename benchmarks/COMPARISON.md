@@ -1,14 +1,16 @@
-# 全部候选性能对比
+# 全部候选参考实现性能对比
 
-**全部 119 个候选、619 个参数/后端/接口条目的最终结果。** 610 项有成功采样，5 项按范围排除，4 项官方受限。
+**全部 119 个候选、589 个参考参数条目的最终结果。** 580 项有成功采样，5 项按范围排除，4 项官方受限。
+
+主表统一使用 Reference_Implementation / reference。优化实现按实测架构放在独立表中，见 [优化表入口](optimized/README.md)。
 
 耗时单元格为 **均值 / 中位数，单位 ms**。CSV 保留所有操作的均值、中位数、P95、标准差、最大/最小值和样本数，单位 µs。
 
-环境：Apple M4 Pro/macOS，单线程执行、未硬绑核。实验参数单独标识；参数名称不直接作为安全等级声明。
+环境：Apple M4 Pro/macOS，1 线程执行、未硬绑核。实验参数单独标识；参数名称不直接作为安全等级声明。
 
 [完整 CSV](comparison.csv) · [样本与证据](results/final/performance.json) · [数据质量](results/final/data-quality.md)
 
-## KEM（219 条目）
+## KEM（189 条目）
 
 | 候选 | 参数 | 后端 / 接口 | 状态 | N | 密钥生成 | 封装 | 解封装 | 说明 |
 |---|---|---|---|---|---|---|---|---|
@@ -92,16 +94,6 @@
 | kem-19 Lore | Lore-SM3-L2 | Reference_Implementation / reference | pass | 30 | 0.147513 / 0.144083 | 0.179253 / 0.178437 | 0.19019 / 0.189833 |  |
 | kem-19 Lore | Lore-SM3-L3 | Reference_Implementation / reference | pass | 30 | 0.235131 / 0.232125 | 0.271946 / 0.264875 | 0.290074 / 0.287125 |  |
 | kem-19 Lore | Lore-SM3-L4 | Reference_Implementation / reference | pass | 30 | 0.528801 / 0.522021 | 0.592179 / 0.582187 | 0.630025 / 0.62273 |  |
-| kem-20 MAMBA-Frost | 128-AES-API_PKC | scalar / evp | pass | 30 | 3.32202 / 3.28362 | 3.28218 / 3.24642 | 3.3319 / 3.29327 |  |
-| kem-20 MAMBA-Frost | 128-AES-API_PKC | scalar / native | pass | 30 | 3.2312 / 3.23002 | 3.18408 / 3.15892 | 3.28965 / 3.27854 |  |
-| kem-20 MAMBA-Frost | 192-AES-API_PKC | scalar / evp | pass | 30 | 9.4415 / 9.36671 | 9.0664 / 9.03673 | 9.28407 / 9.20079 |  |
-| kem-20 MAMBA-Frost | 192-AES-API_PKC | scalar / native | pass | 30 | 9.38534 / 9.37396 | 9.16438 / 9.09512 | 9.24908 / 9.23502 |  |
-| kem-20 MAMBA-Frost | 256-AES-API_PKC | scalar / evp | pass | 30 | 19.8799 / 19.8306 | 19.1552 / 19.1918 | 19.4691 / 19.4199 |  |
-| kem-20 MAMBA-Frost | 256-AES-API_PKC | scalar / native | pass | 30 | 20.0488 / 19.9181 | 19.3676 / 19.2112 | 19.58 / 19.4075 |  |
-| kem-20 MAMBA-Frost | 384-AES-API_PKC | scalar / evp | pass | 30 | 44.4728 / 44.187 | 47.0078 / 46.9429 | 47.817 / 47.4348 |  |
-| kem-20 MAMBA-Frost | 384-AES-API_PKC | scalar / native | pass | 30 | 44.1805 / 44.0181 | 47.0445 / 46.9875 | 47.5271 / 47.4108 |  |
-| kem-20 MAMBA-Frost | 512-AES-API_PKC | scalar / evp | pass | 30 | 79.9603 / 79.9122 | 92.855 / 92.7704 | 93.5594 / 93.5071 |  |
-| kem-20 MAMBA-Frost | 512-AES-API_PKC | scalar / native | pass | 30 | 79.9432 / 79.8555 | 92.8255 / 92.5864 | 93.7675 / 93.6579 |  |
 | kem-20 MAMBA-Frost | MAMBA-Frost-128 | Reference_Implementation / reference | pass | 30 | 2.84109 / 2.62192 | 3.71206 / 3.70148 | 3.86995 / 3.76654 |  |
 | kem-20 MAMBA-Frost | MAMBA-Frost-192 | Reference_Implementation / reference | pass | 30 | 7.63284 / 7.61879 | 8.34514 / 8.2905 | 8.39819 / 8.35683 |  |
 | kem-20 MAMBA-Frost | MAMBA-Frost-256 | Reference_Implementation / reference | pass | 30 | 16.2855 / 16.2105 | 18.6142 / 18.5445 | 18.735 / 18.5993 |  |
@@ -176,26 +168,6 @@
 | kem-34 Rudraksh2 | lwekem128 | Reference_Implementation / reference | pass | 30 | 0.412432 / 0.395271 | 0.408456 / 0.394937 | 0.413596 / 0.397312 |  |
 | kem-34 Rudraksh2 | lwekem256 | Reference_Implementation / reference | pass | 30 | 0.788811 / 0.771583 | 0.785161 / 0.768208 | 0.79735 / 0.780541 |  |
 | kem-34 Rudraksh2 | lwekem512 | Reference_Implementation / reference | pass | 30 | 2.50822 / 2.48835 | 2.52249 / 2.49446 | 2.50605 / 2.49269 |  |
-| kem-35 Scloud+ | 128-AES | neon / evp | pass | 30 | 0.10664 / 0.106375 | 0.100014 / 0.101479 | 0.087068 / 0.087354 |  |
-| kem-35 Scloud+ | 128-AES | neon / native | pass | 30 | 0.114318 / 0.108666 | 0.111585 / 0.104166 | 0.0931375 / 0.090708 |  |
-| kem-35 Scloud+ | 128-AES | scalar / evp | pass | 90 | 2.64388 / 2.62281 | 2.67847 / 2.64058 | 2.64644 / 2.62938 |  |
-| kem-35 Scloud+ | 128-AES | scalar / native | pass | 30 | 2.60842 / 2.6061 | 2.64254 / 2.63927 | 2.64238 / 2.62192 |  |
-| kem-35 Scloud+ | 192-AES | neon / evp | pass | 30 | 0.228558 / 0.222875 | 0.221114 / 0.220167 | 0.228724 / 0.223896 |  |
-| kem-35 Scloud+ | 192-AES | neon / native | pass | 30 | 0.233204 / 0.221542 | 0.223946 / 0.220188 | 0.226835 / 0.22675 |  |
-| kem-35 Scloud+ | 192-AES | scalar / evp | pass | 30 | 5.41753 / 5.42558 | 5.75157 / 5.71415 | 5.67307 / 5.67806 |  |
-| kem-35 Scloud+ | 192-AES | scalar / native | pass | 30 | 5.47588 / 5.39733 | 5.62033 / 5.59094 | 5.64796 / 5.61113 |  |
-| kem-35 Scloud+ | 256-AES | neon / evp | pass | 30 | 0.514482 / 0.477104 | 0.467415 / 0.46125 | 0.470432 / 0.452146 |  |
-| kem-35 Scloud+ | 256-AES | neon / native | pass | 30 | 0.492581 / 0.490458 | 0.460683 / 0.465 | 0.450457 / 0.448917 |  |
-| kem-35 Scloud+ | 256-AES | scalar / evp | pass | 30 | 10.9713 / 10.9588 | 11.3976 / 11.3687 | 11.4934 / 11.45 |  |
-| kem-35 Scloud+ | 256-AES | scalar / native | pass | 30 | 10.9376 / 10.9205 | 11.5946 / 11.4546 | 11.4791 / 11.4662 |  |
-| kem-35 Scloud+ | 384-AES | neon / evp | pass | 30 | 1.22591 / 1.21437 | 1.00342 / 1.00362 | 1.05183 / 1.01398 |  |
-| kem-35 Scloud+ | 384-AES | neon / native | pass | 30 | 1.17786 / 1.16075 | 0.985847 / 0.974479 | 0.995739 / 0.983646 |  |
-| kem-35 Scloud+ | 384-AES | scalar / evp | pass | 30 | 25.2765 / 25.2124 | 25.638 / 25.5722 | 25.6831 / 25.6252 |  |
-| kem-35 Scloud+ | 384-AES | scalar / native | pass | 30 | 25.869 / 25.5725 | 26.173 / 25.841 | 26.5004 / 25.924 |  |
-| kem-35 Scloud+ | 512-AES | neon / evp | pass | 30 | 2.37768 / 2.3429 | 1.86705 / 1.84277 | 1.8381 / 1.83202 |  |
-| kem-35 Scloud+ | 512-AES | neon / native | pass | 30 | 2.35879 / 2.3419 | 1.89602 / 1.85769 | 1.85803 / 1.8319 |  |
-| kem-35 Scloud+ | 512-AES | scalar / evp | pass | 30 | 52.7492 / 52.5944 | 52.9613 / 52.732 | 53.0922 / 52.7027 |  |
-| kem-35 Scloud+ | 512-AES | scalar / native | pass | 30 | 52.9288 / 52.4805 | 52.6005 / 52.1363 | 52.637 / 52.23 |  |
 | kem-35 Scloud+ | Scloudplus-128-AES-packed10 | Reference_Implementation / reference | pass | 30 | 1.83322 / 1.82031 | 1.85802 / 1.84554 | 1.8614 / 1.84377 |  |
 | kem-35 Scloud+ | Scloudplus-128-SHAKE-packed10 | Reference_Implementation / reference | pass | 30 | 0.666512 / 0.667021 | 0.693576 / 0.69348 | 0.68096 / 0.679021 |  |
 | kem-35 Scloud+ | Scloudplus-128-SM3-packed10 | Reference_Implementation / reference | pass | 30 | 2.95914 / 2.90458 | 2.99246 / 2.93198 | 2.94683 / 2.90806 |  |
@@ -353,13 +325,13 @@
 | sign-19 Phoenix | Phoenix-SM3-192s | Reference_Implementation / reference | pass | 10 | 143.924 / 143.879 | 1496.05 / 1491.96 | 5.051 / 5.05977 |  |
 | sign-19 Phoenix | Phoenix-SM3-256f | Reference_Implementation / reference | pass | 30 | 7.83219 / 7.74502 | 152.433 / 152.027 | 4.03398 / 3.95896 |  |
 | sign-19 Phoenix | Phoenix-SM3-256s | Reference_Implementation / reference | pass | 11 | 103.377 / 103.142 | 1354.83 / 1335.39 | 8.97458 / 8.91408 |  |
-| sign-19 Phoenix | Phoenix-SM3-384f | 未测量 / reference | restricted | 0 | — | — | — | 官方参数受限 |
+| sign-19 Phoenix | Phoenix-SM3-384f | Reference_Implementation / reference | restricted | 0 | — | — | — | 官方参数受限 |
 | sign-19 Phoenix | Phoenix-SM3-384f（实验） | Reference_Implementation / reference | pass | 13 | 42.6731 / 42.5931 | 1173.61 / 1174.68 | 22.8605 / 22.5385 | 实验参数 |
-| sign-19 Phoenix | Phoenix-SM3-384s | 未测量 / reference | restricted | 0 | — | — | — | 官方参数受限 |
+| sign-19 Phoenix | Phoenix-SM3-384s | Reference_Implementation / reference | restricted | 0 | — | — | — | 官方参数受限 |
 | sign-19 Phoenix | Phoenix-SM3-384s（实验） | Reference_Implementation / reference | pass | 3 | 422.971 / 425.283 | 5544.1 / 5554.91 | 36.017 / 36.0718 | 实验参数 |
-| sign-19 Phoenix | Phoenix-SM3-512f | 未测量 / reference | restricted | 0 | — | — | — | 官方参数受限 |
+| sign-19 Phoenix | Phoenix-SM3-512f | Reference_Implementation / reference | restricted | 0 | — | — | — | 官方参数受限 |
 | sign-19 Phoenix | Phoenix-SM3-512f（实验） | Reference_Implementation / reference | pass | 8 | 85.2712 / 85.016 | 1935.38 / 1907.68 | 46.1857 / 45.662 | 实验参数 |
-| sign-19 Phoenix | Phoenix-SM3-512s | 未测量 / reference | restricted | 0 | — | — | — | 官方参数受限 |
+| sign-19 Phoenix | Phoenix-SM3-512s | Reference_Implementation / reference | restricted | 0 | — | — | — | 官方参数受限 |
 | sign-19 Phoenix | Phoenix-SM3-512s（实验） | Reference_Implementation / reference | pass | 3 | 879.86 / 884.25 | 8004.98 / 7943.48 | 14.2622 / 14.2928 | 实验参数 |
 | sign-20 Qing Luan | QingLuan-128 | Reference_Implementation / reference | pass | 30 | 0.0406819 / 0.0401665 | 2.46349 / 2.4684 | 1.09161 / 1.09606 |  |
 | sign-20 Qing Luan | QingLuan-256 | Reference_Implementation / reference | pass | 30 | 0.222347 / 0.217771 | 14.6224 / 14.5411 | 6.38377 / 6.31187 |  |
@@ -424,14 +396,14 @@
 | sign-30 TRINE | TRINE-128-ShortSig | Reference_Implementation / reference | pass | 4 | 3.22658 / 3.2359 | 2440.17 / 2369.2 | 1021.51 / 1086.77 |  |
 | sign-30 TRINE | TRINE-256-Balanced | Reference_Implementation / reference | pass | 3 | 7.67797 / 7.68517 | 44834 / 43380.8 | 29635.7 / 28075.7 |  |
 | sign-30 TRINE | TRINE-256-ShortSig | Reference_Implementation / reference | pass | 3 | 21.4788 / 21.5072 | 19056 / 18229.7 | 7738.1 / 8206 |  |
-| sign-30 TRINE | TRINE-512-Balanced | 未测量 / reference | excluded | 0 | — | — | — | 暂不采集性能 |
-| sign-30 TRINE | TRINE-512-ShortSig | 未测量 / reference | excluded | 0 | — | — | — | 暂不采集性能 |
+| sign-30 TRINE | TRINE-512-Balanced | Reference_Implementation / reference | excluded | 0 | — | — | — | 暂不采集性能 |
+| sign-30 TRINE | TRINE-512-ShortSig | Reference_Implementation / reference | excluded | 0 | — | — | — | 暂不采集性能 |
 | sign-31 TSUOV | TSUOV_128 | Reference_Implementation / reference | pass | 30 | 1.51095 / 1.5209 | 2.12324 / 2.10354 | 1.72875 / 1.69802 |  |
 | sign-31 TSUOV | TSUOV_256 | Reference_Implementation / reference | pass | 30 | 9.66256 / 9.5684 | 14.4974 / 14.4725 | 12.1486 / 12.0582 |  |
 | sign-31 TSUOV | TSUOV_512 | Reference_Implementation / reference | pass | 30 | 126.78 / 126.126 | 125.613 / 124.858 | 122.977 / 121.561 |  |
-| sign-32 UVW signature | UVW-128 | 未测量 / reference | excluded | 0 | — | — | — | 仅源码与功能集成 |
-| sign-32 UVW signature | UVW-256 | 未测量 / reference | excluded | 0 | — | — | — | 仅源码与功能集成 |
-| sign-32 UVW signature | UVW-512 | 未测量 / reference | excluded | 0 | — | — | — | 仅源码与功能集成 |
+| sign-32 UVW signature | UVW-128 | Reference_Implementation / reference | excluded | 0 | — | — | — | 仅源码与功能集成 |
+| sign-32 UVW signature | UVW-256 | Reference_Implementation / reference | excluded | 0 | — | — | — | 仅源码与功能集成 |
+| sign-32 UVW signature | UVW-512 | Reference_Implementation / reference | excluded | 0 | — | — | — | 仅源码与功能集成 |
 | sign-33 VDOO: Vinegar-Diagonal-Oil-Oil | vdoo_128 | Reference_Implementation / reference | pass | 30 | 94.3321 / 94.2905 | 27.1027 / 18.0249 | 0.145753 / 0.14525 |  |
 | sign-33 VDOO: Vinegar-Diagonal-Oil-Oil | vdoo_256 | Reference_Implementation / reference | pass | 3 | 5387.42 / 5386.92 | 47.1731 / 38.1902 | 0.505416 / 0.499166 |  |
 | sign-33 VDOO: Vinegar-Diagonal-Oil-Oil | vdoo_512 | Reference_Implementation / reference | pass | 3 | 43072.1 / 43080 | 560.667 / 521.552 | 1.12614 / 1.11637 |  |

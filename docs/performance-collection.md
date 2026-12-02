@@ -6,6 +6,38 @@
 
 ## 工具
 
+推荐使用 `tools/performance.py`。先按[构建说明](build.md)编译参考模块和框架；默认读取 `build/` 中的程序和 `vendor/ngcc/*/lib/` 中的参考模块：
+
+```sh
+# 单候选的全部参考参数
+python3 tools/performance.py baseline --id kem-01
+# 指定参考参数、样本数
+python3 tools/performance.py baseline --id kem-01 --parameter Aigis-enc1 --samples 10
+# 全部参考候选；auto 对慢参数限制采样预算
+python3 tools/performance.py baseline --samples auto
+# 本机 SIMD 与同接口 scalar 对照
+python3 tools/performance.py optimized --id kem-35
+python3 tools/performance.py optimized --id kem-35 --api evp
+# 自定义构建/模块目录与输出；输出目录须尚不存在
+python3 tools/performance.py baseline --id kem-01 \
+  --build-dir /tmp/pqforge-build --modules /tmp/pqforge-modules \
+  --output /tmp/pqforge-baseline
+```
+
+入口默认每参数采样 30 次。`--id` 省略时选择全部参考候选或本机所有可用 SIMD 算法；`--parameter` 精确匹配模块名（可省略 `lib` 和扩展名），集成参数使用 `128-aes` 等名称。`--modules` 也支持带 `modules.json` 的模块包，并在执行前核验架构、源码 pin 和模块摘要。缺少参考候选时提示先构建，避免把局部结果当作全量。Linux 可加 `--cpu 2` 严格绑核，macOS 显式请求绑核时会报错。
+
+`baseline` 只调用参考 API；`optimized` 从本机 registry 选择 NEON、AVX2 或 RVV，并采集匹配的 scalar 对照。Frost 仅标量，因此不会进入 SIMD 优化采集。EVP 默认使用 `build/ossl-modules`，可用 `--provider-path` 指定其他目录。
+
+输出默认写到系统临时目录；命令开始时打印路径。目录中 `performance.json` 保留样本和源码/二进制摘要，`comparison.csv` 保存成功操作统计（µs），`statuses.csv` 单列失败、排除项。每参数完成后保存检查点；Ctrl+C 会恢复暂停的验证任务并保存已完成样本。当前便捷入口不续跑，重新执行时使用新目录。当前操作失败后继续处理其余参数，整次命令以非零退出码报告失败。正式发布表由已有最终数据重新生成：
+
+```sh
+python3 tools/generate_performance_comparison.py
+```
+
+生成器将全部参考 baseline 写入 `benchmarks/COMPARISON.md` 和 `comparison.csv`，将实测优化及 scalar 对照写入 `benchmarks/optimized/<architecture>/`；native 与 EVP 分表。优化后端与记录的测量架构不匹配时拒绝生成。
+
+以下工具用于需要额外构建证据或完整续跑控制的采集：
+
 - `tools/benchmark.py`：批量测量已集成的 Scloud+/Frost native 或 EVP 接口。
 - `tools/benchmark_ngcc.py`：按候选采集参考接口，可通过 Linux `--cpu` 设置并核对单 CPU affinity；不支持时明确失败。
 - `tools/benchmark_all.py`：macOS 全量串行采集，逐模块校验构建摘要并保存检查点。它暂停本机 PQForge 验证任务，退出时恢复；独立 watchdog 处理监督进程意外退出。
@@ -30,7 +62,7 @@ python3 tools/benchmark_all.py \
 
 Apple M4 Pro/macOS 共 10 个性能核、4 个能效核。公开 affinity 接口未提供本机硬绑核，实际口径为单线程、未硬绑核，核心隔离不作断言。常见并行运行库的线程环境设为 1；采样进程线程数按 PID 匹配数据行，排除 macOS `ps -M` 的表头。短任务可能来不及观察；观察到多线程的结果不进入单线程成功汇总。
 
-本机原始时钟分辨率为 42 ns，普通单调时钟为 1000 ns。源码范围保留全部 589 个参考模块。性能测量覆盖其中 584 个模块及 30 个集成后端/接口组合，共 614 项。UVW 签名三参数仅作源码和功能集成；TRINE-512 的 Balanced、ShortSig 两参数暂不测量，其他 TRINE 参数继续测量。五个排除项的性能记为 `excluded`，样本数为 0。UVW 的完整 KAT 待完成记录不阻塞其他候选性能与优化。每项单独处理，失败和受限项继续保留；实验参数独立标识。样本成功表示 API 校验通过，完整 KAT 仍按验证记录分别追踪。
+本机原始时钟分辨率为 42 ns，普通单调时钟为 1000 ns。源码范围保留全部 589 个参考模块。主表保留 589 个参考条目，其中 580 个成功、5 个排除、4 个官方受限；ARM64 优化表保留 20 个 Scloud+ scalar/NEON、native/EVP 组合。完整证据还包含 Frost 标量集成采样。UVW 签名三参数仅作源码和功能集成；TRINE-512 的 Balanced、ShortSig 两参数暂不测量，其他 TRINE 参数继续测量。五个排除项的性能记为 `excluded`，样本数为 0。UVW 的完整 KAT 待完成记录不阻塞其他候选性能与优化。每项单独处理，失败和受限项继续保留；实验参数独立标识。样本成功表示 API 校验通过，完整 KAT 仍按验证记录分别追踪。
 
 候选的采集范围由 `metadata/ngcc/optimization-queue.json` 中的 `performance_collection` 决定；`performance_excluded_modules` 可按模块排除个别参数。全量工具在参数之间读取策略更新，当前操作运行至结束。被排除的参数保留状态，不执行性能命令。续跑保持测量程序、模块包、构建报告与源码收据一致；更新采集程序须提供 `--collector-update-reason`，记录采集工具新旧摘要和已有样本来源。
 
