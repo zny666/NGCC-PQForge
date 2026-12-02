@@ -144,7 +144,7 @@ def main():
                         "thread_environment": {name: env[name] for name in
                             ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
                              "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS")},
-                        "timer": "CLOCK_MONOTONIC", "cycles": None},
+                        "timer": data[0].get("timer", "CLOCK_MONOTONIC"), "cycles": None},
         "validation_scope": {
             "batch_gate_state": queue["gate"]["state"],
             "pending_validation_explicitly_allowed": a.allow_pending_validation,

@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "benchmark_clock.h"
 #include <sys/utsname.h>
 #ifdef __APPLE__
 #include <sys/sysctl.h>
@@ -48,7 +49,7 @@ static void cpu_name(char *out, size_t cap)
 double pqf_now_ns(void)
 {
     struct timespec t;
-    clock_gettime(CLOCK_MONOTONIC, &t);
+    if (clock_gettime(PQF_BENCHMARK_CLOCK, &t)) { perror("clock_gettime"); exit(2); }
     return (double)t.tv_sec * 1e9 + t.tv_nsec;
 }
 void pqf_print_measurements(const PQF_IMPL_INFO *info, const char *backend, unsigned samples,
@@ -56,7 +57,9 @@ void pqf_print_measurements(const PQF_IMPL_INFO *info, const char *backend, unsi
 {
     struct utsname host = {0}; uname(&host);
     char cpu[256]; cpu_name(cpu, sizeof(cpu));
-    printf("{\"schema\":1,\"version\":\"%s\",\"algorithm\":\"%s\","
+    printf("{\"timer\":\"%s\",\"timer_resolution_ns\":%llu,",
+           PQF_BENCHMARK_CLOCK_NAME, pqf_clock_resolution_ns());
+    printf("\"schema\":1,\"version\":\"%s\",\"algorithm\":\"%s\","
            "\"requested_backend\":\"%s\",\"actual_backend\":\"%s\","
            "\"source_commit\":\"%s\",\"architecture\":\"%s\","
            "\"scope\":\"%s\",\"rng\":\"%s\","
