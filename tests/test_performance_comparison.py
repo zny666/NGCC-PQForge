@@ -20,12 +20,22 @@ class ComparisonTests(unittest.TestCase):
         data, inventory = self.paths()
         with tempfile.TemporaryDirectory() as output:
             result = generate(data, inventory, output)
-            self.assertEqual((result["candidates"], result["profiles"], result["operation_rows"]), (119, 619, 1797))
-            self.assertEqual(result["samples"], 16432)
+            self.assertEqual((result["candidates"], result["profiles"], result["operation_rows"]), (119, 589, 1707))
+            self.assertEqual(result["samples"], 15472)
+            self.assertEqual(result["optimized"], {"arm64": {"profiles": 20, "operation_rows": 60}})
             with (Path(output) / "comparison.csv").open() as file:
                 rows = list(csv.DictReader(file))
             self.assertEqual(len({r["candidate_id"] for r in rows}), 119)
-            self.assertEqual(len({(r["candidate_id"], r["parameter"], r["backend"], r["api"]) for r in rows}), 619)
+            self.assertEqual(len({(r["candidate_id"], r["parameter"], r["backend"], r["api"]) for r in rows}), 589)
+            self.assertEqual({r["backend"] for r in rows}, {"Reference_Implementation"})
+            self.assertEqual({r["api"] for r in rows}, {"reference"})
+            with (Path(output) / "optimized/arm64/comparison.csv").open() as file:
+                optimized = list(csv.DictReader(file))
+            self.assertEqual(len(optimized), 60)
+            self.assertEqual({r["candidate_id"] for r in optimized}, {"kem-35"})
+            self.assertEqual({r["backend"] for r in optimized}, {"scalar", "neon"})
+            self.assertEqual({r["api"] for r in optimized}, {"native", "evp"})
+            self.assertFalse((Path(output) / "optimized/x86_64").exists())
             self.assertFalse({"source", "batch", "key", "api_parameter_label"} & set(rows[0]))
             self.assertNotIn("recheck", (Path(output) / "COMPARISON.md").read_text())
             self.assertNotIn("202612", (Path(output) / "comparison.csv").read_text())
@@ -49,6 +59,28 @@ class ComparisonTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "619 unique"):
                 generate(path, inventory, Path(directory) / "output")
             self.assertFalse((Path(directory) / "output").exists())
+
+    def test_optimized_samples_cannot_be_relabelled_as_another_architecture(self):
+        data, inventory = self.paths()
+        with tempfile.TemporaryDirectory() as directory:
+            document = json.loads(data.read_text())
+            document["evidence"]["environment"]["architecture"] = "x86_64"
+            path = Path(directory) / "data.json"
+            path.write_text(json.dumps(document))
+            with self.assertRaisesRegex(ValueError, "measured architecture"):
+                generate(path, inventory, Path(directory) / "output")
+            self.assertFalse((Path(directory) / "output").exists())
+
+    def test_reference_label_cannot_hide_an_optimized_measurement(self):
+        data, inventory = self.paths()
+        with tempfile.TemporaryDirectory() as directory:
+            document = json.loads(data.read_text())
+            status = next(r for r in document["statuses"] if r["kind"] == "ngcc" and r["status"] == "pass")
+            status["backend"] = "neon"
+            path = Path(directory) / "data.json"
+            path.write_text(json.dumps(document))
+            with self.assertRaisesRegex(ValueError, "baseline must use"):
+                generate(path, inventory, Path(directory) / "output")
 
 
 if __name__ == "__main__":

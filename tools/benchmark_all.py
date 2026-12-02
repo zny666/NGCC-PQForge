@@ -136,13 +136,13 @@ def pause_repairs(receipt):
         raise
 
 
-def run_command(command, log, receipt, env):
+def run_command(command, log, receipt, env, bind_cpu=None):
     maximum_threads = 0
     probes = []
     initial_sleep_clock = sleep_clock_ns()
     with log.open("w") as output:
         child = subprocess.Popen(command, stdout=output, stderr=subprocess.STDOUT,
-                                 env=env, start_new_session=True)
+                                 env=env, start_new_session=True, preexec_fn=bind_cpu)
         data = json.loads(receipt.read_text())
         identity = processes().get(child.pid)
         if identity:
