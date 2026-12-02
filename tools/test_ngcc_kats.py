@@ -19,19 +19,25 @@ def main():
     p.add_argument("--build-report", type=Path, required=True)
     p.add_argument("--source", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
-    p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--workers", type=int, default=1)
     p.add_argument("--only", nargs="+")
     p.add_argument("--exclude", nargs="+", default=[])
     a = p.parse_args()
     if a.output.exists():
         p.error("use a fresh output directory")
-    a.output.mkdir(parents=True)
     report = json.loads(a.build_report.read_text())
+    available = {r["id"] for r in report["candidates"]}
+    missing = set(a.only or []) - available
+    if missing:
+        p.error("build report lacks requested candidates: " + ", ".join(sorted(missing)))
     source = a.source.resolve()
     harness = source / "bin/ngcc_kat"
     harness_hash = sha(harness)
     candidates = [r for r in report["candidates"]
                   if (not a.only or r["id"] in a.only) and r["id"] not in a.exclude]
+    if not candidates or any(not r["libraries"] for r in candidates):
+        p.error("KAT validation requires candidates with built parameter modules")
+    a.output.mkdir(parents=True)
 
     def candidate(row):
         identity = row["id"]
@@ -56,6 +62,8 @@ def main():
             if command[-1] != f"lib/{module.name}":
                 raise RuntimeError(f"KAT recipe module mismatch: {recipe_log}")
             command[0], command[-1] = str(harness), str(module)
+            expected_result_label = (command[command.index("--label") + 1]
+                                     if "--label" in command else instance)
             before = sha(module)
             manifest = directory / command[command.index("--kat-sha") + 1] if "--kat-sha" in command else None
             manifest_hash = sha(manifest) if manifest else None
@@ -82,6 +90,7 @@ def main():
                       "architecture": report["architecture"], "source_commit": report["source_commit"],
                       "harness_sha256": harness_hash, "manifest_sha256": manifest_hash,
                       "exit": code, "results": results, "log": str(log),
+                      "expected_result_label": expected_result_label,
                       "generated_files": generated, "evidence_intact": intact}
             (a.output / f"{identity}.{module.stem}.kat.json").write_text(json.dumps(record, indent=2) + "\n")
             records.append(record)

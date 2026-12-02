@@ -194,9 +194,9 @@ static int print_info(const char *path)
     if (status) { fprintf(stderr, "LOAD_FAIL %s: %s\n", path, pqf_error_string(status)); return 1; }
     PQF_NGCC_INFO info;
     pqf_ngcc_info(ctx, &info);
-    printf("INFO %s %s type=%u variant=%s pk=%zu sk=%zu ct=%zu ss=%zu sig=%zu digest=%zu passes=%u\n",
+    printf("INFO %s %s type=%u variant=%s pk=%zu sk=%zu ct=%zu ss=%zu sig=%zu digest=%zu passes=%u module=%s\n",
         info.id, info.instance, info.type, info.variant, info.pk_bytes, info.sk_bytes, info.ct_bytes,
-        info.ss_bytes, info.signature_bytes, info.digest_bytes, info.passes);
+        info.ss_bytes, info.signature_bytes, info.digest_bytes, info.passes, path);
     pqf_ngcc_close(ctx);
     return 0;
 }

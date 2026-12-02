@@ -32,7 +32,7 @@ def main():
     subprocess.run(repair, check=True)
     original = json.loads(a.build_report.read_text())
     log = a.output / "build.log"
-    command = ["make", "libs", "-j2", "CC=clang", "CXX=clang++",
+    command = ["make", "libs", "-j1", "CC=clang", "CXX=clang++",
                "NGCC_LDFLAGS=-dynamiclib -Wl,-undefined,error",
                "NGCC_LDLIBS=-lm -L/opt/homebrew/opt/openssl@3/lib -L/opt/homebrew/opt/gmp/lib",
                f"NGCC_CFLAGS={original['cflags']}", f"NGCC_CXXFLAGS={original['cxxflags']}",

@@ -15,16 +15,22 @@ def main():
     p.add_argument("--runner", type=Path, required=True)
     p.add_argument("--source", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
-    p.add_argument("--workers", type=int, default=2)
+    p.add_argument("--workers", type=int, default=1)
     p.add_argument("--mode", choices=["native", "kat", "controls"], default="native")
     p.add_argument("--only", nargs="*")
     p.add_argument("--exclude", nargs="*", default=[])
     p.add_argument("--first", action="store_true", help="Check one parameter module per candidate")
     a = p.parse_args()
-    a.output.mkdir(parents=True, exist_ok=True)
     report = json.loads(a.build_report.read_text())
+    available = {r["id"] for r in report["candidates"]}
+    missing = set(a.only or []) - available
+    if missing:
+        p.error("build report lacks requested candidates: " + ", ".join(sorted(missing)))
     candidates = [r for r in report["candidates"] if
                   (not a.only or r["id"] in a.only) and r["id"] not in a.exclude]
+    if not candidates or any(not r["libraries"] for r in candidates):
+        p.error("validation requires candidates with built parameter modules")
+    a.output.mkdir(parents=True, exist_ok=True)
 
     def run(command, log, cwd=None):
         with log.open("w") as f:
