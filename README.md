@@ -10,6 +10,19 @@ PQForge（后量子工坊）面向 NGCC 后量子候选方案，提供统一 C A
 
 修复后重新执行正常流程、异常输入与 KAT。提交源码或向量本身有问题时，采用有独立交叉检查的本地 KAT，保留原始差异与生成依据，见 [KAT 验证口径](docs/ngcc-kat-policy.md)。当前集成包的安装后 CLI 与独立 C 消费程序调用均通过。
 
+算法源码现在随仓库提供：119 个候选及独立实验实例位于 `vendor/ngcc/`，Scloud+ 与 Frost 构建所需源码位于 `vendor/scloud/`、`vendor/frost/`。UVW 包含当前修正版源码，完整验收仍在后台进行；四个官方 Phoenix 宽输出参数保持受限。安装编译器、Python 3.9+、CMake、OpenSSL 3、GMP（macOS ARM64 另需 MPFR）后，可直接构建和调用：
+
+```sh
+python3 tools/build_ngcc.py --source vendor/ngcc --output /tmp/pqforge-ngcc-build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 4
+ctest --test-dir build --output-on-failure
+build/pqforge ngcc list vendor/ngcc
+build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
+```
+
+无需另外下载算法仓库或手动运行修复脚本。完整依赖和使用步骤见 [构建说明](docs/build.md)；源码来源与验证状态见 [源码目录说明](vendor/README.md)。
+
 构建命令见 [构建与验证](docs/build.md)，调用方式见 [C 示例](examples/kem.c) 与 [仅链接 OpenSSL 的 EVP 示例](examples/evp.c)。当前验证结果与 native/EVP 性能对照见 [0.2 框架报告](docs/verification-20261202.md)，首版结果保留在 [历史报告](docs/verification-20261201.md)。
 
 对象生命周期、raw 密钥格式和失败语义见 [C API 契约](docs/api.md)。

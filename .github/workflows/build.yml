@@ -11,16 +11,15 @@ jobs:
       - name: Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build libssl-dev
-          git clone https://github.com/scloudplus/scloudplus.git "$RUNNER_TEMP/scloud"
-          git -C "$RUNNER_TEMP/scloud" checkout 088920a10bb5bb8e8270c6fc26ca2ea28cb5d609
-          git clone --filter=blob:none --sparse https://github.com/ngcc-dev/ngcc-harness.git "$RUNNER_TEMP/ngcc"
-          git -C "$RUNNER_TEMP/ngcc" checkout dc66c6cb3c06e75bdea0048e21fa4e13c63f00af
-          git -C "$RUNNER_TEMP/ngcc" sparse-checkout set kem-20 api
+          sudo apt-get install -y cmake ninja-build libssl-dev libgmp-dev libmpfr-dev python3
+      - name: Bundled NGCC source smoke build
+        run: |
+          python3 tools/build_ngcc.py --source vendor/ngcc \
+            --output "$RUNNER_TEMP/ngcc-build" --only kem-01
+          python3 -m unittest discover -s tests -p 'test_source_snapshot.py'
       - name: Release verification
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
-            -DPQFORGE_SCLOUD_SOURCE="$RUNNER_TEMP/scloud" -DPQFORGE_FROST_SOURCE="$RUNNER_TEMP/ngcc"
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
           cmake --build build --parallel 2
           ctest --test-dir build --output-on-failure
       - name: Installed consumer
@@ -37,7 +36,6 @@ jobs:
       - name: Sanitizers
         run: |
           cmake -S . -B asan -G Ninja -DCMAKE_BUILD_TYPE=Debug -DPQFORGE_SANITIZE=ON \
-            -DPQFORGE_LEVELS=128 -DPQFORGE_SCLOUD_SOURCE="$RUNNER_TEMP/scloud" \
-            -DPQFORGE_FROST_SOURCE="$RUNNER_TEMP/ngcc"
+            -DPQFORGE_LEVELS=128
           cmake --build asan --parallel 2
           ctest --test-dir asan --output-on-failure

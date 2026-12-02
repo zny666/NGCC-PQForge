@@ -3,13 +3,24 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from promote_ngcc_sources import selected_kats
+from promote_ngcc_sources import compiled_file, selected_kats
 from refresh_ngcc_author_kats import canonical
 
 
 class SourcePromotionTest(unittest.TestCase):
+    def test_extensionless_compiled_outputs_are_not_source_tables(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            output = root / "PQCgenKAT"
+            table = root / "precomputed.h"
+            output.write_bytes(b"\x7fELF" + b"\0" * 20)
+            table.write_bytes(b"static const int precomputed[] = {1, 2};\n")
+            self.assertTrue(compiled_file(output))
+            self.assertFalse(compiled_file(table))
+
     def test_parameter_specific_local_vectors_and_conflicting_expectations(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -37,6 +48,12 @@ class SourcePromotionTest(unittest.TestCase):
             self.assertEqual(len(entries), 2)
             self.assertEqual(len(vectors), 2)
             self.assertTrue(all(path.parts[0] == "Test_Vectors" for path in vectors))
+            with patch("promote_ngcc_sources.vector_files",
+                       side_effect=AssertionError("source-only export must not scan vector bodies")):
+                digest_entries, no_vectors = selected_kats(
+                    "sign-19", rows, instances, collect_vectors=False)
+            self.assertEqual(digest_entries, entries)
+            self.assertEqual(no_vectors, {})
             for path, data in vectors.items():
                 label = path.stem.removeprefix("KAT_SIG_")
                 self.assertEqual(canonical(data.decode(), "strict"),

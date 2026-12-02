@@ -11,20 +11,22 @@ Frost 所有参数启用上游的逐行矩阵路径，避免封装/解封装在�
 
 **依赖与构建**
 
-需要 C11 编译器、CMake >= 3.20、OpenSSL >= 3.0，以及已固定版本的上游源码。上游不随本仓库分发：
+需要 C/C++ 编译器、Python >= 3.9、CMake >= 3.20、make、OpenSSL >= 3.0 和 GMP。macOS ARM64 的 CTL 路径另需 MPFR；Linux x86 的 CTL 使用 GCC 的 libquadmath。算法源码随仓库分发，默认构建直接读取 `vendor/` 内的固定源码快照：
 
 ```sh
-git clone https://github.com/scloudplus/scloudplus.git /tmp/pqforge-scloud-upstream
-git -C /tmp/pqforge-scloud-upstream checkout 088920a10bb5bb8e8270c6fc26ca2ea28cb5d609
-git clone --filter=blob:none --sparse https://github.com/ngcc-dev/ngcc-harness.git /tmp/pqforge-ngcc
-git -C /tmp/pqforge-ngcc checkout dc66c6cb3c06e75bdea0048e21fa4e13c63f00af
-git -C /tmp/pqforge-ngcc sparse-checkout set kem-20 api
-cmake -S . -B /tmp/pqforge-build -DCMAKE_BUILD_TYPE=Release \
-  -DPQFORGE_SCLOUD_SOURCE=/tmp/pqforge-scloud-upstream \
-  -DPQFORGE_FROST_SOURCE=/tmp/pqforge-ngcc
+git clone https://github.com/zny666/PQForge.git
+cd PQForge
+python3 tools/build_ngcc.py --source vendor/ngcc --output /tmp/pqforge-ngcc-build
+cmake -S . -B /tmp/pqforge-build -DCMAKE_BUILD_TYPE=Release
 cmake --build /tmp/pqforge-build --parallel 4
 ctest --test-dir /tmp/pqforge-build --output-on-failure
 ```
+
+Ubuntu 可安装 `build-essential cmake libssl-dev libgmp-dev libmpfr-dev python3`；macOS ARM64 可安装 Homebrew 的 `cmake openssl@3 gmp mpfr`。`build_ngcc.py` 默认串行编译全部候选，完整日志保存在 `--output` 目录，任一候选构建失败时返回非零状态。局部构建可追加 `--only kem-01 hash-11`。该步骤只编译源码，UVW 的长时签名验证通过单独的测试流程执行。
+
+构建后可用 `/tmp/pqforge-build/pqforge ngcc list vendor/ngcc` 列举全部模块，或用 `ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so` 执行一组 KEM 完整流程。四个官方 Phoenix 宽输出参数仍返回明确受限错误，实验实例通过独立名称标识。UVW 修正版源码已提供，当前完整验收状态见逐参数验证总表。
+
+`upstream.json` 保存来源提交和逐文件摘要，CMake 与批量构建入口都会核对。原有 `PQFORGE_*_SOURCE` 参数仍可指定外部固定版本的源码目录；默认使用仓库内的快照。
 
 macOS/Homebrew 可额外传入 `-DOPENSSL_ROOT_DIR=/opt/homebrew/opt/openssl@3`。为避免多参数的上游全局符号冲突，本里程碑以隐藏符号的私有动态库隔离算法实例，并在核心注册表中静态登记；安装时需要一并安装这些私有动态库。静态单库打包留待后续符号命名空间改造。
 
@@ -59,8 +61,6 @@ Provider 测试覆盖全部可执行实例的 EVP/native 双向操作、raw 导�
 
 ```sh
 cmake -S . -B /tmp/pqforge-asan -DCMAKE_BUILD_TYPE=Debug \
-  -DPQFORGE_SCLOUD_SOURCE=/tmp/pqforge-scloud-upstream \
-  -DPQFORGE_FROST_SOURCE=/tmp/pqforge-ngcc \
   -DPQFORGE_LEVELS=128 -DPQFORGE_SANITIZE=ON
 cmake --build /tmp/pqforge-asan --parallel 4
 ctest --test-dir /tmp/pqforge-asan --output-on-failure
@@ -80,6 +80,6 @@ cmake --build /tmp/pqforge-consumer
 /tmp/pqforge-install/bin/pqforge test --api evp --provider-path /tmp/pqforge-install/lib/ossl-modules
 ```
 
-外部程序通过 `find_package(PQForge CONFIG)` 与 `PQForge::Crypto` 链接。安装包仍需宿主 OpenSSL 共享库，算法私有动态库由安装规则一起部署。`PQFORGE_FROST_SOURCE` 可省略，此时只构建 Scloud+。GitHub Actions 提供 Linux x86/ARM Release、sanitizer 与安装集成流程。
+外部程序通过 `find_package(PQForge CONFIG)` 与 `PQForge::Crypto` 链接。安装包仍需宿主 OpenSSL 共享库，算法私有动态库由安装规则一起部署。`PQFORGE_FROST_SOURCE` 默认指向随仓库提供的 Frost 源码；显式传入 `-DPQFORGE_FROST_SOURCE=` 可关闭该组件。GitHub Actions 提供 Linux x86/ARM Release、sanitizer 与安装集成流程。
 
 Provider 安装在 `lib/ossl-modules`，macOS 文件为 `pqforge.dylib`，Linux 为 `pqforge.so`；通过相对 RPATH 找到核心库。原生 C 程序也可使用 `PKG_CONFIG_PATH=/tmp/pqforge-install/lib/pkgconfig pkg-config --cflags --libs pqforge`。EVP 示例只链接 OpenSSL，由 Provider 在运行时引入核心库，详见 `docs/provider.md`。

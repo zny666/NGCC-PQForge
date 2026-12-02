@@ -1,0 +1,4336 @@
+{
+  "schema": 1,
+  "architecture": "arm64",
+  "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+  "as_of": "2026-12-02",
+  "modules": [
+    {
+      "id": "hash-01",
+      "path": "hash-01/lib/libAFS-TrEDM-1024.so",
+      "sha256": "c306f025c3da31432a8129eccd038d83ea70792de4dcf3482621a83384d817b1"
+    },
+    {
+      "id": "hash-01",
+      "path": "hash-01/lib/libAFS-TrEDM-512.so",
+      "sha256": "2b80517470e0f29125d9638c6df2a41a3d3d3963eac11543c509fa0615164ead"
+    },
+    {
+      "id": "hash-01",
+      "path": "hash-01/lib/libAFS-TrEDM-768.so",
+      "sha256": "1c284e24d50af75e219cd83aa0310a45d12b49d0154c63adcaffde4b718062d9"
+    },
+    {
+      "id": "hash-02",
+      "path": "hash-02/lib/libAXIS-1024.so",
+      "sha256": "0099f429ad9246c8edc324e14e1918cb4c030b6536ef83e833aab06c23b551c5"
+    },
+    {
+      "id": "hash-02",
+      "path": "hash-02/lib/libAXIS-512.so",
+      "sha256": "b5fc5c3d5c8a804eb7d7041cd019dd2dbf355000b27ce3abb4e50b438cfdfdc2"
+    },
+    {
+      "id": "hash-02",
+      "path": "hash-02/lib/libAXIS-768.so",
+      "sha256": "e00cc70dd5793b4141d48726bac088587ead43c748aad0eba7f5ec72aa3c8d3d"
+    },
+    {
+      "id": "hash-03",
+      "path": "hash-03/lib/libCHash_1024.so",
+      "sha256": "445d8a637cb977c69bfbe738f410d6c189dc6a9c80633ed75825ec37519cbdd7"
+    },
+    {
+      "id": "hash-03",
+      "path": "hash-03/lib/libCHash_512.so",
+      "sha256": "8efb224e8eedc389d2ad824967ce16a8c0e2027f3ee42975542235d548a117ba"
+    },
+    {
+      "id": "hash-04",
+      "path": "hash-04/lib/libCHAMP-1024.so",
+      "sha256": "2398581548919735db0af79554aab4e3260dbb62d359dd5925d2a389cc54ab79"
+    },
+    {
+      "id": "hash-04",
+      "path": "hash-04/lib/libCHAMP-512.so",
+      "sha256": "7cb1a410446eb331fe6b9cf58c2d88ce0bf45fd15df0fa408e9dfaf694feb338"
+    },
+    {
+      "id": "hash-05",
+      "path": "hash-05/lib/libuHash-1024.so",
+      "sha256": "3198afea03ee5374b31c7e18f343e1163aea117cb906287c4c4629e5e5057f81"
+    },
+    {
+      "id": "hash-05",
+      "path": "hash-05/lib/libuHash-512.so",
+      "sha256": "a1a700e08a6784e833e566c6c6c233b373652513f1c924fbd2b37d676e6049bd"
+    },
+    {
+      "id": "hash-05",
+      "path": "hash-05/lib/libuHash-768.so",
+      "sha256": "878195e3d6141a99951bc78c5ea2352fda069542640cd7cb0ff54cad9f524f71"
+    },
+    {
+      "id": "hash-06",
+      "path": "hash-06/lib/libCuishen-1024.so",
+      "sha256": "f5c4641220770f9945b815fe599ebf58eda4adcd57e85742cd3a664574395248"
+    },
+    {
+      "id": "hash-06",
+      "path": "hash-06/lib/libCuishen-512.so",
+      "sha256": "7bd05a4f0397106006adb020b216c8c01cfffb76f5c100542e6bcd8c84d4bf25"
+    },
+    {
+      "id": "hash-06",
+      "path": "hash-06/lib/libCuishen-768.so",
+      "sha256": "0d1f3748776ac05195d7b9e9bbf24487dd7004aace9fe840acdafeaff6358ed2"
+    },
+    {
+      "id": "hash-07",
+      "path": "hash-07/lib/libDragon-1024.so",
+      "sha256": "f05f4946a7ab2a14bc811d6f31320d9763040e82b15f3a5364261420bcda3b12"
+    },
+    {
+      "id": "hash-07",
+      "path": "hash-07/lib/libDragon-512.so",
+      "sha256": "6810f9ccfadc2446dd0b87c3bd8d93a603f633fd8d7897c37c6310d151c12b4a"
+    },
+    {
+      "id": "hash-07",
+      "path": "hash-07/lib/libDragon-768.so",
+      "sha256": "f02afe9f82374ecb31495938d9a4f8ff5102653cebfc729167f81a910f4b2498"
+    },
+    {
+      "id": "hash-07",
+      "path": "hash-07/lib/libDragon-XOF-256.so",
+      "sha256": "69e11aac7761b9281a12ad2794b732ef6428c7058a07d0a8a678155036193430"
+    },
+    {
+      "id": "hash-07",
+      "path": "hash-07/lib/libDragon-XOF-384.so",
+      "sha256": "5bf322c687cf7b4884f38655603b5372d2040fa575062935c1763c6c50ecf7dd"
+    },
+    {
+      "id": "hash-07",
+      "path": "hash-07/lib/libDragon-XOF-512.so",
+      "sha256": "4a4c351edf1343363273681f06c0f82e1fc325cf263e01be604445e9e2421618"
+    },
+    {
+      "id": "hash-08",
+      "path": "hash-08/lib/libDuet-1024.so",
+      "sha256": "2c730ddb2f29fa808bb5167c40374d75aa2d3dd6c3652a32c48615178dfbfc87"
+    },
+    {
+      "id": "hash-08",
+      "path": "hash-08/lib/libDuet-512.so",
+      "sha256": "f5ebf816b7998db1504d8562c7c2cc3bf0d48bb47f4f2eac583f42ac40762780"
+    },
+    {
+      "id": "hash-08",
+      "path": "hash-08/lib/libDuet-768.so",
+      "sha256": "dceaaaf064da56496329a6db3be45e9eeac8d9dece1174f23561b019b450eb2b"
+    },
+    {
+      "id": "hash-09",
+      "path": "hash-09/lib/libEijen-1024.so",
+      "sha256": "a717c237599de01a21f510a87e312775eaeff406e4183c8e2bfcc82c4858b2d1"
+    },
+    {
+      "id": "hash-09",
+      "path": "hash-09/lib/libEijen-256.so",
+      "sha256": "8719f6446308d05491c98d4d16d4ca552d8f39857cc5fdd3b1ef9ca4b2d7d522"
+    },
+    {
+      "id": "hash-09",
+      "path": "hash-09/lib/libEijen-384.so",
+      "sha256": "81047cd4db7a8a04675aaac02718bc53f6ded766adf96188535f214252109469"
+    },
+    {
+      "id": "hash-09",
+      "path": "hash-09/lib/libEijen-512.so",
+      "sha256": "417f68201bc2090ebbf0193f872e8dd7661bf953b656fea2edafe4b5f15af451"
+    },
+    {
+      "id": "hash-09",
+      "path": "hash-09/lib/libEijen-768.so",
+      "sha256": "fc7a643c3680c1ef6149435432ed365970e5d52557548b36631431ec078ddffe"
+    },
+    {
+      "id": "hash-10",
+      "path": "hash-10/lib/libFEILIAN1024.so",
+      "sha256": "6b1b67c9039d7ea1237dfb76abe119b57d5292e2c281a41207d176a47a322bc5"
+    },
+    {
+      "id": "hash-10",
+      "path": "hash-10/lib/libFEILIAN512.so",
+      "sha256": "07ad400abd2dd9f0185f21ffcc77ea532db5443f4250f9f1a8a7a7b5c8b3d31d"
+    },
+    {
+      "id": "hash-10",
+      "path": "hash-10/lib/libFEILIAN768.so",
+      "sha256": "d85c7f66f9c1810712ded2cf4815f8e188b7b9aaff665e66998bf11828701f28"
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_1024.so",
+      "sha256": "4ce104c69f6c99a9329bab27afcf2bd0518dff911851e30a4b6e889ac15a0b42",
+      "repair_validation": {
+        "module_sha256": "4ce104c69f6c99a9329bab27afcf2bd0518dff911851e30a4b6e889ac15a0b42",
+        "receipt_sha256": "13bf45560c820fe71b8e5d61dda06986ef89769c022b04a1c0546d3cd476e0bd",
+        "build_sha256": "ce54fc829fe54e43d5fd37dbb5273e15293529a481f746705cf45d5f3988eb87",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_1024_DM4x4.so",
+      "sha256": "ef4d0664c30370470edfa2cc35ea3dcc209420a7be2d8940ec716f9326fedc92",
+      "repair_validation": {
+        "module_sha256": "ef4d0664c30370470edfa2cc35ea3dcc209420a7be2d8940ec716f9326fedc92",
+        "receipt_sha256": "13bf45560c820fe71b8e5d61dda06986ef89769c022b04a1c0546d3cd476e0bd",
+        "build_sha256": "ce54fc829fe54e43d5fd37dbb5273e15293529a481f746705cf45d5f3988eb87",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_512_Cap1024.so",
+      "sha256": "f71bd031cf160b17ce9b3dc5128cef504321a41a6029002125d84573e51cd7c5",
+      "repair_validation": {
+        "module_sha256": "f71bd031cf160b17ce9b3dc5128cef504321a41a6029002125d84573e51cd7c5",
+        "receipt_sha256": "13bf45560c820fe71b8e5d61dda06986ef89769c022b04a1c0546d3cd476e0bd",
+        "build_sha256": "ce54fc829fe54e43d5fd37dbb5273e15293529a481f746705cf45d5f3988eb87",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_512_Cap512.so",
+      "sha256": "cec32665af4505073df3a713978ff46bd50f6116229f7f5a2d71ece26fe1f4a2",
+      "repair_validation": {
+        "module_sha256": "cec32665af4505073df3a713978ff46bd50f6116229f7f5a2d71ece26fe1f4a2",
+        "receipt_sha256": "13bf45560c820fe71b8e5d61dda06986ef89769c022b04a1c0546d3cd476e0bd",
+        "build_sha256": "ce54fc829fe54e43d5fd37dbb5273e15293529a481f746705cf45d5f3988eb87",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_512_Cap640.so",
+      "sha256": "a859f55f5c71f449c4ea6a9af5f159fabe7d45ea79a6f7ad490c77108bbb9ead",
+      "repair_validation": {
+        "module_sha256": "a859f55f5c71f449c4ea6a9af5f159fabe7d45ea79a6f7ad490c77108bbb9ead",
+        "receipt_sha256": "13bf45560c820fe71b8e5d61dda06986ef89769c022b04a1c0546d3cd476e0bd",
+        "build_sha256": "ce54fc829fe54e43d5fd37dbb5273e15293529a481f746705cf45d5f3988eb87",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_512_Cap768.so",
+      "sha256": "b65c1de8219a98023fe77c23e3aab770d8d2b9013009f638d2460f8e6f2194c4",
+      "repair_validation": {
+        "module_sha256": "b65c1de8219a98023fe77c23e3aab770d8d2b9013009f638d2460f8e6f2194c4",
+        "receipt_sha256": "13bf45560c820fe71b8e5d61dda06986ef89769c022b04a1c0546d3cd476e0bd",
+        "build_sha256": "ce54fc829fe54e43d5fd37dbb5273e15293529a481f746705cf45d5f3988eb87",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_512_Cap896.so",
+      "sha256": "1fbeae1a049dc191d12bc5732c1212040ec782214e6c0e0f740b9456ab5f56d0",
+      "repair_validation": {
+        "module_sha256": "1fbeae1a049dc191d12bc5732c1212040ec782214e6c0e0f740b9456ab5f56d0",
+        "receipt_sha256": "13bf45560c820fe71b8e5d61dda06986ef89769c022b04a1c0546d3cd476e0bd",
+        "build_sha256": "ce54fc829fe54e43d5fd37dbb5273e15293529a481f746705cf45d5f3988eb87",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_768.so",
+      "sha256": "75a3c3ee42776bfee98da5a2ae45b7cb6e7a67cb54fed83edb3234d9a3ae3b40",
+      "repair_validation": {
+        "module_sha256": "75a3c3ee42776bfee98da5a2ae45b7cb6e7a67cb54fed83edb3234d9a3ae3b40",
+        "receipt_sha256": "13bf45560c820fe71b8e5d61dda06986ef89769c022b04a1c0546d3cd476e0bd",
+        "build_sha256": "ce54fc829fe54e43d5fd37dbb5273e15293529a481f746705cf45d5f3988eb87",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "hash-12",
+      "path": "hash-12/lib/libIphe-1024.so",
+      "sha256": "bf23a762a0dcb1e78eb3d81db66ea26e3aee0bf574695d4f97c1705a2c52e57a"
+    },
+    {
+      "id": "hash-12",
+      "path": "hash-12/lib/libIphe-512.so",
+      "sha256": "857e16967ab54028980236ce30c440238b910003e56d818ae2ee7b4490647016"
+    },
+    {
+      "id": "hash-12",
+      "path": "hash-12/lib/libIphe-768.so",
+      "sha256": "45cdc1a51b0640250994c3bb92943b4597b63d426d428868eef32cb2b6b5f0ab"
+    },
+    {
+      "id": "hash-13",
+      "path": "hash-13/lib/libJuziHash-1024.so",
+      "sha256": "dd4179e5b96eab098b4c445f4b4625a4c447c54f40018e12af15827eb8a3fc4c"
+    },
+    {
+      "id": "hash-13",
+      "path": "hash-13/lib/libJuziHash-512.so",
+      "sha256": "58a2151e93a82d95491a17873bf70b39319b3d95300f2b2a2c75c262ce1ba37b"
+    },
+    {
+      "id": "hash-14",
+      "path": "hash-14/lib/libLaurus-1024.so",
+      "sha256": "4043607c829c28ae74fc7924f03794e146d83b8a5c13b1bf845a863cf3b453a1"
+    },
+    {
+      "id": "hash-14",
+      "path": "hash-14/lib/libLaurus-512.so",
+      "sha256": "39372ccf63e55bb164a4236ddf3fbf119f6884a1c9ec4443c2e489ec63ed2de8"
+    },
+    {
+      "id": "hash-14",
+      "path": "hash-14/lib/libLaurus-768.so",
+      "sha256": "edc0eef4d8d411b3d10a916f9e6e79cc75f0b33e7a6d9f4265c33c82645ef9d4"
+    },
+    {
+      "id": "hash-14",
+      "path": "hash-14/lib/libLaurus-XOF.so",
+      "sha256": "0ccf7e6260fe1f86f31ebef687e451f33d1732f39032702c5c843e121e151b3c"
+    },
+    {
+      "id": "hash-15",
+      "path": "hash-15/lib/liblitchi_1024.so",
+      "sha256": "f794eb5c32480b551c683b3381b3753290ce58cb0ee9fdcf7426379295f676b5"
+    },
+    {
+      "id": "hash-15",
+      "path": "hash-15/lib/liblitchi_512.so",
+      "sha256": "ca35a37db1e26e5e719bbcd812b6694bedbef6ad2dce9a0ebc878dce79d06e12"
+    },
+    {
+      "id": "hash-15",
+      "path": "hash-15/lib/liblitchi_768.so",
+      "sha256": "40697d04e7623a67a863a2ad531672a08a4c2ef872185198f2fdb21171264abf"
+    },
+    {
+      "id": "hash-15",
+      "path": "hash-15/lib/liblitchi_xof.so",
+      "sha256": "916c92c018aa9b1552e8f1aa418a5bcb5c6d78016637f07fea80c9a8188c575d"
+    },
+    {
+      "id": "hash-16",
+      "path": "hash-16/lib/libLLH-1024.so",
+      "sha256": "46ff84864196c079ba724793ceeb4afd131622590992a166d9d93966630e1d4d"
+    },
+    {
+      "id": "hash-16",
+      "path": "hash-16/lib/libLLH-256.so",
+      "sha256": "150be01492aec9854cd6b7116ba7bd6aabc7095a5ed33ed46c25cc5cddac59ed"
+    },
+    {
+      "id": "hash-16",
+      "path": "hash-16/lib/libLLH-512.so",
+      "sha256": "1e4fec5f15c4585bc3134385529cff05ab65bd2d1dd8a69e342312a2c810421e"
+    },
+    {
+      "id": "hash-16",
+      "path": "hash-16/lib/libLLH-768.so",
+      "sha256": "73d4ac5b6687923c8d669d0bac74c3b80fa4d11724793e2309a549cfc1e9356d"
+    },
+    {
+      "id": "hash-17",
+      "path": "hash-17/lib/libMasterCube-1024.so",
+      "sha256": "e8a5ecc5d3319ef7f09a1e4ce57dcf5adb4fb207a3590c63d65aa8228af0b215"
+    },
+    {
+      "id": "hash-17",
+      "path": "hash-17/lib/libMasterCube-512.so",
+      "sha256": "9558aae723bbbfe7eab53d319ea4cb802835ccf8eb00a5b2a26786aee8e16469"
+    },
+    {
+      "id": "hash-17",
+      "path": "hash-17/lib/libMasterCube-768.so",
+      "sha256": "38dc14f5192f27ae87a0e5537df69377956d04610c7a335d30a25415838841c8"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-1024.so",
+      "sha256": "77c22dd9920bcbace953b1ba1de8d257d6ae672772d298af4a1ce037ae26955e"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-384-XOF-1024.so",
+      "sha256": "8baf18b3a59ca0224ad6b46a0c1f02ff98308097adf5ad3d1ad9f7cc221dc881"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-384-XOF-2048.so",
+      "sha256": "f6423d8bae312e9f96b6177c29b72a1d76831eb96b5b1148ca4b0525cb83107e"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-384-XOF-256.so",
+      "sha256": "1e0204d2bb81227df1d7f76580e4cb2955aaa2df95695ae86035961c51290549"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-384.so",
+      "sha256": "4a0495cf31edd7ec4d3372dac9be1e0b691b39fbb73db5e4ab9147e5a4213a81"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-512-XOF-1024.so",
+      "sha256": "e3cf979f6c7cb2cc9386136e625b883a8ed26cff282f7d7fe52eaad2ff88a651"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-512-XOF-2048.so",
+      "sha256": "aa272e99c51e4343089cdb751c3ad311efb2b0b233fc4c138311d891295144fb"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-512-XOF-256.so",
+      "sha256": "6e70d965dcc9e67ebc61ef7bc90bdd326028f4e730d25e8a7603f6e46eb12db4"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-512.so",
+      "sha256": "906c99415c59a7e08fcd95f320266c62b9d9e454345b73e3657fe82f6d399dca"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-768.so",
+      "sha256": "c032ebe7a408da87f1606c092de30f3bbcd2f76070645415010f03b3d0026f10"
+    },
+    {
+      "id": "hash-19",
+      "path": "hash-19/lib/libMoFang-1024.so",
+      "sha256": "0a8db8e3f071140614f44c1911f23b09fc13651ef7efe3a98a100d9cb9195de9",
+      "repair_validation": {
+        "module_sha256": "0a8db8e3f071140614f44c1911f23b09fc13651ef7efe3a98a100d9cb9195de9",
+        "receipt_sha256": "7839f282f1630348fe76eac0c0b05e431b6f10f396a9968e207673164e036275",
+        "build_sha256": "29aad866e089ca3e4a505a409ac02a471f6a790bb90e642ff8caf30e3bc72cd2",
+        "mode_counts": {
+          "native": 6,
+          "controls": 6,
+          "kat": 6
+        },
+        "expected_parameters": 6
+      }
+    },
+    {
+      "id": "hash-19",
+      "path": "hash-19/lib/libMoFang-256-XOF.so",
+      "sha256": "5fb18e7e6f628c5b9e338937124b20cd4ca91da3d583cebc5d7e3ab2335dbb83",
+      "repair_validation": {
+        "module_sha256": "5fb18e7e6f628c5b9e338937124b20cd4ca91da3d583cebc5d7e3ab2335dbb83",
+        "receipt_sha256": "7839f282f1630348fe76eac0c0b05e431b6f10f396a9968e207673164e036275",
+        "build_sha256": "29aad866e089ca3e4a505a409ac02a471f6a790bb90e642ff8caf30e3bc72cd2",
+        "mode_counts": {
+          "native": 6,
+          "controls": 6,
+          "kat": 6
+        },
+        "expected_parameters": 6
+      }
+    },
+    {
+      "id": "hash-19",
+      "path": "hash-19/lib/libMoFang-256.so",
+      "sha256": "3fd4c180b36c7b8d0c2af9a35f2fa0e0da8e420c9fc656533730d7a4e1aac4c4",
+      "repair_validation": {
+        "module_sha256": "3fd4c180b36c7b8d0c2af9a35f2fa0e0da8e420c9fc656533730d7a4e1aac4c4",
+        "receipt_sha256": "7839f282f1630348fe76eac0c0b05e431b6f10f396a9968e207673164e036275",
+        "build_sha256": "29aad866e089ca3e4a505a409ac02a471f6a790bb90e642ff8caf30e3bc72cd2",
+        "mode_counts": {
+          "native": 6,
+          "controls": 6,
+          "kat": 6
+        },
+        "expected_parameters": 6
+      }
+    },
+    {
+      "id": "hash-19",
+      "path": "hash-19/lib/libMoFang-512.so",
+      "sha256": "e40d966907d14f58a16241e1fbe64bcbf54418d38fb1d51ba08ce34f3380361f",
+      "repair_validation": {
+        "module_sha256": "e40d966907d14f58a16241e1fbe64bcbf54418d38fb1d51ba08ce34f3380361f",
+        "receipt_sha256": "7839f282f1630348fe76eac0c0b05e431b6f10f396a9968e207673164e036275",
+        "build_sha256": "29aad866e089ca3e4a505a409ac02a471f6a790bb90e642ff8caf30e3bc72cd2",
+        "mode_counts": {
+          "native": 6,
+          "controls": 6,
+          "kat": 6
+        },
+        "expected_parameters": 6
+      }
+    },
+    {
+      "id": "hash-19",
+      "path": "hash-19/lib/libMoFang-768-XOF.so",
+      "sha256": "a6c3088ab1fbcba70e88ef63d24fca6c4f2e1fd9d60da4fe2560bc1fef7a9fe5",
+      "repair_validation": {
+        "module_sha256": "a6c3088ab1fbcba70e88ef63d24fca6c4f2e1fd9d60da4fe2560bc1fef7a9fe5",
+        "receipt_sha256": "7839f282f1630348fe76eac0c0b05e431b6f10f396a9968e207673164e036275",
+        "build_sha256": "29aad866e089ca3e4a505a409ac02a471f6a790bb90e642ff8caf30e3bc72cd2",
+        "mode_counts": {
+          "native": 6,
+          "controls": 6,
+          "kat": 6
+        },
+        "expected_parameters": 6
+      }
+    },
+    {
+      "id": "hash-19",
+      "path": "hash-19/lib/libMoFang-768.so",
+      "sha256": "7c56edc2e274fe20f8abef8b52c9c3fdf948edad529dac9f0cec0b87f02db9de",
+      "repair_validation": {
+        "module_sha256": "7c56edc2e274fe20f8abef8b52c9c3fdf948edad529dac9f0cec0b87f02db9de",
+        "receipt_sha256": "7839f282f1630348fe76eac0c0b05e431b6f10f396a9968e207673164e036275",
+        "build_sha256": "29aad866e089ca3e4a505a409ac02a471f6a790bb90e642ff8caf30e3bc72cd2",
+        "mode_counts": {
+          "native": 6,
+          "controls": 6,
+          "kat": 6
+        },
+        "expected_parameters": 6
+      }
+    },
+    {
+      "id": "hash-20",
+      "path": "hash-20/lib/libMOZI-1024.so",
+      "sha256": "9b9ef32d1a1083b54d75714ac3a357008506557fe27c0c88ed915a1c8cfd1c91"
+    },
+    {
+      "id": "hash-20",
+      "path": "hash-20/lib/libMOZI-384-XOF-1024.so",
+      "sha256": "b9a8a37a2f28c096a9d86234ff154a97bde0b2a35ed1048d81f6205ec4e60d83"
+    },
+    {
+      "id": "hash-20",
+      "path": "hash-20/lib/libMOZI-384-XOF-2048.so",
+      "sha256": "b6625409381f2800d94329931977389c4849a3fe06371ff768f485f67bc4644a"
+    },
+    {
+      "id": "hash-20",
+      "path": "hash-20/lib/libMOZI-384-XOF-256.so",
+      "sha256": "0f57f4cde06bf21f18b8998e0dad78bf8d229d41d79db408ad0ecddd6256d94e"
+    },
+    {
+      "id": "hash-20",
+      "path": "hash-20/lib/libMOZI-384.so",
+      "sha256": "fa1508a3bcb862bd3112fb2956c87e16e1cb11b08bdf3db2c0b9bff54b150d21"
+    },
+    {
+      "id": "hash-20",
+      "path": "hash-20/lib/libMOZI-512-XOF-1024.so",
+      "sha256": "c970231dfab45c9a10993af809e73ef6415876dfb9920cbb50a6fe9a745dd499"
+    },
+    {
+      "id": "hash-20",
+      "path": "hash-20/lib/libMOZI-512-XOF-2048.so",
+      "sha256": "5c464a0d254c6794a60d522b13f2c40ceac5ae0178d5e23ce0e6ecea518a8dad"
+    },
+    {
+      "id": "hash-20",
+      "path": "hash-20/lib/libMOZI-512-XOF-256.so",
+      "sha256": "813a838307bb5bd79c8c8d69ba8a56cef124951b38fdfbfb8b2bf2e5fdfea669"
+    },
+    {
+      "id": "hash-20",
+      "path": "hash-20/lib/libMOZI-512.so",
+      "sha256": "bcad5592659e12fbf52e58f39cb1010aac597fccd70bff6d218dc59bdc622cb5"
+    },
+    {
+      "id": "hash-20",
+      "path": "hash-20/lib/libMOZI-768.so",
+      "sha256": "2983b7b4d315bcb894509b9722f02cd71ea14b1eeadcb9708a91e24c6e16c9f4"
+    },
+    {
+      "id": "hash-21",
+      "path": "hash-21/lib/libNeulaser-1024.so",
+      "sha256": "880f632d91e06899f414ff1aa31ce1ed2fe9986397493d810d5196afcd6dc06e"
+    },
+    {
+      "id": "hash-21",
+      "path": "hash-21/lib/libNeulaser-512.so",
+      "sha256": "b9f8af281d1cf91fe9561148ffaf7799f5da332062885da6207401d77675e1b7"
+    },
+    {
+      "id": "hash-21",
+      "path": "hash-21/lib/libNeulaser-768.so",
+      "sha256": "00c0bece621a87f198141b4a88e268a9f6251f27986dacd99e784b5c58d40a9b"
+    },
+    {
+      "id": "hash-22",
+      "path": "hash-22/lib/libPavelor-1024.so",
+      "sha256": "19fbce3b58c49e3d35d911dd6379d42f6a6a130ecaeef9d4b7b8d50b6642f476"
+    },
+    {
+      "id": "hash-22",
+      "path": "hash-22/lib/libPavelor-512.so",
+      "sha256": "12add4e7923a06eba3c79b2d44c78db4d7a1beaf70934779cbce5421ec8d37ea"
+    },
+    {
+      "id": "hash-22",
+      "path": "hash-22/lib/libPavelor-768.so",
+      "sha256": "1b09ce65515add969bb091a41d4263c102d8f58029deae50508773218089e227"
+    },
+    {
+      "id": "hash-23",
+      "path": "hash-23/lib/libQILIN-1024.so",
+      "sha256": "5ac374d6676e9a7c00a999d0d9ad0be32ed17e97b5b4eedfb5dfb549d14bc0fd"
+    },
+    {
+      "id": "hash-23",
+      "path": "hash-23/lib/libQILIN-512.so",
+      "sha256": "d7e705697480764e53c8b71575130fa2496fe6e6fc9397e6606847c7059ee9e1"
+    },
+    {
+      "id": "hash-23",
+      "path": "hash-23/lib/libQILIN-768.so",
+      "sha256": "1c6fb403f3ae6c3d07bf73ba36bfa90d208074cce73268875eea25f528ed85c2"
+    },
+    {
+      "id": "hash-24",
+      "path": "hash-24/lib/libQSH-1024.so",
+      "sha256": "73a1f8bc1eeb19db362ee4e8eb1efda4146d9ba0ff5080b5e506ba8a4b9fd27a"
+    },
+    {
+      "id": "hash-24",
+      "path": "hash-24/lib/libQSH-512.so",
+      "sha256": "3c686fd9abaeb5bff3ef66559b3ff8ef80a752661b03331299c51d4f87291fc1"
+    },
+    {
+      "id": "hash-24",
+      "path": "hash-24/lib/libQSH-768.so",
+      "sha256": "cc4e4db314ddd5c1fc9a9717ba4b88a5ed78f4a33d7b572a6ee77ea9c6d88327"
+    },
+    {
+      "id": "hash-25",
+      "path": "hash-25/lib/libTaiChi-1024.so",
+      "sha256": "8f16b227de73041f3478102140c2a26672d5a85fa2044949f61ddf741476a080"
+    },
+    {
+      "id": "hash-25",
+      "path": "hash-25/lib/libTaiChi-512.so",
+      "sha256": "ea113613e6b3ddff4528185740b339d9639e78a617de4528c368aa3cd8c35b71"
+    },
+    {
+      "id": "hash-25",
+      "path": "hash-25/lib/libTaiChi-768.so",
+      "sha256": "00e34376e303f70a7027a1e4d9a787038f291b66e5f3e900772b1f5ca35ec12e"
+    },
+    {
+      "id": "hash-26",
+      "path": "hash-26/lib/libCHIME-1024.so",
+      "sha256": "0261bb3cce021b145d8a8008d21d2b72b50ece28db20fc5626807823b9c8ceb8"
+    },
+    {
+      "id": "hash-26",
+      "path": "hash-26/lib/libCHIME-512.so",
+      "sha256": "5bb449eccd54482539dc0e4321e4dd0190228c6f7c181028487b7a3b460b03b3"
+    },
+    {
+      "id": "hash-27",
+      "path": "hash-27/lib/libVedak-1024.so",
+      "sha256": "7f6171b4ac42797c3938bc9b3b6408883715fc1639f2551390de61016cbbd9ee"
+    },
+    {
+      "id": "hash-27",
+      "path": "hash-27/lib/libVedak-512.so",
+      "sha256": "9a1cde2434e301046bff49d44ca88eef1f32dc0f4b91f2cbbf6bf53fb8f981b4"
+    },
+    {
+      "id": "hash-27",
+      "path": "hash-27/lib/libVedak-768.so",
+      "sha256": "5526419532f0718f137ea6c8bf96502e66a180ee12215005e04ed1613bb338be"
+    },
+    {
+      "id": "hash-28",
+      "path": "hash-28/lib/libXRH-1-1024.so",
+      "sha256": "355ed34446c0a0d4e71b165709a05c415f1dabc2b9b8af5c1a2c61a0ac9733fc"
+    },
+    {
+      "id": "hash-28",
+      "path": "hash-28/lib/libXRH-1-512.so",
+      "sha256": "fc78e8b836512ab096f9dfd9d65890cab888c3f3a3b7685e88b9a1be63420147"
+    },
+    {
+      "id": "hash-28",
+      "path": "hash-28/lib/libXRH-1-768.so",
+      "sha256": "1229ff848b51b16e1e2bc716f9fa0f47db18483df5553d6cd3cecc3e3ebc3e4d"
+    },
+    {
+      "id": "hash-29",
+      "path": "hash-29/lib/libXRH-2-1024.so",
+      "sha256": "f8c4f13f847740f8e0c13045e617aac580d76ecce73d3b98f204e3dbf5ccc4f2"
+    },
+    {
+      "id": "hash-29",
+      "path": "hash-29/lib/libXRH-2-512.so",
+      "sha256": "6e6dc8951500ade4d727d6b86a4593bb3f0338bbec23e1851c1a979caf5aee09"
+    },
+    {
+      "id": "hash-29",
+      "path": "hash-29/lib/libXRH-2-768.so",
+      "sha256": "d4775ffe1807478b26fa38f07f6c2174cfc128655aa8a16cb5d1fd30f027e44b"
+    },
+    {
+      "id": "hash-30",
+      "path": "hash-30/lib/libZC-DM-1280-1024.so",
+      "sha256": "9c18dc3b76e51eee3491c6aade56fa4b7bb8511d825fd5ae63350cba77b58b69"
+    },
+    {
+      "id": "hash-30",
+      "path": "hash-30/lib/libZC-DM-1280-512.so",
+      "sha256": "fedf4f6262485a515afd0c8ec10dab756877733fcd5994c8fe14a49079bfde9b"
+    },
+    {
+      "id": "hash-30",
+      "path": "hash-30/lib/libZC-DM-1280-768.so",
+      "sha256": "9caab6ab7f1aee0a7cc5a4436a6c6c7aeff3780735ad1c48d1b8b5ca7608e08a"
+    },
+    {
+      "id": "hash-30",
+      "path": "hash-30/lib/libZC-DM-1536-1024.so",
+      "sha256": "822dd38d7b4de47bd160c7285b3083ad44c4b343c74f5e00b3e1283e42045b40"
+    },
+    {
+      "id": "hash-30",
+      "path": "hash-30/lib/libZC-DM-1536-512.so",
+      "sha256": "42c93f8f1afdb65f1d05fb30677e6d5062aca6310b568dafd2c0f01d252da509"
+    },
+    {
+      "id": "hash-30",
+      "path": "hash-30/lib/libZC-DM-1536-768.so",
+      "sha256": "5a5b2d599ff18a486ece1f0766c133f21ba8466d8563a5ff1f3e50f479c53771"
+    },
+    {
+      "id": "hash-31",
+      "path": "hash-31/lib/libZC-DMC-1280-1024.so",
+      "sha256": "b8251a1dbc6d130da363f833231bf08d8a90dfdf91b70ea90b73c4123ce2544d",
+      "repair_validation": {
+        "module_sha256": "b8251a1dbc6d130da363f833231bf08d8a90dfdf91b70ea90b73c4123ce2544d",
+        "receipt_sha256": "eb493e8b0b521a6c735cfa2dcd886effe3409754740a9f1deeac63c386cbd32e",
+        "build_sha256": "1c7049c4217c5e9a744790caa65b2da4a1c6bad051e4ef2db3e3b4c658426f9e",
+        "mode_counts": {
+          "native": 6,
+          "controls": 6,
+          "kat": 6
+        },
+        "expected_parameters": 6
+      }
+    },
+    {
+      "id": "hash-31",
+      "path": "hash-31/lib/libZC-DMC-1280-512.so",
+      "sha256": "c47f45cc4cb0d36370aa559a5ff949c938b710a977041d13d86b530933d6a6b2",
+      "repair_validation": {
+        "module_sha256": "c47f45cc4cb0d36370aa559a5ff949c938b710a977041d13d86b530933d6a6b2",
+        "receipt_sha256": "eb493e8b0b521a6c735cfa2dcd886effe3409754740a9f1deeac63c386cbd32e",
+        "build_sha256": "1c7049c4217c5e9a744790caa65b2da4a1c6bad051e4ef2db3e3b4c658426f9e",
+        "mode_counts": {
+          "native": 6,
+          "controls": 6,
+          "kat": 6
+        },
+        "expected_parameters": 6
+      }
+    },
+    {
+      "id": "hash-31",
+      "path": "hash-31/lib/libZC-DMC-1280-768.so",
+      "sha256": "fff472c162a2ef28ab38da72bca7f19751ec8c4b78026d19e509317478fdbb91",
+      "repair_validation": {
+        "module_sha256": "fff472c162a2ef28ab38da72bca7f19751ec8c4b78026d19e509317478fdbb91",
+        "receipt_sha256": "eb493e8b0b521a6c735cfa2dcd886effe3409754740a9f1deeac63c386cbd32e",
+        "build_sha256": "1c7049c4217c5e9a744790caa65b2da4a1c6bad051e4ef2db3e3b4c658426f9e",
+        "mode_counts": {
+          "native": 6,
+          "controls": 6,
+          "kat": 6
+        },
+        "expected_parameters": 6
+      }
+    },
+    {
+      "id": "hash-31",
+      "path": "hash-31/lib/libZC-DMC-1536-1024.so",
+      "sha256": "ca0a79aeab956158773abb3c96f4200c5565ce3fbb3f6c42a81d0982863c27fc",
+      "repair_validation": {
+        "module_sha256": "ca0a79aeab956158773abb3c96f4200c5565ce3fbb3f6c42a81d0982863c27fc",
+        "receipt_sha256": "eb493e8b0b521a6c735cfa2dcd886effe3409754740a9f1deeac63c386cbd32e",
+        "build_sha256": "1c7049c4217c5e9a744790caa65b2da4a1c6bad051e4ef2db3e3b4c658426f9e",
+        "mode_counts": {
+          "native": 6,
+          "controls": 6,
+          "kat": 6
+        },
+        "expected_parameters": 6
+      }
+    },
+    {
+      "id": "hash-31",
+      "path": "hash-31/lib/libZC-DMC-1536-512.so",
+      "sha256": "637298c879d2d51e3250ca93accb3ff046c6774dc24f08fc9cf7666c7ae2eb73",
+      "repair_validation": {
+        "module_sha256": "637298c879d2d51e3250ca93accb3ff046c6774dc24f08fc9cf7666c7ae2eb73",
+        "receipt_sha256": "eb493e8b0b521a6c735cfa2dcd886effe3409754740a9f1deeac63c386cbd32e",
+        "build_sha256": "1c7049c4217c5e9a744790caa65b2da4a1c6bad051e4ef2db3e3b4c658426f9e",
+        "mode_counts": {
+          "native": 6,
+          "controls": 6,
+          "kat": 6
+        },
+        "expected_parameters": 6
+      }
+    },
+    {
+      "id": "hash-31",
+      "path": "hash-31/lib/libZC-DMC-1536-768.so",
+      "sha256": "2e47356def8d12b359e90d1f79b90fe9edd88726396576cbf805772ac6dd3692",
+      "repair_validation": {
+        "module_sha256": "2e47356def8d12b359e90d1f79b90fe9edd88726396576cbf805772ac6dd3692",
+        "receipt_sha256": "eb493e8b0b521a6c735cfa2dcd886effe3409754740a9f1deeac63c386cbd32e",
+        "build_sha256": "1c7049c4217c5e9a744790caa65b2da4a1c6bad051e4ef2db3e3b4c658426f9e",
+        "mode_counts": {
+          "native": 6,
+          "controls": 6,
+          "kat": 6
+        },
+        "expected_parameters": 6
+      }
+    },
+    {
+      "id": "hash-32",
+      "path": "hash-32/lib/libZC-EDMC-1280-1024.so",
+      "sha256": "45d5fbac47a11f2422cf327d737c0f6dc7689805a5cb3f9799edfd82bc827b22"
+    },
+    {
+      "id": "hash-32",
+      "path": "hash-32/lib/libZC-EDMC-1280-512.so",
+      "sha256": "946426a367a4e960df6d65e201f83da19c63f75388282a66ace5de7ed81c801c"
+    },
+    {
+      "id": "hash-32",
+      "path": "hash-32/lib/libZC-EDMC-1280-768.so",
+      "sha256": "6a9a064e29709c1219fc20801c6e12c2f97ccc596e34c1ffb311cd2f89f796c0"
+    },
+    {
+      "id": "hash-32",
+      "path": "hash-32/lib/libZC-EDMC-1536-1024.so",
+      "sha256": "f9ad8285cc674cd144afe02dac56aa32112ed909c34b09c1c1108b0f197369b9"
+    },
+    {
+      "id": "hash-32",
+      "path": "hash-32/lib/libZC-EDMC-1536-512.so",
+      "sha256": "8fcbaf31395bc7c23adc4d53a23e961c201f38ac3a1e8132414f75d568ddce48"
+    },
+    {
+      "id": "hash-32",
+      "path": "hash-32/lib/libZC-EDMC-1536-768.so",
+      "sha256": "28381a8f72d6ae72998fb00cf47749de2e0b6b3c77fb0886b70639e907739f2a"
+    },
+    {
+      "id": "hash-33",
+      "path": "hash-33/lib/libThunder-1024.so",
+      "sha256": "be3ef65be80e958c7f5aa26da6776c62ba33720287ec1264cbb72e0c7ebdccd0"
+    },
+    {
+      "id": "hash-33",
+      "path": "hash-33/lib/libThunder-512.so",
+      "sha256": "adfff6bcb426d974563ac7ef12536f27804a3b3c04eb7da2e7e5530826925cb3"
+    },
+    {
+      "id": "hash-33",
+      "path": "hash-33/lib/libThunder-768.so",
+      "sha256": "fb259c17fb59f947893018afd6cc9549a6c5b6c3a8a14292502002017c8f3be8"
+    },
+    {
+      "id": "hash-33",
+      "path": "hash-33/lib/libThunder-XOF-256.so",
+      "sha256": "62c08ede255d9baf421a5782bff9a9fbd231660273dd8e7914dfa7508ef10f1e"
+    },
+    {
+      "id": "hash-33",
+      "path": "hash-33/lib/libThunder-XOF-384.so",
+      "sha256": "fb4ee30d0e228bba15ed31a8ef9e86005de3bb8c3570bc5b6b08345ee46ac2e9"
+    },
+    {
+      "id": "hash-33",
+      "path": "hash-33/lib/libThunder-XOF-512.so",
+      "sha256": "0a23bee461b193cc90773a0af1b4bb341d88c1245b1d5f1e08938455b9da1eaf"
+    },
+    {
+      "id": "hash-34",
+      "path": "hash-34/lib/libWChain-V1-512.so",
+      "sha256": "c6d2ec051af2277edfb95ce8a1a1eea5292393a3e8d66798ae3b8eea33d0c1d7"
+    },
+    {
+      "id": "hash-34",
+      "path": "hash-34/lib/libWChain-V2-1024.so",
+      "sha256": "0d7e96fcb4b2931a6f2bdd60b6b38c88a14725d9cf117b0bf936691efc7a4515"
+    },
+    {
+      "id": "hash-35",
+      "path": "hash-35/lib/libWish1024.so",
+      "sha256": "3bfe2c269c1a363cf39385eb47a14688a893223aadef1ce4951b7e1b65502ef1"
+    },
+    {
+      "id": "hash-35",
+      "path": "hash-35/lib/libWish512.so",
+      "sha256": "20cf43d6320f41b110a33b195d4ec1aaefd16c226254c0d1c91bb0089ee079a0"
+    },
+    {
+      "id": "kem-01",
+      "path": "kem-01/lib/libAigis-enc1.so",
+      "sha256": "c6edde26b95ae3431949222ea0e0200309db659097506305527fcc21fdf47f86"
+    },
+    {
+      "id": "kem-01",
+      "path": "kem-01/lib/libAigis-enc2.so",
+      "sha256": "2d99506413b00a44a59bd527ddf23e86c5942d956dc7534ed5206200eb5c471a"
+    },
+    {
+      "id": "kem-01",
+      "path": "kem-01/lib/libAigis-enc3.so",
+      "sha256": "b121802cbed2a3afecd8ae2832a084082d04695da33cef81f78c4e29f97b206e"
+    },
+    {
+      "id": "kem-02",
+      "path": "kem-02/lib/libAmoeba128.so",
+      "sha256": "bef395666fdfbe73458b7320b3986093e39e0fb2d6432901290f067a7c76a1a0"
+    },
+    {
+      "id": "kem-02",
+      "path": "kem-02/lib/libAmoeba192.so",
+      "sha256": "e4eff4540cc37b8f0b52f4ba9914a9dc23ac8c3e1f4db8480327bd55d2e6af16"
+    },
+    {
+      "id": "kem-02",
+      "path": "kem-02/lib/libAmoeba256.so",
+      "sha256": "68f00dc73ce884f94fc9f7825bb42647ba0fa9c070823c926542be95da879f43"
+    },
+    {
+      "id": "kem-02",
+      "path": "kem-02/lib/libAmoeba384.so",
+      "sha256": "255adb3c11132f3b70c774f3a5c7a4e31c57b44ed16d5d9bbb30e4b9b4621f8a"
+    },
+    {
+      "id": "kem-02",
+      "path": "kem-02/lib/libAmoeba512.so",
+      "sha256": "ebca38ccee0904024e973dcc0da74ac0d7070bc02e8c16ea8bc1312f8e6c3866"
+    },
+    {
+      "id": "kem-03",
+      "path": "kem-03/lib/libBAG-Loong-128.so",
+      "sha256": "5a9e1422a6873552a54f889f7de59ad053970481655f7fd4e60478c99b97ad02"
+    },
+    {
+      "id": "kem-03",
+      "path": "kem-03/lib/libBAG-Loong-256.so",
+      "sha256": "357e69404f74e50991470130d06744ca0bf3ac5a95e5fb0dfd50f068ebf0f698"
+    },
+    {
+      "id": "kem-03",
+      "path": "kem-03/lib/libBAG-Loong-384.so",
+      "sha256": "ee24e23de7d53054a0e0f02e9b2367a5e248df4f81268038055d55c79e70da95"
+    },
+    {
+      "id": "kem-03",
+      "path": "kem-03/lib/libBAG-Loong-512.so",
+      "sha256": "520044d579bf0edd5f4de1c26b2c05eda45374193c9cb0cddf7322eb8ac03c1d"
+    },
+    {
+      "id": "kem-04",
+      "path": "kem-04/lib/libbag_piglet_128.so",
+      "sha256": "dc12a8a520dea1c4e7fd7143e1aaf52417bc993eb2c2190e27dbeda3bec8c5ff"
+    },
+    {
+      "id": "kem-04",
+      "path": "kem-04/lib/libbag_piglet_256.so",
+      "sha256": "1742676acca84c695784fd5a02e3c7707aeca8a75eaf0339e590f85c37645ac0"
+    },
+    {
+      "id": "kem-04",
+      "path": "kem-04/lib/libbag_piglet_384.so",
+      "sha256": "887d72f6b3ada3630e858b5ccff2fd2f123a7fb3c53e14622d54437efba3935f"
+    },
+    {
+      "id": "kem-04",
+      "path": "kem-04/lib/libbag_piglet_512.so",
+      "sha256": "3c8cd92da150e811d79c2a00e9adeaa2ae90ad519f27d8b13f56bb6f9afde9b6"
+    },
+    {
+      "id": "kem-05",
+      "path": "kem-05/lib/libBIKE_v2_128.so",
+      "sha256": "4c21ea5d5272c829f57380bb56ac0ae44e3ddd375db6c8530b927a7b2ffbe710"
+    },
+    {
+      "id": "kem-05",
+      "path": "kem-05/lib/libBIKE_v2_256.so",
+      "sha256": "3c9dc905227d2db77a3c7f2eb74c7eedbee977e919cf3b9b3c7548a85bd7e8a9"
+    },
+    {
+      "id": "kem-05",
+      "path": "kem-05/lib/libBIKE_v2_512.so",
+      "sha256": "70205aa138470aa117f8eedb6f55662c651b1b83f9b84c81e558addb4dca28ee"
+    },
+    {
+      "id": "kem-06",
+      "path": "kem-06/lib/libBRA-128.so",
+      "sha256": "e179a96c24ab13d60b9c6cc14c19f57d218d97cfbe904260cf29901cf3f284a4"
+    },
+    {
+      "id": "kem-06",
+      "path": "kem-06/lib/libBRA-256.so",
+      "sha256": "ea29c24e7454c80a80e2f3d4867732fbd31ffc9425a92230ec1c6a4b83bbcd1a"
+    },
+    {
+      "id": "kem-06",
+      "path": "kem-06/lib/libBRA-512.so",
+      "sha256": "42262c8c9cedf23e6c16b56e3abed6c00c7dd1311472045e0d1edfda9caedab6"
+    },
+    {
+      "id": "kem-07",
+      "path": "kem-07/lib/libBRQC-128.so",
+      "sha256": "a4a3084239c14f92bc99276f4a9c606829c4eb8e85fbe9e523d10e9b6240d1e7"
+    },
+    {
+      "id": "kem-07",
+      "path": "kem-07/lib/libBRQC-256.so",
+      "sha256": "fe2202b359c1fd6ff5f1e3f629754fcf0affbc7ba9eeb2e55577b2e0203a7fd1"
+    },
+    {
+      "id": "kem-07",
+      "path": "kem-07/lib/libBRQC-512.so",
+      "sha256": "5f94c24d7bcf9aa6d822e6127043e78060ebdabd37c85c98dd221d0cd4f8c759"
+    },
+    {
+      "id": "kem-08",
+      "path": "kem-08/lib/libBW_KEM_C128.so",
+      "sha256": "428b85e1c6e2d0d84b07159619141296ee7d48e959e5cd2d57c36eefcb35a1a5"
+    },
+    {
+      "id": "kem-08",
+      "path": "kem-08/lib/libBW_KEM_C256.so",
+      "sha256": "8fce8e0cc938e36cdfc574673c1c2a48c063c1c13bbe832e7967753360982698"
+    },
+    {
+      "id": "kem-08",
+      "path": "kem-08/lib/libBW_KEM_C512.so",
+      "sha256": "4ca9d2f0a065b9e0da8153fb178609440511b3d4d15ab4652b674c361086b0c4"
+    },
+    {
+      "id": "kem-09",
+      "path": "kem-09/lib/libCheetah128.so",
+      "sha256": "3893b49198746c0e05b199d09b8e280b75001c72c8af07a5b1e8609c6c496acc"
+    },
+    {
+      "id": "kem-09",
+      "path": "kem-09/lib/libCheetah256.so",
+      "sha256": "1f6466d2af2f6380245bed7e30667fa617b522ae9e258c13abd3699c00f5d586"
+    },
+    {
+      "id": "kem-09",
+      "path": "kem-09/lib/libCheetah384.so",
+      "sha256": "f4df82b4dd0860bcf82c6adcb5c0b5dbe3b2a7ab6593f54b0bb3a79660355bce"
+    },
+    {
+      "id": "kem-09",
+      "path": "kem-09/lib/libCheetah512.so",
+      "sha256": "7861f69e051ea5720fb10ec2770cdcdb31e422f212b76f54d47f6499a9e8414b"
+    },
+    {
+      "id": "kem-10",
+      "path": "kem-10/lib/libCMultiURAG-128.so",
+      "sha256": "5a2a1e2ef549ff0b5c13020e6d95709b79230437289b6d30667248c27daeaaf4",
+      "repair_validation": {
+        "module_sha256": "5a2a1e2ef549ff0b5c13020e6d95709b79230437289b6d30667248c27daeaaf4",
+        "receipt_sha256": "f1e9fca4d4cea2cc162ce7dffbbd1fe90bef00e6c328de076dfe4d5add1a2076",
+        "build_sha256": "06905deff6cf71604d1011994c694418497b754c6c8bfd4fa006d5952beaa482",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "kem-10",
+      "path": "kem-10/lib/libCMultiURAG-256.so",
+      "sha256": "a1b24c1b2c8dd31571bdb6717eca4af9725e7ca27aea7f3a536cbeefaf9c8777",
+      "repair_validation": {
+        "module_sha256": "a1b24c1b2c8dd31571bdb6717eca4af9725e7ca27aea7f3a536cbeefaf9c8777",
+        "receipt_sha256": "f1e9fca4d4cea2cc162ce7dffbbd1fe90bef00e6c328de076dfe4d5add1a2076",
+        "build_sha256": "06905deff6cf71604d1011994c694418497b754c6c8bfd4fa006d5952beaa482",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "kem-10",
+      "path": "kem-10/lib/libCMultiURAG-512.so",
+      "sha256": "60fa37630b5c78f8af478856b76cfacb003c283df5f5929de6597b3a3ee43d78",
+      "repair_validation": {
+        "module_sha256": "60fa37630b5c78f8af478856b76cfacb003c283df5f5929de6597b3a3ee43d78",
+        "receipt_sha256": "f1e9fca4d4cea2cc162ce7dffbbd1fe90bef00e6c328de076dfe4d5add1a2076",
+        "build_sha256": "06905deff6cf71604d1011994c694418497b754c6c8bfd4fa006d5952beaa482",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "kem-11",
+      "path": "kem-11/lib/libCOMPASS-KEM-128.so",
+      "sha256": "cfe4d4805dbcd67a46efffc64a83e790451d47f6b68f6bc4bef4e482fce1dbda"
+    },
+    {
+      "id": "kem-11",
+      "path": "kem-11/lib/libCOMPASS-KEM-256.so",
+      "sha256": "1684129eabad3958f72ac943f674edf0fdf481211083db8e1e6c25ecf3fbf041"
+    },
+    {
+      "id": "kem-11",
+      "path": "kem-11/lib/libCOMPASS-KEM-384.so",
+      "sha256": "360c054ebac73516f49eb2d4aa70e9ef6420aea99a64e607d145edc8fe536f28"
+    },
+    {
+      "id": "kem-11",
+      "path": "kem-11/lib/libCOMPASS-KEM-512.so",
+      "sha256": "ea9f637604853202faafb9faa4dace4f6d42bc5114b12b447565a276ab175d33"
+    },
+    {
+      "id": "kem-12",
+      "path": "kem-12/lib/libCTL-257-512.so",
+      "sha256": "a159673b4a89576a07935a17bfbd3f63cfe626433fe0989a5fadbb7e052fa456"
+    },
+    {
+      "id": "kem-12",
+      "path": "kem-12/lib/libCTL-3329-2048.so",
+      "sha256": "a056ecb3b7a50266dee58a31cc6fa3a4fefd564ef455d578055072a0c106c922"
+    },
+    {
+      "id": "kem-12",
+      "path": "kem-12/lib/libCTL-769-1024.so",
+      "sha256": "ef9827a8cff5709dbc0157258d6fd50744234516cde4a3097cac80d42ca70031"
+    },
+    {
+      "id": "kem-13",
+      "path": "kem-13/lib/libDKEM-128.so",
+      "sha256": "9da38dbbe0cf61d9faebfa73da23552754c12d415ccfb91ce9a4213360d70661"
+    },
+    {
+      "id": "kem-13",
+      "path": "kem-13/lib/libDKEM-256.so",
+      "sha256": "ed9487e850334670e2e8e42b69d0398e89ad5872fe3a427545f04703f77d6544"
+    },
+    {
+      "id": "kem-13",
+      "path": "kem-13/lib/libDKEM-512.so",
+      "sha256": "c78d566b8d8d327578a4621addb91cb4333762239578ef6850b915c23a74a08a"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-1024-PACK_PK.so",
+      "sha256": "d25edd979e51b6f6e0a3f9f7fd7315cb6a5853ac9a9cebc3dc9570598a8b4535"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-1024.so",
+      "sha256": "4bbb296869e7b275c7150e3a0617eabd6a7e94f9ebfd0d231e3e76dd15419a92"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-1536-PACK_PK.so",
+      "sha256": "735523b69cf21c4241cfba12324b8019ec8e2edfa5cb008ef2eb4b71d63b0290"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-1536.so",
+      "sha256": "b7da02fdc4a5cb9bf276c145b7c3c3bc6ffccc8d180b29f17386663a4d4766b1"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-2048-PACK_PK.so",
+      "sha256": "79c292f9f3228b6be372276cd445019e91ae1f358af14365da8335d653779f67"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-2048.so",
+      "sha256": "f2787521ba4c466ccfcd857971d5b18d7a5139c8beda0e77c9f5c3a63c3b0485"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-648-PACK_PK.so",
+      "sha256": "ce6ffbba92d45e63bad2bddca97fa12453500ef7ebd67280e707487587a68aae"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-648.so",
+      "sha256": "6f4c525836df443943f4df9271ca8391489ada90a209b7a293297c944c0ac85a"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-768-PACK_PK.so",
+      "sha256": "f30a4ad9088cd97b238d55f3fe07042b27be7b5b9f624a3f4a103e823761616e"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-768.so",
+      "sha256": "e86e0bc4d6e517a27ad8fb72c075c84e14e637206b52584f84f23586e8bb782c"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-Light.so",
+      "sha256": "57c2c3a32f6f214cd92a144dc9643ede04226e61730a866d897380abd95086f8"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-Prime.so",
+      "sha256": "2632045e4fe2b057e97653e0bff4c4804d1d01ebdb7e03ba1e00450294478cfa"
+    },
+    {
+      "id": "kem-15",
+      "path": "kem-15/lib/libFLIT128_REF.so",
+      "sha256": "78f740010fa2dd9144f0e6c54f1aebbc52bcb65028f2e492e1dd0b6777097a46"
+    },
+    {
+      "id": "kem-15",
+      "path": "kem-15/lib/libFLIT256_REF.so",
+      "sha256": "fae5a1b7692e9b5f84f28c34c14580f45113d3afed5e5c02607c817fcce75480"
+    },
+    {
+      "id": "kem-15",
+      "path": "kem-15/lib/libFLIT512_REF.so",
+      "sha256": "cfe89045022d45ae21b801de2ec09b3a698492860f9134c37b00bdff00109026"
+    },
+    {
+      "id": "kem-16",
+      "path": "kem-16/lib/libHARE-128-kr.so",
+      "sha256": "fed45006c53d8aa956c5a0767d63577d993664a25f60b19ffa76b609906e040d",
+      "repair_validation": {
+        "module_sha256": "fed45006c53d8aa956c5a0767d63577d993664a25f60b19ffa76b609906e040d",
+        "receipt_sha256": "70d067d710171a1347d1b18e55c3ac9cf0ff4425faec7cf038889729193e2c0a",
+        "build_sha256": "cd4332c91f020d14015b869213748aa35f56aa216538cde9cd3e7816e8ee249f",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "kem-16",
+      "path": "kem-16/lib/libHARE-256-kr.so",
+      "sha256": "e9949aa5c40591d84ae0d368f37dd0e131c8e682a59c44824539bcc157eb5b84",
+      "repair_validation": {
+        "module_sha256": "e9949aa5c40591d84ae0d368f37dd0e131c8e682a59c44824539bcc157eb5b84",
+        "receipt_sha256": "70d067d710171a1347d1b18e55c3ac9cf0ff4425faec7cf038889729193e2c0a",
+        "build_sha256": "cd4332c91f020d14015b869213748aa35f56aa216538cde9cd3e7816e8ee249f",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "kem-16",
+      "path": "kem-16/lib/libHARE-384-kr.so",
+      "sha256": "018c475db42a106e5dd124eb6274e4ace6797c1cfe0e206f42357687eeb3ae8c",
+      "repair_validation": {
+        "module_sha256": "018c475db42a106e5dd124eb6274e4ace6797c1cfe0e206f42357687eeb3ae8c",
+        "receipt_sha256": "70d067d710171a1347d1b18e55c3ac9cf0ff4425faec7cf038889729193e2c0a",
+        "build_sha256": "cd4332c91f020d14015b869213748aa35f56aa216538cde9cd3e7816e8ee249f",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "kem-16",
+      "path": "kem-16/lib/libHARE-512-kr.so",
+      "sha256": "61a87cfc4ff9f5a633504c95f7525ceac91a4e8df90a2df9a4f64ee813198f05",
+      "repair_validation": {
+        "module_sha256": "61a87cfc4ff9f5a633504c95f7525ceac91a4e8df90a2df9a4f64ee813198f05",
+        "receipt_sha256": "70d067d710171a1347d1b18e55c3ac9cf0ff4425faec7cf038889729193e2c0a",
+        "build_sha256": "cd4332c91f020d14015b869213748aa35f56aa216538cde9cd3e7816e8ee249f",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "kem-17",
+      "path": "kem-17/lib/libhep-qc-1.so",
+      "sha256": "58875350742792e326915f270ed67c8621bd57fefade6b026bf2bee4fc1954a7"
+    },
+    {
+      "id": "kem-17",
+      "path": "kem-17/lib/libhep-qc-3.so",
+      "sha256": "3facb2ff5ad4ec30567498204cb90e8b65f61fecc7217634f28d19ebe5cc88a8"
+    },
+    {
+      "id": "kem-17",
+      "path": "kem-17/lib/libhep-qc-5.so",
+      "sha256": "f8ca75caf1f6e1abcc5344b34e2d722e0ce16c4a8aa7825708812ae571c9a3a4"
+    },
+    {
+      "id": "kem-17",
+      "path": "kem-17/lib/libhep-qc-7.so",
+      "sha256": "4658adf3f138c89d5ee239e0a7111f7c9d0f02feedd482eafa5a5446af8edba9"
+    },
+    {
+      "id": "kem-18",
+      "path": "kem-18/lib/libLoong128.so",
+      "sha256": "c0b380a5051eaf79befd509be5e121d987d7e639677550abc380f45f08fc59f5"
+    },
+    {
+      "id": "kem-18",
+      "path": "kem-18/lib/libLoong256.so",
+      "sha256": "45273553a14ed05e7e7ea5095223ac442aec3067e5e0f17d1d829bbd467b05ca"
+    },
+    {
+      "id": "kem-18",
+      "path": "kem-18/lib/libLoong384.so",
+      "sha256": "ea7f44d5a17024002769a480dfee513995b819ec20196ed4cd7d9278560b1310"
+    },
+    {
+      "id": "kem-18",
+      "path": "kem-18/lib/libLoong512.so",
+      "sha256": "1043b873b73c501fe591b85f95d8ef1301a55c910b529e4e3f10985debac9de1"
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SHAKE-L1.so",
+      "sha256": "900ca975bafee23d2981d99c314b78ef05d6d4db47e40b8beb4bff286f575c82",
+      "repair_validation": {
+        "module_sha256": "900ca975bafee23d2981d99c314b78ef05d6d4db47e40b8beb4bff286f575c82",
+        "receipt_sha256": "0b1fd7e02ff0be23c2809fd17e97b723ed7945cb384401012a30fd078f63e0c1",
+        "build_sha256": "ff9c8a5d4c1b40333cca0bce9101eaac2248739d2de4949b7a9a6c81092a20c1",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SHAKE-L2.so",
+      "sha256": "fdd239187b7ca04bd182ce674d292262b7a51e1be05b33f7e31110dd09ab157d",
+      "repair_validation": {
+        "module_sha256": "fdd239187b7ca04bd182ce674d292262b7a51e1be05b33f7e31110dd09ab157d",
+        "receipt_sha256": "0b1fd7e02ff0be23c2809fd17e97b723ed7945cb384401012a30fd078f63e0c1",
+        "build_sha256": "ff9c8a5d4c1b40333cca0bce9101eaac2248739d2de4949b7a9a6c81092a20c1",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SHAKE-L3.so",
+      "sha256": "8ad1752b4a2abb91edc90e9801f2ccba719a6f459c7d54da398bc5926f43dc8f",
+      "repair_validation": {
+        "module_sha256": "8ad1752b4a2abb91edc90e9801f2ccba719a6f459c7d54da398bc5926f43dc8f",
+        "receipt_sha256": "0b1fd7e02ff0be23c2809fd17e97b723ed7945cb384401012a30fd078f63e0c1",
+        "build_sha256": "ff9c8a5d4c1b40333cca0bce9101eaac2248739d2de4949b7a9a6c81092a20c1",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SHAKE-L4.so",
+      "sha256": "d621b97591a46507b7ed1c41861dbf5ab03fc2da96cf9fda217dbcca0dbd3dd9",
+      "repair_validation": {
+        "module_sha256": "d621b97591a46507b7ed1c41861dbf5ab03fc2da96cf9fda217dbcca0dbd3dd9",
+        "receipt_sha256": "0b1fd7e02ff0be23c2809fd17e97b723ed7945cb384401012a30fd078f63e0c1",
+        "build_sha256": "ff9c8a5d4c1b40333cca0bce9101eaac2248739d2de4949b7a9a6c81092a20c1",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SM3-L1.so",
+      "sha256": "473224ad02b0c69cc1ec906cf6826f006dd95c86a4c7afa1ec36ba8f59dc850a",
+      "repair_validation": {
+        "module_sha256": "473224ad02b0c69cc1ec906cf6826f006dd95c86a4c7afa1ec36ba8f59dc850a",
+        "receipt_sha256": "0b1fd7e02ff0be23c2809fd17e97b723ed7945cb384401012a30fd078f63e0c1",
+        "build_sha256": "ff9c8a5d4c1b40333cca0bce9101eaac2248739d2de4949b7a9a6c81092a20c1",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SM3-L2.so",
+      "sha256": "b272d74f313768e2553dc6d8f87af7abe9575367ce1c8635109e81ad3f82093d",
+      "repair_validation": {
+        "module_sha256": "b272d74f313768e2553dc6d8f87af7abe9575367ce1c8635109e81ad3f82093d",
+        "receipt_sha256": "0b1fd7e02ff0be23c2809fd17e97b723ed7945cb384401012a30fd078f63e0c1",
+        "build_sha256": "ff9c8a5d4c1b40333cca0bce9101eaac2248739d2de4949b7a9a6c81092a20c1",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SM3-L3.so",
+      "sha256": "37a91f722568b4770670ccc2143b3775c50caf4f831438e3d29c2d7874e04f49",
+      "repair_validation": {
+        "module_sha256": "37a91f722568b4770670ccc2143b3775c50caf4f831438e3d29c2d7874e04f49",
+        "receipt_sha256": "0b1fd7e02ff0be23c2809fd17e97b723ed7945cb384401012a30fd078f63e0c1",
+        "build_sha256": "ff9c8a5d4c1b40333cca0bce9101eaac2248739d2de4949b7a9a6c81092a20c1",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SM3-L4.so",
+      "sha256": "058e969c6d356279912b7f9615403b3a577bcd17ab2e69f8b86cb7e7f14434e9",
+      "repair_validation": {
+        "module_sha256": "058e969c6d356279912b7f9615403b3a577bcd17ab2e69f8b86cb7e7f14434e9",
+        "receipt_sha256": "0b1fd7e02ff0be23c2809fd17e97b723ed7945cb384401012a30fd078f63e0c1",
+        "build_sha256": "ff9c8a5d4c1b40333cca0bce9101eaac2248739d2de4949b7a9a6c81092a20c1",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "kem-20",
+      "path": "kem-20/lib/libMAMBA-Frost-128.so",
+      "sha256": "8f946502b42a27ad882bba9fcf35998e2cff4b828e7b11c422fd36a404bb9d92"
+    },
+    {
+      "id": "kem-20",
+      "path": "kem-20/lib/libMAMBA-Frost-192.so",
+      "sha256": "e48b380717132b78cf4c057f299f9d16ddf8a0bb22abdfb45cc1fca1b6761d69"
+    },
+    {
+      "id": "kem-20",
+      "path": "kem-20/lib/libMAMBA-Frost-256.so",
+      "sha256": "3b6864e2abed0812871b90e18dc4fd121d3659f8897a4c06e110b9dc27335875"
+    },
+    {
+      "id": "kem-20",
+      "path": "kem-20/lib/libMAMBA-Frost-384.so",
+      "sha256": "a5b06349d7f2fb5791c37d938fb39d0bbd81fd4a291261bac38d6a9dcf7c1ff1"
+    },
+    {
+      "id": "kem-20",
+      "path": "kem-20/lib/libMAMBA-Frost-512.so",
+      "sha256": "77d5d0bb918d47b691d577681a9b084bfd059c064098a11a127dd50a493f59fd"
+    },
+    {
+      "id": "kem-20",
+      "path": "kem-20/lib/libMAMBA-Frost-CC-128.so",
+      "sha256": "3bf1ce3d9238c771b015840633e8606e4832dc4166571f525e0181b5a888f516"
+    },
+    {
+      "id": "kem-20",
+      "path": "kem-20/lib/libMAMBA-Frost-CC-192.so",
+      "sha256": "b766b2731a5619b7a9a13b0bb24f5e894ea236f6c43d5498f8936167b20f98a1"
+    },
+    {
+      "id": "kem-20",
+      "path": "kem-20/lib/libMAMBA-Frost-CC-256.so",
+      "sha256": "c636435a2840e2026be644908726425655baaaad9ddc123e66bb4ae071eee44c"
+    },
+    {
+      "id": "kem-20",
+      "path": "kem-20/lib/libMAMBA-Frost-CC-384.so",
+      "sha256": "78dfd674d2ed452493a369448a564808dad149b0dee091ec757a26ebf659952f"
+    },
+    {
+      "id": "kem-20",
+      "path": "kem-20/lib/libMAMBA-Frost-CC-512.so",
+      "sha256": "ccbe58dabfa6f4aa4bdce072e5b30bb6ad1fe224f1d908f51eb219d8be44651e"
+    },
+    {
+      "id": "kem-21",
+      "path": "kem-21/lib/libMAMBA-Viper-128.so",
+      "sha256": "eb9267232574d0824293a72e88a3805040612d0addb8e48aa296d316d60279f6"
+    },
+    {
+      "id": "kem-21",
+      "path": "kem-21/lib/libMAMBA-Viper-192.so",
+      "sha256": "b205def4239c06296edb3bef11a7a3dc6db961417da043ec88b09763acd76067"
+    },
+    {
+      "id": "kem-21",
+      "path": "kem-21/lib/libMAMBA-Viper-256.so",
+      "sha256": "5dce341f53d261a4b1722174bf43b89542605801bd3253bf384fe9e778c2b7e7"
+    },
+    {
+      "id": "kem-21",
+      "path": "kem-21/lib/libMAMBA-Viper-384.so",
+      "sha256": "c3fa1be7062500e0aa1545647e180845dbf13dc8c041ecdee82dc065ae5eee92"
+    },
+    {
+      "id": "kem-21",
+      "path": "kem-21/lib/libMAMBA-Viper-512.so",
+      "sha256": "9681433499ad6df9a41187ad6f0458b1b5afd84aeabaec4b24258942ea5295df"
+    },
+    {
+      "id": "kem-22",
+      "path": "kem-22/lib/libMithril-128.so",
+      "sha256": "306b1843ee1589a6a9108f3c63f7cfde1c4f6902de8e1f4fd6a2b6e9aa3f9ff1",
+      "repair_validation": {
+        "module_sha256": "306b1843ee1589a6a9108f3c63f7cfde1c4f6902de8e1f4fd6a2b6e9aa3f9ff1",
+        "receipt_sha256": "25b914950f4689f69923016e9a7e1e1ba95dc983c85103fa5e86b341995f0aa2",
+        "build_sha256": "c7f0c8302ccaa35e6ea6359ad8b848ecbd26877a0777fd3ef108c9e7f03f5216",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "kem-22",
+      "path": "kem-22/lib/libMithril-256.so",
+      "sha256": "adfaf9b4d12c953031e94a42051f0778d0e15761371849d99a104860b1a0870b",
+      "repair_validation": {
+        "module_sha256": "adfaf9b4d12c953031e94a42051f0778d0e15761371849d99a104860b1a0870b",
+        "receipt_sha256": "25b914950f4689f69923016e9a7e1e1ba95dc983c85103fa5e86b341995f0aa2",
+        "build_sha256": "c7f0c8302ccaa35e6ea6359ad8b848ecbd26877a0777fd3ef108c9e7f03f5216",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "kem-22",
+      "path": "kem-22/lib/libMithril-512.so",
+      "sha256": "c25f0a31cf5a6c528c88d60f5a85f916effddac3ae812a32d6ec58e3f02f5005",
+      "repair_validation": {
+        "module_sha256": "c25f0a31cf5a6c528c88d60f5a85f916effddac3ae812a32d6ec58e3f02f5005",
+        "receipt_sha256": "25b914950f4689f69923016e9a7e1e1ba95dc983c85103fa5e86b341995f0aa2",
+        "build_sha256": "c7f0c8302ccaa35e6ea6359ad8b848ecbd26877a0777fd3ef108c9e7f03f5216",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "kem-23",
+      "path": "kem-23/lib/libMito-1-128.so",
+      "sha256": "e5addf5d345fffeab82fdf3bad269465ee1af292df48de8894ca10d0dcaefcd3"
+    },
+    {
+      "id": "kem-23",
+      "path": "kem-23/lib/libMito-1-256.so",
+      "sha256": "f68a6af4dc119ae8444d87ec0f67d39f373fb93301ce5ff74d2a462474cf0db6"
+    },
+    {
+      "id": "kem-23",
+      "path": "kem-23/lib/libMito-1-512.so",
+      "sha256": "d565f24d5678147b96fd596d29ac8a2361e8c65b83f88d3bcf20cec7ed7c86cf"
+    },
+    {
+      "id": "kem-23",
+      "path": "kem-23/lib/libMito-1-E-128.so",
+      "sha256": "5c00e957abd0211c69124652629ea41ecc5bdd770ecba9a00504cdafeef9aa88"
+    },
+    {
+      "id": "kem-23",
+      "path": "kem-23/lib/libMito-1-E-256.so",
+      "sha256": "2b15faa2f2884466baea389ea6961f1115774ed2ca8ab771bccd31f1296b4fbb"
+    },
+    {
+      "id": "kem-23",
+      "path": "kem-23/lib/libMito-1-E-512.so",
+      "sha256": "51e3ce21bde6e235f1186c2e42b57349c4382362eebc468fecf05fb955ca9496"
+    },
+    {
+      "id": "kem-23",
+      "path": "kem-23/lib/libMito-2-E-128.so",
+      "sha256": "cfe69884837236d95b8dcff91547f0081f09b66138c48d33a3e72372765a5066"
+    },
+    {
+      "id": "kem-23",
+      "path": "kem-23/lib/libMito-2-E-256.so",
+      "sha256": "bcd4f4d453c82d5be7f9685fbcee70db6d56c1b2a24faa12fa4e07e9be9e4bdb"
+    },
+    {
+      "id": "kem-23",
+      "path": "kem-23/lib/libMito-2-E-512.so",
+      "sha256": "3cd590942bc5e77128c63a2db5856ed7d355f9690a3dc9459eb702c022d16ae1"
+    },
+    {
+      "id": "kem-24",
+      "path": "kem-24/lib/libscabbard128.so",
+      "sha256": "5221142f94046a14871fe2ab73fcc3c9859f8ac6bc2e60d893ec8c923f7f6072"
+    },
+    {
+      "id": "kem-24",
+      "path": "kem-24/lib/libscabbard256.so",
+      "sha256": "c27d42070bc13cc31654e06ac497a8680e58c46beff30b85e020d26b27f727db"
+    },
+    {
+      "id": "kem-24",
+      "path": "kem-24/lib/libscabbard512.so",
+      "sha256": "f2e2111eb9b1b38c6680bed39fe14aa0cfb1727359807bae28dae1520a078ef2"
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_1024_1409_ICCS.so",
+      "sha256": "e8ff6567a59418fb21d05c99c67c7d9849445fa9f221cc44ba11982bd32469ba",
+      "repair_validation": {
+        "module_sha256": "e8ff6567a59418fb21d05c99c67c7d9849445fa9f221cc44ba11982bd32469ba",
+        "receipt_sha256": "5b28be8949fea6d93fe3151bd827f79be637089df5cb926d2c0f87c884ecea0a",
+        "build_sha256": "5cf99577301d344885b935c25416afb7aca326df8dda4eb5ef2d8b6bfbc69e08",
+        "mode_counts": {
+          "native": 12,
+          "controls": 12,
+          "kat": 12
+        },
+        "expected_parameters": 12
+      }
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_1024_3329_ICCS.so",
+      "sha256": "1cd75efd456dce11c761eceb267b2ed6eeee280c1962fa0c1fbc2828885633b2",
+      "repair_validation": {
+        "module_sha256": "1cd75efd456dce11c761eceb267b2ed6eeee280c1962fa0c1fbc2828885633b2",
+        "receipt_sha256": "5b28be8949fea6d93fe3151bd827f79be637089df5cb926d2c0f87c884ecea0a",
+        "build_sha256": "5cf99577301d344885b935c25416afb7aca326df8dda4eb5ef2d8b6bfbc69e08",
+        "mode_counts": {
+          "native": 12,
+          "controls": 12,
+          "kat": 12
+        },
+        "expected_parameters": 12
+      }
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_1024_769_C_ICCS.so",
+      "sha256": "3c84755854df7626f0ad7eb6705dde0a900b0a134b410acbafe06b94c75ccb8e",
+      "repair_validation": {
+        "module_sha256": "3c84755854df7626f0ad7eb6705dde0a900b0a134b410acbafe06b94c75ccb8e",
+        "receipt_sha256": "5b28be8949fea6d93fe3151bd827f79be637089df5cb926d2c0f87c884ecea0a",
+        "build_sha256": "5cf99577301d344885b935c25416afb7aca326df8dda4eb5ef2d8b6bfbc69e08",
+        "mode_counts": {
+          "native": 12,
+          "controls": 12,
+          "kat": 12
+        },
+        "expected_parameters": 12
+      }
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_1024_769_ICCS.so",
+      "sha256": "ad2998b40fbb34173ce7864b86733095de4c050e8d2c21f43eab7e1befbc258d",
+      "repair_validation": {
+        "module_sha256": "ad2998b40fbb34173ce7864b86733095de4c050e8d2c21f43eab7e1befbc258d",
+        "receipt_sha256": "5b28be8949fea6d93fe3151bd827f79be637089df5cb926d2c0f87c884ecea0a",
+        "build_sha256": "5cf99577301d344885b935c25416afb7aca326df8dda4eb5ef2d8b6bfbc69e08",
+        "mode_counts": {
+          "native": 12,
+          "controls": 12,
+          "kat": 12
+        },
+        "expected_parameters": 12
+      }
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_2048_1409_ICCS.so",
+      "sha256": "58578a9a2f7fec04c72541f2945e815c054e9fa6be03100a4b9409f944d5516e",
+      "repair_validation": {
+        "module_sha256": "58578a9a2f7fec04c72541f2945e815c054e9fa6be03100a4b9409f944d5516e",
+        "receipt_sha256": "5b28be8949fea6d93fe3151bd827f79be637089df5cb926d2c0f87c884ecea0a",
+        "build_sha256": "5cf99577301d344885b935c25416afb7aca326df8dda4eb5ef2d8b6bfbc69e08",
+        "mode_counts": {
+          "native": 12,
+          "controls": 12,
+          "kat": 12
+        },
+        "expected_parameters": 12
+      }
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_2048_3329_ICCS.so",
+      "sha256": "8d5acd6bed8638c04631d9b29cb3efdd030fac8e19091b32c102afb3d5ad30fc",
+      "repair_validation": {
+        "module_sha256": "8d5acd6bed8638c04631d9b29cb3efdd030fac8e19091b32c102afb3d5ad30fc",
+        "receipt_sha256": "5b28be8949fea6d93fe3151bd827f79be637089df5cb926d2c0f87c884ecea0a",
+        "build_sha256": "5cf99577301d344885b935c25416afb7aca326df8dda4eb5ef2d8b6bfbc69e08",
+        "mode_counts": {
+          "native": 12,
+          "controls": 12,
+          "kat": 12
+        },
+        "expected_parameters": 12
+      }
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_2048_769_C_ICCS.so",
+      "sha256": "e645dd7130aa79a04ef610dc3b05c0f25519db0ffe9d27f9060bd6fc6a2f4adc",
+      "repair_validation": {
+        "module_sha256": "e645dd7130aa79a04ef610dc3b05c0f25519db0ffe9d27f9060bd6fc6a2f4adc",
+        "receipt_sha256": "5b28be8949fea6d93fe3151bd827f79be637089df5cb926d2c0f87c884ecea0a",
+        "build_sha256": "5cf99577301d344885b935c25416afb7aca326df8dda4eb5ef2d8b6bfbc69e08",
+        "mode_counts": {
+          "native": 12,
+          "controls": 12,
+          "kat": 12
+        },
+        "expected_parameters": 12
+      }
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_2048_769_ICCS.so",
+      "sha256": "988567e44570f078448e324ba0a8864e1250efecc3f036598bab7ae5d2db8ed5",
+      "repair_validation": {
+        "module_sha256": "988567e44570f078448e324ba0a8864e1250efecc3f036598bab7ae5d2db8ed5",
+        "receipt_sha256": "5b28be8949fea6d93fe3151bd827f79be637089df5cb926d2c0f87c884ecea0a",
+        "build_sha256": "5cf99577301d344885b935c25416afb7aca326df8dda4eb5ef2d8b6bfbc69e08",
+        "mode_counts": {
+          "native": 12,
+          "controls": 12,
+          "kat": 12
+        },
+        "expected_parameters": 12
+      }
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_512_1409_ICCS.so",
+      "sha256": "6d1b837d9e30ecd5017d558ecf29ba324cff7c8e2ae4ff85280d69f6d5b577b9",
+      "repair_validation": {
+        "module_sha256": "6d1b837d9e30ecd5017d558ecf29ba324cff7c8e2ae4ff85280d69f6d5b577b9",
+        "receipt_sha256": "5b28be8949fea6d93fe3151bd827f79be637089df5cb926d2c0f87c884ecea0a",
+        "build_sha256": "5cf99577301d344885b935c25416afb7aca326df8dda4eb5ef2d8b6bfbc69e08",
+        "mode_counts": {
+          "native": 12,
+          "controls": 12,
+          "kat": 12
+        },
+        "expected_parameters": 12
+      }
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_512_3329_ICCS.so",
+      "sha256": "2b0ad66cf99692016aa8408746f8dc20e4ebbc897492cd81cc2d02c318d76dfc",
+      "repair_validation": {
+        "module_sha256": "2b0ad66cf99692016aa8408746f8dc20e4ebbc897492cd81cc2d02c318d76dfc",
+        "receipt_sha256": "5b28be8949fea6d93fe3151bd827f79be637089df5cb926d2c0f87c884ecea0a",
+        "build_sha256": "5cf99577301d344885b935c25416afb7aca326df8dda4eb5ef2d8b6bfbc69e08",
+        "mode_counts": {
+          "native": 12,
+          "controls": 12,
+          "kat": 12
+        },
+        "expected_parameters": 12
+      }
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_512_769_C_ICCS.so",
+      "sha256": "7128941e75cd0faf7034b85c709186c7cb8796e72eb7d7beb86bcfdaa295551e",
+      "repair_validation": {
+        "module_sha256": "7128941e75cd0faf7034b85c709186c7cb8796e72eb7d7beb86bcfdaa295551e",
+        "receipt_sha256": "5b28be8949fea6d93fe3151bd827f79be637089df5cb926d2c0f87c884ecea0a",
+        "build_sha256": "5cf99577301d344885b935c25416afb7aca326df8dda4eb5ef2d8b6bfbc69e08",
+        "mode_counts": {
+          "native": 12,
+          "controls": 12,
+          "kat": 12
+        },
+        "expected_parameters": 12
+      }
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_512_769_ICCS.so",
+      "sha256": "93412a3ef608157f94543f05cbc45900b80c79c583bf4d6757436f56f9754117",
+      "repair_validation": {
+        "module_sha256": "93412a3ef608157f94543f05cbc45900b80c79c583bf4d6757436f56f9754117",
+        "receipt_sha256": "5b28be8949fea6d93fe3151bd827f79be637089df5cb926d2c0f87c884ecea0a",
+        "build_sha256": "5cf99577301d344885b935c25416afb7aca326df8dda4eb5ef2d8b6bfbc69e08",
+        "mode_counts": {
+          "native": 12,
+          "controls": 12,
+          "kat": 12
+        },
+        "expected_parameters": 12
+      }
+    },
+    {
+      "id": "kem-26",
+      "path": "kem-26/lib/libHQC-128.so",
+      "sha256": "65ab3b2862df75b143f67c8dc9eae638ce2303de4f50e50cc3cda40d741adf18"
+    },
+    {
+      "id": "kem-26",
+      "path": "kem-26/lib/libHQC-256.so",
+      "sha256": "d4401c96d816bbf9e0b30764c5e736342f887fc652aad48216ec1adbc66a4d8b"
+    },
+    {
+      "id": "kem-26",
+      "path": "kem-26/lib/libHQC-384.so",
+      "sha256": "85af576f834da7557a6f1e451f48fc491f45cb308cce03fdadb9be34d40b53f3"
+    },
+    {
+      "id": "kem-26",
+      "path": "kem-26/lib/libHQC-512.so",
+      "sha256": "214b42b0298b6dbf93ee3b6ce2737e7c57b896f0dadc439d22c84cbf693aaf92"
+    },
+    {
+      "id": "kem-27",
+      "path": "kem-27/lib/libNTRE-128.so",
+      "sha256": "3e177cae068529f89a9e393ddb5ca0bb4758cd1cbfe224c0bb075b8b616fbe4a"
+    },
+    {
+      "id": "kem-27",
+      "path": "kem-27/lib/libNTRE-256.so",
+      "sha256": "22a29ba8c53f0d546b32f286e38e07c1e6646783c1de9f705efff922716e02c6"
+    },
+    {
+      "id": "kem-27",
+      "path": "kem-27/lib/libNTRE-512.so",
+      "sha256": "1edca4cca991128bdd4e0a8e5179472844c73829ec8025e6bde1abc4f86e750f"
+    },
+    {
+      "id": "kem-28",
+      "path": "kem-28/lib/libOAEP-NTRU-1296.so",
+      "sha256": "445287ac54141c13a22f914a7c6b7a4f3081916427c516e7374ac46683c495c1",
+      "repair_validation": {
+        "module_sha256": "445287ac54141c13a22f914a7c6b7a4f3081916427c516e7374ac46683c495c1",
+        "receipt_sha256": "f76f5f1bc058c88d38ddab084e9b848e6eb14c4dd457bd082fc1ffd3c4d123d3",
+        "build_sha256": "5facfa77ea513e5f392f3ec134a148dd7988710c4c7f9ff89b0ad942d68adfe0",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "kem-28",
+      "path": "kem-28/lib/libOAEP-NTRU-2592.so",
+      "sha256": "6aaac2d447e617a6d7023474047a5024a53a848417772c43c8bdec73219f1394",
+      "repair_validation": {
+        "module_sha256": "6aaac2d447e617a6d7023474047a5024a53a848417772c43c8bdec73219f1394",
+        "receipt_sha256": "f76f5f1bc058c88d38ddab084e9b848e6eb14c4dd457bd082fc1ffd3c4d123d3",
+        "build_sha256": "5facfa77ea513e5f392f3ec134a148dd7988710c4c7f9ff89b0ad942d68adfe0",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "kem-28",
+      "path": "kem-28/lib/libOAEP-NTRU-648.so",
+      "sha256": "977c514813aba9c50ceda8b9a97d32d21b55c2261a938dd30598e895b6db66e9",
+      "repair_validation": {
+        "module_sha256": "977c514813aba9c50ceda8b9a97d32d21b55c2261a938dd30598e895b6db66e9",
+        "receipt_sha256": "f76f5f1bc058c88d38ddab084e9b848e6eb14c4dd457bd082fc1ffd3c4d123d3",
+        "build_sha256": "5facfa77ea513e5f392f3ec134a148dd7988710c4c7f9ff89b0ad942d68adfe0",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "kem-29",
+      "path": "kem-29/lib/libPolarKEM-128.so",
+      "sha256": "74e0cece6c04996e635852769c0c65bee4b0fe12d1fcf9ce236310c418c87659"
+    },
+    {
+      "id": "kem-29",
+      "path": "kem-29/lib/libPolarKEM-256.so",
+      "sha256": "834309d30617047a2ec024b02da3acaa33b0c703edbd1c81f4aaa25398cff221"
+    },
+    {
+      "id": "kem-29",
+      "path": "kem-29/lib/libPolarKEM-512.so",
+      "sha256": "89ac67a78f3212614419fdccfa5c6c4c296ddd7baff55a4a116487fd7fe7a4c4"
+    },
+    {
+      "id": "kem-30",
+      "path": "kem-30/lib/libPOLARLAC-128.so",
+      "sha256": "913ad1dda8de2648e6b563c241a6a964a99dee02a0c3e305b65252c70151efe9"
+    },
+    {
+      "id": "kem-30",
+      "path": "kem-30/lib/libPOLARLAC-256.so",
+      "sha256": "9fe6e3a4b93de6ff45baf2a9fdcd4c1f6f29f176402b9a4d1ba876d54a985e40"
+    },
+    {
+      "id": "kem-30",
+      "path": "kem-30/lib/libPOLARLAC-512-Star.so",
+      "sha256": "b4612bdfeee266df26114cdef5a7bcb952160fd7f5c3b8330b35414e71c1b48c"
+    },
+    {
+      "id": "kem-30",
+      "path": "kem-30/lib/libPOLARLAC-512.so",
+      "sha256": "d570c70fa94794dc0b0a3b2cca7c6ebd17f5781f0203fbb7eebe963db191d8e5"
+    },
+    {
+      "id": "kem-30",
+      "path": "kem-30/lib/libPOLARLAC-Light.so",
+      "sha256": "077f4667e6b842964afe7f3480e531bbe379227b5d59fd61776572126e23553b"
+    },
+    {
+      "id": "kem-31",
+      "path": "kem-31/lib/libNGCC-1.so",
+      "sha256": "231e49796045e2d81e3378fb24051048538915096f8eddeafb5c63b74ced986e",
+      "repair_validation": {
+        "module_sha256": "231e49796045e2d81e3378fb24051048538915096f8eddeafb5c63b74ced986e",
+        "receipt_sha256": "d299c636f9f0e78f1c8f09f73ce97ee821fef34bbb91f2f3166df2fd535e9444",
+        "build_sha256": "da29dfd19f8476ce73bdad6283b47e72a464d7e41efd1f6c4c2b1a394db89b2e",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "kem-31",
+      "path": "kem-31/lib/libNGCC-2.so",
+      "sha256": "170e2c90ed4d6d09f81518517bc3458ca2a841feba704f673c3184f4dc2a15a5",
+      "repair_validation": {
+        "module_sha256": "170e2c90ed4d6d09f81518517bc3458ca2a841feba704f673c3184f4dc2a15a5",
+        "receipt_sha256": "d299c636f9f0e78f1c8f09f73ce97ee821fef34bbb91f2f3166df2fd535e9444",
+        "build_sha256": "da29dfd19f8476ce73bdad6283b47e72a464d7e41efd1f6c4c2b1a394db89b2e",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "kem-31",
+      "path": "kem-31/lib/libNGCC-3.so",
+      "sha256": "8eb3cf56a8a9f7d7b0d95189457fd7f0417c22813c313be0b68e74173de879b8",
+      "repair_validation": {
+        "module_sha256": "8eb3cf56a8a9f7d7b0d95189457fd7f0417c22813c313be0b68e74173de879b8",
+        "receipt_sha256": "d299c636f9f0e78f1c8f09f73ce97ee821fef34bbb91f2f3166df2fd535e9444",
+        "build_sha256": "da29dfd19f8476ce73bdad6283b47e72a464d7e41efd1f6c4c2b1a394db89b2e",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "kem-32",
+      "path": "kem-32/lib/libQCTM128.so",
+      "sha256": "1ab3eb91a58f4df01af2b0218f6bdb47807dafcfa433157bb77b4621ce1e1d04"
+    },
+    {
+      "id": "kem-32",
+      "path": "kem-32/lib/libQCTM256.so",
+      "sha256": "39e909a119e3c663b30da79f926ab2a31408b76542e4b50ab9b77a1471f95c02"
+    },
+    {
+      "id": "kem-32",
+      "path": "kem-32/lib/libQCTM512.so",
+      "sha256": "e59a7de1052667e748d47879788ecd26b0b9d11942c41b0279dc8252488742c2"
+    },
+    {
+      "id": "kem-33",
+      "path": "kem-33/lib/libqube-128.so",
+      "sha256": "072f0c90bf7879a4789bc9bc12304ccf21377cd51983f3cecae51cd495d1ea37",
+      "repair_validation": {
+        "module_sha256": "072f0c90bf7879a4789bc9bc12304ccf21377cd51983f3cecae51cd495d1ea37",
+        "receipt_sha256": "0f78a3d213a2d102ef56349f4eb910b864c570e1fde54f8f895c1714e9cacd5b",
+        "build_sha256": "8cd41d55a6d6b0755193b4343cb548281d9bf54a717b069bce6bbeed4b25379e",
+        "mode_counts": {
+          "native": 5,
+          "controls": 5,
+          "kat": 5
+        },
+        "expected_parameters": 5
+      }
+    },
+    {
+      "id": "kem-33",
+      "path": "kem-33/lib/libqube-192.so",
+      "sha256": "d8b3269d1603bbef8581bc0a9ccc7b03a3721c4763557182f20c87518e4bfa81",
+      "repair_validation": {
+        "module_sha256": "d8b3269d1603bbef8581bc0a9ccc7b03a3721c4763557182f20c87518e4bfa81",
+        "receipt_sha256": "0f78a3d213a2d102ef56349f4eb910b864c570e1fde54f8f895c1714e9cacd5b",
+        "build_sha256": "8cd41d55a6d6b0755193b4343cb548281d9bf54a717b069bce6bbeed4b25379e",
+        "mode_counts": {
+          "native": 5,
+          "controls": 5,
+          "kat": 5
+        },
+        "expected_parameters": 5
+      }
+    },
+    {
+      "id": "kem-33",
+      "path": "kem-33/lib/libqube-256.so",
+      "sha256": "89a4109b6fec23937e409691fd5523e7dffb25b362eca2e8926f3dacde3a3b4c",
+      "repair_validation": {
+        "module_sha256": "89a4109b6fec23937e409691fd5523e7dffb25b362eca2e8926f3dacde3a3b4c",
+        "receipt_sha256": "0f78a3d213a2d102ef56349f4eb910b864c570e1fde54f8f895c1714e9cacd5b",
+        "build_sha256": "8cd41d55a6d6b0755193b4343cb548281d9bf54a717b069bce6bbeed4b25379e",
+        "mode_counts": {
+          "native": 5,
+          "controls": 5,
+          "kat": 5
+        },
+        "expected_parameters": 5
+      }
+    },
+    {
+      "id": "kem-33",
+      "path": "kem-33/lib/libqube-384.so",
+      "sha256": "acaa2397244a05aea5c32e8eae3dc83c7f69d8c0f24fd00905cf4acdb4100b86",
+      "repair_validation": {
+        "module_sha256": "acaa2397244a05aea5c32e8eae3dc83c7f69d8c0f24fd00905cf4acdb4100b86",
+        "receipt_sha256": "0f78a3d213a2d102ef56349f4eb910b864c570e1fde54f8f895c1714e9cacd5b",
+        "build_sha256": "8cd41d55a6d6b0755193b4343cb548281d9bf54a717b069bce6bbeed4b25379e",
+        "mode_counts": {
+          "native": 5,
+          "controls": 5,
+          "kat": 5
+        },
+        "expected_parameters": 5
+      }
+    },
+    {
+      "id": "kem-33",
+      "path": "kem-33/lib/libqube-512.so",
+      "sha256": "3238bb810bbc5b24ccd30b4f091ceacd404eed0ac3fcdc2ed5119159eb61d27a",
+      "repair_validation": {
+        "module_sha256": "3238bb810bbc5b24ccd30b4f091ceacd404eed0ac3fcdc2ed5119159eb61d27a",
+        "receipt_sha256": "0f78a3d213a2d102ef56349f4eb910b864c570e1fde54f8f895c1714e9cacd5b",
+        "build_sha256": "8cd41d55a6d6b0755193b4343cb548281d9bf54a717b069bce6bbeed4b25379e",
+        "mode_counts": {
+          "native": 5,
+          "controls": 5,
+          "kat": 5
+        },
+        "expected_parameters": 5
+      }
+    },
+    {
+      "id": "kem-34",
+      "path": "kem-34/lib/liblwekem128.so",
+      "sha256": "80688f3fb91c62566d52d3284cbd4fa8a846cb02f6ff5ab3ed7fd2582542363a"
+    },
+    {
+      "id": "kem-34",
+      "path": "kem-34/lib/liblwekem256.so",
+      "sha256": "e7d2ba68be8f1e18acc2cba1202c8bf9e38acd632ecf0bc67c5b6f6aa2296c6c"
+    },
+    {
+      "id": "kem-34",
+      "path": "kem-34/lib/liblwekem512.so",
+      "sha256": "21473140bf19bcc5a83e09941cc3eda4c48ba84c4f18123257ae6c9c5a3958e8"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-128-AES-packed10.so",
+      "sha256": "2cd3a70e4188b08d08e3be345d82b585f28363e4c8e8b792e64ebf5d67173c4b"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-128-SHAKE-packed10.so",
+      "sha256": "bddd11558edc6bef995ab9e6d935ae5b4f9684556e8b55be4dfaacf70ef53ce1"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-128-SM3-packed10.so",
+      "sha256": "18df2940dffd04d1c346343f063c0b2d975b4c5a78f24d65f1f3519c29b73d2f"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-192-AES-packed10.so",
+      "sha256": "2d26f062244c0375af4d858c7913bc30761524082caa04b8855cfee02e7cc636"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-192-SHAKE-packed10.so",
+      "sha256": "75c819dd78b48e153611e4dbb2cad2022a435d66c248f791b889636f141e3fcd"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-192-SM3-packed10.so",
+      "sha256": "c68971c75b1d16af7ed8a270bb3532b11e1c3ed5ab6067753653e8ae06de292a"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-256-AES-packed10.so",
+      "sha256": "d82e09f22504e645aff12efd149cf68e8e95bec54d19e52ef87077f4df94dfad"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-256-SHAKE-packed10.so",
+      "sha256": "f2b2214f3c34627396984a8ab85fab01fd4c50caa8b4c8d428755abc5ad8ffd3"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-256-SM3-packed10.so",
+      "sha256": "b1d56d598f452c240ab0be08f4c30ef3c565fbbff6bbfa46238264a2277a0eb7"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-384-AES-packed10.so",
+      "sha256": "1f12fe240467de2566b9f4efd1b983917eca3616cd24b72c6099fec49c4a9cdc"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-384-SHAKE-packed10.so",
+      "sha256": "9b035ed658777a8c1a0ca5fbe3331320622dc9cbc8efff68a41cb4cf56dfda92"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-384-SM3-packed10.so",
+      "sha256": "d0b8a4ef2ed36ee929f075bd3c9fa5a854183b1e1cbfa901a2eb8fddb791d5bd"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-512-AES-packed10.so",
+      "sha256": "19e6f1196c5045009639d866d60430066c599c96afd430824f9be73566a2101c"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-512-SHAKE-packed10.so",
+      "sha256": "3a0511b091702ed1bbefc96eb397ed7499e7a7b9be7bb81f5dd949b8bf9f7d03"
+    },
+    {
+      "id": "kem-35",
+      "path": "kem-35/lib/libScloudplus-512-SM3-packed10.so",
+      "sha256": "a97cffed922ad1d029bfdb11c6bd6a5928b413430cf05479d32b06cb10948112"
+    },
+    {
+      "id": "kem-36",
+      "path": "kem-36/lib/libTRIKE-2.so",
+      "sha256": "7974b350a3339c00a0a3763e6b730dd26df2bc55f60589f0a71fa00b25124642",
+      "repair_validation": {
+        "module_sha256": "7974b350a3339c00a0a3763e6b730dd26df2bc55f60589f0a71fa00b25124642",
+        "receipt_sha256": "b7c612605fbe1f38cf8ae5a1f51825ef03b943d227741fa5ee241649abf8ee78",
+        "build_sha256": "d963d6c654ae44d387ca358bf805049b70c4f763accffdce6e6ad360b31aec76",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "kem-36",
+      "path": "kem-36/lib/libTRIKE-5.so",
+      "sha256": "439226ba1834f0bd835c821ddc3e34bc0669ca9b4c61411ff8ff006fc6bcb1fd",
+      "repair_validation": {
+        "module_sha256": "439226ba1834f0bd835c821ddc3e34bc0669ca9b4c61411ff8ff006fc6bcb1fd",
+        "receipt_sha256": "b7c612605fbe1f38cf8ae5a1f51825ef03b943d227741fa5ee241649abf8ee78",
+        "build_sha256": "d963d6c654ae44d387ca358bf805049b70c4f763accffdce6e6ad360b31aec76",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "kem-36",
+      "path": "kem-36/lib/libTRIKE-7.so",
+      "sha256": "6843005bbc09514ce162b545f696ba3ba1632d7d7cd29f36cb1003e91b01f3e4",
+      "repair_validation": {
+        "module_sha256": "6843005bbc09514ce162b545f696ba3ba1632d7d7cd29f36cb1003e91b01f3e4",
+        "receipt_sha256": "b7c612605fbe1f38cf8ae5a1f51825ef03b943d227741fa5ee241649abf8ee78",
+        "build_sha256": "d963d6c654ae44d387ca358bf805049b70c4f763accffdce6e6ad360b31aec76",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "kem-36",
+      "path": "kem-36/lib/libTRIKE-9.so",
+      "sha256": "0688fcbe0f70e3b0ca164fd0a7727958a92ae67c2b55163363073daf504062b2",
+      "repair_validation": {
+        "module_sha256": "0688fcbe0f70e3b0ca164fd0a7727958a92ae67c2b55163363073daf504062b2",
+        "receipt_sha256": "b7c612605fbe1f38cf8ae5a1f51825ef03b943d227741fa5ee241649abf8ee78",
+        "build_sha256": "d963d6c654ae44d387ca358bf805049b70c4f763accffdce6e6ad360b31aec76",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "kem-37",
+      "path": "kem-37/lib/libTriQ-KEM-128.so",
+      "sha256": "d9d65ff911d173b39d4f3c8cc910840f4d83e5b93fad7c621e87ff5808b483b5"
+    },
+    {
+      "id": "kem-37",
+      "path": "kem-37/lib/libTriQ-KEM-256.so",
+      "sha256": "27af47a634880bab84ea2a3f58a9188ecfd96ed84199112bb69a5309c51222a6"
+    },
+    {
+      "id": "kem-37",
+      "path": "kem-37/lib/libTriQ-KEM-384.so",
+      "sha256": "5b5997f6f301630e7042ac79f496ac53f5755b45bbbb258d2c49e0554256b97e"
+    },
+    {
+      "id": "kem-37",
+      "path": "kem-37/lib/libTriQ-KEM-512.so",
+      "sha256": "01358f09382a4385af943bb879a3e5035d53af4f18d048ce55c47a54ac8ea785"
+    },
+    {
+      "id": "kem-38",
+      "path": "kem-38/lib/libUVW-KEM-128.so",
+      "sha256": "0774925c5e0777068b3e0b54bec9a5ba4afedf703907e93ba33341e3f27f845e"
+    },
+    {
+      "id": "kem-38",
+      "path": "kem-38/lib/libUVW-KEM-256.so",
+      "sha256": "ed9bb28d763026c758f385b950a1c58a3e49e897b91caac0801402b68b2a362a"
+    },
+    {
+      "id": "kem-38",
+      "path": "kem-38/lib/libUVW-KEM-512.so",
+      "sha256": "c239aaf2620c72294b9cf65a471af79d29818c12b5a9d37c64ef91fdc5e37a7a"
+    },
+    {
+      "id": "kem-39",
+      "path": "kem-39/lib/libWeaverKEM-128.so",
+      "sha256": "ddde9c8cc82439929bf734d2608d4fe174d800258d195bbb9c06bf1cfb0c3778"
+    },
+    {
+      "id": "kem-39",
+      "path": "kem-39/lib/libWeaverKEM-256.so",
+      "sha256": "cdc3ffc4e8197a2b4124d3b54eb97f315e47f50846e28c6834a8d8939506a867"
+    },
+    {
+      "id": "kem-39",
+      "path": "kem-39/lib/libWeaverKEM-512.so",
+      "sha256": "7f99a0707e30570451ad51c47f92d8d73001660317b7c67388e26ef5f45a50cc"
+    },
+    {
+      "id": "kem-40",
+      "path": "kem-40/lib/libyuanyang-1024.so",
+      "sha256": "0aeb035dabb445c80cbc947dc69a7fad7ca6871cf7ee1cff67d92ec42a3c4e86"
+    },
+    {
+      "id": "kem-40",
+      "path": "kem-40/lib/libyuanyang-2048.so",
+      "sha256": "f710f8c3e1a439c50bddf3b6825b8e2e5634ec5ea74d325072408cab77dc4d7d"
+    },
+    {
+      "id": "kem-40",
+      "path": "kem-40/lib/libyuanyang-512.so",
+      "sha256": "26a299ddc561e7a2777cda8f40ddc031b0d1fd07a3304642074a4111fc0f60ae"
+    },
+    {
+      "id": "kem-41",
+      "path": "kem-41/lib/libZEN_128.so",
+      "sha256": "05d3405866d5b295304296349bb623ff9a9edca4572697df0a53c52465a169e7"
+    },
+    {
+      "id": "kem-41",
+      "path": "kem-41/lib/libZEN_256.so",
+      "sha256": "e88ec3b5e9917b4df74699ed79f36649a78f05319a9e14a7aabf662925b2b7b8"
+    },
+    {
+      "id": "kem-41",
+      "path": "kem-41/lib/libZEN_512.so",
+      "sha256": "5d51a5b1665d73f81c6a5cb5d6dc51f4ee2b74dbb2cd11c2f623d656c150ced7"
+    },
+    {
+      "id": "kex-01",
+      "path": "kex-01/lib/libADKEX-128.so",
+      "sha256": "132182831428a3908e546abf4807704012275b0924fe849ef956bb540d065073"
+    },
+    {
+      "id": "kex-01",
+      "path": "kex-01/lib/libADKEX-256.so",
+      "sha256": "26736e0f90254ffc7daf40e1b0ab54346b29d029aff283efff783c108ad7c8f5"
+    },
+    {
+      "id": "kex-01",
+      "path": "kex-01/lib/libADKEX-512.so",
+      "sha256": "6e075a8194e95b6adbac21176544863994773bd4fb53b3ce1855c539a0859192"
+    },
+    {
+      "id": "kex-02",
+      "path": "kex-02/lib/libAFS_KEX_C128.so",
+      "sha256": "0e9855fb405fdae431fcd42c4aaf7c8720894b4588bbd150841ab44cc21e74ce"
+    },
+    {
+      "id": "kex-02",
+      "path": "kex-02/lib/libAFS_KEX_C256.so",
+      "sha256": "9f55f59b3be699feaf56b6ad8bfa9597aa9e7b2288d204deb59261d3719e6104"
+    },
+    {
+      "id": "kex-02",
+      "path": "kex-02/lib/libAFS_KEX_C512.so",
+      "sha256": "7faae0593d5804ec82b65559ed1dd1aaf4f71dc862fedde797b17b908dbfca29"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2K-PLAC128.so",
+      "sha256": "07b945eccce443318f78fbe4ada8d6cc415396160ef66c0baa14867e4389bd7c"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2K-PLAC256.so",
+      "sha256": "4a4baff36a1dd079d1339deacd0f57621e759e7d0f4c2bc6eee59ba74b527dc6"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2K-PLAC512.so",
+      "sha256": "397a1215704d56e575b3cd103c8b5f313977f2aa8da2b9a30411010d5e02f4ce"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2K-PLAC512Star.so",
+      "sha256": "e7aeebecea44986ebd57da438f4bc35cb0bc082168786c4601763b2c9582d32d"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2K-ZEN128.so",
+      "sha256": "16fcac3dc6f94b74e8ae0fd6983bb0f5218a6c012ce228ad36cf8b374d0bb880"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2K-ZEN256.so",
+      "sha256": "937c721ec2cafa2a10f3762f1a77777def8e9073a297bb3ff1843457de4dab95"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2K-ZEN512.so",
+      "sha256": "93813a989e64721a941be1982e0c5240ad9e5d0b3cc77844c453673d8e57ff25"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2S-PLAC128-BiT128.so",
+      "sha256": "3bada3f8d952c8fcc89b493136cf61705230b0c4e71c3b9b47a0ae74e3d7438c"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2S-PLAC256-BiT256.so",
+      "sha256": "3d3fddc7ad5da2e9ca961df978a3aa70c169ca332342aa4c791fb001207a4c13"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2S-PLAC512-BiT512.so",
+      "sha256": "55fc7ea68ced56e4519a7f9afb1dcb9cf2ca86494378adc6738140bb9410a86f"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2S-ZEN128-BiT128.so",
+      "sha256": "47fdc244fa72d9ecf4e5671754aa6b7e599e83be2a42db1a800505e35e4eb342"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2S-ZEN256-BiT256.so",
+      "sha256": "6976675a0a9a4f96482c1c7c40bfbf552e456e81d586a3a5a489e98ae3aac674"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2S-ZEN512-BiT512.so",
+      "sha256": "a828479937ac706c22b425866ecea66dbbb20d6bb1028a2c6844a58fd265964c"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2K-BiT128-PLAC128.so",
+      "sha256": "c83523042e8f5e03a22443124c7e12159c749b14cce9608accc5a738091e78f6"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2K-BiT128-ZEN128.so",
+      "sha256": "e66d1f8b97bcbce48282fa1b72442027d83f738e880dfa28cd2f89e0953df400"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2K-BiT256-PLAC256.so",
+      "sha256": "aef589dcae66c0ba39a30467feac73ceb19303d93be1921a3963da089297aab1"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2K-BiT256-ZEN256.so",
+      "sha256": "c596ea4ff07925020fd3767066ea08c6bcd7bb3fba44a0ad1ef87946d0cb970b"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2K-BiT512-PLAC512.so",
+      "sha256": "9e7d867ca01e63594142a9ef73f11d7d377bde12d127528a4971024ba36980ed"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2K-BiT512-ZEN512.so",
+      "sha256": "1bc98350fda16f6457441225f6be13f1ed1a907bf90623318b134efc1253842b"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2S-BiT128-ePLAC128.so",
+      "sha256": "1d7d646e01fbade6bf18748fb0c51912f62d0ea5cef701244b2b0ece28ab2056"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2S-BiT128-eZEN128.so",
+      "sha256": "f1ce8c44c51d017ec8a73fe05e9bc7d3573f2c3992762be7156e69835e64d102"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2S-BiT256-ePLAC256.so",
+      "sha256": "7431521278b40c9bb496a3f29a4d2775fb49722af3ec262871c19a4d3378574a"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2S-BiT256-eZEN256.so",
+      "sha256": "9fad59c8b56a0a3fd5fc1be4d0897e71d89f3cc0eed2328cbd4946e26a380374"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2S-BiT512-ePLAC512.so",
+      "sha256": "c86a0bfb94efefab11521c5ee877771f1c46ba61fdd154c6d0a5baf46cffa87d"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2S-BiT512-eZEN512.so",
+      "sha256": "8fd1bea11b5b034e1e47e1c72eb2a26434cbb0e03bba59b43cf3e1f81d5a369e"
+    },
+    {
+      "id": "kex-04",
+      "path": "kex-04/lib/libDKEX-128.so",
+      "sha256": "87d0db063763874f0248198bed7f0221d9ee3721b21b9aa735b55e8918824715"
+    },
+    {
+      "id": "kex-04",
+      "path": "kex-04/lib/libDKEX-256.so",
+      "sha256": "565d7ec86278e6920df433fa323d6ba083c6c80b2cf069c1ebfe908497c7fe45"
+    },
+    {
+      "id": "kex-04",
+      "path": "kex-04/lib/libDKEX-512.so",
+      "sha256": "7b3f82bc58a2d3ea5a33f0ade06adc3aab62195e98c2d3e6242d7cad48529548"
+    },
+    {
+      "id": "kex-05",
+      "path": "kex-05/lib/libLoomKEX-128.so",
+      "sha256": "108f6cb71cf4dc8b8edd95cd0eff29f4b4ed29bef7897398fe6abd76079a7c2c"
+    },
+    {
+      "id": "kex-05",
+      "path": "kex-05/lib/libLoomKEX-256.so",
+      "sha256": "7e3080c5205f4dfee94b0562735834bf3ba0aab1e95832f48e753a87da8ddae9"
+    },
+    {
+      "id": "kex-05",
+      "path": "kex-05/lib/libLoomKEX-512.so",
+      "sha256": "223336c44b827db01c77aba93ca1f5094b19158c129afa881ec61dd29a2eabe0"
+    },
+    {
+      "id": "kex-06",
+      "path": "kex-06/lib/libMAMBA-NIKE-128.so",
+      "sha256": "307da038ff14a72943b20260c12b65c83c18ee110adb2a4de0e86a7135e2a85f"
+    },
+    {
+      "id": "kex-06",
+      "path": "kex-06/lib/libMAMBA-NIKE-192.so",
+      "sha256": "cc0919c03c34639cb60acc014012ef6e08b217da320e2b0d4bc6296f9e464b8c"
+    },
+    {
+      "id": "kex-06",
+      "path": "kex-06/lib/libMAMBA-NIKE-256.so",
+      "sha256": "d02790044dff116a9b767d31f0af81b5e1fed7401af894c8ef68479447d0c93b"
+    },
+    {
+      "id": "kex-06",
+      "path": "kex-06/lib/libMAMBA-NIKE-384.so",
+      "sha256": "e3b7400dedcc8033fd75f4745e35c7c3e7813ea1832d694e5001bfb4ad23d23f"
+    },
+    {
+      "id": "kex-06",
+      "path": "kex-06/lib/libMAMBA-NIKE-512.so",
+      "sha256": "4916d49620c201136654031fe6d050522966e738090d99ec27389bb0d74b5f11"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_1024_1409.so",
+      "sha256": "7b589f472e121d0df6b10c5c6c8e4667b0f7aef58b2f0aecf26f176938d56705"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_1024_769.so",
+      "sha256": "40191bdce502859fa1f74c8e3f04f6da6276af648699d9fd3ecd33b323ceb1f8"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_1024_769_C.so",
+      "sha256": "b0afa31f9f78e49f66b5b9d7084404cf74f86c514bd073959ea9f3c2b8816efd"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_2048_1409.so",
+      "sha256": "ad267b92b0d64dfa1ace7b85bfdb728d2295891ba694c759e444e58d55c7f245"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_2048_769.so",
+      "sha256": "25955c6dfd8adc22050cada9478b7979d45fe773c5be0b5b9b18c1b7a56a03fb"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_2048_769_C.so",
+      "sha256": "106e518e4e9fc7ae603d99f86292a850ecf08fe460ba8add54292c4d0ea6c8b7"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_512_1409.so",
+      "sha256": "f37c5a32e51e9967980b08b4b6a172ad0ac6f15764f2db1b7624762e7cd58af5"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_512_769.so",
+      "sha256": "7852d9adbd84420e1a70687a527b6b3bdf4b4d7ae524a15e07b0b5ae230637bd"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_512_769_C.so",
+      "sha256": "2cced81c8c2de493a0dbbf272d6cb26e62a8d1fd99ccf0d3c646402d2929cad3"
+    },
+    {
+      "id": "kex-08",
+      "path": "kex-08/lib/libNIIKE-lv128.so",
+      "sha256": "9e3c6565c77f6f5aba443d814ac436818b7c7e4463a5297a81b4f343c8fb8be0"
+    },
+    {
+      "id": "kex-08",
+      "path": "kex-08/lib/libNIIKE-lv256.so",
+      "sha256": "df096117ec3099266742d02068a0045d5799813c1f1490d01bcc51db53bdbaad"
+    },
+    {
+      "id": "kex-09",
+      "path": "kex-09/lib/libTriQ-KEX-128.so",
+      "sha256": "a74d8844972056615dfb6df8d0ef74f545074658c13e3e430f6a241f6891247b"
+    },
+    {
+      "id": "kex-09",
+      "path": "kex-09/lib/libTriQ-KEX-256.so",
+      "sha256": "b5d2e55dfe007a9b22d29ad20822228191270a467a06bfdecc6622acc9548758"
+    },
+    {
+      "id": "kex-09",
+      "path": "kex-09/lib/libTriQ-KEX-384.so",
+      "sha256": "0381acd24ac334cf80fbcfd7b032a95ec05ab4b145e05c431d573c8393750ef4"
+    },
+    {
+      "id": "kex-09",
+      "path": "kex-09/lib/libTriQ-KEX-512.so",
+      "sha256": "98276c57d02c03ecc27a6bfd20e1362634fd9d8a4af52b10ff903f761e26108d"
+    },
+    {
+      "id": "sign-01",
+      "path": "sign-01/lib/libAigis-sig1.so",
+      "sha256": "7fd1cc31b751d7aecc8255406d24ff0702a7a08809f2357188f468f273d991b2"
+    },
+    {
+      "id": "sign-01",
+      "path": "sign-01/lib/libAigis-sig2.so",
+      "sha256": "fc4d2ccd4a1ce2a58ccd67f96388e29374089d60ca6f8cd9c924e5e7b4830c99"
+    },
+    {
+      "id": "sign-01",
+      "path": "sign-01/lib/libAigis-sig3.so",
+      "sha256": "f4752fb271c6d102c1e324cb517795a52aca286f722782666fe81903fae8da90"
+    },
+    {
+      "id": "sign-02",
+      "path": "sign-02/lib/libBiT-128.so",
+      "sha256": "72bfa43c7d52b6b26db83596237b6714a988ebe68eca6655a370a913fd44f910",
+      "repair_validation": {
+        "module_sha256": "72bfa43c7d52b6b26db83596237b6714a988ebe68eca6655a370a913fd44f910",
+        "receipt_sha256": "c1bce6078d619273326374bb6f26feef28036be9c7ccad44fed9625924917ffe",
+        "build_sha256": "41392837987f43b71f97a4f9b7eeb4680f9757accc04fcdf5828d7c54ccb7b7c",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "sign-02",
+      "path": "sign-02/lib/libBiT-256.so",
+      "sha256": "1be9c3fadaebb8d4b005fc585ee3f5d821cbc5a5fa22ab7f54a4a87bd58d8b0f",
+      "repair_validation": {
+        "module_sha256": "1be9c3fadaebb8d4b005fc585ee3f5d821cbc5a5fa22ab7f54a4a87bd58d8b0f",
+        "receipt_sha256": "c1bce6078d619273326374bb6f26feef28036be9c7ccad44fed9625924917ffe",
+        "build_sha256": "41392837987f43b71f97a4f9b7eeb4680f9757accc04fcdf5828d7c54ccb7b7c",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "sign-02",
+      "path": "sign-02/lib/libBiT-512.so",
+      "sha256": "4d7f529384d493fe183d352a347763f3d0274866326792d2981c6b6f25466ace",
+      "repair_validation": {
+        "module_sha256": "4d7f529384d493fe183d352a347763f3d0274866326792d2981c6b6f25466ace",
+        "receipt_sha256": "c1bce6078d619273326374bb6f26feef28036be9c7ccad44fed9625924917ffe",
+        "build_sha256": "41392837987f43b71f97a4f9b7eeb4680f9757accc04fcdf5828d7c54ccb7b7c",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-160f.so",
+      "sha256": "2d105574919fe495ca4367e598be910c122fcbe382a47f29b540802e60a4f251",
+      "repair_validation": {
+        "module_sha256": "2d105574919fe495ca4367e598be910c122fcbe382a47f29b540802e60a4f251",
+        "receipt_sha256": "e868065b38e9b2ae23709de01dc4fc834cb1987951f0b0e9f6a6891d9eadedef",
+        "build_sha256": "8195f41a070220093d4e77f9c54a98f05f5f43210f0f767747be88ff67726d8c",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-160s.so",
+      "sha256": "b58d0857a0a62076ec3a8e29b77a5f2fa9414284ddb5587dc25443fdba826a60",
+      "repair_validation": {
+        "module_sha256": "b58d0857a0a62076ec3a8e29b77a5f2fa9414284ddb5587dc25443fdba826a60",
+        "receipt_sha256": "e868065b38e9b2ae23709de01dc4fc834cb1987951f0b0e9f6a6891d9eadedef",
+        "build_sha256": "8195f41a070220093d4e77f9c54a98f05f5f43210f0f767747be88ff67726d8c",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-256f.so",
+      "sha256": "9aefb8c3134f0eefe21ddb3b1638a7ac3dc872bf6d023a1fb7cd31b988d4ade3",
+      "repair_validation": {
+        "module_sha256": "9aefb8c3134f0eefe21ddb3b1638a7ac3dc872bf6d023a1fb7cd31b988d4ade3",
+        "receipt_sha256": "e868065b38e9b2ae23709de01dc4fc834cb1987951f0b0e9f6a6891d9eadedef",
+        "build_sha256": "8195f41a070220093d4e77f9c54a98f05f5f43210f0f767747be88ff67726d8c",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-256s.so",
+      "sha256": "accc7555765f5c4698fb6ce2191bc5dd6c496bb2d7915fc6be585a0078c38231",
+      "repair_validation": {
+        "module_sha256": "accc7555765f5c4698fb6ce2191bc5dd6c496bb2d7915fc6be585a0078c38231",
+        "receipt_sha256": "e868065b38e9b2ae23709de01dc4fc834cb1987951f0b0e9f6a6891d9eadedef",
+        "build_sha256": "8195f41a070220093d4e77f9c54a98f05f5f43210f0f767747be88ff67726d8c",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-384f.so",
+      "sha256": "d946e63fc3e14a40766ba904770f125e8f63d97b17d84c88c81d9312fc58c7a5",
+      "repair_validation": {
+        "module_sha256": "d946e63fc3e14a40766ba904770f125e8f63d97b17d84c88c81d9312fc58c7a5",
+        "receipt_sha256": "e868065b38e9b2ae23709de01dc4fc834cb1987951f0b0e9f6a6891d9eadedef",
+        "build_sha256": "8195f41a070220093d4e77f9c54a98f05f5f43210f0f767747be88ff67726d8c",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-384s.so",
+      "sha256": "6c82a0db1784b6b3586338feb375eb9fe3a2fa899b16b313d4997edcc5382771",
+      "repair_validation": {
+        "module_sha256": "6c82a0db1784b6b3586338feb375eb9fe3a2fa899b16b313d4997edcc5382771",
+        "receipt_sha256": "e868065b38e9b2ae23709de01dc4fc834cb1987951f0b0e9f6a6891d9eadedef",
+        "build_sha256": "8195f41a070220093d4e77f9c54a98f05f5f43210f0f767747be88ff67726d8c",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-512f.so",
+      "sha256": "96ba9fb9a233ad419df6a1f2d73e2684f2f262493f210f8db9582aac974b16ba",
+      "repair_validation": {
+        "module_sha256": "96ba9fb9a233ad419df6a1f2d73e2684f2f262493f210f8db9582aac974b16ba",
+        "receipt_sha256": "e868065b38e9b2ae23709de01dc4fc834cb1987951f0b0e9f6a6891d9eadedef",
+        "build_sha256": "8195f41a070220093d4e77f9c54a98f05f5f43210f0f767747be88ff67726d8c",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-512s.so",
+      "sha256": "f5d400d2e14d55997055830a427a4aa13b9576d0c80b2108bb3cff5c68296cad",
+      "repair_validation": {
+        "module_sha256": "f5d400d2e14d55997055830a427a4aa13b9576d0c80b2108bb3cff5c68296cad",
+        "receipt_sha256": "e868065b38e9b2ae23709de01dc4fc834cb1987951f0b0e9f6a6891d9eadedef",
+        "build_sha256": "8195f41a070220093d4e77f9c54a98f05f5f43210f0f767747be88ff67726d8c",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-04",
+      "path": "sign-04/lib/libCEDRUSALPHA-160f.so",
+      "sha256": "806731e0bebc4c8959eabd37623a15f7a0e8d5bf11b1addc507a5e8e7c218def"
+    },
+    {
+      "id": "sign-04",
+      "path": "sign-04/lib/libCEDRUSALPHA-160s.so",
+      "sha256": "35a0732f45880459301f3c9e1ada176ffcd5efd541284dd6b334fa85d72d6e49"
+    },
+    {
+      "id": "sign-04",
+      "path": "sign-04/lib/libCEDRUSALPHA-256f.so",
+      "sha256": "6a3204501d8ab301386f84e11597778e30bc0d0e5fee1ae4f491ddc73cb147b0"
+    },
+    {
+      "id": "sign-04",
+      "path": "sign-04/lib/libCEDRUSALPHA-256s.so",
+      "sha256": "ff44d9157236e2a921f92e02d4bd7faa366320f5a99622a29281a9275315df0c"
+    },
+    {
+      "id": "sign-04",
+      "path": "sign-04/lib/libCEDRUSALPHA-384f.so",
+      "sha256": "1afa764a620e433d4e685a2aebb2d341184fff02e0ecb6ef54bb80b0a116c07e"
+    },
+    {
+      "id": "sign-04",
+      "path": "sign-04/lib/libCEDRUSALPHA-384s.so",
+      "sha256": "68be3a8a857ed15cf7a2b08a1137215178a6880e85f2063be074a891cd028cc1"
+    },
+    {
+      "id": "sign-04",
+      "path": "sign-04/lib/libCEDRUSALPHA-512f.so",
+      "sha256": "4f6d5809d4d1bcb6eca34c8f31d953a8eca466e8a2de0745f9f28fcea4f2007d"
+    },
+    {
+      "id": "sign-04",
+      "path": "sign-04/lib/libCEDRUSALPHA-512s.so",
+      "sha256": "fb24aeccb98b9ead067e6fcfa2dd1d521a966dff9394b2e22ed582989970af09"
+    },
+    {
+      "id": "sign-05",
+      "path": "sign-05/lib/libsm4th_d3_128f_loose.so",
+      "sha256": "0a0bb594fc9968b38b1d6679a234219d8a6181f3b6b5dd01f6a1bf9774d20e76"
+    },
+    {
+      "id": "sign-05",
+      "path": "sign-05/lib/libsm4th_d3_128f_tight.so",
+      "sha256": "3c6cc1602a44fbac84bd96aa6481180a381e5a79665e22af83ea1ea7c49e8a68"
+    },
+    {
+      "id": "sign-05",
+      "path": "sign-05/lib/libsm4th_d3_128s_loose.so",
+      "sha256": "0a6788668711a50c86d4408c734ced73bde56ddb0e20fdb170e73dcb183a3592"
+    },
+    {
+      "id": "sign-05",
+      "path": "sign-05/lib/libsm4th_d3_128s_tight.so",
+      "sha256": "4b52b968a477185cb68ebeb67f8f5fe61ac6cb8c340e48431c5a98ec40b7f155"
+    },
+    {
+      "id": "sign-05",
+      "path": "sign-05/lib/libsm4th_em_d2_128f_loose.so",
+      "sha256": "76928f63b610626df2672d85d0f7ea062df94f2dbded2cc4631a89970e22d381"
+    },
+    {
+      "id": "sign-05",
+      "path": "sign-05/lib/libsm4th_em_d2_128f_tight.so",
+      "sha256": "b09f14502ffc4f4bbcd0b0b8e525946e4bfe173b1008a89d8a78613e80529849"
+    },
+    {
+      "id": "sign-05",
+      "path": "sign-05/lib/libsm4th_em_d2_128s_loose.so",
+      "sha256": "62388c1753d8046558a518ca3519d58c465d15bbef18c8d375f575be59fa72b5"
+    },
+    {
+      "id": "sign-05",
+      "path": "sign-05/lib/libsm4th_em_d2_128s_tight.so",
+      "sha256": "23c1ac020f5d03b1e0012b0187965f06a05f556509110e18c4e662414dae4d11"
+    },
+    {
+      "id": "sign-05",
+      "path": "sign-05/lib/libublockith_d3_256f.so",
+      "sha256": "8afeeac68f3b121340de1a4e349b56e24fe0b666c65d5bee0dd0654cf7562b73"
+    },
+    {
+      "id": "sign-05",
+      "path": "sign-05/lib/libublockith_d3_256s.so",
+      "sha256": "1bbe24d567396cefaf3205ef899a4ad6ecfd098dacb6c3136cae866f3f22b1e0"
+    },
+    {
+      "id": "sign-05",
+      "path": "sign-05/lib/libublockith_em_d3_256f.so",
+      "sha256": "5ae480b643e9bb0fec1cf6fe88598652fd5e23010dfa3f1ef29f1c080bddfe5a"
+    },
+    {
+      "id": "sign-05",
+      "path": "sign-05/lib/libublockith_em_d3_256s.so",
+      "sha256": "17e0bacd776ca8c0d1a9eaf7c2bdfc2881fd4f7cb7d8de6f324e8b290d085fff"
+    },
+    {
+      "id": "sign-05",
+      "path": "sign-05/lib/libvistrutith_d3_512f.so",
+      "sha256": "1a7be3c842d73e713f5f8fffcfd949440ceabb2534bf215a827ed001032391d2"
+    },
+    {
+      "id": "sign-05",
+      "path": "sign-05/lib/libvistrutith_d3_512s.so",
+      "sha256": "959ddab132b85507cf612becac3989ffe90fdc21ab0d9d6e375ddf86a1bb09a7"
+    },
+    {
+      "id": "sign-06",
+      "path": "sign-06/lib/libCOMPASS-SIG-128.so",
+      "sha256": "bcfc15b2367a1ed8cd4cca099ca63d674d6e7b4a68d2c96e68047a73549b6d12"
+    },
+    {
+      "id": "sign-06",
+      "path": "sign-06/lib/libCOMPASS-SIG-256.so",
+      "sha256": "514d3206c55bde7c35892290b304afe960362be5ada5399e261ee8cb961744b8"
+    },
+    {
+      "id": "sign-06",
+      "path": "sign-06/lib/libCOMPASS-SIG-384.so",
+      "sha256": "472cc09287ffc944da4e7fdc16b1c492b7b133740af74ac1495a9da83cfecbb3"
+    },
+    {
+      "id": "sign-06",
+      "path": "sign-06/lib/libCOMPASS-SIG-512.so",
+      "sha256": "61d88ebfcb671b791ed81082546dee3d98ca3cd43c453bcacd2dfc5bb5eab910"
+    },
+    {
+      "id": "sign-07",
+      "path": "sign-07/lib/libCS-128.so",
+      "sha256": "6c0dfa573b41184742115ed9a75cb80a7f2caac3fcf87a1c3ba8e4a1cb5164d8"
+    },
+    {
+      "id": "sign-07",
+      "path": "sign-07/lib/libCS-256.so",
+      "sha256": "e04b23a73ed8529bddd20cb5d47d1759d1b30aabf20c50eee16d166ce606e9fd"
+    },
+    {
+      "id": "sign-07",
+      "path": "sign-07/lib/libCS-512.so",
+      "sha256": "b10f59ab1342b2714c56317235b3d1808633b91122d57f1389e9bcec4b4148a7"
+    },
+    {
+      "id": "sign-08",
+      "path": "sign-08/lib/libDARTS128.so",
+      "sha256": "fd1cc847a8e80d1973d0dee66d6b3a1c7788f293d069b35ce02044cd056479b4"
+    },
+    {
+      "id": "sign-08",
+      "path": "sign-08/lib/libDARTS256.so",
+      "sha256": "853261ea249f01805b888caa93fac99d91944ff6a9c6073463c2545cff1a60e1"
+    },
+    {
+      "id": "sign-08",
+      "path": "sign-08/lib/libDARTS512.so",
+      "sha256": "f4b3751ddfbd2fe4261311e5a8d218fe228cb3fccbee4025df659817d1570a25"
+    },
+    {
+      "id": "sign-09",
+      "path": "sign-09/lib/libdove_classic_128.so",
+      "sha256": "e1481903a97ef276294c40c928c49fce0a6891e62d4de8f6758070c79a996dc7"
+    },
+    {
+      "id": "sign-09",
+      "path": "sign-09/lib/libdove_classic_256.so",
+      "sha256": "449b786240056dd7d6c8f2f0a81a2aead2ebd7738d9a3a239eafa6dc0b5ed817"
+    },
+    {
+      "id": "sign-09",
+      "path": "sign-09/lib/libdove_classic_512.so",
+      "sha256": "4fe2e27d0bc278aa95301dd918ec135b7182b71e7b028486fd9afcbfb5c37a76"
+    },
+    {
+      "id": "sign-09",
+      "path": "sign-09/lib/libdove_pkc_skc_128.so",
+      "sha256": "edbcc89a8601dc4f84c1a5d81959edd2ea4ceff6e26c7ad776c7978dea65c107"
+    },
+    {
+      "id": "sign-09",
+      "path": "sign-09/lib/libdove_pkc_skc_256.so",
+      "sha256": "fe3b852c20fb21185ca96542cb105e546eb1625a0c0ce16a5a53e13d17293ba3"
+    },
+    {
+      "id": "sign-09",
+      "path": "sign-09/lib/libdove_pkc_skc_512.so",
+      "sha256": "ccb60cac2e107e0da904728ebb26ae98e18392b5619788ca18c88d429f72ac31"
+    },
+    {
+      "id": "sign-10",
+      "path": "sign-10/lib/libFacto-DSA-128.so",
+      "sha256": "eb604e4507beb3d4331e7e020674373545d3d1031fed743a8da8778c8c8e51b4",
+      "repair_validation": {
+        "module_sha256": "eb604e4507beb3d4331e7e020674373545d3d1031fed743a8da8778c8c8e51b4",
+        "receipt_sha256": "41b8403e49ff6518442d00f0100839d0ea9d1570f9ba41d406dd572c14874362",
+        "build_sha256": "d0f11075e43377895b140881bdbcdca32838f9b631322240fe8713f41c97ad3e",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "sign-10",
+      "path": "sign-10/lib/libFacto-DSA-256.so",
+      "sha256": "95c322cbc8228b62fc5e8e8a86d3eee14847e03763e6c6bb9e0f121ca921d1f2",
+      "repair_validation": {
+        "module_sha256": "95c322cbc8228b62fc5e8e8a86d3eee14847e03763e6c6bb9e0f121ca921d1f2",
+        "receipt_sha256": "41b8403e49ff6518442d00f0100839d0ea9d1570f9ba41d406dd572c14874362",
+        "build_sha256": "d0f11075e43377895b140881bdbcdca32838f9b631322240fe8713f41c97ad3e",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "sign-10",
+      "path": "sign-10/lib/libFacto-DSA-512.so",
+      "sha256": "dd7cd31d3c1086d0cc8f6f93085416de1c373b5bb373ca9df929d8c8d2d09255",
+      "repair_validation": {
+        "module_sha256": "dd7cd31d3c1086d0cc8f6f93085416de1c373b5bb373ca9df929d8c8d2d09255",
+        "receipt_sha256": "41b8403e49ff6518442d00f0100839d0ea9d1570f9ba41d406dd572c14874362",
+        "build_sha256": "d0f11075e43377895b140881bdbcdca32838f9b631322240fe8713f41c97ad3e",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "sign-11",
+      "path": "sign-11/lib/libFlextree-160f.so",
+      "sha256": "b0ec79237a13c4c554ae02e2f2faba6cf9dde270b065acadde1a6e96c69f055b"
+    },
+    {
+      "id": "sign-11",
+      "path": "sign-11/lib/libFlextree-160s.so",
+      "sha256": "83bc48da555e12bf0d9009314c027fd68767369766a94112cc22bd73e4d52b80"
+    },
+    {
+      "id": "sign-11",
+      "path": "sign-11/lib/libFlextree-256f.so",
+      "sha256": "3a3f9f0fbc844981ab793dc6d2279e41ac698977b4d80dcba168a3591ce94a4e"
+    },
+    {
+      "id": "sign-11",
+      "path": "sign-11/lib/libFlextree-256s.so",
+      "sha256": "a6a65fc3ab1409bd71bf1b7407e03359b4d50bc54dd7b4737820fa659df16fb0"
+    },
+    {
+      "id": "sign-11",
+      "path": "sign-11/lib/libFlextree-384f.so",
+      "sha256": "ed0297f183683e30926d73c4593ec3b0db0a70fdcfbac40b2b800e5a55fd71ce"
+    },
+    {
+      "id": "sign-11",
+      "path": "sign-11/lib/libFlextree-384s.so",
+      "sha256": "154142ec465af0bacbd772284200d1433d9a0b8d353558a201d7da9a86c2dc36"
+    },
+    {
+      "id": "sign-11",
+      "path": "sign-11/lib/libFlextree-512f.so",
+      "sha256": "6e261da07ca8cf4983bfa539f98061181c94e988b740ba485aaffe55a4b6fee3"
+    },
+    {
+      "id": "sign-11",
+      "path": "sign-11/lib/libFlextree-512s.so",
+      "sha256": "2f3385369137918d49b654bdd5ac0867a5a909374a4af47b9b7f224f3ca10cd3"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-160F.so",
+      "sha256": "d32a437037201c3d63f77af2e9c9a52de0f222d68caa027bf7ba2d205903bdb0"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-160S.so",
+      "sha256": "69b34ab6aeb15564fa8dfd7800f36f946b7f711d14faa1d6bc472b326a44b36f"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-256F.so",
+      "sha256": "e9d7f55150e25e616c6cf126a0f6b4a1ee74aca2032d64da06b8ad314f5fe031"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-256S.so",
+      "sha256": "4b19841a3850387650b54beec8e6b57c3d278851e812acf247b17d867222805a"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-384F.so",
+      "sha256": "cc33d20cb1b63e18499986a7416115e6e54d734f6dd2af36f382b25b1026692f"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-384S.so",
+      "sha256": "0bc9fea38f1ec8e4733a0a25869ed76af2ad7bd273bff7ad775909d9beb5d8f8"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-512F.so",
+      "sha256": "494ea811e0edbeeed3d6f4d185752223f11d6e5d125937688fde3a57ca890f45"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-512S.so",
+      "sha256": "9a1ade6707be05581f70ab89c3c392aa3f361f0435eb00a30b2db870d8d67780"
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall128f.so",
+      "sha256": "1de97c3435117956df60d32d790ceaf6235020bd26cabde18a22e0da48db5aae",
+      "repair_validation": {
+        "module_sha256": "1de97c3435117956df60d32d790ceaf6235020bd26cabde18a22e0da48db5aae",
+        "receipt_sha256": "f36d9d569692060c8a3cb74a282d32b32e9cb8b061e8ce5b72271a57fbdd50b5",
+        "build_sha256": "a7725b3e46b31b47a63595cf725bfe60ef140bc9fa078865476a2759f9bfcf6a",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall128s.so",
+      "sha256": "d2ba60b87a53be5cfb234d59c30da25d6dbd7765a1d0c8d6283b5ecc420e8855",
+      "repair_validation": {
+        "module_sha256": "d2ba60b87a53be5cfb234d59c30da25d6dbd7765a1d0c8d6283b5ecc420e8855",
+        "receipt_sha256": "f36d9d569692060c8a3cb74a282d32b32e9cb8b061e8ce5b72271a57fbdd50b5",
+        "build_sha256": "a7725b3e46b31b47a63595cf725bfe60ef140bc9fa078865476a2759f9bfcf6a",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall192f.so",
+      "sha256": "3e7c5582e44d455fde65b63e68c7c4f0c5601ae6822a93334e3dad772d96b453",
+      "repair_validation": {
+        "module_sha256": "3e7c5582e44d455fde65b63e68c7c4f0c5601ae6822a93334e3dad772d96b453",
+        "receipt_sha256": "f36d9d569692060c8a3cb74a282d32b32e9cb8b061e8ce5b72271a57fbdd50b5",
+        "build_sha256": "a7725b3e46b31b47a63595cf725bfe60ef140bc9fa078865476a2759f9bfcf6a",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall192s.so",
+      "sha256": "757fdde63322917adba95a2ba135f8e3e221c46aa8b0824b9da889a1cca20258",
+      "repair_validation": {
+        "module_sha256": "757fdde63322917adba95a2ba135f8e3e221c46aa8b0824b9da889a1cca20258",
+        "receipt_sha256": "f36d9d569692060c8a3cb74a282d32b32e9cb8b061e8ce5b72271a57fbdd50b5",
+        "build_sha256": "a7725b3e46b31b47a63595cf725bfe60ef140bc9fa078865476a2759f9bfcf6a",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall256f.so",
+      "sha256": "bafaa1099b7da910da438ebec21bff60f37709704fa095148717f5f14f3ea6fc",
+      "repair_validation": {
+        "module_sha256": "bafaa1099b7da910da438ebec21bff60f37709704fa095148717f5f14f3ea6fc",
+        "receipt_sha256": "f36d9d569692060c8a3cb74a282d32b32e9cb8b061e8ce5b72271a57fbdd50b5",
+        "build_sha256": "a7725b3e46b31b47a63595cf725bfe60ef140bc9fa078865476a2759f9bfcf6a",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall256s.so",
+      "sha256": "8350498687a0009e10f8373584bba93f33582ca02acc24f866147e81d9c447de",
+      "repair_validation": {
+        "module_sha256": "8350498687a0009e10f8373584bba93f33582ca02acc24f866147e81d9c447de",
+        "receipt_sha256": "f36d9d569692060c8a3cb74a282d32b32e9cb8b061e8ce5b72271a57fbdd50b5",
+        "build_sha256": "a7725b3e46b31b47a63595cf725bfe60ef140bc9fa078865476a2759f9bfcf6a",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall512f.so",
+      "sha256": "3ee8c6aad79b7e851406873ad31269310891a34b1b2a76b75a78a75a59f72c16",
+      "repair_validation": {
+        "module_sha256": "3ee8c6aad79b7e851406873ad31269310891a34b1b2a76b75a78a75a59f72c16",
+        "receipt_sha256": "f36d9d569692060c8a3cb74a282d32b32e9cb8b061e8ce5b72271a57fbdd50b5",
+        "build_sha256": "a7725b3e46b31b47a63595cf725bfe60ef140bc9fa078865476a2759f9bfcf6a",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall512s.so",
+      "sha256": "909cad0f8f4bbfdeda6dd57eae689d00deb6b9d30c745e0fdaa907e148d0368f",
+      "repair_validation": {
+        "module_sha256": "909cad0f8f4bbfdeda6dd57eae689d00deb6b9d30c745e0fdaa907e148d0368f",
+        "receipt_sha256": "f36d9d569692060c8a3cb74a282d32b32e9cb8b061e8ce5b72271a57fbdd50b5",
+        "build_sha256": "a7725b3e46b31b47a63595cf725bfe60ef140bc9fa078865476a2759f9bfcf6a",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-14",
+      "path": "sign-14/lib/libLynxer-160f.so",
+      "sha256": "56da0f1706a0c2d5a1cc608dd8b4624fcbede68a346efb98e1b8edff3305b506"
+    },
+    {
+      "id": "sign-14",
+      "path": "sign-14/lib/libLynxer-160s.so",
+      "sha256": "b14a009f8602e86d95e13382f9f396b4f7dc56642398a17ec7c79506d80472a8"
+    },
+    {
+      "id": "sign-14",
+      "path": "sign-14/lib/libLynxer-256f.so",
+      "sha256": "50ff63dfb8b00e17521c07e5138d358450aaa360517d46b26a06c444bbf60bd3"
+    },
+    {
+      "id": "sign-14",
+      "path": "sign-14/lib/libLynxer-256s.so",
+      "sha256": "b6e939c4832393c3f502aa34a45c212eb0599b45b9ca04f336335d4fbdb3c6fd"
+    },
+    {
+      "id": "sign-14",
+      "path": "sign-14/lib/libLynxer-384f.so",
+      "sha256": "05a11e289d2669b381ac9f6a334f09efca5f55724ebf7552f6d41fefdb2ccca3"
+    },
+    {
+      "id": "sign-14",
+      "path": "sign-14/lib/libLynxer-384s.so",
+      "sha256": "be83c02973c8f7ef3a0ec9da456e4b7dfb5bcdc0c91f7aabdfb87b11be03d493"
+    },
+    {
+      "id": "sign-14",
+      "path": "sign-14/lib/libLynxer-512f.so",
+      "sha256": "721622975897a552e7f09651e7ccedf1701dead7e46992933d81ae212d0f244a"
+    },
+    {
+      "id": "sign-14",
+      "path": "sign-14/lib/libLynxer-512s.so",
+      "sha256": "ef21cb5dab7733fb5d3693f4965e8f943b7fda6b2ef63ae1e81b60c729fae873"
+    },
+    {
+      "id": "sign-15",
+      "path": "sign-15/lib/liblwrdsa128.so",
+      "sha256": "e51c5719461846032f35a5ba45889f86026ff0782e968cfda500b54000a1787a",
+      "repair_validation": {
+        "module_sha256": "e51c5719461846032f35a5ba45889f86026ff0782e968cfda500b54000a1787a",
+        "receipt_sha256": "40f9b9491f484e886f2c51beb3458fc395bc2c25ab1e42961ce2a78394e02f12",
+        "build_sha256": "1197481ff6139449c0df687d074e01524c935a02f79ee78deb7a122c89c664da",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "sign-15",
+      "path": "sign-15/lib/liblwrdsa192.so",
+      "sha256": "aaa211e9132a21c670fccd3141e88be0ffdb7b643a6c7b5a621879811ea91a8b",
+      "repair_validation": {
+        "module_sha256": "aaa211e9132a21c670fccd3141e88be0ffdb7b643a6c7b5a621879811ea91a8b",
+        "receipt_sha256": "40f9b9491f484e886f2c51beb3458fc395bc2c25ab1e42961ce2a78394e02f12",
+        "build_sha256": "1197481ff6139449c0df687d074e01524c935a02f79ee78deb7a122c89c664da",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "sign-15",
+      "path": "sign-15/lib/liblwrdsa256.so",
+      "sha256": "840bfeccc73cacd3df058bdb90ade23bce66d93ff2ae627ce97947879913e9ab",
+      "repair_validation": {
+        "module_sha256": "840bfeccc73cacd3df058bdb90ade23bce66d93ff2ae627ce97947879913e9ab",
+        "receipt_sha256": "40f9b9491f484e886f2c51beb3458fc395bc2c25ab1e42961ce2a78394e02f12",
+        "build_sha256": "1197481ff6139449c0df687d074e01524c935a02f79ee78deb7a122c89c664da",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "sign-15",
+      "path": "sign-15/lib/liblwrdsa512.so",
+      "sha256": "17afab1d6718817f906fca551bccbba2a0e4a86c2fb75bd612b1caf9bc70456d",
+      "repair_validation": {
+        "module_sha256": "17afab1d6718817f906fca551bccbba2a0e4a86c2fb75bd612b1caf9bc70456d",
+        "receipt_sha256": "40f9b9491f484e886f2c51beb3458fc395bc2c25ab1e42961ce2a78394e02f12",
+        "build_sha256": "1197481ff6139449c0df687d074e01524c935a02f79ee78deb7a122c89c664da",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "sign-16",
+      "path": "sign-16/lib/libOctarine-128.so",
+      "sha256": "ca938f33e395f95e59f7a24c59f09012ef856e3896daf740e4a62939dc03042b"
+    },
+    {
+      "id": "sign-16",
+      "path": "sign-16/lib/libOctarine-256.so",
+      "sha256": "afaca19fd4c45311e4bb2bb07947e4f90f0378ac91247a587ea5f53e4b41eedd"
+    },
+    {
+      "id": "sign-16",
+      "path": "sign-16/lib/libOctarine-512.so",
+      "sha256": "5ee67331f9ec28bc18bf99da3f48d112ec5719be69490c9a694e791ebbdf1423"
+    },
+    {
+      "id": "sign-17",
+      "path": "sign-17/lib/libOPSsig-128.so",
+      "sha256": "d206cc3d819a6fd76a2f786b932a2f09c66620f165cfe61f4dd8e00b448aed17"
+    },
+    {
+      "id": "sign-17",
+      "path": "sign-17/lib/libOPSsig-256.so",
+      "sha256": "4e983d373f01143e76a248395615d5aeab90ec6d4e0a0cf0a5385be1ea74796d"
+    },
+    {
+      "id": "sign-17",
+      "path": "sign-17/lib/libOPSsig-512.so",
+      "sha256": "c712dbe89c6e14ff358bf6b3b2f7cf053b93e2759265a97c80d7ee0256bd17ab"
+    },
+    {
+      "id": "sign-18",
+      "path": "sign-18/lib/libOrigami-128.so",
+      "sha256": "3aa420ec5ee027f4ffffa88e316c376cc9c8ba900c6c577c56ece89cdf7c0920",
+      "repair_validation": {
+        "module_sha256": "3aa420ec5ee027f4ffffa88e316c376cc9c8ba900c6c577c56ece89cdf7c0920",
+        "receipt_sha256": "f9f9c1c3668b2ee57e79eb71d5b91b8ef683c63118aa78adc76b6a9606a4286b",
+        "build_sha256": "ad9a6c51a4d2df505be07f4d6fac3ac44c825b98f5737467344ee81d9d76ef21",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-18",
+      "path": "sign-18/lib/libOrigami-256.so",
+      "sha256": "56c0b2171eb133728b37b3fd308645ceec0afc701dc13070a0f20a61a8cfdf16",
+      "repair_validation": {
+        "module_sha256": "56c0b2171eb133728b37b3fd308645ceec0afc701dc13070a0f20a61a8cfdf16",
+        "receipt_sha256": "f9f9c1c3668b2ee57e79eb71d5b91b8ef683c63118aa78adc76b6a9606a4286b",
+        "build_sha256": "ad9a6c51a4d2df505be07f4d6fac3ac44c825b98f5737467344ee81d9d76ef21",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-18",
+      "path": "sign-18/lib/libOrigami-384.so",
+      "sha256": "f1bb5ffce6b90d85cc2c5feceeded81f0924d2f56858582f3c0b0f6cf4d13e31",
+      "repair_validation": {
+        "module_sha256": "f1bb5ffce6b90d85cc2c5feceeded81f0924d2f56858582f3c0b0f6cf4d13e31",
+        "receipt_sha256": "f9f9c1c3668b2ee57e79eb71d5b91b8ef683c63118aa78adc76b6a9606a4286b",
+        "build_sha256": "ad9a6c51a4d2df505be07f4d6fac3ac44c825b98f5737467344ee81d9d76ef21",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-18",
+      "path": "sign-18/lib/libOrigami-512.so",
+      "sha256": "b24cbb08aa3d285e2e97da6654ef049ee36e236a1be786a8e775e81bc3a644d5",
+      "repair_validation": {
+        "module_sha256": "b24cbb08aa3d285e2e97da6654ef049ee36e236a1be786a8e775e81bc3a644d5",
+        "receipt_sha256": "f9f9c1c3668b2ee57e79eb71d5b91b8ef683c63118aa78adc76b6a9606a4286b",
+        "build_sha256": "ad9a6c51a4d2df505be07f4d6fac3ac44c825b98f5737467344ee81d9d76ef21",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-128f.so",
+      "sha256": "c8e706901c1c94944d786a1dfd17a5419a968c99c61a198795725bd83ce26e3c"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-128s.so",
+      "sha256": "1a2a2aaebfa1dccb4901267d3d310e0efbb5f7c1eae05245a3bebbe206bcc733"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-192f.so",
+      "sha256": "7e4eef6f3385d31c474bbab671e65814f5cd35cfd7e16e2afcc84172c2804c0a"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-192s.so",
+      "sha256": "6132443cb88eb60917d07625053eb6f07b6b2566c7b7e8b4ce8960a99f4dfb51"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-256f.so",
+      "sha256": "4403b13eee3988a59844b020995c480dfb300a9e137ac16df49b92fcfc64bc81"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-256s.so",
+      "sha256": "50a82090ee60c2f2da4b82f202fc9a7226bc8ac41ac77a26a7f805091039ba36"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-384f.so",
+      "sha256": "4eaa78b26cef663cd16bbdac8733596cece7240d642473a07621e8f70bb02753"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-384s.so",
+      "sha256": "5db6478a4ec9cf5749756e6e221d52ad16dec731763212da1a54c99ea818d1eb"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-512f.so",
+      "sha256": "b011b154fbcd55354d738f79d6f6eb4c529fe1b406c92dabc95d9d803c1d368e"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-512s.so",
+      "sha256": "3c03df4af530d8ce6cc28c22a9a2bca72fcb791b62415703e4a26fcd7a96ff55"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-128f.so",
+      "sha256": "2554d36fe41ef2195d8263f6300005e302d423049eac7861205a781dab2b9b07",
+      "repair_validation": {
+        "module_sha256": "2554d36fe41ef2195d8263f6300005e302d423049eac7861205a781dab2b9b07",
+        "receipt_sha256": "78e8bf4be4414f45afd8c0882a32d34ec80ec2e4f760f8cc60d017dbcaa1367a",
+        "build_sha256": "d1acbeacfe034d1bb9c59b6dd531d92503f167b806b7f0de1a8673c4baaa4e37",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-128s.so",
+      "sha256": "eac4d5e0ab4d6ffb6805f4aeb871e79d6a44a4c8bd7a0511b9a17c5d5d5d239a",
+      "repair_validation": {
+        "module_sha256": "eac4d5e0ab4d6ffb6805f4aeb871e79d6a44a4c8bd7a0511b9a17c5d5d5d239a",
+        "receipt_sha256": "78e8bf4be4414f45afd8c0882a32d34ec80ec2e4f760f8cc60d017dbcaa1367a",
+        "build_sha256": "d1acbeacfe034d1bb9c59b6dd531d92503f167b806b7f0de1a8673c4baaa4e37",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-192f.so",
+      "sha256": "482869b59b588d55f01514ce9f60072359d3a210a568be19c32aa1c6dc5c2ece",
+      "repair_validation": {
+        "module_sha256": "482869b59b588d55f01514ce9f60072359d3a210a568be19c32aa1c6dc5c2ece",
+        "receipt_sha256": "78e8bf4be4414f45afd8c0882a32d34ec80ec2e4f760f8cc60d017dbcaa1367a",
+        "build_sha256": "d1acbeacfe034d1bb9c59b6dd531d92503f167b806b7f0de1a8673c4baaa4e37",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-192s.so",
+      "sha256": "09e6677fe3f77ecc151c1db88b0c8c65f1cd3bec5be4821bd0ab68ce5add5b33",
+      "repair_validation": {
+        "module_sha256": "09e6677fe3f77ecc151c1db88b0c8c65f1cd3bec5be4821bd0ab68ce5add5b33",
+        "receipt_sha256": "3e7a8e39d29db70ec55a4bc47dd82282c097fb306c59a6112ad045e9970c8fc8",
+        "build_sha256": "2f91ecfa24b3a7578c7e559704fd03784ca619e489bbe80c8983a009a9a3efad",
+        "mode_counts": {
+          "native": 2,
+          "controls": 2,
+          "kat": 2
+        },
+        "expected_parameters": 2
+      }
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-256f.so",
+      "sha256": "243003fcd5b233fae471ce8c94bd4ab57fd56f5c08895fe921e20ebaa5b77053",
+      "repair_validation": {
+        "module_sha256": "243003fcd5b233fae471ce8c94bd4ab57fd56f5c08895fe921e20ebaa5b77053",
+        "receipt_sha256": "78e8bf4be4414f45afd8c0882a32d34ec80ec2e4f760f8cc60d017dbcaa1367a",
+        "build_sha256": "d1acbeacfe034d1bb9c59b6dd531d92503f167b806b7f0de1a8673c4baaa4e37",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-256s.so",
+      "sha256": "d566e72e3cafe07121d1e95f5da04c47f0518e0997eeeda23649dc587b041914",
+      "repair_validation": {
+        "module_sha256": "d566e72e3cafe07121d1e95f5da04c47f0518e0997eeeda23649dc587b041914",
+        "receipt_sha256": "3e7a8e39d29db70ec55a4bc47dd82282c097fb306c59a6112ad045e9970c8fc8",
+        "build_sha256": "2f91ecfa24b3a7578c7e559704fd03784ca619e489bbe80c8983a009a9a3efad",
+        "mode_counts": {
+          "native": 2,
+          "controls": 2,
+          "kat": 2
+        },
+        "expected_parameters": 2
+      }
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-384f.so",
+      "sha256": "58258ec6110ffeff3cef822f04c90e4d51ec912c4c9f5364830058b04f17103b",
+      "status": "unsupported",
+      "api_guard_status": "PASS",
+      "reason": "official SM3 wide-output instantiation remains unspecified"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-384s.so",
+      "sha256": "ef33d5d587ffbb4b7e8a1ae4e3cf9d3789d9104511e6ba5f71c0ac4b715d1372",
+      "status": "unsupported",
+      "api_guard_status": "PASS",
+      "reason": "official SM3 wide-output instantiation remains unspecified"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-512f.so",
+      "sha256": "e896cc52b884469d34e78ae619145142698c571d6a6f6151c58f9cd375a38499",
+      "status": "unsupported",
+      "api_guard_status": "PASS",
+      "reason": "official SM3 wide-output instantiation remains unspecified"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-512s.so",
+      "sha256": "bb93ec9f2cfd6a8411da1d3474422035a2aa34c0950a0d25b9db053e321af21b",
+      "status": "unsupported",
+      "api_guard_status": "PASS",
+      "reason": "official SM3 wide-output instantiation remains unspecified"
+    },
+    {
+      "id": "sign-20",
+      "path": "sign-20/lib/libQingLuan-128.so",
+      "sha256": "fbd1629820c30dfc294b14e8855cce09c8f2ca2de9ae05a2bf02664765e6f084"
+    },
+    {
+      "id": "sign-20",
+      "path": "sign-20/lib/libQingLuan-256.so",
+      "sha256": "31345ca728f81ca374b07fa30231689c0f091933a2e17bf6330f16256b557a2a"
+    },
+    {
+      "id": "sign-20",
+      "path": "sign-20/lib/libQingLuan-384.so",
+      "sha256": "2b2bead4bd7950d771d251554c5cfcc518105eb45bc3fabf5ac2b84206756225"
+    },
+    {
+      "id": "sign-20",
+      "path": "sign-20/lib/libQingLuan-512.so",
+      "sha256": "397ba68a3df6c6c12128b5f343d15e56299920ad32cdcb3b8d2c7d35913cb83f"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-160f.so",
+      "sha256": "0f2dc4233beb7cb553e2fa2010f458a4055f572446a6e68d49eefd301457bddc"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-160s.so",
+      "sha256": "2c892098f20fbaa70ea8e89cf6ba276e9b71869940c95edb4a49fea106258086"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-256f.so",
+      "sha256": "b02f96fa6224eb35d19de301057156c8f5922b7a6170851e23df434769c23db4"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-256s.so",
+      "sha256": "ce6c9f0962317913209545b0fe6950c5b913b0fd406235dd2992f5bf5e2f2dd1"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-384f.so",
+      "sha256": "67801913445d44e1fda7cc25d39dca707a13aea473ac2875dd4007a17aa85a51"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-384s.so",
+      "sha256": "52b12953a595428246e0fc145873e161b2746111ee228ad026df7f98c01ac870"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-512f.so",
+      "sha256": "ce0d7f66258963907c11f329e52ba8aad5f9469f7b420143bf1c8484a5aedbc5"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-512s.so",
+      "sha256": "26cb3218bf62a68dddf531e4af0262dc68e535a23e11d4cc28e47bac69fa6b04"
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SHAKE-128.so",
+      "sha256": "1bbb3ae40f0e2de6a9105b89130115e333761f8d0512d1c60f4c2f1a8f1e6f28",
+      "repair_validation": {
+        "module_sha256": "1bbb3ae40f0e2de6a9105b89130115e333761f8d0512d1c60f4c2f1a8f1e6f28",
+        "receipt_sha256": "310f79c91b9c73f563256e8949ae6a5433468d0db501b2cb95fca79582fd59b6",
+        "build_sha256": "1f09dbba3c573f677e083cdf8bef17a7a49d0c7566444e29fa26247012a88b06",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SHAKE-256.so",
+      "sha256": "0793976d9318d6638e4c43e9c80739fc607de58b6fc4f2d65dc633ee129dc455",
+      "repair_validation": {
+        "module_sha256": "0793976d9318d6638e4c43e9c80739fc607de58b6fc4f2d65dc633ee129dc455",
+        "receipt_sha256": "310f79c91b9c73f563256e8949ae6a5433468d0db501b2cb95fca79582fd59b6",
+        "build_sha256": "1f09dbba3c573f677e083cdf8bef17a7a49d0c7566444e29fa26247012a88b06",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SHAKE-384.so",
+      "sha256": "5da1e7baee612e34429f3b3145f49861586364e457eef6188a550883f86a1860",
+      "repair_validation": {
+        "module_sha256": "5da1e7baee612e34429f3b3145f49861586364e457eef6188a550883f86a1860",
+        "receipt_sha256": "310f79c91b9c73f563256e8949ae6a5433468d0db501b2cb95fca79582fd59b6",
+        "build_sha256": "1f09dbba3c573f677e083cdf8bef17a7a49d0c7566444e29fa26247012a88b06",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SHAKE-512.so",
+      "sha256": "226d23850ef63e1587b6153f1dd7ebc7c83e153b59d948e7793517301b981812",
+      "repair_validation": {
+        "module_sha256": "226d23850ef63e1587b6153f1dd7ebc7c83e153b59d948e7793517301b981812",
+        "receipt_sha256": "310f79c91b9c73f563256e8949ae6a5433468d0db501b2cb95fca79582fd59b6",
+        "build_sha256": "1f09dbba3c573f677e083cdf8bef17a7a49d0c7566444e29fa26247012a88b06",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SM3-128.so",
+      "sha256": "f694c90c881f3d9734662f3b6c268b03b99d723954154e55ea640e6f1f0ede0e",
+      "repair_validation": {
+        "module_sha256": "f694c90c881f3d9734662f3b6c268b03b99d723954154e55ea640e6f1f0ede0e",
+        "receipt_sha256": "310f79c91b9c73f563256e8949ae6a5433468d0db501b2cb95fca79582fd59b6",
+        "build_sha256": "1f09dbba3c573f677e083cdf8bef17a7a49d0c7566444e29fa26247012a88b06",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SM3-256.so",
+      "sha256": "6690357c317042e3f167193e434432fcf64cdc77762b23a52116b78af993282a",
+      "repair_validation": {
+        "module_sha256": "6690357c317042e3f167193e434432fcf64cdc77762b23a52116b78af993282a",
+        "receipt_sha256": "310f79c91b9c73f563256e8949ae6a5433468d0db501b2cb95fca79582fd59b6",
+        "build_sha256": "1f09dbba3c573f677e083cdf8bef17a7a49d0c7566444e29fa26247012a88b06",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SM3-384.so",
+      "sha256": "ba6b411f12988609bfc5110d630988f2f57c167965d5b405966ac31a1777c157",
+      "repair_validation": {
+        "module_sha256": "ba6b411f12988609bfc5110d630988f2f57c167965d5b405966ac31a1777c157",
+        "receipt_sha256": "310f79c91b9c73f563256e8949ae6a5433468d0db501b2cb95fca79582fd59b6",
+        "build_sha256": "1f09dbba3c573f677e083cdf8bef17a7a49d0c7566444e29fa26247012a88b06",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SM3-512.so",
+      "sha256": "f79d7219cb9f677165b3c8ff237251881fb722c33c2690ea19d75cd8594fac5a",
+      "repair_validation": {
+        "module_sha256": "f79d7219cb9f677165b3c8ff237251881fb722c33c2690ea19d75cd8594fac5a",
+        "receipt_sha256": "310f79c91b9c73f563256e8949ae6a5433468d0db501b2cb95fca79582fd59b6",
+        "build_sha256": "1f09dbba3c573f677e083cdf8bef17a7a49d0c7566444e29fa26247012a88b06",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-23",
+      "path": "sign-23/lib/libSHUTTLE-128.so",
+      "sha256": "06c1dcdd973bd23be0cf5c2de0a556d732e3e33efde539eda2543d483598ec37"
+    },
+    {
+      "id": "sign-23",
+      "path": "sign-23/lib/libSHUTTLE-256.so",
+      "sha256": "f803e28c231d6951bdf9400f7bd28fe8949494926c0fd32ebe0f637203711340"
+    },
+    {
+      "id": "sign-23",
+      "path": "sign-23/lib/libSHUTTLE-512.so",
+      "sha256": "fed8d3a9f330a3ef4522050966e7b2198615ee6e06e8b23431d6ef4548c75a64"
+    },
+    {
+      "id": "sign-24",
+      "path": "sign-24/lib/libSigurd-128.so",
+      "sha256": "ae4d292bccc357c878bbb6372e15d8f0aa9ef06ec71c6318f8622ed82aed1e16",
+      "repair_validation": {
+        "module_sha256": "ae4d292bccc357c878bbb6372e15d8f0aa9ef06ec71c6318f8622ed82aed1e16",
+        "receipt_sha256": "fa6923438a320fb202d6bd1b9833b02e70440f6efbaa965d7a13a26d8bc58b44",
+        "build_sha256": "840418712767bc96caae4706ca280a2f65262c55df846e3db60283aa3d5f8d3a",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "sign-24",
+      "path": "sign-24/lib/libSigurd-256.so",
+      "sha256": "aa3defc7b7a6fc5b0df128ed8d81d7bfd3f65072f8f7e228437c84cd6f29a885",
+      "repair_validation": {
+        "module_sha256": "aa3defc7b7a6fc5b0df128ed8d81d7bfd3f65072f8f7e228437c84cd6f29a885",
+        "receipt_sha256": "fa6923438a320fb202d6bd1b9833b02e70440f6efbaa965d7a13a26d8bc58b44",
+        "build_sha256": "840418712767bc96caae4706ca280a2f65262c55df846e3db60283aa3d5f8d3a",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "sign-24",
+      "path": "sign-24/lib/libSigurd-512.so",
+      "sha256": "6536ea2980e5573c7288edbd933c7f1d1dde60396d31ab35e682d5b99dec9ab0",
+      "repair_validation": {
+        "module_sha256": "6536ea2980e5573c7288edbd933c7f1d1dde60396d31ab35e682d5b99dec9ab0",
+        "receipt_sha256": "fa6923438a320fb202d6bd1b9833b02e70440f6efbaa965d7a13a26d8bc58b44",
+        "build_sha256": "840418712767bc96caae4706ca280a2f65262c55df846e3db60283aa3d5f8d3a",
+        "mode_counts": {
+          "native": 3,
+          "controls": 3,
+          "kat": 3
+        },
+        "expected_parameters": 3
+      }
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level1-eff_compressed.so",
+      "sha256": "d932f2cf7291e4eb9c9bdcaf6058dfbd1d24fce252863707ce5bc9f05a47e852"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level1-eff_uncompressed.so",
+      "sha256": "e19f33bf46b088f3ac062dea2dda0c96cb6e2a50cb982038e15b855e787739c0"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level1-sec_compressed.so",
+      "sha256": "f2b71c68554f3d2f0cd7581c494b4c42bb1820b4fb04d89df2362906c9d2fdeb"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level1-sec_uncompressed.so",
+      "sha256": "26b70a3418a47f51eff610ffa68e584f81fa323d83943a666e11955c3f255052"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level2-eff_compressed.so",
+      "sha256": "2aac3390c47aa0ca7eb62ef87c733e4c1852472f8e1eb86a83ec4308bade5aa1"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level2-eff_uncompressed.so",
+      "sha256": "baa19db9343f6068b6366b93522cd5b8ae3fa4472e39b2f6665a3b0acd77dd5e"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level2-sec_compressed.so",
+      "sha256": "f29dd01f5e2790c4cc389e539b2938574c1f6e20edf065351f3891a081d93678"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level2-sec_uncompressed.so",
+      "sha256": "ab142630c25c97413c042ef574e154026669dcb6b9083f93d9cd0ddfc878d5f9"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level3-eff_compressed.so",
+      "sha256": "fff797952a9d54f6c6252d29ca3731187892d1ad938bd2842bbec5210aff2cfb"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level3-eff_uncompressed.so",
+      "sha256": "34170a9f56200d98d2cc58db5628113f8af67abe9a5528acf7b1b5d6b9dde65d"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level3-sec_compressed.so",
+      "sha256": "e26800999e2f4013182d241e549b15905b1aaa0042797142a5bed7593e62c503"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level3-sec_uncompressed.so",
+      "sha256": "8274dc1369e6eef1b7912aec6e2f8e9a0ffc6f03bed760424dcf33748e2e7f50"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level5-eff_compressed.so",
+      "sha256": "59c821a9c266c60d1ebe08d54cd83c77f79d50591a8fd1d978eb38a4533cfa03"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level5-eff_uncompressed.so",
+      "sha256": "9f9804c0b5368708c037e77f656207b024cb31c47f72119a587a98906ac32aab"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level5-sec_compressed.so",
+      "sha256": "2a48c4d05f4c8dbe8d58de61c68465d602bc6835f57fba3d721131ac375b3f2e"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level5-sec_uncompressed.so",
+      "sha256": "6fc285abf77672c29091eefc3ca7849b9c081be1682810da6a0b47408553efbe"
+    },
+    {
+      "id": "sign-26",
+      "path": "sign-26/lib/libSQIsign2D-lvl1.so",
+      "sha256": "37910c80ddd0ae3a40fce89ac925f20ea8e460b9544b5569ce05a3f83cd4da58",
+      "repair_validation": {
+        "module_sha256": "37910c80ddd0ae3a40fce89ac925f20ea8e460b9544b5569ce05a3f83cd4da58",
+        "receipt_sha256": "906f0b2e30afac12ad78341199f8a99910294bf87a6e1f1b3b91f85a0102a34b",
+        "build_sha256": "f25fabbd630fb4c586bde6c029a6d1e2c779ec6e74ba024351dc7a766ea9e02b",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "sign-26",
+      "path": "sign-26/lib/libSQIsign2D-lvl2.so",
+      "sha256": "9ea1d49b0a6bcf91ff1a54d49299494d22b83e0c0d28590ef4d71a17c9f376bc",
+      "repair_validation": {
+        "module_sha256": "9ea1d49b0a6bcf91ff1a54d49299494d22b83e0c0d28590ef4d71a17c9f376bc",
+        "receipt_sha256": "906f0b2e30afac12ad78341199f8a99910294bf87a6e1f1b3b91f85a0102a34b",
+        "build_sha256": "f25fabbd630fb4c586bde6c029a6d1e2c779ec6e74ba024351dc7a766ea9e02b",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "sign-26",
+      "path": "sign-26/lib/libSQIsign2D-lvl3.so",
+      "sha256": "da9ad74de013c74a3abdc6bc8b9adb218d0020f19c3010145dcb3235ac7b5eae",
+      "repair_validation": {
+        "module_sha256": "da9ad74de013c74a3abdc6bc8b9adb218d0020f19c3010145dcb3235ac7b5eae",
+        "receipt_sha256": "906f0b2e30afac12ad78341199f8a99910294bf87a6e1f1b3b91f85a0102a34b",
+        "build_sha256": "f25fabbd630fb4c586bde6c029a6d1e2c779ec6e74ba024351dc7a766ea9e02b",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "sign-26",
+      "path": "sign-26/lib/libSQIsign2D-lvl4.so",
+      "sha256": "024278eddc58d8a239c575557d665caf6ea7d95df580c4ec7c2698d5ceb06f62",
+      "repair_validation": {
+        "module_sha256": "024278eddc58d8a239c575557d665caf6ea7d95df580c4ec7c2698d5ceb06f62",
+        "receipt_sha256": "906f0b2e30afac12ad78341199f8a99910294bf87a6e1f1b3b91f85a0102a34b",
+        "build_sha256": "f25fabbd630fb4c586bde6c029a6d1e2c779ec6e74ba024351dc7a766ea9e02b",
+        "mode_counts": {
+          "native": 4,
+          "controls": 4,
+          "kat": 4
+        },
+        "expected_parameters": 4
+      }
+    },
+    {
+      "id": "sign-27",
+      "path": "sign-27/lib/libSQIsignTriangle_lvl1.so",
+      "sha256": "e577d142bf209a556c087df7c073a253e5b00601c8a228bc481193b105d41d5f",
+      "repair_validation": {
+        "module_sha256": "e577d142bf209a556c087df7c073a253e5b00601c8a228bc481193b105d41d5f",
+        "receipt_sha256": "f9f9c1c3668b2ee57e79eb71d5b91b8ef683c63118aa78adc76b6a9606a4286b",
+        "build_sha256": "ad9a6c51a4d2df505be07f4d6fac3ac44c825b98f5737467344ee81d9d76ef21",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-27",
+      "path": "sign-27/lib/libSQIsignTriangle_lvl2.so",
+      "sha256": "97d4d98e272d7e247e141b6b44c4772b3a395e17f1cab50bf690441457b0837c",
+      "repair_validation": {
+        "module_sha256": "97d4d98e272d7e247e141b6b44c4772b3a395e17f1cab50bf690441457b0837c",
+        "receipt_sha256": "f9f9c1c3668b2ee57e79eb71d5b91b8ef683c63118aa78adc76b6a9606a4286b",
+        "build_sha256": "ad9a6c51a4d2df505be07f4d6fac3ac44c825b98f5737467344ee81d9d76ef21",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-27",
+      "path": "sign-27/lib/libSQIsignTriangle_lvl5.so",
+      "sha256": "504596e7f399a5272f9fd7332769850e93865444b28ab9af4e0105a5b622459a",
+      "repair_validation": {
+        "module_sha256": "504596e7f399a5272f9fd7332769850e93865444b28ab9af4e0105a5b622459a",
+        "receipt_sha256": "f9f9c1c3668b2ee57e79eb71d5b91b8ef683c63118aa78adc76b6a9606a4286b",
+        "build_sha256": "ad9a6c51a4d2df505be07f4d6fac3ac44c825b98f5737467344ee81d9d76ef21",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-27",
+      "path": "sign-27/lib/libSQIsignTriangle_lvl6.so",
+      "sha256": "b2d3b4366a2ebd43f17c5575f2c0055119efe07c84b5b1043d1d0e1a3a5a8b8d",
+      "repair_validation": {
+        "module_sha256": "b2d3b4366a2ebd43f17c5575f2c0055119efe07c84b5b1043d1d0e1a3a5a8b8d",
+        "receipt_sha256": "f9f9c1c3668b2ee57e79eb71d5b91b8ef683c63118aa78adc76b6a9606a4286b",
+        "build_sha256": "ad9a6c51a4d2df505be07f4d6fac3ac44c825b98f5737467344ee81d9d76ef21",
+        "mode_counts": {
+          "native": 8,
+          "controls": 8,
+          "kat": 8
+        },
+        "expected_parameters": 8
+      }
+    },
+    {
+      "id": "sign-28",
+      "path": "sign-28/lib/libsydo_160f.so",
+      "sha256": "56ed3a5bb8553c4cbd651d46a9c1e153bda4f83ab3a7668e23a7352f02c5172f"
+    },
+    {
+      "id": "sign-28",
+      "path": "sign-28/lib/libsydo_160s.so",
+      "sha256": "92016a047da229c05a63b163ef05993e18e58de680b6dfe7d8dd776088f12b3d"
+    },
+    {
+      "id": "sign-28",
+      "path": "sign-28/lib/libsydo_256f.so",
+      "sha256": "c0ce6153669fb8abaa9dd9a2988490cf10f67e5066f6f99f8134dcc4963a1748"
+    },
+    {
+      "id": "sign-28",
+      "path": "sign-28/lib/libsydo_256s.so",
+      "sha256": "3fb9bf65fb7691ee935cf76010529de4c161cfa23950c6fcf616703794d28ea4"
+    },
+    {
+      "id": "sign-28",
+      "path": "sign-28/lib/libsydo_512f.so",
+      "sha256": "c73567f3c6e9dc5b8794d32559fa74b97b8767b7b240be27cc60e9b7ce5274da"
+    },
+    {
+      "id": "sign-28",
+      "path": "sign-28/lib/libsydo_512s.so",
+      "sha256": "948e1f093cfd4177414da1f30d1cf53971b748b7d9b0a297f62b507c0b90b471"
+    },
+    {
+      "id": "sign-29",
+      "path": "sign-29/lib/libTins128.so",
+      "sha256": "4ac4575ef73a8df887889b0341d25a57949ca6512310e6471969ed93749f3fe5"
+    },
+    {
+      "id": "sign-29",
+      "path": "sign-29/lib/libTins256.so",
+      "sha256": "af50891d3f99d3ddbf22e717e4d70288aaf83285bb90b3e4918ad5739db98e3b"
+    },
+    {
+      "id": "sign-29",
+      "path": "sign-29/lib/libTins512.so",
+      "sha256": "a2a62e2327b5ed5cfd36a35720f10209ca328ec4766607e4b6ccae0bf31440e1"
+    },
+    {
+      "id": "sign-30",
+      "path": "sign-30/lib/libTRINE-128-Balanced.so",
+      "sha256": "f1054202bf1c751eb6e96fe2022af60bda4dc839bc7ec02429063d5109d6655d"
+    },
+    {
+      "id": "sign-30",
+      "path": "sign-30/lib/libTRINE-128-ShortSig.so",
+      "sha256": "8b3d96d15a8668bbdb2c02879a8985a79ac7411dcfe30e563cd95d73bb1bd393"
+    },
+    {
+      "id": "sign-30",
+      "path": "sign-30/lib/libTRINE-256-Balanced.so",
+      "sha256": "cddcafa18a20360b579d00a33db005182465c8ae3b105843ab6fc13d595b055d"
+    },
+    {
+      "id": "sign-30",
+      "path": "sign-30/lib/libTRINE-256-ShortSig.so",
+      "sha256": "76ae7310a701710af324f6be238b3d82df896b65e50fe6f0378ff46f058aa4e8"
+    },
+    {
+      "id": "sign-30",
+      "path": "sign-30/lib/libTRINE-512-Balanced.so",
+      "sha256": "9f31a0da763789183b9fa097c954d8aad5e358f83ceebc2470e4955f9e01d930"
+    },
+    {
+      "id": "sign-30",
+      "path": "sign-30/lib/libTRINE-512-ShortSig.so",
+      "sha256": "0c124c70df2ea673154f6c6f19e93ce4fe6bccd34cc3dd800cce27408a2cb4c4"
+    },
+    {
+      "id": "sign-31",
+      "path": "sign-31/lib/libTSUOV_128.so",
+      "sha256": "5eeae5d3b31c13f50dd28b2515a67dfa9817eff2215080133e1e9704b37da34f"
+    },
+    {
+      "id": "sign-31",
+      "path": "sign-31/lib/libTSUOV_256.so",
+      "sha256": "4878fb017670f203bf3c351a9a0d6febc268487df0574ae535c537c565cc7227"
+    },
+    {
+      "id": "sign-31",
+      "path": "sign-31/lib/libTSUOV_512.so",
+      "sha256": "7ba2436cb3c9c127e1743fdd9755f200ad26b77cd124edc79fe1924757b7acbf"
+    },
+    {
+      "id": "sign-32",
+      "path": "sign-32/lib/libUVW-128.so",
+      "sha256": "ecfdd0f543609b66778a8e54f60161e5578d1852079e48578bd8e76eeabd6a2d"
+    },
+    {
+      "id": "sign-32",
+      "path": "sign-32/lib/libUVW-256.so",
+      "sha256": "2390d1d3931c45301fa07f66be15668c635ae36cd8fccbba11c9b345f252cdde"
+    },
+    {
+      "id": "sign-32",
+      "path": "sign-32/lib/libUVW-512.so",
+      "sha256": "5f061f7dbc4265b10a1d149de4024f4fdbd34aedbfcf8564ae39f3a24bf06161"
+    },
+    {
+      "id": "sign-33",
+      "path": "sign-33/lib/libvdoo_128.so",
+      "sha256": "a7a6b88f647608b637e3b9c6f1bb84f8ada6f4f613e621d9d6b34af29efc9b68"
+    },
+    {
+      "id": "sign-33",
+      "path": "sign-33/lib/libvdoo_256.so",
+      "sha256": "e3ab07fde4b50e53fc84bfdee3ac94d26fbc860c8a0e9fe2d369a2d8b953a8d3"
+    },
+    {
+      "id": "sign-33",
+      "path": "sign-33/lib/libvdoo_512.so",
+      "sha256": "76d1b6773ae5f974ea57a33a4cf4d8ae57e91535fa0deaf9a48af35ebda4dc53"
+    },
+    {
+      "id": "sign-34",
+      "path": "sign-34/lib/libyuanyang-1024.so",
+      "sha256": "466933b1ff4394756ee017464693ba24f322b871b908ef2f05acf868bd2980ef"
+    },
+    {
+      "id": "sign-34",
+      "path": "sign-34/lib/libyuanyang-2048.so",
+      "sha256": "d8fdf9cd9e73290f6730eac1f8b23b031981a7482d9aba74b5ff9169f89e7921"
+    },
+    {
+      "id": "sign-34",
+      "path": "sign-34/lib/libyuanyang-512.so",
+      "sha256": "38823338344e6873f336270a9b2d6488cac285215f45ed14e90778103da12134"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-384f-PQForge-Wide-v1.so",
+      "sha256": "25186f06eb23cf9b015b4e35a42ef58aa4df1d1bffb6058887f0aa2352858e66",
+      "status": "experimental",
+      "security_level": null,
+      "original_kat_status": "not-applicable-independent-instance",
+      "experimental_validation": {
+        "native": "5aebdab965127694de19427c379bce805d6fc3d9f2504a6fec92710fe7261d41",
+        "controls": "706014d71e90ba22cf8e9f38253cdb48f529417cc103353f917ad60f6c3204fb",
+        "primitives": "1ecc626ddda63f07f4c3ac4e6920433003dbc32fa0bd3ab2336540286b9b959e",
+        "memory-384f": "8b49b1beadbfa2d5f625993f71923fd69c451ed702eb24aa00c90f866e6e010f",
+        "memory-384s": "b5815f8f171b7b182cc1da7b4ba4359246277fd6c43882c6752632c7bec7e37a",
+        "memory-512f": "1ac2ad7843100662a8375907d96bce133f523b792fe0b6c5ee4c13fc50e1be7c",
+        "memory-512s": "5dba312d0ba3b0c5a96db371aeaed3dcbab05ea6f6539d047182ed11bff1c534"
+      }
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-384s-PQForge-Wide-v1.so",
+      "sha256": "be4dd3753142c007ed456dc60a609d71d798728bb237073489dc0dbaf6ce1668",
+      "status": "experimental",
+      "security_level": null,
+      "original_kat_status": "not-applicable-independent-instance",
+      "experimental_validation": {
+        "native": "5aebdab965127694de19427c379bce805d6fc3d9f2504a6fec92710fe7261d41",
+        "controls": "706014d71e90ba22cf8e9f38253cdb48f529417cc103353f917ad60f6c3204fb",
+        "primitives": "1ecc626ddda63f07f4c3ac4e6920433003dbc32fa0bd3ab2336540286b9b959e",
+        "memory-384f": "8b49b1beadbfa2d5f625993f71923fd69c451ed702eb24aa00c90f866e6e010f",
+        "memory-384s": "b5815f8f171b7b182cc1da7b4ba4359246277fd6c43882c6752632c7bec7e37a",
+        "memory-512f": "1ac2ad7843100662a8375907d96bce133f523b792fe0b6c5ee4c13fc50e1be7c",
+        "memory-512s": "5dba312d0ba3b0c5a96db371aeaed3dcbab05ea6f6539d047182ed11bff1c534"
+      }
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-512f-PQForge-Wide-v1.so",
+      "sha256": "16497b4c0efff1234dbb4617b828a59a46d5e09895812f089dd6882011c36ef8",
+      "status": "experimental",
+      "security_level": null,
+      "original_kat_status": "not-applicable-independent-instance",
+      "experimental_validation": {
+        "native": "5aebdab965127694de19427c379bce805d6fc3d9f2504a6fec92710fe7261d41",
+        "controls": "706014d71e90ba22cf8e9f38253cdb48f529417cc103353f917ad60f6c3204fb",
+        "primitives": "1ecc626ddda63f07f4c3ac4e6920433003dbc32fa0bd3ab2336540286b9b959e",
+        "memory-384f": "8b49b1beadbfa2d5f625993f71923fd69c451ed702eb24aa00c90f866e6e010f",
+        "memory-384s": "b5815f8f171b7b182cc1da7b4ba4359246277fd6c43882c6752632c7bec7e37a",
+        "memory-512f": "1ac2ad7843100662a8375907d96bce133f523b792fe0b6c5ee4c13fc50e1be7c",
+        "memory-512s": "5dba312d0ba3b0c5a96db371aeaed3dcbab05ea6f6539d047182ed11bff1c534"
+      }
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-512s-PQForge-Wide-v1.so",
+      "sha256": "2e1991be1bee2b41e06b88b799b0ece8a54ec0f921fa73d7a5d3278a758e4f02",
+      "status": "experimental",
+      "security_level": null,
+      "original_kat_status": "not-applicable-independent-instance",
+      "experimental_validation": {
+        "native": "5aebdab965127694de19427c379bce805d6fc3d9f2504a6fec92710fe7261d41",
+        "controls": "706014d71e90ba22cf8e9f38253cdb48f529417cc103353f917ad60f6c3204fb",
+        "primitives": "1ecc626ddda63f07f4c3ac4e6920433003dbc32fa0bd3ab2336540286b9b959e",
+        "memory-384f": "8b49b1beadbfa2d5f625993f71923fd69c451ed702eb24aa00c90f866e6e010f",
+        "memory-384s": "b5815f8f171b7b182cc1da7b4ba4359246277fd6c43882c6752632c7bec7e37a",
+        "memory-512f": "1ac2ad7843100662a8375907d96bce133f523b792fe0b6c5ee4c13fc50e1be7c",
+        "memory-512s": "5dba312d0ba3b0c5a96db371aeaed3dcbab05ea6f6539d047182ed11bff1c534"
+      }
+    }
+  ],
+  "official_module_count": 585,
+  "experimental_module_count": 4,
+  "unsupported_official_module_count": 4
+}
