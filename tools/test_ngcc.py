@@ -18,7 +18,7 @@ def main():
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--mode", choices=["native", "kat"], default="native")
     p.add_argument("--only", nargs="*")
-    p.add_argument("--first", action="store_true", help="Check one parameter module per candidate first")
+    p.add_argument("--first", action="store_true", help="Check one parameter module per candidate")
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=True)
     report = json.loads(a.build_report.read_text())
@@ -55,6 +55,11 @@ def main():
             # Candidate recipes preserve KAT names, manifest labels and flags.
             options = [f"NGCC_CFLAGS={report['cflags']}", f"NGCC_CXXFLAGS={report['cxxflags']}",
                        "NGCC_TESTFLAGS=--timeout 0"]
+            if a.first:
+                if not row["libraries"]:
+                    return results
+                instance = Path(row["libraries"][0]).stem.removeprefix("lib")
+                options += [f"TESTS=test-{instance}", f"NGCC_TEST_INSTANCES={instance}"]
             if platform.system() == "Darwin":
                 options += ["CC=clang", "CXX=clang++", "NGCC_LDFLAGS=-dynamiclib -Wl,-undefined,error",
                             "NGCC_LDLIBS=-lm -L/opt/homebrew/opt/openssl@3/lib -L/opt/homebrew/opt/gmp/lib"]
