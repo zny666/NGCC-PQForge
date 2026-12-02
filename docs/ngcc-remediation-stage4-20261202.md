@@ -51,3 +51,28 @@ python3 tools/check_tins_memory.py --source <固定源码目录> --output <独�
 四个宽节点参数的消息随机化输出仍包含超出 32 字节摘要的字节。这些字节实测对应原缓冲区的外层填充，而非完整的 48/64 字节摘要。此项为原语诊断完成，四个参数的修复仍未完成；原始 KAT 预期值保持不变。
 
 诊断及已完成试运行证据见 `metadata/ngcc/remediation-stage4-validation-preparation.json`。正在运行的完整批次尚未纳入通过计数。
+
+## Phoenix 六个常规 SM3 参数的进一步核对
+
+本轮从作者原始向量恢复消息摘要、TFORS 索引和叶子秘密值。六个常规参数共 60 条记录的全部叶子秘密值与编码路径长度，均匹配从 0 开始的 MGF1-SM3 扩展。发布源码中名为 `mgf1_sm3` 的函数实际调用 ICCS `pseudoXOF`，其计数器从 1 开始。两者产生不同的摘要流。
+
+`tools/repair_phoenix_mgf1.py` 在独立源码目录中恢复从 0 开始的 MGF1。128f、128s、192f、256f 的原始完整 KAT 全部通过，每参数 10 条、共 40 条，原始预期摘要保持不变。六个常规参数的正常流程与异常输入控制均通过。主验证批次仍在运行，当前主模块尚未替换。
+
+192s、256s 的原始向量使用另一套校验和链参数。独立试验分别使用链长度 16、32、64、128 生成密钥；只有长度 16 与两个参数的全部 20 条作者公私钥一致。发布源码与主规范表 3 声明长度 32。192s 还存在 TFORS 容量差异：发布源码为 5274 字节，作者向量包含 5280 字节路径；主规范表 4 的签名容量对应 TFORS 上限 5298 字节。
+
+使用显式 `--author-legacy-profile` 的独立兼容试验，将两参数的校验和链长度设为 16、位数设为 4，并将 192s 的 TFORS 容量设为 5298。两个参数的完整原始 KAT、正常流程与异常输入控制全部通过，原始 KAT 预期摘要保持不变。此结果确认原始向量对应的参数版本，未将它记为规范声明的长度 32 参数通过原始 KAT。
+
+本轮已确认的范围为四个发布参数的 KAT 修复，以及两个原始向量参数版本的完整复现。四个宽节点 SM3 参数仍待解决；整体修复尚未完成。完整证据见 `metadata/ngcc/remediation-stage4-phoenix.json`，独立试验位于工作区外的 `cache/phoenix-mgf1-six-stage4/` 与 `cache/phoenix-legacy-two-stage4/`。
+
+四个宽节点参数进一步完成作者向量诊断。40 条记录中，全部 TFORS 叶子的前 32 字节匹配常规 SM3 PRF；额外字节共检查 1910 个叶子，全部重复摘要的前缀：48 字节节点为 32 字节摘要加重复的前 16 字节，64 字节节点为同一个 32 字节摘要重复两次。该结果与发布源码从 32 字节输出缓冲区越界复制的缺陷相符。
+
+40 条作者签名的随机化值尾部还全部等于私钥 `SK.prf` 对应片段异或固定外层填充值。源码中的 HMAC 只覆盖缓冲区前 32 字节，随后复制较长缓冲区，将外层填充残留带入公开签名。受影响范围为四个 48/64 字节 SM3 参数。本轮没有导出任何具体私钥片段或原始签名；诊断工具仅记录统计与比对状态。
+
+这些诊断解释了原始向量中宽节点的实际字节来源。恢复该旧输出格式会保留重复摘要和私钥片段暴露，因此四参数继续错误返回；具备完整宽输出且能替换这条随机化路径的官方实例化定义仍待确认。
+
+```bash
+python3 tools/check_phoenix_vector_structure.py --source <原模块目录> --vectors <作者向量目录> --output <结构比对.json>
+python3 tools/check_phoenix_key_roots.py --source <原源码目录> --build-report <原构建记录.json> --vectors <作者向量目录> --output <新密钥诊断目录>
+python3 tools/prepare_phoenix_trial.py --source <原源码目录> --build-report <原构建记录.json> --output <新独立目录> --instances Phoenix-SM3-128s Phoenix-SM3-128f Phoenix-SM3-192s Phoenix-SM3-192f Phoenix-SM3-256s Phoenix-SM3-256f
+python3 tools/prepare_phoenix_trial.py --source <原源码目录> --build-report <原构建记录.json> --output <新兼容试验目录> --instances Phoenix-SM3-192s Phoenix-SM3-256s --author-legacy-profile
+```

@@ -19,6 +19,7 @@
     "pending_categories": [
       "UVW full KAT",
       "Phoenix restricted parameters",
+      "Phoenix validated isolated repairs: promote after active main batches finish",
       "All 119 candidates: complete parameter validation"
     ],
     "reconciled_vector_categories": [
@@ -27,7 +28,9 @@
       "CTL Darwin 113-bit arithmetic: three native flows, 30 original KAT records and negative controls pass",
       "Galas: eight native flows, 80 original KAT records and seeded randomness regressions pass",
       "UVW: three native flows pass; full original KAT pending",
-      "Tins: three native flows, 30 original KAT records and verifier/ASan controls pass"
+      "Tins: three native flows, 30 original KAT records and verifier/ASan controls pass",
+      "Phoenix isolated zero-based MGF1: 128f/128s/192f/256f original KATs pass (40 records); all six normal and negative flows pass",
+      "Phoenix 192s/256s legacy vector profiles: checksum width 16 and 192s TFORS capacity 5298 reproduce all 20 original records; published width 32 remains separate"
     ]
   },
   "candidates": [
