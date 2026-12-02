@@ -123,12 +123,14 @@ def generate(data_path, inventory_path, output):
     data = json.loads(Path(data_path).read_text())
     inventory = {r["id"]: r for r in json.loads(Path(inventory_path).read_text())["candidates"] if r["included"]}
     statuses = data["statuses"]
-    if len(statuses) != 619 or len({r["key"] for r in statuses}) != 619:
-        raise ValueError("final data must retain 619 unique profiles")
+    if any(r.get("kind") != "ngcc" or r.get("api") not in (None, "reference") for r in statuses):
+        raise ValueError("published performance data must contain reference profiles only")
+    if len(statuses) != 589 or len({r["key"] for r in statuses}) != 589:
+        raise ValueError("final data must retain 589 unique reference profiles")
     if len(inventory) != 119 or {candidate_id(r) for r in statuses} != set(inventory):
         raise ValueError("comparison must cover all 119 candidates")
     records = {r["key"]: r for r in data["records"]}
-    if len(records) != 610 or set(records) != {r["key"] for r in statuses if r["status"] == "pass"}:
+    if len(records) != 580 or set(records) != {r["key"] for r in statuses if r["status"] == "pass"}:
         raise ValueError("successful records do not match statuses")
     rows, profiles = [], []
     for status in statuses:
@@ -194,7 +196,7 @@ def generate(data_path, inventory_path, output):
         profile["samples"] = len(samples)
         profiles.append(profile)
     profile_identity = lambda r: (r["candidate_id"], r["parameter"], r["backend"], r["api"])
-    if len(rows) != 1797 or len({profile_identity(r) for r in profiles}) != 619:
+    if len(rows) != 1707 or len({profile_identity(r) for r in profiles}) != 589:
         raise ValueError("comparison coverage or display identities differ")
     sort_key = lambda r: (ORDER[r["category"]], *profile_identity(r))
     profiles.sort(key=sort_key)
@@ -207,7 +209,6 @@ def generate(data_path, inventory_path, output):
            for r in profiles if r["backend"] in SIMD_ARCHITECTURES):
         raise ValueError("optimized backend does not match measured architecture")
     output.mkdir(parents=True, exist_ok=True)
-    optimized_result = optimized_tables(profiles, rows, environment, output)
     baseline_identities = {(candidate_id(r), display_label(Path(r["module"]).stem.removeprefix("lib")))
                            for r in statuses if r["kind"] == "ngcc"}
     profiles = [r for r in profiles if (r["candidate_id"], r["parameter"]) in baseline_identities
@@ -221,7 +222,7 @@ def generate(data_path, inventory_path, output):
     write_csv(baseline / "comparison.csv", rows)
     text = ["# 全部候选参考实现性能对比", "",
             "**全部 119 个候选、589 个参考参数条目的最终结果。** 580 项有成功采样，5 项按范围排除，4 项官方受限。", "",
-            "主表统一使用 Reference_Implementation / reference。优化实现按实测目标放在独立表中，见 [性能入口](../../README.md)。", "",
+            "主表统一使用 Reference_Implementation / reference，见 [性能入口](../../README.md)。", "",
             "耗时单元格为 **均值 / 中位数，单位 ms**。CSV 保留所有操作的均值、中位数、P95、标准差、最大/最小值和样本数，单位 µs。", "",
             f"环境：{environment_label(environment)}。实验参数单独标识；参数名称不直接作为安全等级声明。", "",
             f"[完整 CSV](comparison.csv) · [样本与证据](../../data/{architecture}/performance.json) · "
@@ -250,7 +251,7 @@ def generate(data_path, inventory_path, output):
     return {"candidates": 119, "profiles": len(profiles), "operation_rows": len(rows),
             "samples": sum(r.get("samples", 0) for r in profiles),
             "statuses": dict(collections.Counter(r["status"] for r in profiles)),
-            "optimized": optimized_result}
+            "optimized": {}}
 
 
 def main():

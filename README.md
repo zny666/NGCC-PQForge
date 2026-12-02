@@ -37,18 +37,16 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 
 逐参数完整验证仍有待完成项：当前记录为 582 个 KAT PASS、四个官方 Phoenix-SM3 宽输出参数受限、三个 UVW 参数的完整验证待收齐。四个独立 Phoenix 实验实例使用独立名称和本地 KAT，安全等级待评估。最新逐参数证据见 [验证记录](metadata/ngcc/remediation-stage4-verification.json)；这些状态与“可编译、可加载”的验收分别记录。
 
-完整的 [AArch64 参考 baseline](benchmarks/ngcc/aarch64/COMPARISON.md)统一使用 Reference_Implementation / reference，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限。Scloud+ 的 NEON 性能放在独立的 [AArch64 优化表](benchmarks/ngcc-opt-aarch64/COMPARISON.md)，native 与 EVP 分开展示，并提供同接口 scalar 对照。Apple M4 Pro/macOS 的测量口径为单线程、未硬绑核，完整 KAT 覆盖按独立验证记录追踪。
+完整的 [AArch64 参考 baseline](benchmarks/ngcc/aarch64/COMPARISON.md)统一使用 Reference_Implementation / reference，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。当前发布数据只保留参考实现结果，架构优化目标目录等待算法内核实测。Apple M4 Pro/macOS 的测量口径为单线程、未硬绑核，完整 KAT 覆盖按独立验证记录追踪。
 
 完成快速开始中的构建后，用以下命令采集新结果，默认每参数 30 次，输出 JSON 原始样本、CSV 操作统计和状态表：
 
 ```sh
 python3 tools/performance.py baseline --id kem-01
 python3 tools/performance.py baseline --samples auto
-python3 tools/performance.py optimized --id kem-35
-python3 tools/performance.py optimized --id kem-35 --api evp
 ```
 
-`baseline` 不填 `--id` 即测全部参考候选；`optimized` 自动选择本机可用 SIMD 后端及 scalar 对照。输出默认位于系统临时目录，完整参数与发布表生成见[采集说明](docs/performance-collection.md)。
+`baseline` 不填 `--id` 即测全部参考候选。输出默认位于系统临时目录，完整参数与发布表生成见[采集说明](docs/performance-collection.md)。
 
 UVW 签名仅要求源码随仓库提供、统一接口可调用并保留现有正常流程验证；其 128/256/512 三参数已通过 native API 流程。UVW 不采集原始性能基线，也不开展性能优化，性能状态记为 `excluded`。完整 KAT 的待完成记录保持原有状态，不作为其他候选性能与优化的前置条件。
 
