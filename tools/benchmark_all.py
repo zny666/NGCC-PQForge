@@ -139,6 +139,7 @@ def pause_repairs(receipt):
 def run_command(command, log, receipt, env):
     maximum_threads = 0
     probes = []
+    initial_sleep_clock = sleep_clock_ns()
     with log.open("w") as output:
         child = subprocess.Popen(command, stdout=output, stderr=subprocess.STDOUT,
                                  env=env, start_new_session=True)
@@ -149,6 +150,15 @@ def run_command(command, log, receipt, env):
         write(receipt, data)
         try:
             while child.poll() is None:
+                slept = detected_sleep_seconds(initial_sleep_clock, sleep_clock_ns())
+                if slept:
+                    probes.append({"at": now(), "sleep_seconds": slept})
+                    try:
+                        os.killpg(child.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    child.wait()
+                    break
                 # Observed thread counts; OS scheduling and unrelated user jobs remain uncontrolled.
                 probe = subprocess.run(["ps", "-M" if platform.system() == "Darwin" else "-L",
                                         "-p", str(child.pid), "-o", "pid="],
@@ -161,6 +171,9 @@ def run_command(command, log, receipt, env):
                     child.wait(timeout=5)
                 except subprocess.TimeoutExpired:
                     pass
+            slept = detected_sleep_seconds(initial_sleep_clock, sleep_clock_ns())
+            if slept and not any("sleep_seconds" in probe for probe in probes):
+                probes.append({"at": now(), "sleep_seconds": slept})
             return child.returncode, maximum_threads, probes
         finally:
             if child.poll() is None:
@@ -174,6 +187,20 @@ def run_command(command, log, receipt, env):
 def count_thread_rows(text, pid):
     # Darwin -M emits its own header despite -o pid=; match data rows by PID.
     return sum(str(pid) in line.split() for line in text.splitlines())
+
+
+def sleep_clock_ns():
+    if not all(hasattr(time, name) for name in ("CLOCK_MONOTONIC_RAW", "CLOCK_UPTIME_RAW")):
+        return None
+    # Darwin continuous time includes sleep; uptime excludes it.
+    return (time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
+            - time.clock_gettime_ns(time.CLOCK_UPTIME_RAW))
+
+
+def detected_sleep_seconds(before, after):
+    if before is None or after is None:
+        return 0
+    return (after - before) / 1e9 if after - before > 500_000_000 else 0
 
 
 def performance_exclusions(queue):
@@ -320,6 +347,7 @@ def main():
                     "core_isolation": "not asserted", "thread_environment": {k: env[k] for k in THREAD_KEYS},
                     "thread_observation": "ps -M at startup and every 5 seconds; short runs may exit before observation",
                     "timer": "reported by each raw record; raw hardware clock where available", "cycles": None},
+                "sleep_protection": "macOS idle sleep assertion; forced lid sleep detected by continuous/uptime clock gap",
                 "validation_scope": "API warmup plus per-sample correctness; complete batch KAT gate pending",
                 "timing_scope": "API operations; allocation, seeding, loading, validation and checkpoint I/O excluded. "
                                 "KEX complete_protocol includes both peers and protocol bookkeeping.",
@@ -346,6 +374,10 @@ def main():
             document = resume_document(prior, document, a.collector_update_reason)
         except ValueError as error:
             parser.error(str(error))
+    document["sleep_protection"] = "macOS idle sleep assertion; forced lid sleep detected by continuous/uptime clock gap"
+    document.setdefault("runtime_sessions", []).append({
+        "started_at": now(), "existing_records": len(document["records"]),
+        "sleep_protection": document["sleep_protection"]})
     document["performance_policy"] = {"excluded_candidates": exclusions,
                                       "excluded_modules": module_exclusions,
                                       "policy_sha256": sha(a.policy)}
@@ -387,7 +419,11 @@ def main():
     for sig in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT):
         signal.signal(sig, interrupted)
     guard = None
+    idle_guard = None
     try:
+        if platform.system() == "Darwin":
+            idle_guard = subprocess.Popen(["/usr/bin/caffeinate", "-i", "-w", str(os.getpid())],
+                                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         guard = pause_repairs(receipt)
         export(a.output, document)
         for index, job in enumerate(jobs):
@@ -435,15 +471,32 @@ def main():
             document["active_profile"] = identity
             export(a.output, document)
             print(f"[{index + 1}/{len(jobs)}] {key}", flush=True)
-            start = time.monotonic()
-            code, threads, probes = run_command(command, log, receipt, env)
-            write(raw / (key + ".threads.json"), probes)
+            slept = False
+            for attempt in range(1, 4):
+                start = time.monotonic()
+                code, threads, probes = run_command(command, log, receipt, env)
+                write(raw / (key + ".threads.json"), probes)
+                sleep_events = [probe for probe in probes if "sleep_seconds" in probe]
+                slept = bool(sleep_events)
+                if not slept:
+                    break
+                document.setdefault("sleep_invalidations", []).append({
+                    "key": key, "attempt": attempt, "events": sleep_events, "at": now()})
+                if attempt < 3:
+                    stamp = time.time_ns()
+                    for file in (result, log, raw / (key + ".threads.json")):
+                        if file.exists():
+                            file.rename(file.with_name(file.name + f".sleep-invalidated-{stamp}"))
+                    export(a.output, document)
+                    print("  sleep interrupted measurement; retrying from warmup", flush=True)
             row = {**identity, "collector_sha256": document["tool_sha256"],
                    "exit_code": code, "elapsed_seconds": time.monotonic() - start,
                    "observed_max_threads": threads or None, "raw_path": str(result.relative_to(a.output)),
                    "log_path": str(log.relative_to(a.output)), "log_sha256": sha(log)}
             row["status"] = "failed"
-            if code == 0:
+            if slept:
+                row.update(status="interrupted_by_sleep", error="three attempts interrupted by system sleep")
+            elif code == 0:
                 try:
                     record = json.loads(result.read_text() if job["kind"] == "ngcc" else log.read_text())
                     if record.get("validation") != "pass" or record.get("schema") != 1 or record.get("unit") != "ns":
@@ -477,6 +530,9 @@ def main():
         document.update(status="interrupted", interrupted_at=now())
         raise
     finally:
+        if idle_guard:
+            idle_guard.terminate()
+            idle_guard.wait(timeout=10)
         if guard:
             resume(receipt)
             guard.wait(timeout=10)
