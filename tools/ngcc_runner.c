@@ -210,7 +210,7 @@ static int list(const char *root)
         const char *id = candidate->d_name;
         if (strncmp(id, "kem-", 4) && strncmp(id, "sign-", 5) &&
             strncmp(id, "hash-", 5) && strncmp(id, "kex-", 4)) continue;
-        if (strchr(id, '/') || !strcmp(id, "sign-29")) continue;
+        if (strchr(id, '/')) continue;
         char folder[PATH_MAX];
         if (snprintf(folder, sizeof(folder), "%s/%s/lib", root, id) >= (int)sizeof(folder)) { failures++; continue; }
         DIR *libraries = opendir(folder);
