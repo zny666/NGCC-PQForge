@@ -75,7 +75,16 @@ static void differential(const PQF_IMPL_INFO *info)
     uint8_t *baseline = NULL;
     size_t total = info->public_key_bytes + info->secret_key_bytes +
                    info->ciphertext_bytes + info->shared_secret_bytes;
-    const char *backends[] = {"scalar", info->backend};
+    const char *backends[] = {info->backend, info->backend};
+    for (size_t i = 0; i < pqf_impl_count(); ++i) {
+        PQF_IMPL_INFO candidate;
+        REQUIRE(pqf_impl_info(i, &candidate) == PQF_OK);
+        if (!strcmp(candidate.name, info->name) && !strcmp(candidate.backend, "scalar") &&
+            candidate.available) {
+            backends[0] = "scalar";
+            break;
+        }
+    }
     for (unsigned b = 0; b < 2; ++b) {
         STREAM stream = {0, 7};
         PQF_CONFIG config = {deterministic, &stream};
@@ -153,7 +162,7 @@ int main(void)
     PQF_KEY *key = NULL;
     REQUIRE(pqf_key_generate(kem, &key) == PQF_ERR_RANDOM && !key);
     pqf_kem_free(kem); pqf_libctx_free(bad);
-    REQUIRE(pqf_kem_fetch(lib, name, "scalar", &kem) == PQF_OK);
+    REQUIRE(pqf_kem_fetch(lib, name, "auto", &kem) == PQF_OK);
     REQUIRE(pqf_key_generate(kem, &key) == PQF_OK);
     PQF_IMPL_INFO info; pqf_kem_info(kem, &info);
     uint8_t *sk = malloc(info.secret_key_bytes); size_t n;
