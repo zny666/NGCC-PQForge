@@ -14,6 +14,7 @@ import statistics
 import subprocess
 import sys
 import time
+from source_snapshot import integrated_source_paths
 
 THREAD_KEYS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
                "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS")
@@ -365,6 +366,8 @@ def main():
                 "runtime_libraries_sha256": {str(p): sha(p) for directory in
                     (a.binary.parent / "lib", a.binary.parent.parent / "lib", a.provider_path)
                     for p in directory.glob("*") if p.is_file() and p.suffix in (".so", ".dylib")},
+                "integration_source_sha256": {str(p.relative_to(Path(__file__).resolve().parents[1])): sha(p)
+                    for p in integrated_source_paths(Path(__file__).resolve().parents[1])},
                 "measurement_source_sha256": {name: sha(Path(__file__).resolve().parent / name)
                                               for name in ("pqforge.c", "evp_runner.c", "benchmark_clock.h")},
                 "records": [], "summary": []}

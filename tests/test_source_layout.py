@@ -1,0 +1,48 @@
+"""Verify architecture segregation, relocation integrity and collector coverage."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from source_snapshot import integrated_source_paths, source_commit
+
+
+class SourceLayoutTest(unittest.TestCase):
+    def test_target_directories_and_candidate_adapters(self):
+        self.assertEqual({p.name for p in (ROOT / "vendor").iterdir() if p.is_dir()},
+                         {"ngcc", "ngcc-opt-x86_64", "ngcc-opt-aarch64", "ngcc-opt-rva23"})
+        self.assertFalse((ROOT / "src/algorithms").exists())
+        for identity in ("kem-20", "kem-35"):
+            self.assertTrue((ROOT / "vendor/ngcc" / identity / "pqforge/adapter.c").is_file())
+        for arch, backend in (("aarch64", "neon"), ("x86_64", "avx2")):
+            root = ROOT / "vendor" / ("ngcc-opt-" + arch)
+            receipt = json.loads((root / "upstream.json").read_text())
+            self.assertEqual(receipt["architecture"], arch)
+            source_commit(root, receipt["source_commit"])
+            kernels = [p for p in root.rglob("*.c")]
+            self.assertTrue(kernels)
+            self.assertTrue(all(p.is_relative_to(root / "kem-35" / backend) for p in kernels))
+        self.assertFalse(list((ROOT / "vendor/ngcc-opt-rva23").rglob("*.c")))
+
+    def test_preserved_input_bytes(self):
+        receipt = json.loads((ROOT / "metadata/source-layout.json").read_text())
+        for row in receipt["relocations"] + receipt["deduplicated_inputs"]:
+            target = ROOT / row["to"]
+            self.assertTrue(target.is_file(), row)
+            self.assertEqual(hashlib.sha256(target.read_bytes()).hexdigest(), row["sha256"], row)
+            self.assertFalse((ROOT / row["from"]).exists(), row)
+
+    def test_collectors_cover_moved_inputs(self):
+        paths = {str(p.relative_to(ROOT)) for p in integrated_source_paths(ROOT)}
+        self.assertIn("vendor/ngcc/kem-20/pqforge/adapter.c", paths)
+        self.assertIn("vendor/ngcc/kem-35/pqforge/adapter.c", paths)
+        self.assertIn("vendor/ngcc-opt-aarch64/kem-35/neon/matrix_neon.c", paths)
+        self.assertIn("vendor/ngcc-opt-x86_64/kem-35/avx2/matrix_avx2.c", paths)
+        self.assertIn("vendor/ngcc/upstream.json", paths)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -26,7 +26,9 @@ Ubuntu 可安装 `build-essential cmake libssl-dev libgmp-dev libmpfr-dev python
 
 构建后可用 `/tmp/pqforge-build/pqforge ngcc list vendor/ngcc` 列举全部模块，或用 `ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so` 执行一组 KEM 完整流程。四个官方 Phoenix 宽输出参数仍返回明确受限错误，实验实例通过独立名称标识。UVW 修正版源码已提供，当前完整验收状态见逐参数验证总表。
 
-`upstream.json` 保存来源提交和逐文件摘要，CMake 与批量构建入口都会核对。原有 `PQFORGE_*_SOURCE` 参数仍可指定外部固定版本的源码目录；默认使用仓库内的快照。
+`upstream.json` 保存来源提交和逐文件摘要，CMake 与批量构建入口都会核对。`PQFORGE_NGCC_SOURCE` 指定包含候选适配代码的完整基线快照；`PQFORGE_OPT_SOURCE` 指定目标架构优化快照，默认按构建目标选择 `vendor/ngcc-opt-aarch64` 或 `vendor/ngcc-opt-x86_64`。优化快照的架构必须与构建目标匹配。Scloud+、Frost 的公共源码统一读取 `vendor/ngcc/`，目录迁移来源见 `metadata/source-layout.json`。
+
+AArch64 当前后端为 NEON，需要 Advanced SIMD 与 AES 扩展；x86_64 当前后端为 AVX2，需要 AVX2、AES-NI、BMI2、POPCNT 以及 OS 向量寄存器状态支持。RISC-V 的优化目标选定 RVA23（用户态采用 RVA23U64 要求），实现待开发；`riscv64` 的处理器名称只用于识别平台，启用 RVA23 后端前还需验证工具链和实际扩展能力。
 
 macOS/Homebrew 可额外传入 `-DOPENSSL_ROOT_DIR=/opt/homebrew/opt/openssl@3`。为避免多参数的上游全局符号冲突，本里程碑以隐藏符号的私有动态库隔离算法实例，并在核心注册表中静态登记；安装时需要一并安装这些私有动态库。静态单库打包留待后续符号命名空间改造。
 
@@ -80,6 +82,6 @@ cmake --build /tmp/pqforge-consumer
 /tmp/pqforge-install/bin/pqforge test --api evp --provider-path /tmp/pqforge-install/lib/ossl-modules
 ```
 
-外部程序通过 `find_package(PQForge CONFIG)` 与 `PQForge::Crypto` 链接。安装包仍需宿主 OpenSSL 共享库，算法私有动态库由安装规则一起部署。`PQFORGE_FROST_SOURCE` 默认指向随仓库提供的 Frost 源码；显式传入 `-DPQFORGE_FROST_SOURCE=` 可关闭该组件。GitHub Actions 提供 Linux x86/ARM Release、sanitizer 与安装集成流程。
+外部程序通过 `find_package(PQForge CONFIG)` 与 `PQForge::Crypto` 链接。安装包仍需宿主 OpenSSL 共享库，算法私有动态库由安装规则一起部署。`-DPQFORGE_FROST=OFF` 可关闭 Frost 集成组件。GitHub Actions 提供 Linux x86_64/AArch64 Release、sanitizer 与安装集成流程。
 
 Provider 安装在 `lib/ossl-modules`，macOS 文件为 `pqforge.dylib`，Linux 为 `pqforge.so`；通过相对 RPATH 找到核心库。原生 C 程序也可使用 `PKG_CONFIG_PATH=/tmp/pqforge-install/lib/pkgconfig pkg-config --cflags --libs pqforge`。EVP 示例只链接 OpenSSL，由 Provider 在运行时引入核心库，详见 `docs/provider.md`。

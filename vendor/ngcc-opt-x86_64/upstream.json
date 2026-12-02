@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/scloudplus/scloudplus",
+  "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+  "kind": "architecture-specific-source-snapshot",
+  "architecture": "x86_64",
+  "baseline": "../ngcc",
+  "source_layout_receipt": "../../metadata/source-layout.json",
+  "files": {
+    "README.md": "ffc8eb30db5f1e84449f13310e1779bb5b6ff739a4c0cf44d22aef0c541a3fc6",
+    "kem-35/avx2/aes_aesni.c": "98c20a5e02745c36b51e7b0d80faed23e97354ccea81149699192630e586730d",
+    "kem-35/avx2/avx2_util.h": "e488a2ee1c461655674f5309dd6a63264a9966cfab7f9f9d1fa5ada0eb7b5963",
+    "kem-35/avx2/fips202x4.c": "752710ba9cb080b1071b0b659e5a182e57c092115267be9de12cd7e7a257aa1b",
+    "kem-35/avx2/fips202x4.h": "0da7a392ded8cb3a03cef300e1b9b60ca112ca1dc81812c6084ff8fe9fd1a99f",
+    "kem-35/avx2/hash_sm3_avx2.c": "5d1f2c4d3a5513537d6bd737dfe3633f0d14fa19ecc7f6324abd6b3b5a1d8501",
+    "kem-35/avx2/keccak4x/KeccakP-1600-times4-SIMD256.c": "a29188e05c33050fd703657ca3f29f9db0478941e4d4864b4a3ca8dd8810810c",
+    "kem-35/avx2/keccak4x/KeccakP-1600-times4-SnP.h": "82b498f8e116b736cd77e1d1665300aa75606b354e02a90cb764c28936c7c0cb",
+    "kem-35/avx2/keccak4x/KeccakP-1600-unrolling.macros": "0bf1a7910e7cf01cdb68d2f8f0886cf1ec306ad341f567f7bf9979f812a856df",
+    "kem-35/avx2/keccak4x/SIMD256-config.h": "2118d0bf6aa447bae934789610f2b1b61c29ed28702d470a64dc6b0d522bdb28",
+    "kem-35/avx2/keccak4x/align.h": "29890d2fae52e33b0118d011d676e1ad6547875905b0e7e72cef31e07806fc5a",
+    "kem-35/avx2/keccak4x/brg_endian.h": "5fbc8e476a28827e0fb764db47b4e94947fd9138cd9f26fce114cbc1ee507aa9",
+    "kem-35/avx2/matrix_avx2.c": "a11f841be4672a898c37c27eadb904c6ec8e752c8c3a039a78df918b2358f74c",
+    "kem-35/avx2/sample_avx2.c": "fe0f5f39ec20c36cbca554f5c52bb19dcea1256eda96c8a1affdafc10d330699",
+    "kem-35/avx2/sm3_avx2.c": "a8b9de42815c5cce12ce0540e132f3ea1cba8c8abf18f8183f92a81dd9f2a1de"
+  }
+}

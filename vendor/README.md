@@ -3,8 +3,23 @@
 `ngcc/` contains the actual reference source, PQForge repairs, parameter tables,
 compatibility code and per-candidate Makefiles for all 119 retained candidates.
 It also contains the four separately named Phoenix Wide v1 experimental
-instances. `scloud/` and `frost/` contain the source and regression inputs needed
-by the existing PQForge library and OpenSSL Provider.
+instances. The top-level directories are:
+
+```text
+vendor/
+  ngcc/                 candidate baselines, parameters and regression inputs
+    kem-20/pqforge/      MAMBA-Frost adapter
+    kem-35/pqforge/      Scloud+ adapter
+  ngcc-opt-x86_64/       candidate-specific x86_64 kernels (Scloud+ AVX2)
+  ngcc-opt-aarch64/      candidate-specific AArch64 kernels (Scloud+ NEON)
+  ngcc-opt-rva23/        selected RVA23 target; implementation pending
+```
+
+Optimizations are organized by candidate ID and backend inside each target
+directory. Shared scalar code and parameters are reused from `ngcc/`.
+Instruction requirements are documented in each optimization directory.
+`src/core/` contains the generic framework; candidate adapters live next to
+their candidate sources.
 
 Clone PQForge, install the system dependencies listed in `docs/build.md`, and
 build directly. No second algorithm repository or manual repair step is needed:
@@ -18,10 +33,17 @@ build/pqforge ngcc list vendor/ngcc
 build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 ```
 
-Each `upstream.json` records the original repository, pinned commit and SHA-256
+Each implemented snapshot's `upstream.json` records the original repository, pinned commit and SHA-256
 of every distributed input. The build checks those hashes. Author notices and
 required precomputed source tables are retained. Generated objects, libraries,
 local source symlinks and build logs are not versioned.
+
+`metadata/source-layout.json` records byte-identical deduplication, moved
+inputs and original snapshot identities. Scloud+ KAT text inputs are now at
+`ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/`.
+Unique ancillary upstream build files and author notes are retained in
+`kem-35/pqforge/upstream-notes/` for provenance; PQForge builds through
+the root CMake and per-candidate NGCC Makefiles.
 
 The NGCC baseline snapshot follows the exact origins of the current 589-module
 integration package. Its provenance is in `pqforge-source-promotion.json` and
@@ -34,7 +56,8 @@ security-level claim.
 
 Frozen KAT digest manifests are distributed. The harness regenerates vectors
 from source and compares those digests, so the large original text files are
-not required for ordinary replay. Local repaired KAT provenance is retained in
+not required for ordinary replay of NGCC modules. Scloud+ native API tests use
+the retained text inputs. Local repaired KAT provenance is retained in
 `metadata/ngcc/` and the generation tools. The experimental profiles use their
 separate local KAT workflow rather than claiming compatibility with the
 original guarded profiles.

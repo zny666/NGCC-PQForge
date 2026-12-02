@@ -7,6 +7,22 @@ from pathlib import Path
 import subprocess
 
 
+def integrated_source_paths(root):
+    """Inputs covering candidate adapters, arithmetic, and architecture kernels."""
+    root = Path(root)
+    paths = []
+    for snapshot in ("ngcc", "ngcc-opt-x86_64", "ngcc-opt-aarch64", "ngcc-opt-rva23"):
+        directory = root / "vendor" / snapshot
+        receipt = directory / "upstream.json"
+        if receipt.is_file():
+            paths.append(receipt)
+        candidates = [directory / identity for identity in ("kem-20", "kem-35")] if snapshot == "ngcc" else [directory]
+        for candidate in candidates:
+            paths.extend(p for p in candidate.rglob("*")
+                         if p.is_file() and p.suffix in (".c", ".h"))
+    return sorted(set(paths))
+
+
 def source_commit(source, expected=None):
     source = Path(source).resolve()
     receipt = source / "upstream.json"

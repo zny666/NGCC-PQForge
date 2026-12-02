@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/scloudplus/scloudplus",
+  "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+  "kind": "architecture-specific-source-snapshot",
+  "architecture": "aarch64",
+  "baseline": "../ngcc",
+  "source_layout_receipt": "../../metadata/source-layout.json",
+  "files": {
+    "README.md": "44155678a6acf86d3efc036cb13372be72f9c298bec80ebd29c3b7006b244152",
+    "kem-35/neon/aes_armcrypto.c": "c6133e7db08f5100dd3f9e5876bd9b00c49e5735ab8df70b23e5e471e4bb1c84",
+    "kem-35/neon/matrix_neon.c": "8a8536dd7888d89efbc9fdca93674affb29163890609f1b2ee9afd242eda389c",
+    "kem-35/neon/matrix_neon_internal.h": "468db373452a5080a394c7e91ef0fed02a124821212e4749482ea9a21565172c",
+    "kem-35/neon/pack_neon.c": "3901eff05b577bc7d8e87ae2d77bc597818e0cf3b91ae6d2dd2438cb7af731a9",
+    "kem-35/neon/sample_neon.c": "afd4c5f2f4b7a73486fffcfc4c244c9158eea0bb3606159fc14593026162c738",
+    "kem-35/neon/sm3_aarch64.c": "2797289fb0f9564edb0b4cde2a5384f131a10ff59d69217f9a6b390b04776445"
+  }
+}
