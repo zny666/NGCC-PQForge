@@ -13,6 +13,11 @@ import benchmark_all as batch
 
 
 class BatchTests(unittest.TestCase):
+    def test_sleep_gap_excludes_clock_jitter_and_detects_suspend(self):
+        self.assertEqual(batch.detected_sleep_seconds(None, None), 0)
+        self.assertEqual(batch.detected_sleep_seconds(1000, 1500), 0)
+        self.assertEqual(batch.detected_sleep_seconds(1000, 89_000_001_000), 89)
+
     def test_trine_exclusion_is_parameter_specific(self):
         queue = json.loads((Path(__file__).resolve().parents[1] /
                             "metadata/ngcc/optimization-queue.json").read_text())
