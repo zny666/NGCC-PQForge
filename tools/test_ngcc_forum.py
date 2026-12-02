@@ -139,11 +139,45 @@ def phoenix(source):
             "operation_rejections": 12, "modules": rows}
 
 
+def galas(source):
+    paths = sorted((source / "sign-12/lib").glob("*.so"))
+    assert len(paths) == 8
+    rows = []
+    seed = hashlib.sha384(b"PQForge Galas caller RNG regression").digest()
+    other_seed = hashlib.sha384(b"PQForge Galas independent RNG regression").digest()
+    for path in paths:
+        lib = C.CDLL(str(path))
+        lib.ngcc_seed.argtypes = [PTR, ULL]
+        lib.sig_keygen.argtypes = [PTR, C.POINTER(ULL), PTR, C.POINTER(ULL)]
+        for name in ("pk", "sk"):
+            getattr(lib, f"sig_get_{name}_len_bytes").restype = ULL
+        pl, sl = [int(getattr(lib, f"sig_get_{name}_len_bytes")()) for name in ("pk", "sk")]
+
+        def keygen():
+            pk, sk, pn, sn = (U8 * pl)(), (U8 * sl)(), ULL(), ULL()
+            assert lib.sig_keygen(pk, C.byref(pn), sk, C.byref(sn)) == 0
+            assert (pn.value, sn.value) == (pl, sl)
+            return bytes(pk), bytes(sk)
+
+        assert lib.ngcc_seed(array(seed), len(seed)) == 0
+        first, next_key = keygen(), keygen()
+        assert first != next_key, path.name
+        assert lib.ngcc_seed(array(seed), len(seed)) == 0
+        assert keygen() == first, path.name
+        assert lib.ngcc_seed(array(other_seed), len(other_seed)) == 0
+        assert keygen() != first, path.name
+        rows.append({"module": path.name, "stream_advances": True, "reseed_replays": True,
+                     "different_seed_changes_key": True,
+                     "module_sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+        print(path.name, "caller-seeded RNG controls PASS", flush=True)
+    return {"regression": "Galas key generation uses caller-seeded RNG stream", "modules": rows}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source", type=Path, required=True)
     p.add_argument("--dkem-vectors", type=Path)
-    p.add_argument("--only", nargs="+", choices=["dkem", "zc", "sqi", "phoenix"], required=True)
+    p.add_argument("--only", nargs="+", choices=["dkem", "zc", "sqi", "phoenix", "galas"], required=True)
     p.add_argument("--baseline", action="store_true")
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
@@ -157,6 +191,8 @@ def main():
             row = zc(a.source, not a.baseline)
         elif name == "phoenix":
             row = phoenix(a.source)
+        elif name == "galas":
+            row = galas(a.source)
         else:
             row = sqi(a.source)
         results.append(row)
