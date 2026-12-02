@@ -16,7 +16,7 @@ jobs:
         run: |
           python3 tools/build_ngcc.py --source vendor/ngcc \
             --output "$RUNNER_TEMP/ngcc-build" --only kem-01
-          python3 -m unittest discover -s tests -p 'test_source_snapshot.py'
+          python3 -m unittest discover -s tests -p 'test_source_*.py'
       - name: Release verification
         run: |
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release

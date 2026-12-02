@@ -23,7 +23,8 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 
 | 内容 | 入口 |
 |---|---|
-| 算法源码与参数 | `vendor/ngcc/`、`vendor/scloud/`、`vendor/frost/` |
+| 算法基线源码与参数 | `vendor/ngcc/`，候选适配代码在各候选的 `pqforge/` |
+| 目标架构优化源码 | `vendor/ngcc-opt-x86_64/`、`vendor/ngcc-opt-aarch64/`、`vendor/ngcc-opt-rva23/` |
 | C 接口及失败语义 | [API 契约](docs/api.md)、[NGCC 接口](docs/ngcc.md) |
 | 调用示例 | [C 示例](examples/kem.c)、[OpenSSL EVP 示例](examples/evp.c) |
 | OpenSSL Provider | [集成说明](docs/provider.md) |
@@ -55,6 +56,8 @@ TRINE-512 的 Balanced、ShortSig 两组参数暂不采集性能，保留源码�
 ## 仓库内容
 
 仓库保留可运行源码、必要构建与测试工具、使用文档、最新验证证据和正式性能结果。排查草稿、一次性修复试验、完整运行日志、本机环境记录和失效测量保存在工作区外的本地缓存。算法来源、冻结 KAT 及复现实验必需的输入随源码保留。
+
+`src/core/` 负责通用对象、调度和接口。Scloud+ 与 Frost 的算法及适配代码统一归入 `vendor/ngcc/kem-35/`、`vendor/ngcc/kem-20/`；优化目录按候选 ID 和后端继续细分。本机目标为 AArch64，RISC-V 选定 RVA23，目前 RVA23 优化实现待开发。各后端所需指令扩展见 [源码目录说明](vendor/README.md)。
 
 ## 许可证
 

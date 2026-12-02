@@ -227,11 +227,12 @@ OpenSSL Provider 与 native 的同机差值用于观察接入开销。改变算�
 PQForge/
   include/pqforge/       公共 C API
   src/core/              对象、注册表、错误、调度、内存
-  src/primitives/        原语接口、基线实现与加速适配
-  src/algorithms/        按算法/修订组织的公共逻辑
-  src/backends/          scalar / avx2 / neon / rvv
+  vendor/ngcc/           全部候选基线、参数与KAT
+    <candidate>/pqforge/ 候选专属适配代码
+  vendor/ngcc-opt-x86_64/ <candidate>/avx2/ 等x86_64后端
+  vendor/ngcc-opt-aarch64/ <candidate>/neon/ 等AArch64后端
+  vendor/ngcc-opt-rva23/  RVA23优化目标，当前预留
   integrations/openssl/  Provider
-  bindings/              语言绑定
   tools/                 CLI
   tests/                 KAT、差分、API和回归
   benchmarks/            native、EVP、上游与内核驱动
@@ -240,6 +241,8 @@ PQForge/
 ```
 
 新增算法提交“算法身份、参数与尺寸、公共逻辑、标量实现、验证向量和来源元数据”；新增后端提交“能力条件、函数表、内核与差分结果”。两者都复用既有 API和评测系统。
+
+基线是候选算法的唯一公共来源，架构目录复用其参数、公共计算与适配层。目标目录描述架构或标准配置，后端描述实际指令要求：AArch64 的 NEON/AES、x86_64 的 AVX2/AES-NI 分别记录所需扩展，未来 SVE/SVE2、AVX-512 使用独立后端目录。RISC-V 选定 RVA23，用户态采用 RVA23U64 的要求，后端进一步声明向量长度及可选密码扩展。构建时核对目标与源码清单，运行时核对后端能力；性能结果保留具体 CPU、系统和后端。
 
 自有部分采用 Apache-2.0，全文见仓库根目录 `LICENSE`；上游部分保留并遵守各自授权，逐项核对代码版权与知识产权说明后决定引入方式。元数据记录来源和许可证，而不是默认所有候选包都能重新授权。
 

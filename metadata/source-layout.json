@@ -1,0 +1,1986 @@
+{
+  "schema": 1,
+  "description": "Source relocation and byte-identical deduplication; no algorithm computation changes.",
+  "original_snapshots": {
+    "ngcc": {
+      "schema": 1,
+      "repository": "https://github.com/ngcc-dev/ngcc-harness",
+      "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+      "kind": "pqforge-repaired-source-snapshot",
+      "candidate_count": 119,
+      "module_count": 589,
+      "validation_scope": "120 complete repair receipts; corrected UVW source included with validation pending",
+      "kat_scope": "Frozen digest manifests included; original bulky vector text remains in upstream archives",
+      "pending_revision_receipt": "pending-source-revisions.json",
+      "manifest_sha256": "02aa9e4d35ddb8b9cf42f001dd168f1e6d448d8fb91200fb2a7b131bcef23206"
+    },
+    "scloud": {
+      "schema": 1,
+      "repository": "https://github.com/scloudplus/scloudplus",
+      "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609",
+      "kind": "pinned-upstream-source-snapshot",
+      "manifest_sha256": "da60b64d47a34281702a8c3b022d7deffee1ddd4489d9b552a2b21c93c6fa7fb"
+    },
+    "frost": {
+      "schema": 1,
+      "repository": "https://github.com/ngcc-dev/ngcc-harness",
+      "source_commit": "dc66c6cb3c06e75bdea0048e21fa4e13c63f00af",
+      "kind": "pinned-upstream-source-snapshot",
+      "manifest_sha256": "13cc1997eb809456323ea9eb5959e82f7190adf4ed0a825899c9a37cb19f8585"
+    }
+  },
+  "relocations": [
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/neon/aes_armcrypto.c",
+      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/aes_armcrypto.c",
+      "sha256": "c6133e7db08f5100dd3f9e5876bd9b00c49e5735ab8df70b23e5e471e4bb1c84"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/neon/matrix_neon_internal.h",
+      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/matrix_neon_internal.h",
+      "sha256": "468db373452a5080a394c7e91ef0fed02a124821212e4749482ea9a21565172c"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/neon/pack_neon.c",
+      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/pack_neon.c",
+      "sha256": "3901eff05b577bc7d8e87ae2d77bc597818e0cf3b91ae6d2dd2438cb7af731a9"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/neon/sample_neon.c",
+      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/sample_neon.c",
+      "sha256": "afd4c5f2f4b7a73486fffcfc4c244c9158eea0bb3606159fc14593026162c738"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/neon/sm3_aarch64.c",
+      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/sm3_aarch64.c",
+      "sha256": "2797289fb0f9564edb0b4cde2a5384f131a10ff59d69217f9a6b390b04776445"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/neon/matrix_neon.c",
+      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/matrix_neon.c",
+      "sha256": "8a8536dd7888d89efbc9fdca93674affb29163890609f1b2ee9afd242eda389c"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/aes_aesni.c",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/aes_aesni.c",
+      "sha256": "98c20a5e02745c36b51e7b0d80faed23e97354ccea81149699192630e586730d"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/fips202x4.c",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/fips202x4.c",
+      "sha256": "752710ba9cb080b1071b0b659e5a182e57c092115267be9de12cd7e7a257aa1b"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/sm3_avx2.c",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/sm3_avx2.c",
+      "sha256": "a8b9de42815c5cce12ce0540e132f3ea1cba8c8abf18f8183f92a81dd9f2a1de"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/hash_sm3_avx2.c",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/hash_sm3_avx2.c",
+      "sha256": "5d1f2c4d3a5513537d6bd737dfe3633f0d14fa19ecc7f6324abd6b3b5a1d8501"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/sample_avx2.c",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/sample_avx2.c",
+      "sha256": "fe0f5f39ec20c36cbca554f5c52bb19dcea1256eda96c8a1affdafc10d330699"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/fips202x4.h",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/fips202x4.h",
+      "sha256": "0da7a392ded8cb3a03cef300e1b9b60ca112ca1dc81812c6084ff8fe9fd1a99f"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/avx2_util.h",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/avx2_util.h",
+      "sha256": "e488a2ee1c461655674f5309dd6a63264a9966cfab7f9f9d1fa5ada0eb7b5963"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/matrix_avx2.c",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/matrix_avx2.c",
+      "sha256": "a11f841be4672a898c37c27eadb904c6ec8e752c8c3a039a78df918b2358f74c"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/keccak4x/align.h",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/keccak4x/align.h",
+      "sha256": "29890d2fae52e33b0118d011d676e1ad6547875905b0e7e72cef31e07806fc5a"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/keccak4x/SIMD256-config.h",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/keccak4x/SIMD256-config.h",
+      "sha256": "2118d0bf6aa447bae934789610f2b1b61c29ed28702d470a64dc6b0d522bdb28"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/keccak4x/KeccakP-1600-unrolling.macros",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/keccak4x/KeccakP-1600-unrolling.macros",
+      "sha256": "0bf1a7910e7cf01cdb68d2f8f0886cf1ec306ad341f567f7bf9979f812a856df"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/keccak4x/KeccakP-1600-times4-SIMD256.c",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/keccak4x/KeccakP-1600-times4-SIMD256.c",
+      "sha256": "a29188e05c33050fd703657ca3f29f9db0478941e4d4864b4a3ca8dd8810810c"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/keccak4x/brg_endian.h",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/keccak4x/brg_endian.h",
+      "sha256": "5fbc8e476a28827e0fb764db47b4e94947fd9138cd9f26fce114cbc1ee507aa9"
+    },
+    {
+      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/keccak4x/KeccakP-1600-times4-SnP.h",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/keccak4x/KeccakP-1600-times4-SnP.h",
+      "sha256": "82b498f8e116b736cd77e1d1665300aa75606b354e02a90cb764c28936c7c0cb"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/README.md",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/Implementations/Optimized_Implementation/README.md",
+      "sha256": "d04c281c2b5e16f2af994b554549ef37cb4d4e672f7b9eb81ff03e8d842c4933"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-128/kem/CMakeLists.txt",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/Implementations/Optimized_Implementation/Scloudplus-128/kem/CMakeLists.txt",
+      "sha256": "5271c4477b6b6aee6f5458fb76e83968bb735599d0698efa7c98c597aa15024d"
+    },
+    {
+      "from": "vendor/scloud/Implementations/README.md",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/Implementations/README.md",
+      "sha256": "7cf08d549722ad3d1127691998cc8c47eff96d61ab02a9b5af336baead57ab21"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/README.md",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/Implementations/Reference_Implementation/README.md",
+      "sha256": "2cc62c11ea8cca96aab4a38dc2eda29dd209a3589664d3d608e350ca7e89d7f2"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-128/kem/CMakeLists.txt",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/Implementations/Reference_Implementation/Scloudplus-128/kem/CMakeLists.txt",
+      "sha256": "a50e11fb8d5e22244a567c72a836172d982319468dee811df03d527b04902108"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/README.md",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/Implementations/_shared/scloudplus_core/README.md",
+      "sha256": "0acc4a2519568929aa757ea6b67d45c8b26ea3e872baa3e94382b4c3f6eef040"
+    },
+    {
+      "from": "vendor/scloud/README.md",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/README.md",
+      "sha256": "13fa31551cb7d7c44c1e419b060ac35fb47db8830e640e93f7a9e82c6b6ef87c"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-128-AES-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-128-AES-packed10.txt",
+      "sha256": "da6fc68f0929bba1929a187a567a277ea826452a444309cfa3a36269124f16e3"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-128-SHAKE-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-128-SHAKE-packed10.txt",
+      "sha256": "0bd1e37f96bde7b57e09e86a8c66cac8e07cdd2879970a3e2c4cb74122712d67"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-128-SM3-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-128-SM3-packed10.txt",
+      "sha256": "16cbdd9944f0d0ef059578f719dd917c6ed74ad6f1c9c5e6db61fd7d0d5241ef"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-192-AES-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-192-AES-packed10.txt",
+      "sha256": "0c47ce26ea57610811691e0f060d6400599dd220e6be3745f27f16d22541f8a4"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-192-SHAKE-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-192-SHAKE-packed10.txt",
+      "sha256": "67768d848e5104cd5dfc557abf83f765e2d969d774ff1f410130839266317a00"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-192-SM3-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-192-SM3-packed10.txt",
+      "sha256": "3360b6e6f35c26a69f25bd0b64047799fb3d214f645ef62db9a35b8b945054d3"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-256-AES-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-256-AES-packed10.txt",
+      "sha256": "beca6e607c0921d9e6e5afc7c2eea8851d9c69ab3fb18db5511cc4827263636d"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-256-SHAKE-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-256-SHAKE-packed10.txt",
+      "sha256": "7540507481d6e937f80208462a41dd363954e62568b99d08f49e340f0e9765be"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-256-SM3-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-256-SM3-packed10.txt",
+      "sha256": "46e0947025f27f1be74c6981a8fd3f84c7666a7c31b377a653e9790e45005bb0"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-384-AES-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-384-AES-packed10.txt",
+      "sha256": "38f8c6ce5a9d63e9ef962e658f3bb385d6c7476580ec22744c4dd9eabb6da06d"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-384-SHAKE-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-384-SHAKE-packed10.txt",
+      "sha256": "fd554151a022d0ce9072660345d4e35bceb45bb78bc3b456e98c9a02a0ec1200"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-384-SM3-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-384-SM3-packed10.txt",
+      "sha256": "5e5dbe22f97b8e2045de8417503e1e7773ed9eb73dd9049cf79e95af7869b57c"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-512-AES-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-512-AES-packed10.txt",
+      "sha256": "7fcd0f1c5eb5d4a5028fa04da746ac105ad7b7e865675e65369bcdea072fa196"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-512-SHAKE-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-512-SHAKE-packed10.txt",
+      "sha256": "dd0444387c852c7fcb8c8e2aab5367c7c78aebd2b4287933ae6569d8fdcce83c"
+    },
+    {
+      "from": "vendor/scloud/Test_Vectors/KAT_KEM_Scloudplus-512-SM3-packed10.txt",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/KAT_KEM_Scloudplus-512-SM3-packed10.txt",
+      "sha256": "5cfc03103c5cf260de575947cd2175deda5902cab7127a83a628c72f24cc9aae"
+    },
+    {
+      "from": "src/algorithms/scloud_bridge.c",
+      "to": "vendor/ngcc/kem-35/pqforge/adapter.c",
+      "sha256": "9366dc3940491e40e557f8dcd012a164927fccae1f566c64e372b42e7404dca5"
+    },
+    {
+      "from": "src/algorithms/frost_bridge.c",
+      "to": "vendor/ngcc/kem-20/pqforge/adapter.c",
+      "sha256": "0da3b50c581b826272697776621d48ef34c253b2825425e69a6dca63b23d9302"
+    }
+  ],
+  "deduplicated_inputs": [
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.c",
+      "sha256": "c95e78c4025d7526c6e2443a13735e157e6d0f3fa215b574b37b16ce49264dc6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.h",
+      "sha256": "d950a1821b5664408bd1fe46341aa7badd6f4dd72ba08df771751767c88f66f3"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-128/kem/parameters.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/parameters.h",
+      "sha256": "a05ca5e27be1f6940f14d990867ca1345b8ba8f8e952a83a8642481c89e686eb"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-192/kem/CMakeLists.txt",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/Implementations/Optimized_Implementation/Scloudplus-128/kem/CMakeLists.txt",
+      "sha256": "5271c4477b6b6aee6f5458fb76e83968bb735599d0698efa7c98c597aa15024d"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-192/kem/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.c",
+      "sha256": "c95e78c4025d7526c6e2443a13735e157e6d0f3fa215b574b37b16ce49264dc6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-192/kem/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.h",
+      "sha256": "d950a1821b5664408bd1fe46341aa7badd6f4dd72ba08df771751767c88f66f3"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-192/kem/parameters.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-192/kem/parameters.h",
+      "sha256": "60a5fc2acb6f8755d9ccef6d225e7e1e6a518a638a801382c2df20095ccc3d34"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-256/kem/CMakeLists.txt",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/Implementations/Optimized_Implementation/Scloudplus-128/kem/CMakeLists.txt",
+      "sha256": "5271c4477b6b6aee6f5458fb76e83968bb735599d0698efa7c98c597aa15024d"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-256/kem/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.c",
+      "sha256": "c95e78c4025d7526c6e2443a13735e157e6d0f3fa215b574b37b16ce49264dc6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-256/kem/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.h",
+      "sha256": "d950a1821b5664408bd1fe46341aa7badd6f4dd72ba08df771751767c88f66f3"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-256/kem/parameters.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-256/kem/parameters.h",
+      "sha256": "a6a678c6a7bf7eaca40523933f7a2822e34cedb909a1d21fdbf5bf602ee6c095"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-384/kem/CMakeLists.txt",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/Implementations/Optimized_Implementation/Scloudplus-128/kem/CMakeLists.txt",
+      "sha256": "5271c4477b6b6aee6f5458fb76e83968bb735599d0698efa7c98c597aa15024d"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-384/kem/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.c",
+      "sha256": "c95e78c4025d7526c6e2443a13735e157e6d0f3fa215b574b37b16ce49264dc6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-384/kem/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.h",
+      "sha256": "d950a1821b5664408bd1fe46341aa7badd6f4dd72ba08df771751767c88f66f3"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-384/kem/parameters.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-384/kem/parameters.h",
+      "sha256": "144d8281d14e8aee204f91789bb23fe3d639aa7118810efe622b8dbd7bc8f278"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-512/kem/CMakeLists.txt",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/Implementations/Optimized_Implementation/Scloudplus-128/kem/CMakeLists.txt",
+      "sha256": "5271c4477b6b6aee6f5458fb76e83968bb735599d0698efa7c98c597aa15024d"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-512/kem/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.c",
+      "sha256": "c95e78c4025d7526c6e2443a13735e157e6d0f3fa215b574b37b16ce49264dc6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-512/kem/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.h",
+      "sha256": "d950a1821b5664408bd1fe46341aa7badd6f4dd72ba08df771751767c88f66f3"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Optimized_Implementation/Scloudplus-512/kem/parameters.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-512/kem/parameters.h",
+      "sha256": "9f11b0cfa46ec21fe5a2d27b6998cd789caa4b6a179bf4efcc9be05b9d1cc5d3"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.c",
+      "sha256": "c95e78c4025d7526c6e2443a13735e157e6d0f3fa215b574b37b16ce49264dc6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.h",
+      "sha256": "d950a1821b5664408bd1fe46341aa7badd6f4dd72ba08df771751767c88f66f3"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-128/kem/parameters.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/parameters.h",
+      "sha256": "a05ca5e27be1f6940f14d990867ca1345b8ba8f8e952a83a8642481c89e686eb"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-192/kem/CMakeLists.txt",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/Implementations/Reference_Implementation/Scloudplus-128/kem/CMakeLists.txt",
+      "sha256": "a50e11fb8d5e22244a567c72a836172d982319468dee811df03d527b04902108"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-192/kem/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.c",
+      "sha256": "c95e78c4025d7526c6e2443a13735e157e6d0f3fa215b574b37b16ce49264dc6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-192/kem/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.h",
+      "sha256": "d950a1821b5664408bd1fe46341aa7badd6f4dd72ba08df771751767c88f66f3"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-192/kem/parameters.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-192/kem/parameters.h",
+      "sha256": "60a5fc2acb6f8755d9ccef6d225e7e1e6a518a638a801382c2df20095ccc3d34"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-256/kem/CMakeLists.txt",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/Implementations/Reference_Implementation/Scloudplus-128/kem/CMakeLists.txt",
+      "sha256": "a50e11fb8d5e22244a567c72a836172d982319468dee811df03d527b04902108"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-256/kem/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.c",
+      "sha256": "c95e78c4025d7526c6e2443a13735e157e6d0f3fa215b574b37b16ce49264dc6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-256/kem/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.h",
+      "sha256": "d950a1821b5664408bd1fe46341aa7badd6f4dd72ba08df771751767c88f66f3"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-256/kem/parameters.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-256/kem/parameters.h",
+      "sha256": "a6a678c6a7bf7eaca40523933f7a2822e34cedb909a1d21fdbf5bf602ee6c095"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-384/kem/CMakeLists.txt",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/Implementations/Reference_Implementation/Scloudplus-128/kem/CMakeLists.txt",
+      "sha256": "a50e11fb8d5e22244a567c72a836172d982319468dee811df03d527b04902108"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-384/kem/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.c",
+      "sha256": "c95e78c4025d7526c6e2443a13735e157e6d0f3fa215b574b37b16ce49264dc6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-384/kem/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.h",
+      "sha256": "d950a1821b5664408bd1fe46341aa7badd6f4dd72ba08df771751767c88f66f3"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-384/kem/parameters.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-384/kem/parameters.h",
+      "sha256": "144d8281d14e8aee204f91789bb23fe3d639aa7118810efe622b8dbd7bc8f278"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-512/kem/CMakeLists.txt",
+      "to": "vendor/ngcc/kem-35/pqforge/upstream-notes/Implementations/Reference_Implementation/Scloudplus-128/kem/CMakeLists.txt",
+      "sha256": "a50e11fb8d5e22244a567c72a836172d982319468dee811df03d527b04902108"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-512/kem/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.c",
+      "sha256": "c95e78c4025d7526c6e2443a13735e157e6d0f3fa215b574b37b16ce49264dc6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-512/kem/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-128/kem/KEM_AlgorithmInstance.h",
+      "sha256": "d950a1821b5664408bd1fe46341aa7badd6f4dd72ba08df771751767c88f66f3"
+    },
+    {
+      "from": "vendor/scloud/Implementations/Reference_Implementation/Scloudplus-512/kem/parameters.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/Reference_Implementation/Scloudplus-512/kem/parameters.h",
+      "sha256": "9f11b0cfa46ec21fe5a2d27b6998cd789caa4b6a179bf4efcc9be05b9d1cc5d3"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/api_pkc/KAT_KEM.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/api_pkc/KAT_KEM.c",
+      "sha256": "7db44069411bdaa90f26990e4a64317854450b622b54826c7f10112cde7946eb"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/api_pkc/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/api_pkc/KEM_AlgorithmInstance.c",
+      "sha256": "144b479735b4057c17e95f29f3e47e778ce7ab00b9ac5033aef94df3950fdbc4"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/api_pkc/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/api_pkc/KEM_AlgorithmInstance.h",
+      "sha256": "9676623d7406df0ad9f39789688c270060bb36f79d8b8d6da06c03b04facf44e"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/api_pkc/api_parameters.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/api_pkc/api_parameters.h",
+      "sha256": "8050a38dbfd4648dbd4ed6c0ff95b4f2c847e43d8468f5a0298bd52d5542e3f3"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/api_pkc/drng.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/api_pkc/drng.c",
+      "sha256": "b6225d708c56bf4602dbbb601ac5ed5297fdeab217759dbe985da8062fa00d55"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/api_pkc/drng.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/api_pkc/drng.h",
+      "sha256": "ea65f1063e351cf3e627d0956b5a53217d511b7d9e0aad81b3cb155fab85009d"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/api_pkc/kat_random.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/api_pkc/kat_random.c",
+      "sha256": "24097a890e307c691dc403316ba71b9155d785881ba4ee2aefd5171eeb8ed9c5"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/avx2/aes_aesni.c",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/aes_aesni.c",
+      "sha256": "98c20a5e02745c36b51e7b0d80faed23e97354ccea81149699192630e586730d"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/avx2/avx2_util.h",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/avx2_util.h",
+      "sha256": "e488a2ee1c461655674f5309dd6a63264a9966cfab7f9f9d1fa5ada0eb7b5963"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/avx2/fips202x4.c",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/fips202x4.c",
+      "sha256": "752710ba9cb080b1071b0b659e5a182e57c092115267be9de12cd7e7a257aa1b"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/avx2/fips202x4.h",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/fips202x4.h",
+      "sha256": "0da7a392ded8cb3a03cef300e1b9b60ca112ca1dc81812c6084ff8fe9fd1a99f"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/avx2/hash_sm3_avx2.c",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/hash_sm3_avx2.c",
+      "sha256": "5d1f2c4d3a5513537d6bd737dfe3633f0d14fa19ecc7f6324abd6b3b5a1d8501"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/avx2/keccak4x/KeccakP-1600-times4-SIMD256.c",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/keccak4x/KeccakP-1600-times4-SIMD256.c",
+      "sha256": "a29188e05c33050fd703657ca3f29f9db0478941e4d4864b4a3ca8dd8810810c"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/avx2/keccak4x/KeccakP-1600-times4-SnP.h",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/keccak4x/KeccakP-1600-times4-SnP.h",
+      "sha256": "82b498f8e116b736cd77e1d1665300aa75606b354e02a90cb764c28936c7c0cb"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/avx2/keccak4x/KeccakP-1600-unrolling.macros",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/keccak4x/KeccakP-1600-unrolling.macros",
+      "sha256": "0bf1a7910e7cf01cdb68d2f8f0886cf1ec306ad341f567f7bf9979f812a856df"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/avx2/keccak4x/SIMD256-config.h",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/keccak4x/SIMD256-config.h",
+      "sha256": "2118d0bf6aa447bae934789610f2b1b61c29ed28702d470a64dc6b0d522bdb28"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/avx2/keccak4x/align.h",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/keccak4x/align.h",
+      "sha256": "29890d2fae52e33b0118d011d676e1ad6547875905b0e7e72cef31e07806fc5a"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/avx2/keccak4x/brg_endian.h",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/keccak4x/brg_endian.h",
+      "sha256": "5fbc8e476a28827e0fb764db47b4e94947fd9138cd9f26fce114cbc1ee507aa9"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/avx2/matrix_avx2.c",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/matrix_avx2.c",
+      "sha256": "a11f841be4672a898c37c27eadb904c6ec8e752c8c3a039a78df918b2358f74c"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/avx2/sample_avx2.c",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/sample_avx2.c",
+      "sha256": "fe0f5f39ec20c36cbca554f5c52bb19dcea1256eda96c8a1affdafc10d330699"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/avx2/sm3_avx2.c",
+      "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/sm3_avx2.c",
+      "sha256": "a8b9de42815c5cce12ce0540e132f3ea1cba8c8abf18f8183f92a81dd9f2a1de"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/common/aes.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/common/aes.h",
+      "sha256": "9970175384282e99b9223f0337f283f17bca49d9aa32f629e3626d0b887b4bf7"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/common/encode.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/common/encode.c",
+      "sha256": "6ccdca60a3f6d2952da51971ddd59ba4cca8b90cab54ffa251661f77c040a34a"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/common/hash_aes_shake.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/common/hash_aes_shake.c",
+      "sha256": "8b5f4dd70cb84ba919a06a238cd8e2e8acb34a8d3b47011022d941da720b0a81"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/common/hash_sm3_portable.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/common/hash_sm3_portable.c",
+      "sha256": "b5b5d255ba2265016ee7f647564658df9dec205c59c0b0e47d1e2b446815ae32"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/common/kem.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/common/kem.c",
+      "sha256": "d83572a3a0e59e2237fc98d6f2cd8510bb22146e17b86a367a8b224a2f03b756"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/common/modarith.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/common/modarith.h",
+      "sha256": "8ee3b90b541a052cbdd9882178dc1e4aec0325f03edb276f355207981d0c47a8"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/common/pke.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/common/pke.c",
+      "sha256": "8968d3bd2054ba118b87ba4527637fc7a8a8f97e7d364a167746a55b2a301b0e"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/common/random.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/common/random.c",
+      "sha256": "a40a80760e2438a795bc4478769aac13fe564d6d333e98552d7d8c21ce2c728f"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/common/sample.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/common/sample.c",
+      "sha256": "8b0471d6c1423e1f200e9058c00fd50fff9e962eca542af1658a09895ce623d6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/common/sm3_backend.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/common/sm3_backend.h",
+      "sha256": "03a3f229b9a992c0840483b04787583dd369c9922483dfb5eb95d55fadb26ca6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/common/util.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/common/util.c",
+      "sha256": "25e83dc0bd69a3ef21cd22eab29f37b15e85ca3e92362359370f4ba257bdd284"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/include/encode.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/include/encode.h",
+      "sha256": "38b21152eb3b4f916e8e529a09572ac84019905dfbd12905a3d0e1b4a3f625fd"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/include/hash.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/include/hash.h",
+      "sha256": "860a16ba9794306afc8c64830b3587d0ede4f5be6bbd61e10044a65df3aed7a6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/include/kem.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/include/kem.h",
+      "sha256": "ae5f3bd05fcc2123852ab4aac2b93f46932a9a4b69369de9248b8f55d76e42b3"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/include/matrix.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/include/matrix.h",
+      "sha256": "8aa691f84a9f9f502b2cd402c3c1ca393e3dbd20296f4af57e5921b91f2d947d"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/include/pack.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/include/pack.h",
+      "sha256": "b55cf0f7c921738611e33474354b1a1cf17159ae94637716f2d5fb3e58eebf6e"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/include/pke.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/include/pke.h",
+      "sha256": "47ccd72a098b0a3fca9f7a70641b7faa86e3e3ac3ace9ad8dd28cb06f17ead75"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/include/random.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/include/random.h",
+      "sha256": "92ed4447261c2965d283ebc24a3fb09271fb2cb6ca6fa2762d558ef262213371"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/include/sample.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/include/sample.h",
+      "sha256": "2b133135315c512076f65c2c24d01659a49fc176bf6a0d4c8f857af0993d8e54"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/include/scloudplus_param_common.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/include/scloudplus_param_common.h",
+      "sha256": "742ea81e4335efa7c99d0d0d4afc56edfe461e42ec8bbf306d5b0c01f966dfed"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/include/util.h",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/include/util.h",
+      "sha256": "c65e700f1bebf4de75b19ecf9acf2fb2f3d19570d74229a309cb5480e5005d72"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/neon/aes_armcrypto.c",
+      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/aes_armcrypto.c",
+      "sha256": "c6133e7db08f5100dd3f9e5876bd9b00c49e5735ab8df70b23e5e471e4bb1c84"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/neon/matrix_neon.c",
+      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/matrix_neon.c",
+      "sha256": "8a8536dd7888d89efbc9fdca93674affb29163890609f1b2ee9afd242eda389c"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/neon/matrix_neon_internal.h",
+      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/matrix_neon_internal.h",
+      "sha256": "468db373452a5080a394c7e91ef0fed02a124821212e4749482ea9a21565172c"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/neon/pack_neon.c",
+      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/pack_neon.c",
+      "sha256": "3901eff05b577bc7d8e87ae2d77bc597818e0cf3b91ae6d2dd2438cb7af731a9"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/neon/sample_neon.c",
+      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/sample_neon.c",
+      "sha256": "afd4c5f2f4b7a73486fffcfc4c244c9158eea0bb3606159fc14593026162c738"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/neon/sm3_aarch64.c",
+      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/sm3_aarch64.c",
+      "sha256": "2797289fb0f9564edb0b4cde2a5384f131a10ff59d69217f9a6b390b04776445"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/ref/aes_reference.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/ref/aes_reference.c",
+      "sha256": "48d7b77b546d501fb5632b0767cf0561ee88e18bfbf03e2d62b9cbc9c50465f6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/ref/matrix_reference.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/ref/matrix_reference.c",
+      "sha256": "cade7a620f252c375d7f44b0f323c1d20fc171508a4c2e6c12a1b91bf95263c7"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/ref/pack_reference.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/ref/pack_reference.c",
+      "sha256": "04eaa47ff29a9a9d60d6fd95c82a1de1047b39e5efc2a9aefd504482f3dae0c6"
+    },
+    {
+      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/ref/sm3_reference.c",
+      "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/ref/sm3_reference.c",
+      "sha256": "86956ad3dbbb3962670c9f8dbf102380619dba93eeb3e2ec71fd03c80c6b93a1"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/api_frost128.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/api_frost128.h",
+      "sha256": "3507a006cc4f62537550fa3a7cd4ce4f11d2f04e5cdd7eda4dc687cfad3282f7"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/config.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/config.h",
+      "sha256": "24a50da64da7a4cc437402e26b69c59b5a24c667f1807a92e3e5ba15dbebd9e8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/frost128.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/frost128.c",
+      "sha256": "920143e5891312ba4a729f83a205e4f46720d123a0ba2c43acb6eb18d04cb06c"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/frost_e8.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/frost_e8.h",
+      "sha256": "5805b51da4d45b9ed18d022bbccdf98e646032bbda409fca008e7982cc5d193c"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/frost_macrify.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/frost_macrify.h",
+      "sha256": "c27304ba48e1822b6aeb2b8902c553767522d45f9c7ddb7aa67a1dca57d5aa79"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/frost_macrify_reference.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/frost_macrify_reference.c",
+      "sha256": "24951cf378449277dca7f5c6c8834bb5ddfecfcb29e912810328321f394ac5ba"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/frost_static_assert.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/frost_static_assert.h",
+      "sha256": "1fce9d7aa9f94c63595c2846fbc29c3b0822d8445f643ec0e6a3ec9d44391c40"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/kem.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/kem.c",
+      "sha256": "8d683870b234f6ec4b5020a8b78d6fbf9053fc6093cb3cc99a5e9544f3646da8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/noise.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/noise.c",
+      "sha256": "9c328f66ac9ade8f4a4509545f45ccbeeacf805402ea2df12fe4a4d8fd66671a"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/util.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/Frost/src/util.c",
+      "sha256": "d825495c4840d638f5b5609d5fa5b453a9e6d85258020d2753fb1cf14251e38e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/KAT_KEM.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/KAT_KEM.c",
+      "sha256": "62f3171640bd476e385e506508eeabc11f3e5c0ef411c8869ba0d3f23baad062"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/KEM_AlgorithmInstance.c",
+      "sha256": "8a32cccca9c8c829d9a5e4c0051917cb4cfe64d49b01878cfdc2062d09478b48"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/KEM_AlgorithmInstance.h",
+      "sha256": "82d58a01606fdf3627607309afd38495683a2cc60010c5bd538bd6b997e1d42e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/auxfunc.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/auxfunc.c",
+      "sha256": "9b99c0bb3807c9661938a8aca227132d80ec762f85ebd8f67ea91c6161302b82"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/auxfunc.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/auxfunc.h",
+      "sha256": "44fc920b1ed84e7781711a1f09df8b36b2b3bdadde87281d87a2bd3f10f02175"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/common/aes/aes.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/common/aes/aes.h",
+      "sha256": "357faa769dd9c218ba30b34461e2cfbdd378a0e9164297ea42638736702d543d"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/common/aes/aes_c.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/common/aes/aes_c.c",
+      "sha256": "bd7200d3dde8c1f2a1a21179aebf7fe64c6ea9eb0667bc0a8eb601a8b73e272f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/common/random/random.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/common/random/random.h",
+      "sha256": "1a468c68f8f208ec41de071c67678db59808656a0e8c89d916b0f135320b7282"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/common/sha3/fips202.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/common/sha3/fips202.c",
+      "sha256": "1332037eac85c67dca5ff94861906da33c3ddc8c0c468df46c5f73ce7af58572"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/common/sha3/fips202.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/common/sha3/fips202.h",
+      "sha256": "eb4b7f4bb2e1c4aca1bfc9504ab1795b1981c9903d6a5e4d5b86d3f3a4427952"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/drng.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/drng.c",
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/drng.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/drng.h",
+      "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/randombytes_adapter.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/randombytes_adapter.c",
+      "sha256": "b36b0b292ec48d0f4edad8b2a78fe3244906982a7ac9cdacde3c0b6c7f60b3f8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/test_kem_api.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-128/test_kem_api.c",
+      "sha256": "d42efb7ea97847670c7fbd676afcd7272432b902e86ae29ff6411793af961b84"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/api_frost192.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/api_frost192.h",
+      "sha256": "5296ec9b8b7a1d03a9bd1b70b14fcf5a3c08522a703c9ab0773670a10335315e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/config.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/config.h",
+      "sha256": "24a50da64da7a4cc437402e26b69c59b5a24c667f1807a92e3e5ba15dbebd9e8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/frost192.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/frost192.c",
+      "sha256": "abd846fed7489cc54e0f094cb009256255357d1cffb59b6e9ee78bf2ff1f1e29"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/frost_e8.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/frost_e8.h",
+      "sha256": "5805b51da4d45b9ed18d022bbccdf98e646032bbda409fca008e7982cc5d193c"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/frost_macrify.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/frost_macrify.h",
+      "sha256": "c27304ba48e1822b6aeb2b8902c553767522d45f9c7ddb7aa67a1dca57d5aa79"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/frost_macrify_reference.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/frost_macrify_reference.c",
+      "sha256": "24951cf378449277dca7f5c6c8834bb5ddfecfcb29e912810328321f394ac5ba"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/frost_static_assert.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/frost_static_assert.h",
+      "sha256": "1fce9d7aa9f94c63595c2846fbc29c3b0822d8445f643ec0e6a3ec9d44391c40"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/kem.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/kem.c",
+      "sha256": "8d683870b234f6ec4b5020a8b78d6fbf9053fc6093cb3cc99a5e9544f3646da8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/noise.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/noise.c",
+      "sha256": "9c328f66ac9ade8f4a4509545f45ccbeeacf805402ea2df12fe4a4d8fd66671a"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/util.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/Frost/src/util.c",
+      "sha256": "d825495c4840d638f5b5609d5fa5b453a9e6d85258020d2753fb1cf14251e38e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/KAT_KEM.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/KAT_KEM.c",
+      "sha256": "62f3171640bd476e385e506508eeabc11f3e5c0ef411c8869ba0d3f23baad062"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/KEM_AlgorithmInstance.c",
+      "sha256": "e3ddfdafb733b970bcbb87e122a1cbe954c7142d3c653e1fcfb072de0f96c78d"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/KEM_AlgorithmInstance.h",
+      "sha256": "bd54feb22a77066fcf3ff07f11196edbc5df58b129a73c1b53014e9ea5cafaf1"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/auxfunc.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/auxfunc.c",
+      "sha256": "9b99c0bb3807c9661938a8aca227132d80ec762f85ebd8f67ea91c6161302b82"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/auxfunc.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/auxfunc.h",
+      "sha256": "44fc920b1ed84e7781711a1f09df8b36b2b3bdadde87281d87a2bd3f10f02175"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/common/aes/aes.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/common/aes/aes.h",
+      "sha256": "357faa769dd9c218ba30b34461e2cfbdd378a0e9164297ea42638736702d543d"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/common/aes/aes_c.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/common/aes/aes_c.c",
+      "sha256": "bd7200d3dde8c1f2a1a21179aebf7fe64c6ea9eb0667bc0a8eb601a8b73e272f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/common/random/random.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/common/random/random.h",
+      "sha256": "1a468c68f8f208ec41de071c67678db59808656a0e8c89d916b0f135320b7282"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/common/sha3/fips202.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/common/sha3/fips202.c",
+      "sha256": "1332037eac85c67dca5ff94861906da33c3ddc8c0c468df46c5f73ce7af58572"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/common/sha3/fips202.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/common/sha3/fips202.h",
+      "sha256": "eb4b7f4bb2e1c4aca1bfc9504ab1795b1981c9903d6a5e4d5b86d3f3a4427952"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/drng.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/drng.c",
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/drng.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/drng.h",
+      "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/randombytes_adapter.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/randombytes_adapter.c",
+      "sha256": "b36b0b292ec48d0f4edad8b2a78fe3244906982a7ac9cdacde3c0b6c7f60b3f8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/test_kem_api.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-192/test_kem_api.c",
+      "sha256": "d42efb7ea97847670c7fbd676afcd7272432b902e86ae29ff6411793af961b84"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/api_frost256.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/api_frost256.h",
+      "sha256": "40f6f834c1d5e5e40f614959849083790beb28ff54d866966d18e53b72c7bb72"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/config.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/config.h",
+      "sha256": "24a50da64da7a4cc437402e26b69c59b5a24c667f1807a92e3e5ba15dbebd9e8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/frost256.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/frost256.c",
+      "sha256": "d6382cb143fd20c6be617d436cd92dcf6f7b33e485707d62ef04f6728c71f462"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/frost_e8.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/frost_e8.h",
+      "sha256": "5805b51da4d45b9ed18d022bbccdf98e646032bbda409fca008e7982cc5d193c"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/frost_macrify.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/frost_macrify.h",
+      "sha256": "c27304ba48e1822b6aeb2b8902c553767522d45f9c7ddb7aa67a1dca57d5aa79"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/frost_macrify_reference.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/frost_macrify_reference.c",
+      "sha256": "24951cf378449277dca7f5c6c8834bb5ddfecfcb29e912810328321f394ac5ba"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/frost_static_assert.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/frost_static_assert.h",
+      "sha256": "1fce9d7aa9f94c63595c2846fbc29c3b0822d8445f643ec0e6a3ec9d44391c40"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/kem.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/kem.c",
+      "sha256": "8d683870b234f6ec4b5020a8b78d6fbf9053fc6093cb3cc99a5e9544f3646da8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/noise.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/noise.c",
+      "sha256": "9c328f66ac9ade8f4a4509545f45ccbeeacf805402ea2df12fe4a4d8fd66671a"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/util.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/Frost/src/util.c",
+      "sha256": "d825495c4840d638f5b5609d5fa5b453a9e6d85258020d2753fb1cf14251e38e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/KAT_KEM.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/KAT_KEM.c",
+      "sha256": "62f3171640bd476e385e506508eeabc11f3e5c0ef411c8869ba0d3f23baad062"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/KEM_AlgorithmInstance.c",
+      "sha256": "f8243063f3da31b98290e29dda56b22668bcce9838e5c015a2527598bfc89745"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/KEM_AlgorithmInstance.h",
+      "sha256": "2976ab746930e87637b82cb101fee4e7972d1d4cc4123ee6dc1e745a0a40083b"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/auxfunc.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/auxfunc.c",
+      "sha256": "9b99c0bb3807c9661938a8aca227132d80ec762f85ebd8f67ea91c6161302b82"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/auxfunc.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/auxfunc.h",
+      "sha256": "44fc920b1ed84e7781711a1f09df8b36b2b3bdadde87281d87a2bd3f10f02175"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/common/aes/aes.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/common/aes/aes.h",
+      "sha256": "357faa769dd9c218ba30b34461e2cfbdd378a0e9164297ea42638736702d543d"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/common/aes/aes_c.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/common/aes/aes_c.c",
+      "sha256": "bd7200d3dde8c1f2a1a21179aebf7fe64c6ea9eb0667bc0a8eb601a8b73e272f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/common/random/random.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/common/random/random.h",
+      "sha256": "1a468c68f8f208ec41de071c67678db59808656a0e8c89d916b0f135320b7282"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/common/sha3/fips202.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/common/sha3/fips202.c",
+      "sha256": "1332037eac85c67dca5ff94861906da33c3ddc8c0c468df46c5f73ce7af58572"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/common/sha3/fips202.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/common/sha3/fips202.h",
+      "sha256": "eb4b7f4bb2e1c4aca1bfc9504ab1795b1981c9903d6a5e4d5b86d3f3a4427952"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/drng.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/drng.c",
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/drng.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/drng.h",
+      "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/randombytes_adapter.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/randombytes_adapter.c",
+      "sha256": "b36b0b292ec48d0f4edad8b2a78fe3244906982a7ac9cdacde3c0b6c7f60b3f8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/test_kem_api.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-256/test_kem_api.c",
+      "sha256": "d42efb7ea97847670c7fbd676afcd7272432b902e86ae29ff6411793af961b84"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/api_frost384.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/api_frost384.h",
+      "sha256": "94f62e6133ce416cab7a39bffaff78bc4ff4952554006f20938bc7374884b9c3"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/config.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/config.h",
+      "sha256": "24a50da64da7a4cc437402e26b69c59b5a24c667f1807a92e3e5ba15dbebd9e8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/frost384.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/frost384.c",
+      "sha256": "c42f90194263e40b5309756e71249ff179043650ff04dba141b00ed08283d7c9"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/frost_e8.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/frost_e8.h",
+      "sha256": "5805b51da4d45b9ed18d022bbccdf98e646032bbda409fca008e7982cc5d193c"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/frost_macrify.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/frost_macrify.h",
+      "sha256": "c27304ba48e1822b6aeb2b8902c553767522d45f9c7ddb7aa67a1dca57d5aa79"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/frost_macrify_reference.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/frost_macrify_reference.c",
+      "sha256": "24951cf378449277dca7f5c6c8834bb5ddfecfcb29e912810328321f394ac5ba"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/frost_static_assert.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/frost_static_assert.h",
+      "sha256": "1fce9d7aa9f94c63595c2846fbc29c3b0822d8445f643ec0e6a3ec9d44391c40"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/kem.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/kem.c",
+      "sha256": "8d683870b234f6ec4b5020a8b78d6fbf9053fc6093cb3cc99a5e9544f3646da8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/noise.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/noise.c",
+      "sha256": "9c328f66ac9ade8f4a4509545f45ccbeeacf805402ea2df12fe4a4d8fd66671a"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/util.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/Frost/src/util.c",
+      "sha256": "d825495c4840d638f5b5609d5fa5b453a9e6d85258020d2753fb1cf14251e38e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/KAT_KEM.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/KAT_KEM.c",
+      "sha256": "62f3171640bd476e385e506508eeabc11f3e5c0ef411c8869ba0d3f23baad062"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/KEM_AlgorithmInstance.c",
+      "sha256": "3e9f487b4f3537bdce65daa918bcdde43eb4815e0fe63fee3322cf55894a6c90"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/KEM_AlgorithmInstance.h",
+      "sha256": "ae7d4204c7322096042f5f2a4908e33e4531c45900df3ffe28f9c0968c4749ad"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/auxfunc.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/auxfunc.c",
+      "sha256": "9b99c0bb3807c9661938a8aca227132d80ec762f85ebd8f67ea91c6161302b82"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/auxfunc.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/auxfunc.h",
+      "sha256": "44fc920b1ed84e7781711a1f09df8b36b2b3bdadde87281d87a2bd3f10f02175"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/common/aes/aes.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/common/aes/aes.h",
+      "sha256": "357faa769dd9c218ba30b34461e2cfbdd378a0e9164297ea42638736702d543d"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/common/aes/aes_c.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/common/aes/aes_c.c",
+      "sha256": "bd7200d3dde8c1f2a1a21179aebf7fe64c6ea9eb0667bc0a8eb601a8b73e272f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/common/random/random.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/common/random/random.h",
+      "sha256": "1a468c68f8f208ec41de071c67678db59808656a0e8c89d916b0f135320b7282"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/common/sha3/fips202.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/common/sha3/fips202.c",
+      "sha256": "1332037eac85c67dca5ff94861906da33c3ddc8c0c468df46c5f73ce7af58572"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/common/sha3/fips202.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/common/sha3/fips202.h",
+      "sha256": "eb4b7f4bb2e1c4aca1bfc9504ab1795b1981c9903d6a5e4d5b86d3f3a4427952"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/drng.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/drng.c",
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/drng.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/drng.h",
+      "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/randombytes_adapter.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/randombytes_adapter.c",
+      "sha256": "b36b0b292ec48d0f4edad8b2a78fe3244906982a7ac9cdacde3c0b6c7f60b3f8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/test_kem_api.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-384/test_kem_api.c",
+      "sha256": "d42efb7ea97847670c7fbd676afcd7272432b902e86ae29ff6411793af961b84"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/api_frost512.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/api_frost512.h",
+      "sha256": "f7437c0e56bf35627f4846bba14101a4948f2e8df1541800fb8147cef98c8918"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/config.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/config.h",
+      "sha256": "24a50da64da7a4cc437402e26b69c59b5a24c667f1807a92e3e5ba15dbebd9e8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/frost512.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/frost512.c",
+      "sha256": "76365aa79cb008e5a23ff999a1332f5fc454db9d5ca9ae4c79f83d8645bb0d8a"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/frost_e8.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/frost_e8.h",
+      "sha256": "5805b51da4d45b9ed18d022bbccdf98e646032bbda409fca008e7982cc5d193c"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/frost_macrify.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/frost_macrify.h",
+      "sha256": "c27304ba48e1822b6aeb2b8902c553767522d45f9c7ddb7aa67a1dca57d5aa79"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/frost_macrify_reference.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/frost_macrify_reference.c",
+      "sha256": "24951cf378449277dca7f5c6c8834bb5ddfecfcb29e912810328321f394ac5ba"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/frost_static_assert.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/frost_static_assert.h",
+      "sha256": "1fce9d7aa9f94c63595c2846fbc29c3b0822d8445f643ec0e6a3ec9d44391c40"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/kem.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/kem.c",
+      "sha256": "8d683870b234f6ec4b5020a8b78d6fbf9053fc6093cb3cc99a5e9544f3646da8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/noise.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/noise.c",
+      "sha256": "9c328f66ac9ade8f4a4509545f45ccbeeacf805402ea2df12fe4a4d8fd66671a"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/util.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/Frost/src/util.c",
+      "sha256": "d825495c4840d638f5b5609d5fa5b453a9e6d85258020d2753fb1cf14251e38e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/KAT_KEM.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/KAT_KEM.c",
+      "sha256": "62f3171640bd476e385e506508eeabc11f3e5c0ef411c8869ba0d3f23baad062"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/KEM_AlgorithmInstance.c",
+      "sha256": "4f7ced12681d7cdce980dfe36f21a42af7976fe54836bf9e86f6cf805a5afdd8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/KEM_AlgorithmInstance.h",
+      "sha256": "2d067ac2ef9798503c3eb6d47b132f1faa7c62808fcc00e9b3181d40136f9c0a"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/auxfunc.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/auxfunc.c",
+      "sha256": "9b99c0bb3807c9661938a8aca227132d80ec762f85ebd8f67ea91c6161302b82"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/auxfunc.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/auxfunc.h",
+      "sha256": "44fc920b1ed84e7781711a1f09df8b36b2b3bdadde87281d87a2bd3f10f02175"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/common/aes/aes.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/common/aes/aes.h",
+      "sha256": "357faa769dd9c218ba30b34461e2cfbdd378a0e9164297ea42638736702d543d"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/common/aes/aes_c.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/common/aes/aes_c.c",
+      "sha256": "bd7200d3dde8c1f2a1a21179aebf7fe64c6ea9eb0667bc0a8eb601a8b73e272f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/common/random/random.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/common/random/random.h",
+      "sha256": "1a468c68f8f208ec41de071c67678db59808656a0e8c89d916b0f135320b7282"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/common/sha3/fips202.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/common/sha3/fips202.c",
+      "sha256": "1332037eac85c67dca5ff94861906da33c3ddc8c0c468df46c5f73ce7af58572"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/common/sha3/fips202.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/common/sha3/fips202.h",
+      "sha256": "eb4b7f4bb2e1c4aca1bfc9504ab1795b1981c9903d6a5e4d5b86d3f3a4427952"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/drng.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/drng.c",
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/drng.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/drng.h",
+      "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/randombytes_adapter.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/randombytes_adapter.c",
+      "sha256": "b36b0b292ec48d0f4edad8b2a78fe3244906982a7ac9cdacde3c0b6c7f60b3f8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/test_kem_api.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-512/test_kem_api.c",
+      "sha256": "d42efb7ea97847670c7fbd676afcd7272432b902e86ae29ff6411793af961b84"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/api_frostcc128.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/api_frostcc128.h",
+      "sha256": "382df8c037d10e5ee64f4d7dbb3b39283538a1e84345de815dcae13c0967047b"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/config.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/config.h",
+      "sha256": "cb6d79821c45154cb89be3f1ad4149c8f3fcfa8e3d53e10a067f1c6079579c56"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/frost_e8.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/frost_e8.h",
+      "sha256": "66648a07288d590038abec2349a34c99b275403775d08551e528e4c9a31ffc90"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/frost_macrify.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/frost_macrify.h",
+      "sha256": "ebb7afe8486112288ee37461f2d12e5486e4095b277db32d01dfc2f498fd6cfc"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/frost_macrify_reference.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/frost_macrify_reference.c",
+      "sha256": "24951cf378449277dca7f5c6c8834bb5ddfecfcb29e912810328321f394ac5ba"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/frost_static_assert.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/frost_static_assert.h",
+      "sha256": "1fce9d7aa9f94c63595c2846fbc29c3b0822d8445f643ec0e6a3ec9d44391c40"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/frostcc128.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/frostcc128.c",
+      "sha256": "9158c5f1b9d6775839c6c76a6f93c13213bf5f02d3a890ff777f855b758bb4fa"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/kem.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/kem.c",
+      "sha256": "8d683870b234f6ec4b5020a8b78d6fbf9053fc6093cb3cc99a5e9544f3646da8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/noise.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/noise.c",
+      "sha256": "7e315a3b580f050ea7c2aedae5137667301169fac38d57d2f3c23c5e8dbb5a0a"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/util.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/Frost-CC/src/util.c",
+      "sha256": "a2ebb4cf971df59c847c900f8d373f224a956c69e3bc10043cbaffaaafb64358"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/KAT_KEM.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/KAT_KEM.c",
+      "sha256": "da2bd0eac6514893169b02f556f24b0c6660fd300e1ee4258bb9b672ca2e8c64"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/KEM_AlgorithmInstance.c",
+      "sha256": "f3f1c7fbb1a5dc94af7b5455b66b7de2b51576c50c78030c0a7e811bb9d571b0"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/KEM_AlgorithmInstance.h",
+      "sha256": "e512f5113aa9e7f73ab251551b22ff15298403f34e929a1c9d367374c08ab569"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/api.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/api.h",
+      "sha256": "f24f4532aef08edf5a9c2d7b80b832492b066e3ca15fe7f8d74506594acde5eb"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/auxfunc.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/auxfunc.c",
+      "sha256": "272a5f2966d7113bff6cbf659bca8b8342c9ebc4606aff139590d389569ff297"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/auxfunc.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/auxfunc.h",
+      "sha256": "9d8184702a5027f70ddf22d9d0c8c0303798ec5b85277bc55fca3ed2ce7be677"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/common/aes/aes.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/common/aes/aes.h",
+      "sha256": "357faa769dd9c218ba30b34461e2cfbdd378a0e9164297ea42638736702d543d"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/common/aes/aes_c.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/common/aes/aes_c.c",
+      "sha256": "6b92b6aefcf175a290fd50d45a72a558a72c0be9be6842a9a6d00808a4c4744f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/common/random/random.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/common/random/random.h",
+      "sha256": "88ff743cf98afbde6e6747359fd0c738e5f8cee2dc3f5a39ec7a3cf2aa3569f9"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/common/sha3/fips202.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/common/sha3/fips202.c",
+      "sha256": "1332037eac85c67dca5ff94861906da33c3ddc8c0c468df46c5f73ce7af58572"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/common/sha3/fips202.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/common/sha3/fips202.h",
+      "sha256": "eb4b7f4bb2e1c4aca1bfc9504ab1795b1981c9903d6a5e4d5b86d3f3a4427952"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/drng.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/drng.c",
+      "sha256": "7edcbaeb2c8eea538aa95d6152a91f6d140b30aa7fee6fc8131a9c04ef1b785f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/drng.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/drng.h",
+      "sha256": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/kem.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/kem.h",
+      "sha256": "9b42c5ce903a0f9b00ad878a82e44a62c73d941ac143363047153075fd96f44e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/params.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/params.h",
+      "sha256": "e6f2fb83afeee86ecaf98e3cdcfcd7b28012163267e2c89ba414c4b944e8636c"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/randombytes_adapter.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/randombytes_adapter.c",
+      "sha256": "b36b0b292ec48d0f4edad8b2a78fe3244906982a7ac9cdacde3c0b6c7f60b3f8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/test_kem_api.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-128/test_kem_api.c",
+      "sha256": "d42efb7ea97847670c7fbd676afcd7272432b902e86ae29ff6411793af961b84"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/api_frostcc192.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/api_frostcc192.h",
+      "sha256": "b9f146ea60aa0b6fa09afea2085b47160bd77c8c4c37fab33b536cd65410197b"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/config.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/config.h",
+      "sha256": "cb6d79821c45154cb89be3f1ad4149c8f3fcfa8e3d53e10a067f1c6079579c56"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/frost_e8.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/frost_e8.h",
+      "sha256": "66648a07288d590038abec2349a34c99b275403775d08551e528e4c9a31ffc90"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/frost_macrify.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/frost_macrify.h",
+      "sha256": "ebb7afe8486112288ee37461f2d12e5486e4095b277db32d01dfc2f498fd6cfc"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/frost_macrify_reference.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/frost_macrify_reference.c",
+      "sha256": "24951cf378449277dca7f5c6c8834bb5ddfecfcb29e912810328321f394ac5ba"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/frost_static_assert.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/frost_static_assert.h",
+      "sha256": "1fce9d7aa9f94c63595c2846fbc29c3b0822d8445f643ec0e6a3ec9d44391c40"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/frostcc192.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/frostcc192.c",
+      "sha256": "9802103c5ffcbb6284dd5e41eb517bbd7999c651c4b88a6e46fe18a947bee071"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/kem.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/kem.c",
+      "sha256": "8d683870b234f6ec4b5020a8b78d6fbf9053fc6093cb3cc99a5e9544f3646da8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/noise.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/noise.c",
+      "sha256": "7e315a3b580f050ea7c2aedae5137667301169fac38d57d2f3c23c5e8dbb5a0a"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/util.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/Frost-CC/src/util.c",
+      "sha256": "a2ebb4cf971df59c847c900f8d373f224a956c69e3bc10043cbaffaaafb64358"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/KAT_KEM.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/KAT_KEM.c",
+      "sha256": "da2bd0eac6514893169b02f556f24b0c6660fd300e1ee4258bb9b672ca2e8c64"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/KEM_AlgorithmInstance.c",
+      "sha256": "e6e18c3235104a15917a9f5dec61568397af37b3623136153e62bf92ae1ee09b"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/KEM_AlgorithmInstance.h",
+      "sha256": "e8055431b74991cb89034e0a40f8db770507ce892274d0ab566dce952d09810a"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/api.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/api.h",
+      "sha256": "5fae5aef5d86878b84f091a0cc76d2165b3583f7a57b980f947ff1ce34e0c5de"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/auxfunc.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/auxfunc.c",
+      "sha256": "272a5f2966d7113bff6cbf659bca8b8342c9ebc4606aff139590d389569ff297"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/auxfunc.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/auxfunc.h",
+      "sha256": "9d8184702a5027f70ddf22d9d0c8c0303798ec5b85277bc55fca3ed2ce7be677"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/common/aes/aes.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/common/aes/aes.h",
+      "sha256": "357faa769dd9c218ba30b34461e2cfbdd378a0e9164297ea42638736702d543d"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/common/aes/aes_c.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/common/aes/aes_c.c",
+      "sha256": "6b92b6aefcf175a290fd50d45a72a558a72c0be9be6842a9a6d00808a4c4744f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/common/random/random.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/common/random/random.h",
+      "sha256": "88ff743cf98afbde6e6747359fd0c738e5f8cee2dc3f5a39ec7a3cf2aa3569f9"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/common/sha3/fips202.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/common/sha3/fips202.c",
+      "sha256": "1332037eac85c67dca5ff94861906da33c3ddc8c0c468df46c5f73ce7af58572"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/common/sha3/fips202.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/common/sha3/fips202.h",
+      "sha256": "eb4b7f4bb2e1c4aca1bfc9504ab1795b1981c9903d6a5e4d5b86d3f3a4427952"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/drng.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/drng.c",
+      "sha256": "7edcbaeb2c8eea538aa95d6152a91f6d140b30aa7fee6fc8131a9c04ef1b785f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/drng.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/drng.h",
+      "sha256": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/kem.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/kem.h",
+      "sha256": "9b42c5ce903a0f9b00ad878a82e44a62c73d941ac143363047153075fd96f44e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/params.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/params.h",
+      "sha256": "a4fb76755c48349cad2a8a3639f77176a5c21f0380bd4f6d72f56cd3f8324eca"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/randombytes_adapter.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/randombytes_adapter.c",
+      "sha256": "b36b0b292ec48d0f4edad8b2a78fe3244906982a7ac9cdacde3c0b6c7f60b3f8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/test_kem_api.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-192/test_kem_api.c",
+      "sha256": "d42efb7ea97847670c7fbd676afcd7272432b902e86ae29ff6411793af961b84"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/api_frostcc256.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/api_frostcc256.h",
+      "sha256": "f29ebb71a45cab1782348a4e7fdea4f04c534e2274e4f566118e28bc7f851578"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/config.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/config.h",
+      "sha256": "cb6d79821c45154cb89be3f1ad4149c8f3fcfa8e3d53e10a067f1c6079579c56"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/frost_e8.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/frost_e8.h",
+      "sha256": "66648a07288d590038abec2349a34c99b275403775d08551e528e4c9a31ffc90"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/frost_macrify.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/frost_macrify.h",
+      "sha256": "ebb7afe8486112288ee37461f2d12e5486e4095b277db32d01dfc2f498fd6cfc"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/frost_macrify_reference.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/frost_macrify_reference.c",
+      "sha256": "24951cf378449277dca7f5c6c8834bb5ddfecfcb29e912810328321f394ac5ba"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/frost_static_assert.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/frost_static_assert.h",
+      "sha256": "1fce9d7aa9f94c63595c2846fbc29c3b0822d8445f643ec0e6a3ec9d44391c40"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/frostcc256.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/frostcc256.c",
+      "sha256": "96d4f3056cf7c0e7957c6c1172ea66d88ca418cdd6d59ea7e21a9aa933f4e45e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/kem.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/kem.c",
+      "sha256": "8d683870b234f6ec4b5020a8b78d6fbf9053fc6093cb3cc99a5e9544f3646da8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/noise.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/noise.c",
+      "sha256": "7e315a3b580f050ea7c2aedae5137667301169fac38d57d2f3c23c5e8dbb5a0a"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/util.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/Frost-CC/src/util.c",
+      "sha256": "a2ebb4cf971df59c847c900f8d373f224a956c69e3bc10043cbaffaaafb64358"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/KAT_KEM.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/KAT_KEM.c",
+      "sha256": "da2bd0eac6514893169b02f556f24b0c6660fd300e1ee4258bb9b672ca2e8c64"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/KEM_AlgorithmInstance.c",
+      "sha256": "b81c128ceec94b903f11727135534d1ff312562b8460f3bfe48503a7f592f020"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/KEM_AlgorithmInstance.h",
+      "sha256": "abda1fc8b9d442a79c66d49ef97216e888bef6d361023a877af5bca45680fd6c"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/api.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/api.h",
+      "sha256": "2eadac8d773fd94503681397fa7108d5d9e2c7c37a9691121e7ae699b2004415"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/auxfunc.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/auxfunc.c",
+      "sha256": "272a5f2966d7113bff6cbf659bca8b8342c9ebc4606aff139590d389569ff297"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/auxfunc.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/auxfunc.h",
+      "sha256": "9d8184702a5027f70ddf22d9d0c8c0303798ec5b85277bc55fca3ed2ce7be677"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/common/aes/aes.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/common/aes/aes.h",
+      "sha256": "357faa769dd9c218ba30b34461e2cfbdd378a0e9164297ea42638736702d543d"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/common/aes/aes_c.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/common/aes/aes_c.c",
+      "sha256": "6b92b6aefcf175a290fd50d45a72a558a72c0be9be6842a9a6d00808a4c4744f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/common/random/random.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/common/random/random.h",
+      "sha256": "88ff743cf98afbde6e6747359fd0c738e5f8cee2dc3f5a39ec7a3cf2aa3569f9"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/common/sha3/fips202.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/common/sha3/fips202.c",
+      "sha256": "1332037eac85c67dca5ff94861906da33c3ddc8c0c468df46c5f73ce7af58572"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/common/sha3/fips202.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/common/sha3/fips202.h",
+      "sha256": "eb4b7f4bb2e1c4aca1bfc9504ab1795b1981c9903d6a5e4d5b86d3f3a4427952"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/drng.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/drng.c",
+      "sha256": "7edcbaeb2c8eea538aa95d6152a91f6d140b30aa7fee6fc8131a9c04ef1b785f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/drng.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/drng.h",
+      "sha256": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/kem.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/kem.h",
+      "sha256": "9b42c5ce903a0f9b00ad878a82e44a62c73d941ac143363047153075fd96f44e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/params.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/params.h",
+      "sha256": "95a238006ea9997325424e98216d335a601536e66c2bcc3514c7ca3ef881f851"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/randombytes_adapter.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/randombytes_adapter.c",
+      "sha256": "b36b0b292ec48d0f4edad8b2a78fe3244906982a7ac9cdacde3c0b6c7f60b3f8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/test_kem_api.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-256/test_kem_api.c",
+      "sha256": "d42efb7ea97847670c7fbd676afcd7272432b902e86ae29ff6411793af961b84"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/api_frostcc384.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/api_frostcc384.h",
+      "sha256": "400e04ed0edd29c9e975c012276da04d5bf2f9f4af32145fad8a483c4c3b7900"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/config.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/config.h",
+      "sha256": "cb6d79821c45154cb89be3f1ad4149c8f3fcfa8e3d53e10a067f1c6079579c56"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/frost_e8.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/frost_e8.h",
+      "sha256": "66648a07288d590038abec2349a34c99b275403775d08551e528e4c9a31ffc90"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/frost_macrify.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/frost_macrify.h",
+      "sha256": "ebb7afe8486112288ee37461f2d12e5486e4095b277db32d01dfc2f498fd6cfc"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/frost_macrify_reference.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/frost_macrify_reference.c",
+      "sha256": "24951cf378449277dca7f5c6c8834bb5ddfecfcb29e912810328321f394ac5ba"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/frost_static_assert.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/frost_static_assert.h",
+      "sha256": "1fce9d7aa9f94c63595c2846fbc29c3b0822d8445f643ec0e6a3ec9d44391c40"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/frostcc384.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/frostcc384.c",
+      "sha256": "de1c20cc982fdbac8c1164be81aa1bdb72fc34cd3860974abc262d1a29a27656"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/kem.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/kem.c",
+      "sha256": "c686238666849ca9f03a2f06320046a098e9bc12d4a37700c387a80549066f98"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/noise.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/noise.c",
+      "sha256": "7e315a3b580f050ea7c2aedae5137667301169fac38d57d2f3c23c5e8dbb5a0a"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/util.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/Frost-CC/src/util.c",
+      "sha256": "a2ebb4cf971df59c847c900f8d373f224a956c69e3bc10043cbaffaaafb64358"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/KAT_KEM.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/KAT_KEM.c",
+      "sha256": "da2bd0eac6514893169b02f556f24b0c6660fd300e1ee4258bb9b672ca2e8c64"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/KEM_AlgorithmInstance.c",
+      "sha256": "fa4109333b5aeb32e470c91f537efcb903e0a397cc84d3bfd5373dbc7e457744"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/KEM_AlgorithmInstance.h",
+      "sha256": "76679264e0a5f3459ad197d5fb21ce656d42f9f64c6c688717c433b07d4f6e7f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/api.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/api.h",
+      "sha256": "aa013082a55e156fdd3def95cf0108108f1797232dea743514dcfbfdc41beea7"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/auxfunc.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/auxfunc.c",
+      "sha256": "272a5f2966d7113bff6cbf659bca8b8342c9ebc4606aff139590d389569ff297"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/auxfunc.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/auxfunc.h",
+      "sha256": "9d8184702a5027f70ddf22d9d0c8c0303798ec5b85277bc55fca3ed2ce7be677"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/common/aes/aes.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/common/aes/aes.h",
+      "sha256": "357faa769dd9c218ba30b34461e2cfbdd378a0e9164297ea42638736702d543d"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/common/aes/aes_c.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/common/aes/aes_c.c",
+      "sha256": "6b92b6aefcf175a290fd50d45a72a558a72c0be9be6842a9a6d00808a4c4744f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/common/random/random.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/common/random/random.h",
+      "sha256": "88ff743cf98afbde6e6747359fd0c738e5f8cee2dc3f5a39ec7a3cf2aa3569f9"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/common/sha3/fips202.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/common/sha3/fips202.c",
+      "sha256": "1332037eac85c67dca5ff94861906da33c3ddc8c0c468df46c5f73ce7af58572"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/common/sha3/fips202.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/common/sha3/fips202.h",
+      "sha256": "eb4b7f4bb2e1c4aca1bfc9504ab1795b1981c9903d6a5e4d5b86d3f3a4427952"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/drng.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/drng.c",
+      "sha256": "7edcbaeb2c8eea538aa95d6152a91f6d140b30aa7fee6fc8131a9c04ef1b785f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/drng.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/drng.h",
+      "sha256": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/kem.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/kem.h",
+      "sha256": "9b42c5ce903a0f9b00ad878a82e44a62c73d941ac143363047153075fd96f44e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/params.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/params.h",
+      "sha256": "b61280aaa795d4b0955e457ed266d40ca86cdc54a9fa10b5c3f38eabe8a526b1"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/randombytes_adapter.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/randombytes_adapter.c",
+      "sha256": "b36b0b292ec48d0f4edad8b2a78fe3244906982a7ac9cdacde3c0b6c7f60b3f8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/test_kem_api.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-384/test_kem_api.c",
+      "sha256": "d42efb7ea97847670c7fbd676afcd7272432b902e86ae29ff6411793af961b84"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/api_frostcc512.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/api_frostcc512.h",
+      "sha256": "0edf9d888e29e30ae088a3818d662a0d8786b82bd2192ee41b53e5997ea250c6"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/config.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/config.h",
+      "sha256": "cb6d79821c45154cb89be3f1ad4149c8f3fcfa8e3d53e10a067f1c6079579c56"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/frost_e8.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/frost_e8.h",
+      "sha256": "66648a07288d590038abec2349a34c99b275403775d08551e528e4c9a31ffc90"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/frost_macrify.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/frost_macrify.h",
+      "sha256": "ebb7afe8486112288ee37461f2d12e5486e4095b277db32d01dfc2f498fd6cfc"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/frost_macrify_reference.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/frost_macrify_reference.c",
+      "sha256": "24951cf378449277dca7f5c6c8834bb5ddfecfcb29e912810328321f394ac5ba"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/frost_static_assert.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/frost_static_assert.h",
+      "sha256": "1fce9d7aa9f94c63595c2846fbc29c3b0822d8445f643ec0e6a3ec9d44391c40"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/frostcc512.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/frostcc512.c",
+      "sha256": "0bf810278d413ce31f1c69dd279c2576a58aae8f3c6ba8b80b7ed920fe26d289"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/kem.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/kem.c",
+      "sha256": "c686238666849ca9f03a2f06320046a098e9bc12d4a37700c387a80549066f98"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/noise.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/noise.c",
+      "sha256": "7e315a3b580f050ea7c2aedae5137667301169fac38d57d2f3c23c5e8dbb5a0a"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/util.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/Frost-CC/src/util.c",
+      "sha256": "a2ebb4cf971df59c847c900f8d373f224a956c69e3bc10043cbaffaaafb64358"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/KAT_KEM.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/KAT_KEM.c",
+      "sha256": "da2bd0eac6514893169b02f556f24b0c6660fd300e1ee4258bb9b672ca2e8c64"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/KEM_AlgorithmInstance.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/KEM_AlgorithmInstance.c",
+      "sha256": "8d48992cf608c5a0bd1ac56d115a5d2a0cc909edccfdbde663077fed1cabc702"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/KEM_AlgorithmInstance.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/KEM_AlgorithmInstance.h",
+      "sha256": "7bfc52983e5415d8a68770823e7d5a502824e246b2cd78cdcfa846ba8ef0a936"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/api.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/api.h",
+      "sha256": "8cc9a81e13669f9f3f84258949353d3b4d1d61cdb4e36e541eb01e84c79e3055"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/auxfunc.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/auxfunc.c",
+      "sha256": "272a5f2966d7113bff6cbf659bca8b8342c9ebc4606aff139590d389569ff297"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/auxfunc.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/auxfunc.h",
+      "sha256": "9d8184702a5027f70ddf22d9d0c8c0303798ec5b85277bc55fca3ed2ce7be677"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/common/aes/aes.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/common/aes/aes.h",
+      "sha256": "357faa769dd9c218ba30b34461e2cfbdd378a0e9164297ea42638736702d543d"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/common/aes/aes_c.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/common/aes/aes_c.c",
+      "sha256": "6b92b6aefcf175a290fd50d45a72a558a72c0be9be6842a9a6d00808a4c4744f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/common/random/random.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/common/random/random.h",
+      "sha256": "88ff743cf98afbde6e6747359fd0c738e5f8cee2dc3f5a39ec7a3cf2aa3569f9"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/common/sha3/fips202.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/common/sha3/fips202.c",
+      "sha256": "1332037eac85c67dca5ff94861906da33c3ddc8c0c468df46c5f73ce7af58572"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/common/sha3/fips202.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/common/sha3/fips202.h",
+      "sha256": "eb4b7f4bb2e1c4aca1bfc9504ab1795b1981c9903d6a5e4d5b86d3f3a4427952"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/drng.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/drng.c",
+      "sha256": "7edcbaeb2c8eea538aa95d6152a91f6d140b30aa7fee6fc8131a9c04ef1b785f"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/drng.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/drng.h",
+      "sha256": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/kem.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/kem.h",
+      "sha256": "9b42c5ce903a0f9b00ad878a82e44a62c73d941ac143363047153075fd96f44e"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/params.h",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/params.h",
+      "sha256": "e06a1a9ecb0023b870b1b24fecbcb3830379da2ed6d5b4c59686a5ae90d42bb1"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/randombytes_adapter.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/randombytes_adapter.c",
+      "sha256": "b36b0b292ec48d0f4edad8b2a78fe3244906982a7ac9cdacde3c0b6c7f60b3f8"
+    },
+    {
+      "from": "vendor/frost/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/test_kem_api.c",
+      "to": "vendor/ngcc/kem-20/Implementations/Reference_Implementation/MAMBA-Frost-CC-512/test_kem_api.c",
+      "sha256": "d42efb7ea97847670c7fbd676afcd7272432b902e86ae29ff6411793af961b84"
+    },
+    {
+      "from": "vendor/frost/kem-20/kat.sha256",
+      "to": "vendor/ngcc/kem-20/kat.sha256",
+      "sha256": "eb33f0dfe8517a26b9a5ea59ecd83e802471559f798276890a11b04c6db543ba"
+    }
+  ]
+}

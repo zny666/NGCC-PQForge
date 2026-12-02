@@ -9,6 +9,7 @@ import math
 import pathlib
 import statistics
 import subprocess
+from source_snapshot import integrated_source_paths
 
 
 def run(*args):
@@ -30,7 +31,7 @@ def main():
         parser.error("--provider-path requires --api evp")
     binary = args.binary.resolve(strict=True)
     root = pathlib.Path(__file__).resolve().parent.parent
-    sources = [root / "CMakeLists.txt"]
+    sources = [root / "CMakeLists.txt", *integrated_source_paths(root)]
     for directory in ("src", "include", "tests", "tools", "cmake", "examples", "integrations"):
         sources.extend(p for p in (root / directory).rglob("*") if p.is_file()
                        and p.suffix in {".c", ".h", ".py", ".txt", ".in"})

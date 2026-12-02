@@ -14,6 +14,7 @@ import tempfile
 from benchmark_all import (THREAD_KEYS, pause_repairs, resume, run_command, sha, write,
                            performance_exclusions, module_performance_exclusions)
 from benchmark_ngcc import prepare_cpu_binding
+from source_snapshot import integrated_source_paths
 from generate_performance_comparison import (ARCHITECTURES, SIMD_ARCHITECTURES,
                                              candidate_id, stats)
 
@@ -194,8 +195,8 @@ def main():
     libraries = [p for p in (build / "lib").glob("*") if p.is_file() and p.suffix in (".so", ".dylib")]
     if args.api == "evp":
         libraries += list(args.provider_path.glob("pqforge.*"))
-    source_paths = [ROOT / "CMakeLists.txt", ROOT / "vendor/ngcc/upstream.json"]
-    for directory in ("src", "include", "tools", "vendor/scloud", "vendor/frost"):
+    source_paths = [ROOT / "CMakeLists.txt", *integrated_source_paths(ROOT)]
+    for directory in ("src", "include", "tools"):
         source_paths += [p for p in (ROOT / directory).rglob("*")
                          if p.is_file() and p.suffix in (".c", ".h", ".py")]
     document = {"schema": 1, "mode": args.mode, "status": "running",

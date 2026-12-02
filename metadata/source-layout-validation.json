@@ -1,0 +1,35 @@
+{
+  "scope": "Source relocation, architecture segregation, selected reference rebuilds and framework compatibility",
+  "architecture": "aarch64",
+  "algorithm_computation_changes": false,
+  "snapshots": {
+    "ngcc": {"verified_inputs": 26529},
+    "ngcc-opt-aarch64": {"verified_inputs": 7},
+    "ngcc-opt-x86_64": {"verified_inputs": 15},
+    "ngcc-opt-rva23": {"implementation": "pending"}
+  },
+  "preserved_relocations": 44,
+  "byte_identical_deduplications": 346,
+  "framework_ctest": {"passed": 14, "total": 14},
+  "scalar_only_without_frost_ctest": {"passed": 5, "total": 5},
+  "python_tooling_tests": {"passed": 40, "total": 40},
+  "wrong_architecture_snapshot": "rejected: x86_64 snapshot on aarch64 target",
+  "compile_command_check": "scalar sources use baseline; native NEON sources use ngcc-opt-aarch64; no x86_64 kernel compiled",
+  "reference_rebuild": {"kem-20": 10, "kem-35": 15},
+  "reference_api_flows": ["MAMBA-Frost-128", "Scloudplus-128-AES-packed10"],
+  "ngcc_context_regression": "PASS with Aigis-enc1, the module selected by the existing CTest definition",
+  "additional_probe": {
+    "module": "MAMBA-Frost-128 reference module",
+    "test": "existing test_ngcc_api applied beyond its normal Aigis module",
+    "result": "SIGBUS in frost_mul_add_sa_plus_e on a macOS worker stack",
+    "evidence": "stack guard protection fault in ___chkstk_darwin; upstream int16_t A[512*512] alone requires 524288 bytes",
+    "source_change": "none: the reference arithmetic and Makefile inputs are byte-identical to their pre-relocation copies",
+    "integrated_backend": "existing FROST_U16_STREAMING_MATMUL remains enabled; native/Provider multithread regression passes",
+    "status": "pre-existing raw reference thread-stack limitation; recorded separately from relocation acceptance"
+  },
+  "validation_limits": [
+    "The x86_64 snapshot was verified but was not executed on this AArch64 host.",
+    "Full candidate KAT and performance runs were not restarted.",
+    "Historical source-delivery tree identities remain in source-delivery.json."
+  ]
+}
