@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <time.h>
 #include <errno.h>
+#include "benchmark_clock.h"
 
 typedef struct {
     const char *operation[40];
@@ -16,7 +17,7 @@ typedef struct {
 static uint64_t monotonic_ns(void)
 {
     struct timespec t;
-    if (clock_gettime(CLOCK_MONOTONIC, &t)) { perror("clock_gettime"); exit(2); }
+    if (clock_gettime(PQF_BENCHMARK_CLOCK, &t)) { perror("clock_gettime"); exit(2); }
     return (uint64_t)t.tv_sec * UINT64_C(1000000000) + (uint64_t)t.tv_nsec;
 }
 
@@ -131,12 +132,48 @@ static void json_string(FILE *out, const char *s)
     }
     fputc('"', out);
 }
+static int save_measurements(const char *output, const PQF_NGCC_INFO *info,
+                            measurements *rows, unsigned long count, unsigned long bytes,
+                            int complete, int adaptive)
+{
+    char temporary[PATH_MAX];
+    if (snprintf(temporary, sizeof(temporary), "%s.tmp", output) >= (int)sizeof(temporary)) return 1;
+    FILE *out = fopen(temporary, "w");
+    if (!out) { perror(temporary); return 1; }
+    fprintf(out, "{\"schema\":1,\"validation\":\"%s\",\"complete\":%s,"
+            "\"sampling_policy\":\"%s\",\"scope\":\"pqforge-reference-api\","
+            "\"unit\":\"ns\",\"cycles\":null,\"worker_threads\":1,\"id\":",
+            complete ? "pass" : "partial", complete ? "true" : "false",
+            adaptive ? "3-to-30-samples-15s-measured-budget" : "fixed");
+    json_string(out, info->id);
+    fputs(",\"instance\":", out); json_string(out, info->instance);
+    fputs(",\"actual_backend\":", out); json_string(out, info->variant);
+    fprintf(out, ",\"timer\":\"%s\",\"timer_resolution_ns\":%llu",
+            PQF_BENCHMARK_CLOCK_NAME, pqf_clock_resolution_ns());
+    fprintf(out, ",\"type\":%u,\"message_bytes\":%lu,\"message_bits\":%lu,\"samples\":%lu,"
+            "\"measurements\":[", info->type, bytes, bytes * 8, count);
+    for (unsigned long sample = 0; sample < count; ++sample) {
+        fputs(sample ? ",{" : "{", out);
+        for (unsigned j = 0; j < rows[sample].count; ++j) {
+            if (j) fputc(',', out);
+            json_string(out, rows[sample].operation[j]);
+            fprintf(out, ":%llu", (unsigned long long)rows[sample].ns[j]);
+        }
+        fputc('}', out);
+    }
+    fputs("]}\n", out);
+    int failed = ferror(out);
+    if (fclose(out) || failed) return 1;
+    if (rename(temporary, output)) { perror(output); return 1; }
+    return 0;
+}
 static int speed(const char *module, const char *samples_text, const char *output, const char *bytes_text)
 {
     char *end = NULL;
+    int adaptive = !strcmp(samples_text, "auto");
     errno = 0;
-    unsigned long samples = strtoul(samples_text, &end, 10);
-    if (errno || !*samples_text || *end || samples < 1 || samples > 10000) return 2;
+    unsigned long samples = adaptive ? 30 : strtoul(samples_text, &end, 10);
+    if (!adaptive && (errno || !*samples_text || *end || samples < 1 || samples > 10000)) return 2;
     errno = 0;
     unsigned long bytes = strtoul(bytes_text, &end, 10);
     if (errno || !*bytes_text || *end || bytes < 1 || bytes > 16777216) return 2;
@@ -149,6 +186,8 @@ static int speed(const char *module, const char *samples_text, const char *outpu
     if (!rows) { pqf_ngcc_close(ctx); return 2; }
     /* Warm-up and all comparisons run before emitting a successful result. */
     status = selftest(ctx, &info, NULL, bytes);
+    uint64_t measured_started = monotonic_ns();
+    unsigned long completed = 0;
     for (unsigned long sample = 0; !status && sample < samples; ++sample) {
         unsigned char seed[48];
         for (unsigned j = 0; j < sizeof(seed); ++j)
@@ -156,31 +195,17 @@ static int speed(const char *module, const char *samples_text, const char *outpu
         status = pqf_ngcc_seed(ctx, seed, sizeof(seed));
         if (!status) status = selftest(ctx, &info, &rows[sample], bytes);
         pqf_cleanse(seed, sizeof(seed));
+        if (!status) {
+            completed++;
+            if (save_measurements(output, &info, rows, completed, bytes, 0, adaptive))
+                status = PQF_ERR_INTERNAL;
+            if (adaptive && completed >= 3 &&
+                monotonic_ns() - measured_started >= UINT64_C(15000000000)) break;
+        }
     }
     if (!status) {
-        FILE *out = fopen(output, "w");
-        if (!out) { perror(output); status = PQF_ERR_INTERNAL; }
-        else {
-            fprintf(out, "{\"schema\":1,\"validation\":\"pass\",\"scope\":\"pqforge-reference-api\","
-                    "\"unit\":\"ns\",\"cycles\":null,\"worker_threads\":1,\"id\":");
-            json_string(out, info.id);
-            fputs(",\"instance\":", out); json_string(out, info.instance);
-            fputs(",\"actual_backend\":", out); json_string(out, info.variant);
-            fprintf(out, ",\"type\":%u,\"message_bytes\":%lu,\"message_bits\":%lu,\"samples\":%lu,"
-                    "\"measurements\":[", info.type, bytes, bytes * 8, samples);
-            for (unsigned long sample = 0; sample < samples; ++sample) {
-                fputs(sample ? ",{" : "{", out);
-                for (unsigned j = 0; j < rows[sample].count; ++j) {
-                    if (j) fputc(',', out);
-                    json_string(out, rows[sample].operation[j]);
-                    fprintf(out, ":%llu", (unsigned long long)rows[sample].ns[j]);
-                }
-                fputc('}', out);
-            }
-            fputs("]}\n", out);
-            int write_failed = ferror(out);
-            if (fclose(out) || write_failed) status = PQF_ERR_INTERNAL;
-        }
+        if (save_measurements(output, &info, rows, completed, bytes, 1, adaptive))
+            status = PQF_ERR_INTERNAL;
     }
     if (status) fprintf(stderr, "Benchmark validation failed: %s\n", pqf_error_string(status));
     free(rows);
@@ -236,7 +261,7 @@ int pqf_ngcc_cli(int argc, char **argv)
     if (argc != 3 || (strcmp(argv[1], "info") && strcmp(argv[1], "test") && strcmp(argv[1], "list"))) {
         fprintf(stderr, "Usage: pqforge ngcc info|test /absolute/path/to/reference-module.so\n"
                         "       pqforge ngcc list /absolute/path/to/ngcc-module-root\n"
-                        "       pqforge ngcc speed module.so samples output.json message_bytes\n"); return 2;
+                        "       pqforge ngcc speed module.so samples|auto output.json message_bytes\n"); return 2;
     }
     if (!strcmp(argv[1], "list")) return list(argv[2]);
     if (!strcmp(argv[1], "info")) return print_info(argv[2]);

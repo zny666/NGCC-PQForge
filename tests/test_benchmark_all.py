@@ -1,0 +1,77 @@
+"""Check recovery ownership, valid timing summaries and checkpoint atomicity."""
+import json
+from pathlib import Path
+import signal
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import benchmark_all as batch
+
+
+class BatchTests(unittest.TestCase):
+    def test_darwin_thread_header_is_not_a_thread(self):
+        text = "USER PID TT %CPU STAT PRI STIME UTIME COMMAND\nbytedance 123 ?? 0 S 31T 0 0 /bin/sleep 123\n"
+        self.assertEqual(batch.count_thread_rows(text, 123), 1)
+        self.assertEqual(batch.count_thread_rows(text + "bytedance 123 ?? 0 R 31T 0 0 /bin/sleep 123\n", 123), 2)
+        self.assertEqual(batch.count_thread_rows("USER PID TT\n", 123), 0)
+        self.assertEqual(batch.count_thread_rows("123\n123\n", 123), 2)
+
+    def test_pause_records_recovery_before_signalling_and_stops_scheduler_first(self):
+        with tempfile.TemporaryDirectory() as directory:
+            receipt = Path(directory) / "receipt.json"
+            parent = batch.os.getpid()
+            rows = {
+                parent: {"pid": parent, "ppid": 0, "stat": "R", "started": "self", "args": "python benchmark_all.py"},
+                10: {"pid": 10, "ppid": 0, "stat": "S", "started": "one",
+                     "args": "python tools/quiet_command.py --cache pqforge"},
+                11: {"pid": 11, "ppid": 10, "stat": "T", "started": "two",
+                     "args": "python tools/test_ngcc.py --cache pqforge"},
+                12: {"pid": 12, "ppid": 11, "stat": "R", "started": "three", "args": "/cache/pqforge/worker"},
+            }
+            calls = []
+            def killed(pid, sig):
+                recorded = json.loads(receipt.read_text())["paused"]
+                self.assertIn(pid, [r["pid"] for r in recorded])
+                calls.append(pid)
+            with patch.object(batch, "processes", return_value=rows), patch.object(
+                    batch.subprocess, "Popen"), patch.object(batch.os, "kill", side_effect=killed):
+                batch.pause_repairs(receipt)
+            self.assertEqual(calls, [10, 11, 12])
+            data = json.loads(receipt.read_text())
+            self.assertTrue(data["paused"][1]["was_stopped"])
+            self.assertFalse(any("args" in r for r in data["paused"]))
+
+    def test_recovery_preserves_preexisting_stops_and_checks_pid_identity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            receipt = Path(directory) / "receipt.json"
+            rows = [{"pid": 10, "started": "old", "was_stopped": False},
+                    {"pid": 11, "started": "same", "was_stopped": True},
+                    {"pid": 12, "started": "same", "was_stopped": False}]
+            batch.write(receipt, {"paused": rows})
+            current = {10: {"started": "reused"}, 11: {"started": "same"}, 12: {"started": "same"}}
+            with patch.object(batch, "processes", return_value=current), patch.object(batch.os, "kill") as kill:
+                batch.resume(receipt)
+                batch.resume(receipt)
+            kill.assert_called_once_with(12, signal.SIGCONT)
+            self.assertEqual(json.loads(receipt.read_text())["resumed_pids"], [12])
+
+    def test_rejects_partial_or_inconsistent_operation_samples(self):
+        for measurements in ([], [{"keygen": 1}, {"sign": 2}], [{"keygen": -1}]):
+            with self.subTest(measurements=measurements):
+                with self.assertRaises(ValueError):
+                    batch.summarize({"measurements": measurements, "samples": len(measurements)}, {})
+
+    def test_small_sample_statistics_and_hash_throughput(self):
+        result = batch.summarize({"measurements": [{"hash": 1000}, {"hash": 3000}, {"hash": 2000}],
+                                  "samples": 3, "type": 4, "message_bytes": 56}, {"id": "hash-test"})[0]
+        self.assertEqual(result["median_us"], 2)
+        self.assertEqual(result["p95_us"], 3)
+        self.assertEqual(result["samples"], 3)
+        self.assertEqual(result["throughput_bytes_per_second"], 28000000)
+
+
+if __name__ == "__main__":
+    unittest.main()
