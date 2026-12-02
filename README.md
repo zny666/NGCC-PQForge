@@ -23,6 +23,8 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 
 无需另外下载算法仓库或手动运行修复脚本。完整依赖和使用步骤见 [构建说明](docs/build.md)；源码来源与验证状态见 [源码目录说明](vendor/README.md)。
 
+源码交付验收已完成：干净检出上 119 个候选的 589 个模块编译通过，框架回归 15/15、安装后的 589 个模块加载、六组选定流程与独立 C 消费程序通过。源码恢复过程及摘要见 [源码交付验收记录](metadata/source-delivery-20261202.json)，其范围与各参数的完整三模式验收分别记录。
+
 构建命令见 [构建与验证](docs/build.md)，调用方式见 [C 示例](examples/kem.c) 与 [仅链接 OpenSSL 的 EVP 示例](examples/evp.c)。当前验证结果与 native/EVP 性能对照见 [0.2 框架报告](docs/verification-20261202.md)，首版结果保留在 [历史报告](docs/verification-20261201.md)。
 
 对象生命周期、raw 密钥格式和失败语义见 [C API 契约](docs/api.md)。
