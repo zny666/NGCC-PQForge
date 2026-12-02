@@ -64,7 +64,7 @@ def publish(source, output):
         "expected_profiles", "expected_measured_profiles",
         "ngcc_modules", "ngcc_candidates", "environment", "validation_scope", "timing_scope",
         "sampling", "source_commit", "source_receipt_sha256", "build_report_sha256",
-        "package_manifest_sha256", "compile_flags", "runner_compile_flags",
+        "package_manifest_sha256", "compile_flags", "runner_compile_flags", "collection_scope",
         "runner_source_sha256", "runner_sha256", "tool_sha256", "performance_policy")
     evidence = {key: batch[key] for key in evidence_keys if key in batch}
     evidence.update(expected_profiles=len(rows),

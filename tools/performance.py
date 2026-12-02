@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run reference baselines or host-specific SIMD comparisons with one command."""
+"""Collect selected reference/native/EVP profiles or host-specific SIMD comparisons."""
 import argparse
 import csv
 import hashlib
@@ -14,6 +14,7 @@ import tempfile
 from benchmark_all import (THREAD_KEYS, pause_repairs, resume, run_command, sha, write,
                            performance_exclusions, module_performance_exclusions)
 from benchmark_ngcc import prepare_cpu_binding
+from build_selection import integrated_parameter
 from source_snapshot import integrated_source_paths
 from generate_performance_comparison import (ARCHITECTURES, SIMD_ARCHITECTURES,
                                              candidate_id, stats)
@@ -25,7 +26,7 @@ def parameter_matches(value, requested):
     return requested is None or requested in (value, Path(value).stem.removeprefix("lib"))
 
 
-def baseline_jobs(modules, inventory, queue, identity=None, parameter=None):
+def baseline_jobs(modules, inventory, queue, identity=None, parameter=None, selection=None):
     manifest_path = modules / "modules.json"
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else None
     if manifest:
@@ -42,7 +43,22 @@ def baseline_jobs(modules, inventory, queue, identity=None, parameter=None):
     included = {r["id"] for r in inventory["candidates"] if r["included"]}
     if identity and identity not in included:
         raise ValueError("unknown candidate ID")
-    selected_ids = {identity} if identity else included
+    selection = selection if selection is not None else (manifest or {}).get("selection")
+    expected = None
+    if selection is not None:
+        expected = {f"{r['id']}/lib/lib{p}.so" for r in selection["candidates"]
+                    if "reference" in r["backends"] for p in r["parameters"]}
+        scoped_ids = {r["id"] for r in selection["candidates"] if "reference" in r["backends"]}
+        if identity and identity not in scoped_ids:
+            raise ValueError("candidate has no reference backend in this selection")
+        selected_ids = {identity} if identity else scoped_ids
+        expected = {p for p in expected if p.split("/")[0] in selected_ids
+                    and parameter_matches(p, parameter)}
+        missing_parameters = expected - {r["path"] for r in entries}
+        if missing_parameters:
+            raise ValueError("missing selected reference modules: " + ", ".join(sorted(missing_parameters)))
+    else:
+        selected_ids = {identity} if identity else included
     exclusions, excluded_modules = performance_exclusions(queue), module_performance_exclusions(queue)
     if identity in exclusions:
         raise ValueError(exclusions[identity])
@@ -53,6 +69,8 @@ def baseline_jobs(modules, inventory, queue, identity=None, parameter=None):
     jobs = []
     for row in entries:
         if row["id"] not in selected_ids or not parameter_matches(row["path"], parameter):
+            continue
+        if expected is not None and row["path"] not in expected:
             continue
         path = (modules / row["path"]).resolve(strict=True)
         if not path.is_relative_to(modules.resolve()):
@@ -69,10 +87,12 @@ def baseline_jobs(modules, inventory, queue, identity=None, parameter=None):
         raise ValueError("no matching reference parameter; use a module name such as Aigis-enc1")
     if len({r["path"] for r in jobs}) != len(jobs):
         raise ValueError("duplicate reference modules")
-    return jobs, {"module_manifest_sha256": sha(manifest_path) if manifest else None}
+    return jobs, {"module_manifest_sha256": sha(manifest_path) if manifest else None,
+                  "reference_selection": selection}
 
 
-def optimized_jobs(listing, architecture, identity=None, parameter=None, api="native"):
+def optimized_jobs(listing, architecture, identity=None, parameter=None, api="native",
+                   include_scalar_only=False, backend_filter=None):
     architecture = ARCHITECTURES.get(architecture)
     available = set()
     for line in listing.splitlines():
@@ -81,24 +101,31 @@ def optimized_jobs(listing, architecture, identity=None, parameter=None, api="na
             available.add((parts[0], parts[1].removeprefix("backend=")))
     jobs = []
     for algorithm, backend in sorted(available):
-        if backend not in SIMD_ARCHITECTURES:
+        if backend == "scalar":
+            if not include_scalar_only:
+                continue
+        elif backend not in SIMD_ARCHITECTURES:
             continue
-        if SIMD_ARCHITECTURES[backend] != architecture:
+        elif SIMD_ARCHITECTURES[backend] != architecture:
             raise ValueError("available SIMD backend does not match this host architecture")
         candidate = candidate_id({"kind": "integrated", "id": algorithm})
         if identity and identity not in (candidate, algorithm):
             continue
         label = algorithm.split("-ngcc2026-", 1)[-1]
-        if not parameter_matches(label, parameter):
+        original = integrated_parameter(candidate, label.split("-", 1)[0])
+        if not (parameter_matches(label, parameter) or parameter_matches(original, parameter)):
             continue
-        if (algorithm, "scalar") not in available:
-            raise ValueError("SIMD implementation has no scalar control")
-        for selected_backend in ("scalar", backend):
+        backends = (["scalar", backend] if backend != "scalar"
+                    and (algorithm, "scalar") in available else [backend])
+        for selected_backend in backends:
+            if backend_filter and selected_backend != backend_filter:
+                continue
             job = {"kind": "integrated", "id": algorithm, "backend": selected_backend, "api": api}
             if job not in jobs:
                 jobs.append(job)
     if not jobs:
-        raise ValueError("no matching SIMD implementation on this host")
+        raise ValueError("no matching " + ("integrated" if include_scalar_only else "SIMD") +
+                         " implementation on this host")
     return jobs
 
 
@@ -117,6 +144,9 @@ def validate_samples(data, job, samples, message_bytes):
         raise ValueError("sample count mismatch")
     if job["kind"] == "ngcc" and data.get("message_bytes") != message_bytes:
         raise ValueError("message size mismatch")
+    if job["kind"] == "ngcc" and "module" in job:
+        if data.get("instance") != Path(job["module"]).stem.removeprefix("lib"):
+            raise ValueError("sample parameter differs from selected module")
     operations = set(measured[0])
     if not operations or any(set(row) != operations for row in measured):
         raise ValueError("inconsistent operation samples")
@@ -128,7 +158,9 @@ def validate_samples(data, job, samples, message_bytes):
 def export(output, document):
     write(output / "performance.json", document)
     for name, rows in (("comparison.csv", document["summary"]), ("statuses.csv", document["statuses"])):
-        fields = sorted({key for row in rows for key in row})
+        fields = sorted({key for row in rows for key in row}) or (
+            ["id", "backend", "api", "parameter", "operation", "samples", "mean_us"]
+            if name == "comparison.csv" else ["id", "backend", "api", "status", "reason"])
         with (output / name).open("w", newline="") as file:
             if fields:
                 writer = csv.DictWriter(file, fieldnames=fields, lineterminator="\n")
@@ -136,14 +168,46 @@ def export(output, document):
                 writer.writerows(rows)
 
 
+def build_file(build, *paths):
+    return next((build / path for path in paths if (build / path).exists()), build / paths[0])
+
+
+def check_integrated_selection(jobs, selection, identity=None, parameter=None, backend=None):
+    if selection is None:
+        return jobs
+    expected = set()
+    for row in selection["candidates"]:
+        if identity and identity != row["id"]:
+            # Algorithm IDs are also accepted by the collector.
+            if not any(candidate_id({"kind": "integrated", "id": job["id"]}) == row["id"]
+                       and job["id"] == identity for job in jobs):
+                continue
+        for label in row["parameters"]:
+            for level in ("128", "192", "256", "384", "512"):
+                if label != integrated_parameter(row["id"], level):
+                    continue
+                algorithm = (f"scloudplus-ngcc2026-{level}-aes" if row["id"] == "kem-35"
+                             else f"mamba-frost-ngcc2026-{level}-aes-apipkc")
+                if not (parameter_matches(label, parameter) or
+                        parameter_matches(algorithm.split("-ngcc2026-")[1], parameter)):
+                    continue
+                expected.update((algorithm, b) for b in row["backends"]
+                                if b != "reference" and (backend is None or backend == b))
+    actual = {(job["id"], job["backend"]) for job in jobs}
+    if expected - actual:
+        raise ValueError("missing selected integrated implementations: " + str(sorted(expected - actual)))
+    return [job for job in jobs if (job["id"], job["backend"]) in expected]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("baseline", "optimized"))
+    parser.add_argument("mode", choices=("baseline", "optimized", "selected"))
     parser.add_argument("--id", help="NGCC candidate ID, e.g. kem-35")
     parser.add_argument("--parameter", help="exact module name or integrated parameter, e.g. 128-aes")
     parser.add_argument("--samples", default="30", help="1..10000, or auto for reference modules")
     parser.add_argument("--build-dir", type=Path, default=ROOT / "build")
-    parser.add_argument("--modules", type=Path, default=ROOT / "vendor/ngcc")
+    parser.add_argument("--modules", type=Path, help="Override reference module package")
+    parser.add_argument("--backend", choices=("reference", "scalar", "neon", "avx2"))
     parser.add_argument("--output", type=Path, help="fresh directory; defaults to a temporary cache directory")
     parser.add_argument("--api", choices=("native", "evp"), default="native")
     parser.add_argument("--provider-path", type=Path)
@@ -153,30 +217,73 @@ def main():
     try:
         if args.samples != "auto" and not 1 <= int(args.samples) <= 10000:
             raise ValueError("samples must be 1..10000")
-        if args.samples == "auto" and args.mode != "baseline":
-            raise ValueError("auto samples are supported only for baseline")
+        if args.samples == "auto" and (args.mode == "optimized" or
+                                      (args.mode == "selected" and args.backend != "reference")):
+            raise ValueError("auto samples require reference-only collection")
         if not 1 <= args.message_bytes <= 16777216:
             raise ValueError("message size is out of range")
         bind_cpu = prepare_cpu_binding(args.cpu)
         build = args.build_dir.resolve()
-        if args.mode == "baseline":
-            if args.api != "native" or args.provider_path:
+        selection_path = build_file(build, "generated/selection.json", "share/pqforge/selection.json")
+        selection = json.loads(selection_path.read_text()) if selection_path.exists() else None
+        jobs, evidence, binaries = [], {}, {}
+        reference = args.mode == "baseline" or (args.mode == "selected" and
+                    args.backend in (None, "reference") and (args.modules or selection and any(
+                        "reference" in r["backends"] for r in selection["candidates"])))
+        integrated = args.mode == "optimized" or (args.mode == "selected" and
+                     args.backend != "reference" and (selection is None or any(
+                         set(r["backends"]) - {"reference"} for r in selection["candidates"])))
+        if args.mode == "baseline" and args.backend not in (None, "reference"):
+            raise ValueError("baseline requires backend reference")
+        if args.mode == "optimized" and args.backend == "reference":
+            raise ValueError("optimized requires an integrated backend")
+        if reference:
+            if args.mode == "baseline" and (args.api != "native" or args.provider_path):
                 raise ValueError("baseline always uses the reference API")
-            binary = (build / "pqforge-ngcc").resolve(strict=True)
+            binaries["ngcc"] = build_file(build, "pqforge-ngcc", "bin/pqforge-ngcc").resolve(strict=True)
             inventory = json.loads((ROOT / "metadata/ngcc/candidates.json").read_text())
             queue = json.loads((ROOT / "metadata/ngcc/performance-policy.json").read_text())
-            jobs, evidence = baseline_jobs(args.modules.resolve(), inventory, queue, args.id, args.parameter)
-        else:
-            binary = (build / "pqforge").resolve(strict=True)
-            listing = subprocess.check_output([str(binary), "list"], text=True)
-            jobs = optimized_jobs(listing, platform.machine(), args.id, args.parameter, args.api)
-            evidence = {}
+            modules = (args.modules or build_file(build, "modules", "lib/pqforge/modules",
+                                                  str(ROOT / "vendor/ngcc"))).resolve()
+            ref_selection = selection if not args.modules and selection_path.exists() else None
+            if ref_selection is not None and not (modules / "modules.json").exists():
+                raise ValueError("build selected reference modules first; module manifest is missing")
+            # Mixed mode filters IDs independently for each API.
+            ref_id = args.id
+            scoped = ref_selection or (json.loads((modules / "modules.json").read_text()).get("selection")
+                                      if (modules / "modules.json").exists() else None)
+            if args.mode == "selected" and ref_id and scoped and not any(
+                    r["id"] == ref_id and "reference" in r["backends"] for r in scoped["candidates"]):
+                reference = False
+            if reference:
+                try:
+                    jobs, evidence = baseline_jobs(modules, inventory, queue, ref_id, args.parameter, ref_selection)
+                except ValueError as error:
+                    if args.mode != "selected" or not integrated or not str(error).startswith("no matching"):
+                        raise
+        if integrated:
+            binaries["integrated"] = build_file(build, "pqforge", "bin/pqforge").resolve(strict=True)
+            listing = subprocess.check_output([str(binaries["integrated"]), "list"], text=True)
+            try:
+                native_jobs = optimized_jobs(listing, platform.machine(), args.id, args.parameter, args.api,
+                                             args.mode == "selected", args.backend)
+            except ValueError as error:
+                if args.mode != "selected" or not str(error).startswith("no matching"):
+                    raise
+                native_jobs = []
+            if args.mode == "selected":
+                native_jobs = check_integrated_selection(native_jobs, selection, args.id,
+                                                         args.parameter, args.backend)
+            jobs += native_jobs
             if args.provider_path and args.api != "evp":
                 raise ValueError("--provider-path requires --api evp")
             if args.api == "evp":
-                args.provider_path = (args.provider_path or build / "ossl-modules").resolve(strict=True)
+                args.provider_path = (args.provider_path or build_file(
+                    build, "ossl-modules", "lib/ossl-modules")).resolve(strict=True)
                 if not any(args.provider_path.glob("pqforge.*")):
                     raise ValueError("build the PQForge provider first")
+        if not jobs:
+            raise ValueError("no matching implementations in the selected build")
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.error(str(error))
     architecture = ARCHITECTURES.get(platform.machine(), platform.machine())
@@ -192,8 +299,9 @@ def main():
     raw.mkdir()
     env = dict(os.environ)
     env.update({name: "1" for name in THREAD_KEYS})
+    build_report = build / "ngcc-reports/build.json"
     libraries = [p for p in (build / "lib").glob("*") if p.is_file() and p.suffix in (".so", ".dylib")]
-    if args.api == "evp":
+    if args.api == "evp" and args.provider_path:
         libraries += list(args.provider_path.glob("pqforge.*"))
     source_paths = [ROOT / "CMakeLists.txt", *integrated_source_paths(ROOT)]
     for directory in ("src", "include", "tools"):
@@ -205,7 +313,15 @@ def main():
                                 "cpu_affinity": "single CPU, verified before exec" if bind_cpu else "not pinned",
                                 "thread_environment": {name: env[name] for name in THREAD_KEYS}},
                 "validation_scope": "API warmup and per-sample correctness; complete KAT tracked separately",
-                "evidence": {**evidence, "binary_sha256": sha(binary),
+                "collection_scope": {"build_selection": selection, "mode": args.mode,
+                                     "filters": {"id": args.id, "parameter": args.parameter,
+                                                 "backend": args.backend, "api": args.api},
+                                     "profiles": [{k: v for k, v in job.items()
+                                                   if k not in ("path", "excluded_reason")} for job in jobs]},
+                "evidence": {**evidence, "binary_sha256": {k: sha(v) for k, v in binaries.items()},
+                             "build_selection_sha256": sha(selection_path) if selection_path.exists() else None,
+                             "cmake_cache_sha256": sha(build / "CMakeCache.txt") if (build / "CMakeCache.txt").exists() else None,
+                             "reference_build_report_sha256": sha(build_report) if build_report.exists() else None,
                              "runtime_libraries_sha256": {str(p): sha(p) for p in libraries},
                              "source_files_sha256": {str(p.relative_to(ROOT)): sha(p) for p in source_paths}},
                 "records": [], "summary": [], "statuses": []}
@@ -229,10 +345,10 @@ def main():
                 export(output, document)
                 continue
             result, log = raw / f"{index}.json", raw / f"{index}.log"
-            if args.mode == "baseline":
-                command = [str(binary), "speed", job["path"], args.samples, str(result), str(args.message_bytes)]
+            if job["kind"] == "ngcc":
+                command = [str(binaries["ngcc"]), "speed", job["path"], args.samples, str(result), str(args.message_bytes)]
             else:
-                command = [str(binary), "speed", "--algorithm", job["id"], "--backend", job["backend"],
+                command = [str(binaries["integrated"]), "speed", "--algorithm", job["id"], "--backend", job["backend"],
                            "--samples", args.samples, "--api", args.api,
                            "--environment", args.mode + "-" + architecture]
                 if args.api == "evp":
@@ -251,7 +367,7 @@ def main():
                 status["log"] = str(log)
             else:
                 try:
-                    data = json.loads(result.read_text() if args.mode == "baseline" else log.read_text())
+                    data = json.loads(result.read_text() if job["kind"] == "ngcc" else log.read_text())
                     summary = validate_samples(data, job, args.samples, args.message_bytes)
                     status.update(status="pass", samples=data["samples"])
                     digest = hashlib.sha256(json.dumps(data, sort_keys=True, separators=(",", ":")).encode()).hexdigest()

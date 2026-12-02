@@ -101,3 +101,7 @@ python3 tools/build_ngcc.py --source vendor/ngcc \
 ```
 
 此命令只处理配置里的 `reference` 后端；适配后端由 CMake 构建。
+
+## 性能采集
+
+裁剪构建可直接运行 `python3 tools/performance.py selected --build-dir <构建目录> --samples 30`，采集本次选择的候选、参数与实际后端。`--build-dir` 也支持安装前缀；`--backend` 可进一步选择 reference、scalar、neon 或 avx2。参考子集会自动生成并安装模块清单，关闭 Provider 时继续支持 native 和 reference。用法与结果范围见 [性能采集](performance-collection.md)。

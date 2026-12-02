@@ -6,22 +6,34 @@
 
 ## 采集入口
 
-先按 [构建说明](build.md) 编译参考模块和框架。入口默认读取 `build/` 中的程序和 `vendor/ngcc/*/lib/` 中的参考模块：
+先按 [构建说明](build.md) 编译参考模块和框架。入口读取构建目录中的 `generated/selection.json`、程序与 `modules/`；`--build-dir` 也可指向安装前缀，自动读取 `share/pqforge/selection.json`、`bin/` 与 `lib/pqforge/modules/`。旧构建没有选择文件时，参考模块回退到 `vendor/ngcc/`。
 
 ```sh
 # Aigis-Enc+（kem-01）的全部参考参数
 python3 tools/performance.py baseline --id kem-01
 # 指定参数与样本数
 python3 tools/performance.py baseline --id kem-01 --parameter Aigis-enc1 --samples 10
-# 全部参考候选
+# 当前构建选择的全部参考参数
 python3 tools/performance.py baseline --samples auto
+# 当前构建的全部后端（包含 scalar-only，以及 reference + 集成后端混合构建）
+python3 tools/performance.py selected --build-dir /tmp/pqforge-build --samples 30
+# 仅测选中的 NEON；scalar 同时构建时也可单独过滤
+python3 tools/performance.py selected --build-dir /tmp/pqforge-build --backend neon
+# SIMD 性能入口：包含实际可用的 scalar 对照，单独构建 SIMD 时仍可采集
+python3 tools/performance.py optimized --build-dir /tmp/pqforge-build
+# 测集成后端的 EVP API（需要构建 Provider）
+python3 tools/performance.py selected --build-dir /tmp/pqforge-build --api evp
+# 安装后的构建同样可用
+python3 tools/performance.py selected --build-dir /tmp/pqforge-install --samples 3
 # 自定义构建、模块与输出目录
 python3 tools/performance.py baseline --id kem-01 \
   --build-dir /tmp/pqforge-build --modules /tmp/pqforge-modules \
   --output /tmp/pqforge-baseline
 ```
 
-算法名称与编号见 [候选索引](../vendor/CANDIDATES.md)。`--id` 省略时选择全部参考候选；`--parameter` 精确匹配模块名，可省略 `lib` 和扩展名。`--modules` 支持带 `modules.json` 的模块包，并在执行前核验架构、源码 pin 和模块摘要。缺少候选时提示先构建。
+算法名称与编号见 [候选索引](../vendor/CANDIDATES.md)。`--id` 省略时采集当前选择；`--parameter` 精确匹配模块名，可省略 `lib` 和扩展名，集成后端也接受 `128-aes` 等程序参数名。`--modules` 覆盖参考包路径，并采用该包的选择范围。CMake 和 `build_ngcc.py --module-output` 自动生成 `modules.json`，执行前核验架构、源码 pin、模块摘要及选中参数覆盖；目录中残留的未选中模块不采集。没有选择范围的旧模块包仍要求覆盖全部候选，显式 `--id` 可缩小范围。选中模块缺失时立即报错。
+
+`baseline` 采集参考 API；`optimized` 采集 SIMD 及实际存在的 scalar 对照；`selected` 采集当前构建的全部实际后端，可加 `--backend reference|scalar|neon|avx2`。混合构建使用 `--api evp` 时，参考模块继续使用参考 API，集成模块使用 EVP。关闭 Provider 后 native 和 reference 采集继续可用；显式请求 EVP 会提示先构建 Provider。批量入口 `benchmark_all.py` 的 `--provider-path` 为可选项，自动发现 Provider 后增加 EVP 任务，未发现时只安排 native 与 reference；检查点恢复核对任务范围和运行库摘要。
 
 默认每参数采集 30 次。参考参数使用 `auto` 时至少 3 次、最多 30 次；至少完成 3 次后，采样阶段墙钟时间达到 15 秒便停止。预算包含阶段内校验和落盘，暖机不计入；一次完整慢操作可能超过预算。签名与哈希消息为 56 字节。
 
@@ -43,7 +55,7 @@ macOS 采集使用临时 `caffeinate -i` 阻止空闲睡眠。强制睡眠通过
 
 ## 发布与生成
 
-正式数据只保留参考实现记录及相应统计和证据。导出器先核对完整采集目录的状态、覆盖与进程恢复，再筛选参考记录；表格生成器拒绝混入其他接口记录。
+正式数据只保留参考实现记录及相应统计和证据。导出器先核对采集目录的状态、覆盖与进程恢复，再筛选参考记录并保留选择范围；正式表格生成器继续要求全部 119 个候选、589 个参考参数，拒绝子集和其他接口记录。局部性能结果可在缓存目录查看 CSV。
 
 ```sh
 # 从已完成的全量采集目录导出到新的暂存目录

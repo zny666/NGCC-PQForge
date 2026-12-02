@@ -262,7 +262,8 @@ if(pqf_reference_candidates)
       endforeach()
     endif()
   endforeach()
-  add_custom_command(OUTPUT ${reference_outputs}
+  set(reference_manifest "${CMAKE_BINARY_DIR}/modules/modules.json")
+  add_custom_command(OUTPUT ${reference_outputs} "${reference_manifest}"
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/build_ngcc.py"
       --source "${PQFORGE_NGCC_SOURCE}" --output "${CMAKE_BINARY_DIR}/ngcc-reports"
       --work-dir "${CMAKE_BINARY_DIR}/ngcc-work"
@@ -276,7 +277,8 @@ if(pqf_reference_candidates)
       "${PQFORGE_NGCC_SOURCE}/upstream.json"
       ${reference_inputs}
     VERBATIM COMMENT "Build selected NGCC reference modules")
-  add_custom_target(pqforge_reference_modules ALL DEPENDS ${reference_outputs})
+  add_custom_target(pqforge_reference_modules ALL DEPENDS ${reference_outputs} "${reference_manifest}")
+  install(FILES "${reference_manifest}" DESTINATION lib/pqforge/modules)
   foreach(module IN LISTS reference_outputs)
     file(RELATIVE_PATH module_relative "${CMAKE_BINARY_DIR}/modules" "${module}")
     get_filename_component(module_directory "${module_relative}" DIRECTORY)
