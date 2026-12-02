@@ -31,12 +31,12 @@
     "cli_refusal_log_sha256": "f6752e73194488e7e68cfc1b542f393c712af609bb8669f76a5772b6b19ff41b"
   },
   "source_preparation": {
-    "status": "source_inputs_verified",
+    "status": "PASS",
     "candidates": 119,
     "modules": 589,
     "restored_author_inputs": 17,
-    "profile_manifest_sha256": "87ede70dcf4929f2c81d3cb1e92b6e3d152e54a388f42479dc2f4ca754232742",
-    "framework_installation_validation": "not asserted by this preflight"
+    "profile_manifest_sha256": "1ff1cc613b39b0d20871c495e50de9a726ab48a0e246e49ebc451daa2a531bc1",
+    "framework_installation_validation": "PASS"
   },
   "profile_scope": "All retained NGCC module profiles, including separately labeled experimental profiles; restricted or failing profiles receive explicit statuses, not successful timing records",
   "additional_scope": "Enumerate available Scloud+/Frost native and EVP implementations separately",
@@ -2563,7 +2563,17 @@
     },
     {
       "id": "sign-19",
+      "module": "sign-19/lib/libPhoenix-SM3-384f-PQForge-Wide-v1.so",
+      "performance_status": "not_started_strict_affinity_unavailable"
+    },
+    {
+      "id": "sign-19",
       "module": "sign-19/lib/libPhoenix-SM3-384f.so",
+      "performance_status": "not_started_strict_affinity_unavailable"
+    },
+    {
+      "id": "sign-19",
+      "module": "sign-19/lib/libPhoenix-SM3-384s-PQForge-Wide-v1.so",
       "performance_status": "not_started_strict_affinity_unavailable"
     },
     {
@@ -2573,7 +2583,17 @@
     },
     {
       "id": "sign-19",
+      "module": "sign-19/lib/libPhoenix-SM3-512f-PQForge-Wide-v1.so",
+      "performance_status": "not_started_strict_affinity_unavailable"
+    },
+    {
+      "id": "sign-19",
       "module": "sign-19/lib/libPhoenix-SM3-512f.so",
+      "performance_status": "not_started_strict_affinity_unavailable"
+    },
+    {
+      "id": "sign-19",
+      "module": "sign-19/lib/libPhoenix-SM3-512s-PQForge-Wide-v1.so",
       "performance_status": "not_started_strict_affinity_unavailable"
     },
     {
@@ -2964,26 +2984,6 @@
     {
       "id": "sign-34",
       "module": "sign-34/lib/libyuanyang-512.so",
-      "performance_status": "not_started_strict_affinity_unavailable"
-    },
-    {
-      "id": "sign-19",
-      "module": "sign-19/lib/libPhoenix-SM3-384f-PQForge-Wide-v1.so",
-      "performance_status": "not_started_strict_affinity_unavailable"
-    },
-    {
-      "id": "sign-19",
-      "module": "sign-19/lib/libPhoenix-SM3-384s-PQForge-Wide-v1.so",
-      "performance_status": "not_started_strict_affinity_unavailable"
-    },
-    {
-      "id": "sign-19",
-      "module": "sign-19/lib/libPhoenix-SM3-512f-PQForge-Wide-v1.so",
-      "performance_status": "not_started_strict_affinity_unavailable"
-    },
-    {
-      "id": "sign-19",
-      "module": "sign-19/lib/libPhoenix-SM3-512s-PQForge-Wide-v1.so",
       "performance_status": "not_started_strict_affinity_unavailable"
     }
   ],

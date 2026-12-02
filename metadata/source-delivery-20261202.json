@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "as_of": "2026-12-02",
+  "scope": "Clean Git index export, source build, framework regression and installed use",
+  "published_source_commit": "a5550b24f7f08058589b357dee88fe89b84cadb1",
+  "tested_source_trees": {
+    "vendor/ngcc": "e4bda51ccb9be1081f4b6f67f5749074429f7689",
+    "vendor/scloud": "95052ae2afe8514fe2a303c850c6c85edae3b8b8",
+    "vendor/frost": "d0622ede358b61d3706a68cca44fff92aaa6dfb2",
+    "tools": "842b1374d235fa7bec42070e86f642a6d15bb4fd"
+  },
+  "snapshots": {
+    "ngcc": {
+      "inputs": 26525,
+      "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999"
+    },
+    "scloud": {
+      "inputs": 112,
+      "source_commit": "088920a10bb5bb8e8270c6fc26ca2ea28cb5d609"
+    },
+    "frost": {
+      "inputs": 256,
+      "source_commit": "dc66c6cb3c06e75bdea0048e21fa4e13c63f00af"
+    }
+  },
+  "built_candidates": 119,
+  "built_modules": 589,
+  "ctest_passed": 15,
+  "installed_module_loads": 589,
+  "installed_flow_candidates": [
+    "kem-01",
+    "sign-29",
+    "kex-01",
+    "hash-11",
+    "hash-19",
+    "hash-31"
+  ],
+  "installed_c_consumer": "PASS",
+  "source_input_restoration": {
+    "receipt_sha256": "374b932c7d215f8b112f2af5919f0282398a71d2d8a30f500be28e141c453be6",
+    "repair_build_sha256": "6f45f9534b9bd92fa69693d73227c743a7e3bc73f3ae46e2915742d2e51bcf8f",
+    "original_failed_build_sha256": "26bbed60addacb5e517fd2fd2a997b1a09fe91cba05bfdaa733e8159c5a74def",
+    "candidates_rebuilt": [
+      "kem-04",
+      "kem-05"
+    ]
+  },
+  "uvw_complete_validation": "pending; no completed receipt assigned by this check",
+  "records": {
+    "source-index-update": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ngcc-repair-build": {
+      "log_sha256": "3e856e962f1ddfe24485d21260af65f36e57d08c088b266e3faeda6c1ebce469"
+    },
+    "configure": {
+      "log_sha256": "5b6252412c13449dea606a0b219828591ac2b759053419961e6a89a5234de705"
+    },
+    "framework-build": {
+      "log_sha256": "b40281ae5ee49e04a245888abfd96282f2b97d726cacf8d608c2a866a101b0d1"
+    },
+    "ctest": {
+      "log_sha256": "acdaf4e7ac61362341e38b5e8ad1425994c92b820e456dc6bb2771c74c4653f5"
+    },
+    "package": {
+      "log_sha256": "2dd9b446f381a7002ac8309bd2935fd4027622dc401714a0b256318895f77514"
+    },
+    "install": {
+      "log_sha256": "1a5e663b076fea47257bea773a6d8ec9ef23012a822cb113a833bdec8bdcf0c1"
+    },
+    "deployment": {
+      "log_sha256": "e9e28ed8bdf1bf3860cddb826b00e215d4b810193fb1b40d200e1d148a302968"
+    }
+  },
+  "build_report_sha256": "df0843eb8274394b46781d0667109ac671e48e589b843ace9aeee5dd03fe6767",
+  "deployment_report_sha256": "c06fd61be8990fdcdfd0d5bb19fc1521bb3f57693cf536129f3338ffad6ba4c4"
+}
