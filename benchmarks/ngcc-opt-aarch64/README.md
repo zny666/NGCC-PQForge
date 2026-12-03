@@ -1,6 +1,6 @@
 # AArch64 算法内核优化性能
 
-对应 [vendor/ngcc-opt-aarch64](../../vendor/ngcc-opt-aarch64/) 的优化源码。[comparison.csv](comparison.csv) 当前包含 37 个候选、162 个参数、448 行操作统计。常规测量为 30 个样本 × 3 个批次；sign-12（Galas）因 512 位档位耗时过长，按 20 分钟预算降为 5 个样本 × 1 个批次，`samples` 列如实反映。
+对应 [vendor/ngcc-opt-aarch64](../../vendor/ngcc-opt-aarch64/) 的优化源码。[comparison.csv](comparison.csv) 当前包含 38 个候选、177 个参数、508 行操作统计。常规测量为 30 个样本 × 3 个批次；sign-12（Galas）因 512 位档位耗时过长，按 20 分钟预算降为 5 个样本 × 1 个批次，`samples` 列如实反映。
 
 表中数据来自 Apple M4 Pro 的独占串行测量（30 个样本 × 3 个批次，前置 100 例 KAT），后端为 `AArch64_Assembly`。表格只发布实测耗时与统计量，不标注达标状态。
 
