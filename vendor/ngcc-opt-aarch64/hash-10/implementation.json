@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "hash-10",
+  "parameters": [
+    "FEILIAN512",
+    "FEILIAN768",
+    "FEILIAN1024"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/permutation.S"
+  ],
+  "overrides": {
+    "FEILIAN512": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/FEILIAN512/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "FEILIAN768": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/FEILIAN768/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "FEILIAN1024": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/FEILIAN1024/CryptHash_AlgorithmInstance.c"
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "hash-12",
+  "parameters": [
+    "Iphe-512",
+    "Iphe-768",
+    "Iphe-1024"
+  ],
+  "required_features": [],
+  "assembly": [
+    "asm/permutation.S"
+  ],
+  "overrides": {
+    "Iphe-512": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/Iphe-512/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "Iphe-768": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/Iphe-768/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "Iphe-1024": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/Iphe-1024/CryptHash_AlgorithmInstance.c"
+      }
+    }
+  }
+}
