@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "id": "kem-14",
+  "parameters": [
+    "DTRU-648",
+    "DTRU-768",
+    "DTRU-1024",
+    "DTRU-1536",
+    "DTRU-2048",
+    "DTRU-Light",
+    "DTRU-Prime",
+    "DTRU-648-PACK_PK",
+    "DTRU-768-PACK_PK",
+    "DTRU-1024-PACK_PK",
+    "DTRU-1536-PACK_PK",
+    "DTRU-2048-PACK_PK"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S",
+    "asm/butterfly16.S",
+    "asm/arithmetic.S"
+  ],
+  "overrides": {
+    "DTRU-648": {
+      "replace": {
+        "src/DTRU-648/auxfunc.c": "glue/DTRU-648/auxfunc.c",
+        "src/DTRU-648/drng.c": "glue/DTRU-648/drng.c",
+        "src/DTRU-648/ntt.c": "glue/DTRU-648/ntt.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "glue/DTRU-648",
+        "retained/DTRU-648"
+      ],
+      "defines": []
+    },
+    "DTRU-768": {
+      "replace": {
+        "src/DTRU-768/auxfunc.c": "glue/DTRU-768/auxfunc.c",
+        "src/DTRU-768/drng.c": "glue/DTRU-768/drng.c",
+        "src/DTRU-768/ntt.c": "glue/DTRU-768/ntt.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "glue/DTRU-768",
+        "retained/DTRU-768"
+      ],
+      "defines": []
+    },
+    "DTRU-1024": {
+      "replace": {
+        "src/DTRU-1024/auxfunc.c": "glue/DTRU-1024/auxfunc.c",
+        "src/DTRU-1024/drng.c": "glue/DTRU-1024/drng.c",
+        "src/DTRU-1024/ntt.c": "glue/DTRU-1024/ntt.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "glue/DTRU-1024",
+        "retained/DTRU-1024"
+      ],
+      "defines": []
+    },
+    "DTRU-1536": {
+      "replace": {
+        "src/DTRU-1536/auxfunc.c": "glue/DTRU-1536/auxfunc.c",
+        "src/DTRU-1536/drng.c": "glue/DTRU-1536/drng.c",
+        "src/DTRU-1536/ntt.c": "glue/DTRU-1536/ntt.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "glue/DTRU-1536",
+        "retained/DTRU-1536"
+      ],
+      "defines": []
+    },
+    "DTRU-2048": {
+      "replace": {
+        "src/DTRU-2048/auxfunc.c": "glue/DTRU-2048/auxfunc.c",
+        "src/DTRU-2048/drng.c": "glue/DTRU-2048/drng.c",
+        "src/DTRU-2048/ntt.c": "glue/DTRU-2048/ntt.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "glue/DTRU-2048",
+        "retained/DTRU-2048"
+      ],
+      "defines": []
+    },
+    "DTRU-Light": {
+      "replace": {
+        "src/DTRU-Light/auxfunc.c": "glue/DTRU-Light/auxfunc.c",
+        "src/DTRU-Light/drng.c": "glue/DTRU-Light/drng.c",
+        "src/DTRU-Light/ntt.c": "glue/DTRU-Light/ntt.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "glue/DTRU-Light",
+        "retained/DTRU-Light"
+      ],
+      "defines": []
+    },
+    "DTRU-Prime": {
+      "replace": {
+        "src/DTRU-Prime/auxfunc.c": "glue/DTRU-Prime/auxfunc.c",
+        "src/DTRU-Prime/drng.c": "glue/DTRU-Prime/drng.c",
+        "src/DTRU-Prime/radix_ntt_n1087.c": "glue/DTRU-Prime/radix_ntt_n1087.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "glue/DTRU-Prime",
+        "retained/DTRU-Prime"
+      ],
+      "defines": []
+    },
+    "DTRU-648-PACK_PK": {
+      "replace": {
+        "src/DTRU-648-PACK_PK/auxfunc.c": "glue/DTRU-648-PACK_PK/auxfunc.c",
+        "src/DTRU-648-PACK_PK/drng.c": "glue/DTRU-648-PACK_PK/drng.c",
+        "src/DTRU-648-PACK_PK/ntt.c": "glue/DTRU-648/ntt.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "glue/DTRU-648-PACK_PK",
+        "retained/DTRU-648"
+      ],
+      "defines": []
+    },
+    "DTRU-768-PACK_PK": {
+      "replace": {
+        "src/DTRU-768-PACK_PK/auxfunc.c": "glue/DTRU-768-PACK_PK/auxfunc.c",
+        "src/DTRU-768-PACK_PK/drng.c": "glue/DTRU-768-PACK_PK/drng.c",
+        "src/DTRU-768-PACK_PK/ntt.c": "glue/DTRU-768/ntt.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "glue/DTRU-768-PACK_PK",
+        "retained/DTRU-768"
+      ],
+      "defines": []
+    },
+    "DTRU-1024-PACK_PK": {
+      "replace": {
+        "src/DTRU-1024-PACK_PK/auxfunc.c": "glue/DTRU-1024-PACK_PK/auxfunc.c",
+        "src/DTRU-1024-PACK_PK/drng.c": "glue/DTRU-1024-PACK_PK/drng.c",
+        "src/DTRU-1024-PACK_PK/ntt.c": "glue/DTRU-1024/ntt.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "glue/DTRU-1024-PACK_PK",
+        "retained/DTRU-1024"
+      ],
+      "defines": []
+    },
+    "DTRU-1536-PACK_PK": {
+      "replace": {
+        "src/DTRU-1536-PACK_PK/auxfunc.c": "glue/DTRU-1536-PACK_PK/auxfunc.c",
+        "src/DTRU-1536-PACK_PK/drng.c": "glue/DTRU-1536-PACK_PK/drng.c",
+        "src/DTRU-1536-PACK_PK/ntt.c": "glue/DTRU-1536/ntt.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "glue/DTRU-1536-PACK_PK",
+        "retained/DTRU-1536"
+      ],
+      "defines": []
+    },
+    "DTRU-2048-PACK_PK": {
+      "replace": {
+        "src/DTRU-2048-PACK_PK/auxfunc.c": "glue/DTRU-2048-PACK_PK/auxfunc.c",
+        "src/DTRU-2048-PACK_PK/drng.c": "glue/DTRU-2048-PACK_PK/drng.c",
+        "src/DTRU-2048-PACK_PK/ntt.c": "glue/DTRU-2048/ntt.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "glue/DTRU-2048-PACK_PK",
+        "retained/DTRU-2048"
+      ],
+      "defines": []
+    }
+  }
+}
