@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "kex-01",
+  "parameters": ["ADKEX-128", "ADKEX-256", "ADKEX-512"],
+  "assembly": ["asm/arithmetic.S", "asm/sm3.S"],
+  "required_features": ["AdvSIMD", "FEAT_SHA3"],
+  "default": {
+    "replace": {
+      "ntt.c": "glue/ntt.c",
+      "poly.c": "glue/poly.c",
+      "random_sampling.c": "glue/random_sampling.c",
+      "/sm3.c": "glue/sm3.c",
+      "auxfunc.c": "glue/auxfunc.c",
+      "drng.c": "glue/drng.c"
+    },
+    "include_dirs": ["glue"],
+    "defines": ["-DPQF_COMPAT_ZERO_H"]
+  }
+}
