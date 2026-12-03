@@ -16,14 +16,14 @@ benchmarks/
 | 查看内容 | 入口 | 对应源码 |
 |---|---|---|
 | 全部 119 个候选的 AArch64 参考结果 | [对比表](ngcc/aarch64/COMPARISON.md) · [CSV](ngcc/aarch64/comparison.csv) | [vendor/ngcc](../vendor/ngcc/) |
-| AArch64 优化状态 | [说明](ngcc-opt-aarch64/README.md) · [空表](ngcc-opt-aarch64/comparison.csv) | [vendor/ngcc-opt-aarch64](../vendor/ngcc-opt-aarch64/) |
+| AArch64 优化状态 | [说明](ngcc-opt-aarch64/README.md) · [CSV](ngcc-opt-aarch64/comparison.csv) | [vendor/ngcc-opt-aarch64](../vendor/ngcc-opt-aarch64/) |
 | x86_64 优化状态 | [说明](ngcc-opt-x86_64/README.md) | [vendor/ngcc-opt-x86_64](../vendor/ngcc-opt-x86_64/) |
 | RVA23 优化状态 | [说明](ngcc-opt-rva23/README.md) | [vendor/ngcc-opt-rva23](../vendor/ngcc-opt-rva23/) |
 | 原始样本与测量证据 | [数据说明](data/aarch64/README.md) · [JSON](data/aarch64/performance.json) · [数据质量](data/aarch64/data-quality.md) | — |
 
 算法名称与编号见 [全部候选索引](../vendor/CANDIDATES.md)，测量与生成命令见 [采集说明](../docs/performance-collection.md)。
 
-当前发布数据统一使用 `Reference_Implementation / reference`，实测环境为 Apple M4 Pro/macOS，AArch64，单线程、未硬绑核。包含 589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。AArch64 优化 CSV 仅有表头，数据行数为 0；全部候选按同一口径等待算法内核实测。
+当前发布数据统一使用 `Reference_Implementation / reference`，实测环境为 Apple M4 Pro/macOS，AArch64，单线程、未硬绑核。包含 589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。AArch64 优化 CSV 已包含 kem-02、kem-04 两个候选的正式测量（9 个参数、36 行操作统计）；其余候选等待独占串行实测。
 
 表格耗时为“均值 / 中位数”，单位 ms；CSV 保留全部操作统计、样本数、后端、接口及计时精度，耗时单位 µs。
 
