@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "id": "kem-20",
+  "parameters": [
+    "MAMBA-Frost-128",
+    "MAMBA-Frost-192",
+    "MAMBA-Frost-256",
+    "MAMBA-Frost-384",
+    "MAMBA-Frost-512",
+    "MAMBA-Frost-CC-128",
+    "MAMBA-Frost-CC-192",
+    "MAMBA-Frost-CC-256",
+    "MAMBA-Frost-CC-384",
+    "MAMBA-Frost-CC-512"
+  ],
+  "assembly": [
+    "asm/aes.S",
+    "asm/matrix.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_AES"
+  ],
+  "overrides": {
+    "MAMBA-Frost-128": {
+      "replace": {
+        "/frost128.c": "glue/frost128.c",
+        "common/aes/aes_c.c": "glue/aes.c"
+      },
+      "include_dirs": [
+        "glue"
+      ]
+    },
+    "MAMBA-Frost-192": {
+      "replace": {
+        "/frost192.c": "glue/frost192.c",
+        "common/aes/aes_c.c": "glue/aes.c"
+      },
+      "include_dirs": [
+        "glue"
+      ]
+    },
+    "MAMBA-Frost-256": {
+      "replace": {
+        "/frost256.c": "glue/frost256.c",
+        "common/aes/aes_c.c": "glue/aes.c"
+      },
+      "include_dirs": [
+        "glue"
+      ]
+    },
+    "MAMBA-Frost-384": {
+      "replace": {
+        "/frost384.c": "glue/frost384.c",
+        "common/aes/aes_c.c": "glue/aes.c"
+      },
+      "include_dirs": [
+        "glue"
+      ]
+    },
+    "MAMBA-Frost-512": {
+      "replace": {
+        "/frost512.c": "glue/frost512.c",
+        "common/aes/aes_c.c": "glue/aes.c"
+      },
+      "include_dirs": [
+        "glue"
+      ]
+    },
+    "MAMBA-Frost-CC-128": {
+      "replace": {
+        "/frostcc128.c": "glue/frostcc128.c",
+        "common/aes/aes_c.c": "glue/aes.c"
+      },
+      "include_dirs": [
+        "glue"
+      ]
+    },
+    "MAMBA-Frost-CC-192": {
+      "replace": {
+        "/frostcc192.c": "glue/frostcc192.c",
+        "common/aes/aes_c.c": "glue/aes.c"
+      },
+      "include_dirs": [
+        "glue"
+      ]
+    },
+    "MAMBA-Frost-CC-256": {
+      "replace": {
+        "/frostcc256.c": "glue/frostcc256.c",
+        "common/aes/aes_c.c": "glue/aes.c"
+      },
+      "include_dirs": [
+        "glue"
+      ]
+    },
+    "MAMBA-Frost-CC-384": {
+      "replace": {
+        "/frostcc384.c": "glue/frostcc384.c",
+        "common/aes/aes_c.c": "glue/aes.c"
+      },
+      "include_dirs": [
+        "glue"
+      ]
+    },
+    "MAMBA-Frost-CC-512": {
+      "replace": {
+        "/frostcc512.c": "glue/frostcc512.c",
+        "common/aes/aes_c.c": "glue/aes.c"
+      },
+      "include_dirs": [
+        "glue"
+      ]
+    }
+  }
+}

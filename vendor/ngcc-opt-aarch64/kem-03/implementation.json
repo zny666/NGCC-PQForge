@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "kem-03",
+  "parameters": [
+    "BAG-Loong-128",
+    "BAG-Loong-256",
+    "BAG-Loong-384",
+    "BAG-Loong-512"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "BAG-Loong-128": {
+      "replace": {
+        "src/BAG-Loong-128/lib/api_pkc/auxfunc.c": "glue/BAG-Loong-128/auxfunc.c",
+        "src/BAG-Loong-128/lib/api_pkc/drng.c": "glue/BAG-Loong-128/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "BAG-Loong-256": {
+      "replace": {
+        "src/BAG-Loong-256/lib/api_pkc/auxfunc.c": "glue/BAG-Loong-256/auxfunc.c",
+        "src/BAG-Loong-256/lib/api_pkc/drng.c": "glue/BAG-Loong-256/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "BAG-Loong-384": {
+      "replace": {
+        "src/BAG-Loong-384/lib/api_pkc/auxfunc.c": "glue/BAG-Loong-384/auxfunc.c",
+        "src/BAG-Loong-384/lib/api_pkc/drng.c": "glue/BAG-Loong-384/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "BAG-Loong-512": {
+      "replace": {
+        "src/BAG-Loong-512/lib/api_pkc/auxfunc.c": "glue/BAG-Loong-512/auxfunc.c",
+        "src/BAG-Loong-512/lib/api_pkc/drng.c": "glue/BAG-Loong-512/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}
