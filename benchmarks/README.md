@@ -23,7 +23,7 @@ benchmarks/
 
 算法名称与编号见 [全部候选索引](../vendor/CANDIDATES.md)，测量与生成命令见 [采集说明](../docs/performance-collection.md)。
 
-当前发布数据统一使用 `Reference_Implementation / reference`，实测环境为 Apple M4 Pro/macOS，AArch64，单线程、未硬绑核。包含 589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。AArch64 优化 CSV 已包含 kem-02、kem-04 两个候选的正式测量（9 个参数、36 行操作统计）；其余候选等待独占串行实测。
+当前发布数据统一使用 `Reference_Implementation / reference`，实测环境为 Apple M4 Pro/macOS，AArch64，单线程、未硬绑核。包含 589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。AArch64 优化 CSV 已包含 37 个候选、162 个参数、448 行操作统计；sign-12 的 Galas 512 位档位为限时降采样测量（5 个样本 × 1 个批次）。
 
 表格耗时为“均值 / 中位数”，单位 ms；CSV 保留全部操作统计、样本数、后端、接口及计时精度，耗时单位 µs。
 

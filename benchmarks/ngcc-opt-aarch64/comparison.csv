@@ -1,37 +1,449 @@
-category,candidate_id,algorithm,parameter,backend,api,operation,status,samples,mean_us,median_us,p95_us,stdev_us,min_us,max_us
-kem,kem-02,Amoeba,Amoeba128,AArch64_Assembly,kem,keygen,below_target,90,20.503256,19.875000,24.112200,2.108269,17.750000,32.208000
-kem,kem-02,Amoeba,Amoeba128,AArch64_Assembly,kem,encaps,below_target,90,29.240756,28.416000,30.902750,5.365763,25.125000,77.834000
-kem,kem-02,Amoeba,Amoeba128,AArch64_Assembly,kem,decaps,below_target,90,31.879222,31.562500,33.937350,2.291859,27.958000,48.333000
-kem,kem-02,Amoeba,Amoeba128,AArch64_Assembly,kem,end_to_end,below_target,90,81.623233,80.208000,91.098400,8.015644,71.000000,145.751000
-kem,kem-02,Amoeba,Amoeba192,AArch64_Assembly,kem,keygen,below_target,90,28.110167,27.625000,32.166550,2.985618,23.334000,45.750000
-kem,kem-02,Amoeba,Amoeba192,AArch64_Assembly,kem,encaps,below_target,90,39.805967,39.812500,42.766700,2.757131,33.958000,55.000000
-kem,kem-02,Amoeba,Amoeba192,AArch64_Assembly,kem,decaps,below_target,90,45.254600,44.395500,49.104350,7.677482,37.875000,113.167000
-kem,kem-02,Amoeba,Amoeba192,AArch64_Assembly,kem,end_to_end,below_target,90,113.170733,112.625500,124.432400,9.892925,95.542000,182.250000
-kem,kem-02,Amoeba,Amoeba256,AArch64_Assembly,kem,keygen,below_target,90,33.656556,33.250000,40.151750,2.488834,28.084000,43.208000
-kem,kem-02,Amoeba,Amoeba256,AArch64_Assembly,kem,encaps,below_target,90,46.692078,46.437000,50.017150,2.617460,40.083000,60.417000
-kem,kem-02,Amoeba,Amoeba256,AArch64_Assembly,kem,decaps,below_target,90,54.231922,53.521000,57.324850,5.115165,47.083000,97.250000
-kem,kem-02,Amoeba,Amoeba256,AArch64_Assembly,kem,end_to_end,below_target,90,134.580556,133.562000,144.013050,8.335896,117.708000,192.417000
-kem,kem-02,Amoeba,Amoeba384,AArch64_Assembly,kem,keygen,below_target,90,49.914867,49.854000,53.545650,2.146759,43.250000,55.875000
-kem,kem-02,Amoeba,Amoeba384,AArch64_Assembly,kem,encaps,below_target,90,69.754600,69.041000,72.318750,8.254820,59.541000,143.791000
-kem,kem-02,Amoeba,Amoeba384,AArch64_Assembly,kem,decaps,below_target,90,79.791633,79.812500,83.731550,2.753686,71.625000,92.500000
-kem,kem-02,Amoeba,Amoeba384,AArch64_Assembly,kem,end_to_end,below_target,90,199.461100,199.083000,209.087350,10.796908,175.583000,282.083000
-kem,kem-02,Amoeba,Amoeba512,AArch64_Assembly,kem,keygen,below_target,90,68.624022,65.062000,75.949850,18.822000,58.333000,207.833000
-kem,kem-02,Amoeba,Amoeba512,AArch64_Assembly,kem,encaps,below_target,90,96.775922,91.646000,124.683450,21.004283,82.000000,208.250000
-kem,kem-02,Amoeba,Amoeba512,AArch64_Assembly,kem,decaps,below_target,90,110.371789,107.479000,124.903950,17.678653,95.750000,263.042000
-kem,kem-02,Amoeba,Amoeba512,AArch64_Assembly,kem,end_to_end,below_target,90,275.771733,265.729000,308.617900,53.924061,236.083000,679.125000
-kem,kem-04,BAG-Piglet,bag_piglet_128,AArch64_Assembly,kem,keygen,pass,90,115.425533,114.479000,122.769050,4.326870,109.750000,142.166000
-kem,kem-04,BAG-Piglet,bag_piglet_128,AArch64_Assembly,kem,encaps,pass,90,200.047244,199.458500,213.221200,6.928006,189.958000,223.250000
-kem,kem-04,BAG-Piglet,bag_piglet_128,AArch64_Assembly,kem,decaps,pass,90,766.711611,761.729500,800.670900,24.733544,733.667000,923.333000
-kem,kem-04,BAG-Piglet,bag_piglet_128,AArch64_Assembly,kem,end_to_end,pass,90,1082.184389,1076.125000,1126.946650,28.720306,1040.959000,1245.958000
-kem,kem-04,BAG-Piglet,bag_piglet_256,AArch64_Assembly,kem,keygen,target,90,373.281078,362.396500,501.437200,62.584739,320.458000,590.792000
-kem,kem-04,BAG-Piglet,bag_piglet_256,AArch64_Assembly,kem,encaps,target,90,781.493522,764.625000,886.970500,56.974227,709.209000,972.792000
-kem,kem-04,BAG-Piglet,bag_piglet_256,AArch64_Assembly,kem,decaps,target,90,3023.934256,2984.875000,3411.893600,157.522633,2862.250000,3639.375000
-kem,kem-04,BAG-Piglet,bag_piglet_256,AArch64_Assembly,kem,end_to_end,target,90,4178.708856,4117.500500,4786.402300,263.003913,3912.626000,5188.292000
-kem,kem-04,BAG-Piglet,bag_piglet_384,AArch64_Assembly,kem,keygen,target,90,1054.955078,976.146000,1401.060600,192.004623,843.041000,1539.500000
-kem,kem-04,BAG-Piglet,bag_piglet_384,AArch64_Assembly,kem,encaps,target,90,1901.835678,1816.333000,2218.545650,192.669640,1676.750000,2476.333000
-kem,kem-04,BAG-Piglet,bag_piglet_384,AArch64_Assembly,kem,decaps,target,90,7420.287056,7269.625500,8451.383300,552.336265,6717.291000,8901.541000
-kem,kem-04,BAG-Piglet,bag_piglet_384,AArch64_Assembly,kem,end_to_end,target,90,10377.077811,10073.604000,12021.870650,902.818542,9239.333000,12917.374000
-kem,kem-04,BAG-Piglet,bag_piglet_512,AArch64_Assembly,kem,keygen,target,90,2695.838000,2634.375000,3022.289550,166.818176,2399.792000,3409.959000
-kem,kem-04,BAG-Piglet,bag_piglet_512,AArch64_Assembly,kem,encaps,target,90,4396.095844,4337.833500,4779.402450,189.531766,4088.708000,4979.625000
-kem,kem-04,BAG-Piglet,bag_piglet_512,AArch64_Assembly,kem,decaps,target,90,16289.962967,16126.771000,17488.350150,764.187860,15559.000000,21812.375000
-kem,kem-04,BAG-Piglet,bag_piglet_512,AArch64_Assembly,kem,end_to_end,target,90,23381.896811,23135.374500,25046.629350,955.083852,22453.000000,29040.833000
+category,candidate_id,algorithm,parameter,backend,api,operation,samples,mean_us,median_us,p95_us,stdev_us,min_us,max_us
+hash,hash-01,AFS-TrEDM,AFS-TrEDM-1024,AArch64_Assembly,reference,hash,90,2.098533,2.000000,2.595500,0.361919,1.708000,4.708000
+hash,hash-01,AFS-TrEDM,AFS-TrEDM-1024,AArch64_Assembly,reference,end_to_end,90,2.098533,2.000000,2.595500,0.361919,1.708000,4.708000
+hash,hash-01,AFS-TrEDM,AFS-TrEDM-512,AArch64_Assembly,reference,hash,90,0.969444,0.750000,2.239950,0.565762,0.458000,3.958000
+hash,hash-01,AFS-TrEDM,AFS-TrEDM-512,AArch64_Assembly,reference,end_to_end,90,0.969444,0.750000,2.239950,0.565762,0.458000,3.958000
+hash,hash-01,AFS-TrEDM,AFS-TrEDM-768,AArch64_Assembly,reference,hash,90,1.026400,0.958500,1.333000,0.204486,0.791000,2.166000
+hash,hash-01,AFS-TrEDM,AFS-TrEDM-768,AArch64_Assembly,reference,end_to_end,90,1.026400,0.958500,1.333000,0.204486,0.791000,2.166000
+hash,hash-02,AXIS: Advanced eXpandable Iterative Stream-based Hash,AXIS-1024,AArch64_Assembly,reference,hash,90,6.034189,5.250000,8.650000,2.305552,4.667000,24.000000
+hash,hash-02,AXIS: Advanced eXpandable Iterative Stream-based Hash,AXIS-1024,AArch64_Assembly,reference,end_to_end,90,6.034189,5.250000,8.650000,2.305552,4.667000,24.000000
+hash,hash-02,AXIS: Advanced eXpandable Iterative Stream-based Hash,AXIS-512,AArch64_Assembly,reference,hash,90,3.049522,2.958000,3.772550,0.516778,2.708000,7.083000
+hash,hash-02,AXIS: Advanced eXpandable Iterative Stream-based Hash,AXIS-512,AArch64_Assembly,reference,end_to_end,90,3.049522,2.958000,3.772550,0.516778,2.708000,7.083000
+hash,hash-02,AXIS: Advanced eXpandable Iterative Stream-based Hash,AXIS-768,AArch64_Assembly,reference,hash,90,4.296711,3.875000,6.398100,0.846768,3.708000,6.958000
+hash,hash-02,AXIS: Advanced eXpandable Iterative Stream-based Hash,AXIS-768,AArch64_Assembly,reference,end_to_end,90,4.296711,3.875000,6.398100,0.846768,3.708000,6.958000
+hash,hash-03,C Hash,CHash_1024,AArch64_Assembly,reference,hash,90,1.549056,1.542000,1.689550,0.166461,1.333000,2.834000
+hash,hash-03,C Hash,CHash_1024,AArch64_Assembly,reference,end_to_end,90,1.549056,1.542000,1.689550,0.166461,1.333000,2.834000
+hash,hash-03,C Hash,CHash_512,AArch64_Assembly,reference,hash,90,1.575933,1.541500,1.981100,0.233500,1.209000,2.750000
+hash,hash-03,C Hash,CHash_512,AArch64_Assembly,reference,end_to_end,90,1.575933,1.541500,1.981100,0.233500,1.209000,2.750000
+hash,hash-04,CHAMP,CHAMP-1024,AArch64_Assembly,reference,hash,90,15.072211,11.625000,32.891150,10.639682,10.292000,85.708000
+hash,hash-04,CHAMP,CHAMP-1024,AArch64_Assembly,reference,end_to_end,90,15.072211,11.625000,32.891150,10.639682,10.292000,85.708000
+hash,hash-04,CHAMP,CHAMP-512,AArch64_Assembly,reference,hash,90,3.111500,2.750000,3.958550,1.060342,2.500000,11.834000
+hash,hash-04,CHAMP,CHAMP-512,AArch64_Assembly,reference,end_to_end,90,3.111500,2.750000,3.958550,1.060342,2.500000,11.834000
+hash,hash-05,Cryptographic Hash Algorithm uHash,uHash-1024,AArch64_Assembly,reference,hash,90,6.157400,6.166000,6.417000,0.254857,5.208000,7.584000
+hash,hash-05,Cryptographic Hash Algorithm uHash,uHash-1024,AArch64_Assembly,reference,end_to_end,90,6.157400,6.166000,6.417000,0.254857,5.208000,7.584000
+hash,hash-05,Cryptographic Hash Algorithm uHash,uHash-512,AArch64_Assembly,reference,hash,90,1.806000,1.708000,2.068750,0.587432,1.417000,6.708000
+hash,hash-05,Cryptographic Hash Algorithm uHash,uHash-512,AArch64_Assembly,reference,end_to_end,90,1.806000,1.708000,2.068750,0.587432,1.417000,6.708000
+hash,hash-05,Cryptographic Hash Algorithm uHash,uHash-768,AArch64_Assembly,reference,hash,90,2.467100,2.458000,2.667000,0.236653,2.042000,4.083000
+hash,hash-05,Cryptographic Hash Algorithm uHash,uHash-768,AArch64_Assembly,reference,end_to_end,90,2.467100,2.458000,2.667000,0.236653,2.042000,4.083000
+hash,hash-06,Cuishen,Cuishen-1024,AArch64_Assembly,reference,hash,90,0.475011,0.458000,0.667000,0.145114,0.291000,1.292000
+hash,hash-06,Cuishen,Cuishen-1024,AArch64_Assembly,reference,end_to_end,90,0.475011,0.458000,0.667000,0.145114,0.291000,1.292000
+hash,hash-06,Cuishen,Cuishen-512,AArch64_Assembly,reference,hash,90,0.410178,0.375000,0.625000,0.124088,0.209000,0.917000
+hash,hash-06,Cuishen,Cuishen-512,AArch64_Assembly,reference,end_to_end,90,0.410178,0.375000,0.625000,0.124088,0.209000,0.917000
+hash,hash-06,Cuishen,Cuishen-768,AArch64_Assembly,reference,hash,90,0.494911,0.458000,0.689550,0.119678,0.292000,1.000000
+hash,hash-06,Cuishen,Cuishen-768,AArch64_Assembly,reference,end_to_end,90,0.494911,0.458000,0.689550,0.119678,0.292000,1.000000
+hash,hash-07,Dragon Hash Family,Dragon-1024,AArch64_Assembly,reference,hash,90,0.307033,0.292000,0.417000,0.091015,0.167000,0.750000
+hash,hash-07,Dragon Hash Family,Dragon-1024,AArch64_Assembly,reference,end_to_end,90,0.307033,0.292000,0.417000,0.091015,0.167000,0.750000
+hash,hash-07,Dragon Hash Family,Dragon-512,AArch64_Assembly,reference,hash,90,0.304167,0.292000,0.481100,0.122898,0.167000,1.083000
+hash,hash-07,Dragon Hash Family,Dragon-512,AArch64_Assembly,reference,end_to_end,90,0.304167,0.292000,0.481100,0.122898,0.167000,1.083000
+hash,hash-07,Dragon Hash Family,Dragon-768,AArch64_Assembly,reference,hash,90,0.345878,0.333000,0.625000,0.136967,0.166000,1.000000
+hash,hash-07,Dragon Hash Family,Dragon-768,AArch64_Assembly,reference,end_to_end,90,0.345878,0.333000,0.625000,0.136967,0.166000,1.000000
+hash,hash-07,Dragon Hash Family,Dragon-XOF-256,AArch64_Assembly,reference,hash,90,2.262978,1.937500,4.712650,0.886607,1.750000,4.875000
+hash,hash-07,Dragon Hash Family,Dragon-XOF-256,AArch64_Assembly,reference,end_to_end,90,2.262978,1.937500,4.712650,0.886607,1.750000,4.875000
+hash,hash-07,Dragon Hash Family,Dragon-XOF-384,AArch64_Assembly,reference,hash,90,2.214333,1.854500,4.398100,0.911589,1.667000,5.500000
+hash,hash-07,Dragon Hash Family,Dragon-XOF-384,AArch64_Assembly,reference,end_to_end,90,2.214333,1.854500,4.398100,0.911589,1.667000,5.500000
+hash,hash-07,Dragon Hash Family,Dragon-XOF-512,AArch64_Assembly,reference,hash,90,2.038878,1.687500,3.966300,0.853019,1.458000,5.042000
+hash,hash-07,Dragon Hash Family,Dragon-XOF-512,AArch64_Assembly,reference,end_to_end,90,2.038878,1.687500,3.966300,0.853019,1.458000,5.042000
+hash,hash-08,Duet,Duet-1024,AArch64_Assembly,reference,hash,90,2.394444,2.104500,3.197850,1.195732,1.667000,11.125000
+hash,hash-08,Duet,Duet-1024,AArch64_Assembly,reference,end_to_end,90,2.394444,2.104500,3.197850,1.195732,1.667000,11.125000
+hash,hash-08,Duet,Duet-512,AArch64_Assembly,reference,hash,90,1.216211,1.208000,1.417000,0.115845,1.042000,1.792000
+hash,hash-08,Duet,Duet-512,AArch64_Assembly,reference,end_to_end,90,1.216211,1.208000,1.417000,0.115845,1.042000,1.792000
+hash,hash-08,Duet,Duet-768,AArch64_Assembly,reference,hash,90,1.898222,1.875000,2.189550,0.179783,1.417000,2.625000
+hash,hash-08,Duet,Duet-768,AArch64_Assembly,reference,end_to_end,90,1.898222,1.875000,2.189550,0.179783,1.417000,2.625000
+hash,hash-09,Eijen Hash Function,Eijen-1024,AArch64_Assembly,reference,hash,90,0.412489,0.416000,0.667000,0.117722,0.250000,0.833000
+hash,hash-09,Eijen Hash Function,Eijen-1024,AArch64_Assembly,reference,end_to_end,90,0.412489,0.416000,0.667000,0.117722,0.250000,0.833000
+hash,hash-09,Eijen Hash Function,Eijen-256,AArch64_Assembly,reference,hash,90,0.412044,0.375000,0.666000,0.128866,0.166000,0.917000
+hash,hash-09,Eijen Hash Function,Eijen-256,AArch64_Assembly,reference,end_to_end,90,0.412044,0.375000,0.666000,0.128866,0.166000,0.917000
+hash,hash-09,Eijen Hash Function,Eijen-384,AArch64_Assembly,reference,hash,90,0.394000,0.375000,0.583000,0.120021,0.209000,0.958000
+hash,hash-09,Eijen Hash Function,Eijen-384,AArch64_Assembly,reference,end_to_end,90,0.394000,0.375000,0.583000,0.120021,0.209000,0.958000
+hash,hash-09,Eijen Hash Function,Eijen-512,AArch64_Assembly,reference,hash,90,0.412400,0.416000,0.542000,0.118927,0.208000,0.917000
+hash,hash-09,Eijen Hash Function,Eijen-512,AArch64_Assembly,reference,end_to_end,90,0.412400,0.416000,0.542000,0.118927,0.208000,0.917000
+hash,hash-09,Eijen Hash Function,Eijen-768,AArch64_Assembly,reference,hash,90,0.389800,0.375000,0.542000,0.097684,0.208000,0.750000
+hash,hash-09,Eijen Hash Function,Eijen-768,AArch64_Assembly,reference,end_to_end,90,0.389800,0.375000,0.542000,0.097684,0.208000,0.750000
+hash,hash-10,FEILIAN,FEILIAN1024,AArch64_Assembly,reference,hash,90,0.438889,0.417000,0.625000,0.109098,0.250000,0.958000
+hash,hash-10,FEILIAN,FEILIAN1024,AArch64_Assembly,reference,end_to_end,90,0.438889,0.417000,0.625000,0.109098,0.250000,0.958000
+hash,hash-10,FEILIAN,FEILIAN512,AArch64_Assembly,reference,hash,90,0.462533,0.458000,0.773100,0.186198,0.250000,1.584000
+hash,hash-10,FEILIAN,FEILIAN512,AArch64_Assembly,reference,end_to_end,90,0.462533,0.458000,0.773100,0.186198,0.250000,1.584000
+hash,hash-10,FEILIAN,FEILIAN768,AArch64_Assembly,reference,hash,90,0.475033,0.458000,0.754650,0.141885,0.250000,1.084000
+hash,hash-10,FEILIAN,FEILIAN768,AArch64_Assembly,reference,end_to_end,90,0.475033,0.458000,0.754650,0.141885,0.250000,1.084000
+hash,hash-11,Garnet,Garnet_1024,AArch64_Assembly,reference,hash,90,1.004633,1.000000,1.189550,0.193190,0.750000,2.416000
+hash,hash-11,Garnet,Garnet_1024,AArch64_Assembly,reference,end_to_end,90,1.004633,1.000000,1.189550,0.193190,0.750000,2.416000
+hash,hash-11,Garnet,Garnet_1024_DM4x4,AArch64_Assembly,reference,hash,90,1.068089,1.000000,1.209000,0.380943,0.792000,3.958000
+hash,hash-11,Garnet,Garnet_1024_DM4x4,AArch64_Assembly,reference,end_to_end,90,1.068089,1.000000,1.209000,0.380943,0.792000,3.958000
+hash,hash-11,Garnet,Garnet_512_Cap1024,AArch64_Assembly,reference,hash,90,0.907367,0.875000,1.147550,0.150446,0.625000,1.584000
+hash,hash-11,Garnet,Garnet_512_Cap1024,AArch64_Assembly,reference,end_to_end,90,0.907367,0.875000,1.147550,0.150446,0.625000,1.584000
+hash,hash-11,Garnet,Garnet_512_Cap512,AArch64_Assembly,reference,hash,90,0.901367,0.875000,1.045650,0.314666,0.625000,2.833000
+hash,hash-11,Garnet,Garnet_512_Cap512,AArch64_Assembly,reference,end_to_end,90,0.901367,0.875000,1.045650,0.314666,0.625000,2.833000
+hash,hash-11,Garnet,Garnet_512_Cap640,AArch64_Assembly,reference,hash,90,1.072222,0.917000,1.508300,0.804284,0.750000,8.000000
+hash,hash-11,Garnet,Garnet_512_Cap640,AArch64_Assembly,reference,end_to_end,90,1.072222,0.917000,1.508300,0.804284,0.750000,8.000000
+hash,hash-11,Garnet,Garnet_512_Cap768,AArch64_Assembly,reference,hash,90,0.910211,0.875000,1.125000,0.254254,0.625000,3.000000
+hash,hash-11,Garnet,Garnet_512_Cap768,AArch64_Assembly,reference,end_to_end,90,0.910211,0.875000,1.125000,0.254254,0.625000,3.000000
+hash,hash-11,Garnet,Garnet_512_Cap896,AArch64_Assembly,reference,hash,90,0.933844,0.875000,1.235200,0.282234,0.625000,3.042000
+hash,hash-11,Garnet,Garnet_512_Cap896,AArch64_Assembly,reference,end_to_end,90,0.933844,0.875000,1.235200,0.282234,0.625000,3.042000
+hash,hash-11,Garnet,Garnet_768,AArch64_Assembly,reference,hash,90,0.964811,0.917000,1.166550,0.207235,0.750000,2.458000
+hash,hash-11,Garnet,Garnet_768,AArch64_Assembly,reference,end_to_end,90,0.964811,0.917000,1.166550,0.207235,0.750000,2.458000
+hash,hash-12,Iphe,Iphe-1024,AArch64_Assembly,reference,hash,90,0.634711,0.625000,0.814550,0.121870,0.334000,1.084000
+hash,hash-12,Iphe,Iphe-1024,AArch64_Assembly,reference,end_to_end,90,0.634711,0.625000,0.814550,0.121870,0.334000,1.084000
+hash,hash-12,Iphe,Iphe-512,AArch64_Assembly,reference,hash,90,0.875922,0.666500,1.610750,0.883337,0.375000,8.000000
+hash,hash-12,Iphe,Iphe-512,AArch64_Assembly,reference,end_to_end,90,0.875922,0.666500,1.610750,0.883337,0.375000,8.000000
+hash,hash-12,Iphe,Iphe-768,AArch64_Assembly,reference,hash,90,0.620411,0.625000,0.833000,0.153132,0.334000,1.417000
+hash,hash-12,Iphe,Iphe-768,AArch64_Assembly,reference,end_to_end,90,0.620411,0.625000,0.833000,0.153132,0.334000,1.417000
+hash,hash-13,JuziHash,JuziHash-1024,AArch64_Assembly,reference,hash,90,1.624956,1.625000,1.772550,0.133090,1.458000,2.500000
+hash,hash-13,JuziHash,JuziHash-1024,AArch64_Assembly,reference,end_to_end,90,1.624956,1.625000,1.772550,0.133090,1.458000,2.500000
+hash,hash-13,JuziHash,JuziHash-512,AArch64_Assembly,reference,hash,90,1.652289,1.584000,2.049850,0.240139,1.250000,2.875000
+hash,hash-13,JuziHash,JuziHash-512,AArch64_Assembly,reference,end_to_end,90,1.652289,1.584000,2.049850,0.240139,1.250000,2.875000
+hash,hash-14,Laurus,Laurus-1024,AArch64_Assembly,reference,hash,90,0.744911,0.625000,1.781400,0.454686,0.250000,3.000000
+hash,hash-14,Laurus,Laurus-1024,AArch64_Assembly,reference,end_to_end,90,0.744911,0.625000,1.781400,0.454686,0.250000,3.000000
+hash,hash-14,Laurus,Laurus-512,AArch64_Assembly,reference,hash,90,0.581933,0.542000,0.856100,0.215954,0.250000,1.750000
+hash,hash-14,Laurus,Laurus-512,AArch64_Assembly,reference,end_to_end,90,0.581933,0.542000,0.856100,0.215954,0.250000,1.750000
+hash,hash-14,Laurus,Laurus-768,AArch64_Assembly,reference,hash,90,0.641656,0.583000,1.008300,0.389322,0.291000,3.167000
+hash,hash-14,Laurus,Laurus-768,AArch64_Assembly,reference,end_to_end,90,0.641656,0.583000,1.008300,0.389322,0.291000,3.167000
+hash,hash-14,Laurus,Laurus-XOF,AArch64_Assembly,reference,hash,90,0.850989,0.792000,1.273100,0.234788,0.500000,2.291000
+hash,hash-14,Laurus,Laurus-XOF,AArch64_Assembly,reference,end_to_end,90,0.850989,0.792000,1.273100,0.234788,0.500000,2.291000
+hash,hash-15,Litchi,litchi_1024,AArch64_Assembly,reference,hash,90,0.565244,0.500000,0.940100,0.219486,0.250000,1.667000
+hash,hash-15,Litchi,litchi_1024,AArch64_Assembly,reference,end_to_end,90,0.565244,0.500000,0.940100,0.219486,0.250000,1.667000
+hash,hash-15,Litchi,litchi_512,AArch64_Assembly,reference,hash,90,0.545322,0.541000,0.814550,0.150762,0.291000,1.458000
+hash,hash-15,Litchi,litchi_512,AArch64_Assembly,reference,end_to_end,90,0.545322,0.541000,0.814550,0.150762,0.291000,1.458000
+hash,hash-15,Litchi,litchi_768,AArch64_Assembly,reference,hash,90,0.604600,0.542000,1.000000,0.300558,0.250000,2.709000
+hash,hash-15,Litchi,litchi_768,AArch64_Assembly,reference,end_to_end,90,0.604600,0.542000,1.000000,0.300558,0.250000,2.709000
+hash,hash-15,Litchi,litchi_xof,AArch64_Assembly,reference,hash,90,0.610111,0.583000,0.856550,0.216937,0.250000,2.000000
+hash,hash-15,Litchi,litchi_xof,AArch64_Assembly,reference,end_to_end,90,0.610111,0.583000,0.856550,0.216937,0.250000,2.000000
+hash,hash-16,LLH,LLH-1024,AArch64_Assembly,reference,hash,90,1.816189,1.750000,1.917000,0.418482,1.583000,5.541000
+hash,hash-16,LLH,LLH-1024,AArch64_Assembly,reference,end_to_end,90,1.816189,1.750000,1.917000,0.418482,1.583000,5.541000
+hash,hash-16,LLH,LLH-256,AArch64_Assembly,reference,hash,90,0.655978,0.666000,0.814550,0.088635,0.500000,0.916000
+hash,hash-16,LLH,LLH-256,AArch64_Assembly,reference,end_to_end,90,0.655978,0.666000,0.814550,0.088635,0.500000,0.916000
+hash,hash-16,LLH,LLH-512,AArch64_Assembly,reference,hash,90,1.025433,1.000000,1.272550,0.158721,0.791000,1.875000
+hash,hash-16,LLH,LLH-512,AArch64_Assembly,reference,end_to_end,90,1.025433,1.000000,1.272550,0.158721,0.791000,1.875000
+hash,hash-16,LLH,LLH-768,AArch64_Assembly,reference,hash,90,1.832444,1.750000,2.333000,0.264061,1.541000,3.250000
+hash,hash-16,LLH,LLH-768,AArch64_Assembly,reference,end_to_end,90,1.832444,1.750000,2.333000,0.264061,1.541000,3.250000
+hash,hash-17,MasterCube,MasterCube-1024,AArch64_Assembly,reference,hash,90,2.820778,2.792000,3.023100,0.190280,2.458000,3.959000
+hash,hash-17,MasterCube,MasterCube-1024,AArch64_Assembly,reference,end_to_end,90,2.820778,2.792000,3.023100,0.190280,2.458000,3.959000
+hash,hash-17,MasterCube,MasterCube-512,AArch64_Assembly,reference,hash,90,1.196800,1.208000,1.356550,0.126985,0.958000,1.750000
+hash,hash-17,MasterCube,MasterCube-512,AArch64_Assembly,reference,end_to_end,90,1.196800,1.208000,1.356550,0.126985,0.958000,1.750000
+hash,hash-17,MasterCube,MasterCube-768,AArch64_Assembly,reference,hash,90,1.747667,1.750000,1.856550,0.151881,1.417000,2.750000
+hash,hash-17,MasterCube,MasterCube-768,AArch64_Assembly,reference,end_to_end,90,1.747667,1.750000,1.856550,0.151881,1.417000,2.750000
+hash,hash-18,Megascon Hash Function,MEGASCON-1024,AArch64_Assembly,reference,hash,90,0.292178,0.292000,0.375000,0.074004,0.167000,0.666000
+hash,hash-18,Megascon Hash Function,MEGASCON-1024,AArch64_Assembly,reference,end_to_end,90,0.292178,0.292000,0.375000,0.074004,0.167000,0.666000
+hash,hash-18,Megascon Hash Function,MEGASCON-384,AArch64_Assembly,reference,hash,90,0.287589,0.292000,0.416550,0.069249,0.167000,0.541000
+hash,hash-18,Megascon Hash Function,MEGASCON-384,AArch64_Assembly,reference,end_to_end,90,0.287589,0.292000,0.416550,0.069249,0.167000,0.541000
+hash,hash-18,Megascon Hash Function,MEGASCON-384-XOF-1024,AArch64_Assembly,reference,hash,90,0.304656,0.292000,0.439550,0.119778,0.166000,1.125000
+hash,hash-18,Megascon Hash Function,MEGASCON-384-XOF-1024,AArch64_Assembly,reference,end_to_end,90,0.304656,0.292000,0.439550,0.119778,0.166000,1.125000
+hash,hash-18,Megascon Hash Function,MEGASCON-384-XOF-2048,AArch64_Assembly,reference,hash,90,0.439478,0.417000,0.564550,0.083839,0.291000,0.792000
+hash,hash-18,Megascon Hash Function,MEGASCON-384-XOF-2048,AArch64_Assembly,reference,end_to_end,90,0.439478,0.417000,0.564550,0.083839,0.291000,0.792000
+hash,hash-18,Megascon Hash Function,MEGASCON-384-XOF-256,AArch64_Assembly,reference,hash,90,0.293067,0.292000,0.462650,0.085452,0.167000,0.625000
+hash,hash-18,Megascon Hash Function,MEGASCON-384-XOF-256,AArch64_Assembly,reference,end_to_end,90,0.293067,0.292000,0.462650,0.085452,0.167000,0.625000
+hash,hash-18,Megascon Hash Function,MEGASCON-512,AArch64_Assembly,reference,hash,90,0.312078,0.292000,0.439550,0.107140,0.167000,0.875000
+hash,hash-18,Megascon Hash Function,MEGASCON-512,AArch64_Assembly,reference,end_to_end,90,0.312078,0.292000,0.439550,0.107140,0.167000,0.875000
+hash,hash-18,Megascon Hash Function,MEGASCON-512-XOF-1024,AArch64_Assembly,reference,hash,90,0.293544,0.291000,0.458000,0.092820,0.166000,0.667000
+hash,hash-18,Megascon Hash Function,MEGASCON-512-XOF-1024,AArch64_Assembly,reference,end_to_end,90,0.293544,0.291000,0.458000,0.092820,0.166000,0.667000
+hash,hash-18,Megascon Hash Function,MEGASCON-512-XOF-2048,AArch64_Assembly,reference,hash,90,0.503211,0.458500,0.791550,0.161906,0.292000,1.167000
+hash,hash-18,Megascon Hash Function,MEGASCON-512-XOF-2048,AArch64_Assembly,reference,end_to_end,90,0.503211,0.458500,0.791550,0.161906,0.292000,1.167000
+hash,hash-18,Megascon Hash Function,MEGASCON-512-XOF-256,AArch64_Assembly,reference,hash,90,0.344500,0.333000,0.625000,0.151378,0.166000,1.083000
+hash,hash-18,Megascon Hash Function,MEGASCON-512-XOF-256,AArch64_Assembly,reference,end_to_end,90,0.344500,0.333000,0.625000,0.151378,0.166000,1.083000
+hash,hash-18,Megascon Hash Function,MEGASCON-768,AArch64_Assembly,reference,hash,90,0.312056,0.292000,0.417000,0.077103,0.167000,0.667000
+hash,hash-18,Megascon Hash Function,MEGASCON-768,AArch64_Assembly,reference,end_to_end,90,0.312056,0.292000,0.417000,0.077103,0.167000,0.667000
+hash,hash-19,MoFang Hash Function,MoFang-1024,AArch64_Assembly,reference,hash,90,0.700911,0.458000,1.770950,1.100364,0.292000,7.541000
+hash,hash-19,MoFang Hash Function,MoFang-1024,AArch64_Assembly,reference,end_to_end,90,0.700911,0.458000,1.770950,1.100364,0.292000,7.541000
+hash,hash-19,MoFang Hash Function,MoFang-256,AArch64_Assembly,reference,hash,90,0.500933,0.416000,0.879650,0.507769,0.208000,4.666000
+hash,hash-19,MoFang Hash Function,MoFang-256,AArch64_Assembly,reference,end_to_end,90,0.500933,0.416000,0.879650,0.507769,0.208000,4.666000
+hash,hash-19,MoFang Hash Function,MoFang-256-XOF,AArch64_Assembly,reference,hash,90,0.543033,0.416000,1.062350,0.659560,0.250000,5.458000
+hash,hash-19,MoFang Hash Function,MoFang-256-XOF,AArch64_Assembly,reference,end_to_end,90,0.543033,0.416000,1.062350,0.659560,0.250000,5.458000
+hash,hash-19,MoFang Hash Function,MoFang-512,AArch64_Assembly,reference,hash,90,0.538444,0.375000,0.906400,0.870183,0.208000,8.083000
+hash,hash-19,MoFang Hash Function,MoFang-512,AArch64_Assembly,reference,end_to_end,90,0.538444,0.375000,0.906400,0.870183,0.208000,8.083000
+hash,hash-19,MoFang Hash Function,MoFang-768,AArch64_Assembly,reference,hash,90,0.608356,0.459000,0.943750,0.518807,0.291000,3.542000
+hash,hash-19,MoFang Hash Function,MoFang-768,AArch64_Assembly,reference,end_to_end,90,0.608356,0.459000,0.943750,0.518807,0.291000,3.542000
+hash,hash-19,MoFang Hash Function,MoFang-768-XOF,AArch64_Assembly,reference,hash,90,0.696778,0.584000,1.022550,0.515230,0.416000,4.709000
+hash,hash-19,MoFang Hash Function,MoFang-768-XOF,AArch64_Assembly,reference,end_to_end,90,0.696778,0.584000,1.022550,0.515230,0.416000,4.709000
+hash,hash-20,Mozi Hash Function,MOZI-1024,AArch64_Assembly,reference,hash,90,0.469000,0.458000,0.648100,0.132545,0.250000,1.083000
+hash,hash-20,Mozi Hash Function,MOZI-1024,AArch64_Assembly,reference,end_to_end,90,0.469000,0.458000,0.648100,0.132545,0.250000,1.083000
+hash,hash-20,Mozi Hash Function,MOZI-384,AArch64_Assembly,reference,hash,90,0.565700,0.458000,1.106100,0.490950,0.208000,3.916000
+hash,hash-20,Mozi Hash Function,MOZI-384,AArch64_Assembly,reference,end_to_end,90,0.565700,0.458000,1.106100,0.490950,0.208000,3.916000
+hash,hash-20,Mozi Hash Function,MOZI-384-XOF-1024,AArch64_Assembly,reference,hash,90,0.636600,0.479500,1.042000,0.839750,0.208000,7.750000
+hash,hash-20,Mozi Hash Function,MOZI-384-XOF-1024,AArch64_Assembly,reference,end_to_end,90,0.636600,0.479500,1.042000,0.839750,0.208000,7.750000
+hash,hash-20,Mozi Hash Function,MOZI-384-XOF-2048,AArch64_Assembly,reference,hash,90,0.734267,0.625000,1.250000,0.407854,0.458000,3.000000
+hash,hash-20,Mozi Hash Function,MOZI-384-XOF-2048,AArch64_Assembly,reference,end_to_end,90,0.734267,0.625000,1.250000,0.407854,0.458000,3.000000
+hash,hash-20,Mozi Hash Function,MOZI-384-XOF-256,AArch64_Assembly,reference,hash,90,0.521744,0.417000,0.956250,0.386902,0.250000,2.833000
+hash,hash-20,Mozi Hash Function,MOZI-384-XOF-256,AArch64_Assembly,reference,end_to_end,90,0.521744,0.417000,0.956250,0.386902,0.250000,2.833000
+hash,hash-20,Mozi Hash Function,MOZI-512,AArch64_Assembly,reference,hash,90,0.723122,0.541000,1.523100,0.752800,0.250000,6.416000
+hash,hash-20,Mozi Hash Function,MOZI-512,AArch64_Assembly,reference,end_to_end,90,0.723122,0.541000,1.523100,0.752800,0.250000,6.416000
+hash,hash-20,Mozi Hash Function,MOZI-512-XOF-1024,AArch64_Assembly,reference,hash,90,0.464311,0.458000,0.629100,0.113613,0.291000,1.042000
+hash,hash-20,Mozi Hash Function,MOZI-512-XOF-1024,AArch64_Assembly,reference,end_to_end,90,0.464311,0.458000,0.629100,0.113613,0.291000,1.042000
+hash,hash-20,Mozi Hash Function,MOZI-512-XOF-2048,AArch64_Assembly,reference,hash,90,0.942600,0.667000,1.425300,1.342543,0.417000,12.667000
+hash,hash-20,Mozi Hash Function,MOZI-512-XOF-2048,AArch64_Assembly,reference,end_to_end,90,0.942600,0.667000,1.425300,1.342543,0.417000,12.667000
+hash,hash-20,Mozi Hash Function,MOZI-512-XOF-256,AArch64_Assembly,reference,hash,90,0.460667,0.417000,0.690100,0.142940,0.250000,1.208000
+hash,hash-20,Mozi Hash Function,MOZI-512-XOF-256,AArch64_Assembly,reference,end_to_end,90,0.460667,0.417000,0.690100,0.142940,0.250000,1.208000
+hash,hash-20,Mozi Hash Function,MOZI-768,AArch64_Assembly,reference,hash,90,0.540333,0.458000,0.923100,0.483720,0.250000,4.084000
+hash,hash-20,Mozi Hash Function,MOZI-768,AArch64_Assembly,reference,end_to_end,90,0.540333,0.458000,0.923100,0.483720,0.250000,4.084000
+hash,hash-21,Neulaser,Neulaser-1024,AArch64_Assembly,reference,hash,90,2.733267,2.666000,3.152200,0.221216,2.375000,3.500000
+hash,hash-21,Neulaser,Neulaser-1024,AArch64_Assembly,reference,end_to_end,90,2.733267,2.666000,3.152200,0.221216,2.375000,3.500000
+hash,hash-21,Neulaser,Neulaser-512,AArch64_Assembly,reference,hash,90,1.413856,1.417000,1.648100,0.151150,1.083000,2.166000
+hash,hash-21,Neulaser,Neulaser-512,AArch64_Assembly,reference,end_to_end,90,1.413856,1.417000,1.648100,0.151150,1.083000,2.166000
+hash,hash-21,Neulaser,Neulaser-768,AArch64_Assembly,reference,hash,90,1.959767,1.834000,2.171200,0.744173,1.583000,8.459000
+hash,hash-21,Neulaser,Neulaser-768,AArch64_Assembly,reference,end_to_end,90,1.959767,1.834000,2.171200,0.744173,1.583000,8.459000
+hash,hash-22,Pavelor: A Highly Secure Hash Algorithm for Software Implementation,Pavelor-1024,AArch64_Assembly,reference,hash,90,1.411122,1.125000,2.314550,0.677087,0.916000,5.833000
+hash,hash-22,Pavelor: A Highly Secure Hash Algorithm for Software Implementation,Pavelor-1024,AArch64_Assembly,reference,end_to_end,90,1.411122,1.125000,2.314550,0.677087,0.916000,5.833000
+hash,hash-22,Pavelor: A Highly Secure Hash Algorithm for Software Implementation,Pavelor-512,AArch64_Assembly,reference,hash,90,1.056056,0.792000,1.958000,0.486565,0.625000,2.500000
+hash,hash-22,Pavelor: A Highly Secure Hash Algorithm for Software Implementation,Pavelor-512,AArch64_Assembly,reference,end_to_end,90,1.056056,0.792000,1.958000,0.486565,0.625000,2.500000
+hash,hash-22,Pavelor: A Highly Secure Hash Algorithm for Software Implementation,Pavelor-768,AArch64_Assembly,reference,hash,90,0.892678,0.750000,1.792000,0.363222,0.583000,1.958000
+hash,hash-22,Pavelor: A Highly Secure Hash Algorithm for Software Implementation,Pavelor-768,AArch64_Assembly,reference,end_to_end,90,0.892678,0.750000,1.792000,0.363222,0.583000,1.958000
+hash,hash-23,QILIN,QILIN-1024,AArch64_Assembly,reference,hash,90,0.833767,0.709000,1.295650,0.314795,0.583000,2.375000
+hash,hash-23,QILIN,QILIN-1024,AArch64_Assembly,reference,end_to_end,90,0.833767,0.709000,1.295650,0.314795,0.583000,2.375000
+hash,hash-23,QILIN,QILIN-512,AArch64_Assembly,reference,hash,90,0.725411,0.625000,1.083000,0.641834,0.416000,6.500000
+hash,hash-23,QILIN,QILIN-512,AArch64_Assembly,reference,end_to_end,90,0.725411,0.625000,1.083000,0.641834,0.416000,6.500000
+hash,hash-23,QILIN,QILIN-768,AArch64_Assembly,reference,hash,90,0.652289,0.625000,0.795650,0.136601,0.416000,1.583000
+hash,hash-23,QILIN,QILIN-768,AArch64_Assembly,reference,end_to_end,90,0.652289,0.625000,0.795650,0.136601,0.416000,1.583000
+hash,hash-24,QuantaSylva Hash,QSH-1024,AArch64_Assembly,reference,hash,90,8.399956,4.479500,5.689550,34.099516,4.208000,328.084000
+hash,hash-24,QuantaSylva Hash,QSH-1024,AArch64_Assembly,reference,end_to_end,90,8.399956,4.479500,5.689550,34.099516,4.208000,328.084000
+hash,hash-24,QuantaSylva Hash,QSH-512,AArch64_Assembly,reference,hash,90,2.828189,2.520500,4.318750,1.037529,2.000000,9.917000
+hash,hash-24,QuantaSylva Hash,QSH-512,AArch64_Assembly,reference,end_to_end,90,2.828189,2.520500,4.318750,1.037529,2.000000,9.917000
+hash,hash-24,QuantaSylva Hash,QSH-768,AArch64_Assembly,reference,hash,90,5.058378,4.479500,5.587200,3.112162,3.917000,32.291000
+hash,hash-24,QuantaSylva Hash,QSH-768,AArch64_Assembly,reference,end_to_end,90,5.058378,4.479500,5.587200,3.112162,3.917000,32.291000
+hash,hash-25,TaiChi,TaiChi-1024,AArch64_Assembly,reference,hash,90,1.332011,1.250000,1.833550,0.313796,1.042000,3.458000
+hash,hash-25,TaiChi,TaiChi-1024,AArch64_Assembly,reference,end_to_end,90,1.332011,1.250000,1.833550,0.313796,1.042000,3.458000
+hash,hash-25,TaiChi,TaiChi-512,AArch64_Assembly,reference,hash,90,0.788889,0.708000,1.106550,0.632445,0.541000,6.542000
+hash,hash-25,TaiChi,TaiChi-512,AArch64_Assembly,reference,end_to_end,90,0.788889,0.708000,1.106550,0.632445,0.541000,6.542000
+hash,hash-25,TaiChi,TaiChi-768,AArch64_Assembly,reference,hash,90,0.747244,0.708000,1.125000,0.198417,0.542000,1.917000
+hash,hash-25,TaiChi,TaiChi-768,AArch64_Assembly,reference,end_to_end,90,0.747244,0.708000,1.125000,0.198417,0.542000,1.917000
+hash,hash-26,The Hash Function CHIME,CHIME-1024,AArch64_Assembly,reference,hash,90,0.392689,0.375000,0.564650,0.099538,0.250000,0.875000
+hash,hash-26,The Hash Function CHIME,CHIME-1024,AArch64_Assembly,reference,end_to_end,90,0.392689,0.375000,0.564650,0.099538,0.250000,0.875000
+hash,hash-26,The Hash Function CHIME,CHIME-512,AArch64_Assembly,reference,hash,90,0.321267,0.292000,0.541000,0.122909,0.125000,0.750000
+hash,hash-26,The Hash Function CHIME,CHIME-512,AArch64_Assembly,reference,end_to_end,90,0.321267,0.292000,0.541000,0.122909,0.125000,0.750000
+hash,hash-35,Wish Hash Function,Wish1024,AArch64_Assembly,reference,hash,90,1.235211,1.209000,1.459000,0.161768,1.000000,2.167000
+hash,hash-35,Wish Hash Function,Wish1024,AArch64_Assembly,reference,end_to_end,90,1.235211,1.209000,1.459000,0.161768,1.000000,2.167000
+hash,hash-35,Wish Hash Function,Wish512,AArch64_Assembly,reference,hash,90,0.800422,0.750000,1.064550,0.296471,0.500000,2.750000
+hash,hash-35,Wish Hash Function,Wish512,AArch64_Assembly,reference,end_to_end,90,0.800422,0.750000,1.064550,0.296471,0.500000,2.750000
+kem,kem-02,Amoeba,Amoeba128,AArch64_Assembly,reference,keygen,90,20.503256,19.875000,24.112200,2.108269,17.750000,32.208000
+kem,kem-02,Amoeba,Amoeba128,AArch64_Assembly,reference,encaps,90,29.240756,28.416000,30.902750,5.365763,25.125000,77.834000
+kem,kem-02,Amoeba,Amoeba128,AArch64_Assembly,reference,decaps,90,31.879222,31.562500,33.937350,2.291859,27.958000,48.333000
+kem,kem-02,Amoeba,Amoeba128,AArch64_Assembly,reference,end_to_end,90,81.623233,80.208000,91.098400,8.015644,71.000000,145.751000
+kem,kem-02,Amoeba,Amoeba192,AArch64_Assembly,reference,keygen,90,28.110167,27.625000,32.166550,2.985618,23.334000,45.750000
+kem,kem-02,Amoeba,Amoeba192,AArch64_Assembly,reference,encaps,90,39.805967,39.812500,42.766700,2.757131,33.958000,55.000000
+kem,kem-02,Amoeba,Amoeba192,AArch64_Assembly,reference,decaps,90,45.254600,44.395500,49.104350,7.677482,37.875000,113.167000
+kem,kem-02,Amoeba,Amoeba192,AArch64_Assembly,reference,end_to_end,90,113.170733,112.625500,124.432400,9.892925,95.542000,182.250000
+kem,kem-02,Amoeba,Amoeba256,AArch64_Assembly,reference,keygen,90,33.656556,33.250000,40.151750,2.488834,28.084000,43.208000
+kem,kem-02,Amoeba,Amoeba256,AArch64_Assembly,reference,encaps,90,46.692078,46.437000,50.017150,2.617460,40.083000,60.417000
+kem,kem-02,Amoeba,Amoeba256,AArch64_Assembly,reference,decaps,90,54.231922,53.521000,57.324850,5.115165,47.083000,97.250000
+kem,kem-02,Amoeba,Amoeba256,AArch64_Assembly,reference,end_to_end,90,134.580556,133.562000,144.013050,8.335896,117.708000,192.417000
+kem,kem-02,Amoeba,Amoeba384,AArch64_Assembly,reference,keygen,90,49.914867,49.854000,53.545650,2.146759,43.250000,55.875000
+kem,kem-02,Amoeba,Amoeba384,AArch64_Assembly,reference,encaps,90,69.754600,69.041000,72.318750,8.254820,59.541000,143.791000
+kem,kem-02,Amoeba,Amoeba384,AArch64_Assembly,reference,decaps,90,79.791633,79.812500,83.731550,2.753686,71.625000,92.500000
+kem,kem-02,Amoeba,Amoeba384,AArch64_Assembly,reference,end_to_end,90,199.461100,199.083000,209.087350,10.796908,175.583000,282.083000
+kem,kem-02,Amoeba,Amoeba512,AArch64_Assembly,reference,keygen,90,68.624022,65.062000,75.949850,18.822000,58.333000,207.833000
+kem,kem-02,Amoeba,Amoeba512,AArch64_Assembly,reference,encaps,90,96.775922,91.646000,124.683450,21.004283,82.000000,208.250000
+kem,kem-02,Amoeba,Amoeba512,AArch64_Assembly,reference,decaps,90,110.371789,107.479000,124.903950,17.678653,95.750000,263.042000
+kem,kem-02,Amoeba,Amoeba512,AArch64_Assembly,reference,end_to_end,90,275.771733,265.729000,308.617900,53.924061,236.083000,679.125000
+kem,kem-03,BAG-Loong,BAG-Loong-128,AArch64_Assembly,reference,keygen,90,4021.581878,4012.520500,4152.928650,75.016025,3893.833000,4237.167000
+kem,kem-03,BAG-Loong,BAG-Loong-128,AArch64_Assembly,reference,encaps,90,3574.002822,3551.479000,3724.104350,87.808083,3429.000000,3972.791000
+kem,kem-03,BAG-Loong,BAG-Loong-128,AArch64_Assembly,reference,decaps,90,7469.331922,7454.604500,7643.470800,138.431075,7260.209000,8256.833000
+kem,kem-03,BAG-Loong,BAG-Loong-128,AArch64_Assembly,reference,end_to_end,90,15064.916622,15032.792000,15369.590100,185.248548,14724.833000,15770.208000
+kem,kem-03,BAG-Loong,BAG-Loong-256,AArch64_Assembly,reference,keygen,90,15239.857422,15185.666500,15836.843600,293.574831,14845.875000,16543.209000
+kem,kem-03,BAG-Loong,BAG-Loong-256,AArch64_Assembly,reference,encaps,90,8968.513422,8934.333000,9255.231100,204.201727,8648.500000,10051.583000
+kem,kem-03,BAG-Loong,BAG-Loong-256,AArch64_Assembly,reference,decaps,90,20942.346756,20872.312500,21576.178800,349.631573,20364.833000,22784.916000
+kem,kem-03,BAG-Loong,BAG-Loong-256,AArch64_Assembly,reference,end_to_end,90,45150.717600,44958.876000,46390.341000,682.634099,44271.667000,48599.875000
+kem,kem-03,BAG-Loong,BAG-Loong-384,AArch64_Assembly,reference,keygen,90,36154.028744,35936.166500,37211.435350,1000.969117,35104.792000,43984.375000
+kem,kem-03,BAG-Loong,BAG-Loong-384,AArch64_Assembly,reference,encaps,90,19628.769944,19537.229500,20331.318750,487.685703,18905.000000,22280.333000
+kem,kem-03,BAG-Loong,BAG-Loong-384,AArch64_Assembly,reference,decaps,90,43093.591656,42792.437500,44448.380950,1751.428478,41764.875000,57792.791000
+kem,kem-03,BAG-Loong,BAG-Loong-384,AArch64_Assembly,reference,end_to_end,90,98876.390344,98421.583000,101652.470200,2398.786768,96564.416000,112140.541000
+kem,kem-03,BAG-Loong,BAG-Loong-512,AArch64_Assembly,reference,keygen,90,65224.293978,64648.583000,68183.593750,2166.067210,62626.500000,79816.500000
+kem,kem-03,BAG-Loong,BAG-Loong-512,AArch64_Assembly,reference,encaps,90,28596.458311,28422.291500,29928.103500,783.203912,27442.208000,31332.208000
+kem,kem-03,BAG-Loong,BAG-Loong-512,AArch64_Assembly,reference,decaps,90,59567.071311,59210.687500,61472.292000,1593.222389,57587.000000,67693.959000
+kem,kem-03,BAG-Loong,BAG-Loong-512,AArch64_Assembly,reference,end_to_end,90,153387.823600,152311.542000,159991.201600,4072.095640,148525.792000,175136.292000
+kem,kem-04,BAG-Piglet,bag_piglet_128,AArch64_Assembly,reference,keygen,90,115.425533,114.479000,122.769050,4.326870,109.750000,142.166000
+kem,kem-04,BAG-Piglet,bag_piglet_128,AArch64_Assembly,reference,encaps,90,200.047244,199.458500,213.221200,6.928006,189.958000,223.250000
+kem,kem-04,BAG-Piglet,bag_piglet_128,AArch64_Assembly,reference,decaps,90,766.711611,761.729500,800.670900,24.733544,733.667000,923.333000
+kem,kem-04,BAG-Piglet,bag_piglet_128,AArch64_Assembly,reference,end_to_end,90,1082.184389,1076.125000,1126.946650,28.720306,1040.959000,1245.958000
+kem,kem-04,BAG-Piglet,bag_piglet_256,AArch64_Assembly,reference,keygen,90,373.281078,362.396500,501.437200,62.584739,320.458000,590.792000
+kem,kem-04,BAG-Piglet,bag_piglet_256,AArch64_Assembly,reference,encaps,90,781.493522,764.625000,886.970500,56.974227,709.209000,972.792000
+kem,kem-04,BAG-Piglet,bag_piglet_256,AArch64_Assembly,reference,decaps,90,3023.934256,2984.875000,3411.893600,157.522633,2862.250000,3639.375000
+kem,kem-04,BAG-Piglet,bag_piglet_256,AArch64_Assembly,reference,end_to_end,90,4178.708856,4117.500500,4786.402300,263.003913,3912.626000,5188.292000
+kem,kem-04,BAG-Piglet,bag_piglet_384,AArch64_Assembly,reference,keygen,90,1054.955078,976.146000,1401.060600,192.004623,843.041000,1539.500000
+kem,kem-04,BAG-Piglet,bag_piglet_384,AArch64_Assembly,reference,encaps,90,1901.835678,1816.333000,2218.545650,192.669640,1676.750000,2476.333000
+kem,kem-04,BAG-Piglet,bag_piglet_384,AArch64_Assembly,reference,decaps,90,7420.287056,7269.625500,8451.383300,552.336265,6717.291000,8901.541000
+kem,kem-04,BAG-Piglet,bag_piglet_384,AArch64_Assembly,reference,end_to_end,90,10377.077811,10073.604000,12021.870650,902.818542,9239.333000,12917.374000
+kem,kem-04,BAG-Piglet,bag_piglet_512,AArch64_Assembly,reference,keygen,90,2695.838000,2634.375000,3022.289550,166.818176,2399.792000,3409.959000
+kem,kem-04,BAG-Piglet,bag_piglet_512,AArch64_Assembly,reference,encaps,90,4396.095844,4337.833500,4779.402450,189.531766,4088.708000,4979.625000
+kem,kem-04,BAG-Piglet,bag_piglet_512,AArch64_Assembly,reference,decaps,90,16289.962967,16126.771000,17488.350150,764.187860,15559.000000,21812.375000
+kem,kem-04,BAG-Piglet,bag_piglet_512,AArch64_Assembly,reference,end_to_end,90,23381.896811,23135.374500,25046.629350,955.083852,22453.000000,29040.833000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-128,AArch64_Assembly,reference,keygen,90,108.018022,107.500000,115.083150,4.799730,94.125000,130.291000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-128,AArch64_Assembly,reference,encaps,90,107.361078,107.375000,117.185750,5.291789,92.083000,122.959000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-128,AArch64_Assembly,reference,decaps,90,109.350078,108.437500,121.934000,12.810920,93.042000,172.792000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-128,AArch64_Assembly,reference,end_to_end,90,324.729178,324.917000,347.817550,17.291265,281.832000,399.292000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-256,AArch64_Assembly,reference,keygen,90,365.680989,355.875000,400.903950,19.172147,342.083000,408.250000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-256,AArch64_Assembly,reference,encaps,90,365.719500,356.979500,400.464400,20.113490,342.292000,413.750000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-256,AArch64_Assembly,reference,decaps,90,373.269478,372.854500,404.962350,17.842239,345.917000,409.375000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-256,AArch64_Assembly,reference,end_to_end,90,1104.669967,1090.958500,1188.768900,46.597505,1034.959000,1230.625000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-384,AArch64_Assembly,reference,keygen,90,270.811089,285.604000,293.401750,26.820470,208.917000,307.875000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-384,AArch64_Assembly,reference,encaps,90,274.872300,291.917000,297.106550,27.769784,213.458000,299.167000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-384,AArch64_Assembly,reference,decaps,90,282.430522,299.687000,308.254650,29.932387,220.375000,319.500000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-384,AArch64_Assembly,reference,end_to_end,90,828.113911,877.812500,895.280950,80.601913,643.875000,901.959000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-512,AArch64_Assembly,reference,keygen,90,396.224044,400.646000,434.070650,23.254937,362.625000,455.375000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-512,AArch64_Assembly,reference,encaps,90,402.191200,405.541500,435.114400,21.907422,369.334000,470.958000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-512,AArch64_Assembly,reference,decaps,90,409.247200,412.895500,444.828800,21.328509,376.459000,458.667000
+kem,kem-11,COMPASS-KEM,COMPASS-KEM-512,AArch64_Assembly,reference,end_to_end,90,1207.662444,1214.083000,1289.525450,54.849246,1114.918000,1353.458000
+kem,kem-14,DTRU,DTRU-1024,AArch64_Assembly,reference,keygen,90,33.864289,34.020500,40.750000,5.244585,27.292000,50.625000
+kem,kem-14,DTRU,DTRU-1024,AArch64_Assembly,reference,encaps,90,18.392100,18.395500,22.606100,2.811629,14.583000,23.500000
+kem,kem-14,DTRU,DTRU-1024,AArch64_Assembly,reference,decaps,90,40.512933,39.812500,49.321200,6.053888,32.375000,51.791000
+kem,kem-14,DTRU,DTRU-1024,AArch64_Assembly,reference,end_to_end,90,92.769322,91.729500,113.331700,13.744862,74.292000,123.709000
+kem,kem-14,DTRU,DTRU-1024-PACK_PK,AArch64_Assembly,reference,keygen,90,40.024044,41.521000,46.985750,6.317980,31.209000,51.417000
+kem,kem-14,DTRU,DTRU-1024-PACK_PK,AArch64_Assembly,reference,encaps,90,26.160144,26.750000,31.750000,4.327922,20.083000,39.125000
+kem,kem-14,DTRU,DTRU-1024-PACK_PK,AArch64_Assembly,reference,decaps,90,51.885133,52.854500,63.041550,8.401522,39.625000,68.541000
+kem,kem-14,DTRU,DTRU-1024-PACK_PK,AArch64_Assembly,reference,end_to_end,90,118.069322,122.104000,140.293900,18.657569,91.083000,144.499000
+kem,kem-14,DTRU,DTRU-1536,AArch64_Assembly,reference,keygen,90,50.428222,52.709000,64.443750,8.548259,38.625000,67.417000
+kem,kem-14,DTRU,DTRU-1536,AArch64_Assembly,reference,encaps,90,31.839789,32.709000,40.697550,5.530819,24.042000,44.833000
+kem,kem-14,DTRU,DTRU-1536,AArch64_Assembly,reference,decaps,90,72.466656,74.416500,90.489950,15.319616,55.000000,162.541000
+kem,kem-14,DTRU,DTRU-1536,AArch64_Assembly,reference,end_to_end,90,154.734667,159.938000,195.252450,28.194434,117.667000,266.958000
+kem,kem-14,DTRU,DTRU-1536-PACK_PK,AArch64_Assembly,reference,keygen,90,53.928656,55.021000,68.800300,9.232695,41.667000,76.583000
+kem,kem-14,DTRU,DTRU-1536-PACK_PK,AArch64_Assembly,reference,encaps,90,39.915756,40.250000,50.731400,6.905797,30.375000,60.541000
+kem,kem-14,DTRU,DTRU-1536-PACK_PK,AArch64_Assembly,reference,decaps,90,81.820356,82.188000,100.239400,13.816448,62.042000,121.875000
+kem,kem-14,DTRU,DTRU-1536-PACK_PK,AArch64_Assembly,reference,end_to_end,90,175.664767,177.396000,219.093750,29.775192,134.125000,253.666000
+kem,kem-14,DTRU,DTRU-2048,AArch64_Assembly,reference,keygen,90,70.595344,70.333000,88.754200,9.415355,58.125000,92.291000
+kem,kem-14,DTRU,DTRU-2048,AArch64_Assembly,reference,encaps,90,37.205056,36.563000,46.243600,5.332493,30.041000,55.333000
+kem,kem-14,DTRU,DTRU-2048,AArch64_Assembly,reference,decaps,90,85.527800,84.396000,106.466850,11.153422,69.542000,113.000000
+kem,kem-14,DTRU,DTRU-2048,AArch64_Assembly,reference,end_to_end,90,193.328200,191.812500,243.280400,25.454735,159.500000,255.166000
+kem,kem-14,DTRU,DTRU-2048-PACK_PK,AArch64_Assembly,reference,keygen,90,87.455578,91.520500,103.735750,14.740950,65.875000,104.792000
+kem,kem-14,DTRU,DTRU-2048-PACK_PK,AArch64_Assembly,reference,encaps,90,54.657867,57.520500,65.004650,9.423285,40.583000,72.375000
+kem,kem-14,DTRU,DTRU-2048-PACK_PK,AArch64_Assembly,reference,decaps,90,112.692600,117.729500,136.599700,19.122403,84.125000,139.792000
+kem,kem-14,DTRU,DTRU-2048-PACK_PK,AArch64_Assembly,reference,end_to_end,90,254.806044,267.208500,302.659000,43.073727,191.000000,308.875000
+kem,kem-14,DTRU,DTRU-648,AArch64_Assembly,reference,keygen,90,27.482844,27.667000,30.815100,2.239304,23.291000,33.334000
+kem,kem-14,DTRU,DTRU-648,AArch64_Assembly,reference,encaps,90,12.756933,13.000000,14.625000,1.192171,10.916000,16.334000
+kem,kem-14,DTRU,DTRU-648,AArch64_Assembly,reference,decaps,90,28.052822,28.520500,32.897550,2.702287,23.875000,37.125000
+kem,kem-14,DTRU,DTRU-648,AArch64_Assembly,reference,end_to_end,90,68.292600,69.791500,77.181000,5.744871,58.958000,79.416000
+kem,kem-14,DTRU,DTRU-648-PACK_PK,AArch64_Assembly,reference,keygen,90,33.323133,33.958500,41.462650,5.170136,25.375000,44.583000
+kem,kem-14,DTRU,DTRU-648-PACK_PK,AArch64_Assembly,reference,encaps,90,18.078667,18.292000,22.410050,2.598763,13.667000,23.916000
+kem,kem-14,DTRU,DTRU-648-PACK_PK,AArch64_Assembly,reference,decaps,90,35.684267,36.188000,44.068750,5.293272,26.791000,47.083000
+kem,kem-14,DTRU,DTRU-648-PACK_PK,AArch64_Assembly,reference,end_to_end,90,87.086067,89.146500,107.766700,12.794264,65.833000,114.416000
+kem,kem-14,DTRU,DTRU-768,AArch64_Assembly,reference,keygen,90,32.981922,32.563000,38.443750,5.910342,27.000000,73.208000
+kem,kem-14,DTRU,DTRU-768,AArch64_Assembly,reference,encaps,90,17.777767,17.875000,20.731100,2.845500,14.416000,34.917000
+kem,kem-14,DTRU,DTRU-768,AArch64_Assembly,reference,decaps,90,36.859711,36.625500,44.889950,4.801105,30.000000,47.375000
+kem,kem-14,DTRU,DTRU-768,AArch64_Assembly,reference,end_to_end,90,87.619400,87.500500,103.010650,12.898223,71.500000,155.500000
+kem,kem-14,DTRU,DTRU-768-PACK_PK,AArch64_Assembly,reference,keygen,90,43.179578,42.291000,54.720800,8.228856,31.583000,58.542000
+kem,kem-14,DTRU,DTRU-768-PACK_PK,AArch64_Assembly,reference,encaps,90,26.956989,26.292000,34.012500,5.058390,19.542000,35.042000
+kem,kem-14,DTRU,DTRU-768-PACK_PK,AArch64_Assembly,reference,decaps,90,51.849100,50.458500,66.398100,9.727498,37.333000,67.500000
+kem,kem-14,DTRU,DTRU-768-PACK_PK,AArch64_Assembly,reference,end_to_end,90,121.985667,119.354500,153.196950,22.876625,88.625000,157.167000
+kem,kem-14,DTRU,DTRU-Light,AArch64_Assembly,reference,keygen,90,13.002800,12.875000,16.254100,2.094160,10.125000,18.041000
+kem,kem-14,DTRU,DTRU-Light,AArch64_Assembly,reference,encaps,90,10.130078,10.104000,12.796200,1.677335,7.625000,15.041000
+kem,kem-14,DTRU,DTRU-Light,AArch64_Assembly,reference,decaps,90,21.756922,21.791500,27.633000,4.011565,16.666000,41.750000
+kem,kem-14,DTRU,DTRU-Light,AArch64_Assembly,reference,end_to_end,90,44.889800,44.729000,56.395950,7.192497,34.499000,60.500000
+kem,kem-14,DTRU,DTRU-Prime,AArch64_Assembly,reference,keygen,90,1842.322256,1855.250000,1936.849850,67.662131,1690.541000,1978.791000
+kem,kem-14,DTRU,DTRU-Prime,AArch64_Assembly,reference,encaps,90,21.759300,21.687000,24.285600,1.323136,19.500000,26.375000
+kem,kem-14,DTRU,DTRU-Prime,AArch64_Assembly,reference,decaps,90,47.975489,47.562500,52.483150,2.884945,43.084000,57.167000
+kem,kem-14,DTRU,DTRU-Prime,AArch64_Assembly,reference,end_to_end,90,1912.057044,1927.520500,2012.067600,70.186175,1756.166000,2055.207000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-128,AArch64_Assembly,reference,keygen,90,239.970378,240.562500,265.187500,19.754573,211.625000,337.000000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-128,AArch64_Assembly,reference,encaps,90,323.267056,318.188000,355.547550,19.749976,281.416000,362.208000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-128,AArch64_Assembly,reference,decaps,90,383.281400,381.020500,417.389650,20.912890,335.292000,432.250000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-128,AArch64_Assembly,reference,end_to_end,90,946.518833,937.666500,1028.272800,52.204940,860.541000,1103.667000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-192,AArch64_Assembly,reference,keygen,90,586.345867,584.271500,650.733000,42.406449,511.667000,794.084000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-192,AArch64_Assembly,reference,encaps,90,713.509233,705.333000,776.397950,43.823231,640.250000,908.625000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-192,AArch64_Assembly,reference,decaps,90,810.310700,792.854000,911.924700,64.715516,690.917000,1182.208000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-192,AArch64_Assembly,reference,end_to_end,90,2110.165800,2102.916500,2283.962500,107.994028,1944.292000,2548.624000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-256,AArch64_Assembly,reference,keygen,90,1266.924133,1242.000500,1395.798100,104.226796,1131.292000,1770.459000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-256,AArch64_Assembly,reference,encaps,90,1394.081456,1390.625000,1549.347950,82.715868,1234.166000,1767.208000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-256,AArch64_Assembly,reference,decaps,90,1549.457789,1533.791500,1671.439400,114.089886,1395.167000,2197.792000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-256,AArch64_Assembly,reference,end_to_end,90,4210.463378,4202.500500,4572.253950,197.100311,3886.083000,4865.751000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-384,AArch64_Assembly,reference,keygen,90,2489.502744,2456.500500,2694.127600,245.837760,2251.208000,4559.250000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-384,AArch64_Assembly,reference,encaps,90,3576.186056,3550.125000,3754.583700,128.507555,3356.417000,4306.083000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-384,AArch64_Assembly,reference,decaps,90,3922.031489,3820.167000,4051.237650,643.858395,3592.875000,9565.417000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-384,AArch64_Assembly,reference,end_to_end,90,9987.720289,9832.896000,10503.428350,757.106914,9440.624000,15789.583000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-512,AArch64_Assembly,reference,keygen,90,4563.041167,4474.896000,4936.314550,339.297783,4210.417000,6643.750000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-512,AArch64_Assembly,reference,encaps,90,8030.465267,7906.645500,8633.956100,655.697592,7539.708000,12721.792000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-512,AArch64_Assembly,reference,decaps,90,8553.730133,8416.853500,9432.356250,451.091844,8030.625000,10448.000000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-512,AArch64_Assembly,reference,end_to_end,90,21147.236567,20845.875500,23024.054500,1215.389288,20048.375000,26951.375000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-128,AArch64_Assembly,reference,keygen,90,252.483244,248.895500,271.203500,11.885396,229.000000,310.375000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-128,AArch64_Assembly,reference,encaps,90,337.272678,332.646000,368.912500,16.175388,288.375000,390.208000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-128,AArch64_Assembly,reference,decaps,90,392.756056,387.604500,431.704050,21.835832,334.042000,474.917000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-128,AArch64_Assembly,reference,end_to_end,90,982.511978,972.354500,1047.829350,37.547483,903.458000,1088.874000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-192,AArch64_Assembly,reference,keygen,90,598.260656,593.729000,630.831400,21.262750,559.125000,668.792000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-192,AArch64_Assembly,reference,encaps,90,714.050922,706.791500,762.379500,27.471601,613.625000,774.166000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-192,AArch64_Assembly,reference,decaps,90,799.402767,792.021000,847.123250,25.797774,735.792000,868.458000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-192,AArch64_Assembly,reference,end_to_end,90,2111.714344,2099.082500,2222.119450,56.100078,2010.333000,2246.750000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-256,AArch64_Assembly,reference,keygen,90,1249.363856,1246.291500,1313.479500,38.742665,1140.916000,1336.000000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-256,AArch64_Assembly,reference,encaps,90,1393.081011,1369.792000,1453.491150,109.972647,1303.625000,2352.959000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-256,AArch64_Assembly,reference,decaps,90,1540.907422,1522.562500,1625.083450,122.117480,1442.792000,2615.375000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-256,AArch64_Assembly,reference,end_to_end,90,4183.352289,4143.250000,4344.818750,183.303947,3940.167000,5248.667000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-384,AArch64_Assembly,reference,keygen,90,3233.813467,3215.583000,3362.500000,94.385350,3063.375000,3749.125000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-384,AArch64_Assembly,reference,encaps,90,2904.928289,2882.791500,3032.106250,80.170377,2721.209000,3099.167000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-384,AArch64_Assembly,reference,decaps,90,3092.171800,3079.146000,3225.252600,95.954733,2978.542000,3676.125000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-384,AArch64_Assembly,reference,end_to_end,90,9230.913556,9181.999500,9576.925400,156.472480,8977.000000,9745.958000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-512,AArch64_Assembly,reference,keygen,90,7353.926867,7304.291500,7611.065100,245.282056,7036.125000,8577.292000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-512,AArch64_Assembly,reference,encaps,90,5119.030044,5096.291500,5290.549700,132.455353,4937.875000,5948.458000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-512,AArch64_Assembly,reference,decaps,90,5320.261589,5318.458500,5483.685200,104.565558,5146.375000,5643.667000
+kem,kem-20,MAMBA-Frost,MAMBA-Frost-CC-512,AArch64_Assembly,reference,end_to_end,90,17793.218500,17714.499500,18235.791450,352.544521,17215.000000,19400.209000
+kem,kem-29,Polar-KEM,PolarKEM-128,AArch64_Assembly,reference,keygen,90,11.552756,11.229000,13.739400,1.726433,9.333000,24.875000
+kem,kem-29,Polar-KEM,PolarKEM-128,AArch64_Assembly,reference,encaps,90,41.708789,41.188000,46.964250,3.563355,34.833000,58.208000
+kem,kem-29,Polar-KEM,PolarKEM-128,AArch64_Assembly,reference,decaps,90,79.287922,76.417000,88.987350,15.392763,64.791000,164.375000
+kem,kem-29,Polar-KEM,PolarKEM-128,AArch64_Assembly,reference,end_to_end,90,132.549467,128.874500,161.745900,17.360987,109.332000,217.792000
+kem,kem-29,Polar-KEM,PolarKEM-256,AArch64_Assembly,reference,keygen,90,22.372789,22.604500,25.254650,1.847502,19.125000,25.958000
+kem,kem-29,Polar-KEM,PolarKEM-256,AArch64_Assembly,reference,encaps,90,58.618511,58.937500,65.141150,5.221921,50.000000,82.042000
+kem,kem-29,Polar-KEM,PolarKEM-256,AArch64_Assembly,reference,decaps,90,109.259244,109.124500,122.041550,8.749343,93.750000,127.167000
+kem,kem-29,Polar-KEM,PolarKEM-256,AArch64_Assembly,reference,end_to_end,90,190.250544,191.187500,211.554500,15.029073,163.084000,217.625000
+kem,kem-29,Polar-KEM,PolarKEM-512,AArch64_Assembly,reference,keygen,90,42.582389,42.395500,47.800300,3.820201,36.416000,50.042000
+kem,kem-29,Polar-KEM,PolarKEM-512,AArch64_Assembly,reference,encaps,90,112.129644,111.354500,126.119050,10.986585,95.375000,136.167000
+kem,kem-29,Polar-KEM,PolarKEM-512,AArch64_Assembly,reference,decaps,90,211.388456,209.521000,240.110750,21.626056,179.667000,266.750000
+kem,kem-29,Polar-KEM,PolarKEM-512,AArch64_Assembly,reference,end_to_end,90,366.100489,363.707500,411.504200,35.763882,312.375000,449.416000
+kem,kem-34,Rudraksh2,lwekem128,AArch64_Assembly,reference,keygen,90,214.761556,212.354500,231.420800,15.823936,197.875000,311.333000
+kem,kem-34,Rudraksh2,lwekem128,AArch64_Assembly,reference,encaps,90,218.614844,217.667000,234.956400,11.378778,202.792000,287.292000
+kem,kem-34,Rudraksh2,lwekem128,AArch64_Assembly,reference,decaps,90,210.966233,209.562500,222.072950,13.011583,195.500000,289.875000
+kem,kem-34,Rudraksh2,lwekem128,AArch64_Assembly,reference,end_to_end,90,644.342633,640.083500,699.695800,32.919260,597.166000,793.125000
+kem,kem-34,Rudraksh2,lwekem256,AArch64_Assembly,reference,keygen,90,401.886578,409.041500,457.418900,33.912829,345.500000,515.042000
+kem,kem-34,Rudraksh2,lwekem256,AArch64_Assembly,reference,encaps,90,398.181478,402.374500,448.110300,26.853029,341.667000,474.084000
+kem,kem-34,Rudraksh2,lwekem256,AArch64_Assembly,reference,decaps,90,400.048233,404.917000,452.872950,30.632532,342.750000,501.291000
+kem,kem-34,Rudraksh2,lwekem256,AArch64_Assembly,reference,end_to_end,90,1200.116289,1220.229000,1323.458850,78.423792,1031.875000,1360.583000
+kem,kem-34,Rudraksh2,lwekem512,AArch64_Assembly,reference,keygen,90,640.398578,617.041500,730.379200,45.692076,590.916000,781.833000
+kem,kem-34,Rudraksh2,lwekem512,AArch64_Assembly,reference,encaps,90,636.901856,630.917000,709.045800,35.079928,598.833000,754.500000
+kem,kem-34,Rudraksh2,lwekem512,AArch64_Assembly,reference,decaps,90,641.102289,634.874500,693.662350,37.149146,603.292000,815.709000
+kem,kem-34,Rudraksh2,lwekem512,AArch64_Assembly,reference,end_to_end,90,1918.402722,1897.187500,2056.643050,78.847404,1810.707000,2164.041000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-128,AArch64_Assembly,reference,complete_protocol,90,87.283822,87.000500,99.610450,11.490401,71.084000,147.375000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-128,AArch64_Assembly,reference,end_to_end,90,87.283822,87.000500,99.610450,11.490401,71.084000,147.375000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-128,AArch64_Assembly,reference,derive_a,90,21.449544,21.000000,23.795650,3.595098,17.542000,45.875000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-128,AArch64_Assembly,reference,derive_b,90,0.489367,0.500000,0.564550,0.066867,0.375000,0.875000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-128,AArch64_Assembly,reference,init_a,90,0.221322,0.208000,0.333550,0.093384,0.083000,0.750000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-128,AArch64_Assembly,reference,init_b,90,10.935133,10.750000,14.178950,1.779058,8.583000,21.375000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-128,AArch64_Assembly,reference,pass_1,90,20.126878,19.833500,24.322700,3.446766,16.125000,41.375000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-128,AArch64_Assembly,reference,pass_2,90,30.583722,30.125000,34.981250,3.712102,25.291000,50.125000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-256,AArch64_Assembly,reference,complete_protocol,90,231.351822,222.687500,302.227050,62.999982,181.000000,640.875000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-256,AArch64_Assembly,reference,end_to_end,90,231.351822,222.687500,302.227050,62.999982,181.000000,640.875000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-256,AArch64_Assembly,reference,derive_a,90,50.344511,50.458500,59.431400,10.291310,40.542000,117.667000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-256,AArch64_Assembly,reference,derive_b,90,0.553289,0.500000,0.625000,0.487651,0.375000,5.083000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-256,AArch64_Assembly,reference,init_a,90,0.271311,0.209000,0.701600,0.183447,0.083000,1.042000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-256,AArch64_Assembly,reference,init_b,90,32.940300,31.917000,43.937500,7.790793,25.000000,73.209000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-256,AArch64_Assembly,reference,pass_1,90,63.474578,59.250000,70.652200,33.610373,48.417000,304.833000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-256,AArch64_Assembly,reference,pass_2,90,80.108378,77.083500,94.681550,28.213246,63.000000,288.208000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-512,AArch64_Assembly,reference,complete_protocol,90,381.628256,384.604000,415.860350,26.354170,343.333000,486.041000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-512,AArch64_Assembly,reference,end_to_end,90,381.628256,384.604000,415.860350,26.354170,343.333000,486.041000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-512,AArch64_Assembly,reference,derive_a,90,92.210189,91.916500,97.787800,6.682491,83.083000,130.083000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-512,AArch64_Assembly,reference,derive_b,90,1.119456,1.125000,1.208000,0.078335,1.000000,1.417000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-512,AArch64_Assembly,reference,init_a,90,0.238967,0.208000,0.416550,0.189730,0.083000,1.500000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-512,AArch64_Assembly,reference,init_b,90,48.361544,48.500500,55.744050,5.230143,42.791000,84.333000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-512,AArch64_Assembly,reference,pass_1,90,95.400478,95.166500,104.346500,6.060031,86.625000,121.916000
+kex,kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-512,AArch64_Assembly,reference,pass_2,90,140.738456,139.604000,155.979350,12.882459,126.416000,203.750000
+sign,sign-12,Galas Signature Scheme,Galas-160F,AArch64_Assembly,reference,keygen,5,87.891600,83.500000,102.692200,12.864380,76.083000,103.459000
+sign,sign-12,Galas Signature Scheme,Galas-160F,AArch64_Assembly,reference,sign,5,33561.675000,33360.541000,34491.908600,681.760287,33110.958000,34755.917000
+sign,sign-12,Galas Signature Scheme,Galas-160F,AArch64_Assembly,reference,verify,5,26068.016800,25888.834000,27305.150000,916.957619,25322.833000,27634.125000
+sign,sign-12,Galas Signature Scheme,Galas-160F,AArch64_Assembly,reference,end_to_end,5,59717.583400,59349.000000,60849.967000,1054.357391,58692.791000,60855.292000
+sign,sign-12,Galas Signature Scheme,Galas-160S,AArch64_Assembly,reference,keygen,5,83.724800,83.666000,86.200000,2.275736,80.833000,86.375000
+sign,sign-12,Galas Signature Scheme,Galas-160S,AArch64_Assembly,reference,sign,5,117046.966600,117632.334000,127468.866800,9519.965923,103212.583000,128984.917000
+sign,sign-12,Galas Signature Scheme,Galas-160S,AArch64_Assembly,reference,verify,5,95060.375000,94153.083000,98577.524800,2596.474405,93503.958000,99678.583000
+sign,sign-12,Galas Signature Scheme,Galas-160S,AArch64_Assembly,reference,end_to_end,5,212191.066400,214989.457000,222055.966200,10000.387343,197091.042000,223221.666000
+sign,sign-12,Galas Signature Scheme,Galas-256F,AArch64_Assembly,reference,keygen,5,153.166600,146.417000,183.574400,22.246492,137.000000,191.166000
+sign,sign-12,Galas Signature Scheme,Galas-256F,AArch64_Assembly,reference,sign,5,114065.933200,106298.250000,139658.841600,19926.929761,96918.375000,143124.625000
+sign,sign-12,Galas Signature Scheme,Galas-256F,AArch64_Assembly,reference,verify,5,74574.008400,74548.917000,75756.916800,902.916683,73748.708000,76055.000000
+sign,sign-12,Galas Signature Scheme,Galas-256F,AArch64_Assembly,reference,end_to_end,5,188793.108200,180985.209000,214669.342000,20461.819467,170813.500000,217826.209000
+sign,sign-12,Galas Signature Scheme,Galas-256S,AArch64_Assembly,reference,keygen,5,145.908200,143.000000,160.499600,10.798065,136.625000,163.833000
+sign,sign-12,Galas Signature Scheme,Galas-256S,AArch64_Assembly,reference,sign,5,653200.600000,645921.458000,673141.216600,18133.085703,633236.917000,673641.500000
+sign,sign-12,Galas Signature Scheme,Galas-256S,AArch64_Assembly,reference,verify,5,627135.025200,621876.292000,638203.892200,8214.863840,621425.792000,640117.209000
+sign,sign-12,Galas Signature Scheme,Galas-256S,AArch64_Assembly,reference,end_to_end,5,1280481.533400,1267944.916000,1309715.759000,22291.131267,1263652.667000,1313897.626000
+sign,sign-12,Galas Signature Scheme,Galas-384F,AArch64_Assembly,reference,keygen,5,364.358400,347.125000,403.841200,29.261811,341.375000,410.916000
+sign,sign-12,Galas Signature Scheme,Galas-384F,AArch64_Assembly,reference,sign,5,338848.941800,339822.250000,351273.567200,11388.669325,323095.500000,352713.709000
+sign,sign-12,Galas Signature Scheme,Galas-384F,AArch64_Assembly,reference,verify,5,255874.058400,255926.334000,262174.291200,4891.522770,251590.042000,263562.041000
+sign,sign-12,Galas Signature Scheme,Galas-384F,AArch64_Assembly,reference,end_to_end,5,595087.358600,591759.126000,613677.175400,15350.493111,575174.999000,616651.292000
+sign,sign-12,Galas Signature Scheme,Galas-384S,AArch64_Assembly,reference,keygen,5,336.599800,332.666000,372.316400,27.622908,306.208000,379.833000
+sign,sign-12,Galas Signature Scheme,Galas-384S,AArch64_Assembly,reference,sign,5,1420118.666600,1419958.250000,1438310.450000,14121.824424,1406356.083000,1442268.125000
+sign,sign-12,Galas Signature Scheme,Galas-384S,AArch64_Assembly,reference,verify,5,1349674.841800,1340512.167000,1375663.658600,18905.095050,1338933.875000,1383188.167000
+sign,sign-12,Galas Signature Scheme,Galas-384S,AArch64_Assembly,reference,end_to_end,5,2770130.108200,2760812.667000,2814283.483400,32323.754045,2746863.124000,2825762.500000
+sign,sign-12,Galas Signature Scheme,Galas-512F,AArch64_Assembly,reference,keygen,5,586.674800,580.458000,628.549800,37.132008,534.041000,634.083000
+sign,sign-12,Galas Signature Scheme,Galas-512F,AArch64_Assembly,reference,sign,5,649795.116800,646479.583000,665440.383400,11778.476013,639454.125000,668406.250000
+sign,sign-12,Galas Signature Scheme,Galas-512F,AArch64_Assembly,reference,verify,5,469314.225000,464124.959000,483444.325000,10389.779998,461573.875000,486192.000000
+sign,sign-12,Galas Signature Scheme,Galas-512F,AArch64_Assembly,reference,end_to_end,5,1119696.016600,1111185.000000,1149485.517000,22115.688738,1102314.874000,1155204.667000
+sign,sign-12,Galas Signature Scheme,Galas-512S,AArch64_Assembly,reference,keygen,5,1202.416800,578.500000,3084.542000,1400.792467,562.375000,3708.167000
+sign,sign-12,Galas Signature Scheme,Galas-512S,AArch64_Assembly,reference,sign,5,2856043.567000,2847812.917000,2881229.116800,18318.187363,2842025.125000,2887092.000000
+sign,sign-12,Galas Signature Scheme,Galas-512S,AArch64_Assembly,reference,verify,5,2631109.825000,2623919.625000,2651628.783200,17714.018740,2610231.959000,2653127.250000
+sign,sign-12,Galas Signature Scheme,Galas-512S,AArch64_Assembly,reference,end_to_end,5,5488355.808800,5494037.875000,5508012.408400,20540.286539,5456320.668000,5510300.375000
