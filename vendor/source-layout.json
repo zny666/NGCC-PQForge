@@ -31,36 +31,6 @@
   },
   "relocations": [
     {
-      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/neon/aes_armcrypto.c",
-      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/aes_armcrypto.c",
-      "sha256": "c6133e7db08f5100dd3f9e5876bd9b00c49e5735ab8df70b23e5e471e4bb1c84"
-    },
-    {
-      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/neon/matrix_neon_internal.h",
-      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/matrix_neon_internal.h",
-      "sha256": "468db373452a5080a394c7e91ef0fed02a124821212e4749482ea9a21565172c"
-    },
-    {
-      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/neon/pack_neon.c",
-      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/pack_neon.c",
-      "sha256": "3901eff05b577bc7d8e87ae2d77bc597818e0cf3b91ae6d2dd2438cb7af731a9"
-    },
-    {
-      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/neon/sample_neon.c",
-      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/sample_neon.c",
-      "sha256": "afd4c5f2f4b7a73486fffcfc4c244c9158eea0bb3606159fc14593026162c738"
-    },
-    {
-      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/neon/sm3_aarch64.c",
-      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/sm3_aarch64.c",
-      "sha256": "2797289fb0f9564edb0b4cde2a5384f131a10ff59d69217f9a6b390b04776445"
-    },
-    {
-      "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/neon/matrix_neon.c",
-      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/matrix_neon.c",
-      "sha256": "8a8536dd7888d89efbc9fdca93674affb29163890609f1b2ee9afd242eda389c"
-    },
-    {
       "from": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/avx2/aes_aesni.c",
       "to": "vendor/ngcc-opt-x86_64/kem-35/avx2/aes_aesni.c",
       "sha256": "98c20a5e02745c36b51e7b0d80faed23e97354ccea81149699192630e586730d"
@@ -651,36 +621,6 @@
       "from": "vendor/scloud/Implementations/_shared/scloudplus_core/include/util.h",
       "to": "vendor/ngcc/kem-35/Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/include/util.h",
       "sha256": "c65e700f1bebf4de75b19ecf9acf2fb2f3d19570d74229a309cb5480e5005d72"
-    },
-    {
-      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/neon/aes_armcrypto.c",
-      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/aes_armcrypto.c",
-      "sha256": "c6133e7db08f5100dd3f9e5876bd9b00c49e5735ab8df70b23e5e471e4bb1c84"
-    },
-    {
-      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/neon/matrix_neon.c",
-      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/matrix_neon.c",
-      "sha256": "8a8536dd7888d89efbc9fdca93674affb29163890609f1b2ee9afd242eda389c"
-    },
-    {
-      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/neon/matrix_neon_internal.h",
-      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/matrix_neon_internal.h",
-      "sha256": "468db373452a5080a394c7e91ef0fed02a124821212e4749482ea9a21565172c"
-    },
-    {
-      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/neon/pack_neon.c",
-      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/pack_neon.c",
-      "sha256": "3901eff05b577bc7d8e87ae2d77bc597818e0cf3b91ae6d2dd2438cb7af731a9"
-    },
-    {
-      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/neon/sample_neon.c",
-      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/sample_neon.c",
-      "sha256": "afd4c5f2f4b7a73486fffcfc4c244c9158eea0bb3606159fc14593026162c738"
-    },
-    {
-      "from": "vendor/scloud/Implementations/_shared/scloudplus_core/neon/sm3_aarch64.c",
-      "to": "vendor/ngcc-opt-aarch64/kem-35/neon/sm3_aarch64.c",
-      "sha256": "2797289fb0f9564edb0b4cde2a5384f131a10ff59d69217f9a6b390b04776445"
     },
     {
       "from": "vendor/scloud/Implementations/_shared/scloudplus_core/ref/aes_reference.c",
