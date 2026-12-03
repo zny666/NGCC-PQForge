@@ -116,11 +116,55 @@ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/tools/build_selection.py"
     "${CMAKE_CURRENT_SOURCE_DIR}/metadata/ngcc/candidates.json")
 message(STATUS "Build selection: ${CMAKE_BINARY_DIR}/generated/selection.json")
-if(pqf_reference_candidates AND NOT PQFORGE_NGCC)
+if((pqf_reference_candidates OR pqf_assembly_candidates) AND NOT PQFORGE_NGCC)
   message(FATAL_ERROR "Selected reference modules require PQFORGE_NGCC=ON")
 endif()
-if(pqf_reference_candidates AND CMAKE_CROSSCOMPILING)
+if((pqf_reference_candidates OR pqf_assembly_candidates) AND CMAKE_CROSSCOMPILING)
   message(FATAL_ERROR "Reference module builds currently require a native toolchain")
+endif()
+set(assembly_test_outputs "")
+if(pqf_assembly_candidates)
+  enable_language(CXX)
+  file(READ "${CMAKE_BINARY_DIR}/generated/selection.json" assembly_selection)
+  string(JSON assembly_count LENGTH "${assembly_selection}" candidates)
+  math(EXPR assembly_last "${assembly_count}-1")
+  foreach(index RANGE ${assembly_last})
+    string(JSON identity GET "${assembly_selection}" candidates ${index} id)
+    if(NOT identity IN_LIST pqf_assembly_candidates)
+      continue()
+    endif()
+    string(JSON parameter_count LENGTH "${assembly_selection}" candidates ${index} parameters)
+    math(EXPR parameter_last "${parameter_count}-1")
+    set(assembly_outputs "")
+    set(assembly_arguments "")
+    foreach(parameter_index RANGE ${parameter_last})
+      string(JSON parameter GET "${assembly_selection}" candidates ${index} parameters ${parameter_index})
+      list(APPEND assembly_outputs "${CMAKE_BINARY_DIR}/asm-modules/${identity}/lib/lib${parameter}.so")
+      list(APPEND assembly_arguments --parameter "${parameter}")
+    endforeach()
+    list(APPEND assembly_test_outputs ${assembly_outputs})
+    file(GLOB_RECURSE assembly_inputs CONFIGURE_DEPENDS
+      "${PQFORGE_OPT_SOURCE}/${identity}/*.c" "${PQFORGE_OPT_SOURCE}/${identity}/*.h"
+      "${PQFORGE_OPT_SOURCE}/${identity}/*.S" "${PQFORGE_OPT_SOURCE}/${identity}/*.inc"
+      "${PQFORGE_OPT_SOURCE}/${identity}/*.json"
+      "${PQFORGE_OPT_SOURCE}/_shared/*.c" "${PQFORGE_OPT_SOURCE}/_shared/*.h"
+      "${PQFORGE_OPT_SOURCE}/_shared/*.S" "${PQFORGE_OPT_SOURCE}/_shared/*.inc")
+    add_custom_command(OUTPUT ${assembly_outputs}
+      "${CMAKE_BINARY_DIR}/assembly-reports/${identity}.build.json"
+      COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/arm_optimization.py" build
+        --id "${identity}" ${assembly_arguments}
+        --work "${CMAKE_BINARY_DIR}/assembly-work/${identity}"
+        --output "${CMAKE_BINARY_DIR}/assembly-reports"
+        --module-root "${CMAKE_BINARY_DIR}/asm-modules"
+      DEPENDS "${CMAKE_BINARY_DIR}/generated/selection.json"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/arm_optimization.py"
+        ${assembly_inputs}
+      VERBATIM COMMENT "Build ${identity} AArch64 assembly parameter modules")
+    add_custom_target("pqforge_assembly_${identity}" ALL DEPENDS ${assembly_outputs})
+    install(DIRECTORY "${CMAKE_BINARY_DIR}/asm-modules/${identity}" DESTINATION lib/pqforge/asm-modules)
+    install(FILES "${CMAKE_BINARY_DIR}/assembly-reports/${identity}.build.json"
+      DESTINATION share/pqforge/assembly)
+  endforeach()
 endif()
 if("neon" IN_LIST sc_backends OR "avx2" IN_LIST sc_backends)
   if(NOT EXISTS "${PQFORGE_OPT_SOURCE}/upstream.json")
@@ -372,6 +416,10 @@ if(BUILD_TESTING)
   foreach(module IN LISTS reference_outputs)
     file(RELATIVE_PATH module_name "${CMAKE_BINARY_DIR}/modules" "${module}")
     add_test(NAME "reference_${module_name}" COMMAND pqforge_ngcc test "${module}")
+  endforeach()
+  foreach(module IN LISTS assembly_test_outputs)
+    file(RELATIVE_PATH module_name "${CMAKE_BINARY_DIR}/asm-modules" "${module}")
+    add_test(NAME "assembly_${module_name}" COMMAND pqforge_ngcc test "${module}")
   endforeach()
 endif()
 install(FILES "${CMAKE_BINARY_DIR}/generated/selection.json" DESTINATION share/pqforge)

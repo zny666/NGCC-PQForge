@@ -106,6 +106,9 @@ def resolve_selection(document, source, work, architecture=None, simd=True, leve
             if identity == "kem-35" and simd and arch in ("aarch64", "x86_64"):
                 backends.append("neon" if arch == "aarch64" else "avx2")
         supported = {"reference"}
+        assembly_manifest = ROOT / "vendor/ngcc-opt-aarch64" / identity / "implementation.json"
+        if arch == "aarch64" and assembly_manifest.is_file():
+            supported.add("asm")
         if identity in ("kem-20", "kem-35"):
             supported.add("scalar")
         if identity == "kem-35" and arch in ("aarch64", "x86_64"):
@@ -113,7 +116,7 @@ def resolve_selection(document, source, work, architecture=None, simd=True, leve
         if set(backends) - supported:
             raise ValueError(f"{identity}: unavailable backends {sorted(set(backends) - supported)}; "
                              f"supported on {arch}: {sorted(supported)}")
-        native = set(backends) - {"reference"}
+        native = set(backends) - {"reference", "asm"}
         default = [integrated_parameter(identity, level) for level in levels] if native else ["all"]
         parameters = string_list(row.get("parameters", default), "parameters")
         if parameters == ["all"]:
@@ -130,11 +133,15 @@ def resolve_selection(document, source, work, architecture=None, simd=True, leve
         if native and any(parameter_level(identity, parameter) is None for parameter in parameters):
             raise ValueError(f"{identity}: selected parameter has no integrated backend; "
                              "use backend reference for the other submission parameters")
-        if "reference" in backends:
+        if set(backends) & {"reference", "asm"}:
             available = reference_parameters(source, work, identity)
             if set(parameters) - set(available):
                 raise ValueError(f"{identity}: unknown parameters {sorted(set(parameters) - set(available))}; "
                                  f"available: {available}")
+        if "asm" in backends:
+            assembly = json.loads(assembly_manifest.read_text())
+            if set(parameters) - set(assembly["parameters"]):
+                raise ValueError(f"{identity}: assembly backend does not cover all selected parameters")
         result.append({"id": identity, "parameters": parameters, "backends": backends})
     return {"schema": 1, "candidates": result}
 
@@ -143,12 +150,14 @@ def write_cmake(plan, destination):
     lines = []
     for identity, prefix in (("kem-35", "sc"), ("kem-20", "fr")):
         row = next((r for r in plan["candidates"] if r["id"] == identity), None)
-        native = [b for b in row["backends"] if b != "reference"] if row else []
+        native = [b for b in row["backends"] if b not in ("reference", "asm")] if row else []
         levels = [parameter_level(identity, p) for p in row["parameters"]] if native else []
         lines += [f'set({prefix}_levels "{";".join(levels)}")',
                   f'set({prefix}_backends "{";".join(native)}")']
     refs = [r["id"] for r in plan["candidates"] if "reference" in r["backends"]]
     lines.append(f'set(pqf_reference_candidates "{";".join(refs)}")')
+    assembly = [r["id"] for r in plan["candidates"] if "asm" in r["backends"]]
+    lines.append(f'set(pqf_assembly_candidates "{";".join(assembly)}")')
     Path(destination).write_text("\n".join(lines) + "\n")
 
 
@@ -160,6 +169,8 @@ def selected_artifacts(plan):
             for backend in row["backends"]:
                 if backend == "reference":
                     artifacts.add(f"modules/{row['id']}/lib/lib{parameter}.so")
+                elif backend == "asm":
+                    artifacts.add(f"asm-modules/{row['id']}/lib/lib{parameter}.so")
                 else:
                     prefix = "scloud" if row["id"] == "kem-35" else "frost"
                     level = parameter_level(row["id"], parameter)

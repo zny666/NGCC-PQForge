@@ -22,7 +22,9 @@ class SourceLayoutTest(unittest.TestCase):
             receipt = json.loads((root / "upstream.json").read_text())
             self.assertEqual(receipt["architecture"], arch)
             source_commit(root, receipt["source_commit"])
-            kernels = [p for p in root.rglob("*.c")]
+            # Upstream receipt covers immutable imported kernels; local assembly
+            # overlays are additional inputs and have separate build receipts.
+            kernels = [root / path for path in receipt["files"] if path.endswith(".c")]
             self.assertTrue(kernels)
             self.assertTrue(all(p.is_relative_to(root / "kem-35" / backend) for p in kernels))
         self.assertFalse(list((ROOT / "vendor/ngcc-opt-rva23").rglob("*.c")))
