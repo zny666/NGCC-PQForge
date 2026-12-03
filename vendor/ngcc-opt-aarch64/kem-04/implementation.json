@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "kem-04",
+  "parameters": [
+    "bag_piglet_128",
+    "bag_piglet_256",
+    "bag_piglet_384",
+    "bag_piglet_512"
+  ],
+  "required_features": [
+    "FEAT_PMULL",
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "bag_piglet_128": {
+      "replace": {
+        "src/bag_piglet_128/lib/api_pkc/auxfunc.c": "glue/bag_piglet_128/auxfunc.c",
+        "src/bag_piglet_128/lib/api_pkc/drng.c": "glue/bag_piglet_128/drng.c",
+        "src/bag_piglet_128/src/rbc/rbc_elt.c": "glue/bag_piglet_128/rbc_elt.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "bag_piglet_256": {
+      "replace": {
+        "src/bag_piglet_256/lib/api_pkc/auxfunc.c": "glue/bag_piglet_256/auxfunc.c",
+        "src/bag_piglet_256/lib/api_pkc/drng.c": "glue/bag_piglet_256/drng.c",
+        "src/bag_piglet_256/src/rbc/rbc_elt.c": "glue/bag_piglet_256/rbc_elt.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "bag_piglet_384": {
+      "replace": {
+        "src/bag_piglet_384/lib/api_pkc/auxfunc.c": "glue/bag_piglet_384/auxfunc.c",
+        "src/bag_piglet_384/lib/api_pkc/drng.c": "glue/bag_piglet_384/drng.c",
+        "src/bag_piglet_384/src/rbc/rbc_elt.c": "glue/bag_piglet_384/rbc_elt.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "bag_piglet_512": {
+      "replace": {
+        "src/bag_piglet_512/lib/api_pkc/auxfunc.c": "glue/bag_piglet_512/auxfunc.c",
+        "src/bag_piglet_512/lib/api_pkc/drng.c": "glue/bag_piglet_512/drng.c",
+        "src/bag_piglet_512/src/rbc/rbc_elt.c": "glue/bag_piglet_512/rbc_elt.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}
