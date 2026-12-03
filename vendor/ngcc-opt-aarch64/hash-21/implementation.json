@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "hash-21",
+  "parameters": [
+    "Neulaser-512",
+    "Neulaser-768",
+    "Neulaser-1024"
+  ],
+  "assembly": [
+    "asm/core.S"
+  ],
+  "required_features": [
+    "AdvSIMD"
+  ],
+  "default": {
+    "replace": {
+      "CryptHash_AlgorithmInstance.c": "hash_asm.c"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "hash-22",
+  "parameters": [
+    "Pavelor-512",
+    "Pavelor-768",
+    "Pavelor-1024"
+  ],
+  "required_features": [
+    "FEAT_AES"
+  ],
+  "assembly": [
+    "asm/aes.S"
+  ],
+  "default": {
+    "replace": {
+      "CryptHash_AlgorithmInstance.c": "pavelor_asm.c"
+    }
+  }
+}

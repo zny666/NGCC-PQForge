@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "hash-18",
+  "parameters": ["MEGASCON-384", "MEGASCON-512", "MEGASCON-768", "MEGASCON-1024", "MEGASCON-384-XOF-256", "MEGASCON-384-XOF-1024", "MEGASCON-384-XOF-2048", "MEGASCON-512-XOF-256", "MEGASCON-512-XOF-1024", "MEGASCON-512-XOF-2048"],
+  "assembly": ["asm/permute.S"],
+  "required_features": ["AdvSIMD", "FEAT_SHA3"],
+  "overrides": {
+    "MEGASCON-384": {"replace": {"CryptHash_AlgorithmInstance.c": "hash_asm.c"}, "defines": ["-DPQF_RATE=160", "-DPQF_DIGEST_BYTES=48", "-DPQF_ROUNDS=15", "-DPQF_XOF=0", "-DPQF_FSPONGE=0"]},
+    "MEGASCON-512": {"replace": {"CryptHash_AlgorithmInstance.c": "hash_asm.c"}, "defines": ["-DPQF_RATE=128", "-DPQF_DIGEST_BYTES=64", "-DPQF_ROUNDS=15", "-DPQF_XOF=0", "-DPQF_FSPONGE=0"]},
+    "MEGASCON-768": {"replace": {"CryptHash_AlgorithmInstance.c": "hash_asm.c"}, "defines": ["-DPQF_RATE=152", "-DPQF_DIGEST_BYTES=96", "-DPQF_ROUNDS=16", "-DPQF_XOF=0", "-DPQF_FSPONGE=1"]},
+    "MEGASCON-1024": {"replace": {"CryptHash_AlgorithmInstance.c": "hash_asm.c"}, "defines": ["-DPQF_RATE=120", "-DPQF_DIGEST_BYTES=128", "-DPQF_ROUNDS=16", "-DPQF_XOF=0", "-DPQF_FSPONGE=1"]},
+    "MEGASCON-384-XOF-256": {"replace": {"CryptHash_AlgorithmInstance.c": "hash_asm.c"}, "defines": ["-DPQF_RATE=160", "-DPQF_DIGEST_BYTES=0", "-DPQF_ROUNDS=15", "-DPQF_XOF=1", "-DPQF_FSPONGE=0"]},
+    "MEGASCON-384-XOF-1024": {"replace": {"CryptHash_AlgorithmInstance.c": "hash_asm.c"}, "defines": ["-DPQF_RATE=160", "-DPQF_DIGEST_BYTES=0", "-DPQF_ROUNDS=15", "-DPQF_XOF=1", "-DPQF_FSPONGE=0"]},
+    "MEGASCON-384-XOF-2048": {"replace": {"CryptHash_AlgorithmInstance.c": "hash_asm.c"}, "defines": ["-DPQF_RATE=160", "-DPQF_DIGEST_BYTES=0", "-DPQF_ROUNDS=15", "-DPQF_XOF=1", "-DPQF_FSPONGE=0"]},
+    "MEGASCON-512-XOF-256": {"replace": {"CryptHash_AlgorithmInstance.c": "hash_asm.c"}, "defines": ["-DPQF_RATE=128", "-DPQF_DIGEST_BYTES=0", "-DPQF_ROUNDS=15", "-DPQF_XOF=1", "-DPQF_FSPONGE=0"]},
+    "MEGASCON-512-XOF-1024": {"replace": {"CryptHash_AlgorithmInstance.c": "hash_asm.c"}, "defines": ["-DPQF_RATE=128", "-DPQF_DIGEST_BYTES=0", "-DPQF_ROUNDS=15", "-DPQF_XOF=1", "-DPQF_FSPONGE=0"]},
+    "MEGASCON-512-XOF-2048": {"replace": {"CryptHash_AlgorithmInstance.c": "hash_asm.c"}, "defines": ["-DPQF_RATE=128", "-DPQF_DIGEST_BYTES=0", "-DPQF_ROUNDS=15", "-DPQF_XOF=1", "-DPQF_FSPONGE=0"]}
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "hash-25",
+  "parameters": [
+    "TaiChi-512",
+    "TaiChi-768",
+    "TaiChi-1024"
+  ],
+  "assembly": [
+    "asm/permutation.S"
+  ],
+  "required_features": [
+    "AdvSIMD"
+  ],
+  "overrides": {
+    "TaiChi-512": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/TaiChi-512.c"
+      }
+    },
+    "TaiChi-768": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/TaiChi-768.c"
+      }
+    },
+    "TaiChi-1024": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/TaiChi-1024.c"
+      }
+    }
+  }
+}

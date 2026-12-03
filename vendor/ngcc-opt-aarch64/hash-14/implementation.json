@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "hash-14",
+  "parameters": [
+    "Laurus-512",
+    "Laurus-768",
+    "Laurus-1024",
+    "Laurus-XOF"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/permutation.S"
+  ],
+  "overrides": {
+    "Laurus-512": {
+      "replace": {
+        "laurus_512.c": "glue/Laurus-512/laurus_512.c"
+      }
+    },
+    "Laurus-768": {
+      "replace": {
+        "laurus_768.c": "glue/Laurus-768/laurus_768.c"
+      }
+    },
+    "Laurus-1024": {
+      "replace": {
+        "laurus_1024.c": "glue/Laurus-1024/laurus_1024.c"
+      }
+    },
+    "Laurus-XOF": {
+      "replace": {
+        "laurus_xof.c": "glue/Laurus-XOF/laurus_xof.c"
+      }
+    }
+  }
+}

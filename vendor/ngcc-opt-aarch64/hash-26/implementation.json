@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "hash-26",
+  "parameters": [
+    "CHIME-512",
+    "CHIME-1024"
+  ],
+  "assembly": [
+    "asm/permutation.S"
+  ],
+  "required_features": [
+    "AdvSIMD"
+  ],
+  "overrides": {
+    "CHIME-512": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/CHIME-512.c"
+      }
+    },
+    "CHIME-1024": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/CHIME-1024.c"
+      }
+    }
+  }
+}

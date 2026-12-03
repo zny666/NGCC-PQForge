@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "hash-06",
+  "parameters": [
+    "Cuishen-512",
+    "Cuishen-768",
+    "Cuishen-1024"
+  ],
+  "assembly": [
+    "asm/pair4.S",
+    "asm/pair8.S"
+  ],
+  "required_features": [
+    "AdvSIMD"
+  ],
+  "overrides": {
+    "Cuishen-512": {
+      "replace": {
+        "CryptHash_Cuishen-512.c": "glue/Cuishen-512.c"
+      }
+    },
+    "Cuishen-768": {
+      "replace": {
+        "CryptHash_Cuishen-768.c": "glue/Cuishen-768.c"
+      }
+    },
+    "Cuishen-1024": {
+      "replace": {
+        "CryptHash_Cuishen-1024.c": "glue/Cuishen-1024.c"
+      }
+    }
+  },
+  "algorithm_logic": "Fused on-the-fly OCTARX key schedule, NEON parallel top/bottom encryptions, 64 full rounds, no round-key materialization."
+}

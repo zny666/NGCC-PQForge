@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "hash-07",
+  "parameters": [
+    "Dragon-512",
+    "Dragon-768",
+    "Dragon-1024",
+    "Dragon-XOF-256",
+    "Dragon-XOF-384",
+    "Dragon-XOF-512"
+  ],
+  "assembly": [
+    "asm/permutation.S"
+  ],
+  "required_features": [
+    "AdvSIMD"
+  ],
+  "overrides": {
+    "Dragon-512": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/Dragon-512.c"
+      }
+    },
+    "Dragon-768": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/Dragon-768.c"
+      }
+    },
+    "Dragon-1024": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/Dragon-1024.c"
+      }
+    },
+    "Dragon-XOF-256": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/Dragon-XOF-256.c"
+      }
+    },
+    "Dragon-XOF-384": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/Dragon-XOF-384.c"
+      }
+    },
+    "Dragon-XOF-512": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/Dragon-XOF-512.c"
+      }
+    }
+  },
+  "algorithm_logic": "Register-resident 25-lane Dragon permutation, interleaved independent ARX chains, all 16 rounds."
+}

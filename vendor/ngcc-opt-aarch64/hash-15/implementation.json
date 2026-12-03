@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "hash-15",
+  "parameters": [
+    "litchi_512",
+    "litchi_768",
+    "litchi_1024",
+    "litchi_xof"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/permutation.S"
+  ],
+  "overrides": {
+    "litchi_512": {
+      "replace": {
+        "litchi_512.c": "glue/litchi_512/litchi_512.c"
+      }
+    },
+    "litchi_768": {
+      "replace": {
+        "litchi_768.c": "glue/litchi_768/litchi_768.c"
+      }
+    },
+    "litchi_1024": {
+      "replace": {
+        "litchi_1024.c": "glue/litchi_1024/litchi_1024.c"
+      }
+    },
+    "litchi_xof": {
+      "replace": {
+        "litchi_xof.c": "glue/litchi_xof/litchi_xof.c"
+      }
+    }
+  }
+}

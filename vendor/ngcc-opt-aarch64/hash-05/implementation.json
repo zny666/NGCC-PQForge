@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "id": "hash-05",
+  "parameters": ["uHash-512", "uHash-768", "uHash-1024"],
+  "assembly": ["asm/cipher.S"],
+  "default": {"replace": {"CryptHash_AlgorithmInstance.c": "hash_asm.c"}}
+}

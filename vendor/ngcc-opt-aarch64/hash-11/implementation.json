@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "hash-11",
+  "parameters": [
+    "Garnet_512_Cap512",
+    "Garnet_512_Cap640",
+    "Garnet_512_Cap768",
+    "Garnet_512_Cap896",
+    "Garnet_512_Cap1024",
+    "Garnet_768",
+    "Garnet_1024",
+    "Garnet_1024_DM4x4"
+  ],
+  "required_features": [
+    "FEAT_AES",
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/aes.S"
+  ],
+  "overrides": {
+    "Garnet_512_Cap512": {
+      "replace": {
+        "Garnet_512_512.c": "Garnet_512_512.c",
+        "Garnet_768.c": "Garnet_768.c",
+        "Garnet_1024.c": "Garnet_1024.c"
+      }
+    },
+    "Garnet_512_Cap640": {
+      "replace": {
+        "Garnet_512_640.c": "Garnet_512_640.c",
+        "Garnet_768.c": "Garnet_768.c",
+        "Garnet_1024.c": "Garnet_1024.c"
+      }
+    },
+    "Garnet_512_Cap768": {
+      "replace": {
+        "Garnet_512_768.c": "Garnet_512_768.c",
+        "Garnet_768.c": "Garnet_768.c",
+        "Garnet_1024.c": "Garnet_1024.c"
+      }
+    },
+    "Garnet_512_Cap896": {
+      "replace": {
+        "Garnet_512_896.c": "Garnet_512_896.c",
+        "Garnet_768.c": "Garnet_768.c",
+        "Garnet_1024.c": "Garnet_1024.c"
+      }
+    },
+    "Garnet_512_Cap1024": {
+      "replace": {
+        "Garnet_512.c": "Garnet_512.c",
+        "Garnet_768.c": "Garnet_768.c",
+        "Garnet_1024.c": "Garnet_1024.c"
+      }
+    },
+    "Garnet_768": {
+      "replace": {
+        "Garnet_512.c": "Garnet_512.c",
+        "Garnet_768.c": "Garnet_768.c",
+        "Garnet_1024.c": "Garnet_1024.c"
+      }
+    },
+    "Garnet_1024": {
+      "replace": {
+        "Garnet_512.c": "Garnet_512.c",
+        "Garnet_768.c": "Garnet_768.c",
+        "Garnet_1024.c": "Garnet_1024.c"
+      }
+    },
+    "Garnet_1024_DM4x4": {
+      "replace": {
+        "Garnet_512.c": "Garnet_512.c",
+        "Garnet_768.c": "Garnet_768.c",
+        "Garnet_1024.c": "Garnet_1024.c"
+      }
+    }
+  }
+}

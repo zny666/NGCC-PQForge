@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "hash-01",
+  "parameters": [
+    "AFS-TrEDM-512",
+    "AFS-TrEDM-768",
+    "AFS-TrEDM-1024"
+  ],
+  "assembly": [
+    "asm/lmds.S",
+    "asm/sbox.S",
+    "asm/nonlinear.S"
+  ],
+  "required_features": [
+    "AdvSIMD"
+  ],
+  "overrides": {
+    "AFS-TrEDM-512": {
+      "replace": {
+        "afs_lmds1600_s6.c": "glue/lmds.c",
+        "afs_sbox64.c": "glue/sbox.c",
+        "afs_p1600.c": "glue/permutation.c"
+      }
+    },
+    "AFS-TrEDM-768": {
+      "replace": {
+        "afs_lmds1600_s6.c": "glue/lmds.c",
+        "afs_sbox64.c": "glue/sbox.c",
+        "afs_p1600.c": "glue/permutation.c"
+      }
+    },
+    "AFS-TrEDM-1024": {
+      "replace": {
+        "afs_lmds1600_s6.c": "glue/lmds.c",
+        "afs_sbox64.c": "glue/sbox.c",
+        "afs_p1600.c": "glue/permutation.c"
+      }
+    }
+  },
+  "algorithm_logic": "Fixed GF(32) Cauchy MDS XOR networks including all six tau/rho/pi/mu directions; native 32-bit ARX S-box."
+}
