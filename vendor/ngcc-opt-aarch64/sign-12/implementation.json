@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "sign-12",
+  "parameters": ["Galas-160S", "Galas-160F", "Galas-256S", "Galas-256F", "Galas-384S", "Galas-384F", "Galas-512S", "Galas-512F"],
+  "assembly": ["asm/field.S", "asm/sm3.S"],
+  "required_features": ["FEAT_PMULL", "AdvSIMD", "FEAT_SHA3"],
+  "default": {
+    "replace": {
+      "galas/gf2n.c": "gf2n_pmull.c",
+      "galas/bf.c": "bf_pmull.c",
+      "ngcc/auxfunc.c": "auxfunc_asm.c",
+      "ngcc/drng.c": "drng_asm.c"
+    }
+  }
+}
