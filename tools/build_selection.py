@@ -103,16 +103,16 @@ def resolve_selection(document, source, work, architecture=None, simd=True, leve
             if backends != ["auto"]:
                 raise ValueError("auto cannot be combined with explicit backends")
             backends = ["scalar"] if identity in ("kem-20", "kem-35") else ["reference"]
-            if identity == "kem-35" and simd and arch in ("aarch64", "x86_64"):
-                backends.append("neon" if arch == "aarch64" else "avx2")
+            if identity == "kem-35" and simd and arch == "x86_64":
+                backends.append("avx2")
         supported = {"reference"}
         assembly_manifest = ROOT / "vendor/ngcc-opt-aarch64" / identity / "implementation.json"
         if arch == "aarch64" and assembly_manifest.is_file():
             supported.add("asm")
         if identity in ("kem-20", "kem-35"):
             supported.add("scalar")
-        if identity == "kem-35" and arch in ("aarch64", "x86_64"):
-            supported.add("neon" if arch == "aarch64" else "avx2")
+        if identity == "kem-35" and arch == "x86_64":
+            supported.add("avx2")
         if set(backends) - supported:
             raise ValueError(f"{identity}: unavailable backends {sorted(set(backends) - supported)}; "
                              f"supported on {arch}: {sorted(supported)}")

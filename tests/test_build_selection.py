@@ -20,10 +20,10 @@ class SelectionTests(unittest.TestCase):
         return resolve_selection({"schema": 1, "candidates": rows},
                                  ROOT / "vendor/ngcc", self.work, "aarch64", **kwargs)["candidates"]
 
-    def test_neon_only_has_no_scalar_and_each_candidate_has_its_own_parameters(self):
-        rows = self.resolve([{"id": "kem-35", "parameters": ["192"], "backends": ["neon"]},
+    def test_scalar_only_has_no_reference_and_each_candidate_has_its_own_parameters(self):
+        rows = self.resolve([{"id": "kem-35", "parameters": ["192"], "backends": ["scalar"]},
                              {"id": "kem-20", "parameters": ["128", "256"], "backends": ["scalar"]}])
-        self.assertEqual(rows[0]["backends"], ["neon"])
+        self.assertEqual(rows[0]["backends"], ["scalar"])
         self.assertEqual(rows[0]["parameters"], ["Scloudplus-192-AES-packed10"])
         self.assertEqual(rows[1]["parameters"], ["MAMBA-Frost-128", "MAMBA-Frost-256"])
 
@@ -32,13 +32,14 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual([r["id"] for r in self.resolve([{"id": "kem-20"}])], ["kem-20"])
 
     def test_auto_uses_available_backends_and_legacy_defaults(self):
-        self.assertEqual(self.resolve([{"id": "kem-35"}])[0]["backends"], ["scalar", "neon"])
+        self.assertEqual(self.resolve([{"id": "kem-35"}])[0]["backends"], ["scalar"])
         row = self.resolve([{"id": "kem-35"}], simd=False, levels=["256"])[0]
         self.assertEqual(row["backends"], ["scalar"])
         self.assertEqual(row["parameters"], ["Scloudplus-256-AES-packed10"])
 
     def test_rejects_unavailable_architecture_or_candidate_backend(self):
         for row in ({"id": "kem-35", "backends": ["avx2"]},
+                    {"id": "kem-35", "backends": ["neon"]},
                     {"id": "kem-20", "backends": ["neon"]},
                     {"id": "kem-01", "backends": ["scalar"]}):
             with self.subTest(row=row), self.assertRaisesRegex(ValueError, "unavailable backends"):
@@ -79,24 +80,24 @@ class SelectionTests(unittest.TestCase):
     def test_integrated_backends_reject_unimplemented_parameter_family(self):
         with self.assertRaisesRegex(ValueError, "no integrated backend"):
             self.resolve([{"id": "kem-35", "parameters": ["Scloudplus-128-SM3-packed10"],
-                           "backends": ["neon"]}])
+                           "backends": ["scalar"]}])
         row = self.resolve([{"id": "kem-35", "parameters": ["Scloudplus-128-SM3-packed10"],
                              "backends": ["reference"]}])[0]
         self.assertEqual(row["parameters"], ["Scloudplus-128-SM3-packed10"])
 
     def test_reconfiguration_removes_only_retired_managed_libraries(self):
         previous = {"schema": 1, "candidates": self.resolve(
-            [{"id": "kem-35", "parameters": ["128"], "backends": ["scalar", "neon"]}])}
+            [{"id": "kem-35", "parameters": ["128"], "backends": ["scalar"]}])}
         current = {"schema": 1, "candidates": self.resolve(
-            [{"id": "kem-35", "parameters": ["128"], "backends": ["neon"]}])}
+            [{"id": "kem-35", "parameters": ["128"], "backends": ["reference"]}])}
         directory = self.work / "lib"
         directory.mkdir()
-        for name in ("libpqf_scloud_128_scalar.dylib", "libpqf_scloud_128_neon.dylib",
+        for name in ("libpqf_scloud_128_scalar.dylib", "libpqf_scloud_128_asm.dylib",
                      "user-library.dylib"):
             (directory / name).write_text("preserve unless retired")
         prune_previous_selection(previous, current, self.work)
         self.assertFalse((directory / "libpqf_scloud_128_scalar.dylib").exists())
-        self.assertTrue((directory / "libpqf_scloud_128_neon.dylib").exists())
+        self.assertTrue((directory / "libpqf_scloud_128_asm.dylib").exists())
         self.assertTrue((directory / "user-library.dylib").exists())
 
 
