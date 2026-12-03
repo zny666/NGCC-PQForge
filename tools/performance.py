@@ -2,6 +2,7 @@
 """Collect selected reference/native/EVP profiles or host-specific SIMD comparisons."""
 import argparse
 import csv
+from functools import lru_cache
 import hashlib
 import json
 import os
@@ -20,6 +21,21 @@ from generate_performance_comparison import (ARCHITECTURES, SIMD_ARCHITECTURES,
                                              candidate_id, stats)
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+@lru_cache(maxsize=1)
+def reference_instances():
+    path = ROOT / "benchmarks/data/aarch64/performance.json"
+    if not path.exists():
+        return {}
+    return {(row["id"], row["module"]): row["instance"]
+            for row in json.loads(path.read_text())["statuses"] if "instance" in row}
+
+
+def expected_instance(identity, module):
+    # Several submissions deliberately report an API instance alias; preserve
+    # that frozen mapping rather than assuming filename == API instance.
+    return reference_instances().get((identity, module), Path(module).stem.removeprefix("lib"))
 
 
 def parameter_matches(value, requested):
@@ -129,6 +145,36 @@ def optimized_jobs(listing, architecture, identity=None, parameter=None, api="na
     return jobs
 
 
+def assembly_jobs(modules, reports, selection, identity=None, parameter=None):
+    from arm_optimization import BACKEND
+    expected = {f"{r['id']}/lib/lib{p}.so" for r in selection["candidates"]
+                if "asm" in r["backends"] and (identity is None or identity == r["id"])
+                for p in r["parameters"] if parameter_matches(p, parameter)}
+    inventory = json.loads((ROOT / "metadata/ngcc/candidates.json").read_text())
+    jobs, evidence = [], {}
+    for report in sorted(reports.glob("*.build.json")):
+        data = json.loads(report.read_text())
+        rows = [row for row in data.get("modules", []) if row["path"] in expected]
+        if not rows:
+            continue
+        if (data.get("build_exit") != 0 or data.get("backend") != BACKEND
+                or ARCHITECTURES.get(data["architecture"]) != ARCHITECTURES.get(platform.machine())
+                or data.get("source_commit") != inventory["harness_commit"]):
+            raise ValueError("assembly build receipt identity mismatch")
+        evidence[str(report)] = sha(report)
+        for row in rows:
+            path = (modules / row["path"]).resolve(strict=True)
+            if not path.is_relative_to(modules.resolve()) or sha(path) != row["sha256"]:
+                raise ValueError("assembly module hash or path differs from its build receipt")
+            jobs.append({"kind": "ngcc", "id": row["id"], "module": row["path"],
+                         "path": str(path), "module_sha256": row["sha256"],
+                         "backend": BACKEND, "api": "reference"})
+    actual = {job["module"] for job in jobs}
+    if expected - actual or len(jobs) != len(actual):
+        raise ValueError("missing or duplicate selected assembly modules")
+    return jobs, evidence
+
+
 def validate_samples(data, job, samples, message_bytes):
     if (data.get("schema") != 1 or data.get("unit") != "ns"
             or data.get("validation") != "pass" or data.get("actual_backend") != job["backend"]):
@@ -145,7 +191,7 @@ def validate_samples(data, job, samples, message_bytes):
     if job["kind"] == "ngcc" and data.get("message_bytes") != message_bytes:
         raise ValueError("message size mismatch")
     if job["kind"] == "ngcc" and "module" in job:
-        if data.get("instance") != Path(job["module"]).stem.removeprefix("lib"):
+        if data.get("instance") != expected_instance(job["id"], job["module"]):
             raise ValueError("sample parameter differs from selected module")
     operations = set(measured[0])
     if not operations or any(set(row) != operations for row in measured):
@@ -192,7 +238,7 @@ def check_integrated_selection(jobs, selection, identity=None, parameter=None, b
                         parameter_matches(algorithm.split("-ngcc2026-")[1], parameter)):
                     continue
                 expected.update((algorithm, b) for b in row["backends"]
-                                if b != "reference" and (backend is None or backend == b))
+                                if b not in ("reference", "asm") and (backend is None or backend == b))
     actual = {(job["id"], job["backend"]) for job in jobs}
     if expected - actual:
         raise ValueError("missing selected integrated implementations: " + str(sorted(expected - actual)))
@@ -207,7 +253,7 @@ def main():
     parser.add_argument("--samples", default="30", help="1..10000, or auto for reference modules")
     parser.add_argument("--build-dir", type=Path, default=ROOT / "build")
     parser.add_argument("--modules", type=Path, help="Override reference module package")
-    parser.add_argument("--backend", choices=("reference", "scalar", "neon", "avx2"))
+    parser.add_argument("--backend", choices=("reference", "scalar", "neon", "avx2", "asm"))
     parser.add_argument("--output", type=Path, help="fresh directory; defaults to a temporary cache directory")
     parser.add_argument("--api", choices=("native", "evp"), default="native")
     parser.add_argument("--provider-path", type=Path)
@@ -231,12 +277,21 @@ def main():
                     args.backend in (None, "reference") and (args.modules or selection and any(
                         "reference" in r["backends"] for r in selection["candidates"])))
         integrated = args.mode == "optimized" or (args.mode == "selected" and
-                     args.backend != "reference" and (selection is None or any(
-                         set(r["backends"]) - {"reference"} for r in selection["candidates"])))
+                     args.backend not in ("reference", "asm") and (selection is None or any(
+                         set(r["backends"]) - {"reference", "asm"} for r in selection["candidates"])))
         if args.mode == "baseline" and args.backend not in (None, "reference"):
             raise ValueError("baseline requires backend reference")
         if args.mode == "optimized" and args.backend == "reference":
             raise ValueError("optimized requires an integrated backend")
+        if args.mode == "selected" and args.backend in (None, "asm") and selection is not None:
+            if any("asm" in row["backends"] for row in selection["candidates"]):
+                binaries["ngcc"] = build_file(build, "pqforge-ngcc", "bin/pqforge-ngcc").resolve(strict=True)
+                asm_jobs, asm_evidence = assembly_jobs(
+                    build_file(build, "asm-modules", "lib/pqforge/asm-modules"),
+                    build_file(build, "assembly-reports", "share/pqforge/assembly"),
+                    selection, args.id, args.parameter)
+                jobs.extend(asm_jobs)
+                evidence["assembly_build_reports_sha256"] = asm_evidence
         if reference:
             if args.mode == "baseline" and (args.api != "native" or args.provider_path):
                 raise ValueError("baseline always uses the reference API")
@@ -257,7 +312,9 @@ def main():
                 reference = False
             if reference:
                 try:
-                    jobs, evidence = baseline_jobs(modules, inventory, queue, ref_id, args.parameter, ref_selection)
+                    ref_jobs, ref_evidence = baseline_jobs(modules, inventory, queue, ref_id, args.parameter, ref_selection)
+                    jobs.extend(ref_jobs)
+                    evidence.update(ref_evidence)
                 except ValueError as error:
                     if args.mode != "selected" or not integrated or not str(error).startswith("no matching"):
                         raise

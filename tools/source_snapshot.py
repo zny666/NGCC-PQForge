@@ -19,7 +19,7 @@ def integrated_source_paths(root):
         candidates = [directory / identity for identity in ("kem-20", "kem-35")] if snapshot == "ngcc" else [directory]
         for candidate in candidates:
             paths.extend(p for p in candidate.rglob("*")
-                         if p.is_file() and p.suffix in (".c", ".h"))
+                         if p.is_file() and p.suffix in (".c", ".h", ".S", ".s", ".inc"))
     return sorted(set(paths))
 
 

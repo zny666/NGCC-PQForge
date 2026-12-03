@@ -17,6 +17,7 @@ typedef struct {
     unsigned count;
 } measurements;
 static int cpu_timing;
+static unsigned long hash_repetitions = 1;
 static uint64_t process_ns(void)
 {
     struct timespec t;
@@ -53,6 +54,15 @@ static PQF_BUFFER alloc_buffer(size_t n)
 static void release(PQF_BUFFER *b)
 {
     pqf_cleanse(b->data, b->capacity); free(b->data);
+}
+static int repeated_hash(PQF_NGCC *c, const PQF_BUFFER *message,
+                         PQF_BUFFER *digest, unsigned long repetitions)
+{
+    for (unsigned long j = 0; j < repetitions; ++j) {
+        int status = pqf_ngcc_hash(c, message, 8 * message->length, digest);
+        if (status) return status;
+    }
+    return PQF_OK;
 }
 #define CHECK(call) do { status = (call); if (status) { fprintf(stderr, "%s: %s\n", #call, pqf_error_string(status)); goto done; } } while (0)
 #define MEASURE(name, call) do { \
@@ -99,7 +109,7 @@ static int selftest(PQF_NGCC *c, const PQF_NGCC_INFO *i, measurements *timing, s
             }
         }
     } else if (i->type == PQF_NGCC_HASH) {
-        MEASURE("hash", pqf_ngcc_hash(c, &message, 8 * message.length, &digest));
+        MEASURE("hash", repeated_hash(c, &message, &digest, timing ? hash_repetitions : 1));
         CHECK(pqf_ngcc_hash(c, &message, 8 * message.length, &digest2));
         if (!digest.length || digest.length != digest2.length || memcmp(digest.data, digest2.data, digest.length)) {
             status = PQF_ERR_INTERNAL; goto done;
@@ -149,8 +159,13 @@ static int selftest(PQF_NGCC *c, const PQF_NGCC_INFO *i, measurements *timing, s
     } else status = PQF_ERR_ALGORITHM;
 done:
     if (!status && timing && cpu_timing) {
-        PQF_BUFFER *public_buffers[] = {&pk, &message, &sig, &ct};
-        timing->case_checksum = case_checksum(public_buffers, 4);
+        if (i->type == PQF_NGCC_HASH) {
+            PQF_BUFFER *public_buffers[] = {&message, &digest};
+            timing->case_checksum = case_checksum(public_buffers, 2);
+        } else {
+            PQF_BUFFER *public_buffers[] = {&pk, &message, &sig, &ct};
+            timing->case_checksum = case_checksum(public_buffers, 4);
+        }
     }
     release(&pk); release(&sk); release(&ct); release(&ss); release(&received); release(&sig);
     release(&digest); release(&digest2); release(&pkb); release(&skb); release(&sta); release(&stb);
@@ -186,6 +201,7 @@ static int save_measurements(const char *output, const PQF_NGCC_INFO *info,
     fputs(",\"actual_backend\":", out); json_string(out, info->variant);
     fprintf(out, ",\"timer\":\"%s\",\"timer_resolution_ns\":%llu",
             PQF_BENCHMARK_CLOCK_NAME, pqf_clock_resolution_ns());
+    fprintf(out, ",\"hash_repetitions\":%lu", hash_repetitions);
     fprintf(out, ",\"type\":%u,\"message_bytes\":%lu,\"message_bits\":%lu,\"samples\":%lu,"
             "\"measurements\":[", info->type, bytes, bytes * 8, count);
     for (unsigned long sample = 0; sample < count; ++sample) {
@@ -193,11 +209,18 @@ static int save_measurements(const char *output, const PQF_NGCC_INFO *info,
         for (unsigned j = 0; j < rows[sample].count; ++j) {
             if (j) fputc(',', out);
             json_string(out, rows[sample].operation[j]);
-            fprintf(out, ":%llu", (unsigned long long)rows[sample].ns[j]);
+            unsigned long divisor = !strcmp(rows[sample].operation[j], "hash") ? hash_repetitions : 1;
+            fprintf(out, ":%.9f", (double)rows[sample].ns[j] / divisor);
         }
         fputc('}', out);
     }
     fputc(']', out);
+    if (hash_repetitions > 1) {
+        fputs(",\"hash_batch_elapsed_ns\":[", out);
+        for (unsigned long sample = 0; sample < count; ++sample)
+            fprintf(out, "%s%llu", sample ? "," : "", (unsigned long long)rows[sample].ns[0]);
+        fputc(']', out);
+    }
     if (cpu_timing) {
         struct timespec resolution;
         if (clock_getres(CLOCK_PROCESS_CPUTIME_ID, &resolution)) { fclose(out); return 1; }
@@ -209,11 +232,19 @@ static int save_measurements(const char *output, const PQF_NGCC_INFO *info,
             for (unsigned j = 0; j < rows[sample].count; ++j) {
                 if (j) fputc(',', out);
                 json_string(out, rows[sample].operation[j]);
-                fprintf(out, ":%llu", (unsigned long long)rows[sample].cpu_ns[j]);
+                unsigned long divisor = !strcmp(rows[sample].operation[j], "hash") ? hash_repetitions : 1;
+                fprintf(out, ":%.9f", (double)rows[sample].cpu_ns[j] / divisor);
             }
             fputc('}', out);
         }
-        fputs("],\"public_case_fnv1a64\":[", out);
+        fputc(']', out);
+        if (hash_repetitions > 1) {
+            fputs(",\"hash_batch_cpu_elapsed_ns\":[", out);
+            for (unsigned long sample = 0; sample < count; ++sample)
+                fprintf(out, "%s%llu", sample ? "," : "", (unsigned long long)rows[sample].cpu_ns[0]);
+            fputc(']', out);
+        }
+        fputs(",\"public_case_fnv1a64\":[", out);
         for (unsigned long sample = 0; sample < count; ++sample)
             fprintf(out, "%s\"%016llx\"", sample ? "," : "", (unsigned long long)rows[sample].case_checksum);
         fputc(']', out);
@@ -239,6 +270,10 @@ static int speed(const char *module, const char *samples_text, const char *outpu
     if (status) return 1;
     PQF_NGCC_INFO info;
     pqf_ngcc_info(ctx, &info);
+    if (hash_repetitions > 1 && info.type != PQF_NGCC_HASH) {
+        pqf_ngcc_close(ctx);
+        return 2;
+    }
     measurements *rows = calloc(samples, sizeof(*rows));
     if (!rows) { pqf_ngcc_close(ctx); return 2; }
     /* Warm-up and all comparisons run before emitting a successful result. */
@@ -314,12 +349,19 @@ static int list(const char *root)
 int pqf_ngcc_cli(int argc, char **argv)
 {
     cpu_timing = argc > 1 && !strcmp(argv[1], "speed-cpu");
-    if (argc == 6 && (!strcmp(argv[1], "speed") || cpu_timing))
+    hash_repetitions = 1;
+    if (argc == 7 && (!strcmp(argv[1], "speed") || cpu_timing)) {
+        char *end;
+        errno = 0;
+        hash_repetitions = strtoul(argv[6], &end, 10);
+        if (errno || !*argv[6] || *end || hash_repetitions < 1 || hash_repetitions > 4096) return 2;
+    }
+    if ((argc == 6 || argc == 7) && (!strcmp(argv[1], "speed") || cpu_timing))
         return speed(argv[2], argv[3], argv[4], argv[5]);
     if (argc != 3 || (strcmp(argv[1], "info") && strcmp(argv[1], "test") && strcmp(argv[1], "list"))) {
         fprintf(stderr, "Usage: pqforge ngcc info|test /absolute/path/to/reference-module.so\n"
                         "       pqforge ngcc list /absolute/path/to/ngcc-module-root\n"
-                        "       pqforge ngcc speed|speed-cpu module.so samples|auto output.json message_bytes\n"); return 2;
+                        "       pqforge ngcc speed|speed-cpu module.so samples|auto output.json message_bytes [hash_repetitions]\n"); return 2;
     }
     if (!strcmp(argv[1], "list")) return list(argv[2]);
     if (!strcmp(argv[1], "info")) return print_info(argv[2]);

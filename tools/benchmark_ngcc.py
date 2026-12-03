@@ -67,7 +67,7 @@ def main():
     if policy.get("performance_collection") is False:
         p.error(policy.get("exclusion_reason", "candidate is excluded from performance collection"))
     package = json.loads((a.package / "modules.json").read_text())
-    from performance import baseline_jobs
+    from performance import baseline_jobs, expected_instance
     try:
         checked, _ = baseline_jobs(a.package, inventory, queue, a.id)
     except (ValueError, OSError) as error:
@@ -121,7 +121,7 @@ def main():
         if (record.get("schema") != 1 or record.get("validation") != "pass"
                 or record.get("id") != a.id or record.get("unit") != "ns"
                 or record.get("scope") != "pqforge-reference-api"
-                or record.get("instance") != Path(row["path"]).stem.removeprefix("lib")
+                or record.get("instance") != expected_instance(a.id, row["path"])
                 or record.get("actual_backend") != "Reference_Implementation"
                 or record.get("samples") != a.samples
                 or record.get("message_bytes") != a.message_bytes):

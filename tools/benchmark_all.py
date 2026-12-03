@@ -306,7 +306,7 @@ def main():
     raw.mkdir(exist_ok=True)
     manifest = json.loads((a.package / "modules.json").read_text())
     # Use the same scoped module and hash checks as the one-command collector.
-    from performance import baseline_jobs
+    from performance import baseline_jobs, expected_instance
     repository = Path(__file__).resolve().parents[1]
     try:
         checked, _ = baseline_jobs(
@@ -538,7 +538,7 @@ def main():
                         raise ValueError("missing success identity")
                     if job["kind"] == "ngcc":
                         if (record["id"] != job["id"] or record["message_bytes"] != 56
-                                or record.get("instance") != Path(job["path"]).stem.removeprefix("lib")
+                                or record.get("instance") != expected_instance(job["id"], job["path"])
                                 or record.get("actual_backend") != "Reference_Implementation"
                                 or record.get("scope") != "pqforge-reference-api"):
                             raise ValueError("NGCC identity mismatch")
