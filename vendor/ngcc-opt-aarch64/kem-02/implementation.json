@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "kem-02",
+  "parameters": [
+    "Amoeba128",
+    "Amoeba192",
+    "Amoeba256",
+    "Amoeba384",
+    "Amoeba512"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "Amoeba128": {
+      "replace": {
+        "src/Amoeba128/symmetric/auxfunc.c": "glue/Amoeba128/auxfunc.c",
+        "src/Amoeba128/symmetric/drng.c": "glue/Amoeba128/drng.c",
+        "patches/common/ntt_2s3t.c": "arithmetic/ntt_neon.c",
+        "src/Amoeba128/backend/cpapke.c": "glue/Amoeba128/cpapke.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Amoeba192": {
+      "replace": {
+        "src/Amoeba192/symmetric/auxfunc.c": "glue/Amoeba192/auxfunc.c",
+        "src/Amoeba192/symmetric/drng.c": "glue/Amoeba192/drng.c",
+        "patches/common/ntt_2s3t.c": "arithmetic/ntt_neon.c",
+        "src/Amoeba192/backend/cpapke.c": "glue/Amoeba192/cpapke.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Amoeba256": {
+      "replace": {
+        "src/Amoeba256/symmetric/auxfunc.c": "glue/Amoeba256/auxfunc.c",
+        "src/Amoeba256/symmetric/drng.c": "glue/Amoeba256/drng.c",
+        "patches/common/ntt_2s3t.c": "arithmetic/ntt_neon.c",
+        "src/Amoeba256/backend/cpapke.c": "glue/Amoeba256/cpapke.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Amoeba384": {
+      "replace": {
+        "src/Amoeba384/symmetric/auxfunc.c": "glue/Amoeba384/auxfunc.c",
+        "src/Amoeba384/symmetric/drng.c": "glue/Amoeba384/drng.c",
+        "patches/common/ntt_2s3t.c": "arithmetic/ntt_neon.c",
+        "src/Amoeba384/backend/cpapke.c": "glue/Amoeba384/cpapke.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Amoeba512": {
+      "replace": {
+        "src/Amoeba512/symmetric/auxfunc.c": "glue/Amoeba512/auxfunc.c",
+        "src/Amoeba512/symmetric/drng.c": "glue/Amoeba512/drng.c",
+        "patches/common/ntt_2s3t.c": "arithmetic/ntt_neon.c",
+        "src/Amoeba512/backend/cpapke.c": "glue/Amoeba512/cpapke.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}
