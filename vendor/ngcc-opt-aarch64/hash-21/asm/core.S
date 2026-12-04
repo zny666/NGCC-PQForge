@@ -96,6 +96,90 @@ SYM(pqf_nl_f):
     add w0, w9, w10
     ret
 .p2align 4
+.globl SYM(pqf_nl_f4)
+SYM(pqf_nl_f4):
+    mov x2, #1
+    b L_nl_fbatch_load
+.p2align 4
+.globl SYM(pqf_nl_fbatch)
+SYM(pqf_nl_fbatch):
+    /* The unsigned count occupies w2; AAPCS64 leaves upper bits unspecified. */
+    mov w2, w2
+    cbz x2, L_nl_fbatch_return
+L_nl_fbatch_load:
+#ifdef __APPLE__
+    adrp x4, L_nl_sbox@PAGE
+    add x4, x4, L_nl_sbox@PAGEOFF
+#else
+    adrp x4, L_nl_sbox
+    add x4, x4, :lo12:L_nl_sbox
+#endif
+    ldp q16, q17, [x4, #0]
+    ldp q18, q19, [x4, #32]
+    ldp q20, q21, [x4, #64]
+    ldp q22, q23, [x4, #96]
+    ldp q24, q25, [x4, #128]
+    ldp q26, q27, [x4, #160]
+    ldp q28, q29, [x4, #192]
+    ldp q30, q31, [x4, #224]
+L_nl_fbatch_loop:
+    ldp q0, q1, [x1]
+    ldp q2, q3, [x1, #32]
+    add v0.4s, v0.4s, v1.4s
+    eor v2.16b, v2.16b, v3.16b
+    shl v3.4s, v0.4s, #16
+    ushr v4.4s, v2.4s, #16
+    orr v3.16b, v3.16b, v4.16b
+    shl v4.4s, v2.4s, #16
+    ushr v0.4s, v0.4s, #16
+    orr v4.16b, v4.16b, v0.16b
+    ushr v0.4s, v3.4s, #30
+    sli v0.4s, v3.4s, #2
+    ushr v2.4s, v3.4s, #22
+    sli v2.4s, v3.4s, #10
+    ushr v5.4s, v3.4s, #14
+    sli v5.4s, v3.4s, #18
+    eor3 v0.16b, v0.16b, v2.16b, v5.16b
+    ushr v2.4s, v3.4s, #8
+    sli v2.4s, v3.4s, #24
+    eor3 v3.16b, v3.16b, v0.16b, v2.16b
+    ushr v0.4s, v4.4s, #24
+    sli v0.4s, v4.4s, #8
+    ushr v2.4s, v4.4s, #18
+    sli v2.4s, v4.4s, #14
+    ushr v5.4s, v4.4s, #10
+    sli v5.4s, v4.4s, #22
+    eor3 v0.16b, v0.16b, v2.16b, v5.16b
+    ushr v2.4s, v4.4s, #2
+    sli v2.4s, v4.4s, #30
+    eor3 v4.16b, v4.16b, v0.16b, v2.16b
+    movi v7.16b, #64
+    tbl v0.16b, {v16.16b, v17.16b, v18.16b, v19.16b}, v3.16b
+    sub v3.16b, v3.16b, v7.16b
+    tbx v0.16b, {v20.16b, v21.16b, v22.16b, v23.16b}, v3.16b
+    sub v3.16b, v3.16b, v7.16b
+    tbx v0.16b, {v24.16b, v25.16b, v26.16b, v27.16b}, v3.16b
+    sub v3.16b, v3.16b, v7.16b
+    tbx v0.16b, {v28.16b, v29.16b, v30.16b, v31.16b}, v3.16b
+    tbl v2.16b, {v16.16b, v17.16b, v18.16b, v19.16b}, v4.16b
+    sub v4.16b, v4.16b, v7.16b
+    tbx v2.16b, {v20.16b, v21.16b, v22.16b, v23.16b}, v4.16b
+    sub v4.16b, v4.16b, v7.16b
+    tbx v2.16b, {v24.16b, v25.16b, v26.16b, v27.16b}, v4.16b
+    sub v4.16b, v4.16b, v7.16b
+    tbx v2.16b, {v28.16b, v29.16b, v30.16b, v31.16b}, v4.16b
+    ushr v3.4s, v1.4s, #24
+    sli v3.4s, v1.4s, #8
+    eor v0.16b, v0.16b, v3.16b
+    add v0.4s, v0.4s, v2.4s
+    str q0, [x0], #16
+    add x1, x1, #64
+    subs x2, x2, #1
+    b.ne L_nl_fbatch_loop
+L_nl_fbatch_return:
+    ret
+
+.p2align 4
 L_nl_sbox:
     .byte 0xa7,0x12,0x9b,0x70,0xb9,0xea,0x4c,0x73,0x4e,0x14,0x01,0x33,0x52,0x31,0x2b,0x9c
     .byte 0xb5,0xf5,0x98,0x21,0xf4,0xbe,0x0b,0x2a,0xbb,0xac,0xec,0x8d,0xe1,0x90,0x3a,0x38
