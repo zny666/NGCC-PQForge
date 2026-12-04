@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "sign-08",
+  "parameters": ["DARTS128", "DARTS256", "DARTS512"],
+  "assembly": ["asm/arithmetic.S", "asm/sm3.S"],
+  "required_features": ["AdvSIMD", "FEAT_SHA3"],
+  "default": {
+    "replace": {
+      "ntt.c": "DARTS128/ntt_asm.c",
+      "poly.c": "DARTS128/poly_asm.c",
+      "auxfunc.c": "auxfunc_asm.c",
+      "drng.c": "drng_asm.c"
+    },
+    "include_dirs": ["."]
+  },
+  "overrides": {
+    "DARTS256": {
+      "replace": {
+        "ntt.c": "DARTS256/ntt_asm.c",
+        "poly.c": "DARTS256/poly_asm.c",
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c"
+      },
+      "include_dirs": ["."]
+    },
+    "DARTS512": {
+      "replace": {
+        "ntt.c": "DARTS512/ntt_asm.c",
+        "poly.c": "DARTS512/poly_asm.c",
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c"
+      },
+      "include_dirs": ["."]
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "id": "kex-06",
+  "parameters": [
+    "MAMBA-NIKE-128",
+    "MAMBA-NIKE-192",
+    "MAMBA-NIKE-256",
+    "MAMBA-NIKE-384",
+    "MAMBA-NIKE-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "overrides": {
+    "MAMBA-NIKE-128": {
+      "replace": {
+        "src/MAMBA-NIKE-128/auxfunc.c": "glue/auxfunc.c",
+        "src/MAMBA-NIKE-128/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/MAMBA-NIKE-128"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "MAMBA-NIKE-192": {
+      "replace": {
+        "src/MAMBA-NIKE-192/auxfunc.c": "glue/auxfunc.c",
+        "src/MAMBA-NIKE-192/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/MAMBA-NIKE-192"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "MAMBA-NIKE-256": {
+      "replace": {
+        "src/MAMBA-NIKE-256/auxfunc.c": "glue/auxfunc.c",
+        "src/MAMBA-NIKE-256/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/MAMBA-NIKE-256"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "MAMBA-NIKE-384": {
+      "replace": {
+        "src/MAMBA-NIKE-384/auxfunc.c": "glue/auxfunc.c",
+        "src/MAMBA-NIKE-384/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/MAMBA-NIKE-384"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "MAMBA-NIKE-512": {
+      "replace": {
+        "src/MAMBA-NIKE-512/auxfunc.c": "glue/auxfunc.c",
+        "src/MAMBA-NIKE-512/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/MAMBA-NIKE-512"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    }
+  }
+}

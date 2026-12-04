@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "kem-38",
+  "parameters": ["UVW-KEM-128", "UVW-KEM-256", "UVW-KEM-512"],
+  "assembly": ["asm/prime_field.S", "asm/prime_matrix.S", "asm/prime_poly.S"],
+  "required_features": ["AdvSIMD"],
+  "default": {
+    "replace": {
+      "src/gf_math.c": "gf_math_128_asm.c",
+      "src/KEM_AlgorithmInstance.c": "kem_instance_128_asm.c",
+      "src/list_decoding.c": "list_decoding_128_asm.c"
+    },
+    "add": [], "include_dirs": ["."], "defines": []
+  },
+  "overrides": {
+    "UVW-KEM-256": {
+      "replace": {
+        "src/gf_math.c": "gf_math_256_asm.c",
+        "src/KEM_AlgorithmInstance.c": "kem_instance_256_asm.c",
+        "src/list_decoding.c": "list_decoding_256_asm.c"
+      },
+      "add": [], "include_dirs": ["."], "defines": []
+    },
+    "UVW-KEM-512": {
+      "replace": {
+        "src/gf_math.c": "gf_math_512_asm.c",
+        "src/KEM_AlgorithmInstance.c": "kem_instance_512_asm.c",
+        "src/list_decoding.c": "list_decoding_512_asm.c"
+      },
+      "add": [], "include_dirs": ["."], "defines": []
+    }
+  }
+}

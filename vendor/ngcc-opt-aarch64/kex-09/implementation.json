@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "kex-09",
+  "parameters": [
+    "TriQ-KEX-128",
+    "TriQ-KEX-256",
+    "TriQ-KEX-384",
+    "TriQ-KEX-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "overrides": {
+    "TriQ-KEX-128": {
+      "replace": {
+        "src/TriQ-KEX-128/drng.c": "glue/drng.c",
+        "src/TriQ-KEX-128/auxfunc.c": "glue/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/TriQ-KEX-128"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "TriQ-KEX-256": {
+      "replace": {
+        "src/TriQ-KEX-256/drng.c": "glue/drng.c",
+        "src/TriQ-KEX-256/auxfunc.c": "glue/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/TriQ-KEX-256"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "TriQ-KEX-384": {
+      "replace": {
+        "src/TriQ-KEX-384/drng.c": "glue/drng.c",
+        "src/TriQ-KEX-384/auxfunc.c": "glue/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/TriQ-KEX-384"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "TriQ-KEX-512": {
+      "replace": {
+        "src/TriQ-KEX-512/drng.c": "glue/drng.c",
+        "src/TriQ-KEX-512/auxfunc.c": "glue/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/TriQ-KEX-512"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    }
+  }
+}

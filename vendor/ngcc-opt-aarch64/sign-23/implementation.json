@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "sign-23",
+  "parameters": [
+    "SHUTTLE-128",
+    "SHUTTLE-256",
+    "SHUTTLE-512"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "SHUTTLE-128": {
+      "replace": {
+        "src/SHUTTLE-128/drng.c": "glue/SHUTTLE-128/drng.c",
+        "src/SHUTTLE-128/auxfunc.c": "glue/SHUTTLE-128/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "SHUTTLE-256": {
+      "replace": {
+        "src/SHUTTLE-256/drng.c": "glue/SHUTTLE-256/drng.c",
+        "src/SHUTTLE-256/auxfunc.c": "glue/SHUTTLE-256/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "SHUTTLE-512": {
+      "replace": {
+        "src/SHUTTLE-512/drng.c": "glue/SHUTTLE-512/drng.c",
+        "src/SHUTTLE-512/auxfunc.c": "glue/SHUTTLE-512/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

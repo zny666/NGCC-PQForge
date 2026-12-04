@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "kex-05",
+  "parameters": [
+    "LoomKEX-128",
+    "LoomKEX-256",
+    "LoomKEX-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "overrides": {
+    "LoomKEX-128": {
+      "replace": {
+        "src/LoomKEX-128/loom/drng.c": "glue/drng.c",
+        "src/LoomKEX-128/loom/auxfunc.c": "glue/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/LoomKEX-128"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "LoomKEX-256": {
+      "replace": {
+        "src/LoomKEX-256/loom/drng.c": "glue/drng.c",
+        "src/LoomKEX-256/loom/auxfunc.c": "glue/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/LoomKEX-256"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "LoomKEX-512": {
+      "replace": {
+        "src/LoomKEX-512/loom/drng.c": "glue/drng.c",
+        "src/LoomKEX-512/loom/auxfunc.c": "glue/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/LoomKEX-512"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "kem-24",
+  "parameters": ["scabbard128", "scabbard256", "scabbard512"],
+  "assembly": ["asm/arithmetic.S", "asm/sm3.S"],
+  "required_features": ["AdvSIMD", "FEAT_SHA3"],
+  "default": {
+    "replace": {
+      "/auxfunc.c": "glue/auxfunc.c",
+      "/drng.c": "glue/drng.c",
+      "/poly.c": "glue/poly.c"
+    },
+    "include_dirs": ["glue"],
+    "defines": []
+  }
+}

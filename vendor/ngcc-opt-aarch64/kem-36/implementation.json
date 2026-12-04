@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "kem-36",
+  "parameters": [
+    "TRIKE-2",
+    "TRIKE-5",
+    "TRIKE-7",
+    "TRIKE-9"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "overrides": {
+    "TRIKE-2": {
+      "replace": {
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "TRIKE-5": {
+      "replace": {
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "TRIKE-7": {
+      "replace": {
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "TRIKE-9": {
+      "replace": {
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    }
+  }
+}

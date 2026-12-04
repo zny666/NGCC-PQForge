@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "kem-12",
+  "parameters": [
+    "CTL-257-512",
+    "CTL-769-1024",
+    "CTL-3329-2048"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "CTL-257-512": {
+      "replace": {
+        "src/CTL-257-512/auxfunc.c": "glue/CTL-257-512/auxfunc.c",
+        "src/CTL-257-512/drng.c": "glue/CTL-257-512/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CTL-769-1024": {
+      "replace": {
+        "src/CTL-769-1024/auxfunc.c": "glue/CTL-769-1024/auxfunc.c",
+        "src/CTL-769-1024/drng.c": "glue/CTL-769-1024/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CTL-3329-2048": {
+      "replace": {
+        "src/CTL-3329-2048/auxfunc.c": "glue/CTL-3329-2048/auxfunc.c",
+        "src/CTL-3329-2048/drng.c": "glue/CTL-3329-2048/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

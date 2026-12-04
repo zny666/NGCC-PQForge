@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "kem-01",
+  "parameters": [
+    "Aigis-enc1",
+    "Aigis-enc2",
+    "Aigis-enc3"
+  ],
+  "assembly": [
+    "asm/ntt_exact.S",
+    "asm/karatsuba.S",
+    "asm/vector.S",
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "overrides": {
+    "Aigis-enc1": {
+      "replace": {
+        "/ntt.c": "ntt_asm.c",
+        "/poly.c": "poly_asm.c",
+        "/kat_test/auxfunc.c": "auxfunc_asm.c",
+        "/kat_test/drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        ".", "retained"
+      ],
+      "defines": []
+    },
+    "Aigis-enc2": {
+      "replace": {
+        "/ntt.c": "ntt_asm.c",
+        "/poly.c": "poly_asm.c",
+        "/kat_test/auxfunc.c": "auxfunc_asm.c",
+        "/kat_test/drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        ".", "retained"
+      ],
+      "defines": []
+    },
+    "Aigis-enc3": {
+      "replace": {
+        "/ntt.c": "ntt_asm.c",
+        "/poly.c": "poly_asm.c",
+        "/kat_test/auxfunc.c": "auxfunc_asm.c",
+        "/kat_test/drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        ".", "retained"
+      ],
+      "defines": []
+    }
+  }
+}

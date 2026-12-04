@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "kem-18",
+  "parameters": ["Loong128", "Loong256", "Loong384", "Loong512"],
+  "assembly": ["asm/sm3.S", "asm/polynomial.S", "asm/matrix.S"],
+  "required_features": ["AdvSIMD", "FEAT_SHA3"],
+  "default": {
+    "replace": {
+      "/auxfunc.c": "glue/auxfunc.c",
+      "/drng.c": "glue/drng.c",
+      "/poly.c": "glue/poly.c"
+    },
+    "include_dirs": ["glue"],
+    "defines": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "kem-21",
+  "parameters": [
+    "MAMBA-Viper-128",
+    "MAMBA-Viper-192",
+    "MAMBA-Viper-256",
+    "MAMBA-Viper-384",
+    "MAMBA-Viper-512"
+  ],
+  "assembly": ["asm/toom_neon.S", "asm/interpolate_neon.S"],
+  "required_features": ["AdvSIMD"],
+  "default": {
+    "replace": {"/viper_arith.c": "arith_bridge.c"},
+    "include_dirs": ["."]
+  }
+}

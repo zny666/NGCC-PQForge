@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "sign-27",
+  "parameters": [
+    "SQIsignTriangle_lvl1",
+    "SQIsignTriangle_lvl2",
+    "SQIsignTriangle_lvl5",
+    "SQIsignTriangle_lvl6"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "SQIsignTriangle_lvl1": {
+      "replace": {
+        "src/SQIsignTriangle_lvl1/drng.c": "glue/SQIsignTriangle_lvl1/drng.c",
+        "src/SQIsignTriangle_lvl1/auxfunc.c": "glue/SQIsignTriangle_lvl1/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "SQIsignTriangle_lvl2": {
+      "replace": {
+        "src/SQIsignTriangle_lvl2/drng.c": "glue/SQIsignTriangle_lvl2/drng.c",
+        "src/SQIsignTriangle_lvl2/auxfunc.c": "glue/SQIsignTriangle_lvl2/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "SQIsignTriangle_lvl5": {
+      "replace": {
+        "src/SQIsignTriangle_lvl5/drng.c": "glue/SQIsignTriangle_lvl5/drng.c",
+        "src/SQIsignTriangle_lvl5/auxfunc.c": "glue/SQIsignTriangle_lvl5/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "SQIsignTriangle_lvl6": {
+      "replace": {
+        "src/SQIsignTriangle_lvl6/drng.c": "glue/SQIsignTriangle_lvl6/drng.c",
+        "src/SQIsignTriangle_lvl6/auxfunc.c": "glue/SQIsignTriangle_lvl6/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

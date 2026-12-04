@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "kem-09",
+  "parameters": [
+    "Cheetah128",
+    "Cheetah256",
+    "Cheetah384",
+    "Cheetah512"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "Cheetah128": {
+      "replace": {
+        "src/Cheetah128/auxfunc.c": "glue/Cheetah128/auxfunc.c",
+        "src/Cheetah128/drng.c": "glue/Cheetah128/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Cheetah256": {
+      "replace": {
+        "src/Cheetah256/auxfunc.c": "glue/Cheetah256/auxfunc.c",
+        "src/Cheetah256/drng.c": "glue/Cheetah256/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Cheetah384": {
+      "replace": {
+        "src/Cheetah384/auxfunc.c": "glue/Cheetah384/auxfunc.c",
+        "src/Cheetah384/drng.c": "glue/Cheetah384/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Cheetah512": {
+      "replace": {
+        "src/Cheetah512/auxfunc.c": "glue/Cheetah512/auxfunc.c",
+        "src/Cheetah512/drng.c": "glue/Cheetah512/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

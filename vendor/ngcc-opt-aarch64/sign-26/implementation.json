@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "sign-26",
+  "parameters": [
+    "SQIsign2D-lvl1",
+    "SQIsign2D-lvl2",
+    "SQIsign2D-lvl3",
+    "SQIsign2D-lvl4"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "SQIsign2D-lvl1": {
+      "replace": {
+        "src/SQIsign2D-lvl1/src/iccs/drng.c": "glue/SQIsign2D-lvl1/drng.c",
+        "src/SQIsign2D-lvl1/src/iccs/auxfunc.c": "glue/SQIsign2D-lvl1/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "SQIsign2D-lvl2": {
+      "replace": {
+        "src/SQIsign2D-lvl2/src/iccs/drng.c": "glue/SQIsign2D-lvl2/drng.c",
+        "src/SQIsign2D-lvl2/src/iccs/auxfunc.c": "glue/SQIsign2D-lvl2/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "SQIsign2D-lvl3": {
+      "replace": {
+        "src/SQIsign2D-lvl3/src/iccs/drng.c": "glue/SQIsign2D-lvl3/drng.c",
+        "src/SQIsign2D-lvl3/src/iccs/auxfunc.c": "glue/SQIsign2D-lvl3/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "SQIsign2D-lvl4": {
+      "replace": {
+        "src/SQIsign2D-lvl4/src/iccs/drng.c": "glue/SQIsign2D-lvl4/drng.c",
+        "src/SQIsign2D-lvl4/src/iccs/auxfunc.c": "glue/SQIsign2D-lvl4/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

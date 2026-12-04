@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "sign-22",
+  "parameters": [
+    "Rhyme-SHAKE-128",
+    "Rhyme-SHAKE-256",
+    "Rhyme-SHAKE-384",
+    "Rhyme-SHAKE-512",
+    "Rhyme-SM3-128",
+    "Rhyme-SM3-256",
+    "Rhyme-SM3-384",
+    "Rhyme-SM3-512"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "Rhyme-SHAKE-128": {
+      "replace": {
+        "src/Rhyme-SHAKE-128/auxfunc.c": "glue/Rhyme-SHAKE-128/auxfunc.c",
+        "src/Rhyme-SHAKE-128/drng.c": "glue/Rhyme-SHAKE-128/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Rhyme-SHAKE-256": {
+      "replace": {
+        "src/Rhyme-SHAKE-256/auxfunc.c": "glue/Rhyme-SHAKE-256/auxfunc.c",
+        "src/Rhyme-SHAKE-256/drng.c": "glue/Rhyme-SHAKE-256/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Rhyme-SHAKE-384": {
+      "replace": {
+        "src/Rhyme-SHAKE-384/auxfunc.c": "glue/Rhyme-SHAKE-384/auxfunc.c",
+        "src/Rhyme-SHAKE-384/drng.c": "glue/Rhyme-SHAKE-384/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Rhyme-SHAKE-512": {
+      "replace": {
+        "src/Rhyme-SHAKE-512/auxfunc.c": "glue/Rhyme-SHAKE-512/auxfunc.c",
+        "src/Rhyme-SHAKE-512/drng.c": "glue/Rhyme-SHAKE-512/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Rhyme-SM3-128": {
+      "replace": {
+        "src/Rhyme-SM3-128/auxfunc.c": "glue/Rhyme-SM3-128/auxfunc.c",
+        "src/Rhyme-SM3-128/drng.c": "glue/Rhyme-SM3-128/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Rhyme-SM3-256": {
+      "replace": {
+        "src/Rhyme-SM3-256/auxfunc.c": "glue/Rhyme-SM3-256/auxfunc.c",
+        "src/Rhyme-SM3-256/drng.c": "glue/Rhyme-SM3-256/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Rhyme-SM3-384": {
+      "replace": {
+        "src/Rhyme-SM3-384/auxfunc.c": "glue/Rhyme-SM3-384/auxfunc.c",
+        "src/Rhyme-SM3-384/drng.c": "glue/Rhyme-SM3-384/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Rhyme-SM3-512": {
+      "replace": {
+        "src/Rhyme-SM3-512/auxfunc.c": "glue/Rhyme-SM3-512/auxfunc.c",
+        "src/Rhyme-SM3-512/drng.c": "glue/Rhyme-SM3-512/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

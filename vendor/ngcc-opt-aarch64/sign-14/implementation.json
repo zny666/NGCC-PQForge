@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "sign-14",
+  "parameters": [
+    "Lynxer-160f",
+    "Lynxer-160s",
+    "Lynxer-256f",
+    "Lynxer-256s",
+    "Lynxer-384f",
+    "Lynxer-384s",
+    "Lynxer-512f",
+    "Lynxer-512s"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "Lynxer-160f": {
+      "replace": {
+        "src/Lynxer-160f/drng.c": "glue/Lynxer-160f/drng.c",
+        "src/Lynxer-160f/auxfunc.c": "glue/Lynxer-160f/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Lynxer-160s": {
+      "replace": {
+        "src/Lynxer-160s/drng.c": "glue/Lynxer-160s/drng.c",
+        "src/Lynxer-160s/auxfunc.c": "glue/Lynxer-160s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Lynxer-256f": {
+      "replace": {
+        "src/Lynxer-256f/drng.c": "glue/Lynxer-256f/drng.c",
+        "src/Lynxer-256f/auxfunc.c": "glue/Lynxer-256f/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Lynxer-256s": {
+      "replace": {
+        "src/Lynxer-256s/drng.c": "glue/Lynxer-256s/drng.c",
+        "src/Lynxer-256s/auxfunc.c": "glue/Lynxer-256s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Lynxer-384f": {
+      "replace": {
+        "src/Lynxer-384f/drng.c": "glue/Lynxer-384f/drng.c",
+        "src/Lynxer-384f/auxfunc.c": "glue/Lynxer-384f/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Lynxer-384s": {
+      "replace": {
+        "src/Lynxer-384s/drng.c": "glue/Lynxer-384s/drng.c",
+        "src/Lynxer-384s/auxfunc.c": "glue/Lynxer-384s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Lynxer-512f": {
+      "replace": {
+        "src/Lynxer-512f/drng.c": "glue/Lynxer-512f/drng.c",
+        "src/Lynxer-512f/auxfunc.c": "glue/Lynxer-512f/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Lynxer-512s": {
+      "replace": {
+        "src/Lynxer-512s/drng.c": "glue/Lynxer-512s/drng.c",
+        "src/Lynxer-512s/auxfunc.c": "glue/Lynxer-512s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

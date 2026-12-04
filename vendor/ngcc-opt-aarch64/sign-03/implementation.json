@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "sign-03",
+  "parameters": [
+    "CEDRUSC-160f",
+    "CEDRUSC-160s",
+    "CEDRUSC-256f",
+    "CEDRUSC-256s",
+    "CEDRUSC-384f",
+    "CEDRUSC-384s",
+    "CEDRUSC-512f",
+    "CEDRUSC-512s"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "CEDRUSC-160f": {
+      "replace": {
+        "src/CEDRUSC-160f/auxfunc.c": "glue/CEDRUSC-160f/auxfunc.c",
+        "src/CEDRUSC-160f/drng.c": "glue/CEDRUSC-160f/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CEDRUSC-160s": {
+      "replace": {
+        "src/CEDRUSC-160s/auxfunc.c": "glue/CEDRUSC-160s/auxfunc.c",
+        "src/CEDRUSC-160s/drng.c": "glue/CEDRUSC-160s/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CEDRUSC-256f": {
+      "replace": {
+        "src/CEDRUSC-256f/auxfunc.c": "glue/CEDRUSC-256f/auxfunc.c",
+        "src/CEDRUSC-256f/drng.c": "glue/CEDRUSC-256f/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CEDRUSC-256s": {
+      "replace": {
+        "src/CEDRUSC-256s/auxfunc.c": "glue/CEDRUSC-256s/auxfunc.c",
+        "src/CEDRUSC-256s/drng.c": "glue/CEDRUSC-256s/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CEDRUSC-384f": {
+      "replace": {
+        "src/CEDRUSC-384f/auxfunc.c": "glue/CEDRUSC-384f/auxfunc.c",
+        "src/CEDRUSC-384f/drng.c": "glue/CEDRUSC-384f/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CEDRUSC-384s": {
+      "replace": {
+        "src/CEDRUSC-384s/auxfunc.c": "glue/CEDRUSC-384s/auxfunc.c",
+        "src/CEDRUSC-384s/drng.c": "glue/CEDRUSC-384s/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CEDRUSC-512f": {
+      "replace": {
+        "src/CEDRUSC-512f/auxfunc.c": "glue/CEDRUSC-512f/auxfunc.c",
+        "src/CEDRUSC-512f/drng.c": "glue/CEDRUSC-512f/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CEDRUSC-512s": {
+      "replace": {
+        "src/CEDRUSC-512s/auxfunc.c": "glue/CEDRUSC-512s/auxfunc.c",
+        "src/CEDRUSC-512s/drng.c": "glue/CEDRUSC-512s/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

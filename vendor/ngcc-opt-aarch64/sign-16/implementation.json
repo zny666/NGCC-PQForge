@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "sign-16",
+  "parameters": [
+    "Octarine-128",
+    "Octarine-256",
+    "Octarine-512"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "Octarine-128": {
+      "replace": {
+        "src/Octarine-128/utils/auxfunc.c": "glue/Octarine-128/auxfunc.c",
+        "src/Octarine-128/utils/drng.c": "glue/Octarine-128/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Octarine-256": {
+      "replace": {
+        "src/Octarine-256/utils/auxfunc.c": "glue/Octarine-256/auxfunc.c",
+        "src/Octarine-256/utils/drng.c": "glue/Octarine-256/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Octarine-512": {
+      "replace": {
+        "src/Octarine-512/utils/auxfunc.c": "glue/Octarine-512/auxfunc.c",
+        "src/Octarine-512/utils/drng.c": "glue/Octarine-512/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

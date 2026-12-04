@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "kex-02",
+  "parameters": [
+    "AFS_KEX_C128",
+    "AFS_KEX_C256",
+    "AFS_KEX_C512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "overrides": {
+    "AFS_KEX_C128": {
+      "replace": {
+        "src/AFS_KEX_C128/auxfunc.c": "glue/auxfunc.c",
+        "src/AFS_KEX_C128/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/AFS_KEX_C128"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "AFS_KEX_C256": {
+      "replace": {
+        "src/AFS_KEX_C256/auxfunc.c": "glue/auxfunc.c",
+        "src/AFS_KEX_C256/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/AFS_KEX_C256"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "AFS_KEX_C512": {
+      "replace": {
+        "src/AFS_KEX_C512/auxfunc.c": "glue/auxfunc.c",
+        "src/AFS_KEX_C512/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/AFS_KEX_C512"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    }
+  }
+}

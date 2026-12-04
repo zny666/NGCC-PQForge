@@ -1,0 +1,161 @@
+#include <stdint.h>
+#include <stddef.h>
+#include <stdlib.h>
+
+#include "poly.h"
+#include "minal.h"
+
+
+void poly_modq_frombytes(
+    poly *r, 
+    const uint8_t buf[SCABBARD_POLYBYTES])
+{
+    size_t i;
+
+    for (i = 0; i < SCABBARD_N / 8; i++) {
+        r->coeffs[8 * i + 0] = ((buf[13 * i + 0] >> 0) | ((uint16_t)buf[13 * i + 1] << 8)) & 0x1FFF;
+        r->coeffs[8 * i + 1] = ((buf[13 * i + 1] >> 5) | ((uint16_t)buf[13 * i + 2] << 3) | ((uint16_t)buf[13 * i + 3] << 11)) & 0x1FFF;
+        r->coeffs[8 * i + 2] = ((buf[13 * i + 3] >> 2) | ((uint16_t)buf[13 * i + 4] << 6)) & 0x1FFF;
+        r->coeffs[8 * i + 3] = ((buf[13 * i + 4] >> 7) | ((uint16_t)buf[13 * i + 5] << 1) | ((uint16_t)buf[13 * i + 6] << 9)) & 0x1FFF;
+        r->coeffs[8 * i + 4] = ((buf[13 * i + 6] >> 4) | ((uint16_t)buf[13 * i + 7] << 4) | ((uint16_t)buf[13 * i + 8] << 12)) & 0x1FFF;
+        r->coeffs[8 * i + 5] = ((buf[13 * i + 8] >> 1) | ((uint16_t)buf[13 * i + 9] << 7)) & 0x1FFF;
+        r->coeffs[8 * i + 6] = ((buf[13 * i + 9] >> 6) | ((uint16_t)buf[13 * i + 10] << 2) | ((uint16_t)buf[13 * i + 11] << 10)) & 0x1FFF;
+        r->coeffs[8 * i + 7] = ((buf[13 * i + 11] >> 3) | ((uint16_t)buf[13 * i + 12] << 5)) & 0x1FFF;
+    }
+}
+
+void poly_modp_tobytes(
+    uint8_t r[SCABBARD_P_POLYBYTES], 
+    const poly *a)
+{
+    size_t i;
+
+    for (i = 0; i < SCABBARD_N / 8; i++) {
+        r[11 * i + 0] = ( a->coeffs[ 8 * i + 0 ] & (0xff));
+        r[11 * i + 1] = ( (a->coeffs[ 8 * i + 0 ] >>8) & 0x07 ) | ((a->coeffs[ 8 * i + 1 ] & 0x1f) << 3);
+        r[11 * i + 2] = ( (a->coeffs[ 8 * i + 1 ] >>5) & 0x3f ) | ((a->coeffs[ 8 * i + 2 ] & 0x03) << 6);
+        r[11 * i + 3] = ( (a->coeffs[ 8 * i + 2 ] >>2) & 0xff );
+        r[11 * i + 4] = ( (a->coeffs[ 8 * i + 2 ] >>10) & 0x01 ) | ((a->coeffs[ 8 * i + 3 ] & 0x7f) << 1);
+        r[11 * i + 5] = ( (a->coeffs[ 8 * i + 3 ] >>7) & 0x0f ) | ((a->coeffs[ 8 * i + 4 ] & 0x0f) << 4);
+        r[11 * i + 6] = ( (a->coeffs[ 8 * i + 4 ] >>4) & 0x7f ) | ((a->coeffs[ 8 * i + 5 ] & 0x01) << 7);
+        r[11 * i + 7] = ( (a->coeffs[ 8 * i + 5 ] >>1) & 0xff );
+        r[11 * i + 8] = ( (a->coeffs[ 8 * i + 5 ] >>9) & 0x03 ) | ((a->coeffs[ 8 * i + 6 ] & 0x3f) << 2);
+        r[11 * i + 9] = ( (a->coeffs[ 8 * i + 6 ] >>6) & 0x1f ) | ((a->coeffs[ 8 * i + 7 ] & 0x07) << 5);
+        r[11 * i + 10] = ( (a->coeffs[ 8 * i + 7 ] >>3) & 0xff );
+    }
+}
+
+
+void poly_modp_frombytes(
+    poly *r, 
+    const uint8_t buf[SCABBARD_P_POLYBYTES])
+{
+    size_t i;
+
+    for (i = 0; i < SCABBARD_N / 8; i++) {
+        r->coeffs[8 * i + 0]= buf[ 11 * i + 0 ] |  ((buf[ 11 * i + 1 ] & 0x07)<<8);
+        r->coeffs[8 * i + 1]= ( (buf[ 11 * i + 1 ]>>3) & (0x1f)) |  ((buf[ 11 * i + 2 ] & 0x3f)<<5);
+        r->coeffs[8 * i + 2]= ( (buf[ 11 * i + 2 ]>>6) & (0x03)) |  ((buf[ 11 * i + 3 ] & 0xff)<<2) |  ((buf[ 11 * i + 4 ] & 0x01)<<10);
+        r->coeffs[8 * i + 3]= ( (buf[ 11 * i + 4 ]>>1) & (0x7f)) |  ((buf[ 11 * i + 5 ] & 0x0f)<<7);
+        r->coeffs[8 * i + 4]= ( (buf[ 11 * i + 5 ]>>4) & (0x0f)) |  ((buf[ 11 * i + 6 ] & 0x7f)<<4);
+        r->coeffs[8 * i + 5]= ( (buf[ 11 * i + 6 ]>>7) & (0x01)) |  ((buf[ 11 * i + 7 ] & 0xff)<<1) |  ((buf[ 11 * i + 8 ] & 0x03)<<9);
+        r->coeffs[8 * i + 6]= ( (buf[ 11 * i + 8 ]>>2) & (0x3f)) |  ((buf[ 11 * i + 9 ] & 0x1f)<<6);
+        r->coeffs[8 * i + 7]= ( (buf[ 11 * i + 9 ]>>5) & (0x07)) |  ((buf[ 11 * i + 10 ] & 0xff)<<3);
+    }
+}
+
+
+void poly_s_tobytes(
+    uint8_t r[SCABBARD_S_POLYBYTES],
+    const poly *s)
+{
+    size_t i;
+
+    for (i = 0; i < SCABBARD_N / 2; i++) {
+        r[i] = (s->coeffs[2 * i] & 0x0F) | ((s->coeffs[2 * i + 1] & 0x0F) << 4);
+    }
+}
+
+void poly_s_frombytes(
+    poly *r,
+    const uint8_t s[SCABBARD_S_POLYBYTES])
+{
+    size_t i;
+
+    for (i = 0; i < SCABBARD_N / 2; i++) {
+        r->coeffs[2 * i + 0] = (((s[i] & 0x0F) ^ 0x08) - 0x08) & SCABBARD_P;
+        r->coeffs[2 * i + 1] = (((s[i] >> 4) ^ 0x08) - 0x08) & SCABBARD_P;
+    }
+}
+
+void poly_m_tobytes(
+    uint8_t r[SCABBARD_POLYCOMPRESSEDBYTES],
+    const poly *m)
+{
+    size_t i;
+
+    for (i = 0; i < SCABBARD_N; i++) {
+        r[i] = m->coeffs[i] & 0xFF; 
+    }
+}
+
+void poly_m_frombytes(
+    poly *r,
+    const uint8_t m[SCABBARD_POLYCOMPRESSEDBYTES])
+{
+    size_t i;
+
+    for (i = 0; i < SCABBARD_N; i++) {
+        r->coeffs[i] = m[i] & 0xFF;
+    }
+}
+
+/* Minal Encode/Decode */
+
+void poly_tomsg(
+    uint8_t msg[SCABBARD_INDCPA_MSGBYTES],
+    const poly *v)
+{
+    unsigned int i,j;
+    int16_t codeword[2];
+    uint32_t base = 0;
+
+    for(i=0;i<SCABBARD_N/4;i++) {
+        msg[i] = 0;
+        for(j=0;j<8;j+=4) {
+        codeword[0] = (int16_t) v->coeffs[base];
+        codeword[1] = (int16_t) v->coeffs[base + SCABBARD_N/2];
+
+        msg[i] |= (minal_b2_code_decode(codeword) << j);
+
+        base++;
+        }
+    }
+}
+
+void poly_frommsg(
+    poly *r,
+    const uint8_t msg[SCABBARD_INDCPA_MSGBYTES])
+{
+  unsigned int i,j;
+  int16_t codeword[2];
+  uint8_t msg_bits[4]; // 4--> 2 bits for internal code, 2 bits for external code
+
+  size_t base = 0;
+  for(i=0;i<SCABBARD_N/4;i++) {
+    for(j=0;j<8;j+=4) {
+      msg_bits[0] = (msg[i] >> (j + 3)) & 1;
+      msg_bits[1] = (msg[i] >> (j + 2)) & 1;
+      msg_bits[2] = (msg[i] >> (j + 1)) & 1;
+      msg_bits[3] = (msg[i] >> (j + 0)) & 1;
+
+      minal_b2_code_encode(codeword, msg_bits);
+
+      r->coeffs[base] = codeword[0];
+      r->coeffs[base + SCABBARD_N/2] = codeword[1];
+
+      base++;
+    }
+  }
+}
+
