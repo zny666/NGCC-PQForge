@@ -18,7 +18,8 @@
     "TriQ-KEM-128": {
       "replace": {
         "drng.c": "drng_asm.c",
-        "auxfunc.c": "auxfunc_asm.c"
+        "auxfunc.c": "auxfunc_asm.c",
+        "src/ref/gf2x.c": "gf2x_asm.c"
       },
       "include_dirs": [
         "."
@@ -27,7 +28,8 @@
     "TriQ-KEM-256": {
       "replace": {
         "drng.c": "drng_asm.c",
-        "auxfunc.c": "auxfunc_asm.c"
+        "auxfunc.c": "auxfunc_asm.c",
+        "src/ref/gf2x.c": "gf2x_asm.c"
       },
       "include_dirs": [
         "."
@@ -36,7 +38,8 @@
     "TriQ-KEM-384": {
       "replace": {
         "drng.c": "drng_asm.c",
-        "auxfunc.c": "auxfunc_asm.c"
+        "auxfunc.c": "auxfunc_asm.c",
+        "src/ref/gf2x.c": "gf2x_asm.c"
       },
       "include_dirs": [
         "."
@@ -45,7 +48,8 @@
     "TriQ-KEM-512": {
       "replace": {
         "drng.c": "drng_asm.c",
-        "auxfunc.c": "auxfunc_asm.c"
+        "auxfunc.c": "auxfunc_asm.c",
+        "src/ref/gf2x.c": "gf2x_asm.c"
       },
       "include_dirs": [
         "."
