@@ -9,7 +9,8 @@
     "MAMBA-NIKE-512"
   ],
   "assembly": [
-    "asm/sm3.S"
+    "asm/sm3.S",
+    "asm/nike_mul.S"
   ],
   "required_features": [
     "AdvSIMD",
@@ -19,7 +20,9 @@
     "MAMBA-NIKE-128": {
       "replace": {
         "src/MAMBA-NIKE-128/auxfunc.c": "glue/auxfunc.c",
-        "src/MAMBA-NIKE-128/drng.c": "glue/drng.c"
+        "src/MAMBA-NIKE-128/drng.c": "glue/drng.c",
+        "src/MAMBA-NIKE-128/poly.c": "glue/poly.c",
+        "src/MAMBA-NIKE-128/nike.c": "glue/nike.c"
       },
       "add": [],
       "include_dirs": [
@@ -32,7 +35,9 @@
     "MAMBA-NIKE-192": {
       "replace": {
         "src/MAMBA-NIKE-192/auxfunc.c": "glue/auxfunc.c",
-        "src/MAMBA-NIKE-192/drng.c": "glue/drng.c"
+        "src/MAMBA-NIKE-192/drng.c": "glue/drng.c",
+        "src/MAMBA-NIKE-192/poly.c": "glue/poly.c",
+        "src/MAMBA-NIKE-192/nike.c": "glue/nike.c"
       },
       "add": [],
       "include_dirs": [
@@ -45,7 +50,9 @@
     "MAMBA-NIKE-256": {
       "replace": {
         "src/MAMBA-NIKE-256/auxfunc.c": "glue/auxfunc.c",
-        "src/MAMBA-NIKE-256/drng.c": "glue/drng.c"
+        "src/MAMBA-NIKE-256/drng.c": "glue/drng.c",
+        "src/MAMBA-NIKE-256/poly.c": "glue/poly.c",
+        "src/MAMBA-NIKE-256/nike.c": "glue/nike.c"
       },
       "add": [],
       "include_dirs": [
@@ -58,7 +65,9 @@
     "MAMBA-NIKE-384": {
       "replace": {
         "src/MAMBA-NIKE-384/auxfunc.c": "glue/auxfunc.c",
-        "src/MAMBA-NIKE-384/drng.c": "glue/drng.c"
+        "src/MAMBA-NIKE-384/drng.c": "glue/drng.c",
+        "src/MAMBA-NIKE-384/poly.c": "glue/poly.c",
+        "src/MAMBA-NIKE-384/nike.c": "glue/nike.c"
       },
       "add": [],
       "include_dirs": [
@@ -71,7 +80,9 @@
     "MAMBA-NIKE-512": {
       "replace": {
         "src/MAMBA-NIKE-512/auxfunc.c": "glue/auxfunc.c",
-        "src/MAMBA-NIKE-512/drng.c": "glue/drng.c"
+        "src/MAMBA-NIKE-512/drng.c": "glue/drng.c",
+        "src/MAMBA-NIKE-512/poly.c": "glue/poly.c",
+        "src/MAMBA-NIKE-512/nike.c": "glue/nike.c"
       },
       "add": [],
       "include_dirs": [
