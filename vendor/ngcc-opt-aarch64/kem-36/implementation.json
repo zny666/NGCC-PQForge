@@ -12,14 +12,20 @@
   ],
   "required_features": [
     "AdvSIMD",
-    "FEAT_SHA3"
+    "FEAT_SHA3",
+    "FEAT_PMULL"
   ],
   "overrides": {
     "TRIKE-2": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "gf2x.c": "glue/gf2x_pmull.c",
+        "decoder.c": "glue/decoder_opt.c"
       },
+      "defines": [
+        "-DPQF_T2_VARIANT=1"
+      ],
       "include_dirs": [
         "."
       ]
@@ -27,28 +33,43 @@
     "TRIKE-5": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "gf2x.c": "glue/gf2x_pmull.c",
+        "decoder.c": "glue/decoder_opt.c"
       },
       "include_dirs": [
         "."
+      ],
+      "defines": [
+        "-DPQF_T5_VARIANT=1"
       ]
     },
     "TRIKE-7": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "gf2x.c": "glue/gf2x_pmull.c",
+        "decoder.c": "glue/decoder_opt.c"
       },
       "include_dirs": [
         "."
+      ],
+      "defines": [
+        "-DPQF_T7_VARIANT=1"
       ]
     },
     "TRIKE-9": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "gf2x.c": "glue/gf2x_pmull.c",
+        "decoder.c": "glue/decoder_opt.c"
       },
       "include_dirs": [
         "."
+      ],
+      "defines": [
+        "-DPQF_T9_VARIANT=1"
       ]
     }
   }
