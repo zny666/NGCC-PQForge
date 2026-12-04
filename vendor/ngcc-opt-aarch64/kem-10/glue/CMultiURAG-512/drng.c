@@ -8,4 +8,7 @@ _Static_assert(offsetof(DRNG_ctx, C) == 55, "DRNG C ABI");
 _Static_assert(offsetof(DRNG_ctx, reseed_counter) == 110, "DRNG counter ABI");
 #include "../../../_shared/sm3/xof.h"
 #include "../../../_shared/sm3/drng_batch.h"
+#define get_random_number pqf_drng_generate_ref
 #include "../../../_shared/sm3/drng_helpers.inc"
+#undef get_random_number
+#include "../drng_fast.inc"

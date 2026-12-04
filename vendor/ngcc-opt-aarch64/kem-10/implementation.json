@@ -7,7 +7,8 @@
     "CMultiURAG-512"
   ],
   "required_features": [
-    "FEAT_SHA3"
+    "FEAT_SHA3",
+    "FEAT_PMULL"
   ],
   "assembly": [
     "asm/sm3.S"
@@ -16,7 +17,10 @@
     "CMultiURAG-128": {
       "replace": {
         "src/CMultiURAG-128/drng.c": "glue/CMultiURAG-128/drng.c",
-        "src/CMultiURAG-128/auxfunc.c": "glue/CMultiURAG-128/auxfunc.c"
+        "src/CMultiURAG-128/auxfunc.c": "glue/CMultiURAG-128/auxfunc.c",
+        "src/rbc-79/rbc_elt.c": "glue/CMultiURAG-128/rbc_elt.c",
+        "src/rbc-79/rbc_mat.c": "glue/CMultiURAG-128/rbc_mat.c",
+        "src/qpoly.c": "glue/CMultiURAG-128/qpoly.c"
       },
       "add": [],
       "include_dirs": [],
@@ -25,7 +29,10 @@
     "CMultiURAG-256": {
       "replace": {
         "src/CMultiURAG-256/drng.c": "glue/CMultiURAG-256/drng.c",
-        "src/CMultiURAG-256/auxfunc.c": "glue/CMultiURAG-256/auxfunc.c"
+        "src/CMultiURAG-256/auxfunc.c": "glue/CMultiURAG-256/auxfunc.c",
+        "src/rbc-127/rbc_elt.c": "glue/CMultiURAG-256/rbc_elt.c",
+        "src/rbc-127/rbc_mat.c": "glue/CMultiURAG-256/rbc_mat.c",
+        "src/qpoly.c": "glue/CMultiURAG-256/qpoly.c"
       },
       "add": [],
       "include_dirs": [],
@@ -34,7 +41,10 @@
     "CMultiURAG-512": {
       "replace": {
         "src/CMultiURAG-512/drng.c": "glue/CMultiURAG-512/drng.c",
-        "src/CMultiURAG-512/auxfunc.c": "glue/CMultiURAG-512/auxfunc.c"
+        "src/CMultiURAG-512/auxfunc.c": "glue/CMultiURAG-512/auxfunc.c",
+        "src/rbc-181/rbc_elt.c": "glue/CMultiURAG-512/rbc_elt.c",
+        "src/rbc-181/rbc_mat.c": "glue/CMultiURAG-512/rbc_mat.c",
+        "src/qpoly.c": "glue/CMultiURAG-512/qpoly.c"
       },
       "add": [],
       "include_dirs": [],
