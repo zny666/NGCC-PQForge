@@ -18,7 +18,9 @@
     "HQC-128": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "code_layer.c": "glue/code_layer.c",
+        "nss_hqc_core.c": "glue/nss_hqc_core.c"
       },
       "include_dirs": [
         "."
@@ -27,7 +29,9 @@
     "HQC-256": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "code_layer.c": "glue/code_layer.c",
+        "nss_hqc_core.c": "glue/nss_hqc_core.c"
       },
       "include_dirs": [
         "."
@@ -36,7 +40,9 @@
     "HQC-384": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "code_layer.c": "glue/code_layer.c",
+        "nss_hqc_core.c": "glue/nss_hqc_core.c"
       },
       "include_dirs": [
         "."
@@ -45,7 +51,9 @@
     "HQC-512": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "code_layer.c": "glue/code_layer.c",
+        "nss_hqc_core.c": "glue/nss_hqc_core.c"
       },
       "include_dirs": [
         "."
