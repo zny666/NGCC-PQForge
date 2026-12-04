@@ -11,7 +11,8 @@
     "asm/pair8.S"
   ],
   "required_features": [
-    "AdvSIMD"
+    "AdvSIMD",
+    "FEAT_SHA3"
   ],
   "overrides": {
     "Cuishen-512": {
@@ -30,5 +31,5 @@
       }
     }
   },
-  "algorithm_logic": "Fused on-the-fly OCTARX key schedule, NEON parallel top/bottom encryptions, 64 full rounds, no round-key materialization."
+  "algorithm_logic": "Fused on-the-fly OCTARX key schedule, replicated vector-resident chaining and counter words, EOR3 round keys and XAR-fused cipher rotations, parallel top/bottom encryptions, d8/d9 preservation with caller-saved SIMD scratch, 64 full rounds, no round-key materialization; direct numeric final-state key prefix for every tail length."
 }

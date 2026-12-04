@@ -317,7 +317,7 @@ static void finalization(const uint64_t t[8], const uint64_t b[8],
                          uint64_t digest_words[16]) {
   uint64_t counter[2];
   uint64_t key[MASTER_KEY_WORDS];
-  unsigned char key_bytes[MASTER_KEY_WORDS * 8];
+  unsigned char tail_bytes[(MASTER_KEY_WORDS - 2 * LINK_WORDS) * 8];
   uint64_t c2[8];
   uint64_t c3[8];
   uint64_t y2[8];
@@ -328,15 +328,15 @@ static void finalization(const uint64_t t[8], const uint64_t b[8],
   counter[1] = (uint64_t)counter_bits;
 
   /* Final key layout: t || b || tail || zero padding. */
-  memset(key_bytes, 0, sizeof(key_bytes));
-  for (i = 0; i < 8; ++i) {
-    store64_be(key_bytes + 8 * i, t[i]);
-    store64_be(key_bytes + 64 + 8 * i, b[i]);
-  }
+  memcpy(key, t, sizeof(uint64_t) * LINK_WORDS);
+  memcpy(key + LINK_WORDS, b, sizeof(uint64_t) * LINK_WORDS);
+  memset(tail_bytes, 0, sizeof(tail_bytes));
   if (tail_msg_bits != 0ULL) {
-    copy_partial_bits(key_bytes + 128, tail_msg, tail_msg_bits);
+    copy_partial_bits(tail_bytes, tail_msg, tail_msg_bits);
   }
-  load1536_be(key_bytes, key);
+  for (i = 0; i < MASTER_KEY_WORDS - 2 * LINK_WORDS; ++i) {
+    key[2 * LINK_WORDS + i] = load64_be(tail_bytes + 8 * i);
+  }
   make_const512(c2, 2);
   make_const512(c3, 3);
   pqf_octarx_pair8(key, counter, c2, c3, y2, y3, E_CONST);
