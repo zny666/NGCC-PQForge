@@ -12,7 +12,9 @@
     "ReSolveD-alpha-512s"
   ],
   "required_features": [
-    "FEAT_SHA3"
+    "FEAT_SHA3",
+    "FEAT_AES",
+    "FEAT_PMULL"
   ],
   "assembly": [
     "asm/sm3.S"
@@ -21,7 +23,11 @@
     "ReSolveD-alpha-160f": {
       "replace": {
         "src/ReSolveD-alpha-160f/drng.c": "glue/ReSolveD-alpha-160f/drng.c",
-        "src/ReSolveD-alpha-160f/auxfunc.c": "glue/ReSolveD-alpha-160f/auxfunc.c"
+        "src/ReSolveD-alpha-160f/auxfunc.c": "glue/ReSolveD-alpha-160f/auxfunc.c",
+        "src/ReSolveD-alpha-160f/fields.c": "glue/fields.c",
+        "src/ReSolveD-alpha-160f/enc.c": "glue/enc.c",
+        "src/ReSolveD-alpha-160f/prg.c": "glue/prg.c",
+        "src/ReSolveD-alpha-160f/tccr.c": "glue/tccr.c"
       },
       "add": [],
       "include_dirs": [],
@@ -39,7 +45,11 @@
     "ReSolveD-alpha-256f": {
       "replace": {
         "src/ReSolveD-alpha-256f/drng.c": "glue/ReSolveD-alpha-256f/drng.c",
-        "src/ReSolveD-alpha-256f/auxfunc.c": "glue/ReSolveD-alpha-256f/auxfunc.c"
+        "src/ReSolveD-alpha-256f/auxfunc.c": "glue/ReSolveD-alpha-256f/auxfunc.c",
+        "src/ReSolveD-alpha-256f/fields.c": "glue/fields.c",
+        "src/ReSolveD-alpha-256f/enc.c": "glue/enc.c",
+        "src/ReSolveD-alpha-256f/prg.c": "glue/prg.c",
+        "src/ReSolveD-alpha-256f/tccr.c": "glue/tccr.c"
       },
       "add": [],
       "include_dirs": [],
