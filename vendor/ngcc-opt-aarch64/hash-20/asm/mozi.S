@@ -1,10 +1,160 @@
-/* Generated fixed-layout NEON core; no SVE or streaming mode. */
+/* Fixed-layout AdvSIMD core. MDS rotations are compile-time register routing. */
 #ifdef __APPLE__
 #define FN(x) _##x
 #else
 #define FN(x) x
 #endif
 .text
+
+/* Rotate four complete 128-bit words, not four pairs of independent lanes. */
+.macro mozi_rotate4 p0, p1, p2, p3, amount
+    .if (\amount % 8) == 0
+        ext \p0\().16b, \p0\().16b, \p0\().16b, #(\amount / 8)
+        ext \p1\().16b, \p1\().16b, \p1\().16b, #(\amount / 8)
+        ext \p2\().16b, \p2\().16b, \p2\().16b, #(\amount / 8)
+        ext \p3\().16b, \p3\().16b, \p3\().16b, #(\amount / 8)
+    .else
+        ext v24.16b, \p0\().16b, \p0\().16b, #8
+        ext v25.16b, \p1\().16b, \p1\().16b, #8
+        ext v26.16b, \p2\().16b, \p2\().16b, #8
+        ext v27.16b, \p3\().16b, \p3\().16b, #8
+        .if \amount < 64
+            ushr \p0\().2d, \p0\().2d, #\amount
+            ushr \p1\().2d, \p1\().2d, #\amount
+            ushr \p2\().2d, \p2\().2d, #\amount
+            ushr \p3\().2d, \p3\().2d, #\amount
+            sli \p0\().2d, v24.2d, #(64 - \amount)
+            sli \p1\().2d, v25.2d, #(64 - \amount)
+            sli \p2\().2d, v26.2d, #(64 - \amount)
+            sli \p3\().2d, v27.2d, #(64 - \amount)
+        .else
+            shl \p0\().2d, \p0\().2d, #(128 - \amount)
+            shl \p1\().2d, \p1\().2d, #(128 - \amount)
+            shl \p2\().2d, \p2\().2d, #(128 - \amount)
+            shl \p3\().2d, \p3\().2d, #(128 - \amount)
+            sri \p0\().2d, v24.2d, #(\amount - 64)
+            sri \p1\().2d, v25.2d, #(\amount - 64)
+            sri \p2\().2d, v26.2d, #(\amount - 64)
+            sri \p3\().2d, v27.2d, #(\amount - 64)
+        .endif
+    .endif
+.endm
+
+/* Inputs name logical A/B/C/D planes; outputs route A/C by two, B/D by one. */
+.macro mozi_round a0, a1, a2, a3, b0, b1, b2, b3, c0, c1, c2, c3, d0, d1, d2, d3, rb, rc, rd
+    ldr x3, [x5, x2, lsl #3]
+    fmov d31, x3
+
+    /* Four independent S-box chains; retain old plane 3 until both consumers. */
+    and v16.16b, \a3\().16b, \a2\().16b
+    and v17.16b, \b3\().16b, \b2\().16b
+    and v18.16b, \c3\().16b, \c2\().16b
+    and v19.16b, \d3\().16b, \d2\().16b
+    orr v20.16b, \a2\().16b, \a1\().16b
+    orr v21.16b, \b2\().16b, \b1\().16b
+    orr v22.16b, \c2\().16b, \c1\().16b
+    orr v23.16b, \d2\().16b, \d1\().16b
+    eor v16.16b, v16.16b, \a1\().16b
+    eor v17.16b, v17.16b, \b1\().16b
+    eor v18.16b, v18.16b, \c1\().16b
+    eor v19.16b, v19.16b, \d1\().16b
+    eor v20.16b, v20.16b, \a0\().16b
+    eor v21.16b, v21.16b, \b0\().16b
+    eor v22.16b, v22.16b, \c0\().16b
+    eor v23.16b, v23.16b, \d0\().16b
+    and \a0\().16b, v16.16b, \a0\().16b
+    and \b0\().16b, v17.16b, \b0\().16b
+    and \c0\().16b, v18.16b, \c0\().16b
+    and \d0\().16b, v19.16b, \d0\().16b
+    eor \a0\().16b, \a0\().16b, \a3\().16b
+    eor \b0\().16b, \b0\().16b, \b3\().16b
+    eor \c0\().16b, \c0\().16b, \c3\().16b
+    eor \d0\().16b, \d0\().16b, \d3\().16b
+    and \a1\().16b, v20.16b, \a3\().16b
+    and \b1\().16b, v21.16b, \b3\().16b
+    and \c1\().16b, v22.16b, \c3\().16b
+    and \d1\().16b, v23.16b, \d3\().16b
+    eor \a2\().16b, \a1\().16b, \a2\().16b
+    eor \b2\().16b, \b1\().16b, \b2\().16b
+    eor \c2\().16b, \c1\().16b, \c2\().16b
+    eor \d2\().16b, \d1\().16b, \d2\().16b
+    mov \a1\().16b, v20.16b
+    mov \b1\().16b, v21.16b
+    mov \c1\().16b, v22.16b
+    mov \d1\().16b, v23.16b
+    mov \a3\().16b, v16.16b
+    mov \b3\().16b, v17.16b
+    mov \c3\().16b, v18.16b
+    mov \d3\().16b, v19.16b
+
+    eor \c0\().16b, \c0\().16b, \d0\().16b
+    eor \c1\().16b, \c1\().16b, \d1\().16b
+    eor \c2\().16b, \c2\().16b, \d2\().16b
+    eor \c3\().16b, \c3\().16b, \d3\().16b
+    eor \a0\().16b, \a0\().16b, \b0\().16b
+    eor \a1\().16b, \a1\().16b, \b1\().16b
+    eor \a2\().16b, \a2\().16b, \b2\().16b
+    eor \a3\().16b, \a3\().16b, \b3\().16b
+    /* MUL(B/D): logical planes now (3,0,1,2), with plane 0 ^= plane 3. */
+    eor \b0\().16b, \b0\().16b, \b3\().16b
+    eor \d0\().16b, \d0\().16b, \d3\().16b
+    eor \b3\().16b, \b3\().16b, \c0\().16b
+    eor \b0\().16b, \b0\().16b, \c1\().16b
+    eor \b1\().16b, \b1\().16b, \c2\().16b
+    eor \b2\().16b, \b2\().16b, \c3\().16b
+    eor \d3\().16b, \d3\().16b, \a0\().16b
+    eor \d0\().16b, \d0\().16b, \a1\().16b
+    eor \d1\().16b, \d1\().16b, \a2\().16b
+    eor \d2\().16b, \d2\().16b, \a3\().16b
+    /* MUL(MUL(A/C)): (2,3,0,1), using two XORs and no register copies. */
+    eor \a0\().16b, \a0\().16b, \a3\().16b
+    eor \c0\().16b, \c0\().16b, \c3\().16b
+    eor \a3\().16b, \a3\().16b, \a2\().16b
+    eor \c3\().16b, \c3\().16b, \c2\().16b
+    eor \c2\().16b, \c2\().16b, \d3\().16b
+    eor \c3\().16b, \c3\().16b, \d0\().16b
+    eor \c0\().16b, \c0\().16b, \d1\().16b
+    eor \c1\().16b, \c1\().16b, \d2\().16b
+    eor \a2\().16b, \a2\().16b, \b3\().16b
+    eor \a3\().16b, \a3\().16b, \b0\().16b
+    eor \a0\().16b, \a0\().16b, \b1\().16b
+    eor \a1\().16b, \a1\().16b, \b2\().16b
+    eor \b3\().16b, \b3\().16b, \c2\().16b
+    eor \b0\().16b, \b0\().16b, \c3\().16b
+    eor \b1\().16b, \b1\().16b, \c0\().16b
+    eor \b2\().16b, \b2\().16b, \c1\().16b
+    eor \d3\().16b, \d3\().16b, \a2\().16b
+    eor \d0\().16b, \d0\().16b, \a3\().16b
+    eor \d1\().16b, \d1\().16b, \a0\().16b
+    eor \d2\().16b, \d2\().16b, \a1\().16b
+
+    mozi_rotate4 \b3, \b0, \b1, \b2, \rb
+    mozi_rotate4 \c2, \c3, \c0, \c1, \rc
+    mozi_rotate4 \d3, \d0, \d1, \d2, \rd
+    eor \d2\().16b, \d2\().16b, v31.16b
+    add w2, w2, #1
+    cmp w2, w1
+.endm
+
+.macro mozi_store a0, a1, a2, a3, b0, b1, b2, b3, c0, c1, c2, c3, d0, d1, d2, d3
+    str \a0, [x0, #0]
+    str \b0, [x0, #16]
+    str \c0, [x0, #32]
+    str \d0, [x0, #48]
+    str \a1, [x0, #64]
+    str \b1, [x0, #80]
+    str \c1, [x0, #96]
+    str \d1, [x0, #112]
+    str \a2, [x0, #128]
+    str \b2, [x0, #144]
+    str \c2, [x0, #160]
+    str \d2, [x0, #176]
+    str \a3, [x0, #192]
+    str \b3, [x0, #208]
+    str \c3, [x0, #224]
+    str \d3, [x0, #240]
+.endm
+
 .p2align 4
 .globl FN(pqf_mozi)
 FN(pqf_mozi):
@@ -29,723 +179,30 @@ FN(pqf_mozi):
     ldr q14, [x0, #224]
     ldr q15, [x0, #240]
     mov x5, x2
-    cbz w1, .Lmozi_done
+    cbz w1, .Lmozi_done0
     mov w2, #0
 .Lmozi_cycle:
-    and v24.16b, v12.16b, v8.16b
-    eor v24.16b, v24.16b, v4.16b
-    orr v25.16b, v8.16b, v4.16b
-    eor v25.16b, v25.16b, v0.16b
-    and v26.16b, v24.16b, v0.16b
-    eor v26.16b, v26.16b, v12.16b
-    and v27.16b, v25.16b, v12.16b
-    eor v27.16b, v27.16b, v8.16b
-    mov v0.16b, v26.16b
-    mov v4.16b, v25.16b
-    mov v8.16b, v27.16b
-    mov v12.16b, v24.16b
-    and v24.16b, v13.16b, v9.16b
-    eor v24.16b, v24.16b, v5.16b
-    orr v25.16b, v9.16b, v5.16b
-    eor v25.16b, v25.16b, v1.16b
-    and v26.16b, v24.16b, v1.16b
-    eor v26.16b, v26.16b, v13.16b
-    and v27.16b, v25.16b, v13.16b
-    eor v27.16b, v27.16b, v9.16b
-    mov v1.16b, v26.16b
-    mov v5.16b, v25.16b
-    mov v9.16b, v27.16b
-    mov v13.16b, v24.16b
-    and v24.16b, v14.16b, v10.16b
-    eor v24.16b, v24.16b, v6.16b
-    orr v25.16b, v10.16b, v6.16b
-    eor v25.16b, v25.16b, v2.16b
-    and v26.16b, v24.16b, v2.16b
-    eor v26.16b, v26.16b, v14.16b
-    and v27.16b, v25.16b, v14.16b
-    eor v27.16b, v27.16b, v10.16b
-    mov v2.16b, v26.16b
-    mov v6.16b, v25.16b
-    mov v10.16b, v27.16b
-    mov v14.16b, v24.16b
-    and v24.16b, v15.16b, v11.16b
-    eor v24.16b, v24.16b, v7.16b
-    orr v25.16b, v11.16b, v7.16b
-    eor v25.16b, v25.16b, v3.16b
-    and v26.16b, v24.16b, v3.16b
-    eor v26.16b, v26.16b, v15.16b
-    and v27.16b, v25.16b, v15.16b
-    eor v27.16b, v27.16b, v11.16b
-    mov v3.16b, v26.16b
-    mov v7.16b, v25.16b
-    mov v11.16b, v27.16b
-    mov v15.16b, v24.16b
-    eor v2.16b, v2.16b, v3.16b
-    eor v6.16b, v6.16b, v7.16b
-    eor v10.16b, v10.16b, v11.16b
-    eor v14.16b, v14.16b, v15.16b
-    eor v0.16b, v0.16b, v1.16b
-    eor v4.16b, v4.16b, v5.16b
-    eor v8.16b, v8.16b, v9.16b
-    eor v12.16b, v12.16b, v13.16b
-    mov v24.16b, v13.16b
-    mov v13.16b, v9.16b
-    mov v9.16b, v5.16b
-    mov v5.16b, v1.16b
-    mov v1.16b, v24.16b
-    eor v5.16b, v5.16b, v1.16b
-    mov v24.16b, v15.16b
-    mov v15.16b, v11.16b
-    mov v11.16b, v7.16b
-    mov v7.16b, v3.16b
-    mov v3.16b, v24.16b
-    eor v7.16b, v7.16b, v3.16b
-    eor v1.16b, v1.16b, v2.16b
-    eor v5.16b, v5.16b, v6.16b
-    eor v9.16b, v9.16b, v10.16b
-    eor v13.16b, v13.16b, v14.16b
-    eor v3.16b, v3.16b, v0.16b
-    eor v7.16b, v7.16b, v4.16b
-    eor v11.16b, v11.16b, v8.16b
-    eor v15.16b, v15.16b, v12.16b
-    mov v24.16b, v12.16b
-    mov v12.16b, v8.16b
-    mov v8.16b, v4.16b
-    mov v4.16b, v0.16b
-    mov v0.16b, v24.16b
-    eor v4.16b, v4.16b, v0.16b
-    mov v24.16b, v12.16b
-    mov v12.16b, v8.16b
-    mov v8.16b, v4.16b
-    mov v4.16b, v0.16b
-    mov v0.16b, v24.16b
-    eor v4.16b, v4.16b, v0.16b
-    mov v24.16b, v14.16b
-    mov v14.16b, v10.16b
-    mov v10.16b, v6.16b
-    mov v6.16b, v2.16b
-    mov v2.16b, v24.16b
-    eor v6.16b, v6.16b, v2.16b
-    mov v24.16b, v14.16b
-    mov v14.16b, v10.16b
-    mov v10.16b, v6.16b
-    mov v6.16b, v2.16b
-    mov v2.16b, v24.16b
-    eor v6.16b, v6.16b, v2.16b
-    eor v2.16b, v2.16b, v3.16b
-    eor v6.16b, v6.16b, v7.16b
-    eor v10.16b, v10.16b, v11.16b
-    eor v14.16b, v14.16b, v15.16b
-    eor v0.16b, v0.16b, v1.16b
-    eor v4.16b, v4.16b, v5.16b
-    eor v8.16b, v8.16b, v9.16b
-    eor v12.16b, v12.16b, v13.16b
-    eor v1.16b, v1.16b, v2.16b
-    eor v5.16b, v5.16b, v6.16b
-    eor v9.16b, v9.16b, v10.16b
-    eor v13.16b, v13.16b, v14.16b
-    eor v3.16b, v3.16b, v0.16b
-    eor v7.16b, v7.16b, v4.16b
-    eor v11.16b, v11.16b, v8.16b
-    eor v15.16b, v15.16b, v12.16b
-    ext v25.16b, v1.16b, v1.16b, #8
-    ushr v24.2d, v1.2d, #14
-    shl v25.2d, v25.2d, #50
-    orr v1.16b, v24.16b, v25.16b
-    ext v25.16b, v5.16b, v5.16b, #8
-    ushr v24.2d, v5.2d, #14
-    shl v25.2d, v25.2d, #50
-    orr v5.16b, v24.16b, v25.16b
-    ext v25.16b, v9.16b, v9.16b, #8
-    ushr v24.2d, v9.2d, #14
-    shl v25.2d, v25.2d, #50
-    orr v9.16b, v24.16b, v25.16b
-    ext v25.16b, v13.16b, v13.16b, #8
-    ushr v24.2d, v13.2d, #14
-    shl v25.2d, v25.2d, #50
-    orr v13.16b, v24.16b, v25.16b
-    ext v25.16b, v2.16b, v2.16b, #8
-    ushr v24.2d, v2.2d, #20
-    shl v25.2d, v25.2d, #44
-    orr v2.16b, v24.16b, v25.16b
-    ext v25.16b, v6.16b, v6.16b, #8
-    ushr v24.2d, v6.2d, #20
-    shl v25.2d, v25.2d, #44
-    orr v6.16b, v24.16b, v25.16b
-    ext v25.16b, v10.16b, v10.16b, #8
-    ushr v24.2d, v10.2d, #20
-    shl v25.2d, v25.2d, #44
-    orr v10.16b, v24.16b, v25.16b
-    ext v25.16b, v14.16b, v14.16b, #8
-    ushr v24.2d, v14.2d, #20
-    shl v25.2d, v25.2d, #44
-    orr v14.16b, v24.16b, v25.16b
-    ext v25.16b, v3.16b, v3.16b, #8
-    ushr v24.2d, v3.2d, #22
-    shl v25.2d, v25.2d, #42
-    orr v3.16b, v24.16b, v25.16b
-    ext v25.16b, v7.16b, v7.16b, #8
-    ushr v24.2d, v7.2d, #22
-    shl v25.2d, v25.2d, #42
-    orr v7.16b, v24.16b, v25.16b
-    ext v25.16b, v11.16b, v11.16b, #8
-    ushr v24.2d, v11.2d, #22
-    shl v25.2d, v25.2d, #42
-    orr v11.16b, v24.16b, v25.16b
-    ext v25.16b, v15.16b, v15.16b, #8
-    ushr v24.2d, v15.2d, #22
-    shl v25.2d, v25.2d, #42
-    orr v15.16b, v24.16b, v25.16b
-    ldr x3, [x5, x2, lsl #3]
-    fmov d24, x3
-    eor v15.16b, v15.16b, v24.16b
-    add w2, w2, #1
-    cmp w2, w1
-    b.ge .Lmozi_done
-    and v24.16b, v12.16b, v8.16b
-    eor v24.16b, v24.16b, v4.16b
-    orr v25.16b, v8.16b, v4.16b
-    eor v25.16b, v25.16b, v0.16b
-    and v26.16b, v24.16b, v0.16b
-    eor v26.16b, v26.16b, v12.16b
-    and v27.16b, v25.16b, v12.16b
-    eor v27.16b, v27.16b, v8.16b
-    mov v0.16b, v26.16b
-    mov v4.16b, v25.16b
-    mov v8.16b, v27.16b
-    mov v12.16b, v24.16b
-    and v24.16b, v13.16b, v9.16b
-    eor v24.16b, v24.16b, v5.16b
-    orr v25.16b, v9.16b, v5.16b
-    eor v25.16b, v25.16b, v1.16b
-    and v26.16b, v24.16b, v1.16b
-    eor v26.16b, v26.16b, v13.16b
-    and v27.16b, v25.16b, v13.16b
-    eor v27.16b, v27.16b, v9.16b
-    mov v1.16b, v26.16b
-    mov v5.16b, v25.16b
-    mov v9.16b, v27.16b
-    mov v13.16b, v24.16b
-    and v24.16b, v14.16b, v10.16b
-    eor v24.16b, v24.16b, v6.16b
-    orr v25.16b, v10.16b, v6.16b
-    eor v25.16b, v25.16b, v2.16b
-    and v26.16b, v24.16b, v2.16b
-    eor v26.16b, v26.16b, v14.16b
-    and v27.16b, v25.16b, v14.16b
-    eor v27.16b, v27.16b, v10.16b
-    mov v2.16b, v26.16b
-    mov v6.16b, v25.16b
-    mov v10.16b, v27.16b
-    mov v14.16b, v24.16b
-    and v24.16b, v15.16b, v11.16b
-    eor v24.16b, v24.16b, v7.16b
-    orr v25.16b, v11.16b, v7.16b
-    eor v25.16b, v25.16b, v3.16b
-    and v26.16b, v24.16b, v3.16b
-    eor v26.16b, v26.16b, v15.16b
-    and v27.16b, v25.16b, v15.16b
-    eor v27.16b, v27.16b, v11.16b
-    mov v3.16b, v26.16b
-    mov v7.16b, v25.16b
-    mov v11.16b, v27.16b
-    mov v15.16b, v24.16b
-    eor v2.16b, v2.16b, v3.16b
-    eor v6.16b, v6.16b, v7.16b
-    eor v10.16b, v10.16b, v11.16b
-    eor v14.16b, v14.16b, v15.16b
-    eor v0.16b, v0.16b, v1.16b
-    eor v4.16b, v4.16b, v5.16b
-    eor v8.16b, v8.16b, v9.16b
-    eor v12.16b, v12.16b, v13.16b
-    mov v24.16b, v13.16b
-    mov v13.16b, v9.16b
-    mov v9.16b, v5.16b
-    mov v5.16b, v1.16b
-    mov v1.16b, v24.16b
-    eor v5.16b, v5.16b, v1.16b
-    mov v24.16b, v15.16b
-    mov v15.16b, v11.16b
-    mov v11.16b, v7.16b
-    mov v7.16b, v3.16b
-    mov v3.16b, v24.16b
-    eor v7.16b, v7.16b, v3.16b
-    eor v1.16b, v1.16b, v2.16b
-    eor v5.16b, v5.16b, v6.16b
-    eor v9.16b, v9.16b, v10.16b
-    eor v13.16b, v13.16b, v14.16b
-    eor v3.16b, v3.16b, v0.16b
-    eor v7.16b, v7.16b, v4.16b
-    eor v11.16b, v11.16b, v8.16b
-    eor v15.16b, v15.16b, v12.16b
-    mov v24.16b, v12.16b
-    mov v12.16b, v8.16b
-    mov v8.16b, v4.16b
-    mov v4.16b, v0.16b
-    mov v0.16b, v24.16b
-    eor v4.16b, v4.16b, v0.16b
-    mov v24.16b, v12.16b
-    mov v12.16b, v8.16b
-    mov v8.16b, v4.16b
-    mov v4.16b, v0.16b
-    mov v0.16b, v24.16b
-    eor v4.16b, v4.16b, v0.16b
-    mov v24.16b, v14.16b
-    mov v14.16b, v10.16b
-    mov v10.16b, v6.16b
-    mov v6.16b, v2.16b
-    mov v2.16b, v24.16b
-    eor v6.16b, v6.16b, v2.16b
-    mov v24.16b, v14.16b
-    mov v14.16b, v10.16b
-    mov v10.16b, v6.16b
-    mov v6.16b, v2.16b
-    mov v2.16b, v24.16b
-    eor v6.16b, v6.16b, v2.16b
-    eor v2.16b, v2.16b, v3.16b
-    eor v6.16b, v6.16b, v7.16b
-    eor v10.16b, v10.16b, v11.16b
-    eor v14.16b, v14.16b, v15.16b
-    eor v0.16b, v0.16b, v1.16b
-    eor v4.16b, v4.16b, v5.16b
-    eor v8.16b, v8.16b, v9.16b
-    eor v12.16b, v12.16b, v13.16b
-    eor v1.16b, v1.16b, v2.16b
-    eor v5.16b, v5.16b, v6.16b
-    eor v9.16b, v9.16b, v10.16b
-    eor v13.16b, v13.16b, v14.16b
-    eor v3.16b, v3.16b, v0.16b
-    eor v7.16b, v7.16b, v4.16b
-    eor v11.16b, v11.16b, v8.16b
-    eor v15.16b, v15.16b, v12.16b
-    ext v25.16b, v1.16b, v1.16b, #8
-    ushr v24.2d, v1.2d, #13
-    shl v25.2d, v25.2d, #51
-    orr v1.16b, v24.16b, v25.16b
-    ext v25.16b, v5.16b, v5.16b, #8
-    ushr v24.2d, v5.2d, #13
-    shl v25.2d, v25.2d, #51
-    orr v5.16b, v24.16b, v25.16b
-    ext v25.16b, v9.16b, v9.16b, #8
-    ushr v24.2d, v9.2d, #13
-    shl v25.2d, v25.2d, #51
-    orr v9.16b, v24.16b, v25.16b
-    ext v25.16b, v13.16b, v13.16b, #8
-    ushr v24.2d, v13.2d, #13
-    shl v25.2d, v25.2d, #51
-    orr v13.16b, v24.16b, v25.16b
-    ext v2.16b, v2.16b, v2.16b, #8
-    ext v25.16b, v2.16b, v2.16b, #8
-    ushr v24.2d, v2.2d, #4
-    shl v25.2d, v25.2d, #60
-    orr v2.16b, v24.16b, v25.16b
-    ext v6.16b, v6.16b, v6.16b, #8
-    ext v25.16b, v6.16b, v6.16b, #8
-    ushr v24.2d, v6.2d, #4
-    shl v25.2d, v25.2d, #60
-    orr v6.16b, v24.16b, v25.16b
-    ext v10.16b, v10.16b, v10.16b, #8
-    ext v25.16b, v10.16b, v10.16b, #8
-    ushr v24.2d, v10.2d, #4
-    shl v25.2d, v25.2d, #60
-    orr v10.16b, v24.16b, v25.16b
-    ext v14.16b, v14.16b, v14.16b, #8
-    ext v25.16b, v14.16b, v14.16b, #8
-    ushr v24.2d, v14.2d, #4
-    shl v25.2d, v25.2d, #60
-    orr v14.16b, v24.16b, v25.16b
-    ext v3.16b, v3.16b, v3.16b, #8
-    ext v25.16b, v3.16b, v3.16b, #8
-    ushr v24.2d, v3.2d, #27
-    shl v25.2d, v25.2d, #37
-    orr v3.16b, v24.16b, v25.16b
-    ext v7.16b, v7.16b, v7.16b, #8
-    ext v25.16b, v7.16b, v7.16b, #8
-    ushr v24.2d, v7.2d, #27
-    shl v25.2d, v25.2d, #37
-    orr v7.16b, v24.16b, v25.16b
-    ext v11.16b, v11.16b, v11.16b, #8
-    ext v25.16b, v11.16b, v11.16b, #8
-    ushr v24.2d, v11.2d, #27
-    shl v25.2d, v25.2d, #37
-    orr v11.16b, v24.16b, v25.16b
-    ext v15.16b, v15.16b, v15.16b, #8
-    ext v25.16b, v15.16b, v15.16b, #8
-    ushr v24.2d, v15.2d, #27
-    shl v25.2d, v25.2d, #37
-    orr v15.16b, v24.16b, v25.16b
-    ldr x3, [x5, x2, lsl #3]
-    fmov d24, x3
-    eor v15.16b, v15.16b, v24.16b
-    add w2, w2, #1
-    cmp w2, w1
-    b.ge .Lmozi_done
-    and v24.16b, v12.16b, v8.16b
-    eor v24.16b, v24.16b, v4.16b
-    orr v25.16b, v8.16b, v4.16b
-    eor v25.16b, v25.16b, v0.16b
-    and v26.16b, v24.16b, v0.16b
-    eor v26.16b, v26.16b, v12.16b
-    and v27.16b, v25.16b, v12.16b
-    eor v27.16b, v27.16b, v8.16b
-    mov v0.16b, v26.16b
-    mov v4.16b, v25.16b
-    mov v8.16b, v27.16b
-    mov v12.16b, v24.16b
-    and v24.16b, v13.16b, v9.16b
-    eor v24.16b, v24.16b, v5.16b
-    orr v25.16b, v9.16b, v5.16b
-    eor v25.16b, v25.16b, v1.16b
-    and v26.16b, v24.16b, v1.16b
-    eor v26.16b, v26.16b, v13.16b
-    and v27.16b, v25.16b, v13.16b
-    eor v27.16b, v27.16b, v9.16b
-    mov v1.16b, v26.16b
-    mov v5.16b, v25.16b
-    mov v9.16b, v27.16b
-    mov v13.16b, v24.16b
-    and v24.16b, v14.16b, v10.16b
-    eor v24.16b, v24.16b, v6.16b
-    orr v25.16b, v10.16b, v6.16b
-    eor v25.16b, v25.16b, v2.16b
-    and v26.16b, v24.16b, v2.16b
-    eor v26.16b, v26.16b, v14.16b
-    and v27.16b, v25.16b, v14.16b
-    eor v27.16b, v27.16b, v10.16b
-    mov v2.16b, v26.16b
-    mov v6.16b, v25.16b
-    mov v10.16b, v27.16b
-    mov v14.16b, v24.16b
-    and v24.16b, v15.16b, v11.16b
-    eor v24.16b, v24.16b, v7.16b
-    orr v25.16b, v11.16b, v7.16b
-    eor v25.16b, v25.16b, v3.16b
-    and v26.16b, v24.16b, v3.16b
-    eor v26.16b, v26.16b, v15.16b
-    and v27.16b, v25.16b, v15.16b
-    eor v27.16b, v27.16b, v11.16b
-    mov v3.16b, v26.16b
-    mov v7.16b, v25.16b
-    mov v11.16b, v27.16b
-    mov v15.16b, v24.16b
-    eor v2.16b, v2.16b, v3.16b
-    eor v6.16b, v6.16b, v7.16b
-    eor v10.16b, v10.16b, v11.16b
-    eor v14.16b, v14.16b, v15.16b
-    eor v0.16b, v0.16b, v1.16b
-    eor v4.16b, v4.16b, v5.16b
-    eor v8.16b, v8.16b, v9.16b
-    eor v12.16b, v12.16b, v13.16b
-    mov v24.16b, v13.16b
-    mov v13.16b, v9.16b
-    mov v9.16b, v5.16b
-    mov v5.16b, v1.16b
-    mov v1.16b, v24.16b
-    eor v5.16b, v5.16b, v1.16b
-    mov v24.16b, v15.16b
-    mov v15.16b, v11.16b
-    mov v11.16b, v7.16b
-    mov v7.16b, v3.16b
-    mov v3.16b, v24.16b
-    eor v7.16b, v7.16b, v3.16b
-    eor v1.16b, v1.16b, v2.16b
-    eor v5.16b, v5.16b, v6.16b
-    eor v9.16b, v9.16b, v10.16b
-    eor v13.16b, v13.16b, v14.16b
-    eor v3.16b, v3.16b, v0.16b
-    eor v7.16b, v7.16b, v4.16b
-    eor v11.16b, v11.16b, v8.16b
-    eor v15.16b, v15.16b, v12.16b
-    mov v24.16b, v12.16b
-    mov v12.16b, v8.16b
-    mov v8.16b, v4.16b
-    mov v4.16b, v0.16b
-    mov v0.16b, v24.16b
-    eor v4.16b, v4.16b, v0.16b
-    mov v24.16b, v12.16b
-    mov v12.16b, v8.16b
-    mov v8.16b, v4.16b
-    mov v4.16b, v0.16b
-    mov v0.16b, v24.16b
-    eor v4.16b, v4.16b, v0.16b
-    mov v24.16b, v14.16b
-    mov v14.16b, v10.16b
-    mov v10.16b, v6.16b
-    mov v6.16b, v2.16b
-    mov v2.16b, v24.16b
-    eor v6.16b, v6.16b, v2.16b
-    mov v24.16b, v14.16b
-    mov v14.16b, v10.16b
-    mov v10.16b, v6.16b
-    mov v6.16b, v2.16b
-    mov v2.16b, v24.16b
-    eor v6.16b, v6.16b, v2.16b
-    eor v2.16b, v2.16b, v3.16b
-    eor v6.16b, v6.16b, v7.16b
-    eor v10.16b, v10.16b, v11.16b
-    eor v14.16b, v14.16b, v15.16b
-    eor v0.16b, v0.16b, v1.16b
-    eor v4.16b, v4.16b, v5.16b
-    eor v8.16b, v8.16b, v9.16b
-    eor v12.16b, v12.16b, v13.16b
-    eor v1.16b, v1.16b, v2.16b
-    eor v5.16b, v5.16b, v6.16b
-    eor v9.16b, v9.16b, v10.16b
-    eor v13.16b, v13.16b, v14.16b
-    eor v3.16b, v3.16b, v0.16b
-    eor v7.16b, v7.16b, v4.16b
-    eor v11.16b, v11.16b, v8.16b
-    eor v15.16b, v15.16b, v12.16b
-    ext v25.16b, v1.16b, v1.16b, #8
-    ushr v24.2d, v1.2d, #27
-    shl v25.2d, v25.2d, #37
-    orr v1.16b, v24.16b, v25.16b
-    ext v25.16b, v5.16b, v5.16b, #8
-    ushr v24.2d, v5.2d, #27
-    shl v25.2d, v25.2d, #37
-    orr v5.16b, v24.16b, v25.16b
-    ext v25.16b, v9.16b, v9.16b, #8
-    ushr v24.2d, v9.2d, #27
-    shl v25.2d, v25.2d, #37
-    orr v9.16b, v24.16b, v25.16b
-    ext v25.16b, v13.16b, v13.16b, #8
-    ushr v24.2d, v13.2d, #27
-    shl v25.2d, v25.2d, #37
-    orr v13.16b, v24.16b, v25.16b
-    ext v25.16b, v2.16b, v2.16b, #8
-    ushr v24.2d, v2.2d, #42
-    shl v25.2d, v25.2d, #22
-    orr v2.16b, v24.16b, v25.16b
-    ext v25.16b, v6.16b, v6.16b, #8
-    ushr v24.2d, v6.2d, #42
-    shl v25.2d, v25.2d, #22
-    orr v6.16b, v24.16b, v25.16b
-    ext v25.16b, v10.16b, v10.16b, #8
-    ushr v24.2d, v10.2d, #42
-    shl v25.2d, v25.2d, #22
-    orr v10.16b, v24.16b, v25.16b
-    ext v25.16b, v14.16b, v14.16b, #8
-    ushr v24.2d, v14.2d, #42
-    shl v25.2d, v25.2d, #22
-    orr v14.16b, v24.16b, v25.16b
-    ext v3.16b, v3.16b, v3.16b, #8
-    ext v25.16b, v3.16b, v3.16b, #8
-    ushr v24.2d, v3.2d, #42
-    shl v25.2d, v25.2d, #22
-    orr v3.16b, v24.16b, v25.16b
-    ext v7.16b, v7.16b, v7.16b, #8
-    ext v25.16b, v7.16b, v7.16b, #8
-    ushr v24.2d, v7.2d, #42
-    shl v25.2d, v25.2d, #22
-    orr v7.16b, v24.16b, v25.16b
-    ext v11.16b, v11.16b, v11.16b, #8
-    ext v25.16b, v11.16b, v11.16b, #8
-    ushr v24.2d, v11.2d, #42
-    shl v25.2d, v25.2d, #22
-    orr v11.16b, v24.16b, v25.16b
-    ext v15.16b, v15.16b, v15.16b, #8
-    ext v25.16b, v15.16b, v15.16b, #8
-    ushr v24.2d, v15.2d, #42
-    shl v25.2d, v25.2d, #22
-    orr v15.16b, v24.16b, v25.16b
-    ldr x3, [x5, x2, lsl #3]
-    fmov d24, x3
-    eor v15.16b, v15.16b, v24.16b
-    add w2, w2, #1
-    cmp w2, w1
-    b.ge .Lmozi_done
-    and v24.16b, v12.16b, v8.16b
-    eor v24.16b, v24.16b, v4.16b
-    orr v25.16b, v8.16b, v4.16b
-    eor v25.16b, v25.16b, v0.16b
-    and v26.16b, v24.16b, v0.16b
-    eor v26.16b, v26.16b, v12.16b
-    and v27.16b, v25.16b, v12.16b
-    eor v27.16b, v27.16b, v8.16b
-    mov v0.16b, v26.16b
-    mov v4.16b, v25.16b
-    mov v8.16b, v27.16b
-    mov v12.16b, v24.16b
-    and v24.16b, v13.16b, v9.16b
-    eor v24.16b, v24.16b, v5.16b
-    orr v25.16b, v9.16b, v5.16b
-    eor v25.16b, v25.16b, v1.16b
-    and v26.16b, v24.16b, v1.16b
-    eor v26.16b, v26.16b, v13.16b
-    and v27.16b, v25.16b, v13.16b
-    eor v27.16b, v27.16b, v9.16b
-    mov v1.16b, v26.16b
-    mov v5.16b, v25.16b
-    mov v9.16b, v27.16b
-    mov v13.16b, v24.16b
-    and v24.16b, v14.16b, v10.16b
-    eor v24.16b, v24.16b, v6.16b
-    orr v25.16b, v10.16b, v6.16b
-    eor v25.16b, v25.16b, v2.16b
-    and v26.16b, v24.16b, v2.16b
-    eor v26.16b, v26.16b, v14.16b
-    and v27.16b, v25.16b, v14.16b
-    eor v27.16b, v27.16b, v10.16b
-    mov v2.16b, v26.16b
-    mov v6.16b, v25.16b
-    mov v10.16b, v27.16b
-    mov v14.16b, v24.16b
-    and v24.16b, v15.16b, v11.16b
-    eor v24.16b, v24.16b, v7.16b
-    orr v25.16b, v11.16b, v7.16b
-    eor v25.16b, v25.16b, v3.16b
-    and v26.16b, v24.16b, v3.16b
-    eor v26.16b, v26.16b, v15.16b
-    and v27.16b, v25.16b, v15.16b
-    eor v27.16b, v27.16b, v11.16b
-    mov v3.16b, v26.16b
-    mov v7.16b, v25.16b
-    mov v11.16b, v27.16b
-    mov v15.16b, v24.16b
-    eor v2.16b, v2.16b, v3.16b
-    eor v6.16b, v6.16b, v7.16b
-    eor v10.16b, v10.16b, v11.16b
-    eor v14.16b, v14.16b, v15.16b
-    eor v0.16b, v0.16b, v1.16b
-    eor v4.16b, v4.16b, v5.16b
-    eor v8.16b, v8.16b, v9.16b
-    eor v12.16b, v12.16b, v13.16b
-    mov v24.16b, v13.16b
-    mov v13.16b, v9.16b
-    mov v9.16b, v5.16b
-    mov v5.16b, v1.16b
-    mov v1.16b, v24.16b
-    eor v5.16b, v5.16b, v1.16b
-    mov v24.16b, v15.16b
-    mov v15.16b, v11.16b
-    mov v11.16b, v7.16b
-    mov v7.16b, v3.16b
-    mov v3.16b, v24.16b
-    eor v7.16b, v7.16b, v3.16b
-    eor v1.16b, v1.16b, v2.16b
-    eor v5.16b, v5.16b, v6.16b
-    eor v9.16b, v9.16b, v10.16b
-    eor v13.16b, v13.16b, v14.16b
-    eor v3.16b, v3.16b, v0.16b
-    eor v7.16b, v7.16b, v4.16b
-    eor v11.16b, v11.16b, v8.16b
-    eor v15.16b, v15.16b, v12.16b
-    mov v24.16b, v12.16b
-    mov v12.16b, v8.16b
-    mov v8.16b, v4.16b
-    mov v4.16b, v0.16b
-    mov v0.16b, v24.16b
-    eor v4.16b, v4.16b, v0.16b
-    mov v24.16b, v12.16b
-    mov v12.16b, v8.16b
-    mov v8.16b, v4.16b
-    mov v4.16b, v0.16b
-    mov v0.16b, v24.16b
-    eor v4.16b, v4.16b, v0.16b
-    mov v24.16b, v14.16b
-    mov v14.16b, v10.16b
-    mov v10.16b, v6.16b
-    mov v6.16b, v2.16b
-    mov v2.16b, v24.16b
-    eor v6.16b, v6.16b, v2.16b
-    mov v24.16b, v14.16b
-    mov v14.16b, v10.16b
-    mov v10.16b, v6.16b
-    mov v6.16b, v2.16b
-    mov v2.16b, v24.16b
-    eor v6.16b, v6.16b, v2.16b
-    eor v2.16b, v2.16b, v3.16b
-    eor v6.16b, v6.16b, v7.16b
-    eor v10.16b, v10.16b, v11.16b
-    eor v14.16b, v14.16b, v15.16b
-    eor v0.16b, v0.16b, v1.16b
-    eor v4.16b, v4.16b, v5.16b
-    eor v8.16b, v8.16b, v9.16b
-    eor v12.16b, v12.16b, v13.16b
-    eor v1.16b, v1.16b, v2.16b
-    eor v5.16b, v5.16b, v6.16b
-    eor v9.16b, v9.16b, v10.16b
-    eor v13.16b, v13.16b, v14.16b
-    eor v3.16b, v3.16b, v0.16b
-    eor v7.16b, v7.16b, v4.16b
-    eor v11.16b, v11.16b, v8.16b
-    eor v15.16b, v15.16b, v12.16b
-    ext v25.16b, v1.16b, v1.16b, #8
-    ushr v24.2d, v1.2d, #32
-    shl v25.2d, v25.2d, #32
-    orr v1.16b, v24.16b, v25.16b
-    ext v25.16b, v5.16b, v5.16b, #8
-    ushr v24.2d, v5.2d, #32
-    shl v25.2d, v25.2d, #32
-    orr v5.16b, v24.16b, v25.16b
-    ext v25.16b, v9.16b, v9.16b, #8
-    ushr v24.2d, v9.2d, #32
-    shl v25.2d, v25.2d, #32
-    orr v9.16b, v24.16b, v25.16b
-    ext v25.16b, v13.16b, v13.16b, #8
-    ushr v24.2d, v13.2d, #32
-    shl v25.2d, v25.2d, #32
-    orr v13.16b, v24.16b, v25.16b
-    ext v25.16b, v2.16b, v2.16b, #8
-    ushr v24.2d, v2.2d, #48
-    shl v25.2d, v25.2d, #16
-    orr v2.16b, v24.16b, v25.16b
-    ext v25.16b, v6.16b, v6.16b, #8
-    ushr v24.2d, v6.2d, #48
-    shl v25.2d, v25.2d, #16
-    orr v6.16b, v24.16b, v25.16b
-    ext v25.16b, v10.16b, v10.16b, #8
-    ushr v24.2d, v10.2d, #48
-    shl v25.2d, v25.2d, #16
-    orr v10.16b, v24.16b, v25.16b
-    ext v25.16b, v14.16b, v14.16b, #8
-    ushr v24.2d, v14.2d, #48
-    shl v25.2d, v25.2d, #16
-    orr v14.16b, v24.16b, v25.16b
-    ext v3.16b, v3.16b, v3.16b, #8
-    ext v25.16b, v3.16b, v3.16b, #8
-    ushr v24.2d, v3.2d, #16
-    shl v25.2d, v25.2d, #48
-    orr v3.16b, v24.16b, v25.16b
-    ext v7.16b, v7.16b, v7.16b, #8
-    ext v25.16b, v7.16b, v7.16b, #8
-    ushr v24.2d, v7.2d, #16
-    shl v25.2d, v25.2d, #48
-    orr v7.16b, v24.16b, v25.16b
-    ext v11.16b, v11.16b, v11.16b, #8
-    ext v25.16b, v11.16b, v11.16b, #8
-    ushr v24.2d, v11.2d, #16
-    shl v25.2d, v25.2d, #48
-    orr v11.16b, v24.16b, v25.16b
-    ext v15.16b, v15.16b, v15.16b, #8
-    ext v25.16b, v15.16b, v15.16b, #8
-    ushr v24.2d, v15.2d, #16
-    shl v25.2d, v25.2d, #48
-    orr v15.16b, v24.16b, v25.16b
-    ldr x3, [x5, x2, lsl #3]
-    fmov d24, x3
-    eor v15.16b, v15.16b, v24.16b
-    add w2, w2, #1
-    cmp w2, w1
-    b.ge .Lmozi_done
+    mozi_round v0, v4, v8, v12, v1, v5, v9, v13, v2, v6, v10, v14, v3, v7, v11, v15, 14, 20, 22
+    b.ge .Lmozi_done1
+    mozi_round v8, v12, v0, v4, v13, v1, v5, v9, v10, v14, v2, v6, v15, v3, v7, v11, 13, 68, 91
+    b.ge .Lmozi_done2
+    mozi_round v0, v4, v8, v12, v9, v13, v1, v5, v2, v6, v10, v14, v11, v15, v3, v7, 27, 42, 106
+    b.ge .Lmozi_done3
+    mozi_round v8, v12, v0, v4, v5, v9, v13, v1, v10, v14, v2, v6, v7, v11, v15, v3, 32, 48, 80
+    b.ge .Lmozi_done0
     b .Lmozi_cycle
-.Lmozi_done:
-    str q0, [x0, #0]
-    str q1, [x0, #16]
-    str q2, [x0, #32]
-    str q3, [x0, #48]
-    str q4, [x0, #64]
-    str q5, [x0, #80]
-    str q6, [x0, #96]
-    str q7, [x0, #112]
-    str q8, [x0, #128]
-    str q9, [x0, #144]
-    str q10, [x0, #160]
-    str q11, [x0, #176]
-    str q12, [x0, #192]
-    str q13, [x0, #208]
-    str q14, [x0, #224]
-    str q15, [x0, #240]
+.Lmozi_done1:
+    mozi_store q8, q12, q0, q4, q13, q1, q5, q9, q10, q14, q2, q6, q15, q3, q7, q11
+    b .Lmozi_restore
+.Lmozi_done2:
+    mozi_store q0, q4, q8, q12, q9, q13, q1, q5, q2, q6, q10, q14, q11, q15, q3, q7
+    b .Lmozi_restore
+.Lmozi_done3:
+    mozi_store q8, q12, q0, q4, q5, q9, q13, q1, q10, q14, q2, q6, q7, q11, q15, q3
+    b .Lmozi_restore
+.Lmozi_done0:
+    mozi_store q0, q4, q8, q12, q1, q5, q9, q13, q2, q6, q10, q14, q3, q7, q11, q15
+.Lmozi_restore:
     ldp d10, d11, [sp, #16]
     ldp d12, d13, [sp, #32]
     ldp d14, d15, [sp, #48]
