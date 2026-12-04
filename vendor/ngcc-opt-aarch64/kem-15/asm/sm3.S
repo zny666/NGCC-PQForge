@@ -1,1 +1,1 @@
-#include "../../_shared/sm3/kernel.inc"
+#include "kernel_local.inc"

@@ -185,8 +185,8 @@ SYM(pqf_sm3_compress):
     movz w13, #(stj & 65535)
     movk w13, #((stj >> 16) & 65535), lsl #16
     ror w14, \a, #20
-    add w15, w14, \e
-    add w15, w15, w13
+    add w15, w13, \e       /* T + E before rol12(A) */
+    add w15, w15, w14
     ror w15, w15, #25
     eor w14, w14, w15
     .if sj < 16
@@ -207,11 +207,11 @@ SYM(pqf_sm3_compress):
     ldr w20, [sp, #((sj+4)*4)]
     eor w20, w20, w19
     add w16, w16, \d
-    add w16, w16, w14
-    add \d, w16, w20
+    add w16, w16, w20      /* D + W' before SS2 */
+    add \d, w16, w14       /* one add after SS2 */
     add w17, w17, \h
-    add w17, w17, w15
-    add w17, w17, w19
+    add w17, w17, w19      /* H + W before SS1 */
+    add w17, w17, w15      /* one add after SS1 */
     ror \b, \b, #23
     ror \f, \f, #13
     eor \h, w17, w17, ror #23
