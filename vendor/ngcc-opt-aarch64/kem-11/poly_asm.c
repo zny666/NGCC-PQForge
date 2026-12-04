@@ -20,24 +20,24 @@ void pqf_compass_reference_poly_reduce(poly *);
 #undef poly_ntt
 #define poly_ntt COMPASS_KEM_NAMESPACE(poly_ntt)
 
-extern void pqf_compass_basemul(int16_t *, const int16_t *, const int16_t *,
+extern void pqf_compass_basemul16(int16_t *, const int16_t *, const int16_t *,
                                const int16_t *, unsigned, int, int);
 void poly_basemul_montgomery(poly *r, const poly *a, const poly *b)
 {
-    pqf_compass_basemul(r->coeffs, a->coeffs, b->coeffs,
+    pqf_compass_basemul16(r->coeffs, a->coeffs, b->coeffs,
                        zetas + COMPASS_KEM_N / 4, COMPASS_KEM_N,
                        COMPASS_KEM_Q, QINV);
 }
 
-extern void pqf_compass_poly(int16_t *, unsigned, int, int, int, int, unsigned);
+extern void pqf_compass_poly16(int16_t *, unsigned, int, int, int, int, unsigned);
 void poly_reduce(poly *r)
 {
-    pqf_compass_poly(r->coeffs, COMPASS_KEM_N, COMPASS_KEM_Q, QINV,
+    pqf_compass_poly16(r->coeffs, COMPASS_KEM_N, COMPASS_KEM_Q, QINV,
                     ((1 << 26) + COMPASS_KEM_Q / 2) / COMPASS_KEM_Q, 0, 0);
 }
 void poly_tomont(poly *r)
 {
-    pqf_compass_poly(r->coeffs, COMPASS_KEM_N, COMPASS_KEM_Q, QINV, 0,
+    pqf_compass_poly16(r->coeffs, COMPASS_KEM_N, COMPASS_KEM_Q, QINV, 0,
                     (1ULL << 32) % COMPASS_KEM_Q, 1);
 }
 void poly_ntt(poly *r)
