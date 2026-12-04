@@ -4,6 +4,6 @@
   "parameters": ["COMPASS-KEM-128", "COMPASS-KEM-256", "COMPASS-KEM-384", "COMPASS-KEM-512"],
   "assembly": ["asm/sm3.S", "asm/arithmetic.S"],
   "required_features": ["AdvSIMD", "FEAT_SHA3"],
-  "default": {"replace": {"auxfunc.c": "auxfunc_asm.c", "drng.c": "drng_asm.c", "ntt.c": "ntt_asm.c", "poly.c": "poly_asm.c"}, "add": [], "include_dirs": ["."], "defines": []},
+  "default": {"replace": {"auxfunc.c": "auxfunc_asm.c", "drng.c": "drng_asm.c", "ntt.c": "ntt_asm.c", "poly.c": "poly_asm.c", "indcpa.c": "indcpa_asm.c"}, "add": [], "include_dirs": ["."], "defines": []},
   "overrides": {}
 }

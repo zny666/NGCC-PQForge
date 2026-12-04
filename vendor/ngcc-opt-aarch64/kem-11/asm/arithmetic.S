@@ -220,6 +220,8 @@ SYM(pqf_compass_poly):
     subs w1, w1, #4
     b.ne 16b
     ret
+#include "exact16.inc"
+
 #ifndef __APPLE__
 .section .note.GNU-stack,"",%progbits
 #endif
