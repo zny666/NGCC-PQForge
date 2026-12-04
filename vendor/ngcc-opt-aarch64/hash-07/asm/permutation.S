@@ -1,45 +1,70 @@
 #ifdef __APPLE__
 #define FN _permutation
+#define BLOCKS _pqf_dragon_blocks
+#define SQUEEZE _pqf_dragon_squeeze
 #else
 #define FN permutation
+#define BLOCKS pqf_dragon_blocks
+#define SQUEEZE pqf_dragon_squeeze
 #endif
 .text
 .p2align 4
-.globl FN
-FN:
-sub sp, sp, #96
+
+/* x18 is reserved on Darwin. d8-d15 are callee-saved and remain untouched. */
+.macro dragon_save
+sub sp, sp, #112
 stp x19, x20, [sp, #0]
 stp x21, x22, [sp, #16]
 stp x23, x24, [sp, #32]
 stp x25, x26, [sp, #48]
 stp x27, x28, [sp, #64]
-ldr x1, [x0, #0]
-ldr x2, [x0, #8]
-ldr x3, [x0, #16]
-ldr x4, [x0, #24]
-ldr x5, [x0, #32]
-ldr x6, [x0, #40]
-ldr x7, [x0, #48]
-ldr x8, [x0, #56]
-ldr x9, [x0, #64]
-ldr x10, [x0, #72]
-ldr x11, [x0, #80]
-ldr x12, [x0, #88]
-ldr x13, [x0, #96]
-ldr x14, [x0, #104]
-ldr x15, [x0, #112]
-ldr x16, [x0, #120]
-ldr x17, [x0, #128]
-ldr x19, [x0, #136]
-ldr x20, [x0, #144]
-ldr x21, [x0, #152]
-ldr x22, [x0, #160]
-ldr x23, [x0, #168]
-ldr x24, [x0, #176]
-ldr x25, [x0, #184]
+.endm
+
+.macro dragon_restore
+ldp x19, x20, [sp, #0]
+ldp x21, x22, [sp, #16]
+ldp x23, x24, [sp, #32]
+ldp x25, x26, [sp, #48]
+ldp x27, x28, [sp, #64]
+add sp, sp, #112
+.endm
+
+.macro dragon_load
+ldp x1, x2, [x0, #0]
+ldp x3, x4, [x0, #16]
+ldp x5, x6, [x0, #32]
+ldp x7, x8, [x0, #48]
+ldp x9, x10, [x0, #64]
+ldp x11, x12, [x0, #80]
+ldp x13, x14, [x0, #96]
+ldp x15, x16, [x0, #112]
+ldp x17, x19, [x0, #128]
+ldp x20, x21, [x0, #144]
+ldp x22, x23, [x0, #160]
+ldp x24, x25, [x0, #176]
 ldr x26, [x0, #192]
+.endm
+
+.macro dragon_store
+stp x1, x2, [x0, #0]
+stp x3, x4, [x0, #16]
+stp x5, x6, [x0, #32]
+stp x7, x8, [x0, #48]
+stp x9, x10, [x0, #64]
+stp x11, x12, [x0, #80]
+stp x13, x14, [x0, #96]
+stp x15, x16, [x0, #112]
+stp x17, x19, [x0, #128]
+stp x20, x21, [x0, #144]
+stp x22, x23, [x0, #160]
+stp x24, x25, [x0, #176]
+str x26, [x0, #192]
+.endm
+
+/* Inline the original 16-round schedule; each expansion has a local label. */
+.macro dragon_permutation
 mov x27, #15
-Ldragon_round:
+Ldragon_round\@:
 eor x1, x1, x27
 add x7, x7, x26
 add x8, x8, x22
@@ -143,36 +168,186 @@ eor x21, x19, x21, ror #15
 eor x26, x24, x26, ror #15
 add x27, x27, #15
 cmp x27, #255
-b.ne Ldragon_round
-str x1, [x0, #0]
-str x2, [x0, #8]
-str x3, [x0, #16]
-str x4, [x0, #24]
-str x5, [x0, #32]
-str x6, [x0, #40]
-str x7, [x0, #48]
-str x8, [x0, #56]
-str x9, [x0, #64]
-str x10, [x0, #72]
-str x11, [x0, #80]
-str x12, [x0, #88]
-str x13, [x0, #96]
-str x14, [x0, #104]
-str x15, [x0, #112]
-str x16, [x0, #120]
-str x17, [x0, #128]
-str x19, [x0, #136]
-str x20, [x0, #144]
-str x21, [x0, #152]
-str x22, [x0, #160]
-str x23, [x0, #168]
-str x24, [x0, #176]
-str x25, [x0, #184]
-str x26, [x0, #192]
-ldp x19, x20, [sp, #0]
-ldp x21, x22, [sp, #16]
-ldp x23, x24, [sp, #32]
-ldp x25, x26, [sp, #48]
-ldp x27, x28, [sp, #64]
-add sp, sp, #96
+b.ne Ldragon_round\@
+.endm
+
+.globl FN
+FN:
+dragon_save
+dragon_load
+dragon_permutation
+dragon_store
+dragon_restore
 ret
+
+.macro dragon_absorb lane
+ldr x27, [x28], #8
+rev x27, x27
+eor \lane, \lane, x27
+.endm
+
+.macro dragon_forward lane, saved
+fmov x27, \saved
+eor \lane, \lane, x27
+.endm
+
+/*
+ * (X, message-or-NULL, block_count, capacity_lanes)
+ * capacity_lanes is 9, 13 or 17. NULL means permutation + feed-forward
+ * only, used after glue has absorbed a partial/final block or for squeezing.
+ * The C-array layout is row-major; logical capacity lanes are column-major.
+ * State and saved capacity stay in registers across every complete block.
+ */
+.p2align 4
+.globl BLOCKS
+BLOCKS:
+cbz x2, Ldragon_empty
+dragon_save
+mov x28, x1
+str x2, [sp, #88]
+str x3, [sp, #96]
+str xzr, [sp, #104]
+dragon_load
+Ldragon_block:
+cbz x28, Ldragon_snapshot
+/* Wire word i goes to logical lane 24-i. */
+dragon_absorb x26
+dragon_absorb x21
+dragon_absorb x15
+dragon_absorb x10
+dragon_absorb x5
+dragon_absorb x25
+dragon_absorb x20
+dragon_absorb x14
+ldr x27, [sp, #96]
+cmp x27, #17
+b.eq Ldragon_snapshot
+dragon_absorb x9
+dragon_absorb x4
+dragon_absorb x24
+dragon_absorb x19
+ldr x27, [sp, #96]
+cmp x27, #13
+b.eq Ldragon_snapshot
+dragon_absorb x13
+dragon_absorb x8
+dragon_absorb x3
+dragon_absorb x23
+
+Ldragon_snapshot:
+/* Save AFTER any domain XOR in glue; rate lanes never overlap capacity. */
+fmov d0, x1
+fmov d1, x6
+fmov d2, x11
+fmov d3, x16
+fmov d4, x22
+fmov d5, x2
+fmov d6, x7
+fmov d7, x12
+fmov d16, x17
+ldr x27, [sp, #96]
+cmp x27, #9
+b.eq Ldragon_permute
+fmov d17, x23
+fmov d18, x3
+fmov d19, x8
+fmov d20, x13
+cmp x27, #13
+b.eq Ldragon_permute
+fmov d21, x19
+fmov d22, x24
+fmov d23, x4
+fmov d24, x9
+Ldragon_permute:
+dragon_permutation
+dragon_forward x1, d0
+dragon_forward x6, d1
+dragon_forward x11, d2
+dragon_forward x16, d3
+dragon_forward x22, d4
+dragon_forward x2, d5
+dragon_forward x7, d6
+dragon_forward x12, d7
+dragon_forward x17, d16
+ldr x27, [sp, #96]
+cmp x27, #9
+b.eq Ldragon_next
+dragon_forward x23, d17
+dragon_forward x3, d18
+dragon_forward x8, d19
+dragon_forward x13, d20
+ldr x27, [sp, #96]
+cmp x27, #13
+b.eq Ldragon_next
+dragon_forward x19, d21
+dragon_forward x24, d22
+dragon_forward x4, d23
+dragon_forward x9, d24
+Ldragon_next:
+ldr x27, [sp, #104]
+cbnz x27, Ldragon_squeeze_block
+ldr x27, [sp, #88]
+subs x27, x27, #1
+str x27, [sp, #88]
+b.ne Ldragon_block
+Ldragon_done:
+dragon_store
+dragon_restore
+Ldragon_empty:
+ret
+
+.macro dragon_emit lane
+rev x27, \lane
+str x27, [x28], #8
+.endm
+
+/*
+ * (X, output, complete_squeeze_blocks, capacity_lanes, squeeze_lanes)
+ * Emits the current state first. Applies Sponge-F only BETWEEN outputs,
+ * returning the last emitted state for glue to handle any partial block.
+ * squeeze_lanes is 20, 18 or 16; the matching capacities are 9, 13 or 17.
+ */
+.p2align 4
+.globl SQUEEZE
+SQUEEZE:
+cbz x2, Ldragon_empty
+dragon_save
+mov x28, x1
+str x2, [sp, #88]
+str x3, [sp, #96]
+str x4, [sp, #104]
+dragon_load
+Ldragon_squeeze_block:
+ldr x27, [sp, #104]
+cmp x27, #20
+b.ne Ldragon_squeeze18
+dragon_emit x25
+dragon_emit x20
+Ldragon_squeeze18:
+ldr x27, [sp, #104]
+cmp x27, #16
+b.eq Ldragon_squeeze16
+dragon_emit x14
+dragon_emit x9
+Ldragon_squeeze16:
+dragon_emit x4
+dragon_emit x24
+dragon_emit x19
+dragon_emit x13
+dragon_emit x8
+dragon_emit x3
+dragon_emit x23
+dragon_emit x17
+dragon_emit x12
+dragon_emit x7
+dragon_emit x2
+dragon_emit x22
+dragon_emit x16
+dragon_emit x11
+dragon_emit x6
+dragon_emit x1
+ldr x27, [sp, #88]
+subs x27, x27, #1
+str x27, [sp, #88]
+b.eq Ldragon_done
+b Ldragon_snapshot

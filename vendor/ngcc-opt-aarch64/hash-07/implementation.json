@@ -47,5 +47,5 @@
       }
     }
   },
-  "algorithm_logic": "Register-resident 25-lane Dragon permutation, interleaved independent ARX chains, all 16 rounds."
+  "algorithm_logic": "All 16 Dragon ARX rounds inlined into leaf assembly; register-resident multiblock absorb and squeeze with capacity feed-forward in caller-saved SIMD registers; direct tail padding and wordwise arbitrary-bit XOF extraction. Round-2 sources pending build, differential and KAT validation."
 }

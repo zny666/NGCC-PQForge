@@ -81,6 +81,8 @@ def kernels(parameter, baseline, optimized, output, rng):
                 x,c = rng.getrandbits(64),rng.getrandbits(32)
                 assert b(x,c)==o(x,c),("sbox",i)
                 cases += 1
+        else:
+            cases += dragon_modes(parameter, baseline, optimized, rng)
     else:
         reference,receipt = reference_kernel(parameter,output)
         if IDENTITY == "hash-04":
@@ -132,6 +134,117 @@ def kernels(parameter, baseline, optimized, output, rng):
                 cases += 2
     return {"cases":cases,**receipt}
 
+def dragon_modes(parameter, baseline, optimized, rng):
+    """Exercise both fused entry points independently of padding and IV setup."""
+    permute = bind(baseline, "permutation", [PTR])
+    absorb = bind(optimized, "pqf_dragon_blocks", [PTR, PTR, U64, U64])
+    squeeze = bind(optimized, "pqf_dragon_squeeze", [PTR, PTR, U64, U64, U64])
+    cases = 0
+
+    def lane(j):
+        return (j % 5) * 5 + j // 5
+
+    def forward(state, capacity):
+        saved = [state[lane(j)] for j in range(capacity)]
+        permute(state)
+        for j, value in enumerate(saved):
+            state[lane(j)] ^= value
+
+    for capacity, width in ((9, 20), (13, 18), (17, 16)):
+        rate = (25 - capacity) * 8
+        absorb(None, None, 0, capacity)
+        squeeze(None, None, 0, capacity, width)
+        cases += 2
+        for count in (0, 1, 2, 3, 17):
+            for offset in (0, 1, 7):
+                words = [rng.getrandbits(64) for _ in range(25)]
+                a, z = (U64 * 25)(*words), (U64 * 25)(*words)
+                payload = bytes(rng.getrandbits(8) for _ in range(rate * count))
+                inp = (BYTE * (len(payload) + offset + 1))()
+                C.memmove(C.addressof(inp) + offset, payload, len(payload))
+                for block in range(count):
+                    for i in range(25 - capacity):
+                        word = payload[block * rate + i * 8:block * rate + i * 8 + 8]
+                        a[lane(24 - i)] ^= int.from_bytes(word, "big")
+                    forward(a, capacity)
+                absorb(z, C.addressof(inp) + offset, count, capacity)
+                assert bytes(a) == bytes(z), (parameter, "fused_absorb", capacity, count, offset)
+                cases += 1
+
+                a, z = (U64 * 25)(*words), (U64 * 25)(*words)
+                for _ in range(count):
+                    forward(a, capacity)
+                absorb(z, None, count, capacity)
+                assert bytes(a) == bytes(z), (parameter, "fused_forward", capacity, count)
+                cases += 1
+
+                a, z = (U64 * 25)(*words), (U64 * 25)(*words)
+                expected = bytearray()
+                for block in range(count):
+                    for j in reversed(range(width)):
+                        expected.extend(int(a[lane(j)]).to_bytes(8, "big"))
+                    if block + 1 < count:
+                        forward(a, capacity)
+                out = (BYTE * (len(expected) + offset + 16))()
+                C.memset(out, 0xa5, C.sizeof(out))
+                squeeze(z, C.addressof(out) + offset, count, capacity, width)
+                assert bytes(a) == bytes(z), (parameter, "fused_squeeze_state", capacity, count)
+                assert bytes(out)[offset:offset + len(expected)] == expected, (
+                    parameter, "fused_squeeze_bytes", capacity, count, offset)
+                assert bytes(out)[:offset] == b"\xa5" * offset
+                assert bytes(out)[offset + len(expected):] == b"\xa5" * 16
+                cases += 1
+    return cases
+
+
+def dragon_variable_output(parameter, baseline, optimized, rng):
+    if "XOF" not in parameter:
+        return {"cases": 0}
+    level = int(parameter.split("-")[-1])
+    width = {256: 1280, 384: 1152, 512: 1024}[level]
+    rate = {256: 1024, 384: 768, 512: 512}[level]
+    b = bind(baseline, "CryptHash", [C.c_int, PTR, U64, PTR], C.c_int)
+    o = bind(optimized, "CryptHash", [C.c_int, PTR, U64, PTR], C.c_int)
+    outputs = sorted(set([-1] + list(range(66)) + [
+        127, 128, 129, 255, 256, 257,
+        width - 1, width, width + 1, 2 * width - 1, 2 * width,
+        2 * width + 1, 3 * width - 1, 3 * width, 3 * width + 1,
+        4 * width + 7]))
+    lengths = (0, 7, 8, rate - 1, rate, rate + 1, 2 * rate - 1, 2 * rate + 1)
+    cases = 0
+    for length in lengths:
+        payload = bytes(rng.getrandbits(8) for _ in range((length + 7) // 8 + 1))
+        for requested in outputs:
+            size = (max(requested, 0) + 7) // 8
+            inp = (BYTE * (len(payload) + 1))()
+            C.memmove(C.addressof(inp) + 1, payload, len(payload))
+            for delta in (None, 0, 1, 8):
+                if delta is None:
+                    a, z = (BYTE * (size + 32))(), (BYTE * (size + 32))()
+                    C.memset(a, 0xa5, C.sizeof(a))
+                    C.memset(z, 0xa5, C.sizeof(z))
+                    input_a = input_z = C.addressof(inp) + 1
+                    output_a, output_z = C.addressof(a) + 16, C.addressof(z) + 16
+                else:
+                    total = max(len(payload), size + delta) + 32
+                    a, z = (BYTE * total)(), (BYTE * total)()
+                    C.memset(a, 0xa5, total)
+                    C.memset(z, 0xa5, total)
+                    C.memmove(a, payload, len(payload))
+                    C.memmove(z, payload, len(payload))
+                    input_a, input_z = C.addressof(a), C.addressof(z)
+                    output_a, output_z = input_a + delta, input_z + delta
+                ra = b(requested, input_a, length, output_a)
+                rz = o(requested, input_z, length, output_z)
+                assert ra == rz and bytes(a) == bytes(z), (
+                    parameter, "variable_XOF", length, requested, delta)
+                if delta is None:
+                    assert bytes(z)[:16] == b"\xa5" * 16 and bytes(z)[-16:] == b"\xa5" * 16
+                    if requested > 0 and requested % 8:
+                        assert z[16 + size - 1] & ((1 << (8 - requested % 8)) - 1) == 0
+                cases += 1
+    return {"cases": cases, "input_lengths": lengths, "output_lengths": outputs}
+
 
 def public_api(parameter, baseline, optimized, rng):
     bits = int(parameter.split("-")[-1])
@@ -182,6 +295,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--build-report",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--baseline-root",type=Path,default=BASE,
+                   help="Directory containing immutable reference hash-07/lib modules")
     args = p.parse_args()
     args.output.mkdir(parents=True,exist_ok=False)
     report = json.loads(args.build_report.read_text())
@@ -190,7 +305,7 @@ def main():
     for module in report["modules"]:
         parameter = module["parameter"]
         optpath = args.build_report.parent / "modules" / module["path"]
-        basepath = BASE / module["path"]
+        basepath = args.baseline_root / module["path"]
         assert sha(optpath)==module["sha256"]
         baseline,optimized = C.CDLL(str(basepath)),C.CDLL(str(optpath))
         rng = random.Random(0xE411+int(IDENTITY[-2:]))
@@ -198,6 +313,8 @@ def main():
         row["kernel"] = kernels(parameter,baseline,optimized,args.output,rng)
         print(parameter,"kernel PASS",row["kernel"]["cases"],flush=True)
         row["differential"] = public_api(parameter,baseline,optimized,rng)
+        if IDENTITY == "hash-07":
+            row["variable_output"] = dragon_variable_output(parameter, baseline, optimized, rng)
         row["status"] = "pass"
         records.append(row)
         print(parameter,"API PASS",row["differential"]["cases"],flush=True)
