@@ -21,7 +21,10 @@
     "Rhyme-SHAKE-128": {
       "replace": {
         "src/Rhyme-SHAKE-128/auxfunc.c": "glue/Rhyme-SHAKE-128/auxfunc.c",
-        "src/Rhyme-SHAKE-128/drng.c": "glue/Rhyme-SHAKE-128/drng.c"
+        "src/Rhyme-SHAKE-128/drng.c": "glue/Rhyme-SHAKE-128/drng.c",
+        "src/keygen/kg_ntt.c": "glue/keygen/kg_ntt.c",
+        "src/keygen/kg_zint.c": "glue/keygen/kg_zint.c",
+        "src/keygen/kg_solver.c": "glue/keygen/kg_solver.c"
       },
       "add": [],
       "include_dirs": [],
@@ -30,7 +33,10 @@
     "Rhyme-SHAKE-256": {
       "replace": {
         "src/Rhyme-SHAKE-256/auxfunc.c": "glue/Rhyme-SHAKE-256/auxfunc.c",
-        "src/Rhyme-SHAKE-256/drng.c": "glue/Rhyme-SHAKE-256/drng.c"
+        "src/Rhyme-SHAKE-256/drng.c": "glue/Rhyme-SHAKE-256/drng.c",
+        "src/keygen/kg_ntt.c": "glue/keygen/kg_ntt.c",
+        "src/keygen/kg_zint.c": "glue/keygen/kg_zint.c",
+        "src/keygen/kg_solver.c": "glue/keygen/kg_solver.c"
       },
       "add": [],
       "include_dirs": [],
@@ -39,7 +45,10 @@
     "Rhyme-SHAKE-384": {
       "replace": {
         "src/Rhyme-SHAKE-384/auxfunc.c": "glue/Rhyme-SHAKE-384/auxfunc.c",
-        "src/Rhyme-SHAKE-384/drng.c": "glue/Rhyme-SHAKE-384/drng.c"
+        "src/Rhyme-SHAKE-384/drng.c": "glue/Rhyme-SHAKE-384/drng.c",
+        "src/keygen/kg_ntt.c": "glue/keygen/kg_ntt.c",
+        "src/keygen/kg_zint.c": "glue/keygen/kg_zint.c",
+        "src/keygen/kg_solver.c": "glue/keygen/kg_solver.c"
       },
       "add": [],
       "include_dirs": [],
@@ -48,7 +57,10 @@
     "Rhyme-SHAKE-512": {
       "replace": {
         "src/Rhyme-SHAKE-512/auxfunc.c": "glue/Rhyme-SHAKE-512/auxfunc.c",
-        "src/Rhyme-SHAKE-512/drng.c": "glue/Rhyme-SHAKE-512/drng.c"
+        "src/Rhyme-SHAKE-512/drng.c": "glue/Rhyme-SHAKE-512/drng.c",
+        "src/keygen/kg_ntt.c": "glue/keygen/kg_ntt.c",
+        "src/keygen/kg_zint.c": "glue/keygen/kg_zint.c",
+        "src/keygen/kg_solver.c": "glue/keygen/kg_solver.c"
       },
       "add": [],
       "include_dirs": [],
@@ -57,7 +69,10 @@
     "Rhyme-SM3-128": {
       "replace": {
         "src/Rhyme-SM3-128/auxfunc.c": "glue/Rhyme-SM3-128/auxfunc.c",
-        "src/Rhyme-SM3-128/drng.c": "glue/Rhyme-SM3-128/drng.c"
+        "src/Rhyme-SM3-128/drng.c": "glue/Rhyme-SM3-128/drng.c",
+        "src/keygen/kg_ntt.c": "glue/keygen/kg_ntt.c",
+        "src/keygen/kg_zint.c": "glue/keygen/kg_zint.c",
+        "src/keygen/kg_solver.c": "glue/keygen/kg_solver.c"
       },
       "add": [],
       "include_dirs": [],
@@ -66,7 +81,10 @@
     "Rhyme-SM3-256": {
       "replace": {
         "src/Rhyme-SM3-256/auxfunc.c": "glue/Rhyme-SM3-256/auxfunc.c",
-        "src/Rhyme-SM3-256/drng.c": "glue/Rhyme-SM3-256/drng.c"
+        "src/Rhyme-SM3-256/drng.c": "glue/Rhyme-SM3-256/drng.c",
+        "src/keygen/kg_ntt.c": "glue/keygen/kg_ntt.c",
+        "src/keygen/kg_zint.c": "glue/keygen/kg_zint.c",
+        "src/keygen/kg_solver.c": "glue/keygen/kg_solver.c"
       },
       "add": [],
       "include_dirs": [],
@@ -75,7 +93,10 @@
     "Rhyme-SM3-384": {
       "replace": {
         "src/Rhyme-SM3-384/auxfunc.c": "glue/Rhyme-SM3-384/auxfunc.c",
-        "src/Rhyme-SM3-384/drng.c": "glue/Rhyme-SM3-384/drng.c"
+        "src/Rhyme-SM3-384/drng.c": "glue/Rhyme-SM3-384/drng.c",
+        "src/keygen/kg_ntt.c": "glue/keygen/kg_ntt.c",
+        "src/keygen/kg_zint.c": "glue/keygen/kg_zint.c",
+        "src/keygen/kg_solver.c": "glue/keygen/kg_solver.c"
       },
       "add": [],
       "include_dirs": [],
@@ -84,7 +105,10 @@
     "Rhyme-SM3-512": {
       "replace": {
         "src/Rhyme-SM3-512/auxfunc.c": "glue/Rhyme-SM3-512/auxfunc.c",
-        "src/Rhyme-SM3-512/drng.c": "glue/Rhyme-SM3-512/drng.c"
+        "src/Rhyme-SM3-512/drng.c": "glue/Rhyme-SM3-512/drng.c",
+        "src/keygen/kg_ntt.c": "glue/keygen/kg_ntt.c",
+        "src/keygen/kg_zint.c": "glue/keygen/kg_zint.c",
+        "src/keygen/kg_solver.c": "glue/keygen/kg_solver.c"
       },
       "add": [],
       "include_dirs": [],
