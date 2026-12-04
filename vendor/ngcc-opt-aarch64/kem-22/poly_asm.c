@@ -1,0 +1,196 @@
+#include "poly.h"
+#include <string.h>
+
+_Static_assert(RRLWR_N == 128, "Mithril assembly requires N=128");
+_Static_assert(sizeof(poly) == 256, "Mithril polynomial ABI changed");
+
+#define TOOM4_N RRLWR_N
+#define TOOM4_BLK (RRLWR_N / 4)
+#define TOOM4_RES (2 * TOOM4_BLK - 1)
+
+extern void pqf_mithril_mul32(const uint16_t *a, const uint16_t *b,
+                             uint16_t out[64]);
+
+static void toom4_128_fold_u16(const uint16_t a[TOOM4_N],
+                              const uint16_t b[TOOM4_N],
+                              uint16_t r[TOOM4_N], int clear)
+{
+  const uint16_t inv3 = 43691;
+  const uint16_t inv9 = 36409;
+  const uint16_t inv15 = 61167;
+  uint16_t aw1[TOOM4_BLK], aw2[TOOM4_BLK], aw3[TOOM4_BLK], aw4[TOOM4_BLK];
+  uint16_t aw5[TOOM4_BLK], aw6[TOOM4_BLK], aw7[TOOM4_BLK];
+  uint16_t bw1[TOOM4_BLK], bw2[TOOM4_BLK], bw3[TOOM4_BLK], bw4[TOOM4_BLK];
+  uint16_t bw5[TOOM4_BLK], bw6[TOOM4_BLK], bw7[TOOM4_BLK];
+  /* One padding coefficient per leaf permits full-width output stores. */
+  uint16_t w1[TOOM4_RES + 1], w2[TOOM4_RES + 1], w3[TOOM4_RES + 1];
+  uint16_t w4[TOOM4_RES + 1], w5[TOOM4_RES + 1], w6[TOOM4_RES + 1];
+  uint16_t w7[TOOM4_RES + 1];
+
+  if(clear) {
+    memset(r, 0, TOOM4_N * sizeof(uint16_t));
+  }
+
+  for(unsigned int j = 0; j < TOOM4_BLK; j++) {
+    uint16_t r0 = a[j];
+    uint16_t r1 = a[TOOM4_BLK + j];
+    uint16_t r2 = a[2 * TOOM4_BLK + j];
+    uint16_t r3 = a[3 * TOOM4_BLK + j];
+    uint16_t r4 = (uint16_t)(r0 + r2);
+    uint16_t r5 = (uint16_t)(r1 + r3);
+
+    aw3[j] = (uint16_t)(r4 + r5);
+    aw4[j] = (uint16_t)(r4 - r5);
+    r4 = (uint16_t)(((r0 << 2) + r2) << 1);
+    r5 = (uint16_t)((r1 << 2) + r3);
+    aw5[j] = (uint16_t)(r4 + r5);
+    aw6[j] = (uint16_t)(r4 - r5);
+    aw2[j] = (uint16_t)((r3 << 3) + (r2 << 2) + (r1 << 1) + r0);
+    aw7[j] = r0;
+    aw1[j] = r3;
+
+    r0 = b[j];
+    r1 = b[TOOM4_BLK + j];
+    r2 = b[2 * TOOM4_BLK + j];
+    r3 = b[3 * TOOM4_BLK + j];
+    r4 = (uint16_t)(r0 + r2);
+    r5 = (uint16_t)(r1 + r3);
+
+    bw3[j] = (uint16_t)(r4 + r5);
+    bw4[j] = (uint16_t)(r4 - r5);
+    r4 = (uint16_t)(((r0 << 2) + r2) << 1);
+    r5 = (uint16_t)((r1 << 2) + r3);
+    bw5[j] = (uint16_t)(r4 + r5);
+    bw6[j] = (uint16_t)(r4 - r5);
+    bw2[j] = (uint16_t)((r3 << 3) + (r2 << 2) + (r1 << 1) + r0);
+    bw7[j] = r0;
+    bw1[j] = r3;
+  }
+
+  pqf_mithril_mul32(aw1, bw1, w1);
+  pqf_mithril_mul32(aw2, bw2, w2);
+  pqf_mithril_mul32(aw3, bw3, w3);
+  pqf_mithril_mul32(aw4, bw4, w4);
+  pqf_mithril_mul32(aw5, bw5, w5);
+  pqf_mithril_mul32(aw6, bw6, w6);
+  pqf_mithril_mul32(aw7, bw7, w7);
+
+  /* Keep the reference's integer promotions and right shifts verbatim. */
+  for(unsigned int i = 0; i < TOOM4_RES; i++) {
+    uint16_t r0 = w1[i];
+    uint16_t r1 = w2[i];
+    uint16_t r2 = w3[i];
+    uint16_t r3 = w4[i];
+    uint16_t r4 = w5[i];
+    uint16_t r5 = w6[i];
+    uint16_t r6 = w7[i];
+
+    r1 = (uint16_t)(r1 + r4);
+    r5 = (uint16_t)(r5 - r4);
+    r3 = (uint16_t)((r3 - r2) >> 1);
+    r4 = (uint16_t)(r4 - r0);
+    r4 = (uint16_t)(r4 - (r6 << 6));
+    r4 = (uint16_t)((r4 << 1) + r5);
+    r2 = (uint16_t)(r2 + r3);
+    r1 = (uint16_t)(r1 - (r2 << 6) - r2);
+    r2 = (uint16_t)(r2 - r6);
+    r2 = (uint16_t)(r2 - r0);
+    r1 = (uint16_t)(r1 + 45 * r2);
+    r4 = (uint16_t)(((r4 - (r2 << 3)) * (uint32_t)inv3) >> 3);
+    r5 = (uint16_t)(r5 + r1);
+    r1 = (uint16_t)(((r1 + (r3 << 4)) * (uint32_t)inv9) >> 1);
+    r3 = (uint16_t)(-(uint16_t)(r3 + r1));
+    r5 = (uint16_t)(((30 * r1 - r5) * (uint32_t)inv15) >> 2);
+    r2 = (uint16_t)(r2 - r4);
+    r1 = (uint16_t)(r1 - r5);
+
+    r[i] = (uint16_t)(r[i] + r6 - r2);
+    r[i + TOOM4_BLK] = (uint16_t)(r[i + TOOM4_BLK] + r5 - r1);
+    r[i + 2 * TOOM4_BLK] = (uint16_t)(r[i + 2 * TOOM4_BLK] + r4 - r0);
+    if(i < TOOM4_BLK) {
+      r[i + 3 * TOOM4_BLK] = (uint16_t)(r[i + 3 * TOOM4_BLK] + r3);
+    } else {
+      r[i - TOOM4_BLK] = (uint16_t)(r[i - TOOM4_BLK] - r3);
+    }
+  }
+}
+
+void poly_macc_toom4_u16(uint16_t r[RRLWR_N], const poly *f, const poly *g)
+{
+  toom4_128_fold_u16(f->coeffs, g->coeffs, r, 0);
+}
+
+void poly_mul_toom4_u16(uint16_t r[RRLWR_N], const poly *f, const poly *g)
+{
+  toom4_128_fold_u16(f->coeffs, g->coeffs, r, 1);
+}
+
+void poly_mul_toom4(poly *r, const poly *f, const poly *g)
+{
+  uint16_t folded[TOOM4_N];
+  poly_mul_toom4_u16(folded, f, g);
+  for(unsigned int i = 0; i < RRLWR_N; i++) {
+    r->coeffs[i] = folded[i];
+  }
+}
+
+void poly_mul_schoolbook(poly *r, const poly *f, const poly *g)
+{
+  uint16_t acc[RRLWR_N] = {0};
+  for(unsigned int i = 0; i < RRLWR_N; i++) {
+    for(unsigned int j = 0; j < RRLWR_N; j++) {
+      uint16_t prod = (uint16_t)((uint32_t)f->coeffs[i] * g->coeffs[j]);
+      unsigned int d = i + j;
+      if(d < RRLWR_N) {
+        acc[d] = (uint16_t)(acc[d] + prod);
+      } else {
+        acc[d - RRLWR_N] = (uint16_t)(acc[d - RRLWR_N] - prod);
+      }
+    }
+  }
+  for(unsigned int i = 0; i < RRLWR_N; i++) {
+    r->coeffs[i] = acc[i];
+  }
+}
+
+void poly_add(poly *r, poly *f, poly *g) {
+  for(unsigned int i = 0; i < RRLWR_N; i++) {
+    r->coeffs[i] = (uint16_t)(f->coeffs[i] + g->coeffs[i]);
+  }
+}
+
+void poly_sub(poly *r, poly *f, poly *g) {
+  for(unsigned int i = 0; i < RRLWR_N; i++) {
+    r->coeffs[i] = (uint16_t)(f->coeffs[i] - g->coeffs[i]);
+  }
+}
+
+void poly_reduce_pow2(poly *r, poly *f, int32_t d) {
+  int32_t pow2 = (int32_t)1 << d;
+  for(unsigned int i = 0; i < RRLWR_N; i++) {
+    r->coeffs[i] = (uint16_t)(f->coeffs[i] & (pow2 - 1));
+  }
+}
+
+void poly_round_xtoy(poly *r, const poly *f, int32_t x, int32_t y) {
+  for(unsigned int i = 0; i < RRLWR_N; i++) {
+    int32_t c = (int16_t)(uint16_t)(f->coeffs[i] << (16 - x));
+    c >>= 16 - x;
+    c += (int32_t)1 << (x-(y+1));
+    c >>= (x-y);
+    c &= ((int32_t)1 << y)-1;
+    r->coeffs[i] = (uint16_t)c;
+  }
+}
+
+void poly_compress(poly *r, int32_t x) {
+  for(unsigned int i = 0; i < RRLWR_N; i++) {
+    r->coeffs[i] = (uint16_t)(r->coeffs[i] >> x);
+  }
+}
+
+void poly_decompress(poly *r, int32_t x) {
+  for(unsigned int i = 0; i < RRLWR_N; i++) {
+    r->coeffs[i] = (uint16_t)(r->coeffs[i] << x);
+  }
+}

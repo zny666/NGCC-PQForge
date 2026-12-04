@@ -10,7 +10,8 @@
     "FEAT_SHA3"
   ],
   "assembly": [
-    "asm/sm3.S"
+    "asm/sm3.S",
+    "asm/poly.S"
   ],
   "overrides": {
     "CTL-257-512": {
@@ -34,7 +35,8 @@
     "CTL-3329-2048": {
       "replace": {
         "src/CTL-3329-2048/auxfunc.c": "glue/CTL-3329-2048/auxfunc.c",
-        "src/CTL-3329-2048/drng.c": "glue/CTL-3329-2048/drng.c"
+        "src/CTL-3329-2048/drng.c": "glue/CTL-3329-2048/drng.c",
+        "src/CTL-3329-2048/kem3329.c": "glue/CTL-3329-2048/kem3329.c"
       },
       "add": [],
       "include_dirs": [],
