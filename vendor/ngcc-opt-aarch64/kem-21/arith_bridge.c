@@ -8,56 +8,20 @@ _Static_assert(VIPER_QLOG <= 13, "Viper projection requires at most 13 bits");
 typedef uint16_t evaluation[7][64];
 void pqf_viper_eval(uint16_t *out, const uint16_t *in);
 void pqf_viper_conv64(uint16_t *out, const uint16_t *a, const uint16_t *b);
-void pqf_viper_interpolate(uint16_t *product, const uint16_t *evaluations);
-void pqf_viper_reduce_acc(uint16_t *out, const uint16_t *product);
+void pqf_viper_interpolate_acc(uint16_t *out, const uint16_t *evaluations);
 void pqf_viper_mask(uint16_t *out, unsigned mask);
 
-/* Keep the reference's integer promotions, assignment truncations and shifts.
- * In particular, do not replace the promoted signed (r3-r2)>>1 with a
- * halfword logical shift, or truncate the inverse products before shifting.
+/* The assembly keeps the reference's integer promotions, assignment
+ * truncations and shifts.  Interpolation and the negacyclic reduction are
+ * fused: the 512-halfword product is never materialised, and the final
+ * mask is applied once after all products of a row have been added.
  */
 static void multiply_acc(vpoly out, const evaluation a, const evaluation b)
 {
     uint16_t w[7][128];
-    uint16_t c[512] = {0};
     for (size_t j = 0; j < 7; ++j)
         pqf_viper_conv64(w[j], a[j], b[j]);
-#ifdef PQF_VIPER_SCALAR_INTERPOLATION
-    const uint16_t inv3 = 43691, inv9 = 36409, inv15 = 61167;
-    for (size_t i = 0; i < 127; ++i) {
-        uint16_t r0 = w[0][i], r1 = w[1][i], r2 = w[2][i];
-        uint16_t r3 = w[3][i], r4 = w[4][i], r5 = w[5][i];
-        uint16_t r6 = w[6][i];
-        r1 = r1 + r4;
-        r5 = r5 - r4;
-        r3 = ((r3 - r2) >> 1);
-        r4 = r4 - r0;
-        r4 = r4 - (r6 << 6);
-        r4 = (r4 << 1) + r5;
-        r2 = r2 + r3;
-        r1 = r1 - (r2 << 6) - r2;
-        r2 = r2 - r6;
-        r2 = r2 - r0;
-        r1 = r1 + 45 * r2;
-        r4 = (uint16_t)(((r4 - (r2 << 3)) * (uint32_t)inv3) >> 3);
-        r5 = r5 + r1;
-        r1 = (uint16_t)(((r1 + (r3 << 4)) * (uint32_t)inv9) >> 1);
-        r3 = -(r3 + r1);
-        r5 = (uint16_t)(((30 * r1 - r5) * (uint32_t)inv15) >> 2);
-        r2 = r2 - r4;
-        r1 = r1 - r5;
-        c[i] += r6;
-        c[i + 64] += r5;
-        c[i + 128] += r4;
-        c[i + 192] += r3;
-        c[i + 256] += r2;
-        c[i + 320] += r1;
-        c[i + 384] += r0;
-    }
-#else
-    pqf_viper_interpolate(c, &w[0][0]);
-#endif
-    pqf_viper_reduce_acc(out, c);
+    pqf_viper_interpolate_acc(out, &w[0][0]);
 }
 
 void poly_mul_basebackend_ref(vpoly out, const vpoly a, const vpoly b)

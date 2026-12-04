@@ -15,6 +15,7 @@ other purposes.
 #include <string.h>
 #include <stdlib.h>
 #include "auxfunc.h"
+#include "../../../_shared/sm3/xof.h"
 
 #define L1 512
 #define L2 256
@@ -411,53 +412,86 @@ int pseudohash(int digest_len_bits, const unsigned char *msg, unsigned long long
 	}
 }
 
+/* Counter blocks that fit in one SM3 block. The sixteen message words are
+ * built once for the whole batch; only the byte-aligned counter patch differs
+ * between the four SIMD lanes. */
+static void pqf_xof_single_block(const unsigned char *msg, size_t mbytes,
+                                 unsigned long long hashes, unsigned char *out)
+{
+	uint32_t base[16];
+	uint32_t words[16][4];
+	uint32_t state[8][4];
+	unsigned char blk[64];
+	static const uint32_t iv[8] = {0x7380166F, 0x4914B2B9, 0x172442D7, 0xDA8A0600,
+	                               0xA96F30BC, 0x163138AA, 0xE38DEE4D, 0xB0FB0E4E};
+	size_t patch = mbytes / 4;
+	unsigned shift = (unsigned)(8u * (mbytes % 4u));
+	unsigned long long base_ct;
+
+	memset(blk, 0, sizeof(blk));
+	memcpy(blk, msg, mbytes);
+	blk[mbytes + 4] = 0x80;
+	PUT32(blk + 60, (uint32_t)(mbytes * 8u + 32u));
+	for (unsigned k = 0; k < 16; ++k) {
+		base[k] = (uint32_t)blk[4*k] << 24 | (uint32_t)blk[4*k+1] << 16 |
+		          (uint32_t)blk[4*k+2] << 8 | blk[4*k+3];
+	}
+
+	for (base_ct = 0; base_ct < hashes; base_ct += 4) {
+		for (unsigned k = 0; k < 16; ++k) {
+			words[k][0] = base[k];
+			words[k][1] = base[k];
+			words[k][2] = base[k];
+			words[k][3] = base[k];
+		}
+		for (unsigned lane = 0; lane < 4; ++lane) {
+			/* Big-endian counter bytes are an unsigned 32-bit value. */
+			uint32_t ct = (uint32_t)(base_ct + lane + 1);
+			if (shift == 0) {
+				words[patch][lane] |= ct;
+			} else {
+				words[patch][lane] |= ct >> shift;
+				words[patch + 1][lane] |= ct << (32 - shift);
+			}
+		}
+		for (unsigned k = 0; k < 8; ++k) {
+			state[k][0] = iv[k];
+			state[k][1] = iv[k];
+			state[k][2] = iv[k];
+			state[k][3] = iv[k];
+		}
+		pqf_sm3_compress4(state, words);
+		for (unsigned lane = 0; lane < 4; ++lane) {
+			if (base_ct + lane >= hashes) break;
+			unsigned char *dst = out + (base_ct + lane) * 32;
+			for (unsigned k = 0; k < 8; ++k) {
+				uint32_t v = state[k][lane];
+				dst[4*k] = (unsigned char)(v >> 24);
+				dst[4*k+1] = (unsigned char)(v >> 16);
+				dst[4*k+2] = (unsigned char)(v >> 8);
+				dst[4*k+3] = (unsigned char)v;
+			}
+		}
+	}
+}
+
 // GB/T 32918.4-2016 Section 5.4.3
 int pseudoXOF(unsigned long long output_len_bits, const unsigned char *msg, unsigned long long msg_len_bits, unsigned char *output)
 {
-	unsigned int ct = 1;
-	unsigned char *cascade_msg_ct;
-	cascade_msg_ct = (unsigned char *)malloc((msg_len_bits + 7) / 8 + 4);
-	if (cascade_msg_ct == NULL)
-	{
-		fprintf(stderr, "ERROR: Memory allocation failed at %s, line %d. \n", __FILE__, __LINE__);
-		return MEMORY_ALLOCATION_FAILED;
-	}
-	unsigned char *K;
-	K = (unsigned char *)malloc((output_len_bits + 255) / 8);
-	if (K == NULL)
-	{
-		fprintf(stderr, "ERROR: Memory allocation failed at %s, line %d. \n", __FILE__, __LINE__);
-		return MEMORY_ALLOCATION_FAILED;
-	}
-
-	for (unsigned int i = 0; i < (output_len_bits + 255) / 256; i++)
-	{
-		memcpy(cascade_msg_ct, msg, (msg_len_bits + 7) / 8);
-		if (msg_len_bits % 8 == 0)
-		{
-			cascade_msg_ct[(msg_len_bits + 7) / 8] = ct >> 24;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 1] = (ct & 0xffffff) >> 16;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 2] = (ct & 0xffff) >> 8;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 3] = ct & 0xff;
+	if ((msg_len_bits & 7u) == 0 && (output_len_bits & 7u) == 0 && output_len_bits >= 256
+	    && msg_len_bits + 32 + 65 <= 512) {
+		unsigned long long hashes = (output_len_bits + 255) / 256;
+		size_t bytes = (size_t)(output_len_bits / 8);
+		if (hashes * 32 == bytes) {
+			pqf_xof_single_block(msg, (size_t)(msg_len_bits / 8), hashes, output);
+			return XOF_SUCCESS;
 		}
-		else
-		{
-			normalize(cascade_msg_ct, msg_len_bits);
-			cascade_msg_ct[(msg_len_bits + 7) / 8 - 1] = cascade_msg_ct[(msg_len_bits + 7) / 8 - 1] ^ (ct >> (32 - (8 - (msg_len_bits % 8))));
-			cascade_msg_ct[(msg_len_bits + 7) / 8] = ((ct << (8 - (msg_len_bits % 8))) & 0xffffffff) >> 24;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 1] = ((ct << (16 - (msg_len_bits % 8))) & 0xffffffff) >> 24;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 2] = ((ct << (24 - (msg_len_bits % 8))) & 0xffffffff) >> 24;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 3] = ((ct << (32 - (msg_len_bits % 8))) & 0xffffffff) >> 24;
+		if (hashes <= 16) {
+			unsigned char staged[16 * 32];
+			pqf_xof_single_block(msg, (size_t)(msg_len_bits / 8), hashes, staged);
+			memcpy(output, staged, bytes);
+			return XOF_SUCCESS;
 		}
-		sm3_bit(cascade_msg_ct, msg_len_bits + 32, K + i * 32);
-		ct++;
 	}
-	memcpy(output, K, (output_len_bits + 7) / 8);
-	free(cascade_msg_ct);
-	free(K);
-	if (output_len_bits % 256 != 0)
-	{
-		normalize(output, output_len_bits);
-	}
-	return XOF_SUCCESS;
+	return pqf_pseudoXOF(output_len_bits, msg, msg_len_bits, output);
 }
