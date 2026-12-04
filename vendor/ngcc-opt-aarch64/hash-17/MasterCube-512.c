@@ -307,28 +307,14 @@ static inline void _sponge_squeeze_helper(void (*transform)(struct mc_state *), 
     const int block_bytes = block_bits / 8;
     const int n_block = (digest_bytes + block_bytes - 1) / block_bytes;
 
-    const int n_m128_per_block  = (block_bits  + 128 - 1) / 128; // _m128i reg
-    const int n_m128_per_digest = (digest_bits + 128 - 1) / 128; // _m128i reg
-    const int n_m128_per_iter   = n_m128_per_block < n_m128_per_digest ? n_m128_per_block : n_m128_per_digest;
-
-    uint8_t buffer[3][768 / 8];
-
-    for (int i = 0; i < n_block; ++i) { // max: 3 (the 1024 case)
-        for (int j = 0; j < n_m128_per_iter; ++j) // max: 6 (the 768 case)
-            memcpy(buffer[i] + 16 * j, state->data.row[j], 16);
-
-        transform(state);
-    }
-
-    if (digest_bytes <= block_bytes) {
-        memcpy(digest, buffer[0], digest_bytes);
-    } else if (digest_bytes <= 2 * block_bytes) {
-        memcpy(digest, buffer[0], block_bytes);
-        memcpy(digest + block_bytes, buffer[1], digest_bytes - block_bytes);
-    } else if (digest_bytes <= 3 * block_bytes) {
-        memcpy(digest, buffer[0], block_bytes);
-        memcpy(digest + block_bytes, buffer[1], block_bytes);
-        memcpy(digest + 2 * block_bytes, buffer[2], digest_bytes - 2 * block_bytes);
+    for (int i = 0; i < n_block; ++i) {
+        const int offset = i * block_bytes;
+        const int remaining = digest_bytes - offset;
+        const int count = remaining < block_bytes ? remaining : block_bytes;
+        memcpy(digest + offset, state->data.raw_data, count);
+        /* The private state is discarded after the final output chunk. */
+        if (i + 1 < n_block)
+            transform(state);
     }
 
     return;
@@ -361,6 +347,5 @@ int MasterCube512_plain(const unsigned char *message, unsigned long long message
 }
 
 #endif
-
 
 
