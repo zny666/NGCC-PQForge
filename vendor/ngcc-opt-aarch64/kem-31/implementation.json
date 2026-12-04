@@ -17,7 +17,10 @@
     "NGCC-1": {
       "replace": {
         "drng.c": "drng_asm.c",
-        "auxfunc.c": "auxfunc_asm.c"
+        "auxfunc.c": "auxfunc_asm.c",
+        "fp_p479.c": "field_fused.c",
+        "fp2.c": "fp2_fused.c",
+        "pike_hash.c": "pike_hash_asm.c"
       },
       "include_dirs": [
         "."
