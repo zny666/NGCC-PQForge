@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "sign-24",
+  "parameters": [
+    "Sigurd-128",
+    "Sigurd-256",
+    "Sigurd-512"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "Sigurd-128": {
+      "replace": {
+        "src/Sigurd-128/auxfunc.c": "glue/Sigurd-128/auxfunc.c",
+        "src/Sigurd-128/drng.c": "glue/Sigurd-128/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Sigurd-256": {
+      "replace": {
+        "src/Sigurd-256/auxfunc.c": "glue/Sigurd-256/auxfunc.c",
+        "src/Sigurd-256/drng.c": "glue/Sigurd-256/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Sigurd-512": {
+      "replace": {
+        "src/Sigurd-512/auxfunc.c": "glue/Sigurd-512/auxfunc.c",
+        "src/Sigurd-512/drng.c": "glue/Sigurd-512/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

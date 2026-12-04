@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "sign-34",
+  "parameters": [
+    "yuanyang-512",
+    "yuanyang-1024",
+    "yuanyang-2048"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "yuanyang-512": {
+      "replace": {
+        "src/yuanyang-512/auxfunc.c": "glue/yuanyang-512/auxfunc.c",
+        "src/yuanyang-512/drng.c": "glue/yuanyang-512/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "yuanyang-1024": {
+      "replace": {
+        "src/yuanyang-1024/auxfunc.c": "glue/yuanyang-1024/auxfunc.c",
+        "src/yuanyang-1024/drng.c": "glue/yuanyang-1024/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "yuanyang-2048": {
+      "replace": {
+        "src/yuanyang-2048/auxfunc.c": "glue/yuanyang-2048/auxfunc.c",
+        "src/yuanyang-2048/drng.c": "glue/yuanyang-2048/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "sign-15",
+  "parameters": ["lwrdsa128", "lwrdsa192", "lwrdsa256", "lwrdsa512"],
+  "assembly": ["asm/sm3.S", "asm/toom.S"],
+  "required_features": ["AdvSIMD", "FEAT_SHA3"],
+  "overrides": {
+    "lwrdsa128": {
+      "replace": {"auxfunc.c": "auxfunc_asm.c", "drng.c": "drng_asm.c", "poly.c": "poly_asm.c"},
+      "include_dirs": ["."],
+      "defines": ["-DPQF_ATLAS_MODE=128"]
+    },
+    "lwrdsa192": {
+      "replace": {"auxfunc.c": "auxfunc_asm.c", "drng.c": "drng_asm.c", "poly.c": "poly_asm.c"},
+      "include_dirs": ["."],
+      "defines": ["-DPQF_ATLAS_MODE=192"]
+    },
+    "lwrdsa256": {
+      "replace": {"auxfunc.c": "auxfunc_asm.c", "drng.c": "drng_asm.c", "poly.c": "poly_asm.c"},
+      "include_dirs": ["."],
+      "defines": ["-DPQF_ATLAS_MODE=256"]
+    },
+    "lwrdsa512": {
+      "replace": {"auxfunc.c": "auxfunc_asm.c", "drng.c": "drng_asm.c", "poly.c": "poly_asm.c"},
+      "include_dirs": ["."],
+      "defines": ["-DPQF_ATLAS_MODE=512"]
+    }
+  }
+}

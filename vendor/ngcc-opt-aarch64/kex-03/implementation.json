@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "id": "kex-03",
+  "parameters": [
+    "CreTAKE-K2K-PLAC128",
+    "CreTAKE-K2K-ZEN128",
+    "CreTAKE-K2S-PLAC128-BiT128",
+    "CreTAKE-K2S-ZEN128-BiT128",
+    "CreTAKE-S2K-BiT128-PLAC128",
+    "CreTAKE-S2K-BiT128-ZEN128",
+    "CreTAKE-S2S-BiT128-ePLAC128",
+    "CreTAKE-S2S-BiT128-eZEN128",
+    "CreTAKE-K2K-PLAC256",
+    "CreTAKE-K2K-ZEN256",
+    "CreTAKE-K2S-PLAC256-BiT256",
+    "CreTAKE-K2S-ZEN256-BiT256",
+    "CreTAKE-S2K-BiT256-PLAC256",
+    "CreTAKE-S2K-BiT256-ZEN256",
+    "CreTAKE-S2S-BiT256-ePLAC256",
+    "CreTAKE-S2S-BiT256-eZEN256",
+    "CreTAKE-K2K-PLAC512",
+    "CreTAKE-K2K-PLAC512Star",
+    "CreTAKE-K2K-ZEN512",
+    "CreTAKE-K2S-PLAC512-BiT512",
+    "CreTAKE-K2S-ZEN512-BiT512",
+    "CreTAKE-S2K-BiT512-PLAC512",
+    "CreTAKE-S2K-BiT512-ZEN512",
+    "CreTAKE-S2S-BiT512-ePLAC512",
+    "CreTAKE-S2S-BiT512-eZEN512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "overrides": {
+    "CreTAKE-K2K-PLAC128": {
+      "replace": {
+        "src/CreTAKE-K2K-PLAC128/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-K2K-PLAC128/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-K2K-PLAC128"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-K2K-ZEN128": {
+      "replace": {
+        "src/CreTAKE-K2K-ZEN128/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-K2K-ZEN128/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-K2K-ZEN128"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-K2S-PLAC128-BiT128": {
+      "replace": {
+        "src/CreTAKE-K2S-PLAC128-BiT128/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-K2S-PLAC128-BiT128/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-K2S-PLAC128-BiT128"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-K2S-ZEN128-BiT128": {
+      "replace": {
+        "src/CreTAKE-K2S-ZEN128-BiT128/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-K2S-ZEN128-BiT128/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-K2S-ZEN128-BiT128"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-S2K-BiT128-PLAC128": {
+      "replace": {
+        "src/CreTAKE-S2K-BiT128-PLAC128/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-S2K-BiT128-PLAC128/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-S2K-BiT128-PLAC128"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-S2K-BiT128-ZEN128": {
+      "replace": {
+        "src/CreTAKE-S2K-BiT128-ZEN128/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-S2K-BiT128-ZEN128/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-S2K-BiT128-ZEN128"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-S2S-BiT128-ePLAC128": {
+      "replace": {
+        "src/CreTAKE-S2S-BiT128-ePLAC128/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-S2S-BiT128-ePLAC128/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-S2S-BiT128-ePLAC128"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-S2S-BiT128-eZEN128": {
+      "replace": {
+        "src/CreTAKE-S2S-BiT128-eZEN128/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-S2S-BiT128-eZEN128/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-S2S-BiT128-eZEN128"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-K2K-PLAC256": {
+      "replace": {
+        "src/CreTAKE-K2K-PLAC256/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-K2K-PLAC256/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-K2K-PLAC256"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-K2K-ZEN256": {
+      "replace": {
+        "src/CreTAKE-K2K-ZEN256/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-K2K-ZEN256/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-K2K-ZEN256"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-K2S-PLAC256-BiT256": {
+      "replace": {
+        "src/CreTAKE-K2S-PLAC256-BiT256/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-K2S-PLAC256-BiT256/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-K2S-PLAC256-BiT256"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-K2S-ZEN256-BiT256": {
+      "replace": {
+        "src/CreTAKE-K2S-ZEN256-BiT256/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-K2S-ZEN256-BiT256/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-K2S-ZEN256-BiT256"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-S2K-BiT256-PLAC256": {
+      "replace": {
+        "src/CreTAKE-S2K-BiT256-PLAC256/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-S2K-BiT256-PLAC256/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-S2K-BiT256-PLAC256"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-S2K-BiT256-ZEN256": {
+      "replace": {
+        "src/CreTAKE-S2K-BiT256-ZEN256/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-S2K-BiT256-ZEN256/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-S2K-BiT256-ZEN256"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-S2S-BiT256-ePLAC256": {
+      "replace": {
+        "src/CreTAKE-S2S-BiT256-ePLAC256/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-S2S-BiT256-ePLAC256/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-S2S-BiT256-ePLAC256"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-S2S-BiT256-eZEN256": {
+      "replace": {
+        "src/CreTAKE-S2S-BiT256-eZEN256/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-S2S-BiT256-eZEN256/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-S2S-BiT256-eZEN256"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-K2K-PLAC512": {
+      "replace": {
+        "src/CreTAKE-K2K-PLAC512/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-K2K-PLAC512/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-K2K-PLAC512"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-K2K-PLAC512Star": {
+      "replace": {
+        "src/CreTAKE-K2K-PLAC512Star/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-K2K-PLAC512Star/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-K2K-PLAC512Star"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-K2K-ZEN512": {
+      "replace": {
+        "src/CreTAKE-K2K-ZEN512/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-K2K-ZEN512/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-K2K-ZEN512"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-K2S-PLAC512-BiT512": {
+      "replace": {
+        "src/CreTAKE-K2S-PLAC512-BiT512/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-K2S-PLAC512-BiT512/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-K2S-PLAC512-BiT512"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-K2S-ZEN512-BiT512": {
+      "replace": {
+        "src/CreTAKE-K2S-ZEN512-BiT512/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-K2S-ZEN512-BiT512/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-K2S-ZEN512-BiT512"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-S2K-BiT512-PLAC512": {
+      "replace": {
+        "src/CreTAKE-S2K-BiT512-PLAC512/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-S2K-BiT512-PLAC512/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-S2K-BiT512-PLAC512"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-S2K-BiT512-ZEN512": {
+      "replace": {
+        "src/CreTAKE-S2K-BiT512-ZEN512/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-S2K-BiT512-ZEN512/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-S2K-BiT512-ZEN512"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-S2S-BiT512-ePLAC512": {
+      "replace": {
+        "src/CreTAKE-S2S-BiT512-ePLAC512/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-S2S-BiT512-ePLAC512/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-S2S-BiT512-ePLAC512"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "CreTAKE-S2S-BiT512-eZEN512": {
+      "replace": {
+        "src/CreTAKE-S2S-BiT512-eZEN512/auxfunc.c": "glue/auxfunc.c",
+        "src/CreTAKE-S2S-BiT512-eZEN512/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/CreTAKE-S2S-BiT512-eZEN512"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "kex-04",
+  "parameters": ["DKEX-128", "DKEX-256", "DKEX-512"],
+  "assembly": ["asm/arithmetic.S", "asm/sm3.S", "asm/mldsa.S", "asm/keccak.S"],
+  "required_features": ["AdvSIMD", "FEAT_SHA3"],
+  "overrides": {
+    "DKEX-128": {
+      "replace": {
+        "DKEX-128/ntt.c": "glue/ntt.c",
+        "DKEX-128/poly.c": "glue/poly.c",
+        "/random_sampling.c": "glue/random_sampling.c",
+        "/sm3.c": "glue/sm3.c",
+        "/auxfunc.c": "glue/auxfunc.c",
+        "/drng.c": "glue/drng.c",
+        "/dilithium/ntt.c": "glue/mldsa/ntt.c",
+        "/dilithium/poly.c": "glue/mldsa/poly.c",
+        "/dilithium/fips202.c": "glue/mldsa/fips202.c"
+      },
+      "include_dirs": ["glue"],
+      "defines": ["-DPQF_COMPAT_ZERO_H"]
+    },
+    "DKEX-256": {
+      "replace": {
+        "DKEX-256/ntt.c": "glue/ntt.c",
+        "DKEX-256/poly.c": "glue/poly.c",
+        "/random_sampling.c": "glue/random_sampling.c",
+        "/sm3.c": "glue/sm3.c",
+        "/auxfunc.c": "glue/auxfunc.c",
+        "/drng.c": "glue/drng.c",
+        "/dilithium/ntt.c": "glue/mldsa/ntt.c",
+        "/dilithium/poly.c": "glue/mldsa/poly.c",
+        "/dilithium/fips202.c": "glue/mldsa/fips202.c"
+      },
+      "include_dirs": ["glue"],
+      "defines": ["-DPQF_COMPAT_ZERO_H"]
+    },
+    "DKEX-512": {
+      "replace": {
+        "DKEX-512/ntt.c": "glue/ntt.c",
+        "DKEX-512/poly.c": "glue/poly.c",
+        "/random_sampling.c": "glue/random_sampling.c",
+        "/sm3.c": "glue/sm3.c",
+        "/auxfunc.c": "glue/auxfunc.c",
+        "/drng.c": "glue/drng.c",
+        "/dilithium/ntt.c": "glue/mldsa/ntt.c",
+        "/dilithium/poly.c": "glue/mldsa/poly.c",
+        "/dilithium/fips202.c": "glue/mldsa/fips202.c"
+      },
+      "include_dirs": ["glue"],
+      "defines": ["-DPQF_COMPAT_ZERO_H"]
+    }
+  }
+}

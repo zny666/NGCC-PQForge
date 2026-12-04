@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "kem-15",
+  "parameters": [
+    "FLIT128_REF",
+    "FLIT256_REF",
+    "FLIT512_REF"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "FLIT128_REF": {
+      "replace": {
+        "src/FLIT128_REF/auxfunc.c": "glue/FLIT128_REF/auxfunc.c",
+        "src/FLIT128_REF/drng.c": "glue/FLIT128_REF/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "FLIT256_REF": {
+      "replace": {
+        "src/FLIT256_REF/auxfunc.c": "glue/FLIT256_REF/auxfunc.c",
+        "src/FLIT256_REF/drng.c": "glue/FLIT256_REF/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "FLIT512_REF": {
+      "replace": {
+        "src/FLIT512_REF/auxfunc.c": "glue/FLIT512_REF/auxfunc.c",
+        "src/FLIT512_REF/drng.c": "glue/FLIT512_REF/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

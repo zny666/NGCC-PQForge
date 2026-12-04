@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "kem-10",
+  "parameters": [
+    "CMultiURAG-128",
+    "CMultiURAG-256",
+    "CMultiURAG-512"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "CMultiURAG-128": {
+      "replace": {
+        "src/CMultiURAG-128/drng.c": "glue/CMultiURAG-128/drng.c",
+        "src/CMultiURAG-128/auxfunc.c": "glue/CMultiURAG-128/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CMultiURAG-256": {
+      "replace": {
+        "src/CMultiURAG-256/drng.c": "glue/CMultiURAG-256/drng.c",
+        "src/CMultiURAG-256/auxfunc.c": "glue/CMultiURAG-256/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CMultiURAG-512": {
+      "replace": {
+        "src/CMultiURAG-512/drng.c": "glue/CMultiURAG-512/drng.c",
+        "src/CMultiURAG-512/auxfunc.c": "glue/CMultiURAG-512/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

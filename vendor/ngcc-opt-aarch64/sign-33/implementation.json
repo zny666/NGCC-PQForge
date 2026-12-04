@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "sign-33",
+  "parameters": ["vdoo_128", "vdoo_256", "vdoo_512"],
+  "assembly": ["asm/binary_field.S", "asm/matrix.S"],
+  "required_features": ["AdvSIMD"],
+  "default": {
+    "replace": {
+      "parallel_matrix_op.c": "parallel_matrix_asm.c",
+      "vdoo_keypair.c": "vdoo_keypair_asm.c",
+      "vdoo_sign.c": "vdoo_sign_asm.c",
+      "vdoo_verif.c": "vdoo_verif_asm.c"
+    },
+    "include_dirs": ["."]
+  }
+}

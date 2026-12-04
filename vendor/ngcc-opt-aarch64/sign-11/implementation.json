@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "sign-11",
+  "parameters": [
+    "Flextree-160s",
+    "Flextree-160f",
+    "Flextree-256s",
+    "Flextree-256f",
+    "Flextree-384s",
+    "Flextree-384f",
+    "Flextree-512s",
+    "Flextree-512f"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "Flextree-160s": {
+      "replace": {
+        "src/Flextree-160s/auxfunc.c": "glue/Flextree-160s/auxfunc.c",
+        "src/Flextree-160s/drng.c": "glue/Flextree-160s/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Flextree-160f": {
+      "replace": {
+        "src/Flextree-160f/auxfunc.c": "glue/Flextree-160f/auxfunc.c",
+        "src/Flextree-160f/drng.c": "glue/Flextree-160f/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Flextree-256s": {
+      "replace": {
+        "src/Flextree-256s/auxfunc.c": "glue/Flextree-256s/auxfunc.c",
+        "src/Flextree-256s/drng.c": "glue/Flextree-256s/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Flextree-256f": {
+      "replace": {
+        "src/Flextree-256f/auxfunc.c": "glue/Flextree-256f/auxfunc.c",
+        "src/Flextree-256f/drng.c": "glue/Flextree-256f/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Flextree-384s": {
+      "replace": {
+        "src/Flextree-384s/auxfunc.c": "glue/Flextree-384s/auxfunc.c",
+        "src/Flextree-384s/drng.c": "glue/Flextree-384s/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Flextree-384f": {
+      "replace": {
+        "src/Flextree-384f/auxfunc.c": "glue/Flextree-384f/auxfunc.c",
+        "src/Flextree-384f/drng.c": "glue/Flextree-384f/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Flextree-512s": {
+      "replace": {
+        "src/Flextree-512s/auxfunc.c": "glue/Flextree-512s/auxfunc.c",
+        "src/Flextree-512s/drng.c": "glue/Flextree-512s/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Flextree-512f": {
+      "replace": {
+        "src/Flextree-512f/auxfunc.c": "glue/Flextree-512f/auxfunc.c",
+        "src/Flextree-512f/drng.c": "glue/Flextree-512f/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

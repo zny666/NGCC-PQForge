@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "kem-33",
+  "parameters": [
+    "qube-128",
+    "qube-192",
+    "qube-256",
+    "qube-384",
+    "qube-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "overrides": {
+    "qube-128": {
+      "replace": {
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "qube-192": {
+      "replace": {
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "qube-256": {
+      "replace": {
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "qube-384": {
+      "replace": {
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "qube-512": {
+      "replace": {
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "kem-22",
+  "parameters": [
+    "Mithril-128",
+    "Mithril-256",
+    "Mithril-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "overrides": {
+    "Mithril-128": {
+      "replace": {
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "Mithril-256": {
+      "replace": {
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "Mithril-512": {
+      "replace": {
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    }
+  }
+}

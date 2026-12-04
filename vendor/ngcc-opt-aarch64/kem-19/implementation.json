@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "kem-19",
+  "parameters": [
+    "Lore-SHAKE-L1",
+    "Lore-SHAKE-L2",
+    "Lore-SHAKE-L3",
+    "Lore-SHAKE-L4",
+    "Lore-SM3-L1",
+    "Lore-SM3-L2",
+    "Lore-SM3-L3",
+    "Lore-SM3-L4"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "Lore-SHAKE-L1": {
+      "replace": {
+        "src/Lore-SHAKE-L1/drng.c": "glue/Lore-SHAKE-L1/drng.c",
+        "../api/auxfunc.c": "glue/Lore-SHAKE-L1/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Lore-SHAKE-L2": {
+      "replace": {
+        "src/Lore-SHAKE-L2/drng.c": "glue/Lore-SHAKE-L2/drng.c",
+        "../api/auxfunc.c": "glue/Lore-SHAKE-L2/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Lore-SHAKE-L3": {
+      "replace": {
+        "src/Lore-SHAKE-L3/drng.c": "glue/Lore-SHAKE-L3/drng.c",
+        "../api/auxfunc.c": "glue/Lore-SHAKE-L3/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Lore-SHAKE-L4": {
+      "replace": {
+        "src/Lore-SHAKE-L4/drng.c": "glue/Lore-SHAKE-L4/drng.c",
+        "../api/auxfunc.c": "glue/Lore-SHAKE-L4/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Lore-SM3-L1": {
+      "replace": {
+        "src/Lore-SM3-L1/drng.c": "glue/Lore-SM3-L1/drng.c",
+        "src/Lore-SM3-L1/auxfunc.c": "glue/Lore-SM3-L1/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Lore-SM3-L2": {
+      "replace": {
+        "src/Lore-SM3-L2/drng.c": "glue/Lore-SM3-L2/drng.c",
+        "src/Lore-SM3-L2/auxfunc.c": "glue/Lore-SM3-L2/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Lore-SM3-L3": {
+      "replace": {
+        "src/Lore-SM3-L3/drng.c": "glue/Lore-SM3-L3/drng.c",
+        "src/Lore-SM3-L3/auxfunc.c": "glue/Lore-SM3-L3/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Lore-SM3-L4": {
+      "replace": {
+        "src/Lore-SM3-L4/drng.c": "glue/Lore-SM3-L4/drng.c",
+        "src/Lore-SM3-L4/auxfunc.c": "glue/Lore-SM3-L4/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

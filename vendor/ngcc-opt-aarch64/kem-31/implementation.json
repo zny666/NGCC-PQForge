@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "kem-31",
+  "parameters": [
+    "NGCC-1",
+    "NGCC-2",
+    "NGCC-3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "overrides": {
+    "NGCC-1": {
+      "replace": {
+        "drng.c": "drng_asm.c",
+        "auxfunc.c": "auxfunc_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "NGCC-2": {
+      "replace": {
+        "drng.c": "drng_asm.c",
+        "auxfunc.c": "auxfunc_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "NGCC-3": {
+      "replace": {
+        "drng.c": "drng_asm.c",
+        "auxfunc.c": "auxfunc_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    }
+  }
+}

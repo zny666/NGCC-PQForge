@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "sign-17",
+  "parameters": [
+    "OPSsig-128",
+    "OPSsig-256",
+    "OPSsig-512"
+  ],
+  "assembly": [
+    "asm/arithmetic.S",
+    "asm/sm3.S",
+    "asm/packed.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "overrides": {
+    "OPSsig-128": {
+      "replace": {
+        "ntt.c": "OPSsig-128/ntt_asm.c",
+        "poly.c": "OPSsig-128/poly_asm.c",
+        "mult.c": "OPSsig-128/mult_asm.c",
+        "auxfunc.c": "OPSsig-128/auxfunc_asm.c",
+        "drng.c": "OPSsig-128/drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "OPSsig-256": {
+      "replace": {
+        "ntt.c": "OPSsig-256/ntt_asm.c",
+        "poly.c": "OPSsig-256/poly_asm.c",
+        "mult.c": "OPSsig-256/mult_asm.c",
+        "auxfunc.c": "OPSsig-256/auxfunc_asm.c",
+        "drng.c": "OPSsig-256/drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "OPSsig-512": {
+      "replace": {
+        "ntt.c": "OPSsig-512/ntt_asm.c",
+        "poly.c": "OPSsig-512/poly_asm.c",
+        "mult.c": "OPSsig-512/mult_asm.c",
+        "auxfunc.c": "OPSsig-512/auxfunc_asm.c",
+        "drng.c": "OPSsig-512/drng_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    }
+  }
+}

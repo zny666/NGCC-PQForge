@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "sign-29",
+  "parameters": [
+    "Tins128",
+    "Tins256",
+    "Tins512"
+  ],
+  "required_features": [
+    "FEAT_PMULL",
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S",
+    "asm/gf12.S"
+  ],
+  "overrides": {
+    "Tins128": {
+      "replace": {
+        "src/Tins128/ff_arith.c": "glue/Tins128/ff_arith.c",
+        "src/Tins128/auxfunc.c": "glue/Tins128/auxfunc.c",
+        "src/Tins128/drng.c": "glue/Tins128/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Tins256": {
+      "replace": {
+        "src/Tins256/ff_arith.c": "glue/Tins256/ff_arith.c",
+        "src/Tins256/auxfunc.c": "glue/Tins256/auxfunc.c",
+        "src/Tins256/drng.c": "glue/Tins256/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Tins512": {
+      "replace": {
+        "src/Tins512/ff_arith.c": "glue/Tins512/ff_arith.c",
+        "src/Tins512/auxfunc.c": "glue/Tins512/auxfunc.c",
+        "src/Tins512/drng.c": "glue/Tins512/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

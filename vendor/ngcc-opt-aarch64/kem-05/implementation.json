@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "kem-05",
+  "parameters": [
+    "BIKE_v2_128",
+    "BIKE_v2_256",
+    "BIKE_v2_512"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "BIKE_v2_128": {
+      "replace": {
+        "src/BIKE_v2_128/auxfunc.c": "glue/BIKE_v2_128/auxfunc.c",
+        "src/BIKE_v2_128/kat/drng.c": "glue/BIKE_v2_128/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "BIKE_v2_256": {
+      "replace": {
+        "src/BIKE_v2_256/auxfunc.c": "glue/BIKE_v2_256/auxfunc.c",
+        "src/BIKE_v2_256/kat/drng.c": "glue/BIKE_v2_256/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "BIKE_v2_512": {
+      "replace": {
+        "src/BIKE_v2_512/auxfunc.c": "glue/BIKE_v2_512/auxfunc.c",
+        "src/BIKE_v2_512/kat/drng.c": "glue/BIKE_v2_512/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

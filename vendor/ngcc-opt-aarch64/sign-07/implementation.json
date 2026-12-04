@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "sign-07",
+  "parameters": [
+    "CS-128",
+    "CS-256",
+    "CS-512"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "CS-128": {
+      "replace": {
+        "src/CS-128/auxfunc.c": "glue/CS-128/auxfunc.c",
+        "src/CS-128/drng.c": "glue/CS-128/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CS-256": {
+      "replace": {
+        "src/CS-256/auxfunc.c": "glue/CS-256/auxfunc.c",
+        "src/CS-256/drng.c": "glue/CS-256/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CS-512": {
+      "replace": {
+        "src/CS-512/auxfunc.c": "glue/CS-512/auxfunc.c",
+        "src/CS-512/drng.c": "glue/CS-512/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

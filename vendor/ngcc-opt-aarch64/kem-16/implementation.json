@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "kem-16",
+  "parameters": [
+    "HARE-128-kr",
+    "HARE-256-kr",
+    "HARE-384-kr",
+    "HARE-512-kr"
+  ],
+  "required_features": [
+    "FEAT_PMULL",
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S",
+    "asm/polynomial.S"
+  ],
+  "overrides": {
+    "HARE-128-kr": {
+      "replace": {
+        "/ref/gf2x.c": "glue/HARE-128-kr/gf2x.c",
+        "../api/auxfunc.c": "glue/HARE-128-kr/auxfunc.c",
+        "../api/drng.c": "glue/HARE-128-kr/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "HARE-256-kr": {
+      "replace": {
+        "/ref/gf2x.c": "glue/HARE-256-kr/gf2x.c",
+        "../api/auxfunc.c": "glue/HARE-256-kr/auxfunc.c",
+        "../api/drng.c": "glue/HARE-256-kr/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "HARE-384-kr": {
+      "replace": {
+        "/ref/gf2x.c": "glue/HARE-384-kr/gf2x.c",
+        "../api/auxfunc.c": "glue/HARE-384-kr/auxfunc.c",
+        "../api/drng.c": "glue/HARE-384-kr/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "HARE-512-kr": {
+      "replace": {
+        "/ref/gf2x.c": "glue/HARE-512-kr/gf2x.c",
+        "../api/auxfunc.c": "glue/HARE-512-kr/auxfunc.c",
+        "../api/drng.c": "glue/HARE-512-kr/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

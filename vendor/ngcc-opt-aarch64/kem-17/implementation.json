@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "kem-17",
+  "parameters": [
+    "hep-qc-1",
+    "hep-qc-3",
+    "hep-qc-5",
+    "hep-qc-7"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "hep-qc-1": {
+      "replace": {
+        "../api/drng.c": "glue/hep-qc-1/drng.c",
+        "../api/auxfunc.c": "glue/hep-qc-1/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "hep-qc-3": {
+      "replace": {
+        "../api/drng.c": "glue/hep-qc-3/drng.c",
+        "../api/auxfunc.c": "glue/hep-qc-3/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "hep-qc-5": {
+      "replace": {
+        "../api/drng.c": "glue/hep-qc-5/drng.c",
+        "../api/auxfunc.c": "glue/hep-qc-5/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "hep-qc-7": {
+      "replace": {
+        "../api/drng.c": "glue/hep-qc-7/drng.c",
+        "../api/auxfunc.c": "glue/hep-qc-7/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

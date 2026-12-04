@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "sign-20",
+  "parameters": [
+    "QingLuan-128",
+    "QingLuan-256",
+    "QingLuan-384",
+    "QingLuan-512"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "QingLuan-128": {
+      "replace": {
+        "src/QingLuan-128/api_pkc/drng.c": "glue/QingLuan-128/drng.c",
+        "src/QingLuan-128/api_pkc/auxfunc.c": "glue/QingLuan-128/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "QingLuan-256": {
+      "replace": {
+        "src/QingLuan-256/api_pkc/drng.c": "glue/QingLuan-256/drng.c",
+        "src/QingLuan-256/api_pkc/auxfunc.c": "glue/QingLuan-256/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "QingLuan-384": {
+      "replace": {
+        "src/QingLuan-384/api_pkc/drng.c": "glue/QingLuan-384/drng.c",
+        "src/QingLuan-384/api_pkc/auxfunc.c": "glue/QingLuan-384/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "QingLuan-512": {
+      "replace": {
+        "src/QingLuan-512/api_pkc/drng.c": "glue/QingLuan-512/drng.c",
+        "src/QingLuan-512/api_pkc/auxfunc.c": "glue/QingLuan-512/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

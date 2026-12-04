@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "id": "kex-07",
+  "parameters": [
+    "NEV_AKE_512_769_C",
+    "NEV_AKE_1024_769_C",
+    "NEV_AKE_2048_769_C",
+    "NEV_AKE_512_1409",
+    "NEV_AKE_1024_1409",
+    "NEV_AKE_2048_1409",
+    "NEV_AKE_512_769",
+    "NEV_AKE_1024_769",
+    "NEV_AKE_2048_769"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "overrides": {
+    "NEV_AKE_512_769_C": {
+      "replace": {
+        "src/NEV_AKE_512_769_C/symmetrics/auxfunc.c": "glue/auxfunc.c",
+        "src/NEV_AKE_512_769_C/kat_test/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/NEV_AKE_512_769_C"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "NEV_AKE_1024_769_C": {
+      "replace": {
+        "src/NEV_AKE_1024_769_C/symmetrics/auxfunc.c": "glue/auxfunc.c",
+        "src/NEV_AKE_1024_769_C/kat_test/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/NEV_AKE_1024_769_C"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "NEV_AKE_2048_769_C": {
+      "replace": {
+        "src/NEV_AKE_2048_769_C/symmetrics/auxfunc.c": "glue/auxfunc.c",
+        "src/NEV_AKE_2048_769_C/kat_test/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/NEV_AKE_2048_769_C"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "NEV_AKE_512_1409": {
+      "replace": {
+        "src/NEV_AKE_512_1409/symmetrics/auxfunc.c": "glue/auxfunc.c",
+        "src/NEV_AKE_512_1409/kat_test/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/NEV_AKE_512_1409"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "NEV_AKE_1024_1409": {
+      "replace": {
+        "src/NEV_AKE_1024_1409/symmetrics/auxfunc.c": "glue/auxfunc.c",
+        "src/NEV_AKE_1024_1409/kat_test/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/NEV_AKE_1024_1409"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "NEV_AKE_2048_1409": {
+      "replace": {
+        "src/NEV_AKE_2048_1409/symmetrics/auxfunc.c": "glue/auxfunc.c",
+        "src/NEV_AKE_2048_1409/kat_test/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/NEV_AKE_2048_1409"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "NEV_AKE_512_769": {
+      "replace": {
+        "src/NEV_AKE_512_769/symmetrics/auxfunc.c": "glue/auxfunc.c",
+        "src/NEV_AKE_512_769/kat_test/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/NEV_AKE_512_769"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "NEV_AKE_1024_769": {
+      "replace": {
+        "src/NEV_AKE_1024_769/symmetrics/auxfunc.c": "glue/auxfunc.c",
+        "src/NEV_AKE_1024_769/kat_test/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/NEV_AKE_1024_769"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    },
+    "NEV_AKE_2048_769": {
+      "replace": {
+        "src/NEV_AKE_2048_769/symmetrics/auxfunc.c": "glue/auxfunc.c",
+        "src/NEV_AKE_2048_769/kat_test/drng.c": "glue/drng.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "contracts/NEV_AKE_2048_769"
+      ],
+      "defines": [
+        "-DPQF_COMPAT_ZERO_H"
+      ]
+    }
+  }
+}

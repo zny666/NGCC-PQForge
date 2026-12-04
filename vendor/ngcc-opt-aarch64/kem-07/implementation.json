@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "kem-07",
+  "parameters": [
+    "BRQC-128",
+    "BRQC-256",
+    "BRQC-512"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "BRQC-128": {
+      "replace": {
+        "src/BRQC-128/drng.c": "glue/BRQC-128/drng.c",
+        "src/BRQC-128/auxfunc.c": "glue/BRQC-128/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "BRQC-256": {
+      "replace": {
+        "src/BRQC-256/drng.c": "glue/BRQC-256/drng.c",
+        "src/BRQC-256/auxfunc.c": "glue/BRQC-256/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "BRQC-512": {
+      "replace": {
+        "src/BRQC-512/drng.c": "glue/BRQC-512/drng.c",
+        "src/BRQC-512/auxfunc.c": "glue/BRQC-512/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}
