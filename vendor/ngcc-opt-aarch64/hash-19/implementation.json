@@ -13,7 +13,8 @@
     "asm/mofang.S"
   ],
   "required_features": [
-    "AdvSIMD"
+    "AdvSIMD",
+    "FEAT_SHA3"
   ],
   "overrides": {
     "MoFang-256": {

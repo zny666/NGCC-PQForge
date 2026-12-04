@@ -59,9 +59,11 @@ def run(identity, label, module, output):
         lengths.update(range(boundary*8-9,boundary*8+10))
     lengths.update((56*8,127*8,255*8,1024*8))
     records = []
+    hash_overlap_checks = 0
     output_widths = [digest_bits]
     if identity == "hash-08" or (identity == "hash-19" and "XOF" in label):
-        output_widths += [1,7,8,255,256,257,511,512,513,1024,2048]
+        output_widths += [1,7,8,255,256,257,511,512,513,767,768,769,
+                          1024,1535,1536,1537,2048]
     elif "XOF" in label:
         output_widths += [8,256,1024,2048]
     for bits in sorted(lengths):
@@ -79,6 +81,23 @@ def run(identity, label, module, output):
                 assert results[0] == results[1], (identity,label,bits,outbits,offset)
                 assert bytes(input_buf) == before, "input modified"
                 records.append(hashlib.sha256(results[1][1]).hexdigest())
+                if identity == "hash-19" and offset == 0:
+                    # Hash-level input is fully copied before any digest write.
+                    for delta in (-7, 0, 7):
+                        msg_start = 32 + max(0, -delta)
+                        out_start = msg_start + delta
+                        end = max(msg_start + len(data), out_start + size)
+                        for fn in functions:
+                            overlap = (U8 * (end + 32))(*([0xA5] * (end + 32)))
+                            address = C.addressof(overlap)
+                            C.memmove(address + msg_start, data, len(data))
+                            wanted = bytearray(bytes(overlap))
+                            wanted[out_start:out_start+size] = results[0][1]
+                            rc = fn(outbits, C.c_void_p(address + msg_start), bits,
+                                    C.c_void_p(address + out_start))
+                            assert (rc, bytes(overlap)) == (results[0][0], bytes(wanted)), (
+                                label, bits, outbits, delta, "hash overlap/guard")
+                            hash_overlap_checks += 1
     # Primitive reference includes original source, never modifies the baseline.
     primitive_source = CACHE / "reference" / identity / f"{label}.c"
     scalar = output / "scalar.dylib"
@@ -153,9 +172,14 @@ def run(identity, label, module, output):
                         got,want=buffers[:1],expected[:1]
                     for a,b in zip(got,want):
                         assert check_guard(a[0],offset,72)==check_guard(b[0],offset,72),(label,alias,trial)
+                    assert check_guard(buffers[2][0],offset,144) == data[2], "message key modified"
+                    if dbl and not alias:
+                        for i in range(2):
+                            assert check_guard(buffers[i][0],offset,72) == data[i], "DBL input modified"
                     primitive_checks+=1
     receipt={"status":"pass","id":identity,"parameter":label,
-             "hash_checks":len(records),"primitive_checks":primitive_checks,
+             "hash_checks":len(records),"hash_overlap_checks":hash_overlap_checks,
+             "primitive_checks":primitive_checks,
              "output_sha256":hashlib.sha256("".join(records).encode()).hexdigest(),
              "inputs_sha256":{str(p):sha(p) for p in (
                  baseline,module,primitive_source,Path(__file__),scalar)},
