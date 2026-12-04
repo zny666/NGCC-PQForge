@@ -7,7 +7,8 @@
     "BRQC-512"
   ],
   "required_features": [
-    "FEAT_SHA3"
+    "FEAT_SHA3",
+    "FEAT_PMULL"
   ],
   "assembly": [
     "asm/sm3.S"
@@ -16,7 +17,8 @@
     "BRQC-128": {
       "replace": {
         "src/BRQC-128/drng.c": "glue/BRQC-128/drng.c",
-        "src/BRQC-128/auxfunc.c": "glue/BRQC-128/auxfunc.c"
+        "src/BRQC-128/auxfunc.c": "glue/BRQC-128/auxfunc.c",
+        "src/rbc-127/rbc_elt.c": "glue/BRQC-128/rbc_elt.c"
       },
       "add": [],
       "include_dirs": [],
@@ -25,7 +27,8 @@
     "BRQC-256": {
       "replace": {
         "src/BRQC-256/drng.c": "glue/BRQC-256/drng.c",
-        "src/BRQC-256/auxfunc.c": "glue/BRQC-256/auxfunc.c"
+        "src/BRQC-256/auxfunc.c": "glue/BRQC-256/auxfunc.c",
+        "src/rbc-163/rbc_elt.c": "glue/BRQC-256/rbc_elt.c"
       },
       "add": [],
       "include_dirs": [],
@@ -34,7 +37,8 @@
     "BRQC-512": {
       "replace": {
         "src/BRQC-512/drng.c": "glue/BRQC-512/drng.c",
-        "src/BRQC-512/auxfunc.c": "glue/BRQC-512/auxfunc.c"
+        "src/BRQC-512/auxfunc.c": "glue/BRQC-512/auxfunc.c",
+        "src/rbc-229/rbc_elt.c": "glue/BRQC-512/rbc_elt.c"
       },
       "add": [],
       "include_dirs": [],
