@@ -233,6 +233,9 @@ int hash_MDPH(int output_len_bits, const unsigned char *input, uint64_t input_le
         if(t == blocks - 1){
             in_g[2][2] ^= 2;
         }
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+        memcpy(in_m, padded_input + t * 144, sizeof(in_m));
+#else
         memset(in_m, 0, sizeof(in_m));
         for (int i = 0; i < 3; i ++){
             for (int j = 0; j < 3; j ++){
@@ -246,6 +249,7 @@ int hash_MDPH(int output_len_bits, const unsigned char *input, uint64_t input_le
                 }
             }
         }
+#endif
         MoFang_BC_2_DBL(in_g, in_h, in_m, out_g, out_h);
         for (int i = 0; i < 3; i ++){
             for (int j = 0; j < 3; j ++){

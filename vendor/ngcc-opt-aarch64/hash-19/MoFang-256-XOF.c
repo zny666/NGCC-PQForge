@@ -216,6 +216,9 @@ int hash_MDP(int output_len_bits, const unsigned char *input, uint64_t input_len
         if(t == blocks - 1){
             state[2][2] ^= 1;
         }
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+        memcpy(K, padded_input + t * 144, sizeof(K));
+#else
         memset(K, 0, sizeof(K));
         for (int i = 0; i < 3; i ++){
             for (int j = 0; j < 3; j ++){
@@ -229,6 +232,7 @@ int hash_MDP(int output_len_bits, const unsigned char *input, uint64_t input_len
                 }
             }
         }
+#endif
         MoFang_BC_1_DM(state, K);
 
     }
