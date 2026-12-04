@@ -7,7 +7,8 @@
     "Mithril-512"
   ],
   "assembly": [
-    "asm/sm3.S"
+    "asm/sm3.S",
+    "asm/poly32.S"
   ],
   "required_features": [
     "AdvSIMD",
@@ -17,7 +18,8 @@
     "Mithril-128": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "arith/poly.c": "poly_asm.c"
       },
       "include_dirs": [
         "."
@@ -26,7 +28,8 @@
     "Mithril-256": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "arith/poly.c": "poly_asm.c"
       },
       "include_dirs": [
         "."
@@ -35,7 +38,8 @@
     "Mithril-512": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "arith/poly.c": "poly_asm.c"
       },
       "include_dirs": [
         "."

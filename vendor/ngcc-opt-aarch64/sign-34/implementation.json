@@ -10,13 +10,16 @@
     "FEAT_SHA3"
   ],
   "assembly": [
-    "asm/sm3.S"
+    "asm/sm3.S",
+    "asm/ntt.S"
   ],
   "overrides": {
     "yuanyang-512": {
       "replace": {
         "src/yuanyang-512/auxfunc.c": "glue/yuanyang-512/auxfunc.c",
-        "src/yuanyang-512/drng.c": "glue/yuanyang-512/drng.c"
+        "src/yuanyang-512/drng.c": "glue/yuanyang-512/drng.c",
+        "src/yuanyang-512/ntt.c": "glue/yuanyang-512/ntt.c",
+        "src/yuanyang-512/sign_ntt.c": "glue/yuanyang-512/sign_ntt.c"
       },
       "add": [],
       "include_dirs": [],
@@ -25,7 +28,9 @@
     "yuanyang-1024": {
       "replace": {
         "src/yuanyang-1024/auxfunc.c": "glue/yuanyang-1024/auxfunc.c",
-        "src/yuanyang-1024/drng.c": "glue/yuanyang-1024/drng.c"
+        "src/yuanyang-1024/drng.c": "glue/yuanyang-1024/drng.c",
+        "src/yuanyang-1024/ntt.c": "glue/yuanyang-1024/ntt.c",
+        "src/yuanyang-1024/sign_ntt.c": "glue/yuanyang-1024/sign_ntt.c"
       },
       "add": [],
       "include_dirs": [],
@@ -34,7 +39,9 @@
     "yuanyang-2048": {
       "replace": {
         "src/yuanyang-2048/auxfunc.c": "glue/yuanyang-2048/auxfunc.c",
-        "src/yuanyang-2048/drng.c": "glue/yuanyang-2048/drng.c"
+        "src/yuanyang-2048/drng.c": "glue/yuanyang-2048/drng.c",
+        "src/yuanyang-2048/ntt.c": "glue/yuanyang-2048/ntt.c",
+        "src/yuanyang-2048/sign_ntt.c": "glue/yuanyang-2048/sign_ntt.c"
       },
       "add": [],
       "include_dirs": [],
