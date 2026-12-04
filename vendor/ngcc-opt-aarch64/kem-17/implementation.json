@@ -16,8 +16,10 @@
   "overrides": {
     "hep-qc-1": {
       "replace": {
+        "../../common/symmetric.c": "glue/hep-qc-1/symmetric.c",
         "../api/drng.c": "glue/hep-qc-1/drng.c",
-        "../api/auxfunc.c": "glue/hep-qc-1/auxfunc.c"
+        "../api/auxfunc.c": "glue/hep-qc-1/auxfunc.c",
+        "../../common/code.c": "glue/hep-qc-1/code.c"
       },
       "add": [],
       "include_dirs": [],
@@ -25,8 +27,10 @@
     },
     "hep-qc-3": {
       "replace": {
+        "../../common/symmetric.c": "glue/hep-qc-3/symmetric.c",
         "../api/drng.c": "glue/hep-qc-3/drng.c",
-        "../api/auxfunc.c": "glue/hep-qc-3/auxfunc.c"
+        "../api/auxfunc.c": "glue/hep-qc-3/auxfunc.c",
+        "../../common/code.c": "glue/hep-qc-3/code.c"
       },
       "add": [],
       "include_dirs": [],
@@ -34,8 +38,10 @@
     },
     "hep-qc-5": {
       "replace": {
+        "../../common/symmetric.c": "glue/hep-qc-5/symmetric.c",
         "../api/drng.c": "glue/hep-qc-5/drng.c",
-        "../api/auxfunc.c": "glue/hep-qc-5/auxfunc.c"
+        "../api/auxfunc.c": "glue/hep-qc-5/auxfunc.c",
+        "../../common/code.c": "glue/hep-qc-5/code.c"
       },
       "add": [],
       "include_dirs": [],
@@ -43,8 +49,10 @@
     },
     "hep-qc-7": {
       "replace": {
+        "../../common/symmetric.c": "glue/hep-qc-7/symmetric.c",
         "../api/drng.c": "glue/hep-qc-7/drng.c",
-        "../api/auxfunc.c": "glue/hep-qc-7/auxfunc.c"
+        "../api/auxfunc.c": "glue/hep-qc-7/auxfunc.c",
+        "../../common/code.c": "glue/hep-qc-7/code.c"
       },
       "add": [],
       "include_dirs": [],

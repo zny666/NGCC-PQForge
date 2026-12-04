@@ -8,10 +8,14 @@
     "MAMBA-Viper-384",
     "MAMBA-Viper-512"
   ],
-  "assembly": ["asm/toom_neon.S", "asm/interpolate_neon.S"],
-  "required_features": ["AdvSIMD"],
+  "assembly": ["asm/toom_neon.S", "asm/interpolate_neon.S", "asm/sm3.S"],
+  "required_features": ["AdvSIMD", "FEAT_SHA3"],
   "default": {
-    "replace": {"/viper_arith.c": "arith_bridge.c"},
+    "replace": {
+      "/viper_arith.c": "arith_bridge.c",
+      "/auxfunc.c": "auxfunc_asm.c",
+      "/drng.c": "drng_asm.c"
+    },
     "include_dirs": ["."]
   }
 }
