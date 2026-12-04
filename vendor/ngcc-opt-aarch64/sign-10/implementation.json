@@ -16,7 +16,8 @@
     "Facto-DSA-128": {
       "replace": {
         "src/Facto-DSA-128/auxfunc.c": "glue/Facto-DSA-128/auxfunc.c",
-        "src/Facto-DSA-128/drng.c": "glue/Facto-DSA-128/drng.c"
+        "src/Facto-DSA-128/drng.c": "glue/Facto-DSA-128/drng.c",
+        "src/Facto-DSA-128/SIG_AlgorithmInstance.c": "glue/Facto-DSA-128/sig.c"
       },
       "add": [],
       "include_dirs": [],
@@ -25,7 +26,8 @@
     "Facto-DSA-256": {
       "replace": {
         "src/Facto-DSA-256/auxfunc.c": "glue/Facto-DSA-256/auxfunc.c",
-        "src/Facto-DSA-256/drng.c": "glue/Facto-DSA-256/drng.c"
+        "src/Facto-DSA-256/drng.c": "glue/Facto-DSA-256/drng.c",
+        "src/Facto-DSA-256/SIG_AlgorithmInstance.c": "glue/Facto-DSA-256/sig.c"
       },
       "add": [],
       "include_dirs": [],
@@ -34,7 +36,8 @@
     "Facto-DSA-512": {
       "replace": {
         "src/Facto-DSA-512/auxfunc.c": "glue/Facto-DSA-512/auxfunc.c",
-        "src/Facto-DSA-512/drng.c": "glue/Facto-DSA-512/drng.c"
+        "src/Facto-DSA-512/drng.c": "glue/Facto-DSA-512/drng.c",
+        "src/Facto-DSA-512/SIG_AlgorithmInstance.c": "glue/Facto-DSA-512/sig.c"
       },
       "add": [],
       "include_dirs": [],
