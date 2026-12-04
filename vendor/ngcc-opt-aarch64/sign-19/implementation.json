@@ -73,9 +73,14 @@
     "Phoenix-SHAKE-256f": {
       "replace": {
         "../api/drng.c": "glue/Phoenix-SHAKE-256f/drng.c",
-        "../api/auxfunc.c": "glue/Phoenix-SHAKE-256f/auxfunc.c"
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-256f/auxfunc.c",
+        "hash_shake.c": "glue/phoenix-shake/hash.c",
+        "fips202.c": "glue/phoenix-shake/fips202.c",
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
       },
-      "add": [],
+      "add": [
+        "asm/keccak.S"
+      ],
       "include_dirs": [],
       "defines": []
     },
