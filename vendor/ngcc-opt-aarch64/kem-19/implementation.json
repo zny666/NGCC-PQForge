@@ -15,13 +15,18 @@
     "FEAT_SHA3"
   ],
   "assembly": [
-    "asm/sm3.S"
+    "asm/sm3.S",
+    "asm/keccak.S"
   ],
   "overrides": {
     "Lore-SHAKE-L1": {
       "replace": {
         "src/Lore-SHAKE-L1/drng.c": "glue/Lore-SHAKE-L1/drng.c",
-        "../api/auxfunc.c": "glue/Lore-SHAKE-L1/auxfunc.c"
+        "../api/auxfunc.c": "glue/Lore-SHAKE-L1/auxfunc.c",
+        "src/Lore-SHAKE-L1/fips202.c": "glue/fips202.c",
+        "src/Lore-SHAKE-L1/ntt.c": "glue/ntt.c",
+        "src/Lore-SHAKE-L1/poly.c": "glue/Lore-SHAKE-L1/poly.c",
+        "src/Lore-SHAKE-L1/toomcook.c": "glue/toomcook.c"
       },
       "add": [],
       "include_dirs": [],
@@ -30,7 +35,11 @@
     "Lore-SHAKE-L2": {
       "replace": {
         "src/Lore-SHAKE-L2/drng.c": "glue/Lore-SHAKE-L2/drng.c",
-        "../api/auxfunc.c": "glue/Lore-SHAKE-L2/auxfunc.c"
+        "../api/auxfunc.c": "glue/Lore-SHAKE-L2/auxfunc.c",
+        "src/Lore-SHAKE-L2/fips202.c": "glue/fips202.c",
+        "src/Lore-SHAKE-L2/ntt.c": "glue/ntt.c",
+        "src/Lore-SHAKE-L2/poly.c": "glue/Lore-SHAKE-L2/poly.c",
+        "src/Lore-SHAKE-L2/toomcook.c": "glue/toomcook.c"
       },
       "add": [],
       "include_dirs": [],
@@ -39,7 +48,11 @@
     "Lore-SHAKE-L3": {
       "replace": {
         "src/Lore-SHAKE-L3/drng.c": "glue/Lore-SHAKE-L3/drng.c",
-        "../api/auxfunc.c": "glue/Lore-SHAKE-L3/auxfunc.c"
+        "../api/auxfunc.c": "glue/Lore-SHAKE-L3/auxfunc.c",
+        "src/Lore-SHAKE-L3/fips202.c": "glue/fips202.c",
+        "src/Lore-SHAKE-L3/ntt.c": "glue/ntt.c",
+        "src/Lore-SHAKE-L3/poly.c": "glue/Lore-SHAKE-L3/poly.c",
+        "src/Lore-SHAKE-L3/toomcook.c": "glue/toomcook.c"
       },
       "add": [],
       "include_dirs": [],
@@ -48,7 +61,11 @@
     "Lore-SHAKE-L4": {
       "replace": {
         "src/Lore-SHAKE-L4/drng.c": "glue/Lore-SHAKE-L4/drng.c",
-        "../api/auxfunc.c": "glue/Lore-SHAKE-L4/auxfunc.c"
+        "../api/auxfunc.c": "glue/Lore-SHAKE-L4/auxfunc.c",
+        "src/Lore-SHAKE-L4/fips202.c": "glue/fips202.c",
+        "src/Lore-SHAKE-L4/ntt.c": "glue/ntt.c",
+        "src/Lore-SHAKE-L4/poly.c": "glue/Lore-SHAKE-L4/poly.c",
+        "src/Lore-SHAKE-L4/toomcook.c": "glue/toomcook.c"
       },
       "add": [],
       "include_dirs": [],
@@ -57,37 +74,73 @@
     "Lore-SM3-L1": {
       "replace": {
         "src/Lore-SM3-L1/drng.c": "glue/Lore-SM3-L1/drng.c",
-        "src/Lore-SM3-L1/auxfunc.c": "glue/Lore-SM3-L1/auxfunc.c"
+        "src/Lore-SM3-L1/auxfunc.c": "glue/Lore-SM3-L1/auxfunc.c",
+        "src/Lore-SM3-L1/lore_sm3_wrapper.c": "glue/lore_sm3_wrapper.c",
+        "src/Lore-SM3-L1/ntt.c": "glue/ntt.c",
+        "src/Lore-SM3-L1/poly.c": "glue/Lore-SM3-L1/poly.c",
+        "src/Lore-SM3-L1/toomcook.c": "glue/toomcook.c"
       },
-      "add": [],
-      "include_dirs": [],
-      "defines": []
+      "add": [
+        "glue/sm3_batch.c"
+      ],
+      "include_dirs": [
+        "glue"
+      ],
+      "defines": [
+        "-DPQF_NTT_EXTERNAL_FQMUL"
+      ]
     },
     "Lore-SM3-L2": {
       "replace": {
         "src/Lore-SM3-L2/drng.c": "glue/Lore-SM3-L2/drng.c",
-        "src/Lore-SM3-L2/auxfunc.c": "glue/Lore-SM3-L2/auxfunc.c"
+        "src/Lore-SM3-L2/auxfunc.c": "glue/Lore-SM3-L2/auxfunc.c",
+        "src/Lore-SM3-L2/lore_sm3_wrapper.c": "glue/lore_sm3_wrapper.c",
+        "src/Lore-SM3-L2/ntt.c": "glue/ntt.c",
+        "src/Lore-SM3-L2/poly.c": "glue/Lore-SM3-L2/poly.c",
+        "src/Lore-SM3-L2/toomcook.c": "glue/toomcook.c"
       },
-      "add": [],
-      "include_dirs": [],
-      "defines": []
+      "add": [
+        "glue/sm3_batch.c"
+      ],
+      "include_dirs": [
+        "glue"
+      ],
+      "defines": [
+        "-DPQF_NTT_EXTERNAL_FQMUL"
+      ]
     },
     "Lore-SM3-L3": {
       "replace": {
         "src/Lore-SM3-L3/drng.c": "glue/Lore-SM3-L3/drng.c",
-        "src/Lore-SM3-L3/auxfunc.c": "glue/Lore-SM3-L3/auxfunc.c"
+        "src/Lore-SM3-L3/auxfunc.c": "glue/Lore-SM3-L3/auxfunc.c",
+        "src/Lore-SM3-L3/sm3_xof.c": "glue/sm3_xof.c",
+        "src/Lore-SM3-L3/ntt.c": "glue/ntt.c",
+        "src/Lore-SM3-L3/poly.c": "glue/Lore-SM3-L3/poly.c",
+        "src/Lore-SM3-L3/toomcook.c": "glue/toomcook.c"
       },
-      "add": [],
-      "include_dirs": [],
+      "add": [
+        "glue/sm3_batch.c"
+      ],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Lore-SM3-L4": {
       "replace": {
         "src/Lore-SM3-L4/drng.c": "glue/Lore-SM3-L4/drng.c",
-        "src/Lore-SM3-L4/auxfunc.c": "glue/Lore-SM3-L4/auxfunc.c"
+        "src/Lore-SM3-L4/auxfunc.c": "glue/Lore-SM3-L4/auxfunc.c",
+        "src/Lore-SM3-L4/sm3_xof.c": "glue/sm3_xof.c",
+        "src/Lore-SM3-L4/ntt.c": "glue/ntt.c",
+        "src/Lore-SM3-L4/poly.c": "glue/Lore-SM3-L4/poly.c",
+        "src/Lore-SM3-L4/toomcook.c": "glue/toomcook.c"
       },
-      "add": [],
-      "include_dirs": [],
+      "add": [
+        "glue/sm3_batch.c"
+      ],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     }
   }

@@ -15,6 +15,7 @@ other purposes.
 #include <string.h>
 #include <stdlib.h>
 #include "auxfunc.h"
+#include "../sm3_batch.h"
 
 #define L1 512
 #define L2 256
@@ -428,50 +429,5 @@ int pseudohash(int digest_len_bits, const unsigned char *msg, unsigned long long
 // GB/T 32918.4-2016 Section 5.4.3
 int pseudoXOF(unsigned long long output_len_bits, const unsigned char *msg, unsigned long long msg_len_bits, unsigned char *output)
 {
-	unsigned int ct = 1;
-	unsigned char *cascade_msg_ct;
-	cascade_msg_ct = (unsigned char *)malloc((msg_len_bits + 7) / 8 + 4);
-	if (cascade_msg_ct == NULL)
-	{
-		fprintf(stderr, "ERROR: Memory allocation failed at %s, line %d. \n", __FILE__, __LINE__);
-		return MEMORY_ALLOCATION_FAILED;
-	}
-	unsigned char *K;
-	K = (unsigned char *)malloc((output_len_bits + 255) / 8);
-	if (K == NULL)
-	{
-		fprintf(stderr, "ERROR: Memory allocation failed at %s, line %d. \n", __FILE__, __LINE__);
-		return MEMORY_ALLOCATION_FAILED;
-	}
-
-	for (unsigned int i = 0; i < (output_len_bits + 255) / 256; i++)
-	{
-		memcpy(cascade_msg_ct, msg, (msg_len_bits + 7) / 8);
-		if (msg_len_bits % 8 == 0)
-		{
-			cascade_msg_ct[(msg_len_bits + 7) / 8] = ct >> 24;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 1] = (ct & 0xffffff) >> 16;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 2] = (ct & 0xffff) >> 8;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 3] = ct & 0xff;
-		}
-		else
-		{
-			normalize(cascade_msg_ct, msg_len_bits);
-			cascade_msg_ct[(msg_len_bits + 7) / 8 - 1] = cascade_msg_ct[(msg_len_bits + 7) / 8 - 1] ^ (ct >> (32 - (8 - (msg_len_bits % 8))));
-			cascade_msg_ct[(msg_len_bits + 7) / 8] = ((ct << (8 - (msg_len_bits % 8))) & 0xffffffff) >> 24;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 1] = ((ct << (16 - (msg_len_bits % 8))) & 0xffffffff) >> 24;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 2] = ((ct << (24 - (msg_len_bits % 8))) & 0xffffffff) >> 24;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 3] = ((ct << (32 - (msg_len_bits % 8))) & 0xffffffff) >> 24;
-		}
-		sm3_bit(cascade_msg_ct, msg_len_bits + 32, K + i * 32);
-		ct++;
-	}
-	memcpy(output, K, (output_len_bits + 7) / 8);
-	free(cascade_msg_ct);
-	free(K);
-	if (output_len_bits % 256 != 0)
-	{
-		normalize(output, output_len_bits);
-	}
-	return XOF_SUCCESS;
+	return pqf_pseudoXOF_bits(output_len_bits, msg, msg_len_bits, output);
 }
