@@ -5,6 +5,13 @@
 .globl SYM(pqf_sm3_compress4)
 SYM(pqf_sm3_compress4):
     trace_call SYM(pqf_sm3_vector_calls)
+#ifdef __APPLE__
+    adrp x2, Lpqf_sm3_tj@PAGE
+    add x2, x2, Lpqf_sm3_tj@PAGEOFF
+#else
+    adrp x2, Lpqf_sm3_tj
+    add x2, x2, :lo12:Lpqf_sm3_tj
+#endif
     sub sp, sp, #64
     stp d8, d9, [sp]
     stp d10, d11, [sp, #16]
@@ -32,39 +39,28 @@ SYM(pqf_sm3_compress4):
         rol v17, \x13, 7, v18
         eor3 \w4\().16b, v16.16b, v17.16b, \x6\().16b
     .endif
-    .if rj < 16
-        .set rt, 0x79cc4519
-    .else
-        .set rt, 0x7a879d8a
-    .endif
-    .set rtj, ((rt << (rj%32)) | (rt >> ((32-(rj%32))%32))) & 0xffffffff
-    movz w4, #(rtj & 65535)
-    movk w4, #((rtj >> 16) & 65535), lsl #16
-    dup v16.4s, w4
+    ld1r {v16.4s}, [x2], #4
+    add v16.4s, v16.4s, \e\().4s    /* T + E before rol12(A) */
     rol v17, \a, 12, v18
     add v16.4s, v16.4s, v17.4s
-    add v16.4s, v16.4s, \e\().4s
     rol v19, v16, 7, v18
     eor v17.16b, v17.16b, v19.16b
     .if rj < 16
         eor3 v20.16b, \a\().16b, \b\().16b, \c\().16b
         eor3 v21.16b, \e\().16b, \f\().16b, \g\().16b
     .else
-        eor v20.16b, \b\().16b, \c\().16b
-        and v20.16b, v20.16b, \a\().16b
-        and v22.16b, \b\().16b, \c\().16b
-        eor v20.16b, v20.16b, v22.16b
-        eor v21.16b, \f\().16b, \g\().16b
-        and v21.16b, v21.16b, \e\().16b
-        eor v21.16b, v21.16b, \g\().16b
+        eor v20.16b, \a\().16b, \c\().16b
+        bsl v20.16b, \b\().16b, \c\().16b
+        mov v21.16b, \e\().16b
+        bsl v21.16b, \f\().16b, \g\().16b
     .endif
     eor v23.16b, \w\().16b, \w4\().16b
     add v20.4s, v20.4s, \d\().4s
-    add v20.4s, v20.4s, v17.4s
-    add \d\().4s, v20.4s, v23.4s
+    add v20.4s, v20.4s, v23.4s      /* D + W' before SS2 */
+    add \d\().4s, v20.4s, v17.4s    /* only one add after SS2 */
     add v21.4s, v21.4s, \h\().4s
-    add v21.4s, v21.4s, v19.4s
-    add v21.4s, v21.4s, \w\().4s
+    add v21.4s, v21.4s, \w\().4s    /* H + W before SS1 */
+    add v21.4s, v21.4s, v19.4s      /* only one add after SS1 */
     rol v16, \b, 9, v18
     mov \b\().16b, v16.16b
     rol v16, \f, 19, v18
@@ -115,3 +111,22 @@ SYM(pqf_sm3_compress4):
     ldp d14, d15, [sp, #48]
     add sp, sp, #64
     ret
+/* Tj = T_j rotated left by (j mod 32), one word per round. */
+.p2align 4
+Lpqf_sm3_tj:
+    .long 0x79cc4519, 0xf3988a32, 0xe7311465, 0xce6228cb
+    .long 0x9cc45197, 0x3988a32f, 0x7311465e, 0xe6228cbc
+    .long 0xcc451979, 0x988a32f3, 0x311465e7, 0x6228cbce
+    .long 0xc451979c, 0x88a32f39, 0x11465e73, 0x228cbce6
+    .long 0x9d8a7a87, 0x3b14f50f, 0x7629ea1e, 0xec53d43c
+    .long 0xd8a7a879, 0xb14f50f3, 0x629ea1e7, 0xc53d43ce
+    .long 0x8a7a879d, 0x14f50f3b, 0x29ea1e76, 0x53d43cec
+    .long 0xa7a879d8, 0x4f50f3b1, 0x9ea1e762, 0x3d43cec5
+    .long 0x7a879d8a, 0xf50f3b14, 0xea1e7629, 0xd43cec53
+    .long 0xa879d8a7, 0x50f3b14f, 0xa1e7629e, 0x43cec53d
+    .long 0x879d8a7a, 0x0f3b14f5, 0x1e7629ea, 0x3cec53d4
+    .long 0x79d8a7a8, 0xf3b14f50, 0xe7629ea1, 0xcec53d43
+    .long 0x9d8a7a87, 0x3b14f50f, 0x7629ea1e, 0xec53d43c
+    .long 0xd8a7a879, 0xb14f50f3, 0x629ea1e7, 0xc53d43ce
+    .long 0x8a7a879d, 0x14f50f3b, 0x29ea1e76, 0x53d43cec
+    .long 0xa7a879d8, 0x4f50f3b1, 0x9ea1e762, 0x3d43cec5

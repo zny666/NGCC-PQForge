@@ -18,30 +18,27 @@ _Static_assert(N_SM_16_RES == 2 * N_SM_16 - 1, "Exact accumulator stride");
 
 void poly_TC_evaluate(uint16_t out[3][3][N_SM_16], const poly *in)
 {
-    /* The reference stages all input before writing evaluations. */
-    poly snapshot = *in;
-    pqf_scabbard_eval(&out[0][0][0], snapshot.coeffs, N_SM_16);
+    /* The evaluation buffer never aliases the source polynomial. */
+    pqf_scabbard_eval(&out[0][0][0], in->coeffs, N_SM_16);
 }
 
 void poly_TC_pointwise_acc(uint16_t acc[3][3][N_SM_16_RES],
                            const uint16_t a[3][3][N_SM_16],
                            const uint16_t b[3][3][N_SM_16])
 {
-    uint16_t product[2 * N_SM_16];
+#if SCABBARD_N == 64
+    pqf_scabbard_pointacc16(&acc[0][0][0], &a[0][0][0], &b[0][0][0]);
+#else
     for (unsigned j = 0; j < 3; ++j) {
         for (unsigned k = 0; k < 3; ++k) {
-#if SCABBARD_N == 64
-            pqf_scabbard_conv16(product, a[j][k], b[j][k]);
-#elif SCABBARD_N == 128
-            pqf_scabbard_conv32(product, a[j][k], b[j][k]);
+#if SCABBARD_N == 128
+            pqf_scabbard_rollrow32(&acc[j][k][0], &a[j][k][0], &b[j][k][0]);
 #else
-            pqf_scabbard_conv64(product, a[j][k], b[j][k]);
+            pqf_scabbard_rollrow64(&acc[j][k][0], &a[j][k][0], &b[j][k][0]);
 #endif
-            /* Donor convolution overwrites 2*m entries, whereas acc adds
-             * exactly 2*m-1 entries with no padding between the nine streams. */
-            pqf_scabbard_add(acc[j][k], product, N_SM_16_RES);
         }
     }
+#endif
 }
 
 void poly_TC_interpolate(poly *out,

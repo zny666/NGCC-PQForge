@@ -16,7 +16,10 @@
     "FLIT128_REF": {
       "replace": {
         "src/FLIT128_REF/auxfunc.c": "glue/FLIT128_REF/auxfunc.c",
-        "src/FLIT128_REF/drng.c": "glue/FLIT128_REF/drng.c"
+        "src/FLIT128_REF/drng.c": "glue/FLIT128_REF/drng.c",
+        "src/FLIT128_REF/ntt.c": "glue/FLIT128_REF/ntt.c",
+        "src/FLIT128_REF/poly.c": "glue/FLIT128_REF/poly.c",
+        "src/FLIT128_REF/decode.c": "glue/FLIT128_REF/decode.c"
       },
       "add": [],
       "include_dirs": [],
@@ -25,7 +28,10 @@
     "FLIT256_REF": {
       "replace": {
         "src/FLIT256_REF/auxfunc.c": "glue/FLIT256_REF/auxfunc.c",
-        "src/FLIT256_REF/drng.c": "glue/FLIT256_REF/drng.c"
+        "src/FLIT256_REF/drng.c": "glue/FLIT256_REF/drng.c",
+        "src/FLIT256_REF/ntt.c": "glue/FLIT256_REF/ntt.c",
+        "src/FLIT256_REF/poly.c": "glue/FLIT256_REF/poly.c",
+        "src/FLIT256_REF/decode.c": "glue/FLIT256_REF/decode.c"
       },
       "add": [],
       "include_dirs": [],
@@ -34,7 +40,10 @@
     "FLIT512_REF": {
       "replace": {
         "src/FLIT512_REF/auxfunc.c": "glue/FLIT512_REF/auxfunc.c",
-        "src/FLIT512_REF/drng.c": "glue/FLIT512_REF/drng.c"
+        "src/FLIT512_REF/drng.c": "glue/FLIT512_REF/drng.c",
+        "src/FLIT512_REF/ntt.c": "glue/FLIT512_REF/ntt.c",
+        "src/FLIT512_REF/poly.c": "glue/FLIT512_REF/poly.c",
+        "src/FLIT512_REF/decode.c": "glue/FLIT512_REF/decode.c"
       },
       "add": [],
       "include_dirs": [],
