@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate candidate-local arithmetic assembly and mechanical reference glue."""
 import json
+import itertools
 from pathlib import Path
 import re
 
@@ -97,7 +98,7 @@ def f1600(identity):
     put(identity, "asm/permutation.S", footer(a, 112))
 
 
-def eijen():
+def eijen_shuffled():
     a = ["#ifdef __APPLE__", "#define FN _pqf_eijen", "#else",
          "#define FN pqf_eijen", "#endif", ".text", ".p2align 4", ".globl FN",
          "FN:", "    sub sp, sp, #64"]
@@ -118,7 +119,10 @@ def eijen():
             a.append(f"    xar v{reg}.2d, v{reg}.2d, v19.2d, #{64-n}")
 
     a.append("    movi v19.2d, #0")
+    columns_start = len(a)
+    column_bodies = []
     for g in range(4):
+        start = len(a)
         u, b, c, d = range(g*4, g*4+4)
         r0, r1, r2, r3, r4, r5 = ((36, 54, 45, 44, 18, 9) if g < 2
                                   else (56, 46, 54, 34, 19, 51))
@@ -137,6 +141,11 @@ def eijen():
         a += [f"    add v{c}.2d, v{c}.2d, v{d}.2d",
               f"    eor v{b}.16b, v{b}.16b, v{c}.16b"]
         rot(b, r3)
+        column_bodies.append(a[start:])
+    # Each group has independent dependencies; issue matching operations across
+    # all four groups before advancing along any one group's dependency chain.
+    assert len({len(body) for body in column_bodies}) == 1
+    a[columns_start:] = [op for step in zip(*column_bodies) for op in step]
     sigma = list(range(32))
     for cycle in ([0,22,17,16,6,1], [2,29,28,18,13,12], [3,19],
                   [4,26,21,20,10,5], [7,23], [8,30,25,24,14,9], [11,27], [15,31]):
@@ -152,8 +161,13 @@ def eijen():
                 dst = dstbase + group*4 + word
                 src, lane = location(sigma[group*8+word], srcbase)
                 src2, lane2 = location(sigma[group*8+word+4], srcbase)
-                a.extend([f"    dup v{dst}.2d, v{src}.d[{lane}]",
-                          f"    ins v{dst}.d[1], v{src2}.d[{lane2}]"])
+                if src == src2 and (lane, lane2) == (0, 1):
+                    a.append(f"    mov v{dst}.16b, v{src}.16b")
+                elif (lane, lane2) == (1, 0):
+                    a.append(f"    ext v{dst}.16b, v{src}.16b, v{src2}.16b, #8")
+                else:
+                    a.extend([f"    dup v{dst}.2d, v{src}.d[{lane}]",
+                              f"    ins v{dst}.d[1], v{src2}.d[{lane2}]"])
     shuffle(0, 16)
     for g in range(4):
         u, b, c, d = range(16+g*4, 20+g*4)
@@ -170,6 +184,93 @@ def eijen():
         a.append(f"    ldp d{i}, d{i+1}, [sp, #{(i-8)*8}]")
     a += ["    add sp, sp, #64", "    ret"]
     put("hash-09", "asm/permutation.S", "\n".join(a)+"\n")
+
+
+def eijen():
+    """Fuse sigma/linear/sigma and alternate register banks across two rounds."""
+    a = vector_header("pqf_eijen")
+    for group in range(4):
+        a += [f"    add x3, x0, #{group * 64}",
+              f"    ld4 {{v{group * 4}.2d-v{group * 4 + 3}.2d}}, [x3]"]
+    a += ["    mov w4, #8", "L_eijen_round:"]
+    sigma = list(range(32))
+    for cycle in ([0,22,17,16,6,1], [2,29,28,18,13,12], [3,19],
+                  [4,26,21,20,10,5], [7,23], [8,30,25,24,14,9],
+                  [11,27], [15,31]):
+        for index, target in enumerate(cycle):
+            sigma[target] = cycle[(index + 1) % len(cycle)]
+
+    def location(word):
+        return (word // 8) * 4 + word % 4, (word % 8) // 4
+
+    def natural(pair):
+        left, right = map(location, pair)
+        return left[0] == right[0] and (left[1], right[1]) == (0, 1)
+
+    def cost(pair):
+        left, right = map(location, pair)
+        return 0 if natural(pair) else 1 if (left[1], right[1]) == (1, 0) else 2
+
+    for srcbase, dstbase in ((0, 16), (16, 0)):
+        rc0, rc1, zero = dstbase + 3, dstbase + 4, dstbase + 5
+        a += [f"    ld1r {{v{rc0}.2d}}, [x1], #8",
+              f"    ld1r {{v{rc1}.2d}}, [x2], #8",
+              f"    movi v{zero}.2d, #0"]
+        bodies = []
+        for group in range(4):
+            u, b, c, d = range(srcbase + group * 4, srcbase + group * 4 + 4)
+            r0,r1,r2,r3,r4,r5 = ((36,54,45,44,18,9) if group < 2 else
+                                (56,46,54,34,19,51))
+            bodies.append([
+                f"    add v{u}.2d, v{u}.2d, v{b}.2d",
+                f"    xar v{d}.2d, v{d}.2d, v{u}.2d, #{64-r0}",
+                f"    xar v{u}.2d, v{u}.2d, v{zero}.2d, #{64-r4}",
+                f"    eor v{u}.16b, v{u}.16b, v{rc0 if group < 2 else rc1}.16b",
+                f"    add v{c}.2d, v{c}.2d, v{d}.2d",
+                f"    xar v{b}.2d, v{b}.2d, v{c}.2d, #{64-r1}",
+                f"    xar v{c}.2d, v{c}.2d, v{zero}.2d, #{64-r5}",
+                f"    add v{u}.2d, v{u}.2d, v{b}.2d",
+                f"    xar v{d}.2d, v{d}.2d, v{u}.2d, #{64-r2}",
+                f"    add v{c}.2d, v{c}.2d, v{d}.2d",
+                f"    xar v{b}.2d, v{b}.2d, v{c}.2d, #{64-r3}",
+            ])
+        a.extend(op for step in zip(*bodies) for op in step)
+        scratch = dstbase + 15
+        for index in range(16):
+            group, word = divmod(index, 4)
+            words = [group * 8 + word, group * 8 + word + 4]
+            triples = [[sigma[(sigma[w] // 4) * 4 + j] for j in range(4)
+                        if j != sigma[w] % 4] for w in words]
+            pairs = min((list(zip(triples[0], perm))
+                         for perm in itertools.permutations(triples[1])),
+                        key=lambda pairs: sum(map(cost, pairs)))
+            # Every output has a direct vector operand and at most two EXT
+            # operands. The last destination temporarily reuses source v0,
+            # after all other outputs have consumed it.
+            direct = [srcbase + location(pair[0])[0] for pair in pairs if natural(pair)]
+            shuffled = [pair for pair in pairs if not natural(pair)]
+            assert direct and len(shuffled) in (1, 2)
+            target = dstbase + index if index < 15 else srcbase
+            assert index < 15 or all(location(w)[0] != 0 for pair in pairs for w in pair)
+            operands = []
+            for offset, pair in enumerate(shuffled):
+                left, right = map(location, pair)
+                assert (left[1], right[1]) == (1, 0)
+                reg = target if offset == 0 else scratch
+                a.append(f"    ext v{reg}.16b, v{srcbase+left[0]}.16b, "
+                         f"v{srcbase+right[0]}.16b, #8")
+                operands.append(reg)
+            operands += direct
+            assert len(operands) == 3
+            a.append(f"    eor3 v{target}.16b, v{operands[0]}.16b, "
+                     f"v{operands[1]}.16b, v{operands[2]}.16b")
+            if index == 15:
+                a.append(f"    mov v{scratch}.16b, v{target}.16b")
+    a += ["    subs w4, w4, #1", "    b.ne L_eijen_round"]
+    for group in range(4):
+        a += [f"    add x3, x0, #{group * 64}",
+              f"    st4 {{v{group * 4}.2d-v{group * 4 + 3}.2d}}, [x3]"]
+    put("hash-09", "asm/permutation.S", vector_footer(a))
 
 
 def feilian():
