@@ -7,16 +7,19 @@
     "BRA-512"
   ],
   "required_features": [
-    "FEAT_SHA3"
+    "FEAT_SHA3",
+    "FEAT_PMULL"
   ],
   "assembly": [
-    "asm/sm3.S"
+    "asm/sm3.S",
+    "asm/field.S"
   ],
   "overrides": {
     "BRA-128": {
       "replace": {
         "src/BRA-128/drng.c": "glue/BRA-128/drng.c",
-        "src/BRA-128/auxfunc.c": "glue/BRA-128/auxfunc.c"
+        "src/BRA-128/auxfunc.c": "glue/BRA-128/auxfunc.c",
+        "src/rbc-67/rbc_elt.c": "glue/BRA-128/rbc_elt.c"
       },
       "add": [],
       "include_dirs": [],
@@ -25,7 +28,8 @@
     "BRA-256": {
       "replace": {
         "src/BRA-256/drng.c": "glue/BRA-256/drng.c",
-        "src/BRA-256/auxfunc.c": "glue/BRA-256/auxfunc.c"
+        "src/BRA-256/auxfunc.c": "glue/BRA-256/auxfunc.c",
+        "src/rbc-83/rbc_elt.c": "glue/BRA-256/rbc_elt.c"
       },
       "add": [],
       "include_dirs": [],
@@ -34,7 +38,8 @@
     "BRA-512": {
       "replace": {
         "src/BRA-512/drng.c": "glue/BRA-512/drng.c",
-        "src/BRA-512/auxfunc.c": "glue/BRA-512/auxfunc.c"
+        "src/BRA-512/auxfunc.c": "glue/BRA-512/auxfunc.c",
+        "src/rbc-127/rbc_elt.c": "glue/BRA-512/rbc_elt.c"
       },
       "add": [],
       "include_dirs": [],
