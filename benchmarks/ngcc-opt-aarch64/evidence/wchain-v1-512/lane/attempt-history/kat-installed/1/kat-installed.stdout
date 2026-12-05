@@ -1,0 +1,16 @@
+library     = /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-34/lib/libWChain-V1-512.so
+id          = hash-34
+type        = hash
+algorithm   = WChain
+instance    = WChain-V1-512
+variant     = Reference_Implementation
+source_dir  = WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+digest_bits = 512
+digest_len  = 64
+timing  KAT_2_12 0.060 s
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/kat-installed/KAT_2_12_WChain-V1-512.txt (2804822 bytes)
+timing  KAT_2_23 0.009 s
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/kat-installed/KAT_2_23_WChain-V1-512.txt (815 bytes)
+RESULT hash-34 WChain-V1-512 NOKAT 

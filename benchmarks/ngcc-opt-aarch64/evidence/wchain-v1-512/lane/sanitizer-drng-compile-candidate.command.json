@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsanitize=address",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/candidate/project/vendor/ngcc/hash-34/WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512",
+    "-c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/candidate/project/vendor/ngcc/hash-34/WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512/drng.c",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/drng-asan-candidate.o"
+  ],
+  "admission_argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsanitize=address",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/candidate/project/vendor/ngcc/hash-34/WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512",
+    "-c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/candidate/project/vendor/ngcc/hash-34/WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512/drng.c",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/drng-asan-candidate.o"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04"
+}

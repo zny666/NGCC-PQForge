@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "decision": "HOLD",
+  "id": "hash-31",
+  "parameter": "ZC-DMC-1280-512",
+  "baseline_head": "fb1d694e4e8101b6a2ab44c3dc97a789a1b67f73",
+  "approaches": [
+    {
+      "number": 1,
+      "name": "two-column NEON exact ZuD round",
+      "decision": "HOLD",
+      "formal_runs": 1
+    }
+  ],
+  "direction_ended": true,
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-31/lib/libZC-DMC-1280-512.so",
+      "sha256": "f7381a4e101d9b9c07ed487fdd88898ad4494fecdf898e901d61991441564e88",
+      "backend": "Reference_Implementation"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdmc512-breadth-r05/candidate/build/modules/hash-31/lib/libZC-DMC-1280-512.so",
+      "sha256": "a23ac7d2da4b1b699d1596ebec53b22888b485ffb3ae93157e3a051f2a8bc48d",
+      "backend": "AArch64_Assembly"
+    }
+  },
+  "correctness": {
+    "status": "PASS",
+    "generated_complete_kat_records": 4097,
+    "large_message_kat_records": 3,
+    "kat_exact_parity": true,
+    "official_vectors_checked": false,
+    "parent_api_paired_checks": 3712,
+    "independent_complete_hash_cases": 696,
+    "independent_permutation_cases": 2800,
+    "sanitizer_cases_per_side": 22010
+  },
+  "performance": {
+    "candidate_id": "hash-31",
+    "parameter": "ZC-DMC-1280-512",
+    "raw_sha256": {
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdmc512-breadth-r05/formal-installed-0.json": "16abf75a02117b06a908e3d3909835bd269c1ade045e5683b754dc6093deea86",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdmc512-breadth-r05/formal-installed-1.json": "6558c69bc0315774686cc6e67fde44b960f276ea501f1410fee5b8dc48a40b40",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdmc512-breadth-r05/formal-installed-2.json": "02b328b79500d0d5931d0f1fa0574e0d6e610f1785169bc5e27c4bb482d9bfff",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdmc512-breadth-r05/formal-candidate-0.json": "54c4d263aa57936ae7710a62b0a9519411cb003fc2a60c224bcde08c0844b2a2",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdmc512-breadth-r05/formal-candidate-1.json": "78a0f3511ca0e0c175f7e26eecb01ad7861970dca68bb79c55e7ee542fbc3cd3",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdmc512-breadth-r05/formal-candidate-2.json": "1e6860a717a04174e7c561bb00c84fae4d6894cc65df0ea09a390735a69b97a7"
+    },
+    "all_public_checksums_equal": true,
+    "hash_repetitions": 256,
+    "actual_samples_per_side": 90,
+    "statistics": {
+      "wall": {
+        "installed": {
+          "hash": {
+            "samples": 90,
+            "mean_us": 0.8036930121527778,
+            "median_us": 0.788005859375,
+            "p95_us": 0.8438732421874999,
+            "stdev_us": 0.10019550146813178,
+            "min_us": 0.76904296875,
+            "max_us": 1.70963671875
+          },
+          "end_to_end": {
+            "samples": 90,
+            "mean_us": 0.8036930121527778,
+            "median_us": 0.788005859375,
+            "p95_us": 0.8438732421874999,
+            "stdev_us": 0.10019550146813178,
+            "min_us": 0.76904296875,
+            "max_us": 1.70963671875
+          }
+        },
+        "candidate": {
+          "hash": {
+            "samples": 90,
+            "mean_us": 1.431483203125,
+            "median_us": 1.403564453125,
+            "p95_us": 1.48006171875,
+            "stdev_us": 0.16878452731790616,
+            "min_us": 1.3580703125,
+            "max_us": 2.96712109375
+          },
+          "end_to_end": {
+            "samples": 90,
+            "mean_us": 1.431483203125,
+            "median_us": 1.403564453125,
+            "p95_us": 1.48006171875,
+            "stdev_us": 0.16878452731790616,
+            "min_us": 1.3580703125,
+            "max_us": 2.96712109375
+          }
+        },
+        "e2e_reduction_percent": {
+          "mean": -78.11318270524947,
+          "median": -78.11599195952996
+        }
+      },
+      "cpu": {
+        "installed": {
+          "hash": {
+            "samples": 90,
+            "mean_us": 0.8036892361111111,
+            "median_us": 0.79296875,
+            "p95_us": 0.8146484375,
+            "stdev_us": 0.09602939345587536,
+            "min_us": 0.76953125,
+            "max_us": 1.69140625
+          },
+          "end_to_end": {
+            "samples": 90,
+            "mean_us": 0.8036892361111111,
+            "median_us": 0.79296875,
+            "p95_us": 0.8146484375,
+            "stdev_us": 0.09602939345587536,
+            "min_us": 0.76953125,
+            "max_us": 1.69140625
+          }
+        },
+        "candidate": {
+          "hash": {
+            "samples": 90,
+            "mean_us": 1.4121527777777778,
+            "median_us": 1.40625,
+            "p95_us": 1.4474609375,
+            "stdev_us": 0.027943760784402392,
+            "min_us": 1.359375,
+            "max_us": 1.60546875
+          },
+          "end_to_end": {
+            "samples": 90,
+            "mean_us": 1.4121527777777778,
+            "median_us": 1.40625,
+            "p95_us": 1.4474609375,
+            "stdev_us": 0.027943760784402392,
+            "min_us": 1.359375,
+            "max_us": 1.60546875
+          }
+        },
+        "e2e_reduction_percent": {
+          "mean": -75.70880812226603,
+          "median": -77.33990147783251
+        }
+      }
+    },
+    "parent_timing_gate": "HOLD",
+    "scope": "Complete hash API; raw native batch elapsed times retain repetition binding.",
+    "p95_method": "Linear interpolation at 0.95*(n-1); sample standard deviation."
+  },
+  "artifacts": {
+    "result": "result.json",
+    "report": "RESULT.md",
+    "patch": "promotion.patch",
+    "source_manifest": "source-manifest.json",
+    "proof_manifest": "proof-manifest.json",
+    "binding": "FINAL-BINDING.json",
+    "commands": "commands.json",
+    "full_checksums": "formal-full-checksums.json"
+  },
+  "limitations": [
+    "Generated parity; official submitted vectors were not independently compared.",
+    "ASAN/UBSAN instruments complete hash API, original byte utilities, C round wrappers and guard harness; assembly instructions are uninstrumented.",
+    "Sanitizer harness excludes DRNG; separate installed-module parent API checks include exact post-operation DRNG.",
+    "Single-thread timing without hard affinity; one retained formal run, no exclusive retiming.",
+    "Supported full input allocations and nonnegative digest requests only; no NULL, huge, physically short or unsupported alias probes.",
+    "HOLD patch is for review only; no promotion, main repository edits, commits or pushes."
+  ]
+}

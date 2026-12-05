@@ -1,0 +1,112 @@
+{
+  "candidate_id": "hash-31",
+  "parameter": "ZC-DMC-1280-512",
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdmc512-breadth-r05/formal-installed-0.json": "16abf75a02117b06a908e3d3909835bd269c1ade045e5683b754dc6093deea86",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdmc512-breadth-r05/formal-installed-1.json": "6558c69bc0315774686cc6e67fde44b960f276ea501f1410fee5b8dc48a40b40",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdmc512-breadth-r05/formal-installed-2.json": "02b328b79500d0d5931d0f1fa0574e0d6e610f1785169bc5e27c4bb482d9bfff",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdmc512-breadth-r05/formal-candidate-0.json": "54c4d263aa57936ae7710a62b0a9519411cb003fc2a60c224bcde08c0844b2a2",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdmc512-breadth-r05/formal-candidate-1.json": "78a0f3511ca0e0c175f7e26eecb01ad7861970dca68bb79c55e7ee542fbc3cd3",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdmc512-breadth-r05/formal-candidate-2.json": "1e6860a717a04174e7c561bb00c84fae4d6894cc65df0ea09a390735a69b97a7"
+  },
+  "all_public_checksums_equal": true,
+  "hash_repetitions": 256,
+  "actual_samples_per_side": 90,
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.8036930121527778,
+          "median_us": 0.788005859375,
+          "p95_us": 0.8438732421874999,
+          "stdev_us": 0.10019550146813178,
+          "min_us": 0.76904296875,
+          "max_us": 1.70963671875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.8036930121527778,
+          "median_us": 0.788005859375,
+          "p95_us": 0.8438732421874999,
+          "stdev_us": 0.10019550146813178,
+          "min_us": 0.76904296875,
+          "max_us": 1.70963671875
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 1.431483203125,
+          "median_us": 1.403564453125,
+          "p95_us": 1.48006171875,
+          "stdev_us": 0.16878452731790616,
+          "min_us": 1.3580703125,
+          "max_us": 2.96712109375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 1.431483203125,
+          "median_us": 1.403564453125,
+          "p95_us": 1.48006171875,
+          "stdev_us": 0.16878452731790616,
+          "min_us": 1.3580703125,
+          "max_us": 2.96712109375
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": -78.11318270524947,
+        "median": -78.11599195952996
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.8036892361111111,
+          "median_us": 0.79296875,
+          "p95_us": 0.8146484375,
+          "stdev_us": 0.09602939345587536,
+          "min_us": 0.76953125,
+          "max_us": 1.69140625
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.8036892361111111,
+          "median_us": 0.79296875,
+          "p95_us": 0.8146484375,
+          "stdev_us": 0.09602939345587536,
+          "min_us": 0.76953125,
+          "max_us": 1.69140625
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 1.4121527777777778,
+          "median_us": 1.40625,
+          "p95_us": 1.4474609375,
+          "stdev_us": 0.027943760784402392,
+          "min_us": 1.359375,
+          "max_us": 1.60546875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 1.4121527777777778,
+          "median_us": 1.40625,
+          "p95_us": 1.4474609375,
+          "stdev_us": 0.027943760784402392,
+          "min_us": 1.359375,
+          "max_us": 1.60546875
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": -75.70880812226603,
+        "median": -77.33990147783251
+      }
+    }
+  },
+  "parent_timing_gate": "HOLD",
+  "scope": "Complete hash API; raw native batch elapsed times retain repetition binding.",
+  "p95_method": "Linear interpolation at 0.95*(n-1); sample standard deviation."
+}

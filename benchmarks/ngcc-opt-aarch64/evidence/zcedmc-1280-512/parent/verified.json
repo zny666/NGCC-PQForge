@@ -1,0 +1,134 @@
+{
+  "status": "PASS",
+  "source_inputs_equal_accepted": true,
+  "source_tokens_equal_accepted": true,
+  "line_ending_equivalence": {},
+  "normal_flags_equal": true,
+  "normalized_flags": {
+    "compile_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "assembly_flags": "-O2 -fPIC -march=armv8.4-a+crypto+sha3"
+  },
+  "reference_and_adapted_api_sha256": {
+    "vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c": "96c90966195429f60ce26a9e2ce896b940b6530ced76f0bc15c76d6d0e397927",
+    "vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512/KAT_CryptHash.c": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+    "vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.h": "3002b662be9b5d003a23efcb26c8b56a0c58bb04286a366845ac550c51a5fb76",
+    "adapted-api/link_hash.h": "61041b210eb1dc349849d93fd4d442a31a39f1f905cd24b619b01595a21d5627",
+    "adapted-api/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "adapted-api/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "adapted-api/link_common.h": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+    "adapted-api/link_shim.c": "98f6a0e0d0a4b59915ab6972927cdf71dee0ada0409c435f8485978378e0193a",
+    "adapted-api/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "adapted-api/ngcc_kat.c": "9bcdfa30bfca83007e71d78a82f199cdba9d8b98ed9d6f655ddc31c10bcc924c",
+    "adapted-api/link_kem.h": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+    "adapted-api/link_sig.h": "662f22e91e46fe015e7a2fdb3275b05dec455ea8c417ae557bb434e9aaa46271",
+    "adapted-api/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+    "adapted-api/link_kex.h": "892487658082900af3173cbf4c771bc78345a56f1115f83842abdab20b1407c6",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.c": "2c38170c6daa581334c83df4a6a0ecbea68d79b61c2ddf175c03eab3d0ef01b5",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/KAT_CryptHash.c": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.h": "bb13459ace3aa864539fb4d9b7aab625bae7cfd6b464fcf81bb37a8d3702bafd",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEM.c": "62e33b3557c1d7bdb1f16fea4ffa050829a502c4edd0104813a0192fada4213d",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.c": "17b255c027e2d2ed33200222a4b56186a105fca09c684d5fac0cbf5e0d5b6750",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEX.c": "ea58379cd73c1d169ee8570d526e04eefc27d2e4bf63d6043deb71d3a6391596",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_SIG.c": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.c": "0a6294fccb231c080a7f0102ac00f1263a0a252be1f0101775e3649a93744524",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.c": "d2e9e4a7ae9ae01101953d4f6eb38e1ae8a87d879ee0673310113ed7f6c20b00",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.h": "f7e24df32003cf4a951cd84d64b3424883d162818973798d8c562e5a89bacd21",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.h": "2387de60af5e25f0ecb2dc1e17da8465f2fef94772eef286eadcc80bf8ddb0a4",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.h": "cd2c80aab4bb11042734674237aa746e104332a73fd0fa3759578717e7465023"
+  },
+  "exports_equal": true,
+  "undefined_symbols_equal": true,
+  "native_dependencies_equal": true,
+  "build_receipt": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/zcedmc512-parent-build/build/hash-32.build.json",
+    "sha256": "0b8be6a252d1ab11e08a003dfc69e484e391120c77dbf2c0054eeb59203c0235"
+  },
+  "module": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/zcedmc512-parent-build/build/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+    "sha256": "0a4d885b1e1ade43e517f352b486f4be2e711d48d8bc78d8bf7e04a5236812b0"
+  },
+  "independent_api_checks": 3712,
+  "independent_integer_checks": 300,
+  "commands": [
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py",
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/parent_hash_api.py",
+        "hash-32",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/zcedmc512-parent-build/build/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/zcedmc512-parent-build/public-api.json"
+      ],
+      "exit": 0,
+      "log": "public-api-output.txt",
+      "sha256": "1825f5961ddc57f401f8297cb9435c5eb4d6a43114f963ca5d34d11a2e8e5254"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py",
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/parent_zc_oracle.py",
+        "hash-32",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/zcedmc512-parent-build/build/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/zcedmc512-parent-build/integer-oracle.json"
+      ],
+      "exit": 0,
+      "log": "integer-oracle-output.txt",
+      "sha256": "50554cdc065007509eb2b0afbdf4bc2666bfd38723bf74c555df4fcd8ef89123"
+    },
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/zcedmc512-parent-build/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+      ],
+      "exit": 0,
+      "log": "parent-symbols.txt",
+      "sha256": "64559c7303015ceb58a37cc1cc74fbd420a3a2907236f7daed87a8464c654251"
+    },
+    {
+      "argv": [
+        "otool",
+        "-L",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/zcedmc512-parent-build/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+      ],
+      "exit": 0,
+      "log": "parent-dependencies.txt",
+      "sha256": "892e8a9c14969632adfdd18866a9ce83d1dee67f41c4e74d536b9eac4cbc96c2"
+    },
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+      ],
+      "exit": 0,
+      "log": "candidate-symbols.txt",
+      "sha256": "64559c7303015ceb58a37cc1cc74fbd420a3a2907236f7daed87a8464c654251"
+    },
+    {
+      "argv": [
+        "otool",
+        "-L",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+      ],
+      "exit": 0,
+      "log": "candidate-dependencies.txt",
+      "sha256": "f89b53d85b3ffbcce40cb720b540eeb4428fedf2e4b40b5e7532cd12cc834630"
+    }
+  ]
+}

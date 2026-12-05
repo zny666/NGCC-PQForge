@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "files": {
+    "KAT_2_12_ZC-EDMC-1280-512.txt": {
+      "records": 4097,
+      "bytes": 2804822,
+      "sha256": "44873938d8fc07aff8f3de72b2ba1dfe2043528e7623226058454b0c70c43249",
+      "exact_equal": true,
+      "complete_message_records": true
+    },
+    "KAT_2_23_ZC-EDMC-1280-512.txt": {
+      "records": 3,
+      "bytes": 815,
+      "sha256": "48bf6030f3af017affbdc75b069b68cdf4dc0f60c51a42a683ab7b046172b0bd",
+      "exact_equal": true,
+      "complete_message_records": false
+    }
+  },
+  "generated_complete_records": 4097,
+  "official_vectors_checked": false,
+  "generation_exits": {
+    "installed": {
+      "exit": 2
+    },
+    "candidate": {
+      "exit": 2
+    }
+  },
+  "note": "NOKAT/exit2 identifies generated files without submitted-vector comparison; generated files have exact byte parity."
+}

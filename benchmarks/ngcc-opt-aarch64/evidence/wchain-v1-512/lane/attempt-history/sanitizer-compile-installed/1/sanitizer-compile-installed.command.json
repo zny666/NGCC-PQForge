@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-DWCHAIN_NO_MAIN",
+    "-DWCHAIN_DISABLE_SIMD",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/installed/project/vendor/ngcc/hash-34/WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/sanitizer.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/installed/project/vendor/ngcc/hash-34/WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512/CryptHash_AlgorithmInstance.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/installed/project/vendor/ngcc/hash-34/WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512/drng.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/installed/project/vendor/ngcc/hash-34/WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512/wchain_c.c",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/sanitizer-installed"
+  ],
+  "admission_argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-DWCHAIN_NO_MAIN",
+    "-DWCHAIN_DISABLE_SIMD",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/installed/project/vendor/ngcc/hash-34/WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/sanitizer.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/installed/project/vendor/ngcc/hash-34/WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512/CryptHash_AlgorithmInstance.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/installed/project/vendor/ngcc/hash-34/WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512/drng.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/installed/project/vendor/ngcc/hash-34/WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512/wchain_c.c",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/sanitizer-installed"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04"
+}

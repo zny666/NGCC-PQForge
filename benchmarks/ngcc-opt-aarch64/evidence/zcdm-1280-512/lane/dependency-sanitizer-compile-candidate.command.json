@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "clang",
+    "-M",
+    "-MT",
+    "proof",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdm512-breadth-r05/candidate/project/vendor/ngcc/hash-30/ZC-DM/Implementations/lib/common",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdm512-breadth-r05/sanitizer.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdm512-breadth-r05/candidate/project/vendor/ngcc/hash-30/ZC-DM/Implementations/Implementations/Reference_Implementation/ZC-DM-1280-512/CryptHash_AlgorithmInstance.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdm512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-30/glue/ZuD-1280/plain/ZuD1280-plain.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdm512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-30/asm/permute.S"
+  ],
+  "admission_argv": [
+    "clang",
+    "-M",
+    "-MT",
+    "proof",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdm512-breadth-r05/candidate/project/vendor/ngcc/hash-30/ZC-DM/Implementations/lib/common",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdm512-breadth-r05/sanitizer.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdm512-breadth-r05/candidate/project/vendor/ngcc/hash-30/ZC-DM/Implementations/Implementations/Reference_Implementation/ZC-DM-1280-512/CryptHash_AlgorithmInstance.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdm512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-30/glue/ZuD-1280/plain/ZuD1280-plain.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdm512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-30/asm/permute.S"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcdm512-breadth-r05"
+}

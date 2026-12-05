@@ -1,0 +1,2572 @@
+{
+  "schema": 1,
+  "commands": {
+    "dependency-harness-sanitizer-compile-candidate-3": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/asm/rounds.S"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/asm/rounds.S"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-harness-sanitizer-compile-candidate-3.stdout",
+      "stderr": "dependency-harness-sanitizer-compile-candidate-3.stderr"
+    },
+    "builder-probe-13067-1": {
+      "command": {
+        "argv": [
+          "uname",
+          "-p"
+        ],
+        "admission_argv": [
+          "uname",
+          "-p"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "builder-probe-13067-1.stdout",
+      "stderr": "builder-probe-13067-1.stderr"
+    },
+    "abi-run": {
+      "command": {
+        "argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/abi-probe"
+        ],
+        "admission_argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/abi-probe"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "abi-run.stdout",
+      "stderr": "abi-run.stderr"
+    },
+    "kat-candidate": {
+      "command": {
+        "argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/ngcc_kat",
+          "--count",
+          "100",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/kat-candidate",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "admission_argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/ngcc_kat",
+          "--count",
+          "100",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/kat-candidate",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 2
+      },
+      "stdout": "kat-candidate.stdout",
+      "stderr": "kat-candidate.stderr"
+    },
+    "kat-compare-KAT_2_23_ZC-EDMC-1280-512": {
+      "command": {
+        "argv": [
+          "cmp",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/kat-installed/KAT_2_23_ZC-EDMC-1280-512.txt",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/kat-candidate/KAT_2_23_ZC-EDMC-1280-512.txt"
+        ],
+        "admission_argv": [
+          "cmp",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/kat-installed/KAT_2_23_ZC-EDMC-1280-512.txt",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/kat-candidate/KAT_2_23_ZC-EDMC-1280-512.txt"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "kat-compare-KAT_2_23_ZC-EDMC-1280-512.stdout",
+      "stderr": "kat-compare-KAT_2_23_ZC-EDMC-1280-512.stderr"
+    },
+    "builder-probe-13399-3": {
+      "command": {
+        "argv": [
+          "make",
+          "-s",
+          "-f",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/work/hash-32/.pqf-source-query.mk",
+          "pqf-source-list"
+        ],
+        "admission_argv": [
+          "make",
+          "-s",
+          "-f",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/work/hash-32/.pqf-source-query.mk",
+          "pqf-source-list"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/work/hash-32"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "builder-probe-13399-3.stdout",
+      "stderr": "builder-probe-13399-3.stderr"
+    },
+    "runner-libraries": {
+      "command": {
+        "argv": [
+          "otool",
+          "-L",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/timing-runner"
+        ],
+        "admission_argv": [
+          "otool",
+          "-L",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/timing-runner"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "runner-libraries.stdout",
+      "stderr": "runner-libraries.stderr"
+    },
+    "kat-compile": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/api",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/api/ngcc_kat.c",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/api/drng.c",
+          "-o",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/ngcc_kat"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/api",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/api/ngcc_kat.c",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/api/drng.c",
+          "-o",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/ngcc_kat"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "kat-compile.stdout",
+      "stderr": "kat-compile.stderr"
+    },
+    "formal-installed-0": {
+      "command": {
+        "argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/timing-runner",
+          "speed-cpu",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "30",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/formal-installed-0.json",
+          "56",
+          "256"
+        ],
+        "admission_argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/timing-runner",
+          "speed-cpu",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "30",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/formal-installed-0.json",
+          "56",
+          "256"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "formal-installed-0.stdout",
+      "stderr": "formal-installed-0.stderr"
+    },
+    "dependency-candidate-0": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-DNGCC_BUILD_HASH",
+          "-DNGCC_ID=\"hash-32\"",
+          "-DNGCC_ALG=\"ZC-EDMC\"",
+          "-DNGCC_VARIANT=\"AArch64_Assembly\"",
+          "-DNGCC_SRCDIR=\"ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512\"",
+          "-DNGCC_FLAGS=\"-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos -include /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm \"",
+          "-M",
+          "-MT",
+          "proof",
+          "../api/link_shim.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-DNGCC_BUILD_HASH",
+          "-DNGCC_ID=\"hash-32\"",
+          "-DNGCC_ALG=\"ZC-EDMC\"",
+          "-DNGCC_VARIANT=\"AArch64_Assembly\"",
+          "-DNGCC_SRCDIR=\"ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512\"",
+          "-DNGCC_FLAGS=\"-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos -include /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm \"",
+          "-M",
+          "-MT",
+          "proof",
+          "../api/link_shim.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/work/hash-32"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-candidate-0.stdout",
+      "stderr": "dependency-candidate-0.stderr"
+    },
+    "final-repo-status": {
+      "command": {
+        "argv": [
+          "git",
+          "status",
+          "--porcelain"
+        ],
+        "admission_argv": [
+          "git",
+          "status",
+          "--porcelain"
+        ],
+        "cwd": "/Users/bytedance/dev/PQForge"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "final-repo-status.stdout",
+      "stderr": "final-repo-status.stderr"
+    },
+    "imports-candidate": {
+      "command": {
+        "argv": [
+          "nm",
+          "-u",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "admission_argv": [
+          "nm",
+          "-u",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "imports-candidate.stdout",
+      "stderr": "imports-candidate.stderr"
+    },
+    "builder-probe-13399-2": {
+      "command": {
+        "argv": [
+          "file",
+          "-b",
+          "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/bin/python3.12"
+        ],
+        "admission_argv": [
+          "file",
+          "-b",
+          "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/bin/python3.12"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "builder-probe-13399-2.stdout",
+      "stderr": "builder-probe-13399-2.stderr"
+    },
+    "parent-oracle-installed": {
+      "command": {
+        "argv": [
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/parent_zc_oracle.py",
+          "hash-32",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/parent-oracle-installed.json"
+        ],
+        "admission_argv": [
+          "/opt/homebrew/bin/python3.12",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py",
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/parent_zc_oracle.py",
+          "hash-32",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/parent-oracle-installed.json"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "parent-oracle-installed.stdout",
+      "stderr": "parent-oracle-installed.stderr"
+    },
+    "dependency-harness-sanitizer-compile-candidate-2": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/glue/plain/ZuD1280-plain.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/glue/plain/ZuD1280-plain.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-harness-sanitizer-compile-candidate-2.stdout",
+      "stderr": "dependency-harness-sanitizer-compile-candidate-2.stderr"
+    },
+    "builder-probe-13067-0": {
+      "command": {
+        "argv": [
+          "make",
+          "--no-print-directory",
+          "-s",
+          "-C",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/work/hash-32",
+          "list"
+        ],
+        "admission_argv": [
+          "make",
+          "--no-print-directory",
+          "-s",
+          "-C",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/work/hash-32",
+          "list"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "builder-probe-13067-0.stdout",
+      "stderr": "builder-probe-13067-0.stderr"
+    },
+    "dependency-candidate-1": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "src/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "src/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/work/hash-32"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-candidate-1.stdout",
+      "stderr": "dependency-candidate-1.stderr"
+    },
+    "candidate-disassembly": {
+      "command": {
+        "argv": [
+          "otool",
+          "-tvV",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "admission_argv": [
+          "otool",
+          "-tvV",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "candidate-disassembly.stdout",
+      "stderr": "candidate-disassembly.stderr"
+    },
+    "sanitizer-run-installed": {
+      "command": {
+        "argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer-installed"
+        ],
+        "admission_argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer-installed"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "sanitizer-run-installed.stdout",
+      "stderr": "sanitizer-run-installed.stderr"
+    },
+    "formal-installed-1": {
+      "command": {
+        "argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/timing-runner",
+          "speed-cpu",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "30",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/formal-installed-1.json",
+          "56",
+          "256"
+        ],
+        "admission_argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/timing-runner",
+          "speed-cpu",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "30",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/formal-installed-1.json",
+          "56",
+          "256"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "formal-installed-1.stdout",
+      "stderr": "formal-installed-1.stderr"
+    },
+    "dependency-harness-abi-compile-1": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/abi.S"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/abi.S"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-harness-abi-compile-1.stdout",
+      "stderr": "dependency-harness-abi-compile-1.stderr"
+    },
+    "exports-candidate": {
+      "command": {
+        "argv": [
+          "nm",
+          "-g",
+          "-U",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "admission_argv": [
+          "nm",
+          "-g",
+          "-U",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "exports-candidate.stdout",
+      "stderr": "exports-candidate.stderr"
+    },
+    "formal-candidate-2": {
+      "command": {
+        "argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/timing-runner",
+          "speed-cpu",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "30",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/formal-candidate-2.json",
+          "56",
+          "256"
+        ],
+        "admission_argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/timing-runner",
+          "speed-cpu",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "30",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/formal-candidate-2.json",
+          "56",
+          "256"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "formal-candidate-2.stdout",
+      "stderr": "formal-candidate-2.stderr"
+    },
+    "sanitizer-compile-candidate": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer.c",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/glue/plain/ZuD1280-plain.c",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/asm/rounds.S",
+          "-o",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer-candidate"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer.c",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/glue/plain/ZuD1280-plain.c",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/asm/rounds.S",
+          "-o",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer-candidate"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "sanitizer-compile-candidate.stdout",
+      "stderr": "sanitizer-compile-candidate.stderr"
+    },
+    "load-commands-installed": {
+      "command": {
+        "argv": [
+          "otool",
+          "-l",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "admission_argv": [
+          "otool",
+          "-l",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "load-commands-installed.stdout",
+      "stderr": "load-commands-installed.stderr"
+    },
+    "dependency-installed-2": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "src/ZC-EDMC-1280-512/drng.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "src/ZC-EDMC-1280-512/drng.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/work/hash-32"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-installed-2.stdout",
+      "stderr": "dependency-installed-2.stderr"
+    },
+    "reference-configure": {
+      "command": {
+        "argv": [
+          "/Users/bytedance/Library/Caches/pqforge/author-cmake-venv/lib/python3.9/site-packages/cmake/data/bin/cmake",
+          "-S",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/cmake",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_TESTING=OFF",
+          "-DPQFORGE_PROVIDER=OFF",
+          "-DPQFORGE_FROST=OFF",
+          "-DPQFORGE_SELECTION=/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/selection.json",
+          "-DPython3_EXECUTABLE=/opt/homebrew/bin/python3.12",
+          "-DCMAKE_INSTALL_PREFIX=/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix"
+        ],
+        "admission_argv": [
+          "/Users/bytedance/Library/Caches/pqforge/author-cmake-venv/lib/python3.9/site-packages/cmake/data/bin/cmake",
+          "-S",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/cmake",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_TESTING=OFF",
+          "-DPQFORGE_PROVIDER=OFF",
+          "-DPQFORGE_FROST=OFF",
+          "-DPQFORGE_SELECTION=/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/selection.json",
+          "-DPython3_EXECUTABLE=/opt/homebrew/bin/python3.12",
+          "-DCMAKE_INSTALL_PREFIX=/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "reference-configure.stdout",
+      "stderr": "reference-configure.stderr"
+    },
+    "build-installed": {
+      "command": {
+        "argv": [
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/lane.py",
+          "builder-child",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/build_ngcc.py",
+          "--source",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc",
+          "--output",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/build",
+          "--selection",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/selection.json",
+          "--work-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/work",
+          "--module-output",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/modules",
+          "--workers",
+          "1",
+          "--jobs",
+          "1",
+          "--rebuild"
+        ],
+        "admission_argv": [
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/lane.py",
+          "builder-child",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/build_ngcc.py",
+          "--source",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc",
+          "--output",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/build",
+          "--selection",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/selection.json",
+          "--work-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/work",
+          "--module-output",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/modules",
+          "--workers",
+          "1",
+          "--jobs",
+          "1",
+          "--rebuild"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "build-installed.stdout",
+      "stderr": "build-installed.stderr"
+    },
+    "dependency-harness-sanitizer-compile-installed-1": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-harness-sanitizer-compile-installed-1.stdout",
+      "stderr": "dependency-harness-sanitizer-compile-installed-1.stderr"
+    },
+    "arithmetic-oracle": {
+      "command": {
+        "argv": [
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/oracle.py"
+        ],
+        "admission_argv": [
+          "/opt/homebrew/bin/python3.12",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py",
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/oracle.py"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "arithmetic-oracle.stdout",
+      "stderr": "arithmetic-oracle.stderr"
+    },
+    "dependency-harness-kat-compile-0": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/api",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/api/ngcc_kat.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/api",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/api/ngcc_kat.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-harness-kat-compile-0.stdout",
+      "stderr": "dependency-harness-kat-compile-0.stderr"
+    },
+    "dependency-installed-3": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "src/ZC-EDMC-1280-512/../../../lib/low/ZuD-1280/plain/ZuD1280-plain.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "src/ZC-EDMC-1280-512/../../../lib/low/ZuD-1280/plain/ZuD1280-plain.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/work/hash-32"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-installed-3.stdout",
+      "stderr": "dependency-installed-3.stderr"
+    },
+    "host-identity": {
+      "command": {
+        "argv": [
+          "uname",
+          "-a"
+        ],
+        "admission_argv": [
+          "uname",
+          "-a"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "host-identity.stdout",
+      "stderr": "host-identity.stderr"
+    },
+    "compiler-identity": {
+      "command": {
+        "argv": [
+          "clang",
+          "--version"
+        ],
+        "admission_argv": [
+          "clang",
+          "--version"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "compiler-identity.stdout",
+      "stderr": "compiler-identity.stderr"
+    },
+    "abi-compile": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/abi.c",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/abi.S",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/asm/rounds.S",
+          "-o",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/abi-probe"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/abi.c",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/abi.S",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/asm/rounds.S",
+          "-o",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/abi-probe"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "abi-compile.stdout",
+      "stderr": "abi-compile.stderr"
+    },
+    "libraries-installed": {
+      "command": {
+        "argv": [
+          "otool",
+          "-L",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "admission_argv": [
+          "otool",
+          "-L",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "libraries-installed.stdout",
+      "stderr": "libraries-installed.stderr"
+    },
+    "dependency-harness-abi-compile-0": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/abi.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/abi.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-harness-abi-compile-0.stdout",
+      "stderr": "dependency-harness-abi-compile-0.stderr"
+    },
+    "extract-candidate": {
+      "command": {
+        "argv": [
+          "tar",
+          "-xf",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/head.tar",
+          "-C",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project"
+        ],
+        "admission_argv": [
+          "tar",
+          "-xf",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/head.tar",
+          "-C",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "extract-candidate.stdout",
+      "stderr": "extract-candidate.stderr"
+    },
+    "dependency-harness-kat-compile-1": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/api",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/api/drng.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/api",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/api/drng.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-harness-kat-compile-1.stdout",
+      "stderr": "dependency-harness-kat-compile-1.stderr"
+    },
+    "initial-repo-status": {
+      "command": {
+        "argv": [
+          "git",
+          "status",
+          "--porcelain"
+        ],
+        "admission_argv": [
+          "git",
+          "status",
+          "--porcelain"
+        ],
+        "cwd": "/Users/bytedance/dev/PQForge"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "initial-repo-status.stdout",
+      "stderr": "initial-repo-status.stderr"
+    },
+    "dependency-harness-sanitizer-compile-installed-0": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-harness-sanitizer-compile-installed-0.stdout",
+      "stderr": "dependency-harness-sanitizer-compile-installed-0.stderr"
+    },
+    "timing-review": {
+      "command": {
+        "argv": [
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/review.py"
+        ],
+        "admission_argv": [
+          "/opt/homebrew/bin/python3.12",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py",
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/review.py"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "timing-review.stdout",
+      "stderr": "timing-review.stderr"
+    },
+    "dependency-installed-1": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "src/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "src/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/work/hash-32"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-installed-1.stdout",
+      "stderr": "dependency-installed-1.stderr"
+    },
+    "formal-candidate-1": {
+      "command": {
+        "argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/timing-runner",
+          "speed-cpu",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "30",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/formal-candidate-1.json",
+          "56",
+          "256"
+        ],
+        "admission_argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/timing-runner",
+          "speed-cpu",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "30",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/formal-candidate-1.json",
+          "56",
+          "256"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "formal-candidate-1.stdout",
+      "stderr": "formal-candidate-1.stderr"
+    },
+    "kat-compare-KAT_2_12_ZC-EDMC-1280-512": {
+      "command": {
+        "argv": [
+          "cmp",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/kat-installed/KAT_2_12_ZC-EDMC-1280-512.txt",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/kat-candidate/KAT_2_12_ZC-EDMC-1280-512.txt"
+        ],
+        "admission_argv": [
+          "cmp",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/kat-installed/KAT_2_12_ZC-EDMC-1280-512.txt",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/kat-candidate/KAT_2_12_ZC-EDMC-1280-512.txt"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "kat-compare-KAT_2_12_ZC-EDMC-1280-512.stdout",
+      "stderr": "kat-compare-KAT_2_12_ZC-EDMC-1280-512.stderr"
+    },
+    "dependency-harness-abi-compile-2": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/asm/rounds.S"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/asm/rounds.S"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-harness-abi-compile-2.stdout",
+      "stderr": "dependency-harness-abi-compile-2.stderr"
+    },
+    "extract-installed": {
+      "command": {
+        "argv": [
+          "tar",
+          "-xf",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/head.tar",
+          "-C",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project"
+        ],
+        "admission_argv": [
+          "tar",
+          "-xf",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/head.tar",
+          "-C",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "extract-installed.stdout",
+      "stderr": "extract-installed.stderr"
+    },
+    "libraries-candidate": {
+      "command": {
+        "argv": [
+          "otool",
+          "-L",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "admission_argv": [
+          "otool",
+          "-L",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "libraries-candidate.stdout",
+      "stderr": "libraries-candidate.stderr"
+    },
+    "dependency-harness-sanitizer-compile-installed-2": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/low/ZuD-1280/plain/ZuD1280-plain.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/low/ZuD-1280/plain/ZuD1280-plain.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-harness-sanitizer-compile-installed-2.stdout",
+      "stderr": "dependency-harness-sanitizer-compile-installed-2.stderr"
+    },
+    "formal-candidate-0": {
+      "command": {
+        "argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/timing-runner",
+          "speed-cpu",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "30",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/formal-candidate-0.json",
+          "56",
+          "256"
+        ],
+        "admission_argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/timing-runner",
+          "speed-cpu",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "30",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/formal-candidate-0.json",
+          "56",
+          "256"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "formal-candidate-0.stdout",
+      "stderr": "formal-candidate-0.stderr"
+    },
+    "reference-install": {
+      "command": {
+        "argv": [
+          "/Users/bytedance/Library/Caches/pqforge/author-cmake-venv/lib/python3.9/site-packages/cmake/data/bin/cmake",
+          "--install",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/cmake"
+        ],
+        "admission_argv": [
+          "/Users/bytedance/Library/Caches/pqforge/author-cmake-venv/lib/python3.9/site-packages/cmake/data/bin/cmake",
+          "--install",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/cmake"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "reference-install.stdout",
+      "stderr": "reference-install.stderr"
+    },
+    "dependency-installed-0": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-DNGCC_BUILD_HASH",
+          "-DNGCC_ID=\"hash-32\"",
+          "-DNGCC_ALG=\"ZC-EDMC\"",
+          "-DNGCC_VARIANT=\"Reference_Implementation\"",
+          "-DNGCC_SRCDIR=\"ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512\"",
+          "-DNGCC_FLAGS=\"-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos -include /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h \"",
+          "-M",
+          "-MT",
+          "proof",
+          "../api/link_shim.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-DNGCC_BUILD_HASH",
+          "-DNGCC_ID=\"hash-32\"",
+          "-DNGCC_ALG=\"ZC-EDMC\"",
+          "-DNGCC_VARIANT=\"Reference_Implementation\"",
+          "-DNGCC_SRCDIR=\"ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512\"",
+          "-DNGCC_FLAGS=\"-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos -include /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h \"",
+          "-M",
+          "-MT",
+          "proof",
+          "../api/link_shim.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/work/hash-32"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-installed-0.stdout",
+      "stderr": "dependency-installed-0.stderr"
+    },
+    "build-candidate": {
+      "command": {
+        "argv": [
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/lane.py",
+          "builder-child",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/arm_optimization.py",
+          "build",
+          "--id",
+          "hash-32",
+          "--parameter",
+          "ZC-EDMC-1280-512",
+          "--work",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/work",
+          "--output",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build",
+          "--jobs",
+          "1"
+        ],
+        "admission_argv": [
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/lane.py",
+          "builder-child",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/arm_optimization.py",
+          "build",
+          "--id",
+          "hash-32",
+          "--parameter",
+          "ZC-EDMC-1280-512",
+          "--work",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/work",
+          "--output",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build",
+          "--jobs",
+          "1"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "build-candidate.stdout",
+      "stderr": "build-candidate.stderr"
+    },
+    "load-commands-candidate": {
+      "command": {
+        "argv": [
+          "otool",
+          "-l",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "admission_argv": [
+          "otool",
+          "-l",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "load-commands-candidate.stdout",
+      "stderr": "load-commands-candidate.stderr"
+    },
+    "sanitizer-compile-installed": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer.c",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/low/ZuD-1280/plain/ZuD1280-plain.c",
+          "-o",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer-installed"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer.c",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/low/ZuD-1280/plain/ZuD1280-plain.c",
+          "-o",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer-installed"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "sanitizer-compile-installed.stdout",
+      "stderr": "sanitizer-compile-installed.stderr"
+    },
+    "exports-installed": {
+      "command": {
+        "argv": [
+          "nm",
+          "-g",
+          "-U",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "admission_argv": [
+          "nm",
+          "-g",
+          "-U",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "exports-installed.stdout",
+      "stderr": "exports-installed.stderr"
+    },
+    "archive": {
+      "command": {
+        "argv": [
+          "git",
+          "archive",
+          "--format=tar",
+          "-o",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/head.tar",
+          "fb1d694e4e8101b6a2ab44c3dc97a789a1b67f73"
+        ],
+        "admission_argv": [
+          "git",
+          "archive",
+          "--format=tar",
+          "-o",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/head.tar",
+          "fb1d694e4e8101b6a2ab44c3dc97a789a1b67f73"
+        ],
+        "cwd": "/Users/bytedance/dev/PQForge"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "archive.stdout",
+      "stderr": "archive.stderr"
+    },
+    "builder-probe-13399-0": {
+      "command": {
+        "argv": [
+          "sysctl",
+          "-a"
+        ],
+        "admission_argv": [
+          "sysctl",
+          "-a"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "builder-probe-13399-0.stdout",
+      "stderr": "builder-probe-13399-0.stderr"
+    },
+    "frozen-head": {
+      "command": {
+        "argv": [
+          "git",
+          "rev-parse",
+          "fb1d694e4e8101b6a2ab44c3dc97a789a1b67f73"
+        ],
+        "admission_argv": [
+          "git",
+          "rev-parse",
+          "fb1d694e4e8101b6a2ab44c3dc97a789a1b67f73"
+        ],
+        "cwd": "/Users/bytedance/dev/PQForge"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "frozen-head.stdout",
+      "stderr": "frozen-head.stderr"
+    },
+    "builder-probe-13067-2": {
+      "command": {
+        "argv": [
+          "file",
+          "-b",
+          "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/bin/python3.12"
+        ],
+        "admission_argv": [
+          "file",
+          "-b",
+          "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/bin/python3.12"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "builder-probe-13067-2.stdout",
+      "stderr": "builder-probe-13067-2.stderr"
+    },
+    "sanitizer-run-candidate": {
+      "command": {
+        "argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer-candidate"
+        ],
+        "admission_argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer-candidate"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "sanitizer-run-candidate.stdout",
+      "stderr": "sanitizer-run-candidate.stderr"
+    },
+    "dependency-harness-sanitizer-compile-candidate-0": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/sanitizer.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-harness-sanitizer-compile-candidate-0.stdout",
+      "stderr": "dependency-harness-sanitizer-compile-candidate-0.stderr"
+    },
+    "reference-core-build": {
+      "command": {
+        "argv": [
+          "/Users/bytedance/Library/Caches/pqforge/author-cmake-venv/lib/python3.9/site-packages/cmake/data/bin/cmake",
+          "--build",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/cmake",
+          "--target",
+          "pqforge",
+          "pqforge_cli",
+          "pqforge_ngcc",
+          "--parallel",
+          "1"
+        ],
+        "admission_argv": [
+          "/Users/bytedance/Library/Caches/pqforge/author-cmake-venv/lib/python3.9/site-packages/cmake/data/bin/cmake",
+          "--build",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/cmake",
+          "--target",
+          "pqforge",
+          "pqforge_cli",
+          "pqforge_ngcc",
+          "--parallel",
+          "1"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "reference-core-build.stdout",
+      "stderr": "reference-core-build.stderr"
+    },
+    "parent-api": {
+      "command": {
+        "argv": [
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/parent_hash_api.py",
+          "hash-32",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/parent-api.json"
+        ],
+        "admission_argv": [
+          "/opt/homebrew/bin/python3.12",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py",
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/parent_hash_api.py",
+          "hash-32",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/parent-api.json"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "parent-api.stdout",
+      "stderr": "parent-api.stderr"
+    },
+    "dependency-candidate-3": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-march=armv8.4-a+crypto+sha3",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/asm/rounds.S"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-march=armv8.4-a+crypto+sha3",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/asm/rounds.S"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/work/hash-32"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-candidate-3.stdout",
+      "stderr": "dependency-candidate-3.stderr"
+    },
+    "parent-oracle-candidate": {
+      "command": {
+        "argv": [
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/parent_zc_oracle.py",
+          "hash-32",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/parent-oracle-candidate.json"
+        ],
+        "admission_argv": [
+          "/opt/homebrew/bin/python3.12",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py",
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r05/parent_zc_oracle.py",
+          "hash-32",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/build/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/parent-oracle-candidate.json"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "parent-oracle-candidate.stdout",
+      "stderr": "parent-oracle-candidate.stderr"
+    },
+    "dependency-candidate-4": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/glue/plain/ZuD1280-plain.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/glue/plain/ZuD1280-plain.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/work/hash-32"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-candidate-4.stdout",
+      "stderr": "dependency-candidate-4.stderr"
+    },
+    "imports-installed": {
+      "command": {
+        "argv": [
+          "nm",
+          "-u",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "admission_argv": [
+          "nm",
+          "-u",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "imports-installed.stdout",
+      "stderr": "imports-installed.stderr"
+    },
+    "dependency-harness-sanitizer-compile-candidate-1": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-std=gnu11",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc/hash-32/ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-harness-sanitizer-compile-candidate-1.stdout",
+      "stderr": "dependency-harness-sanitizer-compile-candidate-1.stderr"
+    },
+    "builder-probe-13399-1": {
+      "command": {
+        "argv": [
+          "uname",
+          "-p"
+        ],
+        "admission_argv": [
+          "uname",
+          "-p"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "builder-probe-13399-1.stdout",
+      "stderr": "builder-probe-13399-1.stderr"
+    },
+    "formal-installed-2": {
+      "command": {
+        "argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/timing-runner",
+          "speed-cpu",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "30",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/formal-installed-2.json",
+          "56",
+          "256"
+        ],
+        "admission_argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/timing-runner",
+          "speed-cpu",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so",
+          "30",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/formal-installed-2.json",
+          "56",
+          "256"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "formal-installed-2.stdout",
+      "stderr": "formal-installed-2.stderr"
+    },
+    "kat-installed": {
+      "command": {
+        "argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/ngcc_kat",
+          "--count",
+          "100",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/kat-installed",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "admission_argv": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/ngcc_kat",
+          "--count",
+          "100",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/kat-installed",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-32/lib/libZC-EDMC-1280-512.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05"
+      },
+      "exit": {
+        "exit": 2
+      },
+      "stdout": "kat-installed.stdout",
+      "stderr": "kat-installed.stderr"
+    },
+    "dependency-candidate-2": {
+      "command": {
+        "argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "src/ZC-EDMC-1280-512/drng.c"
+        ],
+        "admission_argv": [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-M",
+          "-MT",
+          "proof",
+          "src/ZC-EDMC-1280-512/drng.c"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/work/hash-32"
+      },
+      "exit": {
+        "exit": 0
+      },
+      "stdout": "dependency-candidate-2.stdout",
+      "stderr": "dependency-candidate-2.stderr"
+    }
+  },
+  "make_compiler_commands": {
+    "installed": {
+      "compiler_and_linker_argv": [
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-DNGCC_BUILD_HASH",
+          "-DNGCC_ID=\"hash-32\"",
+          "-DNGCC_ALG=\"ZC-EDMC\"",
+          "-DNGCC_VARIANT=\"Reference_Implementation\"",
+          "-DNGCC_SRCDIR=\"ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512\"",
+          "-DNGCC_FLAGS=\"-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos -include /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h \"",
+          "-c",
+          "-o",
+          "build/ZC-EDMC-1280-512/shim.o",
+          "../api/link_shim.c"
+        ],
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-c",
+          "-o",
+          "build/ZC-EDMC-1280-512/src__ZC-EDMC-1280-512__CryptHash_AlgorithmInstance.c.o",
+          "src/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c"
+        ],
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-c",
+          "-o",
+          "build/ZC-EDMC-1280-512/src__ZC-EDMC-1280-512__drng.c.o",
+          "src/ZC-EDMC-1280-512/drng.c"
+        ],
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-c",
+          "-o",
+          "build/ZC-EDMC-1280-512/src__ZC-EDMC-1280-512__..__..__..__lib__low__ZuD-1280__plain__ZuD1280-plain.c.o",
+          "src/ZC-EDMC-1280-512/../../../lib/low/ZuD-1280/plain/ZuD1280-plain.c"
+        ],
+        [
+          "clang",
+          "-dynamiclib",
+          "-Wl,-undefined,error",
+          "-o",
+          "lib/libZC-EDMC-1280-512.so",
+          "build/ZC-EDMC-1280-512/shim.o",
+          "build/ZC-EDMC-1280-512/src__ZC-EDMC-1280-512__CryptHash_AlgorithmInstance.c.o",
+          "build/ZC-EDMC-1280-512/src__ZC-EDMC-1280-512__drng.c.o",
+          "build/ZC-EDMC-1280-512/src__ZC-EDMC-1280-512__..__..__..__lib__low__ZuD-1280__plain__ZuD1280-plain.c.o",
+          "-lm",
+          "-L/opt/homebrew/opt/openssl@3/lib",
+          "-L/opt/homebrew/opt/gmp/lib"
+        ]
+      ],
+      "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/installed/work/hash-32",
+      "log": "installed/build/hash-32.build.log",
+      "receipt": "installed/build/build.json"
+    },
+    "candidate": {
+      "compiler_and_linker_argv": [
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-DNGCC_BUILD_HASH",
+          "-DNGCC_ID=\"hash-32\"",
+          "-DNGCC_ALG=\"ZC-EDMC\"",
+          "-DNGCC_VARIANT=\"AArch64_Assembly\"",
+          "-DNGCC_SRCDIR=\"ZC-EDMC/Implementations/Implementations/Reference_Implementation/ZC-EDMC-1280-512\"",
+          "-DNGCC_FLAGS=\"-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos -include /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm \"",
+          "-c",
+          "-o",
+          "build/ZC-EDMC-1280-512/shim.o",
+          "../api/link_shim.c"
+        ],
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-c",
+          "-o",
+          "build/ZC-EDMC-1280-512/src__ZC-EDMC-1280-512__CryptHash_AlgorithmInstance.c.o",
+          "src/ZC-EDMC-1280-512/CryptHash_AlgorithmInstance.c"
+        ],
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-c",
+          "-o",
+          "build/ZC-EDMC-1280-512/src__ZC-EDMC-1280-512__drng.c.o",
+          "src/ZC-EDMC-1280-512/drng.c"
+        ],
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-march=armv8.4-a+crypto+sha3",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-c",
+          "-o",
+          "build/ZC-EDMC-1280-512/__Users__bytedance__Library__Caches__pqforge-arm-optimization__round2-resume__zcedmc512-breadth-r05__candidate__project__vendor__ngcc-opt-aarch64__hash-32__asm__rounds.S.o",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/asm/rounds.S"
+        ],
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/tools/compat/arm",
+          "-Isrc/ZC-EDMC-1280-512",
+          "-I../api",
+          "-IZC-EDMC/Implementations/Implementations/Reference_Implementation/../../lib/common",
+          "-c",
+          "-o",
+          "build/ZC-EDMC-1280-512/__Users__bytedance__Library__Caches__pqforge-arm-optimization__round2-resume__zcedmc512-breadth-r05__candidate__project__vendor__ngcc-opt-aarch64__hash-32__glue__plain__ZuD1280-plain.c.o",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/project/vendor/ngcc-opt-aarch64/hash-32/glue/plain/ZuD1280-plain.c"
+        ],
+        [
+          "clang",
+          "-dynamiclib",
+          "-Wl,-undefined,error",
+          "-o",
+          "lib/libZC-EDMC-1280-512.so",
+          "build/ZC-EDMC-1280-512/shim.o",
+          "build/ZC-EDMC-1280-512/src__ZC-EDMC-1280-512__CryptHash_AlgorithmInstance.c.o",
+          "build/ZC-EDMC-1280-512/src__ZC-EDMC-1280-512__drng.c.o",
+          "build/ZC-EDMC-1280-512/__Users__bytedance__Library__Caches__pqforge-arm-optimization__round2-resume__zcedmc512-breadth-r05__candidate__project__vendor__ngcc-opt-aarch64__hash-32__asm__rounds.S.o",
+          "build/ZC-EDMC-1280-512/__Users__bytedance__Library__Caches__pqforge-arm-optimization__round2-resume__zcedmc512-breadth-r05__candidate__project__vendor__ngcc-opt-aarch64__hash-32__glue__plain__ZuD1280-plain.c.o",
+          "-lm",
+          "-L/opt/homebrew/opt/openssl@3/lib",
+          "-L/opt/homebrew/opt/gmp/lib"
+        ]
+      ],
+      "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zcedmc512-breadth-r05/candidate/work/hash-32",
+      "log": "candidate/build/hash-32.build.log",
+      "receipt": "candidate/build/hash-32.build.json"
+    }
+  },
+  "note": "Ordinary builder Make logs retain merged full compile and link outputs; direct test outputs are separate."
+}

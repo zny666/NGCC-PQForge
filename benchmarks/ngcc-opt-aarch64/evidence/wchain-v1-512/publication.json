@@ -1,0 +1,131 @@
+{
+  "candidate_id": "hash-34",
+  "parameter": "WChain-V1-512",
+  "decision": "HOLD",
+  "baseline_head": "fb1d694e4e8101b6a2ab44c3dc97a789a1b67f73",
+  "added_rows": [],
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.2925746527777778,
+          "median_us": 0.29150390625,
+          "p95_us": 0.31278496093749997,
+          "stdev_us": 0.008276779616180075,
+          "min_us": 0.2791328125,
+          "max_us": 0.3271484375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.2925746527777778,
+          "median_us": 0.29150390625,
+          "p95_us": 0.31278496093749997,
+          "stdev_us": 0.008276779616180075,
+          "min_us": 0.2791328125,
+          "max_us": 0.3271484375
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.29355985243055555,
+          "median_us": 0.29166796875,
+          "p95_us": 0.3035888671875,
+          "stdev_us": 0.013775236104645204,
+          "min_us": 0.28238671875,
+          "max_us": 0.413734375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.29355985243055555,
+          "median_us": 0.29166796875,
+          "p95_us": 0.3035888671875,
+          "stdev_us": 0.013775236104645204,
+          "min_us": 0.28238671875,
+          "max_us": 0.413734375
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": -0.33673445167721194,
+        "median": -0.0562814070351747
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.294921875,
+          "median_us": 0.29296875,
+          "p95_us": 0.30859375,
+          "stdev_us": 0.006934760457801891,
+          "min_us": 0.28515625,
+          "max_us": 0.31640625
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.294921875,
+          "median_us": 0.29296875,
+          "p95_us": 0.30859375,
+          "stdev_us": 0.006934760457801891,
+          "min_us": 0.28515625,
+          "max_us": 0.31640625
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.29574652777777777,
+          "median_us": 0.296875,
+          "p95_us": 0.3046875,
+          "stdev_us": 0.007435709414751509,
+          "min_us": 0.28515625,
+          "max_us": 0.33984375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.29574652777777777,
+          "median_us": 0.296875,
+          "p95_us": 0.3046875,
+          "stdev_us": 0.007435709414751509,
+          "min_us": 0.28515625,
+          "max_us": 0.33984375
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": -0.279617365710072,
+        "median": -1.333333333333342
+      }
+    }
+  },
+  "source_table_sha256": "404279453c87ae209f142542976781052320166250e345da936d8f5879bc4606",
+  "preserved_rows": 2054,
+  "generated_kat": {
+    "KAT_2_12_WChain-V1-512.txt": {
+      "records": 4097,
+      "bytes": 2804822,
+      "sha256": "1c7456ee5a7782aa1ac9067b7fdb845a2a947feb3145ed789900758c62af3510",
+      "exact_equal": true
+    },
+    "KAT_2_23_WChain-V1-512.txt": {
+      "records": 3,
+      "bytes": 815,
+      "sha256": "8476caad48d5876318e263bcac5dbb917b23ba3af0766a2e178a9cb91e85c631",
+      "exact_equal": true
+    }
+  },
+  "reference_bytes_equal": true,
+  "sealed_result_sha256": "00d057cf9a0a6c1491e6e94cce9fd03657e2ec9f8f32af913fc0e494a400bd8f",
+  "full_cache_proof": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05",
+  "cache_only_identities": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-34/lib/libWChain-V1-512.so": "0c39507690a67f459cfbb3ed2b47ea2626d80a8959f858c82ba5970a8ccad35e",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/candidate/build/modules/hash-34/lib/libWChain-V1-512.so": "71a9a61b54b69617a8969a1c3c72ab5c87fe15900f8837024aa7d3962edd5e3b",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/timing-runner": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/ngcc_kat": "a48d9a70152b5640f042fd80ab697dfde159fe4d3fbb27f2e47ed00f8c4587c6",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/sanitizer-installed": "d73fb50a85f0c4cf08a4b89fffce1f40c32e1915309cb9a917e7489c0248bffb",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/sanitizer-candidate": "6a2606775e08f085611db5959c4ac4f0e4c538378af918f349f39952460200d2",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/head.tar": "f6ab8bc4e608c0cc50627715077440c43492a97728eb22621626478f99f56d16"
+  },
+  "parent_verification": null,
+  "published_table_sha256": "9140d0a477c6318b5c3275fde9938be97a3df83501626b48ed1c4122ba7bb10a"
+}
