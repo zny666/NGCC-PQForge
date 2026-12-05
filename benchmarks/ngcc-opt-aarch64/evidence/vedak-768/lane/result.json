@@ -1,0 +1,435 @@
+{
+  "actual_samples_per_side": 90,
+  "approaches": 1,
+  "baseline_head": "4f156b94f28e084ef9743221d6cebae42c5f70f2",
+  "correctness": {
+    "additional_large_offset_paired_exact_checks": 576,
+    "api_paired_exact_checks": 1988,
+    "boolean_sbox_inputs": 256,
+    "candidate_sanitized_hash_bitlength_cases": 18435,
+    "exact_existing_512_bytes_and_entries_preserved": true,
+    "explicit_failure_contract_records": 448,
+    "guarded_sbox_offset_cases": 4096,
+    "inaccessible_page_edges": 2,
+    "independent_digest_max_bits": 65536,
+    "independent_integer_digest_cases": 87,
+    "independent_permutation_states": 128,
+    "input_bits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      504,
+      505,
+      510,
+      511,
+      512,
+      513,
+      514,
+      519,
+      520,
+      1016,
+      1017,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1031,
+      1032,
+      1528,
+      1529,
+      1534,
+      1535,
+      1536,
+      1537,
+      1538,
+      1543,
+      1544,
+      2040,
+      2041,
+      2046,
+      2047,
+      2048,
+      2049,
+      2050,
+      2055,
+      2056,
+      3064,
+      3065,
+      3070,
+      3071,
+      3072,
+      3073,
+      3074,
+      3079,
+      3080,
+      4600,
+      4601,
+      4606,
+      4607,
+      4608,
+      4609,
+      4610,
+      4615,
+      4616
+    ],
+    "kat_exact_file_parity": true,
+    "kat_records_per_side": 4100,
+    "large_message_max_bits": 1048576,
+    "official_vectors": "NOKAT: generated parity; official submitted vectors not compared",
+    "requested_digest_bits": [
+      0,
+      1,
+      7,
+      8,
+      511,
+      512,
+      513,
+      704,
+      705,
+      768,
+      1024,
+      1408,
+      1416,
+      2048
+    ]
+  },
+  "hash_repetitions": 256,
+  "id": "hash-27",
+  "libraries": {
+    "candidate": {
+      "backend": "AArch64_Assembly",
+      "build_receipt": {
+        "path": "candidate/build/hash-27.build.json",
+        "sha256": "b65720da81b572e5fb565098e1fbdba97b0c1c9006ad38902cdca2c991f86183"
+      },
+      "exports": [
+        "_CryptHash",
+        "_drng_algorithm",
+        "_get_random_number",
+        "_init_random_number",
+        "_ngcc_build_flags",
+        "_ngcc_meta",
+        "_ngcc_random",
+        "_ngcc_seed"
+      ],
+      "id": "hash-27",
+      "imports": [
+        "___memcpy_chk",
+        "___stack_chk_fail",
+        "___stack_chk_guard",
+        "___stderrp",
+        "_bzero",
+        "_calloc",
+        "_fprintf",
+        "_free",
+        "_malloc",
+        "_memcpy"
+      ],
+      "lane_path": "candidate/build/modules/hash-27/lib/libVedak-768.so",
+      "parameter": "Vedak-768",
+      "sha256": "343f347a1d4c6a885220228cb121c21fcb8d0e76c3468cc8b5538c40f9aec50f"
+    },
+    "installed": {
+      "backend": "Reference_Implementation",
+      "build_receipt": {
+        "path": "installed/build/build.json",
+        "sha256": "2344ac83be6880e6df8365e90c9bf0d2ed8de3e1e52ecb692a6216a956504f74"
+      },
+      "cmake_installed": {
+        "path": "installed/prefix/lib/pqforge/modules/hash-27/lib/libVedak-768.so",
+        "sha256": "28b494266100f85f5a70cec9b5063ffa1e0d3250f8aae6c0326f2bcb0e696a67"
+      },
+      "exports": [
+        "_CryptHash",
+        "_drng_algorithm",
+        "_get_random_number",
+        "_init_random_number",
+        "_ngcc_build_flags",
+        "_ngcc_meta",
+        "_ngcc_random",
+        "_ngcc_seed"
+      ],
+      "id": "hash-27",
+      "imports": [
+        "___memcpy_chk",
+        "___stack_chk_fail",
+        "___stack_chk_guard",
+        "___stderrp",
+        "_bzero",
+        "_calloc",
+        "_fprintf",
+        "_free",
+        "_malloc",
+        "_memcpy"
+      ],
+      "install_binding": {
+        "path": "install-binding.json",
+        "sha256": "7aa79ad8d64a0a8f6117697e314831d843e3bb2672d7b118967ef0df124729b3"
+      },
+      "lane_path": "installed/build/modules/hash-27/lib/libVedak-768.so",
+      "parameter": "Vedak-768",
+      "sha256": "28b494266100f85f5a70cec9b5063ffa1e0d3250f8aae6c0326f2bcb0e696a67"
+    }
+  },
+  "limitations": [
+    "KAT exits 2 are NOKAT; 4100 complete generated records per side, not submitted-vector certification.",
+    "ASan+UBSan covers the lane C oracle, included candidate hash C, and dense candidate API calls. Assembly and the two dynamically loaded production modules are uninstrumented; guards and inaccessible pages separately bound assembly accesses.",
+    "Native timing measures 56-byte complete pqf_ngcc_hash calls including locking and CryptHash; setup, seed, validation and checksum are outside timed regions. Hash and end_to_end are the same measured operation.",
+    "Fixed 768 instance metadata drives formal timing. Direct CryptHash validation separately covers accepted runtime 512/768/1024 requests and preserves squeeze behavior.",
+    "Explicit NULL/negative/invalid requested-length failures and offsets 0..15 are covered. Large-message parity reaches 1048576 bits; no forced allocation failure, overflowing bit length or physically short allocations were tested.",
+    "Leaf assembly touches only x0-x2 and v0-v3; callee-saved registers, x18 and stack are untouched. Export/import sets are byte-identical.",
+    "Reference and candidate retain ordinary distinct build flags: candidate builder adds -march=armv8.4-a+crypto+sha3. Full flags are bound in normal build receipts; module metadata has the existing truncated flag string.",
+    "Frozen runner provenance is retained from the r03 runner lineage, including original command/exit receipts, source units, support.c, dependencies and binary. Its historical budget receipts are not this campaign's concurrency configuration.",
+    "One arithmetic approach, one formal sequence, no retiming. Existing global asm/sbox.S remains selected unchanged by the ordinary builder; the new parameter-specific asm/sbox768.S is compiled and called by the 768 override.",
+    "All source snapshots and binaries remain in the lane cache. Main repository, parameter specifications, commits and remote state were untouched."
+  ],
+  "mechanism": "Exact nibble-factorized NEON TBL apply_S over 320 bytes",
+  "message_bytes": 56,
+  "operations": [
+    "hash"
+  ],
+  "parameter": "Vedak-768",
+  "parent_application_required": true,
+  "promotion_patch": {
+    "path": "promotion.patch",
+    "sha256": "9a1bff194ee17a5d9e23dc6fbfefdf0f065da1de653a1c4ce74fae6b39b6d8e9"
+  },
+  "proof_manifest": {
+    "path": "proof-manifest.json",
+    "sha256": "6a340289a8d613cbd6330277578bb4fb5a4cbbd55dfdc0ff934ca02f2533a76d"
+  },
+  "raw": [
+    {
+      "batch": 0,
+      "command": "formal-installed-0.command.json",
+      "exit": "formal-installed-0.exit.json",
+      "library_sha256": "28b494266100f85f5a70cec9b5063ffa1e0d3250f8aae6c0326f2bcb0e696a67",
+      "path": "formal-installed-0.json",
+      "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+      "sha256": "6a8999f837785c6627976b781209317e3504887fb3180c3722d8919c566faf88",
+      "side": "installed"
+    },
+    {
+      "batch": 0,
+      "command": "formal-candidate-0.command.json",
+      "exit": "formal-candidate-0.exit.json",
+      "library_sha256": "343f347a1d4c6a885220228cb121c21fcb8d0e76c3468cc8b5538c40f9aec50f",
+      "path": "formal-candidate-0.json",
+      "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+      "sha256": "f72b8818c2029d6ea7400d5e85c9c6d72d2d27528a62c620798a9a67f7a443e3",
+      "side": "candidate"
+    },
+    {
+      "batch": 1,
+      "command": "formal-installed-1.command.json",
+      "exit": "formal-installed-1.exit.json",
+      "library_sha256": "28b494266100f85f5a70cec9b5063ffa1e0d3250f8aae6c0326f2bcb0e696a67",
+      "path": "formal-installed-1.json",
+      "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+      "sha256": "337c5a1a9e0fad2498e869eb55b6249b92dfb9ae9185d773b517d1e2f72112cd",
+      "side": "installed"
+    },
+    {
+      "batch": 1,
+      "command": "formal-candidate-1.command.json",
+      "exit": "formal-candidate-1.exit.json",
+      "library_sha256": "343f347a1d4c6a885220228cb121c21fcb8d0e76c3468cc8b5538c40f9aec50f",
+      "path": "formal-candidate-1.json",
+      "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+      "sha256": "8bd9c63a534311186069ae072ada564f3a6d402830b97dd0a2ebc7b14ef78e83",
+      "side": "candidate"
+    },
+    {
+      "batch": 2,
+      "command": "formal-installed-2.command.json",
+      "exit": "formal-installed-2.exit.json",
+      "library_sha256": "28b494266100f85f5a70cec9b5063ffa1e0d3250f8aae6c0326f2bcb0e696a67",
+      "path": "formal-installed-2.json",
+      "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+      "sha256": "5a9fb60880d4955183901e7d7b6b7676b0e36f3c7564fbdc3c8b4ef59294a53d",
+      "side": "installed"
+    },
+    {
+      "batch": 2,
+      "command": "formal-candidate-2.command.json",
+      "exit": "formal-candidate-2.exit.json",
+      "library_sha256": "343f347a1d4c6a885220228cb121c21fcb8d0e76c3468cc8b5538c40f9aec50f",
+      "path": "formal-candidate-2.json",
+      "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+      "sha256": "833779a8bd3ca745bf4b22600e68f2f8fc6f7dffa7e88e2da3a2b49198bd7456",
+      "side": "candidate"
+    }
+  ],
+  "reason": "Exact KAT/API/arithmetic parity and one paired formal campaign pass all wall and CPU gates.",
+  "repository_modified": false,
+  "runner": {
+    "path": "timing-runner",
+    "sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025"
+  },
+  "schema": 1,
+  "source_manifest": {
+    "path": "source-manifest.json",
+    "sha256": "4f8370340f7892934dd6cc95c3317816fbe3973f85cbfea3b1b379d9c41df994"
+  },
+  "statistics": {
+    "cpu": {
+      "candidate": {
+        "end_to_end": {
+          "max_us": 2.21875,
+          "mean_us": 1.9946180555555557,
+          "median_us": 1.9921875,
+          "min_us": 1.921875,
+          "p95_us": 2.04375,
+          "samples": 90,
+          "stdev_us": 0.03892434213320113
+        },
+        "hash": {
+          "max_us": 2.21875,
+          "mean_us": 1.9946180555555557,
+          "median_us": 1.9921875,
+          "min_us": 1.921875,
+          "p95_us": 2.04375,
+          "samples": 90,
+          "stdev_us": 0.03892434213320113
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 38.55492566049844,
+        "median": 37.880633373934224
+      },
+      "installed": {
+        "end_to_end": {
+          "max_us": 6.44140625,
+          "mean_us": 3.2461805555555556,
+          "median_us": 3.20703125,
+          "min_us": 3.07421875,
+          "p95_us": 3.265625,
+          "samples": 90,
+          "stdev_us": 0.35401036926988566
+        },
+        "hash": {
+          "max_us": 6.44140625,
+          "mean_us": 3.2461805555555556,
+          "median_us": 3.20703125,
+          "min_us": 3.07421875,
+          "p95_us": 3.265625,
+          "samples": 90,
+          "stdev_us": 0.35401036926988566
+        }
+      }
+    },
+    "wall": {
+      "candidate": {
+        "end_to_end": {
+          "max_us": 2.264,
+          "mean_us": 1.9933305121527778,
+          "median_us": 1.990724609375,
+          "min_us": 1.916015625,
+          "p95_us": 2.0577541015625,
+          "samples": 90,
+          "stdev_us": 0.044778883056500164
+        },
+        "hash": {
+          "max_us": 2.264,
+          "mean_us": 1.9933305121527778,
+          "median_us": 1.990724609375,
+          "min_us": 1.916015625,
+          "p95_us": 2.0577541015625,
+          "samples": 90,
+          "stdev_us": 0.044778883056500164
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 38.58914599755078,
+        "median": 37.807848559437765
+      },
+      "installed": {
+        "end_to_end": {
+          "max_us": 6.50504296875,
+          "mean_us": 3.2458928385416668,
+          "median_us": 3.20092578125,
+          "min_us": 3.06624609375,
+          "p95_us": 3.2677087890624996,
+          "samples": 90,
+          "stdev_us": 0.3645206780230205
+        },
+        "hash": {
+          "max_us": 6.50504296875,
+          "mean_us": 3.2458928385416668,
+          "median_us": 3.20092578125,
+          "min_us": 3.06624609375,
+          "p95_us": 3.2677087890624996,
+          "samples": 90,
+          "stdev_us": 0.3645206780230205
+        }
+      }
+    }
+  },
+  "status": "PROMOTE",
+  "summary": {
+    "cpu": {
+      "candidate": {
+        "max_ns": 2218.75,
+        "mean_ns": 1994.6180555555557,
+        "median_ns": 1992.1875,
+        "min_ns": 1921.875,
+        "p95_ns": 2043.7500000000002,
+        "samples": 90,
+        "stdev_ns": 38.92434213320113
+      },
+      "installed": {
+        "max_ns": 6441.40625,
+        "mean_ns": 3246.1805555555557,
+        "median_ns": 3207.03125,
+        "min_ns": 3074.21875,
+        "p95_ns": 3265.625,
+        "samples": 90,
+        "stdev_ns": 354.01036926988564
+      },
+      "reduction_pct": {
+        "mean_ns": 38.55492566049844,
+        "median_ns": 37.880633373934224
+      }
+    },
+    "wall": {
+      "candidate": {
+        "max_ns": 2264.0,
+        "mean_ns": 1993.3305121527778,
+        "median_ns": 1990.724609375,
+        "min_ns": 1916.015625,
+        "p95_ns": 2057.7541015624997,
+        "samples": 90,
+        "stdev_ns": 44.77888305650016
+      },
+      "installed": {
+        "max_ns": 6505.04296875,
+        "mean_ns": 3245.8928385416666,
+        "median_ns": 3200.92578125,
+        "min_ns": 3066.24609375,
+        "p95_ns": 3267.7087890625,
+        "samples": 90,
+        "stdev_ns": 364.52067802302054
+      },
+      "reduction_pct": {
+        "mean_ns": 38.58914599755078,
+        "median_ns": 37.807848559437765
+      }
+    }
+  },
+  "upstream_source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999"
+}

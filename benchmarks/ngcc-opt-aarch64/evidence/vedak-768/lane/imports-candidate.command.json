@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "nm",
+    "-u",
+    "<cache>/pqforge-arm-optimization/round2-resume/vedak768-breadth-r07/candidate/build/modules/hash-27/lib/libVedak-768.so"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/vedak768-breadth-r07",
+  "execution_argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "<cache>/pqforge-supervision/run_four_native.py",
+    "nm",
+    "-u",
+    "<cache>/pqforge-arm-optimization/round2-resume/vedak768-breadth-r07/candidate/build/modules/hash-27/lib/libVedak-768.so"
+  ],
+  "jobs": 1,
+  "threads": 1,
+  "admission": "native"
+}
