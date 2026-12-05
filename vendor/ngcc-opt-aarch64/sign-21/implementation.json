@@ -67,18 +67,22 @@
     "ReSolveD-alpha-384f": {
       "replace": {
         "src/ReSolveD-alpha-384f/drng.c": "glue/ReSolveD-alpha-384f/drng.c",
-        "src/ReSolveD-alpha-384f/auxfunc.c": "glue/ReSolveD-alpha-384f/auxfunc.c"
+        "src/ReSolveD-alpha-384f/auxfunc.c": "glue/ReSolveD-alpha-384f/auxfunc.c",
+        "src/ReSolveD-alpha-384f/fields.c": "glue/gf384/fields.c",
+        "src/ReSolveD-alpha-384f/universal_hashing.c": "glue/ReSolveD-alpha-384f/universal_hashing.c"
       },
-      "add": [],
+      "add": ["asm/gf384.S"],
       "include_dirs": [],
       "defines": []
     },
     "ReSolveD-alpha-384s": {
       "replace": {
         "src/ReSolveD-alpha-384s/drng.c": "glue/ReSolveD-alpha-384s/drng.c",
-        "src/ReSolveD-alpha-384s/auxfunc.c": "glue/ReSolveD-alpha-384s/auxfunc.c"
+        "src/ReSolveD-alpha-384s/auxfunc.c": "glue/ReSolveD-alpha-384s/auxfunc.c",
+        "src/ReSolveD-alpha-384s/fields.c": "glue/gf384/fields.c",
+        "src/ReSolveD-alpha-384s/universal_hashing.c": "glue/ReSolveD-alpha-384s/universal_hashing.c"
       },
-      "add": [],
+      "add": ["asm/gf384.S"],
       "include_dirs": [],
       "defines": []
     },
