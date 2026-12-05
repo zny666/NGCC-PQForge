@@ -1,8 +1,16 @@
 # ReSolveD-alpha AArch64 Overlay
 
 160f/256f additionally use PMULL field multiplication and AES instructions.
-The six other parameters retain the existing SM3 aux/DRNG overlay. Parameter
+384f/384s now include the GF384 component candidate described in
+[GF384.md](GF384.md): full/narrow PMULL multiplication and VOLE/ZK Horner updates.
+The four other parameters retain the existing SM3 aux/DRNG overlay. Parameter
 identities, field headers, key/signature packing and protocol source are unchanged.
+
+The GF384 candidate has passed all-eight full KAT and component arithmetic,
+transcript, page/alias and ABI checks. Its component measurements and complete
+raw samples are in [the component results](../../../benchmarks/ngcc-opt-aarch64/components/sign-21/).
+Full algorithm acceptance and end-to-end measurements remain pending; the
+384f/384s rows in the main performance table still describe the preceding code.
 
 - GF64: `X^64 + X^4 + X^3 + X + 1`.
 - GF160: `X^160 + X^5 + X^3 + X^2 + 1`, canonical 20-byte packing.
@@ -18,7 +26,7 @@ identities, field headers, key/signature packing and protocol source are unchang
 160f/256f reference files and compile against each parameter's own headers.
 No replacement of `fields.h`, namespace, ABI, alignment or type definitions occurs.
 
-## Verification
+## Published 160f/256f verification
 
 The parent built with `-j14` and completed:
 

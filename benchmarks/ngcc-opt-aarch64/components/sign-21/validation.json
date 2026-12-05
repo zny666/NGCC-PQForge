@@ -1,0 +1,142 @@
+{
+  "component_math_cases_per_candidate_profile": 233544,
+  "component_output_parity": "all_output_bytes_equal",
+  "component_samples": 90,
+  "data_sha256": {
+    "comparison.csv": "fdcc826546063d93c3f76bf0c1ffc681f3cca7546b407776c663501cf7c5a56d",
+    "raw.json": "542cfb5bb8c9caf6d44dd0cc237072ff5534113e02dcc825deff4f0c19ad0ca9",
+    "results.json": "823d731dce6f2dc6a3609c9a1ca5163be28c2068df38679eff3f9c0a8b40231c"
+  },
+  "end_to_end_measurement": "not_started",
+  "end_to_end_qualified": false,
+  "full_algorithm_gate": "paused_before_384s_all_byte_rejection_completed",
+  "full_kat_candidate": [
+    {
+      "frozen_kat": [
+        {
+          "canonical_sha256": "441d46bc7b7efa9be414e60f047c6873fddaa98fef57ced1d5e13a548c13a689",
+          "path": "ReSolveD-alpha-160f/KAT_SIG_ReSolveD-alpha-160f.txt",
+          "raw_sha256": "d7cd3e44866f7000152886f31126e6e8294481c57bd6c068bb4ad430c9fd6458"
+        }
+      ],
+      "module_sha256": "9a571f46e1ab322e669972880e127bb40afdf18f3a93366df4082a1889a121cd",
+      "parameter": "ReSolveD-alpha-160f",
+      "status": "pass"
+    },
+    {
+      "frozen_kat": [
+        {
+          "canonical_sha256": "c4881a000cf214f5eada0ef0ce0bdded55729abd540345fabea0e350799d1b60",
+          "path": "ReSolveD-alpha-160s/KAT_SIG_ReSolveD-alpha-160s.txt",
+          "raw_sha256": "b0f200901cfe62fc3a3c9622a0975e8cd11e2d35de322e6de3bf651b6ea15e79"
+        }
+      ],
+      "module_sha256": "9c137a4fcf8497fda99fa86281e513e0ad9d87bae93f3eda3fab13e322311692",
+      "parameter": "ReSolveD-alpha-160s",
+      "status": "pass"
+    },
+    {
+      "frozen_kat": [
+        {
+          "canonical_sha256": "421b39dd10f49630c905891f3aada3637036fa2eaedee8361f8c1eb4c62d4b9b",
+          "path": "ReSolveD-alpha-256f/KAT_SIG_ReSolveD-alpha-256f.txt",
+          "raw_sha256": "29829c3c41a6504605dc9c66d5f64c63d16872be48f435a8c1a8c21c0e9a2e27"
+        }
+      ],
+      "module_sha256": "741c41d1e297f75c4a6205a6d9b998ec17f93e76f87b81b0362b36c2a8bb407f",
+      "parameter": "ReSolveD-alpha-256f",
+      "status": "pass"
+    },
+    {
+      "frozen_kat": [
+        {
+          "canonical_sha256": "ec9ce3caece4f7d8bd0fca22e2baad362f865cf960b2b2edb6e8d12cdae2cd35",
+          "path": "ReSolveD-alpha-256s/KAT_SIG_ReSolveD-alpha-256s.txt",
+          "raw_sha256": "29e0a43e27276230b0be5f620141bd5affa7901e487b3132893e85e7135bfed8"
+        }
+      ],
+      "module_sha256": "dbf9504be557a03f474a7cf98ee89ca57570b17ac237f1a3c05d4ee2d0f29102",
+      "parameter": "ReSolveD-alpha-256s",
+      "status": "pass"
+    },
+    {
+      "frozen_kat": [
+        {
+          "canonical_sha256": "cb3d3e252151f0c8de4ce6e0ca54284b18f0768cd6fbbe1da1cc01ecefd52605",
+          "path": "ReSolveD-alpha-384f/KAT_SIG_ReSolveD-alpha-384f.txt",
+          "raw_sha256": "ea8f2c04405483e85e5228eafea3ba8e8550903725e8547b50e769486f050b0f"
+        }
+      ],
+      "module_sha256": "45bb4983d0c7af39e44e7485d2c6d82e973da3124d13248eb89007767a4d000b",
+      "parameter": "ReSolveD-alpha-384f",
+      "status": "pass"
+    },
+    {
+      "frozen_kat": [
+        {
+          "canonical_sha256": "6d89b03fdb87c94f27feae451308cdee2d5ce0596dce3c55f3c4ce506f291619",
+          "path": "ReSolveD-alpha-384s/KAT_SIG_ReSolveD-alpha-384s.txt",
+          "raw_sha256": "f903ad96d548d206cd2b7a13914b88782144bcf2dd1ee45a8a4e17c0add4ade4"
+        }
+      ],
+      "module_sha256": "909339b86c3b129d1c9099846c66d20d4b6d80c611341ace14212dc3fdc96246",
+      "parameter": "ReSolveD-alpha-384s",
+      "status": "pass"
+    },
+    {
+      "frozen_kat": [
+        {
+          "canonical_sha256": "7806ac4455a9982644191c05314871e354fa33fa5a409a25a8109c8cf38bd5d6",
+          "path": "ReSolveD-alpha-512f/KAT_SIG_ReSolveD-alpha-512f.txt",
+          "raw_sha256": "8036edc707cb9fa823b72767ff3029682dd320a27a39ddaf28f7b011bfd38146"
+        }
+      ],
+      "module_sha256": "7a279c3dfb203ec2766a085606dbf8a604dc5c648984fd074d93dfeb59272625",
+      "parameter": "ReSolveD-alpha-512f",
+      "status": "pass"
+    },
+    {
+      "frozen_kat": [
+        {
+          "canonical_sha256": "4bbb071440440bc031dca7019bbb053227173a410e8de77e5567d601e0a20d83",
+          "path": "ReSolveD-alpha-512s/KAT_SIG_ReSolveD-alpha-512s.txt",
+          "raw_sha256": "d8b45ac88c6b66ba64e10b18ed0ec31e419bbbe56d8fb0ce1f84999817857d84"
+        }
+      ],
+      "module_sha256": "bde48e91acb7cc0f52befe0518dd6df70668413a01abe9cee14363d180e4ccf9",
+      "parameter": "ReSolveD-alpha-512s",
+      "status": "pass"
+    }
+  ],
+  "hash_transcripts_per_profile": 1573,
+  "independent_raw_statistics": "pass",
+  "logs_sha256": {
+    "ReSolveD-alpha-384f-baseline-math-horner.txt": "bbcc02f0fe712aad42de168727c708d297b6adb760038af2d46b0999026292ef",
+    "ReSolveD-alpha-384f-candidate-math-horner.txt": "0fec46f13fe83ccbbabee3ca5bf2c012ce59dd23c9f03d8fb9fdb041ba47386d",
+    "ReSolveD-alpha-384f-page-abi.txt": "dd9fffe98bdd75f40420f4a9547c1ab7539219097b680541f0b46b8b56b43d4c",
+    "ReSolveD-alpha-384s-baseline-math-horner.txt": "bbcc02f0fe712aad42de168727c708d297b6adb760038af2d46b0999026292ef",
+    "ReSolveD-alpha-384s-candidate-math-horner.txt": "0fec46f13fe83ccbbabee3ca5bf2c012ce59dd23c9f03d8fb9fdb041ba47386d",
+    "ReSolveD-alpha-384s-page-abi.txt": "dd9fffe98bdd75f40420f4a9547c1ab7539219097b680541f0b46b8b56b43d4c"
+  },
+  "pages_aliases_aapcs64": "pass",
+  "source_sha256": {
+    "vendor/ngcc-opt-aarch64/sign-21/asm/gf384.S": "8f05825ab3ec1f8c65fe9c4c259ef9c933aabdaec30e42f68c0232ee3f09aafa",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-384f/universal_hashing.c": "5e60ecad1502a83e5b1a04b6c64824652266343aa778697e1e2145675231ac4e",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-384s/universal_hashing.c": "5e60ecad1502a83e5b1a04b6c64824652266343aa778697e1e2145675231ac4e",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/gf384/fields.c": "5bcf7b01ec433a6a0588403e6491199c014b54633ef3c490cde02dae9d8d247d",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/gf384/gf384.h": "926349e720bce1c0971bc29952c5a7a2b2bfb9717d2f729c8afcf1c444d7bdba",
+    "vendor/ngcc-opt-aarch64/sign-21/implementation.json": "6a2e0c6be7cb1d94ebe86d325b5c2c6afbfc8a6c56c59c07502a1e07b508988b",
+    "vendor/ngcc-opt-aarch64/sign-21/tests/component_benchmark.c": "275d769122dd4c575f231d4ecd2637928ad3984438641335bddfd1d4e13b9316",
+    "vendor/ngcc-opt-aarch64/sign-21/tests/component_benchmark.py": "c27b67f38a76169cca56e0d15c4705e4111435dfe1ff99c175856578c03f4798",
+    "vendor/ngcc-opt-aarch64/sign-21/tests/field_bridge384.c": "5881614530d9add7f637599e40878ec458c7708adcf2eed186683e75ee2e97d2",
+    "vendor/ngcc-opt-aarch64/sign-21/tests/math_oracle384.py": "68cdcd07f743e576cbe6338207a8de08dd150ca549f87da35d391022c6797169",
+    "vendor/ngcc-opt-aarch64/sign-21/tests/page_abi384.c": "55f74f4a99adaeb2054d6f6a430f862919765c32b188d3543ea422a2e66fc5ba"
+  },
+  "status": "component_checks_pass",
+  "timing_lock": {
+    "observed_command": "PARENT_EXCLUSIVE_TIMING=1 /bin/bash run-locked.sh python3.12 -B component_benchmark.py",
+    "parent_confirmed_all_verification_workers_stopped": true,
+    "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/run-locked.sh",
+    "sha256": "2b888ee877101f48f0389403d42f5c7eb0890b4e8b91c9ca18b8c58008f826ce"
+  }
+}
