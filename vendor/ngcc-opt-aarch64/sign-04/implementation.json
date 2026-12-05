@@ -84,10 +84,15 @@
     "CEDRUSALPHA-512s": {
       "replace": {
         "src/CEDRUSALPHA-512s/auxfunc.c": "glue/CEDRUSALPHA-512s/auxfunc.c",
-        "src/CEDRUSALPHA-512s/drng.c": "glue/CEDRUSALPHA-512s/drng.c"
+        "src/CEDRUSALPHA-512s/drng.c": "glue/CEDRUSALPHA-512s/drng.c",
+        "src/CEDRUSALPHA-512s/wotsx1.c": "glue/alpha-batch-private/wotsx1_batch.c"
       },
-      "add": [],
-      "include_dirs": [],
+      "add": [
+        "glue/alpha-batch-private/module_guard.c"
+      ],
+      "include_dirs": [
+        "glue/alpha-batch-private"
+      ],
       "defines": []
     }
   }

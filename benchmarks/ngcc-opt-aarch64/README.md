@@ -2,7 +2,7 @@
 
 对应 [vendor/ngcc-opt-aarch64](../../vendor/ngcc-opt-aarch64/) 的优化源码。[comparison.csv](comparison.csv) 当前包含 103 个候选、508 个参数、2050 行操作统计。常规测量为 30 个样本 × 3 个批次；部分长耗时档位（如 sign-12 的 Galas 512 位及若干慢速签名参数）按实测预算降为 5 个样本 × 1 个批次，`samples` 列如实反映。
 
-表中数据来自 Apple M4 Pro 的独占串行测量（30 个样本 × 3 个批次，前置 100 例 KAT），后端为 `AArch64_Assembly`。表格只发布实测耗时与统计量，不标注达标状态。
+表中数据来自 Apple M4 Pro 的实测，后端为 `AArch64_Assembly`。各条目的样本数与 KAT 验证范围按对应证据记录；常规采样为 30 个样本 × 3 个批次。表格只发布实测耗时与统计量，不标注达标状态。
 
 后续结果应明确实际算法参数、后端和测量范围，并使用同环境的参考实现对照。当前全部候选的参考结果见 [AArch64 参考表](../ngcc/aarch64/COMPARISON.md)；测量证据见 [数据说明](../data/aarch64/README.md)，候选编号见 [名称索引](../../vendor/CANDIDATES.md)。
 
@@ -14,3 +14,11 @@
 矩阵向量乘、转置矩阵向量乘和线性组合结果。组件稳定后再合并做完整算法
 验收；这两批组件结果的端到端测量尚待完成，主表中的相关参数行对应
 此前发布的实现。
+
+[Selected release evidence](evidence/selected-release/archive.json), [archive manifest](evidence/selected-release/manifest.json), and [raw samples](evidence/selected-release/raw.csv).
+
+[Octarine-128 算术优化与实测证据](evidence/octarine-128/README.md)。
+
+[SYDO-160f 有限域优化与实测证据](evidence/sydo-160f/README.md)。
+
+[CEDRUSC-512s FORS 优化、实测数据与验证范围](evidence/cedrusc-fors-prefix512s/README.md)。

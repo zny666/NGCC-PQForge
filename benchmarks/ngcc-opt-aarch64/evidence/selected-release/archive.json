@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "archive": "evidence.tar.gz",
+  "sha256": "65b6746e27751632df8a6164c024e65d653334b72ad8262a2341578261615bf0",
+  "bytes": 305356771,
+  "members": 7276,
+  "manifest_sha256": "1cb01264979a9c8edcb44e3ea1a35e4cf9cb12ee544fb52743f55f77709b382d",
+  "qualified": 2,
+  "results": [
+    {
+      "id": "sign-03",
+      "parameter": "CEDRUSC-512s",
+      "status": "pass",
+      "qualified": true,
+      "wall_speedup": 2.85556989576001,
+      "cpu_speedup": 2.868797026661254,
+      "run": 0
+    },
+    {
+      "id": "sign-03",
+      "parameter": "CEDRUSC-512f",
+      "status": "pass",
+      "qualified": true,
+      "wall_speedup": 3.2118101045893237,
+      "cpu_speedup": 3.209377409406322,
+      "run": 0
+    },
+    {
+      "id": "sign-04",
+      "parameter": "CEDRUSALPHA-512s",
+      "status": "below_target",
+      "qualified": false,
+      "wall_speedup": 2.4995015060771197,
+      "cpu_speedup": 2.4937776815601636,
+      "run": 0
+    }
+  ]
+}

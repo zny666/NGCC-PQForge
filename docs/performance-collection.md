@@ -1,6 +1,6 @@
-# 参考实现性能采集
+# 性能采集
 
-当前发布数据统一使用 `Reference_Implementation / reference`，覆盖全部 119 个候选。按算法参数分别记录：KEM 测密钥生成、封装和解封装；签名测密钥生成、签名和验签；KEX 测各轮及完整协议；哈希测调用耗时和吞吐。
+参考数据使用 `Reference_Implementation / reference`，覆盖全部 119 个候选；[AArch64 优化完整 CSV](../benchmarks/ngcc-opt-aarch64/comparison.csv) 独立保存算法内核实测结果。按算法参数分别记录：KEM 测密钥生成、封装和解封装；签名测密钥生成、签名和验签；KEX 测各轮及完整协议；哈希测调用耗时和吞吐。
 
 每个实例先暖机，再采集独立样本并检查正确性。计时范围为 API 操作，加载、缓冲区分配、播种、正确性比较及结果落盘位于操作计时外。KEX 的 `complete_protocol` 包含双方和协议组织开销。优先使用 `CLOCK_MONOTONIC_RAW`，不可用时使用 `CLOCK_MONOTONIC`；原始记录保存实际计时器及分辨率。
 
@@ -47,6 +47,8 @@ macOS 采集使用临时 `caffeinate -i` 阻止空闲睡眠。强制睡眠通过
 
 [参考表](../benchmarks/ngcc/aarch64/COMPARISON.md) 保留 589 个参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。成功操作统计为 1,698 行，CSV 加上未测量状态共 1,707 行。
 
+[AArch64 优化完整 CSV](../benchmarks/ngcc-opt-aarch64/comparison.csv) 收录 103 个候选、508 个参数、2050 行实测操作统计；部分长耗时档位采用 5 个样本 × 1 个批次，样本数按实测记录保留。
+
 候选默认纳入采集；`metadata/ngcc/performance-policy.json` 仅记录例外，通过 `performance_collection` 排除候选，通过 `performance_excluded_modules` 排除个别模块。UVW 签名三参数以及 TRINE-512 的 Balanced、ShortSig 两参数不采集性能，保留源码与功能验证。排除项样本数为 0；其他 TRINE 参数继续测量。
 
 表格展示均值 / 中位数，单位 ms。CSV 保存全部操作的均值、中位数、P95、样本标准差、最大/最小值与样本数，单位 µs。未测量与受限项耗时为空。实验参数独立标识。
@@ -55,7 +57,7 @@ macOS 采集使用临时 `caffeinate -i` 阻止空闲睡眠。强制睡眠通过
 
 ## 发布与生成
 
-正式数据只保留参考实现记录及相应统计和证据。导出器先核对采集目录的状态、覆盖与进程恢复，再筛选参考记录并保留选择范围；正式表格生成器继续要求全部 119 个候选、589 个参考参数，拒绝子集和其他接口记录。局部性能结果可在缓存目录查看 CSV。
+参考数据源保留参考实现记录及相应统计和证据，优化实测结果单独保存。参考导出器核对采集目录的状态与覆盖，再筛选参考记录并保留选择范围；参考表生成器要求全部 119 个候选、589 个参考参数，拒绝子集和其他接口记录。局部性能结果可在缓存目录查看 CSV。
 
 ```sh
 # 从已完成的全量采集目录导出到新的暂存目录
@@ -67,4 +69,4 @@ python3 tools/generate_performance_comparison.py
 
 核对后将确认数据纳入 `benchmarks/data/<target>/`。当前输入为 `benchmarks/data/aarch64/performance.json`；生成器按证据中的实测目标输出到 `benchmarks/ngcc/<target>/`。RVA23 发布需要环境明确记录 `isa_profile: RVA23U64`。
 
-当前架构优化目录保留目标说明，等待算法内核实测；参考样本和统计保持独立。完整日志、进程记录、失效测量与暂存输出留在工作区外缓存。样本正确性与完整 KAT 覆盖按独立验证记录分别追踪。
+AArch64 优化实测结果位于 `benchmarks/ngcc-opt-aarch64/`，参考样本和统计独立保存。重新生成参考表时保留已有优化 CSV 与 README。完整日志、进程记录、失效测量与暂存输出留在工作区外缓存。样本正确性与完整 KAT 覆盖按独立验证记录分别追踪。

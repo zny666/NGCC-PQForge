@@ -209,10 +209,6 @@ def generate(data_path, inventory_path, output):
            for r in profiles if r["backend"] in SIMD_ARCHITECTURES):
         raise ValueError("optimized backend does not match measured architecture")
     output.mkdir(parents=True, exist_ok=True)
-    # Reference-only publication has no measured kernel optimization results.
-    optimization = output / ("ngcc-opt-" + architecture)
-    optimization.mkdir(parents=True, exist_ok=True)
-    write_csv(optimization / "comparison.csv", [])
     baseline_identities = {(candidate_id(r), display_label(Path(r["module"]).stem.removeprefix("lib")))
                            for r in statuses if r["kind"] == "ngcc"}
     profiles = [r for r in profiles if (r["candidate_id"], r["parameter"]) in baseline_identities
