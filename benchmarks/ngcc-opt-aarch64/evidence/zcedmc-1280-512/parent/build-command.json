@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "<repo>/tools/arm_optimization.py",
+    "build",
+    "--id",
+    "hash-32",
+    "--parameter",
+    "ZC-EDMC-1280-512",
+    "--jobs",
+    "1",
+    "--work",
+    "<cache>/pqforge-supervision/breadth-r05/zcedmc512-parent-build/work",
+    "--output",
+    "<cache>/pqforge-supervision/breadth-r05/zcedmc512-parent-build/build"
+  ],
+  "cwd": "<repo>"
+}

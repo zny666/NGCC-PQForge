@@ -41,3 +41,12 @@
 [Vedak-512 hash evidence](evidence/vedak-512/README.md).
 
 [Thunder-512 hash evidence](evidence/thunder-512/README.md).
+
+
+[ZC-DM-1280-512 PROMOTE evidence](evidence/zcdm-1280-512/README.md).
+
+[ZC-DMC-1280-512 HOLD evidence](evidence/zcdmc-1280-512/README.md).
+
+[ZC-EDMC-1280-512 PROMOTE evidence](evidence/zcedmc-1280-512/README.md).
+
+[WChain-V1-512 HOLD evidence](evidence/wchain-v1-512/README.md).
