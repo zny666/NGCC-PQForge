@@ -1,0 +1,1884 @@
+{
+  "actual_reference": "Thunder-X86",
+  "archive_sha256": "5a1e3b3727dc16f7f3bd2100ac56462a47685197fee6f02286aaa1856494d6ed",
+  "arithmetic": "25 independent uint64 right rotations modulo 64; lane12 is identity. Leaf uses x1/x2, no stack, exact 200-byte state. All 12 rounds and all absorption/feed-forward/padding/squeezing C tokens unchanged.",
+  "arm_reference_bytes_equal": true,
+  "baseline_counts": {
+    "actual_csv_rows": 2070,
+    "csv_sha256_matches_frozen_metadata": true,
+    "metadata_table_rows": 2054
+  },
+  "baseline_head": "4b3a7cd11303037397425bde4b4fe79fd4db4ef2",
+  "builds": {
+    "candidate": {
+      "compiler_and_linker_argv": [
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/tools/compat/arm",
+          "-Isrc/Thunder-768",
+          "-I../api",
+          "-DNGCC_BUILD_HASH",
+          "-DNGCC_ID=\"hash-33\"",
+          "-DNGCC_ALG=\"Thunder\"",
+          "-DNGCC_VARIANT=\"AArch64_Assembly\"",
+          "-DNGCC_SRCDIR=\"Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768\"",
+          "-DNGCC_FLAGS=\"-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/tools/compat/macos -include /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/tools/compat/macos/zero.h -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/tools/compat/arm \"",
+          "-c",
+          "-o",
+          "build/Thunder-768/shim.o",
+          "../api/link_shim.c"
+        ],
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/tools/compat/arm",
+          "-Isrc/Thunder-768",
+          "-I../api",
+          "-c",
+          "-o",
+          "build/Thunder-768/src__Thunder-768__drng.c.o",
+          "src/Thunder-768/drng.c"
+        ],
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-march=armv8.4-a+crypto+sha3",
+          "-Isrc/Thunder-768",
+          "-I../api",
+          "-c",
+          "-o",
+          "build/Thunder-768/__Users__bytedance__Library__Caches__pqforge-arm-optimization__round2-resume__thunder768-breadth-r08__candidate__project__vendor__ngcc-opt-aarch64__hash-33__asm__pho.S.o",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/vendor/ngcc-opt-aarch64/hash-33/asm/pho.S"
+        ],
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-march=armv8.4-a+crypto+sha3",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/tools/compat/macos/zero.h",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/tools/compat/arm",
+          "-Isrc/Thunder-768",
+          "-I../api",
+          "-c",
+          "-o",
+          "build/Thunder-768/__Users__bytedance__Library__Caches__pqforge-arm-optimization__round2-resume__thunder768-breadth-r08__candidate__project__vendor__ngcc-opt-aarch64__hash-33__glue__thunder768__CryptHash_AlgorithmInstance.c.o",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/vendor/ngcc-opt-aarch64/hash-33/glue/thunder768/CryptHash_AlgorithmInstance.c"
+        ],
+        [
+          "clang",
+          "-dynamiclib",
+          "-Wl,-undefined,error",
+          "-o",
+          "lib/libThunder-768.so",
+          "build/Thunder-768/shim.o",
+          "build/Thunder-768/src__Thunder-768__drng.c.o",
+          "build/Thunder-768/__Users__bytedance__Library__Caches__pqforge-arm-optimization__round2-resume__thunder768-breadth-r08__candidate__project__vendor__ngcc-opt-aarch64__hash-33__asm__pho.S.o",
+          "build/Thunder-768/__Users__bytedance__Library__Caches__pqforge-arm-optimization__round2-resume__thunder768-breadth-r08__candidate__project__vendor__ngcc-opt-aarch64__hash-33__glue__thunder768__CryptHash_AlgorithmInstance.c.o",
+          "-lm",
+          "-L/opt/homebrew/opt/openssl@3/lib",
+          "-L/opt/homebrew/opt/gmp/lib"
+        ]
+      ],
+      "jobs": 1,
+      "log": "candidate/build/hash-33.build.log"
+    },
+    "installed": {
+      "compiler_and_linker_argv": [
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/Thunder-768",
+          "-I../api",
+          "-DNGCC_BUILD_HASH",
+          "-DNGCC_ID=\"hash-33\"",
+          "-DNGCC_ALG=\"Thunder\"",
+          "-DNGCC_VARIANT=\"Reference_Implementation\"",
+          "-DNGCC_SRCDIR=\"Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768\"",
+          "-DNGCC_FLAGS=\"-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/project/tools/compat/arm -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/project/tools/compat/macos -include /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/project/tools/compat/macos/zero.h \"",
+          "-c",
+          "-o",
+          "build/Thunder-768/shim.o",
+          "../api/link_shim.c"
+        ],
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/Thunder-768",
+          "-I../api",
+          "-c",
+          "-o",
+          "build/Thunder-768/src__Thunder-768__CryptHash_AlgorithmInstance.c.o",
+          "src/Thunder-768/CryptHash_AlgorithmInstance.c"
+        ],
+        [
+          "clang",
+          "-O2",
+          "-fPIC",
+          "-std=gnu11",
+          "-D_GNU_SOURCE",
+          "-fwrapv",
+          "-fno-strict-aliasing",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-Wno-error=implicit-int",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/project/tools/compat/arm",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/project/tools/compat/macos",
+          "-include",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/project/tools/compat/macos/zero.h",
+          "-Isrc/Thunder-768",
+          "-I../api",
+          "-c",
+          "-o",
+          "build/Thunder-768/src__Thunder-768__drng.c.o",
+          "src/Thunder-768/drng.c"
+        ],
+        [
+          "clang",
+          "-dynamiclib",
+          "-Wl,-undefined,error",
+          "-o",
+          "lib/libThunder-768.so",
+          "build/Thunder-768/shim.o",
+          "build/Thunder-768/src__Thunder-768__CryptHash_AlgorithmInstance.c.o",
+          "build/Thunder-768/src__Thunder-768__drng.c.o",
+          "-lm",
+          "-L/opt/homebrew/opt/openssl@3/lib",
+          "-L/opt/homebrew/opt/gmp/lib"
+        ]
+      ],
+      "jobs": 1,
+      "log": "installed/build/hash-33.build.log"
+    }
+  },
+  "dependencies": {
+    "candidate": [
+      {
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/work/hash-33",
+        "dependencies": [
+          "candidate/work/api/link_shim.c",
+          "candidate/project/tools/compat/macos/zero.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stddef.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stddef.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_header_macro.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_ptrdiff_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_size_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_wchar_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_null.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_max_align_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_offsetof.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/string.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_string.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_bounds.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/cdefs.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_symbol_aliasing.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_posix_availability.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/ptrcheck.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Availability.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityVersions.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternal.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternalLegacy.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_size_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_null.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rsize_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_intptr_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uintptr_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_errno_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ssize_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_strings.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_strings.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_common.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_string.h",
+          "candidate/work/api/drng.h",
+          "candidate/work/api/link_hash.h",
+          "candidate/work/api/link_common.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdint.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdint.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_intmax_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uintmax_t.h",
+          "candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.h"
+        ],
+        "receipt": "dependency-candidate-0",
+        "source": "../api/link_shim.c"
+      },
+      {
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/work/hash-33",
+        "dependencies": [
+          "candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/drng.c",
+          "candidate/project/tools/compat/macos/zero.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stddef.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stddef.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_header_macro.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_ptrdiff_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_size_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_wchar_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_null.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_max_align_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_offsetof.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/string.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_string.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_bounds.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/cdefs.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_symbol_aliasing.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_posix_availability.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/ptrcheck.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Availability.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityVersions.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternal.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternalLegacy.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_size_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_null.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rsize_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_intptr_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uintptr_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_errno_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ssize_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_strings.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_strings.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_common.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_string.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdlib.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdlib.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/wait.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_pid_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_id_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/signal.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/appleapiopts.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/signal.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/signal.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_mcontext.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_mcontext.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/machine/_structs.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/arm/_structs.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_attr_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigaltstack.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ucontext.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigset_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uid_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/resource.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdint.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdint.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_intmax_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uintmax_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_timeval.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/endian.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/endian.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_endian.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_endian.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_endian.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/__endian.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/_OSByteOrder.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/arm/_OSByteOrder.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/alloca.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ct_rune_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rune_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_wchar_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc_type.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_ptrcheck.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_abort.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_dev_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_mode_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdio.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdio.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_va_list.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/stdio.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_printf.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_seek_set.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_ctermid.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_off_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_stdio.h",
+          "candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/drng.h"
+        ],
+        "receipt": "dependency-candidate-1",
+        "source": "src/Thunder-768/drng.c"
+      },
+      {
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/work/hash-33",
+        "dependencies": [
+          "candidate/project/vendor/ngcc-opt-aarch64/hash-33/asm/pho.S"
+        ],
+        "receipt": "dependency-candidate-2",
+        "source": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/vendor/ngcc-opt-aarch64/hash-33/asm/pho.S"
+      },
+      {
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/work/hash-33",
+        "dependencies": [
+          "candidate/project/vendor/ngcc-opt-aarch64/hash-33/glue/thunder768/CryptHash_AlgorithmInstance.c",
+          "candidate/project/tools/compat/macos/zero.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stddef.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stddef.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_header_macro.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_ptrdiff_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_size_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_wchar_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_null.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_max_align_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_offsetof.h",
+          "candidate/project/vendor/ngcc-opt-aarch64/hash-33/glue/thunder768/CryptHash_AlgorithmInstance.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdint.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdint.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/cdefs.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_symbol_aliasing.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_posix_availability.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/ptrcheck.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_intptr_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uintptr_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_intmax_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uintmax_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/string.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_string.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_bounds.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Availability.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityVersions.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternal.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternalLegacy.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_size_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_null.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rsize_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_errno_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ssize_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_strings.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_strings.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_common.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_string.h"
+        ],
+        "receipt": "dependency-candidate-3",
+        "source": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/project/vendor/ngcc-opt-aarch64/hash-33/glue/thunder768/CryptHash_AlgorithmInstance.c"
+      }
+    ],
+    "installed": [
+      {
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/work/hash-33",
+        "dependencies": [
+          "installed/project/vendor/ngcc/api/link_shim.c",
+          "installed/project/tools/compat/macos/zero.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stddef.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stddef.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_header_macro.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_ptrdiff_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_size_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_wchar_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_null.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_max_align_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_offsetof.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/string.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_string.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_bounds.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/cdefs.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_symbol_aliasing.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_posix_availability.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/ptrcheck.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Availability.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityVersions.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternal.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternalLegacy.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_size_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_null.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rsize_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_intptr_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uintptr_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_errno_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ssize_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_strings.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_strings.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_common.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_string.h",
+          "installed/project/vendor/ngcc/api/drng.h",
+          "installed/project/vendor/ngcc/api/link_hash.h",
+          "installed/project/vendor/ngcc/api/link_common.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdint.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdint.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_intmax_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uintmax_t.h",
+          "installed/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.h"
+        ],
+        "receipt": "dependency-installed-0",
+        "source": "../api/link_shim.c"
+      },
+      {
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/work/hash-33",
+        "dependencies": [
+          "installed/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.c",
+          "installed/project/tools/compat/macos/zero.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stddef.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stddef.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_header_macro.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_ptrdiff_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_size_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_wchar_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_null.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_max_align_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_offsetof.h",
+          "installed/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdint.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdint.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/cdefs.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_symbol_aliasing.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_posix_availability.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/ptrcheck.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_intptr_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uintptr_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_intmax_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uintmax_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/string.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_string.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_bounds.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Availability.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityVersions.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternal.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternalLegacy.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_size_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_null.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rsize_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_errno_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ssize_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_strings.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_strings.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_common.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_string.h"
+        ],
+        "receipt": "dependency-installed-1",
+        "source": "src/Thunder-768/CryptHash_AlgorithmInstance.c"
+      },
+      {
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/work/hash-33",
+        "dependencies": [
+          "installed/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/drng.c",
+          "installed/project/tools/compat/macos/zero.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stddef.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stddef.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_header_macro.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_ptrdiff_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_size_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_wchar_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_null.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_max_align_t.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_offsetof.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/string.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_string.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_bounds.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/cdefs.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_symbol_aliasing.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_posix_availability.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/ptrcheck.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Availability.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityVersions.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternal.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternalLegacy.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_size_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_null.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rsize_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/types.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_intptr_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uintptr_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_errno_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ssize_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_strings.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_strings.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_common.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_string.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdlib.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdlib.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/wait.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_pid_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_id_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/signal.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/appleapiopts.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/signal.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/signal.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_mcontext.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_mcontext.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/machine/_structs.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/arm/_structs.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_attr_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigaltstack.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ucontext.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigset_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uid_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/resource.h",
+          "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdint.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdint.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint8_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint16_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint32_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint64_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_intmax_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uintmax_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_timeval.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/endian.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/endian.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_endian.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_endian.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_endian.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/__endian.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/_OSByteOrder.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/arm/_OSByteOrder.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/alloca.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ct_rune_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rune_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_wchar_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc_type.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_ptrcheck.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_abort.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_dev_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_mode_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdio.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdio.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_va_list.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/stdio.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_printf.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_seek_set.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_ctermid.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_off_t.h",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_stdio.h",
+          "installed/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/drng.h"
+        ],
+        "receipt": "dependency-installed-2",
+        "source": "src/Thunder-768/drng.c"
+      }
+    ]
+  },
+  "files": {
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/SDKSettings.json": {
+      "sha256": "f8d005f09381389167f9e0aeaa169bc9e7dff162ef22ca2fd8e98df7ff1acafe",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/SDKSettings.json"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Availability.h": {
+      "sha256": "d39d74d343b5f3dc147525c5f4ba99c1ae9133bccc57eb6205a74d0ba99d92cb",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Availability.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternal.h": {
+      "sha256": "8161a109696d0e1111daa2f04b71e385d2510d2e83c47b8ce4d0a20b809085d0",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternal.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternalLegacy.h": {
+      "sha256": "4c15ffce0467946a20beaa2eb25eba2cbe1788c620aaeb2516c39436a88fe276",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternalLegacy.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityVersions.h": {
+      "sha256": "6dbadbee42ea5232d72416dd7f2d3e7c5de5b2015a395375aa06d7b966328738",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityVersions.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_abort.h": {
+      "sha256": "ad37627745fd324a640fa93c5f9909250c036d577457090a1e72ee939cd7fc7b",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_abort.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_bounds.h": {
+      "sha256": "3d9f049f5fac54421170fa34a845b244dce7b83a3c68ddd589909df759854700",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_bounds.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_ctermid.h": {
+      "sha256": "73ac20b763ff6e1c328563bbd125e3eaa78a367eb92c867626a047ae4ab391b3",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_ctermid.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_printf.h": {
+      "sha256": "d90a7023063c22dfb77d3034163d2c35908f3103b458a83659b7f7b38d2d0cb2",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_printf.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdio.h": {
+      "sha256": "8417242466f6df6890587974393e97bb0aeac8caeb80cdf82a4e03a97e6d4660",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdio.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdlib.h": {
+      "sha256": "2ba48edd8a9a0445a2a642b4c2cb73cc14f2fb32208ea43ef29c496f7b01d0ba",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdlib.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_string.h": {
+      "sha256": "18ce21b76c6876087aae9053dcdb81182adbdb0405afc82f36d8edc000c06b3a",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_string.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_strings.h": {
+      "sha256": "76b984c39538b145bcb8a930538e07ce446e9d4ace00916d6110c775151d800e",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_strings.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types.h": {
+      "sha256": "532c4b0f11274f6b10875db65e154e6cedaa20fdd189f5f40a8780c9a4c39449",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_intmax_t.h": {
+      "sha256": "215f90a4efdca4991735be55a1ff701964dde07d8b4a8382ec8ed41ecbf5f115",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_intmax_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint16_t.h": {
+      "sha256": "adf29323b0ecb87cbc43ac3ff25c096de7a214ceb90007c2828616151c66ad37",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint16_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint32_t.h": {
+      "sha256": "951131475ec815813c8ff40d5e875029cd968334fd3a42d5a65fbe7851d1718c",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint32_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint64_t.h": {
+      "sha256": "a5692cddb9c42d1b55ebcd6fa445b212c4b0c46db4583aaf3293ed6386d3d0d6",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint64_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint8_t.h": {
+      "sha256": "0a5c0353c8410f5e502db7971d987ac83a9ec3148905f10984c78152f541de68",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint8_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uintmax_t.h": {
+      "sha256": "0b154b16a3945edff78f00321d90a662d522e197c08e7de3b68f0ea44ae0d042",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uintmax_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/alloca.h": {
+      "sha256": "5e956d0cffbf6d069d2cc9cee52686e1e7b73e3e2939cfb3fd3a7ca096bd8980",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/alloca.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_endian.h": {
+      "sha256": "488530aceccfa1f364f2850a5f2956e22436db8b12b33d2a41567c4ac9d60788",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_endian.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_mcontext.h": {
+      "sha256": "6af56aec1a82613dbd54b09d95eaf96fa7b9443a4cf4c7e9ba689f6de6047186",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_mcontext.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_types.h": {
+      "sha256": "4f0bde85f9a41cc7d30fff22ebd7e8f4eb206a55a926eda012a2e7481e3524fa",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_types.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/endian.h": {
+      "sha256": "60bd5d1363d89d52e5cfc95b83a35d392a8315835f9d60089d4e05b8f4d1cc68",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/endian.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/signal.h": {
+      "sha256": "de0bc923b92bd88f3bd8bcd38b20f8123277732d7d3309cb2a5bdc60bb4dd8c6",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/signal.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/types.h": {
+      "sha256": "b9eccd5a3feb3a62e22e42936656c8822e7e3e8708d759b1512deee05f682f0d",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/types.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/_OSByteOrder.h": {
+      "sha256": "f0febaef6f9ec75339ebdd896dab2a6d1a1934628d76098f165f1db1b4b74c14",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/_OSByteOrder.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/arm/_OSByteOrder.h": {
+      "sha256": "7c686aa04afa38a20a0163eccca9941aeb8328779884c2603d8a9a773896a677",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/arm/_OSByteOrder.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/arm/_structs.h": {
+      "sha256": "30e201a2bf77b2b09163250db64760f303903590904a3daabd9b96cbcba19b7e",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/arm/_structs.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/machine/_structs.h": {
+      "sha256": "410350f04225bf139bd89f1a99418a55734e4ab2101bb93dc301f790a130f59c",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/machine/_structs.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_endian.h": {
+      "sha256": "17eb7d38845502ce04aac3ab709dffeb4ec253781051b5d7894703e9786730de",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_endian.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_mcontext.h": {
+      "sha256": "9d3425653d2a1623d785dee4601c3c00e05f4797d7e840b00f17d529f8c6c51e",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_mcontext.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_types.h": {
+      "sha256": "f27264f8fdec9f164b4fc2b556f666ed7c5c0e5b88fd9f23db0b731ffa6cf864",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_types.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/endian.h": {
+      "sha256": "37f9e1c8599a729e605477a5b6a77cea727fa66816e4585d0dd32e3ba377f450",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/endian.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/signal.h": {
+      "sha256": "09b1798034cf3b5217df3e415d6053df9c2e16b858036fc11888e63f4493f53f",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/signal.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/types.h": {
+      "sha256": "76e7c59451d996fe674a6fc7e518366609a95875c9b9aec9fd590a3ac138dddd",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/types.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc.h": {
+      "sha256": "ca53f7051fd1d227700561e3748fa8080052ba46e65cd2ad6ea65aeaca42fe6e",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc_type.h": {
+      "sha256": "d06817cfa17ae797b8ed1be7799ce8be1e3dac5362db10e2035975dd7142a198",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc_type.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_ptrcheck.h": {
+      "sha256": "d3c4e809117b24467e9313cc348c0495aad8780cea6bf58177743b9be09c3591",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_ptrcheck.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_common.h": {
+      "sha256": "b1d2144ca87b151923029abde3e69b2430f2b39304837e2183b9019fc50a6e96",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_common.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_stdio.h": {
+      "sha256": "78633fd545a6a80e6e6c863e767936aed80009b92145e7db78c44441c71b92c3",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_stdio.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_string.h": {
+      "sha256": "66ece2d83b7528b0eb85a1f82c8aab0465cbd074397ea1aa6155706a0244cc67",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_string.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_strings.h": {
+      "sha256": "d635b58e48cb88db18226bab8a3588505d07dcae8820d2244902242f9406c65e",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_strings.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stddef.h": {
+      "sha256": "1e871643e931a1fe9ba76c2cc55dd32aa1a4b4cdf4584901b65b6203db321d2b",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stddef.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdint.h": {
+      "sha256": "9d070aad02d9f2ba1f2248d093b4194b62cf8d363778c737d1110f4736e5ed3c",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdint.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdio.h": {
+      "sha256": "d2220614f42d3cb678ae0de176ba0ab3256e15fb45b3efdb5d17b8ac1f6a4b54",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdio.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdlib.h": {
+      "sha256": "7995a2df951dd1fdbd9fd4ec38900b79ef1797655ff239728fdbac56bb9bd7ff",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdlib.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/string.h": {
+      "sha256": "4b1b9c05bfe370d423d7a6bf9e74b189bcc7f59c1cd97f23d6d94f2f3df6a4bc",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/string.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/__endian.h": {
+      "sha256": "8697850f0ec13e9082081e9b8dda8f94053970f3546e4a8d42738b16400eac91",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/__endian.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_endian.h": {
+      "sha256": "fcb57b694d555b2a8646e35bc68cc6864deecbc8d5528cd40bf764b1ff14d3fd",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_endian.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_posix_availability.h": {
+      "sha256": "452bff9ae32655a49b65802e29b21c67a546be1446553f908ef9850a694746bd",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_posix_availability.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_attr_t.h": {
+      "sha256": "987973d4e4f0c84a929fb1288755637453d88bf1410b778f81b2550ea4ad211c",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_attr_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_types.h": {
+      "sha256": "741433612525badf767d48b1924d4c7ba564ccc5c1bab5cb7045c238850fa86b",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_types.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_symbol_aliasing.h": {
+      "sha256": "4f4d5078589b64b735007e08840b4c4c487219ff543d2022c69f5e9ec25c3b9a",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_symbol_aliasing.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types.h": {
+      "sha256": "863c4f07045775002b63b7e616742d9f746e4a02da4441442d8fe1138bbd0ff9",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ct_rune_t.h": {
+      "sha256": "17b8b91c92c4929111a4e854a38a04c3d07fe0da2a31f3692e1407db6a69de63",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ct_rune_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_dev_t.h": {
+      "sha256": "4ba3d19759544b9f7bf424d2a16a518ff586e31ed968d525440e678cfbb07a5d",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_dev_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_errno_t.h": {
+      "sha256": "ca230b22b22becab1bb191bfe5a8dd4595ea0566f5c8cc9b299eca308ee5a271",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_errno_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_id_t.h": {
+      "sha256": "fb7255c9872e2a805c206796326e21d47146e22c93c09752126d7166bdaba5e5",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_id_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int16_t.h": {
+      "sha256": "e40d40ad59c6dc98577b2c7cfdba1121ebfee17b29e093cbd10b7936df496d8e",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int16_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int32_t.h": {
+      "sha256": "77127195e57f1690402377ddd72e3dcda684ddf591346f08ef4772dddcbbc281",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int32_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int64_t.h": {
+      "sha256": "a2427b34e5e83996bd28d83cec920cf3b82a366af90e767234557bd11fa33a18",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int64_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int8_t.h": {
+      "sha256": "607f6beede0251eb801e763493df26fd45d46eb951e4ff9cac17f1ac951b8cc0",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int8_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_intptr_t.h": {
+      "sha256": "b2a7ba9b9b2d357d75e59114874658f893b23ea6d1357815b027d8189075daba",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_intptr_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_mode_t.h": {
+      "sha256": "7c4261bde41387fc23aefe5dee1e6298ae6b6f5592bca51947fdd9736e0640a6",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_mode_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_null.h": {
+      "sha256": "3e021525d2a711070e9c78ea2791e020ef6105c51121d8496d617f89a83d2f92",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_null.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_off_t.h": {
+      "sha256": "7b07626d71084f1b3220e045089f54fd30f4d736be9cd0449042c5fe411fc569",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_off_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_pid_t.h": {
+      "sha256": "052a6dbbec8e30623c2d33dd373992f6c5d0c57c57ed4949d2b48c4ab0976487",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_pid_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rsize_t.h": {
+      "sha256": "ac4928fae2b5d9d3728c1365c8e6552652cc22680158655151ddaf6a49ce795d",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rsize_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rune_t.h": {
+      "sha256": "36cd7e6c6ce34e125b4c52f005262d38eba8ef8486c7cac7adedcc5d37cc3b49",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rune_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_seek_set.h": {
+      "sha256": "353b2276ef8132f625b1b780e7593a43183fbf054c1bc906c0515f89dad335c8",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_seek_set.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigaltstack.h": {
+      "sha256": "2bc87d34186fe6524fe89fa1e2d878462c6688134d03880b8bfa1486db297687",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigaltstack.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigset_t.h": {
+      "sha256": "df99c73ecdbde1fcb3a4a22169871e036240452472b8ea70f287456d42593972",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigset_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_size_t.h": {
+      "sha256": "3e1bcf6c23ad00e0fe2b5a4683e687299baf51cf26b0a4ebc73db6140378acc2",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_size_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ssize_t.h": {
+      "sha256": "58eb3bdea24b27e6b5fb45e203e476faf2510b5c0aa81a0b45c17b528aa9c192",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ssize_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_timeval.h": {
+      "sha256": "f723018fec267200e915777897515b5d7ed20901bcb294873f94b1d835f9ae45",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_timeval.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int16_t.h": {
+      "sha256": "9dabbd8280c28416a5ba115355678d2540588df1a7251bd9b4a13e30c309a71b",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int16_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int32_t.h": {
+      "sha256": "196cba7a865c086bba457758d3b2605a4c1299c54a758366b7d420a585895f1d",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int32_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int64_t.h": {
+      "sha256": "d096eee54a5acc2c3cd5cf71256d69198ada8f8d82cdb0a717bc8ed65650ad93",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int64_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int8_t.h": {
+      "sha256": "7505dbbdf3ecca2b8e585871ad81c0e67a3cb63c97c47abe73fe262e071a3ebb",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int8_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ucontext.h": {
+      "sha256": "d67fecbd5fba1fc876b41b0a69ff080e3d47c9884f3ea4012f8a334ffda62681",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ucontext.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uid_t.h": {
+      "sha256": "d2140a65a17943a857381757c0b73a920f35ade41dc9809437c168be457c276a",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uid_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uintptr_t.h": {
+      "sha256": "f435cf25e4f06dace9c1884c066392bafd204c6d71f16696e71acde5912bc81f",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uintptr_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_va_list.h": {
+      "sha256": "688c84ca73e82898609ae7282c820e896e4b82b7dc14f4fc92b4263df5827de2",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_va_list.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_wchar_t.h": {
+      "sha256": "f0c3da0beecb5feb19ddede0ea9d5fbb9274e7b1de1b7cb91f64196ac1395008",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_wchar_t.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/appleapiopts.h": {
+      "sha256": "efd9793f56c08917cf1ddf5108b78240ede88a5bbc8977d6fdaf1684b6b01c1c",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/appleapiopts.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/cdefs.h": {
+      "sha256": "ac1a889ee7e6f3025e01be9981d26751489b9e63e926035201cae07ab9e6576f",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/cdefs.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/resource.h": {
+      "sha256": "7d16930e6b75f11ba203238faa5580d31d48fcd4230f2b3f604aaa5fd7e86b58",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/resource.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/signal.h": {
+      "sha256": "319fbc4555c1d39c95d8a5e3034956bfe8e0e1bd9142df95ab71ad3ac8bb1f54",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/signal.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/stdio.h": {
+      "sha256": "a8078ae1cba1a46a66d0de6fe7f13bbc969cdb7e78fc2d4b9a5c5cdaaf16126b",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/stdio.h"
+    },
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/wait.h": {
+      "sha256": "b77f7dd6f592eba8b0d51c15c7b975472fdad50c12ea296f74f062cbf98dcbf7",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/wait.h"
+    },
+    "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_header_macro.h": {
+      "sha256": "4cf46e8fbb809df048eecbbd63686fa741da27afa8db4245bd1f61c1fb1611dc",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_header_macro.h"
+    },
+    "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_max_align_t.h": {
+      "sha256": "3c1e4de47f4f06b35e2c5890d670052e84f716760505ff51b022fc8b21a9400f",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_max_align_t.h"
+    },
+    "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_null.h": {
+      "sha256": "b1d71b08563ab3d2c22a1e4f8ddf4d9a1111c89e9404b859a45c307e8ebc6c69",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_null.h"
+    },
+    "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_offsetof.h": {
+      "sha256": "e5f0f4ff8ff5fc6a1cc8b535f5065f1728eadd2bf1e1401f021f803ec7b4222f",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_offsetof.h"
+    },
+    "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_ptrdiff_t.h": {
+      "sha256": "b4178a57f3711b7013cba747a72a2f178c29fa9364e77d75b2159754072ced43",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_ptrdiff_t.h"
+    },
+    "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_size_t.h": {
+      "sha256": "d86ddc0238da09b385846ebef814ffc50a44e40cf85d4e3793f485952b7e73ad",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_size_t.h"
+    },
+    "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_wchar_t.h": {
+      "sha256": "1900d4998aef3698b06399ed686db0c21e26509b08638a25734fb97ae89b1001",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_wchar_t.h"
+    },
+    "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/ptrcheck.h": {
+      "sha256": "ac60d1e96ac17d789d1879b968d391dfbfa222f12213ba95f14592453eebe338",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/ptrcheck.h"
+    },
+    "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stddef.h": {
+      "sha256": "e8d92dad1b380f2f2130fd7aa446bcb4fc923f7062a41c7c35beb4913093a8f5",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stddef.h"
+    },
+    "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdint.h": {
+      "sha256": "f43783466c93f77a6464274ebf18f9e4cc46f0d90770ddee2993c6cf39f7514f",
+      "snapshot": "proof-source/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdint.h"
+    },
+    "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r04/review_hash_samples.py": {
+      "sha256": "40b008f778702a2b9c5252ff0b3a10e33b5a6b56db241a47451ff2096eb222ad",
+      "snapshot": "proof-source/external/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r04/review_hash_samples.py"
+    },
+    "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r04/review_samples.py": {
+      "sha256": "94d4d36c9e952bea3baa439bd56d3348d1e56894eea0734553b143974f6059e1",
+      "snapshot": "proof-source/external/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r04/review_samples.py"
+    },
+    "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/contract.md": {
+      "sha256": "76c0183d1404c1b59c12655c3179f9d880467ae768da8f92e25e7bb736aca4da",
+      "snapshot": "proof-source/external/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/contract.md"
+    },
+    "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r08/assignments.json": {
+      "sha256": "7a9256240257239e1e24062faf51db8d525e4f9a03604b6f48c19fce60f707fd",
+      "snapshot": "proof-source/external/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r08/assignments.json"
+    },
+    "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r08/baseline.csv": {
+      "sha256": "c17d2b09ca662d60cc1bfd149936a66eae7810e53e0a8f1f4c7e38f4ad3eb9c4",
+      "snapshot": "proof-source/external/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r08/baseline.csv"
+    },
+    "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r08/baseline.json": {
+      "sha256": "2f31c91ed4106860604a11c0b59acab3d2822df8f4d8bcda1a8462d443298011",
+      "snapshot": "proof-source/external/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r08/baseline.json"
+    },
+    "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r08/contract.md": {
+      "sha256": "a0c60e8adb9cd1d604b4ce239679997ea187e3fa0729e202b970352d790815ae",
+      "snapshot": "proof-source/external/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r08/contract.md"
+    },
+    "/Users/bytedance/Library/Caches/pqforge-supervision/four-worker-budget/budget.py": {
+      "sha256": "112501f25c4f75533e1eac51ce35aa2a9973751611662e0344aa57f53fd72f83",
+      "snapshot": "proof-source/external/Users/bytedance/Library/Caches/pqforge-supervision/four-worker-budget/budget.py"
+    },
+    "/Users/bytedance/Library/Caches/pqforge-supervision/four-worker-budget/sitecustomize.py": {
+      "sha256": "f890436bb35edad33a8fdcbed795de1bcca2130e52712ad240889880e9c892e5",
+      "snapshot": "proof-source/external/Users/bytedance/Library/Caches/pqforge-supervision/four-worker-budget/sitecustomize.py"
+    },
+    "/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py": {
+      "sha256": "48c08349596614e6dccfb96cf17950e88ae8e6a5d8eb5655db2200651c1591e4",
+      "snapshot": "proof-source/external/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py"
+    },
+    "bootstrap.py": {
+      "sha256": "f8217018ae32f40b4fe7fbbd924cccee895ebb68f9de13914d0043d8c0d5a3d2",
+      "snapshot": "proof-source/bootstrap.py"
+    },
+    "candidate/project/CMakeLists.txt": {
+      "sha256": "4aea53f2605623ea7e941b8ec06a7572fab8f310987d0dadd37f95ba5c5415bf",
+      "snapshot": "proof-source/candidate/project/CMakeLists.txt"
+    },
+    "candidate/project/metadata/ngcc/candidates.json": {
+      "sha256": "96f5c355d117adbe4b0a802360da4e16b8bc7d9d07ffb215bb7fe935f1fca3c4",
+      "snapshot": "proof-source/candidate/project/metadata/ngcc/candidates.json"
+    },
+    "candidate/project/tools/arm_optimization.py": {
+      "sha256": "2f0a56a7a4a8ef1aed77ac77c08cb5c7aba80bbfc1ec8b2b716723f7d762e991",
+      "snapshot": "proof-source/candidate/project/tools/arm_optimization.py"
+    },
+    "candidate/project/tools/build_ngcc.py": {
+      "sha256": "0b623a1dd98da1ee785cfc15e238aea7ebc71f77066ac5a82f6ac5189c195919",
+      "snapshot": "proof-source/candidate/project/tools/build_ngcc.py"
+    },
+    "candidate/project/tools/build_selection.py": {
+      "sha256": "64fabccaf1a59046730e15c58554b6947cca3cb0623bc5393faca3bfa114fa74",
+      "snapshot": "proof-source/candidate/project/tools/build_selection.py"
+    },
+    "candidate/project/tools/compat/macos/zero.h": {
+      "sha256": "09f71438519bf2c37e895276f5735dc0b78d2ca4ed73e73c521c679cfffc5237",
+      "snapshot": "proof-source/candidate/project/tools/compat/macos/zero.h"
+    },
+    "candidate/project/tools/source_snapshot.py": {
+      "sha256": "493c623a27b20eb4b2afcd3f7ad43a80e865b1ca09dd8889b1fb213c3cd65fd4",
+      "snapshot": "proof-source/candidate/project/tools/source_snapshot.py"
+    },
+    "candidate/project/vendor/ngcc-opt-aarch64/hash-33/asm/pho.S": {
+      "sha256": "39e8cde1091063d119d340782345442685d6ba7eb9927a040564cdf2b0397392",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc-opt-aarch64/hash-33/asm/pho.S"
+    },
+    "candidate/project/vendor/ngcc-opt-aarch64/hash-33/glue/CryptHash_AlgorithmInstance.c": {
+      "sha256": "e69bf3f22d640efc4e4dbfa2c254dba3026251e83ba9a1649a7d1fd3b1e6f0e8",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc-opt-aarch64/hash-33/glue/CryptHash_AlgorithmInstance.c"
+    },
+    "candidate/project/vendor/ngcc-opt-aarch64/hash-33/glue/CryptHash_AlgorithmInstance.h": {
+      "sha256": "6cc4ada0e0801269f8d444e8a0392a9b09137374c8b323a23fc5f51583d93c46",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc-opt-aarch64/hash-33/glue/CryptHash_AlgorithmInstance.h"
+    },
+    "candidate/project/vendor/ngcc-opt-aarch64/hash-33/glue/thunder768/CryptHash_AlgorithmInstance.c": {
+      "sha256": "37b8c5bc13c13a9bea40f5f638e359ac1a55733d7e39ee01872e1d90bae92618",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc-opt-aarch64/hash-33/glue/thunder768/CryptHash_AlgorithmInstance.c"
+    },
+    "candidate/project/vendor/ngcc-opt-aarch64/hash-33/glue/thunder768/CryptHash_AlgorithmInstance.h": {
+      "sha256": "766e1c51851d289d0b0f595fb7002d68c7770a942bb68f95f9b7da7b7588f62f",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc-opt-aarch64/hash-33/glue/thunder768/CryptHash_AlgorithmInstance.h"
+    },
+    "candidate/project/vendor/ngcc-opt-aarch64/hash-33/implementation.json": {
+      "sha256": "0dc4e9bf892cfcf5981f18792363bd47ed8962c04e70df621994bb41321392e3",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc-opt-aarch64/hash-33/implementation.json"
+    },
+    "candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.c": {
+      "sha256": "9e30ac4196686de9b961d5b3df1debcbb13d28b9c8df0fc5be0e413dc0ba998f",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.c"
+    },
+    "candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.h": {
+      "sha256": "766e1c51851d289d0b0f595fb7002d68c7770a942bb68f95f9b7da7b7588f62f",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.h"
+    },
+    "candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/KAT_CryptHash.c": {
+      "sha256": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/KAT_CryptHash.c"
+    },
+    "candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/drng.c": {
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/drng.c"
+    },
+    "candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/drng.h": {
+      "sha256": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/drng.h"
+    },
+    "candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.c": {
+      "sha256": "9e30ac4196686de9b961d5b3df1debcbb13d28b9c8df0fc5be0e413dc0ba998f",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.c"
+    },
+    "candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.h": {
+      "sha256": "766e1c51851d289d0b0f595fb7002d68c7770a942bb68f95f9b7da7b7588f62f",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.h"
+    },
+    "candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/KAT_CryptHash.c": {
+      "sha256": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/KAT_CryptHash.c"
+    },
+    "candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/drng.c": {
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/drng.c"
+    },
+    "candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/drng.h": {
+      "sha256": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/drng.h"
+    },
+    "candidate/project/vendor/ngcc/upstream.json": {
+      "sha256": "0807a938030afca646b24c816d810aa8220fdd04583165af717fd9b22eb52f5a",
+      "snapshot": "proof-source/candidate/project/vendor/ngcc/upstream.json"
+    },
+    "candidate/work/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.c": {
+      "sha256": "2c38170c6daa581334c83df4a6a0ecbea68d79b61c2ddf175c03eab3d0ef01b5",
+      "snapshot": "proof-source/candidate/work/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.c"
+    },
+    "candidate/work/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.h": {
+      "sha256": "bb13459ace3aa864539fb4d9b7aab625bae7cfd6b464fcf81bb37a8d3702bafd",
+      "snapshot": "proof-source/candidate/work/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.h"
+    },
+    "candidate/work/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/KAT_CryptHash.c": {
+      "sha256": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+      "snapshot": "proof-source/candidate/work/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/KAT_CryptHash.c"
+    },
+    "candidate/work/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": {
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "snapshot": "proof-source/candidate/work/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.c"
+    },
+    "candidate/work/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": {
+      "sha256": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+      "snapshot": "proof-source/candidate/work/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.h"
+    },
+    "candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEM.c": {
+      "sha256": "62e33b3557c1d7bdb1f16fea4ffa050829a502c4edd0104813a0192fada4213d",
+      "snapshot": "proof-source/candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEM.c"
+    },
+    "candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEX.c": {
+      "sha256": "ea58379cd73c1d169ee8570d526e04eefc27d2e4bf63d6043deb71d3a6391596",
+      "snapshot": "proof-source/candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEX.c"
+    },
+    "candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_SIG.c": {
+      "sha256": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd",
+      "snapshot": "proof-source/candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_SIG.c"
+    },
+    "candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.c": {
+      "sha256": "17b255c027e2d2ed33200222a4b56186a105fca09c684d5fac0cbf5e0d5b6750",
+      "snapshot": "proof-source/candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.c"
+    },
+    "candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.h": {
+      "sha256": "f7e24df32003cf4a951cd84d64b3424883d162818973798d8c562e5a89bacd21",
+      "snapshot": "proof-source/candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.h"
+    },
+    "candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.c": {
+      "sha256": "0a6294fccb231c080a7f0102ac00f1263a0a252be1f0101775e3649a93744524",
+      "snapshot": "proof-source/candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.c"
+    },
+    "candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.h": {
+      "sha256": "cd2c80aab4bb11042734674237aa746e104332a73fd0fa3759578717e7465023",
+      "snapshot": "proof-source/candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.h"
+    },
+    "candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.c": {
+      "sha256": "d2e9e4a7ae9ae01101953d4f6eb38e1ae8a87d879ee0673310113ed7f6c20b00",
+      "snapshot": "proof-source/candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.c"
+    },
+    "candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.h": {
+      "sha256": "2387de60af5e25f0ecb2dc1e17da8465f2fef94772eef286eadcc80bf8ddb0a4",
+      "snapshot": "proof-source/candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.h"
+    },
+    "candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.c": {
+      "sha256": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+      "snapshot": "proof-source/candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.c"
+    },
+    "candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.h": {
+      "sha256": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+      "snapshot": "proof-source/candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.h"
+    },
+    "candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": {
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "snapshot": "proof-source/candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.c"
+    },
+    "candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": {
+      "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+      "snapshot": "proof-source/candidate/work/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.h"
+    },
+    "candidate/work/api/auxfunc.c": {
+      "sha256": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+      "snapshot": "proof-source/candidate/work/api/auxfunc.c"
+    },
+    "candidate/work/api/auxfunc.h": {
+      "sha256": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+      "snapshot": "proof-source/candidate/work/api/auxfunc.h"
+    },
+    "candidate/work/api/drng.c": {
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "snapshot": "proof-source/candidate/work/api/drng.c"
+    },
+    "candidate/work/api/drng.h": {
+      "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+      "snapshot": "proof-source/candidate/work/api/drng.h"
+    },
+    "candidate/work/api/link_common.h": {
+      "sha256": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+      "snapshot": "proof-source/candidate/work/api/link_common.h"
+    },
+    "candidate/work/api/link_exports.map": {
+      "sha256": "dac07e189484d1d28c26f25f1c799389ad92747b3918a6b88987d295e5d22170",
+      "snapshot": "proof-source/candidate/work/api/link_exports.map"
+    },
+    "candidate/work/api/link_finish.mk": {
+      "sha256": "1f1120c1a3c13e94a3ef5bcf37f27881d5a2fb1157c780f886c686a48998253b",
+      "snapshot": "proof-source/candidate/work/api/link_finish.mk"
+    },
+    "candidate/work/api/link_hash.h": {
+      "sha256": "61041b210eb1dc349849d93fd4d442a31a39f1f905cd24b619b01595a21d5627",
+      "snapshot": "proof-source/candidate/work/api/link_hash.h"
+    },
+    "candidate/work/api/link_kem.h": {
+      "sha256": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+      "snapshot": "proof-source/candidate/work/api/link_kem.h"
+    },
+    "candidate/work/api/link_kex.h": {
+      "sha256": "892487658082900af3173cbf4c771bc78345a56f1115f83842abdab20b1407c6",
+      "snapshot": "proof-source/candidate/work/api/link_kex.h"
+    },
+    "candidate/work/api/link_rules.mk": {
+      "sha256": "03804fe1e72265a189ad83dd515295cc5c78a4734d6e746dc59b960cc0e9294d",
+      "snapshot": "proof-source/candidate/work/api/link_rules.mk"
+    },
+    "candidate/work/api/link_shim.c": {
+      "sha256": "98f6a0e0d0a4b59915ab6972927cdf71dee0ada0409c435f8485978378e0193a",
+      "snapshot": "proof-source/candidate/work/api/link_shim.c"
+    },
+    "candidate/work/api/link_sig.h": {
+      "sha256": "662f22e91e46fe015e7a2fdb3275b05dec455ea8c417ae557bb434e9aaa46271",
+      "snapshot": "proof-source/candidate/work/api/link_sig.h"
+    },
+    "candidate/work/api/ngcc_kat.c": {
+      "sha256": "9bcdfa30bfca83007e71d78a82f199cdba9d8b98ed9d6f655ddc31c10bcc924c",
+      "snapshot": "proof-source/candidate/work/api/ngcc_kat.c"
+    },
+    "candidate/work/hash-33/.pqf-source-query.mk": {
+      "sha256": "b0c453f5e5870888934cae3d522010639438f8790cccabf12a8ce65a2be24a39",
+      "snapshot": "proof-source/candidate/work/hash-33/.pqf-source-query.mk"
+    },
+    "candidate/work/hash-33/Makefile": {
+      "sha256": "670afbbd8050f6e52d8d0be373a673da43fcb061fc745ea59075392acf613b22",
+      "snapshot": "proof-source/candidate/work/hash-33/Makefile"
+    },
+    "candidate/work/hash-33/assembly.mk": {
+      "sha256": "9f85c333ab5f3c1024973214e3b5b4c21498871e2d58f5e2c0b021524ef4bf40",
+      "snapshot": "proof-source/candidate/work/hash-33/assembly.mk"
+    },
+    "extra.py": {
+      "sha256": "393c6750c3d7d568dd0576b802041db62da958271582bff8107a588966773508",
+      "snapshot": "proof-source/extra.py"
+    },
+    "installed/cmake/CMakeCache.txt": {
+      "sha256": "a86969a007cd5949071d4cfc36a9207263f3f3e00b42ef15bba9ff4a93895469",
+      "snapshot": "proof-source/installed/cmake/CMakeCache.txt"
+    },
+    "installed/cmake/CMakeFiles/pqforge.dir/flags.make": {
+      "sha256": "7c1ee5bcf6b186da2b8efcd7fbce4cda0a4d5468428de9e8c0840e673366011a",
+      "snapshot": "proof-source/installed/cmake/CMakeFiles/pqforge.dir/flags.make"
+    },
+    "installed/cmake/CMakeFiles/pqforge_ngcc.dir/flags.make": {
+      "sha256": "5874d92e9ed2e821c46c01a5931434e4de41e9125f606fcb5a034ee7b18bbbe8",
+      "snapshot": "proof-source/installed/cmake/CMakeFiles/pqforge_ngcc.dir/flags.make"
+    },
+    "installed/cmake/install_manifest.txt": {
+      "sha256": "c0a11f93c92529c4f276a1ff8c7569bb48d7646490aa7804b202498565a0f1be",
+      "snapshot": "proof-source/installed/cmake/install_manifest.txt"
+    },
+    "installed/project/CMakeLists.txt": {
+      "sha256": "4aea53f2605623ea7e941b8ec06a7572fab8f310987d0dadd37f95ba5c5415bf",
+      "snapshot": "proof-source/installed/project/CMakeLists.txt"
+    },
+    "installed/project/metadata/ngcc/candidates.json": {
+      "sha256": "96f5c355d117adbe4b0a802360da4e16b8bc7d9d07ffb215bb7fe935f1fca3c4",
+      "snapshot": "proof-source/installed/project/metadata/ngcc/candidates.json"
+    },
+    "installed/project/tools/arm_optimization.py": {
+      "sha256": "2f0a56a7a4a8ef1aed77ac77c08cb5c7aba80bbfc1ec8b2b716723f7d762e991",
+      "snapshot": "proof-source/installed/project/tools/arm_optimization.py"
+    },
+    "installed/project/tools/build_ngcc.py": {
+      "sha256": "0b623a1dd98da1ee785cfc15e238aea7ebc71f77066ac5a82f6ac5189c195919",
+      "snapshot": "proof-source/installed/project/tools/build_ngcc.py"
+    },
+    "installed/project/tools/build_selection.py": {
+      "sha256": "64fabccaf1a59046730e15c58554b6947cca3cb0623bc5393faca3bfa114fa74",
+      "snapshot": "proof-source/installed/project/tools/build_selection.py"
+    },
+    "installed/project/tools/compat/macos/zero.h": {
+      "sha256": "09f71438519bf2c37e895276f5735dc0b78d2ca4ed73e73c521c679cfffc5237",
+      "snapshot": "proof-source/installed/project/tools/compat/macos/zero.h"
+    },
+    "installed/project/tools/source_snapshot.py": {
+      "sha256": "493c623a27b20eb4b2afcd3f7ad43a80e865b1ca09dd8889b1fb213c3cd65fd4",
+      "snapshot": "proof-source/installed/project/tools/source_snapshot.py"
+    },
+    "installed/project/vendor/ngcc-opt-aarch64/hash-33/asm/pho.S": {
+      "sha256": "39e8cde1091063d119d340782345442685d6ba7eb9927a040564cdf2b0397392",
+      "snapshot": "proof-source/installed/project/vendor/ngcc-opt-aarch64/hash-33/asm/pho.S"
+    },
+    "installed/project/vendor/ngcc-opt-aarch64/hash-33/glue/CryptHash_AlgorithmInstance.c": {
+      "sha256": "e69bf3f22d640efc4e4dbfa2c254dba3026251e83ba9a1649a7d1fd3b1e6f0e8",
+      "snapshot": "proof-source/installed/project/vendor/ngcc-opt-aarch64/hash-33/glue/CryptHash_AlgorithmInstance.c"
+    },
+    "installed/project/vendor/ngcc-opt-aarch64/hash-33/glue/CryptHash_AlgorithmInstance.h": {
+      "sha256": "6cc4ada0e0801269f8d444e8a0392a9b09137374c8b323a23fc5f51583d93c46",
+      "snapshot": "proof-source/installed/project/vendor/ngcc-opt-aarch64/hash-33/glue/CryptHash_AlgorithmInstance.h"
+    },
+    "installed/project/vendor/ngcc-opt-aarch64/hash-33/implementation.json": {
+      "sha256": "b37cbdecc838aa901fc8ebce31f2d047135372af5b30f6aa7aad971fcc2ef30b",
+      "snapshot": "proof-source/installed/project/vendor/ngcc-opt-aarch64/hash-33/implementation.json"
+    },
+    "installed/project/vendor/ngcc/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.c": {
+      "sha256": "2c38170c6daa581334c83df4a6a0ecbea68d79b61c2ddf175c03eab3d0ef01b5",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.c"
+    },
+    "installed/project/vendor/ngcc/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.h": {
+      "sha256": "bb13459ace3aa864539fb4d9b7aab625bae7cfd6b464fcf81bb37a8d3702bafd",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.h"
+    },
+    "installed/project/vendor/ngcc/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/KAT_CryptHash.c": {
+      "sha256": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/KAT_CryptHash.c"
+    },
+    "installed/project/vendor/ngcc/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": {
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.c"
+    },
+    "installed/project/vendor/ngcc/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": {
+      "sha256": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.h"
+    },
+    "installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEM.c": {
+      "sha256": "62e33b3557c1d7bdb1f16fea4ffa050829a502c4edd0104813a0192fada4213d",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEM.c"
+    },
+    "installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEX.c": {
+      "sha256": "ea58379cd73c1d169ee8570d526e04eefc27d2e4bf63d6043deb71d3a6391596",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEX.c"
+    },
+    "installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_SIG.c": {
+      "sha256": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_SIG.c"
+    },
+    "installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.c": {
+      "sha256": "17b255c027e2d2ed33200222a4b56186a105fca09c684d5fac0cbf5e0d5b6750",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.c"
+    },
+    "installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.h": {
+      "sha256": "f7e24df32003cf4a951cd84d64b3424883d162818973798d8c562e5a89bacd21",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.h"
+    },
+    "installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.c": {
+      "sha256": "0a6294fccb231c080a7f0102ac00f1263a0a252be1f0101775e3649a93744524",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.c"
+    },
+    "installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.h": {
+      "sha256": "cd2c80aab4bb11042734674237aa746e104332a73fd0fa3759578717e7465023",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.h"
+    },
+    "installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.c": {
+      "sha256": "d2e9e4a7ae9ae01101953d4f6eb38e1ae8a87d879ee0673310113ed7f6c20b00",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.c"
+    },
+    "installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.h": {
+      "sha256": "2387de60af5e25f0ecb2dc1e17da8465f2fef94772eef286eadcc80bf8ddb0a4",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.h"
+    },
+    "installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.c": {
+      "sha256": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.c"
+    },
+    "installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.h": {
+      "sha256": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.h"
+    },
+    "installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": {
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.c"
+    },
+    "installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": {
+      "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.h"
+    },
+    "installed/project/vendor/ngcc/api/auxfunc.c": {
+      "sha256": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/auxfunc.c"
+    },
+    "installed/project/vendor/ngcc/api/auxfunc.h": {
+      "sha256": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/auxfunc.h"
+    },
+    "installed/project/vendor/ngcc/api/drng.c": {
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/drng.c"
+    },
+    "installed/project/vendor/ngcc/api/drng.h": {
+      "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/drng.h"
+    },
+    "installed/project/vendor/ngcc/api/link_common.h": {
+      "sha256": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/link_common.h"
+    },
+    "installed/project/vendor/ngcc/api/link_exports.map": {
+      "sha256": "dac07e189484d1d28c26f25f1c799389ad92747b3918a6b88987d295e5d22170",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/link_exports.map"
+    },
+    "installed/project/vendor/ngcc/api/link_finish.mk": {
+      "sha256": "1f1120c1a3c13e94a3ef5bcf37f27881d5a2fb1157c780f886c686a48998253b",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/link_finish.mk"
+    },
+    "installed/project/vendor/ngcc/api/link_hash.h": {
+      "sha256": "61041b210eb1dc349849d93fd4d442a31a39f1f905cd24b619b01595a21d5627",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/link_hash.h"
+    },
+    "installed/project/vendor/ngcc/api/link_kem.h": {
+      "sha256": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/link_kem.h"
+    },
+    "installed/project/vendor/ngcc/api/link_kex.h": {
+      "sha256": "892487658082900af3173cbf4c771bc78345a56f1115f83842abdab20b1407c6",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/link_kex.h"
+    },
+    "installed/project/vendor/ngcc/api/link_rules.mk": {
+      "sha256": "0b35315aeee01bb19b037f8ad35b39a15d0966b5bb6f781d1145af5da3bf2a5f",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/link_rules.mk"
+    },
+    "installed/project/vendor/ngcc/api/link_shim.c": {
+      "sha256": "98f6a0e0d0a4b59915ab6972927cdf71dee0ada0409c435f8485978378e0193a",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/link_shim.c"
+    },
+    "installed/project/vendor/ngcc/api/link_sig.h": {
+      "sha256": "662f22e91e46fe015e7a2fdb3275b05dec455ea8c417ae557bb434e9aaa46271",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/link_sig.h"
+    },
+    "installed/project/vendor/ngcc/api/ngcc_kat.c": {
+      "sha256": "9bcdfa30bfca83007e71d78a82f199cdba9d8b98ed9d6f655ddc31c10bcc924c",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/api/ngcc_kat.c"
+    },
+    "installed/project/vendor/ngcc/hash-33/Makefile": {
+      "sha256": "670afbbd8050f6e52d8d0be373a673da43fcb061fc745ea59075392acf613b22",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/hash-33/Makefile"
+    },
+    "installed/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.c": {
+      "sha256": "9e30ac4196686de9b961d5b3df1debcbb13d28b9c8df0fc5be0e413dc0ba998f",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.c"
+    },
+    "installed/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.h": {
+      "sha256": "766e1c51851d289d0b0f595fb7002d68c7770a942bb68f95f9b7da7b7588f62f",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.h"
+    },
+    "installed/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/drng.c": {
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/drng.c"
+    },
+    "installed/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/drng.h": {
+      "sha256": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/drng.h"
+    },
+    "installed/project/vendor/ngcc/upstream.json": {
+      "sha256": "0807a938030afca646b24c816d810aa8220fdd04583165af717fd9b22eb52f5a",
+      "snapshot": "proof-source/installed/project/vendor/ngcc/upstream.json"
+    },
+    "lane.py": {
+      "sha256": "3c4bf07fbe62808c5eb23d54a85ce14faf1a7066b969122956ff1c71de540a6b",
+      "snapshot": "proof-source/lane.py"
+    },
+    "ngcc_kat_complete.c": {
+      "sha256": "aef7c6c7fea3514ff650b01a2e440179d4ca3ecc66d74ae3607c51a6d9bc0ef4",
+      "snapshot": "proof-source/ngcc_kat_complete.c"
+    },
+    "oracle.py": {
+      "sha256": "55f35a1685eb1ce8d79471ecce8a51c3747e2623efabdaad5decc15959706dad",
+      "snapshot": "proof-source/oracle.py"
+    },
+    "parent_hash_api.py": {
+      "sha256": "1d8aa63438a11cd24022f6d97dbd45eb7222b1d2529468673ddac4f7d0d96c50",
+      "snapshot": "proof-source/parent_hash_api.py"
+    },
+    "patch_verify.py": {
+      "sha256": "7fbfeea9fd68522d59bac60d0757d9effc38278f2ada3ddb6ac6440be9e7a968",
+      "snapshot": "proof-source/patch_verify.py"
+    },
+    "review.py": {
+      "sha256": "086879820efed49eb5775ff6f3791f61e2129f44378d15238e8a816721057d49",
+      "snapshot": "proof-source/review.py"
+    },
+    "sanitizer.c": {
+      "sha256": "d673a19c32f494e5540f0af00a3bcf8c6b1eeb63bde4baec0062c79eee1f1c7c",
+      "snapshot": "proof-source/sanitizer.c"
+    },
+    "seal.py": {
+      "sha256": "7181229fd2947bfc548f3bff4cab2c0c8901299a7d911f8b20c0ed7d5cfa3d5b",
+      "snapshot": "proof-source/seal.py"
+    },
+    "timing-source/include/pqforge/crypto.h": {
+      "sha256": "ca2af9ac150e9663b42f3e5df495325a5007bcca5ee4c7a33abe7bdbb9723688",
+      "snapshot": "proof-source/timing-source/include/pqforge/crypto.h"
+    },
+    "timing-source/include/pqforge/ngcc.h": {
+      "sha256": "61298cac52b0e78092e5b36e8dc7c6408465260af6c0fdd9824a6326a7471694",
+      "snapshot": "proof-source/timing-source/include/pqforge/ngcc.h"
+    },
+    "timing-source/src/core/internal.h": {
+      "sha256": "be91a051c5ec473d326cc553f484c6c843f60dde13ab4b31b24930792665bd2b",
+      "snapshot": "proof-source/timing-source/src/core/internal.h"
+    },
+    "timing-source/src/core/ngcc.c": {
+      "sha256": "e29c5767052799b263b4878565b0679d34ff92f0cc0c976f418fbf8f977e054c",
+      "snapshot": "proof-source/timing-source/src/core/ngcc.c"
+    },
+    "timing-source/src/core/platform.c": {
+      "sha256": "bec641c4d3bb72ba7d2e66f4e4cb49d55e9943a17d627add52bb7e204ff9ea00",
+      "snapshot": "proof-source/timing-source/src/core/platform.c"
+    },
+    "timing-source/tools/benchmark_clock.h": {
+      "sha256": "ab497bbe49cd1adc45e8a4948efafa61432d17a05815abf094f86c04ab64bc8a",
+      "snapshot": "proof-source/timing-source/tools/benchmark_clock.h"
+    },
+    "timing-source/tools/ngcc_main.c": {
+      "sha256": "d7acb84d03a7cf314bfd8b90c990cb10fe26511d408ba4db73123118905601a6",
+      "snapshot": "proof-source/timing-source/tools/ngcc_main.c"
+    },
+    "timing-source/tools/ngcc_runner.c": {
+      "sha256": "354d2f2b110a37c806403f9a843774e6a18b6ed62f121f982a84ec7dca4d7e7e",
+      "snapshot": "proof-source/timing-source/tools/ngcc_runner.c"
+    },
+    "timing-source/vendor/ngcc/api/drng.h": {
+      "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+      "snapshot": "proof-source/timing-source/vendor/ngcc/api/drng.h"
+    },
+    "timing-source/vendor/ngcc/api/link_common.h": {
+      "sha256": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+      "snapshot": "proof-source/timing-source/vendor/ngcc/api/link_common.h"
+    },
+    "timing-source/vendor/ngcc/api/link_hash.h": {
+      "sha256": "61041b210eb1dc349849d93fd4d442a31a39f1f905cd24b619b01595a21d5627",
+      "snapshot": "proof-source/timing-source/vendor/ngcc/api/link_hash.h"
+    },
+    "timing-source/vendor/ngcc/api/link_kem.h": {
+      "sha256": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+      "snapshot": "proof-source/timing-source/vendor/ngcc/api/link_kem.h"
+    },
+    "timing-source/vendor/ngcc/api/link_kex.h": {
+      "sha256": "892487658082900af3173cbf4c771bc78345a56f1115f83842abdab20b1407c6",
+      "snapshot": "proof-source/timing-source/vendor/ngcc/api/link_kex.h"
+    },
+    "timing-source/vendor/ngcc/api/link_sig.h": {
+      "sha256": "662f22e91e46fe015e7a2fdb3275b05dec455ea8c417ae557bb434e9aaa46271",
+      "snapshot": "proof-source/timing-source/vendor/ngcc/api/link_sig.h"
+    },
+    "verify.py": {
+      "sha256": "411fcd6cedb09745b6703b920604ae77a88cf8fe60f95a873001ff20accc7874",
+      "snapshot": "proof-source/verify.py"
+    },
+    "wrapper.c": {
+      "sha256": "b4cb6b85506ca5a8bbd4d66c2402e57b8397d619f854d5c48ced0a1b3d6aab4a",
+      "snapshot": "proof-source/wrapper.c"
+    }
+  },
+  "id": "hash-33",
+  "installed_core_library_sha256": "9fb1eb0da3cce508f89a9ba1162836170404ba776d0dba9da445160eb876f9de",
+  "libraries": {
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/candidate/build/modules/hash-33/lib/libThunder-768.so",
+      "sha256": "c5be9a15948308f37493a8740934965e7688555e99b14f360d93b29f63f425a5"
+    },
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder768-breadth-r08/installed/prefix/lib/pqforge/modules/hash-33/lib/libThunder-768.so",
+      "sha256": "c65a2ea520723955d34e84e5acef6e9e35166d0bc41f73e6ca57bf58609c4e1b"
+    }
+  },
+  "old_config_entries_exact": true,
+  "old_overlay_bytes": {
+    "asm/pho.S": "39e8cde1091063d119d340782345442685d6ba7eb9927a040564cdf2b0397392",
+    "glue/CryptHash_AlgorithmInstance.c": "e69bf3f22d640efc4e4dbfa2c254dba3026251e83ba9a1649a7d1fd3b1e6f0e8",
+    "glue/CryptHash_AlgorithmInstance.h": "6cc4ada0e0801269f8d444e8a0392a9b09137374c8b323a23fc5f51583d93c46"
+  },
+  "parameter": "Thunder-768",
+  "parameter_contract": {
+    "capacity_bits": 832,
+    "digest_bytes": 96,
+    "iv_lanes": 13,
+    "rate_bits": 768,
+    "runtime_request_ignored_by_reference": true
+  },
+  "runner": {
+    "harness": {
+      "kat_runner_sha256": "99180c0e2c5e1e1520b3686e2c214ab372d1d9334c46f1f4e3fee37db24be831",
+      "kat_sources": {
+        "installed/project/vendor/ngcc/api/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+        "installed/project/vendor/ngcc/api/ngcc_kat.c": "9bcdfa30bfca83007e71d78a82f199cdba9d8b98ed9d6f655ddc31c10bcc924c"
+      },
+      "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+      "timing_source": {
+        "timing-source/include/pqforge/crypto.h": "ca2af9ac150e9663b42f3e5df495325a5007bcca5ee4c7a33abe7bdbb9723688",
+        "timing-source/include/pqforge/ngcc.h": "61298cac52b0e78092e5b36e8dc7c6408465260af6c0fdd9824a6326a7471694",
+        "timing-source/src/core/internal.h": "be91a051c5ec473d326cc553f484c6c843f60dde13ab4b31b24930792665bd2b",
+        "timing-source/src/core/ngcc.c": "e29c5767052799b263b4878565b0679d34ff92f0cc0c976f418fbf8f977e054c",
+        "timing-source/src/core/platform.c": "bec641c4d3bb72ba7d2e66f4e4cb49d55e9943a17d627add52bb7e204ff9ea00",
+        "timing-source/tools/benchmark_clock.h": "ab497bbe49cd1adc45e8a4948efafa61432d17a05815abf094f86c04ab64bc8a",
+        "timing-source/tools/ngcc_main.c": "d7acb84d03a7cf314bfd8b90c990cb10fe26511d408ba4db73123118905601a6",
+        "timing-source/tools/ngcc_runner.c": "354d2f2b110a37c806403f9a843774e6a18b6ed62f121f982a84ec7dca4d7e7e",
+        "timing-source/vendor/ngcc/api/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "timing-source/vendor/ngcc/api/link_common.h": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+        "timing-source/vendor/ngcc/api/link_hash.h": "61041b210eb1dc349849d93fd4d442a31a39f1f905cd24b619b01595a21d5627",
+        "timing-source/vendor/ngcc/api/link_kem.h": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+        "timing-source/vendor/ngcc/api/link_kex.h": "892487658082900af3173cbf4c771bc78345a56f1115f83842abdab20b1407c6",
+        "timing-source/vendor/ngcc/api/link_sig.h": "662f22e91e46fe015e7a2fdb3275b05dec455ea8c417ae557bb434e9aaa46271"
+      }
+    },
+    "original_manifest_sha256": "315a0dea3819c5ba82fcb58902b54721441deafc25aabf1521a670a29d7af9e3",
+    "original_source_manifest": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/source-manifest.json",
+    "source_and_binary_equal": true
+  },
+  "schema": 1,
+  "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+  "system_library_note": "libSystem loaded from macOS shared cache; otool and sw_vers identities retained.",
+  "table_rows": 2070,
+  "tools": {
+    "/Library/Developer/CommandLineTools/usr/bin/clang": {
+      "resolved": "/Library/Developer/CommandLineTools/usr/bin/clang",
+      "sha256": "1220c0afafa12a6ae599d097ee7cf8b87c6b4d8e3fbb9783cee6b319a80683ba"
+    },
+    "/Users/bytedance/Library/Caches/pqforge/author-cmake-venv/lib/python3.9/site-packages/cmake/data/bin/cmake": {
+      "resolved": "/Users/bytedance/Library/Caches/pqforge/author-cmake-venv/lib/python3.9/site-packages/cmake/data/bin/cmake",
+      "sha256": "c184007ffe4122d32968aec3570036e7f119de12ddf6129942475846ab6909af"
+    },
+    "/opt/homebrew/bin/python3.12": {
+      "resolved": "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "sha256": "c4e9f06cb179ae4b3728c748990fbbef7f30580ea42c0eb9c702ebc7c7861c89"
+    },
+    "/opt/homebrew/opt/openssl@3/lib/libcrypto.3.dylib": {
+      "resolved": "/opt/homebrew/Cellar/openssl@3/3.6.5/lib/libcrypto.3.dylib",
+      "sha256": "31180b62269748133aaa870deedce8037a9b51547887c6c0be56a58e3a6a9a4a"
+    },
+    "/usr/bin/clang": {
+      "resolved": "/usr/bin/clang",
+      "sha256": "179301dcb41ea78accc3fa0048a7e6f6710d891945a751a34addd622020c1818"
+    }
+  },
+  "vendor_reference_bytes": {
+    "vendor/ngcc/hash-33/Makefile": "670afbbd8050f6e52d8d0be373a673da43fcb061fc745ea59075392acf613b22",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-1024/CryptHash_AlgorithmInstance.c": "9e30ac4196686de9b961d5b3df1debcbb13d28b9c8df0fc5be0e413dc0ba998f",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-1024/CryptHash_AlgorithmInstance.h": "6492838db1d4e1520325c1a642712f9479d0015c31ccfae2684a63a4b79facad",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-1024/KAT_CryptHash.c": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-1024/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-1024/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-512/CryptHash_AlgorithmInstance.c": "9e30ac4196686de9b961d5b3df1debcbb13d28b9c8df0fc5be0e413dc0ba998f",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-512/CryptHash_AlgorithmInstance.h": "9b48efe1c71d51f6fd756c931d25a2fe1623462fa05d9a705b6f26111437140e",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-512/KAT_CryptHash.c": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-512/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-512/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.c": "9e30ac4196686de9b961d5b3df1debcbb13d28b9c8df0fc5be0e413dc0ba998f",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.h": "766e1c51851d289d0b0f595fb7002d68c7770a942bb68f95f9b7da7b7588f62f",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/KAT_CryptHash.c": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-768/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-256/CryptHash_AlgorithmInstance.c": "389b939339094e1dfb248ddf492186535b0121e6ab97c8fca83a453050a1e970",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-256/CryptHash_AlgorithmInstance.h": "c1b93ca286c43902f92849bbf6e31446884c074be443944832f8b85788c234bd",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-256/KAT_CryptHash.c": "6cae00a69d15797289d49746c261871e870d74eef445046a295b32a19c836d16",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-256/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-256/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-384/CryptHash_AlgorithmInstance.c": "389b939339094e1dfb248ddf492186535b0121e6ab97c8fca83a453050a1e970",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-384/CryptHash_AlgorithmInstance.h": "2eb6a22d73cb05e27237b53701d53fb66d8d4f0f13599e952cd281d9a6bff301",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-384/KAT_CryptHash.c": "c464831f482148b1cb322d6b6bec313e76e522bb6a6b0d625fd99229c1e385ff",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-384/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-384/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-512/CryptHash_AlgorithmInstance.c": "389b939339094e1dfb248ddf492186535b0121e6ab97c8fca83a453050a1e970",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-512/CryptHash_AlgorithmInstance.h": "bf3a197f010de106a7e324d23b71dcf41400b03830ba66ca405ee722e03028f3",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-512/KAT_CryptHash.c": "c464831f482148b1cb322d6b6bec313e76e522bb6a6b0d625fd99229c1e385ff",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-512/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-XOF-512/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-1024/CryptHash_AlgorithmInstance.c": "9e30ac4196686de9b961d5b3df1debcbb13d28b9c8df0fc5be0e413dc0ba998f",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-1024/CryptHash_AlgorithmInstance.h": "6492838db1d4e1520325c1a642712f9479d0015c31ccfae2684a63a4b79facad",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-1024/KAT_CryptHash.c": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-1024/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-1024/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-512/CryptHash_AlgorithmInstance.c": "9e30ac4196686de9b961d5b3df1debcbb13d28b9c8df0fc5be0e413dc0ba998f",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-512/CryptHash_AlgorithmInstance.h": "9b48efe1c71d51f6fd756c931d25a2fe1623462fa05d9a705b6f26111437140e",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-512/KAT_CryptHash.c": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-512/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-512/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.c": "9e30ac4196686de9b961d5b3df1debcbb13d28b9c8df0fc5be0e413dc0ba998f",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/CryptHash_AlgorithmInstance.h": "766e1c51851d289d0b0f595fb7002d68c7770a942bb68f95f9b7da7b7588f62f",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/KAT_CryptHash.c": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-768/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-256/CryptHash_AlgorithmInstance.c": "389b939339094e1dfb248ddf492186535b0121e6ab97c8fca83a453050a1e970",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-256/CryptHash_AlgorithmInstance.h": "c1b93ca286c43902f92849bbf6e31446884c074be443944832f8b85788c234bd",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-256/KAT_CryptHash.c": "6cae00a69d15797289d49746c261871e870d74eef445046a295b32a19c836d16",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-256/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-256/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-384/CryptHash_AlgorithmInstance.c": "389b939339094e1dfb248ddf492186535b0121e6ab97c8fca83a453050a1e970",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-384/CryptHash_AlgorithmInstance.h": "2eb6a22d73cb05e27237b53701d53fb66d8d4f0f13599e952cd281d9a6bff301",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-384/KAT_CryptHash.c": "c464831f482148b1cb322d6b6bec313e76e522bb6a6b0d625fd99229c1e385ff",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-384/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-384/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-512/CryptHash_AlgorithmInstance.c": "389b939339094e1dfb248ddf492186535b0121e6ab97c8fca83a453050a1e970",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-512/CryptHash_AlgorithmInstance.h": "bf3a197f010de106a7e324d23b71dcf41400b03830ba66ca405ee722e03028f3",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-512/KAT_CryptHash.c": "c464831f482148b1cb322d6b6bec313e76e522bb6a6b0d625fd99229c1e385ff",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-512/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-512/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc/hash-33/constant_time.md": "e05b84bd784ad7a3967f9bff8589782420782c301b0ebd58d4959e06f69aec21",
+    "vendor/ngcc/hash-33/fixing_cost.md": "e6ed2dfaa1edf96acf179bf8e32a59189f2bf544e9945d52ca79f8f193869b2d",
+    "vendor/ngcc/hash-33/kat.sha256": "089a646d3c82267b35d477f60517a5cb7a9b520aec8bbe152d78e664707b1c69",
+    "vendor/ngcc/hash-33/perf_arm_1.md": "4bf5b566705ca84685309cbe1c569b9752535fcdfebe1bfdd05fcdab41487fbb",
+    "vendor/ngcc/hash-33/perf_x86_1.md": "fa96f85cb79f22578cc272be56093a9fcf5cdfea680c256aaaa5535c06fb0b2b",
+    "vendor/ngcc/hash-33/pseudocode.md": "db66f27ffb73bc7ae3d3ecd2219b39da474ec3013d584759fab39b4021341e4b",
+    "vendor/ngcc/hash-33/reproduce_digest_length.c": "d5450d924c0c113e86813492aff15e78bcabc72fe791d863aa3019c459a9d354",
+    "vendor/ngcc/hash-33/reproduce_digest_length.sh": "3306fd4131b8d20befd1548f88c6019cd1b45eee92c9dc92f845a5e11c25bebf",
+    "vendor/ngcc/hash-33/reproduce_xof_output_timing.c": "fea8508cdb03362b244422eb32e83c0e40b3718ba7385f7f98e10ba40a57cd3a",
+    "vendor/ngcc/hash-33/reproduce_xof_output_timing.sh": "79776f669dff81d290adb07849343de9bb87592c89d389cac59dd769a6e20ed4"
+  }
+}

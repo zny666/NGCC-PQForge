@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "hash-33",
+  "parameters": [
+    "Thunder-512"
+  ],
+  "assembly": [
+    "asm/pho.S"
+  ],
+  "overrides": {
+    "Thunder-512": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/CryptHash_AlgorithmInstance.c"
+      }
+    }
+  },
+  "description": "Thunder-512 fixed-offset, fixed-immediate scalar AArch64 PHO rotations; all other reference logic preserved.",
+  "required_features": []
+}
