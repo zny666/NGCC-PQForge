@@ -1,0 +1,210 @@
+{
+  "candidate_id": "kem-08",
+  "parameter": "BW_KEM_C128",
+  "all_public_checksums_equal": true,
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bwkem128-breadth-r03/formal-installed-0.json": "7140481391e4d6ad4d9d6590fc4666b928f5b418a1a3b72c0278db3f34a93c3f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bwkem128-breadth-r03/formal-installed-1.json": "ed80d32cb55a9a879a7b4d548bc7faff6a29476891798aa35930e782589c1525",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bwkem128-breadth-r03/formal-installed-2.json": "35f60b02aa9bc0337cb1e30ff471e44e1991c5ad304e83ee3a8ec900822ab8fd",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bwkem128-breadth-r03/formal-candidate-0.json": "497801dfd4c378fb84dfcb360586d9a05bc5ab85cc2187f3bdfd561a1a868874",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bwkem128-breadth-r03/formal-candidate-1.json": "083e52e96e9f0ce5101d7b53173850dbab06d31792fbe75b44e5311bd36c7a70",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bwkem128-breadth-r03/formal-candidate-2.json": "0b519c17f4c7955cdd968960e8e2959c67230a284568794ca20601181e9b9a9b"
+  },
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 24.74401111111111,
+          "median_us": 23.959,
+          "p95_us": 26.98995,
+          "stdev_us": 4.889836199307185,
+          "min_us": 20.792,
+          "max_us": 67.5
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 28.398566666666667,
+          "median_us": 28.1455,
+          "p95_us": 31.0231,
+          "stdev_us": 2.144902397140352,
+          "min_us": 24.541,
+          "max_us": 39.084
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 35.232866666666666,
+          "median_us": 35.3125,
+          "p95_us": 36.785599999999995,
+          "stdev_us": 2.0180571266176126,
+          "min_us": 30.5,
+          "max_us": 48.458
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 88.37544444444444,
+          "median_us": 87.6875,
+          "p95_us": 94.48155,
+          "stdev_us": 6.555108376123282,
+          "min_us": 77.0,
+          "max_us": 136.709
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 23.1051,
+          "median_us": 21.4165,
+          "p95_us": 26.132849999999998,
+          "stdev_us": 7.291031444810363,
+          "min_us": 18.958,
+          "max_us": 79.166
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 23.011577777777777,
+          "median_us": 22.709,
+          "p95_us": 24.7686,
+          "stdev_us": 1.3175303674540277,
+          "min_us": 19.333,
+          "max_us": 30.291
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 27.470855555555556,
+          "median_us": 27.3335,
+          "p95_us": 28.45205,
+          "stdev_us": 1.2962030337659567,
+          "min_us": 23.041,
+          "max_us": 36.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 73.58753333333334,
+          "median_us": 71.688,
+          "p95_us": 78.49815,
+          "stdev_us": 8.423220573863365,
+          "min_us": 61.75,
+          "max_us": 131.166
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 16.733054304928828,
+        "median": 18.24604419101924
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 25.433333333333334,
+          "median_us": 25.0,
+          "p95_us": 28.0,
+          "stdev_us": 4.409005085356177,
+          "min_us": 22.0,
+          "max_us": 62.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 28.61111111111111,
+          "median_us": 28.0,
+          "p95_us": 32.0,
+          "stdev_us": 2.0482628674153274,
+          "min_us": 24.0,
+          "max_us": 39.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 35.4,
+          "median_us": 36.0,
+          "p95_us": 37.55,
+          "stdev_us": 1.6746624680879643,
+          "min_us": 31.0,
+          "max_us": 40.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 89.44444444444444,
+          "median_us": 89.0,
+          "p95_us": 96.1,
+          "stdev_us": 6.074650054397846,
+          "min_us": 78.0,
+          "max_us": 132.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 23.22222222222222,
+          "median_us": 22.0,
+          "p95_us": 28.0,
+          "stdev_us": 2.8591574848364214,
+          "min_us": 21.0,
+          "max_us": 40.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 23.21111111111111,
+          "median_us": 23.0,
+          "p95_us": 25.0,
+          "stdev_us": 1.4260375244794474,
+          "min_us": 20.0,
+          "max_us": 30.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 27.72222222222222,
+          "median_us": 28.0,
+          "p95_us": 29.549999999999997,
+          "stdev_us": 1.2810439718946383,
+          "min_us": 23.0,
+          "max_us": 33.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 74.15555555555557,
+          "median_us": 73.0,
+          "p95_us": 80.55,
+          "stdev_us": 4.46688467241479,
+          "min_us": 65.0,
+          "max_us": 98.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 17.093167701863344,
+        "median": 17.97752808988764
+      }
+    }
+  },
+  "parent_timing_gate": "PASS",
+  "p95_method": "linear interpolation at 0.95*(n-1); sample standard deviation",
+  "baseline_HEAD": "bd54c62f9d3e8eed481ceee80d114abef4a7d232",
+  "parent_source_gate": "PASS",
+  "parent_correctness_gate": "PASS",
+  "result_sha256": "f78964caf5faf1c2e237876b9d1a8c6ed786b1ad7ab29524eaa12adaf0ee3df1",
+  "verified_identities": 860,
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bwkem128-breadth-r03/installed/build/modules/kem-08/lib/libBW_KEM_C128.so",
+      "sha256": "0cb79a9a71028bbfd10133ed1b5d7011317cdae3f49303fe2c4977e014840274"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bwkem128-breadth-r03/candidate/build/modules/kem-08/lib/libBW_KEM_C128.so",
+      "sha256": "048de16036fd7216bda3cf69ec4d5aa389450870d077edb7bb7d42376ab6d981"
+    }
+  },
+  "normalized_flags": {
+    "assembly_flags": "-O2 -fPIC -march=armv8.4-a+crypto+sha3",
+    "compile_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm"
+  },
+  "kat_records_per_side": 100,
+  "kat_sha256": "311489434b37e942d9e4c5f68a33d2a3ccac93a8b7b0fbe125309e32a86faa84",
+  "kat_scope": "Full installed/candidate generated KAT file parity, no official submitted vector comparison.",
+  "patch_outputs_sha256": {
+    "vendor/ngcc-opt-aarch64/kem-08/implementation.json": "92d2162bd965b77376df5edad44c8eb3c9350cd9bc94a5f0f4aad0e7730924e5",
+    "vendor/ngcc-opt-aarch64/kem-08/glue/BW_KEM_C128/ntt.c": "d7854585ec1e719450eca2806e1b03fe414f22a323d2618383e3ae1bb3cb4744"
+  },
+  "source_review": "Eight-lane signed Montgomery correction and wrapping butterflies match scalar int16 semantics. Barrett rounding uses widened products and arithmetic shift26. Vector stages len>=8 and final scaling; small stages scalar. Twiddles and sequential basemul alias semantics preserved. Parameter-only mapping.",
+  "independent_api_sha256": "7318a5e43e5c435aab278368d926dfe604679535a0dcb99295ef3f0841f5daf4"
+}

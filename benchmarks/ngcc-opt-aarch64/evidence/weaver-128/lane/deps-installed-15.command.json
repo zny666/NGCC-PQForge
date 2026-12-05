@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-fPIC",
+    "-march=armv8.4-a+crypto+sha3",
+    "-DWEAVER_MODE=1",
+    "-Isrc/WeaverKEM-128",
+    "-I../api",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc-opt-aarch64/kem-39",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc-opt-aarch64/kem-39/asm/sm3.S",
+    "-M",
+    "-MT",
+    "pqf_dependency"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/work/kem-39"
+}

@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-fPIC",
+    "-std=gnu11",
+    "-D_GNU_SOURCE",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-Wno-error=implicit-function-declaration",
+    "-Wno-error=incompatible-pointer-types",
+    "-Wno-error=int-conversion",
+    "-Wno-error=implicit-int",
+    "-march=armv8.4-a+crypto+sha3",
+    "-I/opt/homebrew/opt/openssl@3/include",
+    "-I/opt/homebrew/opt/gmp/include",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/tools/compat/macos",
+    "-include",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/tools/compat/macos/zero.h",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/tools/compat/arm",
+    "-DWEAVER_MODE=1",
+    "-Isrc/WeaverKEM-128",
+    "-I../api",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc-opt-aarch64/kem-39",
+    "src/WeaverKEM-128/poly_invq.c",
+    "-M",
+    "-MT",
+    "pqf_dependency"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/work/kem-39"
+}

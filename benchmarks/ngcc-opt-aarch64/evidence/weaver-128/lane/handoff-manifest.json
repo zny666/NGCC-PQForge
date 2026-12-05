@@ -1,0 +1,22 @@
+{
+  "status": "PROMOTE",
+  "verified_referenced_identities": 600,
+  "baseline_head": "bd54c62f9d3e8eed481ceee80d114abef4a7d232",
+  "source_and_raw_hashes_verified": true,
+  "promotion_add_file_exact": true,
+  "verifier_correction": "Initial verifier treated repo-relative patch pre/postimages as lane-relative; corrected to installed/candidate project roots. No source, tests or timing changed.",
+  "sealed_artifacts": {
+    "RESULT.md": "23ea12544200b9ce7bb1aa037511d708472a57430fe51df056f1919233d81f13",
+    "result.json": "bd29c1f8c363e2ad5c915e03ea537377a9cdadb54c4140ee422eb02c923a9f02",
+    "promotion.patch": "330649c10594dec91d2fcb3484f6befc98f72c440e58b096964496ad6d646b2f",
+    "source-proof-manifest.json": "e41e08013f4274b83932319adbb20a96e29fc65941fe5d9b570c307b2a39b35e",
+    "proof-manifest.json": "2ab31e2c5bd0b233c3f582f21857881d6158c7b6921ce83a7cda81501c7c0f9a",
+    "final-artifacts.command.json": "c012227b782084f21c315d4eedcc19657e1799356f143211cf2a02e7721edfa8",
+    "final-artifacts.log": "8b9769742c9cacc763aa0c15d64157bb5b2043106cec5c15b85176e43b4879e7",
+    "final-artifacts.exit.json": "6fd7f0a269f06894617c7e82368cc99b3366378e090c61bb3f384e6a054e6665",
+    "verify-handoff.py": "8168cc4802666155601b4754990c8987d07214c5e5f48f4d95cede00ff6f197e",
+    "verify-handoff.command.json": "dfd14242468e31082a635aebc4e79d7d117a5448c11a4be6569da7392131831d",
+    "verify-handoff.log": "36c1a31ad3eaf0041f5b9d614eb0ea3c6981233009b576b9329ddbb8418d9840",
+    "verify-handoff.exit.json": "3cc5df617c5b7097fdf33a0844ea2bdecc957461f78599e7b5059b2493f2f32d"
+  }
+}

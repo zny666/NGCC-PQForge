@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-march=armv8.4-a+crypto+sha3",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-DWEAVER_MODE=1",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/oracle.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc-opt-aarch64/kem-39/ntt128.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/reduce.c",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/oracle-sanitized"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03"
+}

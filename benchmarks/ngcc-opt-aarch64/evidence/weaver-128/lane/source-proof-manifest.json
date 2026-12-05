@@ -1,0 +1,2854 @@
+{
+  "baseline_head": "bd54c62f9d3e8eed481ceee80d114abef4a7d232",
+  "candidate": "kem-39",
+  "parameter": "WeaverKEM-128",
+  "approaches": 1,
+  "scope": [
+    "vendor/ngcc-opt-aarch64/kem-39/implementation.json",
+    "vendor/ngcc-opt-aarch64/kem-39/ntt128.c"
+  ],
+  "source": {
+    "installed": {
+      "module": {
+        "path": "installed/build/modules/kem-39/lib/libWeaverKEM-128.so",
+        "sha256": "c414329d5789f0417ccac5a4d8c072ac9141edac09c61d9cdf57b763f139de9b",
+        "bytes": 89072
+      },
+      "ordinary_builder": {
+        "path": "installed/project/tools/arm_optimization.py",
+        "sha256": "2f0a56a7a4a8ef1aed77ac77c08cb5c7aba80bbfc1ec8b2b716723f7d762e991",
+        "bytes": 14042
+      },
+      "build_receipt": {
+        "path": "installed/build/kem-39.build.json",
+        "sha256": "52a360a35b551acff0f13953c2995d8bd72d5e1d77eb3c7cb2158a840088ece7",
+        "bytes": 7260
+      },
+      "build_stdout_stderr": {
+        "path": "installed/build/kem-39.build.log",
+        "sha256": "ac2a87084b85e45672293d822f8b774eb007be7c4b6ed73fdf5b4e94f5d49abf",
+        "bytes": 20277
+      },
+      "expanded_mapping": {
+        "path": "installed/expanded-mapping.mk",
+        "sha256": "12fe82ed9b83754496474de47fed836b6a1b4ffa5d8401a0fc76d33a0346db73",
+        "bytes": 780
+      },
+      "compiler_expanded_dependencies": {
+        "path": "installed/source-dependencies.json",
+        "sha256": "14a6e778655d7ed83800527319ff49901913bb45c97990f91db93faeed7702aa",
+        "bytes": 170967
+      },
+      "normalized_flags": {
+        "compile_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I$PROJECT/tools/compat/macos -include $PROJECT/tools/compat/macos/zero.h -I$PROJECT/tools/compat/arm",
+        "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I$PROJECT/tools/compat/macos -include $PROJECT/tools/compat/macos/zero.h -I$PROJECT/tools/compat/arm",
+        "assembly_flags": "-O2 -fPIC -march=armv8.4-a+crypto+sha3"
+      },
+      "input_snapshots": [
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Availability.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Availability.h",
+            "sha256": "d39d74d343b5f3dc147525c5f4ba99c1ae9133bccc57eb6205a74d0ba99d92cb",
+            "bytes": 28849
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternal.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternal.h",
+            "sha256": "8161a109696d0e1111daa2f04b71e385d2510d2e83c47b8ce4d0a20b809085d0",
+            "bytes": 68399
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternalLegacy.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternalLegacy.h",
+            "sha256": "4c15ffce0467946a20beaa2eb25eba2cbe1788c620aaeb2516c39436a88fe276",
+            "bytes": 414416
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityVersions.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityVersions.h",
+            "sha256": "6dbadbee42ea5232d72416dd7f2d3e7c5de5b2015a395375aa06d7b966328738",
+            "bytes": 32391
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_abort.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_abort.h",
+            "sha256": "ad37627745fd324a640fa93c5f9909250c036d577457090a1e72ee939cd7fc7b",
+            "bytes": 1163
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_bounds.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_bounds.h",
+            "sha256": "3d9f049f5fac54421170fa34a845b244dce7b83a3c68ddd589909df759854700",
+            "bytes": 2276
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_ctermid.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_ctermid.h",
+            "sha256": "73ac20b763ff6e1c328563bbd125e3eaa78a367eb92c867626a047ae4ab391b3",
+            "bytes": 1328
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_printf.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_printf.h",
+            "sha256": "d90a7023063c22dfb77d3034163d2c35908f3103b458a83659b7f7b38d2d0cb2",
+            "bytes": 1196
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdio.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdio.h",
+            "sha256": "8417242466f6df6890587974393e97bb0aeac8caeb80cdf82a4e03a97e6d4660",
+            "bytes": 20526
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdlib.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdlib.h",
+            "sha256": "2ba48edd8a9a0445a2a642b4c2cb73cc14f2fb32208ea43ef29c496f7b01d0ba",
+            "bytes": 17302
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_string.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_string.h",
+            "sha256": "18ce21b76c6876087aae9053dcdb81182adbdb0405afc82f36d8edc000c06b3a",
+            "bytes": 9281
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_strings.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_strings.h",
+            "sha256": "76b984c39538b145bcb8a930538e07ce446e9d4ace00916d6110c775151d800e",
+            "bytes": 4401
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types.h",
+            "sha256": "532c4b0f11274f6b10875db65e154e6cedaa20fdd189f5f40a8780c9a4c39449",
+            "bytes": 2285
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_intmax_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_intmax_t.h",
+            "sha256": "215f90a4efdca4991735be55a1ff701964dde07d8b4a8382ec8ed41ecbf5f115",
+            "bytes": 1579
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint16_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint16_t.h",
+            "sha256": "adf29323b0ecb87cbc43ac3ff25c096de7a214ceb90007c2828616151c66ad37",
+            "bytes": 1417
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint32_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint32_t.h",
+            "sha256": "951131475ec815813c8ff40d5e875029cd968334fd3a42d5a65fbe7851d1718c",
+            "bytes": 1415
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint64_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint64_t.h",
+            "sha256": "a5692cddb9c42d1b55ebcd6fa445b212c4b0c46db4583aaf3293ed6386d3d0d6",
+            "bytes": 1421
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint8_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint8_t.h",
+            "sha256": "0a5c0353c8410f5e502db7971d987ac83a9ec3148905f10984c78152f541de68",
+            "bytes": 1412
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uintmax_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uintmax_t.h",
+            "sha256": "0b154b16a3945edff78f00321d90a662d522e197c08e7de3b68f0ea44ae0d042",
+            "bytes": 1606
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/alloca.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/alloca.h",
+            "sha256": "5e956d0cffbf6d069d2cc9cee52686e1e7b73e3e2939cfb3fd3a7ca096bd8980",
+            "bytes": 1450
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_endian.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_endian.h",
+            "sha256": "488530aceccfa1f364f2850a5f2956e22436db8b12b33d2a41567c4ac9d60788",
+            "bytes": 5063
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_mcontext.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_mcontext.h",
+            "sha256": "6af56aec1a82613dbd54b09d95eaf96fa7b9443a4cf4c7e9ba689f6de6047186",
+            "bytes": 2963
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_types.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_types.h",
+            "sha256": "4f0bde85f9a41cc7d30fff22ebd7e8f4eb206a55a926eda012a2e7481e3524fa",
+            "bytes": 4470
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/endian.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/endian.h",
+            "sha256": "60bd5d1363d89d52e5cfc95b83a35d392a8315835f9d60089d4e05b8f4d1cc68",
+            "bytes": 2622
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/signal.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/signal.h",
+            "sha256": "de0bc923b92bd88f3bd8bcd38b20f8123277732d7d3309cb2a5bdc60bb4dd8c6",
+            "bytes": 393
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/types.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/types.h",
+            "sha256": "b9eccd5a3feb3a62e22e42936656c8822e7e3e8708d759b1512deee05f682f0d",
+            "bytes": 4135
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/_OSByteOrder.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/_OSByteOrder.h",
+            "sha256": "f0febaef6f9ec75339ebdd896dab2a6d1a1934628d76098f165f1db1b4b74c14",
+            "bytes": 3989
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/arm/_OSByteOrder.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/arm/_OSByteOrder.h",
+            "sha256": "7c686aa04afa38a20a0163eccca9941aeb8328779884c2603d8a9a773896a677",
+            "bytes": 2801
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/arm/_structs.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/arm/_structs.h",
+            "sha256": "30e201a2bf77b2b09163250db64760f303903590904a3daabd9b96cbcba19b7e",
+            "bytes": 32091
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/machine/_structs.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/machine/_structs.h",
+            "sha256": "410350f04225bf139bd89f1a99418a55734e4ab2101bb93dc301f790a130f59c",
+            "bytes": 1633
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_endian.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_endian.h",
+            "sha256": "17eb7d38845502ce04aac3ab709dffeb4ec253781051b5d7894703e9786730de",
+            "bytes": 1685
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_mcontext.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_mcontext.h",
+            "sha256": "9d3425653d2a1623d785dee4601c3c00e05f4797d7e840b00f17d529f8c6c51e",
+            "bytes": 1630
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_types.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_types.h",
+            "sha256": "f27264f8fdec9f164b4fc2b556f666ed7c5c0e5b88fd9f23db0b731ffa6cf864",
+            "bytes": 1614
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/endian.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/endian.h",
+            "sha256": "37f9e1c8599a729e605477a5b6a77cea727fa66816e4585d0dd32e3ba377f450",
+            "bytes": 1680
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/signal.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/signal.h",
+            "sha256": "09b1798034cf3b5217df3e415d6053df9c2e16b858036fc11888e63f4493f53f",
+            "bytes": 1614
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/types.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/types.h",
+            "sha256": "76e7c59451d996fe674a6fc7e518366609a95875c9b9aec9fd590a3ac138dddd",
+            "bytes": 1675
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc.h",
+            "sha256": "ca53f7051fd1d227700561e3748fa8080052ba46e65cd2ad6ea65aeaca42fe6e",
+            "bytes": 7171
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc_type.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc_type.h",
+            "sha256": "d06817cfa17ae797b8ed1be7799ce8be1e3dac5362db10e2035975dd7142a198",
+            "bytes": 9884
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_ptrcheck.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_ptrcheck.h",
+            "sha256": "d3c4e809117b24467e9313cc348c0495aad8780cea6bf58177743b9be09c3591",
+            "bytes": 1459
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_common.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_common.h",
+            "sha256": "b1d2144ca87b151923029abde3e69b2430f2b39304837e2183b9019fc50a6e96",
+            "bytes": 1613
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_stdio.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_stdio.h",
+            "sha256": "78633fd545a6a80e6e6c863e767936aed80009b92145e7db78c44441c71b92c3",
+            "bytes": 4070
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_string.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_string.h",
+            "sha256": "66ece2d83b7528b0eb85a1f82c8aab0465cbd074397ea1aa6155706a0244cc67",
+            "bytes": 9919
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_strings.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_strings.h",
+            "sha256": "d635b58e48cb88db18226bab8a3588505d07dcae8820d2244902242f9406c65e",
+            "bytes": 2667
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stddef.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stddef.h",
+            "sha256": "1e871643e931a1fe9ba76c2cc55dd32aa1a4b4cdf4584901b65b6203db321d2b",
+            "bytes": 3816
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdint.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdint.h",
+            "sha256": "9d070aad02d9f2ba1f2248d093b4194b62cf8d363778c737d1110f4736e5ed3c",
+            "bytes": 5556
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdio.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdio.h",
+            "sha256": "d2220614f42d3cb678ae0de176ba0ab3256e15fb45b3efdb5d17b8ac1f6a4b54",
+            "bytes": 3069
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdlib.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdlib.h",
+            "sha256": "7995a2df951dd1fdbd9fd4ec38900b79ef1797655ff239728fdbac56bb9bd7ff",
+            "bytes": 2980
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/string.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/string.h",
+            "sha256": "4b1b9c05bfe370d423d7a6bf9e74b189bcc7f59c1cd97f23d6d94f2f3df6a4bc",
+            "bytes": 2975
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/__endian.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/__endian.h",
+            "sha256": "8697850f0ec13e9082081e9b8dda8f94053970f3546e4a8d42738b16400eac91",
+            "bytes": 5302
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_endian.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_endian.h",
+            "sha256": "fcb57b694d555b2a8646e35bc68cc6864deecbc8d5528cd40bf764b1ff14d3fd",
+            "bytes": 6555
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_posix_availability.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_posix_availability.h",
+            "sha256": "452bff9ae32655a49b65802e29b21c67a546be1446553f908ef9850a694746bd",
+            "bytes": 2905
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_attr_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_attr_t.h",
+            "sha256": "987973d4e4f0c84a929fb1288755637453d88bf1410b778f81b2550ea4ad211c",
+            "bytes": 1522
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_types.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_types.h",
+            "sha256": "741433612525badf767d48b1924d4c7ba564ccc5c1bab5cb7045c238850fa86b",
+            "bytes": 3855
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_symbol_aliasing.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_symbol_aliasing.h",
+            "sha256": "4f4d5078589b64b735007e08840b4c4c487219ff543d2022c69f5e9ec25c3b9a",
+            "bytes": 43017
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types.h",
+            "sha256": "863c4f07045775002b63b7e616742d9f746e4a02da4441442d8fe1138bbd0ff9",
+            "bytes": 4133
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ct_rune_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ct_rune_t.h",
+            "sha256": "17b8b91c92c4929111a4e854a38a04c3d07fe0da2a31f3692e1407db6a69de63",
+            "bytes": 1474
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_dev_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_dev_t.h",
+            "sha256": "4ba3d19759544b9f7bf424d2a16a518ff586e31ed968d525440e678cfbb07a5d",
+            "bytes": 1481
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_errno_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_errno_t.h",
+            "sha256": "ca230b22b22becab1bb191bfe5a8dd4595ea0566f5c8cc9b299eca308ee5a271",
+            "bytes": 1422
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_id_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_id_t.h",
+            "sha256": "fb7255c9872e2a805c206796326e21d47146e22c93c09752126d7166bdaba5e5",
+            "bytes": 1494
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int16_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int16_t.h",
+            "sha256": "e40d40ad59c6dc98577b2c7cfdba1121ebfee17b29e093cbd10b7936df496d8e",
+            "bytes": 1417
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int32_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int32_t.h",
+            "sha256": "77127195e57f1690402377ddd72e3dcda684ddf591346f08ef4772dddcbbc281",
+            "bytes": 1417
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int64_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int64_t.h",
+            "sha256": "a2427b34e5e83996bd28d83cec920cf3b82a366af90e767234557bd11fa33a18",
+            "bytes": 1417
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int8_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int8_t.h",
+            "sha256": "607f6beede0251eb801e763493df26fd45d46eb951e4ff9cac17f1ac951b8cc0",
+            "bytes": 1411
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_intptr_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_intptr_t.h",
+            "sha256": "b2a7ba9b9b2d357d75e59114874658f893b23ea6d1357815b027d8189075daba",
+            "bytes": 1479
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_mode_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_mode_t.h",
+            "sha256": "7c4261bde41387fc23aefe5dee1e6298ae6b6f5592bca51947fdd9736e0640a6",
+            "bytes": 1465
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_null.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_null.h",
+            "sha256": "3e021525d2a711070e9c78ea2791e020ef6105c51121d8496d617f89a83d2f92",
+            "bytes": 1724
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_off_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_off_t.h",
+            "sha256": "7b07626d71084f1b3220e045089f54fd30f4d736be9cd0449042c5fe411fc569",
+            "bytes": 1460
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_pid_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_pid_t.h",
+            "sha256": "052a6dbbec8e30623c2d33dd373992f6c5d0c57c57ed4949d2b48c4ab0976487",
+            "bytes": 1458
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rsize_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rsize_t.h",
+            "sha256": "ac4928fae2b5d9d3728c1365c8e6552652cc22680158655151ddaf6a49ce795d",
+            "bytes": 1782
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rune_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rune_t.h",
+            "sha256": "36cd7e6c6ce34e125b4c52f005262d38eba8ef8486c7cac7adedcc5d37cc3b49",
+            "bytes": 1455
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_seek_set.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_seek_set.h",
+            "sha256": "353b2276ef8132f625b1b780e7593a43183fbf054c1bc906c0515f89dad335c8",
+            "bytes": 2123
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigaltstack.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigaltstack.h",
+            "sha256": "2bc87d34186fe6524fe89fa1e2d878462c6688134d03880b8bfa1486db297687",
+            "bytes": 1992
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigset_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigset_t.h",
+            "sha256": "df99c73ecdbde1fcb3a4a22169871e036240452472b8ea70f287456d42593972",
+            "bytes": 1483
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_size_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_size_t.h",
+            "sha256": "3e1bcf6c23ad00e0fe2b5a4683e687299baf51cf26b0a4ebc73db6140378acc2",
+            "bytes": 1775
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ssize_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ssize_t.h",
+            "sha256": "58eb3bdea24b27e6b5fb45e203e476faf2510b5c0aa81a0b45c17b528aa9c192",
+            "bytes": 1473
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_timeval.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_timeval.h",
+            "sha256": "f723018fec267200e915777897515b5d7ed20901bcb294873f94b1d835f9ae45",
+            "bytes": 1667
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int16_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int16_t.h",
+            "sha256": "9dabbd8280c28416a5ba115355678d2540588df1a7251bd9b4a13e30c309a71b",
+            "bytes": 1433
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int32_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int32_t.h",
+            "sha256": "196cba7a865c086bba457758d3b2605a4c1299c54a758366b7d420a585895f1d",
+            "bytes": 1425
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int64_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int64_t.h",
+            "sha256": "d096eee54a5acc2c3cd5cf71256d69198ada8f8d82cdb0a717bc8ed65650ad93",
+            "bytes": 1425
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int8_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int8_t.h",
+            "sha256": "7505dbbdf3ecca2b8e585871ad81c0e67a3cb63c97c47abe73fe262e071a3ebb",
+            "bytes": 1421
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ucontext.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ucontext.h",
+            "sha256": "d67fecbd5fba1fc876b41b0a69ff080e3d47c9884f3ea4012f8a334ffda62681",
+            "bytes": 2466
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uid_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uid_t.h",
+            "sha256": "d2140a65a17943a857381757c0b73a920f35ade41dc9809437c168be457c276a",
+            "bytes": 1458
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uintptr_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uintptr_t.h",
+            "sha256": "f435cf25e4f06dace9c1884c066392bafd204c6d71f16696e71acde5912bc81f",
+            "bytes": 1534
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_va_list.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_va_list.h",
+            "sha256": "688c84ca73e82898609ae7282c820e896e4b82b7dc14f4fc92b4263df5827de2",
+            "bytes": 1714
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_wchar_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_wchar_t.h",
+            "sha256": "f0c3da0beecb5feb19ddede0ea9d5fbb9274e7b1de1b7cb91f64196ac1395008",
+            "bytes": 1857
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/appleapiopts.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/appleapiopts.h",
+            "sha256": "efd9793f56c08917cf1ddf5108b78240ede88a5bbc8977d6fdaf1684b6b01c1c",
+            "bytes": 2065
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/cdefs.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/cdefs.h",
+            "sha256": "ac1a889ee7e6f3025e01be9981d26751489b9e63e926035201cae07ab9e6576f",
+            "bytes": 42609
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/resource.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/resource.h",
+            "sha256": "7d16930e6b75f11ba203238faa5580d31d48fcd4230f2b3f604aaa5fd7e86b58",
+            "bytes": 20152
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/signal.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/signal.h",
+            "sha256": "319fbc4555c1d39c95d8a5e3034956bfe8e0e1bd9142df95ab71ad3ac8bb1f54",
+            "bytes": 16829
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/stdio.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/stdio.h",
+            "sha256": "a8078ae1cba1a46a66d0de6fe7f13bbc969cdb7e78fc2d4b9a5c5cdaaf16126b",
+            "bytes": 2415
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/wait.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/wait.h",
+            "sha256": "b77f7dd6f592eba8b0d51c15c7b975472fdad50c12ea296f74f062cbf98dcbf7",
+            "bytes": 10352
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_header_macro.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_header_macro.h",
+            "sha256": "4cf46e8fbb809df048eecbbd63686fa741da27afa8db4245bd1f61c1fb1611dc",
+            "bytes": 417
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_max_align_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_max_align_t.h",
+            "sha256": "3c1e4de47f4f06b35e2c5890d670052e84f716760505ff51b022fc8b21a9400f",
+            "bytes": 857
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_null.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_null.h",
+            "sha256": "b1d71b08563ab3d2c22a1e4f8ddf4d9a1111c89e9404b859a45c307e8ebc6c69",
+            "bytes": 875
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_offsetof.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_offsetof.h",
+            "sha256": "e5f0f4ff8ff5fc6a1cc8b535f5065f1728eadd2bf1e1401f021f803ec7b4222f",
+            "bytes": 708
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_ptrdiff_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_ptrdiff_t.h",
+            "sha256": "b4178a57f3711b7013cba747a72a2f178c29fa9364e77d75b2159754072ced43",
+            "bytes": 717
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_rsize_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_rsize_t.h",
+            "sha256": "132339d4f07e852bf2d879bc91c4ccdfcf08c581c7c97f6f3794510e0bdda7bd",
+            "bytes": 710
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_size_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_size_t.h",
+            "sha256": "d86ddc0238da09b385846ebef814ffc50a44e40cf85d4e3793f485952b7e73ad",
+            "bytes": 708
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_wchar_t.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_wchar_t.h",
+            "sha256": "1900d4998aef3698b06399ed686db0c21e26509b08638a25734fb97ae89b1001",
+            "bytes": 853
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/ptrcheck.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/ptrcheck.h",
+            "sha256": "ac60d1e96ac17d789d1879b968d391dfbfa222f12213ba95f14592453eebe338",
+            "bytes": 16074
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stddef.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stddef.h",
+            "sha256": "e8d92dad1b380f2f2130fd7aa446bcb4fc923f7062a41c7c35beb4913093a8f5",
+            "bytes": 5178
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdint.h",
+          "snapshot": {
+            "path": "proof-source/installed/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdint.h",
+            "sha256": "f43783466c93f77a6464274ebf18f9e4cc46f0d90770ddee2993c6cf39f7514f",
+            "bytes": 27519
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/tools/compat/macos/zero.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/tools/compat/macos/zero.h",
+            "sha256": "09f71438519bf2c37e895276f5735dc0b78d2ca4ed73e73c521c679cfffc5237",
+            "bytes": 271
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc-opt-aarch64/_shared/sm3/aux_helpers.inc",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc-opt-aarch64/_shared/sm3/aux_helpers.inc",
+            "sha256": "9ab314c3f3a0259d1a3ce409f9ad57f527a66911541c1f31a1e4f8d231864137",
+            "bytes": 14102
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc-opt-aarch64/_shared/sm3/drng_batch.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc-opt-aarch64/_shared/sm3/drng_batch.h",
+            "sha256": "58d277735af823082cd137129e5d184e32a68ace1afc858dea8755e495fe65b6",
+            "bytes": 1530
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc-opt-aarch64/_shared/sm3/drng_helpers.inc",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc-opt-aarch64/_shared/sm3/drng_helpers.inc",
+            "sha256": "366cf4df63c826ce5c3de9c0bd7a86c0ebdffa474d7e8b890cbaf8e586f765e9",
+            "bytes": 8781
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc-opt-aarch64/_shared/sm3/kernel.inc",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc-opt-aarch64/_shared/sm3/kernel.inc",
+            "sha256": "2a7f3897a7ee59e9355281014643a3edfb3f94fa70ff0f402e78edab13ac96b3",
+            "bytes": 6415
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc-opt-aarch64/_shared/sm3/ring.inc",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc-opt-aarch64/_shared/sm3/ring.inc",
+            "sha256": "53883bc51af4241f1e32e2becde8f6e0e6ad2ec4405d4a034a9e9ca395507e96",
+            "bytes": 4108
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc-opt-aarch64/_shared/sm3/xof.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc-opt-aarch64/_shared/sm3/xof.h",
+            "sha256": "55b4f18b8b4c984f099a90564c398cb4cd9b14417b264a5ef7bd4b124240ce4d",
+            "bytes": 4549
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc-opt-aarch64/kem-39/asm/sm3.S",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc-opt-aarch64/kem-39/asm/sm3.S",
+            "sha256": "6d768d5f6b6fe50e46f87d33c4946bc33226d0b9bd5c4369399cb1fe1d59f1f1",
+            "bytes": 40
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc-opt-aarch64/kem-39/auxfunc_asm.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc-opt-aarch64/kem-39/auxfunc_asm.c",
+            "sha256": "80a56b30aa5a7de9e72f051510baf56dd78f3b6fbb273bd2ac63487f9392dd21",
+            "bytes": 181
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc-opt-aarch64/kem-39/drng_asm.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc-opt-aarch64/kem-39/drng_asm.c",
+            "sha256": "3f35a1d2172e5c86fe076293e556e4954adaa8f611167891c9da03e366cd4e55",
+            "bytes": 355
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc-opt-aarch64/kem-39/headers/auxfunc.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc-opt-aarch64/kem-39/headers/auxfunc.h",
+            "sha256": "9d8184702a5027f70ddf22d9d0c8c0303798ec5b85277bc55fca3ed2ce7be677",
+            "bytes": 2416
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc-opt-aarch64/kem-39/headers/drng.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc-opt-aarch64/kem-39/headers/drng.h",
+            "sha256": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2",
+            "bytes": 1642
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/KEM_WeaverKEM-128.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/KEM_WeaverKEM-128.c",
+            "sha256": "16313b1c04ac273c3540f42aeb6d492c51304ff5ad1fce864392a2ef7b5e01c3",
+            "bytes": 3373
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/KEM_WeaverKEM-128.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/KEM_WeaverKEM-128.h",
+            "sha256": "20a1cdbefeee5c87e41ba22c96bb305a2fa83cd103e531f71f33f55fd0089ee9",
+            "bytes": 3033
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/api.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/api.h",
+            "sha256": "578a76b5448d16f1b4127caa266b436cee93de827daa69c170f27f5a19593052",
+            "bytes": 1422
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/auxfunc.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/auxfunc.h",
+            "sha256": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+            "bytes": 2464
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch.h",
+            "sha256": "ea88f6e3b0145f97d081d8ce1fe2b3f461a5921e08ee142c5737f2a32b85fb5c",
+            "bytes": 1163
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch127_112_2.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch127_112_2.h",
+            "sha256": "84ddbd8296add6ad3348dd77e33ee3148dca390026035e6cc0d792d8c7d7399d",
+            "bytes": 1790
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch31_21_2.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch31_21_2.h",
+            "sha256": "efb441b64673df6783c5a04de249459ede42a3e6ae4e25e38198772d0aeec135",
+            "bytes": 843
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch_high.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch_high.c",
+            "sha256": "ee31de84acae253e5491433a6c281ba7fc2de9cb0a0466cefdacd440e073209a",
+            "bytes": 12521
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch_low.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch_low.c",
+            "sha256": "6592e9ea21eda9b4f5265fea442e75fe17dde21b4a60eaa64f5cdcc9fdd643cb",
+            "bytes": 12398
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/cbd.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/cbd.c",
+            "sha256": "8e19fa116669f624a9dc8ab54d825a2374ba03c784125e7d0cead1ac90aa7860",
+            "bytes": 6139
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/cbd.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/cbd.h",
+            "sha256": "f90e412b70dbdbad5a804afb15b4fb2c91a39400c46c5f9388f9a025a416f789",
+            "bytes": 321
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/drng.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/drng.h",
+            "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+            "bytes": 1641
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/indcpa.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/indcpa.c",
+            "sha256": "750b1515d2f8662d2832cc41253a45ea797bb093a8284ea43286a9adfcc7b91b",
+            "bytes": 14247
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/indcpa.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/indcpa.h",
+            "sha256": "01c1da8f4b56d06bd166e341c7e8065b56c05e1f9c343cfa114201386cc0db18",
+            "bytes": 1366
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/invq.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/invq.h",
+            "sha256": "a799786d06e997c98e769be226bb500f88f72c613a7af7769c3807213a485cac",
+            "bytes": 291
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/invq_table_d9.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/invq_table_d9.h",
+            "sha256": "22d3d2bbe6e3f63a88c0f890a6be0dc8d548b983d3bd71d4868eba1b41e6f4bd",
+            "bytes": 6114
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/kem.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/kem.h",
+            "sha256": "f50ce7b7a8c1162514984618ece48f86394deec49ab1817105d10258ebb07824",
+            "bytes": 769
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/kem_cca.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/kem_cca.c",
+            "sha256": "c044576e35148b017d6187140057ec33564b5a6c37151ab170a36487372bd8e5",
+            "bytes": 6714
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/msgenc.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/msgenc.c",
+            "sha256": "05e91722cc735b54f9e5c7cbe237c3bc9daa660ff54b1c66fb4454e12731d687",
+            "bytes": 12479
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/msgenc.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/msgenc.h",
+            "sha256": "1b556902922d8042c2e63a86dcd224f90b635aa3af5ac338626c16bfdd322465",
+            "bytes": 1700
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/ntt.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/ntt.c",
+            "sha256": "2234fb33cf8893df9d9864aa164004e2495095ad3936457bb37ee37f20247604",
+            "bytes": 13866
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/ntt.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/ntt.h",
+            "sha256": "2c3c3d2bb7bd8c2534732fc6fafd7cfe9c39a811ba37c2bff0493cff135a30c4",
+            "bytes": 787
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/params.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/params.h",
+            "sha256": "2f2dcafbcff1b44c5b892e65b898cb06b9ad6f069cffb61ff1f86d8aa481faf0",
+            "bytes": 3495
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/poly.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/poly.c",
+            "sha256": "f8e8896c65a4a9f3fc5beb410121c5424b25330f6f9f6102666c959f385a9324",
+            "bytes": 9468
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/poly.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/poly.h",
+            "sha256": "a0f3c766174ac34aa96895065d7b955cb7a57dce7aff627584f4a68c716c3c5b",
+            "bytes": 1482
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/poly_invq.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/poly_invq.c",
+            "sha256": "8412e954321aad862d5192a701a9890d6bc5c66f5652ef74a5b4103f5ccbd092",
+            "bytes": 3157
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/polyvec.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/polyvec.c",
+            "sha256": "0b7add9f30eaca9306287099bc69739a49d1a55aa5c8f0e6ce234158d8404dd5",
+            "bytes": 18146
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/polyvec.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/polyvec.h",
+            "sha256": "e6fa3b2ff0cbd4b25b89627eec247fee9e94563ecddb729ce6ae46b1545c2e5f",
+            "bytes": 1780
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/reduce.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/reduce.c",
+            "sha256": "690a18e79afb3746226112dfa11a71eb85d3c192aa81862be46a8aefe5a326ff",
+            "bytes": 1886
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/reduce.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/reduce.h",
+            "sha256": "992c0369e9a77dc8d6fa529e6a76c97ccaf0e32a5226e584d5872d647eae49f5",
+            "bytes": 613
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/symmetric-iccs.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/symmetric-iccs.c",
+            "sha256": "bc993e8c2dcfb7466728da5ead3477ed17081b2ed69fdbc82f7ffb0e9717da41",
+            "bytes": 3262
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/symmetric.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/symmetric.h",
+            "sha256": "2f6ab234712ff1656a02a99e9f3c7f3985c9718e1b52d95ac5499aacd9cb8d11",
+            "bytes": 4650
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/verify.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/verify.c",
+            "sha256": "601a644102dbfd507742a2444ae6764917d129446005517d2662810f1de99fdb",
+            "bytes": 1454
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/verify.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/verify.h",
+            "sha256": "491a226fe3801baf76b913e4c3c2a9885fbd44a65d27d76179c38103b60a5e33",
+            "bytes": 307
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/work/api/drng.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/work/api/drng.h",
+            "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+            "bytes": 1641
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/work/api/link_common.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/work/api/link_common.h",
+            "sha256": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+            "bytes": 3678
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/work/api/link_kem.h",
+          "snapshot": {
+            "path": "proof-source/installed/installed/work/api/link_kem.h",
+            "sha256": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+            "bytes": 2110
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/work/api/link_shim.c",
+          "snapshot": {
+            "path": "proof-source/installed/installed/work/api/link_shim.c",
+            "sha256": "98f6a0e0d0a4b59915ab6972927cdf71dee0ada0409c435f8485978378e0193a",
+            "bytes": 5646
+          }
+        }
+      ],
+      "overlay_inputs": {
+        "vendor/ngcc-opt-aarch64/kem-39/headers/auxfunc.h": "9d8184702a5027f70ddf22d9d0c8c0303798ec5b85277bc55fca3ed2ce7be677",
+        "vendor/ngcc-opt-aarch64/kem-39/headers/drng.h": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2",
+        "vendor/ngcc-opt-aarch64/kem-39/asm/sm3.S": "6d768d5f6b6fe50e46f87d33c4946bc33226d0b9bd5c4369399cb1fe1d59f1f1",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/kernel.inc": "2a7f3897a7ee59e9355281014643a3edfb3f94fa70ff0f402e78edab13ac96b3",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/ring.inc": "53883bc51af4241f1e32e2becde8f6e0e6ad2ec4405d4a034a9e9ca395507e96",
+        "vendor/ngcc-opt-aarch64/kem-39/auxfunc_asm.c": "80a56b30aa5a7de9e72f051510baf56dd78f3b6fbb273bd2ac63487f9392dd21",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/aux_helpers.inc": "9ab314c3f3a0259d1a3ce409f9ad57f527a66911541c1f31a1e4f8d231864137",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/xof.h": "55b4f18b8b4c984f099a90564c398cb4cd9b14417b264a5ef7bd4b124240ce4d",
+        "vendor/ngcc-opt-aarch64/kem-39/drng_asm.c": "3f35a1d2172e5c86fe076293e556e4954adaa8f611167891c9da03e366cd4e55",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/drng_helpers.inc": "366cf4df63c826ce5c3de9c0bd7a86c0ebdffa474d7e8b890cbaf8e586f765e9",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/drng_batch.h": "58d277735af823082cd137129e5d184e32a68ace1afc858dea8755e495fe65b6",
+        "vendor/ngcc-opt-aarch64/kem-39/implementation.json": "2a373adfc305157c7a4d3079fb862825bc7863c8ac76137a0965c9828039a4e1"
+      }
+    },
+    "candidate": {
+      "module": {
+        "path": "candidate/build/modules/kem-39/lib/libWeaverKEM-128.so",
+        "sha256": "373bacb16677c34b2c265869557a3b40db8817546ea24097ce468f10fa19a643",
+        "bytes": 105632
+      },
+      "ordinary_builder": {
+        "path": "candidate/project/tools/arm_optimization.py",
+        "sha256": "2f0a56a7a4a8ef1aed77ac77c08cb5c7aba80bbfc1ec8b2b716723f7d762e991",
+        "bytes": 14042
+      },
+      "build_receipt": {
+        "path": "candidate/build/kem-39.build.json",
+        "sha256": "2d52bcf0a559e49ecbb47099926550e96f555ee31ab2e15419e2051bec15199b",
+        "bytes": 7375
+      },
+      "build_stdout_stderr": {
+        "path": "candidate/build/kem-39.build.log",
+        "sha256": "48380158275abba15028fb7442c6a2df99ae8e570ea2a890377de0d32fc6f4b6",
+        "bytes": 20680
+      },
+      "expanded_mapping": {
+        "path": "candidate/expanded-mapping.mk",
+        "sha256": "e3b4a2d540d1f9d0f0dc0e5067f4e57131bc0a4eb8ed9e348ed2fb8b3bb1877f",
+        "bytes": 955
+      },
+      "compiler_expanded_dependencies": {
+        "path": "candidate/source-dependencies.json",
+        "sha256": "bfe1a5946e47c336937c62fbc5d0c72219e7ab0d0393019456edbb51b374c130",
+        "bytes": 171897
+      },
+      "normalized_flags": {
+        "compile_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I$PROJECT/tools/compat/macos -include $PROJECT/tools/compat/macos/zero.h -I$PROJECT/tools/compat/arm",
+        "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I$PROJECT/tools/compat/macos -include $PROJECT/tools/compat/macos/zero.h -I$PROJECT/tools/compat/arm",
+        "assembly_flags": "-O2 -fPIC -march=armv8.4-a+crypto+sha3"
+      },
+      "input_snapshots": [
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Availability.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/Availability.h",
+            "sha256": "d39d74d343b5f3dc147525c5f4ba99c1ae9133bccc57eb6205a74d0ba99d92cb",
+            "bytes": 28849
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternal.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternal.h",
+            "sha256": "8161a109696d0e1111daa2f04b71e385d2510d2e83c47b8ce4d0a20b809085d0",
+            "bytes": 68399
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternalLegacy.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityInternalLegacy.h",
+            "sha256": "4c15ffce0467946a20beaa2eb25eba2cbe1788c620aaeb2516c39436a88fe276",
+            "bytes": 414416
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityVersions.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/AvailabilityVersions.h",
+            "sha256": "6dbadbee42ea5232d72416dd7f2d3e7c5de5b2015a395375aa06d7b966328738",
+            "bytes": 32391
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_abort.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_abort.h",
+            "sha256": "ad37627745fd324a640fa93c5f9909250c036d577457090a1e72ee939cd7fc7b",
+            "bytes": 1163
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_bounds.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_bounds.h",
+            "sha256": "3d9f049f5fac54421170fa34a845b244dce7b83a3c68ddd589909df759854700",
+            "bytes": 2276
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_ctermid.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_ctermid.h",
+            "sha256": "73ac20b763ff6e1c328563bbd125e3eaa78a367eb92c867626a047ae4ab391b3",
+            "bytes": 1328
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_printf.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_printf.h",
+            "sha256": "d90a7023063c22dfb77d3034163d2c35908f3103b458a83659b7f7b38d2d0cb2",
+            "bytes": 1196
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdio.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdio.h",
+            "sha256": "8417242466f6df6890587974393e97bb0aeac8caeb80cdf82a4e03a97e6d4660",
+            "bytes": 20526
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdlib.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_stdlib.h",
+            "sha256": "2ba48edd8a9a0445a2a642b4c2cb73cc14f2fb32208ea43ef29c496f7b01d0ba",
+            "bytes": 17302
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_string.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_string.h",
+            "sha256": "18ce21b76c6876087aae9053dcdb81182adbdb0405afc82f36d8edc000c06b3a",
+            "bytes": 9281
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_strings.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_strings.h",
+            "sha256": "76b984c39538b145bcb8a930538e07ce446e9d4ace00916d6110c775151d800e",
+            "bytes": 4401
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types.h",
+            "sha256": "532c4b0f11274f6b10875db65e154e6cedaa20fdd189f5f40a8780c9a4c39449",
+            "bytes": 2285
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_intmax_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_intmax_t.h",
+            "sha256": "215f90a4efdca4991735be55a1ff701964dde07d8b4a8382ec8ed41ecbf5f115",
+            "bytes": 1579
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint16_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint16_t.h",
+            "sha256": "adf29323b0ecb87cbc43ac3ff25c096de7a214ceb90007c2828616151c66ad37",
+            "bytes": 1417
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint32_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint32_t.h",
+            "sha256": "951131475ec815813c8ff40d5e875029cd968334fd3a42d5a65fbe7851d1718c",
+            "bytes": 1415
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint64_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint64_t.h",
+            "sha256": "a5692cddb9c42d1b55ebcd6fa445b212c4b0c46db4583aaf3293ed6386d3d0d6",
+            "bytes": 1421
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint8_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uint8_t.h",
+            "sha256": "0a5c0353c8410f5e502db7971d987ac83a9ec3148905f10984c78152f541de68",
+            "bytes": 1412
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uintmax_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_types/_uintmax_t.h",
+            "sha256": "0b154b16a3945edff78f00321d90a662d522e197c08e7de3b68f0ea44ae0d042",
+            "bytes": 1606
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/alloca.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/alloca.h",
+            "sha256": "5e956d0cffbf6d069d2cc9cee52686e1e7b73e3e2939cfb3fd3a7ca096bd8980",
+            "bytes": 1450
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_endian.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_endian.h",
+            "sha256": "488530aceccfa1f364f2850a5f2956e22436db8b12b33d2a41567c4ac9d60788",
+            "bytes": 5063
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_mcontext.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_mcontext.h",
+            "sha256": "6af56aec1a82613dbd54b09d95eaf96fa7b9443a4cf4c7e9ba689f6de6047186",
+            "bytes": 2963
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_types.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/_types.h",
+            "sha256": "4f0bde85f9a41cc7d30fff22ebd7e8f4eb206a55a926eda012a2e7481e3524fa",
+            "bytes": 4470
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/endian.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/endian.h",
+            "sha256": "60bd5d1363d89d52e5cfc95b83a35d392a8315835f9d60089d4e05b8f4d1cc68",
+            "bytes": 2622
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/signal.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/signal.h",
+            "sha256": "de0bc923b92bd88f3bd8bcd38b20f8123277732d7d3309cb2a5bdc60bb4dd8c6",
+            "bytes": 393
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/types.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/arm/types.h",
+            "sha256": "b9eccd5a3feb3a62e22e42936656c8822e7e3e8708d759b1512deee05f682f0d",
+            "bytes": 4135
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/_OSByteOrder.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/_OSByteOrder.h",
+            "sha256": "f0febaef6f9ec75339ebdd896dab2a6d1a1934628d76098f165f1db1b4b74c14",
+            "bytes": 3989
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/arm/_OSByteOrder.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/libkern/arm/_OSByteOrder.h",
+            "sha256": "7c686aa04afa38a20a0163eccca9941aeb8328779884c2603d8a9a773896a677",
+            "bytes": 2801
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/arm/_structs.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/arm/_structs.h",
+            "sha256": "30e201a2bf77b2b09163250db64760f303903590904a3daabd9b96cbcba19b7e",
+            "bytes": 32091
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/machine/_structs.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/machine/_structs.h",
+            "sha256": "410350f04225bf139bd89f1a99418a55734e4ab2101bb93dc301f790a130f59c",
+            "bytes": 1633
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_endian.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_endian.h",
+            "sha256": "17eb7d38845502ce04aac3ab709dffeb4ec253781051b5d7894703e9786730de",
+            "bytes": 1685
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_mcontext.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_mcontext.h",
+            "sha256": "9d3425653d2a1623d785dee4601c3c00e05f4797d7e840b00f17d529f8c6c51e",
+            "bytes": 1630
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_types.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/_types.h",
+            "sha256": "f27264f8fdec9f164b4fc2b556f666ed7c5c0e5b88fd9f23db0b731ffa6cf864",
+            "bytes": 1614
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/endian.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/endian.h",
+            "sha256": "37f9e1c8599a729e605477a5b6a77cea727fa66816e4585d0dd32e3ba377f450",
+            "bytes": 1680
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/signal.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/signal.h",
+            "sha256": "09b1798034cf3b5217df3e415d6053df9c2e16b858036fc11888e63f4493f53f",
+            "bytes": 1614
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/types.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/machine/types.h",
+            "sha256": "76e7c59451d996fe674a6fc7e518366609a95875c9b9aec9fd590a3ac138dddd",
+            "bytes": 1675
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc.h",
+            "sha256": "ca53f7051fd1d227700561e3748fa8080052ba46e65cd2ad6ea65aeaca42fe6e",
+            "bytes": 7171
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc_type.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_malloc_type.h",
+            "sha256": "d06817cfa17ae797b8ed1be7799ce8be1e3dac5362db10e2035975dd7142a198",
+            "bytes": 9884
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_ptrcheck.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/malloc/_ptrcheck.h",
+            "sha256": "d3c4e809117b24467e9313cc348c0495aad8780cea6bf58177743b9be09c3591",
+            "bytes": 1459
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_common.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_common.h",
+            "sha256": "b1d2144ca87b151923029abde3e69b2430f2b39304837e2183b9019fc50a6e96",
+            "bytes": 1613
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_stdio.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_stdio.h",
+            "sha256": "78633fd545a6a80e6e6c863e767936aed80009b92145e7db78c44441c71b92c3",
+            "bytes": 4070
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_string.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_string.h",
+            "sha256": "66ece2d83b7528b0eb85a1f82c8aab0465cbd074397ea1aa6155706a0244cc67",
+            "bytes": 9919
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_strings.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_strings.h",
+            "sha256": "d635b58e48cb88db18226bab8a3588505d07dcae8820d2244902242f9406c65e",
+            "bytes": 2667
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stddef.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stddef.h",
+            "sha256": "1e871643e931a1fe9ba76c2cc55dd32aa1a4b4cdf4584901b65b6203db321d2b",
+            "bytes": 3816
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdint.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdint.h",
+            "sha256": "9d070aad02d9f2ba1f2248d093b4194b62cf8d363778c737d1110f4736e5ed3c",
+            "bytes": 5556
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdio.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdio.h",
+            "sha256": "d2220614f42d3cb678ae0de176ba0ab3256e15fb45b3efdb5d17b8ac1f6a4b54",
+            "bytes": 3069
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdlib.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/stdlib.h",
+            "sha256": "7995a2df951dd1fdbd9fd4ec38900b79ef1797655ff239728fdbac56bb9bd7ff",
+            "bytes": 2980
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/string.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/string.h",
+            "sha256": "4b1b9c05bfe370d423d7a6bf9e74b189bcc7f59c1cd97f23d6d94f2f3df6a4bc",
+            "bytes": 2975
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/__endian.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/__endian.h",
+            "sha256": "8697850f0ec13e9082081e9b8dda8f94053970f3546e4a8d42738b16400eac91",
+            "bytes": 5302
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_endian.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_endian.h",
+            "sha256": "fcb57b694d555b2a8646e35bc68cc6864deecbc8d5528cd40bf764b1ff14d3fd",
+            "bytes": 6555
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_posix_availability.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_posix_availability.h",
+            "sha256": "452bff9ae32655a49b65802e29b21c67a546be1446553f908ef9850a694746bd",
+            "bytes": 2905
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_attr_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_attr_t.h",
+            "sha256": "987973d4e4f0c84a929fb1288755637453d88bf1410b778f81b2550ea4ad211c",
+            "bytes": 1522
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_types.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_pthread/_pthread_types.h",
+            "sha256": "741433612525badf767d48b1924d4c7ba564ccc5c1bab5cb7045c238850fa86b",
+            "bytes": 3855
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_symbol_aliasing.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_symbol_aliasing.h",
+            "sha256": "4f4d5078589b64b735007e08840b4c4c487219ff543d2022c69f5e9ec25c3b9a",
+            "bytes": 43017
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types.h",
+            "sha256": "863c4f07045775002b63b7e616742d9f746e4a02da4441442d8fe1138bbd0ff9",
+            "bytes": 4133
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ct_rune_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ct_rune_t.h",
+            "sha256": "17b8b91c92c4929111a4e854a38a04c3d07fe0da2a31f3692e1407db6a69de63",
+            "bytes": 1474
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_dev_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_dev_t.h",
+            "sha256": "4ba3d19759544b9f7bf424d2a16a518ff586e31ed968d525440e678cfbb07a5d",
+            "bytes": 1481
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_errno_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_errno_t.h",
+            "sha256": "ca230b22b22becab1bb191bfe5a8dd4595ea0566f5c8cc9b299eca308ee5a271",
+            "bytes": 1422
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_id_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_id_t.h",
+            "sha256": "fb7255c9872e2a805c206796326e21d47146e22c93c09752126d7166bdaba5e5",
+            "bytes": 1494
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int16_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int16_t.h",
+            "sha256": "e40d40ad59c6dc98577b2c7cfdba1121ebfee17b29e093cbd10b7936df496d8e",
+            "bytes": 1417
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int32_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int32_t.h",
+            "sha256": "77127195e57f1690402377ddd72e3dcda684ddf591346f08ef4772dddcbbc281",
+            "bytes": 1417
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int64_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int64_t.h",
+            "sha256": "a2427b34e5e83996bd28d83cec920cf3b82a366af90e767234557bd11fa33a18",
+            "bytes": 1417
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int8_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_int8_t.h",
+            "sha256": "607f6beede0251eb801e763493df26fd45d46eb951e4ff9cac17f1ac951b8cc0",
+            "bytes": 1411
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_intptr_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_intptr_t.h",
+            "sha256": "b2a7ba9b9b2d357d75e59114874658f893b23ea6d1357815b027d8189075daba",
+            "bytes": 1479
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_mode_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_mode_t.h",
+            "sha256": "7c4261bde41387fc23aefe5dee1e6298ae6b6f5592bca51947fdd9736e0640a6",
+            "bytes": 1465
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_null.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_null.h",
+            "sha256": "3e021525d2a711070e9c78ea2791e020ef6105c51121d8496d617f89a83d2f92",
+            "bytes": 1724
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_off_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_off_t.h",
+            "sha256": "7b07626d71084f1b3220e045089f54fd30f4d736be9cd0449042c5fe411fc569",
+            "bytes": 1460
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_pid_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_pid_t.h",
+            "sha256": "052a6dbbec8e30623c2d33dd373992f6c5d0c57c57ed4949d2b48c4ab0976487",
+            "bytes": 1458
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rsize_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rsize_t.h",
+            "sha256": "ac4928fae2b5d9d3728c1365c8e6552652cc22680158655151ddaf6a49ce795d",
+            "bytes": 1782
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rune_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_rune_t.h",
+            "sha256": "36cd7e6c6ce34e125b4c52f005262d38eba8ef8486c7cac7adedcc5d37cc3b49",
+            "bytes": 1455
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_seek_set.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_seek_set.h",
+            "sha256": "353b2276ef8132f625b1b780e7593a43183fbf054c1bc906c0515f89dad335c8",
+            "bytes": 2123
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigaltstack.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigaltstack.h",
+            "sha256": "2bc87d34186fe6524fe89fa1e2d878462c6688134d03880b8bfa1486db297687",
+            "bytes": 1992
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigset_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_sigset_t.h",
+            "sha256": "df99c73ecdbde1fcb3a4a22169871e036240452472b8ea70f287456d42593972",
+            "bytes": 1483
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_size_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_size_t.h",
+            "sha256": "3e1bcf6c23ad00e0fe2b5a4683e687299baf51cf26b0a4ebc73db6140378acc2",
+            "bytes": 1775
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ssize_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ssize_t.h",
+            "sha256": "58eb3bdea24b27e6b5fb45e203e476faf2510b5c0aa81a0b45c17b528aa9c192",
+            "bytes": 1473
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_timeval.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_timeval.h",
+            "sha256": "f723018fec267200e915777897515b5d7ed20901bcb294873f94b1d835f9ae45",
+            "bytes": 1667
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int16_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int16_t.h",
+            "sha256": "9dabbd8280c28416a5ba115355678d2540588df1a7251bd9b4a13e30c309a71b",
+            "bytes": 1433
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int32_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int32_t.h",
+            "sha256": "196cba7a865c086bba457758d3b2605a4c1299c54a758366b7d420a585895f1d",
+            "bytes": 1425
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int64_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int64_t.h",
+            "sha256": "d096eee54a5acc2c3cd5cf71256d69198ada8f8d82cdb0a717bc8ed65650ad93",
+            "bytes": 1425
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int8_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_u_int8_t.h",
+            "sha256": "7505dbbdf3ecca2b8e585871ad81c0e67a3cb63c97c47abe73fe262e071a3ebb",
+            "bytes": 1421
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ucontext.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_ucontext.h",
+            "sha256": "d67fecbd5fba1fc876b41b0a69ff080e3d47c9884f3ea4012f8a334ffda62681",
+            "bytes": 2466
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uid_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uid_t.h",
+            "sha256": "d2140a65a17943a857381757c0b73a920f35ade41dc9809437c168be457c276a",
+            "bytes": 1458
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uintptr_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_uintptr_t.h",
+            "sha256": "f435cf25e4f06dace9c1884c066392bafd204c6d71f16696e71acde5912bc81f",
+            "bytes": 1534
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_va_list.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_va_list.h",
+            "sha256": "688c84ca73e82898609ae7282c820e896e4b82b7dc14f4fc92b4263df5827de2",
+            "bytes": 1714
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_wchar_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/_types/_wchar_t.h",
+            "sha256": "f0c3da0beecb5feb19ddede0ea9d5fbb9274e7b1de1b7cb91f64196ac1395008",
+            "bytes": 1857
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/appleapiopts.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/appleapiopts.h",
+            "sha256": "efd9793f56c08917cf1ddf5108b78240ede88a5bbc8977d6fdaf1684b6b01c1c",
+            "bytes": 2065
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/cdefs.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/cdefs.h",
+            "sha256": "ac1a889ee7e6f3025e01be9981d26751489b9e63e926035201cae07ab9e6576f",
+            "bytes": 42609
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/resource.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/resource.h",
+            "sha256": "7d16930e6b75f11ba203238faa5580d31d48fcd4230f2b3f604aaa5fd7e86b58",
+            "bytes": 20152
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/signal.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/signal.h",
+            "sha256": "319fbc4555c1d39c95d8a5e3034956bfe8e0e1bd9142df95ab71ad3ac8bb1f54",
+            "bytes": 16829
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/stdio.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/stdio.h",
+            "sha256": "a8078ae1cba1a46a66d0de6fe7f13bbc969cdb7e78fc2d4b9a5c5cdaaf16126b",
+            "bytes": 2415
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/wait.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/sys/wait.h",
+            "sha256": "b77f7dd6f592eba8b0d51c15c7b975472fdad50c12ea296f74f062cbf98dcbf7",
+            "bytes": 10352
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_header_macro.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_header_macro.h",
+            "sha256": "4cf46e8fbb809df048eecbbd63686fa741da27afa8db4245bd1f61c1fb1611dc",
+            "bytes": 417
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_max_align_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_max_align_t.h",
+            "sha256": "3c1e4de47f4f06b35e2c5890d670052e84f716760505ff51b022fc8b21a9400f",
+            "bytes": 857
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_null.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_null.h",
+            "sha256": "b1d71b08563ab3d2c22a1e4f8ddf4d9a1111c89e9404b859a45c307e8ebc6c69",
+            "bytes": 875
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_offsetof.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_offsetof.h",
+            "sha256": "e5f0f4ff8ff5fc6a1cc8b535f5065f1728eadd2bf1e1401f021f803ec7b4222f",
+            "bytes": 708
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_ptrdiff_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_ptrdiff_t.h",
+            "sha256": "b4178a57f3711b7013cba747a72a2f178c29fa9364e77d75b2159754072ced43",
+            "bytes": 717
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_rsize_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_rsize_t.h",
+            "sha256": "132339d4f07e852bf2d879bc91c4ccdfcf08c581c7c97f6f3794510e0bdda7bd",
+            "bytes": 710
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_size_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_size_t.h",
+            "sha256": "d86ddc0238da09b385846ebef814ffc50a44e40cf85d4e3793f485952b7e73ad",
+            "bytes": 708
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_wchar_t.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stddef_wchar_t.h",
+            "sha256": "1900d4998aef3698b06399ed686db0c21e26509b08638a25734fb97ae89b1001",
+            "bytes": 853
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/arm_bf16.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/arm_bf16.h",
+            "sha256": "87f7bc1cb7aa53a85347bd4e1855cccd45599408bb106e66515519c1033a6a3d",
+            "bytes": 548
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/arm_neon.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/arm_neon.h",
+            "sha256": "313df8f7c6eb48551871d403158cb57c85ab5761fa3c433a041e5901b816cfcb",
+            "bytes": 3188137
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/arm_vector_types.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/arm_vector_types.h",
+            "sha256": "6fe5730cbf5b4760620d643e5b44c9abbb13969b168dd7733252158503003034",
+            "bytes": 10098
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/ptrcheck.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/ptrcheck.h",
+            "sha256": "ac60d1e96ac17d789d1879b968d391dfbfa222f12213ba95f14592453eebe338",
+            "bytes": 16074
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stddef.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stddef.h",
+            "sha256": "e8d92dad1b380f2f2130fd7aa446bcb4fc923f7062a41c7c35beb4913093a8f5",
+            "bytes": 5178
+          }
+        },
+        {
+          "original_path": "/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdint.h",
+          "snapshot": {
+            "path": "proof-source/candidate/external/Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdint.h",
+            "sha256": "f43783466c93f77a6464274ebf18f9e4cc46f0d90770ddee2993c6cf39f7514f",
+            "bytes": 27519
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/tools/compat/macos/zero.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/tools/compat/macos/zero.h",
+            "sha256": "09f71438519bf2c37e895276f5735dc0b78d2ca4ed73e73c521c679cfffc5237",
+            "bytes": 271
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc-opt-aarch64/_shared/sm3/aux_helpers.inc",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc-opt-aarch64/_shared/sm3/aux_helpers.inc",
+            "sha256": "9ab314c3f3a0259d1a3ce409f9ad57f527a66911541c1f31a1e4f8d231864137",
+            "bytes": 14102
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc-opt-aarch64/_shared/sm3/drng_batch.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc-opt-aarch64/_shared/sm3/drng_batch.h",
+            "sha256": "58d277735af823082cd137129e5d184e32a68ace1afc858dea8755e495fe65b6",
+            "bytes": 1530
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc-opt-aarch64/_shared/sm3/drng_helpers.inc",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc-opt-aarch64/_shared/sm3/drng_helpers.inc",
+            "sha256": "366cf4df63c826ce5c3de9c0bd7a86c0ebdffa474d7e8b890cbaf8e586f765e9",
+            "bytes": 8781
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc-opt-aarch64/_shared/sm3/kernel.inc",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc-opt-aarch64/_shared/sm3/kernel.inc",
+            "sha256": "2a7f3897a7ee59e9355281014643a3edfb3f94fa70ff0f402e78edab13ac96b3",
+            "bytes": 6415
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc-opt-aarch64/_shared/sm3/ring.inc",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc-opt-aarch64/_shared/sm3/ring.inc",
+            "sha256": "53883bc51af4241f1e32e2becde8f6e0e6ad2ec4405d4a034a9e9ca395507e96",
+            "bytes": 4108
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc-opt-aarch64/_shared/sm3/xof.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc-opt-aarch64/_shared/sm3/xof.h",
+            "sha256": "55b4f18b8b4c984f099a90564c398cb4cd9b14417b264a5ef7bd4b124240ce4d",
+            "bytes": 4549
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc-opt-aarch64/kem-39/asm/sm3.S",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc-opt-aarch64/kem-39/asm/sm3.S",
+            "sha256": "6d768d5f6b6fe50e46f87d33c4946bc33226d0b9bd5c4369399cb1fe1d59f1f1",
+            "bytes": 40
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc-opt-aarch64/kem-39/auxfunc_asm.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc-opt-aarch64/kem-39/auxfunc_asm.c",
+            "sha256": "80a56b30aa5a7de9e72f051510baf56dd78f3b6fbb273bd2ac63487f9392dd21",
+            "bytes": 181
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc-opt-aarch64/kem-39/drng_asm.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc-opt-aarch64/kem-39/drng_asm.c",
+            "sha256": "3f35a1d2172e5c86fe076293e556e4954adaa8f611167891c9da03e366cd4e55",
+            "bytes": 355
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc-opt-aarch64/kem-39/headers/auxfunc.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc-opt-aarch64/kem-39/headers/auxfunc.h",
+            "sha256": "9d8184702a5027f70ddf22d9d0c8c0303798ec5b85277bc55fca3ed2ce7be677",
+            "bytes": 2416
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc-opt-aarch64/kem-39/headers/drng.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc-opt-aarch64/kem-39/headers/drng.h",
+            "sha256": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2",
+            "bytes": 1642
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc-opt-aarch64/kem-39/ntt128.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc-opt-aarch64/kem-39/ntt128.c",
+            "sha256": "1d9298eaeb804d4772c1969acbbe2574c3dd4deca5a0951a963c727671629168",
+            "bytes": 1967
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/KEM_WeaverKEM-128.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/KEM_WeaverKEM-128.c",
+            "sha256": "16313b1c04ac273c3540f42aeb6d492c51304ff5ad1fce864392a2ef7b5e01c3",
+            "bytes": 3373
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/KEM_WeaverKEM-128.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/KEM_WeaverKEM-128.h",
+            "sha256": "20a1cdbefeee5c87e41ba22c96bb305a2fa83cd103e531f71f33f55fd0089ee9",
+            "bytes": 3033
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/api.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/api.h",
+            "sha256": "578a76b5448d16f1b4127caa266b436cee93de827daa69c170f27f5a19593052",
+            "bytes": 1422
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/auxfunc.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/auxfunc.h",
+            "sha256": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+            "bytes": 2464
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch.h",
+            "sha256": "ea88f6e3b0145f97d081d8ce1fe2b3f461a5921e08ee142c5737f2a32b85fb5c",
+            "bytes": 1163
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch127_112_2.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch127_112_2.h",
+            "sha256": "84ddbd8296add6ad3348dd77e33ee3148dca390026035e6cc0d792d8c7d7399d",
+            "bytes": 1790
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch31_21_2.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch31_21_2.h",
+            "sha256": "efb441b64673df6783c5a04de249459ede42a3e6ae4e25e38198772d0aeec135",
+            "bytes": 843
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch_high.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch_high.c",
+            "sha256": "ee31de84acae253e5491433a6c281ba7fc2de9cb0a0466cefdacd440e073209a",
+            "bytes": 12521
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch_low.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/bch_low.c",
+            "sha256": "6592e9ea21eda9b4f5265fea442e75fe17dde21b4a60eaa64f5cdcc9fdd643cb",
+            "bytes": 12398
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/cbd.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/cbd.c",
+            "sha256": "8e19fa116669f624a9dc8ab54d825a2374ba03c784125e7d0cead1ac90aa7860",
+            "bytes": 6139
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/cbd.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/cbd.h",
+            "sha256": "f90e412b70dbdbad5a804afb15b4fb2c91a39400c46c5f9388f9a025a416f789",
+            "bytes": 321
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/drng.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/drng.h",
+            "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+            "bytes": 1641
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/indcpa.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/indcpa.c",
+            "sha256": "750b1515d2f8662d2832cc41253a45ea797bb093a8284ea43286a9adfcc7b91b",
+            "bytes": 14247
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/indcpa.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/indcpa.h",
+            "sha256": "01c1da8f4b56d06bd166e341c7e8065b56c05e1f9c343cfa114201386cc0db18",
+            "bytes": 1366
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/invq.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/invq.h",
+            "sha256": "a799786d06e997c98e769be226bb500f88f72c613a7af7769c3807213a485cac",
+            "bytes": 291
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/invq_table_d9.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/invq_table_d9.h",
+            "sha256": "22d3d2bbe6e3f63a88c0f890a6be0dc8d548b983d3bd71d4868eba1b41e6f4bd",
+            "bytes": 6114
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/kem.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/kem.h",
+            "sha256": "f50ce7b7a8c1162514984618ece48f86394deec49ab1817105d10258ebb07824",
+            "bytes": 769
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/kem_cca.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/kem_cca.c",
+            "sha256": "c044576e35148b017d6187140057ec33564b5a6c37151ab170a36487372bd8e5",
+            "bytes": 6714
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/msgenc.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/msgenc.c",
+            "sha256": "05e91722cc735b54f9e5c7cbe237c3bc9daa660ff54b1c66fb4454e12731d687",
+            "bytes": 12479
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/msgenc.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/msgenc.h",
+            "sha256": "1b556902922d8042c2e63a86dcd224f90b635aa3af5ac338626c16bfdd322465",
+            "bytes": 1700
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/ntt.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/ntt.c",
+            "sha256": "2234fb33cf8893df9d9864aa164004e2495095ad3936457bb37ee37f20247604",
+            "bytes": 13866
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/ntt.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/ntt.h",
+            "sha256": "2c3c3d2bb7bd8c2534732fc6fafd7cfe9c39a811ba37c2bff0493cff135a30c4",
+            "bytes": 787
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/params.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/params.h",
+            "sha256": "2f2dcafbcff1b44c5b892e65b898cb06b9ad6f069cffb61ff1f86d8aa481faf0",
+            "bytes": 3495
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/poly.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/poly.c",
+            "sha256": "f8e8896c65a4a9f3fc5beb410121c5424b25330f6f9f6102666c959f385a9324",
+            "bytes": 9468
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/poly.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/poly.h",
+            "sha256": "a0f3c766174ac34aa96895065d7b955cb7a57dce7aff627584f4a68c716c3c5b",
+            "bytes": 1482
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/poly_invq.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/poly_invq.c",
+            "sha256": "8412e954321aad862d5192a701a9890d6bc5c66f5652ef74a5b4103f5ccbd092",
+            "bytes": 3157
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/polyvec.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/polyvec.c",
+            "sha256": "0b7add9f30eaca9306287099bc69739a49d1a55aa5c8f0e6ce234158d8404dd5",
+            "bytes": 18146
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/polyvec.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/polyvec.h",
+            "sha256": "e6fa3b2ff0cbd4b25b89627eec247fee9e94563ecddb729ce6ae46b1545c2e5f",
+            "bytes": 1780
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/reduce.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/reduce.c",
+            "sha256": "690a18e79afb3746226112dfa11a71eb85d3c192aa81862be46a8aefe5a326ff",
+            "bytes": 1886
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/reduce.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/reduce.h",
+            "sha256": "992c0369e9a77dc8d6fa529e6a76c97ccaf0e32a5226e584d5872d647eae49f5",
+            "bytes": 613
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/symmetric-iccs.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/symmetric-iccs.c",
+            "sha256": "bc993e8c2dcfb7466728da5ead3477ed17081b2ed69fdbc82f7ffb0e9717da41",
+            "bytes": 3262
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/symmetric.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/symmetric.h",
+            "sha256": "2f6ab234712ff1656a02a99e9f3c7f3985c9718e1b52d95ac5499aacd9cb8d11",
+            "bytes": 4650
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/verify.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/verify.c",
+            "sha256": "601a644102dbfd507742a2444ae6764917d129446005517d2662810f1de99fdb",
+            "bytes": 1454
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/verify.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/project/vendor/ngcc/kem-39/Implementations/Reference_Implementation/WeaverKEM-128/verify.h",
+            "sha256": "491a226fe3801baf76b913e4c3c2a9885fbd44a65d27d76179c38103b60a5e33",
+            "bytes": 307
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/work/api/drng.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/work/api/drng.h",
+            "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+            "bytes": 1641
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/work/api/link_common.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/work/api/link_common.h",
+            "sha256": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+            "bytes": 3678
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/work/api/link_kem.h",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/work/api/link_kem.h",
+            "sha256": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+            "bytes": 2110
+          }
+        },
+        {
+          "original_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/work/api/link_shim.c",
+          "snapshot": {
+            "path": "proof-source/candidate/candidate/work/api/link_shim.c",
+            "sha256": "98f6a0e0d0a4b59915ab6972927cdf71dee0ada0409c435f8485978378e0193a",
+            "bytes": 5646
+          }
+        }
+      ],
+      "overlay_inputs": {
+        "vendor/ngcc-opt-aarch64/kem-39/headers/auxfunc.h": "9d8184702a5027f70ddf22d9d0c8c0303798ec5b85277bc55fca3ed2ce7be677",
+        "vendor/ngcc-opt-aarch64/kem-39/headers/drng.h": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2",
+        "vendor/ngcc-opt-aarch64/kem-39/asm/sm3.S": "6d768d5f6b6fe50e46f87d33c4946bc33226d0b9bd5c4369399cb1fe1d59f1f1",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/kernel.inc": "2a7f3897a7ee59e9355281014643a3edfb3f94fa70ff0f402e78edab13ac96b3",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/ring.inc": "53883bc51af4241f1e32e2becde8f6e0e6ad2ec4405d4a034a9e9ca395507e96",
+        "vendor/ngcc-opt-aarch64/kem-39/ntt128.c": "1d9298eaeb804d4772c1969acbbe2574c3dd4deca5a0951a963c727671629168",
+        "vendor/ngcc-opt-aarch64/kem-39/auxfunc_asm.c": "80a56b30aa5a7de9e72f051510baf56dd78f3b6fbb273bd2ac63487f9392dd21",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/aux_helpers.inc": "9ab314c3f3a0259d1a3ce409f9ad57f527a66911541c1f31a1e4f8d231864137",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/xof.h": "55b4f18b8b4c984f099a90564c398cb4cd9b14417b264a5ef7bd4b124240ce4d",
+        "vendor/ngcc-opt-aarch64/kem-39/drng_asm.c": "3f35a1d2172e5c86fe076293e556e4954adaa8f611167891c9da03e366cd4e55",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/drng_helpers.inc": "366cf4df63c826ce5c3de9c0bd7a86c0ebdffa474d7e8b890cbaf8e586f765e9",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/drng_batch.h": "58d277735af823082cd137129e5d184e32a68ace1afc858dea8755e495fe65b6",
+        "vendor/ngcc-opt-aarch64/kem-39/implementation.json": "b136ff8beb9a11fda97d8b794a3aeff53fe8acfb70a66cea81381bf8add28542"
+      }
+    }
+  },
+  "reference_integrity": {
+    "path": "reference-integrity.json",
+    "sha256": "97fec8082fbb009edfb2845d37e87fa8393486ec98ad83da9b1c415238405682",
+    "bytes": 4721614
+  },
+  "normalized_flags_equal": true,
+  "abi": {
+    "path": "abi.json",
+    "sha256": "388aff2c5ef8292c9135699503110b030c7cbc8a53a0bf0b7f80e762a9a56cd5",
+    "bytes": 3378
+  },
+  "runner": {
+    "path": "timing-runner",
+    "sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+    "bytes": 71216
+  },
+  "frozen_runner_source": [
+    {
+      "path": "timing-source/include/pqforge/crypto.h",
+      "sha256": "ca2af9ac150e9663b42f3e5df495325a5007bcca5ee4c7a33abe7bdbb9723688",
+      "bytes": 3415
+    },
+    {
+      "path": "timing-source/include/pqforge/ngcc.h",
+      "sha256": "61298cac52b0e78092e5b36e8dc7c6408465260af6c0fdd9824a6326a7471694",
+      "bytes": 2883
+    },
+    {
+      "path": "timing-source/src/core/internal.h",
+      "sha256": "be91a051c5ec473d326cc553f484c6c843f60dde13ab4b31b24930792665bd2b",
+      "bytes": 654
+    },
+    {
+      "path": "timing-source/src/core/ngcc.c",
+      "sha256": "e29c5767052799b263b4878565b0679d34ff92f0cc0c976f418fbf8f977e054c",
+      "bytes": 13052
+    },
+    {
+      "path": "timing-source/src/core/platform.c",
+      "sha256": "bec641c4d3bb72ba7d2e66f4e4cb49d55e9943a17d627add52bb7e204ff9ea00",
+      "bytes": 1776
+    },
+    {
+      "path": "timing-source/tools/benchmark_clock.h",
+      "sha256": "ab497bbe49cd1adc45e8a4948efafa61432d17a05815abf094f86c04ab64bc8a",
+      "bytes": 636
+    },
+    {
+      "path": "timing-source/tools/ngcc_main.c",
+      "sha256": "d7acb84d03a7cf314bfd8b90c990cb10fe26511d408ba4db73123118905601a6",
+      "bytes": 110
+    },
+    {
+      "path": "timing-source/tools/ngcc_runner.c",
+      "sha256": "354d2f2b110a37c806403f9a843774e6a18b6ed62f121f982a84ec7dca4d7e7e",
+      "bytes": 17934
+    },
+    {
+      "path": "timing-source/vendor/ngcc/api/drng.h",
+      "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+      "bytes": 1641
+    },
+    {
+      "path": "timing-source/vendor/ngcc/api/link_common.h",
+      "sha256": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+      "bytes": 3678
+    },
+    {
+      "path": "timing-source/vendor/ngcc/api/link_hash.h",
+      "sha256": "61041b210eb1dc349849d93fd4d442a31a39f1f905cd24b619b01595a21d5627",
+      "bytes": 904
+    },
+    {
+      "path": "timing-source/vendor/ngcc/api/link_kem.h",
+      "sha256": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+      "bytes": 2110
+    },
+    {
+      "path": "timing-source/vendor/ngcc/api/link_kex.h",
+      "sha256": "892487658082900af3173cbf4c771bc78345a56f1115f83842abdab20b1407c6",
+      "bytes": 3948
+    },
+    {
+      "path": "timing-source/vendor/ngcc/api/link_sig.h",
+      "sha256": "662f22e91e46fe015e7a2fdb3275b05dec455ea8c417ae557bb434e9aaa46271",
+      "bytes": 1804
+    }
+  ],
+  "runner_origin": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02",
+  "runner_checksum_scope": "FNV1a64 lengths and bytes of pk, fixed 56-byte message, empty sig, ct; excludes sk/ss",
+  "harness_sources": [
+    {
+      "path": "api-parity.c",
+      "sha256": "d75538b7ee25d8615a7ec2a23eed0d3840f26d452bad6e6c6d1b82139a767855",
+      "bytes": 8218
+    },
+    {
+      "path": "oracle.c",
+      "sha256": "15ee403cb069c55c0e199e168ab202a179e99df62cb811511929d385d1729b5b",
+      "bytes": 3442
+    },
+    {
+      "path": "check.py",
+      "sha256": "a3d0ff156de4c4859dcae0f2eb70bf1b9e7c74cb67f01aed7f826aafe3bdf9a9",
+      "bytes": 1366
+    },
+    {
+      "path": "summary.py",
+      "sha256": "da7913b8269bcdbc8dfb41eb8b0e6b9c57b25d3cb3cbe4c38579d18e752920cf",
+      "bytes": 1881
+    },
+    {
+      "path": "driver.py",
+      "sha256": "befc7c2cb6f654ef7d34bfcdeff144e49a0272d519dc79ba564714ecabd8f17f",
+      "bytes": 7381
+    },
+    {
+      "path": "finish.py",
+      "sha256": "33eaf4571b7019aeee50b66ff05685aa50afa1d24c5e381e53dcec95493fc951",
+      "bytes": 12055
+    },
+    {
+      "path": "installed/project/vendor/ngcc/api/ngcc_kat.c",
+      "sha256": "9bcdfa30bfca83007e71d78a82f199cdba9d8b98ed9d6f655ddc31c10bcc924c",
+      "bytes": 46360
+    },
+    {
+      "path": "installed/project/vendor/ngcc/api/drng.c",
+      "sha256": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "bytes": 11239
+    },
+    {
+      "path": "installed/project/vendor/ngcc/api/drng.h",
+      "sha256": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+      "bytes": 1641
+    },
+    {
+      "path": "installed/project/vendor/ngcc/api/link_kem.h",
+      "sha256": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+      "bytes": 2110
+    },
+    {
+      "path": "installed/project/vendor/ngcc/api/link_common.h",
+      "sha256": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+      "bytes": 3678
+    }
+  ],
+  "harness_binaries": [
+    {
+      "path": "ngcc_kat",
+      "sha256": "ccac07604c08c426def92f6e4933b754a0d370320ed8d4d1f93de8aea5ac50d0",
+      "bytes": 86712
+    },
+    {
+      "path": "api-parity",
+      "sha256": "8e975577c6ce9b359e1023b807b62283f07a3be6627160db45a2122a73c18afe",
+      "bytes": 36216
+    },
+    {
+      "path": "oracle",
+      "sha256": "1dc9e3ffc6a131f4a5e14fe520cb12b502cc7e52e2f1a52984dcffca390966f4",
+      "bytes": 50984
+    },
+    {
+      "path": "oracle-sanitized",
+      "sha256": "7eea2ee0372fc3d98b952e57778c0eeed5e70d015bd36ecfa14ea56f7006714e",
+      "bytes": 53440
+    }
+  ],
+  "external_binary_identities": [
+    {
+      "path": "/Library/Developer/CommandLineTools/usr/bin/clang",
+      "sha256": "1220c0afafa12a6ae599d097ee7cf8b87c6b4d8e3fbb9783cee6b319a80683ba",
+      "bytes": 290664032
+    },
+    {
+      "path": "/opt/homebrew/Cellar/openssl@3/3.6.5/lib/libcrypto.3.dylib",
+      "sha256": "31180b62269748133aaa870deedce8037a9b51547887c6c0be56a58e3a6a9a4a",
+      "bytes": 4874336
+    }
+  ],
+  "full_generated_kat": [
+    {
+      "path": "kat-installed/KAT_KEM_WeaverKEM-128.txt",
+      "sha256": "76b53a5a454441eb77858a47975166445eff4410b94791095ce97eb6dad76e50",
+      "bytes": 695790
+    },
+    {
+      "path": "kat-candidate/KAT_KEM_WeaverKEM-128.txt",
+      "sha256": "76b53a5a454441eb77858a47975166445eff4410b94791095ce97eb6dad76e50",
+      "bytes": 695790
+    }
+  ],
+  "direct_exact_api_evidence": {
+    "path": "api-cases.bin",
+    "sha256": "11d58b039a9de95a61a41e3dfe46f613e53b156cb64b750e3c4226f90dbbf109",
+    "bytes": 253872
+  },
+  "correctness": {
+    "path": "correctness.json",
+    "sha256": "d2ea8d6d9866491cb2a47367a6e767b06f0533be8ad1075c16ca248b23ef3dbb",
+    "bytes": 764
+  },
+  "formal_raw": [
+    {
+      "path": "formal-installed-0.json",
+      "sha256": "c4a4b1edfa4adf787bb01ea3684b6791bc4c1934bf1af669352a23c982f674f9",
+      "bytes": 5738
+    },
+    {
+      "path": "formal-candidate-0.json",
+      "sha256": "794c1ebfe7d89e7f64b1d90d801ecd44e5e7c8ca006e53743ca8d015c8dbc17d",
+      "bytes": 5739
+    },
+    {
+      "path": "formal-installed-1.json",
+      "sha256": "ade005fddd7d3c76fcf9adeba2942afc81c9fbaba0d2de7818371f20c5930920",
+      "bytes": 5738
+    },
+    {
+      "path": "formal-candidate-1.json",
+      "sha256": "13ac13c71ba8fe7f3e2887ade9eba13c33e3f8803544ea814b7acc007cd8cd32",
+      "bytes": 5740
+    },
+    {
+      "path": "formal-installed-2.json",
+      "sha256": "cb661a235bf127069cf9000bd59822e591b5721a72f88f395c54256de00e0c0b",
+      "bytes": 5738
+    },
+    {
+      "path": "formal-candidate-2.json",
+      "sha256": "8446fa617f9f6690955575388cb9d04ea3e991667a358ff0420e3f7c15615d3f",
+      "bytes": 5738
+    }
+  ],
+  "formal_summary": {
+    "path": "formal-summary.json",
+    "sha256": "a3c65191e7c022127d2a32569ebc07d2ae13db243de11936fb81a7091a1b1cb9",
+    "bytes": 2636
+  },
+  "formal_batches": {
+    "path": "formal-batches.json",
+    "sha256": "d71cfeb11f6f0f12da1c27ffd087b5c5ce014fdf9be347453cb68a7e4e986342",
+    "bytes": 2431
+  },
+  "patch": {
+    "path": "promotion.patch",
+    "sha256": "330649c10594dec91d2fcb3484f6befc98f72c440e58b096964496ad6d646b2f",
+    "bytes": 2312
+  },
+  "promotion_preimages": [
+    {
+      "path": "vendor/ngcc-opt-aarch64/kem-39/implementation.json",
+      "sha256": "2a373adfc305157c7a4d3079fb862825bc7863c8ac76137a0965c9828039a4e1"
+    },
+    {
+      "path": "vendor/ngcc-opt-aarch64/kem-39/ntt128.c",
+      "state": "absent"
+    }
+  ],
+  "promotion_postimages": [
+    {
+      "path": "vendor/ngcc-opt-aarch64/kem-39/implementation.json",
+      "sha256": "b136ff8beb9a11fda97d8b794a3aeff53fe8acfb70a66cea81381bf8add28542"
+    },
+    {
+      "path": "vendor/ngcc-opt-aarch64/kem-39/ntt128.c",
+      "sha256": "1d9298eaeb804d4772c1969acbbe2574c3dd4deca5a0951a963c727671629168"
+    }
+  ],
+  "feature_admission": "Existing candidate-global AdvSIMD and FEAT_SHA3 admission unchanged; no new AES/PMULL"
+}

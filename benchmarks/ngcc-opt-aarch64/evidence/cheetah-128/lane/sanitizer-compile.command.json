@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/candidate/project/vendor/ngcc/kem-09/Implementations/Reference_Implementation/Cheetah128",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/sanitizer.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/candidate/project/vendor/ngcc-opt-aarch64/kem-09/glue/Cheetah128/poly.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/candidate/project/vendor/ngcc/kem-09/Implementations/Reference_Implementation/Cheetah128/ntt.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/candidate/project/vendor/ngcc/kem-09/Implementations/Reference_Implementation/Cheetah128/mod.c",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/sanitizer"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03"
+}

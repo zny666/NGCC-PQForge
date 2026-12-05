@@ -1,0 +1,99 @@
+{
+  "candidate_id": "kem-08",
+  "parameter": "BW_KEM_C128",
+  "samples": 90,
+  "changed_rows": 4,
+  "preserved_rows": 2046,
+  "rows": [
+    {
+      "category": "kem",
+      "candidate_id": "kem-08",
+      "algorithm": "BW-KEM",
+      "parameter": "BW_KEM_C128",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "keygen",
+      "samples": "90",
+      "mean_us": "23.105100",
+      "median_us": "21.416500",
+      "p95_us": "26.132850",
+      "stdev_us": "7.291031",
+      "min_us": "18.958000",
+      "max_us": "79.166000"
+    },
+    {
+      "category": "kem",
+      "candidate_id": "kem-08",
+      "algorithm": "BW-KEM",
+      "parameter": "BW_KEM_C128",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "encaps",
+      "samples": "90",
+      "mean_us": "23.011578",
+      "median_us": "22.709000",
+      "p95_us": "24.768600",
+      "stdev_us": "1.317530",
+      "min_us": "19.333000",
+      "max_us": "30.291000"
+    },
+    {
+      "category": "kem",
+      "candidate_id": "kem-08",
+      "algorithm": "BW-KEM",
+      "parameter": "BW_KEM_C128",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "decaps",
+      "samples": "90",
+      "mean_us": "27.470856",
+      "median_us": "27.333500",
+      "p95_us": "28.452050",
+      "stdev_us": "1.296203",
+      "min_us": "23.041000",
+      "max_us": "36.000000"
+    },
+    {
+      "category": "kem",
+      "candidate_id": "kem-08",
+      "algorithm": "BW-KEM",
+      "parameter": "BW_KEM_C128",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "73.587533",
+      "median_us": "71.688000",
+      "p95_us": "78.498150",
+      "stdev_us": "8.423221",
+      "min_us": "61.750000",
+      "max_us": "131.166000"
+    }
+  ],
+  "reference_sha256": {
+    "benchmarks/ngcc/aarch64/comparison.csv": "dcc15b9fcb0c48aff64e86bdc5dcaf9b54519f24eead013583a7c7c3929b9b64",
+    "benchmarks/ngcc/aarch64/COMPARISON.md": "ef45b984f61f2f4d8b35ed7584368f2d37e4bfdc77badb373cb6c230f6265172",
+    "benchmarks/data/aarch64/performance.json": "5b30a9d277a365a80f6fc1cf738e84d54a113590b655595d3cdb3b91e772b0e1"
+  },
+  "parent_module": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r03/bwkem128-parent-build/build/modules/kem-08/lib/libBW_KEM_C128.so",
+    "sha256": "d8d6dd1885e6ddc746bbed1230aed19b155794a0049c53d08622af1144c0d608"
+  },
+  "wall_e2e_reduction_percent": {
+    "mean": 16.733054304928828,
+    "median": 18.24604419101924
+  },
+  "cpu_e2e_reduction_percent": {
+    "mean": 17.093167701863344,
+    "median": 17.97752808988764
+  },
+  "kat_records_per_side": 100,
+  "kat_sha256": "311489434b37e942d9e4c5f68a33d2a3ccac93a8b7b0fbe125309e32a86faa84",
+  "kat_scope": "Full installed/candidate generated KAT file parity, no official submitted vector comparison.",
+  "source_table_sha256": "cd8a5f31ee2a2604be2c766177144f807149a481312c132aa76543ac23777845",
+  "full_cache_proof": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bwkem128-breadth-r03",
+    "result_sha256": "f78964caf5faf1c2e237876b9d1a8c6ed786b1ad7ab29524eaa12adaf0ee3df1"
+  },
+  "published_table_sha256": "4e6a41e5a4bb72a0f14f09e528454fac5f9c14c86da4067dee841041ff3e08b2"
+}

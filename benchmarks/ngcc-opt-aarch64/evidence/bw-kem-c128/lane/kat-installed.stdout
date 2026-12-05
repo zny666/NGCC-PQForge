@@ -1,0 +1,16 @@
+library     = /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bwkem128-breadth-r03/installed/build/modules/kem-08/lib/libBW_KEM_C128.so
+id          = kem-08
+type        = kem
+algorithm   = BW-KEM
+instance    = BW_KEM_C128
+variant     = AArch64_Assembly
+source_dir  = Implementations/Reference_Implementation/BW_KEM_C128
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+pk_len      = 784
+sk_len      = 1585
+ct_len      = 768
+ss_len      = 16
+timing  keygen 0.022 ms  enc 0.026 ms  dec 0.033 ms (avg over 100)
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bwkem128-breadth-r03/kat-installed/KAT_KEM_BW_KEM_C128.txt (654390 bytes)
+RESULT kem-08 BW_KEM_C128 NOKAT 

@@ -1,0 +1,210 @@
+{
+  "candidate_id": "kem-39",
+  "parameter": "WeaverKEM-128",
+  "all_public_checksums_equal": true,
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/formal-installed-0.json": "c4a4b1edfa4adf787bb01ea3684b6791bc4c1934bf1af669352a23c982f674f9",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/formal-installed-1.json": "ade005fddd7d3c76fcf9adeba2942afc81c9fbaba0d2de7818371f20c5930920",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/formal-installed-2.json": "cb661a235bf127069cf9000bd59822e591b5721a72f88f395c54256de00e0c0b",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/formal-candidate-0.json": "794c1ebfe7d89e7f64b1d90d801ecd44e5e7c8ca006e53743ca8d015c8dbc17d",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/formal-candidate-1.json": "13ac13c71ba8fe7f3e2887ade9eba13c33e3f8803544ea814b7acc007cd8cd32",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/formal-candidate-2.json": "8446fa617f9f6690955575388cb9d04ea3e991667a358ff0420e3f7c15615d3f"
+  },
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 53.630088888888885,
+          "median_us": 52.854,
+          "p95_us": 57.6352,
+          "stdev_us": 2.457626733364795,
+          "min_us": 46.334,
+          "max_us": 65.708
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 58.05598888888889,
+          "median_us": 58.125,
+          "p95_us": 60.06875,
+          "stdev_us": 1.6208235837878213,
+          "min_us": 51.125,
+          "max_us": 60.917
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 62.23285555555556,
+          "median_us": 62.167,
+          "p95_us": 64.69619999999999,
+          "stdev_us": 2.9246096582379466,
+          "min_us": 54.5,
+          "max_us": 79.208
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 173.9189333333333,
+          "median_us": 173.4785,
+          "p95_us": 181.98545000000001,
+          "stdev_us": 5.542382813730263,
+          "min_us": 151.959,
+          "max_us": 190.166
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 53.01765555555556,
+          "median_us": 51.8125,
+          "p95_us": 59.5834,
+          "stdev_us": 3.8383745774583935,
+          "min_us": 44.292,
+          "max_us": 72.25
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 56.591255555555556,
+          "median_us": 56.0205,
+          "p95_us": 62.95014999999999,
+          "stdev_us": 3.610890103347364,
+          "min_us": 48.542,
+          "max_us": 73.25
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 60.24066666666666,
+          "median_us": 58.687,
+          "p95_us": 66.3291,
+          "stdev_us": 9.752044861913015,
+          "min_us": 50.625,
+          "max_us": 127.292
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 169.84957777777777,
+          "median_us": 166.563,
+          "p95_us": 187.7151,
+          "stdev_us": 12.329080155577167,
+          "min_us": 146.166,
+          "max_us": 234.417
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 2.3398002032108955,
+        "median": 3.9863729511149804
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 54.36666666666667,
+          "median_us": 54.0,
+          "p95_us": 58.55,
+          "stdev_us": 2.6156400810715272,
+          "min_us": 47.0,
+          "max_us": 67.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 58.27777777777778,
+          "median_us": 58.0,
+          "p95_us": 61.0,
+          "stdev_us": 1.702792008502426,
+          "min_us": 51.0,
+          "max_us": 62.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 62.322222222222216,
+          "median_us": 62.0,
+          "p95_us": 65.0,
+          "stdev_us": 2.4486996217794603,
+          "min_us": 54.0,
+          "max_us": 71.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 174.96666666666667,
+          "median_us": 175.0,
+          "p95_us": 183.55,
+          "stdev_us": 5.3557697544724,
+          "min_us": 153.0,
+          "max_us": 192.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 53.5,
+          "median_us": 53.0,
+          "p95_us": 60.099999999999994,
+          "stdev_us": 3.0214588336010917,
+          "min_us": 47.0,
+          "max_us": 67.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 56.8,
+          "median_us": 56.0,
+          "p95_us": 60.55,
+          "stdev_us": 3.1807002267714997,
+          "min_us": 49.0,
+          "max_us": 73.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 59.92222222222222,
+          "median_us": 59.0,
+          "p95_us": 64.0,
+          "stdev_us": 7.704117938381356,
+          "min_us": 51.0,
+          "max_us": 123.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 170.22222222222223,
+          "median_us": 168.0,
+          "p95_us": 182.55,
+          "stdev_us": 9.912853734598608,
+          "min_us": 149.0,
+          "max_us": 230.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 2.711627611608558,
+        "median": 4.0000000000000036
+      }
+    }
+  },
+  "parent_timing_gate": "PASS",
+  "p95_method": "linear interpolation at 0.95*(n-1); sample standard deviation",
+  "baseline_HEAD": "bd54c62f9d3e8eed481ceee80d114abef4a7d232",
+  "parent_source_gate": "PASS",
+  "parent_correctness_gate": "PASS",
+  "result_sha256": "bd29c1f8c363e2ad5c915e03ea537377a9cdadb54c4140ee422eb02c923a9f02",
+  "verified_identities": 600,
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/installed/build/modules/kem-39/lib/libWeaverKEM-128.so",
+      "sha256": "c414329d5789f0417ccac5a4d8c072ac9141edac09c61d9cdf57b763f139de9b"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/weaver128-breadth-r03/candidate/build/modules/kem-39/lib/libWeaverKEM-128.so",
+      "sha256": "373bacb16677c34b2c265869557a3b40db8817546ea24097ce468f10fa19a643"
+    }
+  },
+  "normalized_flags": {
+    "compile_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "assembly_flags": "-O2 -fPIC -march=armv8.4-a+crypto+sha3"
+  },
+  "kat_records_per_side": 100,
+  "kat_sha256": "76b53a5a454441eb77858a47975166445eff4410b94791095ce97eb6dad76e50",
+  "kat_scope": "Full installed/candidate generated KAT file parity, no official submitted vector comparison.",
+  "patch_outputs_sha256": {
+    "vendor/ngcc-opt-aarch64/kem-39/implementation.json": "b136ff8beb9a11fda97d8b794a3aeff53fe8acfb70a66cea81381bf8add28542",
+    "vendor/ngcc-opt-aarch64/kem-39/ntt128.c": "1d9298eaeb804d4772c1969acbbe2574c3dd4deca5a0951a963c727671629168"
+  },
+  "source_review": "Signed low-half multiply with QINV=-3327, widened signed product minus t*3329, then high-half quotient equals installed Montgomery. Eight-lane wrapping add/sub preserve int16 butterfly outputs. Vector stages 64/32/16/8 and scalar 4/2/1 consume identical zeta schedule. Inverse/tables/basemul remain included reference bytes; only WeaverKEM-128 mapping changes.",
+  "independent_api_sha256": "956387f427fef42af215a51ead3c58369af54916ac4c84053cfdaa28fbd59d94"
+}

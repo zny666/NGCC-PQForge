@@ -1,0 +1,210 @@
+{
+  "candidate_id": "kem-09",
+  "parameter": "Cheetah128",
+  "all_public_checksums_equal": true,
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/formal-installed-0.json": "67dc788743b3f7e801f78ab8cce722213a6fc41aa8aa282e86a139f4b5a68ab8",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/formal-installed-1.json": "4f0a35507431bfda8fddb92ca6339d6c50c7dca4ec0be8779341521c752f959a",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/formal-installed-2.json": "b7a7dca95ee0d2d7ba5c034a61fc089ea70f7c5028b8ea8f4883c38dd1c8553c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/formal-candidate-0.json": "aadac5831add2079cb473910fb001a509e797c6f55d2f37514cab9d2c9de80b7",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/formal-candidate-1.json": "51053adca2341ef45cb4f549756106db7902e62b7f244ea5b9b3fbc1f4172065",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/formal-candidate-2.json": "26f10de22ae2bf3ecd0f8c2ca067b118bccbaa45ff145ffb8392c72c92564ec1"
+  },
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 25.8075,
+          "median_us": 24.354,
+          "p95_us": 30.253799999999995,
+          "stdev_us": 5.184598737899945,
+          "min_us": 23.459,
+          "max_us": 65.792
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 33.765722222222216,
+          "median_us": 33.0,
+          "p95_us": 37.44405,
+          "stdev_us": 2.4824969354124256,
+          "min_us": 32.208,
+          "max_us": 48.125
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 38.73886666666667,
+          "median_us": 37.583,
+          "p95_us": 40.3106,
+          "stdev_us": 5.394649661543048,
+          "min_us": 36.708,
+          "max_us": 82.583
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 98.3120888888889,
+          "median_us": 95.02,
+          "p95_us": 115.1375,
+          "stdev_us": 9.420774547279098,
+          "min_us": 92.417,
+          "max_us": 145.584
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 23.127755555555556,
+          "median_us": 22.2915,
+          "p95_us": 25.35655,
+          "stdev_us": 3.1731750990511776,
+          "min_us": 18.667,
+          "max_us": 41.625
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 30.6556,
+          "median_us": 29.834,
+          "p95_us": 34.75014999999999,
+          "stdev_us": 6.286669229051709,
+          "min_us": 25.333,
+          "max_us": 86.166
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 34.95972222222222,
+          "median_us": 34.417,
+          "p95_us": 36.0766,
+          "stdev_us": 7.264221569573727,
+          "min_us": 29.208,
+          "max_us": 101.583
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 88.74307777777778,
+          "median_us": 86.875,
+          "p95_us": 97.511,
+          "stdev_us": 11.214615749530298,
+          "min_us": 73.291,
+          "max_us": 159.958
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 9.733300572959946,
+        "median": 8.57187960429383
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 26.433333333333334,
+          "median_us": 25.5,
+          "p95_us": 31.099999999999994,
+          "stdev_us": 3.857139884666829,
+          "min_us": 23.0,
+          "max_us": 53.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 33.88888888888889,
+          "median_us": 33.0,
+          "p95_us": 37.0,
+          "stdev_us": 1.9397929024433351,
+          "min_us": 32.0,
+          "max_us": 45.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 38.62222222222222,
+          "median_us": 38.0,
+          "p95_us": 40.55,
+          "stdev_us": 3.5682047158035433,
+          "min_us": 36.0,
+          "max_us": 66.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 98.94444444444444,
+          "median_us": 97.0,
+          "p95_us": 113.0,
+          "stdev_us": 6.901166016298937,
+          "min_us": 91.0,
+          "max_us": 129.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 23.81111111111111,
+          "median_us": 23.0,
+          "p95_us": 27.549999999999997,
+          "stdev_us": 3.2495269990958198,
+          "min_us": 19.0,
+          "max_us": 45.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 30.855555555555554,
+          "median_us": 30.0,
+          "p95_us": 34.0,
+          "stdev_us": 5.717234168881201,
+          "min_us": 26.0,
+          "max_us": 82.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 34.833333333333336,
+          "median_us": 34.0,
+          "p95_us": 37.0,
+          "stdev_us": 5.264359709030854,
+          "min_us": 29.0,
+          "max_us": 82.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 89.5,
+          "median_us": 88.0,
+          "p95_us": 95.0,
+          "stdev_us": 9.30174563778823,
+          "min_us": 74.0,
+          "max_us": 152.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 9.545199326221221,
+        "median": 9.278350515463918
+      }
+    }
+  },
+  "parent_timing_gate": "PASS",
+  "p95_method": "linear interpolation at 0.95*(n-1); sample standard deviation",
+  "baseline_HEAD": "bd54c62f9d3e8eed481ceee80d114abef4a7d232",
+  "parent_source_gate": "PASS",
+  "parent_correctness_gate": "PASS",
+  "result_sha256": "a3e20d76ff12f7c94765632dde4f70473c0ab664d4d872cf6638b74538d65925",
+  "manifest_count": 559,
+  "libraries": {
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/candidate/build/modules/kem-09/lib/libCheetah128.so",
+      "sha256": "c922545f3a64b4074dd515d729ce181fc9dc8e5f635a0c775a7c4586b2df6b28"
+    },
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/installed/build/modules/kem-09/lib/libCheetah128.so",
+      "sha256": "4fad2f0056748bdf3aa1f6dd1f0855ed3975bba24be7f963b28e0a943bdd4cb1"
+    }
+  },
+  "normalized_flags": {
+    "compile_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "assembly_flags": "-O2 -fPIC -march=armv8.4-a+crypto+sha3"
+  },
+  "kat_records_per_side": 100,
+  "kat_sha256": "c28e5fe24eace5d07c2f2be82893f6fa475e3cdc4d5d28a2eef4522ecf42611f",
+  "kat_scope": "Full installed/candidate generated KAT file parity, no official submitted vector comparison.",
+  "patch_outputs_sha256": {
+    "vendor/ngcc-opt-aarch64/kem-09/implementation.json": "5b4271b9c5d2e1a3f78b1b170ae12289b4860f449b2884be8a1de079b329a591",
+    "vendor/ngcc-opt-aarch64/kem-09/glue/Cheetah128/poly.c": "d740c066d5dd425352ce3a3fffe0028548e2fbc3837057c1e3417ce314c3fba3"
+  },
+  "source_review": "ETA=5: each coefficient consumes exactly ten LSB-first bits. Two byte reads cover all four possible bit offsets (0,2,4,6); each output follows its reads, preserving sequential overlap behavior. The frozen reference body remains included with the old sampler hidden. Mapping changes only Cheetah128.",
+  "independent_api_sha256": "24f686428988c3aab4994ca0c058af0cdf275e0157853728a8431ef4ddfe5860"
+}

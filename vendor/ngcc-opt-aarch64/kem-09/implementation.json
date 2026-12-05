@@ -17,7 +17,8 @@
     "Cheetah128": {
       "replace": {
         "src/Cheetah128/auxfunc.c": "glue/Cheetah128/auxfunc.c",
-        "src/Cheetah128/drng.c": "glue/Cheetah128/drng.c"
+        "src/Cheetah128/drng.c": "glue/Cheetah128/drng.c",
+        "src/Cheetah128/poly.c": "glue/Cheetah128/poly.c"
       },
       "add": [],
       "include_dirs": [],

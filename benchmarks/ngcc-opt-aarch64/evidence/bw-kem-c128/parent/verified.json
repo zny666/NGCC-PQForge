@@ -1,0 +1,134 @@
+{
+  "status": "PASS",
+  "source_inputs_equal_accepted": true,
+  "normal_flags_equal": true,
+  "reference_and_adapted_api_sha256": {
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/cbd.c": "0d008b4add8192d88c8fc0b8362daa4d63eb1b4524c22b167fb47c1aedbf4de2",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/ntt.c": "a043ccad716adcf4767be1d48cf312e6ed4bbe5187b0164f4d440514f8c24b85",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/poly.c": "abb5b884d9991fece99f733bdbab0d12b38118afdae13605afc0423736c4caa7",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/params.h": "7010f41b2f462c4a62ace62bee2421ae4abd258542b116170c0953128cf9fe1d",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/polyvec.h": "650e12181c2459f12fe613bc5241442e4f2742378ef919cbb06083376e6e7ed3",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/randombytes.h": "5ece412ed498abfd892ecec23480910b76cb8ea1b605da10adc5584ede79f048",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/KAT_KEM.c": "f077ab5e4ab78033bfedba172e9ddfd1002ed6e7321e2e4804c884ad7cb9318d",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/reduce.c": "9528cbf7bd9f72358812b32b02729e687f5475d2fdecbc0d819216adbbcb7708",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/KEM_AlgorithmInstance.c": "0e8410460ee7b2e402f57200e2d48db56040bd9366c1212d569a3f9944bc432e",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/randombytes_api.c": "0f909ec28fb4d7a340249f34ed51097445a82422171a02db195f5bbaae4182db",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/verify.c": "a1adc6e10118fec89574973181ad1bd1bae508b0177873118f1fbbe9f82bd47a",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/symmetric-iccs.c": "c2d7c27abc3215e4ad9cda99a4c4af74916e5cd29405e392a14c2c5febfc9d26",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/kem.c": "ea2f3a07578a946c030189f35501f65e1a792a9f521d28f47c42292cbfa424cc",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/BWcoding.c": "1bc2df105bbad7fb3d2b4d6b2dd2224f56ade931b6e763d344ef1b37f1a98d0c",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/indcpa.c": "6a390760b2a36e5f341c2aaf7ec23b91ac9a5419f25875fdc5a3d589a23f137c",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/symmetric.h": "5b544e77b99713b4284d0ebdfc90fa8ccce5f110d09ef5094a4b3ad141aa30e7",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/ntt.h": "7897ff95c99aa512a1e29b5414da61966756279e7df0e163c5488e83f426ddb0",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/cbd.h": "4c7bebcb19ac24916d906689a50c9e264f99fbc7786793b34d50fd08303c0e76",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/reduce.h": "f8a6066958bbf0e0c1937ca8af659e022ab42ea21aeb69e189e2d4ed171be4dd",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/polyvec.c": "824ef0b52461fc7eb3c7a5465a5213373f00cc58ec015edd9476b1eadb21881e",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/poly.h": "b59c092caf9ea78b3764c59b1eb7364e51dd1e0a51f5642ab137041400b37c16",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/test_speed.c": "b64f2ebdeed7b241ffc54f7e33d5836512a94f6dab6829e2055b7624f0e68983",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/KEM_AlgorithmInstance.h": "3cf81111e83b929afd7a321d08b0ec4950a413184e654c934f33aebd8d02bcb8",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/indcpa.h": "8cfb9453f7277a211b9f22e472b0e70d6d7895fd78a14125e14193f76727e475",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/BWcoding.h": "e1dbc83d99a5dcf6a222953b4443a28093452a949eb7d274d4af6a0d23d206d3",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/kem.h": "8496004fd92877d16cfa8f1c512a926835b7c6f6a968a00121480cc2f261d27e",
+    "vendor/ngcc/kem-08/Implementations/Reference_Implementation/BW_KEM_C128/verify.h": "da62699f86b6e8190bb773bb6c78e74f6dfd6b4ccd8e878261e8d7a02338c483",
+    "adapted-api/link_hash.h": "61041b210eb1dc349849d93fd4d442a31a39f1f905cd24b619b01595a21d5627",
+    "adapted-api/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "adapted-api/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "adapted-api/link_common.h": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+    "adapted-api/link_shim.c": "98f6a0e0d0a4b59915ab6972927cdf71dee0ada0409c435f8485978378e0193a",
+    "adapted-api/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "adapted-api/ngcc_kat.c": "9bcdfa30bfca83007e71d78a82f199cdba9d8b98ed9d6f655ddc31c10bcc924c",
+    "adapted-api/link_kem.h": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+    "adapted-api/link_sig.h": "662f22e91e46fe015e7a2fdb3275b05dec455ea8c417ae557bb434e9aaa46271",
+    "adapted-api/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+    "adapted-api/link_kex.h": "892487658082900af3173cbf4c771bc78345a56f1115f83842abdab20b1407c6",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.c": "2c38170c6daa581334c83df4a6a0ecbea68d79b61c2ddf175c03eab3d0ef01b5",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/KAT_CryptHash.c": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.h": "bb13459ace3aa864539fb4d9b7aab625bae7cfd6b464fcf81bb37a8d3702bafd",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEM.c": "62e33b3557c1d7bdb1f16fea4ffa050829a502c4edd0104813a0192fada4213d",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.c": "17b255c027e2d2ed33200222a4b56186a105fca09c684d5fac0cbf5e0d5b6750",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEX.c": "ea58379cd73c1d169ee8570d526e04eefc27d2e4bf63d6043deb71d3a6391596",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_SIG.c": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.c": "0a6294fccb231c080a7f0102ac00f1263a0a252be1f0101775e3649a93744524",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.c": "d2e9e4a7ae9ae01101953d4f6eb38e1ae8a87d879ee0673310113ed7f6c20b00",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.h": "f7e24df32003cf4a951cd84d64b3424883d162818973798d8c562e5a89bacd21",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.h": "2387de60af5e25f0ecb2dc1e17da8465f2fef94772eef286eadcc80bf8ddb0a4",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.h": "cd2c80aab4bb11042734674237aa746e104332a73fd0fa3759578717e7465023"
+  },
+  "exports_equal": true,
+  "undefined_symbols_equal": true,
+  "native_dependencies_equal": true,
+  "build_receipt": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r03/bwkem128-parent-build/build/kem-08.build.json",
+    "sha256": "c8e4592f8a322bf4eb1d57179b5de826edb547ae3d09c12af58ec30ad64a3fb8"
+  },
+  "module": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r03/bwkem128-parent-build/build/modules/kem-08/lib/libBW_KEM_C128.so",
+    "sha256": "d8d6dd1885e6ddc746bbed1230aed19b155794a0049c53d08622af1144c0d608"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py",
+        "/opt/homebrew/bin/python3.12",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r03/parent_kem_api.py",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bwkem128-breadth-r03/installed/build/modules/kem-08/lib/libBW_KEM_C128.so",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r03/bwkem128-parent-build/build/modules/kem-08/lib/libBW_KEM_C128.so",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r03/bwkem128-parent-build/public-api.json"
+      ],
+      "exit": 0,
+      "log": "public-api-output.txt",
+      "sha256": "9defa49a349a41aff1fc6fe23c5026ab2864cf3a6258b7040506123999e441fa"
+    },
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r03/bwkem128-parent-build/build/modules/kem-08/lib/libBW_KEM_C128.so"
+      ],
+      "exit": 0,
+      "log": "parent-symbols.txt",
+      "sha256": "7754c8b5939252089a5820addd244dba4639f0ba611142bb634071cd69104a81"
+    },
+    {
+      "argv": [
+        "otool",
+        "-L",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r03/bwkem128-parent-build/build/modules/kem-08/lib/libBW_KEM_C128.so"
+      ],
+      "exit": 0,
+      "log": "parent-dependencies.txt",
+      "sha256": "5bd75c371ef75e51519dd263418cfa7e8cd1681d9c0921cd33923ffcf68055d0"
+    },
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bwkem128-breadth-r03/candidate/build/modules/kem-08/lib/libBW_KEM_C128.so"
+      ],
+      "exit": 0,
+      "log": "candidate-symbols.txt",
+      "sha256": "696930719cbd50c7d47bdd75cf9656be38ea837ecf7f2f1ba0f8a0a098f98125"
+    },
+    {
+      "argv": [
+        "otool",
+        "-L",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bwkem128-breadth-r03/candidate/build/modules/kem-08/lib/libBW_KEM_C128.so"
+      ],
+      "exit": 0,
+      "log": "candidate-dependencies.txt",
+      "sha256": "9ae58be185a10c7686ae9c9801c94f8bb70bdf222286920f053f8c95cdf157ac"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "kem-08",
+  "parameters": [
+    "BW_KEM_C128",
+    "BW_KEM_C256",
+    "BW_KEM_C512"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "BW_KEM_C128": {
+      "replace": {
+        "src/BW_KEM_C128/auxfunc.c": "glue/BW_KEM_C128/auxfunc.c",
+        "src/BW_KEM_C128/drng.c": "glue/BW_KEM_C128/drng.c",
+        "src/BW_KEM_C128/ntt.c": "glue/BW_KEM_C128/ntt.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "BW_KEM_C256": {
+      "replace": {
+        "src/BW_KEM_C256/auxfunc.c": "glue/BW_KEM_C256/auxfunc.c",
+        "src/BW_KEM_C256/drng.c": "glue/BW_KEM_C256/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "BW_KEM_C512": {
+      "replace": {
+        "src/BW_KEM_C512/auxfunc.c": "glue/BW_KEM_C512/auxfunc.c",
+        "src/BW_KEM_C512/drng.c": "glue/BW_KEM_C512/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

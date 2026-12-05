@@ -1,0 +1,10 @@
+/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/candidate/project/vendor/ngcc/kem-09/Implementations/Reference_Implementation/Cheetah128/ntt.c:252:21: warning: initializing 'const uint16_t *' (aka 'const unsigned short *') with an expression of type 'int16_t *' (aka 'short *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  252 |     const uint16_t *twiddle_table = (dir == NTT_FORWARD) ? w1_pow : w1_inv_pow;
+      |                     ^               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/candidate/project/vendor/ngcc/kem-09/Implementations/Reference_Implementation/Cheetah128/ntt.c:295:17: warning: passing 'int16_t *' (aka 'short *') to parameter of type 'uint16_t *' (aka 'unsigned short *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  295 |         ntt_128(mat_1d+n2*N1, dir); // Process rows directly in the matrix
+      |                 ^~~~~~~~~~~~
+/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cheetah128-breadth-r03/candidate/project/vendor/ngcc/kem-09/Implementations/Reference_Implementation/Cheetah128/ntt.c:244:30: note: passing argument to parameter 'x' here
+  244 | static void ntt_128(uint16_t x[N1], ntt_direction_enum dir) {
+      |                              ^
+2 warnings generated.
