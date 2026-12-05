@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "sign-02",
+  "parameters": ["BiT-128", "BiT-256"],
+  "assembly": ["asm/butterfly.S", "asm/butterfly256.S"],
+  "required_features": [],
+  "overrides": {
+    "BiT-256": {
+      "replace": {"/ntt.c": "glue/ntt256.c"}
+    }
+  },
+  "default": {
+    "replace": {"/ntt.c": "glue/ntt.c"}
+  }
+}

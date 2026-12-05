@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "sealed": true,
+  "decision": "PROMOTE",
+  "candidate_id": "sign-02",
+  "parameter": "BiT-256",
+  "reference_metadata_instance": "BiT-256",
+  "baseline_head": "4b3a7cd11303037397425bde4b4fe79fd4db4ef2",
+  "baseline_table_rows": 2070,
+  "approaches": 1,
+  "formal_sequences": 1,
+  "samples_per_side": 90,
+  "paired_batches": 3,
+  "samples_per_batch": 30,
+  "message_bytes": 56,
+  "seed_schedule": "original-48-byte-sample-index-v1",
+  "e2e_scope": "sum of complete keygen/sign/verify wall and process CPU samples",
+  "performance": {
+    "wall": {
+      "reference": {
+        "mean_ns": 463910.63333333336,
+        "median_ns": 467500.5,
+        "count": 90
+      },
+      "candidate": {
+        "mean_ns": 446927.84444444446,
+        "median_ns": 451687.0,
+        "count": 90
+      },
+      "mean_reduction_percent": 3.6607888823031676,
+      "median_reduction_percent": 3.3825632272051043
+    },
+    "cpu": {
+      "reference": {
+        "mean_ns": 464433.3333333333,
+        "median_ns": 469000.0,
+        "count": 90
+      },
+      "candidate": {
+        "mean_ns": 445200.0,
+        "median_ns": 452000.0,
+        "count": 90
+      },
+      "mean_reduction_percent": 4.141247398263115,
+      "median_reduction_percent": 3.6247334754797467
+    }
+  },
+  "correctness": {
+    "generated_kat_records_per_side": 100,
+    "full_file_exact": true,
+    "kat_sha256": "a7a4dbee46c805a24d660d7114c51706bd555e82498301d1491e887dbc2cbcd5",
+    "api_transcript_sha256": "c7906fc5f0f835b1efc70e9110cdd01b5cdc8343d6262f39dc33e9b8d24bc581",
+    "official_vectors_compared": false,
+    "api_log": "api-parity.log",
+    "oracle_logs": [
+      "oracle-plain.log",
+      "oracle-asan-ubsan.log"
+    ],
+    "sanitizer_scope": "ASan+UBSan: complete selected reference and candidate C sources, API harness and arithmetic oracle. Assembly and system libraries uninstrumented. 12 complete API cases, 240 failures, 256 complete NTT comparisons repeated; transcript exact.",
+    "sanitized_api_transcript_sha256": "c7906fc5f0f835b1efc70e9110cdd01b5cdc8343d6262f39dc33e9b8d24bc581",
+    "direct_api_cases": 12,
+    "direct_cross_verifications": 48,
+    "failure_contract_cases": 240,
+    "signed_ntt_pipeline_cases": 256,
+    "butterfly_oracle_lanes_per_run": 116136720,
+    "integer_transform_checks": 512,
+    "integer_incomplete_basemul_checks": 256,
+    "full_api_binding_records": 46,
+    "formal_checksums_bound": 180,
+    "sanitizer_exclusions": [],
+    "kat_bytes_per_side": 1893484
+  },
+  "reference_library": {
+    "path": "libraries/installed/libBiT-256.so",
+    "sha256": "7ee863d5ce2a5bae6547e2e8e6719b3d5c7fdacfaae76c40a00eeb772fd5c965"
+  },
+  "candidate_library": {
+    "path": "libraries/candidate/libBiT-256.so",
+    "sha256": "c8abf4c8dce990d8c1dfa6e7d64fde35d46037883d00ea00c7a156a3456b0954"
+  },
+  "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+  "ordinary_O2_build": true,
+  "reference_CMake_install_exact": true,
+  "accepted_BiT128_preserved": true,
+  "unchanged_arm_optimization_py": true,
+  "main_repository_modified": false,
+  "committed": false,
+  "pushed": false,
+  "published": false,
+  "native_worker_limit": 4,
+  "build_jobs": 1,
+  "module_threads": 1,
+  "source_preservation": {
+    "existing_overlay_hashes": {
+      "vendor/ngcc-opt-aarch64/sign-02/asm/butterfly.S": "96d6d1760d78de5cc516e91a78591c9bb3ab51514f50096d567ef1656a49d2e8",
+      "vendor/ngcc-opt-aarch64/sign-02/glue/ntt.c": "315c1161e9ec8b2be5458e0f3ac54e38f5a4864379a588e18dccb92b00b1ec81"
+    },
+    "existing_default_config_exact": true,
+    "ntt_restored_source_exact": true
+  },
+  "limitations": [
+    "Generated KAT parity only; official vectors not compared; KAT harness exit 2/NOKAT.",
+    "ASan/UBSan complete selected C and harness pass without exclusions; .S/system libraries uninstrumented.",
+    "Shared four-worker admission; no hard affinity and no exclusive retiming.",
+    "Ordinary reference builder suppresses compiler commands; exact recipes retained by Make dry-run.",
+    "macOS libSystem has no standalone filesystem bytes; dyld/OS/SDK identities recorded.",
+    "No allocation-failure injection or proof of cryptographic security.",
+    "PROMOTE is a cache-only recommendation pending independent parent review."
+  ],
+  "paths": {
+    "patch": "promotion.patch",
+    "raw": "raw",
+    "source": "source",
+    "manifests": "manifests",
+    "binding": "FINAL-BINDING.json"
+  }
+}

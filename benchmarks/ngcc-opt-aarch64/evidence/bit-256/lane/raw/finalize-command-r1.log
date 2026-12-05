@@ -1,0 +1,34 @@
+{
+  "decision": "PROMOTE",
+  "performance": {
+    "wall": {
+      "reference": {
+        "mean_ns": 463910.63333333336,
+        "median_ns": 467500.5,
+        "count": 90
+      },
+      "candidate": {
+        "mean_ns": 446927.84444444446,
+        "median_ns": 451687.0,
+        "count": 90
+      },
+      "mean_reduction_percent": 3.6607888823031676,
+      "median_reduction_percent": 3.3825632272051043
+    },
+    "cpu": {
+      "reference": {
+        "mean_ns": 464433.3333333333,
+        "median_ns": 469000.0,
+        "count": 90
+      },
+      "candidate": {
+        "mean_ns": 445200.0,
+        "median_ns": 452000.0,
+        "count": 90
+      },
+      "mean_reduction_percent": 4.141247398263115,
+      "median_reduction_percent": 3.6247334754797467
+    }
+  },
+  "sealed": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit256-breadth-r08/sealed"
+}
