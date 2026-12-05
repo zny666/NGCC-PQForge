@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "<cache>/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/lane.py",
+    "builder-child",
+    "<cache>/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/installed/project/tools/build_ngcc.py",
+    "--source",
+    "<cache>/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/installed/project/vendor/ngcc",
+    "--output",
+    "<cache>/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/installed/build",
+    "--selection",
+    "<cache>/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/installed/selection.json",
+    "--work-dir",
+    "<cache>/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/installed/work",
+    "--module-output",
+    "<cache>/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/installed/modules",
+    "--workers",
+    "1",
+    "--jobs",
+    "1",
+    "--rebuild"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/installed/project"
+}

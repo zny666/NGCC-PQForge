@@ -36,3 +36,8 @@
 [WeaverKEM-128 NEON NTT 优化与实测证据](evidence/weaver-128/README.md)。
 
 [BW_KEM_C128 NEON NTT 优化与实测证据](evidence/bw-kem-c128/README.md)。
+
+
+[Vedak-512 hash evidence](evidence/vedak-512/README.md).
+
+[Thunder-512 hash evidence](evidence/thunder-512/README.md).

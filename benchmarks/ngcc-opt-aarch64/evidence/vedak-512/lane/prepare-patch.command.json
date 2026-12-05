@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "<cache>/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/seal.py",
+    "patch"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04",
+  "execution_argv": [
+    "/opt/homebrew/bin/python3.12",
+    "<cache>/pqforge-supervision/run_four_native.py",
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "<cache>/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/seal.py",
+    "patch"
+  ],
+  "admission": "native",
+  "threads": 1,
+  "jobs": 1
+}
