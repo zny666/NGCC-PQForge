@@ -1,0 +1,113 @@
+{
+  "component_math": [
+    {
+      "profile": "TRINE-256-Balanced",
+      "cases": 710,
+      "checked_elements": 1443340,
+      "status": "PASS"
+    },
+    {
+      "profile": "TRINE-256-ShortSig",
+      "cases": 710,
+      "checked_elements": 1443340,
+      "status": "PASS"
+    }
+  ],
+  "component_memory": {
+    "status": "PASS",
+    "profiles": [
+      "TRINE-256-Balanced",
+      "TRINE-256-ShortSig"
+    ],
+    "cases": {
+      "TRINE-256-Balanced": 80,
+      "TRINE-256-ShortSig": 80
+    },
+    "scope": "component guard-pages, aliases, AAPCS64 integer and SIMD preservation",
+    "sanitized": false
+  },
+  "sanitizer_memory": {
+    "status": "PASS",
+    "cases_per_profile": 80,
+    "instrumentation": "ASan and UBSan; standalone O2 sources"
+  },
+  "actual_candidate_module_memory": "PASS; typed void APIs, aliases, guarded buffers, AAPCS64",
+  "kat": [
+    {
+      "profile": "TRINE-128-Balanced",
+      "status": "PASS",
+      "module_sha256": "e0c81d40fc302bcbf4916a59f82b069cdd3fa3cf153a992de65d8a1d41fc2e79",
+      "verified_records": 10,
+      "manifest": {
+        "digest": "d29daacd087cae3cb0e6bbb26dcb82385216351744844959f52f89b14704151c",
+        "mode": "strict",
+        "key": "TRINE-128-Balanced/KAT_SIG_TRINE-128-Balanced.txt",
+        "records": 10
+      },
+      "manifest_sha256": "b7903b9068969ac5081894c1957a921573d73a22bba8ae55d84e824c28b536f0",
+      "generated_kat_sha256": "4b4e3d21550ed395da82f437fa05c23e33b4efdd1456692931fcc07f3e5d58b0",
+      "log": "TRINE-128-Balanced-kat.json",
+      "decoded_text_sha256": "a399ad77ed35bbf2bf309fed453b9db0056d1e6eae01880b313e37c7cca07e24"
+    },
+    {
+      "profile": "TRINE-128-ShortSig",
+      "status": "PASS",
+      "module_sha256": "afa3a46e466e0cb677ba62a1ca9dcfc734300d503710e646caeb5b97b1a129f0",
+      "verified_records": 10,
+      "manifest": {
+        "digest": "a35720a8ba4c668dbecad8891dce17d7291f5050f22da4afce27ee227a5a2691",
+        "mode": "strict",
+        "key": "TRINE-128-ShortSig/KAT_SIG_TRINE-128-ShortSig.txt",
+        "records": 10
+      },
+      "manifest_sha256": "b7903b9068969ac5081894c1957a921573d73a22bba8ae55d84e824c28b536f0",
+      "generated_kat_sha256": "f67579d8985b555d06e6b4419b315fc46a3bc4a0f5cad8e06f8e49f2feeabc93",
+      "log": "TRINE-128-ShortSig-kat.json",
+      "decoded_text_sha256": "9dd82163387024f178a824ed96a80f810357b7334032ae06fb178342e8bf74cd"
+    },
+    {
+      "profile": "TRINE-256-Balanced",
+      "status": "PASS",
+      "module_sha256": "c55071c657ba5af114ea517b50d37744dbc6a35a44a5de610e3859c653b48de0",
+      "verified_records": 3,
+      "manifest": {
+        "digest": "217c00622aada1942404652d5f6366c683f8387dd20ccbc19eb6165a3db88a4e",
+        "mode": "strict:3",
+        "key": "TRINE-256-Balanced/KAT_SIG_TRINE-256-Balanced.txt",
+        "records": 3
+      },
+      "manifest_sha256": "b7903b9068969ac5081894c1957a921573d73a22bba8ae55d84e824c28b536f0",
+      "generated_kat_sha256": "d0eaabba359c7a3548f55f0487c069883d211ea81eb9c9257228851f18d984d2",
+      "log": "TRINE-256-Balanced-kat.json",
+      "decoded_text_sha256": "a5486336d5ef8422e388c4bb6a4367363ceec212ae1673116dd906beb385d092"
+    },
+    {
+      "profile": "TRINE-256-ShortSig",
+      "status": "PASS",
+      "module_sha256": "aaf0a6f509973ccc3c40dd70b77e6ee19b1194c32dbeea6580dd9b0712477d73",
+      "verified_records": 3,
+      "manifest": {
+        "digest": "049ffb6f4a5a0c14fd0027f95f1fc5a0123554ab6e58242cc10b411a1d056d0b",
+        "mode": "strict:3",
+        "key": "TRINE-256-ShortSig/KAT_SIG_TRINE-256-ShortSig.txt",
+        "records": 3
+      },
+      "manifest_sha256": "b7903b9068969ac5081894c1957a921573d73a22bba8ae55d84e824c28b536f0",
+      "generated_kat_sha256": "a100f3a2719cad4feafb6b1c02e67b9ab6861d1f0d2f875cd76d46c752fc618a",
+      "log": "TRINE-256-ShortSig-kat.json",
+      "decoded_text_sha256": "88baaa2b713017bcdf2ac320f79849fcfa18b47e616317797fbba1146de8c160"
+    }
+  ],
+  "kat_pending": [
+    "TRINE-512-Balanced",
+    "TRINE-512-ShortSig"
+  ],
+  "end_to_end_measurement": "pending",
+  "end_to_end_qualified": false,
+  "csv_hash_policy": "SHA256 of UTF-8 LF bytes, matching the Git blob",
+  "data_sha256": {
+    "comparison.csv": "8456fa701f600394578a522633f276f7c32d5d20ac8f9cfa1949b14593ccafcd",
+    "raw.csv": "62fc8a6562efb7146c074362851524a5108c8af8a9310671912286127c2df610",
+    "results.json": "834a2fdd69beb9569d47f5c68313fa7804a2abc4afa4f06dac6d326b37a406df"
+  }
+}
