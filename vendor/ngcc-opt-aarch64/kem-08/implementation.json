@@ -16,7 +16,8 @@
     "BW_KEM_C128": {
       "replace": {
         "src/BW_KEM_C128/auxfunc.c": "glue/BW_KEM_C128/auxfunc.c",
-        "src/BW_KEM_C128/drng.c": "glue/BW_KEM_C128/drng.c"
+        "src/BW_KEM_C128/drng.c": "glue/BW_KEM_C128/drng.c",
+        "src/BW_KEM_C128/ntt.c": "glue/BW_KEM_C128/ntt.c"
       },
       "add": [],
       "include_dirs": [],

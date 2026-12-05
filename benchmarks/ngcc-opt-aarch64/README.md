@@ -30,3 +30,9 @@
 [Lynxer-160f PMULL 有限域乘法优化与实测证据](evidence/lynxer-160f/README.md)。
 
 [Tins128 NEON 条件加法优化与实测证据](evidence/tins-128/README.md)。
+
+[Cheetah128 十位窗口采样优化与实测证据](evidence/cheetah-128/README.md)。
+
+[WeaverKEM-128 NEON NTT 优化与实测证据](evidence/weaver-128/README.md)。
+
+[BW_KEM_C128 NEON NTT 优化与实测证据](evidence/bw-kem-c128/README.md)。

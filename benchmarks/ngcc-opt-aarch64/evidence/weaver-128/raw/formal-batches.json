@@ -1,0 +1,107 @@
+[
+  {
+    "batch": 0,
+    "order": [
+      "installed",
+      "candidate"
+    ],
+    "measurements": {
+      "mean_reduction_pct": 1.3183001560841956,
+      "median_reduction_pct": 3.0111066820758814,
+      "per_side": {
+        "installed": {
+          "mean_ns": 175076.46666666667,
+          "median_ns": 174354.5
+        },
+        "candidate": {
+          "mean_ns": 172768.43333333332,
+          "median_ns": 169104.5
+        }
+      }
+    },
+    "cpu_measurements": {
+      "mean_reduction_pct": 2.3071104387291874,
+      "median_reduction_pct": 2.8490028490028463,
+      "per_side": {
+        "installed": {
+          "mean_ns": 176266.66666666666,
+          "median_ns": 175500.0
+        },
+        "candidate": {
+          "mean_ns": 172200.0,
+          "median_ns": 170500.0
+        }
+      }
+    }
+  },
+  {
+    "batch": 1,
+    "order": [
+      "candidate",
+      "installed"
+    ],
+    "measurements": {
+      "mean_reduction_pct": 2.0186969454218717,
+      "median_reduction_pct": 3.8547550432276645,
+      "per_side": {
+        "installed": {
+          "mean_ns": 173308.16666666666,
+          "median_ns": 173500.0
+        },
+        "candidate": {
+          "mean_ns": 169809.6,
+          "median_ns": 166812.0
+        }
+      }
+    },
+    "cpu_measurements": {
+      "mean_reduction_pct": 1.8950995405819349,
+      "median_reduction_pct": 3.4482758620689613,
+      "per_side": {
+        "installed": {
+          "mean_ns": 174133.33333333334,
+          "median_ns": 174000.0
+        },
+        "candidate": {
+          "mean_ns": 170833.33333333334,
+          "median_ns": 168000.0
+        }
+      }
+    }
+  },
+  {
+    "batch": 2,
+    "order": [
+      "installed",
+      "candidate"
+    ],
+    "measurements": {
+      "mean_reduction_pct": 3.6923266229777263,
+      "median_reduction_pct": 4.3425772327360885,
+      "per_side": {
+        "installed": {
+          "mean_ns": 173372.16666666666,
+          "median_ns": 172708.5
+        },
+        "candidate": {
+          "mean_ns": 166970.7,
+          "median_ns": 165208.5
+        }
+      }
+    },
+    "cpu_measurements": {
+      "mean_reduction_pct": 3.935052531041061,
+      "median_reduction_pct": 3.4682080924855474,
+      "per_side": {
+        "installed": {
+          "mean_ns": 174500.0,
+          "median_ns": 173000.0
+        },
+        "candidate": {
+          "mean_ns": 167633.33333333334,
+          "median_ns": 167000.0
+        }
+      }
+    }
+  }
+]

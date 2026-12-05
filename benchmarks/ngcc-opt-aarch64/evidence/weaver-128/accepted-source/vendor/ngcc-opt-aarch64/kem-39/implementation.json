@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "kem-39",
+  "parameters": [
+    "WeaverKEM-128",
+    "WeaverKEM-256",
+    "WeaverKEM-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "overrides": {
+    "WeaverKEM-128": {
+      "replace": {
+        "drng.c": "drng_asm.c",
+        "auxfunc.c": "auxfunc_asm.c",
+        "ntt.c": "ntt128.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "WeaverKEM-256": {
+      "replace": {
+        "drng.c": "drng_asm.c",
+        "auxfunc.c": "auxfunc_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "WeaverKEM-512": {
+      "replace": {
+        "drng.c": "drng_asm.c",
+        "auxfunc.c": "auxfunc_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    }
+  }
+}

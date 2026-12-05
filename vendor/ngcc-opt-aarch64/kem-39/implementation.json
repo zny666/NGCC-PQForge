@@ -17,7 +17,8 @@
     "WeaverKEM-128": {
       "replace": {
         "drng.c": "drng_asm.c",
-        "auxfunc.c": "auxfunc_asm.c"
+        "auxfunc.c": "auxfunc_asm.c",
+        "ntt.c": "ntt128.c"
       },
       "include_dirs": [
         "."

@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "<repo>/tools/arm_optimization.py",
+    "build",
+    "--id",
+    "kem-08",
+    "--parameter",
+    "BW_KEM_C128",
+    "--jobs",
+    "1",
+    "--work",
+    "<cache>/pqforge-supervision/breadth-r03/bwkem128-parent-build/work",
+    "--output",
+    "<cache>/pqforge-supervision/breadth-r03/bwkem128-parent-build/build"
+  ],
+  "cwd": "<repo>"
+}

@@ -1,0 +1,197 @@
+{
+  "status": "PROMOTE",
+  "baseline_head": "bd54c62f9d3e8eed481ceee80d114abef4a7d232",
+  "id": "kem-39",
+  "parameter": "WeaverKEM-128",
+  "reason": "Single parameter-local forward NTT overlay passes all exact correctness checks and the formal aggregate wall median AND mean >=1% gate with positive CPU evidence.",
+  "approaches": 1,
+  "formal_samples_per_side": 90,
+  "formal_paired_batches": 3,
+  "batch_samples": 30,
+  "message_bytes": 56,
+  "math_threads": 1,
+  "build_jobs": 1,
+  "seed_schedule": "original-48-byte-sample-index-v1",
+  "statistics": {
+    "installed": {
+      "keygen": {
+        "samples": 90,
+        "wall_mean_ns": 53630.08888888889,
+        "wall_median_ns": 52854.0,
+        "cpu_mean_ns": 54366.666666666664,
+        "cpu_median_ns": 54000.0
+      },
+      "encaps": {
+        "samples": 90,
+        "wall_mean_ns": 58055.98888888889,
+        "wall_median_ns": 58125.0,
+        "cpu_mean_ns": 58277.77777777778,
+        "cpu_median_ns": 58000.0
+      },
+      "decaps": {
+        "samples": 90,
+        "wall_mean_ns": 62232.85555555556,
+        "wall_median_ns": 62167.0,
+        "cpu_mean_ns": 62322.22222222222,
+        "cpu_median_ns": 62000.0
+      },
+      "e2e": {
+        "samples": 90,
+        "wall_mean_ns": 173918.93333333332,
+        "wall_median_ns": 173478.5,
+        "cpu_mean_ns": 174966.66666666666,
+        "cpu_median_ns": 175000.0
+      }
+    },
+    "candidate": {
+      "keygen": {
+        "samples": 90,
+        "wall_mean_ns": 53017.65555555555,
+        "wall_median_ns": 51812.5,
+        "cpu_mean_ns": 53500.0,
+        "cpu_median_ns": 53000.0
+      },
+      "encaps": {
+        "samples": 90,
+        "wall_mean_ns": 56591.25555555556,
+        "wall_median_ns": 56020.5,
+        "cpu_mean_ns": 56800.0,
+        "cpu_median_ns": 56000.0
+      },
+      "decaps": {
+        "samples": 90,
+        "wall_mean_ns": 60240.666666666664,
+        "wall_median_ns": 58687.0,
+        "cpu_mean_ns": 59922.22222222222,
+        "cpu_median_ns": 59000.0
+      },
+      "e2e": {
+        "samples": 90,
+        "wall_mean_ns": 169849.57777777777,
+        "wall_median_ns": 166563.0,
+        "cpu_mean_ns": 170222.22222222222,
+        "cpu_median_ns": 168000.0
+      }
+    }
+  },
+  "gains": {
+    "keygen": {
+      "wall_mean_reduction_pct": 1.1419584528419846,
+      "wall_median_reduction_pct": 1.9705225716123653,
+      "cpu_mean_reduction_pct": 1.594114040465966,
+      "cpu_median_reduction_pct": 1.851851851851849
+    },
+    "encaps": {
+      "wall_mean_reduction_pct": 2.5229668142189854,
+      "wall_median_reduction_pct": 3.6206451612903257,
+      "cpu_mean_reduction_pct": 2.535748331744525,
+      "cpu_median_reduction_pct": 3.4482758620689613
+    },
+    "decaps": {
+      "wall_mean_reduction_pct": 3.2011850831920374,
+      "wall_median_reduction_pct": 5.597825212733443,
+      "cpu_mean_reduction_pct": 3.8509538242110897,
+      "cpu_median_reduction_pct": 4.8387096774193505
+    },
+    "e2e": {
+      "wall_mean_reduction_pct": 2.3398002032108955,
+      "wall_median_reduction_pct": 3.9863729511149804,
+      "cpu_mean_reduction_pct": 2.711627611608558,
+      "cpu_median_reduction_pct": 4.0000000000000036
+    }
+  },
+  "correctness": {
+    "complete_generated_kat_exact": true,
+    "records_per_side": 100,
+    "kat_sha256": "76b53a5a454441eb77858a47975166445eff4410b94791095ce97eb6dad76e50",
+    "kat_bytes_per_side": 695790,
+    "official_vectors": "NOKAT; not supplied",
+    "kat_exit_per_side": 2,
+    "arithmetic_cases_per_run": 8720,
+    "basis_dft_cases_included": 128,
+    "arithmetic_sanitizers": "ASan+UBSan, C NTT overlay and reduction only",
+    "api_exact_cases": 8,
+    "cross_decaps_calls": 16,
+    "implicit_rejection_calls": 128,
+    "ignored_input_length_calls": 128,
+    "output_guards": true,
+    "drng_state_and_tail_equality": true,
+    "api_evidence_sha256": "11d58b039a9de95a61a41e3dfe46f613e53b156cb64b750e3c4226f90dbbf109",
+    "lengths": {
+      "pk": 752,
+      "sk": 1776,
+      "ct": 816,
+      "ss": 16
+    }
+  },
+  "source_proof_manifest": {
+    "path": "source-proof-manifest.json",
+    "sha256": "e41e08013f4274b83932319adbb20a96e29fc65941fe5d9b570c307b2a39b35e",
+    "bytes": 156955
+  },
+  "proof_manifest": {
+    "path": "proof-manifest.json",
+    "sha256": "2ab31e2c5bd0b233c3f582f21857881d6158c7b6921ce83a7cda81501c7c0f9a",
+    "bytes": 43666
+  },
+  "promotion_patch": {
+    "path": "promotion.patch",
+    "sha256": "330649c10594dec91d2fcb3484f6befc98f72c440e58b096964496ad6d646b2f",
+    "bytes": 2312
+  },
+  "report": "RESULT.md",
+  "frozen_libraries": {
+    "installed": {
+      "path": "installed/build/modules/kem-39/lib/libWeaverKEM-128.so",
+      "sha256": "c414329d5789f0417ccac5a4d8c072ac9141edac09c61d9cdf57b763f139de9b",
+      "bytes": 89072
+    },
+    "candidate": {
+      "path": "candidate/build/modules/kem-39/lib/libWeaverKEM-128.so",
+      "sha256": "373bacb16677c34b2c265869557a3b40db8817546ea24097ce468f10fa19a643",
+      "bytes": 105632
+    }
+  },
+  "formal_raw": [
+    {
+      "path": "formal-installed-0.json",
+      "sha256": "c4a4b1edfa4adf787bb01ea3684b6791bc4c1934bf1af669352a23c982f674f9",
+      "bytes": 5738
+    },
+    {
+      "path": "formal-candidate-0.json",
+      "sha256": "794c1ebfe7d89e7f64b1d90d801ecd44e5e7c8ca006e53743ca8d015c8dbc17d",
+      "bytes": 5739
+    },
+    {
+      "path": "formal-installed-1.json",
+      "sha256": "ade005fddd7d3c76fcf9adeba2942afc81c9fbaba0d2de7818371f20c5930920",
+      "bytes": 5738
+    },
+    {
+      "path": "formal-candidate-1.json",
+      "sha256": "13ac13c71ba8fe7f3e2887ade9eba13c33e3f8803544ea814b7acc007cd8cd32",
+      "bytes": 5740
+    },
+    {
+      "path": "formal-installed-2.json",
+      "sha256": "cb661a235bf127069cf9000bd59822e591b5721a72f88f395c54256de00e0c0b",
+      "bytes": 5738
+    },
+    {
+      "path": "formal-candidate-2.json",
+      "sha256": "8446fa617f9f6690955575388cb9d04ea3e991667a358ff0420e3f7c15615d3f",
+      "bytes": 5738
+    }
+  ],
+  "limitations": [
+    "Generated installed/candidate KAT parity, not official matching-vector verification (NOKAT exit2).",
+    "ASan+UBSan cover arithmetic harness/overlay/reference reduction only, not complete KEM or SM3 assembly.",
+    "No NULL or physically short-buffer tests; installed API ignores supplied input lengths.",
+    "No injected allocation failure; crypto_kem_dec return0 implicit rejection is the tested installed contract.",
+    "Single-threaded macOS, no hard CPU affinity; shared admitted-worker load and timer quantization remain.",
+    "Timing checksum excludes sk/ss; direct exact API cases and full KAT files bind these secret bytes.",
+    "Acceptance uses all 90 actual per-sample E2E sums, no sample exclusion or rerun.",
+    "Builder feature admission is candidate-global; unchanged for other Weaver parameters."
+  ]
+}
