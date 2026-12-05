@@ -1,0 +1,7 @@
+{
+  "argv": ["/opt/homebrew/bin/python3.12", "/Users/bytedance/Library/Caches/pqforge-supervision/four-worker-budget/budget.py", "/opt/homebrew/bin/python3.12", "-B", "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/lane.py", "prepare"],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/lane.py\", line 172, in <module>\n    prepare()\n  File \"/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/lane.py\", line 78, in prepare\n    end = source.index(b\"\\n\\n\", source.index(b\"\\n}\", start) + 2)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: subsection not found\n",
+  "resolution": "CRLF source: stop extraction immediately after the closing definition brace; no algorithm change."
+}

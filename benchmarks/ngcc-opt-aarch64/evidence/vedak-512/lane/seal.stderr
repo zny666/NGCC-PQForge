@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/seal.py", line 162, in <module>
+    source["runner"]["toolchain"].append(cache(original, digest))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/seal.py", line 40, in cache
+    shutil.copy2(source, dest)
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/shutil.py", line 476, in copy2
+    copystat(src, dst, follow_symlinks=follow_symlinks)
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/shutil.py", line 413, in copystat
+    lookup("chflags")(dst, st.st_flags, follow_symlinks=follow)
+PermissionError: [Errno 1] Operation not permitted: '/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/dependency-snapshot/usr/bin/clang'

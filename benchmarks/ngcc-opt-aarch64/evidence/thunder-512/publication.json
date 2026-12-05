@@ -1,0 +1,205 @@
+{
+  "candidate_id": "hash-33",
+  "parameter": "Thunder-512",
+  "added_rows": 2,
+  "rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-33",
+      "algorithm": "Thunder",
+      "parameter": "Thunder-512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.281760",
+      "median_us": "0.281982",
+      "p95_us": "0.287793",
+      "stdev_us": "0.006692",
+      "min_us": "0.247559",
+      "max_us": "0.312660"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-33",
+      "algorithm": "Thunder",
+      "parameter": "Thunder-512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.281760",
+      "median_us": "0.281982",
+      "p95_us": "0.287793",
+      "stdev_us": "0.006692",
+      "min_us": "0.247559",
+      "max_us": "0.312660"
+    }
+  ],
+  "source_table_sha256": "4e6a41e5a4bb72a0f14f09e528454fac5f9c14c86da4067dee841041ff3e08b2",
+  "preserved_rows": 2050,
+  "samples_per_side": 90,
+  "hash_repetitions": 256,
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.3100423611111111,
+          "median_us": 0.3125,
+          "p95_us": 0.317739453125,
+          "stdev_us": 0.00739114229327129,
+          "min_us": 0.2766953125,
+          "max_us": 0.33268359375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.3100423611111111,
+          "median_us": 0.3125,
+          "p95_us": 0.317739453125,
+          "stdev_us": 0.00739114229327129,
+          "min_us": 0.2766953125,
+          "max_us": 0.33268359375
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.28176011284722224,
+          "median_us": 0.281982421875,
+          "p95_us": 0.28779296875,
+          "stdev_us": 0.006691677053319117,
+          "min_us": 0.24755859375,
+          "max_us": 0.31266015625
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.28176011284722224,
+          "median_us": 0.281982421875,
+          "p95_us": 0.28779296875,
+          "stdev_us": 0.006691677053319117,
+          "min_us": 0.24755859375,
+          "max_us": 0.31266015625
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 9.122059373607094,
+        "median": 9.765625
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.3130208333333333,
+          "median_us": 0.3125,
+          "p95_us": 0.3224609375,
+          "stdev_us": 0.008118143444442859,
+          "min_us": 0.27734375,
+          "max_us": 0.3359375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.3130208333333333,
+          "median_us": 0.3125,
+          "p95_us": 0.3224609375,
+          "stdev_us": 0.008118143444442859,
+          "min_us": 0.27734375,
+          "max_us": 0.3359375
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.28368055555555555,
+          "median_us": 0.28515625,
+          "p95_us": 0.2951171875,
+          "stdev_us": 0.006376489997474326,
+          "min_us": 0.25,
+          "max_us": 0.30078125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.28368055555555555,
+          "median_us": 0.28515625,
+          "p95_us": 0.2951171875,
+          "stdev_us": 0.006376489997474326,
+          "min_us": 0.25,
+          "max_us": 0.30078125
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 9.373266777592892,
+        "median": 8.750000000000002
+      }
+    }
+  },
+  "generated_kat": {
+    "KAT_2_12_Thunder-512.txt": {
+      "sha256": "51aa1cdcbd48991d708298ee3e25b857d8d5e74635ae200ae54f6f42e08a1751",
+      "records": 4097,
+      "exact_equal": true,
+      "archived_sides": [
+        "installed",
+        "candidate"
+      ]
+    },
+    "KAT_2_23_Thunder-512.txt": {
+      "sha256": "4fa44812bc60658ac5a694c79912cb14e0f590cd7df10769838a606482cfe2d6",
+      "records": 3,
+      "exact_equal": true,
+      "archived_sides": [
+        "installed",
+        "candidate"
+      ]
+    }
+  },
+  "kat_scope": "Complete generated KAT parity; submitted-vector comparison not performed.",
+  "reference_sha256": {
+    "benchmarks/ngcc/aarch64/comparison.csv": "dcc15b9fcb0c48aff64e86bdc5dcaf9b54519f24eead013583a7c7c3929b9b64",
+    "benchmarks/ngcc/aarch64/COMPARISON.md": "ef45b984f61f2f4d8b35ed7584368f2d37e4bfdc77badb373cb6c230f6265172",
+    "benchmarks/data/aarch64/performance.json": "5b30a9d277a365a80f6fc1cf738e84d54a113590b655595d3cdb3b91e772b0e1"
+  },
+  "reference_bytes_equal": true,
+  "parent_module": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r04/thunder512-parent-build/build/modules/hash-33/lib/libThunder-512.so",
+    "sha256": "6a47f1ece88910a113cc076c5019caf4edb367e720742212c0b17d60508f4231"
+  },
+  "line_ending_equivalence": {
+    "vendor/ngcc-opt-aarch64/hash-33/glue/CryptHash_AlgorithmInstance.h": {
+      "accepted_sha256": "9b48efe1c71d51f6fd756c931d25a2fe1623462fa05d9a705b6f26111437140e",
+      "parent_sha256": "6cc4ada0e0801269f8d444e8a0392a9b09137374c8b323a23fc5f51583d93c46",
+      "difference": "CRLF normalized to LF; final LF appended to unused overlay header"
+    },
+    "vendor/ngcc-opt-aarch64/hash-33/glue/CryptHash_AlgorithmInstance.c": {
+      "accepted_sha256": "37b8c5bc13c13a9bea40f5f638e359ac1a55733d7e39ee01872e1d90bae92618",
+      "parent_sha256": "e69bf3f22d640efc4e4dbfa2c254dba3026251e83ba9a1649a7d1fd3b1e6f0e8",
+      "difference": "CRLF normalized to LF only"
+    }
+  },
+  "accepted_source_inputs_sha256": {
+    "vendor/ngcc-opt-aarch64/hash-33/asm/pho.S": "39e8cde1091063d119d340782345442685d6ba7eb9927a040564cdf2b0397392",
+    "vendor/ngcc-opt-aarch64/hash-33/glue/CryptHash_AlgorithmInstance.h": "9b48efe1c71d51f6fd756c931d25a2fe1623462fa05d9a705b6f26111437140e",
+    "vendor/ngcc-opt-aarch64/hash-33/glue/CryptHash_AlgorithmInstance.c": "37b8c5bc13c13a9bea40f5f638e359ac1a55733d7e39ee01872e1d90bae92618",
+    "vendor/ngcc-opt-aarch64/hash-33/implementation.json": "b37cbdecc838aa901fc8ebce31f2d047135372af5b30f6aa7aad971fcc2ef30b"
+  },
+  "parent_source_inputs_sha256": {
+    "vendor/ngcc-opt-aarch64/hash-33/asm/pho.S": "39e8cde1091063d119d340782345442685d6ba7eb9927a040564cdf2b0397392",
+    "vendor/ngcc-opt-aarch64/hash-33/glue/CryptHash_AlgorithmInstance.h": "6cc4ada0e0801269f8d444e8a0392a9b09137374c8b323a23fc5f51583d93c46",
+    "vendor/ngcc-opt-aarch64/hash-33/glue/CryptHash_AlgorithmInstance.c": "e69bf3f22d640efc4e4dbfa2c254dba3026251e83ba9a1649a7d1fd3b1e6f0e8",
+    "vendor/ngcc-opt-aarch64/hash-33/implementation.json": "b37cbdecc838aa901fc8ebce31f2d047135372af5b30f6aa7aad971fcc2ef30b"
+  },
+  "full_cache_proof": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04",
+    "result_sha256": "164cd0ea1c053496024171502bc2621b438a0ab661daf4f10c03846badc022d9",
+    "proof_manifest_sha256": "aa2c798ee96e292d16f7dee369d4f608a1919db9a052605d1c143c5957151319",
+    "source_manifest_sha256": "31d9d375fb511a29d0a45ed926496c73813783699bd5a12bab3e89303e84ac91"
+  },
+  "cache_only_identities": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/installed/prefix/lib/pqforge/modules/hash-33/lib/libThunder-512.so": "879afb8a5e6508b01d79804bf636ff5b656d0ae1a2b154b3b429a1a7440f10b9",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/candidate/build/modules/hash-33/lib/libThunder-512.so": "1e112db6fbccb676d11cbedf8fedc21245a4bcca47945d8a91dbc0d682e05431",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/timing-runner": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r04/thunder512-parent-build/build/modules/hash-33/lib/libThunder-512.so": "6a47f1ece88910a113cc076c5019caf4edb367e720742212c0b17d60508f4231"
+  },
+  "published_table_sha256": "404279453c87ae209f142542976781052320166250e345da936d8f5879bc4606"
+}

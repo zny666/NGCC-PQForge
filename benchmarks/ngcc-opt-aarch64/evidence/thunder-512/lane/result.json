@@ -1,0 +1,168 @@
+{
+  "approaches": [
+    {
+      "decision": "PROMOTE",
+      "formal_runs": 1,
+      "name": "fixed-immediate scalar AArch64 PHO",
+      "number": 1
+    }
+  ],
+  "artifacts": {
+    "binding": "FINAL-BINDING.json",
+    "commands": "commands.json",
+    "full_checksums": "formal-full-checksums.json",
+    "kat": "kat-parity.json",
+    "patch": "promotion.patch",
+    "proof_manifest": "proof-manifest.json",
+    "report": "RESULT.md",
+    "result": "result.json",
+    "source_manifest": "source-manifest.json"
+  },
+  "baseline_head": "408916e27cced1a6814ae0e7cb9815bef505b5f0",
+  "correctness": {
+    "generated_complete_kat_records": 4097,
+    "independent_complete_hash_cases": 64,
+    "independent_pho_permutation_cases": 300,
+    "kat_exact_parity": true,
+    "large_message_kat_records": 3,
+    "official_vectors_checked": false,
+    "parent_api_paired_checks": 1232,
+    "sanitizer_cases_per_side": 65552,
+    "status": "PASS"
+  },
+  "decision": "PROMOTE",
+  "id": "hash-33",
+  "libraries": {
+    "candidate": {
+      "backend": "AArch64_Assembly",
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/candidate/build/modules/hash-33/lib/libThunder-512.so",
+      "sha256": "1e112db6fbccb676d11cbedf8fedc21245a4bcca47945d8a91dbc0d682e05431"
+    },
+    "installed": {
+      "backend": "Reference_Implementation",
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/installed/prefix/lib/pqforge/modules/hash-33/lib/libThunder-512.so",
+      "sha256": "879afb8a5e6508b01d79804bf636ff5b656d0ae1a2b154b3b429a1a7440f10b9"
+    }
+  },
+  "limitations": [
+    "No official-vector comparison, optional 2^33-bit KAT or million-iteration KAT.",
+    "Assembly is not sanitizer-instrumented; actual C/harness scope and explicit guards are documented.",
+    "Single-thread native timing without hard CPU affinity; complete hash calls only.",
+    "No NULL, negative length, physically short input, huge bit length or unsupported aliasing probes.",
+    "Parent publication and independent rebuild are pending; main repository unchanged by this lane."
+  ],
+  "parameter": "Thunder-512",
+  "performance": {
+    "actual_samples_per_side": 90,
+    "all_public_checksums_equal": true,
+    "candidate_id": "hash-33",
+    "hash_repetitions": 256,
+    "p95_method": "Linear interpolation at 0.95*(n-1); sample standard deviation.",
+    "parameter": "Thunder-512",
+    "parent_timing_gate": "PASS",
+    "raw_sha256": {
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/formal-candidate-0.json": "f6055362740f0e8d5234b203a041ff928a689408afd191841bc13876629a76b0",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/formal-candidate-1.json": "e5b27346a60c140d57c3ebf7ab9cdd68a2138d81f24d0dd06bd2fa0976bf6d06",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/formal-candidate-2.json": "b10fac1c355a7d632d1801d17ef4c1111bc3c0589aa3174c730f3f449048ab23",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/formal-installed-0.json": "20e8f2692b15c51473cce0ea368e84b017f61a1af61cda564645ccccc206f8e1",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/formal-installed-1.json": "28dbbe80122a388a4561f20d067994a26d646003f913f86bfc154d12939c47b4",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04/formal-installed-2.json": "1d951409a1dc6d77b2fff929f3bc10c24f34904539c5d15521ef6c8d2da09ca4"
+    },
+    "scope": "Complete hash API; raw native batch elapsed times retain repetition binding.",
+    "statistics": {
+      "cpu": {
+        "candidate": {
+          "end_to_end": {
+            "max_us": 0.30078125,
+            "mean_us": 0.28368055555555555,
+            "median_us": 0.28515625,
+            "min_us": 0.25,
+            "p95_us": 0.2951171875,
+            "samples": 90,
+            "stdev_us": 0.006376489997474326
+          },
+          "hash": {
+            "max_us": 0.30078125,
+            "mean_us": 0.28368055555555555,
+            "median_us": 0.28515625,
+            "min_us": 0.25,
+            "p95_us": 0.2951171875,
+            "samples": 90,
+            "stdev_us": 0.006376489997474326
+          }
+        },
+        "e2e_reduction_percent": {
+          "mean": 9.373266777592892,
+          "median": 8.750000000000002
+        },
+        "installed": {
+          "end_to_end": {
+            "max_us": 0.3359375,
+            "mean_us": 0.3130208333333333,
+            "median_us": 0.3125,
+            "min_us": 0.27734375,
+            "p95_us": 0.3224609375,
+            "samples": 90,
+            "stdev_us": 0.008118143444442859
+          },
+          "hash": {
+            "max_us": 0.3359375,
+            "mean_us": 0.3130208333333333,
+            "median_us": 0.3125,
+            "min_us": 0.27734375,
+            "p95_us": 0.3224609375,
+            "samples": 90,
+            "stdev_us": 0.008118143444442859
+          }
+        }
+      },
+      "wall": {
+        "candidate": {
+          "end_to_end": {
+            "max_us": 0.31266015625,
+            "mean_us": 0.28176011284722224,
+            "median_us": 0.281982421875,
+            "min_us": 0.24755859375,
+            "p95_us": 0.28779296875,
+            "samples": 90,
+            "stdev_us": 0.006691677053319117
+          },
+          "hash": {
+            "max_us": 0.31266015625,
+            "mean_us": 0.28176011284722224,
+            "median_us": 0.281982421875,
+            "min_us": 0.24755859375,
+            "p95_us": 0.28779296875,
+            "samples": 90,
+            "stdev_us": 0.006691677053319117
+          }
+        },
+        "e2e_reduction_percent": {
+          "mean": 9.122059373607094,
+          "median": 9.765625
+        },
+        "installed": {
+          "end_to_end": {
+            "max_us": 0.33268359375,
+            "mean_us": 0.3100423611111111,
+            "median_us": 0.3125,
+            "min_us": 0.2766953125,
+            "p95_us": 0.317739453125,
+            "samples": 90,
+            "stdev_us": 0.00739114229327129
+          },
+          "hash": {
+            "max_us": 0.33268359375,
+            "mean_us": 0.3100423611111111,
+            "median_us": 0.3125,
+            "min_us": 0.2766953125,
+            "p95_us": 0.317739453125,
+            "samples": 90,
+            "stdev_us": 0.00739114229327129
+          }
+        }
+      }
+    }
+  },
+  "schema": 1
+}

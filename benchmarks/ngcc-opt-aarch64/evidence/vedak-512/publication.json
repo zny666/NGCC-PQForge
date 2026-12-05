@@ -1,0 +1,216 @@
+{
+  "candidate_id": "hash-27",
+  "parameter": "Vedak-512",
+  "added_rows": 2,
+  "rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-27",
+      "algorithm": "Vedak",
+      "parameter": "Vedak-512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "1.967960",
+      "median_us": "1.962402",
+      "p95_us": "2.027832",
+      "stdev_us": "0.045603",
+      "min_us": "1.900066",
+      "max_us": "2.180504"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-27",
+      "algorithm": "Vedak",
+      "parameter": "Vedak-512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "1.967960",
+      "median_us": "1.962402",
+      "p95_us": "2.027832",
+      "stdev_us": "0.045603",
+      "min_us": "1.900066",
+      "max_us": "2.180504"
+    }
+  ],
+  "source_table_sha256": "4e6a41e5a4bb72a0f14f09e528454fac5f9c14c86da4067dee841041ff3e08b2",
+  "preserved_rows": 2050,
+  "samples_per_side": 90,
+  "hash_repetitions": 256,
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 3.1324290798611107,
+          "median_us": 3.12491796875,
+          "p95_us": 3.2382330078125,
+          "stdev_us": 0.06472308314913497,
+          "min_us": 2.81803515625,
+          "max_us": 3.2713203125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 3.1324290798611107,
+          "median_us": 3.12491796875,
+          "p95_us": 3.2382330078125,
+          "stdev_us": 0.06472308314913497,
+          "min_us": 2.81803515625,
+          "max_us": 3.2713203125
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 1.9679599392361111,
+          "median_us": 1.96240234375,
+          "p95_us": 2.02783203125,
+          "stdev_us": 0.04560329160415253,
+          "min_us": 1.90006640625,
+          "max_us": 2.18050390625
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 1.9679599392361111,
+          "median_us": 1.96240234375,
+          "p95_us": 2.02783203125,
+          "stdev_us": 0.04560329160415253,
+          "min_us": 1.90006640625,
+          "max_us": 2.18050390625
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 37.17463702886551,
+        "median": 37.201476538759145
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 3.1338541666666666,
+          "median_us": 3.125,
+          "p95_us": 3.2404296875,
+          "stdev_us": 0.06288777614543432,
+          "min_us": 2.82421875,
+          "max_us": 3.2578125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 3.1338541666666666,
+          "median_us": 3.125,
+          "p95_us": 3.2404296875,
+          "stdev_us": 0.06288777614543432,
+          "min_us": 2.82421875,
+          "max_us": 3.2578125
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 1.969140625,
+          "median_us": 1.96484375,
+          "p95_us": 2.0294921875,
+          "stdev_us": 0.0392160342937053,
+          "min_us": 1.90625,
+          "max_us": 2.1171875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 1.969140625,
+          "median_us": 1.96484375,
+          "p95_us": 2.0294921875,
+          "stdev_us": 0.0392160342937053,
+          "min_us": 1.90625,
+          "max_us": 2.1171875
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 37.16553099551271,
+        "median": 37.125
+      }
+    }
+  },
+  "generated_kat": {
+    "KAT_2_23_Vedak-512.txt": {
+      "sha256": "0845f5c5f580e757a41b65e83de2def60af82ae8d17cb93ab31c91c39c11742f",
+      "records": 3,
+      "exact_equal": true,
+      "archived_sides": [
+        "installed",
+        "candidate"
+      ]
+    },
+    "KAT_2_12_Vedak-512.txt": {
+      "sha256": "6fd3775717bb2ecd7cdee333b997e8162906263c3f2f719f7ac41f5d40ac3b06",
+      "records": 4097,
+      "exact_equal": true,
+      "archived_sides": [
+        "installed",
+        "candidate"
+      ]
+    }
+  },
+  "kat_scope": "Complete generated KAT parity; submitted-vector comparison not performed.",
+  "reference_sha256": {
+    "benchmarks/ngcc/aarch64/comparison.csv": "dcc15b9fcb0c48aff64e86bdc5dcaf9b54519f24eead013583a7c7c3929b9b64",
+    "benchmarks/ngcc/aarch64/COMPARISON.md": "ef45b984f61f2f4d8b35ed7584368f2d37e4bfdc77badb373cb6c230f6265172",
+    "benchmarks/data/aarch64/performance.json": "5b30a9d277a365a80f6fc1cf738e84d54a113590b655595d3cdb3b91e772b0e1"
+  },
+  "reference_bytes_equal": true,
+  "parent_module": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r04/vedak512-parent-build/build/modules/hash-27/lib/libVedak-512.so",
+    "sha256": "adbfcc9ca520990df1b0993d556106405feda69acfcc9b77750b3404f17a7ffc"
+  },
+  "line_ending_equivalence": {
+    "vendor/ngcc-opt-aarch64/hash-27/glue/Vedak-512/CryptHash_AlgorithmInstance.c": {
+      "accepted_sha256": "0cadaf55c5f3f6b9e2516d5dc0ad094b1f823bf774282193bb3afe70ee9bd930",
+      "parent_sha256": "97ad0dfe0c550af408825e26140f40319ef56c26666a54ed31516af3e238d8e7",
+      "difference": "CRLF normalized to LF only"
+    }
+  },
+  "accepted_source_inputs_sha256": {
+    "vendor/ngcc-opt-aarch64/hash-27/glue/Vedak-512/CryptHash_AlgorithmInstance.c": "0cadaf55c5f3f6b9e2516d5dc0ad094b1f823bf774282193bb3afe70ee9bd930",
+    "vendor/ngcc-opt-aarch64/hash-27/asm/sbox.S": "186e31fe397986362f26e66858a1a97f8008dabcc41c3fffe023a77644ede6d8",
+    "vendor/ngcc-opt-aarch64/hash-27/implementation.json": "3e417385871b28911763970e97286e40b3662224a325ef8d5154906a618f422f"
+  },
+  "parent_source_inputs_sha256": {
+    "vendor/ngcc-opt-aarch64/hash-27/glue/Vedak-512/CryptHash_AlgorithmInstance.c": "97ad0dfe0c550af408825e26140f40319ef56c26666a54ed31516af3e238d8e7",
+    "vendor/ngcc-opt-aarch64/hash-27/asm/sbox.S": "186e31fe397986362f26e66858a1a97f8008dabcc41c3fffe023a77644ede6d8",
+    "vendor/ngcc-opt-aarch64/hash-27/implementation.json": "3e417385871b28911763970e97286e40b3662224a325ef8d5154906a618f422f"
+  },
+  "full_cache_proof": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04",
+    "result_sha256": "9684d1d6edd848fd732c115e4965aabd75f8e86df2c7dd1f773dc2d522a0617a",
+    "proof_manifest_sha256": "64c6a9336dbf932cabca40c496d76b0faceb4bd68ba622f8e2d2d93e932428c1",
+    "source_manifest_sha256": "c843f942a4a42d69d55e6677e4ea18c54b0798fcc6a8e23e44f40444d45c393c"
+  },
+  "cache_only_identities": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/dependency-snapshot/Library/Developer/CommandLineTools/usr/bin/clang": "1220c0afafa12a6ae599d097ee7cf8b87c6b4d8e3fbb9783cee6b319a80683ba",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/dependency-snapshot/Library/Developer/CommandLineTools/usr/bin/ld": "765e5fa4e30980ddf2803c8a973b20fcc63e403098d2dd9b6cefa38e0cde3c2e",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/dependency-snapshot/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/bin/python3.12": "c4e9f06cb179ae4b3728c748990fbbef7f30580ea42c0eb9c702ebc7c7861c89",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/frozen.tar": "9aa1fb552f113cc3fcb45449859b5d9c37f08b3fc0cc9134747ec48648870eb0",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/dependency-snapshot/opt/homebrew/Cellar/openssl@3/3.6.5/lib/libcrypto.3.dylib": "31180b62269748133aaa870deedce8037a9b51547887c6c0be56a58e3a6a9a4a",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/timing-runner": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/dependency-snapshot/usr/bin/clang": "179301dcb41ea78accc3fa0048a7e6f6710d891945a751a34addd622020c1818",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/dependency-snapshot/usr/bin/otool": "179301dcb41ea78accc3fa0048a7e6f6710d891945a751a34addd622020c1818",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/candidate/build/modules/hash-27/lib/libVedak-512.so": "d245bee0ad24174f61c0e160bb5fb01d72f3a18afe31298dcca002b3acacc3f8",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/installed/build/modules/hash-27/lib/libVedak-512.so": "b8cd75c3d7bac5c9112349512015f6833b618abe4350c930e8392e776e55cb5f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/kat": "8616b53e33bc9ee64252b6e9154e2e504fbb5a4795c4c390a34699fb622a110e",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/oracle": "afaf8109e3e1e780acfb2503942f93a2a083566836fc2999c9432fa82fbf238b",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/oracle-r1": "ce6dbca29ba7b9498aedb84d3ad4ef9450b2f7704bd8a154135943ace90cd678",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/oracle-san": "0dd60b0d3b5e8c771aa0595ff2e2fc868634354a8e3ff85140c7c572ed5f9e0b",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/oracle-san-r1": "d35a52b469bd5bd374cbe0e10568aa3809a96167cda56b36fd1853518a40935c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/runner-provenance/timing-runner": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/runner-provenance/unit-0.o": "f16d4856338fda380f7a9bf76e5a6531d26f7504d0bcdb51fb932bac55ece305",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/runner-provenance/unit-1.o": "0a3de6f5303f3daec61a9d65a4e3f3a4687b58c0eb92fc7069237024d170179c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/runner-provenance/unit-2.o": "d0ed5fb88aaf7b302a0338968a33bf830c6d3e8463bf64d94641c690af420dd7",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/runner-provenance/unit-3.o": "a257a87d59eeebe7db78b71b16c3a6f60b8f5c94edfbf2a5446647c78923723a",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/runner-provenance/unit-4.o": "a254e6340ea27435e74302076d2a9ebe3cca9b98eee0aae26650ea96ab0506e7",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r04/vedak512-parent-build/build/modules/hash-27/lib/libVedak-512.so": "adbfcc9ca520990df1b0993d556106405feda69acfcc9b77750b3404f17a7ffc"
+  },
+  "published_table_sha256": "404279453c87ae209f142542976781052320166250e345da936d8f5879bc4606"
+}
