@@ -12,7 +12,8 @@
     "GreatWall512s"
   ],
   "required_features": [
-    "FEAT_SHA3"
+    "FEAT_SHA3",
+    "FEAT_AES"
   ],
   "assembly": [
     "asm/sm3.S"
@@ -21,7 +22,8 @@
     "GreatWall128f": {
       "replace": {
         "src/GreatWall128f/drng.c": "glue/GreatWall128f/drng.c",
-        "src/GreatWall128f/auxfunc.c": "glue/GreatWall128f/auxfunc.c"
+        "src/GreatWall128f/auxfunc.c": "glue/GreatWall128f/auxfunc.c",
+        "src/GreatWall128f/aes_impl.c": "glue/GreatWall128f/aes_impl.c"
       },
       "add": [],
       "include_dirs": [],
