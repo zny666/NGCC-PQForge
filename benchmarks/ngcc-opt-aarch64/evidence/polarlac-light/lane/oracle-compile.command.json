@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-breadth-r06/candidate/project/vendor/ngcc/kem-30/Implementations/Reference_Implementation/x86/POLARLAC-Light",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-breadth-r06/oracle.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-breadth-r06/candidate/project/vendor/ngcc-opt-aarch64/kem-30/glue/ntt.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-breadth-r06/candidate/project/vendor/ngcc-opt-aarch64/kem-30/asm/butterfly.S",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-breadth-r06/oracle"
+  ],
+  "admission_argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-breadth-r06/candidate/project/vendor/ngcc/kem-30/Implementations/Reference_Implementation/x86/POLARLAC-Light",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-breadth-r06/oracle.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-breadth-r06/candidate/project/vendor/ngcc-opt-aarch64/kem-30/glue/ntt.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-breadth-r06/candidate/project/vendor/ngcc-opt-aarch64/kem-30/asm/butterfly.S",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-breadth-r06/oracle"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-breadth-r06"
+}

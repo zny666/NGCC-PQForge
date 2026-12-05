@@ -1,0 +1,16 @@
+library     = /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/installed/prefix/lib/pqforge/modules/kem-40/lib/libyuanyang-512.so
+id          = kem-40
+type        = kem
+algorithm   = YuanYang.KEM
+instance    = YuanYang-KEM
+variant     = Reference_Implementation
+source_dir  = Implementations/Reference_Implementation/yuanyang-512
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+pk_len      = 736
+sk_len      = 1536
+ct_len      = 656
+ss_len      = 16
+timing  keygen 0.067 ms  enc 0.031 ms  dec 0.044 ms (avg over 100)
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/kat-installed/KAT_KEM_YuanYang-KEM.txt (612590 bytes)
+RESULT kem-40 YuanYang-KEM NOKAT no reference file /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/installed/project/vendor/ngcc/kem-40/KAT/KAT_KEM_YuanYang-KEM.txt

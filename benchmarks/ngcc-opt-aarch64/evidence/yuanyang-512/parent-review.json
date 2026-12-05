@@ -1,0 +1,244 @@
+{
+  "candidate_id": "kem-40",
+  "parameter": "yuanyang-512",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 67.82965555555555,
+          "median_us": 65.938,
+          "stdev_us": 5.524280379514208,
+          "p95_us": 79.025,
+          "min_us": 58.042,
+          "max_us": 90.416
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 32.600455555555556,
+          "median_us": 32.229,
+          "stdev_us": 3.318318296701993,
+          "p95_us": 35.531400000000005,
+          "min_us": 27.625,
+          "max_us": 54.875
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 44.835722222222216,
+          "median_us": 44.917,
+          "stdev_us": 2.446415727290965,
+          "p95_us": 47.5231,
+          "min_us": 39.167,
+          "max_us": 58.166
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 145.26583333333335,
+          "median_us": 145.354,
+          "stdev_us": 9.019067200889308,
+          "p95_us": 158.94764999999998,
+          "min_us": 128.458,
+          "max_us": 193.708
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 66.96155555555556,
+          "median_us": 64.8545,
+          "stdev_us": 5.669160588462614,
+          "p95_us": 78.8106,
+          "min_us": 56.084,
+          "max_us": 87.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 32.97957777777778,
+          "median_us": 32.8545,
+          "stdev_us": 2.0732989994387343,
+          "p95_us": 34.927299999999995,
+          "min_us": 28.667,
+          "max_us": 47.625
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 42.94538888888889,
+          "median_us": 42.7915,
+          "stdev_us": 1.8682912982605404,
+          "p95_us": 46.40365,
+          "min_us": 36.958,
+          "max_us": 50.458
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 142.88652222222223,
+          "median_us": 142.27,
+          "stdev_us": 7.124436165709951,
+          "p95_us": 154.5144,
+          "min_us": 124.958,
+          "max_us": 174.708
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 1.6379013953346178,
+        "median": 2.1217166366250706
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 68.54444444444444,
+          "median_us": 67.0,
+          "stdev_us": 5.7556247254338055,
+          "p95_us": 79.55,
+          "min_us": 59.0,
+          "max_us": 92.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 32.94444444444444,
+          "median_us": 33.0,
+          "stdev_us": 3.3632552152559456,
+          "p95_us": 36.55,
+          "min_us": 28.0,
+          "max_us": 55.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 44.94444444444444,
+          "median_us": 45.0,
+          "stdev_us": 2.6873031095313533,
+          "p95_us": 48.0,
+          "min_us": 39.0,
+          "max_us": 60.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 146.43333333333334,
+          "median_us": 146.0,
+          "stdev_us": 9.347294266918077,
+          "p95_us": 159.55,
+          "min_us": 130.0,
+          "max_us": 197.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 67.62222222222222,
+          "median_us": 66.0,
+          "stdev_us": 5.993587917920092,
+          "p95_us": 79.55,
+          "min_us": 56.0,
+          "max_us": 88.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 33.28888888888889,
+          "median_us": 33.0,
+          "stdev_us": 2.1476113956246206,
+          "p95_us": 36.0,
+          "min_us": 29.0,
+          "max_us": 48.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 43.22222222222222,
+          "median_us": 43.0,
+          "stdev_us": 1.9184367335474526,
+          "p95_us": 47.0,
+          "min_us": 37.0,
+          "max_us": 51.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 144.13333333333335,
+          "median_us": 142.5,
+          "stdev_us": 7.501610314017304,
+          "p95_us": 156.0,
+          "min_us": 126.0,
+          "max_us": 177.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 1.5706806282722363,
+        "median": 2.397260273972601
+      }
+    }
+  },
+  "parent_timing_gate": "PASS",
+  "all_public_checksums_equal": true,
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/formal-installed-0.json": "2b9a75713e1cbe3ab4a77562b3114b982d7316f1bf505b29a53da2ccd95c812d",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/formal-installed-1.json": "97bb12fc2e728a60d52dca84bcefc39c3eb22db19b14029226e245bb9340fc65",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/formal-installed-2.json": "a8d8f1811906964a01287db37194bdb7fe4b43a877a7c5f71240224729526334",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/formal-candidate-0.json": "2a31074cf92dc332841fb11d472cc24f406520263dffde2add8a4c9dbd1091fd",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/formal-candidate-1.json": "85c0e79016e099c625af997efb1a514c3548a1815197775dfb37856c95810775",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/formal-candidate-2.json": "0271a94920c93748ba3a6c50804919a58bc91d85a238c7bbb212c1897cdd08a8"
+  },
+  "p95_method": "linear interpolation at 0.95*(n-1); sample standard deviation",
+  "decision": "PROMOTE",
+  "baseline_HEAD": "fb1d694e4e8101b6a2ab44c3dc97a789a1b67f73",
+  "parent_evidence_gate": "PASS",
+  "parent_source_gate": "PASS",
+  "parent_correctness_gate": "PASS",
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/installed/prefix/lib/pqforge/modules/kem-40/lib/libyuanyang-512.so",
+      "sha256": "ffb2b1f0b74bfbfeeb30702a911f01d8202117b64b019b39effd7bdfd1628408"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/candidate/build/modules/kem-40/lib/libyuanyang-512.so",
+      "sha256": "2c502571463283881fbd439bb8c2034c524f92664b03d61e89075c1997f8bec9"
+    }
+  },
+  "result_sha256": "49ab56227f3b43f89ade254ce70e6964de959e9bb555a6a552d2e3e6585f9c67",
+  "manifest_count": 365,
+  "source_count": 676,
+  "kat_records_per_side": 100,
+  "kat_scope": "100 generated full records exactly equal; frozen official strict manifest matches first10 only.",
+  "kat_sha256": "664ee2cfa1b09b99c32c21cb732232364ab2e359a747816b36eb7a6dc9c5fa18",
+  "official_matched_records": 10,
+  "accepted_build_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/candidate/build/kem-40.build.json",
+  "patch_outputs_sha256": {
+    "vendor/ngcc-opt-aarch64/kem-40/asm/forward.S": "81173de426f3bfb5364bbe36d9f9622cf7cadf9c4d1d04efa62fb500dd3e7e87",
+    "vendor/ngcc-opt-aarch64/kem-40/glue/ntt.c": "d44947e3dfd60b298b5cf1fb898e72267b5ce0a1bc518fa4eca41e1029c1810f",
+    "vendor/ngcc-opt-aarch64/kem-40/implementation.json": "3bdcfb155571d8872384f46619f15b24807b76acde5e1b746b067c67f09fa9b1"
+  },
+  "source_review": "Exact original NTT tokens except one declaration and ht>=4 forward leaf calls; original scalar ht1/2, assertions, inverse, pointwise alias paths and other functions retained.",
+  "limitations": [
+    "Official frozen KAT manifest covers 10 records; these match strict canonical hash. 100 generated full records per side exact equal, no claim of 100 submitted official vectors.",
+    "ASAN/UBSAN instrument the C oracle and glue only; assembly uninstrumented. Guard bytes and protected page boundaries directly exercise assembly memory accesses. Complete API libraries ordinary O2, not sanitizer builds.",
+    "Dynamic ABI sentinel not run; static caller-saved register and full library disassembly audit provided.",
+    "No NULL pointers or physically short allocations tested; full-sized safe buffers and changed length claims tested.",
+    "Public checksum equality binds only public outputs; direct API and KAT bind all secrets and full DRNG state.",
+    "No cross-OS build or big-endian claim; tested arm64 macOS. libSystem runtime resides in dyld cache; SDK stub and OS/build identities retained.",
+    "Reference make argv reconstructed explicitly from preserved unchanged builder/flags/selection; its full original stdout+stderr combined build log and exit retained.",
+    "Single shared-budget formal campaign only; no exclusive retiming or repeated timing selection."
+  ],
+  "parent_native_receipt": {
+    "argv": [
+      "/opt/homebrew/bin/python3.12",
+      "-B",
+      "/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py",
+      "/opt/homebrew/bin/python3.12",
+      "-B",
+      "parent_yuanyang.py"
+    ],
+    "cwd": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06",
+    "exit": 0,
+    "exit_evidence": "Observed foreground Shell exit0 or automatic background completion exit0",
+    "log": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/yuanyang512-parent-api.log",
+    "log_sha256": "bcc2c4afde93163b4cdcb421d242af9f50b331315f3da6d0e60d529f0222d786",
+    "result": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/yuanyang512-parent-api.json",
+    "result_sha256": "52fe2a97d23cda9ab162239a0aec438abc858ebd76568ff0b5db1837273c20ba",
+    "script_sha256": "14fd006131b1433234603b59203d4c46a0747ac5e7b1f70b2cb013bb4259fcac",
+    "retiming": false
+  },
+  "normalized_flags": {
+    "compile_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "assembly_flags": "-O2 -fPIC -march=armv8.4-a+crypto+sha3"
+  }
+}

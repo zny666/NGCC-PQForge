@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+  "architecture": "arm64",
+  "selection": {
+    "schema": 1,
+    "candidates": [
+      {
+        "id": "sign-31",
+        "parameters": [
+          "TSUOV_128"
+        ],
+        "backends": [
+          "reference"
+        ]
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "sign-31",
+      "path": "sign-31/lib/libTSUOV_128.so",
+      "sha256": "6ecdb7b6b5f4f15922037737f82ffa021ef24fce4241b11fe5b82dcbdd1b8ffa"
+    }
+  ]
+}

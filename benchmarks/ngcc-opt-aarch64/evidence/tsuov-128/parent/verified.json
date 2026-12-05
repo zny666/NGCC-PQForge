@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "source_inputs_equal_accepted": true,
+  "source_tokens_equal_accepted": true,
+  "line_ending_equivalence": {},
+  "normal_flags_equal": true,
+  "normalized_flags": {
+    "compile_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "assembly_flags": "-O2 -fPIC -march=armv8.4-a+crypto+sha3"
+  },
+  "reference_and_adapted_api_sha256": {
+    "vendor/ngcc/sign-31/Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128/tsuov_params.h": "2c4b69f645a3d9dd436f82a4c02a959f083c6c8151572987a9ccb131a7225b18",
+    "vendor/ngcc/sign-31/Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc/sign-31/Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128/Fql.h": "5ca938da60a1b8ea9aed42b1d04e1b80b40608ff7e4cdb8ee2efb29434e7f5e3",
+    "vendor/ngcc/sign-31/Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128/tsuov_core.h": "2611c1d9d98dc47f9e199d8f10bfe2160f52cf160dda95b7d85fe6e7680e5d64",
+    "vendor/ngcc/sign-31/Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc/sign-31/Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128/mgf.c": "90f2559ac8048083623294511ce1e21472b13670dede8038c9dc2cde22753f62",
+    "vendor/ngcc/sign-31/Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128/KAT_SIG.c": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd",
+    "vendor/ngcc/sign-31/Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128/SIG_AlgorithmInstance.c": "b46201341ba4679260de3e432926dc49f0a27cda66c1affcdd2a3f1de3bea7e3",
+    "vendor/ngcc/sign-31/Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "vendor/ngcc/sign-31/Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128/mgf.h": "97ac16685cbeee482101eae0a26f6389cb0018ae9fbbd8f78f59042306c65cd6",
+    "vendor/ngcc/sign-31/Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+    "vendor/ngcc/sign-31/Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128/tsuov_core.c": "9333fec0d3eb6195edcbc6ebcf85c844d7afe8a9a813ecad330fbb7a9c78da99",
+    "vendor/ngcc/sign-31/Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128/Fql.c": "2b09e5d0b6f92f438a0d1dff10aeb22690d20388efe758a6fe16c4168ab84141",
+    "vendor/ngcc/sign-31/Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128/SIG_AlgorithmInstance.h": "4611e1abc6fcb3365a73842c2912a7ea7cd02dcaa32b9d06126d227ce775d538",
+    "adapted-api/link_hash.h": "61041b210eb1dc349849d93fd4d442a31a39f1f905cd24b619b01595a21d5627",
+    "adapted-api/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "adapted-api/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "adapted-api/link_common.h": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+    "adapted-api/link_shim.c": "98f6a0e0d0a4b59915ab6972927cdf71dee0ada0409c435f8485978378e0193a",
+    "adapted-api/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "adapted-api/ngcc_kat.c": "9bcdfa30bfca83007e71d78a82f199cdba9d8b98ed9d6f655ddc31c10bcc924c",
+    "adapted-api/link_kem.h": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+    "adapted-api/link_sig.h": "662f22e91e46fe015e7a2fdb3275b05dec455ea8c417ae557bb434e9aaa46271",
+    "adapted-api/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+    "adapted-api/link_kex.h": "892487658082900af3173cbf4c771bc78345a56f1115f83842abdab20b1407c6",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.c": "2c38170c6daa581334c83df4a6a0ecbea68d79b61c2ddf175c03eab3d0ef01b5",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/KAT_CryptHash.c": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.h": "bb13459ace3aa864539fb4d9b7aab625bae7cfd6b464fcf81bb37a8d3702bafd",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEM.c": "62e33b3557c1d7bdb1f16fea4ffa050829a502c4edd0104813a0192fada4213d",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.c": "17b255c027e2d2ed33200222a4b56186a105fca09c684d5fac0cbf5e0d5b6750",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEX.c": "ea58379cd73c1d169ee8570d526e04eefc27d2e4bf63d6043deb71d3a6391596",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_SIG.c": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.c": "0a6294fccb231c080a7f0102ac00f1263a0a252be1f0101775e3649a93744524",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.c": "d2e9e4a7ae9ae01101953d4f6eb38e1ae8a87d879ee0673310113ed7f6c20b00",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.h": "f7e24df32003cf4a951cd84d64b3424883d162818973798d8c562e5a89bacd21",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.h": "2387de60af5e25f0ecb2dc1e17da8465f2fef94772eef286eadcc80bf8ddb0a4",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.h": "cd2c80aab4bb11042734674237aa746e104332a73fd0fa3759578717e7465023"
+  },
+  "exports_equal": true,
+  "undefined_symbols_equal": true,
+  "native_dependencies_equal": true,
+  "build_receipt": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/tsuov128-parent-build/build/sign-31.build.json",
+    "sha256": "177a14595b25cc67b4b59ffd1536cc33c68f08ad95e6f412dfdb331ff881ce35"
+  },
+  "module": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/tsuov128-parent-build/build/modules/sign-31/lib/libTSUOV_128.so",
+    "sha256": "dd17c6d8af675cec29d98af4ea748d889c06c5ba1e573024539cd5becaed6935"
+  },
+  "independent_api_checks": 202,
+  "independent_integer_checks": 320,
+  "commands": [
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py",
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/parent_signature_api.py",
+        "tsuov128",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/tsuov128-parent-build/build/modules/sign-31/lib/libTSUOV_128.so",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/tsuov128-parent-build/public-api.json"
+      ],
+      "exit": 0,
+      "log": "public-api-output.txt",
+      "sha256": "0a4ffa9d8ad33da58f4914f8066a816f4509ac5451bb49878bcfae5a938556a4"
+    },
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/tsuov128-parent-build/build/modules/sign-31/lib/libTSUOV_128.so"
+      ],
+      "exit": 0,
+      "log": "parent-symbols.txt",
+      "sha256": "ea607ed884606dc5c32b715505babf4142e6ce093920511ec6dac6ea3f9d4752"
+    },
+    {
+      "argv": [
+        "otool",
+        "-L",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/tsuov128-parent-build/build/modules/sign-31/lib/libTSUOV_128.so"
+      ],
+      "exit": 0,
+      "log": "parent-dependencies.txt",
+      "sha256": "2679341638704b25e159ade51e343ce5a6b17ab3a1b2aaee6f6e6a99902bf061"
+    },
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov128-breadth-r06/candidate/build/modules/sign-31/lib/libTSUOV_128.so"
+      ],
+      "exit": 0,
+      "log": "candidate-symbols.txt",
+      "sha256": "d2985fa4cb7e73c97b4132f3802274c6f548f32f28364226942ee2dde55e43d6"
+    },
+    {
+      "argv": [
+        "otool",
+        "-L",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov128-breadth-r06/candidate/build/modules/sign-31/lib/libTSUOV_128.so"
+      ],
+      "exit": 0,
+      "log": "candidate-dependencies.txt",
+      "sha256": "f0a47d98f13d3221000ea4a734b9f7931b09318d1e711a17e7aa7a24f3114c55"
+    }
+  ]
+}

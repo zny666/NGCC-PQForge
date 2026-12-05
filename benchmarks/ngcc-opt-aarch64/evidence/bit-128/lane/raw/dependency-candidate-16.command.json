@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-fPIC",
+    "-march=armv8.4-a+crypto+sha3",
+    "-DBIT_IMPL_AVX=0",
+    "-Isrc/BiT-128",
+    "-I../api",
+    "-Isrc/BiT-128/../../common",
+    "-M",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/candidate/project/vendor/ngcc-opt-aarch64/sign-02/asm/butterfly.S"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/candidate/work/sign-02"
+}

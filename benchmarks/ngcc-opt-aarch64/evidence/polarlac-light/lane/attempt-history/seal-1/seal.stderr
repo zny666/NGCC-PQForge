@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-breadth-r06/seal.py", line 88, in <module>
+    item["dependencies"] = [snapshot(Path(item["cwd"]) / word) for word in words]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-breadth-r06/seal.py", line 20, in snapshot
+    p = p.resolve(strict=True)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1240, in resolve
+    s = self._flavour.realpath(self, strict=strict)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 424, in realpath
+  File "<frozen posixpath>", line 468, in _joinrealpath
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-breadth-r06/proof:'

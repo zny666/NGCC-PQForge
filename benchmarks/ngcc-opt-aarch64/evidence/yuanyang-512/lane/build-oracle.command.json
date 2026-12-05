@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-g",
+    "-std=gnu11",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/candidate/project/vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-512",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/oracle.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/forward.S",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/oracle"
+  ],
+  "execution_argv": [
+    "clang",
+    "-O2",
+    "-g",
+    "-std=gnu11",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/candidate/project/vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-512",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/oracle.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/forward.S",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/oracle"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06",
+  "jobs": 1,
+  "math_threads": 1,
+  "shared_budget": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/selected-release-three-worker/slots"
+}

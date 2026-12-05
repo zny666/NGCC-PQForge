@@ -1,0 +1,421 @@
+{
+  "candidate_id": "sign-02",
+  "parameter": "BiT-128",
+  "decision": "PROMOTE",
+  "rows": [
+    {
+      "category": "sign",
+      "candidate_id": "sign-02",
+      "algorithm": "BiT",
+      "parameter": "BiT-128",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "keygen",
+      "samples": "90",
+      "mean_us": "40.521767",
+      "median_us": "31.625000",
+      "p95_us": "73.102050",
+      "stdev_us": "13.421641",
+      "min_us": "29.875000",
+      "max_us": "82.583000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-02",
+      "algorithm": "BiT",
+      "parameter": "BiT-128",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "sign",
+      "samples": "90",
+      "mean_us": "132.793611",
+      "median_us": "95.146000",
+      "p95_us": "242.131250",
+      "stdev_us": "53.106616",
+      "min_us": "89.917000",
+      "max_us": "251.292000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-02",
+      "algorithm": "BiT",
+      "parameter": "BiT-128",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "verify",
+      "samples": "90",
+      "mean_us": "26.311578",
+      "median_us": "26.312500",
+      "p95_us": "27.125000",
+      "stdev_us": "0.517505",
+      "min_us": "25.416000",
+      "max_us": "28.792000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-02",
+      "algorithm": "BiT",
+      "parameter": "BiT-128",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "199.626956",
+      "median_us": "173.833500",
+      "p95_us": "313.485200",
+      "stdev_us": "54.851655",
+      "min_us": "147.334000",
+      "max_us": "330.750000"
+    }
+  ],
+  "source_table_sha256": "9140d0a477c6318b5c3275fde9938be97a3df83501626b48ed1c4122ba7bb10a",
+  "preserved_rows": 2058,
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 41.98975555555556,
+          "median_us": 35.5,
+          "stdev_us": 13.246291113993161,
+          "p95_us": 73.8852,
+          "min_us": 28.084,
+          "max_us": 78.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 135.544,
+          "median_us": 97.292,
+          "stdev_us": 54.65284916696856,
+          "p95_us": 245.82704999999999,
+          "min_us": 83.625,
+          "max_us": 270.292
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 28.465233333333334,
+          "median_us": 28.2915,
+          "stdev_us": 2.339913587427795,
+          "p95_us": 29.5272,
+          "min_us": 24.75,
+          "max_us": 49.125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 205.99898888888887,
+          "median_us": 179.9175,
+          "stdev_us": 56.59195069108633,
+          "p95_us": 321.91165,
+          "min_us": 136.792,
+          "max_us": 343.626
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 40.52176666666667,
+          "median_us": 31.625,
+          "stdev_us": 13.4216411420118,
+          "p95_us": 73.10205,
+          "min_us": 29.875,
+          "max_us": 82.583
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 132.79361111111112,
+          "median_us": 95.146,
+          "stdev_us": 53.1066156914125,
+          "p95_us": 242.13125,
+          "min_us": 89.917,
+          "max_us": 251.292
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 26.311577777777778,
+          "median_us": 26.3125,
+          "stdev_us": 0.5175052293667887,
+          "p95_us": 27.125,
+          "min_us": 25.416,
+          "max_us": 28.792
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 199.62695555555555,
+          "median_us": 173.8335,
+          "stdev_us": 54.85165511271965,
+          "p95_us": 313.4852,
+          "min_us": 147.334,
+          "max_us": 330.75
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 3.0932352472711644,
+        "median": 3.381549877026968
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 42.51111111111111,
+          "median_us": 36.0,
+          "stdev_us": 13.127930978843102,
+          "p95_us": 73.64999999999999,
+          "min_us": 31.0,
+          "max_us": 79.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 135.72222222222223,
+          "median_us": 98.0,
+          "stdev_us": 54.28555952124222,
+          "p95_us": 246.55,
+          "min_us": 85.0,
+          "max_us": 263.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 28.588888888888892,
+          "median_us": 28.0,
+          "stdev_us": 1.6886564331779743,
+          "p95_us": 30.0,
+          "min_us": 25.0,
+          "max_us": 42.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 206.82222222222222,
+          "median_us": 180.5,
+          "stdev_us": 56.22598419216003,
+          "p95_us": 323.65,
+          "min_us": 141.0,
+          "max_us": 337.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 41.144444444444446,
+          "median_us": 33.0,
+          "stdev_us": 13.422738640427982,
+          "p95_us": 74.55,
+          "min_us": 30.0,
+          "max_us": 83.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 133.06666666666666,
+          "median_us": 95.0,
+          "stdev_us": 53.243304163079955,
+          "p95_us": 242.65,
+          "min_us": 90.0,
+          "max_us": 252.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 26.622222222222224,
+          "median_us": 27.0,
+          "stdev_us": 0.772821734430709,
+          "p95_us": 28.0,
+          "min_us": 25.0,
+          "max_us": 29.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 200.83333333333334,
+          "median_us": 176.0,
+          "stdev_us": 55.08038048712755,
+          "p95_us": 315.1,
+          "min_us": 148.0,
+          "max_us": 332.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 2.8956699258622542,
+        "median": 2.4930747922437657
+      }
+    }
+  },
+  "baseline_head": "fb1d694e4e8101b6a2ab44c3dc97a789a1b67f73",
+  "kat_records_per_side": 100,
+  "kat_sha256": "469f4ff4623f023ab8ea83dff6fe416dce67fb29a2e302308518b927d799c59e",
+  "kat_scope": "Complete generated KAT parity; submitted official vectors not compared.",
+  "reference_bytes_equal": true,
+  "sealed_result_sha256": "16dfadfd524054d8d85a1e9cf3339976374f507cd014fdc449ddb4bf4c706a6a",
+  "full_cache_proof": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed",
+  "cache_only_identities": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed/libraries/candidate/libBiT-128.so": "9e021922eaf4d1ec9153cb3161f4ce51760caf06802839ce67d5bab0a7681544",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed/libraries/installed/libBiT-128.so": "5d6c02744b54cf3e415a2d49f7209fb9e8916127257a671c154ccc78bc9c93eb",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed/libraries/timing-runner": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed/raw/api-parity": "fe20d329d04b9bbe8c42e2eb12d533f3b5905fc1e4710c11b7c3ee10a4df3d40",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed/raw/api-parity-sanitized": "90be9d9f958e9e1af0ce9f19d72fd6f7aba89ceb09392e25ba383bf360828eb9",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed/raw/api-transcript-sanitized-r1.bin": "d6b4afbd0290283489135fe5a9b34082d98eb65e4e4d00b959809c05666f292f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed/raw/api-transcript.bin": "d6b4afbd0290283489135fe5a9b34082d98eb65e4e4d00b959809c05666f292f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed/raw/ngcc_kat": "cb4aeb4c607b16282f7db603b8cc975b24e4787eff56260666acec97f3ea57af",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed/raw/oracle-asan-ubsan": "1c25d23ed10efba0d607981cb169400d0e376aee47b9237b795db97ed8a8c290",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed/raw/oracle-plain": "e5de24b83502992e6f6f420f24d103ee3aad904efc019e240e7e2f2e60f0ecbc",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed/source/external-libraries/opt/homebrew/opt/openssl@3/lib/libcrypto.3.dylib": "31180b62269748133aaa870deedce8037a9b51547887c6c0be56a58e3a6a9a4a",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed/source/frozen-head.tar": "f6ab8bc4e608c0cc50627715077440c43492a97728eb22621626478f99f56d16",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/bit128-parent-build/build/modules/sign-02/lib/libBiT-128.so": "4df19cf0cb89cd990cbb41795bdb2b7c08511231dd52cc87d7c8106b1d79055f"
+  },
+  "parent_verification": {
+    "status": "PASS",
+    "source_inputs_equal_accepted": true,
+    "source_tokens_equal_accepted": true,
+    "line_ending_equivalence": {},
+    "normal_flags_equal": true,
+    "normalized_flags": {
+      "compile_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+      "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+      "assembly_flags": "-O2 -fPIC -march=armv8.4-a+crypto+sha3"
+    },
+    "reference_and_adapted_api_sha256": {
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/fips202.h": "4902455e1d5ab1bb6077c9c31611180ca56ece13ebe97627ed0f8d7f3c32b189",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/ntt.c": "39faa3f46bfa1197a5d6e177a601bf5de7ac8f64f06efc4a5e44602216cd43ad",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/align.h": "82143004e35412156c4fccb0e337f8d9f7d07041015033e5a17cae8fc1ce9f26",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/poly.c": "add10cf6843a9f668959d64faeffdcf6a0e4620a76642142641893f2f40deba7",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/params.h": "c9e62e98e0cb8d652a8dec7e75764ad207e84307f322191e0b8c57ecfaa7acc2",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/polyvec.h": "0eb4f4a335e73af7ac85c681bd6fc31aecad3bac5169f975a4eeb0841b2bc4de",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/precomp.h": "cda40856c4986b3e93218d9ee5462e07c9aed29e8d4e333ed732fd31cf25fe3c",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/parabola.c": "f128d9e57ffbdd0bed51e7c60a1cc5870ecdc05425df7b9e77e3b0402e5bcc34",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/endian.h": "5871521b4b9af4b94471543846b5a1b0493c5f2c9db462871e9568a0a7cc5a33",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/KAT_SIG.c": "9a60d7111f3af24234c9d70a801d2c8d7e5ae4362c06ef63650df15aa8855bb4",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/SIG_AlgorithmInstance.c": "aa6ebe67cf843277da05847431aff391ac8ffa6cb837a472e9d7d72aed159b27",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/packing.h": "c494160ec4024c2f54f2ae67fe330b35b0c7a0a934eb3f7e6abe62e00b4693b3",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/sign.c": "5c874b218369981ceeee2ce29439eefa53499eab0a05abec72c30ea44dcb8fd8",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/sample.c": "5fa0ce1dc77b2cf2aa51e1e84a0707cb036f2068281bde74097e6e8f1a9885d6",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/symmetric.h": "5a8c0391239b9cf641ab4f937899b2c7f3f9d56fcc9d35c93c8c6d711787fd8a",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/ntt.h": "da41a198944d9b29b0b8b14920548546b4843165659909be142093f337333945",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/fips202.c": "242b9de1b9ed3781a0f56d22e7f470d6f21771d38aef47434b47dd03b37060aa",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/reduce.h": "c16ac0a4f8602f11e90a300648b6359dfde1eaeb87c80c38343a3710be22afa0",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/precomp.c": "8bab2c12a474237a0be3f46cbf96a165e4c8090aab302623795c560ca94760cc",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/polyvec.c": "57348ba7ab35dbc118d562aef0dc46813d9e9ed757a4ed40f2f6d86961040134",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/poly.h": "58f31a916001b2c6ba1cbe2efd06b6293aaaa1ea6983df113fb62e1a3db547bc",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/auxfunc.c": "fa589e0c1b2d3942ecf002c2403c0f6546f3ede90c64993f4a34b931810734bc",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/spectral.h": "6591cbf88fff6509928e711f320ae44ae1faf9d3f5e281e01c42826efa67cfdc",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/parabola.h": "5a1d7af58c90192946793ecf215eedafc0ae3697beb0e5130e3462f0f46db921",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/symmetric.c": "c207ae25fc88cd2f6d6c40fdfb16a3014f3c012c5eed564c694f0d048e28aeee",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/sample.h": "178de1963e662dc0e44eeacc3b5165bf6d92400d242842999707cf38081bdecc",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/sign.h": "f146ef4e68ba8d36ab286612b724bbd00efdc920ce726ac3d72b69c1120e570d",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/rans_model.h": "6ed23b3be3478f10d8150695f0a3a24565677614166dc76a42d2665fd9858945",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/SIG_AlgorithmInstance.h": "2f441aab8bb3715c1901fa381bd1523dbeb16ee0287c4398978dd78390bff37e",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/packing.c": "20904137f1556412b514b2b9a77d76aab0f3a4e79055d0ca61b6294e3da98eee",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/test/cpucycles.c": "31cc4c16b1e896b2cf7cc154aa21430329c0047cf9898a1865f9bfe9904f25e4",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/test/api_input_checks.h": "cf36b840a772cae0cad6c90b1346b9c26e75f4e6de38e61d34bdabf4d278c25a",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/test/test_common.h": "33886e787be39b3be9114d35dd2e6906d90db3134b99f40758a9f39d4f7c5408",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/test/test_correctness.c": "37ca9c80d3fa866b8be80945cad6226a4ce45309b8a2249a2b79562a75216a4d",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/test/joint_l2_bound_test.h": "0a1af8aae1a82bfaf32456e8e7e836388263febc089c3eaf18e267a9209bbe18",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/test/public_key_encoding_test.h": "63c2c4078a5a08d4d865d0619234b561e38986682a8f9a3cc3b5d073922f38fa",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/test/test_precomp.c": "70c524a6687dc099e4c10c7bdb527c5c901cc8625df0ad9b60cc1d5300926c35",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/test/speed_print.c": "006db7ec4632b3c4f438acc3ce9bb3f42d949c1e43f83f6dfc55cfdb46da9d31",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/test/cpucycles.h": "7f1e2b68cf3e3c76076364af3c5350de61442450c477aec809da8de10e131838",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/test/speed_print.h": "ed182468b2eebefb0e39a583af62693a9897b6e570fa866d182870228fbf8281",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/test/test_speed.c": "c8e07aa03f0e98698795540ddb67ff34040c4fff5a7d7b5effa588d130bc78f2",
+      "vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128/test/secret_encoding_test.h": "7bd75fc34f35fae9b6ea8a82d0572a0d40344b4e26e777985fbffe02bb1af41b",
+      "adapted-api/link_hash.h": "61041b210eb1dc349849d93fd4d442a31a39f1f905cd24b619b01595a21d5627",
+      "adapted-api/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+      "adapted-api/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+      "adapted-api/link_common.h": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+      "adapted-api/link_shim.c": "98f6a0e0d0a4b59915ab6972927cdf71dee0ada0409c435f8485978378e0193a",
+      "adapted-api/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "adapted-api/ngcc_kat.c": "9bcdfa30bfca83007e71d78a82f199cdba9d8b98ed9d6f655ddc31c10bcc924c",
+      "adapted-api/link_kem.h": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+      "adapted-api/link_sig.h": "662f22e91e46fe015e7a2fdb3275b05dec455ea8c417ae557bb434e9aaa46271",
+      "adapted-api/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+      "adapted-api/link_kex.h": "892487658082900af3173cbf4c771bc78345a56f1115f83842abdab20b1407c6",
+      "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+      "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.c": "2c38170c6daa581334c83df4a6a0ecbea68d79b61c2ddf175c03eab3d0ef01b5",
+      "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/KAT_CryptHash.c": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+      "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.h": "bb13459ace3aa864539fb4d9b7aab625bae7cfd6b464fcf81bb37a8d3702bafd",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEM.c": "62e33b3557c1d7bdb1f16fea4ffa050829a502c4edd0104813a0192fada4213d",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.c": "17b255c027e2d2ed33200222a4b56186a105fca09c684d5fac0cbf5e0d5b6750",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEX.c": "ea58379cd73c1d169ee8570d526e04eefc27d2e4bf63d6043deb71d3a6391596",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_SIG.c": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.c": "0a6294fccb231c080a7f0102ac00f1263a0a252be1f0101775e3649a93744524",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.c": "d2e9e4a7ae9ae01101953d4f6eb38e1ae8a87d879ee0673310113ed7f6c20b00",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.h": "f7e24df32003cf4a951cd84d64b3424883d162818973798d8c562e5a89bacd21",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.h": "2387de60af5e25f0ecb2dc1e17da8465f2fef94772eef286eadcc80bf8ddb0a4",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.h": "cd2c80aab4bb11042734674237aa746e104332a73fd0fa3759578717e7465023"
+    },
+    "exports_equal": true,
+    "undefined_symbols_equal": true,
+    "native_dependencies_equal": true,
+    "build_receipt": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/bit128-parent-build/build/sign-02.build.json",
+      "sha256": "ffa12b732486e17af32cb17ab6b8344431d3c7420809333ff13f626b1769a91f"
+    },
+    "module": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/bit128-parent-build/build/modules/sign-02/lib/libBiT-128.so",
+      "sha256": "4df19cf0cb89cd990cbb41795bdb2b7c08511231dd52cc87d7c8106b1d79055f"
+    },
+    "independent_api_checks": 202,
+    "independent_integer_checks": 512,
+    "commands": [
+      {
+        "argv": [
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py",
+          "/opt/homebrew/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/parent_signature_api.py",
+          "bit128",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/bit128-parent-build/build/modules/sign-02/lib/libBiT-128.so",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/bit128-parent-build/public-api.json"
+        ],
+        "exit": 0,
+        "log": "public-api-output.txt",
+        "sha256": "d881c3223b069a71073c82bd7f4996524def2a0e47636d73916461459b1e5c3e"
+      },
+      {
+        "argv": [
+          "nm",
+          "-g",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/bit128-parent-build/build/modules/sign-02/lib/libBiT-128.so"
+        ],
+        "exit": 0,
+        "log": "parent-symbols.txt",
+        "sha256": "f740ced56b55a43b852ee5edf0b2f1c425b3de5083e07bee3a01cfa981913d31"
+      },
+      {
+        "argv": [
+          "otool",
+          "-L",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/bit128-parent-build/build/modules/sign-02/lib/libBiT-128.so"
+        ],
+        "exit": 0,
+        "log": "parent-dependencies.txt",
+        "sha256": "7321b7017bd2a50ce5c5bcc5374e9e7f0ee5304b81a42f53db7936e4f32d8099"
+      },
+      {
+        "argv": [
+          "nm",
+          "-g",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed/libraries/candidate/libBiT-128.so"
+        ],
+        "exit": 0,
+        "log": "candidate-symbols.txt",
+        "sha256": "f740ced56b55a43b852ee5edf0b2f1c425b3de5083e07bee3a01cfa981913d31"
+      },
+      {
+        "argv": [
+          "otool",
+          "-L",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/sealed/libraries/candidate/libBiT-128.so"
+        ],
+        "exit": 0,
+        "log": "candidate-dependencies.txt",
+        "sha256": "6fa916228bf463fa75d55ec69cc1a32e9795feb07550d01cbab7e98b5103a539"
+      }
+    ]
+  },
+  "published_table_sha256": "c17d2b09ca662d60cc1bfd149936a66eae7810e53e0a8f1f4c7e38f4ad3eb9c4"
+}

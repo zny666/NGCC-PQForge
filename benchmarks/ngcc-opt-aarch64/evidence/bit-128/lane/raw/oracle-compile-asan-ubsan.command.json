@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/installed/project/vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-128",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/oracle.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/candidate/project/vendor/ngcc-opt-aarch64/sign-02/asm/butterfly.S",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06/oracle-asan-ubsan"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit128-breadth-r06"
+}
