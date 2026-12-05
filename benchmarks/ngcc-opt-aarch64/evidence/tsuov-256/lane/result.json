@@ -1,0 +1,107 @@
+{
+  "approaches": 1,
+  "baseline_head": "4b3a7cd11303037397425bde4b4fe79fd4db4ef2",
+  "batches": 3,
+  "cache_only": true,
+  "commit_push_publication": false,
+  "correctness": {
+    "all_formal_checksums_bound_to_full_replay": true,
+    "cross_verification": true,
+    "direct_api_cases": 16,
+    "exact_lengths_and_bytes": true,
+    "full_KAT_exact": true,
+    "generated_KAT_records_per_side": 100,
+    "guards_offsets_input_immutability": true,
+    "integer_oracle_cases": 131460,
+    "kat_bytes": 1043284,
+    "keygen_draws": 2,
+    "pk_bytes": 2170,
+    "post_operation_DRNG_state_and_next64": true,
+    "sanitized_oracle_cases": 131460,
+    "seed_draw_bits": 256,
+    "sign_draws": 3,
+    "signature_bytes": 2412,
+    "sk_bytes": 64,
+    "timing_seed_full_replay_cases_per_side": 30,
+    "verify_rejections": 47
+  },
+  "decision": "PROMOTE",
+  "formal_sequences": 1,
+  "frozen_csv_rows": 2070,
+  "id": "sign-31",
+  "limitations": [
+    "Official submitted vectors not compared; generated parity is 100 records/side and official status NOKAT.",
+    "ASan/UBSan instruments the independent oracle C harness only, not assembly or complete API libraries.",
+    "No DRNG allocation-failure injection; actual verification failures and ignored-length contracts tested with fully backed buffers.",
+    "ABI is static source and actual-disassembly audit; no dynamic callee-save sentinel probe.",
+    "libSystem shared-cache runtime bytes not extracted; OS/SDK and actual load identities retained.",
+    "Full timing-seed outputs are an explicitly untimed deterministic replay; the frozen timing runner itself emits checksums only.",
+    "macOS single-thread execution is not hard CPU affinity; no exclusive retiming performed."
+  ],
+  "main_modified": false,
+  "parameter": "TSUOV_256",
+  "parent_review_required": true,
+  "patch_files": {
+    "changed_files": [
+      "vendor/ngcc-opt-aarch64/sign-31/asm/dot4_256.S",
+      "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/Fql.h",
+      "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/SIG_AlgorithmInstance.h",
+      "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/auxfunc.h",
+      "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/drng.h",
+      "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/mgf.h",
+      "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/tsuov_core.c",
+      "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/tsuov_core.h",
+      "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/tsuov_params.h",
+      "vendor/ngcc-opt-aarch64/sign-31/implementation.json"
+    ],
+    "count": 10
+  },
+  "preserved_TSUOV128": true,
+  "raw": [
+    "formal-installed-0.json",
+    "formal-installed-1.json",
+    "formal-installed-2.json",
+    "formal-candidate-0.json",
+    "formal-candidate-1.json",
+    "formal-candidate-2.json"
+  ],
+  "reduction_percent": {
+    "cpu": {
+      "mean": 11.253020582552132,
+      "median": 11.190431036818293
+    },
+    "wall": {
+      "mean": 11.287092195388816,
+      "median": 11.166038627096542
+    }
+  },
+  "samples_per_side": 90,
+  "schema": 1,
+  "sealed": true,
+  "timing": {
+    "cpu": {
+      "candidate": {
+        "mean_ns": 32992133.333333332,
+        "median_ns": 32780500.0,
+        "samples": 90
+      },
+      "installed": {
+        "mean_ns": 37175500.0,
+        "median_ns": 36911000.0,
+        "samples": 90
+      }
+    },
+    "wall": {
+      "candidate": {
+        "mean_ns": 33172206.922222223,
+        "median_ns": 32858479.5,
+        "samples": 90
+      },
+      "installed": {
+        "mean_ns": 37392762.5,
+        "median_ns": 36988646.0,
+        "samples": 90
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "sign-31",
+  "parameters": ["TSUOV_128"],
+  "assembly": ["asm/dot4.S"],
+  "overrides": {
+    "TSUOV_128": {
+      "replace": {"tsuov_core.c": "glue/TSUOV_128/tsuov_core.c"}
+    }
+  }
+}

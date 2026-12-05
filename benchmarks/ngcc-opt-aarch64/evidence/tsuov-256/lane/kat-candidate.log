@@ -1,0 +1,15 @@
+library     = /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov256-breadth-r08/candidate/build/modules/sign-31/lib/libTSUOV_256.so
+id          = sign-31
+type        = sig
+algorithm   = TSUOV
+instance    = TSUOV_256
+variant     = AArch64_Assembly
+source_dir  = Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_256
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+pk_len      = 2170
+sk_len      = 64
+sn_len      = 2412
+timing  keygen 9.294 ms  sign 13.096 ms  verify 10.773 ms (avg over 100)
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov256-breadth-r08/kat-candidate/KAT_SIG_TSUOV_256.txt (1043284 bytes)
+RESULT sign-31 TSUOV_256 NOKAT 
