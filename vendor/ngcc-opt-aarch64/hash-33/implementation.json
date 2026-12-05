@@ -2,7 +2,8 @@
   "schema": 1,
   "id": "hash-33",
   "parameters": [
-    "Thunder-512"
+    "Thunder-512",
+    "Thunder-768"
   ],
   "assembly": [
     "asm/pho.S"
@@ -11,6 +12,11 @@
     "Thunder-512": {
       "replace": {
         "CryptHash_AlgorithmInstance.c": "glue/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "Thunder-768": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/thunder768/CryptHash_AlgorithmInstance.c"
       }
     }
   },
