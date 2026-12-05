@@ -1,0 +1,178 @@
+{
+  "decision": "PROMOTE",
+  "candidate_id": "sign-28",
+  "parameter": "sydo_160f",
+  "accepted_result_sha256": "a8d70d2e36888355786a8dc42e2ff7401703d3b79c9e31a1d347f113e9790d76",
+  "candidate_source_sha256": "152a749678e0c56f6625689f6b6f1f4c623993e5f932d3b9bd49479576a5c41f",
+  "source_mapping": {
+    "replace": {
+      "src/sydo_160f/lib/auxfunc.c": "glue/sydo_160f/auxfunc.c",
+      "src/sydo_160f/lib/drng.c": "glue/sydo_160f/drng.c",
+      "src/sydo_160f/src/field.c": "glue/sydo_160f/field.c"
+    },
+    "add": [],
+    "include_dirs": [],
+    "defines": []
+  },
+  "required_features": [
+    "FEAT_SHA3",
+    "FEAT_PMULL"
+  ],
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/sydo160-breadth-r01/build-installed/modules/sign-28/lib/libsydo_160f.so",
+      "sha256": "62a4a6564dc7b69e18bac2f5cf9120ecdca90f9ac784342af5df7961c756f64e"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/sydo160-breadth-r01/build-candidate/modules/sign-28/lib/libsydo_160f.so",
+      "sha256": "6b6f0d6ce288576729e19071e401425b6af2848732b45f5a35a392df42708775"
+    }
+  },
+  "samples_per_side": 90,
+  "changed_rows": 4,
+  "preserved_rows": 2046,
+  "total_rows": 2050,
+  "statistics_unit": "us",
+  "p95_method": "linear at 0.95*(n-1)",
+  "stdev_method": "sample (n-1)",
+  "wall_statistics": {
+    "installed": {
+      "keygen": {
+        "mean_us": 182.93565555555554,
+        "median_us": 173.792,
+        "p95_us": 194.65885,
+        "stdev_us": 41.11790033226353,
+        "min_us": 166.041,
+        "max_us": 418.125
+      },
+      "sign": {
+        "mean_us": 49323.906533333335,
+        "median_us": 48765.896,
+        "p95_us": 50190.8401,
+        "stdev_us": 3356.8672310337215,
+        "min_us": 48059.542,
+        "max_us": 73844.833
+      },
+      "verify": {
+        "mean_us": 44304.90508888889,
+        "median_us": 43698.4585,
+        "p95_us": 44954.0042,
+        "stdev_us": 2895.350787868452,
+        "min_us": 43235.958,
+        "max_us": 65061.542
+      },
+      "end_to_end": {
+        "mean_us": 93811.74727777777,
+        "median_us": 92633.0,
+        "p95_us": 95550.0654,
+        "stdev_us": 5978.210948457016,
+        "min_us": 91628.833,
+        "max_us": 139082.875
+      }
+    },
+    "candidate": {
+      "keygen": {
+        "mean_us": 185.64354444444444,
+        "median_us": 173.70850000000002,
+        "p95_us": 213.06045,
+        "stdev_us": 47.045599015929916,
+        "min_us": 168.125,
+        "max_us": 470.958
+      },
+      "sign": {
+        "mean_us": 47242.345855555555,
+        "median_us": 46602.917,
+        "p95_us": 49565.62484999999,
+        "stdev_us": 3469.573725459584,
+        "min_us": 45791.708,
+        "max_us": 75069.75
+      },
+      "verify": {
+        "mean_us": 41836.48006666666,
+        "median_us": 40908.958,
+        "p95_us": 44045.379499999995,
+        "stdev_us": 4539.776270649506,
+        "min_us": 40403.625,
+        "max_us": 74785.625
+      },
+      "end_to_end": {
+        "mean_us": 89264.46946666666,
+        "median_us": 87648.0625,
+        "p95_us": 93384.12874999999,
+        "stdev_us": 7116.857352226856,
+        "min_us": 86645.583,
+        "max_us": 128328.041
+      }
+    }
+  },
+  "e2e_median_speedup": 1.056874474549851,
+  "e2e_median_time_reduction_percent": 5.381384063994476,
+  "source_table_sha256": "b17bd18b120206272a1f8000eb3a88ea2b27920be316e1934ce8941feb046396",
+  "published_table_sha256": "fda726a380eb55449d6b846900104bf6f2a5e6d52ed1627a90592b5d73ea69a2",
+  "rows": [
+    {
+      "category": "sign",
+      "candidate_id": "sign-28",
+      "algorithm": "SYDO",
+      "parameter": "sydo_160f",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "keygen",
+      "samples": "90",
+      "mean_us": "185.643544",
+      "median_us": "173.708500",
+      "p95_us": "213.060450",
+      "stdev_us": "47.045599",
+      "min_us": "168.125000",
+      "max_us": "470.958000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-28",
+      "algorithm": "SYDO",
+      "parameter": "sydo_160f",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "sign",
+      "samples": "90",
+      "mean_us": "47242.345856",
+      "median_us": "46602.917000",
+      "p95_us": "49565.624850",
+      "stdev_us": "3469.573725",
+      "min_us": "45791.708000",
+      "max_us": "75069.750000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-28",
+      "algorithm": "SYDO",
+      "parameter": "sydo_160f",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "verify",
+      "samples": "90",
+      "mean_us": "41836.480067",
+      "median_us": "40908.958000",
+      "p95_us": "44045.379500",
+      "stdev_us": "4539.776271",
+      "min_us": "40403.625000",
+      "max_us": "74785.625000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-28",
+      "algorithm": "SYDO",
+      "parameter": "sydo_160f",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "89264.469467",
+      "median_us": "87648.062500",
+      "p95_us": "93384.128750",
+      "stdev_us": "7116.857352",
+      "min_us": "86645.583000",
+      "max_us": "128328.041000"
+    }
+  ]
+}

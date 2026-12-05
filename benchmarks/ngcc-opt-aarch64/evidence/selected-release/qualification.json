@@ -1,0 +1,72 @@
+{
+  "archive_sha256": "65b6746e27751632df8a6164c024e65d653334b72ad8262a2341578261615bf0",
+  "profiles": [
+    {
+      "end_to_end": {
+        "baseline_cpu_mean_ns": 12411245033.333334,
+        "baseline_cpu_median_ns": 12384690000.0,
+        "baseline_wall_mean_ns": 12484966147.688889,
+        "baseline_wall_median_ns": 12445119021.0,
+        "cpu_speedup": 2.868797026661254,
+        "operation": "end_to_end",
+        "optimized_cpu_mean_ns": 4323716066.666667,
+        "optimized_cpu_median_ns": 4317032500.0,
+        "optimized_wall_mean_ns": 4357516912.488889,
+        "optimized_wall_median_ns": 4358191000.5,
+        "performance_status": "pass",
+        "samples": 90,
+        "wall_speedup": 2.85556989576001
+      },
+      "id": "sign-03",
+      "kat_status": "pass",
+      "parameter": "CEDRUSC-512s",
+      "qualification_status": "pass",
+      "qualified": true
+    },
+    {
+      "end_to_end": {
+        "baseline_cpu_mean_ns": 3536548455.5555553,
+        "baseline_cpu_median_ns": 3529853000.0,
+        "baseline_wall_mean_ns": 3553204770.288889,
+        "baseline_wall_median_ns": 3542086563.0,
+        "cpu_speedup": 3.209377409406322,
+        "operation": "end_to_end",
+        "optimized_cpu_mean_ns": 1101217977.7777777,
+        "optimized_cpu_median_ns": 1099856000.0,
+        "optimized_wall_mean_ns": 1107632590.8444445,
+        "optimized_wall_median_ns": 1102831876.0,
+        "performance_status": "pass",
+        "samples": 90,
+        "wall_speedup": 3.2118101045893237
+      },
+      "id": "sign-03",
+      "kat_status": "pass",
+      "parameter": "CEDRUSC-512f",
+      "qualification_status": "pass",
+      "qualified": true
+    },
+    {
+      "end_to_end": {
+        "baseline_cpu_mean_ns": 12779667166.666666,
+        "baseline_cpu_median_ns": 12763224000.0,
+        "baseline_wall_mean_ns": 12867546260.6,
+        "baseline_wall_median_ns": 12827596854.5,
+        "cpu_speedup": 2.4937776815601636,
+        "operation": "end_to_end",
+        "optimized_cpu_mean_ns": 5048094144.444445,
+        "optimized_cpu_median_ns": 5118028000.0,
+        "optimized_wall_mean_ns": 5074256900.422222,
+        "optimized_wall_median_ns": 5132062062.5,
+        "performance_status": "below_target",
+        "samples": 90,
+        "wall_speedup": 2.4995015060771197
+      },
+      "id": "sign-04",
+      "kat_status": "pass",
+      "parameter": "CEDRUSALPHA-512s",
+      "qualification_status": "below_target",
+      "qualified": false
+    }
+  ],
+  "results_sha256": "aa0dd1b59a98c4e0b1fb3a16e4a7695d4a6aa4b46cb2be9b271e497ecb349b5d"
+}

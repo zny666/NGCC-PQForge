@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "decision": "PROMOTE",
+  "qualified_result_sha256": "a8d70d2e36888355786a8dc42e2ff7401703d3b79c9e31a1d347f113e9790d76",
+  "checks": [
+    "same normalized O2 flags",
+    "source snapshots and module SHA256",
+    "runner and KAT complete source/build/binary/raw bindings",
+    "90 paired cases per side",
+    "exact KAT bytes and frozen digest",
+    "all median/mean/P95/max/stdev recomputed from raw samples"
+  ],
+  "audit_source_sha256": "2994552474e1e2e17d42d82e419fd2e45314bb49b2b19a0e8af245365e182e7b"
+}

@@ -1,0 +1,16 @@
+{
+  "overrides": {
+    "replace": {
+      "src/sydo_160f/lib/auxfunc.c": "glue/sydo_160f/auxfunc.c",
+      "src/sydo_160f/lib/drng.c": "glue/sydo_160f/drng.c",
+      "src/sydo_160f/src/field.c": "glue/sydo_160f/field.c"
+    },
+    "add": [],
+    "include_dirs": [],
+    "defines": []
+  },
+  "expanded_makefile": "PQF_REMOVE_sydo_160f := src/sydo_160f/lib/auxfunc.c src/sydo_160f/lib/drng.c src/sydo_160f/src/field.c\nPQF_ADD_sydo_160f := /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/sydo160-breadth-r01/candidate-project/vendor/ngcc-opt-aarch64/sign-28/asm/sm3.S /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/sydo160-breadth-r01/candidate-project/vendor/ngcc-opt-aarch64/sign-28/glue/sydo_160f/auxfunc.c /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/sydo160-breadth-r01/candidate-project/vendor/ngcc-opt-aarch64/sign-28/glue/sydo_160f/drng.c /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/sydo160-breadth-r01/candidate-project/vendor/ngcc-opt-aarch64/sign-28/glue/sydo_160f/field.c\nPQF_INC_sydo_160f := \nPQF_DEFS_sydo_160f := \ninclude Makefile\n",
+  "reference_closure": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/sydo160-breadth-r01/source-closure",
+  "reference_closure_hashes": "97eff47bb3647c0c28c989c5814a6737158566cb3729f4be4b439a54bfac2f04",
+  "build_receipt_sha256": "cab8a797fc262963c67728a863b87330c728c407872b22930c89363cb15f2442"
+}

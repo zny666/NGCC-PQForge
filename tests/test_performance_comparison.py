@@ -30,8 +30,8 @@ class ComparisonTests(unittest.TestCase):
             self.assertEqual(len({(r["candidate_id"], r["parameter"], r["backend"], r["api"]) for r in rows}), 589)
             self.assertEqual({r["backend"] for r in rows}, {"Reference_Implementation"})
             self.assertEqual({r["api"] for r in rows}, {"reference"})
-            with (Path(output) / "ngcc-opt-aarch64/comparison.csv").open() as file:
-                self.assertEqual(list(csv.DictReader(file)), [])
+            self.assertFalse((Path(output) / "ngcc-opt-aarch64/comparison.csv").exists())
+            self.assertFalse((Path(output) / "ngcc-opt-aarch64").exists())
             self.assertFalse((Path(output) / "ngcc-opt-x86_64").exists())
             for old in ("COMPARISON.md", "comparison.csv", "optimized", "results"):
                 self.assertFalse((Path(output) / old).exists())
@@ -52,6 +52,36 @@ class ComparisonTests(unittest.TestCase):
             self.assertEqual(row["samples"], "90")
             self.assertTrue(math.isclose(float(row["mean_us"]),
                 statistics.mean(s["keygen"] for s in record["data"]["measurements"]) / 1000))
+
+    def test_reference_generation_preserves_existing_optimized_results(self):
+        data, inventory = self.paths()
+        with tempfile.TemporaryDirectory() as output:
+            optimized = Path(output) / "ngcc-opt-aarch64"
+            optimized.mkdir()
+            csv_bytes = (
+                b"candidate_id,parameter,backend,api,operation,samples,mean_us\r\n"
+                b"kem-04,128,AArch64_Assembly,reference,encaps,30,12.5\r\n"
+                b"sign-12,512,AArch64_Assembly,reference,sign,5,1500000\r\n"
+            )
+            readme_bytes = (
+                b"# AArch64 optimized results\r\n\r\n"
+                b"[Complete CSV](comparison.csv)\r\n"
+            )
+            (optimized / "comparison.csv").write_bytes(csv_bytes)
+            (optimized / "README.md").write_bytes(readme_bytes)
+
+            result = generate(data, inventory, output)
+
+            self.assertEqual((result["candidates"], result["profiles"], result["operation_rows"]),
+                             (119, 589, 1707))
+            self.assertEqual(result["optimized"], {})
+            baseline = Path(output) / "ngcc/aarch64"
+            with (baseline / "comparison.csv").open() as file:
+                self.assertEqual(len(list(csv.DictReader(file))), 1707)
+            self.assertTrue((baseline / "COMPARISON.md").is_file())
+            self.assertEqual((optimized / "comparison.csv").read_bytes(), csv_bytes)
+            self.assertEqual((optimized / "README.md").read_bytes(), readme_bytes)
+            self.assertEqual({p.name for p in optimized.iterdir()}, {"comparison.csv", "README.md"})
 
     def test_duplicates_cannot_generate_a_partial_comparison(self):
         data, inventory = self.paths()

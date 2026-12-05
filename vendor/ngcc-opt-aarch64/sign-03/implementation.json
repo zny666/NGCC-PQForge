@@ -75,20 +75,32 @@
     "CEDRUSC-512f": {
       "replace": {
         "src/CEDRUSC-512f/auxfunc.c": "glue/CEDRUSC-512f/auxfunc.c",
-        "src/CEDRUSC-512f/drng.c": "glue/CEDRUSC-512f/drng.c"
+        "src/CEDRUSC-512f/drng.c": "glue/CEDRUSC-512f/drng.c",
+        "src/CEDRUSC-512f/wotsx1.c": "private/512f/cedrusc_batch.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "private/512f"
+      ],
       "defines": []
     },
     "CEDRUSC-512s": {
       "replace": {
         "src/CEDRUSC-512s/auxfunc.c": "glue/CEDRUSC-512s/auxfunc.c",
-        "src/CEDRUSC-512s/drng.c": "glue/CEDRUSC-512s/drng.c"
+        "src/CEDRUSC-512s/drng.c": "glue/CEDRUSC-512s/drng.c",
+        "src/CEDRUSC-512s/wotsx1.c": "private/512s/cedrusc_batch.c",
+        "src/CEDRUSC-512s/fors.c": "private/512s/fors_candidate.c"
       },
-      "add": [],
-      "include_dirs": [],
-      "defines": []
+      "add": [
+        "private/512s/xof_candidate.c"
+      ],
+      "include_dirs": [
+        "private/512s"
+      ],
+      "defines": [
+        "-DPQF_REFERENCE_FORS='\"../../../../ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-512s/fors.c\"'",
+        "-DPQF_XOF_DIAGNOSTIC_FILE='\"$(abspath ../../ngcc-opt-aarch64/sign-03/glue/CEDRUSC-512s)/../../../_shared/sm3/xof.h\"'"
+      ]
     }
   }
 }

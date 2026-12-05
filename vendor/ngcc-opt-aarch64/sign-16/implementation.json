@@ -16,7 +16,8 @@
     "Octarine-128": {
       "replace": {
         "src/Octarine-128/utils/auxfunc.c": "glue/Octarine-128/auxfunc.c",
-        "src/Octarine-128/utils/drng.c": "glue/Octarine-128/drng.c"
+        "src/Octarine-128/utils/drng.c": "glue/Octarine-128/drng.c",
+        "src/Octarine-128/arith/poly.c": "private/poly.c"
       },
       "add": [],
       "include_dirs": [],

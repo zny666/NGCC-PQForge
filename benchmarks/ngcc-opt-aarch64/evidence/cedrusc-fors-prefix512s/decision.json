@@ -1,0 +1,38 @@
+{
+  "label": "CEDRUSC-512s",
+  "status": "SPEEDUP_ELIGIBLE_PARENT_REVIEW",
+  "summary": [
+    {
+      "operation": "keygen",
+      "samples": 90,
+      "wall_mean_speedup": 0.9775603313837137,
+      "wall_median_speedup": 0.995001202268328,
+      "cpu_mean_speedup": 0.9847574685353253,
+      "cpu_median_speedup": 0.9954165064243128
+    },
+    {
+      "operation": "sign",
+      "samples": 90,
+      "wall_mean_speedup": 1.0605303258113512,
+      "wall_median_speedup": 1.062243337335595,
+      "cpu_mean_speedup": 1.0635818812412159,
+      "cpu_median_speedup": 1.0627125905082508
+    },
+    {
+      "operation": "verify",
+      "samples": 90,
+      "wall_mean_speedup": 0.9893866851346012,
+      "wall_median_speedup": 0.9846291448134893,
+      "cpu_mean_speedup": 0.9897841082861416,
+      "cpu_median_speedup": 0.9841330347357888
+    },
+    {
+      "operation": "end_to_end",
+      "samples": 90,
+      "wall_mean_speedup": 1.05572568673103,
+      "wall_median_speedup": 1.0563913233105167,
+      "cpu_mean_speedup": 1.0590116730477315,
+      "cpu_median_speedup": 1.0589125498488308
+    }
+  ]
+}
