@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "<repo>",
+    "archive",
+    "--format=tar",
+    "--output=<cache>/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/frozen.tar",
+    "fb1d694e4e8101b6a2ab44c3dc97a789a1b67f73"
+  ],
+  "execution_argv": [
+    "git",
+    "-C",
+    "<repo>",
+    "archive",
+    "--format=tar",
+    "--output=<cache>/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06/frozen.tar",
+    "fb1d694e4e8101b6a2ab44c3dc97a789a1b67f73"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/yuanyang512-breadth-r06",
+  "jobs": 1,
+  "math_threads": 1,
+  "shared_budget": "<cache>/pqforge-arm-optimization/round2-resume/selected-release-three-worker/slots"
+}

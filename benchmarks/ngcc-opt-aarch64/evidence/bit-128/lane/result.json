@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "sealed": true,
+  "decision": "PROMOTE",
+  "candidate_id": "sign-02",
+  "parameter": "BiT-128",
+  "reference_metadata_instance": "BiT-128",
+  "baseline_head": "fb1d694e4e8101b6a2ab44c3dc97a789a1b67f73",
+  "approaches": 1,
+  "formal_sequences": 1,
+  "samples_per_side": 90,
+  "paired_batches": 3,
+  "samples_per_batch": 30,
+  "message_bytes": 56,
+  "seed_schedule": "original-48-byte-sample-index-v1",
+  "e2e_scope": "sum of actual complete keygen/sign/verify wall and process CPU samples",
+  "performance": {
+    "wall": {
+      "reference": {
+        "mean_ns": 205998.98888888888,
+        "median_ns": 179917.5,
+        "count": 90
+      },
+      "candidate": {
+        "mean_ns": 199626.95555555556,
+        "median_ns": 173833.5,
+        "count": 90
+      },
+      "mean_reduction_percent": 3.0932352472711644,
+      "median_reduction_percent": 3.381549877026968
+    },
+    "cpu": {
+      "reference": {
+        "mean_ns": 206822.22222222222,
+        "median_ns": 180500.0,
+        "count": 90
+      },
+      "candidate": {
+        "mean_ns": 200833.33333333334,
+        "median_ns": 176000.0,
+        "count": 90
+      },
+      "mean_reduction_percent": 2.895669925862243,
+      "median_reduction_percent": 2.4930747922437657
+    }
+  },
+  "correctness": {
+    "generated_kat_records_per_side": 100,
+    "full_file_exact": true,
+    "kat_sha256": "469f4ff4623f023ab8ea83dff6fe416dce67fb29a2e302308518b927d799c59e",
+    "api_transcript_sha256": "d6b4afbd0290283489135fe5a9b34082d98eb65e4e4d00b959809c05666f292f",
+    "official_vectors_compared": false,
+    "api_log": "api-parity.log",
+    "oracle_logs": [
+      "oracle-plain.log",
+      "oracle-asan-ubsan.log"
+    ],
+    "sanitizer_scope": "ASan+UBSan on complete selected C API and test harness; only drng.c compiled with -fno-sanitize=shift due to frozen reference shift-by-32 UB. .S/system libraries uninstrumented. All 12 cases, 240 failures, 256 full NTT comparisons completed.",
+    "sanitizer_baseline_diagnostic": {
+      "source": "Reference_Implementation/BiT-128/drng.c",
+      "line": 90,
+      "error": "shift exponent 32 is too large for 32-bit type 'unsigned int'",
+      "initial_exit": -6,
+      "log": "sanitized-api-parity.log",
+      "scope_exclusion": "shift checks only on drng.c"
+    },
+    "sanitized_api_transcript_sha256": "d6b4afbd0290283489135fe5a9b34082d98eb65e4e4d00b959809c05666f292f"
+  },
+  "reference_library": {
+    "path": "libraries/installed/libBiT-128.so",
+    "sha256": "5d6c02744b54cf3e415a2d49f7209fb9e8916127257a671c154ccc78bc9c93eb"
+  },
+  "candidate_library": {
+    "path": "libraries/candidate/libBiT-128.so",
+    "sha256": "9e021922eaf4d1ec9153cb3161f4ce51760caf06802839ce67d5bab0a7681544"
+  },
+  "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+  "ordinary_O2_build": true,
+  "reference_CMake_install_exact": true,
+  "baseline_source_hash_scope": "r05 source hashes cross-checked; sign-02 derived from frozen git archive and verified in both isolated projects",
+  "main_repository_modified": false,
+  "committed": false,
+  "pushed": false,
+  "publication": "parent independent review only",
+  "limitations": [
+    "Generated KAT parity only; official vector files not compared (harness NOKAT, exit 2).",
+    "ASan/UBSan full C API passed with shift checks excluded only for frozen reference drng.c; original shift-by-32 diagnostic preserved.",
+    ".S and system libraries uninstrumented; explicit arithmetic guards/oracle cover .S.",
+    "Single-threaded shared four-slot allocation, no hard affinity, no exclusive retiming.",
+    "Original reference Make compile output suppressed; exact recipe retained as subsequent make dry-run, ordinary receipt/install retained.",
+    "macOS libSystem resides in dyld shared cache and has no filesystem hash; install identity and OS/SDK versions retained."
+  ],
+  "paths": {
+    "patch": "promotion.patch",
+    "raw": "raw",
+    "source": "source",
+    "manifests": "manifests",
+    "binding": "FINAL-BINDING.json"
+  }
+}

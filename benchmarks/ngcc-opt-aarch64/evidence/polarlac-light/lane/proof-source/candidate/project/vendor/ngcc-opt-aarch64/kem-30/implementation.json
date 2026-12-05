@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "kem-30",
+  "parameters": ["POLARLAC-Light"],
+  "required_features": [],
+  "assembly": ["asm/butterfly.S"],
+  "overrides": {
+    "POLARLAC-Light": {
+      "replace": {"ntt.c": "glue/ntt.c"},
+      "include_dirs": ["glue"]
+    }
+  },
+  "description": "POLARLAC-Light in-place signed wrapping NTT/INTT butterfly leaf; unchanged pointwise, rejection, hashes and API."
+}

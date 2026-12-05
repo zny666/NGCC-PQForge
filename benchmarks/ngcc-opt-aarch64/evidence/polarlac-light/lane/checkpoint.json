@@ -1,0 +1,13 @@
+{
+  "state": "API_INSPECTED",
+  "head": "fb1d694e4e8101b6a2ab44c3dc97a789a1b67f73",
+  "id": "kem-30",
+  "parameter": "POLARLAC-Light",
+  "approaches": 1,
+  "scope": "In-place mq_poly_ntt/intt butterflies only; pointwise/base_mul and conjugate NTT unchanged",
+  "domain": "N=256 Q=257 QINV=-255; preserve signed 16-bit wrap before inverse multiply; arbitrary int16 input including serialized malformed sk",
+  "api": "pk=530 sk=1570 ct=608 ss=16; kem_dec returns 0 with implicit rejection; null and length failures precede DRNG consumption",
+  "budget": "existing four-worker-budget, jobs=1, maththreads=1",
+  "formal": "one 3x30 paired sequence, no exclusive retiming",
+  "notes": "baseline.json targets are inherited r05; assignments.json explicitly assigns this r06 lane. No main repository edits or commit/push."
+}

@@ -1,0 +1,10 @@
+{
+  "head": "fb1d694e4e8101b6a2ab44c3dc97a789a1b67f73",
+  "original": "398c7a3f54aba95a75a15a0f3b2d976df032f6598d25314886751a6b6caaaf86",
+  "glue": "d44947e3dfd60b298b5cf1fb898e72267b5ce0a1bc518fa4eca41e1029c1810f",
+  "source_copy_transform": "one extern and one wide-stage dispatch",
+  "unchanged_prefix_and_suffix": true,
+  "partial_logn": "forward 1..9, scalar ht=1/2; original assertion unchanged",
+  "range": "canonical [0,2147352576], identical unsigned Montgomery correction",
+  "alias": "in-place butterflies on disjoint halves; all pointwise alias paths untouched"
+}

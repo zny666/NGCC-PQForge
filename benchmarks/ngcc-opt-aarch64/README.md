@@ -50,3 +50,12 @@
 [ZC-EDMC-1280-512 PROMOTE evidence](evidence/zcedmc-1280-512/README.md).
 
 [WChain-V1-512 HOLD evidence](evidence/wchain-v1-512/README.md).
+
+
+[BiT-128 PROMOTE evidence](evidence/bit-128/README.md).
+
+[TSUOV_128 PROMOTE evidence](evidence/tsuov-128/README.md).
+
+[POLARLAC-Light HOLD evidence](evidence/polarlac-light/README.md).
+
+[yuanyang-512 PROMOTE evidence](evidence/yuanyang-512/README.md).
