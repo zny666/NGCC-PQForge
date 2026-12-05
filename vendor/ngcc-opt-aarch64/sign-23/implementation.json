@@ -16,7 +16,8 @@
     "SHUTTLE-128": {
       "replace": {
         "src/SHUTTLE-128/drng.c": "glue/SHUTTLE-128/drng.c",
-        "src/SHUTTLE-128/auxfunc.c": "glue/SHUTTLE-128/auxfunc.c"
+        "src/SHUTTLE-128/auxfunc.c": "glue/SHUTTLE-128/auxfunc.c",
+        "src/SHUTTLE-128/ntt/q15361n256/ntt_ref.c": "glue/SHUTTLE-128/ntt_ref.c"
       },
       "add": [],
       "include_dirs": [],

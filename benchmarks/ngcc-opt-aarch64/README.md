@@ -22,3 +22,5 @@
 [SYDO-160f 有限域优化与实测证据](evidence/sydo-160f/README.md)。
 
 [CEDRUSC-512s FORS 优化、实测数据与验证范围](evidence/cedrusc-fors-prefix512s/README.md)。
+
+[SHUTTLE-128 Montgomery 优化与实测证据](evidence/shuttle-128/README.md)。
