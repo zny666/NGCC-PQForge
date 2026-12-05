@@ -1,0 +1,8 @@
+api-parity-r1 0
+kat-installed 2
+Traceback (most recent call last):
+  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/driver.py", line 68, in <module>
+    native([LANE/"ngcc_kat", "--out-dir", folder, "--count", 10, "--timeout", 0, lib(side)], "kat-"+side)
+  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/driver.py", line 34, in native
+    raise RuntimeError(name)
+RuntimeError: kat-installed

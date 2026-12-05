@@ -8,6 +8,7 @@ void pqf_tins_scale12(uint16_t *, const uint16_t *, uint16_t, size_t);
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <arm_neon.h>
 
 
 ff12b z_inv[] = {
@@ -291,7 +292,26 @@ void ff12b_or(ff12b a, ff12b b, ff12b *c)
 
 void ff12b_cond_add(ff12b a[], unsigned char b[], int dim, ff12b c)
 {
-    for (int j = 0; j < dim; j++)
+    int j = 0;
+    if (dim > 0)
+    {
+        uintptr_t ap = (uintptr_t)a, bp = (uintptr_t)b;
+        size_t an = (size_t)dim * sizeof(*a);
+        size_t bn = ((size_t)dim + 7) / 8;
+        /* Overlapping selectors retain the original sequential read/write order. */
+        if (ap >= bp ? ap - bp >= bn : bp - ap >= an)
+        {
+            const uint16_t bits[8] = {128, 64, 32, 16, 8, 4, 2, 1};
+            uint16x8_t selectors = vld1q_u16(bits);
+            uint16x8_t value = vdupq_n_u16(c);
+            for (; j <= dim - 8; j += 8)
+            {
+                uint16x8_t mask = vtstq_u16(vdupq_n_u16(b[j / 8]), selectors);
+                vst1q_u16(a + j, veorq_u16(vld1q_u16(a + j), vandq_u16(mask, value)));
+            }
+        }
+    }
+    for (; j < dim; j++)
     {
         if ((b[j / 8] >> (7 - (j & 7)) & 1))
         {
@@ -720,4 +740,3 @@ void fe_decompress(unsigned char *nonce, fe *v, int dim)
     }
 
 }
-

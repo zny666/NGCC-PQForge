@@ -1,0 +1,16 @@
+{
+  "kat_records_per_side": 10,
+  "full_generated_file_exact": true,
+  "installed_kat_sha256": "193b92de1cad72336b36a207196c9fd6f32f281d787c6e8be8fe4e13fdc5e7a8",
+  "candidate_kat_sha256": "193b92de1cad72336b36a207196c9fd6f32f281d787c6e8be8fe4e13fdc5e7a8",
+  "kat_harness_exit_per_side": 2,
+  "official_reference_comparison": "NOKAT: not supplied; exact installed/candidate comparison passed",
+  "api_cases": 6,
+  "cross_verifications": 12,
+  "api_rejections": 58,
+  "bitplane_oracle_cases": 19968,
+  "overlap_boundary_cases": 41839,
+  "null_nonpositive_cases": 2,
+  "sanitizers": "ASan+UBSan and UBSan completed same cases; explicit completion markers",
+  "initial_api_harness_failure": "Assumed fixed-length signature; corrected lane harness, candidate unchanged"
+}

@@ -1,0 +1,100 @@
+{
+  "candidate_id": "sign-29",
+  "parameter": "Tins128",
+  "samples": 90,
+  "source_table_sha256": "4cd51574f270c41640fefe9a3e1b7203ad38e7cb0200e40513af1871e0c3061c",
+  "published_table_sha256": "cd8a5f31ee2a2604be2c766177144f807149a481312c132aa76543ac23777845",
+  "changed_rows": 4,
+  "preserved_rows": 2046,
+  "rows": [
+    {
+      "category": "sign",
+      "candidate_id": "sign-29",
+      "algorithm": "Tins",
+      "parameter": "Tins128",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "keygen",
+      "samples": "90",
+      "mean_us": "103.421867",
+      "median_us": "97.708500",
+      "p95_us": "117.285750",
+      "stdev_us": "25.341861",
+      "min_us": "81.542000",
+      "max_us": "311.416000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-29",
+      "algorithm": "Tins",
+      "parameter": "Tins128",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "sign",
+      "samples": "90",
+      "mean_us": "150969.339367",
+      "median_us": "147919.458500",
+      "p95_us": "174553.889250",
+      "stdev_us": "15080.736845",
+      "min_us": "134376.875000",
+      "max_us": "223608.250000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-29",
+      "algorithm": "Tins",
+      "parameter": "Tins128",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "verify",
+      "samples": "90",
+      "mean_us": "136626.408378",
+      "median_us": "136194.729000",
+      "p95_us": "143744.927600",
+      "stdev_us": "4218.667187",
+      "min_us": "127849.250000",
+      "max_us": "155045.750000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-29",
+      "algorithm": "Tins",
+      "parameter": "Tins128",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "287699.169611",
+      "median_us": "283832.146500",
+      "p95_us": "313833.094050",
+      "stdev_us": "16240.774211",
+      "min_us": "265775.167000",
+      "max_us": "360413.417000"
+    }
+  ],
+  "reference_sha256": {
+    "benchmarks/ngcc/aarch64/comparison.csv": "dcc15b9fcb0c48aff64e86bdc5dcaf9b54519f24eead013583a7c7c3929b9b64",
+    "benchmarks/ngcc/aarch64/COMPARISON.md": "ef45b984f61f2f4d8b35ed7584368f2d37e4bfdc77badb373cb6c230f6265172",
+    "benchmarks/data/aarch64/performance.json": "5b30a9d277a365a80f6fc1cf738e84d54a113590b655595d3cdb3b91e772b0e1"
+  },
+  "parent_module": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-next/tins128-parent-build/build/modules/sign-29/lib/libTins128.so",
+    "sha256": "39a2973d4475e6f488efac117096956b553ed9c13dae98327d10b18b662d9776"
+  },
+  "wall_e2e_reduction_percent": {
+    "mean": 19.30730460066861,
+    "median": 19.835571355605286
+  },
+  "cpu_e2e_reduction_percent": {
+    "mean": 19.350285306512703,
+    "median": 19.701363538148364
+  },
+  "kat_records_per_side": 10,
+  "kat_sha256": "193b92de1cad72336b36a207196c9fd6f32f281d787c6e8be8fe4e13fdc5e7a8",
+  "kat_scope": "Exact installed/candidate generated full-file parity; no official submitted KAT comparison",
+  "feature_guard_difference": {},
+  "full_cache_proof": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02",
+    "result_sha256": "07d83e23f5d2f9af5b848b9a7ca19de502a8f0a757f92596f48c0050d244d634"
+  }
+}

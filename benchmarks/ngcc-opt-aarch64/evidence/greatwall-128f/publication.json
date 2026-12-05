@@ -1,0 +1,105 @@
+{
+  "candidate_id": "sign-13",
+  "parameter": "GreatWall128f",
+  "samples": 90,
+  "source_table_sha256": "d099a03c720621fb1b1c56a3efd82a579a5573ae544bfc2ebd0e1693de677515",
+  "published_table_sha256": "78ff55efba82627e14f3aaa2fbe1864946c2cfdb74d9d9d879624ea7507c759e",
+  "changed_rows": 4,
+  "preserved_rows": 2046,
+  "rows": [
+    {
+      "category": "sign",
+      "candidate_id": "sign-13",
+      "algorithm": "GreatWall Signature Algorithm",
+      "parameter": "GreatWall128f",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "keygen",
+      "samples": "90",
+      "mean_us": "883.293411",
+      "median_us": "753.395500",
+      "p95_us": "1863.418750",
+      "stdev_us": "570.830897",
+      "min_us": "287.625000",
+      "max_us": "2847.459000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-13",
+      "algorithm": "GreatWall Signature Algorithm",
+      "parameter": "GreatWall128f",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "sign",
+      "samples": "90",
+      "mean_us": "6647.040344",
+      "median_us": "6620.584000",
+      "p95_us": "6995.718750",
+      "stdev_us": "222.657486",
+      "min_us": "5874.958000",
+      "max_us": "7421.959000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-13",
+      "algorithm": "GreatWall Signature Algorithm",
+      "parameter": "GreatWall128f",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "verify",
+      "samples": "90",
+      "mean_us": "4535.723489",
+      "median_us": "4508.854500",
+      "p95_us": "4790.166000",
+      "stdev_us": "137.239264",
+      "min_us": "4185.667000",
+      "max_us": "5194.708000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-13",
+      "algorithm": "GreatWall Signature Algorithm",
+      "parameter": "GreatWall128f",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "12066.057244",
+      "median_us": "12037.062000",
+      "p95_us": "13028.648100",
+      "stdev_us": "619.390577",
+      "min_us": "10998.916000",
+      "max_us": "14545.167000"
+    }
+  ],
+  "reference_sha256": {
+    "benchmarks/ngcc/aarch64/comparison.csv": "dcc15b9fcb0c48aff64e86bdc5dcaf9b54519f24eead013583a7c7c3929b9b64",
+    "benchmarks/ngcc/aarch64/COMPARISON.md": "ef45b984f61f2f4d8b35ed7584368f2d37e4bfdc77badb373cb6c230f6265172",
+    "benchmarks/data/aarch64/performance.json": "5b30a9d277a365a80f6fc1cf738e84d54a113590b655595d3cdb3b91e772b0e1"
+  },
+  "parent_module": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-next/greatwall128f-parent-build/build/modules/sign-13/lib/libGreatWall128f.so",
+    "sha256": "f2575e4f3a58ee6e94efdaf7cbcc425e7a6c25c2ad202317a0034a5e8a8b146f"
+  },
+  "wall_e2e_reduction_percent": {
+    "mean": 44.00327921808492,
+    "median": 43.55774955679792
+  },
+  "cpu_e2e_reduction_percent": {
+    "mean": 43.41439870234252,
+    "median": 43.53664835422829
+  },
+  "kat_records_per_side": 100,
+  "kat_sha256": "026ebf9b458cd1dc7f11e48a1667c519cc0ec235119184da7986ffc19097377a",
+  "kat_scope": "Exact installed/candidate generated full-file parity; no official submitted KAT comparison",
+  "feature_guard_difference": {
+    "path": "vendor/ngcc-opt-aarch64/sign-13/implementation.json",
+    "accepted_sha256": "cae244c0a4336861f2f3cba6fc9b2f5ba29175f2c79e136aa83f10b4ad2aaf37",
+    "parent_sha256": "224ceba7f13f80c721a241e6631e2e08a44be16eef90964744341a0060f19000",
+    "change": "Add FEAT_AES host admission guard"
+  },
+  "full_cache_proof": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02",
+    "result_sha256": "9cabe0c06cad098215b3e5acafd153fd0f1a083d3d83ece912d02c4f060764bb"
+  }
+}

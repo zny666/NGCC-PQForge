@@ -1,0 +1,16 @@
+[
+  "clang",
+  "-O2",
+  "-std=gnu11",
+  "-fwrapv",
+  "-fno-strict-aliasing",
+  "-march=armv8.4-a+crypto+sha3",
+  "-fsanitize=address,undefined",
+  "-fno-sanitize-recover=all",
+  "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/reference-source/Tins128",
+  "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/oracle.c",
+  "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/candidate/project/vendor/ngcc-opt-aarch64/sign-29/glue/Tins128/ff_arith.c",
+  "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/candidate/project/vendor/ngcc-opt-aarch64/sign-29/asm/gf12.S",
+  "-o",
+  "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/oracle-sanitized"
+]

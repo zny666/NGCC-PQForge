@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "source_inputs_equal_accepted": true,
+  "feature_guard_difference": {},
+  "normal_flags_equal": true,
+  "reference_and_adapted_api_sha256": {
+    "vendor/ngcc/sign-29/Implementations/Reference_Implementation/Tins128/SIG_TINS128.c": "cc8a0996cdb33263cef196d59845d013ee41fcfc3f4ede43a8731c0b141570a2",
+    "vendor/ngcc/sign-29/Implementations/Reference_Implementation/Tins128/bavc_commit.c": "0dc115df6ee8b23b0063ed00147deb4d626b4e174216eedd0114a2dc46a5ed62",
+    "vendor/ngcc/sign-29/Implementations/Reference_Implementation/Tins128/params.h": "ad63a32ff1d31aecc177a94d9e06349f35eb6f727897f4f4e7f71f5ce2eaa1cb",
+    "vendor/ngcc/sign-29/Implementations/Reference_Implementation/Tins128/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc/sign-29/Implementations/Reference_Implementation/Tins128/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc/sign-29/Implementations/Reference_Implementation/Tins128/KAT_SIG.c": "12903265362606093745dc5bbe3332544d57457755eecb310cd5d35afc3ad675",
+    "vendor/ngcc/sign-29/Implementations/Reference_Implementation/Tins128/ff_arith.c": "ed9b97ab2d7064cbcd075532c5b46ecf52472749febe60a8f5190031a50a9365",
+    "vendor/ngcc/sign-29/Implementations/Reference_Implementation/Tins128/SIG_TINS128.h": "6482f105d7e711dda3e8f3c98d9cdcbf702bb215a9d9e9cead78222055b22c3b",
+    "vendor/ngcc/sign-29/Implementations/Reference_Implementation/Tins128/bavc_commit.h": "501dfe408a8bee57577aa78b171a8b4c4b6807ef51bd83adaefab508d25806d7",
+    "vendor/ngcc/sign-29/Implementations/Reference_Implementation/Tins128/main.c": "0caab75293deafa12138c16cea557cd04aae6d4bf31455880d00c9f0a0e92d3d",
+    "vendor/ngcc/sign-29/Implementations/Reference_Implementation/Tins128/drng.c": "c8d1b6fa5be8ecad01f6ebdd9bc21c99511f5bcd097279bc5b98f7ef13ee713a",
+    "vendor/ngcc/sign-29/Implementations/Reference_Implementation/Tins128/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+    "vendor/ngcc/sign-29/Implementations/Reference_Implementation/Tins128/ff_arith.h": "bc7070c9e7288cf5d81a0848a17586be424883f2138f99abe0787fdc5c8ff144",
+    "adapted-api/link_hash.h": "61041b210eb1dc349849d93fd4d442a31a39f1f905cd24b619b01595a21d5627",
+    "adapted-api/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "adapted-api/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "adapted-api/link_common.h": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+    "adapted-api/link_shim.c": "98f6a0e0d0a4b59915ab6972927cdf71dee0ada0409c435f8485978378e0193a",
+    "adapted-api/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "adapted-api/ngcc_kat.c": "9bcdfa30bfca83007e71d78a82f199cdba9d8b98ed9d6f655ddc31c10bcc924c",
+    "adapted-api/link_kem.h": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+    "adapted-api/link_sig.h": "662f22e91e46fe015e7a2fdb3275b05dec455ea8c417ae557bb434e9aaa46271",
+    "adapted-api/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+    "adapted-api/link_kex.h": "892487658082900af3173cbf4c771bc78345a56f1115f83842abdab20b1407c6",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.c": "2c38170c6daa581334c83df4a6a0ecbea68d79b61c2ddf175c03eab3d0ef01b5",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/KAT_CryptHash.c": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.h": "bb13459ace3aa864539fb4d9b7aab625bae7cfd6b464fcf81bb37a8d3702bafd",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEM.c": "62e33b3557c1d7bdb1f16fea4ffa050829a502c4edd0104813a0192fada4213d",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.c": "17b255c027e2d2ed33200222a4b56186a105fca09c684d5fac0cbf5e0d5b6750",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEX.c": "ea58379cd73c1d169ee8570d526e04eefc27d2e4bf63d6043deb71d3a6391596",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_SIG.c": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.c": "0a6294fccb231c080a7f0102ac00f1263a0a252be1f0101775e3649a93744524",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.c": "d2e9e4a7ae9ae01101953d4f6eb38e1ae8a87d879ee0673310113ed7f6c20b00",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.h": "f7e24df32003cf4a951cd84d64b3424883d162818973798d8c562e5a89bacd21",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.h": "2387de60af5e25f0ecb2dc1e17da8465f2fef94772eef286eadcc80bf8ddb0a4",
+    "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.h": "cd2c80aab4bb11042734674237aa746e104332a73fd0fa3759578717e7465023"
+  },
+  "exports_equal": true,
+  "native_dependencies_equal": true,
+  "undefined_symbols_sha256": "9fec38aacb487661ba62d935c3ab77562675152933f1e4dbd4ea711364820240",
+  "build_receipt": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-next/tins128-parent-build/build/sign-29.build.json",
+    "sha256": "89f0523faa7dbf6d8d9be453229aebf44da035cde0f015cf04f9a6a7d7ec01b0"
+  },
+  "module": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-next/tins128-parent-build/build/modules/sign-29/lib/libTins128.so",
+    "sha256": "39a2973d4475e6f488efac117096956b553ed9c13dae98327d10b18b662d9776"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/api-parity-r1",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/installed/build/modules/sign-29/lib/libTins128.so",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-next/tins128-parent-build/build/modules/sign-29/lib/libTins128.so"
+      ],
+      "cwd": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-next/tins128-parent-build",
+      "exit": 0,
+      "log": "public-api.txt",
+      "log_sha256": "499f5d0fab27f8a54ac0c94b0ea4ad896621b62f440f1342a592b414263ec972"
+    },
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-next/tins128-parent-build/build/modules/sign-29/lib/libTins128.so"
+      ],
+      "cwd": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-next/tins128-parent-build",
+      "exit": 0,
+      "log": "symbols.txt",
+      "log_sha256": "f1af6b9b9011d5ba04592141bd77d57bfb58cd9273e996bc921ebb806ff4e33f"
+    },
+    {
+      "argv": [
+        "otool",
+        "-L",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-next/tins128-parent-build/build/modules/sign-29/lib/libTins128.so"
+      ],
+      "cwd": "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-next/tins128-parent-build",
+      "exit": 0,
+      "log": "dependencies.txt",
+      "log_sha256": "2c96d648f4c88ce52081281b636d0e2c7514a8c546ccbbde4bec42f61087c911"
+    }
+  ]
+}

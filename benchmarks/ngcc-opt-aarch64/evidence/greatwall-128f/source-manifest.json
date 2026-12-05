@@ -1,0 +1,664 @@
+{
+  "baseline_HEAD": "5e5bbf74b7e136b780136d93e1b3cdfbd1033b61",
+  "head_archive_sha256": "352cf2a78e54bbbcdb246c4594d2b51d7b6bb0abb61e1f00fd5f948356fc99fc",
+  "bindings": {
+    "installed": {
+      "library": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/build/modules/sign-13/lib/libGreatWall128f.so",
+      "library_sha256": "b39716197ad2e123309d88048d2f3e88a8ab81e693802838ad51596275ad7d53",
+      "build_receipt": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/build/sign-13.build.json",
+      "flags_normalized": {
+        "compile_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT_ROOT>/tools/compat/macos -include <PROJECT_ROOT>/tools/compat/macos/zero.h -I<PROJECT_ROOT>/tools/compat/arm",
+        "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT_ROOT>/tools/compat/macos -include <PROJECT_ROOT>/tools/compat/macos/zero.h -I<PROJECT_ROOT>/tools/compat/arm",
+        "assembly_flags": "-O2 -fPIC -march=armv8.4-a+crypto+sha3"
+      },
+      "source_manifest": {
+        "expanded-work/src/GreatWall128f/KAT_SIG.c": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd",
+        "expanded-work/src/GreatWall128f/KeccakHash.c": "c1ae416d2236e1c185c35a15b7546b29d25a6fc6bba8317860cf9c06a6ec8b26",
+        "expanded-work/src/GreatWall128f/KeccakP-1600-reference.c": "eb7718257a7fef90905122d8f134a12bc6f64c005c06656af96dd8ce858a5b59",
+        "expanded-work/src/GreatWall128f/KeccakSponge.c": "1f3c634e93127d7b37df57b82eac9a46fedea6166866713022d63e20796a9d6a",
+        "expanded-work/src/GreatWall128f/PQCgenKAT_sign.c": "202cce22dd682c3431223e5944f7a339215cec503b6d491c62e286264ae07a25",
+        "expanded-work/src/GreatWall128f/SIG_AlgorithmInstance.c": "26e7bb0d129ae0f8bbb8318f24e4b37fd0894bbfc4c24f678b431479ad765688",
+        "expanded-work/src/GreatWall128f/aes.c": "7cd3fd3957e2ce670d46ab18f50f4614a8466f7a3e6a08b3322f37b90006972d",
+        "expanded-work/src/GreatWall128f/aes_impl.c": "ddbd7b143c843c676194bf68b3c19fedc0f34417002dfc354cddd80053afddd5",
+        "expanded-work/src/GreatWall128f/api.c": "000c8e270502c64f8199f17af8a94becee4fd84a7e8505a2f54ba2eca5ec5cf6",
+        "expanded-work/src/GreatWall128f/api_test.c": "ea78848bb58549ee4cd51e9491b05be4d73712f329d0e5f1f1dad8e248e172ec",
+        "expanded-work/src/GreatWall128f/block.c": "8af1830d545fa41fb08c79ba573ba67d8b9b021f796b0e2f9e7f93a176453bc3",
+        "expanded-work/src/GreatWall128f/block_impl.c": "9f764268b7ccc707db815389c7c4500d5987b7a42fff8ef229af1cd8571666ff",
+        "expanded-work/src/GreatWall128f/faest.c": "b5b3c1d9888c6d8a8ea4b169cc0b4210493464dd4b74041f00c02f725c481b1c",
+        "expanded-work/src/GreatWall128f/greatwall-128-matrix.c": "bf764a98d3ad1d2d7620d4a4bb6a9fa44ca8ddab826abd4a2a2b6dd519da7fcf",
+        "expanded-work/src/GreatWall128f/greatwall-192-matrix.c": "eb2ce59e6d341d2c9c276069d9256f3affb015d759f388ada38591b668a131d6",
+        "expanded-work/src/GreatWall128f/greatwall-256-matrix.c": "e0c7835f5fb2b00f423927c63f44704a8f5e24f950dc66037d1d39f3db4aeae2",
+        "expanded-work/src/GreatWall128f/greatwall-512-matrix.c": "7718bcb3b5471e4a00cfd1c8f8f90950cce1bc977a40370c5b5c55b1d417e4b4",
+        "expanded-work/src/GreatWall128f/greatwall.c": "3c7c6e937d11f464c4729d4ebba5fef34ea1cb965b9078d0878c039c58066d4e",
+        "expanded-work/src/GreatWall128f/greatwall_impl.c": "968f6e2b6d538637871f3b9cff48e7509fc577523ed51f850517d9f050e91d62",
+        "expanded-work/src/GreatWall128f/hash.c": "e4d718cccc13470246d6bfb2437fcaeadb01e5a10bf20b62a8806f540e05f947",
+        "expanded-work/src/GreatWall128f/mq.c": "e0aaf7a5d35ed7bd4ccbdb2525c7eba7935cc6b8efe673546b6cd88d92cd1bb8",
+        "expanded-work/src/GreatWall128f/owf_proof.c": "31eb5a4e5f9a2fc53ccaa03a1597ff7b3c6679742eab9a475807deda73a80505",
+        "expanded-work/src/GreatWall128f/polynomials.c": "d6c2787d4b6a6931799fa4325f606ce06b7876125548e428991ad2c64b8c1f1a",
+        "expanded-work/src/GreatWall128f/polynomials_impl.c": "230c50d4f26a8b22ede0b6565fada6c6f42f5829870958e4f175b362d0047992",
+        "expanded-work/src/GreatWall128f/prgs.c": "929afca4ab2a75182e5f46e6f24f4ff49de8c442f23d64fea77ef877c4a91e51",
+        "expanded-work/src/GreatWall128f/quicksilver.c": "9bda344b6a6d94695e61ea7a960623456eae1a78901d80e0669c9dfd3df03e95",
+        "expanded-work/src/GreatWall128f/randomness_kat_fixed.c": "89075c792baabb63bb433b091fbd3700ae38dffee702b744643505ae8805da42",
+        "expanded-work/src/GreatWall128f/randomness_os.c": "2cb0b3b6e40381ff88a7e696370d88d9406d66a496e8e0dab7f4bd70fb9e4350",
+        "expanded-work/src/GreatWall128f/randomness_randombytes.c": "f23c778addf25223af577fb040f61773993cd1347332314f3e9a85ba6700052b",
+        "expanded-work/src/GreatWall128f/rng.c": "5ecb8400e2f9b9eb096cbac0d409a2d807db87cc63084d47125f935eb1998dfb",
+        "expanded-work/src/GreatWall128f/small_vole.c": "321094fe05c930e1d129edb4e7bca36abd89b602ec9e98154b811d59fae6a878",
+        "expanded-work/src/GreatWall128f/transpose.c": "c9f7016e80ed69c3c18441166ee5e1f357b2e1fed6879ca330982bd9ccc490d1",
+        "expanded-work/src/GreatWall128f/universal_hash.c": "88c9419dcd8a0c83bfb0e36fa5942a19a314686f3d4787fa4b1d998fc6b95972",
+        "expanded-work/src/GreatWall128f/util.c": "5707475f753ed37ffa42ab85149cd8eeeb725e188896aee07f4d6b0938f71bff",
+        "expanded-work/src/GreatWall128f/vector_com.c": "ccf54cff769a51cc7ee1df6be9773a760f79d6dda7737eda3a501351877f5fd9",
+        "expanded-work/src/GreatWall128f/vole_check.c": "3fc4c4e8275e4a8104f3381b3e1b5b5857530617c525ea04c32b7693501939dd",
+        "expanded-work/src/GreatWall128f/vole_commit.c": "69d3a8abba5fcb6fa4ad1bb80164494fde6036f754e24e6a7dd317fc3b75adb1",
+        "vendor/ngcc-opt-aarch64/sign-13/asm/sm3.S": "6d768d5f6b6fe50e46f87d33c4946bc33226d0b9bd5c4369399cb1fe1d59f1f1",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "expanded-work/src/GreatWall128f/KeccakHash.h": "bd2d769176087922fe1b958ac768aba921efb85b70706d9acde3774d7f6bfbb5",
+        "expanded-work/src/GreatWall128f/KeccakP-1600-SnP.h": "d5cb68f1b11033535fd43956ca7ae8f6518a7eefdb117b0c7da04e85b6ba3f0a",
+        "expanded-work/src/GreatWall128f/KeccakSponge.h": "a7ea90214c58b9eb38ad5a8f8891691d34f697f0d86cbc3795246f2e0a5d62ba",
+        "expanded-work/src/GreatWall128f/SIG_AlgorithmInstance.h": "4147200df360e41071abf7fc6a3b6204b79c6a50ab77e35d3348e5d14557d520",
+        "expanded-work/src/GreatWall128f/aes.h": "3dde73515208145ab0f2ce5a04c43cfa1a0127dc95d4aacb82c9facc2098c765",
+        "expanded-work/src/GreatWall128f/aes_impl.h": "802a0e9d1cc092b2fee4167a18f39ad3792ce3cc3c36e62724d7f22bc9e87b78",
+        "expanded-work/src/GreatWall128f/align.h": "8b39c6f49c32395325c618fc9e2b2cf4202cf932201594eb418e21b65e913ff6",
+        "expanded-work/src/GreatWall128f/api.h": "78b105032baca0b2dd13a00089bae92f2b2249724eef6c6007d9df60085b54db",
+        "expanded-work/src/GreatWall128f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "expanded-work/src/GreatWall128f/block.h": "a63d58cc996f4e0dbaf3810a7d093930e98af8bba8671f074c324e9a09379a56",
+        "expanded-work/src/GreatWall128f/block_impl.h": "4608d6453adb9296eb607f076dfbe673df87e0ec4471bb73652798290656a3b8",
+        "expanded-work/src/GreatWall128f/brg_endian.h": "9e1d801072f247638a56ae963fb043903eaee385cb34f3db14ebd7af6bd34ffd",
+        "expanded-work/src/GreatWall128f/config.h": "f2d0868923282849fa4e0ff4c8b3133e2ce71e6bacf194c67531a4258b24dfaf",
+        "expanded-work/src/GreatWall128f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "expanded-work/src/GreatWall128f/faest.h": "d8cdeb6e0d9525b03dbc531100604c307f4811ae19fdef79cf8b334aacca0383",
+        "expanded-work/src/GreatWall128f/faest_details.h": "0e4f6c82294cfe1183dc5995eb236fd83616997854d40f7a24551a4573e3bddc",
+        "expanded-work/src/GreatWall128f/greatwall.h": "f3d91c22ece7349d06ea9086fb238498986ea5c67b6663900664d6f1d88d4978",
+        "expanded-work/src/GreatWall128f/greatwall_impl.h": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "expanded-work/src/GreatWall128f/hash.h": "46f99c6c3c34c0e669fd51f01a8fca61c58d124f5b4f5995c3bfd82d4126b191",
+        "expanded-work/src/GreatWall128f/mq.h": "3355aabaff342284a130dc18e6cb1f3ff6f4cb8f3e270543f8f758ba8d144ab5",
+        "expanded-work/src/GreatWall128f/owf_alpha.h": "c8ff3dd2955a4ae34a0908cd6a2752e9d5df6ceccab5215266d1da5912e02b36",
+        "expanded-work/src/GreatWall128f/owf_proof.h": "dd8eda61bacf21e0ccee27b0f20e45ca0d1435a1abb2aeb1d9f7744c7173e371",
+        "expanded-work/src/GreatWall128f/polynomials.h": "2c6a36e8c447f1930b454eca7bec3bb573c0b4d1313e585a6560dad99efd5812",
+        "expanded-work/src/GreatWall128f/polynomials_impl.h": "bd0050392a6a8c5e58be1be46d83f9ee211551946831d59e83b460e7ea62daa5",
+        "expanded-work/src/GreatWall128f/prgs.h": "479bbf05c44fcf61f1e4ec4cf763db77c323ed4658402512f9423607857733e6",
+        "expanded-work/src/GreatWall128f/quicksilver.h": "c35463ca6914dbb83b860c8a137f144708744ffb5fd98bc4ee126cc8f12d30f1",
+        "expanded-work/src/GreatWall128f/randomness.h": "dc38fab8413bc0eafad6dcca6672e3d10f03a11d7f0c063014f5e36ae9998a54",
+        "expanded-work/src/GreatWall128f/rng.h": "c5056f14e89aaf7d52d092775b9af1700f6489cb070ee05d3f5d2eb156b25571",
+        "expanded-work/src/GreatWall128f/small_vole.h": "e73e1d6e698c2ae7d1b9962b5bee5d354b9af63bfebd9dfc37df673c645428c0",
+        "expanded-work/src/GreatWall128f/timing.h": "efd161d0fecfabd397ead5427f7ffde2849f5d87ffd430132f1a9bc1b4355b85",
+        "expanded-work/src/GreatWall128f/transpose.h": "37ff4c6386ef7741fc084aced71a09e8627893670106c453c70ae0226b426709",
+        "expanded-work/src/GreatWall128f/transpose_impl.h": "da9ec9eabc1c952204b10ab6160b2a036d407747ff082f5a78505207240382e2",
+        "expanded-work/src/GreatWall128f/universal_hash.h": "38a845414b92f1fbe3bdd015523ec358f7850d9abb8054ed643ab59f58c31580",
+        "expanded-work/src/GreatWall128f/util.h": "77b1e1ea0202c4ce6846e4db5404af4d67a816800520a6efb99f33b3e886bb29",
+        "expanded-work/src/GreatWall128f/util_impl.h": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "expanded-work/src/GreatWall128f/vector_com.h": "f2ec07efadbfb63ae03768c1a0f6fb4170d6be38f20a43fc6bee275aa08ee7aa",
+        "expanded-work/src/GreatWall128f/vole_check.h": "9c0044b285c0124ad699eb208bfe78ebf503465f33b76754979d16b373103064",
+        "expanded-work/src/GreatWall128f/vole_commit.h": "becb32a88b301416d86aea991069890d509d7e918c1fb949a49fa469555fa789",
+        "expanded-work/src/GreatWall128f/vole_params.h": "42f758c9f9712dace85c90fca1a1d4d5f1a2a28e185eb5a6ba38cd3ff47ab9b4",
+        "vendor/ngcc/api/Makefile": "9040b6c36669bbf3dd1acb37be761eaa1a96c242c0cb5cd8aebc7d862a94f582",
+        "vendor/ngcc/api/README.md": "1096eded4536fb77184daf86503b2bf13ddb6408dba6093988e113ee1cc9d23e",
+        "vendor/ngcc/api/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+        "vendor/ngcc/api/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc/api/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+        "vendor/ngcc/api/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc/api/link_common.h": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+        "vendor/ngcc/api/link_exports.map": "dac07e189484d1d28c26f25f1c799389ad92747b3918a6b88987d295e5d22170",
+        "vendor/ngcc/api/link_finish.mk": "1f1120c1a3c13e94a3ef5bcf37f27881d5a2fb1157c780f886c686a48998253b",
+        "vendor/ngcc/api/link_hash.h": "61041b210eb1dc349849d93fd4d442a31a39f1f905cd24b619b01595a21d5627",
+        "vendor/ngcc/api/link_kem.h": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+        "vendor/ngcc/api/link_kex.h": "892487658082900af3173cbf4c771bc78345a56f1115f83842abdab20b1407c6",
+        "vendor/ngcc/api/link_rules.mk": "0b35315aeee01bb19b037f8ad35b39a15d0966b5bb6f781d1145af5da3bf2a5f",
+        "vendor/ngcc/api/link_shim.c": "98f6a0e0d0a4b59915ab6972927cdf71dee0ada0409c435f8485978378e0193a",
+        "vendor/ngcc/api/link_sig.h": "662f22e91e46fe015e7a2fdb3275b05dec455ea8c417ae557bb434e9aaa46271",
+        "vendor/ngcc/api/ngcc_kat.c": "9bcdfa30bfca83007e71d78a82f199cdba9d8b98ed9d6f655ddc31c10bcc924c",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/aux_helpers.inc": "9ab314c3f3a0259d1a3ce409f9ad57f527a66911541c1f31a1e4f8d231864137",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/xof.h": "55b4f18b8b4c984f099a90564c398cb4cd9b14417b264a5ef7bd4b124240ce4d",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/drng_helpers.inc": "366cf4df63c826ce5c3de9c0bd7a86c0ebdffa474d7e8b890cbaf8e586f765e9",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/drng_batch.h": "58d277735af823082cd137129e5d184e32a68ace1afc858dea8755e495fe65b6",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/kernel.inc": "2a7f3897a7ee59e9355281014643a3edfb3f94fa70ff0f402e78edab13ac96b3",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/ring.inc": "53883bc51af4241f1e32e2becde8f6e0e6ad2ec4405d4a034a9e9ca395507e96",
+        "vendor/ngcc-opt-aarch64/sign-13/implementation.json": "ca10e17df2fb497a3df24d547134f9ca4d493431b0183967c2fb23c0f7161ce2",
+        "tools/arm_optimization.py": "2f0a56a7a4a8ef1aed77ac77c08cb5c7aba80bbfc1ec8b2b716723f7d762e991",
+        "tools/build_selection.py": "64fabccaf1a59046730e15c58554b6947cca3cb0623bc5393faca3bfa114fa74",
+        "tools/source_snapshot.py": "493c623a27b20eb4b2afcd3f7ad43a80e865b1ca09dd8889b1fb213c3cd65fd4",
+        "tools/compat/arm/immintrin.h": "5d5c5073315c3230194ebf336fbe5362917c99a3abd61f9f79f90dae6d7767cb",
+        "tools/compat/arm/x86intrin.h": "44914519e30ba3575995eb4702f8b7e94a870abd5637311e60ad64426d6d4e2f",
+        "tools/compat/macos/asm-generic/errno.h": "8ae958dc09c5e3cf9d9526fff098ab5766f8b2465d1f4970da5b9e8cf5ef54a6",
+        "tools/compat/macos/ctl_quad.hpp": "5b14037c40379037d9f5beabe860ddbd5b0ece678383d02a60fb87dc3563b9fc",
+        "tools/compat/macos/malloc.h": "c481bd843ef62319742ab94db4321a7406bf592325af415f00724cb561e361a9",
+        "tools/compat/macos/zero.h": "09f71438519bf2c37e895276f5735dc0b78d2ca4ed73e73c521c679cfffc5237"
+      }
+    },
+    "candidate": {
+      "library": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/build/modules/sign-13/lib/libGreatWall128f.so",
+      "library_sha256": "5dbbe2d6a1dadd4a558623f745a8f1d25315239320aa35bb5aa8d8f26f43b5f8",
+      "build_receipt": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/build/sign-13.build.json",
+      "flags_normalized": {
+        "compile_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT_ROOT>/tools/compat/macos -include <PROJECT_ROOT>/tools/compat/macos/zero.h -I<PROJECT_ROOT>/tools/compat/arm",
+        "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT_ROOT>/tools/compat/macos -include <PROJECT_ROOT>/tools/compat/macos/zero.h -I<PROJECT_ROOT>/tools/compat/arm",
+        "assembly_flags": "-O2 -fPIC -march=armv8.4-a+crypto+sha3"
+      },
+      "source_manifest": {
+        "expanded-work/src/GreatWall128f/KAT_SIG.c": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd",
+        "expanded-work/src/GreatWall128f/KeccakHash.c": "c1ae416d2236e1c185c35a15b7546b29d25a6fc6bba8317860cf9c06a6ec8b26",
+        "expanded-work/src/GreatWall128f/KeccakP-1600-reference.c": "eb7718257a7fef90905122d8f134a12bc6f64c005c06656af96dd8ce858a5b59",
+        "expanded-work/src/GreatWall128f/KeccakSponge.c": "1f3c634e93127d7b37df57b82eac9a46fedea6166866713022d63e20796a9d6a",
+        "expanded-work/src/GreatWall128f/PQCgenKAT_sign.c": "202cce22dd682c3431223e5944f7a339215cec503b6d491c62e286264ae07a25",
+        "expanded-work/src/GreatWall128f/SIG_AlgorithmInstance.c": "26e7bb0d129ae0f8bbb8318f24e4b37fd0894bbfc4c24f678b431479ad765688",
+        "expanded-work/src/GreatWall128f/aes.c": "7cd3fd3957e2ce670d46ab18f50f4614a8466f7a3e6a08b3322f37b90006972d",
+        "expanded-work/src/GreatWall128f/api.c": "000c8e270502c64f8199f17af8a94becee4fd84a7e8505a2f54ba2eca5ec5cf6",
+        "expanded-work/src/GreatWall128f/api_test.c": "ea78848bb58549ee4cd51e9491b05be4d73712f329d0e5f1f1dad8e248e172ec",
+        "expanded-work/src/GreatWall128f/block.c": "8af1830d545fa41fb08c79ba573ba67d8b9b021f796b0e2f9e7f93a176453bc3",
+        "expanded-work/src/GreatWall128f/block_impl.c": "9f764268b7ccc707db815389c7c4500d5987b7a42fff8ef229af1cd8571666ff",
+        "expanded-work/src/GreatWall128f/faest.c": "b5b3c1d9888c6d8a8ea4b169cc0b4210493464dd4b74041f00c02f725c481b1c",
+        "expanded-work/src/GreatWall128f/greatwall-128-matrix.c": "bf764a98d3ad1d2d7620d4a4bb6a9fa44ca8ddab826abd4a2a2b6dd519da7fcf",
+        "expanded-work/src/GreatWall128f/greatwall-192-matrix.c": "eb2ce59e6d341d2c9c276069d9256f3affb015d759f388ada38591b668a131d6",
+        "expanded-work/src/GreatWall128f/greatwall-256-matrix.c": "e0c7835f5fb2b00f423927c63f44704a8f5e24f950dc66037d1d39f3db4aeae2",
+        "expanded-work/src/GreatWall128f/greatwall-512-matrix.c": "7718bcb3b5471e4a00cfd1c8f8f90950cce1bc977a40370c5b5c55b1d417e4b4",
+        "expanded-work/src/GreatWall128f/greatwall.c": "3c7c6e937d11f464c4729d4ebba5fef34ea1cb965b9078d0878c039c58066d4e",
+        "expanded-work/src/GreatWall128f/greatwall_impl.c": "968f6e2b6d538637871f3b9cff48e7509fc577523ed51f850517d9f050e91d62",
+        "expanded-work/src/GreatWall128f/hash.c": "e4d718cccc13470246d6bfb2437fcaeadb01e5a10bf20b62a8806f540e05f947",
+        "expanded-work/src/GreatWall128f/mq.c": "e0aaf7a5d35ed7bd4ccbdb2525c7eba7935cc6b8efe673546b6cd88d92cd1bb8",
+        "expanded-work/src/GreatWall128f/owf_proof.c": "31eb5a4e5f9a2fc53ccaa03a1597ff7b3c6679742eab9a475807deda73a80505",
+        "expanded-work/src/GreatWall128f/polynomials.c": "d6c2787d4b6a6931799fa4325f606ce06b7876125548e428991ad2c64b8c1f1a",
+        "expanded-work/src/GreatWall128f/polynomials_impl.c": "230c50d4f26a8b22ede0b6565fada6c6f42f5829870958e4f175b362d0047992",
+        "expanded-work/src/GreatWall128f/prgs.c": "929afca4ab2a75182e5f46e6f24f4ff49de8c442f23d64fea77ef877c4a91e51",
+        "expanded-work/src/GreatWall128f/quicksilver.c": "9bda344b6a6d94695e61ea7a960623456eae1a78901d80e0669c9dfd3df03e95",
+        "expanded-work/src/GreatWall128f/randomness_kat_fixed.c": "89075c792baabb63bb433b091fbd3700ae38dffee702b744643505ae8805da42",
+        "expanded-work/src/GreatWall128f/randomness_os.c": "2cb0b3b6e40381ff88a7e696370d88d9406d66a496e8e0dab7f4bd70fb9e4350",
+        "expanded-work/src/GreatWall128f/randomness_randombytes.c": "f23c778addf25223af577fb040f61773993cd1347332314f3e9a85ba6700052b",
+        "expanded-work/src/GreatWall128f/rng.c": "5ecb8400e2f9b9eb096cbac0d409a2d807db87cc63084d47125f935eb1998dfb",
+        "expanded-work/src/GreatWall128f/small_vole.c": "321094fe05c930e1d129edb4e7bca36abd89b602ec9e98154b811d59fae6a878",
+        "expanded-work/src/GreatWall128f/transpose.c": "c9f7016e80ed69c3c18441166ee5e1f357b2e1fed6879ca330982bd9ccc490d1",
+        "expanded-work/src/GreatWall128f/universal_hash.c": "88c9419dcd8a0c83bfb0e36fa5942a19a314686f3d4787fa4b1d998fc6b95972",
+        "expanded-work/src/GreatWall128f/util.c": "5707475f753ed37ffa42ab85149cd8eeeb725e188896aee07f4d6b0938f71bff",
+        "expanded-work/src/GreatWall128f/vector_com.c": "ccf54cff769a51cc7ee1df6be9773a760f79d6dda7737eda3a501351877f5fd9",
+        "expanded-work/src/GreatWall128f/vole_check.c": "3fc4c4e8275e4a8104f3381b3e1b5b5857530617c525ea04c32b7693501939dd",
+        "expanded-work/src/GreatWall128f/vole_commit.c": "69d3a8abba5fcb6fa4ad1bb80164494fde6036f754e24e6a7dd317fc3b75adb1",
+        "vendor/ngcc-opt-aarch64/sign-13/asm/sm3.S": "6d768d5f6b6fe50e46f87d33c4946bc33226d0b9bd5c4369399cb1fe1d59f1f1",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/aes_impl.c": "41899f663dbbb04419ed89cd0f6986d67b1762990c1bb6987371123813705f7b",
+        "expanded-work/src/GreatWall128f/KeccakHash.h": "bd2d769176087922fe1b958ac768aba921efb85b70706d9acde3774d7f6bfbb5",
+        "expanded-work/src/GreatWall128f/KeccakP-1600-SnP.h": "d5cb68f1b11033535fd43956ca7ae8f6518a7eefdb117b0c7da04e85b6ba3f0a",
+        "expanded-work/src/GreatWall128f/KeccakSponge.h": "a7ea90214c58b9eb38ad5a8f8891691d34f697f0d86cbc3795246f2e0a5d62ba",
+        "expanded-work/src/GreatWall128f/SIG_AlgorithmInstance.h": "4147200df360e41071abf7fc6a3b6204b79c6a50ab77e35d3348e5d14557d520",
+        "expanded-work/src/GreatWall128f/aes.h": "3dde73515208145ab0f2ce5a04c43cfa1a0127dc95d4aacb82c9facc2098c765",
+        "expanded-work/src/GreatWall128f/aes_impl.h": "802a0e9d1cc092b2fee4167a18f39ad3792ce3cc3c36e62724d7f22bc9e87b78",
+        "expanded-work/src/GreatWall128f/align.h": "8b39c6f49c32395325c618fc9e2b2cf4202cf932201594eb418e21b65e913ff6",
+        "expanded-work/src/GreatWall128f/api.h": "78b105032baca0b2dd13a00089bae92f2b2249724eef6c6007d9df60085b54db",
+        "expanded-work/src/GreatWall128f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "expanded-work/src/GreatWall128f/block.h": "a63d58cc996f4e0dbaf3810a7d093930e98af8bba8671f074c324e9a09379a56",
+        "expanded-work/src/GreatWall128f/block_impl.h": "4608d6453adb9296eb607f076dfbe673df87e0ec4471bb73652798290656a3b8",
+        "expanded-work/src/GreatWall128f/brg_endian.h": "9e1d801072f247638a56ae963fb043903eaee385cb34f3db14ebd7af6bd34ffd",
+        "expanded-work/src/GreatWall128f/config.h": "f2d0868923282849fa4e0ff4c8b3133e2ce71e6bacf194c67531a4258b24dfaf",
+        "expanded-work/src/GreatWall128f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "expanded-work/src/GreatWall128f/faest.h": "d8cdeb6e0d9525b03dbc531100604c307f4811ae19fdef79cf8b334aacca0383",
+        "expanded-work/src/GreatWall128f/faest_details.h": "0e4f6c82294cfe1183dc5995eb236fd83616997854d40f7a24551a4573e3bddc",
+        "expanded-work/src/GreatWall128f/greatwall.h": "f3d91c22ece7349d06ea9086fb238498986ea5c67b6663900664d6f1d88d4978",
+        "expanded-work/src/GreatWall128f/greatwall_impl.h": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "expanded-work/src/GreatWall128f/hash.h": "46f99c6c3c34c0e669fd51f01a8fca61c58d124f5b4f5995c3bfd82d4126b191",
+        "expanded-work/src/GreatWall128f/mq.h": "3355aabaff342284a130dc18e6cb1f3ff6f4cb8f3e270543f8f758ba8d144ab5",
+        "expanded-work/src/GreatWall128f/owf_alpha.h": "c8ff3dd2955a4ae34a0908cd6a2752e9d5df6ceccab5215266d1da5912e02b36",
+        "expanded-work/src/GreatWall128f/owf_proof.h": "dd8eda61bacf21e0ccee27b0f20e45ca0d1435a1abb2aeb1d9f7744c7173e371",
+        "expanded-work/src/GreatWall128f/polynomials.h": "2c6a36e8c447f1930b454eca7bec3bb573c0b4d1313e585a6560dad99efd5812",
+        "expanded-work/src/GreatWall128f/polynomials_impl.h": "bd0050392a6a8c5e58be1be46d83f9ee211551946831d59e83b460e7ea62daa5",
+        "expanded-work/src/GreatWall128f/prgs.h": "479bbf05c44fcf61f1e4ec4cf763db77c323ed4658402512f9423607857733e6",
+        "expanded-work/src/GreatWall128f/quicksilver.h": "c35463ca6914dbb83b860c8a137f144708744ffb5fd98bc4ee126cc8f12d30f1",
+        "expanded-work/src/GreatWall128f/randomness.h": "dc38fab8413bc0eafad6dcca6672e3d10f03a11d7f0c063014f5e36ae9998a54",
+        "expanded-work/src/GreatWall128f/rng.h": "c5056f14e89aaf7d52d092775b9af1700f6489cb070ee05d3f5d2eb156b25571",
+        "expanded-work/src/GreatWall128f/small_vole.h": "e73e1d6e698c2ae7d1b9962b5bee5d354b9af63bfebd9dfc37df673c645428c0",
+        "expanded-work/src/GreatWall128f/timing.h": "efd161d0fecfabd397ead5427f7ffde2849f5d87ffd430132f1a9bc1b4355b85",
+        "expanded-work/src/GreatWall128f/transpose.h": "37ff4c6386ef7741fc084aced71a09e8627893670106c453c70ae0226b426709",
+        "expanded-work/src/GreatWall128f/transpose_impl.h": "da9ec9eabc1c952204b10ab6160b2a036d407747ff082f5a78505207240382e2",
+        "expanded-work/src/GreatWall128f/universal_hash.h": "38a845414b92f1fbe3bdd015523ec358f7850d9abb8054ed643ab59f58c31580",
+        "expanded-work/src/GreatWall128f/util.h": "77b1e1ea0202c4ce6846e4db5404af4d67a816800520a6efb99f33b3e886bb29",
+        "expanded-work/src/GreatWall128f/util_impl.h": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "expanded-work/src/GreatWall128f/vector_com.h": "f2ec07efadbfb63ae03768c1a0f6fb4170d6be38f20a43fc6bee275aa08ee7aa",
+        "expanded-work/src/GreatWall128f/vole_check.h": "9c0044b285c0124ad699eb208bfe78ebf503465f33b76754979d16b373103064",
+        "expanded-work/src/GreatWall128f/vole_commit.h": "becb32a88b301416d86aea991069890d509d7e918c1fb949a49fa469555fa789",
+        "expanded-work/src/GreatWall128f/vole_params.h": "42f758c9f9712dace85c90fca1a1d4d5f1a2a28e185eb5a6ba38cd3ff47ab9b4",
+        "vendor/ngcc/api/Makefile": "9040b6c36669bbf3dd1acb37be761eaa1a96c242c0cb5cd8aebc7d862a94f582",
+        "vendor/ngcc/api/README.md": "1096eded4536fb77184daf86503b2bf13ddb6408dba6093988e113ee1cc9d23e",
+        "vendor/ngcc/api/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+        "vendor/ngcc/api/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc/api/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+        "vendor/ngcc/api/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc/api/link_common.h": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+        "vendor/ngcc/api/link_exports.map": "dac07e189484d1d28c26f25f1c799389ad92747b3918a6b88987d295e5d22170",
+        "vendor/ngcc/api/link_finish.mk": "1f1120c1a3c13e94a3ef5bcf37f27881d5a2fb1157c780f886c686a48998253b",
+        "vendor/ngcc/api/link_hash.h": "61041b210eb1dc349849d93fd4d442a31a39f1f905cd24b619b01595a21d5627",
+        "vendor/ngcc/api/link_kem.h": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+        "vendor/ngcc/api/link_kex.h": "892487658082900af3173cbf4c771bc78345a56f1115f83842abdab20b1407c6",
+        "vendor/ngcc/api/link_rules.mk": "0b35315aeee01bb19b037f8ad35b39a15d0966b5bb6f781d1145af5da3bf2a5f",
+        "vendor/ngcc/api/link_shim.c": "98f6a0e0d0a4b59915ab6972927cdf71dee0ada0409c435f8485978378e0193a",
+        "vendor/ngcc/api/link_sig.h": "662f22e91e46fe015e7a2fdb3275b05dec455ea8c417ae557bb434e9aaa46271",
+        "vendor/ngcc/api/ngcc_kat.c": "9bcdfa30bfca83007e71d78a82f199cdba9d8b98ed9d6f655ddc31c10bcc924c",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/aux_helpers.inc": "9ab314c3f3a0259d1a3ce409f9ad57f527a66911541c1f31a1e4f8d231864137",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/xof.h": "55b4f18b8b4c984f099a90564c398cb4cd9b14417b264a5ef7bd4b124240ce4d",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/drng_helpers.inc": "366cf4df63c826ce5c3de9c0bd7a86c0ebdffa474d7e8b890cbaf8e586f765e9",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/drng_batch.h": "58d277735af823082cd137129e5d184e32a68ace1afc858dea8755e495fe65b6",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall192f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall256f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+        "vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall512s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/kernel.inc": "2a7f3897a7ee59e9355281014643a3edfb3f94fa70ff0f402e78edab13ac96b3",
+        "vendor/ngcc-opt-aarch64/_shared/sm3/ring.inc": "53883bc51af4241f1e32e2becde8f6e0e6ad2ec4405d4a034a9e9ca395507e96",
+        "vendor/ngcc-opt-aarch64/sign-13/implementation.json": "cae244c0a4336861f2f3cba6fc9b2f5ba29175f2c79e136aa83f10b4ad2aaf37",
+        "tools/arm_optimization.py": "2f0a56a7a4a8ef1aed77ac77c08cb5c7aba80bbfc1ec8b2b716723f7d762e991",
+        "tools/build_selection.py": "64fabccaf1a59046730e15c58554b6947cca3cb0623bc5393faca3bfa114fa74",
+        "tools/source_snapshot.py": "493c623a27b20eb4b2afcd3f7ad43a80e865b1ca09dd8889b1fb213c3cd65fd4",
+        "tools/compat/arm/immintrin.h": "5d5c5073315c3230194ebf336fbe5362917c99a3abd61f9f79f90dae6d7767cb",
+        "tools/compat/arm/x86intrin.h": "44914519e30ba3575995eb4702f8b7e94a870abd5637311e60ad64426d6d4e2f",
+        "tools/compat/macos/asm-generic/errno.h": "8ae958dc09c5e3cf9d9526fff098ab5766f8b2465d1f4970da5b9e8cf5ef54a6",
+        "tools/compat/macos/ctl_quad.hpp": "5b14037c40379037d9f5beabe860ddbd5b0ece678383d02a60fb87dc3563b9fc",
+        "tools/compat/macos/malloc.h": "c481bd843ef62319742ab94db4321a7406bf592325af415f00724cb561e361a9",
+        "tools/compat/macos/zero.h": "09f71438519bf2c37e895276f5735dc0b78d2ca4ed73e73c521c679cfffc5237"
+      }
+    }
+  },
+  "mapping": {
+    "installed": {
+      "removed": [
+        "src/GreatWall128f/drng.c",
+        "src/GreatWall128f/auxfunc.c"
+      ],
+      "added": [
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/project/vendor/ngcc-opt-aarch64/sign-13/asm/sm3.S",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/project/vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/drng.c",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/project/vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/auxfunc.c"
+      ],
+      "expanded_compiled_sources": [
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/KAT_SIG.c",
+          "sha256": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/KeccakHash.c",
+          "sha256": "c1ae416d2236e1c185c35a15b7546b29d25a6fc6bba8317860cf9c06a6ec8b26"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/KeccakP-1600-reference.c",
+          "sha256": "eb7718257a7fef90905122d8f134a12bc6f64c005c06656af96dd8ce858a5b59"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/KeccakSponge.c",
+          "sha256": "1f3c634e93127d7b37df57b82eac9a46fedea6166866713022d63e20796a9d6a"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/PQCgenKAT_sign.c",
+          "sha256": "202cce22dd682c3431223e5944f7a339215cec503b6d491c62e286264ae07a25"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/SIG_AlgorithmInstance.c",
+          "sha256": "26e7bb0d129ae0f8bbb8318f24e4b37fd0894bbfc4c24f678b431479ad765688"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/aes.c",
+          "sha256": "7cd3fd3957e2ce670d46ab18f50f4614a8466f7a3e6a08b3322f37b90006972d"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/aes_impl.c",
+          "sha256": "ddbd7b143c843c676194bf68b3c19fedc0f34417002dfc354cddd80053afddd5"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/api.c",
+          "sha256": "000c8e270502c64f8199f17af8a94becee4fd84a7e8505a2f54ba2eca5ec5cf6"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/api_test.c",
+          "sha256": "ea78848bb58549ee4cd51e9491b05be4d73712f329d0e5f1f1dad8e248e172ec"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/block.c",
+          "sha256": "8af1830d545fa41fb08c79ba573ba67d8b9b021f796b0e2f9e7f93a176453bc3"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/block_impl.c",
+          "sha256": "9f764268b7ccc707db815389c7c4500d5987b7a42fff8ef229af1cd8571666ff"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/faest.c",
+          "sha256": "b5b3c1d9888c6d8a8ea4b169cc0b4210493464dd4b74041f00c02f725c481b1c"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/greatwall-128-matrix.c",
+          "sha256": "bf764a98d3ad1d2d7620d4a4bb6a9fa44ca8ddab826abd4a2a2b6dd519da7fcf"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/greatwall-192-matrix.c",
+          "sha256": "eb2ce59e6d341d2c9c276069d9256f3affb015d759f388ada38591b668a131d6"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/greatwall-256-matrix.c",
+          "sha256": "e0c7835f5fb2b00f423927c63f44704a8f5e24f950dc66037d1d39f3db4aeae2"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/greatwall-512-matrix.c",
+          "sha256": "7718bcb3b5471e4a00cfd1c8f8f90950cce1bc977a40370c5b5c55b1d417e4b4"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/greatwall.c",
+          "sha256": "3c7c6e937d11f464c4729d4ebba5fef34ea1cb965b9078d0878c039c58066d4e"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/greatwall_impl.c",
+          "sha256": "968f6e2b6d538637871f3b9cff48e7509fc577523ed51f850517d9f050e91d62"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/hash.c",
+          "sha256": "e4d718cccc13470246d6bfb2437fcaeadb01e5a10bf20b62a8806f540e05f947"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/mq.c",
+          "sha256": "e0aaf7a5d35ed7bd4ccbdb2525c7eba7935cc6b8efe673546b6cd88d92cd1bb8"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/owf_proof.c",
+          "sha256": "31eb5a4e5f9a2fc53ccaa03a1597ff7b3c6679742eab9a475807deda73a80505"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/polynomials.c",
+          "sha256": "d6c2787d4b6a6931799fa4325f606ce06b7876125548e428991ad2c64b8c1f1a"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/polynomials_impl.c",
+          "sha256": "230c50d4f26a8b22ede0b6565fada6c6f42f5829870958e4f175b362d0047992"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/prgs.c",
+          "sha256": "929afca4ab2a75182e5f46e6f24f4ff49de8c442f23d64fea77ef877c4a91e51"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/quicksilver.c",
+          "sha256": "9bda344b6a6d94695e61ea7a960623456eae1a78901d80e0669c9dfd3df03e95"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/randomness_kat_fixed.c",
+          "sha256": "89075c792baabb63bb433b091fbd3700ae38dffee702b744643505ae8805da42"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/randomness_os.c",
+          "sha256": "2cb0b3b6e40381ff88a7e696370d88d9406d66a496e8e0dab7f4bd70fb9e4350"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/randomness_randombytes.c",
+          "sha256": "f23c778addf25223af577fb040f61773993cd1347332314f3e9a85ba6700052b"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/rng.c",
+          "sha256": "5ecb8400e2f9b9eb096cbac0d409a2d807db87cc63084d47125f935eb1998dfb"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/small_vole.c",
+          "sha256": "321094fe05c930e1d129edb4e7bca36abd89b602ec9e98154b811d59fae6a878"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/transpose.c",
+          "sha256": "c9f7016e80ed69c3c18441166ee5e1f357b2e1fed6879ca330982bd9ccc490d1"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/universal_hash.c",
+          "sha256": "88c9419dcd8a0c83bfb0e36fa5942a19a314686f3d4787fa4b1d998fc6b95972"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/util.c",
+          "sha256": "5707475f753ed37ffa42ab85149cd8eeeb725e188896aee07f4d6b0938f71bff"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/vector_com.c",
+          "sha256": "ccf54cff769a51cc7ee1df6be9773a760f79d6dda7737eda3a501351877f5fd9"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/vole_check.c",
+          "sha256": "3fc4c4e8275e4a8104f3381b3e1b5b5857530617c525ea04c32b7693501939dd"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/work/sign-13/src/GreatWall128f/vole_commit.c",
+          "sha256": "69d3a8abba5fcb6fa4ad1bb80164494fde6036f754e24e6a7dd317fc3b75adb1"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/project/vendor/ngcc-opt-aarch64/sign-13/asm/sm3.S",
+          "sha256": "6d768d5f6b6fe50e46f87d33c4946bc33226d0b9bd5c4369399cb1fe1d59f1f1"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/project/vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/drng.c",
+          "sha256": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/installed/project/vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/auxfunc.c",
+          "sha256": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f"
+        }
+      ],
+      "assembly_mk_sha256": "6ba202ac84a4855d5d18375231625f4b91035a5a990afdf5d4ffa769bc70e06f"
+    },
+    "candidate": {
+      "removed": [
+        "src/GreatWall128f/drng.c",
+        "src/GreatWall128f/auxfunc.c",
+        "src/GreatWall128f/aes_impl.c"
+      ],
+      "added": [
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/project/vendor/ngcc-opt-aarch64/sign-13/asm/sm3.S",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/project/vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/drng.c",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/project/vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/auxfunc.c",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/project/vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/aes_impl.c"
+      ],
+      "expanded_compiled_sources": [
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/KAT_SIG.c",
+          "sha256": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/KeccakHash.c",
+          "sha256": "c1ae416d2236e1c185c35a15b7546b29d25a6fc6bba8317860cf9c06a6ec8b26"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/KeccakP-1600-reference.c",
+          "sha256": "eb7718257a7fef90905122d8f134a12bc6f64c005c06656af96dd8ce858a5b59"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/KeccakSponge.c",
+          "sha256": "1f3c634e93127d7b37df57b82eac9a46fedea6166866713022d63e20796a9d6a"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/PQCgenKAT_sign.c",
+          "sha256": "202cce22dd682c3431223e5944f7a339215cec503b6d491c62e286264ae07a25"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/SIG_AlgorithmInstance.c",
+          "sha256": "26e7bb0d129ae0f8bbb8318f24e4b37fd0894bbfc4c24f678b431479ad765688"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/aes.c",
+          "sha256": "7cd3fd3957e2ce670d46ab18f50f4614a8466f7a3e6a08b3322f37b90006972d"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/api.c",
+          "sha256": "000c8e270502c64f8199f17af8a94becee4fd84a7e8505a2f54ba2eca5ec5cf6"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/api_test.c",
+          "sha256": "ea78848bb58549ee4cd51e9491b05be4d73712f329d0e5f1f1dad8e248e172ec"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/block.c",
+          "sha256": "8af1830d545fa41fb08c79ba573ba67d8b9b021f796b0e2f9e7f93a176453bc3"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/block_impl.c",
+          "sha256": "9f764268b7ccc707db815389c7c4500d5987b7a42fff8ef229af1cd8571666ff"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/faest.c",
+          "sha256": "b5b3c1d9888c6d8a8ea4b169cc0b4210493464dd4b74041f00c02f725c481b1c"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/greatwall-128-matrix.c",
+          "sha256": "bf764a98d3ad1d2d7620d4a4bb6a9fa44ca8ddab826abd4a2a2b6dd519da7fcf"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/greatwall-192-matrix.c",
+          "sha256": "eb2ce59e6d341d2c9c276069d9256f3affb015d759f388ada38591b668a131d6"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/greatwall-256-matrix.c",
+          "sha256": "e0c7835f5fb2b00f423927c63f44704a8f5e24f950dc66037d1d39f3db4aeae2"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/greatwall-512-matrix.c",
+          "sha256": "7718bcb3b5471e4a00cfd1c8f8f90950cce1bc977a40370c5b5c55b1d417e4b4"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/greatwall.c",
+          "sha256": "3c7c6e937d11f464c4729d4ebba5fef34ea1cb965b9078d0878c039c58066d4e"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/greatwall_impl.c",
+          "sha256": "968f6e2b6d538637871f3b9cff48e7509fc577523ed51f850517d9f050e91d62"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/hash.c",
+          "sha256": "e4d718cccc13470246d6bfb2437fcaeadb01e5a10bf20b62a8806f540e05f947"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/mq.c",
+          "sha256": "e0aaf7a5d35ed7bd4ccbdb2525c7eba7935cc6b8efe673546b6cd88d92cd1bb8"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/owf_proof.c",
+          "sha256": "31eb5a4e5f9a2fc53ccaa03a1597ff7b3c6679742eab9a475807deda73a80505"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/polynomials.c",
+          "sha256": "d6c2787d4b6a6931799fa4325f606ce06b7876125548e428991ad2c64b8c1f1a"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/polynomials_impl.c",
+          "sha256": "230c50d4f26a8b22ede0b6565fada6c6f42f5829870958e4f175b362d0047992"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/prgs.c",
+          "sha256": "929afca4ab2a75182e5f46e6f24f4ff49de8c442f23d64fea77ef877c4a91e51"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/quicksilver.c",
+          "sha256": "9bda344b6a6d94695e61ea7a960623456eae1a78901d80e0669c9dfd3df03e95"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/randomness_kat_fixed.c",
+          "sha256": "89075c792baabb63bb433b091fbd3700ae38dffee702b744643505ae8805da42"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/randomness_os.c",
+          "sha256": "2cb0b3b6e40381ff88a7e696370d88d9406d66a496e8e0dab7f4bd70fb9e4350"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/randomness_randombytes.c",
+          "sha256": "f23c778addf25223af577fb040f61773993cd1347332314f3e9a85ba6700052b"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/rng.c",
+          "sha256": "5ecb8400e2f9b9eb096cbac0d409a2d807db87cc63084d47125f935eb1998dfb"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/small_vole.c",
+          "sha256": "321094fe05c930e1d129edb4e7bca36abd89b602ec9e98154b811d59fae6a878"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/transpose.c",
+          "sha256": "c9f7016e80ed69c3c18441166ee5e1f357b2e1fed6879ca330982bd9ccc490d1"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/universal_hash.c",
+          "sha256": "88c9419dcd8a0c83bfb0e36fa5942a19a314686f3d4787fa4b1d998fc6b95972"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/util.c",
+          "sha256": "5707475f753ed37ffa42ab85149cd8eeeb725e188896aee07f4d6b0938f71bff"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/vector_com.c",
+          "sha256": "ccf54cff769a51cc7ee1df6be9773a760f79d6dda7737eda3a501351877f5fd9"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/vole_check.c",
+          "sha256": "3fc4c4e8275e4a8104f3381b3e1b5b5857530617c525ea04c32b7693501939dd"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/work/sign-13/src/GreatWall128f/vole_commit.c",
+          "sha256": "69d3a8abba5fcb6fa4ad1bb80164494fde6036f754e24e6a7dd317fc3b75adb1"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/project/vendor/ngcc-opt-aarch64/sign-13/asm/sm3.S",
+          "sha256": "6d768d5f6b6fe50e46f87d33c4946bc33226d0b9bd5c4369399cb1fe1d59f1f1"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/project/vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/drng.c",
+          "sha256": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/project/vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/auxfunc.c",
+          "sha256": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f"
+        },
+        {
+          "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/greatwall128f-breadth-r02/candidate/project/vendor/ngcc-opt-aarch64/sign-13/glue/GreatWall128f/aes_impl.c",
+          "sha256": "41899f663dbbb04419ed89cd0f6986d67b1762990c1bb6987371123813705f7b"
+        }
+      ],
+      "assembly_mk_sha256": "4843b557a3fcbd0205004cfb8302bb5fa62e702c6e16e5bd7263bd4a1c2144fe"
+    }
+  }
+}

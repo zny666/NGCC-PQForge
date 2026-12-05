@@ -1,0 +1,15 @@
+library     = /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/candidate/build/modules/sign-29/lib/libTins128.so
+id          = sign-29
+type        = sig
+algorithm   = Tins
+instance    = Tins128
+variant     = AArch64_Assembly
+source_dir  = Implementations/Reference_Implementation/Tins128
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+pk_len      = 51
+sk_len      = 32
+sn_len      = 3284
+timing  keygen 0.095 ms  sign 144.710 ms  verify 138.008 ms (avg over 10)
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/kat-candidate/KAT_SIG_Tins128.txt (70650 bytes)
+RESULT sign-29 Tins128 NOKAT 

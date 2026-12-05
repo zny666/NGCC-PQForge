@@ -1,0 +1,213 @@
+{
+  "candidate_id": "sign-29",
+  "parameter": "Tins128",
+  "all_public_checksums_equal": true,
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/formal-installed-0.json": "f9f42548db3543e751fcbc438c9f6831c656fdec03b21661d1b4309decff3cfa",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/formal-installed-1.json": "877cb3bcd8b8ac996a7977bb170c1909efe4a7ed59e31a645fcbc5234d4a703d",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/formal-installed-2.json": "4f048d5cc3d1c40536242425175bb2011002c10eb07e2652e92e1c1531eac3bb",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/formal-candidate-0.json": "e0f75d859aa48d6b81e1cdb36aa52c9c8408e3eac97c95b48463b241ea0514a1",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/formal-candidate-1.json": "3467852b26ed94c882cf166124c9415e4e378424ea93b3aac2e0422485641cce",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/formal-candidate-2.json": "be56e79669d5a7510258358d3271018cbf8392d4d5cb8921e9f2ed005d6d9fb2"
+  },
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 100.81248888888888,
+          "median_us": 100.167,
+          "p95_us": 114.57285,
+          "stdev_us": 8.238643533004694,
+          "min_us": 82.25,
+          "max_us": 117.5
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 185730.49438888888,
+          "median_us": 182966.125,
+          "p95_us": 211028.5227,
+          "stdev_us": 14866.455627561212,
+          "min_us": 166022.625,
+          "max_us": 248184.166
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 170705.51245555555,
+          "median_us": 169952.9375,
+          "p95_us": 178592.60015,
+          "stdev_us": 3905.3162948251497,
+          "min_us": 164495.292,
+          "max_us": 184307.167
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 356536.8193333333,
+          "median_us": 354062.458,
+          "p95_us": 382820.40380000003,
+          "stdev_us": 15386.941153377265,
+          "min_us": 331099.499,
+          "max_us": 416874.791
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 103.42186666666667,
+          "median_us": 97.7085,
+          "p95_us": 117.28575,
+          "stdev_us": 25.3418606990467,
+          "min_us": 81.542,
+          "max_us": 311.416
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 150969.33936666668,
+          "median_us": 147919.4585,
+          "p95_us": 174553.88925,
+          "stdev_us": 15080.73684513274,
+          "min_us": 134376.875,
+          "max_us": 223608.25
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 136626.40837777779,
+          "median_us": 136194.729,
+          "p95_us": 143744.9276,
+          "stdev_us": 4218.667186528899,
+          "min_us": 127849.25,
+          "max_us": 155045.75
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 287699.1696111111,
+          "median_us": 283832.1465,
+          "p95_us": 313833.09405,
+          "stdev_us": 16240.774210618734,
+          "min_us": 265775.167,
+          "max_us": 360413.417
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 19.30730460066861,
+        "median": 19.835571355605286
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 103.16666666666667,
+          "median_us": 102.0,
+          "p95_us": 117.0,
+          "stdev_us": 8.157508432127099,
+          "min_us": 84.0,
+          "max_us": 121.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 184766.64444444445,
+          "median_us": 182052.0,
+          "p95_us": 210153.1,
+          "stdev_us": 14766.064649068636,
+          "min_us": 165464.0,
+          "max_us": 247189.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 170105.14444444445,
+          "median_us": 169616.0,
+          "p95_us": 177837.8,
+          "stdev_us": 3677.493126846398,
+          "min_us": 164262.0,
+          "max_us": 183698.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 354974.9555555556,
+          "median_us": 351732.0,
+          "p95_us": 381138.35,
+          "stdev_us": 15232.081432360039,
+          "min_us": 330588.0,
+          "max_us": 415704.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 104.1,
+          "median_us": 100.0,
+          "p95_us": 117.0,
+          "stdev_us": 16.22389000029195,
+          "min_us": 84.0,
+          "max_us": 216.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 150223.35555555555,
+          "median_us": 147080.0,
+          "p95_us": 173583.15,
+          "stdev_us": 15001.6368210393,
+          "min_us": 134149.0,
+          "max_us": 222031.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 135958.83333333334,
+          "median_us": 135519.0,
+          "p95_us": 142768.9,
+          "stdev_us": 3791.5319818858075,
+          "min_us": 127569.0,
+          "max_us": 149309.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 286286.2888888889,
+          "median_us": 282436.0,
+          "p95_us": 312376.0,
+          "stdev_us": 16113.537961786747,
+          "min_us": 265352.0,
+          "max_us": 358523.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 19.350285306512703,
+        "median": 19.701363538148364
+      }
+    }
+  },
+  "parent_timing_gate": "PASS",
+  "parent_source_gate": "PASS",
+  "parent_correctness_gate": "PASS",
+  "baseline_HEAD": "5e5bbf74b7e136b780136d93e1b3cdfbd1033b61",
+  "result_sha256": "07d83e23f5d2f9af5b848b9a7ca19de502a8f0a757f92596f48c0050d244d634",
+  "manifest_counts": {
+    "sealed": 415,
+    "sources": 201
+  },
+  "patch_outputs_sha256": {
+    "vendor/ngcc-opt-aarch64/sign-29/glue/Tins128/ff_arith.c": "a99f6993d191206814923c02551b3863671a4e61eeaf43e23bb0964d4c6f642c"
+  },
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/installed/build/modules/sign-29/lib/libTins128.so",
+      "sha256": "8400d996c319f8e00876299ce504bd18fd992051603f4e433b53f1163e35990a"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tins128-breadth-r02/candidate/build/modules/sign-29/lib/libTins128.so",
+      "sha256": "201e308ee3fce593921536d4b22dc4924ec14eb38b500b96cf00510acef42deb"
+    }
+  },
+  "normalized_flags": {
+    "compile_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "assembly_flags": "-O2 -fPIC -march=armv8.4-a+crypto+sha3"
+  },
+  "kat_records_per_side": 10,
+  "kat_sha256": "193b92de1cad72336b36a207196c9fd6f32f281d787c6e8be8fe4e13fdc5e7a8",
+  "kat_scope": "Exact installed/candidate generated full-file parity; no official submitted KAT comparison",
+  "exports_equal": true,
+  "imports_equal": true,
+  "source_review": "Eight uint16 coefficients selected MSB-first; bitwise XOR preserves all 16 bits. Disjoint span check enables NEON; overlap keeps sequential scalar reads; nonpositive dimensions do no accesses.",
+  "p95_method": "Linear interpolation at 0.95*(n-1); parent statistics supersede lane nearest-rank P95"
+}

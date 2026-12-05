@@ -1,0 +1,140 @@
+{
+  "status": "PROMOTE",
+  "reason": "Exact correctness checks pass; paired installed-relative wall mean and median exceed 1% with supporting CPU gains",
+  "baseline_HEAD": "5e5bbf74b7e136b780136d93e1b3cdfbd1033b61",
+  "id": "sign-29",
+  "parameter": "Tins128",
+  "approaches": 1,
+  "changed_files": [
+    "vendor/ngcc-opt-aarch64/sign-29/glue/Tins128/ff_arith.c"
+  ],
+  "mapping": "Existing Tins128 ff_arith.c replacement only; implementation.json unchanged",
+  "wall_e2e": {
+    "installed": {
+      "n": 90,
+      "median_ns": 354062458.0,
+      "mean_ns": 356536819.3333333,
+      "p95_ns": 382950416.0,
+      "max_ns": 416874791.0,
+      "stdev_ns": 15386941.153377265
+    },
+    "candidate": {
+      "n": 90,
+      "median_ns": 283832146.5,
+      "mean_ns": 287699169.6111111,
+      "p95_ns": 315370875.0,
+      "max_ns": 360413417.0,
+      "stdev_ns": 16240774.210618734
+    },
+    "median_gain_percent": 19.835571355605286,
+    "mean_gain_percent": 19.30730460066862
+  },
+  "cpu_e2e": {
+    "installed": {
+      "n": 90,
+      "median_ns": 351732000.0,
+      "mean_ns": 354974955.5555556,
+      "p95_ns": 381929000.0,
+      "max_ns": 415704000.0,
+      "stdev_ns": 15232081.432360038
+    },
+    "candidate": {
+      "n": 90,
+      "median_ns": 282436000.0,
+      "mean_ns": 286286288.8888889,
+      "p95_ns": 314617000.0,
+      "max_ns": 358523000.0,
+      "stdev_ns": 16113537.961786747
+    },
+    "median_gain_percent": 19.701363538148364,
+    "mean_gain_percent": 19.350285306512703
+  },
+  "correctness": {
+    "kat_records_per_side": 10,
+    "full_generated_file_exact": true,
+    "installed_kat_sha256": "193b92de1cad72336b36a207196c9fd6f32f281d787c6e8be8fe4e13fdc5e7a8",
+    "candidate_kat_sha256": "193b92de1cad72336b36a207196c9fd6f32f281d787c6e8be8fe4e13fdc5e7a8",
+    "kat_harness_exit_per_side": 2,
+    "official_reference_comparison": "NOKAT: not supplied; exact installed/candidate comparison passed",
+    "api_cases": 6,
+    "cross_verifications": 12,
+    "api_rejections": 58,
+    "bitplane_oracle_cases": 19968,
+    "overlap_boundary_cases": 41839,
+    "null_nonpositive_cases": 2,
+    "sanitizers": "ASan+UBSan and UBSan completed same cases; explicit completion markers",
+    "initial_api_harness_failure": "Assumed fixed-length signature; corrected lane harness, candidate unchanged"
+  },
+  "libraries": {
+    "installed": [
+      {
+        "id": "sign-29",
+        "path": "sign-29/lib/libTins128.so",
+        "sha256": "8400d996c319f8e00876299ce504bd18fd992051603f4e433b53f1163e35990a",
+        "backend": "AArch64_Assembly",
+        "parameter": "Tins128"
+      }
+    ],
+    "candidate": [
+      {
+        "id": "sign-29",
+        "path": "sign-29/lib/libTins128.so",
+        "sha256": "201e308ee3fce593921536d4b22dc4924ec14eb38b500b96cf00510acef42deb",
+        "backend": "AArch64_Assembly",
+        "parameter": "Tins128"
+      }
+    ]
+  },
+  "compiler_flags_equal_after_root_normalization": true,
+  "exports_equal": true,
+  "imports_equal": true,
+  "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+  "patch_sha256": "9f8793321daca926466d7c89f074ec2123e2dac50513d5c93876b878b60e80e9",
+  "statistics_sha256": "8fcbc4ed2e701f49b16638e5326cf12d866ada013fb21d229c78210febdd34f2",
+  "raw_timing": [
+    {
+      "side": "installed",
+      "batch": 0,
+      "path": "formal-installed-0.json",
+      "sha256": "f9f42548db3543e751fcbc438c9f6831c656fdec03b21661d1b4309decff3cfa"
+    },
+    {
+      "side": "candidate",
+      "batch": 0,
+      "path": "formal-candidate-0.json",
+      "sha256": "e0f75d859aa48d6b81e1cdb36aa52c9c8408e3eac97c95b48463b241ea0514a1"
+    },
+    {
+      "side": "installed",
+      "batch": 1,
+      "path": "formal-installed-1.json",
+      "sha256": "877cb3bcd8b8ac996a7977bb170c1909efe4a7ed59e31a645fcbc5234d4a703d"
+    },
+    {
+      "side": "candidate",
+      "batch": 1,
+      "path": "formal-candidate-1.json",
+      "sha256": "3467852b26ed94c882cf166124c9415e4e378424ea93b3aac2e0422485641cce"
+    },
+    {
+      "side": "installed",
+      "batch": 2,
+      "path": "formal-installed-2.json",
+      "sha256": "4f048d5cc3d1c40536242425175bb2011002c10eb07e2652e92e1c1531eac3bb"
+    },
+    {
+      "side": "candidate",
+      "batch": 2,
+      "path": "formal-candidate-2.json",
+      "sha256": "be56e79669d5a7510258358d3271018cbf8392d4d5cb8921e9f2ed005d6d9fb2"
+    }
+  ],
+  "limitations": [
+    "KAT comparison is exact installed/candidate full generated files, 10 real records per side, not an official 100-record reference comparison.",
+    "Full API modules use ordinary unsanitized installed O2 flags; sanitizer coverage is the arithmetic/alias oracle only.",
+    "Shared four-slot timing retains scheduler samples; no exclusive rerun.",
+    "Initial fixed-length API harness assertion corrected for Tins variable signature length; failed receipts retained.",
+    "Initial ASan zero-exit/empty log replaced by successful explicit main-completion ASan+UBSan and UBSan oracle runs."
+  ],
+  "publication": "None; parent review/apply/build only"
+}

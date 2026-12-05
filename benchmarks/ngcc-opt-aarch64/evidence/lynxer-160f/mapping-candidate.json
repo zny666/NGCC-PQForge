@@ -1,0 +1,26 @@
+{
+  "expanded_sources": [
+    "src/Lynxer-160f/bavc.c",
+    "src/Lynxer-160f/drng.c",
+    "src/Lynxer-160f/enc.c",
+    "src/Lynxer-160f/prg.c",
+    "src/Lynxer-160f/fields.c",
+    "src/Lynxer-160f/instances.c",
+    "src/Lynxer-160f/lynx_matrices.c",
+    "src/Lynxer-160f/quicksilver.c",
+    "src/Lynxer-160f/owf.c",
+    "src/Lynxer-160f/random_oracle.c",
+    "src/Lynxer-160f/tccr.c",
+    "src/Lynxer-160f/universal_hashing.c",
+    "src/Lynxer-160f/utils.c",
+    "src/Lynxer-160f/voleith_impl.c",
+    "src/Lynxer-160f/vole.c",
+    "src/Lynxer-160f/auxfunc.c",
+    "src/Lynxer-160f/SIG_AlgorithmInstance.c"
+  ],
+  "assembly_makefile": "PQF_REMOVE_Lynxer-160f := src/Lynxer-160f/drng.c src/Lynxer-160f/auxfunc.c src/Lynxer-160f/fields.c\nPQF_ADD_Lynxer-160f := /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/lynxer160f-breadth-r02/candidate-project/vendor/ngcc-opt-aarch64/sign-14/asm/sm3.S /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/lynxer160f-breadth-r02/candidate-project/vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-160f/drng.c /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/lynxer160f-breadth-r02/candidate-project/vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-160f/auxfunc.c /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/lynxer160f-breadth-r02/candidate-project/vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-160f/fields.c\nPQF_INC_Lynxer-160f := \nPQF_DEFS_Lynxer-160f := \ninclude Makefile\n",
+  "build_receipt_sha256": "f7193c280294672b5be97eae1490fafafe325267f82d15c44c1fab312c188231",
+  "reference_source": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/lynxer160f-breadth-r02/reference-source",
+  "reference_manifest_sha256": "40d0ec8f8c07678d0e1d37b8c1239d59a0ff5c4595957323acb8b6892610de35",
+  "module_sha256": "280e0233e88207670096799c6fb1250da66724421db80689fd35947575033351"
+}

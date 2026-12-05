@@ -12,7 +12,8 @@
     "Lynxer-512s"
   ],
   "required_features": [
-    "FEAT_SHA3"
+    "FEAT_SHA3",
+    "FEAT_PMULL"
   ],
   "assembly": [
     "asm/sm3.S"
@@ -21,7 +22,8 @@
     "Lynxer-160f": {
       "replace": {
         "src/Lynxer-160f/drng.c": "glue/Lynxer-160f/drng.c",
-        "src/Lynxer-160f/auxfunc.c": "glue/Lynxer-160f/auxfunc.c"
+        "src/Lynxer-160f/auxfunc.c": "glue/Lynxer-160f/auxfunc.c",
+        "src/Lynxer-160f/fields.c": "glue/Lynxer-160f/fields.c"
       },
       "add": [],
       "include_dirs": [],

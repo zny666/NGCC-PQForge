@@ -24,3 +24,9 @@
 [CEDRUSC-512s FORS 优化、实测数据与验证范围](evidence/cedrusc-fors-prefix512s/README.md)。
 
 [SHUTTLE-128 Montgomery 优化与实测证据](evidence/shuttle-128/README.md)。
+
+[GreatWall128f AES 轮运算优化与实测证据](evidence/greatwall-128f/README.md)。
+
+[Lynxer-160f PMULL 有限域乘法优化与实测证据](evidence/lynxer-160f/README.md)。
+
+[Tins128 NEON 条件加法优化与实测证据](evidence/tins-128/README.md)。
