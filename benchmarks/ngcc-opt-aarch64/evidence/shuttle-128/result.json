@@ -1,0 +1,293 @@
+{
+  "schema": 1,
+  "status": "PROMOTE",
+  "id": "sign-23",
+  "parameter": "SHUTTLE-128",
+  "baseline_head": "5e5bbf74b7e136b780136d93e1b3cdfbd1033b61",
+  "reason": "Paired complete-API 30x3 wall E2E median and mean both >=1%; positive CPU evidence; exact correctness passed.",
+  "approaches_used": 1,
+  "kernel": "ntt/q15361n256/ntt_ref.c:ntt_ref_fqmul",
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/installed/build/modules/sign-23/lib/libSHUTTLE-128.so",
+      "sha256": "67870be82f5d7755f416430f4c7813b305d1935a47115f95ae9013cea089ff17"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/candidate/build/modules/sign-23/lib/libSHUTTLE-128.so",
+      "sha256": "33739914b6d03d76f7c9cfa9c018eff96b8ea0a59107607a2c14fdd3be910971"
+    }
+  },
+  "correctness": {
+    "stage": "correctness",
+    "baseline_head": "5e5bbf74b7e136b780136d93e1b3cdfbd1033b61",
+    "kat_records_per_side": 100,
+    "kat_exact_sha256": "f620e43f0e159a468e50cd5a1339649df719d85dc2cc696e8e4cc995e025cb8d",
+    "api_cases": 32,
+    "cross_verifications": 64,
+    "rejections": 184,
+    "oracle_operand_pairs": 2835008,
+    "oracle_dft_cases": 128,
+    "oracle_convolution_cases": 128,
+    "oracle_roundtrip_cases": 128,
+    "exact_alias_checks": 256,
+    "instrumented_kernel_oracle": "PASS both kernels ASan+UBSan",
+    "canonical_kat_sha256": "a5b8f7f9df929d2578d573fb4ed134cfb1b32e1d60886382783b580b84d9ca31",
+    "author_manifest_sha256": "b71a6de0b7d09387fe71d5daff16a2cb591291b01e42a3f1ca18fd92fbdd2b71",
+    "author_manifest_match": false
+  },
+  "timing": {
+    "wall": {
+      "keygen": {
+        "installed": {
+          "n": 90,
+          "median": 596166.5,
+          "mean": 854896.3666666667,
+          "p95": 2578792.0,
+          "max": 2765209.0,
+          "stdev": 687640.9926449234
+        },
+        "candidate": {
+          "n": 90,
+          "median": 596895.5,
+          "mean": 846569.4222222222,
+          "p95": 2519916.0,
+          "max": 2758125.0,
+          "stdev": 679608.1274631888
+        },
+        "median_gain_percent": -0.12228127544906542,
+        "mean_gain_percent": 0.9740296916820657
+      },
+      "sign": {
+        "installed": {
+          "n": 90,
+          "median": 403479.5,
+          "mean": 403895.7555555556,
+          "p95": 425083.0,
+          "max": 448209.0,
+          "stdev": 15877.149988577932
+        },
+        "candidate": {
+          "n": 90,
+          "median": 398521.0,
+          "mean": 400228.2111111111,
+          "p95": 426042.0,
+          "max": 453708.0,
+          "stdev": 15463.723776788662
+        },
+        "median_gain_percent": 1.2289348033791114,
+        "mean_gain_percent": 0.90804233369568
+      },
+      "verify": {
+        "installed": {
+          "n": 90,
+          "median": 116937.0,
+          "mean": 119321.25555555556,
+          "p95": 130625.0,
+          "max": 133333.0,
+          "stdev": 7028.627076065922
+        },
+        "candidate": {
+          "n": 90,
+          "median": 114354.0,
+          "mean": 115467.58888888889,
+          "p95": 127000.0,
+          "max": 128500.0,
+          "stdev": 6756.479385228761
+        },
+        "median_gain_percent": 2.2088817055337495,
+        "mean_gain_percent": 3.2296564838545594
+      },
+      "e2e": {
+        "installed": {
+          "n": 90,
+          "median": 1117166.5,
+          "mean": 1378113.3777777778,
+          "p95": 3091375.0,
+          "max": 3275833.0,
+          "stdev": 683645.7127776576
+        },
+        "candidate": {
+          "n": 90,
+          "median": 1100729.0,
+          "mean": 1362265.2222222222,
+          "p95": 3030374.0,
+          "max": 3256292.0,
+          "stdev": 676586.3366752837
+        },
+        "median_gain_percent": 1.4713563287119702,
+        "mean_gain_percent": 1.1499892397177747
+      }
+    },
+    "cpu": {
+      "keygen": {
+        "installed": {
+          "n": 90,
+          "median": 594500.0,
+          "mean": 853322.2222222222,
+          "p95": 2577000.0,
+          "max": 2760000.0,
+          "stdev": 686305.5110931312
+        },
+        "candidate": {
+          "n": 90,
+          "median": 591500.0,
+          "mean": 844222.2222222222,
+          "p95": 2519000.0,
+          "max": 2751000.0,
+          "stdev": 677468.8479554337
+        },
+        "median_gain_percent": 0.5046257359125339,
+        "mean_gain_percent": 1.0664201356788472
+      },
+      "sign": {
+        "installed": {
+          "n": 90,
+          "median": 402000.0,
+          "mean": 403155.55555555556,
+          "p95": 423000.0,
+          "max": 448000.0,
+          "stdev": 15184.195739310262
+        },
+        "candidate": {
+          "n": 90,
+          "median": 398500.0,
+          "mean": 399488.8888888889,
+          "p95": 422000.0,
+          "max": 447000.0,
+          "stdev": 14613.557230576538
+        },
+        "median_gain_percent": 0.8706467661691586,
+        "mean_gain_percent": 0.909491787013561
+      },
+      "verify": {
+        "installed": {
+          "n": 90,
+          "median": 117000.0,
+          "mean": 119222.22222222222,
+          "p95": 130000.0,
+          "max": 134000.0,
+          "stdev": 6725.396739105956
+        },
+        "candidate": {
+          "n": 90,
+          "median": 114500.0,
+          "mean": 115366.66666666667,
+          "p95": 127000.0,
+          "max": 129000.0,
+          "stdev": 6514.374770588916
+        },
+        "median_gain_percent": 2.1367521367521403,
+        "mean_gain_percent": 3.2339235787511633
+      },
+      "e2e": {
+        "installed": {
+          "n": 90,
+          "median": 1115000.0,
+          "mean": 1375700.0,
+          "p95": 3088000.0,
+          "max": 3272000.0,
+          "stdev": 682781.2167068163
+        },
+        "candidate": {
+          "n": 90,
+          "median": 1099500.0,
+          "mean": 1359077.7777777778,
+          "p95": 3031000.0,
+          "max": 3251000.0,
+          "stdev": 675161.6739844452
+        },
+        "median_gain_percent": 1.3901345291479794,
+        "mean_gain_percent": 1.2082737676980648
+      }
+    }
+  },
+  "raw_timing": [
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/formal-installed-0.json",
+      "sha256": "6536d0668f311c4c8457854ea97dca925bebf411fb4f2186255507e5c5890430"
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/formal-candidate-0.json",
+      "sha256": "75d2453d6258aa5afed026be9f85b3aa22591c90b2859cd7f5e65c34434fcac1"
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/formal-installed-1.json",
+      "sha256": "564a6b338722e07e0a8162110b066cd017d7736efbb80a27bb55c5883118cbb4"
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/formal-candidate-1.json",
+      "sha256": "eeaee4d0e7031fbe1d3e7a43cd78d453cda07a3cd4ca5566f365998bd7a6b00b"
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/formal-installed-2.json",
+      "sha256": "12ba7b1db1da57f9ae5c46774f3440b3a7aa3e49c46d98aa3978d4b359f2ed8f"
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/formal-candidate-2.json",
+      "sha256": "9b97a05134d45f1cb3cf03cb8b2c6a889b476832d2779d1d14a18df505076f66"
+    }
+  ],
+  "all_samples_retained": true,
+  "paired_batches": 3,
+  "samples_per_side": 90,
+  "message_bytes": 56,
+  "seed_schedule": "original-48-byte-sample-index-v1",
+  "timing_runner": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cedrusc-fors-c11-prefix-timing/runs/parent-c11-prefix-timing-01/harness/timing-runner",
+    "sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025"
+  },
+  "timing_runner_snapshot": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/timing-harness/timing-runner",
+    "sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025"
+  },
+  "kat_harness": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/ngcc_kat",
+    "sha256": "c49265afe37c41997d8fe75ca16ecc0281f36dde0361d52004ef147bda0be32c"
+  },
+  "api_harness": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/api-parity",
+    "sha256": "7910a40b78a2becb82362630eb6258af3b0308d0abd83f357bddb4d9bf15cdb7"
+  },
+  "oracle_harness": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/oracle",
+    "sha256": "deb75fbb198087d55528d0fc7cd375c28c0d22348c0fe0040c0cd345dd13b4f1"
+  },
+  "instrumented_oracle_harness": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/oracle-sanitized",
+    "sha256": "a2a9c1ef1d8410fc36befb0deb03f9bb4cfb9ab6cba5de1640c72b5831990c4e"
+  },
+  "source_manifest": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/source-manifest.json",
+    "sha256": "c2c0c71fecb0e17fd852cd04f4215ecdf29688e40182d43ddf031dad7325c2d6"
+  },
+  "promotion_patch": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/promotion.patch",
+    "sha256": "c737c963eb63d24553592a610a1000a0ecbe822eca0eee2afa3c34b5c15dfb33"
+  },
+  "build_receipts": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/installed/build/sign-23.build.json",
+      "sha256": "e36880f09e07ea11d5b88e0183793c1fec551fc93602efc676898cbdd4f9a239"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/shuttle128-breadth-r02/candidate/build/sign-23.build.json",
+      "sha256": "5a34aac3a7c373f73da3a9f451aabe33f8db3cd4c5fe06e7ae49c00bfd2d33cc"
+    }
+  },
+  "budget": {
+    "slots": 4,
+    "build_jobs": 1,
+    "threads": 1,
+    "coordinator_wrapper": "/Users/bytedance/Library/Caches/pqforge-supervision/four-worker-budget/budget.py"
+  },
+  "limitations": [
+    "Increment is modest and close to the roughly 1% admitted noise floor; parent should independently review.",
+    "No high-level failure contracts were changed: pk/sk length arguments remain unchecked by the baseline adapter.",
+    "Only exact pointwise input/output aliases are tested; arbitrary partially overlapping arrays are not claimed.",
+    "NTT kernel contract requires initialization, as in installed; pre-init calls are outside this contract.",
+    "100-record KAT comparison is exact installed versus candidate; author-manifest match is separately reported.",
+    "Sanitizers cover isolated arithmetic kernels and the oracle, not the entire production signature library."
+  ],
+  "repository_edits": false,
+  "publication": false
+}
