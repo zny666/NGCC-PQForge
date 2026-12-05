@@ -2069,3 +2069,9 @@ kem,kem-40,YuanYang.KEM,yuanyang-512,AArch64_Assembly,reference,keygen,90,66.961
 kem,kem-40,YuanYang.KEM,yuanyang-512,AArch64_Assembly,reference,encaps,90,32.979578,32.854500,34.927300,2.073299,28.667000,47.625000
 kem,kem-40,YuanYang.KEM,yuanyang-512,AArch64_Assembly,reference,decaps,90,42.945389,42.791500,46.403650,1.868291,36.958000,50.458000
 kem,kem-40,YuanYang.KEM,yuanyang-512,AArch64_Assembly,reference,end_to_end,90,142.886522,142.270000,154.514400,7.124436,124.958000,174.708000
+sign,sign-05,Chinith,sm4th_em_d2_128f_loose,AArch64_Assembly,reference,keygen,90,21.566600,20.395500,22.837200,6.038503,19.125000,67.792000
+sign,sign-05,Chinith,sm4th_em_d2_128f_loose,AArch64_Assembly,reference,sign,90,463916.138444,461629.875000,485345.739550,7231.959572,458787.709000,493135.708000
+sign,sign-05,Chinith,sm4th_em_d2_128f_loose,AArch64_Assembly,reference,verify,90,459655.952711,456744.062500,482426.264550,8752.363006,452728.958000,499140.042000
+sign,sign-05,Chinith,sm4th_em_d2_128f_loose,AArch64_Assembly,reference,end_to_end,90,923593.657756,918554.458000,946458.487650,10901.436897,913272.250000,961979.458000
+hash,hash-27,Vedak,Vedak-768,AArch64_Assembly,reference,hash,90,1.993331,1.990725,2.057754,0.044779,1.916016,2.264000
+hash,hash-27,Vedak,Vedak-768,AArch64_Assembly,reference,end_to_end,90,1.993331,1.990725,2.057754,0.044779,1.916016,2.264000

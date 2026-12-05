@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chinith128f-breadth-r07/lane.py", line 280, in <module>
+    main()
+  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chinith128f-breadth-r07/lane.py", line 250, in main
+    assert p.read_bytes() == (root / p.relative_to(LANE / "candidate/project")).read_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

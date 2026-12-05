@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-fPIC",
+    "-std=gnu11",
+    "-D_GNU_SOURCE",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-Wno-error=implicit-function-declaration",
+    "-Wno-error=incompatible-pointer-types",
+    "-Wno-error=int-conversion",
+    "-Wno-error=implicit-int",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chinith128f-breadth-r07/installed/project/tools/compat/arm",
+    "-I/opt/homebrew/opt/openssl@3/include",
+    "-I/opt/homebrew/opt/gmp/include",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chinith128f-breadth-r07/installed/project/tools/compat/macos",
+    "-include",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chinith128f-breadth-r07/installed/project/tools/compat/macos/zero.h",
+    "-DNDEBUG",
+    "-DSM4_SBOX_TABLE",
+    "-Isrc/sm4th_em_d2_128f_loose",
+    "-I../api",
+    "-Isrc/sm4th_em_d2_128f_loose/utils_sm4",
+    "src/sm4th_em_d2_128f_loose/compat.c",
+    "-M",
+    "-MT",
+    "proof"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chinith128f-breadth-r07/installed/cmake/ngcc-work/sign-05"
+}

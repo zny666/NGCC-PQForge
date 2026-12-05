@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chinith128f-breadth-r07/lane.py", line 279, in <module>
+    main()
+  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chinith128f-breadth-r07/lane.py", line 244, in main
+    run("patch-check", ["git", "apply", "--check", LANE / "promotion.patch"], root)
+  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chinith128f-breadth-r07/lane.py", line 35, in run
+    with (LANE / (name + ".stdout")).open("x") as out, (LANE / (name + ".stderr")).open("x") as err:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chinith128f-breadth-r07/patch-check.stdout'

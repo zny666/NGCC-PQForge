@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-fPIC",
+    "-march=armv8.4-a+crypto+sha3",
+    "-DNDEBUG",
+    "-DSM4_SBOX_TABLE",
+    "-Isrc/sm4th_em_d2_128f_loose",
+    "-I../api",
+    "-Isrc/sm4th_em_d2_128f_loose/utils_sm4",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chinith128f-breadth-r07/candidate/project/vendor/ngcc-opt-aarch64/sign-05/asm/inverse_sm4.S",
+    "-M",
+    "-MT",
+    "proof"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chinith128f-breadth-r07/candidate/work/sign-05"
+}

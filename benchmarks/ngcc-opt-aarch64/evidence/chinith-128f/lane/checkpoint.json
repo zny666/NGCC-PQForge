@@ -1,0 +1,19 @@
+{
+  "stage": "frozen-source-inspection",
+  "head": "4f156b94f28e084ef9743221d6cebae42c5f70f2",
+  "candidate": "sign-05",
+  "parameter": "sm4th_em_d2_128f_loose",
+  "scope": "one parameter; no main-tree changes; parent-only publication",
+  "static_lead": "bf128_mul, bf128_mul_64 and bf64_mul in fields.c reached by VOLE universal_hashing and SM4 constraints",
+  "hotspot_status": "not yet measured; inspect ordinary O2 installed reference first",
+  "approaches_max": 2,
+  "formal_sequences_per_approach": 1,
+  "native_limit": 4,
+  "jobs": 1,
+  "maththreads": 1,
+  "admission": "/Users/bytedance/Library/Caches/pqforge-supervision/four-worker-budget/budget.py",
+  "retained_defines": [
+    "DNDEBUG",
+    "SM4_SBOX_TABLE"
+  ]
+}

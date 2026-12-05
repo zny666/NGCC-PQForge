@@ -1,0 +1,78 @@
+{
+  "decision": "PROMOTE",
+  "formula": "E2E each sample = actual keygen + sign + verify ns, pooled 90 per side, no filtering or rerun",
+  "operations": {
+    "candidate": {
+      "keygen": {
+        "mean_ns": 21566.6,
+        "median_ns": 20395.5
+      },
+      "sign": {
+        "mean_ns": 463916138.4444444,
+        "median_ns": 461629875.0
+      },
+      "verify": {
+        "mean_ns": 459655952.7111111,
+        "median_ns": 456744062.5
+      }
+    },
+    "installed": {
+      "keygen": {
+        "mean_ns": 24900.933333333334,
+        "median_ns": 23520.5
+      },
+      "sign": {
+        "mean_ns": 556397685.6666666,
+        "median_ns": 548902979.5
+      },
+      "verify": {
+        "mean_ns": 547905355.5888889,
+        "median_ns": 542021792.0
+      }
+    }
+  },
+  "raw": [
+    "formal-installed-0.json",
+    "formal-installed-1.json",
+    "formal-installed-2.json",
+    "formal-candidate-0.json",
+    "formal-candidate-1.json",
+    "formal-candidate-2.json"
+  ],
+  "reduction_percent": {
+    "cpu": {
+      "mean": 16.126703783120178,
+      "median": 15.807640959622082
+    },
+    "wall": {
+      "mean": 16.365997592626314,
+      "median": 15.844953103798165
+    }
+  },
+  "stats": {
+    "cpu": {
+      "candidate": {
+        "mean_ns": 921084144.4444444,
+        "median_ns": 918198500.0,
+        "samples": 90
+      },
+      "installed": {
+        "mean_ns": 1098185222.2222223,
+        "median_ns": 1090596000.0,
+        "samples": 90
+      }
+    },
+    "wall": {
+      "candidate": {
+        "mean_ns": 923593657.7555555,
+        "median_ns": 918554458.0,
+        "samples": 90
+      },
+      "installed": {
+        "mean_ns": 1104327942.1888888,
+        "median_ns": 1091502520.5,
+        "samples": 90
+      }
+    }
+  }
+}
