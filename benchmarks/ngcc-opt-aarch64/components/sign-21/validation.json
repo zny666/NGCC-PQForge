@@ -3,10 +3,11 @@
   "component_output_parity": "all_output_bytes_equal",
   "component_samples": 90,
   "data_sha256": {
-    "comparison.csv": "fdcc826546063d93c3f76bf0c1ffc681f3cca7546b407776c663501cf7c5a56d",
+    "comparison.csv": "e9b6f265cfb36fe27aa589d905f850521fef119e1d635bae3694558a60b35c68",
     "raw.json": "542cfb5bb8c9caf6d44dd0cc237072ff5534113e02dcc825deff4f0c19ad0ca9",
     "results.json": "823d731dce6f2dc6a3609c9a1ca5163be28c2068df38679eff3f9c0a8b40231c"
   },
+  "csv_hash_policy": "SHA256 of UTF-8 bytes with LF newlines, matching the Git blob",
   "end_to_end_measurement": "not_started",
   "end_to_end_qualified": false,
   "full_algorithm_gate": "paused_before_384s_all_byte_rejection_completed",
