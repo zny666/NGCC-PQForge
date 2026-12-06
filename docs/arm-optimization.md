@@ -62,3 +62,5 @@ python3 tools/archive_arm_optimization.py \
 归档输出包括 `evidence.tar.gz`、文件清单和摘要回执，保存在工作区外缓存。仓库仅发布当前采用源码、最终性能 CSV、展示表与必要说明；未采纳尝试、重复源码和系统头文件、前序整包归档及中间验证记录留在工作区外。`arm_optimization_coverage.py` 可在缓存中将测量状态映射回全部候选与参数。
 
 采用实现的精简证据可放在 `benchmarks/ngcc-opt-aarch64/evidence/<候选 ID>/`，每算法目录总文件大小最多 100 KB（100,000 字节），所有参数和子目录合并计算。发布前执行 `python3 tools/check_evidence_size.py`，完整验证材料仍在工作区外缓存。
+
+Aigis-Sig+ 的 Sig2、Sig3 通过完整作者 KAT 与实际主树验证，采用 NEON 四路 SM3 数据转置。参数覆盖完整复制 `default` 的替换和包含路径，再切换 `auxfunc.c`、`drng.c` 到对应桥接；构建器按参数选择覆盖项，不合并 `default`。Sig1 使用原有桥接。国内团队后续优化的优先级与依据见 [优化筛选](domestic-optimization-screening.md)。

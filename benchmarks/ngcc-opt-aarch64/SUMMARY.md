@@ -16,6 +16,8 @@
 
 | 算法参数 | 当前采用改动 | 均值下降 | 中位数下降 |
 |---|---|---:|---:|
+| Aigis-Sig+ Sig2 | NEON 四路 SM3 转置 | 9.11% | 5.81% |
+| Aigis-Sig+ Sig3 | NEON 四路 SM3 转置 | 5.37% | 5.14% |
 | Scloud+ AES-128 | 限定行尾初始化 | 4.12% | 3.10% |
 | Scloud+ AES-192 | 限定行尾初始化 | 4.11% | 3.47% |
 | Scloud+ AES-256 | 限定行尾初始化 | 2.98% | 4.91% |
@@ -28,4 +30,4 @@
 | COMPASS-SIG-128 | NEON 范数检查 | 2.43% | 4.29% |
 | COMPASS-SIG-384 | NEON 拒绝采样 | 3.41% | 2.46% |
 
-测量环境、采样范围与 KAT 限制见 [数据说明](README.md)。后续优化重点为 Scloud+、PolarLAC、COMPASS-KEM 和 COMPASS-SIG。UVW 与 UVW-KEM 已排除后续测试和采样。
+测量环境、采样范围与 KAT 限制见 [数据说明](README.md)。下一批国内团队候选优先考虑 NEV、ZEN、BiT，随后复用算术到 NEV-AKE；依据见 [优化筛选](../../docs/domestic-optimization-screening.md)。UVW 与 UVW-KEM 已排除后续测试和采样。
