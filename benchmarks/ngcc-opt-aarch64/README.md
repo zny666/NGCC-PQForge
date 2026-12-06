@@ -495,3 +495,7 @@ PolarLAC-256 采用八块并行 NEON 四次基乘法，完整 KEM 均值降低
 
 两项收益均相对于本轮之前的优化实现；主表采用独立确认测量，
 每侧 90 个样本、单线程。[范数与 Scloud+ 输出尝试完整记录](evidence/norm-squeeze-attempts/README.md)。
+
+PolarLAC-128 二次基乘法候选通过整数、NTT、完整 API 与内存检查；
+完整 KEM 首轮中位数回退，保留此前接受的实现及主表数据。
+[源码、全部样本与 HOLD 记录](evidence/polarlac-quadratic-attempt/README.md)。
