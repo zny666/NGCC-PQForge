@@ -479,3 +479,5 @@ COMPASS-KEM 在四路 SM3 矩阵流基础上，用 NEON 转置摘要并转换字
 [COMPASS-SIG-384 拒绝采样交付](evidence/compass-rejection-cohort/README.md) · [小矩阵与采样尝试原始数据](evidence/small-products-attempts/README.md)。
 
 [Scloud+ SME 小输出乘法完整尝试](evidence/scloud-cs-sme-attempts/README.md)。
+
+[COMPASS-KEM-512 拒绝采样交付](evidence/compass-kem-rejection-cohort/README.md) · [完整测试与失败日志](evidence/compass-kem-rejection-attempts/README.md)。

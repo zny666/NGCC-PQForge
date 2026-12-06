@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "exit_code": 0,
+  "command": [
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-compass-kem-rejection-512-gates-r196/ngcc_kat",
+    "--out-dir",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-compass-kem-rejection-512-gates-r196/COMPASS-KEM-512/kat-current/kat-generated",
+    "--kat-dir",
+    "Implementations and Test_Vectors/Test_Vector",
+    "--kat-sha",
+    "kat.sha256",
+    "--label",
+    "COMPASS-KEM-512",
+    "--timeout",
+    "0",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-compass-kem-rejection-512-r195/current/COMPASS-KEM-512/build/modules/kem-11/lib/libCOMPASS-KEM-512.so"
+  ],
+  "log_sha256": "12ff6f41df394dfe48d461cd25d460b0059e9bfe1e5741c05aa22fcc5868f6e3",
+  "harness_sha256": "084f9e4dcc37311872ab62552072e3d02f9fc09e68a5c8de1a17a814837ac025",
+  "generated_sha256": {
+    "KAT_KEM_COMPASS-KEM-512.txt": "efdf9e4216ba2dfc7e8127f7de8ca50d30d81aa1c29c0876817bd79ac51891f9"
+  },
+  "module_sha256": "e68e9b11a4f2aec5d80a129ab963f996ca6c4b60bb863b5318faf459c9dc8184"
+}
