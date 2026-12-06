@@ -53,7 +53,8 @@
     "POLARLAC-512": {
       "replace": {
         "auxfunc.c": "glue/POLARLAC-512/auxfunc.c",
-        "drng.c": "glue/POLARLAC-512/drng.c"
+        "drng.c": "glue/POLARLAC-512/drng.c",
+        "ntt.c": "glue/POLARLAC-512/ntt.c"
       },
       "include_dirs": [
         "glue/POLARLAC-512"
@@ -62,7 +63,8 @@
     "POLARLAC-512-Star": {
       "replace": {
         "auxfunc.c": "glue/POLARLAC-512-Star/auxfunc.c",
-        "drng.c": "glue/POLARLAC-512-Star/drng.c"
+        "drng.c": "glue/POLARLAC-512-Star/drng.c",
+        "ntt.c": "glue/POLARLAC-512-Star/ntt.c"
       },
       "include_dirs": [
         "glue/POLARLAC-512-Star"

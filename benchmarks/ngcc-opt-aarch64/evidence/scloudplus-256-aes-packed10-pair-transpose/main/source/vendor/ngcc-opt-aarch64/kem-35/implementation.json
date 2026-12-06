@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "id": "kem-35",
+  "parameters": [
+    "Scloudplus-128-AES-packed10",
+    "Scloudplus-128-SHAKE-packed10",
+    "Scloudplus-128-SM3-packed10",
+    "Scloudplus-192-AES-packed10",
+    "Scloudplus-192-SHAKE-packed10",
+    "Scloudplus-192-SM3-packed10",
+    "Scloudplus-256-AES-packed10",
+    "Scloudplus-256-SHAKE-packed10",
+    "Scloudplus-256-SM3-packed10",
+    "Scloudplus-384-AES-packed10",
+    "Scloudplus-384-SHAKE-packed10",
+    "Scloudplus-384-SM3-packed10",
+    "Scloudplus-512-AES-packed10",
+    "Scloudplus-512-SHAKE-packed10",
+    "Scloudplus-512-SM3-packed10"
+  ],
+  "assembly": [
+    "asm/matrix.S",
+    "asm/aes.S",
+    "asm/keccak.S",
+    "asm/sm3x4.S",
+    "asm/sm3.S",
+    "asm/keccak_sme.S",
+    "asm/sm3_sme.S",
+    "asm/matrix_sme.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_AES",
+    "FEAT_SHA3",
+    "FEAT_SME",
+    "FEAT_SME2",
+    "SME_I16I32"
+  ],
+  "default": {
+    "replace": {
+      "ref/matrix_reference.c": "matrix_asm.c",
+      "ref/pack_reference.c": "neon/pack_neon.c",
+      "common/hash_aes_shake.c": "hash_asm.c"
+    },
+    "add": [
+      "neon/sample_neon.c",
+      "hash_sme.c"
+    ],
+    "include_dirs": [
+      "."
+    ],
+    "defines": [
+      "-DSCLOUDPLUS_BACKEND_NEON",
+      "-DSCLOUDPLUS_ASM_SME"
+    ]
+  },
+  "overrides": {
+    "Scloudplus-128-AES-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "ref/aes_reference.c": "aes_asm_support.c",
+        "common/hash_aes_shake.c": "hash_asm.c"
+      },
+      "add": [
+        "neon/sample_neon.c",
+        "hash_sme.c"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    },
+    "Scloudplus-192-AES-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "ref/aes_reference.c": "aes_asm_support.c",
+        "common/hash_aes_shake.c": "hash_fused.c"
+      },
+      "add": [
+        "neon/sample_neon.c",
+        "hash_sme.c",
+        "asm/keccak_fused.S"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    },
+    "Scloudplus-256-AES-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "ref/aes_reference.c": "aes_asm_support.c",
+        "common/hash_aes_shake.c": "hash_fused.c"
+      },
+      "add": [
+        "neon/sample_neon.c",
+        "hash_sme.c",
+        "asm/keccak_fused.S"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    },
+    "Scloudplus-384-AES-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "ref/aes_reference.c": "aes_asm_support.c",
+        "common/hash_aes_shake.c": "hash_fused.c"
+      },
+      "add": [
+        "neon/sample_neon.c",
+        "hash_sme.c",
+        "asm/keccak_fused.S"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    },
+    "Scloudplus-512-AES-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "ref/aes_reference.c": "aes_asm_support.c",
+        "common/hash_aes_shake.c": "hash_asm.c"
+      },
+      "add": [
+        "neon/sample_neon.c",
+        "hash_sme.c"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    },
+    "Scloudplus-128-SM3-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "ref/sm3_reference.c": "sm3_asm_support.c",
+        "common/hash_sm3_portable.c": "sm3_xof_asm.c"
+      },
+      "add": [
+        "neon/sample_neon.c"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    },
+    "Scloudplus-192-SM3-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "ref/sm3_reference.c": "sm3_asm_support.c",
+        "common/hash_sm3_portable.c": "sm3_xof_asm.c"
+      },
+      "add": [
+        "neon/sample_neon.c"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    },
+    "Scloudplus-256-SM3-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "ref/sm3_reference.c": "sm3_asm_support.c",
+        "common/hash_sm3_portable.c": "sm3_xof_asm.c"
+      },
+      "add": [
+        "neon/sample_neon.c"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    },
+    "Scloudplus-384-SM3-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "ref/sm3_reference.c": "sm3_asm_support.c",
+        "common/hash_sm3_portable.c": "sm3_xof_asm.c"
+      },
+      "add": [
+        "neon/sample_neon.c"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    },
+    "Scloudplus-512-SM3-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "ref/sm3_reference.c": "sm3_asm_support.c",
+        "common/hash_sm3_portable.c": "sm3_xof_asm.c"
+      },
+      "add": [
+        "neon/sample_neon.c"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    },
+    "Scloudplus-128-SHAKE-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "common/hash_aes_shake.c": "hash_fused.c"
+      },
+      "add": [
+        "neon/sample_neon.c",
+        "hash_sme.c",
+        "asm/keccak_fused.S"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    },
+    "Scloudplus-192-SHAKE-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "common/hash_aes_shake.c": "hash_fused.c"
+      },
+      "add": [
+        "neon/sample_neon.c",
+        "hash_sme.c",
+        "asm/keccak_fused.S"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    },
+    "Scloudplus-256-SHAKE-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "common/hash_aes_shake.c": "hash_fused.c"
+      },
+      "add": [
+        "neon/sample_neon.c",
+        "hash_sme.c",
+        "asm/keccak_fused.S"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    },
+    "Scloudplus-384-SHAKE-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "common/hash_aes_shake.c": "hash_fused.c"
+      },
+      "add": [
+        "neon/sample_neon.c",
+        "hash_sme.c",
+        "asm/keccak_fused.S"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    },
+    "Scloudplus-512-SHAKE-packed10": {
+      "replace": {
+        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/pack_reference.c": "neon/pack_neon.c",
+        "common/hash_aes_shake.c": "hash_fused.c"
+      },
+      "add": [
+        "neon/sample_neon.c",
+        "hash_sme.c",
+        "asm/keccak_fused.S"
+      ],
+      "include_dirs": [
+        "."
+      ],
+      "defines": [
+        "-DSCLOUDPLUS_BACKEND_NEON",
+        "-DSCLOUDPLUS_ASM_SME"
+      ]
+    }
+  }
+}
