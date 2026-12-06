@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "kem-30",
+  "parameters": [
+    "POLARLAC-128",
+    "POLARLAC-256",
+    "POLARLAC-512",
+    "POLARLAC-512-Star",
+    "POLARLAC-Light"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v"
+  ],
+  "default": {
+    "replace": {
+      "/auxfunc.c": "auxfunc_rvv.c",
+      "/drng.c": "drng_rvv.c"
+    }
+  }
+}
