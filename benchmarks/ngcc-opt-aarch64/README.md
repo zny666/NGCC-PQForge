@@ -6,7 +6,7 @@
 
 实测平台为 Apple M4 Pro/macOS，后端为 `AArch64_Assembly`，单线程、未硬绑核。常规测量为每参数 30 个样本 × 3 个批次；部分长耗时参数采用 5 个样本 × 1 个批次，实际样本数见各行。核心隔离、频率、缓存和温度未固定。
 
-当前重点实现包括 Scloud+ 的 SME 矩阵计算、NEON 成对输入转置与 SHAKE 融合；AES-128/192 使用限定行尾初始化。PolarLAC-256 使用四系数乘法，512/512-Star 使用 NEON 点乘和正逆 NTT。COMPASS-KEM 和 COMPASS-SIG 使用按需四路 SM3 矩阵流及 NEON 摘要转置；KEM-512、SIG-384 使用 NEON 拒绝采样，SIG-128 使用 NEON 范数检查。
+当前重点实现包括 Scloud+ 的 SME 矩阵计算、NEON 成对输入转置与 SHAKE 融合；五组 AES 参数使用限定行尾初始化。PolarLAC-256 使用四系数乘法，512/512-Star 使用 NEON 点乘和正逆 NTT。COMPASS-KEM 和 COMPASS-SIG 使用按需四路 SM3 矩阵流及 NEON 摘要转置；KEM-512、SIG-384 使用 NEON 拒绝采样，SIG-128 使用 NEON 范数检查。
 
 重点实现经过完整 API、确定性输出与随机数状态对照、数学模型、边界、ABI 和独立构建验证。Scloud+ 与 COMPASS 的相应作者 KAT 通过。PolarLAC 的参考实现原有作者向量不匹配仍存在，KAT 命令返回 2；其验证范围是参考与采用实现的完整生成结果一致，不能据此声明作者 KAT 通过。
 
