@@ -1,0 +1,324 @@
+{
+  "state": "ARCHIVED",
+  "experiments": [
+    {
+      "lane": "focus-compass-predecode-r151",
+      "candidate_id": "kem-11",
+      "outcome": "COMPLETED",
+      "reviews": [
+        {
+          "parameter": "COMPASS-KEM-128",
+          "decision": "PROMOTE",
+          "statistics": {
+            "wall": {
+              "statistics": {
+                "reference": {
+                  "mean_ns": 691310.3111111111,
+                  "median_ns": 643666.5
+                },
+                "current": {
+                  "mean_ns": 50130.0,
+                  "median_ns": 48624.0
+                },
+                "candidate": {
+                  "mean_ns": 48069.96666666667,
+                  "median_ns": 48041.5
+                }
+              },
+              "reductions_percent": {
+                "reference": {
+                  "mean_ns": 93.04654279068887,
+                  "median_ns": 92.53627460804624
+                },
+                "current": {
+                  "mean_ns": 4.1093822727575,
+                  "median_ns": 1.1979680816057936
+                }
+              }
+            },
+            "cpu": {
+              "statistics": {
+                "reference": {
+                  "mean_ns": 691933.3333333334,
+                  "median_ns": 644500.0
+                },
+                "current": {
+                  "mean_ns": 51488.88888888889,
+                  "median_ns": 50500.0
+                },
+                "candidate": {
+                  "mean_ns": 49400.0,
+                  "median_ns": 49000.0
+                }
+              },
+              "reductions_percent": {
+                "reference": {
+                  "mean_ns": 92.86058387127855,
+                  "median_ns": 92.39720713731575
+                },
+                "current": {
+                  "mean_ns": 4.0569702201122215,
+                  "median_ns": 2.970297029702973
+                }
+              }
+            }
+          },
+          "raw_records": 9
+        },
+        {
+          "parameter": "COMPASS-KEM-256",
+          "decision": "HOLD",
+          "statistics": {
+            "wall": {
+              "statistics": {
+                "reference": {
+                  "mean_ns": 2307468.3777777776,
+                  "median_ns": 2297103.5
+                },
+                "current": {
+                  "mean_ns": 118758.25555555556,
+                  "median_ns": 119729.0
+                },
+                "candidate": {
+                  "mean_ns": 119840.25555555556,
+                  "median_ns": 119646.0
+                }
+              },
+              "reductions_percent": {
+                "reference": {
+                  "mean_ns": 94.80641829332593,
+                  "median_ns": 94.79144061205776
+                },
+                "current": {
+                  "mean_ns": -0.9110945550171445,
+                  "median_ns": 0.06932322160879689
+                }
+              }
+            },
+            "cpu": {
+              "statistics": {
+                "reference": {
+                  "mean_ns": 2300700.0,
+                  "median_ns": 2277500.0
+                },
+                "current": {
+                  "mean_ns": 119533.33333333333,
+                  "median_ns": 121000.0
+                },
+                "candidate": {
+                  "mean_ns": 120744.44444444444,
+                  "median_ns": 121000.0
+                }
+              },
+              "reductions_percent": {
+                "reference": {
+                  "mean_ns": 94.75183881234214,
+                  "median_ns": 94.68715697036224
+                },
+                "current": {
+                  "mean_ns": -1.0131994794571497,
+                  "median_ns": 0.0
+                }
+              }
+            }
+          },
+          "raw_records": 9
+        },
+        {
+          "parameter": "COMPASS-KEM-384",
+          "decision": "PROMOTE",
+          "statistics": {
+            "wall": {
+              "statistics": {
+                "reference": {
+                  "mean_ns": 1599113.4555555556,
+                  "median_ns": 1566562.5
+                },
+                "current": {
+                  "mean_ns": 167263.8111111111,
+                  "median_ns": 166687.5
+                },
+                "candidate": {
+                  "mean_ns": 165587.01111111112,
+                  "median_ns": 164415.5
+                }
+              },
+              "reductions_percent": {
+                "reference": {
+                  "mean_ns": 89.64507424186586,
+                  "median_ns": 89.50469579094354
+                },
+                "current": {
+                  "mean_ns": 1.0024882183786388,
+                  "median_ns": 1.3630296212973403
+                }
+              }
+            },
+            "cpu": {
+              "statistics": {
+                "reference": {
+                  "mean_ns": 1598811.111111111,
+                  "median_ns": 1569000.0
+                },
+                "current": {
+                  "mean_ns": 168533.33333333334,
+                  "median_ns": 168000.0
+                },
+                "candidate": {
+                  "mean_ns": 166866.66666666666,
+                  "median_ns": 166000.0
+                }
+              },
+              "reductions_percent": {
+                "reference": {
+                  "mean_ns": 89.56307812054791,
+                  "median_ns": 89.4200127469726
+                },
+                "current": {
+                  "mean_ns": 0.9889240506329222,
+                  "median_ns": 1.1904761904761862
+                }
+              }
+            }
+          },
+          "raw_records": 9
+        },
+        {
+          "parameter": "COMPASS-KEM-512",
+          "decision": "HOLD",
+          "statistics": {
+            "wall": {
+              "statistics": {
+                "reference": {
+                  "mean_ns": 2679673.788888889,
+                  "median_ns": 2631062.0
+                },
+                "current": {
+                  "mean_ns": 270187.1222222222,
+                  "median_ns": 269167.0
+                },
+                "candidate": {
+                  "mean_ns": 269630.5777777778,
+                  "median_ns": 268125.0
+                }
+              },
+              "reductions_percent": {
+                "reference": {
+                  "mean_ns": 89.93793278511045,
+                  "median_ns": 89.80924812870241
+                },
+                "current": {
+                  "mean_ns": 0.20598481521508782,
+                  "median_ns": 0.3871202636281601
+                }
+              }
+            },
+            "cpu": {
+              "statistics": {
+                "reference": {
+                  "mean_ns": 2676433.3333333335,
+                  "median_ns": 2628000.0
+                },
+                "current": {
+                  "mean_ns": 270655.55555555556,
+                  "median_ns": 270000.0
+                },
+                "candidate": {
+                  "mean_ns": 270277.77777777775,
+                  "median_ns": 270000.0
+                }
+              },
+              "reductions_percent": {
+                "reference": {
+                  "mean_ns": 89.90156883746612,
+                  "median_ns": 89.72602739726028
+                },
+                "current": {
+                  "mean_ns": 0.1395788004433851,
+                  "median_ns": 0.0
+                }
+              }
+            }
+          },
+          "raw_records": 9
+        }
+      ],
+      "source_promoted": false
+    },
+    {
+      "lane": "focus-compass-predecode-selected-r159",
+      "candidate_id": "kem-11",
+      "outcome": "COMPLETED",
+      "reviews": [
+        {
+          "parameter": "COMPASS-KEM-384",
+          "decision": "HOLD",
+          "statistics": {
+            "wall": {
+              "statistics": {
+                "reference": {
+                  "mean_ns": 1566362.1222222222,
+                  "median_ns": 1538791.5
+                },
+                "current": {
+                  "mean_ns": 168005.97777777776,
+                  "median_ns": 166104.0
+                },
+                "candidate": {
+                  "mean_ns": 166685.24444444446,
+                  "median_ns": 166062.5
+                }
+              },
+              "reductions_percent": {
+                "reference": {
+                  "mean_ns": 89.3584476999504,
+                  "median_ns": 89.2082520601394
+                },
+                "current": {
+                  "mean_ns": 0.7861228218202121,
+                  "median_ns": 0.02498434715599851
+                }
+              }
+            },
+            "cpu": {
+              "statistics": {
+                "reference": {
+                  "mean_ns": 1564555.5555555555,
+                  "median_ns": 1536000.0
+                },
+                "current": {
+                  "mean_ns": 168555.55555555556,
+                  "median_ns": 168000.0
+                },
+                "candidate": {
+                  "mean_ns": 167488.88888888888,
+                  "median_ns": 167000.0
+                }
+              },
+              "reductions_percent": {
+                "reference": {
+                  "mean_ns": 89.29479440380655,
+                  "median_ns": 89.12760416666666
+                },
+                "current": {
+                  "mean_ns": 0.6328279499011269,
+                  "median_ns": 0.5952380952380931
+                }
+              }
+            }
+          },
+          "raw_records": 9
+        }
+      ],
+      "source_promoted": false
+    }
+  ],
+  "native_limit": 4,
+  "excluded": [
+    "UVW",
+    "UVW-KEM"
+  ],
+  "final_decision": "HOLD",
+  "source_promoted": false,
+  "rationale": "128 clean-build confirmation HOLD; 384 final parameter selector HOLD; 256/512 initial HOLD."
+}

@@ -1,0 +1,649 @@
+{
+  "state": "ARCHIVED",
+  "experiments": [
+    {
+      "lane": "focus-polarlac-minsum-kem-r155",
+      "candidate_id": "kem-30",
+      "outcome": "COMPLETED",
+      "reviews": [
+        {
+          "parameter": "POLARLAC-512",
+          "decision": "HOLD",
+          "statistics": {
+            "wall": {
+              "reference": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 114.8385,
+                  "median_us": 111.5415,
+                  "p95_us": 128.2295,
+                  "stdev_us": 9.516638847273663,
+                  "min_us": 102.542,
+                  "max_us": 180.917
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 153.03195555555556,
+                  "median_us": 149.688,
+                  "p95_us": 167.4459,
+                  "stdev_us": 9.264235401318135,
+                  "min_us": 132.459,
+                  "max_us": 181.209
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 188.33891111111112,
+                  "median_us": 183.667,
+                  "p95_us": 212.3833,
+                  "stdev_us": 17.41609806571801,
+                  "min_us": 160.0,
+                  "max_us": 298.875
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 456.20936666666665,
+                  "median_us": 450.4795,
+                  "p95_us": 508.18084999999996,
+                  "stdev_us": 27.316134633463115,
+                  "min_us": 399.626,
+                  "max_us": 549.917
+                }
+              },
+              "current": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 49.10231111111111,
+                  "median_us": 47.7295,
+                  "p95_us": 52.7939,
+                  "stdev_us": 6.958473827965576,
+                  "min_us": 46.0,
+                  "max_us": 111.333
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 63.981588888888886,
+                  "median_us": 62.271,
+                  "p95_us": 70.19794999999999,
+                  "stdev_us": 7.804759966357673,
+                  "min_us": 58.083,
+                  "max_us": 130.875
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 90.84492222222221,
+                  "median_us": 88.8335,
+                  "p95_us": 96.79344999999999,
+                  "stdev_us": 11.343378848055455,
+                  "min_us": 79.125,
+                  "max_us": 168.208
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 203.92882222222224,
+                  "median_us": 199.6875,
+                  "p95_us": 219.93155,
+                  "stdev_us": 19.571050485133277,
+                  "min_us": 187.0,
+                  "max_us": 337.25
+                }
+              },
+              "candidate": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 49.589866666666666,
+                  "median_us": 48.125,
+                  "p95_us": 54.312349999999995,
+                  "stdev_us": 7.239359300597399,
+                  "min_us": 46.333,
+                  "max_us": 114.041
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 63.93284444444445,
+                  "median_us": 62.875,
+                  "p95_us": 69.30030000000001,
+                  "stdev_us": 3.4521286118942145,
+                  "min_us": 60.292,
+                  "max_us": 77.959
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 89.43102222222223,
+                  "median_us": 87.9375,
+                  "p95_us": 101.12065,
+                  "stdev_us": 6.413133229531829,
+                  "min_us": 80.625,
+                  "max_us": 117.625
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 202.95373333333333,
+                  "median_us": 199.897,
+                  "p95_us": 220.09565,
+                  "stdev_us": 11.489135024599682,
+                  "min_us": 189.875,
+                  "max_us": 267.124
+                }
+              },
+              "installed": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 49.10231111111111,
+                  "median_us": 47.7295,
+                  "p95_us": 52.7939,
+                  "stdev_us": 6.958473827965576,
+                  "min_us": 46.0,
+                  "max_us": 111.333
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 63.981588888888886,
+                  "median_us": 62.271,
+                  "p95_us": 70.19794999999999,
+                  "stdev_us": 7.804759966357673,
+                  "min_us": 58.083,
+                  "max_us": 130.875
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 90.84492222222221,
+                  "median_us": 88.8335,
+                  "p95_us": 96.79344999999999,
+                  "stdev_us": 11.343378848055455,
+                  "min_us": 79.125,
+                  "max_us": 168.208
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 203.92882222222224,
+                  "median_us": 199.6875,
+                  "p95_us": 219.93155,
+                  "stdev_us": 19.571050485133277,
+                  "min_us": 187.0,
+                  "max_us": 337.25
+                }
+              }
+            },
+            "cpu": {
+              "reference": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 115.26666666666667,
+                  "median_us": 112.0,
+                  "p95_us": 127.55,
+                  "stdev_us": 7.910737973217093,
+                  "min_us": 104.0,
+                  "max_us": 162.0
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 153.01111111111112,
+                  "median_us": 150.0,
+                  "p95_us": 168.0,
+                  "stdev_us": 9.057239260460301,
+                  "min_us": 132.0,
+                  "max_us": 181.0
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 188.26666666666665,
+                  "median_us": 183.5,
+                  "p95_us": 211.55,
+                  "stdev_us": 17.01935448148055,
+                  "min_us": 160.0,
+                  "max_us": 299.0
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 456.5444444444444,
+                  "median_us": 450.5,
+                  "p95_us": 505.1,
+                  "stdev_us": 26.41295269205261,
+                  "min_us": 401.0,
+                  "max_us": 551.0
+                }
+              },
+              "current": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 49.48888888888889,
+                  "median_us": 48.0,
+                  "p95_us": 54.0,
+                  "stdev_us": 6.004201608357912,
+                  "min_us": 46.0,
+                  "max_us": 102.0
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 64.28888888888889,
+                  "median_us": 63.0,
+                  "p95_us": 70.0,
+                  "stdev_us": 7.20680771238181,
+                  "min_us": 59.0,
+                  "max_us": 125.0
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 90.71111111111111,
+                  "median_us": 89.0,
+                  "p95_us": 96.55,
+                  "stdev_us": 9.947326945380961,
+                  "min_us": 79.0,
+                  "max_us": 153.0
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 204.48888888888888,
+                  "median_us": 201.5,
+                  "p95_us": 217.1,
+                  "stdev_us": 17.70814860004987,
+                  "min_us": 188.0,
+                  "max_us": 329.0
+                }
+              },
+              "candidate": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 50.13333333333333,
+                  "median_us": 49.0,
+                  "p95_us": 54.55,
+                  "stdev_us": 5.567158918781311,
+                  "min_us": 47.0,
+                  "max_us": 97.0
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 64.1888888888889,
+                  "median_us": 63.0,
+                  "p95_us": 70.0,
+                  "stdev_us": 3.0900145246902166,
+                  "min_us": 60.0,
+                  "max_us": 76.0
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 89.28888888888889,
+                  "median_us": 88.0,
+                  "p95_us": 100.1,
+                  "stdev_us": 5.081901007761185,
+                  "min_us": 80.0,
+                  "max_us": 108.0
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 203.61111111111111,
+                  "median_us": 201.0,
+                  "p95_us": 218.0,
+                  "stdev_us": 9.683409238584188,
+                  "min_us": 191.0,
+                  "max_us": 250.0
+                }
+              },
+              "installed": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 49.48888888888889,
+                  "median_us": 48.0,
+                  "p95_us": 54.0,
+                  "stdev_us": 6.004201608357912,
+                  "min_us": 46.0,
+                  "max_us": 102.0
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 64.28888888888889,
+                  "median_us": 63.0,
+                  "p95_us": 70.0,
+                  "stdev_us": 7.20680771238181,
+                  "min_us": 59.0,
+                  "max_us": 125.0
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 90.71111111111111,
+                  "median_us": 89.0,
+                  "p95_us": 96.55,
+                  "stdev_us": 9.947326945380961,
+                  "min_us": 79.0,
+                  "max_us": 153.0
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 204.48888888888888,
+                  "median_us": 201.5,
+                  "p95_us": 217.1,
+                  "stdev_us": 17.70814860004987,
+                  "min_us": 188.0,
+                  "max_us": 329.0
+                }
+              }
+            }
+          },
+          "raw_records": 9
+        },
+        {
+          "parameter": "POLARLAC-512-Star",
+          "decision": "HOLD",
+          "statistics": {
+            "wall": {
+              "reference": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 116.21988888888889,
+                  "median_us": 113.3335,
+                  "p95_us": 127.3894,
+                  "stdev_us": 5.909748772097961,
+                  "min_us": 109.916,
+                  "max_us": 133.625
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 153.48417777777777,
+                  "median_us": 150.5,
+                  "p95_us": 167.61495000000002,
+                  "stdev_us": 6.938249467690328,
+                  "min_us": 145.709,
+                  "max_us": 169.083
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 188.40975555555553,
+                  "median_us": 184.75,
+                  "p95_us": 205.5455,
+                  "stdev_us": 8.904093434742904,
+                  "min_us": 177.291,
+                  "max_us": 210.709
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 458.1138222222222,
+                  "median_us": 448.667,
+                  "p95_us": 497.9971,
+                  "stdev_us": 20.40408854246959,
+                  "min_us": 433.25,
+                  "max_us": 506.249
+                }
+              },
+              "current": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 52.25556666666667,
+                  "median_us": 51.333,
+                  "p95_us": 56.4641,
+                  "stdev_us": 2.9808878364102243,
+                  "min_us": 48.75,
+                  "max_us": 70.958
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 66.4842,
+                  "median_us": 65.5,
+                  "p95_us": 70.90015,
+                  "stdev_us": 3.7862050705099235,
+                  "min_us": 62.083,
+                  "max_us": 89.417
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 94.04081111111111,
+                  "median_us": 92.167,
+                  "p95_us": 101.20655,
+                  "stdev_us": 8.179134392670065,
+                  "min_us": 87.5,
+                  "max_us": 159.792
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 212.78057777777778,
+                  "median_us": 209.958,
+                  "p95_us": 231.75974999999997,
+                  "stdev_us": 10.724302343907764,
+                  "min_us": 198.333,
+                  "max_us": 279.959
+                }
+              },
+              "candidate": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 52.49076666666667,
+                  "median_us": 51.709,
+                  "p95_us": 56.555949999999996,
+                  "stdev_us": 2.6398611346266607,
+                  "min_us": 49.875,
+                  "max_us": 67.875
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 67.01475555555555,
+                  "median_us": 66.625,
+                  "p95_us": 70.3484,
+                  "stdev_us": 2.0816669763076145,
+                  "min_us": 63.791,
+                  "max_us": 79.375
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 93.1977,
+                  "median_us": 93.2495,
+                  "p95_us": 99.19145,
+                  "stdev_us": 3.6602205724963954,
+                  "min_us": 86.917,
+                  "max_us": 106.667
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 212.70322222222222,
+                  "median_us": 212.208,
+                  "p95_us": 223.23575,
+                  "stdev_us": 6.090302670986042,
+                  "min_us": 200.709,
+                  "max_us": 233.792
+                }
+              },
+              "installed": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 52.25556666666667,
+                  "median_us": 51.333,
+                  "p95_us": 56.4641,
+                  "stdev_us": 2.9808878364102243,
+                  "min_us": 48.75,
+                  "max_us": 70.958
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 66.4842,
+                  "median_us": 65.5,
+                  "p95_us": 70.90015,
+                  "stdev_us": 3.7862050705099235,
+                  "min_us": 62.083,
+                  "max_us": 89.417
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 94.04081111111111,
+                  "median_us": 92.167,
+                  "p95_us": 101.20655,
+                  "stdev_us": 8.179134392670065,
+                  "min_us": 87.5,
+                  "max_us": 159.792
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 212.78057777777778,
+                  "median_us": 209.958,
+                  "p95_us": 231.75974999999997,
+                  "stdev_us": 10.724302343907764,
+                  "min_us": 198.333,
+                  "max_us": 279.959
+                }
+              }
+            },
+            "cpu": {
+              "reference": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 116.94444444444444,
+                  "median_us": 114.0,
+                  "p95_us": 127.0,
+                  "stdev_us": 5.970641866217711,
+                  "min_us": 110.0,
+                  "max_us": 135.0
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 153.68888888888887,
+                  "median_us": 150.5,
+                  "p95_us": 168.0,
+                  "stdev_us": 7.054593601788271,
+                  "min_us": 146.0,
+                  "max_us": 170.0
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 188.5222222222222,
+                  "median_us": 185.0,
+                  "p95_us": 204.0,
+                  "stdev_us": 8.494846789232538,
+                  "min_us": 177.0,
+                  "max_us": 211.0
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 459.15555555555557,
+                  "median_us": 450.0,
+                  "p95_us": 498.65,
+                  "stdev_us": 20.295519575916984,
+                  "min_us": 435.0,
+                  "max_us": 509.0
+                }
+              },
+              "current": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 52.855555555555554,
+                  "median_us": 52.0,
+                  "p95_us": 57.0,
+                  "stdev_us": 2.4197739290407725,
+                  "min_us": 49.0,
+                  "max_us": 65.0
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 66.71111111111111,
+                  "median_us": 66.0,
+                  "p95_us": 71.1,
+                  "stdev_us": 3.4355852401842375,
+                  "min_us": 62.0,
+                  "max_us": 86.0
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 94.04444444444444,
+                  "median_us": 92.0,
+                  "p95_us": 100.0,
+                  "stdev_us": 7.283830192430339,
+                  "min_us": 88.0,
+                  "max_us": 154.0
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 213.61111111111111,
+                  "median_us": 211.5,
+                  "p95_us": 228.0,
+                  "stdev_us": 9.556096288738956,
+                  "min_us": 203.0,
+                  "max_us": 275.0
+                }
+              },
+              "candidate": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 53.06666666666666,
+                  "median_us": 53.0,
+                  "p95_us": 57.0,
+                  "stdev_us": 2.0760810098718596,
+                  "min_us": 50.0,
+                  "max_us": 62.0
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 67.36666666666667,
+                  "median_us": 67.0,
+                  "p95_us": 70.55,
+                  "stdev_us": 2.2257431532568313,
+                  "min_us": 63.0,
+                  "max_us": 80.0
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 93.25555555555556,
+                  "median_us": 93.0,
+                  "p95_us": 99.0,
+                  "stdev_us": 3.1607178501630884,
+                  "min_us": 87.0,
+                  "max_us": 102.0
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 213.68888888888887,
+                  "median_us": 213.5,
+                  "p95_us": 223.0,
+                  "stdev_us": 5.654161129416392,
+                  "min_us": 201.0,
+                  "max_us": 228.0
+                }
+              },
+              "installed": {
+                "keygen": {
+                  "samples": 90,
+                  "mean_us": 52.855555555555554,
+                  "median_us": 52.0,
+                  "p95_us": 57.0,
+                  "stdev_us": 2.4197739290407725,
+                  "min_us": 49.0,
+                  "max_us": 65.0
+                },
+                "encaps": {
+                  "samples": 90,
+                  "mean_us": 66.71111111111111,
+                  "median_us": 66.0,
+                  "p95_us": 71.1,
+                  "stdev_us": 3.4355852401842375,
+                  "min_us": 62.0,
+                  "max_us": 86.0
+                },
+                "decaps": {
+                  "samples": 90,
+                  "mean_us": 94.04444444444444,
+                  "median_us": 92.0,
+                  "p95_us": 100.0,
+                  "stdev_us": 7.283830192430339,
+                  "min_us": 88.0,
+                  "max_us": 154.0
+                },
+                "end_to_end": {
+                  "samples": 90,
+                  "mean_us": 213.61111111111111,
+                  "median_us": 211.5,
+                  "p95_us": 228.0,
+                  "stdev_us": 9.556096288738956,
+                  "min_us": 203.0,
+                  "max_us": 275.0
+                }
+              }
+            }
+          },
+          "raw_records": 9
+        }
+      ],
+      "source_promoted": false
+    }
+  ],
+  "native_limit": 4,
+  "excluded": [
+    "UVW",
+    "UVW-KEM"
+  ],
+  "kat_scope": "Generated candidate/current/reference equal; inherited author manifest mismatch (all exit 2)."
+}

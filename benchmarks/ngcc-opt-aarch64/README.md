@@ -2,6 +2,19 @@
 
 [优化结果汇总](SUMMARY.md) · [完整性能 CSV](comparison.csv)
 
+PolarLAC 以 NEON 并行计算八个八系数点乘小块，保留整数转换及输入输出别名语义。
+首轮测量、独立二次构建复测和实际主树验证均通过，主表采用复测的最终数据。
+
+| 参数 | 平均耗时下降 | 中位数下降 | 完整证据 |
+|---|---:|---:|---|
+| POLARLAC-512 | 10.45% | 10.58% | [源码、原始样本与验证](evidence/polarlac-512-pointwise/README.md) |
+| POLARLAC-512-Star | 11.06% | 10.70% | [源码、原始样本与验证](evidence/polarlac-512-star-pointwise/README.md) |
+
+参考、当前、候选、二次构建和主树的完整生成 KAT 各含 100 条，五侧内容一致。
+参考实现原有的作者向量不匹配仍存在，KAT 命令返回 2；此轮验证生成结果一致性。
+PolarLAC 译码优化的局部收益未达到完整 KEM 门槛，见[未采用记录](evidence/polarlac-minsum-attempt/README.md)。
+COMPASS-KEM 预解码候选在最终复测中未通过门槛，见[完整尝试记录](evidence/compass-predecode-attempt/README.md)。
+
 COMPASS-SIG 在矩阵采样时按需生成 SM3 输出，四组参数均通过独立整数模型、
 完整 API 与随机数状态对照、完整提交 KAT、二次构建和主仓库构建验证。
 每方 90 个样本，完整签名流程相对此前优化实现的耗时下降如下：
@@ -19,21 +32,23 @@ Compass 最终乘加筛选与 PolarLAC 打包尝试的未采用结果见
 PolarLAC-Star 的独立 CRT 分块打包完整试验见
 [未采用记录](evidence/polarlac-star-crt-attempt/README.md)。
 
-Scloud+ 融合双路 Keccak 置换与整块输出，减少矩阵生成过程中的中间状态写回。
-八组参数的完整 KEM 相对此前采用实现的平均耗时下降如下；每方 90 个样本，
-完整提交 KAT、随机数状态、独立哈希、页边界、输出重叠顺序、ABI、
-二次构建及主代码树验证均通过。
+Scloud+ 用 NEON 交错指令准备 SME 的成对矩阵输入，并保留原始行数据供回退路径使用。
+十组 AES/SHAKE 参数的完整 KEM 相对此前采用实现的耗时下降如下；每方 90 个样本。
+独立转置模型、整数边界、偏移、页面边界、ASan/UBSan、完整 API、随机数状态、
+完整提交 KAT、二次构建和主树构建均验证通过。
 
-| 参数 | 平均耗时下降 | 完整证据 |
-|---|---:|---|
-| Scloudplus-128-SHAKE-packed10 | 17.45% | [源码、原始样本与验证](evidence/scloudplus-128-shake-packed10-fused-squeeze/README.md) |
-| Scloudplus-192-AES-packed10 | 2.55% | [源码、原始样本与验证](evidence/scloudplus-192-aes-packed10-fused-squeeze/README.md) |
-| Scloudplus-192-SHAKE-packed10 | 19.16% | [源码、原始样本与验证](evidence/scloudplus-192-shake-packed10-fused-squeeze/README.md) |
-| Scloudplus-256-AES-packed10 | 4.42% | [源码、原始样本与验证](evidence/scloudplus-256-aes-packed10-fused-squeeze/README.md) |
-| Scloudplus-256-SHAKE-packed10 | 17.50% | [源码、原始样本与验证](evidence/scloudplus-256-shake-packed10-fused-squeeze/README.md) |
-| Scloudplus-384-AES-packed10 | 2.08% | [源码、原始样本与验证](evidence/scloudplus-384-aes-packed10-fused-squeeze/README.md) |
-| Scloudplus-384-SHAKE-packed10 | 17.63% | [源码、原始样本与验证](evidence/scloudplus-384-shake-packed10-fused-squeeze/README.md) |
-| Scloudplus-512-SHAKE-packed10 | 18.15% | [源码、原始样本与验证](evidence/scloudplus-512-shake-packed10-fused-squeeze/README.md) |
+| 参数 | 平均耗时下降 | 中位数下降 | 完整证据 |
+|---|---:|---:|---|
+| Scloudplus-128-AES-packed10 | 5.40% | 4.75% | [源码、原始样本与验证](evidence/scloudplus-128-aes-packed10-pair-transpose/README.md) |
+| Scloudplus-128-SHAKE-packed10 | 1.99% | 2.09% | [源码、原始样本与验证](evidence/scloudplus-128-shake-packed10-pair-transpose/README.md) |
+| Scloudplus-192-AES-packed10 | 3.49% | 4.78% | [源码、原始样本与验证](evidence/scloudplus-192-aes-packed10-pair-transpose/README.md) |
+| Scloudplus-192-SHAKE-packed10 | 2.08% | 1.88% | [源码、原始样本与验证](evidence/scloudplus-192-shake-packed10-pair-transpose/README.md) |
+| Scloudplus-256-AES-packed10 | 3.68% | 3.81% | [源码、原始样本与验证](evidence/scloudplus-256-aes-packed10-pair-transpose/README.md) |
+| Scloudplus-256-SHAKE-packed10 | 1.81% | 1.87% | [源码、原始样本与验证](evidence/scloudplus-256-shake-packed10-pair-transpose/README.md) |
+| Scloudplus-384-AES-packed10 | 8.66% | 6.49% | [源码、原始样本与验证](evidence/scloudplus-384-aes-packed10-pair-transpose/README.md) |
+| Scloudplus-384-SHAKE-packed10 | 2.31% | 4.04% | [源码、原始样本与验证](evidence/scloudplus-384-shake-packed10-pair-transpose/README.md) |
+| Scloudplus-512-AES-packed10 | 2.68% | 4.23% | [源码、原始样本与验证](evidence/scloudplus-512-aes-packed10-pair-transpose/README.md) |
+| Scloudplus-512-SHAKE-packed10 | 1.75% | 1.80% | [源码、原始样本与验证](evidence/scloudplus-512-shake-packed10-pair-transpose/README.md) |
 
 Scloud+ 两次筛选、PolarLAC 三元采样、Compass 签名 NTT 层融合和矩阵乘加
 的中间尝试见[尝试记录](evidence/focus-experiments/README.md)，包含未采用结果及构建失败记录。

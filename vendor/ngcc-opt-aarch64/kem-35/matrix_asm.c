@@ -122,10 +122,21 @@ void mul_as_e(const uint8_t *seed, const uint16_t *s,
     for (size_t i = 0; i < scloudplus_m; i += 16) {
         a_rows8(&state, i, rows);
         a_rows8(&state, i+8, rows+8*scloudplus_n);
-        for (size_t k = 0; k < scloudplus_n; k += 2)
-            for (size_t r = 0; r < 16; ++r)
-                for (size_t t = 0; t < 2; ++t)
-                    ap[k/2][r][t] = rows[r*scloudplus_n+k+t];
+        for (size_t k = 0; k < scloudplus_n; k += 8)
+            for (size_t r = 0; r < 16; r += 4) {
+                uint32x4_t a = vreinterpretq_u32_u16(vld1q_u16(rows+(r+0)*scloudplus_n+k));
+                uint32x4_t b0 = vreinterpretq_u32_u16(vld1q_u16(rows+(r+1)*scloudplus_n+k));
+                uint32x4_t c = vreinterpretq_u32_u16(vld1q_u16(rows+(r+2)*scloudplus_n+k));
+                uint32x4_t d = vreinterpretq_u32_u16(vld1q_u16(rows+(r+3)*scloudplus_n+k));
+                uint64x2_t ab0 = vreinterpretq_u64_u32(vzip1q_u32(a,b0));
+                uint64x2_t cd0 = vreinterpretq_u64_u32(vzip1q_u32(c,d));
+                uint64x2_t ab1 = vreinterpretq_u64_u32(vzip2q_u32(a,b0));
+                uint64x2_t cd1 = vreinterpretq_u64_u32(vzip2q_u32(c,d));
+                vst1q_u16(&ap[k/2+0][r][0], vreinterpretq_u16_u64(vzip1q_u64(ab0,cd0)));
+                vst1q_u16(&ap[k/2+1][r][0], vreinterpretq_u16_u64(vzip2q_u64(ab0,cd0)));
+                vst1q_u16(&ap[k/2+2][r][0], vreinterpretq_u16_u64(vzip1q_u64(ab1,cd1)));
+                vst1q_u16(&ap[k/2+3][r][0], vreinterpretq_u16_u64(vzip2q_u64(ab1,cd1)));
+            }
         if (!pqf_scloud_gemm16x16(tile, (const uint16_t *)ap,
                                  (const uint16_t *)bp, scloudplus_n)) {
             for (size_t r = 0; r < 16; ++r)
