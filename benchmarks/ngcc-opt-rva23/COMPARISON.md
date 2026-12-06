@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 12 个候选、53 个参数、208 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 14 个候选、61 个参数、256 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -81,6 +81,22 @@
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | encaps | 1.720042 | 1.737729 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | end_to_end | 5.177177 | 5.247917 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | keygen | 1.569881 | 1.589771 | 90 |
+| kem-16 | HARE | HARE-128-kr | decaps | 4.098934 | 4.097500 | 90 |
+| kem-16 | HARE | HARE-128-kr | encaps | 1.925852 | 1.920896 | 90 |
+| kem-16 | HARE | HARE-128-kr | end_to_end | 6.588844 | 6.584292 | 90 |
+| kem-16 | HARE | HARE-128-kr | keygen | 0.564057 | 0.558791 | 90 |
+| kem-16 | HARE | HARE-256-kr | decaps | 20.020956 | 20.003000 | 90 |
+| kem-16 | HARE | HARE-256-kr | encaps | 6.698645 | 6.697750 | 90 |
+| kem-16 | HARE | HARE-256-kr | end_to_end | 28.922200 | 28.905729 | 90 |
+| kem-16 | HARE | HARE-256-kr | keygen | 2.202599 | 2.208083 | 90 |
+| kem-16 | HARE | HARE-384-kr | decaps | 34.586023 | 34.566563 | 90 |
+| kem-16 | HARE | HARE-384-kr | encaps | 17.110826 | 17.108521 | 90 |
+| kem-16 | HARE | HARE-384-kr | end_to_end | 58.169620 | 58.163187 | 90 |
+| kem-16 | HARE | HARE-384-kr | keygen | 6.472771 | 6.496208 | 90 |
+| kem-16 | HARE | HARE-512-kr | decaps | 84.791735 | 84.750209 | 90 |
+| kem-16 | HARE | HARE-512-kr | encaps | 35.891814 | 35.892542 | 90 |
+| kem-16 | HARE | HARE-512-kr | end_to_end | 135.217259 | 135.023104 | 90 |
+| kem-16 | HARE | HARE-512-kr | keygen | 14.533710 | 14.401938 | 90 |
 | kem-26 | NSS-HQC | HQC-128 | decaps | 3.077205 | 3.075042 | 90 |
 | kem-26 | NSS-HQC | HQC-128 | encaps | 1.743708 | 1.743646 | 90 |
 | kem-26 | NSS-HQC | HQC-128 | end_to_end | 5.507630 | 5.509146 | 90 |
@@ -193,6 +209,43 @@
 | kem-37 | TriQ-KEM | TriQ-KEM-512 | encaps | 24.769620 | 24.858584 | 90 |
 | kem-37 | TriQ-KEM | TriQ-KEM-512 | end_to_end | 78.013227 | 78.337875 | 90 |
 | kem-37 | TriQ-KEM | TriQ-KEM-512 | keygen | 13.007384 | 13.102417 | 90 |
+
+## kex
+
+| 候选 | 算法 | 参数 | 操作 | 均值 ms | 中位数 ms | N |
+|---|---|---|---|---:|---:|---:|
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | complete_protocol | 10.591399 | 10.588833 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | derive_a | 3.995512 | 3.988750 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | derive_b | 0.828987 | 0.826250 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | end_to_end | 21.168016 | 21.163751 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | init_a | 0.409644 | 0.402625 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | init_b | 0.406810 | 0.399417 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | pass_1 | 1.234326 | 1.228813 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | pass_2 | 3.701337 | 3.694604 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | complete_protocol | 39.174236 | 39.118729 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | derive_a | 12.424102 | 12.408146 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | derive_b | 2.594047 | 2.601438 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | end_to_end | 78.331711 | 78.218479 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | init_a | 1.913882 | 1.913917 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | init_b | 1.895904 | 1.892874 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | pass_1 | 5.733821 | 5.720124 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | pass_2 | 14.595719 | 14.550542 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | complete_protocol | 114.594283 | 114.373937 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | derive_a | 37.796178 | 37.659104 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | derive_b | 10.112805 | 10.039250 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | end_to_end | 229.170330 | 228.730229 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | init_a | 5.233280 | 5.252645 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | init_b | 5.172141 | 5.202979 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | pass_1 | 15.783619 | 15.787562 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | pass_2 | 40.478025 | 40.465834 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | complete_protocol | 227.288919 | 227.862104 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | derive_a | 69.596601 | 69.793437 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | derive_b | 16.124886 | 16.116563 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | end_to_end | 454.560065 | 455.707458 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | init_a | 11.606700 | 11.559104 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | init_b | 11.483223 | 11.490875 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | pass_1 | 34.513804 | 34.407876 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | pass_2 | 83.945933 | 84.321979 | 90 |
 
 ## sign
 
