@@ -42,8 +42,7 @@ def main():
     run(["clang", "-O2", "-std=gnu11", "-fwrapv", "-fno-strict-aliasing",
          TESTS / "verify.c", TESTS / "abi.S", "-o", verifier], "build-verifier")
     run(["clang", "-O2", "-std=gnu11", "-UNDEBUG", "-I" + str(OVERLAY),
-         TESTS / "stream_check.c", "-o", stream], "build-stream")
-    run([stream], "forced-stream")
+         TESTS / "stream_matrix4_check.c", "-o", stream], "build-stream")
     rows = []
     for row in report["modules"]:
         label = row["parameter"]
@@ -52,6 +51,7 @@ def main():
         predecessor = Path(old[label]["optimized_path"])
         assert sha(candidate) == row["sha256"]
         assert sha(predecessor) == old[label]["sha256"]
+        run([stream, candidate], label + "-forced-stream")
         transcript = a.output / (label + ".bin")
         run([verifier, int(label.split("-")[-1]), reference, predecessor,
              candidate, transcript], label + "-independent")
