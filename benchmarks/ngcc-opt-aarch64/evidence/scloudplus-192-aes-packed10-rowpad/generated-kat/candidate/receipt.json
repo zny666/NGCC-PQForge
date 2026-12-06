@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "exit_code": 0,
+  "command": [
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-scloud-rowpad-aes-gates-r236/ngcc_kat",
+    "--out-dir",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-scloud-rowpad-aes-gates-r236/Scloudplus-192-AES-packed10/kat-candidate/kat-generated",
+    "--kat-dir",
+    "Implementations and Test_Vectors/Test_Vectors",
+    "--kat-sha",
+    "kat.sha256",
+    "--label",
+    "Scloudplus-192-AES-packed10",
+    "--timeout",
+    "0",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-scloud-rowpad-aes-final-r234/candidate/Scloudplus-192-AES-packed10/build/modules/kem-35/lib/libScloudplus-192-AES-packed10.so"
+  ],
+  "log_sha256": "95e22b66b5040836a38b65de9f6bfc8b16d2aa3cf6ab99ee78f447ececf0bba2",
+  "harness_sha256": "084f9e4dcc37311872ab62552072e3d02f9fc09e68a5c8de1a17a814837ac025",
+  "generated_sha256": {
+    "KAT_KEM_Scloudplus-192-AES-packed10.txt": "0c47ce26ea57610811691e0f060d6400599dd220e6be3745f27f16d22541f8a4"
+  },
+  "module_sha256": "02a645ffafdfba18ad99bbb5a9580e1ab613551ffb9d5718ac00eb1862699a44"
+}

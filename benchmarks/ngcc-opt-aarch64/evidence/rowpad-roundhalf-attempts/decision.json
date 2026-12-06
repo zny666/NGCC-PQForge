@@ -1,0 +1,2306 @@
+{
+  "status": "PASS",
+  "archive_integrity": "PASS",
+  "reviews": {
+    "focus-scloud-rowpad-kem-r229/Scloudplus-128-AES-packed10": {
+      "status": "PASS",
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 5718136.166666667,
+              "median_ns": 5664062.0
+            },
+            "current": {
+              "mean_ns": 361036.9,
+              "median_ns": 359979.5
+            },
+            "candidate": {
+              "mean_ns": 341122.72222222225,
+              "median_ns": 340501.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 94.03437217513698,
+              "median_ns": 93.98839560725148
+            },
+            "current": {
+              "mean_ns": 5.515828929889932,
+              "median_ns": 5.41100257097974
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 5678522.222222222,
+              "median_ns": 5659500.0
+            },
+            "current": {
+              "mean_ns": 361066.6666666667,
+              "median_ns": 361000.0
+            },
+            "candidate": {
+              "mean_ns": 341166.6666666667,
+              "median_ns": 342000.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 93.99198148188006,
+              "median_ns": 93.95706334481845
+            },
+            "current": {
+              "mean_ns": 5.5114475627769615,
+              "median_ns": 5.263157894736848
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "1db1cfc3b7b95fd3f0031a509818c75023a02dddb616bcf6c2dc22419fce2d09",
+        "formal-current-0": "785d897a3e38ccdb2e2c35a3836059f3481228427859fc1782c0505c8d0079d8",
+        "formal-candidate-0": "80e0dab4823e317b661782e7fffcccae0dac42db7a6418411f9c3386ace75589",
+        "formal-candidate-1": "fbc99a3f39a0c02255ae45c07b2cb6804ac2270fcd8d6a1647256f3e2e532a5b",
+        "formal-reference-1": "753dcff0a9bf91e5900606a3a37f55fae3ee212f45f95950c396ee84dca0c421",
+        "formal-current-1": "65c57d2a77836564372f110abd053804b5ca2f65f8deeee6a0032ade7246d764",
+        "formal-current-2": "2bfd550bb2c1679920d677440495e09d8e6ef8df4021acddc713ea804f174981",
+        "formal-candidate-2": "ba75ff2fa35ddce7b97355bb990027eb3b14a628cd36eaf4a2eccae268d2e552",
+        "formal-reference-2": "c1be111ac0b7b742a1207fadc934817f37d9b88a8f758d3e53c3e6934d11098c"
+      },
+      "publication_pending": true
+    },
+    "focus-scloud-rowpad-kem-r229/Scloudplus-128-SHAKE-packed10": {
+      "status": "PASS",
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 2057195.3111111112,
+              "median_ns": 2038583.0
+            },
+            "current": {
+              "mean_ns": 899976.3555555556,
+              "median_ns": 897438.0
+            },
+            "candidate": {
+              "mean_ns": 890280.3777777777,
+              "median_ns": 882187.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 56.72358511759739,
+              "median_ns": 56.72548039496061
+            },
+            "current": {
+              "mean_ns": 1.0773591681519812,
+              "median_ns": 1.6993931614217361
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 2047877.7777777778,
+              "median_ns": 2039000.0
+            },
+            "current": {
+              "mean_ns": 899433.3333333334,
+              "median_ns": 898500.0
+            },
+            "candidate": {
+              "mean_ns": 888288.8888888889,
+              "median_ns": 883000.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 56.623930464600214,
+              "median_ns": 56.69445806768023
+            },
+            "current": {
+              "mean_ns": 1.2390517486318586,
+              "median_ns": 1.7250973845297723
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "5a4669d838cf23707086bcd84b2a24c82e24b2c17833e7862d1ed4f80b1b868a",
+        "formal-current-0": "0d0f7d28a0be2a304b382e8f258bf75b7eb8718825ac8d24f3135763e4dc977f",
+        "formal-candidate-0": "4ba3eda8083bd0761188ea352f87b5eff1b14baa70d342bada1f47a5d9c72d96",
+        "formal-candidate-1": "74c379c4b55dcd98a267e52b4beae5a3bc3b0b66f21d75d3ab9963ca16c4aa4c",
+        "formal-reference-1": "8c5ab5a979de4735ccbd443fa9abd3e6f8ae42d6e4d5aa8e89bf4a78a9c7de7d",
+        "formal-current-1": "3c0bb8fc3eaba817d0c55bc71016c7b8b268972dad8e2afaef820db61412af92",
+        "formal-current-2": "bfff2bb17e47cb89ccc84cd18f4fce77cd27bf7f1c0edc174997bc7c04250b97",
+        "formal-candidate-2": "1da9c1a14a3fc474264cfd261dfedfdee7dee8fb9e646485af57d4fd0300b706",
+        "formal-reference-2": "658e39bffb92cd6c4387fe29b799d8a28e6366d1c2afffa02bad28a154f69e2e"
+      },
+      "publication_pending": true
+    },
+    "focus-scloud-rowpad-kem-r229/Scloudplus-128-SM3-packed10": {
+      "status": "PASS",
+      "decision": "HOLD",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 8940438.422222223,
+              "median_ns": 8860958.0
+            },
+            "current": {
+              "mean_ns": 3437106.4555555554,
+              "median_ns": 3425917.0
+            },
+            "candidate": {
+              "mean_ns": 3441293.033333333,
+              "median_ns": 3428958.5
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 61.508676970698595,
+              "median_ns": 61.302621003282034
+            },
+            "current": {
+              "mean_ns": -0.12180529849492583,
+              "median_ns": -0.08877915022460492
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 8910188.888888888,
+              "median_ns": 8816500.0
+            },
+            "current": {
+              "mean_ns": 3430455.5555555555,
+              "median_ns": 3424500.0
+            },
+            "candidate": {
+              "mean_ns": 3430600.0,
+              "median_ns": 3427000.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 61.49801039259673,
+              "median_ns": 61.129699994328824
+            },
+            "current": {
+              "mean_ns": -0.004210649055358395,
+              "median_ns": -0.07300335815447756
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "c7e1f4de46c50c73e737c08422d599113205390669522a1aee326edc5819fbbf",
+        "formal-current-0": "bae7be2cccf2d13f95b4ea5e2efc23ca95ec62508b6e4ec20d224366d0cfb809",
+        "formal-candidate-0": "7f598139c2fec7dc1e8026e75569f861f3c04a0d661dd7e155971e31c0e8dfd0",
+        "formal-candidate-1": "6e04bdfa091d832e74c9e70b77534d1af39ad4676520e8d62f68de923f39f6ca",
+        "formal-reference-1": "686ac74f8fff4564c650bd86a8bd68395476450fc2f624f86b0854a840cd050f",
+        "formal-current-1": "21805e1adb3be33a00c20d169a79716e10464428c49e920aae5bb1d7b19327e7",
+        "formal-current-2": "4f807586c96cb4a2b136d6e7e403fa65b54d6dc4442d8af65a0f3eb4d7731f40",
+        "formal-candidate-2": "a763781cb15329c02bd6e59567ed8835fdda0cd5ceb2b041e35621947862eba3",
+        "formal-reference-2": "6d5068546a18141db432ffe6a0c0439dccce6f0c84ee8c416f3936f686ab623a"
+      },
+      "publication_pending": true
+    },
+    "focus-scloud-rowpad-kem-r229/Scloudplus-192-AES-packed10": {
+      "status": "PASS",
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 10672506.922222223,
+              "median_ns": 10434687.5
+            },
+            "current": {
+              "mean_ns": 689764.7555555556,
+              "median_ns": 691979.5
+            },
+            "candidate": {
+              "mean_ns": 667756.3333333334,
+              "median_ns": 667937.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 93.74321011736299,
+              "median_ns": 93.59887873978018
+            },
+            "current": {
+              "mean_ns": 3.1907142319117177,
+              "median_ns": 3.4744526391316533
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 10602466.666666666,
+              "median_ns": 10411500.0
+            },
+            "current": {
+              "mean_ns": 690133.3333333334,
+              "median_ns": 693000.0
+            },
+            "candidate": {
+              "mean_ns": 667100.0,
+              "median_ns": 669000.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 93.70806793387703,
+              "median_ns": 93.57441290880276
+            },
+            "current": {
+              "mean_ns": 3.337519319938187,
+              "median_ns": 3.463203463203468
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "79050348be722c045aa1d58d8452e22f186b34af498b037bbee57c2d4ff76ab4",
+        "formal-current-0": "415a9eb60992404fb674fe6812911c4b0683a3bce6f7ae15ea804b5e8d93afbc",
+        "formal-candidate-0": "62fb9335bb2fc2c2f5315f60bd24a0e1ef57423e43f52b2d665352637a7046b3",
+        "formal-candidate-1": "9b6d521e8627c61ac43476d0daf82d1eca64f24566abdc0c143baac6c9990b55",
+        "formal-reference-1": "01e37a5d3d1a8ca04d4cc4057d32dba82cb28d6c661256e0dba90734d12d85fd",
+        "formal-current-1": "cc202c004504a537f7677346ae51fe80202dda0594e7fff2e5659b615865ca97",
+        "formal-current-2": "31cd071558ccab5b3857b9573e6e4fe422a9fdf6b1e138a9628475575c71ab77",
+        "formal-candidate-2": "68375d5d2c323ce7af37d17c509fab11188b18d1d9cd012bc6bb10ee56b8e08f",
+        "formal-reference-2": "a3687c9e54642f85521e95cabcaeb6f0c9f46a49a642d586bedf367c1a61253b"
+      },
+      "publication_pending": true
+    },
+    "focus-scloud-rowpad-kem-r229/Scloudplus-192-SHAKE-packed10": {
+      "status": "PASS",
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 3757093.4,
+              "median_ns": 3749145.5
+            },
+            "current": {
+              "mean_ns": 1706024.4555555556,
+              "median_ns": 1705458.0
+            },
+            "candidate": {
+              "mean_ns": 1682680.6222222222,
+              "median_ns": 1677791.5
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 55.213234192628214,
+              "median_ns": 55.248696002862516
+            },
+            "current": {
+              "mean_ns": 1.368317626240112,
+              "median_ns": 1.6222328547522147
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 3749600.0,
+              "median_ns": 3748500.0
+            },
+            "current": {
+              "mean_ns": 1702844.4444444445,
+              "median_ns": 1705500.0
+            },
+            "candidate": {
+              "mean_ns": 1681288.888888889,
+              "median_ns": 1678500.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 55.1608467866202,
+              "median_ns": 55.22208883553421
+            },
+            "current": {
+              "mean_ns": 1.265855822936779,
+              "median_ns": 1.58311345646438
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "2ddded4ae32ef6dc13d0495385d0f4ce51eb4240c1ad40e3b56569af33dbd686",
+        "formal-current-0": "d1c2860451ac05d63fbeee138faca457cf9ebcab9c321989a7fb3e129141dfc3",
+        "formal-candidate-0": "b781387ec592ffe071837714d8ba2eff23217b94978a91fa823af2030442bc69",
+        "formal-candidate-1": "6a26cdebddbffc1c1b712949d3163840513a02a2d5229d0672b996799b9de279",
+        "formal-reference-1": "00447352a9a740cbacebea7b8cd782f51734111528155b67126cd35dbb3ed9cc",
+        "formal-current-1": "af73c63e20aec0d55afb2f1f1e2907980bfaeef28897b3cfa4415e94289db8f6",
+        "formal-current-2": "90c42321bb8b7934d1382b452e278abe21dabf8cb0ffcd5c435d4827e1b6ecc2",
+        "formal-candidate-2": "f3ccf23fc5b0302cbdcdaa360f7bc747ea5cebe7a5578ac97649efe5189c2735",
+        "formal-reference-2": "6a44d1096b5bb77b3dd71fb8b43bf3196d176c41c08ebb9ab4490bb60d29c68a"
+      },
+      "publication_pending": true
+    },
+    "focus-scloud-rowpad-kem-r229/Scloudplus-192-SM3-packed10": {
+      "status": "PASS",
+      "decision": "HOLD",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 16730603.644444445,
+              "median_ns": 16468041.5
+            },
+            "current": {
+              "mean_ns": 6420287.477777778,
+              "median_ns": 6393145.5
+            },
+            "candidate": {
+              "mean_ns": 6371182.966666667,
+              "median_ns": 6371771.5
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 61.91898928415367,
+              "median_ns": 61.30826182336254
+            },
+            "current": {
+              "mean_ns": 0.7648335262412265,
+              "median_ns": 0.3343268192472659
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 16472877.777777778,
+              "median_ns": 16399000.0
+            },
+            "current": {
+              "mean_ns": 6392433.333333333,
+              "median_ns": 6383000.0
+            },
+            "candidate": {
+              "mean_ns": 6361277.777777778,
+              "median_ns": 6362500.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 61.38332437359997,
+              "median_ns": 61.20190255503384
+            },
+            "current": {
+              "mean_ns": 0.4873817829760485,
+              "median_ns": 0.3211655961146809
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "41e776f0a15250e49c843e25d03472cc821d80ca9fcba453c7afdecf013d2e86",
+        "formal-current-0": "8f60fa0da5404d3447beef74b0d5e332dba1ce763ef187535c517b1dcf94e28d",
+        "formal-candidate-0": "de0a6e30a8ee9db3a9c1b9cfa4ac2613a3a801f588bc22800775c74c80dc7343",
+        "formal-candidate-1": "cc7bb85f765a18612f1e8e6704c321fda69a9feb57c95b3f23e27ed529e32a06",
+        "formal-reference-1": "3ce27aed82267005dd67d571a45589894c1994df264727f71d0029c0191ac936",
+        "formal-current-1": "05bb0f1fb0fcb8a8fc2d2c1c0fec7a424238a53de35020f4729f290f78569785",
+        "formal-current-2": "6b9bf4aff587fd4fb06b7afc607f8976dc176779b9333d9d68e479aca0140ca0",
+        "formal-candidate-2": "9c1c5abe68cb985da8cfa2094fda8cda1d8e0624e66d4e5c03c8ca08a1cdfec6",
+        "formal-reference-2": "f3b8cc46cdc2548c615881c554360c57f8cb4cfe5fe7af2107ccd97fb6dfdf94"
+      },
+      "publication_pending": true
+    },
+    "focus-scloud-rowpad-select-r232/Scloudplus-128-AES-packed10": {
+      "status": "PASS",
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 5685790.288888888,
+              "median_ns": 5701833.0
+            },
+            "current": {
+              "mean_ns": 360678.2,
+              "median_ns": 359604.5
+            },
+            "candidate": {
+              "mean_ns": 342175.9222222222,
+              "median_ns": 340582.5
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 93.98191095983792,
+              "median_ns": 94.02678927986841
+            },
+            "current": {
+              "mean_ns": 5.129857523348457,
+              "median_ns": 5.289700212316584
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 5678966.666666667,
+              "median_ns": 5701500.0
+            },
+            "current": {
+              "mean_ns": 361644.44444444444,
+              "median_ns": 361000.0
+            },
+            "candidate": {
+              "mean_ns": 342600.0,
+              "median_ns": 342000.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 93.96721234496887,
+              "median_ns": 94.00157853196527
+            },
+            "current": {
+              "mean_ns": 5.266068575642125,
+              "median_ns": 5.263157894736848
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "e6ef552e79fc98bd2647861fc8e57d5e3f0718be761f8f4fd6dba8ed5685a50d",
+        "formal-current-0": "73c6b3d536414657fbba0b426d52ddb10bfe26ee614ac2d380b502d4cd270da2",
+        "formal-candidate-0": "df2d8922a1afe0fd710c847af516fe6e22544da6fca5022d4725e9bac8040f1d",
+        "formal-candidate-1": "47e098a47975a4c84b620e11000e056b3aa5fc4c73fadb3142859eb47871c0d0",
+        "formal-reference-1": "3dd0d120d864972aa4684d0c66d473b282b92c87172ec68951015dcfd8d80e60",
+        "formal-current-1": "cfd672e078727572cfae8f23adaac41ce0c30ef8f764990452891cfa844b5022",
+        "formal-current-2": "10b582fcfecec840b2f58511a95f5302a510003645dcf17f804eeb014b66d2f2",
+        "formal-candidate-2": "25c2c1b5e6e86c34cb8988506a21289e4062d71eade3557065c396f2c3f6df67",
+        "formal-reference-2": "68ab153c13ce51bc55b1d6e632f78ab15bd40a28a24bf8ebfc243883a0cb2d2b"
+      },
+      "publication_pending": true
+    },
+    "focus-scloud-rowpad-select-r232/Scloudplus-128-SHAKE-packed10": {
+      "status": "PASS",
+      "decision": "HOLD",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 2066189.7666666666,
+              "median_ns": 2070895.0
+            },
+            "current": {
+              "mean_ns": 910088.4222222222,
+              "median_ns": 911938.0
+            },
+            "candidate": {
+              "mean_ns": 901252.3333333334,
+              "median_ns": 900583.5
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 56.38095068163551,
+              "median_ns": 56.512353354467514
+            },
+            "current": {
+              "mean_ns": 0.9709044388580557,
+              "median_ns": 1.2450956095699461
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 2064266.6666666667,
+              "median_ns": 2071000.0
+            },
+            "current": {
+              "mean_ns": 910677.7777777778,
+              "median_ns": 913000.0
+            },
+            "candidate": {
+              "mean_ns": 901244.4444444445,
+              "median_ns": 902000.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 56.34069672307626,
+              "median_ns": 56.4461612747465
+            },
+            "current": {
+              "mean_ns": 1.0358585180756608,
+              "median_ns": 1.2048192771084376
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "c393b297f1f2efe50f7c6cd1d389d0cfff9b79943c7a8b6867be92bafe151b68",
+        "formal-current-0": "bdfdcdd86442e25680729d2a19f433f73d5486197526b62c516aa14143fb851d",
+        "formal-candidate-0": "c726c916ad0dc4d54c5f70d9fe69c378bdcca12f096ac8f6175b4ab86d5da7be",
+        "formal-candidate-1": "0f506335a2f1176f7746ed89f245a83794f1d874a3698e217729852d5abd40b0",
+        "formal-reference-1": "e3a43dbc5f2227044b9078df82a3b8b9ff6c65427375d59f5856f6a5427d865e",
+        "formal-current-1": "2fcd188f26f2832edaed1bc67108fd96864a6f02492d2fe0fcfb5af1d98db131",
+        "formal-current-2": "835fcbf15641da792c811986c9712e947b208d243d3808a36282afdffa5ec39b",
+        "formal-candidate-2": "2bced8941d1c1d3e7bc925c67391d69b43a444ba97cbe0da87fd2cf44b0b79c3",
+        "formal-reference-2": "263a211d94b479bae1061f77b75eb050c2d88622663039897291c4f2b21dd959"
+      },
+      "publication_pending": true
+    },
+    "focus-scloud-rowpad-select-r232/Scloudplus-192-AES-packed10": {
+      "status": "PASS",
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 13540864.0,
+              "median_ns": 10586645.5
+            },
+            "current": {
+              "mean_ns": 698560.2888888889,
+              "median_ns": 696646.0
+            },
+            "candidate": {
+              "mean_ns": 672052.2888888889,
+              "median_ns": 670500.5
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 95.0368581436983,
+              "median_ns": 93.66654432700142
+            },
+            "current": {
+              "mean_ns": 3.794661738096061,
+              "median_ns": 3.7530539183459055
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 12063111.111111112,
+              "median_ns": 10552000.0
+            },
+            "current": {
+              "mean_ns": 698433.3333333334,
+              "median_ns": 697000.0
+            },
+            "candidate": {
+              "mean_ns": 671800.0,
+              "median_ns": 671000.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 94.43095571439099,
+              "median_ns": 93.64101592115239
+            },
+            "current": {
+              "mean_ns": 3.8132964253328905,
+              "median_ns": 3.73027259684362
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "20f07a433491b8eb06b41f20adc0da2a21263f4f6c2498ebcaa64c1cf7910046",
+        "formal-current-0": "8a0aa49487a5169fe7bc72a0a234a31fee7d70a918c57632f19be2efc21b424b",
+        "formal-candidate-0": "e9de16a980dabbd5d9c82a72522e286b76234cb83e5c33dd46df27c695ed8154",
+        "formal-candidate-1": "5f5779c2ead20e83a0fdef4cb859432559e96476a885a33933226980176ce934",
+        "formal-reference-1": "bb00271503b5b7670d380b24ea0dfcef2c93c4add97638686f19d519f1dd1b13",
+        "formal-current-1": "c5951f00d04389876911804638f61d5073625eaee6fb119a5fd5a3a7be15cfff",
+        "formal-current-2": "5f8ab225ad21ac8c1a423ff3917c1de3d9677b5bb34b2b65797981832948d5b1",
+        "formal-candidate-2": "0987d74f2963bd132e8c835f9e2e14208f8a8f228ebaf54edbcceda6705126c0",
+        "formal-reference-2": "7ae80a66825d8b2dd8e6dd907d43afadf129eb9e6787d71f872085fcea4afcc1"
+      },
+      "publication_pending": true
+    },
+    "focus-scloud-rowpad-select-r232/Scloudplus-192-SHAKE-packed10": {
+      "status": "PASS",
+      "decision": "HOLD",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 3799885.677777778,
+              "median_ns": 3817542.0
+            },
+            "current": {
+              "mean_ns": 1728608.7777777778,
+              "median_ns": 1733124.0
+            },
+            "candidate": {
+              "mean_ns": 1712866.111111111,
+              "median_ns": 1712562.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 54.92321989768868,
+              "median_ns": 55.13966840443405
+            },
+            "current": {
+              "mean_ns": 0.9107131046103389,
+              "median_ns": 1.1864125128957848
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 3791300.0,
+              "median_ns": 3811500.0
+            },
+            "current": {
+              "mean_ns": 1724177.7777777778,
+              "median_ns": 1732000.0
+            },
+            "candidate": {
+              "mean_ns": 1709222.2222222222,
+              "median_ns": 1710000.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 54.91725207126257,
+              "median_ns": 55.1357733175915
+            },
+            "current": {
+              "mean_ns": 0.8674021755941563,
+              "median_ns": 1.2702078521939941
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "5f26392c5d65e96be47a356c9ee1466ac0ffe1a34f6da175f27e6854a515a9b1",
+        "formal-current-0": "2fd5bc134f775afd5eb7b8e1a5425f37b44d8a6ec7f72ab556dcdcfda466ea46",
+        "formal-candidate-0": "6845599b3ed77f51a9f2f363fe86a2083b67f5d36ca21b8658fd0771ec0ecd50",
+        "formal-candidate-1": "9d858285e42206085b32c310df505d16cac5dae81b5c4a48949b7ff578cbe6ad",
+        "formal-reference-1": "6e331dd5fd25f3b1d5deefcbdc55ad3f9b554ebb327bd668c1c757a1315b1607",
+        "formal-current-1": "b8b4bb047b9ef81f499aee8afa31b0bbe6ca89ba091673acf3dabe41d3124792",
+        "formal-current-2": "8fe9164d01d914d092a7d6776304f20e39c3a4e42ba5e5fa7c7dc8ba2486972e",
+        "formal-candidate-2": "939d958306dbcd8021a4bc9bdc4097722719c3433d2d6fb8c1721a0aa8a2fabe",
+        "formal-reference-2": "8e64d3293183a316c9c011592e4a929116647cb7bfb03c071531c5240629ea8b"
+      },
+      "publication_pending": true
+    },
+    "focus-scloud-rowpad-aes-final-r234/Scloudplus-128-AES-packed10": {
+      "status": "PASS",
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 5561994.0,
+              "median_ns": 5508125.5
+            },
+            "current": {
+              "mean_ns": 340385.7111111111,
+              "median_ns": 338145.0
+            },
+            "candidate": {
+              "mean_ns": 326366.15555555554,
+              "median_ns": 327666.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 94.13220949976653,
+              "median_ns": 94.05122486769774
+            },
+            "current": {
+              "mean_ns": 4.118726226724368,
+              "median_ns": 3.098966419731175
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 5560600.0,
+              "median_ns": 5508000.0
+            },
+            "current": {
+              "mean_ns": 341166.6666666667,
+              "median_ns": 339000.0
+            },
+            "candidate": {
+              "mean_ns": 327522.22222222225,
+              "median_ns": 329000.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 94.1099481670643,
+              "median_ns": 94.02687000726216
+            },
+            "current": {
+              "mean_ns": 3.999348640286593,
+              "median_ns": 2.9498525073746285
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "8682b2616c44b67ef478bccc85be6d8c272fdde0a1b5231cd057bc788d50433b",
+        "formal-current-0": "4de48b5af24938bcad2572e51569dbf67739e51d958f425d35a48515babe1a85",
+        "formal-candidate-0": "9c5f77d01f69a200db02830bf991522eda4cd17224bfd03cd7cf7a348af224fd",
+        "formal-candidate-1": "aa6dae2956da659e951dba317de82cd4690167f86c43f5a64e57e652e54e3810",
+        "formal-reference-1": "1c8fa7b672ca7ea1e6de8af8a3bb6225610d5a0360968df1317381fe7fe488e3",
+        "formal-current-1": "5047fbcb91f87d1ae9e4989546dcbf8bdd6760c2fcd732f89d70c1d9674e4f07",
+        "formal-current-2": "f32af18e2f13504ec7253ebf36b439b5968a18866b35e4b91c190f75680c477a",
+        "formal-candidate-2": "c1f9691dd1c241e26366a8ee30c015223ae3309938373990e8c7570025843233",
+        "formal-reference-2": "00ccc45cb7c160041f81e70ae088a13cd24f33ec7ce3671a356e35853c56a722"
+      },
+      "publication_pending": true
+    },
+    "focus-scloud-rowpad-aes-final-r234/Scloudplus-192-AES-packed10": {
+      "status": "PASS",
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 10392728.766666668,
+              "median_ns": 10398812.5
+            },
+            "current": {
+              "mean_ns": 763705.588888889,
+              "median_ns": 696417.0
+            },
+            "candidate": {
+              "mean_ns": 732318.588888889,
+              "median_ns": 672250.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 92.95354853060627,
+              "median_ns": 93.5353195376876
+            },
+            "current": {
+              "mean_ns": 4.109829816181487,
+              "median_ns": 3.470190991891353
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 10370600.0,
+              "median_ns": 10378500.0
+            },
+            "current": {
+              "mean_ns": 759933.3333333334,
+              "median_ns": 696500.0
+            },
+            "candidate": {
+              "mean_ns": 726644.4444444445,
+              "median_ns": 673500.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 92.99322657855433,
+              "median_ns": 93.51062292238763
+            },
+            "current": {
+              "mean_ns": 4.380501213556743,
+              "median_ns": 3.3022254127781814
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "907e350f972047ce50b94300a7444c40bbd6f1aef44f7e39e9de4f8d9eced3bd",
+        "formal-current-0": "f211f8f410d3b288c6d71aef670e1a501799b95f11a38c82628e97f464b1f18e",
+        "formal-candidate-0": "3ca60f6c9fab14aa0c6242dc349922e9e0e22bce5875a6a001747951060f31fc",
+        "formal-candidate-1": "d6a0a88b78d7669b048b8f2e4a2d74bfbd5898bdc7096f930c033590c81a29cc",
+        "formal-reference-1": "e37d39935a5d49f8aeba41600e6bb7e600b698ce3ff649baef57b54fa3aeaaf7",
+        "formal-current-1": "4acdb2bc885aae298860cc9859e209300eeec39e56a22bbd98859ff54487369c",
+        "formal-current-2": "12d0ce0e90e113ad7c5528c5eed0d9248e2efb9e4246e1d7033a56d77ef62a1e",
+        "formal-candidate-2": "00fc861e2fcba778ac53952a884d68a6bb0f51ee0290ed9f83a4da8cff2de79a",
+        "formal-reference-2": "58b4f406000533520d8c34dd6b903ab4f0ff97712caeec3d9fb032bccafa2d13"
+      },
+      "publication_pending": true
+    },
+    "focus-compass-roundhalf-kem-r231/COMPASS-KEM-128": {
+      "status": "PASS",
+      "decision": "HOLD",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 664408.7666666667,
+              "median_ns": 629770.5
+            },
+            "current": {
+              "mean_ns": 45245.77777777778,
+              "median_ns": 43416.5
+            },
+            "candidate": {
+              "mean_ns": 44986.63333333333,
+              "median_ns": 43521.5
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 93.22907288550226,
+              "median_ns": 93.08930793042862
+            },
+            "current": {
+              "mean_ns": 0.5727483472982242,
+              "median_ns": -0.24184353874678877
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 664100.0,
+              "median_ns": 629500.0
+            },
+            "current": {
+              "mean_ns": 46633.333333333336,
+              "median_ns": 45000.0
+            },
+            "candidate": {
+              "mean_ns": 46211.11111111111,
+              "median_ns": 45000.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 93.04154327494186,
+              "median_ns": 92.85146942017474
+            },
+            "current": {
+              "mean_ns": 0.9054086252084925,
+              "median_ns": 0.0
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "bef32ff8c81691b41543582e9af6776b18bd467afdab9610b9d9d145c8ce6924",
+        "formal-current-0": "ec27168057feca5f0edba81c9aee63738ec7c085094c4b914dcaa3049c470d9b",
+        "formal-candidate-0": "b1a0342dd534b9c58d749dd30a138d00c79c9e7932417383d5d319788019f5fd",
+        "formal-candidate-1": "93aa7dc83f42921dd7af860894add7a78c3ae3126e462e57d44d6173c22182ca",
+        "formal-reference-1": "bede4e60f8a8a10a4773b25dad8abe21599d90460d61a9402f8dc0cc6941f5e6",
+        "formal-current-1": "43364f09e349e2f4848e5afe0010a0542f7308f160cafeb31e33ca6bd239fd11",
+        "formal-current-2": "4ffc86cd7779bfd886e5cde94c31586ac5b9572414559e99ef0b1a16e0ba00fe",
+        "formal-candidate-2": "a5a20ce50de1e187e2640a1f6025abaadc4ab6208a23ff54cfc044f92fd0a6a2",
+        "formal-reference-2": "8a92e1395b73e09dd1b4b12fc684946f94df322896e770a1fe3aa4f3ef14ad0d"
+      },
+      "fingerprints": {
+        "formal-reference-0": [
+          "50e6eaa31847f68c",
+          "77be87b6654ea502",
+          "8ed66e1f88258479",
+          "f408a8b9ac0c0dbe",
+          "b4b7fb0e83115b85",
+          "7316c82d25a06372",
+          "1052e68c554f0762",
+          "5d490c624548078e",
+          "3532315721677650",
+          "1ab7a76304f3cf44",
+          "1862a622f9d82338",
+          "7f89ff962e3d9c43",
+          "81db2697e7a8a2ef",
+          "38e28585d63d0e08",
+          "852cbf5a854983b7",
+          "444005d941d0da45",
+          "ebb475f43bbdb2fa",
+          "f2fa327fe6cf5121",
+          "22eb6afa331d235a",
+          "1c7ffd026f5dfbb7",
+          "976129f4dc8d4640",
+          "46b417046710f634",
+          "b9c0a1d56c4bf77a",
+          "b61dc85f7811248b",
+          "fd803b0efd8a3327",
+          "6f85d8abb47324ca",
+          "caa877233d8f5eff",
+          "5b1fa3ef2a93df4f",
+          "88ed4dbb2769b78f",
+          "3db846dbf3031655"
+        ],
+        "formal-current-0": [
+          "50e6eaa31847f68c",
+          "77be87b6654ea502",
+          "8ed66e1f88258479",
+          "f408a8b9ac0c0dbe",
+          "b4b7fb0e83115b85",
+          "7316c82d25a06372",
+          "1052e68c554f0762",
+          "5d490c624548078e",
+          "3532315721677650",
+          "1ab7a76304f3cf44",
+          "1862a622f9d82338",
+          "7f89ff962e3d9c43",
+          "81db2697e7a8a2ef",
+          "38e28585d63d0e08",
+          "852cbf5a854983b7",
+          "444005d941d0da45",
+          "ebb475f43bbdb2fa",
+          "f2fa327fe6cf5121",
+          "22eb6afa331d235a",
+          "1c7ffd026f5dfbb7",
+          "976129f4dc8d4640",
+          "46b417046710f634",
+          "b9c0a1d56c4bf77a",
+          "b61dc85f7811248b",
+          "fd803b0efd8a3327",
+          "6f85d8abb47324ca",
+          "caa877233d8f5eff",
+          "5b1fa3ef2a93df4f",
+          "88ed4dbb2769b78f",
+          "3db846dbf3031655"
+        ],
+        "formal-candidate-0": [
+          "50e6eaa31847f68c",
+          "77be87b6654ea502",
+          "8ed66e1f88258479",
+          "f408a8b9ac0c0dbe",
+          "b4b7fb0e83115b85",
+          "7316c82d25a06372",
+          "1052e68c554f0762",
+          "5d490c624548078e",
+          "3532315721677650",
+          "1ab7a76304f3cf44",
+          "1862a622f9d82338",
+          "7f89ff962e3d9c43",
+          "81db2697e7a8a2ef",
+          "38e28585d63d0e08",
+          "852cbf5a854983b7",
+          "444005d941d0da45",
+          "ebb475f43bbdb2fa",
+          "f2fa327fe6cf5121",
+          "22eb6afa331d235a",
+          "1c7ffd026f5dfbb7",
+          "976129f4dc8d4640",
+          "46b417046710f634",
+          "b9c0a1d56c4bf77a",
+          "b61dc85f7811248b",
+          "fd803b0efd8a3327",
+          "6f85d8abb47324ca",
+          "caa877233d8f5eff",
+          "5b1fa3ef2a93df4f",
+          "88ed4dbb2769b78f",
+          "3db846dbf3031655"
+        ],
+        "formal-candidate-1": [
+          "50e6eaa31847f68c",
+          "77be87b6654ea502",
+          "8ed66e1f88258479",
+          "f408a8b9ac0c0dbe",
+          "b4b7fb0e83115b85",
+          "7316c82d25a06372",
+          "1052e68c554f0762",
+          "5d490c624548078e",
+          "3532315721677650",
+          "1ab7a76304f3cf44",
+          "1862a622f9d82338",
+          "7f89ff962e3d9c43",
+          "81db2697e7a8a2ef",
+          "38e28585d63d0e08",
+          "852cbf5a854983b7",
+          "444005d941d0da45",
+          "ebb475f43bbdb2fa",
+          "f2fa327fe6cf5121",
+          "22eb6afa331d235a",
+          "1c7ffd026f5dfbb7",
+          "976129f4dc8d4640",
+          "46b417046710f634",
+          "b9c0a1d56c4bf77a",
+          "b61dc85f7811248b",
+          "fd803b0efd8a3327",
+          "6f85d8abb47324ca",
+          "caa877233d8f5eff",
+          "5b1fa3ef2a93df4f",
+          "88ed4dbb2769b78f",
+          "3db846dbf3031655"
+        ],
+        "formal-reference-1": [
+          "50e6eaa31847f68c",
+          "77be87b6654ea502",
+          "8ed66e1f88258479",
+          "f408a8b9ac0c0dbe",
+          "b4b7fb0e83115b85",
+          "7316c82d25a06372",
+          "1052e68c554f0762",
+          "5d490c624548078e",
+          "3532315721677650",
+          "1ab7a76304f3cf44",
+          "1862a622f9d82338",
+          "7f89ff962e3d9c43",
+          "81db2697e7a8a2ef",
+          "38e28585d63d0e08",
+          "852cbf5a854983b7",
+          "444005d941d0da45",
+          "ebb475f43bbdb2fa",
+          "f2fa327fe6cf5121",
+          "22eb6afa331d235a",
+          "1c7ffd026f5dfbb7",
+          "976129f4dc8d4640",
+          "46b417046710f634",
+          "b9c0a1d56c4bf77a",
+          "b61dc85f7811248b",
+          "fd803b0efd8a3327",
+          "6f85d8abb47324ca",
+          "caa877233d8f5eff",
+          "5b1fa3ef2a93df4f",
+          "88ed4dbb2769b78f",
+          "3db846dbf3031655"
+        ],
+        "formal-current-1": [
+          "50e6eaa31847f68c",
+          "77be87b6654ea502",
+          "8ed66e1f88258479",
+          "f408a8b9ac0c0dbe",
+          "b4b7fb0e83115b85",
+          "7316c82d25a06372",
+          "1052e68c554f0762",
+          "5d490c624548078e",
+          "3532315721677650",
+          "1ab7a76304f3cf44",
+          "1862a622f9d82338",
+          "7f89ff962e3d9c43",
+          "81db2697e7a8a2ef",
+          "38e28585d63d0e08",
+          "852cbf5a854983b7",
+          "444005d941d0da45",
+          "ebb475f43bbdb2fa",
+          "f2fa327fe6cf5121",
+          "22eb6afa331d235a",
+          "1c7ffd026f5dfbb7",
+          "976129f4dc8d4640",
+          "46b417046710f634",
+          "b9c0a1d56c4bf77a",
+          "b61dc85f7811248b",
+          "fd803b0efd8a3327",
+          "6f85d8abb47324ca",
+          "caa877233d8f5eff",
+          "5b1fa3ef2a93df4f",
+          "88ed4dbb2769b78f",
+          "3db846dbf3031655"
+        ],
+        "formal-current-2": [
+          "50e6eaa31847f68c",
+          "77be87b6654ea502",
+          "8ed66e1f88258479",
+          "f408a8b9ac0c0dbe",
+          "b4b7fb0e83115b85",
+          "7316c82d25a06372",
+          "1052e68c554f0762",
+          "5d490c624548078e",
+          "3532315721677650",
+          "1ab7a76304f3cf44",
+          "1862a622f9d82338",
+          "7f89ff962e3d9c43",
+          "81db2697e7a8a2ef",
+          "38e28585d63d0e08",
+          "852cbf5a854983b7",
+          "444005d941d0da45",
+          "ebb475f43bbdb2fa",
+          "f2fa327fe6cf5121",
+          "22eb6afa331d235a",
+          "1c7ffd026f5dfbb7",
+          "976129f4dc8d4640",
+          "46b417046710f634",
+          "b9c0a1d56c4bf77a",
+          "b61dc85f7811248b",
+          "fd803b0efd8a3327",
+          "6f85d8abb47324ca",
+          "caa877233d8f5eff",
+          "5b1fa3ef2a93df4f",
+          "88ed4dbb2769b78f",
+          "3db846dbf3031655"
+        ],
+        "formal-candidate-2": [
+          "50e6eaa31847f68c",
+          "77be87b6654ea502",
+          "8ed66e1f88258479",
+          "f408a8b9ac0c0dbe",
+          "b4b7fb0e83115b85",
+          "7316c82d25a06372",
+          "1052e68c554f0762",
+          "5d490c624548078e",
+          "3532315721677650",
+          "1ab7a76304f3cf44",
+          "1862a622f9d82338",
+          "7f89ff962e3d9c43",
+          "81db2697e7a8a2ef",
+          "38e28585d63d0e08",
+          "852cbf5a854983b7",
+          "444005d941d0da45",
+          "ebb475f43bbdb2fa",
+          "f2fa327fe6cf5121",
+          "22eb6afa331d235a",
+          "1c7ffd026f5dfbb7",
+          "976129f4dc8d4640",
+          "46b417046710f634",
+          "b9c0a1d56c4bf77a",
+          "b61dc85f7811248b",
+          "fd803b0efd8a3327",
+          "6f85d8abb47324ca",
+          "caa877233d8f5eff",
+          "5b1fa3ef2a93df4f",
+          "88ed4dbb2769b78f",
+          "3db846dbf3031655"
+        ],
+        "formal-reference-2": [
+          "50e6eaa31847f68c",
+          "77be87b6654ea502",
+          "8ed66e1f88258479",
+          "f408a8b9ac0c0dbe",
+          "b4b7fb0e83115b85",
+          "7316c82d25a06372",
+          "1052e68c554f0762",
+          "5d490c624548078e",
+          "3532315721677650",
+          "1ab7a76304f3cf44",
+          "1862a622f9d82338",
+          "7f89ff962e3d9c43",
+          "81db2697e7a8a2ef",
+          "38e28585d63d0e08",
+          "852cbf5a854983b7",
+          "444005d941d0da45",
+          "ebb475f43bbdb2fa",
+          "f2fa327fe6cf5121",
+          "22eb6afa331d235a",
+          "1c7ffd026f5dfbb7",
+          "976129f4dc8d4640",
+          "46b417046710f634",
+          "b9c0a1d56c4bf77a",
+          "b61dc85f7811248b",
+          "fd803b0efd8a3327",
+          "6f85d8abb47324ca",
+          "caa877233d8f5eff",
+          "5b1fa3ef2a93df4f",
+          "88ed4dbb2769b78f",
+          "3db846dbf3031655"
+        ]
+      },
+      "publication_pending": true,
+      "remaining_gates": "Full KAT, independent stream oracle, second build, dependency closure and actual main verification."
+    },
+    "focus-compass-roundhalf-kem-r231/COMPASS-KEM-256": {
+      "status": "PASS",
+      "decision": "HOLD",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 2410712.9,
+              "median_ns": 2369000.0
+            },
+            "current": {
+              "mean_ns": 114640.7,
+              "median_ns": 114687.0
+            },
+            "candidate": {
+              "mean_ns": 115723.17777777778,
+              "median_ns": 115208.5
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 95.1996283847082,
+              "median_ns": 95.13682988602787
+            },
+            "current": {
+              "mean_ns": -0.944235143171479,
+              "median_ns": -0.4547158788703154
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 2408400.0,
+              "median_ns": 2368000.0
+            },
+            "current": {
+              "mean_ns": 115733.33333333333,
+              "median_ns": 116000.0
+            },
+            "candidate": {
+              "mean_ns": 117055.55555555556,
+              "median_ns": 117000.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 95.13969624831607,
+              "median_ns": 95.05912162162163
+            },
+            "current": {
+              "mean_ns": -1.1424731182795744,
+              "median_ns": -0.8620689655172376
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "df69d04cebc8eba520f8ec1514e26de6ee2dff1ebb00a82cb798957d2561801b",
+        "formal-current-0": "01b978a5b393110a3eb97c874346252dacff7c890c3c5af647c069f1f3e304f1",
+        "formal-candidate-0": "a3d2dc17edc9685a7751dd964b24183e9153d3b255b2fee47e4bc909645ad62b",
+        "formal-candidate-1": "41a0f6f7326d20951afe19a7d500a49d5a2dbec138cc603069e99ec834b22069",
+        "formal-reference-1": "7d020c3644796c05315bbddff139c92532d6c6e01eeddd77ea60c6022942523b",
+        "formal-current-1": "e1f13de7643ed0c78b4bf7b9e18764a0d2bd72f4870cb18a26a1d6896e5a6d12",
+        "formal-current-2": "4d03a33c480de48a89c9be5d44bcf9f13e4766027f510e855e897ca2f3543e7d",
+        "formal-candidate-2": "0e8913e14c9205f5ae076d6e8e165fd24f4dac0f7e7475e6cce7984c07c2dfd5",
+        "formal-reference-2": "e85d2b31f3b8dfb6ce916447f778f516c2d082730197b77fd6e10966f19e187d"
+      },
+      "fingerprints": {
+        "formal-reference-0": [
+          "59043de5a33a6e2b",
+          "e09de7dbedadc0bc",
+          "0e17538e067591c2",
+          "a52e1725e35fe4f1",
+          "5a24b17149a8a18b",
+          "68db5d0979cdb6ca",
+          "98e406f523ae2fb2",
+          "53e2176ef876ac4a",
+          "bb1beaec81fe499b",
+          "34150a2f0492d4f9",
+          "2e49475ac3d02b85",
+          "74afd2c8e237ecc7",
+          "b3c13fceba5cd097",
+          "23f2dfced5a6f3cc",
+          "d392f6f98ba928db",
+          "9b0f22a09db56f77",
+          "371e349f61d7d62a",
+          "3c2f4a857937cf26",
+          "8878a0e780564602",
+          "f7b454ef835fab38",
+          "f046bd5629a0b7a4",
+          "995b9cd94c9254b7",
+          "f5efb73ea3aa52b1",
+          "6a90cbf7b309007c",
+          "70b4845eeb6f2260",
+          "d91960c1c2cbb92c",
+          "30a165718dfcfaee",
+          "7e5fc8e2084e54ad",
+          "16869914a252b0b6",
+          "3feaba340fcef6ab"
+        ],
+        "formal-current-0": [
+          "59043de5a33a6e2b",
+          "e09de7dbedadc0bc",
+          "0e17538e067591c2",
+          "a52e1725e35fe4f1",
+          "5a24b17149a8a18b",
+          "68db5d0979cdb6ca",
+          "98e406f523ae2fb2",
+          "53e2176ef876ac4a",
+          "bb1beaec81fe499b",
+          "34150a2f0492d4f9",
+          "2e49475ac3d02b85",
+          "74afd2c8e237ecc7",
+          "b3c13fceba5cd097",
+          "23f2dfced5a6f3cc",
+          "d392f6f98ba928db",
+          "9b0f22a09db56f77",
+          "371e349f61d7d62a",
+          "3c2f4a857937cf26",
+          "8878a0e780564602",
+          "f7b454ef835fab38",
+          "f046bd5629a0b7a4",
+          "995b9cd94c9254b7",
+          "f5efb73ea3aa52b1",
+          "6a90cbf7b309007c",
+          "70b4845eeb6f2260",
+          "d91960c1c2cbb92c",
+          "30a165718dfcfaee",
+          "7e5fc8e2084e54ad",
+          "16869914a252b0b6",
+          "3feaba340fcef6ab"
+        ],
+        "formal-candidate-0": [
+          "59043de5a33a6e2b",
+          "e09de7dbedadc0bc",
+          "0e17538e067591c2",
+          "a52e1725e35fe4f1",
+          "5a24b17149a8a18b",
+          "68db5d0979cdb6ca",
+          "98e406f523ae2fb2",
+          "53e2176ef876ac4a",
+          "bb1beaec81fe499b",
+          "34150a2f0492d4f9",
+          "2e49475ac3d02b85",
+          "74afd2c8e237ecc7",
+          "b3c13fceba5cd097",
+          "23f2dfced5a6f3cc",
+          "d392f6f98ba928db",
+          "9b0f22a09db56f77",
+          "371e349f61d7d62a",
+          "3c2f4a857937cf26",
+          "8878a0e780564602",
+          "f7b454ef835fab38",
+          "f046bd5629a0b7a4",
+          "995b9cd94c9254b7",
+          "f5efb73ea3aa52b1",
+          "6a90cbf7b309007c",
+          "70b4845eeb6f2260",
+          "d91960c1c2cbb92c",
+          "30a165718dfcfaee",
+          "7e5fc8e2084e54ad",
+          "16869914a252b0b6",
+          "3feaba340fcef6ab"
+        ],
+        "formal-candidate-1": [
+          "59043de5a33a6e2b",
+          "e09de7dbedadc0bc",
+          "0e17538e067591c2",
+          "a52e1725e35fe4f1",
+          "5a24b17149a8a18b",
+          "68db5d0979cdb6ca",
+          "98e406f523ae2fb2",
+          "53e2176ef876ac4a",
+          "bb1beaec81fe499b",
+          "34150a2f0492d4f9",
+          "2e49475ac3d02b85",
+          "74afd2c8e237ecc7",
+          "b3c13fceba5cd097",
+          "23f2dfced5a6f3cc",
+          "d392f6f98ba928db",
+          "9b0f22a09db56f77",
+          "371e349f61d7d62a",
+          "3c2f4a857937cf26",
+          "8878a0e780564602",
+          "f7b454ef835fab38",
+          "f046bd5629a0b7a4",
+          "995b9cd94c9254b7",
+          "f5efb73ea3aa52b1",
+          "6a90cbf7b309007c",
+          "70b4845eeb6f2260",
+          "d91960c1c2cbb92c",
+          "30a165718dfcfaee",
+          "7e5fc8e2084e54ad",
+          "16869914a252b0b6",
+          "3feaba340fcef6ab"
+        ],
+        "formal-reference-1": [
+          "59043de5a33a6e2b",
+          "e09de7dbedadc0bc",
+          "0e17538e067591c2",
+          "a52e1725e35fe4f1",
+          "5a24b17149a8a18b",
+          "68db5d0979cdb6ca",
+          "98e406f523ae2fb2",
+          "53e2176ef876ac4a",
+          "bb1beaec81fe499b",
+          "34150a2f0492d4f9",
+          "2e49475ac3d02b85",
+          "74afd2c8e237ecc7",
+          "b3c13fceba5cd097",
+          "23f2dfced5a6f3cc",
+          "d392f6f98ba928db",
+          "9b0f22a09db56f77",
+          "371e349f61d7d62a",
+          "3c2f4a857937cf26",
+          "8878a0e780564602",
+          "f7b454ef835fab38",
+          "f046bd5629a0b7a4",
+          "995b9cd94c9254b7",
+          "f5efb73ea3aa52b1",
+          "6a90cbf7b309007c",
+          "70b4845eeb6f2260",
+          "d91960c1c2cbb92c",
+          "30a165718dfcfaee",
+          "7e5fc8e2084e54ad",
+          "16869914a252b0b6",
+          "3feaba340fcef6ab"
+        ],
+        "formal-current-1": [
+          "59043de5a33a6e2b",
+          "e09de7dbedadc0bc",
+          "0e17538e067591c2",
+          "a52e1725e35fe4f1",
+          "5a24b17149a8a18b",
+          "68db5d0979cdb6ca",
+          "98e406f523ae2fb2",
+          "53e2176ef876ac4a",
+          "bb1beaec81fe499b",
+          "34150a2f0492d4f9",
+          "2e49475ac3d02b85",
+          "74afd2c8e237ecc7",
+          "b3c13fceba5cd097",
+          "23f2dfced5a6f3cc",
+          "d392f6f98ba928db",
+          "9b0f22a09db56f77",
+          "371e349f61d7d62a",
+          "3c2f4a857937cf26",
+          "8878a0e780564602",
+          "f7b454ef835fab38",
+          "f046bd5629a0b7a4",
+          "995b9cd94c9254b7",
+          "f5efb73ea3aa52b1",
+          "6a90cbf7b309007c",
+          "70b4845eeb6f2260",
+          "d91960c1c2cbb92c",
+          "30a165718dfcfaee",
+          "7e5fc8e2084e54ad",
+          "16869914a252b0b6",
+          "3feaba340fcef6ab"
+        ],
+        "formal-current-2": [
+          "59043de5a33a6e2b",
+          "e09de7dbedadc0bc",
+          "0e17538e067591c2",
+          "a52e1725e35fe4f1",
+          "5a24b17149a8a18b",
+          "68db5d0979cdb6ca",
+          "98e406f523ae2fb2",
+          "53e2176ef876ac4a",
+          "bb1beaec81fe499b",
+          "34150a2f0492d4f9",
+          "2e49475ac3d02b85",
+          "74afd2c8e237ecc7",
+          "b3c13fceba5cd097",
+          "23f2dfced5a6f3cc",
+          "d392f6f98ba928db",
+          "9b0f22a09db56f77",
+          "371e349f61d7d62a",
+          "3c2f4a857937cf26",
+          "8878a0e780564602",
+          "f7b454ef835fab38",
+          "f046bd5629a0b7a4",
+          "995b9cd94c9254b7",
+          "f5efb73ea3aa52b1",
+          "6a90cbf7b309007c",
+          "70b4845eeb6f2260",
+          "d91960c1c2cbb92c",
+          "30a165718dfcfaee",
+          "7e5fc8e2084e54ad",
+          "16869914a252b0b6",
+          "3feaba340fcef6ab"
+        ],
+        "formal-candidate-2": [
+          "59043de5a33a6e2b",
+          "e09de7dbedadc0bc",
+          "0e17538e067591c2",
+          "a52e1725e35fe4f1",
+          "5a24b17149a8a18b",
+          "68db5d0979cdb6ca",
+          "98e406f523ae2fb2",
+          "53e2176ef876ac4a",
+          "bb1beaec81fe499b",
+          "34150a2f0492d4f9",
+          "2e49475ac3d02b85",
+          "74afd2c8e237ecc7",
+          "b3c13fceba5cd097",
+          "23f2dfced5a6f3cc",
+          "d392f6f98ba928db",
+          "9b0f22a09db56f77",
+          "371e349f61d7d62a",
+          "3c2f4a857937cf26",
+          "8878a0e780564602",
+          "f7b454ef835fab38",
+          "f046bd5629a0b7a4",
+          "995b9cd94c9254b7",
+          "f5efb73ea3aa52b1",
+          "6a90cbf7b309007c",
+          "70b4845eeb6f2260",
+          "d91960c1c2cbb92c",
+          "30a165718dfcfaee",
+          "7e5fc8e2084e54ad",
+          "16869914a252b0b6",
+          "3feaba340fcef6ab"
+        ],
+        "formal-reference-2": [
+          "59043de5a33a6e2b",
+          "e09de7dbedadc0bc",
+          "0e17538e067591c2",
+          "a52e1725e35fe4f1",
+          "5a24b17149a8a18b",
+          "68db5d0979cdb6ca",
+          "98e406f523ae2fb2",
+          "53e2176ef876ac4a",
+          "bb1beaec81fe499b",
+          "34150a2f0492d4f9",
+          "2e49475ac3d02b85",
+          "74afd2c8e237ecc7",
+          "b3c13fceba5cd097",
+          "23f2dfced5a6f3cc",
+          "d392f6f98ba928db",
+          "9b0f22a09db56f77",
+          "371e349f61d7d62a",
+          "3c2f4a857937cf26",
+          "8878a0e780564602",
+          "f7b454ef835fab38",
+          "f046bd5629a0b7a4",
+          "995b9cd94c9254b7",
+          "f5efb73ea3aa52b1",
+          "6a90cbf7b309007c",
+          "70b4845eeb6f2260",
+          "d91960c1c2cbb92c",
+          "30a165718dfcfaee",
+          "7e5fc8e2084e54ad",
+          "16869914a252b0b6",
+          "3feaba340fcef6ab"
+        ]
+      },
+      "publication_pending": true,
+      "remaining_gates": "Full KAT, independent stream oracle, second build, dependency closure and actual main verification."
+    },
+    "focus-compass-roundhalf-kem-r231/COMPASS-KEM-384": {
+      "status": "PASS",
+      "decision": "HOLD",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 1552927.5,
+              "median_ns": 1531687.5
+            },
+            "current": {
+              "mean_ns": 160456.86666666667,
+              "median_ns": 158750.0
+            },
+            "candidate": {
+              "mean_ns": 160920.9111111111,
+              "median_ns": 159166.5
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 89.63757734272133,
+              "median_ns": 89.60842208348635
+            },
+            "current": {
+              "mean_ns": -0.2892019856080452,
+              "median_ns": -0.26236220472442007
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 1550411.111111111,
+              "median_ns": 1531500.0
+            },
+            "current": {
+              "mean_ns": 161277.77777777778,
+              "median_ns": 160000.0
+            },
+            "candidate": {
+              "mean_ns": 161777.77777777778,
+              "median_ns": 161000.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 89.56549159004422,
+              "median_ns": 89.48743062357167
+            },
+            "current": {
+              "mean_ns": -0.3100241129865733,
+              "median_ns": -0.6250000000000089
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "a1c2372464d792e29d48fba06dae3ac8162efa6bbec165f0f317c14b41c845d7",
+        "formal-current-0": "09a3a772bc755ede46c16b7640d68ccf2f06cde95e2441dc58ff0ac6dab10496",
+        "formal-candidate-0": "5359c00721d150784c8457b69c07958e9ebc3d8bea1bee876f144ba5a9493c7b",
+        "formal-candidate-1": "6d4c67b2d08675a9a644813f419befc8ee00f9072dd6e61057a621ee6e4b8b68",
+        "formal-reference-1": "f621ce1b472aa336eebed879e2a84f7c3370f2076e1765b371c6d22b6176c078",
+        "formal-current-1": "c9df34688b77d98d91561ae1cdd3443291ad98465de8a6c3fdee9cc74529f24b",
+        "formal-current-2": "abbedc0a6c11d58343edd264fecbe3bb0dacbfe5f0eb3c7851d6152556c9e9b9",
+        "formal-candidate-2": "f6536ca173c3e6502806adbd37c0631f5906cea28756330c69582f1ba02fb436",
+        "formal-reference-2": "5cf47af2773f7e54dcc4e7d3944be3504232ee0baa07cc2d498a803649dc25b3"
+      },
+      "fingerprints": {
+        "formal-reference-0": [
+          "b64e2971edee721f",
+          "9293d574a7a99728",
+          "fa5b74bc4a5a9ce2",
+          "66cabb2f446e0e23",
+          "83ec816197291d1d",
+          "3cec5a713b74680b",
+          "b329b62200a903ff",
+          "89b61849a7f711cf",
+          "5a4090a97f5b93db",
+          "3d4ab0a851e43d67",
+          "c81bc386ed21e8a3",
+          "a8c1251c197ab032",
+          "9aa3b641d968bbb3",
+          "8e2ad0a7b431c186",
+          "fc788272cfd15c7e",
+          "2280688a35d7f0df",
+          "d68f44764b85e933",
+          "0615b803551762dd",
+          "423874fe5d4077d7",
+          "ff76fb0d72bc35e0",
+          "72e04c83e35fffd9",
+          "58a6e030430007f5",
+          "cc746a7390bcd219",
+          "3a1ba7a05de85f82",
+          "89bcd144dc030ef7",
+          "9a5c19726d5fea6f",
+          "1d2080bc23d9b57c",
+          "8e06ebe273d503fe",
+          "5bc73df499018a90",
+          "950b0042d3a18fa7"
+        ],
+        "formal-current-0": [
+          "b64e2971edee721f",
+          "9293d574a7a99728",
+          "fa5b74bc4a5a9ce2",
+          "66cabb2f446e0e23",
+          "83ec816197291d1d",
+          "3cec5a713b74680b",
+          "b329b62200a903ff",
+          "89b61849a7f711cf",
+          "5a4090a97f5b93db",
+          "3d4ab0a851e43d67",
+          "c81bc386ed21e8a3",
+          "a8c1251c197ab032",
+          "9aa3b641d968bbb3",
+          "8e2ad0a7b431c186",
+          "fc788272cfd15c7e",
+          "2280688a35d7f0df",
+          "d68f44764b85e933",
+          "0615b803551762dd",
+          "423874fe5d4077d7",
+          "ff76fb0d72bc35e0",
+          "72e04c83e35fffd9",
+          "58a6e030430007f5",
+          "cc746a7390bcd219",
+          "3a1ba7a05de85f82",
+          "89bcd144dc030ef7",
+          "9a5c19726d5fea6f",
+          "1d2080bc23d9b57c",
+          "8e06ebe273d503fe",
+          "5bc73df499018a90",
+          "950b0042d3a18fa7"
+        ],
+        "formal-candidate-0": [
+          "b64e2971edee721f",
+          "9293d574a7a99728",
+          "fa5b74bc4a5a9ce2",
+          "66cabb2f446e0e23",
+          "83ec816197291d1d",
+          "3cec5a713b74680b",
+          "b329b62200a903ff",
+          "89b61849a7f711cf",
+          "5a4090a97f5b93db",
+          "3d4ab0a851e43d67",
+          "c81bc386ed21e8a3",
+          "a8c1251c197ab032",
+          "9aa3b641d968bbb3",
+          "8e2ad0a7b431c186",
+          "fc788272cfd15c7e",
+          "2280688a35d7f0df",
+          "d68f44764b85e933",
+          "0615b803551762dd",
+          "423874fe5d4077d7",
+          "ff76fb0d72bc35e0",
+          "72e04c83e35fffd9",
+          "58a6e030430007f5",
+          "cc746a7390bcd219",
+          "3a1ba7a05de85f82",
+          "89bcd144dc030ef7",
+          "9a5c19726d5fea6f",
+          "1d2080bc23d9b57c",
+          "8e06ebe273d503fe",
+          "5bc73df499018a90",
+          "950b0042d3a18fa7"
+        ],
+        "formal-candidate-1": [
+          "b64e2971edee721f",
+          "9293d574a7a99728",
+          "fa5b74bc4a5a9ce2",
+          "66cabb2f446e0e23",
+          "83ec816197291d1d",
+          "3cec5a713b74680b",
+          "b329b62200a903ff",
+          "89b61849a7f711cf",
+          "5a4090a97f5b93db",
+          "3d4ab0a851e43d67",
+          "c81bc386ed21e8a3",
+          "a8c1251c197ab032",
+          "9aa3b641d968bbb3",
+          "8e2ad0a7b431c186",
+          "fc788272cfd15c7e",
+          "2280688a35d7f0df",
+          "d68f44764b85e933",
+          "0615b803551762dd",
+          "423874fe5d4077d7",
+          "ff76fb0d72bc35e0",
+          "72e04c83e35fffd9",
+          "58a6e030430007f5",
+          "cc746a7390bcd219",
+          "3a1ba7a05de85f82",
+          "89bcd144dc030ef7",
+          "9a5c19726d5fea6f",
+          "1d2080bc23d9b57c",
+          "8e06ebe273d503fe",
+          "5bc73df499018a90",
+          "950b0042d3a18fa7"
+        ],
+        "formal-reference-1": [
+          "b64e2971edee721f",
+          "9293d574a7a99728",
+          "fa5b74bc4a5a9ce2",
+          "66cabb2f446e0e23",
+          "83ec816197291d1d",
+          "3cec5a713b74680b",
+          "b329b62200a903ff",
+          "89b61849a7f711cf",
+          "5a4090a97f5b93db",
+          "3d4ab0a851e43d67",
+          "c81bc386ed21e8a3",
+          "a8c1251c197ab032",
+          "9aa3b641d968bbb3",
+          "8e2ad0a7b431c186",
+          "fc788272cfd15c7e",
+          "2280688a35d7f0df",
+          "d68f44764b85e933",
+          "0615b803551762dd",
+          "423874fe5d4077d7",
+          "ff76fb0d72bc35e0",
+          "72e04c83e35fffd9",
+          "58a6e030430007f5",
+          "cc746a7390bcd219",
+          "3a1ba7a05de85f82",
+          "89bcd144dc030ef7",
+          "9a5c19726d5fea6f",
+          "1d2080bc23d9b57c",
+          "8e06ebe273d503fe",
+          "5bc73df499018a90",
+          "950b0042d3a18fa7"
+        ],
+        "formal-current-1": [
+          "b64e2971edee721f",
+          "9293d574a7a99728",
+          "fa5b74bc4a5a9ce2",
+          "66cabb2f446e0e23",
+          "83ec816197291d1d",
+          "3cec5a713b74680b",
+          "b329b62200a903ff",
+          "89b61849a7f711cf",
+          "5a4090a97f5b93db",
+          "3d4ab0a851e43d67",
+          "c81bc386ed21e8a3",
+          "a8c1251c197ab032",
+          "9aa3b641d968bbb3",
+          "8e2ad0a7b431c186",
+          "fc788272cfd15c7e",
+          "2280688a35d7f0df",
+          "d68f44764b85e933",
+          "0615b803551762dd",
+          "423874fe5d4077d7",
+          "ff76fb0d72bc35e0",
+          "72e04c83e35fffd9",
+          "58a6e030430007f5",
+          "cc746a7390bcd219",
+          "3a1ba7a05de85f82",
+          "89bcd144dc030ef7",
+          "9a5c19726d5fea6f",
+          "1d2080bc23d9b57c",
+          "8e06ebe273d503fe",
+          "5bc73df499018a90",
+          "950b0042d3a18fa7"
+        ],
+        "formal-current-2": [
+          "b64e2971edee721f",
+          "9293d574a7a99728",
+          "fa5b74bc4a5a9ce2",
+          "66cabb2f446e0e23",
+          "83ec816197291d1d",
+          "3cec5a713b74680b",
+          "b329b62200a903ff",
+          "89b61849a7f711cf",
+          "5a4090a97f5b93db",
+          "3d4ab0a851e43d67",
+          "c81bc386ed21e8a3",
+          "a8c1251c197ab032",
+          "9aa3b641d968bbb3",
+          "8e2ad0a7b431c186",
+          "fc788272cfd15c7e",
+          "2280688a35d7f0df",
+          "d68f44764b85e933",
+          "0615b803551762dd",
+          "423874fe5d4077d7",
+          "ff76fb0d72bc35e0",
+          "72e04c83e35fffd9",
+          "58a6e030430007f5",
+          "cc746a7390bcd219",
+          "3a1ba7a05de85f82",
+          "89bcd144dc030ef7",
+          "9a5c19726d5fea6f",
+          "1d2080bc23d9b57c",
+          "8e06ebe273d503fe",
+          "5bc73df499018a90",
+          "950b0042d3a18fa7"
+        ],
+        "formal-candidate-2": [
+          "b64e2971edee721f",
+          "9293d574a7a99728",
+          "fa5b74bc4a5a9ce2",
+          "66cabb2f446e0e23",
+          "83ec816197291d1d",
+          "3cec5a713b74680b",
+          "b329b62200a903ff",
+          "89b61849a7f711cf",
+          "5a4090a97f5b93db",
+          "3d4ab0a851e43d67",
+          "c81bc386ed21e8a3",
+          "a8c1251c197ab032",
+          "9aa3b641d968bbb3",
+          "8e2ad0a7b431c186",
+          "fc788272cfd15c7e",
+          "2280688a35d7f0df",
+          "d68f44764b85e933",
+          "0615b803551762dd",
+          "423874fe5d4077d7",
+          "ff76fb0d72bc35e0",
+          "72e04c83e35fffd9",
+          "58a6e030430007f5",
+          "cc746a7390bcd219",
+          "3a1ba7a05de85f82",
+          "89bcd144dc030ef7",
+          "9a5c19726d5fea6f",
+          "1d2080bc23d9b57c",
+          "8e06ebe273d503fe",
+          "5bc73df499018a90",
+          "950b0042d3a18fa7"
+        ],
+        "formal-reference-2": [
+          "b64e2971edee721f",
+          "9293d574a7a99728",
+          "fa5b74bc4a5a9ce2",
+          "66cabb2f446e0e23",
+          "83ec816197291d1d",
+          "3cec5a713b74680b",
+          "b329b62200a903ff",
+          "89b61849a7f711cf",
+          "5a4090a97f5b93db",
+          "3d4ab0a851e43d67",
+          "c81bc386ed21e8a3",
+          "a8c1251c197ab032",
+          "9aa3b641d968bbb3",
+          "8e2ad0a7b431c186",
+          "fc788272cfd15c7e",
+          "2280688a35d7f0df",
+          "d68f44764b85e933",
+          "0615b803551762dd",
+          "423874fe5d4077d7",
+          "ff76fb0d72bc35e0",
+          "72e04c83e35fffd9",
+          "58a6e030430007f5",
+          "cc746a7390bcd219",
+          "3a1ba7a05de85f82",
+          "89bcd144dc030ef7",
+          "9a5c19726d5fea6f",
+          "1d2080bc23d9b57c",
+          "8e06ebe273d503fe",
+          "5bc73df499018a90",
+          "950b0042d3a18fa7"
+        ]
+      },
+      "publication_pending": true,
+      "remaining_gates": "Full KAT, independent stream oracle, second build, dependency closure and actual main verification."
+    },
+    "focus-compass-roundhalf-kem-r231/COMPASS-KEM-512": {
+      "status": "PASS",
+      "decision": "HOLD",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 2726596.688888889,
+              "median_ns": 2655978.5
+            },
+            "current": {
+              "mean_ns": 241720.45555555556,
+              "median_ns": 240062.5
+            },
+            "candidate": {
+              "mean_ns": 313549.14444444445,
+              "median_ns": 242375.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 88.50034749465576,
+              "median_ns": 90.87436137001862
+            },
+            "current": {
+              "mean_ns": -29.715602150344388,
+              "median_ns": -0.9632908096849802
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 2700833.3333333335,
+              "median_ns": 2649500.0
+            },
+            "current": {
+              "mean_ns": 242400.0,
+              "median_ns": 242000.0
+            },
+            "candidate": {
+              "mean_ns": 264744.44444444444,
+              "median_ns": 243000.0
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 90.19767561452227,
+              "median_ns": 90.82845819966032
+            },
+            "current": {
+              "mean_ns": -9.218005133846718,
+              "median_ns": -0.4132231404958775
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "fb8a361817ead5c856a62e1de16d027b2958e46102f0eb6e8578604b3f66e2d2",
+        "formal-current-0": "0b88f70ab6483440dbae8a8ec23552c8e533af42001f7f233895a30b476e4bec",
+        "formal-candidate-0": "2c706cf6b2cd0a49621c549abb1dc8859c360d768cf82e3564b74c153d42ecbb",
+        "formal-candidate-1": "c9fbc3a59962ba637bdfc5e190683cfaf8da874e380e766499e2fe8accc44042",
+        "formal-reference-1": "aab00ac49715b3d16f055a6f9f35ac6fbf1e137568cbaa26dee010f99396e81f",
+        "formal-current-1": "820074d0a494406d75aae853475dcdbe0e32f6afcb23e478110819a57a155043",
+        "formal-current-2": "9238b061b739213d597c84fd1dec0f41c539a1f39c0a2b75bcd2f17511f3740c",
+        "formal-candidate-2": "f9bd86fdbfd43d5353021d6d624dd9780e623b474e806fe3efd26aa5073c9ea9",
+        "formal-reference-2": "8a55c1d80260d09a23ab0dd098bf210ee2a8c893bff546a48484f33700fa1f19"
+      },
+      "fingerprints": {
+        "formal-reference-0": [
+          "289adf0fa78fc2d4",
+          "ffbe29166392e17b",
+          "b43ede6159756883",
+          "b3fcb6917e2b8f73",
+          "632986caaa10b2e9",
+          "0f75513e2e181974",
+          "49e781a19046fa28",
+          "25c7ef5c30c58f91",
+          "41a60c8c799ec8a6",
+          "15813f78783500b8",
+          "6c0c939bf94ceb18",
+          "da232f4b5545e56c",
+          "5ea09c53019ec26e",
+          "3417e7f7b1fc7f38",
+          "2b890cbc204c3db8",
+          "28f97f517a4d4843",
+          "c82d4d26df026199",
+          "024402ff6d56b279",
+          "dfbcdfaf2f1b951d",
+          "00eb3de62acab780",
+          "3583ecd1f03e7832",
+          "e1be2c8df345bd87",
+          "67728fcb102f5912",
+          "364f2850fc43ed9a",
+          "22609c49b11b882a",
+          "b589650cd32551ef",
+          "6ca04b13ddddd4d7",
+          "fdb9b663f376902f",
+          "626c1409a0ef4968",
+          "0641d62da3700546"
+        ],
+        "formal-current-0": [
+          "289adf0fa78fc2d4",
+          "ffbe29166392e17b",
+          "b43ede6159756883",
+          "b3fcb6917e2b8f73",
+          "632986caaa10b2e9",
+          "0f75513e2e181974",
+          "49e781a19046fa28",
+          "25c7ef5c30c58f91",
+          "41a60c8c799ec8a6",
+          "15813f78783500b8",
+          "6c0c939bf94ceb18",
+          "da232f4b5545e56c",
+          "5ea09c53019ec26e",
+          "3417e7f7b1fc7f38",
+          "2b890cbc204c3db8",
+          "28f97f517a4d4843",
+          "c82d4d26df026199",
+          "024402ff6d56b279",
+          "dfbcdfaf2f1b951d",
+          "00eb3de62acab780",
+          "3583ecd1f03e7832",
+          "e1be2c8df345bd87",
+          "67728fcb102f5912",
+          "364f2850fc43ed9a",
+          "22609c49b11b882a",
+          "b589650cd32551ef",
+          "6ca04b13ddddd4d7",
+          "fdb9b663f376902f",
+          "626c1409a0ef4968",
+          "0641d62da3700546"
+        ],
+        "formal-candidate-0": [
+          "289adf0fa78fc2d4",
+          "ffbe29166392e17b",
+          "b43ede6159756883",
+          "b3fcb6917e2b8f73",
+          "632986caaa10b2e9",
+          "0f75513e2e181974",
+          "49e781a19046fa28",
+          "25c7ef5c30c58f91",
+          "41a60c8c799ec8a6",
+          "15813f78783500b8",
+          "6c0c939bf94ceb18",
+          "da232f4b5545e56c",
+          "5ea09c53019ec26e",
+          "3417e7f7b1fc7f38",
+          "2b890cbc204c3db8",
+          "28f97f517a4d4843",
+          "c82d4d26df026199",
+          "024402ff6d56b279",
+          "dfbcdfaf2f1b951d",
+          "00eb3de62acab780",
+          "3583ecd1f03e7832",
+          "e1be2c8df345bd87",
+          "67728fcb102f5912",
+          "364f2850fc43ed9a",
+          "22609c49b11b882a",
+          "b589650cd32551ef",
+          "6ca04b13ddddd4d7",
+          "fdb9b663f376902f",
+          "626c1409a0ef4968",
+          "0641d62da3700546"
+        ],
+        "formal-candidate-1": [
+          "289adf0fa78fc2d4",
+          "ffbe29166392e17b",
+          "b43ede6159756883",
+          "b3fcb6917e2b8f73",
+          "632986caaa10b2e9",
+          "0f75513e2e181974",
+          "49e781a19046fa28",
+          "25c7ef5c30c58f91",
+          "41a60c8c799ec8a6",
+          "15813f78783500b8",
+          "6c0c939bf94ceb18",
+          "da232f4b5545e56c",
+          "5ea09c53019ec26e",
+          "3417e7f7b1fc7f38",
+          "2b890cbc204c3db8",
+          "28f97f517a4d4843",
+          "c82d4d26df026199",
+          "024402ff6d56b279",
+          "dfbcdfaf2f1b951d",
+          "00eb3de62acab780",
+          "3583ecd1f03e7832",
+          "e1be2c8df345bd87",
+          "67728fcb102f5912",
+          "364f2850fc43ed9a",
+          "22609c49b11b882a",
+          "b589650cd32551ef",
+          "6ca04b13ddddd4d7",
+          "fdb9b663f376902f",
+          "626c1409a0ef4968",
+          "0641d62da3700546"
+        ],
+        "formal-reference-1": [
+          "289adf0fa78fc2d4",
+          "ffbe29166392e17b",
+          "b43ede6159756883",
+          "b3fcb6917e2b8f73",
+          "632986caaa10b2e9",
+          "0f75513e2e181974",
+          "49e781a19046fa28",
+          "25c7ef5c30c58f91",
+          "41a60c8c799ec8a6",
+          "15813f78783500b8",
+          "6c0c939bf94ceb18",
+          "da232f4b5545e56c",
+          "5ea09c53019ec26e",
+          "3417e7f7b1fc7f38",
+          "2b890cbc204c3db8",
+          "28f97f517a4d4843",
+          "c82d4d26df026199",
+          "024402ff6d56b279",
+          "dfbcdfaf2f1b951d",
+          "00eb3de62acab780",
+          "3583ecd1f03e7832",
+          "e1be2c8df345bd87",
+          "67728fcb102f5912",
+          "364f2850fc43ed9a",
+          "22609c49b11b882a",
+          "b589650cd32551ef",
+          "6ca04b13ddddd4d7",
+          "fdb9b663f376902f",
+          "626c1409a0ef4968",
+          "0641d62da3700546"
+        ],
+        "formal-current-1": [
+          "289adf0fa78fc2d4",
+          "ffbe29166392e17b",
+          "b43ede6159756883",
+          "b3fcb6917e2b8f73",
+          "632986caaa10b2e9",
+          "0f75513e2e181974",
+          "49e781a19046fa28",
+          "25c7ef5c30c58f91",
+          "41a60c8c799ec8a6",
+          "15813f78783500b8",
+          "6c0c939bf94ceb18",
+          "da232f4b5545e56c",
+          "5ea09c53019ec26e",
+          "3417e7f7b1fc7f38",
+          "2b890cbc204c3db8",
+          "28f97f517a4d4843",
+          "c82d4d26df026199",
+          "024402ff6d56b279",
+          "dfbcdfaf2f1b951d",
+          "00eb3de62acab780",
+          "3583ecd1f03e7832",
+          "e1be2c8df345bd87",
+          "67728fcb102f5912",
+          "364f2850fc43ed9a",
+          "22609c49b11b882a",
+          "b589650cd32551ef",
+          "6ca04b13ddddd4d7",
+          "fdb9b663f376902f",
+          "626c1409a0ef4968",
+          "0641d62da3700546"
+        ],
+        "formal-current-2": [
+          "289adf0fa78fc2d4",
+          "ffbe29166392e17b",
+          "b43ede6159756883",
+          "b3fcb6917e2b8f73",
+          "632986caaa10b2e9",
+          "0f75513e2e181974",
+          "49e781a19046fa28",
+          "25c7ef5c30c58f91",
+          "41a60c8c799ec8a6",
+          "15813f78783500b8",
+          "6c0c939bf94ceb18",
+          "da232f4b5545e56c",
+          "5ea09c53019ec26e",
+          "3417e7f7b1fc7f38",
+          "2b890cbc204c3db8",
+          "28f97f517a4d4843",
+          "c82d4d26df026199",
+          "024402ff6d56b279",
+          "dfbcdfaf2f1b951d",
+          "00eb3de62acab780",
+          "3583ecd1f03e7832",
+          "e1be2c8df345bd87",
+          "67728fcb102f5912",
+          "364f2850fc43ed9a",
+          "22609c49b11b882a",
+          "b589650cd32551ef",
+          "6ca04b13ddddd4d7",
+          "fdb9b663f376902f",
+          "626c1409a0ef4968",
+          "0641d62da3700546"
+        ],
+        "formal-candidate-2": [
+          "289adf0fa78fc2d4",
+          "ffbe29166392e17b",
+          "b43ede6159756883",
+          "b3fcb6917e2b8f73",
+          "632986caaa10b2e9",
+          "0f75513e2e181974",
+          "49e781a19046fa28",
+          "25c7ef5c30c58f91",
+          "41a60c8c799ec8a6",
+          "15813f78783500b8",
+          "6c0c939bf94ceb18",
+          "da232f4b5545e56c",
+          "5ea09c53019ec26e",
+          "3417e7f7b1fc7f38",
+          "2b890cbc204c3db8",
+          "28f97f517a4d4843",
+          "c82d4d26df026199",
+          "024402ff6d56b279",
+          "dfbcdfaf2f1b951d",
+          "00eb3de62acab780",
+          "3583ecd1f03e7832",
+          "e1be2c8df345bd87",
+          "67728fcb102f5912",
+          "364f2850fc43ed9a",
+          "22609c49b11b882a",
+          "b589650cd32551ef",
+          "6ca04b13ddddd4d7",
+          "fdb9b663f376902f",
+          "626c1409a0ef4968",
+          "0641d62da3700546"
+        ],
+        "formal-reference-2": [
+          "289adf0fa78fc2d4",
+          "ffbe29166392e17b",
+          "b43ede6159756883",
+          "b3fcb6917e2b8f73",
+          "632986caaa10b2e9",
+          "0f75513e2e181974",
+          "49e781a19046fa28",
+          "25c7ef5c30c58f91",
+          "41a60c8c799ec8a6",
+          "15813f78783500b8",
+          "6c0c939bf94ceb18",
+          "da232f4b5545e56c",
+          "5ea09c53019ec26e",
+          "3417e7f7b1fc7f38",
+          "2b890cbc204c3db8",
+          "28f97f517a4d4843",
+          "c82d4d26df026199",
+          "024402ff6d56b279",
+          "dfbcdfaf2f1b951d",
+          "00eb3de62acab780",
+          "3583ecd1f03e7832",
+          "e1be2c8df345bd87",
+          "67728fcb102f5912",
+          "364f2850fc43ed9a",
+          "22609c49b11b882a",
+          "b589650cd32551ef",
+          "6ca04b13ddddd4d7",
+          "fdb9b663f376902f",
+          "626c1409a0ef4968",
+          "0641d62da3700546"
+        ]
+      },
+      "publication_pending": true,
+      "remaining_gates": "Full KAT, independent stream oracle, second build, dependency closure and actual main verification."
+    }
+  },
+  "native_limit": 4,
+  "excluded": [
+    "UVW",
+    "UVW-KEM"
+  ],
+  "compass_source_promoted": false,
+  "final_scloud_profiles": [
+    "Scloudplus-128-AES-packed10",
+    "Scloudplus-192-AES-packed10"
+  ],
+  "previous_comparison_sha256": "11ed6194492fff7d72678471cbb6c885142dd27235dc2d31b101faa33bec692f",
+  "driver_failures": [
+    "r227 function extractor",
+    "r231 dictionary hashing after timing",
+    "r235 legacy import order before binding"
+  ]
+}

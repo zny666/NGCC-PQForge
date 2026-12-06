@@ -506,3 +506,12 @@ Scloud+ 直接点积的六组完整 KEM 未达到采纳门槛，COMPASS 四累�
 
 Scloud+ 10 位打包候选通过局部正确性与性能检查，六组完整 KEM 均为 HOLD。
 [打包源码、全部样本与决定](evidence/scloud-pack10-attempt/README.md)。
+
+Scloud+ AES-128/192 仅初始化矩阵解码需要的六字节行尾，完整 KEM
+均值分别再下降 4.12%、4.11%，中位数分别下降 3.10%、3.47%。
+完整 API、作者 KAT、30 组密钥与随机数状态、页面边界、ABI、干净构建、
+依赖闭包和实际主树验证通过，主表采用最终两参数配置的独立确认数据。
+[AES-128 完整证据](evidence/scloudplus-128-aes-packed10-rowpad/README.md) ·
+[AES-192 完整证据](evidence/scloudplus-192-aes-packed10-rowpad/README.md)。
+SHAKE 的第二轮均值改善不足门槛，COMPASS 舍入半差的四组完整 KEM
+均未达到采纳门槛；[全部原始样本、源码与驱动失败记录](evidence/rowpad-roundhalf-attempts/README.md)完整保留。
