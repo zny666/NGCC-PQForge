@@ -2,6 +2,23 @@
 
 [优化结果汇总](SUMMARY.md) · [完整性能 CSV](comparison.csv)
 
+COMPASS-SIG 在矩阵采样时按需生成 SM3 输出，四组参数均通过独立整数模型、
+完整 API 与随机数状态对照、完整提交 KAT、二次构建和主仓库构建验证。
+每方 90 个样本，完整签名流程相对此前优化实现的耗时下降如下：
+
+| 参数 | 平均耗时下降 | 中位数下降 | 完整证据 |
+|---|---:|---:|---|
+| COMPASS-SIG-128 | 37.99% | 40.16% | [源码、原始样本与验证](evidence/compass-sig-128-matrix-stream/README.md) |
+| COMPASS-SIG-256 | 47.08% | 48.84% | [源码、原始样本与验证](evidence/compass-sig-256-matrix-stream/README.md) |
+| COMPASS-SIG-384 | 5.09% | 3.82% | [源码、原始样本与验证](evidence/compass-sig-384-matrix-stream/README.md) |
+| COMPASS-SIG-512 | 7.10% | 6.81% | [源码、原始样本与验证](evidence/compass-sig-512-matrix-stream/README.md) |
+
+完整表核验结果与发布流程见[本轮证据](evidence/compass-sig-stream-cohort/README.md)。
+Compass 最终乘加筛选与 PolarLAC 打包尝试的未采用结果见
+[后续尝试记录](evidence/focus-more-attempts/README.md)。
+PolarLAC-Star 的独立 CRT 分块打包完整试验见
+[未采用记录](evidence/polarlac-star-crt-attempt/README.md)。
+
 Scloud+ 融合双路 Keccak 置换与整块输出，减少矩阵生成过程中的中间状态写回。
 八组参数的完整 KEM 相对此前采用实现的平均耗时下降如下；每方 90 个样本，
 完整提交 KAT、随机数状态、独立哈希、页边界、输出重叠顺序、ABI、

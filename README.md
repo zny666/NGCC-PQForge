@@ -40,6 +40,10 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 
 **[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** 收录 114 个候选、552 个参数、2168 行实测操作统计。[AArch64 参考表](benchmarks/ngcc/aarch64/COMPARISON.md) 使用 `Reference_Implementation / reference`，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。优化结果与参考数据分别保存。Apple M4 Pro/macOS 的测量口径为单线程、未硬绑核，完整 KAT 覆盖按独立验证记录追踪。
 
+Scloud+、COMPASS-KEM 和 COMPASS-SIG 的最新优化已更新主表；
+COMPASS-SIG 四组参数的完整流程均值相对此前实现降低 5.09%–47.08%。
+逐参数收益、源码和验证证据见[优化结果入口](benchmarks/ngcc-opt-aarch64/README.md)。
+
 完成快速开始中的构建后，用以下命令采集新结果，默认每参数 30 次，输出 JSON 原始样本、CSV 操作统计和状态表：
 
 ```sh

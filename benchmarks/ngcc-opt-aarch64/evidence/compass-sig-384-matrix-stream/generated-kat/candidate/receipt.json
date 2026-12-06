@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "exit_code": 0,
+  "command": [
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-compass-sig-stream-gates-r149/ngcc_kat",
+    "--out-dir",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-compass-sig-stream-gates-r149/COMPASS-SIG-384/kat-candidate/kat-generated",
+    "--kat-dir",
+    "Test_Vectors",
+    "--kat-sha",
+    "kat.sha256",
+    "--label",
+    "COMPASS-SIG-384",
+    "--timeout",
+    "0",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-compass-sig-stream-r147/candidate/COMPASS-SIG-384/build/modules/sign-06/lib/libCOMPASS-SIG-384.so"
+  ],
+  "log_sha256": "1c2f8db1f98e0475b15fb968a03fd477decd1c7a9e56523b07f99c6d86a71495",
+  "harness_sha256": "084f9e4dcc37311872ab62552072e3d02f9fc09e68a5c8de1a17a814837ac025",
+  "generated_sha256": {
+    "KAT_SIG_COMPASS-SIG-384.txt": "0c5d3f9af211ee67aa66e740812a00dbf8ea16a56040aff9d0aee1a95cae2021"
+  },
+  "module_sha256": "a5e460e6336020ddc7110ffbff043a8413be35f1c106168b693c5d16bb9c6c71"
+}
