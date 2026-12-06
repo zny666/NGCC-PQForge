@@ -13,7 +13,9 @@
 | `pqf_pl_pw8_{1024}_{q}` | 8×8 Karatsuba base_mul：43 Montgomery/块，b/c 转置 spills 到栈，a0-a4 寄存器在最后一次使用后回收为 k0-k4 累加器（按 i 分组配对序保证生存期） | POLARLAC-512/512-Star |
 | `pqf_pl_adj/adj4/adj8` | 共轭伴随：输出块号 = N/块宽-1-输入块号（精确反序），块内 (a0, fqmul(a_{w-1},z), …, fqmul(a1,z))；vrgather  lane 反序（vd≠vs2） | 全部 |
 | `asm/sm3.S` | 共享硬件 SM3 压缩（OpenSSL 提取草案编码，`_shared/sm3/hw_compress.S`） | 全部 |
+| `asm/polar.S` | SC 译码 LLR 内核：`pqf_pl_polar_f`（min-sum，(a^b)>>63 符号掩码 + vmax 绝对值 + 条件取负）、`pqf_pl_polar_g`（(1-2u)a+b，u 位 vlse8+vzext.vf8，g 需 VLEN≥256）；e64 vsetvli 循环 | 全部 |
 
+胶水 `polar_rvv.c`：重命名 include 参考 polar.c 获取参数专属表（lambda_offset/llr_layer_vec/bit_layer_vec/node_type_matrix/psi_vec/data_pos_sorted/polar 控制块）；R1_SC_arr/decode_polar 逐字保留，仅 f/g beta 循环替换为内核调用（9 处）；encode_polar_opt 保留公共名（poly.c 外部调用）。五个参数的译码函数体经 diff 确认完全一致。
 胶水 `ntt_rvv.c`：重命名 include 参考 ntt.c 获取私有 zeta 表；Star（RL_KEM_Q==769）con 变换用 f/fn 表（无 con_ntt_* 表）；±zeta 交错表 128 项幂等懒初始化。
 `auxfunc_rvv.c`/`drng_rvv.c`：SM3 包装字访问特化（bswap32 输出/长度字、去除冗余 memset），与参考逐位一致（含参考长度字 `(block_num>>32)<<9` 的精确语义）。
 
@@ -25,5 +27,6 @@ ci16_mul_tw 3 个独立乘法标量 ILP 高 + 递归调用开销，K3 宽标量�
 ## 验证
 
 - 差分：5 参数 × 1600 次随机全 int16 域试验（NTT/intt/点积/伴随/拒绝分数）全部逐位一致；
-  SM3 包装 900 次（sm3hash/pseudohash/pseudoXOF，含非字节对齐位长）一致。
+  SM3 包装 900 次（sm3hash/pseudohash/pseudoXOF，含非字节对齐位长）一致；
+  polar 译码 5 参数 × 400 次 × 2 函数（decode_polar/R1_SC_arr，含全 int64 域/零值/有界 LLR）一致。
 - 每参数完整 KAT + 30×3 配对测量见 `benchmarks/ngcc-opt-rva23/evidence/kem-30/`。
