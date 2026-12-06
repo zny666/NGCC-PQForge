@@ -9,8 +9,12 @@
 __pycache__/
 .DS_Store
 
-# Optimization publication contains adopted source and final tables only.
-/benchmarks/ngcc-opt-*/evidence/
+# Per-algorithm evidence summaries are allowed up to 100 KB.
+# Keep full archives and build payloads outside the repository.
+/benchmarks/ngcc-opt-*/evidence/**/*.tar*
+/benchmarks/ngcc-opt-*/evidence/**/*.zip
+/benchmarks/ngcc-opt-*/evidence/**/compiled-closure/
+/benchmarks/ngcc-opt-*/evidence/**/snapshots/
 /benchmarks/ngcc-opt-*/components/
 /benchmarks/ngcc-opt-*/attempts/
 /benchmarks/ngcc-opt-*/snapshots/

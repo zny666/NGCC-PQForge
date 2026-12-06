@@ -1,6 +1,12 @@
 name: Build and verify
 on: [push, pull_request, workflow_dispatch]
 jobs:
+  publication:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check per-algorithm evidence size
+        run: python3 tools/check_evidence_size.py
   native:
     strategy:
       matrix:

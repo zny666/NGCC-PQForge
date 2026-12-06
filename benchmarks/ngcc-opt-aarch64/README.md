@@ -13,3 +13,5 @@
 全部候选的同平台参考结果见 [参考性能表](../ngcc/aarch64/COMPARISON.md)，名称与编号见 [候选索引](../../vendor/CANDIDATES.md)，采集方法见 [性能采集](../../docs/performance-collection.md)。UVW 和 UVW-KEM 已排除后续采样，表中保留既有数据。
 
 发布内容为采用源码、最终性能表及必要说明。未采纳候选、重复源码快照、系统头文件副本、构建产物、测试驱动、逐命令日志和前序归档保存在工作区外缓存。
+
+采用实现的精简证据按 `evidence/<候选 ID>/` 保存，每算法目录最多 100 KB（100,000 字节，所有参数与子目录合计）。发布检查命令为 `python3 tools/check_evidence_size.py`。

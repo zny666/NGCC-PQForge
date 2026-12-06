@@ -72,3 +72,5 @@ python3 tools/generate_performance_comparison.py
 AArch64 优化实测结果位于 `benchmarks/ngcc-opt-aarch64/`，参考样本和统计独立保存。重新生成参考表时保留已有优化 CSV 与 README。优化展示表使用 `python3 tools/generate_optimized_comparison.py` 生成。
 
 优化发布只提交当前采用源码、每参数一套最终性能数据和必要说明。未采纳尝试、前序整包证据、重复源码与系统／Clang 头文件副本、测试驱动、构建产物、逐命令日志和中间验证记录保存在工作区外缓存。样本正确性与完整 KAT 覆盖继续验证，验证材料的存放位置不影响采纳门槛。
+
+仓库内证据按 `benchmarks/ngcc-opt-<target>/evidence/<候选 ID>/` 组织，每算法目录的全部文件总大小最多 **100 KB（100,000 字节）**，包含全部参数与所有子目录。可保存采用实现的验证摘要、最终配对统计、源码／模块摘要及完整证据的缓存位置；完整归档和未采纳尝试继续留在工作区外。符号链接不用于绕过限制。发布前运行 `python3 tools/check_evidence_size.py`；展示表生成和 CI 同样执行检查，超限即失败。
