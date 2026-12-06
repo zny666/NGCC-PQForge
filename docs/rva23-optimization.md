@@ -64,5 +64,5 @@ python3 tools/benchmark_rva23_optimization.py \
 7. **clock_gettime 无 vDSO 加速**（~µs 级），高频插桩会淹没被测函数；用批处理计时或 PC 采样。
 8. **深层 Karatsuba 的 int16 截断点**：参考 barrett_reduce(int16_t) 先截断再归约；SEW=32 内核必须在 barrett 前显式截断（vsll16+vsra16），否则大范围输入差分失败。
 9. 板卡 SSH 偶发瞬断（分钟级恢复）：板上长任务一律 nohup + 日志落盘 + 轮询。
-10. **向量吞吐 1 op/cycle，标量核很宽**：e64/e32 m1 独立 vxor 实测 1.0 cyc/op，依赖链 2.0 cyc/op（256-bit 数据通路）；而标量核跑 XKCP Keccak 达 ~3.75 IPC（523ns/置换 @2.2GHz）。**状态并行向量化密码置换收益有限**：4 路 Keccak-f1600 RVV 内核（寄存器重命名 ρ+π、3 临时 χ、交错调度）差分验证正确但实测 0.90×，理论上限 ~1.2×（指令数下界）。Keccak/类似宽标量友好负载优先优化存储/打包/矩阵路径，不要指望状态并行 SIMD。同理论证：PolarLAC FFT 的 ci16_mul_tw（3 个独立乘法，高 ILP）RVV combine 内核差分逐位一致但实测 0.62×（含递归调用开销），已回退不采用（内核存 `_shared/fft/`）。RVV 真正赢的是串行依赖链负载：NTT 蝶形/Montgomery、SM3 64 轮、矩阵点积。
+10. **向量吞吐 1 op/cycle，标量核很宽**：e64/e32 m1 独立 vxor 实测 1.0 cyc/op，依赖链 2.0 cyc/op（256-bit 数据通路）；而标量核跑 XKCP Keccak 达 ~3.75 IPC（523ns/置换 @2.2GHz）。**状态并行向量化密码置换收益有限**：4 路 Keccak-f1600 RVV 内核（寄存器重命名 ρ+π、3 临时 χ、交错调度）差分验证正确但实测 0.90×，理论上限 ~1.2×（指令数下界）。Keccak/类似宽标量友好负载优先优化存储/打包/矩阵路径，不要指望状态并行 SIMD。同理论证：PolarLAC FFT 的 ci16_mul_tw（3 个独立乘法，高 ILP）RVV combine 内核差分逐位一致、单独微基准 1.74×，但整体 FFT 仅 1.02–1.04×（参考在上下文中 gcc 代码生成优于独立标量模型；运行时递归变体 0.62×），不采用（内核存 `_shared/fft/`）。RVV 真正赢的是串行依赖链负载：NTT 蝶形/Montgomery、SM3 64 轮、矩阵点积。
 11. **zvbb 旋转立即数**：`vror.vi` 支持 SEW=64 的 6-bit 立即数（0–63，实测可用）；binutils 2.46 **不支持 `vrol.vi` 6-bit 形式**——左旋 n 用 `vror.vi (64-n)%64` 等价发射。

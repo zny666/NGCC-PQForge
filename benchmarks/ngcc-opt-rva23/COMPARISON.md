@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 5 个候选、29 个参数、116 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 6 个候选、31 个参数、124 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## kem
 
@@ -36,6 +36,14 @@
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | encaps | 1.720042 | 1.737729 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | end_to_end | 5.177177 | 5.247917 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | keygen | 1.569881 | 1.589771 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | decaps | 0.452528 | 0.445667 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | encaps | 0.333584 | 0.326166 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | end_to_end | 1.055670 | 1.038749 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | keygen | 0.269558 | 0.265958 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | decaps | 0.489751 | 0.486125 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | encaps | 0.375806 | 0.372230 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | end_to_end | 1.180947 | 1.169917 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | keygen | 0.315390 | 0.310105 | 90 |
 | kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | decaps | 1.573957 | 1.579813 | 90 |
 | kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | encaps | 1.544035 | 1.544375 | 90 |
 | kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | end_to_end | 3.934238 | 3.944021 | 90 |
