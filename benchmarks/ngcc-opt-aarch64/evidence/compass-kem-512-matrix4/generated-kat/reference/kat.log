@@ -1,0 +1,17 @@
+library     = /Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/kem-11/lib/libCOMPASS-KEM-512.so
+id          = kem-11
+type        = kem
+algorithm   = COMPASS-KEM
+instance    = COMPASS-KEM-512
+variant     = Reference_Implementation
+source_dir  = Implementations and Test_Vectors/Implementations/Reference_Implementation/COMPASS-KEM-512
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+pk_len      = 2848
+sk_len      = 6240
+ct_len      = 3264
+ss_len      = 32
+timing  keygen 0.824 ms  enc 0.849 ms  dec 0.871 ms (avg over 10)
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-compass-matrix4-gates-r126/COMPASS-KEM-512/kat-reference/kat-generated/KAT_KEM_COMPASS-KEM-512.txt (250070 bytes)
+manifest e84aa9ebf4663a72490307b3350f833f302c0a9b134170c68bccea17cb2825d2 strict KAT_KEM_COMPASS-KEM-512.txt
+RESULT kem-11 COMPASS-KEM-512 PASS 

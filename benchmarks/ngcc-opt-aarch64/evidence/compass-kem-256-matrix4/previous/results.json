@@ -1,0 +1,641 @@
+{
+  "schema": 1,
+  "host": {
+    "architecture": "arm64",
+    "os": "macOS-26.5.1-arm64-arm-64bit",
+    "logical_cpus": 14,
+    "features": {
+      "FEAT_CRC32": "1",
+      "FEAT_FlagM": "1",
+      "FEAT_FlagM2": "1",
+      "FEAT_FHM": "1",
+      "FEAT_DotProd": "1",
+      "FEAT_SHA3": "1",
+      "FEAT_RDM": "1",
+      "FEAT_LSE": "1",
+      "FEAT_SHA256": "1",
+      "FEAT_SHA512": "1",
+      "FEAT_SHA1": "1",
+      "FEAT_AES": "1",
+      "FEAT_PMULL": "1",
+      "FEAT_SPECRES": "0",
+      "FEAT_SPECRES2": "0",
+      "FEAT_SB": "1",
+      "FEAT_FRINTTS": "1",
+      "FEAT_PACIMP": "1",
+      "FEAT_LRCPC": "1",
+      "FEAT_LRCPC2": "1",
+      "FEAT_FCMA": "1",
+      "FEAT_JSCVT": "1",
+      "FEAT_PAuth": "1",
+      "FEAT_PAuth2": "1",
+      "FEAT_FPAC": "1",
+      "FEAT_FPACCOMBINE": "1",
+      "FEAT_DPB": "1",
+      "FEAT_DPB2": "1",
+      "FEAT_BF16": "1",
+      "FEAT_EBF16": "0",
+      "FEAT_I8MM": "1",
+      "FEAT_WFxT": "1",
+      "FEAT_RPRES": "1",
+      "FEAT_CSSC": "0",
+      "FEAT_HBC": "0",
+      "FEAT_ECV": "1",
+      "FEAT_AFP": "1",
+      "FEAT_LSE2": "1",
+      "FEAT_CSV2": "1",
+      "FEAT_CSV3": "1",
+      "FEAT_DIT": "1",
+      "AdvSIMD": "1",
+      "AdvSIMD_HPFPCvt": "1",
+      "FEAT_FP16": "1",
+      "FEAT_SSBS": "0",
+      "FEAT_BTI": "1",
+      "FEAT_SME": "1",
+      "FEAT_SME2": "1",
+      "FEAT_SME2p1": "0",
+      "FEAT_MTE": "0",
+      "FEAT_MTE2": "0",
+      "FEAT_MTE3": "0",
+      "FEAT_MTE4": "0",
+      "FEAT_MTE_ASYNC": "0",
+      "FEAT_MTE_STORE_ONLY": "0",
+      "SME_F32F32": "1",
+      "SME_BI32I32": "1",
+      "SME_B16F32": "1",
+      "SME_F16F32": "1",
+      "SME_I8I32": "1",
+      "SME_I16I32": "1",
+      "FEAT_SME_F64F64": "1",
+      "FEAT_SME_I16I64": "1",
+      "FEAT_SME_F16F16": "0",
+      "FEAT_SME_B16B16": "0",
+      "FEAT_SVE_B16B16": "0",
+      "FP_SyncExceptions": "1",
+      "FEAT_MTE_CANONICAL_TAGS": "0",
+      "FEAT_MTE_NO_ADDRESS_TAGS": "0",
+      "caps": "1152375837601820671",
+      "sme_max_svl_b": "64"
+    }
+  },
+  "status": "complete",
+  "results": [
+    {
+      "id": "kem-11",
+      "parameter": "COMPASS-KEM-128",
+      "module": "kem-11/lib/libCOMPASS-KEM-128.so",
+      "hash_repetitions": 1,
+      "baseline_sha256": "5d8c4eb885c4ee747ae1731996d32f5dd4382f43f4f450a4b01d08ad4dbb7c75",
+      "optimized_sha256": "f7a38c6cac308d8b4dc66d50c9f4ee070eac28264a094bc8f2528180fd2ad9e2",
+      "status": "target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "kem-11/COMPASS-KEM-128/baseline-0.json",
+          "sha256": "b59765ae7b8d74a029b2641fa5eb655a28f948303c967ddf61ed55b018f90abd",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "kem-11/COMPASS-KEM-128/optimized-0.json",
+          "sha256": "b21163a1d2376e88fb50bc51c532b978a8f8df3216891591e8cb4a86f04c3b41",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "kem-11/COMPASS-KEM-128/optimized-1.json",
+          "sha256": "24e608e8fbcc4ab8f7b2ccfd73473e3c7bc9073c67dfceadc67407488b620c1c",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "kem-11/COMPASS-KEM-128/baseline-1.json",
+          "sha256": "b4694e99a0c78f96c4f1c5ee1b414fc0902f9d5d303223b5b3d1eba4544f8eb9",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "kem-11/COMPASS-KEM-128/baseline-2.json",
+          "sha256": "9876bebf402ecaba27384aa7b047c122c9ca09e310c56fb67b59c8efd269fe2d",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "kem-11/COMPASS-KEM-128/optimized-2.json",
+          "sha256": "c28d243bd1f2920f842edd8de4d75b738c02f168382486c4068ea436163b5fdd",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "decaps",
+          "samples": 90,
+          "baseline_wall_median_ns": 209937.5,
+          "optimized_wall_median_ns": 21291.5,
+          "baseline_wall_mean_ns": 213953.72222222222,
+          "optimized_wall_mean_ns": 22705.1,
+          "wall_speedup": 9.8601554610995,
+          "baseline_cpu_median_ns": 211000.0,
+          "optimized_cpu_median_ns": 22000.0,
+          "baseline_cpu_mean_ns": 213755.55555555556,
+          "optimized_cpu_mean_ns": 23033.333333333332,
+          "cpu_speedup": 9.590909090909092,
+          "performance_status": "target"
+        },
+        {
+          "operation": "encaps",
+          "samples": 90,
+          "baseline_wall_median_ns": 205750.0,
+          "optimized_wall_median_ns": 21000.0,
+          "baseline_wall_mean_ns": 208619.8777777778,
+          "optimized_wall_mean_ns": 22060.644444444446,
+          "wall_speedup": 9.797619047619047,
+          "baseline_cpu_median_ns": 206000.0,
+          "optimized_cpu_median_ns": 21000.0,
+          "baseline_cpu_mean_ns": 208777.77777777778,
+          "optimized_cpu_mean_ns": 22177.777777777777,
+          "cpu_speedup": 9.80952380952381,
+          "performance_status": "target"
+        },
+        {
+          "operation": "keygen",
+          "samples": 90,
+          "baseline_wall_median_ns": 202458.0,
+          "optimized_wall_median_ns": 21771.0,
+          "baseline_wall_mean_ns": 205566.17777777778,
+          "optimized_wall_mean_ns": 23224.088888888888,
+          "wall_speedup": 9.299435028248588,
+          "baseline_cpu_median_ns": 203500.0,
+          "optimized_cpu_median_ns": 23000.0,
+          "baseline_cpu_mean_ns": 206488.88888888888,
+          "optimized_cpu_mean_ns": 24177.777777777777,
+          "cpu_speedup": 8.847826086956522,
+          "performance_status": "target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 621250.5,
+          "optimized_wall_median_ns": 65145.5,
+          "baseline_wall_mean_ns": 628139.7777777778,
+          "optimized_wall_mean_ns": 67989.83333333333,
+          "wall_speedup": 9.536353240054954,
+          "baseline_cpu_median_ns": 622000.0,
+          "optimized_cpu_median_ns": 67000.0,
+          "baseline_cpu_mean_ns": 629022.2222222222,
+          "optimized_cpu_mean_ns": 69388.88888888889,
+          "cpu_speedup": 9.283582089552239,
+          "performance_status": "target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/compass-parent/confirmation-c01-30x3/kem-11/COMPASS-KEM-128/kat-generated",
+          "--kat-dir",
+          "Implementations and Test_Vectors/Test_Vector",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "COMPASS-KEM-128",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/compass-parent/build-c01/modules/kem-11/lib/libCOMPASS-KEM-128.so"
+        ],
+        "log_sha256": "7432c47f7cb73815bcb37636662384748c2933cd6a9f5c56dd10ca70b010c5a2",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_KEM_COMPASS-KEM-128.txt": "9552c826dbfb964781b5c181263c297f1d476cf82ef382aff8af2d8ab9fc2a8d"
+        }
+      },
+      "qualified": true
+    },
+    {
+      "id": "kem-11",
+      "parameter": "COMPASS-KEM-256",
+      "module": "kem-11/lib/libCOMPASS-KEM-256.so",
+      "hash_repetitions": 1,
+      "baseline_sha256": "0ea86b03fcf81a84e7578b34f10e2eed9791e1ae8a88330093f50fe7d596b41c",
+      "optimized_sha256": "88c351adc8e21034f6033ef11adbf63772dc5c551d841d05224ba0d049c496a7",
+      "status": "target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "kem-11/COMPASS-KEM-256/baseline-0.json",
+          "sha256": "93cae0eb7b897413f62fa76d15482a168db309ce8facb86e7812485c1113333a",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "kem-11/COMPASS-KEM-256/optimized-0.json",
+          "sha256": "76ee9e05a086afc2b0aed41bb6685cdb7042ffe3e73311ddadc6875c9ccd9bb2",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "kem-11/COMPASS-KEM-256/optimized-1.json",
+          "sha256": "25d812d71479510ce972a1a6f7b16fda243e26119b5d2623c099ee9c4271604b",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "kem-11/COMPASS-KEM-256/baseline-1.json",
+          "sha256": "3cc5676c9f7cecc4be78dec4f4853489f7b8c11ea21223ed15d60aa38d8abb94",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "kem-11/COMPASS-KEM-256/baseline-2.json",
+          "sha256": "956b7e7102710e2ac46d5aac8640dae2d24b1d50b298f6ba598c7fb3e95a37c7",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "kem-11/COMPASS-KEM-256/optimized-2.json",
+          "sha256": "e2789fc9552ba85d1cdaf7790579ed577ee7e413a8be4c2d3ce1c07b623c0e31",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "decaps",
+          "samples": 90,
+          "baseline_wall_median_ns": 786729.5,
+          "optimized_wall_median_ns": 64875.0,
+          "baseline_wall_mean_ns": 806203.7222222222,
+          "optimized_wall_mean_ns": 69113.01111111112,
+          "wall_speedup": 12.126851637764933,
+          "baseline_cpu_median_ns": 786500.0,
+          "optimized_cpu_median_ns": 65000.0,
+          "baseline_cpu_mean_ns": 804133.3333333334,
+          "optimized_cpu_mean_ns": 68944.44444444444,
+          "cpu_speedup": 12.1,
+          "performance_status": "target"
+        },
+        {
+          "operation": "encaps",
+          "samples": 90,
+          "baseline_wall_median_ns": 778854.0,
+          "optimized_wall_median_ns": 64500.0,
+          "baseline_wall_mean_ns": 830529.1888888889,
+          "optimized_wall_mean_ns": 67686.55555555556,
+          "wall_speedup": 12.075255813953488,
+          "baseline_cpu_median_ns": 779500.0,
+          "optimized_cpu_median_ns": 65000.0,
+          "baseline_cpu_mean_ns": 795933.3333333334,
+          "optimized_cpu_mean_ns": 67855.55555555556,
+          "cpu_speedup": 11.992307692307692,
+          "performance_status": "target"
+        },
+        {
+          "operation": "keygen",
+          "samples": 90,
+          "baseline_wall_median_ns": 776041.5,
+          "optimized_wall_median_ns": 69646.0,
+          "baseline_wall_mean_ns": 796466.2888888889,
+          "optimized_wall_mean_ns": 73479.58888888889,
+          "wall_speedup": 11.142657151882377,
+          "baseline_cpu_median_ns": 776000.0,
+          "optimized_cpu_median_ns": 70500.0,
+          "baseline_cpu_mean_ns": 794766.6666666666,
+          "optimized_cpu_mean_ns": 73733.33333333333,
+          "cpu_speedup": 11.00709219858156,
+          "performance_status": "target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 2346437.5,
+          "optimized_wall_median_ns": 200603.5,
+          "baseline_wall_mean_ns": 2433199.2,
+          "optimized_wall_mean_ns": 210279.15555555557,
+          "wall_speedup": 11.696892128003748,
+          "baseline_cpu_median_ns": 2346000.0,
+          "optimized_cpu_median_ns": 202000.0,
+          "baseline_cpu_mean_ns": 2394833.3333333335,
+          "optimized_cpu_mean_ns": 210533.33333333334,
+          "cpu_speedup": 11.613861386138614,
+          "performance_status": "target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/compass-parent/confirmation-c01-30x3/kem-11/COMPASS-KEM-256/kat-generated",
+          "--kat-dir",
+          "Implementations and Test_Vectors/Test_Vector",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "COMPASS-KEM-256",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/compass-parent/build-c01/modules/kem-11/lib/libCOMPASS-KEM-256.so"
+        ],
+        "log_sha256": "320807e700477723ffb5cd0e10958daf55997f087186ea92a3650126849f1b0b",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_KEM_COMPASS-KEM-256.txt": "3ee5fa906e0cd12d2b521f8fe479bfa8887dbd5a4bc85caf9d310af34b2b61ef"
+        }
+      },
+      "qualified": true
+    },
+    {
+      "id": "kem-11",
+      "parameter": "COMPASS-KEM-384",
+      "module": "kem-11/lib/libCOMPASS-KEM-384.so",
+      "hash_repetitions": 1,
+      "baseline_sha256": "25956b91aae95ba0b882335e6fbb2d647f99969e999c00294103cf4c6e31c9c1",
+      "optimized_sha256": "8ec1330d796cfd5cc96966d3a6d8efe21cdb3b814a8d4cdc885b3704a15c640e",
+      "status": "target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "kem-11/COMPASS-KEM-384/baseline-0.json",
+          "sha256": "1db8eaf789eafe96e044848978db10c60b972b2c413939b05319976bf88c1351",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "kem-11/COMPASS-KEM-384/optimized-0.json",
+          "sha256": "8dcc94adcd664c121b14928ee3fb8be2c109cd5d172b52ff2906661742e5d3fe",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "kem-11/COMPASS-KEM-384/optimized-1.json",
+          "sha256": "1e9254e4e8a7483a63953e53ff93807c5fe9c5567389e0a000fba300a7cd5005",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "kem-11/COMPASS-KEM-384/baseline-1.json",
+          "sha256": "ffab3872cb8a815c872e22b0219696aec2a9d61151c371df8500bd74b63a5b84",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "kem-11/COMPASS-KEM-384/baseline-2.json",
+          "sha256": "e42d666707a269282692c0abc7df33e1d0097207469491193be28bc0a0378ab5",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "kem-11/COMPASS-KEM-384/optimized-2.json",
+          "sha256": "d2ba425c4b78c73f012c5d1c0eaf4b9a74a1d6f2a619c5f60e68be6ce8e1d9eb",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "decaps",
+          "samples": 90,
+          "baseline_wall_median_ns": 519187.5,
+          "optimized_wall_median_ns": 85312.5,
+          "baseline_wall_mean_ns": 531167.5555555555,
+          "optimized_wall_mean_ns": 88786.16666666667,
+          "wall_speedup": 6.085714285714285,
+          "baseline_cpu_median_ns": 519000.0,
+          "optimized_cpu_median_ns": 85500.0,
+          "baseline_cpu_mean_ns": 530444.4444444445,
+          "optimized_cpu_mean_ns": 89111.11111111111,
+          "cpu_speedup": 6.0701754385964914,
+          "performance_status": "target"
+        },
+        {
+          "operation": "encaps",
+          "samples": 90,
+          "baseline_wall_median_ns": 496666.5,
+          "optimized_wall_median_ns": 81500.0,
+          "baseline_wall_mean_ns": 510998.5777777778,
+          "optimized_wall_mean_ns": 84454.64444444445,
+          "wall_speedup": 6.094067484662577,
+          "baseline_cpu_median_ns": 497000.0,
+          "optimized_cpu_median_ns": 82000.0,
+          "baseline_cpu_mean_ns": 509988.8888888889,
+          "optimized_cpu_mean_ns": 84666.66666666667,
+          "cpu_speedup": 6.060975609756097,
+          "performance_status": "target"
+        },
+        {
+          "operation": "keygen",
+          "samples": 90,
+          "baseline_wall_median_ns": 482604.0,
+          "optimized_wall_median_ns": 79937.0,
+          "baseline_wall_mean_ns": 491325.8777777778,
+          "optimized_wall_mean_ns": 84265.28888888888,
+          "wall_speedup": 6.037304377197042,
+          "baseline_cpu_median_ns": 484000.0,
+          "optimized_cpu_median_ns": 81000.0,
+          "baseline_cpu_mean_ns": 490866.6666666667,
+          "optimized_cpu_mean_ns": 84777.77777777778,
+          "cpu_speedup": 5.9753086419753085,
+          "performance_status": "target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 1525186.5,
+          "optimized_wall_median_ns": 252479.5,
+          "baseline_wall_mean_ns": 1533492.0111111111,
+          "optimized_wall_mean_ns": 257506.1,
+          "wall_speedup": 6.040833018126224,
+          "baseline_cpu_median_ns": 1525000.0,
+          "optimized_cpu_median_ns": 253500.0,
+          "baseline_cpu_mean_ns": 1531300.0,
+          "optimized_cpu_mean_ns": 258555.55555555556,
+          "cpu_speedup": 6.01577909270217,
+          "performance_status": "target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/compass-parent/confirmation-c01-30x3/kem-11/COMPASS-KEM-384/kat-generated",
+          "--kat-dir",
+          "Implementations and Test_Vectors/Test_Vector",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "COMPASS-KEM-384",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/compass-parent/build-c01/modules/kem-11/lib/libCOMPASS-KEM-384.so"
+        ],
+        "log_sha256": "1ed6e86d4e3d3ce93769694bea4d16d269190696e6ed4872e0d2985a88964b4a",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_KEM_COMPASS-KEM-384.txt": "df2e2be374cc1d2f62c52603af582aee34518b2e47964ab8b05bf06091fd4110"
+        }
+      },
+      "qualified": true
+    },
+    {
+      "id": "kem-11",
+      "parameter": "COMPASS-KEM-512",
+      "module": "kem-11/lib/libCOMPASS-KEM-512.so",
+      "hash_repetitions": 1,
+      "baseline_sha256": "9203ce4859743de0dd2cc2e8368e874ba315773e1b92cee5346691630d9e1c20",
+      "optimized_sha256": "5a35cd64008f33c22f427c7552672a397c3dcbb509c96b1dc6bbe0024830c08a",
+      "status": "target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "kem-11/COMPASS-KEM-512/baseline-0.json",
+          "sha256": "2cb62ce65b1b3bae2526e973893bd3ef85180b64da6a99a413463547439d79ad",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "kem-11/COMPASS-KEM-512/optimized-0.json",
+          "sha256": "001174276cd5b0461aaea7a0f734170a473e73c4161a19e916f355a59a4fab24",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "kem-11/COMPASS-KEM-512/optimized-1.json",
+          "sha256": "eb145a2a35b969fdc969e47d22ab59717efad1d00433274105c39159d24e0628",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "kem-11/COMPASS-KEM-512/baseline-1.json",
+          "sha256": "7a7d935c585284f4b175f4a6291e0dc1039095d4cb10efd0a58f023b61f6ad6e",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "kem-11/COMPASS-KEM-512/baseline-2.json",
+          "sha256": "6b0c51f8d20489acdb77c51b2bfc19281cef7090fcd888b592da5dc896a680a1",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "kem-11/COMPASS-KEM-512/optimized-2.json",
+          "sha256": "b6416e306bf521f24d18785121e636b950afd4120ffaf2c688a5ab80e69fc966",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "decaps",
+          "samples": 90,
+          "baseline_wall_median_ns": 888854.5,
+          "optimized_wall_median_ns": 143104.5,
+          "baseline_wall_mean_ns": 890169.9,
+          "optimized_wall_mean_ns": 148869.01111111112,
+          "wall_speedup": 6.211226760863565,
+          "baseline_cpu_median_ns": 889000.0,
+          "optimized_cpu_median_ns": 144000.0,
+          "baseline_cpu_mean_ns": 888611.1111111111,
+          "optimized_cpu_mean_ns": 148166.66666666666,
+          "cpu_speedup": 6.173611111111111,
+          "performance_status": "target"
+        },
+        {
+          "operation": "encaps",
+          "samples": 90,
+          "baseline_wall_median_ns": 862354.0,
+          "optimized_wall_median_ns": 140354.0,
+          "baseline_wall_mean_ns": 862098.2,
+          "optimized_wall_mean_ns": 147170.38888888888,
+          "wall_speedup": 6.144135542984168,
+          "baseline_cpu_median_ns": 863000.0,
+          "optimized_cpu_median_ns": 140000.0,
+          "baseline_cpu_mean_ns": 860433.3333333334,
+          "optimized_cpu_mean_ns": 145677.77777777778,
+          "cpu_speedup": 6.164285714285715,
+          "performance_status": "target"
+        },
+        {
+          "operation": "keygen",
+          "samples": 90,
+          "baseline_wall_median_ns": 849312.5,
+          "optimized_wall_median_ns": 139021.0,
+          "baseline_wall_mean_ns": 855864.3888888889,
+          "optimized_wall_mean_ns": 145487.97777777776,
+          "wall_speedup": 6.109238891965962,
+          "baseline_cpu_median_ns": 848000.0,
+          "optimized_cpu_median_ns": 140000.0,
+          "baseline_cpu_mean_ns": 852744.4444444445,
+          "optimized_cpu_mean_ns": 145744.44444444444,
+          "cpu_speedup": 6.057142857142857,
+          "performance_status": "target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 2597167.0,
+          "optimized_wall_median_ns": 432541.0,
+          "baseline_wall_mean_ns": 2608132.488888889,
+          "optimized_wall_mean_ns": 441527.3777777778,
+          "wall_speedup": 6.0044411974818575,
+          "baseline_cpu_median_ns": 2600000.0,
+          "optimized_cpu_median_ns": 432000.0,
+          "baseline_cpu_mean_ns": 2601788.888888889,
+          "optimized_cpu_mean_ns": 439588.8888888889,
+          "cpu_speedup": 6.018518518518518,
+          "performance_status": "target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/compass-parent/confirmation-c01-30x3/kem-11/COMPASS-KEM-512/kat-generated",
+          "--kat-dir",
+          "Implementations and Test_Vectors/Test_Vector",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "COMPASS-KEM-512",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/compass-parent/build-c01/modules/kem-11/lib/libCOMPASS-KEM-512.so"
+        ],
+        "log_sha256": "774020004fb7f5ae7d97d686284b728ead8fd59441cd96508cea58d91e5c74b0",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_KEM_COMPASS-KEM-512.txt": "efdf9e4216ba2dfc7e8127f7de8ca50d30d81aa1c29c0876817bd79ac51891f9"
+        }
+      },
+      "qualified": true
+    }
+  ],
+  "qualified": 4
+}

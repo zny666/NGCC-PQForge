@@ -2,6 +2,17 @@
 
 [优化结果汇总](SUMMARY.md) · [完整性能 CSV](comparison.csv)
 
+COMPASS-KEM 四路 SM3 矩阵流已完成完整 KAT、独立协议与数学验证、
+流边界和计数器回绕检查、第二次构建及主代码树验证。
+相对本轮冻结当前实现，完整 KEM 平均耗时下降如下：
+
+| 参数 | 平均耗时下降 | 完整证据 |
+|---|---:|---|
+| COMPASS-KEM-128 | 31.29% | [源码、原始样本与验证](evidence/compass-kem-128-matrix4/README.md) |
+| COMPASS-KEM-256 | 38.38% | [源码、原始样本与验证](evidence/compass-kem-256-matrix4/README.md) |
+| COMPASS-KEM-384 | 34.01% | [源码、原始样本与验证](evidence/compass-kem-384-matrix4/README.md) |
+| COMPASS-KEM-512 | 36.28% | [源码、原始样本与验证](evidence/compass-kem-512-matrix4/README.md) |
+
 对应 [vendor/ngcc-opt-aarch64](../../vendor/ngcc-opt-aarch64/) 的优化源码。[comparison.csv](comparison.csv) 当前包含 114 个候选、552 个参数、2168 行操作统计。常规测量为 30 个样本 × 3 个批次；部分长耗时档位（如 sign-12 的 Galas 512 位及若干慢速签名参数）按实测预算降为 5 个样本 × 1 个批次，`samples` 列如实反映。
 
 表中数据来自 Apple M4 Pro 的实测，后端为 `AArch64_Assembly`。各条目的样本数与 KAT 验证范围按对应证据记录；常规采样为 30 个样本 × 3 个批次。表格只发布实测耗时与统计量，不标注达标状态。

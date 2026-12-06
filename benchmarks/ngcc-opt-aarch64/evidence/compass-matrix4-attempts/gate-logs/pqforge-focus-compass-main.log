@@ -1,0 +1,26 @@
+independent-main 0
+stream-main 0
+COMPASS FULL KAT PASS COMPASS-KEM-128 main
+dependencies-main-0 0
+dependencies-main-1 0
+dependencies-main-2 0
+dependencies-main-3 0
+dependencies-main-4 0
+dependencies-main-5 0
+dependencies-main-6 0
+dependencies-main-7 0
+dependencies-main-8 0
+dependencies-main-9 0
+dependencies-main-10 0
+dependencies-main-11 0
+dependencies-main-12 0
+dependencies-main-13 0
+dependencies-main-14 0
+Traceback (most recent call last):
+  File "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/next_focus_compass_main.py", line 50, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/next_focus_compass_main.py", line 38, in main
+    assert normalized(expected["closures"]["candidate"],g.t.LANE/"candidate/project",a["source_snapshot"])==normalized(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
