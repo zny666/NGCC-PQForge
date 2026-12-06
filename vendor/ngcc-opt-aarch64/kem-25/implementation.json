@@ -47,7 +47,8 @@
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
         "drng.c": "drng_asm.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-C3-c_poly.c"
       },
       "include_dirs": [
         "."
@@ -57,7 +58,8 @@
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
         "drng.c": "drng_asm.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-R1_poly.c"
       },
       "include_dirs": [
         "."
@@ -67,7 +69,8 @@
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
         "drng.c": "drng_asm.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-R2_poly.c"
       },
       "include_dirs": [
         "."
@@ -77,7 +80,8 @@
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
         "drng.c": "drng_asm.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-R3_poly.c"
       },
       "include_dirs": [
         "."
@@ -97,7 +101,8 @@
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
         "drng.c": "drng_asm.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-D2_poly.c"
       },
       "include_dirs": [
         "."
@@ -117,7 +122,8 @@
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
         "drng.c": "drng_asm.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-C1_poly.c"
       },
       "include_dirs": [
         "."
@@ -137,7 +143,8 @@
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
         "drng.c": "drng_asm.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-C3_poly.c"
       },
       "include_dirs": [
         "."
