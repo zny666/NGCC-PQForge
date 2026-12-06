@@ -20,11 +20,13 @@
   ],
   "assembly": [
     "asm/matrix.S",
-    "asm/sm3.S"
+    "asm/sm3.S",
+    "asm/aes_hw.S"
   ],
   "required_features": [
     "v",
-    "zvbb"
+    "zvbb",
+    "zvkned"
   ],
   "default": {
     "replace": {
@@ -35,35 +37,35 @@
     "Scloudplus-128-AES-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/aes_reference.c": "aes_word.c",
+        "/aes_reference.c": "aes_hw.c",
         "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-192-AES-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/aes_reference.c": "aes_word.c",
+        "/aes_reference.c": "aes_hw.c",
         "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-256-AES-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/aes_reference.c": "aes_word.c",
+        "/aes_reference.c": "aes_hw.c",
         "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-384-AES-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/aes_reference.c": "aes_word.c",
+        "/aes_reference.c": "aes_hw.c",
         "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-512-AES-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/aes_reference.c": "aes_word.c",
+        "/aes_reference.c": "aes_hw.c",
         "/drng.c": "drng_rvv.c"
       }
     },

@@ -30,9 +30,31 @@ class SourceLayoutTest(unittest.TestCase):
             self.assertTrue(all(p.is_relative_to(root / "kem-35" / backend) for p in kernels))
         # RVA23 follows the aarch64 asm-overlay convention: candidate directories
         # carry implementation.json plus .S kernels and referenced C glue. Every
-        # C file must belong to a declared overlay and be referenced by it.
+        # C file must belong to a declared overlay and be referenced by it, or
+        # live in _shared as a referenced component / declared build-time fallback.
         rva23 = ROOT / "vendor/ngcc-opt-rva23"
+        shared = rva23 / "_shared"
+        fallbacks = json.loads((shared / "fallbacks.json").read_text())
+        self.assertEqual(fallbacks["schema"], 1)
+        fallback_paths = set()
+        for row in fallbacks["fallbacks"]:
+            target = shared / row["path"]
+            self.assertTrue(target.is_file(), target)
+            self.assertTrue((shared / row["primary"]).is_file(), target)
+            self.assertTrue(row["reason"], target)
+            fallback_paths.add(target.resolve())
+        referenced_shared = set()
+        for manifest in sorted(rva23.glob("*/implementation.json")):
+            config = json.loads(manifest.read_text())
+            for entry in [config.get("default", {}), *config.get("overrides", {}).values()]:
+                for value in [*entry.get("replace", {}).values(), *entry.get("add", [])]:
+                    resolved = (manifest.parent / value).resolve()
+                    if resolved.is_relative_to(shared.resolve()):
+                        referenced_shared.add(resolved)
         for path in rva23.rglob("*.c"):
+            if path.is_relative_to(shared):
+                self.assertIn(path.resolve(), referenced_shared | fallback_paths, path)
+                continue
             candidate = path.relative_to(rva23).parts[0]
             manifest = rva23 / candidate / "implementation.json"
             self.assertTrue(manifest.is_file(), path)

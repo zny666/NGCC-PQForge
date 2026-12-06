@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "fallbacks": [
+    {
+      "path": "aes/aes_word.c",
+      "primary": "aes/hw_ctr.S",
+      "reason": "Word-table AES-128 CTR for hosts without usable zvkned (RVA23 does not mandate vector crypto). Qualified on K3 at 3.571-4.305x end-to-end with full KAT (archive scloud-plus-final); primary zvkned path reaches 8.255-13.117x (archive scloud-plus-aeshw1). Switch at build time via the /aes_reference.c override."
+    }
+  ]
+}

@@ -52,7 +52,10 @@ python3 tools/benchmark_rva23_optimization.py \
 
 ## K3 实测 quirks（2026-12-06，重要资产）
 
-1. **草案向量密码编码可用，ratified 编码 SIGILL**：K3 实现的是 ratification 前的草案编码（vs1 字段为真实寄存器）。板上 Bianbu OpenSSL 的指令字（vsm3me/vsm3rnds2/vaesem/vsha2 等）全部可执行；binutils 2.46 按 ratified 编码发射则 SIGILL。提取 OpenSSL 函数体（.byte 嵌入）或按草案字码 .insn 发射。SM3 硬件压缩已验证 5.6×（170ns/block vs 参考 947ns），500 轮×1-20 块差分逐位一致。
+1. **向量密码编码分扩展区别对待**：
+   - **zvkned（AES）：ratified 编码可用**。`vaesz.vs/vaesem.vs/vaesef.vs` 经 FIPS-197 单块探针 + 300 次随机 CTR 差分验证，Scloud+ AES×5 硬件 CTR 实测 8.26–13.12×。早期"SIGILL"实为 `vrgather.vv vd==vs2` 重叠（规范禁止）误诊，与 AES 指令无关。
+   - **zvksh（SM3）/zvknha（SHA2）：ratified 编码 SIGILL，草案编码可用**。K3 实现 ratification 前的草案字码（vs1 字段为真实寄存器）；板上 Bianbu OpenSSL 的指令字（vsm3me/vsm3rnds2/vsha2 等）全部可执行，binutils 2.46 按 ratified 发射则 SIGILL。提取 OpenSSL 函数体（.byte 嵌入）或按草案字码 .insn 发射。SM3 硬件压缩已验证 5.6×（170ns/block vs 参考 947ns），500 轮×1-20 块差分逐位一致。
+   - **vrgather.vv 禁止 vd==vs2 重叠**（K3 上 SIGILL）；gather 目的寄存器必须独立。
 2. **binutils vnsrl.wx 编码错误**：发射 funct6=101100（SIGILL）；ratified 101000 编码可执行但不窄化（行为错误）。**用 vnclip.wx（101111，正确）替代**；输出在 int16 范围内时裁剪≡截断。
 3. **vnclip 源寄存器必须偶数**（EMUL2 组对齐，奇数源 SIGILL）；窄化按当前 vtype SEW 的 2×SEW→SEW：32→16 窄化须先切 e16 vtype。
 4. **march 必须保留厂商默认**（gcc -### 探测，含 zvl256b）+ `-mtune=spacemit-x100`；手写精简 march 曾使 AES 慢 2×。工具已自动探测并追加密码扩展。
@@ -61,3 +64,5 @@ python3 tools/benchmark_rva23_optimization.py \
 7. **clock_gettime 无 vDSO 加速**（~µs 级），高频插桩会淹没被测函数；用批处理计时或 PC 采样。
 8. **深层 Karatsuba 的 int16 截断点**：参考 barrett_reduce(int16_t) 先截断再归约；SEW=32 内核必须在 barrett 前显式截断（vsll16+vsra16），否则大范围输入差分失败。
 9. 板卡 SSH 偶发瞬断（分钟级恢复）：板上长任务一律 nohup + 日志落盘 + 轮询。
+10. **向量吞吐 1 op/cycle，标量核很宽**：e64/e32 m1 独立 vxor 实测 1.0 cyc/op，依赖链 2.0 cyc/op（256-bit 数据通路）；而标量核跑 XKCP Keccak 达 ~3.75 IPC（523ns/置换 @2.2GHz）。**状态并行向量化密码置换收益有限**：4 路 Keccak-f1600 RVV 内核（寄存器重命名 ρ+π、3 临时 χ、交错调度）差分验证正确但实测 0.90×，理论上限 ~1.2×（指令数下界）。Keccak/类似宽标量友好负载优先优化存储/打包/矩阵路径，不要指望状态并行 SIMD。
+11. **zvbb 旋转立即数**：`vror.vi` 支持 SEW=64 的 6-bit 立即数（0–63，实测可用）；binutils 2.46 **不支持 `vrol.vi` 6-bit 形式**——左旋 n 用 `vror.vi (64-n)%64` 等价发射。
