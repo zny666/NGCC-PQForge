@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "kem-01",
+  "parameters": [
+    "Aigis-enc1",
+    "Aigis-enc2",
+    "Aigis-enc3"
+  ],
+  "assembly": [
+    "asm/ntt.S"
+  ],
+  "required_features": [
+    "v"
+  ],
+  "default": {
+    "replace": {
+      "/ntt.c": "ntt_rvv.c"
+    }
+  }
+}
