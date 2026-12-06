@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 23 个候选、94 个参数、374 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 26 个候选、110 个参数、432 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -34,6 +34,12 @@
 | hash-24 | QuantaSylva | QSH-512 | hash | 0.028251 | 0.028250 | 90 |
 | hash-24 | QuantaSylva | QSH-768 | end_to_end | 0.045475 | 0.044292 | 90 |
 | hash-24 | QuantaSylva | QSH-768 | hash | 0.045475 | 0.044292 | 90 |
+| hash-27 | Vedak | Vedak-1024 | end_to_end | 0.026427 | 0.026417 | 90 |
+| hash-27 | Vedak | Vedak-1024 | hash | 0.026427 | 0.026417 | 90 |
+| hash-27 | Vedak | Vedak-512 | end_to_end | 0.013667 | 0.013666 | 90 |
+| hash-27 | Vedak | Vedak-512 | hash | 0.013667 | 0.013666 | 90 |
+| hash-27 | Vedak | Vedak-768 | end_to_end | 0.013621 | 0.013625 | 90 |
+| hash-27 | Vedak | Vedak-768 | hash | 0.013621 | 0.013625 | 90 |
 | hash-35 | Wish Hash Function | Wish1024 | end_to_end | 0.003274 | 0.003291 | 90 |
 | hash-35 | Wish Hash Function | Wish1024 | hash | 0.003274 | 0.003291 | 90 |
 | hash-35 | Wish Hash Function | Wish512 | end_to_end | 0.002480 | 0.002459 | 90 |
@@ -191,6 +197,42 @@
 | kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | encaps | 28.199070 | 28.186063 | 90 |
 | kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | end_to_end | 106.290492 | 105.911853 | 90 |
 | kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | keygen | 48.564507 | 48.483833 | 90 |
+| kem-23 | Mito | Mito-1-128 | decaps | 4.006710 | 4.005270 | 90 |
+| kem-23 | Mito | Mito-1-128 | encaps | 2.328641 | 2.330667 | 90 |
+| kem-23 | Mito | Mito-1-128 | end_to_end | 7.769400 | 7.772875 | 90 |
+| kem-23 | Mito | Mito-1-128 | keygen | 1.434049 | 1.428583 | 90 |
+| kem-23 | Mito | Mito-1-256 | decaps | 11.629581 | 11.627979 | 90 |
+| kem-23 | Mito | Mito-1-256 | encaps | 6.092321 | 6.087917 | 90 |
+| kem-23 | Mito | Mito-1-256 | end_to_end | 21.241280 | 21.233854 | 90 |
+| kem-23 | Mito | Mito-1-256 | keygen | 3.519378 | 3.516062 | 90 |
+| kem-23 | Mito | Mito-1-512 | decaps | 47.978253 | 47.804271 | 90 |
+| kem-23 | Mito | Mito-1-512 | encaps | 27.523042 | 27.398438 | 90 |
+| kem-23 | Mito | Mito-1-512 | end_to_end | 91.318166 | 90.911625 | 90 |
+| kem-23 | Mito | Mito-1-512 | keygen | 15.816870 | 15.743895 | 90 |
+| kem-23 | Mito | Mito-1-E-128 | decaps | 3.779610 | 3.784583 | 90 |
+| kem-23 | Mito | Mito-1-E-128 | encaps | 2.235286 | 2.232479 | 90 |
+| kem-23 | Mito | Mito-1-E-128 | end_to_end | 7.384460 | 7.389374 | 90 |
+| kem-23 | Mito | Mito-1-E-128 | keygen | 1.369565 | 1.367333 | 90 |
+| kem-23 | Mito | Mito-1-E-256 | decaps | 10.671957 | 10.675416 | 90 |
+| kem-23 | Mito | Mito-1-E-256 | encaps | 5.703693 | 5.699396 | 90 |
+| kem-23 | Mito | Mito-1-E-256 | end_to_end | 19.651692 | 19.660895 | 90 |
+| kem-23 | Mito | Mito-1-E-256 | keygen | 3.276042 | 3.274812 | 90 |
+| kem-23 | Mito | Mito-1-E-512 | decaps | 45.511631 | 45.651792 | 90 |
+| kem-23 | Mito | Mito-1-E-512 | encaps | 26.389055 | 26.490896 | 90 |
+| kem-23 | Mito | Mito-1-E-512 | end_to_end | 87.109719 | 87.440500 | 90 |
+| kem-23 | Mito | Mito-1-E-512 | keygen | 15.209034 | 15.274833 | 90 |
+| kem-23 | Mito | Mito-2-E-128 | decaps | 4.212637 | 4.222084 | 90 |
+| kem-23 | Mito | Mito-2-E-128 | encaps | 2.525540 | 2.529229 | 90 |
+| kem-23 | Mito | Mito-2-E-128 | end_to_end | 8.500611 | 8.524021 | 90 |
+| kem-23 | Mito | Mito-2-E-128 | keygen | 1.762433 | 1.764938 | 90 |
+| kem-23 | Mito | Mito-2-E-256 | decaps | 11.680602 | 11.679521 | 90 |
+| kem-23 | Mito | Mito-2-E-256 | encaps | 6.624306 | 6.620208 | 90 |
+| kem-23 | Mito | Mito-2-E-256 | end_to_end | 22.704590 | 22.695749 | 90 |
+| kem-23 | Mito | Mito-2-E-256 | keygen | 4.399682 | 4.392479 | 90 |
+| kem-23 | Mito | Mito-2-E-512 | decaps | 51.329401 | 51.423104 | 90 |
+| kem-23 | Mito | Mito-2-E-512 | encaps | 31.000197 | 31.086709 | 90 |
+| kem-23 | Mito | Mito-2-E-512 | end_to_end | 102.722767 | 102.996229 | 90 |
+| kem-23 | Mito | Mito-2-E-512 | keygen | 20.393170 | 20.466167 | 90 |
 | kem-26 | NSS-HQC | HQC-128 | decaps | 3.077205 | 3.075042 | 90 |
 | kem-26 | NSS-HQC | HQC-128 | encaps | 1.743708 | 1.743646 | 90 |
 | kem-26 | NSS-HQC | HQC-128 | end_to_end | 5.507630 | 5.509146 | 90 |
@@ -287,6 +329,22 @@
 | kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | encaps | 111.640962 | 110.982104 | 90 |
 | kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | end_to_end | 319.380499 | 317.400187 | 90 |
 | kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | keygen | 96.117209 | 95.579459 | 90 |
+| kem-36 | TRIKE | TRIKE-2 | decaps | 98.531980 | 98.461562 | 90 |
+| kem-36 | TRIKE | TRIKE-2 | encaps | 1.650452 | 1.645417 | 90 |
+| kem-36 | TRIKE | TRIKE-2 | end_to_end | 105.725435 | 105.663459 | 90 |
+| kem-36 | TRIKE | TRIKE-2 | keygen | 5.543003 | 5.501709 | 90 |
+| kem-36 | TRIKE | TRIKE-5 | decaps | 238.800800 | 238.985521 | 90 |
+| kem-36 | TRIKE | TRIKE-5 | encaps | 5.138485 | 5.181333 | 90 |
+| kem-36 | TRIKE | TRIKE-5 | end_to_end | 270.295887 | 270.414437 | 90 |
+| kem-36 | TRIKE | TRIKE-5 | keygen | 26.356602 | 26.703771 | 90 |
+| kem-36 | TRIKE | TRIKE-7 | decaps | 1179.379408 | 1179.626147 | 90 |
+| kem-36 | TRIKE | TRIKE-7 | encaps | 8.329030 | 8.348042 | 90 |
+| kem-36 | TRIKE | TRIKE-7 | end_to_end | 1222.387272 | 1222.641001 | 90 |
+| kem-36 | TRIKE | TRIKE-7 | keygen | 34.678835 | 34.676959 | 90 |
+| kem-36 | TRIKE | TRIKE-9 | decaps | 2046.809769 | 2047.154709 | 90 |
+| kem-36 | TRIKE | TRIKE-9 | encaps | 15.930870 | 15.869897 | 90 |
+| kem-36 | TRIKE | TRIKE-9 | end_to_end | 2147.114146 | 2147.551627 | 90 |
+| kem-36 | TRIKE | TRIKE-9 | keygen | 84.373507 | 84.391813 | 90 |
 | kem-37 | TriQ-KEM | TriQ-KEM-128 | decaps | 2.149231 | 2.148042 | 90 |
 | kem-37 | TriQ-KEM | TriQ-KEM-128 | encaps | 1.001128 | 1.001125 | 90 |
 | kem-37 | TriQ-KEM | TriQ-KEM-128 | end_to_end | 3.781905 | 3.779146 | 90 |

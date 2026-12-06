@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "kem-36",
+  "parameters": [
+    "TRIKE-2",
+    "TRIKE-5",
+    "TRIKE-7",
+    "TRIKE-9"
+  ],
+  "assembly": [
+    "asm/gf2.S"
+  ],
+  "required_features": [
+    "v",
+    "zvbc"
+  ],
+  "default": {
+    "replace": {
+      "/gf2x.c": "gf2x_rvv_2.c",
+      "/decoder.c": "decoder_rvv_2.c"
+    }
+  },
+  "overrides": {
+    "TRIKE-2": { "replace": { "/gf2x.c": "gf2x_rvv_2.c", "/decoder.c": "decoder_rvv_2.c" } },
+    "TRIKE-5": { "replace": { "/gf2x.c": "gf2x_rvv_5.c", "/decoder.c": "decoder_rvv_5.c" } },
+    "TRIKE-7": { "replace": { "/gf2x.c": "gf2x_rvv_7.c", "/decoder.c": "decoder_rvv_5.c" } },
+    "TRIKE-9": { "replace": { "/gf2x.c": "gf2x_rvv_9.c", "/decoder.c": "decoder_rvv_5.c" } }
+  }
+}
