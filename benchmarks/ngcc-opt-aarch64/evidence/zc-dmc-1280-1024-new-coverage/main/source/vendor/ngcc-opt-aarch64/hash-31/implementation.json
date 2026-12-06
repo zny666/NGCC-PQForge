@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "hash-31",
+  "parameters": [
+    "ZC-DMC-1280-512",
+    "ZC-DMC-1280-768",
+    "ZC-DMC-1280-1024"
+  ],
+  "assembly": [
+    "asm/rounds.S"
+  ],
+  "overrides": {
+    "ZC-DMC-1280-512": {
+      "replace": {
+        "ZuD1280-plain.c": "glue/plain/ZuD1280-plain.c"
+      }
+    },
+    "ZC-DMC-1280-768": {
+      "replace": {
+        "ZuD1280-plain.c": "glue/plain/ZuD1280-plain.c"
+      }
+    },
+    "ZC-DMC-1280-1024": {
+      "replace": {
+        "ZuD1280-plain.c": "glue/plain/ZuD1280-plain.c"
+      }
+    }
+  },
+  "description": "ZC-DMC-1280 register-resident scalar AArch64 full-round permutation; reference sponge and constants preserved.",
+  "required_features": []
+}

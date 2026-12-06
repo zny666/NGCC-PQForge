@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-dynamiclib",
+    "-DALPHA384_TEST_HOOKS",
+    "-I<repo>/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-384s",
+    "-I<cache>/pqforge-supervision/resume-optimization/alpha384s-draft",
+    "<cache>/pqforge-supervision/resume-optimization/alpha384s-draft/alpha384s_batch.c",
+    "<cache>/pqforge-supervision/resume-optimization/alpha_draft_constants.c",
+    "<repo>/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-384s/address.c",
+    "<repo>/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-384s/utils.c",
+    "<repo>/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-384s/auxfunc.c",
+    "<repo>/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-384s/hash_sm3.c",
+    "<repo>/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-384s/thash_sm3_simple.c",
+    "<repo>/vendor/ngcc-opt-aarch64/sign-04/asm/sm3.S",
+    "-o",
+    "<cache>/pqforge-supervision/resume-optimization/alpha384s-draft/draft-model.dylib"
+  ],
+  "cwd": "<cache>/pqforge-supervision/resume-optimization/alpha384s-draft",
+  "native_limit": 4,
+  "jobs": 1
+}

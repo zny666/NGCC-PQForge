@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "<cache>/pqforge-supervision/breadth-r05/parent_wchain_oracle.py",
+    "<cache>/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-34/lib/libWChain-V1-512.so",
+    "<cache>/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/parent-complete-oracle-installed.json"
+  ],
+  "admission_argv": [
+    "/opt/homebrew/bin/python3.12",
+    "<cache>/pqforge-supervision/run_four_native.py",
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "<cache>/pqforge-supervision/breadth-r05/parent_wchain_oracle.py",
+    "<cache>/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/installed/prefix/lib/pqforge/modules/hash-34/lib/libWChain-V1-512.so",
+    "<cache>/pqforge-arm-optimization/round2-resume/wchain512-breadth-r05/parent-complete-oracle-installed.json"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/thunder512-breadth-r04"
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "category": "hash",
+    "candidate_id": "hash-04",
+    "algorithm": "CHAMP",
+    "parameter": "CHAMP-1024",
+    "backend": "AArch64_Assembly",
+    "api": "reference",
+    "operation": "hash",
+    "samples": "90",
+    "mean_us": "9.754991",
+    "median_us": "9.767740",
+    "p95_us": "10.107332",
+    "stdev_us": "0.232173",
+    "min_us": "9.159668",
+    "max_us": "10.408363"
+  },
+  {
+    "category": "hash",
+    "candidate_id": "hash-04",
+    "algorithm": "CHAMP",
+    "parameter": "CHAMP-1024",
+    "backend": "AArch64_Assembly",
+    "api": "reference",
+    "operation": "end_to_end",
+    "samples": "90",
+    "mean_us": "9.754991",
+    "median_us": "9.767740",
+    "p95_us": "10.107332",
+    "stdev_us": "0.232173",
+    "min_us": "9.159668",
+    "max_us": "10.408363"
+  }
+]

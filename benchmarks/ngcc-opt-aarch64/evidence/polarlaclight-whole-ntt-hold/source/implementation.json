@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "kem-30",
+  "parameters": [
+    "POLARLAC-Light"
+  ],
+  "required_features": [],
+  "assembly": [
+    "asm/whole.S"
+  ],
+  "overrides": {
+    "POLARLAC-Light": {
+      "replace": {
+        "ntt.c": "glue/ntt.c"
+      },
+      "include_dirs": [
+        "glue"
+      ]
+    }
+  },
+  "description": "POLARLAC-Light whole signed-int16 AArch64 NTT/INTT, fused short layers and preexpanded roots; exact representatives and submitted KEM API retained."
+}

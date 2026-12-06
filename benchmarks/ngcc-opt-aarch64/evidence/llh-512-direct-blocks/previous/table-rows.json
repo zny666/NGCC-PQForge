@@ -1,0 +1,34 @@
+[
+  {
+    "category": "hash",
+    "candidate_id": "hash-16",
+    "algorithm": "LLH",
+    "parameter": "LLH-512",
+    "backend": "AArch64_Assembly",
+    "api": "reference",
+    "operation": "hash",
+    "samples": "90",
+    "mean_us": "0.261726",
+    "median_us": "0.258869",
+    "p95_us": "0.278737",
+    "stdev_us": "0.026566",
+    "min_us": "0.225422",
+    "max_us": "0.493977"
+  },
+  {
+    "category": "hash",
+    "candidate_id": "hash-16",
+    "algorithm": "LLH",
+    "parameter": "LLH-512",
+    "backend": "AArch64_Assembly",
+    "api": "reference",
+    "operation": "end_to_end",
+    "samples": "90",
+    "mean_us": "0.261726",
+    "median_us": "0.258869",
+    "p95_us": "0.278737",
+    "stdev_us": "0.026566",
+    "min_us": "0.225422",
+    "max_us": "0.493977"
+  }
+]

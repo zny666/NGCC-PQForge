@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "hash-28",
+  "parameters": [
+    "XRH-1-512",
+    "XRH-1-768",
+    "XRH-1-1024"
+  ],
+  "assembly": [
+    "asm/feedback.S"
+  ],
+  "overrides": {
+    "XRH-1-512": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/XRH-1-512/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "XRH-1-768": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/XRH-1-768/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "XRH-1-1024": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/XRH-1-1024/CryptHash_AlgorithmInstance.c"
+      }
+    }
+  },
+  "required_features": [],
+  "description": "XRH-1 capacity-only AArch64 feedback save/XOR; submitted permutation, bit padding and squeeze bodies preserved."
+}

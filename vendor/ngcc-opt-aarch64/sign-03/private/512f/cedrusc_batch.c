@@ -12,6 +12,7 @@ _Static_assert((SPX_WOTS_LEN == 101 || SPX_WOTS_LEN == 102) &&
                SPX_MAX_WOTS_W == 32, "WOTS shape");
 _Static_assert(sizeof(unsigned int) == sizeof(uint32_t), "SM3 word ABI");
 
+_Static_assert(SPX_BOTTOM_TREE_HEIGHT == 7, "Bottom address width");
 void pqf_sm3_compress(unsigned int *, const unsigned char *, unsigned long long);
 void pqf_sm3_compress4(uint32_t state[8][4], const uint32_t words[16][4]);
 
@@ -46,7 +47,7 @@ static void seed_prefix(uint32_t prefix[8], const spx_ctx *ctx)
 static void xof160x4(unsigned char out[4][SPX_N],
                      const uint32_t addr[4][8],
                      const unsigned char value[4][SPX_N],
-                     const uint32_t prefix[8])
+                     const uint32_t prefix[8], unsigned active_count)
 {
     uint32_t state[8][4], words[16][4];
     unsigned char result[4][SPX_N];
@@ -57,7 +58,7 @@ static void xof160x4(unsigned char out[4][SPX_N],
             words[w+8][lane] = load_be32(value[lane] + 4*w);
         }
     pqf_sm3_compress4(state, words);
-    for (unsigned pair = 0; pair < 2; ++pair) {
+    for (unsigned pair = 0; pair < (active_count+1)/2; ++pair) {
         uint32_t tail_state[8][4], tail_words[16][4] = {{0}};
         for (unsigned lane = 0; lane < 4; ++lane) {
             unsigned message = 2*pair + lane/2;
@@ -77,7 +78,7 @@ static void xof160x4(unsigned char out[4][SPX_N],
                            tail_state[w][lane]);
         }
     }
-    memcpy(out, result, sizeof(result));
+    memcpy(out,result,active_count*SPX_N);
 }
 
 static void prf_prepared(unsigned char out[4][SPX_N], const spx_ctx *ctx,
@@ -89,7 +90,14 @@ static void prf_prepared(unsigned char out[4][SPX_N], const spx_ctx *ctx,
         unsigned char value[4][SPX_N];
         for (unsigned lane = 0; lane < 4; ++lane)
             memcpy(value[lane], ctx->sk_seed, SPX_N);
-        xof160x4(result, addr, value, prefix);
+        xof160x4(result, addr, value, prefix, 4);
+    } else if (count > 1) {
+        uint32_t addresses[4][8] = {{0}};
+        unsigned char value[4][SPX_N];
+        memcpy(addresses,addr,count*sizeof(addresses[0]));
+        for (unsigned lane=0;lane<4;++lane)
+            memcpy(value[lane],ctx->sk_seed,SPX_N);
+        xof160x4(result,addresses,value,prefix,count);
     } else {
         for (unsigned lane = 0; lane < count; ++lane)
             prf_addr(result[lane], ctx, addr[lane]);
@@ -104,7 +112,13 @@ static void thash_prepared(unsigned char out[4][SPX_N],
 {
     unsigned char result[4][SPX_N];
     if (count == 4) {
-        xof160x4(result, addr, in, prefix);
+        xof160x4(result, addr, in, prefix, 4);
+    } else if (count > 1) {
+        uint32_t addresses[4][8] = {{0}};
+        unsigned char value[4][SPX_N] = {{0}};
+        memcpy(addresses,addr,count*sizeof(addresses[0]));
+        memcpy(value,in,count*SPX_N);
+        xof160x4(result,addresses,value,prefix,count);
     } else {
         for (unsigned lane = 0; lane < count; ++lane) {
             uint32_t local_addr[8];
@@ -120,7 +134,7 @@ void cedrusc_prf_batch(unsigned char out[4][SPX_N], const spx_ctx *ctx,
 {
     uint32_t prefix[8];
     if (count == 0) return;
-    if (count == 4) seed_prefix(prefix, ctx);
+    if (count > 1) seed_prefix(prefix, ctx);
     prf_prepared(out, ctx, addr, count, prefix);
 }
 
@@ -130,7 +144,7 @@ void cedrusc_thash_batch(unsigned char out[4][SPX_N],
 {
     uint32_t prefix[8];
     if (count == 0) return;
-    if (count == 4) seed_prefix(prefix, ctx);
+    if (count > 1) seed_prefix(prefix, ctx);
     thash_prepared(out, in, ctx, addr, count, prefix);
 }
 
@@ -175,7 +189,7 @@ static void leaf_core(unsigned char *dest, const spx_ctx *ctx,
                 thash_prepared(value, value, ctx, addr, count, prefix);
             } else {
                 /* Finished lanes keep their endpoint and last hash address.
-                 * Compact only live lanes; partial batches use typed fallback. */
+                 * Compact only live lanes; partial groups stage inactive lanes locally. */
                 uint32_t live_addr[4][8];
                 unsigned char live_value[4][SPX_N];
                 for (unsigned j = 0; j < active; ++j) {

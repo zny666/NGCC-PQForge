@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "<cache>/pqforge-supervision/resume-optimization/next_polarlac_whole_micro.c",
+    "<cache>/pqforge-supervision/resume-optimization/polarlac-whole-screen-01/whole.S",
+    "-o",
+    "<cache>/pqforge-supervision/resume-optimization/polarlac-whole-screen-01/runner"
+  ],
+  "cwd": "<cache>/pqforge-supervision/resume-optimization/polarlac-whole-screen-01",
+  "native_limit": 4,
+  "jobs": 1
+}

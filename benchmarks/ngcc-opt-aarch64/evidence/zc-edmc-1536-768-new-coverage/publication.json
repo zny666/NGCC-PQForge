@@ -1,0 +1,178 @@
+{
+  "workflow": "hash-new-coverage",
+  "state": "RELEASED",
+  "decision": "PROMOTE",
+  "candidate_id": "hash-32",
+  "parameter": "ZC-EDMC-1536-768",
+  "statistics": {
+    "wall": {
+      "reference": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.29317296006944443,
+          "median_us": 0.2896328125,
+          "p95_us": 0.3140693359375,
+          "stdev_us": 0.011795307033428107,
+          "min_us": 0.2615546875,
+          "max_us": 0.33366015625
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.29317296006944443,
+          "median_us": 0.2896328125,
+          "p95_us": 0.3140693359375,
+          "stdev_us": 0.011795307033428107,
+          "min_us": 0.2615546875,
+          "max_us": 0.33366015625
+        }
+      },
+      "current": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.29061770833333334,
+          "median_us": 0.28857421875,
+          "p95_us": 0.30704824218750004,
+          "stdev_us": 0.0098104985556292,
+          "min_us": 0.27473828125,
+          "max_us": 0.33609765625
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.29061770833333334,
+          "median_us": 0.28857421875,
+          "p95_us": 0.30704824218750004,
+          "stdev_us": 0.0098104985556292,
+          "min_us": 0.27473828125,
+          "max_us": 0.33609765625
+        }
+      },
+      "candidate": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.24518059895833333,
+          "median_us": 0.24169921875,
+          "p95_us": 0.26623417968749996,
+          "stdev_us": 0.010253670451910259,
+          "min_us": 0.22086328125,
+          "max_us": 0.28743359375
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.24518059895833333,
+          "median_us": 0.24169921875,
+          "p95_us": 0.26623417968749996,
+          "stdev_us": 0.010253670451910259,
+          "min_us": 0.22086328125,
+          "max_us": 0.28743359375
+        }
+      },
+      "installed": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.29317296006944443,
+          "median_us": 0.2896328125,
+          "p95_us": 0.3140693359375,
+          "stdev_us": 0.011795307033428107,
+          "min_us": 0.2615546875,
+          "max_us": 0.33366015625
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.29317296006944443,
+          "median_us": 0.2896328125,
+          "p95_us": 0.3140693359375,
+          "stdev_us": 0.011795307033428107,
+          "min_us": 0.2615546875,
+          "max_us": 0.33366015625
+        }
+      }
+    },
+    "cpu": {
+      "reference": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.2966579861111111,
+          "median_us": 0.29296875,
+          "p95_us": 0.3185546875,
+          "stdev_us": 0.012005805266687894,
+          "min_us": 0.26171875,
+          "max_us": 0.33203125
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.2966579861111111,
+          "median_us": 0.29296875,
+          "p95_us": 0.3185546875,
+          "stdev_us": 0.012005805266687894,
+          "min_us": 0.26171875,
+          "max_us": 0.33203125
+        }
+      },
+      "current": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.29461805555555554,
+          "median_us": 0.29296875,
+          "p95_us": 0.3125,
+          "stdev_us": 0.011725737877034598,
+          "min_us": 0.27734375,
+          "max_us": 0.359375
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.29461805555555554,
+          "median_us": 0.29296875,
+          "p95_us": 0.3125,
+          "stdev_us": 0.011725737877034598,
+          "min_us": 0.27734375,
+          "max_us": 0.359375
+        }
+      },
+      "candidate": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.24796006944444446,
+          "median_us": 0.24609375,
+          "p95_us": 0.2677734375,
+          "stdev_us": 0.009732260028661814,
+          "min_us": 0.21875,
+          "max_us": 0.28125
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.24796006944444446,
+          "median_us": 0.24609375,
+          "p95_us": 0.2677734375,
+          "stdev_us": 0.009732260028661814,
+          "min_us": 0.21875,
+          "max_us": 0.28125
+        }
+      },
+      "installed": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.2966579861111111,
+          "median_us": 0.29296875,
+          "p95_us": 0.3185546875,
+          "stdev_us": 0.012005805266687894,
+          "min_us": 0.26171875,
+          "max_us": 0.33203125
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.2966579861111111,
+          "median_us": 0.29296875,
+          "p95_us": 0.3185546875,
+          "stdev_us": 0.012005805266687894,
+          "min_us": 0.26171875,
+          "max_us": 0.33203125
+        }
+      }
+    }
+  },
+  "comparison_scope": "\u53c2\u8003\u5b9e\u73b0\u2192\u5f53\u524d\u4f18\u5316\u5b9e\u73b0\uff08\u540c\u6279\u6d4b\u91cf\uff1b\u6b64\u524d\u65e0\u6c47\u7f16\u8986\u76d6\uff09",
+  "current_control": "Frozen current is the exact reference module.",
+  "actual_main_verified": true,
+  "samples_per_side": 90,
+  "native_limit": 4
+}

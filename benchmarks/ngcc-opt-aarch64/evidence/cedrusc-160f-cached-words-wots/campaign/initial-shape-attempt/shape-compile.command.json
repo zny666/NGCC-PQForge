@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fPIC",
+    "-I<repo>/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-160f",
+    "-I<cache>/pqforge-supervision/resume-optimization/cedrus160f-cached-words-draft",
+    "-c",
+    "<cache>/pqforge-supervision/resume-optimization/cedrus160f-cached-words-draft/cedrusc_batch.c",
+    "-o",
+    "<cache>/pqforge-supervision/resume-optimization/cedrus160f-cached-words-draft/kernel.o"
+  ],
+  "cwd": "<cache>/pqforge-supervision/resume-optimization/cedrus160f-cached-words-draft",
+  "native_limit": 4,
+  "jobs": 1
+}

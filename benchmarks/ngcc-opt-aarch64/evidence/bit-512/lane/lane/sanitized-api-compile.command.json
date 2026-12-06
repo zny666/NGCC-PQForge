@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-I<cache>/pqforge-arm-optimization/round2-resume/bit512-breadth-r11/installed/project/vendor/ngcc/sign-02/Implementations/Reference_Implementation/BiT-512",
+    "<cache>/pqforge-arm-optimization/round2-resume/bit512-breadth-r11/api-parity.c",
+    "-o",
+    "<cache>/pqforge-arm-optimization/round2-resume/bit512-breadth-r11/api-parity-sanitized"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/bit512-breadth-r11"
+}

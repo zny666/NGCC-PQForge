@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-DPARAMS=phoenix-sm3-128f",
+    "-I<repo>/vendor/ngcc/sign-19/Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SM3-128f",
+    "-dynamiclib",
+    "<cache>/pqforge-supervision/resume-optimization/phoenix-sm3-128f-screen-01/reference.c",
+    "-o",
+    "<cache>/pqforge-supervision/resume-optimization/phoenix-sm3-128f-screen-01/reference.dylib"
+  ],
+  "cwd": "<cache>/pqforge-supervision/resume-optimization/phoenix-sm3-128f-screen-01",
+  "native_limit": 4,
+  "jobs": 1
+}

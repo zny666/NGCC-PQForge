@@ -263,9 +263,11 @@ static int vedak_hash_bits(const u8* msg,
     padded = (u8*)calloc(padded_bytes, 1u);
     if (padded == NULL) return CRYPTHASH_ERR_ALLOC;
 
-    for (i = 0; i < msg_len_bits; ++i) {
-        set_bit_msb_first(padded, i, get_bit_msb_first(msg, i));
-    }
+    const size_t full_bytes = msg_len_bits / 8u;
+    if (full_bytes) memcpy(padded, msg, full_bytes);
+    if (msg_len_bits & 7u)
+        padded[full_bytes] = msg[full_bytes] &
+            (u8)(0xffu << (8u - (unsigned)(msg_len_bits & 7u)));
     set_bit_msb_first(padded, msg_len_bits, 1);
     set_bit_msb_first(padded, padded_bits - 1u, 1);
 

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "changed_files": [
+    "implementation.json"
+  ],
+  "enabled_profiles": [
+    "Phoenix-SHAKE-128f",
+    "Phoenix-SHAKE-192f",
+    "Phoenix-SHAKE-384f"
+  ],
+  "all_assembly_unchanged": true,
+  "all_glue_sources_unchanged": true,
+  "128f_context_reset_disabled": true,
+  "promotion_requires_all_three_profiles": true
+}

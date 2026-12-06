@@ -1,0 +1,213 @@
+{
+  "status": "PASS",
+  "decision": "HOLD",
+  "statistics": {
+    "wall": {
+      "reference": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.5085178385416667,
+          "median_us": 0.505697265625,
+          "p95_us": 0.5383380859375,
+          "stdev_us": 0.015054548164260665,
+          "min_us": 0.47021484375,
+          "max_us": 0.57470703125
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.5085178385416667,
+          "median_us": 0.505697265625,
+          "p95_us": 0.5383380859375,
+          "stdev_us": 0.015054548164260665,
+          "min_us": 0.47021484375,
+          "max_us": 0.57470703125
+        }
+      },
+      "current": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.5092573784722222,
+          "median_us": 0.507732421875,
+          "p95_us": 0.531909765625,
+          "stdev_us": 0.010342532821102356,
+          "min_us": 0.4938125,
+          "max_us": 0.55810546875
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.5092573784722222,
+          "median_us": 0.507732421875,
+          "p95_us": 0.531909765625,
+          "stdev_us": 0.010342532821102356,
+          "min_us": 0.4938125,
+          "max_us": 0.55810546875
+        }
+      },
+      "candidate": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.6842793836805556,
+          "median_us": 0.68001171875,
+          "p95_us": 0.710246484375,
+          "stdev_us": 0.012923644603682904,
+          "min_us": 0.67041015625,
+          "max_us": 0.7423515625
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.6842793836805556,
+          "median_us": 0.68001171875,
+          "p95_us": 0.710246484375,
+          "stdev_us": 0.012923644603682904,
+          "min_us": 0.67041015625,
+          "max_us": 0.7423515625
+        }
+      },
+      "installed": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.5085178385416667,
+          "median_us": 0.505697265625,
+          "p95_us": 0.5383380859375,
+          "stdev_us": 0.015054548164260665,
+          "min_us": 0.47021484375,
+          "max_us": 0.57470703125
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.5085178385416667,
+          "median_us": 0.505697265625,
+          "p95_us": 0.5383380859375,
+          "stdev_us": 0.015054548164260665,
+          "min_us": 0.47021484375,
+          "max_us": 0.57470703125
+        }
+      }
+    },
+    "cpu": {
+      "reference": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.510546875,
+          "median_us": 0.509765625,
+          "p95_us": 0.52734375,
+          "stdev_us": 0.011086496431866023,
+          "min_us": 0.4765625,
+          "max_us": 0.55078125
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.510546875,
+          "median_us": 0.509765625,
+          "p95_us": 0.52734375,
+          "stdev_us": 0.011086496431866023,
+          "min_us": 0.4765625,
+          "max_us": 0.55078125
+        }
+      },
+      "current": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.5105902777777778,
+          "median_us": 0.5078125,
+          "p95_us": 0.52734375,
+          "stdev_us": 0.00840951904874721,
+          "min_us": 0.49609375,
+          "max_us": 0.53515625
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.5105902777777778,
+          "median_us": 0.5078125,
+          "p95_us": 0.52734375,
+          "stdev_us": 0.00840951904874721,
+          "min_us": 0.49609375,
+          "max_us": 0.53515625
+        }
+      },
+      "candidate": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.6849826388888889,
+          "median_us": 0.68359375,
+          "p95_us": 0.703125,
+          "stdev_us": 0.008612305823801437,
+          "min_us": 0.671875,
+          "max_us": 0.71484375
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.6849826388888889,
+          "median_us": 0.68359375,
+          "p95_us": 0.703125,
+          "stdev_us": 0.008612305823801437,
+          "min_us": 0.671875,
+          "max_us": 0.71484375
+        }
+      },
+      "installed": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.510546875,
+          "median_us": 0.509765625,
+          "p95_us": 0.52734375,
+          "stdev_us": 0.011086496431866023,
+          "min_us": 0.4765625,
+          "max_us": 0.55078125
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.510546875,
+          "median_us": 0.509765625,
+          "p95_us": 0.52734375,
+          "stdev_us": 0.011086496431866023,
+          "min_us": 0.4765625,
+          "max_us": 0.55078125
+        }
+      }
+    }
+  },
+  "raw_sha256": {
+    "formal-reference-0": "f29e28d5be8e39e12534fe27eee65b2ad0614dc03f962afb216b340881db6d99",
+    "formal-reference-1": "d730cb8d475ba29d1d1c085d57980bfe546373f1d401df39466b12367df7582b",
+    "formal-reference-2": "35ed5df796c4cfe658f291a8c92b4feb2b296cb0686bc9bb385177f6a3b0bd9a",
+    "formal-current-0": "333497e3ce803dec8018423202c0267d3f66c6dd95cd73c07e7de21f6d1fcf6f",
+    "formal-current-1": "ccc6315046b22585a6a1728027a7c5635baa9c1bc6a8a26c7db8d8f90824a806",
+    "formal-current-2": "f36dddf1c23a8a6c8334df6bd6b6f8c17170cbf98f637ab0afafdeee2ceb7c15",
+    "formal-candidate-0": "8ad5b6c56070c4c1637dfd0dfbb67950fc79b14bab1a69950176f1d5fa127f15",
+    "formal-candidate-1": "03b21d55bcc38fb245014bf9433d3f692664dc19664a2dde00a91d1a3a577d15",
+    "formal-candidate-2": "0a2c129c2addd25e4a33afed8f95ec230e2ed441c7a226d1f6027a5569a94055"
+  },
+  "fingerprints": [
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef",
+    "52eb587f31c2dcef"
+  ]
+}

@@ -38,7 +38,7 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 
 逐参数完整验证仍有待完成项：当前记录为 582 个 KAT PASS、四个官方 Phoenix-SM3 宽输出参数受限、三个 UVW 参数的完整验证待收齐。四个独立 Phoenix 实验实例使用独立名称和本地 KAT，安全等级待评估。最新逐参数证据见 [验证记录](tests/results/ngcc/verification.json)；这些状态与“可编译、可加载”的验收分别记录。
 
-**[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** 收录 103 个候选、508 个参数、2050 行实测操作统计。[AArch64 参考表](benchmarks/ngcc/aarch64/COMPARISON.md) 使用 `Reference_Implementation / reference`，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。优化结果与参考数据分别保存。Apple M4 Pro/macOS 的测量口径为单线程、未硬绑核，完整 KAT 覆盖按独立验证记录追踪。
+**[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** 收录 114 个候选、552 个参数、2168 行实测操作统计。[AArch64 参考表](benchmarks/ngcc/aarch64/COMPARISON.md) 使用 `Reference_Implementation / reference`，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。优化结果与参考数据分别保存。Apple M4 Pro/macOS 的测量口径为单线程、未硬绑核，完整 KAT 覆盖按独立验证记录追踪。
 
 完成快速开始中的构建后，用以下命令采集新结果，默认每参数 30 次，输出 JSON 原始样本、CSV 操作统计和状态表：
 

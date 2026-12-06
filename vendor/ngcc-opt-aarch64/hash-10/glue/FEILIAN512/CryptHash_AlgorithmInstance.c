@@ -264,18 +264,31 @@ static void feilian_compress(uint64_t h_out[MATRIX_ROWS][MATRIX_COLS],
                              int is_last_block,
                              const uint64_t hash_bits[2])
 {
-    uint64_t flags[4] = {FEILIAN_VERSION, is_last_block ? UINT64_MAX : 0,
-                          hash_bits[0], hash_bits[1]};
-    const uint64_t rc[4][4] = {
-        {RC1[0], RC1[1], RC1[2], RC1[3]},
-        {RC2[0], RC2[1], RC2[2], RC2[3]},
-        {RC3[0], RC3[1], RC3[2], RC3[3]},
-        {RC4[0], RC4[1], RC4[2], RC4[3]}};
-    uint64_t saved[4][4];
-    copy_state(saved, h_in);
+    uint64_t flag_and_bits[MATRIX_COLS];
+    uint64_t version64 = FEILIAN_VERSION;
+    uint64_t flag64 = is_last_block ? UINT64_C(0xFFFFFFFFFFFFFFFF)
+                                    : UINT64_C(0x0000000000000000);
+    flag_and_bits[0] = version64;
+    flag_and_bits[1] = flag64;
+    flag_and_bits[2] = hash_bits[0];
+    flag_and_bits[3] = hash_bits[1];
+
+    uint64_t h_initial[MATRIX_ROWS][MATRIX_COLS];
+    copy_state(h_initial, h_in);
     copy_state(h_out, h_in);
-    pqf_feilian(h_out, w_in, flags, rc);
-    add_state(h_out, saved);
+
+    const uint64_t *rc_groups[5] = { RC1, RC2, RC3, RC4, RC1 };
+
+    for (int rnd = 0; rnd < TOTAL_ROUNDS; rnd++) {
+        const uint64_t *rc = rc_groups[rnd / 4];
+        if (rnd % 4 == 0) {
+            round_with_msg(h_out, w_in, rc, flag_and_bits);
+        } else {
+            round_without_msg(h_out, rc, flag_and_bits);
+        }
+    }
+
+    add_state(h_out, h_initial);
 }
 
 /* ========================================================================== */
@@ -286,9 +299,20 @@ static void feilian_compress(uint64_t h_out[MATRIX_ROWS][MATRIX_COLS],
 static void feilian_hash_internal(const uint8_t *msg, size_t msg_bits,
                                   uint8_t hash_out[HASH_BYTES])
 {
+    /* One-block messages need no heap allocation. Preserve the supplied
+       final byte, including unused bits, exactly as the submitted API does. */
+    uint8_t short_block[BLOCK_BYTES] = {0};
     uint8_t *padded = NULL;
     size_t padded_len = 0;
-    size_t num_blocks = pad_message(msg, msg_bits, &padded, &padded_len);
+    size_t num_blocks;
+    if (msg_bits <= BLOCK_BITS) {
+        size_t msg_bytes = (msg_bits + 7) / 8;
+        if (msg_bytes) memcpy(short_block, msg, msg_bytes);
+        padded = short_block;
+        num_blocks = 1;
+    } else {
+        num_blocks = pad_message(msg, msg_bits, &padded, &padded_len);
+    }
     if (padded == NULL) {
         memset(hash_out, 0, HASH_BYTES);
         return;
@@ -322,7 +346,7 @@ static void feilian_hash_internal(const uint8_t *msg, size_t msg_bits,
         copy_state(h_curr, h_next);
     }
 
-    free(padded);
+    if (padded != short_block) free(padded);
     store_state(hash_out, h_curr);
 }
 

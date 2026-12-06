@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-dynamiclib",
+    "-DALPHA512_TEST_HOOKS",
+    "-I<repo>/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-512f",
+    "-I<cache>/pqforge-supervision/resume-optimization/alpha512f-draft",
+    "<cache>/pqforge-supervision/resume-optimization/alpha512f-draft/alpha512f_batch.c",
+    "<cache>/pqforge-supervision/resume-optimization/alpha_draft_constants.c",
+    "<repo>/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-512f/address.c",
+    "<repo>/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-512f/utils.c",
+    "<repo>/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-512f/auxfunc.c",
+    "<repo>/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-512f/hash_sm3.c",
+    "<repo>/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-512f/thash_sm3_simple.c",
+    "<repo>/vendor/ngcc-opt-aarch64/sign-04/asm/sm3.S",
+    "-o",
+    "<cache>/pqforge-supervision/resume-optimization/alpha512f-draft/draft-model.dylib"
+  ],
+  "cwd": "<cache>/pqforge-supervision/resume-optimization/alpha512f-draft",
+  "native_limit": 4,
+  "jobs": 1
+}

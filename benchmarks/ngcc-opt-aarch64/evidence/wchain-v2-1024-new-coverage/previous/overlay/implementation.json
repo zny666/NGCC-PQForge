@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "hash-34",
+  "parameters": [
+    "WChain-V1-512"
+  ],
+  "assembly": [
+    "asm/compression.S"
+  ],
+  "overrides": {
+    "WChain-V1-512": {
+      "replace": {
+        "wchain_c.c": "glue/wchain_c.c"
+      }
+    }
+  },
+  "required_features": [],
+  "description": "WChain V1 scalar AArch64 whole compression with persistent working state and fused message recurrence; submitted padding and hash API retained."
+}

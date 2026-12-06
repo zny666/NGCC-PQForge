@@ -21,55 +21,73 @@
     "CEDRUSC-160f": {
       "replace": {
         "src/CEDRUSC-160f/auxfunc.c": "glue/CEDRUSC-160f/auxfunc.c",
-        "src/CEDRUSC-160f/drng.c": "glue/CEDRUSC-160f/drng.c"
+        "src/CEDRUSC-160f/drng.c": "glue/CEDRUSC-160f/drng.c",
+        "src/CEDRUSC-160f/wotsx1.c": "private/160f/cedrusc_batch.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "private/160f"
+      ],
       "defines": []
     },
     "CEDRUSC-160s": {
       "replace": {
         "src/CEDRUSC-160s/auxfunc.c": "glue/CEDRUSC-160s/auxfunc.c",
-        "src/CEDRUSC-160s/drng.c": "glue/CEDRUSC-160s/drng.c"
+        "src/CEDRUSC-160s/drng.c": "glue/CEDRUSC-160s/drng.c",
+        "src/CEDRUSC-160s/wotsx1.c": "private/160s/cedrusc_batch.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "private/160s"
+      ],
       "defines": []
     },
     "CEDRUSC-256f": {
       "replace": {
         "src/CEDRUSC-256f/auxfunc.c": "glue/CEDRUSC-256f/auxfunc.c",
-        "src/CEDRUSC-256f/drng.c": "glue/CEDRUSC-256f/drng.c"
+        "src/CEDRUSC-256f/drng.c": "glue/CEDRUSC-256f/drng.c",
+        "src/CEDRUSC-256f/wotsx1.c": "private/256f/cedrusc_batch.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "private/256f"
+      ],
       "defines": []
     },
     "CEDRUSC-256s": {
       "replace": {
         "src/CEDRUSC-256s/auxfunc.c": "glue/CEDRUSC-256s/auxfunc.c",
-        "src/CEDRUSC-256s/drng.c": "glue/CEDRUSC-256s/drng.c"
+        "src/CEDRUSC-256s/drng.c": "glue/CEDRUSC-256s/drng.c",
+        "src/CEDRUSC-256s/wotsx1.c": "private/256s/cedrusc_batch.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "private/256s"
+      ],
       "defines": []
     },
     "CEDRUSC-384f": {
       "replace": {
         "src/CEDRUSC-384f/auxfunc.c": "glue/CEDRUSC-384f/auxfunc.c",
-        "src/CEDRUSC-384f/drng.c": "glue/CEDRUSC-384f/drng.c"
+        "src/CEDRUSC-384f/drng.c": "glue/CEDRUSC-384f/drng.c",
+        "src/CEDRUSC-384f/wotsx1.c": "private/384f/cedrusc_batch.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "private/384f"
+      ],
       "defines": []
     },
     "CEDRUSC-384s": {
       "replace": {
         "src/CEDRUSC-384s/auxfunc.c": "glue/CEDRUSC-384s/auxfunc.c",
-        "src/CEDRUSC-384s/drng.c": "glue/CEDRUSC-384s/drng.c"
+        "src/CEDRUSC-384s/drng.c": "glue/CEDRUSC-384s/drng.c",
+        "src/CEDRUSC-384s/wotsx1.c": "private/384s/cedrusc_batch.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "private/384s"
+      ],
       "defines": []
     },
     "CEDRUSC-512f": {

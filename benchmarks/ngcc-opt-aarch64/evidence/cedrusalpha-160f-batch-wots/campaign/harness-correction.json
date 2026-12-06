@@ -1,0 +1,8 @@
+{
+  "status": "CORRECTED",
+  "error": "TypeError: incompatible types, LP_c_ubyte instance instead of c_void_p instance",
+  "correction": "Cast Buffer pointers to c_void_p fields in LeafInfo; no algorithm source change.",
+  "preserved_initial_harness": "api-harness-initial/next_alpha_components.py",
+  "initial_sha256": "f0f99ba5345b9277305897b05a3ba820a150c0044add5954774af43e49b720ff",
+  "corrected_sha256": "f0dc94201f17e5b3efedb5646eab2883bff9fd611614ab93407c7974cdc5941e"
+}

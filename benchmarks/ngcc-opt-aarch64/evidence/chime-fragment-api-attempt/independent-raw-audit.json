@@ -1,0 +1,369 @@
+{
+  "status": "PASS",
+  "shared_decision": "HOLD",
+  "parameters": {
+    "CHIME-512": {
+      "decision": "HOLD",
+      "statistics": {
+        "wall": {
+          "reference": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.23131336805555555,
+              "median_us": 0.20491796875,
+              "p95_us": 0.3146171875,
+              "stdev_us": 0.04724463632247737,
+              "min_us": 0.16471484375,
+              "max_us": 0.325359375
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.23131336805555555,
+              "median_us": 0.20491796875,
+              "p95_us": 0.3146171875,
+              "stdev_us": 0.04724463632247737,
+              "min_us": 0.16471484375,
+              "max_us": 0.325359375
+            }
+          },
+          "current": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.095412109375,
+              "median_us": 0.0821953125,
+              "p95_us": 0.12127207031250001,
+              "stdev_us": 0.018498062511921806,
+              "min_us": 0.0773125,
+              "max_us": 0.12369921875
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.095412109375,
+              "median_us": 0.0821953125,
+              "p95_us": 0.12127207031250001,
+              "stdev_us": 0.018498062511921806,
+              "min_us": 0.0773125,
+              "max_us": 0.12369921875
+            }
+          },
+          "candidate": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.09637986111111112,
+              "median_us": 0.0958671875,
+              "p95_us": 0.10986328125,
+              "stdev_us": 0.013788070830023645,
+              "min_us": 0.08121875,
+              "max_us": 0.17578125
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.09637986111111112,
+              "median_us": 0.0958671875,
+              "p95_us": 0.10986328125,
+              "stdev_us": 0.013788070830023645,
+              "min_us": 0.08121875,
+              "max_us": 0.17578125
+            }
+          },
+          "installed": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.23131336805555555,
+              "median_us": 0.20491796875,
+              "p95_us": 0.3146171875,
+              "stdev_us": 0.04724463632247737,
+              "min_us": 0.16471484375,
+              "max_us": 0.325359375
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.23131336805555555,
+              "median_us": 0.20491796875,
+              "p95_us": 0.3146171875,
+              "stdev_us": 0.04724463632247737,
+              "min_us": 0.16471484375,
+              "max_us": 0.325359375
+            }
+          }
+        },
+        "cpu": {
+          "reference": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.23411458333333335,
+              "median_us": 0.20703125,
+              "p95_us": 0.3185546875,
+              "stdev_us": 0.04697291972883018,
+              "min_us": 0.16796875,
+              "max_us": 0.33203125
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.23411458333333335,
+              "median_us": 0.20703125,
+              "p95_us": 0.3185546875,
+              "stdev_us": 0.04697291972883018,
+              "min_us": 0.16796875,
+              "max_us": 0.33203125
+            }
+          },
+          "current": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.09891493055555556,
+              "median_us": 0.0859375,
+              "p95_us": 0.125,
+              "stdev_us": 0.01849727801524737,
+              "min_us": 0.078125,
+              "max_us": 0.12890625
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.09891493055555556,
+              "median_us": 0.0859375,
+              "p95_us": 0.125,
+              "stdev_us": 0.01849727801524737,
+              "min_us": 0.078125,
+              "max_us": 0.12890625
+            }
+          },
+          "candidate": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.09991319444444444,
+              "median_us": 0.1015625,
+              "p95_us": 0.11542968749999999,
+              "stdev_us": 0.011986034507424507,
+              "min_us": 0.08203125,
+              "max_us": 0.13671875
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.09991319444444444,
+              "median_us": 0.1015625,
+              "p95_us": 0.11542968749999999,
+              "stdev_us": 0.011986034507424507,
+              "min_us": 0.08203125,
+              "max_us": 0.13671875
+            }
+          },
+          "installed": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.23411458333333335,
+              "median_us": 0.20703125,
+              "p95_us": 0.3185546875,
+              "stdev_us": 0.04697291972883018,
+              "min_us": 0.16796875,
+              "max_us": 0.33203125
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.23411458333333335,
+              "median_us": 0.20703125,
+              "p95_us": 0.3185546875,
+              "stdev_us": 0.04697291972883018,
+              "min_us": 0.16796875,
+              "max_us": 0.33203125
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "a4780a590064b61a3f17f0b1476948479b9fe06a67430e97fe5604f973832c33",
+        "formal-reference-1": "88e22e750fe76961d6abff1a104d4f223080bd0eb1e0a1a95cdbbc52e4761ee5",
+        "formal-reference-2": "b748c9b38d484a5cc5c0e0bdc1d324ebe37e010d6e9e9b0c520d11c8b6533fae",
+        "formal-current-0": "445595cdd0ed5f747ca3e1e075ff4d48878c587a5ebb3f595e73e972d69f1c10",
+        "formal-current-1": "9ad35f0a514586ad9993bc5606006216c2b9f5487511ff364524f66931b6a979",
+        "formal-current-2": "dede49a2e51bded28e0b3210ea3d7e60d71bf4909cbef58a00d4d54a7dc7aaa7",
+        "formal-candidate-0": "9eb73d8d4da1ccce79970c2600ce71fdd27f3a0487579a0e26377ee088fd3e8e",
+        "formal-candidate-1": "49ad7d4b919c1bc311b91baaf212c8b7398889ccbc514d0a9c3a02c96b7db958",
+        "formal-candidate-2": "cffa7fd6a2f216a1c3d7a2df4058724bf787e0378319b9e65c598bf5eb08bf39"
+      }
+    },
+    "CHIME-1024": {
+      "decision": "HOLD",
+      "statistics": {
+        "wall": {
+          "reference": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.469878515625,
+              "median_us": 0.473712890625,
+              "p95_us": 0.4880046875,
+              "stdev_us": 0.031124694880836187,
+              "min_us": 0.4130859375,
+              "max_us": 0.69384765625
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.469878515625,
+              "median_us": 0.473712890625,
+              "p95_us": 0.4880046875,
+              "stdev_us": 0.031124694880836187,
+              "min_us": 0.4130859375,
+              "max_us": 0.69384765625
+            }
+          },
+          "current": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.20970421006944445,
+              "median_us": 0.2076796875,
+              "p95_us": 0.2150544921875,
+              "stdev_us": 0.01778853880451541,
+              "min_us": 0.18033984375,
+              "max_us": 0.36491015625
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.20970421006944445,
+              "median_us": 0.2076796875,
+              "p95_us": 0.2150544921875,
+              "stdev_us": 0.01778853880451541,
+              "min_us": 0.18033984375,
+              "max_us": 0.36491015625
+            }
+          },
+          "candidate": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.21247669270833333,
+              "median_us": 0.20654296875,
+              "p95_us": 0.2165033203125,
+              "stdev_us": 0.04881193494389709,
+              "min_us": 0.17887109375,
+              "max_us": 0.65869140625
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.21247669270833333,
+              "median_us": 0.20654296875,
+              "p95_us": 0.2165033203125,
+              "stdev_us": 0.04881193494389709,
+              "min_us": 0.17887109375,
+              "max_us": 0.65869140625
+            }
+          },
+          "installed": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.469878515625,
+              "median_us": 0.473712890625,
+              "p95_us": 0.4880046875,
+              "stdev_us": 0.031124694880836187,
+              "min_us": 0.4130859375,
+              "max_us": 0.69384765625
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.469878515625,
+              "median_us": 0.473712890625,
+              "p95_us": 0.4880046875,
+              "stdev_us": 0.031124694880836187,
+              "min_us": 0.4130859375,
+              "max_us": 0.69384765625
+            }
+          }
+        },
+        "cpu": {
+          "reference": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.47209201388888894,
+              "median_us": 0.4765625,
+              "p95_us": 0.4904296875,
+              "stdev_us": 0.027293927266230325,
+              "min_us": 0.4140625,
+              "max_us": 0.65625
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.47209201388888894,
+              "median_us": 0.4765625,
+              "p95_us": 0.4904296875,
+              "stdev_us": 0.027293927266230325,
+              "min_us": 0.4140625,
+              "max_us": 0.65625
+            }
+          },
+          "current": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.21245659722222224,
+              "median_us": 0.2109375,
+              "p95_us": 0.21875,
+              "stdev_us": 0.018799443642059606,
+              "min_us": 0.18359375,
+              "max_us": 0.375
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.21245659722222224,
+              "median_us": 0.2109375,
+              "p95_us": 0.21875,
+              "stdev_us": 0.018799443642059606,
+              "min_us": 0.18359375,
+              "max_us": 0.375
+            }
+          },
+          "candidate": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.2107204861111111,
+              "median_us": 0.20703125,
+              "p95_us": 0.2169921875,
+              "stdev_us": 0.019547580173755106,
+              "min_us": 0.18359375,
+              "max_us": 0.37890625
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.2107204861111111,
+              "median_us": 0.20703125,
+              "p95_us": 0.2169921875,
+              "stdev_us": 0.019547580173755106,
+              "min_us": 0.18359375,
+              "max_us": 0.37890625
+            }
+          },
+          "installed": {
+            "hash": {
+              "samples": 90,
+              "mean_us": 0.47209201388888894,
+              "median_us": 0.4765625,
+              "p95_us": 0.4904296875,
+              "stdev_us": 0.027293927266230325,
+              "min_us": 0.4140625,
+              "max_us": 0.65625
+            },
+            "end_to_end": {
+              "samples": 90,
+              "mean_us": 0.47209201388888894,
+              "median_us": 0.4765625,
+              "p95_us": 0.4904296875,
+              "stdev_us": 0.027293927266230325,
+              "min_us": 0.4140625,
+              "max_us": 0.65625
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "e313e9caee39ba8b9a6a5da3d5b0b3a083bdac997e1c2293b1dea9dbefe2334c",
+        "formal-reference-1": "ade15359316f0bae30d3db11e2f114693adc66ee88d1ef4dd9d848cb84e22e6a",
+        "formal-reference-2": "d7ffa1cfcc3295af34a346cc97b8348e2fc0782abcb49f8c37cfa6e2e28219ff",
+        "formal-current-0": "9a81e206b4bee493248ad6e9c27779299679bd847fcc1fdaf4ee1ea12651e5d9",
+        "formal-current-1": "13d1f5354c2139e1d74e6e54733f9e2d7bcf8dca687f77ba49b9a3562db93152",
+        "formal-current-2": "27eadbf476ff7cf9d04d48c65b7da7f7f2c31bc77491a8d6c684a4d6da7f1e61",
+        "formal-candidate-0": "6502c32df0c0a9c3a52eed61f477fcd63c1f2cdfe4d9a716b51d012a557fd14d",
+        "formal-candidate-1": "cd6cef4cc74e76bb1fca34db88a0ac7a5a8379707a4faa9c9eed1a8533c77875",
+        "formal-candidate-2": "fa5ce527b037f203a0d4a636cef480ffcad77ac2b9b991381f4f7cdbc602ac97"
+      }
+    }
+  },
+  "raw_records": 18,
+  "total_samples": 540,
+  "helper_sha256": "ff41f93d2cd9a692938b6dd7d05e24d4761406daaa99469ac4225976853999cb"
+}

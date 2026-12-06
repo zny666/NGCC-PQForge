@@ -1,0 +1,102 @@
+{
+  "approaches": 1,
+  "artifacts": {
+    "REPORT.md": "b7078b61493aacdc3b9570863545657419b11b4046257e3b64d6866b27a86b55",
+    "RESULT.md": "b7078b61493aacdc3b9570863545657419b11b4046257e3b64d6866b27a86b55",
+    "promotion.patch": "9a1bff194ee17a5d9e23dc6fbfefdf0f065da1de653a1c4ce74fae6b39b6d8e9",
+    "proof-manifest.json": "6a340289a8d613cbd6330277578bb4fb5a4cbbd55dfdc0ff934ca02f2533a76d",
+    "result.json": "251b280025dd28e513cbe1476b60df9cb65f0f50899224a9c3c7fa38050d55a5",
+    "source-manifest.json": "4f8370340f7892934dd6cc95c3317816fbe3973f85cbfea3b1b379d9c41df994"
+  },
+  "baseline_head": "4f156b94f28e084ef9743221d6cebae42c5f70f2",
+  "formal_sequences": 1,
+  "id": "hash-27",
+  "libraries": {
+    "candidate": {
+      "backend": "AArch64_Assembly",
+      "build_receipt": {
+        "path": "candidate/build/hash-27.build.json",
+        "sha256": "b65720da81b572e5fb565098e1fbdba97b0c1c9006ad38902cdca2c991f86183"
+      },
+      "exports": [
+        "_CryptHash",
+        "_drng_algorithm",
+        "_get_random_number",
+        "_init_random_number",
+        "_ngcc_build_flags",
+        "_ngcc_meta",
+        "_ngcc_random",
+        "_ngcc_seed"
+      ],
+      "id": "hash-27",
+      "imports": [
+        "___memcpy_chk",
+        "___stack_chk_fail",
+        "___stack_chk_guard",
+        "___stderrp",
+        "_bzero",
+        "_calloc",
+        "_fprintf",
+        "_free",
+        "_malloc",
+        "_memcpy"
+      ],
+      "lane_path": "candidate/build/modules/hash-27/lib/libVedak-768.so",
+      "parameter": "Vedak-768",
+      "sha256": "343f347a1d4c6a885220228cb121c21fcb8d0e76c3468cc8b5538c40f9aec50f"
+    },
+    "installed": {
+      "backend": "Reference_Implementation",
+      "build_receipt": {
+        "path": "installed/build/build.json",
+        "sha256": "2344ac83be6880e6df8365e90c9bf0d2ed8de3e1e52ecb692a6216a956504f74"
+      },
+      "cmake_installed": {
+        "path": "installed/prefix/lib/pqforge/modules/hash-27/lib/libVedak-768.so",
+        "sha256": "28b494266100f85f5a70cec9b5063ffa1e0d3250f8aae6c0326f2bcb0e696a67"
+      },
+      "exports": [
+        "_CryptHash",
+        "_drng_algorithm",
+        "_get_random_number",
+        "_init_random_number",
+        "_ngcc_build_flags",
+        "_ngcc_meta",
+        "_ngcc_random",
+        "_ngcc_seed"
+      ],
+      "id": "hash-27",
+      "imports": [
+        "___memcpy_chk",
+        "___stack_chk_fail",
+        "___stack_chk_guard",
+        "___stderrp",
+        "_bzero",
+        "_calloc",
+        "_fprintf",
+        "_free",
+        "_malloc",
+        "_memcpy"
+      ],
+      "install_binding": {
+        "path": "install-binding.json",
+        "sha256": "7aa79ad8d64a0a8f6117697e314831d843e3bb2672d7b118967ef0df124729b3"
+      },
+      "lane_path": "installed/build/modules/hash-27/lib/libVedak-768.so",
+      "parameter": "Vedak-768",
+      "sha256": "28b494266100f85f5a70cec9b5063ffa1e0d3250f8aae6c0326f2bcb0e696a67"
+    }
+  },
+  "parameter": "Vedak-768",
+  "parent_application_required": true,
+  "runner": {
+    "path": "timing-runner",
+    "sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025"
+  },
+  "schema": 1,
+  "sealed": {
+    "path": "sealed.json",
+    "sha256": "fbffdc2d5329bf4475993e0621f52df4aedeb81c98e3987d11d654c9ee692ebb"
+  },
+  "status": "PROMOTE"
+}

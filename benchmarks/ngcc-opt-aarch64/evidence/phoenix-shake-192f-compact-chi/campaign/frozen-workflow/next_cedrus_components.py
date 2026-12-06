@@ -1,0 +1,106 @@
+"""Guarded raw-byte batch hashes and full WOTS leaf integer equivalence."""
+import ctypes as CT
+import json
+import random
+import sys
+from next_pair import H, paths, libraries, save, sha
+from next_mofang_verify import target
+from next_cedrus_model import digest, compress, leaf
+sys.path.insert(0,str(H.parent/"breadth-r06"))
+from parent_signature_api import Buffer
+
+class LeafInfo(CT.Structure):
+    _fields_=[("wots_sig",CT.c_void_p),("wots_sign_leaf",CT.c_uint32),
+              ("wots_steps",CT.c_void_p),("leaf_addr",CT.c_uint32*8),
+              ("pk_addr",CT.c_uint32*8)]
+
+def components(name,side):
+    _,_,lane=paths(name)
+    lib=CT.CDLL(str(target(name,side)))
+    reference=CT.CDLL(str(libraries(name)[0]))
+    rng=random.Random(0xCED256)
+    records=[]
+    integer_checks=0
+    kernel=lib.pqf_sm3_compress4
+    kernel.argtypes,kernel.restype=[CT.c_void_p,CT.c_void_p],None
+    trampoline=CT.CDLL(str(lane/"abi.dylib")).pqf_check_abi
+    trampoline.argtypes,trampoline.restype=[CT.c_void_p]*9,CT.c_int
+    for case in range(128):
+        states=[[rng.getrandbits(32) for _ in range(8)] for _ in range(4)]
+        blocks=[rng.randbytes(64) for _ in range(4)]
+        if case<4:
+            states=[[0xffffffff if lane_index==case else 0]*8 for lane_index in range(4)]
+        packed=(CT.c_uint32*32)(*[states[l][w] for w in range(8) for l in range(4)])
+        words=(CT.c_uint32*64)(*[int.from_bytes(blocks[l][4*w:4*w+4],"big") for w in range(16) for l in range(4)])
+        state=Buffer(128,bytes(packed),case%16)
+        source=Buffer(256,bytes(words),case%16)
+        assert trampoline(CT.cast(kernel,CT.c_void_p),state.pointer,source.pointer,*([None]*6))==0
+        observed=list((CT.c_uint32*32).from_buffer_copy(state.bytes()))
+        expected=[compress(s,b) for s,b in zip(states,blocks)]
+        assert observed==[expected[l][w] for w in range(8) for l in range(4)]
+        assert source.bytes()==bytes(words)
+        integer_checks+=4
+    batch_records=[]
+    if side!="current":
+        for operation in ("prf","thash"):
+            fn=getattr(lib,"cedrusc_"+operation+"_batch")
+            fn.argtypes=[CT.c_void_p]*3+[CT.c_uint] if operation=="prf" else [CT.c_void_p]*4+[CT.c_uint]
+            fn.restype=None
+            for count in range(5):
+                for alias in ("distinct","in_place","cross_lane"):
+                    for offset in (0,1,7,15):
+                        pub,secret=rng.randbytes(32),rng.randbytes(32)
+                        addresses=rng.randbytes(128)
+                        inputs=rng.randbytes(128)
+                        ctx=Buffer(64,pub+secret,offset)
+                        addr=Buffer(128,addresses,offset)
+                        data=Buffer(160,inputs+b"\xa5"*32,offset)
+                        out=data if alias!="distinct" else Buffer(128,offset=offset)
+                        output_pointer=CT.cast(CT.byref(data.storage,data.offset+32),CT.c_void_p) if alias=="cross_lane" else out.pointer
+                        before=out.bytes()
+                        args=[output_pointer,ctx.pointer,addr.pointer,count] if operation=="prf" else [output_pointer,data.pointer,ctx.pointer,addr.pointer,count]
+                        assert trampoline(CT.cast(fn,CT.c_void_p),*args,*([None]*(8-len(args))))==0
+                        expected=b"".join(digest(pub+addresses[l*32:(l+1)*32]+(secret if operation=="prf" else inputs[l*32:(l+1)*32])) for l in range(count))
+                        got=out.bytes()
+                        start=32 if alias=="cross_lane" else 0
+                        assert got==before[:start]+expected+before[start+count*32:]
+                        assert ctx.bytes()==pub+secret and addr.bytes()==addresses
+                        if alias=="distinct": assert data.bytes()==inputs+b"\xa5"*32
+                        integer_checks+=count
+                        batch_records.append(dict(operation=operation,count=count,alias=alias,offset=offset,output=expected.hex()))
+    for case in range(12):
+        pub,secret=rng.randbytes(32),rng.randbytes(32)
+        index=case%5
+        signing=index if case%3!=0 else 0xffffffff
+        steps=[(0,7 if i<2 else 15,rng.randrange(8 if i<2 else 16))[case%3] for i in range(64)]
+        initial_leaf,initial_pk=rng.randbytes(32),rng.randbytes(32)
+        initial_sig=b"\xa5"*2048
+        expected=leaf(pub,secret,index,signing,steps,initial_leaf,initial_pk,initial_sig)
+        observed=[]
+        for module in (reference,lib):
+            ctx=Buffer(64,pub+secret,case%16)
+            step=Buffer(256,bytes((CT.c_uint32*64)(*steps)),case%16)
+            signature=Buffer(2048,initial_sig,case%16)
+            dest=Buffer(32,offset=case%16)
+            info=LeafInfo(CT.cast(signature.pointer,CT.c_void_p),signing,CT.cast(step.pointer,CT.c_void_p),
+                (CT.c_uint32*8).from_buffer_copy(initial_leaf),(CT.c_uint32*8).from_buffer_copy(initial_pk))
+            fn=module.wots_gen_leafx1
+            fn.argtypes,fn.restype=[CT.c_void_p,CT.c_void_p,CT.c_uint32,CT.c_void_p],None
+            fn(dest.pointer,ctx.pointer,index,CT.byref(info))
+            value=(dest.bytes(),signature.bytes(),bytes(info.leaf_addr),bytes(info.pk_addr))
+            assert value==expected[:4],case
+            assert ctx.bytes()==pub+secret and step.bytes()==bytes((CT.c_uint32*64)(*steps))
+            observed.append(value)
+        assert observed[0]==observed[1]
+        integer_checks+=64
+        records.append(dict(index=index,signing=signing,steps=steps,pub_seed=pub.hex(),sk_seed=secret.hex(),
+            leaf_address=initial_leaf.hex(),pk_address=initial_pk.hex(),
+            endpoints=expected[4].hex(),root=expected[0].hex(),signature=expected[1].hex(),
+            final_leaf_address=expected[2].hex(),final_pk_address=expected[3].hex()))
+    save(lane/("component-"+side+".json"),dict(status="PASS",integer_checks=integer_checks,
+        batch_records=batch_records,wots_records=records,compression_cases=128,
+        library=dict(path=str(target(name,side)),sha256=sha(target(name,side))),
+        scope="Independent integer SM3 feedforward: 128 four-lane compressions; 12 full 64-chain WOTS leaves with endpoint/root/capture/address parity; bounded batch counts 0..4, unaligned guards, in-place and cross-lane aliases, AAPCS64 preserved registers. Current baseline has no new batch entry points."))
+    print("COMPONENT PASS",name,side,integer_checks,flush=True)
+
+if __name__=="__main__": components(*sys.argv[1:])

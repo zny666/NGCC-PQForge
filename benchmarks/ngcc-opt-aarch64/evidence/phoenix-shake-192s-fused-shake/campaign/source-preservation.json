@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "changed_files": [
+    "implementation.json"
+  ],
+  "all_assembly_unchanged": true,
+  "all_glue_sources_unchanged": true,
+  "promotion_requires_profiles": [
+    "Phoenix-SHAKE-192s"
+  ],
+  "other_profile_overrides_unchanged": true,
+  "change": "Enable existing accepted fused SHAKE paths for one additional parameter, including the reference context reseeding behavior.",
+  "accepted_assembly_sha256": "0415136bdf92e700bb3a96eb97325c52c8f2be9791b7bb78fb860a7a9ef567c2"
+}

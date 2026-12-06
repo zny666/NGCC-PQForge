@@ -1,0 +1,34 @@
+[
+  {
+    "category": "hash",
+    "candidate_id": "hash-19",
+    "algorithm": "MoFang Hash Function",
+    "parameter": "MoFang-256",
+    "backend": "AArch64_Assembly",
+    "api": "reference",
+    "operation": "hash",
+    "samples": "90",
+    "mean_us": "0.148168",
+    "median_us": "0.147461",
+    "p95_us": "0.157854",
+    "stdev_us": "0.011684",
+    "min_us": "0.125328",
+    "max_us": "0.232262"
+  },
+  {
+    "category": "hash",
+    "candidate_id": "hash-19",
+    "algorithm": "MoFang Hash Function",
+    "parameter": "MoFang-256",
+    "backend": "AArch64_Assembly",
+    "api": "reference",
+    "operation": "end_to_end",
+    "samples": "90",
+    "mean_us": "0.148168",
+    "median_us": "0.147461",
+    "p95_us": "0.157854",
+    "stdev_us": "0.011684",
+    "min_us": "0.125328",
+    "max_us": "0.232262"
+  }
+]

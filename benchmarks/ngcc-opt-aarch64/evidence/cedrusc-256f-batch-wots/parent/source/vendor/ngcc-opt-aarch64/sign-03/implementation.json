@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "id": "sign-03",
+  "parameters": [
+    "CEDRUSC-160f",
+    "CEDRUSC-160s",
+    "CEDRUSC-256f",
+    "CEDRUSC-256s",
+    "CEDRUSC-384f",
+    "CEDRUSC-384s",
+    "CEDRUSC-512f",
+    "CEDRUSC-512s"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "CEDRUSC-160f": {
+      "replace": {
+        "src/CEDRUSC-160f/auxfunc.c": "glue/CEDRUSC-160f/auxfunc.c",
+        "src/CEDRUSC-160f/drng.c": "glue/CEDRUSC-160f/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CEDRUSC-160s": {
+      "replace": {
+        "src/CEDRUSC-160s/auxfunc.c": "glue/CEDRUSC-160s/auxfunc.c",
+        "src/CEDRUSC-160s/drng.c": "glue/CEDRUSC-160s/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CEDRUSC-256f": {
+      "replace": {
+        "src/CEDRUSC-256f/auxfunc.c": "glue/CEDRUSC-256f/auxfunc.c",
+        "src/CEDRUSC-256f/drng.c": "glue/CEDRUSC-256f/drng.c",
+        "src/CEDRUSC-256f/wotsx1.c": "private/256f/cedrusc_batch.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "private/256f"
+      ],
+      "defines": []
+    },
+    "CEDRUSC-256s": {
+      "replace": {
+        "src/CEDRUSC-256s/auxfunc.c": "glue/CEDRUSC-256s/auxfunc.c",
+        "src/CEDRUSC-256s/drng.c": "glue/CEDRUSC-256s/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CEDRUSC-384f": {
+      "replace": {
+        "src/CEDRUSC-384f/auxfunc.c": "glue/CEDRUSC-384f/auxfunc.c",
+        "src/CEDRUSC-384f/drng.c": "glue/CEDRUSC-384f/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CEDRUSC-384s": {
+      "replace": {
+        "src/CEDRUSC-384s/auxfunc.c": "glue/CEDRUSC-384s/auxfunc.c",
+        "src/CEDRUSC-384s/drng.c": "glue/CEDRUSC-384s/drng.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "CEDRUSC-512f": {
+      "replace": {
+        "src/CEDRUSC-512f/auxfunc.c": "glue/CEDRUSC-512f/auxfunc.c",
+        "src/CEDRUSC-512f/drng.c": "glue/CEDRUSC-512f/drng.c",
+        "src/CEDRUSC-512f/wotsx1.c": "private/512f/cedrusc_batch.c"
+      },
+      "add": [],
+      "include_dirs": [
+        "private/512f"
+      ],
+      "defines": []
+    },
+    "CEDRUSC-512s": {
+      "replace": {
+        "src/CEDRUSC-512s/auxfunc.c": "glue/CEDRUSC-512s/auxfunc.c",
+        "src/CEDRUSC-512s/drng.c": "glue/CEDRUSC-512s/drng.c",
+        "src/CEDRUSC-512s/wotsx1.c": "private/512s/cedrusc_batch.c",
+        "src/CEDRUSC-512s/fors.c": "private/512s/fors_candidate.c"
+      },
+      "add": [
+        "private/512s/xof_candidate.c"
+      ],
+      "include_dirs": [
+        "private/512s"
+      ],
+      "defines": [
+        "-DPQF_REFERENCE_FORS='\"../../../../ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-512s/fors.c\"'",
+        "-DPQF_XOF_DIAGNOSTIC_FILE='\"$(abspath ../../ngcc-opt-aarch64/sign-03/glue/CEDRUSC-512s)/../../../_shared/sm3/xof.h\"'"
+      ]
+    }
+  }
+}

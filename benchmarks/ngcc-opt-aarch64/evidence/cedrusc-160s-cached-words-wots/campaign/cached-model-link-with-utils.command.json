@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-dynamiclib",
+    "-DCEDRUSC_TEST_HOOKS",
+    "-I<repo>/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-160s",
+    "-I<cache>/pqforge-supervision/resume-optimization/cedrus160s-cached-words-draft",
+    "<cache>/pqforge-supervision/resume-optimization/cedrus160s-cached-words-draft/cedrusc_batch.c",
+    "<cache>/pqforge-supervision/resume-optimization/cedrus_partial_support.c",
+    "<repo>/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-160s/address.c",
+    "<repo>/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-160s/utils.c",
+    "<repo>/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-160s/auxfunc.c",
+    "<repo>/vendor/ngcc-opt-aarch64/sign-03/asm/sm3.S",
+    "-o",
+    "<cache>/pqforge-supervision/resume-optimization/cedrus160s-cached-words-draft/cached-model.dylib"
+  ],
+  "cwd": "<cache>/pqforge-supervision/resume-optimization/cedrus160s-cached-words-draft",
+  "native_limit": 4,
+  "jobs": 1
+}

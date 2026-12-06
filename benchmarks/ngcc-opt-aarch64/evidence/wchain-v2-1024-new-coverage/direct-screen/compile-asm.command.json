@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-dynamiclib",
+    "<cache>/pqforge-supervision/resume-optimization/wchain-v2-neon-screen-01/compression.S",
+    "-o",
+    "<cache>/pqforge-supervision/resume-optimization/wchain-v2-neon-screen-01/candidate.dylib"
+  ],
+  "cwd": "<cache>/pqforge-supervision/resume-optimization/wchain-v2-neon-screen-01",
+  "native_limit": 4,
+  "jobs": 1
+}

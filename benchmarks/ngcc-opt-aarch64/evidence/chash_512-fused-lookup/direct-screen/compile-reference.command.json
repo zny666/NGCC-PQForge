@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-dynamiclib",
+    "-I<repo>/vendor/ngcc/hash-03/C Hash/Implementations/Reference_Implementation/CHash_512",
+    "<cache>/pqforge-supervision/resume-optimization/chash-fused-screen-01/oracle.c",
+    "-o",
+    "<cache>/pqforge-supervision/resume-optimization/chash-fused-screen-01/oracle.dylib"
+  ],
+  "cwd": "<cache>/pqforge-supervision/resume-optimization/chash-fused-screen-01",
+  "native_limit": 4,
+  "jobs": 1
+}

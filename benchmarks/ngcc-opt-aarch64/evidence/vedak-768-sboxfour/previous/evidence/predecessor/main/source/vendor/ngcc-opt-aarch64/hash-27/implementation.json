@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "hash-27",
+  "parameters": [
+    "Vedak-512",
+    "Vedak-768",
+    "Vedak-1024"
+  ],
+  "required_features": [],
+  "assembly": [
+    "asm/sbox.S"
+  ],
+  "overrides": {
+    "Vedak-512": {
+      "replace": {
+        "src/Vedak-512/CryptHash_AlgorithmInstance.c": "glue/Vedak-512/CryptHash_AlgorithmInstance.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Vedak-768": {
+      "replace": {
+        "src/Vedak-768/CryptHash_AlgorithmInstance.c": "glue/Vedak-768/CryptHash_AlgorithmInstance.c"
+      },
+      "add": [
+        "asm/sbox768.S"
+      ],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Vedak-1024": {
+      "replace": {
+        "src/Vedak-1024/CryptHash_AlgorithmInstance.c": "glue/Vedak-1024/CryptHash_AlgorithmInstance.c"
+      },
+      "add": [
+        "asm/sbox1024.S"
+      ],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

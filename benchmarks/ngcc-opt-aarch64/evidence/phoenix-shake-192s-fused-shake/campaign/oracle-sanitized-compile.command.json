@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-march=armv8.4-a+crypto+sha3",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-DPQF_REQUIRE_CANDIDATE",
+    "-DPARAMS=phoenix-shake-192s",
+    "-I<repo>/vendor/ngcc/sign-19/Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SHAKE-192s",
+    "<cache>/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/oracle-c02r02.c",
+    "<cache>/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/abi.S",
+    "-o",
+    "<cache>/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/oracle-sanitized"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43",
+  "native_limit": 4,
+  "jobs": 1
+}

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "xcrun",
+    "--show-sdk-path"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/vedak768-breadth-r07",
+  "execution_argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "<cache>/pqforge-supervision/run_four_native.py",
+    "xcrun",
+    "--show-sdk-path"
+  ],
+  "jobs": 1,
+  "threads": 1,
+  "admission": "native"
+}

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-I<repo>/vendor/ngcc/api",
+    "<repo>/vendor/ngcc/api/ngcc_kat.c",
+    "<repo>/vendor/ngcc/api/drng.c",
+    "-o",
+    "<cache>/pqforge-arm-optimization/round2-resume/qsh-output-r113/ngcc_kat"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/qsh-output-r113",
+  "native_limit": 4,
+  "jobs": 1
+}

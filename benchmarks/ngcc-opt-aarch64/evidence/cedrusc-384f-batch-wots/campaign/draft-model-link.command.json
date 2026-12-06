@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-dynamiclib",
+    "-DCEDRUSC_TEST_HOOKS",
+    "-I<repo>/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-384f",
+    "-I<cache>/pqforge-supervision/resume-optimization/cedrus384f-draft",
+    "<cache>/pqforge-supervision/resume-optimization/cedrus384f-draft/cedrusc_batch.c",
+    "<cache>/pqforge-supervision/resume-optimization/cedrus384_constants.c",
+    "<repo>/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-384f/address.c",
+    "<repo>/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-384f/utils.c",
+    "<repo>/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-384f/auxfunc.c",
+    "<repo>/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-384f/hash_sm3.c",
+    "<repo>/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-384f/thash_sm3_simple.c",
+    "<repo>/vendor/ngcc-opt-aarch64/sign-03/asm/sm3.S",
+    "-o",
+    "<cache>/pqforge-supervision/resume-optimization/cedrus384f-draft/draft-model.dylib"
+  ],
+  "cwd": "<cache>/pqforge-supervision/resume-optimization/cedrus384f-draft",
+  "native_limit": 4,
+  "jobs": 1
+}

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "<cache>/pqforge-supervision/run_four_native.py",
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "<cache>/pqforge-arm-optimization/round2-resume/yuanyang2048-breadth-r12/api_check.py",
+    "<cache>/pqforge-arm-optimization/round2-resume/yuanyang2048-breadth-r12/candidate/build/modules/kem-40/lib/libyuanyang-2048.so",
+    "<cache>/pqforge-arm-optimization/round2-resume/yuanyang2048-breadth-r12/api-candidate.json"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/yuanyang2048-breadth-r12",
+  "native_limit": 4,
+  "jobs": 1
+}

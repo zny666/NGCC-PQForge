@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-I<cache>/pqforge-arm-optimization/round2-resume/resolved160s-breadth-r76/installed/project/vendor/ngcc/sign-21/Implementations/Reference_Implementation/ReSolveD-alpha-160s",
+    "<cache>/pqforge-arm-optimization/round2-resume/resolved160s-breadth-r76/candidate/project/vendor/ngcc-opt-aarch64/sign-21/tests/page_abi.c",
+    "<cache>/pqforge-arm-optimization/round2-resume/resolved160s-breadth-r76/candidate/project/vendor/ngcc-opt-aarch64/sign-21/tests/abi_probe.S",
+    "-o",
+    "<cache>/pqforge-arm-optimization/round2-resume/resolved160s-breadth-r76/page-abi"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/resolved160s-breadth-r76",
+  "native_limit": 4,
+  "jobs": 1
+}

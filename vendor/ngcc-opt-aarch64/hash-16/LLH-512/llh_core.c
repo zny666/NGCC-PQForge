@@ -183,7 +183,11 @@ static void llh_round(word_t *state, word_t rc)
 }
 
 extern void pqf_llh64(void *, const void *, unsigned);
-static void permutation(State *s) { pqf_llh64(s->row, RC, NR_DEFAULT); }
+static void permutation(State *s)
+{
+    for (int r = 0; r < NR_DEFAULT; r++)
+        llh_round(s->row, RC[r]);
+}
 
 static void xor_rate(State *s, const uint8_t *block)
 {
@@ -223,12 +227,26 @@ void hash_init(HashCtx *ctx, uint64_t msg_len_bits)
 
 void hash_absorb(HashCtx *ctx, const uint8_t *data, size_t len)
 {
-    for (size_t i = 0; i < len; i++) {
-        ctx->buf[ctx->buf_len++] = data[i];
+    if (ctx->buf_len != 0) {
+        size_t take = RATE_BYTES - ctx->buf_len;
+        if (take > len) take = len;
+        if (take) memcpy(ctx->buf + ctx->buf_len, data, take);
+        ctx->buf_len += take;
+        if (take) data += take;
+        len -= take;
         if (ctx->buf_len == RATE_BYTES) {
             hash_process_block(ctx, ctx->buf);
             ctx->buf_len = 0;
         }
+    }
+    while (len >= RATE_BYTES) {
+        hash_process_block(ctx, data);
+        data += RATE_BYTES;
+        len -= RATE_BYTES;
+    }
+    if (len) {
+        memcpy(ctx->buf + ctx->buf_len, data, len);
+        ctx->buf_len += len;
     }
 }
 
@@ -249,9 +267,22 @@ void hash_final(HashCtx *ctx, uint8_t *out)
 
 void hash(const uint8_t *msg, size_t msg_len, uint8_t *out)
 {
+    /* One-shot calls need the state but not the incremental input buffer. */
     HashCtx ctx;
-
-    hash_init(&ctx, (uint64_t)msg_len * 8ULL);
-    hash_absorb(&ctx, msg, msg_len);
-    hash_final(&ctx, out);
+    const uint64_t msg_len_bits = (uint64_t)msg_len * 8ULL;
+    memset(&ctx.state, 0, sizeof(ctx.state));
+    ctx.state.row[23] = msg_len_bits;
+    while (msg_len >= RATE_BYTES) {
+        hash_process_block(&ctx, msg);
+        msg += RATE_BYTES;
+        msg_len -= RATE_BYTES;
+    }
+    if (msg_len != 0) {
+        uint8_t final_block[RATE_BYTES];
+        memcpy(final_block, msg, msg_len);
+        memset(final_block + msg_len, 0xFF, RATE_BYTES - msg_len);
+        hash_process_block(&ctx, final_block);
+    }
+    permutation(&ctx.state);
+    squeeze_rate(&ctx.state, out);
 }

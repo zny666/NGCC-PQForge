@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "<repo>",
+    "archive",
+    "--format=tar",
+    "--output=<cache>/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/frozen.tar",
+    "ea101dff75507ee7dc2584d5d7c6372eac425ceb"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09",
+  "execution_argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "<cache>/pqforge-supervision/run_four_native.py",
+    "git",
+    "-C",
+    "<repo>",
+    "archive",
+    "--format=tar",
+    "--output=<cache>/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/frozen.tar",
+    "ea101dff75507ee7dc2584d5d7c6372eac425ceb"
+  ],
+  "jobs": 1,
+  "threads": 1,
+  "admission": "native"
+}

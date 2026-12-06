@@ -1,0 +1,6 @@
+{
+  "assertion": "assert bytes(sn).hex()==record[\"full_signature_buffer\"] and nl.value==record[\"signature_length\"]",
+  "reason": "Exact API fixture initializes output to A5; ABI fixture initialized output to zero. Variable signature tails retain that sentinel.",
+  "original_helper_sha256": "5a0fee111cdd119516df11390c1c145bbf5213cd5875faff9b5f0f9dd6cf42da",
+  "candidate_source_changed": false
+}

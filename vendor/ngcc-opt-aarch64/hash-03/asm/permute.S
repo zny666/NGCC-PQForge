@@ -66,6 +66,7 @@ SYM(pqf_chash_permute):
     movi v30.16b, #15
     adr x2, .Lsbox
     ldr q24, [x2]
+    adr x3, .Lfused_sboxes
     unpack 0,1,2,3,0
     unpack 4,5,6,7,32
     unpack 8,9,10,11,64
@@ -113,15 +114,36 @@ SYM(pqf_chash_permute):
     mix 21,1
     mix 22,2
     mix 23,3
-    rowconst 0,1,2,3,12
-    rowconst 4,5,6,7,9
-    rowconst 8,9,10,11,0
-    rowconst 12,13,14,15,8
-    rowconst 16,17,18,19,11
-    rowconst 20,21,22,23,2
-.irp r,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23
-    tbl v\r\().16b, {v24.16b}, v\r\().16b
-.endr
+    ldr q25, [x3, #0]
+    tbl v0.16b, {v25.16b}, v0.16b
+    tbl v1.16b, {v25.16b}, v1.16b
+    tbl v2.16b, {v25.16b}, v2.16b
+    tbl v3.16b, {v25.16b}, v3.16b
+    ldr q25, [x3, #16]
+    tbl v4.16b, {v25.16b}, v4.16b
+    tbl v5.16b, {v25.16b}, v5.16b
+    tbl v6.16b, {v25.16b}, v6.16b
+    tbl v7.16b, {v25.16b}, v7.16b
+    ldr q25, [x3, #32]
+    tbl v8.16b, {v25.16b}, v8.16b
+    tbl v9.16b, {v25.16b}, v9.16b
+    tbl v10.16b, {v25.16b}, v10.16b
+    tbl v11.16b, {v25.16b}, v11.16b
+    ldr q25, [x3, #48]
+    tbl v12.16b, {v25.16b}, v12.16b
+    tbl v13.16b, {v25.16b}, v13.16b
+    tbl v14.16b, {v25.16b}, v14.16b
+    tbl v15.16b, {v25.16b}, v15.16b
+    ldr q25, [x3, #64]
+    tbl v16.16b, {v25.16b}, v16.16b
+    tbl v17.16b, {v25.16b}, v17.16b
+    tbl v18.16b, {v25.16b}, v18.16b
+    tbl v19.16b, {v25.16b}, v19.16b
+    ldr q25, [x3, #80]
+    tbl v20.16b, {v25.16b}, v20.16b
+    tbl v21.16b, {v25.16b}, v21.16b
+    tbl v22.16b, {v25.16b}, v22.16b
+    tbl v23.16b, {v25.16b}, v23.16b
 .irp n,15,7,23,16
     linear 0,1,2,3,\n
     linear 4,5,6,7,\n
@@ -148,3 +170,12 @@ SYM(pqf_chash_permute):
 .p2align 4
 .Lsbox:
     .byte 1,4,0,12,3,2,5,11,10,8,6,15,7,9,13,14
+
+.p2align 4
+.Lfused_sboxes:
+    .byte 7,9,13,14,10,8,6,15,3,2,5,11,1,4,0,12
+    .byte 8,10,15,6,9,7,14,13,4,1,12,0,2,3,11,5
+    .byte 1,4,0,12,3,2,5,11,10,8,6,15,7,9,13,14
+    .byte 10,8,6,15,7,9,13,14,1,4,0,12,3,2,5,11
+    .byte 15,6,8,10,14,13,9,7,12,0,4,1,11,5,2,3
+    .byte 0,12,1,4,5,11,3,2,6,15,10,8,13,14,7,9

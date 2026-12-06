@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "hash-30",
+  "parameters": [
+    "ZC-DM-1280-512",
+    "ZC-DM-1280-768",
+    "ZC-DM-1280-1024",
+    "ZC-DM-1536-512",
+    "ZC-DM-1536-768",
+    "ZC-DM-1536-1024"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/permute.S",
+    "asm/rounds1536.S"
+  ],
+  "overrides": {
+    "ZC-DM-1280-512": {
+      "replace": {
+        "ZuD1280-plain.c": "glue/ZuD-1280/plain/ZuD1280-plain.c"
+      }
+    },
+    "ZC-DM-1280-768": {
+      "replace": {
+        "ZuD1280-plain.c": "glue/ZuD-1280/plain/ZuD1280-plain.c"
+      }
+    },
+    "ZC-DM-1280-1024": {
+      "replace": {
+        "ZuD1280-plain.c": "glue/ZuD-1280/plain/ZuD1280-plain.c"
+      }
+    },
+    "ZC-DM-1536-512": {
+      "replace": {
+        "ZuD1536-plain.c": "glue/1536/plain/ZuD1536-plain.c"
+      }
+    },
+    "ZC-DM-1536-768": {
+      "replace": {
+        "ZuD1536-plain.c": "glue/1536/plain/ZuD1536-plain.c"
+      }
+    },
+    "ZC-DM-1536-1024": {
+      "replace": {
+        "ZuD1536-plain.c": "glue/1536/plain/ZuD1536-plain.c"
+      }
+    }
+  },
+  "description": "ZC-DM-1280-512 scalar AArch64 twelve-round ZuD leaf; reference API and byte utilities preserved. 1536-bit coverage uses 24-lane register-resident NEON arithmetic; reference glue and sponge retained. Uses SHA3 BCAX/EOR3/XAR arithmetic. Banked row2 rho destinations and algebraic two-XAR theta. Fixed 6/12 rounds use 24-lane scalar register residency and renamed rho columns."
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "hash-16",
+  "parameters": [
+    "LLH-256",
+    "LLH-512",
+    "LLH-768",
+    "LLH-1024"
+  ],
+  "assembly": [
+    "asm/llh.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "overrides": {
+    "LLH-256": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "LLH-256/hash.c"
+      }
+    },
+    "LLH-512": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "LLH-512/hash.c"
+      }
+    },
+    "LLH-768": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "LLH-768/hash.c"
+      }
+    },
+    "LLH-1024": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "LLH-1024/hash.c"
+      }
+    }
+  }
+}

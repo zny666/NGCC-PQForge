@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-march=armv8.4-a+crypto+sha3",
+    "-DPARAMS=phoenix-shake-128f",
+    "-I<repo>/vendor/ngcc/sign-19/Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SHAKE-128f",
+    "<cache>/pqforge-arm-optimization/round2-resume/phoenix128f-breadth-r26/oracle-c02r02.c",
+    "<cache>/pqforge-arm-optimization/round2-resume/phoenix128f-breadth-r26/abi.S",
+    "-o",
+    "<cache>/pqforge-arm-optimization/round2-resume/phoenix128f-breadth-r26/oracle-installed"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/phoenix128f-breadth-r26",
+  "native_limit": 4,
+  "jobs": 1
+}

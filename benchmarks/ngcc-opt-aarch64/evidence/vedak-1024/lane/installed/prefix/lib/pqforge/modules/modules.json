@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+  "architecture": "arm64",
+  "selection": {
+    "schema": 1,
+    "candidates": [
+      {
+        "id": "hash-27",
+        "parameters": [
+          "Vedak-1024"
+        ],
+        "backends": [
+          "reference"
+        ]
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "hash-27",
+      "path": "hash-27/lib/libVedak-1024.so",
+      "sha256": "d604b918f06904044400aeafc801cc0bd0b6cb2e1aad421ea5f21a91a18eee74"
+    }
+  ]
+}

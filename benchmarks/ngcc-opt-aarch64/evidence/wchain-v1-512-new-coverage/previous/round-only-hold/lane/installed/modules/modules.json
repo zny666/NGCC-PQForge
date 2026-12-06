@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+  "architecture": "arm64",
+  "selection": {
+    "schema": 1,
+    "candidates": [
+      {
+        "id": "hash-34",
+        "parameters": [
+          "WChain-V1-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "hash-34",
+      "path": "hash-34/lib/libWChain-V1-512.so",
+      "sha256": "0c39507690a67f459cfbb3ed2b47ea2626d80a8959f858c82ba5970a8ccad35e"
+    }
+  ]
+}

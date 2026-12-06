@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-I<cache>/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/installed/project/vendor/ngcc/api",
+    "<cache>/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/installed/project/vendor/ngcc/api/ngcc_kat.c",
+    "<cache>/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/installed/project/vendor/ngcc/api/drng.c",
+    "-o",
+    "<cache>/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/ngcc_kat"
+  ],
+  "admission_argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-I<cache>/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/installed/project/vendor/ngcc/api",
+    "<cache>/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/installed/project/vendor/ngcc/api/ngcc_kat.c",
+    "<cache>/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/installed/project/vendor/ngcc/api/drng.c",
+    "-o",
+    "<cache>/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/ngcc_kat"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10"
+}

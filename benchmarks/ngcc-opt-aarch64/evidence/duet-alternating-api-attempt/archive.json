@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "decision": "HOLD",
+  "parameter": "Duet-512",
+  "identity": "hash-08",
+  "statistics": {
+    "wall": {
+      "statistics": {
+        "reference": {
+          "mean_ns": 1229.7962239583333,
+          "median_ns": 1233.5625
+        },
+        "current": {
+          "mean_ns": 703.1016927083333,
+          "median_ns": 692.626953125
+        },
+        "candidate": {
+          "mean_ns": 710.8306423611111,
+          "median_ns": 719.07421875
+        }
+      },
+      "reductions_percent": {
+        "reference": {
+          "mean_ns": 42.19931493421183,
+          "median_ns": 41.70751633986928
+        },
+        "current": {
+          "mean_ns": -1.0992648336553001,
+          "median_ns": -3.818399718011989
+        }
+      }
+    },
+    "cpu": {
+      "statistics": {
+        "reference": {
+          "mean_ns": 1229.5572916666667,
+          "median_ns": 1234.375
+        },
+        "current": {
+          "mean_ns": 704.296875,
+          "median_ns": 695.3125
+        },
+        "candidate": {
+          "mean_ns": 711.2847222222222,
+          "median_ns": 720.703125
+        }
+      },
+      "reductions_percent": {
+        "reference": {
+          "mean_ns": 42.15115252921036,
+          "median_ns": 41.61392405063291
+        },
+        "current": {
+          "mean_ns": -0.9921735379305963,
+          "median_ns": -3.6516853932584192
+        }
+      }
+    }
+  },
+  "selected_table_rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-08",
+      "algorithm": "Duet",
+      "parameter": "Duet-512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.686583",
+      "median_us": "0.684814",
+      "p95_us": "0.706163",
+      "stdev_us": "0.029794",
+      "min_us": "0.611328",
+      "max_us": "0.915039"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-08",
+      "algorithm": "Duet",
+      "parameter": "Duet-512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.686583",
+      "median_us": "0.684814",
+      "p95_us": "0.706163",
+      "stdev_us": "0.029794",
+      "min_us": "0.611328",
+      "max_us": "0.915039"
+    }
+  ],
+  "selected_source_sha256": {
+    "vendor/ngcc-opt-aarch64/hash-08/asm/duet.S": "5a2d1e80df5c1ba0ee0699224af078c7a88965495d6a4f72f1f14bb890a7163b"
+  },
+  "source_unchanged": true,
+  "table_unchanged": true,
+  "raw_records": 9,
+  "generated_kat_records_per_side": 4100,
+  "helper_sha256": "142e04bdb58cab54c16217b51ade1fd056ca89e9af6f06fa3dd6332c92a973ec"
+}

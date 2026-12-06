@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "method": "Ordinary O2 builder module staged for real unmodified project CMake installation; core targets actually built.",
+  "measured_reference": {
+    "path": "installed/build/modules/hash-27/lib/libVedak-1024.so",
+    "sha256": "d604b918f06904044400aeafc801cc0bd0b6cb2e1aad421ea5f21a91a18eee74"
+  },
+  "cmake_staged": {
+    "path": "installed/cmake/modules/hash-27/lib/libVedak-1024.so",
+    "sha256": "d604b918f06904044400aeafc801cc0bd0b6cb2e1aad421ea5f21a91a18eee74"
+  },
+  "cmake_installed": {
+    "path": "installed/prefix/lib/pqforge/modules/hash-27/lib/libVedak-1024.so",
+    "sha256": "d604b918f06904044400aeafc801cc0bd0b6cb2e1aad421ea5f21a91a18eee74"
+  },
+  "install_manifest": {
+    "path": "installed/cmake/install_manifest.txt",
+    "sha256": "99d1a092c04d8a7c4deb0cfeb88d78d8c0452cfc95c30e5b5681224d3bd4e5de"
+  },
+  "no_reference_rebuild_or_retime": true
+}

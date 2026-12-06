@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "changed_files": [
+    "implementation.json",
+    "asm/keccak.S"
+  ],
+  "enabled_profiles": [
+    "Phoenix-SHAKE-128f",
+    "Phoenix-SHAKE-192f",
+    "Phoenix-SHAKE-384f"
+  ],
+  "all_assembly_unchanged": false,
+  "all_glue_sources_unchanged": true,
+  "128f_context_reset_disabled": true,
+  "promotion_requires_profiles": [
+    "Phoenix-SHAKE-128f",
+    "Phoenix-SHAKE-192f",
+    "Phoenix-SHAKE-384f",
+    "Phoenix-SHAKE-256f"
+  ],
+  "compact_round_change": "Rho/pi alternating carry registers and chi preserving two lanes instead of five"
+}

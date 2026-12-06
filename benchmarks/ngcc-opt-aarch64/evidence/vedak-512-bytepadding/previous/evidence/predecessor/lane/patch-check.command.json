@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "<cache>/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/installed/project",
+    "apply",
+    "--check",
+    "<cache>/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/promotion.patch"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04",
+  "execution_argv": [
+    "/opt/homebrew/bin/python3.12",
+    "<cache>/pqforge-supervision/run_four_native.py",
+    "git",
+    "-C",
+    "<cache>/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/installed/project",
+    "apply",
+    "--check",
+    "<cache>/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/promotion.patch"
+  ],
+  "admission": "native",
+  "threads": 1,
+  "jobs": 1
+}

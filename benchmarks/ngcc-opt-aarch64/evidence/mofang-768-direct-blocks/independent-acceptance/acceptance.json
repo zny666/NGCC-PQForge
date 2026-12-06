@@ -1,0 +1,200 @@
+{
+  "status": "PASS",
+  "decision": "PROMOTE",
+  "parameter": "MoFang-768",
+  "audit_coordinator_sha256": "db65ace2a937e33d41f3d1201f96e36dcb45124ef3bb2f2d3945cbb42da61f6f",
+  "cohort_receipt_sha256": "999fe63d25f2e67f7efe8202a388324795ebb9a801e524b274f7adaac33da8be",
+  "dual_baseline_reductions_percent": {
+    "wall": {
+      "reference": [
+        54.546343095395166,
+        54.48381628864315
+      ],
+      "current": [
+        16.127486748812558,
+        15.415000000000001
+      ]
+    },
+    "cpu": {
+      "reference": [
+        54.15931804820694,
+        53.333333333333336
+      ],
+      "current": [
+        15.81646423751687,
+        14.634146341463417
+      ]
+    }
+  },
+  "runner_replay": [
+    {
+      "side": "reference",
+      "fingerprints": [
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11"
+      ]
+    },
+    {
+      "side": "current",
+      "fingerprints": [
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11"
+      ]
+    },
+    {
+      "side": "candidate",
+      "fingerprints": [
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11"
+      ]
+    },
+    {
+      "side": "parent",
+      "fingerprints": [
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11",
+        "c333f91ee408ce11"
+      ]
+    }
+  ],
+  "generated_kat_hashes": {
+    "KAT_2_12_MoFang_768.txt": "2c7bc77e074520fdadb4f9127894427871dc44f570f1ecd09e301cd1a5a35720",
+    "KAT_2_23_MoFang_768.txt": "8874ee8744e0698c1a2d1bb0ce131e92a9cd038ebe0fbaeee3d357afe6fac4a7"
+  },
+  "generated_kat_records_per_side": 4100,
+  "official_vectors_checked": false,
+  "compiler_receipts": {
+    "current": "cdefd0f0cbb5c246544d3b0363992a7ac5a14dd8f532debedbdfd9f14bd09f35",
+    "candidate": "3edfbc45b464c9292919b60da90167fc67de41d18b56968c27a1c52d88a2a68d",
+    "parent": "fd5cdcf7142f427dbbc206002b28481241101e848943a7eb9651241a6baab4f3"
+  },
+  "raw_sha256": {
+    "formal-reference-0": "cacdf645387ba4e39fe813b2a8291fc21ac1adbd8d41eaba2ff3ccccc970e0f0",
+    "formal-current-0": "65a00be45a5384cc65c6d65a0001859034fbdb63f43fbae22e23b13383e27eec",
+    "formal-candidate-0": "45c77571c38eea3de578e090dbfbb9db3ab9043130f42c448f2acea1304aef36",
+    "formal-candidate-1": "735c2489259f14bf7632677fd94b38472b4338117f795e3cebb422fbbfa63dff",
+    "formal-reference-1": "0cc9053dd75db1991af8767aec109500f0b36bc02e81bff53d4e0f9d6334141b",
+    "formal-current-1": "e107bf7f43a42c67384df9af12eaa5718c5adf7f417892a9a608cef94969ef87",
+    "formal-current-2": "e7814029bc4c13710d2db4ef6709a96e7907ceba9bd579e605c5f79ced09545d",
+    "formal-candidate-2": "9774e99263624bf9007f697d0cc118c1cbb8b3a0336744268badfc7994cbab98",
+    "formal-reference-2": "4fb843ffd4d8b59da8f7224e7a2924eaa2603f0179e5f1c23d8153431aa908cd"
+  },
+  "api_abi_verified": [
+    "current",
+    "candidate",
+    "parent"
+  ],
+  "publication_pending": true,
+  "remaining_release_gates": "Actual compiler dependency replay, reference flags/source closure, prior raw archival and staged actual-main verification."
+}

@@ -1,0 +1,15 @@
+src/yuanyang-1024/kem.c:31:9: warning: 'M_PI' macro redefined [-Wmacro-redefined]
+   31 | #define M_PI acos(-1)
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/math.h:741:9: note: previous definition is here
+  741 | #define M_PI        3.14159265358979323846264338327950288   /* pi             */
+      |         ^
+1 warning generated.
+src/yuanyang-1024/kem-keygen.c:29:9: warning: 'M_PI' macro redefined [-Wmacro-redefined]
+   29 | #define M_PI 3.14159265358979323846
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/math.h:741:9: note: previous definition is here
+  741 | #define M_PI        3.14159265358979323846264338327950288   /* pi             */
+      |         ^
+1 warning generated.
+ld: warning: -undefined error is deprecated

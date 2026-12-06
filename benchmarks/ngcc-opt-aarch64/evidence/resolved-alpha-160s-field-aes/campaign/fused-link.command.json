@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-march=armv8.2-a+crypto",
+    "-I<repo>/vendor/ngcc/sign-21/Implementations/Reference_Implementation/ReSolveD-alpha-160s",
+    "<cache>/pqforge-supervision/resume-optimization/resolved160s-draft/fields.c",
+    "<cache>/pqforge-supervision/resume-optimization/resolved160s-draft/enc.c",
+    "<cache>/pqforge-supervision/resume-optimization/resolved160s-draft/prg.c",
+    "<cache>/pqforge-supervision/resume-optimization/resolved160s-draft/tccr.c",
+    "<repo>/vendor/ngcc/sign-21/Implementations/Reference_Implementation/ReSolveD-alpha-160s/utils.c",
+    "-dynamiclib",
+    "-o",
+    "<cache>/pqforge-supervision/resume-optimization/resolved160s-draft/fused.dylib"
+  ],
+  "cwd": "<cache>/pqforge-supervision/resume-optimization/resolved160s-draft",
+  "native_limit": 4,
+  "jobs": 1
+}

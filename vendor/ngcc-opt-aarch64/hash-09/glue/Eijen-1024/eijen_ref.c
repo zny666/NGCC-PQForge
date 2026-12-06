@@ -194,40 +194,58 @@ int eijen_final(eijen_ctx *ctx, uint8_t *digest) {
     return eijen_final_partial(ctx, 0U, 0U, digest);
 }
 
-/* Hash a byte-aligned message in one call. */
-int eijen_hash(int digest_bits, const uint8_t *msg, size_t len, uint8_t *digest) {
+/* One-shot absorption initializes only the state; each final buffer byte
+   is written before use. Streaming entry points retain their exact behavior. */
+static int eijen_oneshot(int digest_bits, const uint8_t *msg, size_t len,
+                         unsigned int partial_bits, uint8_t partial_byte,
+                         uint8_t *digest) {
     eijen_ctx ctx;
-    if (eijen_init(&ctx, digest_bits) != 0) {
+    const eijen_config *cfg = eijen_get_config(digest_bits);
+    size_t rb;
+    int i, ds;
+    if (cfg == NULL || digest == NULL || (msg == NULL && len != 0U)) {
         return -1;
     }
-    if (eijen_update(&ctx, msg, len) != 0) {
-        return -1;
+    memset(ctx.state, 0, sizeof(ctx.state));
+    ctx.cfg = cfg;
+    rb = (size_t)cfg->rate_bytes;
+    while (len >= rb) {
+        eijen_absorb_block(&ctx, msg, 0);
+        msg += rb;
+        len -= rb;
     }
-    return eijen_final(&ctx, digest);
+    if (len != 0U) memcpy(ctx.buf, msg, len);
+    if (partial_bits == 0U) {
+        ctx.buf[len] = 0x01U;
+    } else {
+        uint8_t keep = (uint8_t)(0xffU << (8U - partial_bits));
+        uint8_t pad = (uint8_t)(0x80U >> partial_bits);
+        ctx.buf[len] = (uint8_t)((partial_byte & keep) | pad);
+    }
+    memset(ctx.buf + len + 1U, 0, rb - len - 1U);
+    eijen_absorb_block(&ctx, ctx.buf, 1);
+    ds = EIJEN_STATE_WORDS - cfg->digest_words;
+    for (i = 0; i < cfg->digest_words; i++) {
+        eijen_store64_le(digest + ((size_t)i * 8U), ctx.state[ds + i]);
+    }
+    return 0;
 }
 
-/* Hash a bit-length message using the API_CryptHash partial-byte convention. */
+int eijen_hash(int digest_bits, const uint8_t *msg, size_t len, uint8_t *digest) {
+    return eijen_oneshot(digest_bits, msg, len, 0U, 0U, digest);
+}
+
 int eijen_hash_bits(int digest_bits, const uint8_t *msg,
                     unsigned long long msg_len_bits, uint8_t *digest) {
-    eijen_ctx ctx;
     unsigned long long full_bytes = msg_len_bits / 8ULL;
     unsigned int partial_bits = (unsigned int)(msg_len_bits & 7ULL);
     uint8_t partial_byte = 0U;
-
-    if ((msg == NULL && msg_len_bits != 0ULL) || digest == NULL) {
+    if ((msg == NULL && msg_len_bits != 0ULL) || digest == NULL ||
+        full_bytes > (unsigned long long)((size_t)-1)) {
         return -1;
     }
-    if (full_bytes > (unsigned long long)((size_t)-1)) {
-        return -1;
-    }
-    if (eijen_init(&ctx, digest_bits) != 0) {
-        return -1;
-    }
-    if (eijen_update(&ctx, msg, (size_t)full_bytes) != 0) {
-        return -1;
-    }
-    if (partial_bits != 0U) {
-        partial_byte = msg[full_bytes];
-    }
-    return eijen_final_partial(&ctx, partial_byte, partial_bits, digest);
+    if (eijen_get_config(digest_bits) == NULL) return -1;
+    if (partial_bits != 0U) partial_byte = msg[full_bytes];
+    return eijen_oneshot(digest_bits, msg, (size_t)full_bytes,
+                         partial_bits, partial_byte, digest);
 }

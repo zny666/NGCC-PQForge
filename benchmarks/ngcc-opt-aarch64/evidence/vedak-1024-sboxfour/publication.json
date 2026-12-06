@@ -1,0 +1,177 @@
+{
+  "workflow": "hash-vedak-four-chain-sbox",
+  "state": "RELEASED",
+  "decision": "PROMOTE",
+  "candidate_id": "hash-27",
+  "parameter": "Vedak-1024",
+  "statistics": {
+    "wall": {
+      "reference": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 5.658752907986112,
+          "median_us": 5.7349453125,
+          "p95_us": 5.8561517578125,
+          "stdev_us": 0.18985894360414468,
+          "min_us": 5.1739921875,
+          "max_us": 6.03385546875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 5.658752907986112,
+          "median_us": 5.7349453125,
+          "p95_us": 5.8561517578125,
+          "stdev_us": 0.18985894360414468,
+          "min_us": 5.1739921875,
+          "max_us": 6.03385546875
+        }
+      },
+      "current": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 2.8108871527777777,
+          "median_us": 2.819173828125,
+          "p95_us": 2.964655859375,
+          "stdev_us": 0.11532525835704678,
+          "min_us": 2.5579453125,
+          "max_us": 3.22688671875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 2.8108871527777777,
+          "median_us": 2.819173828125,
+          "p95_us": 2.964655859375,
+          "stdev_us": 0.11532525835704678,
+          "min_us": 2.5579453125,
+          "max_us": 3.22688671875
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 2.5286276475694445,
+          "median_us": 2.5615234375,
+          "p95_us": 2.6776123046875,
+          "stdev_us": 0.09833358211965575,
+          "min_us": 2.31184765625,
+          "max_us": 2.73405078125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 2.5286276475694445,
+          "median_us": 2.5615234375,
+          "p95_us": 2.6776123046875,
+          "stdev_us": 0.09833358211965575,
+          "min_us": 2.31184765625,
+          "max_us": 2.73405078125
+        }
+      },
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 5.658752907986112,
+          "median_us": 5.7349453125,
+          "p95_us": 5.8561517578125,
+          "stdev_us": 0.18985894360414468,
+          "min_us": 5.1739921875,
+          "max_us": 6.03385546875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 5.658752907986112,
+          "median_us": 5.7349453125,
+          "p95_us": 5.8561517578125,
+          "stdev_us": 0.18985894360414468,
+          "min_us": 5.1739921875,
+          "max_us": 6.03385546875
+        }
+      }
+    },
+    "cpu": {
+      "reference": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 5.652126736111112,
+          "median_us": 5.734375,
+          "p95_us": 5.8384765625,
+          "stdev_us": 0.1886398459848223,
+          "min_us": 5.1796875,
+          "max_us": 5.984375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 5.652126736111112,
+          "median_us": 5.734375,
+          "p95_us": 5.8384765625,
+          "stdev_us": 0.1886398459848223,
+          "min_us": 5.1796875,
+          "max_us": 5.984375
+        }
+      },
+      "current": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 2.8061197916666667,
+          "median_us": 2.82421875,
+          "p95_us": 2.9291015625,
+          "stdev_us": 0.10673229734430063,
+          "min_us": 2.53515625,
+          "max_us": 3.1796875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 2.8061197916666667,
+          "median_us": 2.82421875,
+          "p95_us": 2.9291015625,
+          "stdev_us": 0.10673229734430063,
+          "min_us": 2.53515625,
+          "max_us": 3.1796875
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 2.5279947916666665,
+          "median_us": 2.5625,
+          "p95_us": 2.64453125,
+          "stdev_us": 0.09424292886109688,
+          "min_us": 2.31640625,
+          "max_us": 2.7109375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 2.5279947916666665,
+          "median_us": 2.5625,
+          "p95_us": 2.64453125,
+          "stdev_us": 0.09424292886109688,
+          "min_us": 2.31640625,
+          "max_us": 2.7109375
+        }
+      },
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 5.652126736111112,
+          "median_us": 5.734375,
+          "p95_us": 5.8384765625,
+          "stdev_us": 0.1886398459848223,
+          "min_us": 5.1796875,
+          "max_us": 5.984375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 5.652126736111112,
+          "median_us": 5.734375,
+          "p95_us": 5.8384765625,
+          "stdev_us": 0.1886398459848223,
+          "min_us": 5.1796875,
+          "max_us": 5.984375
+        }
+      }
+    }
+  },
+  "actual_main_verified": true,
+  "comparison_scope": "\u53c2\u8003\u5b9e\u73b0\u2192\u5f53\u524d\u4f18\u5316\u5b9e\u73b0\uff08\u540c\u6279\u6d4b\u91cf\uff09",
+  "incremental_scope": "\u51bb\u7ed3\u6b64\u524d\u6c47\u7f16\u5b9e\u73b0\u2192\u56db\u8def\u4ea4\u9519 S-box \u67e5\u8868",
+  "native_limit": 4
+}

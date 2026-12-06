@@ -1,0 +1,6 @@
+set(sc_levels "")
+set(sc_backends "")
+set(fr_levels "")
+set(fr_backends "")
+set(pqf_reference_candidates "hash-27")
+set(pqf_assembly_candidates "")

@@ -201,26 +201,20 @@ void MoFang_BC_2_DBL(uint64_t g[3][3], uint64_t h[3][3], uint64_t m[2][3][3], ui
 /// @param[in] output_len_bits The length of digest in BITS 
 /// @param[out] output The base address of digest
 int hash_MDPH(int output_len_bits, const unsigned char *input, uint64_t input_len_bits, unsigned char *output){ 
-    uint64_t padded_input_len_bits = ((input_len_bits + 1152) / 1152) * 1152;
-    uint64_t padded_bytes = padded_input_len_bits / 8;
-    unsigned char *padded_input = (unsigned char *)malloc(padded_bytes);
-    if (padded_input == NULL) {
-        return -1;
-    }
-    memset(padded_input, 0, padded_bytes);
-    uint64_t full_bytes = input_len_bits / 8;
-    int remaining_bits = input_len_bits % 8;
-    memcpy(padded_input, input, full_bytes);
-    if (remaining_bits > 0) {
-        unsigned char mask = 0xFF << (8 - remaining_bits);
-        padded_input[full_bytes] = input[full_bytes] & mask;
-        padded_input[full_bytes] |= (0x80 >> remaining_bits); 
-    } else {
-        if (full_bytes < padded_bytes) { 
-            padded_input[full_bytes] = 0x80;
-        }
-        
-    }
+    /* Absorb full input blocks directly. Retain the padded final key
+       throughout squeezing, including when output overlaps the input. */
+    const uint64_t full_blocks = input_len_bits / 1152;
+    const unsigned tail_bits = (unsigned)(input_len_bits % 1152);
+    const unsigned tail_bytes = tail_bits / 8;
+    const unsigned remaining_bits = tail_bits % 8;
+    unsigned char tail[144] = {0};
+    if (tail_bytes != 0)
+        memcpy(tail, input + full_blocks * 144, tail_bytes);
+    tail[tail_bytes] = (unsigned char)(0x80U >> remaining_bits);
+    if (remaining_bits != 0)
+        tail[tail_bytes] |= (unsigned char)(
+            input[full_blocks * 144 + tail_bytes] &
+            (0xFFU << (8 - remaining_bits)));
 
     uint64_t in_g[3][3] = {0};
     uint64_t in_h[3][3] = {0};
@@ -228,23 +222,24 @@ int hash_MDPH(int output_len_bits, const unsigned char *input, uint64_t input_le
     uint64_t out_g[3][3] = {0};
     uint64_t out_h[3][3] = {0};
     in_g[2][2] = 11;
-    uint64_t blocks = padded_input_len_bits / 1152;
+    const uint64_t blocks = full_blocks + 1;
     for (uint64_t t = 0; t < blocks; t++) {
+        const unsigned char *block = t == full_blocks ? tail : input + t * 144;
         if(t == blocks - 1){
             in_g[2][2] ^= 2;
         }
 #if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-        memcpy(in_m, padded_input + t * 144, sizeof(in_m));
+        memcpy(in_m, block, sizeof(in_m));
 #else
         memset(in_m, 0, sizeof(in_m));
         for (int i = 0; i < 3; i ++){
             for (int j = 0; j < 3; j ++){
                 for (int k = 7; k >= 0; k--){
                     in_m[0][i][j] <<=  8;
-                    in_m[0][i][j] |= padded_input[t*144 + (i * 3 + j) * 8 + k];
+                    in_m[0][i][j] |= block[(i * 3 + j) * 8 + k];
 
                     in_m[1][i][j] <<= 8;
-                    in_m[1][i][j] |= padded_input[t*144 + 72 + (i * 3 + j) * 8 + k];
+                    in_m[1][i][j] |= block[72 + (i * 3 + j) * 8 + k];
 
                 }
             }
@@ -271,7 +266,6 @@ int hash_MDPH(int output_len_bits, const unsigned char *input, uint64_t input_le
             output[64 + i * 8 + k] = (out_h[i/3][i%3] >> (8 * k)) & 0xFF;
         }
     }
-    free(padded_input);
     return 0;
 
 }
