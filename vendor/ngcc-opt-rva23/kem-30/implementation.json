@@ -10,7 +10,8 @@
   ],
   "assembly": [
     "asm/sm3.S",
-    "asm/ntt.S"
+    "asm/ntt.S",
+    "asm/polar.S"
   ],
   "required_features": [
     "v"
@@ -19,7 +20,8 @@
     "replace": {
       "/auxfunc.c": "auxfunc_rvv.c",
       "/drng.c": "drng_rvv.c",
-      "/ntt.c": "ntt_rvv.c"
+      "/ntt.c": "ntt_rvv.c",
+      "/polar.c": "polar_rvv.c"
     }
   }
 }
