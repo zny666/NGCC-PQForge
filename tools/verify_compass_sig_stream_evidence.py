@@ -70,7 +70,7 @@ def recompute(directory, identity, parameter):
     return result, hashes, fingerprints, "PROMOTE" if promote else "HOLD"
 
 
-def validate(directory):
+def validate(directory, workflow=WORKFLOW, previous_validator=None):
     d = Path(directory)
     manifest = load(d/"manifest.json")
     assert set(manifest) == {str(p.relative_to(d)) for p in d.rglob("*") if p.is_file() and p.name != "manifest.json"}
@@ -78,7 +78,7 @@ def validate(directory):
         assert not Path(rel).is_absolute() and ".." not in Path(rel).parts
         assert sha(d/rel) == value, rel
     pub = load(d/"publication.json")
-    assert (pub["workflow"], pub["state"], pub["decision"]) == (WORKFLOW, "RELEASED", "PROMOTE")
+    assert (pub["workflow"], pub["state"], pub["decision"]) == (workflow, "RELEASED", "PROMOTE")
     st, hashes, fp, decision = recompute(d/"raw", pub["candidate_id"], pub["parameter"])
     assert decision == "PROMOTE" and st == pub["statistics"]
     a = load(d/"acceptance.json")
@@ -120,6 +120,8 @@ def validate(directory):
         assert content == submitted and hashlib.sha256(content).hexdigest() == value
         counts = re.findall(rb"^Count = (\d+)$", content, re.M)
         assert counts == [str(i).encode() for i in range(a["submitted_kat_records"][name])]
+    if previous_validator is not None:
+        return previous_validator(d, pub)
     rows = load(d/"previous/table-rows.json")
     assert len(rows) == 4
     entry = next(r for r in load(d/"previous/results.json")["results"] if r["parameter"] == pub["parameter"])

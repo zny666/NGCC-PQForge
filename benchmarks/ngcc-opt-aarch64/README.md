@@ -15,18 +15,19 @@ PolarLAC 以 NEON 并行计算八个八系数点乘小块，保留整数转换�
 PolarLAC 译码优化的局部收益未达到完整 KEM 门槛，见[未采用记录](evidence/polarlac-minsum-attempt/README.md)。
 COMPASS-KEM 预解码候选在最终复测中未通过门槛，见[完整尝试记录](evidence/compass-predecode-attempt/README.md)。
 
-COMPASS-SIG 在矩阵采样时按需生成 SM3 输出，四组参数均通过独立整数模型、
-完整 API 与随机数状态对照、完整提交 KAT、二次构建和主仓库构建验证。
-每方 90 个样本，完整签名流程相对此前优化实现的耗时下降如下：
+COMPASS-SIG 在按需矩阵流基础上，用 NEON 转置四路 SM3 摘要并转换字节序。
+四组参数均通过独立整数模型、完整 API 与随机数状态对照、完整提交 KAT、
+二次构建和主仓库构建验证。主表采用独立复测结果，每方 90 个样本；
+完整签名流程相对此前采用实现的耗时下降如下：
 
 | 参数 | 平均耗时下降 | 中位数下降 | 完整证据 |
 |---|---:|---:|---|
-| COMPASS-SIG-128 | 37.99% | 40.16% | [源码、原始样本与验证](evidence/compass-sig-128-matrix-stream/README.md) |
-| COMPASS-SIG-256 | 47.08% | 48.84% | [源码、原始样本与验证](evidence/compass-sig-256-matrix-stream/README.md) |
-| COMPASS-SIG-384 | 5.09% | 3.82% | [源码、原始样本与验证](evidence/compass-sig-384-matrix-stream/README.md) |
-| COMPASS-SIG-512 | 7.10% | 6.81% | [源码、原始样本与验证](evidence/compass-sig-512-matrix-stream/README.md) |
+| COMPASS-SIG-128 | 3.72% | 4.39% | [源码、原始样本与验证](evidence/compass-sig-128-digest/README.md) |
+| COMPASS-SIG-256 | 4.63% | 5.10% | [源码、原始样本与验证](evidence/compass-sig-256-digest/README.md) |
+| COMPASS-SIG-384 | 2.44% | 2.59% | [源码、原始样本与验证](evidence/compass-sig-384-digest/README.md) |
+| COMPASS-SIG-512 | 3.85% | 3.49% | [源码、原始样本与验证](evidence/compass-sig-512-digest/README.md) |
 
-完整表核验结果与发布流程见[本轮证据](evidence/compass-sig-stream-cohort/README.md)。
+完整表核验结果与发布流程见[本轮证据](evidence/compass-digest-cohort/README.md)。
 Compass 最终乘加筛选与 PolarLAC 打包尝试的未采用结果见
 [后续尝试记录](evidence/focus-more-attempts/README.md)。
 PolarLAC-Star 的独立 CRT 分块打包完整试验见
@@ -54,16 +55,16 @@ Scloud+ 两次筛选、PolarLAC 三元采样、Compass 签名 NTT 层融合和�
 的中间尝试见[尝试记录](evidence/focus-experiments/README.md)，包含未采用结果及构建失败记录。
 Compass 签名后续矩阵乘加筛选见[完整测量记录](evidence/compass-accumulation-attempts/README.md)。
 
-COMPASS-KEM 四路 SM3 矩阵流已完成完整 KAT、独立协议与数学验证、
-流边界和计数器回绕检查、第二次构建及主代码树验证。
-相对本轮冻结当前实现，完整 KEM 平均耗时下降如下：
+COMPASS-KEM 在四路 SM3 矩阵流基础上，用 NEON 转置摘要并转换字节序。
+完整 KAT、独立协议与数学验证、流边界和计数器回绕检查、第二次构建
+及主代码树验证均通过。独立复测中，相对此前采用实现的完整 KEM 耗时下降如下：
 
-| 参数 | 平均耗时下降 | 完整证据 |
-|---|---:|---|
-| COMPASS-KEM-128 | 31.29% | [源码、原始样本与验证](evidence/compass-kem-128-matrix4/README.md) |
-| COMPASS-KEM-256 | 38.38% | [源码、原始样本与验证](evidence/compass-kem-256-matrix4/README.md) |
-| COMPASS-KEM-384 | 34.01% | [源码、原始样本与验证](evidence/compass-kem-384-matrix4/README.md) |
-| COMPASS-KEM-512 | 36.28% | [源码、原始样本与验证](evidence/compass-kem-512-matrix4/README.md) |
+| 参数 | 平均耗时下降 | 中位数下降 | 完整证据 |
+|---|---:|---:|---|
+| COMPASS-KEM-128 | 2.26% | 2.51% | [源码、原始样本与验证](evidence/compass-kem-128-digest/README.md) |
+| COMPASS-KEM-256 | 4.88% | 5.68% | [源码、原始样本与验证](evidence/compass-kem-256-digest/README.md) |
+| COMPASS-KEM-384 | 4.33% | 4.41% | [源码、原始样本与验证](evidence/compass-kem-384-digest/README.md) |
+| COMPASS-KEM-512 | 3.76% | 3.55% | [源码、原始样本与验证](evidence/compass-kem-512-digest/README.md) |
 
 对应 [vendor/ngcc-opt-aarch64](../../vendor/ngcc-opt-aarch64/) 的优化源码。[comparison.csv](comparison.csv) 当前包含 114 个候选、552 个参数、2168 行操作统计。常规测量为 30 个样本 × 3 个批次；部分长耗时档位（如 sign-12 的 Galas 512 位及若干慢速签名参数）按实测预算降为 5 个样本 × 1 个批次，`samples` 列如实反映。
 
