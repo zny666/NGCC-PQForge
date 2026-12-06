@@ -17,7 +17,8 @@
     "ZEN_128": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ZEN_128_ntt.c"
       },
       "include_dirs": [
         "."
@@ -26,7 +27,8 @@
     "ZEN_256": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ZEN_256_ntt.c"
       },
       "include_dirs": [
         "."
@@ -35,7 +37,8 @@
     "ZEN_512": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ZEN_512_ntt.c"
       },
       "include_dirs": [
         "."

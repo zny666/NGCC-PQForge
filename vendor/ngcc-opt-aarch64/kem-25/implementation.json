@@ -26,7 +26,8 @@
     "NEV_512_769_C_ICCS": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ntt_neon.c"
       },
       "include_dirs": [
         "."
@@ -35,7 +36,8 @@
     "NEV_1024_769_C_ICCS": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ntt_neon.c"
       },
       "include_dirs": [
         "."
@@ -44,7 +46,8 @@
     "NEV_2048_769_C_ICCS": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ntt_neon.c"
       },
       "include_dirs": [
         "."
@@ -53,7 +56,8 @@
     "NEV_512_1409_ICCS": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ntt_neon.c"
       },
       "include_dirs": [
         "."
@@ -62,7 +66,8 @@
     "NEV_1024_1409_ICCS": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ntt_neon.c"
       },
       "include_dirs": [
         "."
@@ -71,7 +76,8 @@
     "NEV_2048_1409_ICCS": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ntt_neon.c"
       },
       "include_dirs": [
         "."
@@ -80,7 +86,8 @@
     "NEV_512_3329_ICCS": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ntt_neon.c"
       },
       "include_dirs": [
         "."
@@ -89,7 +96,8 @@
     "NEV_1024_3329_ICCS": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ntt_neon.c"
       },
       "include_dirs": [
         "."
@@ -98,7 +106,8 @@
     "NEV_2048_3329_ICCS": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ntt_neon.c"
       },
       "include_dirs": [
         "."
@@ -107,7 +116,8 @@
     "NEV_512_769_ICCS": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ntt_neon.c"
       },
       "include_dirs": [
         "."
@@ -116,7 +126,8 @@
     "NEV_1024_769_ICCS": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ntt_neon.c"
       },
       "include_dirs": [
         "."
@@ -125,7 +136,8 @@
     "NEV_2048_769_ICCS": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "/ntt.c": "ntt_neon.c"
       },
       "include_dirs": [
         "."
