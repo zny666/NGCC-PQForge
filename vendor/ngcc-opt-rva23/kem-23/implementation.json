@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "kem-23",
+  "parameters": [
+    "Mito-1-128",
+    "Mito-1-256",
+    "Mito-1-512",
+    "Mito-1-E-128",
+    "Mito-1-E-256",
+    "Mito-1-E-512",
+    "Mito-2-E-128",
+    "Mito-2-E-256",
+    "Mito-2-E-512"
+  ],
+  "assembly": [
+    "asm/gf2.S"
+  ],
+  "required_features": [
+    "v",
+    "zvbc"
+  ],
+  "default": {
+    "replace": {
+      "/gf2x.c": "gf2x_rvv.c"
+    }
+  }
+}
