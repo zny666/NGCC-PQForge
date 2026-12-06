@@ -1,4 +1,21 @@
-# kem-01 Aigis-Enc+ — RVV 移植设计笔记（待实现）
+# kem-01 Aigis-Enc+ — RVV 移植设计笔记
+
+## 进度（2026-12-06）
+
+- **NTT/invNTT 内核已完成**（asm/ntt.S + gen_ntt.py 生成器，ntt_rvv.c 胶水）：
+  200 轮随机 fwd+inv 与参考逐位一致，canary 完好，模块 KAT/功能测试 PASS。
+  单独替换 NTT 端到端仅 **1.072×**（enc1，KAT pass）。
+- **gprof 画像（K3，-pg runner + -pg 模块，3000 样本）**：
+  KeccakF1600_StatePermute 37.9% + shake512 36.8% + sha3_128 23.0% ≈ **98% 为 Keccak/SHA3**；
+  polyvec_decompress9 1.15%、shake128 1.15%、NTT/poly ≈0。
+- **结论：主攻 RVV 4 路并行 Keccak-f1600**（e64 4 lane @VLEN256，zvbb vror；
+  θ=5 向量 XOR+旋转，ρ=逐 lane vror.vi，π=编译期寄存器重命名，χ=vnot/vand/vxor，ι=vxor.vx）。
+  25 state 向量 + 5 C 临时 + 2 scratch = 32 寄存器恰好放满。
+  4 路独立置换来源：shake512 采样多流、sha3_128 多消息、shake128 gen_a 矩阵元素——
+  需要批量化 fips202 胶水（参考 fips202x4.c 的 4 路接口可借鉴，但其 AVX2 实现被参考构建排除）。
+  该内核可复用于 sign-01（Aigis-Sig fips202）、sign-19 Phoenix 等。
+- 教训记录：生成器曾漏掉每层块指针复位（a2 未重置 a0）导致越界写——canary 差分测试定位；
+  RVV 掩码操作必须 mu 策略；vsub.vx/vadd.vx/vwmul.vx 不接受立即数。
 
 基线事实（K3 实测，benchmarks/data/rva23）：enc1 keygen/encaps/decaps ≈ 0.199/0.254/0.287 ms。
 aarch64 模板：`vendor/ngcc-opt-aarch64/kem-01/`（ntt_exact.S 287KB 生成式逐层代码、karatsuba.S、vector.S；glue ntt_asm.c/poly_asm.c；替换 /ntt.c /poly.c /kat_test/auxfunc.c /kat_test/drng.c）。
