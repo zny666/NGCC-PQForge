@@ -1,0 +1,321 @@
+{
+  "workflow": "kem-polarlac-quartic",
+  "state": "RELEASED",
+  "decision": "PROMOTE",
+  "candidate_id": "kem-30",
+  "parameter": "POLARLAC-256",
+  "statistics": {
+    "wall": {
+      "reference": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 37.614333333333335,
+          "median_us": 36.9375,
+          "p95_us": 44.247699999999995,
+          "stdev_us": 3.488655920957448,
+          "min_us": 33.084,
+          "max_us": 46.75
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 51.138400000000004,
+          "median_us": 49.896,
+          "p95_us": 59.791599999999995,
+          "stdev_us": 4.645363939492478,
+          "min_us": 44.542,
+          "max_us": 63.792
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 64.71668888888888,
+          "median_us": 63.396,
+          "p95_us": 75.62965,
+          "stdev_us": 6.3239992886816445,
+          "min_us": 55.459,
+          "max_us": 83.166
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 153.46942222222222,
+          "median_us": 150.4795,
+          "p95_us": 178.45925,
+          "stdev_us": 14.042446725711457,
+          "min_us": 133.459,
+          "max_us": 193.416
+        }
+      },
+      "current": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 25.729599999999998,
+          "median_us": 25.0625,
+          "p95_us": 30.614399999999996,
+          "stdev_us": 3.1437902330170635,
+          "min_us": 21.375,
+          "max_us": 34.125
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 32.12877777777778,
+          "median_us": 31.1875,
+          "p95_us": 38.97935,
+          "stdev_us": 4.070383582889968,
+          "min_us": 26.833,
+          "max_us": 41.75
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 46.1023,
+          "median_us": 44.6255,
+          "p95_us": 56.064550000000004,
+          "stdev_us": 5.6781595401081635,
+          "min_us": 38.417,
+          "max_us": 58.75
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 103.96067777777778,
+          "median_us": 101.292,
+          "p95_us": 125.76615,
+          "stdev_us": 12.603429151550474,
+          "min_us": 86.708,
+          "max_us": 131.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 22.398155555555558,
+          "median_us": 19.8335,
+          "p95_us": 28.42905,
+          "stdev_us": 4.848316930047196,
+          "min_us": 17.375,
+          "max_us": 52.167
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 26.973644444444446,
+          "median_us": 24.583,
+          "p95_us": 34.0625,
+          "stdev_us": 4.579466823661214,
+          "min_us": 20.583,
+          "max_us": 42.917
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 39.02314444444444,
+          "median_us": 36.062,
+          "p95_us": 48.88155,
+          "stdev_us": 5.8662684702814465,
+          "min_us": 29.417,
+          "max_us": 51.291
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 88.39494444444443,
+          "median_us": 80.688,
+          "p95_us": 112.36045,
+          "stdev_us": 13.779295217182632,
+          "min_us": 69.0,
+          "max_us": 116.958
+        }
+      },
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 25.729599999999998,
+          "median_us": 25.0625,
+          "p95_us": 30.614399999999996,
+          "stdev_us": 3.1437902330170635,
+          "min_us": 21.375,
+          "max_us": 34.125
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 32.12877777777778,
+          "median_us": 31.1875,
+          "p95_us": 38.97935,
+          "stdev_us": 4.070383582889968,
+          "min_us": 26.833,
+          "max_us": 41.75
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 46.1023,
+          "median_us": 44.6255,
+          "p95_us": 56.064550000000004,
+          "stdev_us": 5.6781595401081635,
+          "min_us": 38.417,
+          "max_us": 58.75
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 103.96067777777778,
+          "median_us": 101.292,
+          "p95_us": 125.76615,
+          "stdev_us": 12.603429151550474,
+          "min_us": 86.708,
+          "max_us": 131.0
+        }
+      }
+    },
+    "cpu": {
+      "reference": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 38.355555555555554,
+          "median_us": 38.0,
+          "p95_us": 45.55,
+          "stdev_us": 3.703357453644351,
+          "min_us": 33.0,
+          "max_us": 48.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 51.57777777777778,
+          "median_us": 50.0,
+          "p95_us": 61.55,
+          "stdev_us": 4.864403557738023,
+          "min_us": 45.0,
+          "max_us": 64.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 64.9,
+          "median_us": 63.5,
+          "p95_us": 76.0,
+          "stdev_us": 6.351236277071655,
+          "min_us": 55.0,
+          "max_us": 83.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 154.83333333333334,
+          "median_us": 152.0,
+          "p95_us": 181.2,
+          "stdev_us": 14.391984348349816,
+          "min_us": 135.0,
+          "max_us": 195.0
+        }
+      },
+      "current": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 26.53333333333333,
+          "median_us": 26.0,
+          "p95_us": 32.0,
+          "stdev_us": 3.208836115086457,
+          "min_us": 21.0,
+          "max_us": 35.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 32.455555555555556,
+          "median_us": 32.0,
+          "p95_us": 39.0,
+          "stdev_us": 4.056237009428096,
+          "min_us": 26.0,
+          "max_us": 42.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 46.27777777777778,
+          "median_us": 45.0,
+          "p95_us": 56.0,
+          "stdev_us": 5.769014048876103,
+          "min_us": 38.0,
+          "max_us": 59.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 105.26666666666667,
+          "median_us": 103.0,
+          "p95_us": 127.0,
+          "stdev_us": 12.70034945993591,
+          "min_us": 85.0,
+          "max_us": 133.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 23.144444444444446,
+          "median_us": 21.0,
+          "p95_us": 30.0,
+          "stdev_us": 4.9277045528116075,
+          "min_us": 17.0,
+          "max_us": 54.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 27.28888888888889,
+          "median_us": 25.0,
+          "p95_us": 35.099999999999994,
+          "stdev_us": 4.66217011832845,
+          "min_us": 21.0,
+          "max_us": 44.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 39.24444444444445,
+          "median_us": 36.0,
+          "p95_us": 49.55,
+          "stdev_us": 6.063912615196896,
+          "min_us": 29.0,
+          "max_us": 52.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 89.67777777777778,
+          "median_us": 82.0,
+          "p95_us": 112.55,
+          "stdev_us": 13.974155742444957,
+          "min_us": 70.0,
+          "max_us": 120.0
+        }
+      },
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 26.53333333333333,
+          "median_us": 26.0,
+          "p95_us": 32.0,
+          "stdev_us": 3.208836115086457,
+          "min_us": 21.0,
+          "max_us": 35.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 32.455555555555556,
+          "median_us": 32.0,
+          "p95_us": 39.0,
+          "stdev_us": 4.056237009428096,
+          "min_us": 26.0,
+          "max_us": 42.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 46.27777777777778,
+          "median_us": 45.0,
+          "p95_us": 56.0,
+          "stdev_us": 5.769014048876103,
+          "min_us": 38.0,
+          "max_us": 59.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 105.26666666666667,
+          "median_us": 103.0,
+          "p95_us": 127.0,
+          "stdev_us": 12.70034945993591,
+          "min_us": 85.0,
+          "max_us": 133.0
+        }
+      }
+    }
+  },
+  "actual_main_verified": true,
+  "comparison_scope": "\u6b64\u524d\u5b89\u88c5\u5b9e\u73b0\u2192\u516b\u5757\u5e76\u884c NEON \u56db\u6b21\u57fa\u4e58\u6cd5\uff08\u589e\u91cf\uff09",
+  "samples_per_side": 90,
+  "native_limit": 4
+}

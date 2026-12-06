@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "clang",
+    "-O3",
+    "-fwrapv",
+    "-UNDEBUG",
+    "-fsanitize=address,undefined",
+    "<cache>/pqforge-arm-optimization/round2-resume/focus-compass-norm-r204/512/test.c",
+    "-o",
+    "<cache>/pqforge-arm-optimization/round2-resume/focus-compass-norm-r204/512/sanitized"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/focus-compass-norm-r204/512",
+  "native_limit": 4,
+  "jobs": 1
+}

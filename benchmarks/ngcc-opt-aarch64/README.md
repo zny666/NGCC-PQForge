@@ -481,3 +481,17 @@ COMPASS-KEM 在四路 SM3 矩阵流基础上，用 NEON 转置摘要并转换字
 [Scloud+ SME 小输出乘法完整尝试](evidence/scloud-cs-sme-attempts/README.md)。
 
 [COMPASS-KEM-512 拒绝采样交付](evidence/compass-kem-rejection-cohort/README.md) · [完整测试与失败日志](evidence/compass-kem-rejection-attempts/README.md)。
+
+COMPASS-SIG-128 采用八系数 NEON 无穷范数检查，完整签名流程均值降低
+2.43%，中位数降低 4.29%；完整作者 KAT、整数数学、API、页面边界与 ABI、
+独立二次构建和实际仓库构建通过。
+[源码、两轮原始样本与验证](evidence/compass-sig-128-norm/README.md)。
+
+PolarLAC-256 采用八块并行 NEON 四次基乘法，完整 KEM 均值降低
+14.97%，中位数降低 20.34%；重叠输入沿用标量顺序。完整 API、随机数状态、
+整数模型、内存边界、ABI、二次构建和实际仓库构建通过。五侧生成 KAT 一致，
+作者向量的既有不匹配保留。
+[源码、两轮原始样本与验证](evidence/polarlac-256-quartic/README.md)。
+
+两项收益均相对于本轮之前的优化实现；主表采用独立确认测量，
+每侧 90 个样本、单线程。[范数与 Scloud+ 输出尝试完整记录](evidence/norm-squeeze-attempts/README.md)。
