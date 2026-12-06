@@ -473,3 +473,5 @@ COMPASS-KEM 在四路 SM3 矩阵流基础上，用 NEON 转置摘要并转换字
 [Vedak-768 四路交错 S-box 查表证据](evidence/vedak-768-sboxfour/README.md)。
 
 [Vedak-1024 四路交错 S-box 查表证据](evidence/vedak-1024-sboxfour/README.md)。
+
+[PolarLAC NTT 蝶形交付证据](evidence/polarlac-ntt-cohort/README.md)。

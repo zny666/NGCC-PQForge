@@ -46,7 +46,7 @@ def recompute(directory, identity, parameter):
         values["installed"] = values["current"]
     return st, hashes, fp, "PROMOTE" if passed else "HOLD"
 
-def validate(directory):
+def validate(directory, workflow=WORKFLOW, previous_validator=None):
     d = Path(directory)
     manifest = load(d / "manifest.json")
     assert set(manifest) == {str(p.relative_to(d)) for p in d.rglob("*") if p.is_file() and p.name != "manifest.json"}
@@ -54,7 +54,7 @@ def validate(directory):
         assert not Path(rel).is_absolute() and ".." not in Path(rel).parts
         assert sha(d / rel) == value
     pub, a = load(d / "publication.json"), load(d / "acceptance.json")
-    assert (pub["workflow"], pub["state"], pub["decision"]) == (WORKFLOW, "RELEASED", "PROMOTE")
+    assert (pub["workflow"], pub["state"], pub["decision"]) == (workflow, "RELEASED", "PROMOTE")
     st, hashes, fp, decision = recompute(d / "raw", pub["candidate_id"], pub["parameter"])
     assert decision == "PROMOTE" and pub["statistics"] == st
     assert a["status"] == "PASS" and a["actual_main_verified"]
@@ -87,7 +87,7 @@ def validate(directory):
         assert pw["module_sha256"] == a["modules"][side] and pw["abi"] and pw["partial_overlap"]
         assert load(d / side / "runner-abi.json")["fingerprints"] == fp
     model = load(d / "primitive/screen.json")
-    assert model["status"] == "PASS" and model["model_cases"] == 10240 and model["sanitizers"]
+    assert model["status"] == "PASS" and model["model_cases"] == (12288 if workflow == "kem-polarlac-ntt" else 10240) and model["sanitizers"]
     assert model["source_sha256"] == sha(d / "candidate/source" / ("vendor/ngcc-opt-aarch64/kem-30/glue/" + pub["parameter"] + "/ntt.c"))
     for tag in ("native", "sanitized"):
         assert load(d / "primitive" / ("test-" + tag + ".exit.json"))["exit"] == 0
@@ -98,6 +98,8 @@ def validate(directory):
             assert hashlib.sha256(content).hexdigest() == value
             assert re.findall(rb"^Count = (\d+)$", content, re.M) == [str(i).encode() for i in range(100)]
     assert a["generated_kat_records"] == 100 and "inherited" in a["kat_limitation"]
+    if previous_validator is not None:
+        return previous_validator(d, pub)
     rows = load(d / "previous/table-rows.json")
     previous = list(csv.DictReader((d / "previous/comparison.csv").open()))
     assert rows == [r for r in previous if r["candidate_id"] == "kem-30" and r["parameter"] == pub["parameter"]]

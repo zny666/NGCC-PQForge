@@ -56,3 +56,10 @@ Scloud+ 成对矩阵转置与 PolarLAC 八块并行点乘已写入当前采用�
 PolarLAC-512 与 512-Star 分别下降 10.45% 与 11.06%。
 主表采用独立复测的最终数据，完整验证及未采用记录见
 [本轮交付证据](evidence/transpose-pointwise-cohort/README.md)。
+
+PolarLAC 正逆 NTT 进一步采用八系数 NEON 蝶形，保留完整整数转换与根表语义。
+相对此前点乘优化版，512 与 512-Star 的完整 KEM 平均耗时分别再下降
+1.38%、2.47%，中位数分别下降 1.78%、2.11%。两轮完整流程测量、整数模型、
+页面边界、ABI、二次构建与实际主树验证均通过，最终数据直接替换主表。
+五侧完整生成 KAT 一致，参考实现原有作者向量不匹配仍存在。
+完整证据见[PolarLAC NTT 交付](evidence/polarlac-ntt-cohort/README.md)。

@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "clang",
+    "-O3",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-I<repo>/vendor/ngcc/kem-30/Implementations/Reference_Implementation/x86/POLARLAC-512-Star",
+    "-UNDEBUG",
+    "<cache>/pqforge-arm-optimization/round2-resume/focus-polarlac-ntt-r176/POLARLAC-512-Star/ntt.c",
+    "<cache>/pqforge-arm-optimization/round2-resume/focus-polarlac-ntt-r176/POLARLAC-512-Star/test.c",
+    "<cache>/pqforge-arm-optimization/round2-resume/focus-polarlac-ntt-r176/POLARLAC-512-Star/ref-native.o",
+    "-o",
+    "<cache>/pqforge-arm-optimization/round2-resume/focus-polarlac-ntt-r176/POLARLAC-512-Star/native"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/focus-polarlac-ntt-r176/POLARLAC-512-Star",
+  "native_limit": 4,
+  "jobs": 1
+}
