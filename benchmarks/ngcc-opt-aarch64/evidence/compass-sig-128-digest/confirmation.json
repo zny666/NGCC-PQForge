@@ -1,0 +1,362 @@
+{
+  "status": "PASS",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "reference": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 197.1824,
+          "median_us": 194.6045,
+          "p95_us": 213.99825,
+          "stdev_us": 9.535696625330374,
+          "min_us": 183.917,
+          "max_us": 219.666
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 398.8185222222222,
+          "median_us": 353.125,
+          "p95_us": 704.39375,
+          "stdev_us": 170.77008110718177,
+          "min_us": 245.833,
+          "max_us": 1117.417
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 191.06253333333333,
+          "median_us": 190.792,
+          "p95_us": 206.98969999999997,
+          "stdev_us": 9.980387496924356,
+          "min_us": 174.875,
+          "max_us": 223.084
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 787.0634555555555,
+          "median_us": 750.6875,
+          "p95_us": 1078.4401,
+          "stdev_us": 169.13400154708532,
+          "min_us": 607.583,
+          "max_us": 1512.292
+        }
+      },
+      "current": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 56.162444444444446,
+          "median_us": 55.416,
+          "p95_us": 62.51075,
+          "stdev_us": 3.2521232514999054,
+          "min_us": 51.916,
+          "max_us": 68.375
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 110.37503333333333,
+          "median_us": 95.6875,
+          "p95_us": 202.1212,
+          "stdev_us": 51.64374304976245,
+          "min_us": 64.459,
+          "max_us": 325.334
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 48.7624,
+          "median_us": 47.875,
+          "p95_us": 52.0503,
+          "stdev_us": 2.2694539599658095,
+          "min_us": 45.791,
+          "max_us": 60.083
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 215.2998777777778,
+          "median_us": 201.8545,
+          "p95_us": 306.16639999999995,
+          "stdev_us": 51.55573551236417,
+          "min_us": 166.167,
+          "max_us": 426.584
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 53.800022222222225,
+          "median_us": 53.188,
+          "p95_us": 58.69345,
+          "stdev_us": 2.924398595535164,
+          "min_us": 50.916,
+          "max_us": 70.709
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 107.28236666666668,
+          "median_us": 92.6045,
+          "p95_us": 198.60014999999999,
+          "stdev_us": 51.83734150951568,
+          "min_us": 61.583,
+          "max_us": 326.25
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 46.204699999999995,
+          "median_us": 45.5625,
+          "p95_us": 49.372699999999995,
+          "stdev_us": 1.9164395560283431,
+          "min_us": 43.417,
+          "max_us": 58.75
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 207.2870888888889,
+          "median_us": 193.0005,
+          "p95_us": 298.60425,
+          "stdev_us": 52.02799120172133,
+          "min_us": 156.958,
+          "max_us": 429.792
+        }
+      },
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 56.162444444444446,
+          "median_us": 55.416,
+          "p95_us": 62.51075,
+          "stdev_us": 3.2521232514999054,
+          "min_us": 51.916,
+          "max_us": 68.375
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 110.37503333333333,
+          "median_us": 95.6875,
+          "p95_us": 202.1212,
+          "stdev_us": 51.64374304976245,
+          "min_us": 64.459,
+          "max_us": 325.334
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 48.7624,
+          "median_us": 47.875,
+          "p95_us": 52.0503,
+          "stdev_us": 2.2694539599658095,
+          "min_us": 45.791,
+          "max_us": 60.083
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 215.2998777777778,
+          "median_us": 201.8545,
+          "p95_us": 306.16639999999995,
+          "stdev_us": 51.55573551236417,
+          "min_us": 166.167,
+          "max_us": 426.584
+        }
+      }
+    },
+    "cpu": {
+      "reference": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 197.4777777777778,
+          "median_us": 195.0,
+          "p95_us": 214.1,
+          "stdev_us": 9.122423019560934,
+          "min_us": 184.0,
+          "max_us": 216.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 397.87777777777774,
+          "median_us": 351.5,
+          "p95_us": 703.05,
+          "stdev_us": 170.5121055887517,
+          "min_us": 246.0,
+          "max_us": 1118.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 191.0222222222222,
+          "median_us": 190.5,
+          "p95_us": 204.0,
+          "stdev_us": 9.586950139839589,
+          "min_us": 176.0,
+          "max_us": 223.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 786.3777777777777,
+          "median_us": 749.0,
+          "p95_us": 1078.85,
+          "stdev_us": 169.09957028083645,
+          "min_us": 608.0,
+          "max_us": 1513.0
+        }
+      },
+      "current": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 56.822222222222216,
+          "median_us": 56.0,
+          "p95_us": 63.099999999999994,
+          "stdev_us": 2.912884117613794,
+          "min_us": 53.0,
+          "max_us": 65.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 110.34444444444443,
+          "median_us": 96.0,
+          "p95_us": 202.2,
+          "stdev_us": 51.46967277902614,
+          "min_us": 65.0,
+          "max_us": 322.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 48.9,
+          "median_us": 49.0,
+          "p95_us": 52.0,
+          "stdev_us": 1.9490706514886478,
+          "min_us": 46.0,
+          "max_us": 58.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 216.06666666666666,
+          "median_us": 204.5,
+          "p95_us": 308.24999999999994,
+          "stdev_us": 51.42809969464405,
+          "min_us": 167.0,
+          "max_us": 425.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 54.65555555555555,
+          "median_us": 54.0,
+          "p95_us": 59.55,
+          "stdev_us": 3.083705312109943,
+          "min_us": 51.0,
+          "max_us": 72.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 107.4,
+          "median_us": 93.0,
+          "p95_us": 198.55,
+          "stdev_us": 51.76411493984629,
+          "min_us": 61.0,
+          "max_us": 327.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 46.38888888888889,
+          "median_us": 46.0,
+          "p95_us": 49.55,
+          "stdev_us": 1.7969665103170396,
+          "min_us": 43.0,
+          "max_us": 56.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 208.44444444444443,
+          "median_us": 194.0,
+          "p95_us": 301.5,
+          "stdev_us": 52.072143367221116,
+          "min_us": 159.0,
+          "max_us": 431.0
+        }
+      },
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 56.822222222222216,
+          "median_us": 56.0,
+          "p95_us": 63.099999999999994,
+          "stdev_us": 2.912884117613794,
+          "min_us": 53.0,
+          "max_us": 65.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 110.34444444444443,
+          "median_us": 96.0,
+          "p95_us": 202.2,
+          "stdev_us": 51.46967277902614,
+          "min_us": 65.0,
+          "max_us": 322.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 48.9,
+          "median_us": 49.0,
+          "p95_us": 52.0,
+          "stdev_us": 1.9490706514886478,
+          "min_us": 46.0,
+          "max_us": 58.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 216.06666666666666,
+          "median_us": 204.5,
+          "p95_us": 308.24999999999994,
+          "stdev_us": 51.42809969464405,
+          "min_us": 167.0,
+          "max_us": 425.0
+        }
+      }
+    }
+  },
+  "raw_sha256": {
+    "formal-reference-0": "f192a5a523783465ae04be5cbf468b3442b392e96cb1b448e132fbc33257bb50",
+    "formal-reference-1": "5f3271e82d61917c1195e125f08668f02cecc1c3e6e77595b6563c8bf096abc4",
+    "formal-reference-2": "e5589af2c1b3576d8a216d44d033d4fd91921630f28c26a5d451cb4abff959f2",
+    "formal-current-0": "26bd0d69e2ffc65be25cf8162f57356195bcc81c9430a1a810467a1b86c1fbea",
+    "formal-current-1": "1dcf0fa96036f70369a55cb37363cb3cb6c9a1ac5a058c4167bcaec2cd103822",
+    "formal-current-2": "748bda3b5d4575ec734b894780444dc92d3c76ddbfa4c8a02af0964f6613b66a",
+    "formal-candidate-0": "3a026f8bc63f2d74fc2d73022c4f29a080d30d59ea3f8171ba1d78f3944f1953",
+    "formal-candidate-1": "2b8ca588de700dfd5067ec1123402ebcf466985f8857e0eb7956a6dfdf397cec",
+    "formal-candidate-2": "b57c22076336a951606f21befd7c7c6a5c980580275eb1d09d04da5ce2b9d98e"
+  },
+  "fingerprints": [
+    "3a9e18008fbd6a39",
+    "238e1ed51aead099",
+    "161c1cffca2f9798",
+    "40a2a44c5abb1be7",
+    "741f49a36bbb4453",
+    "cff09546f956cf45",
+    "a1ff6c5b99b96172",
+    "d959f650f8934cbc",
+    "50b2048a739a6367",
+    "23c5326d02cf375b",
+    "25a6c781b835b9d7",
+    "975002b51904d01d",
+    "1f9cfe0a51641b5a",
+    "7d1901c8d65a3573",
+    "544a705efca5c155",
+    "bb3b14674780dcee",
+    "4f82db6f35ee0697",
+    "f698981bdd5ad900",
+    "26c484959fab7858",
+    "6c87e0a749bcacd3",
+    "392f98f11e20f862",
+    "66edfed74d10b4ec",
+    "d37a5fc8227878d0",
+    "3c6eb002e77d3e58",
+    "1428bab8a9373809",
+    "f68fe9248c07b7e1",
+    "1ed3f22d4fa6cf7f",
+    "b88c1999e9d68357",
+    "a841b6b27089f0c6",
+    "8d5fcb95497168cb"
+  ],
+  "modules": {
+    "reference": "fc6b3a7ccb573ebb177b07ab3bde12d750110848864d6f9cdf0e4e94f78af9a6",
+    "current": "0dad235f0cc6a0e054b41195a51f00fb8e79956924c2f82bc4c57733048b4fd9",
+    "candidate": "96938a91d8745847b01b34f9fc501f80a3be14e530dde25be8fd489762f344e0"
+  }
+}

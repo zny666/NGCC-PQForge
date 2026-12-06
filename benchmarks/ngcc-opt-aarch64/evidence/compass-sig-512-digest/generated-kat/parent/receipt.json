@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "exit_code": 0,
+  "command": [
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-compass-digest-gates-r172/ngcc_kat",
+    "--out-dir",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-compass-digest-gates-r172/COMPASS-SIG-512/kat-parent/kat-generated",
+    "--kat-dir",
+    "Test_Vectors",
+    "--kat-sha",
+    "kat.sha256",
+    "--label",
+    "COMPASS-SIG-512",
+    "--timeout",
+    "0",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-compass-digest-gates-r172/parent/COMPASS-SIG-512/build/modules/sign-06/lib/libCOMPASS-SIG-512.so"
+  ],
+  "log_sha256": "d0caa67dbd07d0d4d30d63af1c839d052f3e6fd9d13833be56e820bc7d70bfe2",
+  "harness_sha256": "084f9e4dcc37311872ab62552072e3d02f9fc09e68a5c8de1a17a814837ac025",
+  "generated_sha256": {
+    "KAT_SIG_COMPASS-SIG-512.txt": "235dc0d0dd450c60995add2825f1de16260a321cf4d5ad56e10747771b73772b"
+  },
+  "module_sha256": "6f10b816f212db8051315fcaf2994a4481cef87c71f257d701d4aa4445deffb7"
+}

@@ -49,14 +49,14 @@ def recompute(directory,identity,parameter):
                 promote &= reduction>=1 if clock=="wall" else reduction>0
         values["installed"]=values["current"]
     return result,hashes,fingerprints,"PROMOTE" if promote else "HOLD"
-def validate(directory):
+def validate(directory, workflow=WORKFLOW, previous_validator=None):
     d=Path(directory);manifest=load(d/"manifest.json")
     assert set(manifest)=={str(p.relative_to(d)) for p in d.rglob("*") if p.is_file() and p.name!="manifest.json"}
     for rel,value in manifest.items():
         assert not Path(rel).is_absolute() and ".." not in Path(rel).parts
         assert sha(d/rel)==value,rel
     pub=load(d/"publication.json")
-    assert (pub["workflow"],pub["state"],pub["decision"])==(WORKFLOW,"RELEASED","PROMOTE")
+    assert (pub["workflow"],pub["state"],pub["decision"])==(workflow,"RELEASED","PROMOTE")
     stats,hashes,fp,decision=recompute(d/"raw",pub["candidate_id"],pub["parameter"])
     assert decision=="PROMOTE" and stats==pub["statistics"]
     a=load(d/"acceptance.json")
@@ -83,6 +83,8 @@ def validate(directory):
         assert kat["module_sha256"]==a["modules"][side]
         files={p.name:sha(p) for p in (d/"generated-kat"/side).glob("KAT_*.txt")}
         assert files==a["full_kat_sha256"]==kat["generated_sha256"]
+    if previous_validator is not None:
+        return previous_validator(d,pub)
     old=load(d/"previous/table-rows.json")
     assert len(old)==4
     rows={op:[] for op in OPS}

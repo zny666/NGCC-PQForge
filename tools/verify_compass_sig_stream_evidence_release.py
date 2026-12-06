@@ -11,9 +11,9 @@ def canonical(content):
     return hashlib.sha256(b"".join(line+b"\n" for line in lines if line)).hexdigest()
 
 
-def validate(directory):
+def validate(directory, workflow=WORKFLOW, previous_validator=None):
     d = Path(directory)
-    result = validate_samples(d)
+    result = validate_samples(d, workflow=workflow, previous_validator=previous_validator)
     a = load(d/"acceptance.json")
     assert a["submitted_kat_binding"] == "canonical-strict-manifest"
     assert sha(d/"submitted-kat/kat.sha256") == a["submitted_manifest_sha256"]

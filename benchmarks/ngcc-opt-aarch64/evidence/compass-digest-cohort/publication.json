@@ -1,0 +1,52 @@
+{
+  "state": "RELEASED",
+  "workflow": "compass-digest-cohort",
+  "profiles": [
+    {
+      "parameter": "COMPASS-KEM-128",
+      "path": "compass-kem-128-digest",
+      "manifest_sha256": "ebebd6070296591478524a957d2b488f08612eb02882973972d13d889dcd5480"
+    },
+    {
+      "parameter": "COMPASS-KEM-256",
+      "path": "compass-kem-256-digest",
+      "manifest_sha256": "5ebb6ac6ba5ecdfe90489903c2eacef7d9c737c9f780710692900cc72b42a4f2"
+    },
+    {
+      "parameter": "COMPASS-KEM-384",
+      "path": "compass-kem-384-digest",
+      "manifest_sha256": "97304c0ed11db8d351ef28022f0aa6d7df6f27a4e77b43ac441c57c212d83765"
+    },
+    {
+      "parameter": "COMPASS-KEM-512",
+      "path": "compass-kem-512-digest",
+      "manifest_sha256": "a0d240e77f49b5aeb7ea737d8ae3e951d67857e9778adff952ac37e6d451ca81"
+    },
+    {
+      "parameter": "COMPASS-SIG-128",
+      "path": "compass-sig-128-digest",
+      "manifest_sha256": "8fbf6cd5f7885e07c0a08a140d1053a65d167318a6e2dc58a97a0f0483542be3"
+    },
+    {
+      "parameter": "COMPASS-SIG-256",
+      "path": "compass-sig-256-digest",
+      "manifest_sha256": "beccb400f982eb79188bf9d8ab250db6068040231efc89762029717bece04cff"
+    },
+    {
+      "parameter": "COMPASS-SIG-384",
+      "path": "compass-sig-384-digest",
+      "manifest_sha256": "dfcd23aca9ba00912580482fe5d47f211323cc6414ac8f7e4f0c6ae477abb1f2"
+    },
+    {
+      "parameter": "COMPASS-SIG-512",
+      "path": "compass-sig-512-digest",
+      "manifest_sha256": "f42796a0895bfe579a4fe798081b624c529da76174d4bc796b78d578139a1e90"
+    }
+  ],
+  "comparison_sha256": "8b600ba277458edb1c5082b24201ea9420ab73bcd04667b1daf647e0369ca487",
+  "native_limit": 4,
+  "excluded": [
+    "UVW",
+    "UVW-KEM"
+  ]
+}
