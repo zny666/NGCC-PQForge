@@ -55,6 +55,9 @@
       },
       "include_dirs": [
         "."
+      ],
+      "defines": [
+        "-DPQF_AIGIS_SPARSE_UNROLL"
       ]
     }
   }

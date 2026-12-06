@@ -16,8 +16,11 @@
 
 | 算法参数 | 当前采用改动 | 均值下降 | 中位数下降 |
 |---|---|---:|---:|
+| Aigis-Enc+ Enc1 | 八路 NEON 正逆 NTT | 4.28% | 3.11% |
+| Aigis-Enc+ Enc2 | 八路 NEON 正逆 NTT | 5.52% | 5.71% |
+| Aigis-Enc+ Enc3 | 八路 NEON 正逆 NTT | 5.05% | 6.52% |
 | Aigis-Sig+ Sig2 | NEON 四路 SM3 转置 | 9.11% | 5.81% |
-| Aigis-Sig+ Sig3 | NEON 四路 SM3 转置 | 5.37% | 5.14% |
+| Aigis-Sig+ Sig3 | 稀疏累加循环展开 | 4.21% | 3.61% |
 | Scloud+ AES-128 | 限定行尾初始化 | 4.12% | 3.10% |
 | Scloud+ AES-192 | 限定行尾初始化 | 4.11% | 3.47% |
 | Scloud+ AES-256 | 限定行尾初始化 | 2.98% | 4.91% |

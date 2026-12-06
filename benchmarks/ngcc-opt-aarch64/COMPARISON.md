@@ -283,18 +283,18 @@
 
 | 候选 | 算法 | 参数 | 操作 | 均值 ms | 中位数 ms | N |
 |---|---|---|---|---:|---:|---:|
-| kem-01 | Aigis-Enc+ | Aigis-enc1 | decaps | 0.035709 | 0.033833 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc1 | encaps | 0.031979 | 0.031312 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc1 | end_to_end | 0.097017 | 0.094770 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc1 | keygen | 0.029329 | 0.028854 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc2 | decaps | 0.060581 | 0.059833 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc2 | encaps | 0.052525 | 0.052208 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc2 | end_to_end | 0.157705 | 0.158209 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc2 | keygen | 0.044599 | 0.043855 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc3 | decaps | 0.116650 | 0.115271 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc3 | encaps | 0.105825 | 0.103958 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc3 | end_to_end | 0.315158 | 0.311271 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc3 | keygen | 0.092683 | 0.090438 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc1 | decaps | 0.033373 | 0.031313 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc1 | encaps | 0.030694 | 0.028875 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc1 | end_to_end | 0.092365 | 0.088437 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc1 | keygen | 0.028299 | 0.026417 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc2 | decaps | 0.050490 | 0.048709 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc2 | encaps | 0.043826 | 0.041729 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc2 | end_to_end | 0.132311 | 0.126959 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc2 | keygen | 0.037995 | 0.035667 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc3 | decaps | 0.099381 | 0.095542 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc3 | encaps | 0.092086 | 0.086542 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc3 | end_to_end | 0.271806 | 0.259770 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc3 | keygen | 0.080338 | 0.076875 | 90 |
 | kem-02 | Amoeba | Amoeba128 | decaps | 0.031879 | 0.031563 | 90 |
 | kem-02 | Amoeba | Amoeba128 | encaps | 0.029241 | 0.028416 | 90 |
 | kem-02 | Amoeba | Amoeba128 | end_to_end | 0.081623 | 0.080208 | 90 |
@@ -1495,10 +1495,10 @@
 | sign-01 | Aigis-Sig+ | Aigis-sig2 | keygen | 0.197133 | 0.193604 | 90 |
 | sign-01 | Aigis-Sig+ | Aigis-sig2 | sign | 0.356219 | 0.317416 | 90 |
 | sign-01 | Aigis-Sig+ | Aigis-sig2 | verify | 0.185475 | 0.182854 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig3 | end_to_end | 2.024525 | 1.894542 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig3 | keygen | 0.529700 | 0.521145 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig3 | sign | 0.957780 | 0.831708 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig3 | verify | 0.537045 | 0.526396 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig3 | end_to_end | 1.916790 | 1.829479 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig3 | keygen | 0.511488 | 0.504229 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig3 | sign | 0.895444 | 0.803750 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig3 | verify | 0.509858 | 0.495646 | 90 |
 | sign-02 | BiT | BiT-128 | end_to_end | 0.199627 | 0.173833 | 90 |
 | sign-02 | BiT | BiT-128 | keygen | 0.040522 | 0.031625 | 90 |
 | sign-02 | BiT | BiT-128 | sign | 0.132794 | 0.095146 | 90 |

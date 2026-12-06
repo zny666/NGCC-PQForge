@@ -19,37 +19,40 @@
   "overrides": {
     "Aigis-enc1": {
       "replace": {
-        "/ntt.c": "ntt_asm.c",
+        "/ntt.c": "ntt_neon.c",
         "/poly.c": "poly_asm.c",
         "/kat_test/auxfunc.c": "auxfunc_asm.c",
         "/kat_test/drng.c": "drng_asm.c"
       },
       "include_dirs": [
-        ".", "retained"
+        ".",
+        "retained"
       ],
       "defines": []
     },
     "Aigis-enc2": {
       "replace": {
-        "/ntt.c": "ntt_asm.c",
+        "/ntt.c": "ntt_neon.c",
         "/poly.c": "poly_asm.c",
         "/kat_test/auxfunc.c": "auxfunc_asm.c",
         "/kat_test/drng.c": "drng_asm.c"
       },
       "include_dirs": [
-        ".", "retained"
+        ".",
+        "retained"
       ],
       "defines": []
     },
     "Aigis-enc3": {
       "replace": {
-        "/ntt.c": "ntt_asm.c",
+        "/ntt.c": "ntt_neon.c",
         "/poly.c": "poly_asm.c",
         "/kat_test/auxfunc.c": "auxfunc_asm.c",
         "/kat_test/drng.c": "drng_asm.c"
       },
       "include_dirs": [
-        ".", "retained"
+        ".",
+        "retained"
       ],
       "defines": []
     }
