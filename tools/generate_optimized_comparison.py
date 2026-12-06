@@ -3,6 +3,7 @@
 import csv
 from collections import Counter
 from pathlib import Path
+from check_evidence_size import check as check_evidence_size
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,5 +46,6 @@ def render(directory):
 
 
 if __name__ == "__main__":
+    check_evidence_size(ROOT)
     for target in ("aarch64", "rva23"):
         render(ROOT / f"benchmarks/ngcc-opt-{target}")

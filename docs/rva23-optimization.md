@@ -47,3 +47,5 @@ python3 tools/benchmark_rva23_optimization.py \
 亚微秒哈希可指定 `--hash-repetitions 512` 摊薄计时开销（K3 `CLOCK_MONOTONIC_RAW` 分辨率 1 ns）。基线和优化实现使用相同重复次数、消息和接口。KAT、消息篡改检查与确定性输出校验保持完整。
 
 归档工具 `tools/archive_rva23_optimization.py --evidence <确认目录> --output <工作区外缓存目录>` 用于保存本地验证材料。源码快照、模块二进制、完整 KAT 生成向量、日志、未采纳尝试和前序归档均留在工作区外。仓库发布当前采用源码、最终 `comparison.csv`（backend=RVA23_Assembly）与必要的环境和验证说明；展示表使用 `tools/generate_optimized_comparison.py` 生成。
+
+采用实现的精简证据可放在 `benchmarks/ngcc-opt-rva23/evidence/<候选 ID>/`，每算法目录总文件大小最多 100 KB（100,000 字节），所有参数和子目录合并计算。发布前执行 `python3 tools/check_evidence_size.py`，完整验证材料仍在工作区外缓存。

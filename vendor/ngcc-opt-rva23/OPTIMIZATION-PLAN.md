@@ -75,7 +75,7 @@
 - kex-02/03/05/09：KEM 组合协议壳，优化应落在底层 KEM。
 - 亚毫秒轻量级（kem-08/09/13 等）：ROI 低，后置。
 
-## 4. 单候选标准工作流（7 步，每候选一个 git 提交含完整证据）
+## 4. 单候选标准工作流（7 步，提交采用源码与精简证据）
 
 1. **基线画像**：K3 原生 reference 构建；perf record（权限允许时）或计时分解定位热点；`performance.py baseline --id <id> --parameter <p> --samples 30` 留基线。
 2. **内核设计**：对照 aarch64 asm 模板 + jdk-pqc RVV 经验（Montgomery 5 指令归约、逐层"连续 vs gather"生成期决策、字节平面避免非对齐访存、寄存器别名显式独立 tmp）。
@@ -94,6 +94,7 @@
    **指令数少 ≠ 更快**：perf stat cycles/instructions 验 CPI（array-hash 教训：指令 0.72× 但 CPI 1.38→1.93 净负收益）。
    <2.5× 时迭代或如实记负结果。
 7. **发布**：仓库保留采用的 overlay 源码、最终 `COMPARISON.md` + `comparison.csv`（backend=RVA23_Assembly）及 K3/工具链/ISA/VLEN 条件说明。
+   精简证据按 `evidence/<候选 ID>/` 组织，每算法总文件大小最多 100 KB（100,000 字节，所有参数和子目录合计），通过 `tools/check_evidence_size.py` 后发布。
    原始样本、完整 KAT、源码与二进制快照、逐命令收据、未采纳尝试和前序归档保存在工作区外缓存；参考结果 `benchmarks/ngcc/rva23/` 独立保存。
 
 ## 5. 风险与对策
