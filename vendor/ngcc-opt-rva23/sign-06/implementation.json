@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "sign-06",
+  "parameters": [
+    "COMPASS-SIG-128",
+    "COMPASS-SIG-256",
+    "COMPASS-SIG-384",
+    "COMPASS-SIG-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v"
+  ],
+  "default": {
+    "replace": {
+      "/auxfunc.c": "auxfunc_rvv.c",
+      "/drng.c": "drng_rvv.c"
+    }
+  }
+}

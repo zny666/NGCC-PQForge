@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "kem-11",
+  "parameters": [
+    "COMPASS-KEM-128",
+    "COMPASS-KEM-256",
+    "COMPASS-KEM-384",
+    "COMPASS-KEM-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v"
+  ],
+  "default": {
+    "replace": {
+      "/auxfunc.c": "auxfunc_rvv.c",
+      "/drng.c": "drng_rvv.c"
+    }
+  }
+}
