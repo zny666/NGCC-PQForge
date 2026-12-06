@@ -57,7 +57,7 @@
   "overrides": {
     "Scloudplus-128-AES-packed10": {
       "replace": {
-        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/matrix_reference.c": "matrix_rowpad_asm.c",
         "ref/pack_reference.c": "neon/pack_neon.c",
         "ref/aes_reference.c": "aes_asm_support.c",
         "common/hash_aes_shake.c": "hash_asm.c"
@@ -76,7 +76,7 @@
     },
     "Scloudplus-192-AES-packed10": {
       "replace": {
-        "ref/matrix_reference.c": "matrix_asm.c",
+        "ref/matrix_reference.c": "matrix_rowpad_asm.c",
         "ref/pack_reference.c": "neon/pack_neon.c",
         "ref/aes_reference.c": "aes_asm_support.c",
         "common/hash_aes_shake.c": "hash_fused.c"

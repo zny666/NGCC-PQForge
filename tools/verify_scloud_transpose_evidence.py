@@ -7,7 +7,7 @@ from verify_scloud_fused_evidence import sha, load, recompute
 
 WORKFLOW = "kem-scloud-pair-transpose"
 
-def validate(directory):
+def validate(directory, workflow=WORKFLOW, model_validator=None):
     d = Path(directory)
     manifest = load(d / "manifest.json")
     assert set(manifest) == {
@@ -17,7 +17,7 @@ def validate(directory):
         assert not Path(rel).is_absolute() and ".." not in Path(rel).parts
         assert sha(d / rel) == value, rel
     pub, a = load(d / "publication.json"), load(d / "acceptance.json")
-    assert (pub["workflow"], pub["state"], pub["decision"]) == (WORKFLOW, "RELEASED", "PROMOTE")
+    assert (pub["workflow"], pub["state"], pub["decision"]) == (workflow, "RELEASED", "PROMOTE")
     st, hashes, fp, decision = recompute(d / "raw", pub["candidate_id"], pub["parameter"])
     assert decision == "PROMOTE" and pub["statistics"] == st
     assert a["status"] == "PASS" and a["actual_main_verified"]
@@ -54,9 +54,12 @@ def validate(directory):
         assert bridge["status"] == "PASS" and bridge["module_sha256"] == a["modules"][side]
         assert bridge["checks"] == 11267 and bridge["independent_hashlib"]
         assert bridge["exact_page_bounds"] and bridge["overlap_copy_order"] and bridge["abi"]
-    model = load(d / "pair-model.json")
-    assert model["status"] == "PASS" and model["cases"] == 2640 and model["sanitizers"]
-    assert model["candidate_matrix_sha256"] == sha(d / "candidate/source/vendor/ngcc-opt-aarch64/kem-35/matrix_asm.c")
+    if model_validator is None:
+        model = load(d / "pair-model.json")
+        assert model["status"] == "PASS" and model["cases"] == 2640 and model["sanitizers"]
+        assert model["candidate_matrix_sha256"] == sha(d / "candidate/source/vendor/ngcc-opt-aarch64/kem-35/matrix_asm.c")
+    else:
+        model_validator(d)
     for side in ("reference", "current", "candidate", "parent", "main"):
         kat = load(d / "generated-kat" / side / "receipt.json")
         assert kat["status"] == "pass" and kat["exit_code"] == 0

@@ -76,3 +76,12 @@ COMPASS-KEM-512 使用八系数 NEON 拒绝采样，完整流程平均耗时进�
 二次构建与实际主树核验均通过。保留首轮和此前摘要转置的完整证据。
 384 在选择性测试中位数回退，继续使用原实现。
 [完整交付证据](evidence/compass-kem-rejection-cohort/README.md)。
+
+Scloud+ AES-128/192 采用限定行尾初始化，完整 KEM 均值进一步下降
+4.12%、4.11%，中位数下降 3.10%、3.47%。首轮、独立第二轮及最终
+两参数配置均达门槛，完整作者 KAT、密钥与 RNG 回放、页面与 ABI、
+干净构建、编译依赖及实际仓库构建通过。主表直接替换为最终配置数据。
+[AES-128](evidence/scloudplus-128-aes-packed10-rowpad/README.md) ·
+[AES-192](evidence/scloudplus-192-aes-packed10-rowpad/README.md)。
+SHAKE 第二轮和 COMPASS 舍入半差完整 KEM 的未采用结果见
+[源码及全部样本](evidence/rowpad-roundhalf-attempts/README.md)。

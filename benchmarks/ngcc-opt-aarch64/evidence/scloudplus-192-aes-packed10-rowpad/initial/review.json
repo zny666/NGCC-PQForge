@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "statistics": {
+        "reference": {
+          "mean_ns": 10672506.922222223,
+          "median_ns": 10434687.5
+        },
+        "current": {
+          "mean_ns": 689764.7555555556,
+          "median_ns": 691979.5
+        },
+        "candidate": {
+          "mean_ns": 667756.3333333334,
+          "median_ns": 667937.0
+        }
+      },
+      "reductions_percent": {
+        "reference": {
+          "mean_ns": 93.74321011736299,
+          "median_ns": 93.59887873978018
+        },
+        "current": {
+          "mean_ns": 3.1907142319117177,
+          "median_ns": 3.4744526391316533
+        }
+      }
+    },
+    "cpu": {
+      "statistics": {
+        "reference": {
+          "mean_ns": 10602466.666666666,
+          "median_ns": 10411500.0
+        },
+        "current": {
+          "mean_ns": 690133.3333333334,
+          "median_ns": 693000.0
+        },
+        "candidate": {
+          "mean_ns": 667100.0,
+          "median_ns": 669000.0
+        }
+      },
+      "reductions_percent": {
+        "reference": {
+          "mean_ns": 93.70806793387703,
+          "median_ns": 93.57441290880276
+        },
+        "current": {
+          "mean_ns": 3.337519319938187,
+          "median_ns": 3.463203463203468
+        }
+      }
+    }
+  },
+  "raw_sha256": {
+    "formal-reference-0": "79050348be722c045aa1d58d8452e22f186b34af498b037bbee57c2d4ff76ab4",
+    "formal-current-0": "415a9eb60992404fb674fe6812911c4b0683a3bce6f7ae15ea804b5e8d93afbc",
+    "formal-candidate-0": "62fb9335bb2fc2c2f5315f60bd24a0e1ef57423e43f52b2d665352637a7046b3",
+    "formal-candidate-1": "9b6d521e8627c61ac43476d0daf82d1eca64f24566abdc0c143baac6c9990b55",
+    "formal-reference-1": "01e37a5d3d1a8ca04d4cc4057d32dba82cb28d6c661256e0dba90734d12d85fd",
+    "formal-current-1": "cc202c004504a537f7677346ae51fe80202dda0594e7fff2e5659b615865ca97",
+    "formal-current-2": "31cd071558ccab5b3857b9573e6e4fe422a9fdf6b1e138a9628475575c71ab77",
+    "formal-candidate-2": "68375d5d2c323ce7af37d17c509fab11188b18d1d9cd012bc6bb10ee56b8e08f",
+    "formal-reference-2": "a3687c9e54642f85521e95cabcaeb6f0c9f46a49a642d586bedf367c1a61253b"
+  },
+  "publication_pending": true
+}

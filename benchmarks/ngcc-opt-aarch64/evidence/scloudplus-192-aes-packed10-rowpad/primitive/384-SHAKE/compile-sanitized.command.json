@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "clang",
+    "-O3",
+    "-UNDEBUG",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "<cache>/pqforge-arm-optimization/round2-resume/focus-scloud-rowpad-r228/384-SHAKE/test.c",
+    "-o",
+    "<cache>/pqforge-arm-optimization/round2-resume/focus-scloud-rowpad-r228/384-SHAKE/sanitized"
+  ],
+  "cwd": "<cache>/pqforge-arm-optimization/round2-resume/focus-scloud-rowpad-r228/384-SHAKE",
+  "native_limit": 4,
+  "jobs": 1
+}
