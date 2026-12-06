@@ -1,0 +1,53 @@
+{
+  "state": "RELEASED",
+  "workflow": "scloud-fused-cohort",
+  "profiles": [
+    {
+      "parameter": "Scloudplus-128-SHAKE-packed10",
+      "path": "scloudplus-128-shake-packed10-fused-squeeze",
+      "manifest_sha256": "3389dd53e66a535388482491e3ce638071382ceec9c9b6ca253143b04180e759"
+    },
+    {
+      "parameter": "Scloudplus-192-AES-packed10",
+      "path": "scloudplus-192-aes-packed10-fused-squeeze",
+      "manifest_sha256": "6b8aa79877620990c546c0a4d09fdd233732f6e5beb07a0d20140cb4a3af6bae"
+    },
+    {
+      "parameter": "Scloudplus-192-SHAKE-packed10",
+      "path": "scloudplus-192-shake-packed10-fused-squeeze",
+      "manifest_sha256": "9308055db68eae1ce174029c9cbd9c91d6291d4317313107f9780be487d560d3"
+    },
+    {
+      "parameter": "Scloudplus-256-AES-packed10",
+      "path": "scloudplus-256-aes-packed10-fused-squeeze",
+      "manifest_sha256": "27da310459b53600bc817d8eca732dc34b0882a81fed9b4c5204e1adc40bc5e3"
+    },
+    {
+      "parameter": "Scloudplus-256-SHAKE-packed10",
+      "path": "scloudplus-256-shake-packed10-fused-squeeze",
+      "manifest_sha256": "e0d2fef12e0dfaefa62d10ca2eaeaade1099ab689a02e938c74f384bc220ccbe"
+    },
+    {
+      "parameter": "Scloudplus-384-AES-packed10",
+      "path": "scloudplus-384-aes-packed10-fused-squeeze",
+      "manifest_sha256": "36acda1db0728f5e2e64a0b52cb687f2f7d48fc136848361db2ead9fe847f39a"
+    },
+    {
+      "parameter": "Scloudplus-384-SHAKE-packed10",
+      "path": "scloudplus-384-shake-packed10-fused-squeeze",
+      "manifest_sha256": "e94769584160b551d2d18a8709e12e7322af33e2f0e8421430a356dca0ed8713"
+    },
+    {
+      "parameter": "Scloudplus-512-SHAKE-packed10",
+      "path": "scloudplus-512-shake-packed10-fused-squeeze",
+      "manifest_sha256": "04c621fa4023c7ed3144fea20125b470cf78cb2ee2eb3dc41f8f418a2cd4b7e2"
+    }
+  ],
+  "comparison_sha256": "6ddff9c2e6cc1061e9dd4feba09ca90f16f311f2e9617170100c1dfb2be32dab",
+  "native_limit": 4,
+  "excluded": [
+    "UVW",
+    "UVW-KEM"
+  ],
+  "package_correction": "Submitted Scloud KAT contains all ten records, numbered 0..9; final audit requires exact equality with archived submitted bytes."
+}
