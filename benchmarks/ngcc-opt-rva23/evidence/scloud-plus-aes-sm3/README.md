@@ -5,7 +5,7 @@
 - **实测平台**：SpacemiT K3（k3-p212），VLEN=256，cpu2 绑核 @2.2GHz（userspace），kernel 6.18.3，Bianbu gcc 15.2.0 原生构建，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm；内核不依赖）。
 - **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
 - **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 批次交替，每参数完整 KAT（ngcc_kat 冻结清单）+ 逐样本正确性 + 确定性公开输出校验值比对。运行期间板上无其他计算负载。
-- **归档**：`evidence.tar.gz`（273 成员，sha256 `2023816b81cbd094b0a9473a1d7edd3571061039d5e4496bef3786c2035bc66c`），含源码快照、构建收据、基线/优化模块二进制、全部原始样本与 KAT 生成向量、runner/harness 可执行文件；成员清单见 `manifest.json`。
+- **归档**：完整证据包 `evidence.tar.gz`（273 成员，8.85MB，sha256 `2023816b81cbd094b0a9473a1d7edd3571061039d5e4496bef3786c2035bc66c`）含源码快照、构建收据、基线/优化模块二进制、全部原始样本与 KAT 生成向量、runner/harness 可执行文件。**按每算法证据目录 ≤100KB 的约定，完整包与成员清单存放于工作区外缓存**：宿主机 `~/pqforge-evidence-cache/rva23/scloud-plus-aes-sm3/`（evidence.tar.gz + manifest.json），板卡 k3-p212 `~/pqf-rva23-archive/scloud-plus-aes-sm3-1/`。本目录仅保留摘要、配对统计与收据哈希。
 - **明细**：`results.json`/`comparison.csv` 为确认运行逐操作配对统计（基线/优化中位数、墙钟与进程 CPU 加速比）。
 
 ## 结果（端到端墙钟加速比，30×3 样本）

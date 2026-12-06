@@ -1,1471 +1,861 @@
 {
-  "schema": 1,
-  "host": {
-    "architecture": "riscv64",
-    "os": "Linux-6.18.3-generic-riscv64-with-glibc2.43",
-    "logical_cpus": 16,
-    "isa": "rv64imafdcvh_zicbom_zicbop_zicboz_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zaamo_zalrsc_zawrs_zfa_zfbfmin_zfh_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbc_zbs_zkt_zvbb_zvbc_zve32f_zve32x_zve64d_zve64f_zve64x_zvfbfmin_zvfbfwma_zvfh_zvfhmin_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvkt_smaia_smstateen_ssaia_sscofpmf_ssnpm_sstc_svade_svinval_svnapot_svpbmt_sdtrig",
-    "vlen_bits": 256,
-    "features": {
-      "a": "1",
-      "c": "1",
-      "d": "1",
-      "f": "1",
-      "h": "1",
-      "i": "1",
-      "m": "1",
-      "sdtrig": "1",
-      "smaia": "1",
-      "smstateen": "1",
-      "ssaia": "1",
-      "sscofpmf": "1",
-      "ssnpm": "1",
-      "sstc": "1",
-      "svade": "1",
-      "svinval": "1",
-      "svnapot": "1",
-      "svpbmt": "1",
-      "v": "1",
-      "zaamo": "1",
-      "zalrsc": "1",
-      "zawrs": "1",
-      "zba": "1",
-      "zbb": "1",
-      "zbc": "1",
-      "zbs": "1",
-      "zca": "1",
-      "zcb": "1",
-      "zcd": "1",
-      "zcmop": "1",
-      "zfa": "1",
-      "zfbfmin": "1",
-      "zfh": "1",
-      "zfhmin": "1",
-      "zicbom": "1",
-      "zicbop": "1",
-      "zicboz": "1",
-      "zicntr": "1",
-      "zicond": "1",
-      "zicsr": "1",
-      "zifencei": "1",
-      "zihintntl": "1",
-      "zihintpause": "1",
-      "zihpm": "1",
-      "zimop": "1",
-      "zkt": "1",
-      "zvbb": "1",
-      "zvbc": "1",
-      "zve32f": "1",
-      "zve32x": "1",
-      "zve64d": "1",
-      "zve64f": "1",
-      "zve64x": "1",
-      "zvfbfmin": "1",
-      "zvfbfwma": "1",
-      "zvfh": "1",
-      "zvfhmin": "1",
-      "zvkb": "1",
-      "zvkg": "1",
-      "zvkned": "1",
-      "zvknha": "1",
-      "zvknhb": "1",
-      "zvksed": "1",
-      "zvksh": "1",
-      "zvkt": "1"
+ "schema": 1,
+ "host": {
+  "architecture": "riscv64",
+  "os": "Linux-6.18.3-generic-riscv64-with-glibc2.43",
+  "logical_cpus": 16,
+  "isa": "rv64imafdcvh_zicbom_zicbop_zicboz_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zaamo_zalrsc_zawrs_zfa_zfbfmin_zfh_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbc_zbs_zkt_zvbb_zvbc_zve32f_zve32x_zve64d_zve64f_zve64x_zvfbfmin_zvfbfwma_zvfh_zvfhmin_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvkt_smaia_smstateen_ssaia_sscofpmf_ssnpm_sstc_svade_svinval_svnapot_svpbmt_sdtrig",
+  "vlen_bits": 256,
+  "features": {
+   "a": "1",
+   "c": "1",
+   "d": "1",
+   "f": "1",
+   "h": "1",
+   "i": "1",
+   "m": "1",
+   "sdtrig": "1",
+   "smaia": "1",
+   "smstateen": "1",
+   "ssaia": "1",
+   "sscofpmf": "1",
+   "ssnpm": "1",
+   "sstc": "1",
+   "svade": "1",
+   "svinval": "1",
+   "svnapot": "1",
+   "svpbmt": "1",
+   "v": "1",
+   "zaamo": "1",
+   "zalrsc": "1",
+   "zawrs": "1",
+   "zba": "1",
+   "zbb": "1",
+   "zbc": "1",
+   "zbs": "1",
+   "zca": "1",
+   "zcb": "1",
+   "zcd": "1",
+   "zcmop": "1",
+   "zfa": "1",
+   "zfbfmin": "1",
+   "zfh": "1",
+   "zfhmin": "1",
+   "zicbom": "1",
+   "zicbop": "1",
+   "zicboz": "1",
+   "zicntr": "1",
+   "zicond": "1",
+   "zicsr": "1",
+   "zifencei": "1",
+   "zihintntl": "1",
+   "zihintpause": "1",
+   "zihpm": "1",
+   "zimop": "1",
+   "zkt": "1",
+   "zvbb": "1",
+   "zvbc": "1",
+   "zve32f": "1",
+   "zve32x": "1",
+   "zve64d": "1",
+   "zve64f": "1",
+   "zve64x": "1",
+   "zvfbfmin": "1",
+   "zvfbfwma": "1",
+   "zvfh": "1",
+   "zvfhmin": "1",
+   "zvkb": "1",
+   "zvkg": "1",
+   "zvkned": "1",
+   "zvknha": "1",
+   "zvknhb": "1",
+   "zvksed": "1",
+   "zvksh": "1",
+   "zvkt": "1"
+  }
+ },
+ "status": "complete",
+ "results": [
+  {
+   "id": "kem-35",
+   "parameter": "Scloudplus-128-AES-packed10",
+   "module": "kem-35/lib/libScloudplus-128-AES-packed10.so",
+   "hash_repetitions": 1,
+   "baseline_sha256": "ffcfcffe14f8c0d2b6b56d4b5f43d4d547447ab29c95e3644e1ca675f417e63c",
+   "optimized_sha256": "4e6b3b078b6d6952114f583b131b93d96d29458fe26f210e3cccf0b2381d76c4",
+   "status": "target",
+   "summary": [
+    {
+     "operation": "decaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 17475562.5,
+     "optimized_wall_median_ns": 4269250.5,
+     "baseline_wall_mean_ns": 17456780.033333335,
+     "optimized_wall_mean_ns": 4266927.8,
+     "wall_speedup": 4.093356082057026,
+     "baseline_cpu_median_ns": 17476229.5,
+     "optimized_cpu_median_ns": 4269541.5,
+     "baseline_cpu_mean_ns": 17450196.266666666,
+     "optimized_cpu_mean_ns": 4265344.377777778,
+     "cpu_speedup": 4.093233313225788,
+     "performance_status": "target"
+    },
+    {
+     "operation": "encaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 17443313.0,
+     "optimized_wall_median_ns": 4243562.0,
+     "baseline_wall_mean_ns": 17411044.077777777,
+     "optimized_wall_mean_ns": 4245654.588888889,
+     "wall_speedup": 4.11053567733899,
+     "baseline_cpu_median_ns": 17435938.5,
+     "optimized_cpu_median_ns": 4242833.5,
+     "baseline_cpu_mean_ns": 17404031.9,
+     "optimized_cpu_mean_ns": 4244932.866666666,
+     "cpu_speedup": 4.109503354303203,
+     "performance_status": "target"
+    },
+    {
+     "operation": "keygen",
+     "samples": 90,
+     "baseline_wall_median_ns": 16777896.5,
+     "optimized_wall_median_ns": 3510792.0,
+     "baseline_wall_mean_ns": 16774712.455555556,
+     "optimized_wall_mean_ns": 3515223.6666666665,
+     "wall_speedup": 4.778949165886216,
+     "baseline_cpu_median_ns": 16756270.0,
+     "optimized_cpu_median_ns": 3510396.0,
+     "baseline_cpu_mean_ns": 16750119.41111111,
+     "optimized_cpu_mean_ns": 3513720.4111111113,
+     "cpu_speedup": 4.77332756760206,
+     "performance_status": "target"
+    },
+    {
+     "operation": "end_to_end",
+     "samples": 90,
+     "baseline_wall_median_ns": 51709187.0,
+     "optimized_wall_median_ns": 12019792.0,
+     "baseline_wall_mean_ns": 51642536.56666667,
+     "optimized_wall_mean_ns": 12027806.055555556,
+     "wall_speedup": 4.302003478928754,
+     "baseline_cpu_median_ns": 51666917.0,
+     "optimized_cpu_median_ns": 12019146.0,
+     "baseline_cpu_mean_ns": 51604347.57777778,
+     "optimized_cpu_mean_ns": 12023997.655555556,
+     "cpu_speedup": 4.298717812396987,
+     "performance_status": "target"
     }
+   ],
+   "kat": {
+    "status": "pass",
+    "exit_code": 0,
+    "log_sha256": "13cff753b0e711ead3a34a421b39694d14f6ba41c15e19c308e9be6578d723b1",
+    "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6"
+   },
+   "qualified": true
   },
-  "status": "complete",
-  "results": [
+  {
+   "id": "kem-35",
+   "parameter": "Scloudplus-192-AES-packed10",
+   "module": "kem-35/lib/libScloudplus-192-AES-packed10.so",
+   "hash_repetitions": 1,
+   "baseline_sha256": "52ea240902553d312bfaaf1633721afe8212e0ba3f0dd13ec21f78022d99993a",
+   "optimized_sha256": "eb737685ce4bded8df78a46690407c3b6be83f56b953d47b9972e9cc3eeb0fff",
+   "status": "target",
+   "summary": [
     {
-      "id": "kem-35",
-      "parameter": "Scloudplus-128-AES-packed10",
-      "module": "kem-35/lib/libScloudplus-128-AES-packed10.so",
-      "hash_repetitions": 1,
-      "baseline_sha256": "ffcfcffe14f8c0d2b6b56d4b5f43d4d547447ab29c95e3644e1ca675f417e63c",
-      "optimized_sha256": "4e6b3b078b6d6952114f583b131b93d96d29458fe26f210e3cccf0b2381d76c4",
-      "status": "target",
-      "records": [
-        {
-          "kind": "baseline",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-128-AES-packed10/baseline-0.json",
-          "sha256": "ffb7d304125808d5688ab6b8dfefa9ebf1e1d14c0951ab068cb9a38b59006eb6",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-128-AES-packed10/optimized-0.json",
-          "sha256": "671f07e7e46f8012db89d184f5b9d034f642f6a2b57bb6acb76279c6228b5662",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-128-AES-packed10/optimized-1.json",
-          "sha256": "eb7df689a43e3c5ce68469dc10727496d849be7319500e5d367f4b428858896c",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-128-AES-packed10/baseline-1.json",
-          "sha256": "8e04a3ba9117255421abe8b445a54ec4689bc9acfd1572dc359df29948a97e0e",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-128-AES-packed10/baseline-2.json",
-          "sha256": "4999f778e459c1935f384dcead1504f329a35a7ea0694bf07c95a39e86523e46",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-128-AES-packed10/optimized-2.json",
-          "sha256": "603c5871bd0e2efe6b9c986c4eaf51d0974304473058b7e3b86611b789b348be",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "summary": [
-        {
-          "operation": "decaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 17475562.5,
-          "optimized_wall_median_ns": 4269250.5,
-          "baseline_wall_mean_ns": 17456780.033333335,
-          "optimized_wall_mean_ns": 4266927.8,
-          "wall_speedup": 4.093356082057026,
-          "baseline_cpu_median_ns": 17476229.5,
-          "optimized_cpu_median_ns": 4269541.5,
-          "baseline_cpu_mean_ns": 17450196.266666666,
-          "optimized_cpu_mean_ns": 4265344.377777778,
-          "cpu_speedup": 4.093233313225788,
-          "performance_status": "target"
-        },
-        {
-          "operation": "encaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 17443313.0,
-          "optimized_wall_median_ns": 4243562.0,
-          "baseline_wall_mean_ns": 17411044.077777777,
-          "optimized_wall_mean_ns": 4245654.588888889,
-          "wall_speedup": 4.11053567733899,
-          "baseline_cpu_median_ns": 17435938.5,
-          "optimized_cpu_median_ns": 4242833.5,
-          "baseline_cpu_mean_ns": 17404031.9,
-          "optimized_cpu_mean_ns": 4244932.866666666,
-          "cpu_speedup": 4.109503354303203,
-          "performance_status": "target"
-        },
-        {
-          "operation": "keygen",
-          "samples": 90,
-          "baseline_wall_median_ns": 16777896.5,
-          "optimized_wall_median_ns": 3510792.0,
-          "baseline_wall_mean_ns": 16774712.455555556,
-          "optimized_wall_mean_ns": 3515223.6666666665,
-          "wall_speedup": 4.778949165886216,
-          "baseline_cpu_median_ns": 16756270.0,
-          "optimized_cpu_median_ns": 3510396.0,
-          "baseline_cpu_mean_ns": 16750119.41111111,
-          "optimized_cpu_mean_ns": 3513720.4111111113,
-          "cpu_speedup": 4.77332756760206,
-          "performance_status": "target"
-        },
-        {
-          "operation": "end_to_end",
-          "samples": 90,
-          "baseline_wall_median_ns": 51709187.0,
-          "optimized_wall_median_ns": 12019792.0,
-          "baseline_wall_mean_ns": 51642536.56666667,
-          "optimized_wall_mean_ns": 12027806.055555556,
-          "wall_speedup": 4.302003478928754,
-          "baseline_cpu_median_ns": 51666917.0,
-          "optimized_cpu_median_ns": 12019146.0,
-          "baseline_cpu_mean_ns": 51604347.57777778,
-          "optimized_cpu_mean_ns": 12023997.655555556,
-          "cpu_speedup": 4.298717812396987,
-          "performance_status": "target"
-        }
-      ],
-      "kat": {
-        "status": "pass",
-        "exit_code": 0,
-        "command": [
-          "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/bin/ngcc_kat",
-          "--out-dir",
-          "/home/k3/pqf-rva23-evidence/kem-35-aes-sm3-qualify2/kem-35/Scloudplus-128-AES-packed10/kat-generated",
-          "--kat-dir",
-          "Implementations and Test_Vectors/Test_Vectors",
-          "--kat-sha",
-          "kat.sha256",
-          "--label",
-          "Scloudplus-128-AES-packed10",
-          "--timeout",
-          "0",
-          "/home/k3/pqf-rva23-build/modules/kem-35/lib/libScloudplus-128-AES-packed10.so"
-        ],
-        "log_sha256": "13cff753b0e711ead3a34a421b39694d14f6ba41c15e19c308e9be6578d723b1",
-        "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6",
-        "generated_sha256": {
-          "KAT_KEM_Scloudplus-128-AES-packed10.txt": "da6fc68f0929bba1929a187a567a277ea826452a444309cfa3a36269124f16e3"
-        }
-      },
-      "qualified": true
+     "operation": "decaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 32873208.0,
+     "optimized_wall_median_ns": 9219708.5,
+     "baseline_wall_mean_ns": 32844708.8,
+     "optimized_wall_mean_ns": 9188909.2,
+     "wall_speedup": 3.5655365893618005,
+     "baseline_cpu_median_ns": 32867375.0,
+     "optimized_cpu_median_ns": 9219583.5,
+     "baseline_cpu_mean_ns": 32832874.355555557,
+     "optimized_cpu_mean_ns": 9185205.566666666,
+     "cpu_speedup": 3.564952256248886,
+     "performance_status": "target"
     },
     {
-      "id": "kem-35",
-      "parameter": "Scloudplus-192-AES-packed10",
-      "module": "kem-35/lib/libScloudplus-192-AES-packed10.so",
-      "hash_repetitions": 1,
-      "baseline_sha256": "52ea240902553d312bfaaf1633721afe8212e0ba3f0dd13ec21f78022d99993a",
-      "optimized_sha256": "eb737685ce4bded8df78a46690407c3b6be83f56b953d47b9972e9cc3eeb0fff",
-      "status": "target",
-      "records": [
-        {
-          "kind": "baseline",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-192-AES-packed10/baseline-0.json",
-          "sha256": "9ef36ef41bc5df0f1d3e392a34460e4e4c3c5cc69b1c1d40ec30ac871ad12d76",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-192-AES-packed10/optimized-0.json",
-          "sha256": "cc109677c8850ed48fadd86a37558d1208b7713e77a7bf8b0781c80bd701bdd8",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-192-AES-packed10/optimized-1.json",
-          "sha256": "61a8a4843b92ca1792e2076b713f60ae73c9069a12bc776128639522c5fdf75c",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-192-AES-packed10/baseline-1.json",
-          "sha256": "852cf63222326b9c8e9a68eff6d041ee697fb900162be6885e745e2a242f14e8",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-192-AES-packed10/baseline-2.json",
-          "sha256": "7ef3f55c971ac61d68c48835e85298779437bbf7829971951a5f78c695ce5a82",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-192-AES-packed10/optimized-2.json",
-          "sha256": "a08cc3ba5344aa2de00265d76bf47587ba7dc3497e9288686748bd51db10592b",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "summary": [
-        {
-          "operation": "decaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 32873208.0,
-          "optimized_wall_median_ns": 9219708.5,
-          "baseline_wall_mean_ns": 32844708.8,
-          "optimized_wall_mean_ns": 9188909.2,
-          "wall_speedup": 3.5655365893618005,
-          "baseline_cpu_median_ns": 32867375.0,
-          "optimized_cpu_median_ns": 9219583.5,
-          "baseline_cpu_mean_ns": 32832874.355555557,
-          "optimized_cpu_mean_ns": 9185205.566666666,
-          "cpu_speedup": 3.564952256248886,
-          "performance_status": "target"
-        },
-        {
-          "operation": "encaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 32217562.5,
-          "optimized_wall_median_ns": 8620812.5,
-          "baseline_wall_mean_ns": 32186578.655555554,
-          "optimized_wall_mean_ns": 8645574.08888889,
-          "wall_speedup": 3.7371839951280696,
-          "baseline_cpu_median_ns": 32201958.0,
-          "optimized_cpu_median_ns": 8621875.0,
-          "baseline_cpu_mean_ns": 32174762.81111111,
-          "optimized_cpu_mean_ns": 8625463.433333334,
-          "cpu_speedup": 3.73491357738311,
-          "performance_status": "target"
-        },
-        {
-          "operation": "keygen",
-          "samples": 90,
-          "baseline_wall_median_ns": 30951625.0,
-          "optimized_wall_median_ns": 6784062.5,
-          "baseline_wall_mean_ns": 30924746.81111111,
-          "optimized_wall_mean_ns": 6804285.3,
-          "wall_speedup": 4.562402690128518,
-          "baseline_cpu_median_ns": 30919167.0,
-          "optimized_cpu_median_ns": 6780729.0,
-          "baseline_cpu_mean_ns": 30889726.222222224,
-          "optimized_cpu_mean_ns": 6783763.388888889,
-          "cpu_speedup": 4.559858829338261,
-          "performance_status": "target"
-        },
-        {
-          "operation": "end_to_end",
-          "samples": 90,
-          "baseline_wall_median_ns": 96013812.0,
-          "optimized_wall_median_ns": 24611062.5,
-          "baseline_wall_mean_ns": 95956034.26666667,
-          "optimized_wall_mean_ns": 24638768.588888887,
-          "wall_speedup": 3.901246116456776,
-          "baseline_cpu_median_ns": 95957667.0,
-          "optimized_cpu_median_ns": 24603666.5,
-          "baseline_cpu_mean_ns": 95897363.3888889,
-          "optimized_cpu_mean_ns": 24594432.388888888,
-          "cpu_speedup": 3.9001368759408277,
-          "performance_status": "target"
-        }
-      ],
-      "kat": {
-        "status": "pass",
-        "exit_code": 0,
-        "command": [
-          "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/bin/ngcc_kat",
-          "--out-dir",
-          "/home/k3/pqf-rva23-evidence/kem-35-aes-sm3-qualify2/kem-35/Scloudplus-192-AES-packed10/kat-generated",
-          "--kat-dir",
-          "Implementations and Test_Vectors/Test_Vectors",
-          "--kat-sha",
-          "kat.sha256",
-          "--label",
-          "Scloudplus-192-AES-packed10",
-          "--timeout",
-          "0",
-          "/home/k3/pqf-rva23-build/modules/kem-35/lib/libScloudplus-192-AES-packed10.so"
-        ],
-        "log_sha256": "f472b671787660adca66a7ea4f115b9496a74e5c51cd3c559fd9747c7ab9ae09",
-        "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6",
-        "generated_sha256": {
-          "KAT_KEM_Scloudplus-192-AES-packed10.txt": "0c47ce26ea57610811691e0f060d6400599dd220e6be3745f27f16d22541f8a4"
-        }
-      },
-      "qualified": true
+     "operation": "encaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 32217562.5,
+     "optimized_wall_median_ns": 8620812.5,
+     "baseline_wall_mean_ns": 32186578.655555554,
+     "optimized_wall_mean_ns": 8645574.08888889,
+     "wall_speedup": 3.7371839951280696,
+     "baseline_cpu_median_ns": 32201958.0,
+     "optimized_cpu_median_ns": 8621875.0,
+     "baseline_cpu_mean_ns": 32174762.81111111,
+     "optimized_cpu_mean_ns": 8625463.433333334,
+     "cpu_speedup": 3.73491357738311,
+     "performance_status": "target"
     },
     {
-      "id": "kem-35",
-      "parameter": "Scloudplus-256-AES-packed10",
-      "module": "kem-35/lib/libScloudplus-256-AES-packed10.so",
-      "hash_repetitions": 1,
-      "baseline_sha256": "53640b2de6cfb2302848502b19b6c513a7b62d84f395b321ff75b393d301c08c",
-      "optimized_sha256": "3d3b0798f4f42c3786667f5b0d68ebcd5d9e298e3e37816a8ee7566bddcffba6",
-      "status": "target",
-      "records": [
-        {
-          "kind": "baseline",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-256-AES-packed10/baseline-0.json",
-          "sha256": "881f1f247987cfa1a5e5dc59d4dde0a5de39cc594f27af60f9fdab1f5403309a",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-256-AES-packed10/optimized-0.json",
-          "sha256": "13299e5ad11a87d4f60efd99d3e7591caa21e0fb0245e634090d2618f4c9ee77",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-256-AES-packed10/optimized-1.json",
-          "sha256": "472decb176513a57128510897ea7232b9271494a734a09201c656fe25e614d26",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-256-AES-packed10/baseline-1.json",
-          "sha256": "f113c54883a7fd9836e072a8ed7d8d151b2a69dc9cd8091ec5f06b17bc1ae147",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-256-AES-packed10/baseline-2.json",
-          "sha256": "e8980f15fbbe0e9af30675e977b40441d797d1391c448541b72c122778de22a4",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-256-AES-packed10/optimized-2.json",
-          "sha256": "d69edaf823d6ae7123f0f913e60e3bed182016a4e023a0b90c5f475be54bbefb",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "summary": [
-        {
-          "operation": "decaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 64564708.0,
-          "optimized_wall_median_ns": 18244875.5,
-          "baseline_wall_mean_ns": 64530368.6,
-          "optimized_wall_mean_ns": 18222572.733333334,
-          "wall_speedup": 3.5387858908656296,
-          "baseline_cpu_median_ns": 64552937.5,
-          "optimized_cpu_median_ns": 18243750.5,
-          "baseline_cpu_mean_ns": 64501732.677777775,
-          "optimized_cpu_mean_ns": 18214437.888888888,
-          "cpu_speedup": 3.538358930089512,
-          "performance_status": "target"
-        },
-        {
-          "operation": "encaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 63852437.5,
-          "optimized_wall_median_ns": 17618187.5,
-          "baseline_wall_mean_ns": 63835155.56666667,
-          "optimized_wall_mean_ns": 17690578.755555555,
-          "wall_speedup": 3.6242341898109554,
-          "baseline_cpu_median_ns": 63827769.5,
-          "optimized_cpu_median_ns": 17615250.0,
-          "baseline_cpu_mean_ns": 63807989.97777778,
-          "optimized_cpu_mean_ns": 17673767.1,
-          "cpu_speedup": 3.623438185662991,
-          "performance_status": "target"
-        },
-        {
-          "operation": "keygen",
-          "samples": 90,
-          "baseline_wall_median_ns": 62093688.0,
-          "optimized_wall_median_ns": 13959583.0,
-          "baseline_wall_mean_ns": 62061699.1,
-          "optimized_wall_mean_ns": 13976152.277777778,
-          "wall_speedup": 4.448104789376588,
-          "baseline_cpu_median_ns": 62046812.5,
-          "optimized_cpu_median_ns": 13933104.0,
-          "baseline_cpu_mean_ns": 61999023.87777778,
-          "optimized_cpu_mean_ns": 13950152.688888889,
-          "cpu_speedup": 4.453193810941195,
-          "performance_status": "target"
-        },
-        {
-          "operation": "end_to_end",
-          "samples": 90,
-          "baseline_wall_median_ns": 190415979.0,
-          "optimized_wall_median_ns": 49855063.0,
-          "baseline_wall_mean_ns": 190427223.26666668,
-          "optimized_wall_mean_ns": 49889303.766666666,
-          "wall_speedup": 3.819391001471606,
-          "baseline_cpu_median_ns": 190339146.5,
-          "optimized_cpu_median_ns": 49824437.5,
-          "baseline_cpu_mean_ns": 190308746.53333333,
-          "optimized_cpu_mean_ns": 49838357.677777775,
-          "cpu_speedup": 3.8201965952952306,
-          "performance_status": "target"
-        }
-      ],
-      "kat": {
-        "status": "pass",
-        "exit_code": 0,
-        "command": [
-          "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/bin/ngcc_kat",
-          "--out-dir",
-          "/home/k3/pqf-rva23-evidence/kem-35-aes-sm3-qualify2/kem-35/Scloudplus-256-AES-packed10/kat-generated",
-          "--kat-dir",
-          "Implementations and Test_Vectors/Test_Vectors",
-          "--kat-sha",
-          "kat.sha256",
-          "--label",
-          "Scloudplus-256-AES-packed10",
-          "--timeout",
-          "0",
-          "/home/k3/pqf-rva23-build/modules/kem-35/lib/libScloudplus-256-AES-packed10.so"
-        ],
-        "log_sha256": "150c86ef6e23626bd1eeb1fd27bcd1a9032ddf6e004b498bd3f91b129568d860",
-        "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6",
-        "generated_sha256": {
-          "KAT_KEM_Scloudplus-256-AES-packed10.txt": "beca6e607c0921d9e6e5afc7c2eea8851d9c69ab3fb18db5511cc4827263636d"
-        }
-      },
-      "qualified": true
+     "operation": "keygen",
+     "samples": 90,
+     "baseline_wall_median_ns": 30951625.0,
+     "optimized_wall_median_ns": 6784062.5,
+     "baseline_wall_mean_ns": 30924746.81111111,
+     "optimized_wall_mean_ns": 6804285.3,
+     "wall_speedup": 4.562402690128518,
+     "baseline_cpu_median_ns": 30919167.0,
+     "optimized_cpu_median_ns": 6780729.0,
+     "baseline_cpu_mean_ns": 30889726.222222224,
+     "optimized_cpu_mean_ns": 6783763.388888889,
+     "cpu_speedup": 4.559858829338261,
+     "performance_status": "target"
     },
     {
-      "id": "kem-35",
-      "parameter": "Scloudplus-384-AES-packed10",
-      "module": "kem-35/lib/libScloudplus-384-AES-packed10.so",
-      "hash_repetitions": 1,
-      "baseline_sha256": "eca0e8aa70c54c93b7195dcf25aa9b714264b8f75cc48e0770b3ded57852e945",
-      "optimized_sha256": "7138522879431c776f655e90d6bcd6e4e4e04e02056223bde2e68f536c1d201f",
-      "status": "target",
-      "records": [
-        {
-          "kind": "baseline",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-384-AES-packed10/baseline-0.json",
-          "sha256": "c5b80e9b7f85f6f2028e74d528347ac1956ebb768067fe09da12d07794c57465",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-384-AES-packed10/optimized-0.json",
-          "sha256": "1abd8f44c2a3a94d12bf5ac02cbb7fd8988f2087043efd9e5c3c279aed9830c3",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-384-AES-packed10/optimized-1.json",
-          "sha256": "f08c124bf2eb3f69ba420b104de12301e3a64672ce3741be34bb5e1b57d62aee",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-384-AES-packed10/baseline-1.json",
-          "sha256": "73094a2b7eaf151c0060ee3758bbf48d9fdd084e7d4b976007e7781baee860bb",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-384-AES-packed10/baseline-2.json",
-          "sha256": "84d0e53cd27ba0ddcb7c3f9daaf3be8d227e77dcfad58af77ae45c3cc1e7f66d",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-384-AES-packed10/optimized-2.json",
-          "sha256": "32f503cf62081356f6adce3b654fa02453d2601a25eca276d4698c19cbe24cef",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "summary": [
-        {
-          "operation": "decaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 129535271.0,
-          "optimized_wall_median_ns": 39240021.0,
-          "baseline_wall_mean_ns": 129523388.43333334,
-          "optimized_wall_mean_ns": 39240393.02222222,
-          "wall_speedup": 3.3011009601651335,
-          "baseline_cpu_median_ns": 129493854.0,
-          "optimized_cpu_median_ns": 39219395.5,
-          "baseline_cpu_mean_ns": 129477512.93333334,
-          "optimized_cpu_mean_ns": 39225962.166666664,
-          "cpu_speedup": 3.301780977220824,
-          "performance_status": "pass"
-        },
-        {
-          "operation": "encaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 127735812.0,
-          "optimized_wall_median_ns": 38098084.0,
-          "baseline_wall_mean_ns": 127719507.87777779,
-          "optimized_wall_mean_ns": 38100756.54444444,
-          "wall_speedup": 3.352814592985831,
-          "baseline_cpu_median_ns": 127671561.5,
-          "optimized_cpu_median_ns": 38083812.0,
-          "baseline_cpu_mean_ns": 127661540.27777778,
-          "optimized_cpu_mean_ns": 38086652.666666664,
-          "cpu_speedup": 3.3523839866660405,
-          "performance_status": "pass"
-        },
-        {
-          "operation": "keygen",
-          "samples": 90,
-          "baseline_wall_median_ns": 123748083.5,
-          "optimized_wall_median_ns": 27950749.5,
-          "baseline_wall_mean_ns": 123560663.05555555,
-          "optimized_wall_mean_ns": 27950145.844444446,
-          "wall_speedup": 4.427361903121775,
-          "baseline_cpu_median_ns": 123684999.5,
-          "optimized_cpu_median_ns": 27914458.5,
-          "baseline_cpu_mean_ns": 123490250.9,
-          "optimized_cpu_mean_ns": 27918702.733333334,
-          "cpu_speedup": 4.430857919024294,
-          "performance_status": "target"
-        },
-        {
-          "operation": "end_to_end",
-          "samples": 90,
-          "baseline_wall_median_ns": 380804083.5,
-          "optimized_wall_median_ns": 105304563.0,
-          "baseline_wall_mean_ns": 380803559.3666667,
-          "optimized_wall_mean_ns": 105291295.41111112,
-          "wall_speedup": 3.6162163599691306,
-          "baseline_cpu_median_ns": 380616830.0,
-          "optimized_cpu_median_ns": 105249083.5,
-          "baseline_cpu_mean_ns": 380629304.1111111,
-          "optimized_cpu_mean_ns": 105231317.56666666,
-          "cpu_speedup": 3.61634341452484,
-          "performance_status": "target"
-        }
-      ],
-      "kat": {
-        "status": "pass",
-        "exit_code": 0,
-        "command": [
-          "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/bin/ngcc_kat",
-          "--out-dir",
-          "/home/k3/pqf-rva23-evidence/kem-35-aes-sm3-qualify2/kem-35/Scloudplus-384-AES-packed10/kat-generated",
-          "--kat-dir",
-          "Implementations and Test_Vectors/Test_Vectors",
-          "--kat-sha",
-          "kat.sha256",
-          "--label",
-          "Scloudplus-384-AES-packed10",
-          "--timeout",
-          "0",
-          "/home/k3/pqf-rva23-build/modules/kem-35/lib/libScloudplus-384-AES-packed10.so"
-        ],
-        "log_sha256": "01bba83e0a5365daea844b3534659cc5d34a9d594ac014c85c9c836384dd7cf5",
-        "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6",
-        "generated_sha256": {
-          "KAT_KEM_Scloudplus-384-AES-packed10.txt": "38f8c6ce5a9d63e9ef962e658f3bb385d6c7476580ec22744c4dd9eabb6da06d"
-        }
-      },
-      "qualified": true
-    },
-    {
-      "id": "kem-35",
-      "parameter": "Scloudplus-512-AES-packed10",
-      "module": "kem-35/lib/libScloudplus-512-AES-packed10.so",
-      "hash_repetitions": 1,
-      "baseline_sha256": "c3eed71d7e598f72e4b2018cc805ed1c1f63937ee192473deb6725500e499a2a",
-      "optimized_sha256": "24dc6accbcf4dd51db2cdb52b0d01b29cd3c4a02e6e35c44776b6fff60df4291",
-      "status": "target",
-      "records": [
-        {
-          "kind": "baseline",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-512-AES-packed10/baseline-0.json",
-          "sha256": "c2062cc18da6fdb972930cfd868d96b2600580ff3e16ec22d8e9998406e701fb",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-512-AES-packed10/optimized-0.json",
-          "sha256": "13d9c1c9e93ee0f3c4756f9fc3b25c6efddef58b1c9d9bca1b362e7dbada9f95",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-512-AES-packed10/optimized-1.json",
-          "sha256": "88f351f920f6050fdeb67560b25496ea11a6d6ea88a7808f3c73552e28007507",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-512-AES-packed10/baseline-1.json",
-          "sha256": "f18566e26a2ed702e3068df7461bd1560c58064ca8dd26c5dca08d37ca6934b8",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-512-AES-packed10/baseline-2.json",
-          "sha256": "8e0964a40b27e86ebdcee365bf52ce0225d15165cf26ddab4a462467f54f206b",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-512-AES-packed10/optimized-2.json",
-          "sha256": "f75e20c4cdaa2a6807e1c100249fef8c7bf2cc41afbb6878934e26044db2ad21",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "summary": [
-        {
-          "operation": "decaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 269790229.0,
-          "optimized_wall_median_ns": 79792000.0,
-          "baseline_wall_mean_ns": 269815098.3333333,
-          "optimized_wall_mean_ns": 79806238.05555555,
-          "wall_speedup": 3.381168901644275,
-          "baseline_cpu_median_ns": 269709727.0,
-          "optimized_cpu_median_ns": 79762832.5,
-          "baseline_cpu_mean_ns": 269720164.15555555,
-          "optimized_cpu_mean_ns": 79777349.76666667,
-          "cpu_speedup": 3.381396053105311,
-          "performance_status": "pass"
-        },
-        {
-          "operation": "encaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 268034521.5,
-          "optimized_wall_median_ns": 78751958.0,
-          "baseline_wall_mean_ns": 268123285.76666668,
-          "optimized_wall_mean_ns": 78760318.18888889,
-          "wall_speedup": 3.4035283478285074,
-          "baseline_cpu_median_ns": 267911918.0,
-          "optimized_cpu_median_ns": 78721082.5,
-          "baseline_cpu_mean_ns": 267993191.74444443,
-          "optimized_cpu_mean_ns": 78726476.63333334,
-          "cpu_speedup": 3.4033058170916286,
-          "performance_status": "pass"
-        },
-        {
-          "operation": "keygen",
-          "samples": 90,
-          "baseline_wall_median_ns": 259885021.0,
-          "optimized_wall_median_ns": 64150833.5,
-          "baseline_wall_mean_ns": 259906310.7888889,
-          "optimized_wall_mean_ns": 64117231.93333333,
-          "wall_speedup": 4.051155796752041,
-          "baseline_cpu_median_ns": 259770227.5,
-          "optimized_cpu_median_ns": 64120062.5,
-          "baseline_cpu_mean_ns": 259750845.75555557,
-          "optimized_cpu_mean_ns": 64071855.833333336,
-          "cpu_speedup": 4.051309642750271,
-          "performance_status": "target"
-        },
-        {
-          "operation": "end_to_end",
-          "samples": 90,
-          "baseline_wall_median_ns": 797699479.0,
-          "optimized_wall_median_ns": 222715167.0,
-          "baseline_wall_mean_ns": 797844694.8888888,
-          "optimized_wall_mean_ns": 222683788.17777777,
-          "wall_speedup": 3.581702538471482,
-          "baseline_cpu_median_ns": 797370933.5,
-          "optimized_cpu_median_ns": 222613624.0,
-          "baseline_cpu_mean_ns": 797464201.6555556,
-          "optimized_cpu_mean_ns": 222575682.23333332,
-          "cpu_speedup": 3.581860441299855,
-          "performance_status": "target"
-        }
-      ],
-      "kat": {
-        "status": "pass",
-        "exit_code": 0,
-        "command": [
-          "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/bin/ngcc_kat",
-          "--out-dir",
-          "/home/k3/pqf-rva23-evidence/kem-35-aes-sm3-qualify2/kem-35/Scloudplus-512-AES-packed10/kat-generated",
-          "--kat-dir",
-          "Implementations and Test_Vectors/Test_Vectors",
-          "--kat-sha",
-          "kat.sha256",
-          "--label",
-          "Scloudplus-512-AES-packed10",
-          "--timeout",
-          "0",
-          "/home/k3/pqf-rva23-build/modules/kem-35/lib/libScloudplus-512-AES-packed10.so"
-        ],
-        "log_sha256": "0800afb70d0a65fe0524f12694c53e255a1e199126f9ff3a3a4e2bce30fad94b",
-        "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6",
-        "generated_sha256": {
-          "KAT_KEM_Scloudplus-512-AES-packed10.txt": "7fcd0f1c5eb5d4a5028fa04da746ac105ad7b7e865675e65369bcdea072fa196"
-        }
-      },
-      "qualified": true
-    },
-    {
-      "id": "kem-35",
-      "parameter": "Scloudplus-128-SM3-packed10",
-      "module": "kem-35/lib/libScloudplus-128-SM3-packed10.so",
-      "hash_repetitions": 1,
-      "baseline_sha256": "9bc8279e2a1a30c2c8c43cc111ce6b0b50d2f24d6f61b75b99080fdff04070af",
-      "optimized_sha256": "08cde7738ed837f28d77714d52f3f37ad47ebb8fca3be12e0f5edbea2bd972c8",
-      "status": "pass",
-      "records": [
-        {
-          "kind": "baseline",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-128-SM3-packed10/baseline-0.json",
-          "sha256": "e9eee93fb4d4d66a881e3343d0081c05633a22a3a95ee41487003193a0901de3",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-128-SM3-packed10/optimized-0.json",
-          "sha256": "2fe7ef3b750f3e0efc9fb35d94c1d58d43ebfbaa3460d83f409b83077d299792",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-128-SM3-packed10/optimized-1.json",
-          "sha256": "8589e19864887f47fd9e3729838c9102d592c3db024e6b3c1e3fb39da8485997",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-128-SM3-packed10/baseline-1.json",
-          "sha256": "3475235e4ba9521c4f852331847648d461bc072261a99953139ae997772440ea",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-128-SM3-packed10/baseline-2.json",
-          "sha256": "da322e121d007dacdfd379c6ab942e42f96c3de0246f4fd1b645126364bf876f",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-128-SM3-packed10/optimized-2.json",
-          "sha256": "44e03d0b2679fb1056f9fd11b5e59774daea4e325244af1eac75a6f6c25dc33a",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "summary": [
-        {
-          "operation": "decaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 17860166.0,
-          "optimized_wall_median_ns": 5940145.5,
-          "baseline_wall_mean_ns": 17791586.555555556,
-          "optimized_wall_mean_ns": 5991781.9,
-          "wall_speedup": 3.0066883041837946,
-          "baseline_cpu_median_ns": 17858458.0,
-          "optimized_cpu_median_ns": 5939646.0,
-          "baseline_cpu_mean_ns": 17787527.266666666,
-          "optimized_cpu_mean_ns": 5990147.3,
-          "cpu_speedup": 3.0066535951805884,
-          "performance_status": "pass"
-        },
-        {
-          "operation": "encaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 17999646.0,
-          "optimized_wall_median_ns": 6052874.5,
-          "baseline_wall_mean_ns": 17845202.78888889,
-          "optimized_wall_mean_ns": 6100531.877777778,
-          "wall_speedup": 2.9737352063056983,
-          "baseline_cpu_median_ns": 18000187.5,
-          "optimized_cpu_median_ns": 6049332.5,
-          "baseline_cpu_mean_ns": 17836814.266666666,
-          "optimized_cpu_mean_ns": 6097963.855555556,
-          "cpu_speedup": 2.975565899212847,
-          "performance_status": "pass"
-        },
-        {
-          "operation": "keygen",
-          "samples": 90,
-          "baseline_wall_median_ns": 17573562.5,
-          "optimized_wall_median_ns": 5286062.5,
-          "baseline_wall_mean_ns": 17472434.32222222,
-          "optimized_wall_mean_ns": 5332497.2,
-          "wall_speedup": 3.3245090272769193,
-          "baseline_cpu_median_ns": 17549834.0,
-          "optimized_cpu_median_ns": 5286937.0,
-          "baseline_cpu_mean_ns": 17446259.122222222,
-          "optimized_cpu_mean_ns": 5331156.9,
-          "cpu_speedup": 3.3194709904808777,
-          "performance_status": "pass"
-        },
-        {
-          "operation": "end_to_end",
-          "samples": 90,
-          "baseline_wall_median_ns": 53447208.5,
-          "optimized_wall_median_ns": 17270896.0,
-          "baseline_wall_mean_ns": 53109223.666666664,
-          "optimized_wall_mean_ns": 17424810.97777778,
-          "wall_speedup": 3.0946401680607654,
-          "baseline_cpu_median_ns": 53410374.0,
-          "optimized_cpu_median_ns": 17266667.5,
-          "baseline_cpu_mean_ns": 53070600.655555554,
-          "optimized_cpu_mean_ns": 17419268.055555556,
-          "cpu_speedup": 3.093264754186064,
-          "performance_status": "pass"
-        }
-      ],
-      "kat": {
-        "status": "pass",
-        "exit_code": 0,
-        "command": [
-          "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/bin/ngcc_kat",
-          "--out-dir",
-          "/home/k3/pqf-rva23-evidence/kem-35-aes-sm3-qualify2/kem-35/Scloudplus-128-SM3-packed10/kat-generated",
-          "--kat-dir",
-          "Implementations and Test_Vectors/Test_Vectors",
-          "--kat-sha",
-          "kat.sha256",
-          "--label",
-          "Scloudplus-128-SM3-packed10",
-          "--timeout",
-          "0",
-          "/home/k3/pqf-rva23-build/modules/kem-35/lib/libScloudplus-128-SM3-packed10.so"
-        ],
-        "log_sha256": "5b1ceff431ecc79789739863d7cba726f5a717ec850949c6524fe1aee2636d8b",
-        "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6",
-        "generated_sha256": {
-          "KAT_KEM_Scloudplus-128-SM3-packed10.txt": "16cbdd9944f0d0ef059578f719dd917c6ed74ad6f1c9c5e6db61fd7d0d5241ef"
-        }
-      },
-      "qualified": true
-    },
-    {
-      "id": "kem-35",
-      "parameter": "Scloudplus-192-SM3-packed10",
-      "module": "kem-35/lib/libScloudplus-192-SM3-packed10.so",
-      "hash_repetitions": 1,
-      "baseline_sha256": "204be9903a61fc9bea2ecb556c20bce9b4096aea47ad5b33b4b3950430ba29de",
-      "optimized_sha256": "d4b44b538ae733d92c3fd1324b55ed521a407931c12208c54529894a3a5a1bff",
-      "status": "pass",
-      "records": [
-        {
-          "kind": "baseline",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-192-SM3-packed10/baseline-0.json",
-          "sha256": "62a2e8781fe3bec1d8a90d8d459a3118126b3bcd552fca14bfd18f77c0364ca8",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-192-SM3-packed10/optimized-0.json",
-          "sha256": "056b475d80de35cbea68e2db97b534e8b9ed4e335f2a890056ec9bde8d9be768",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-192-SM3-packed10/optimized-1.json",
-          "sha256": "1c5fdbcf465e19dffe5d1c3ad402e70557cf2ee6c2148623591588e3beb91350",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-192-SM3-packed10/baseline-1.json",
-          "sha256": "1111550a787bbd706096d7e8fe32b34fb56592c9a473c0ce9cb4769bf5093fe5",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-192-SM3-packed10/baseline-2.json",
-          "sha256": "4f9edebb2368aee5fab88b7b7cc49160d5951748c0c27c1106571d5cfade96d8",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-192-SM3-packed10/optimized-2.json",
-          "sha256": "a86338b8399491baee76c0f116034bfe03fd25c8f5f7a5cd6f3c0b78ab334d3c",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "summary": [
-        {
-          "operation": "decaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 34495167.0,
-          "optimized_wall_median_ns": 13940875.0,
-          "baseline_wall_mean_ns": 34506464.844444446,
-          "optimized_wall_mean_ns": 13871080.5,
-          "wall_speedup": 2.4743903808046483,
-          "baseline_cpu_median_ns": 34491229.0,
-          "optimized_cpu_median_ns": 13941167.0,
-          "baseline_cpu_mean_ns": 34493657.38888889,
-          "optimized_cpu_mean_ns": 13866937.944444444,
-          "cpu_speedup": 2.4740560815317685,
-          "performance_status": "below_target"
-        },
-        {
-          "operation": "encaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 34151875.5,
-          "optimized_wall_median_ns": 13678083.0,
-          "baseline_wall_mean_ns": 34138417.64444444,
-          "optimized_wall_mean_ns": 13620661.6,
-          "wall_speedup": 2.496832012205219,
-          "baseline_cpu_median_ns": 34141563.0,
-          "optimized_cpu_median_ns": 13675021.0,
-          "baseline_cpu_mean_ns": 34129322.98888889,
-          "optimized_cpu_mean_ns": 13616076.3,
-          "cpu_speedup": 2.496636970429515,
-          "performance_status": "below_target"
-        },
-        {
-          "operation": "keygen",
-          "samples": 90,
-          "baseline_wall_median_ns": 32919625.5,
-          "optimized_wall_median_ns": 11733062.5,
-          "baseline_wall_mean_ns": 32920332.922222223,
-          "optimized_wall_mean_ns": 11656467.044444444,
-          "wall_speedup": 2.805714663158063,
-          "baseline_cpu_median_ns": 32890790.5,
-          "optimized_cpu_median_ns": 11716896.0,
-          "baseline_cpu_mean_ns": 32884994.755555555,
-          "optimized_cpu_mean_ns": 11632692.855555555,
-          "cpu_speedup": 2.8071248989493465,
-          "performance_status": "pass"
-        },
-        {
-          "operation": "end_to_end",
-          "samples": 90,
-          "baseline_wall_median_ns": 101557396.5,
-          "optimized_wall_median_ns": 39408707.5,
-          "baseline_wall_mean_ns": 101565215.41111112,
-          "optimized_wall_mean_ns": 39148209.14444444,
-          "wall_speedup": 2.577029365908537,
-          "baseline_cpu_median_ns": 101509375.0,
-          "optimized_cpu_median_ns": 39375293.0,
-          "baseline_cpu_mean_ns": 101507975.13333334,
-          "optimized_cpu_mean_ns": 39115707.1,
-          "cpu_speedup": 2.577996689446857,
-          "performance_status": "pass"
-        }
-      ],
-      "kat": {
-        "status": "pass",
-        "exit_code": 0,
-        "command": [
-          "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/bin/ngcc_kat",
-          "--out-dir",
-          "/home/k3/pqf-rva23-evidence/kem-35-aes-sm3-qualify2/kem-35/Scloudplus-192-SM3-packed10/kat-generated",
-          "--kat-dir",
-          "Implementations and Test_Vectors/Test_Vectors",
-          "--kat-sha",
-          "kat.sha256",
-          "--label",
-          "Scloudplus-192-SM3-packed10",
-          "--timeout",
-          "0",
-          "/home/k3/pqf-rva23-build/modules/kem-35/lib/libScloudplus-192-SM3-packed10.so"
-        ],
-        "log_sha256": "f67e7cc08bba9cd2832579e8c5c4e8ef67c9eb81e2a5aba73b410a69fbe4c20d",
-        "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6",
-        "generated_sha256": {
-          "KAT_KEM_Scloudplus-192-SM3-packed10.txt": "3360b6e6f35c26a69f25bd0b64047799fb3d214f645ef62db9a35b8b945054d3"
-        }
-      },
-      "qualified": true
-    },
-    {
-      "id": "kem-35",
-      "parameter": "Scloudplus-256-SM3-packed10",
-      "module": "kem-35/lib/libScloudplus-256-SM3-packed10.so",
-      "hash_repetitions": 1,
-      "baseline_sha256": "6a908706f638eee47e4ce7ae7c294d9c26855f5445544cc3b6a0cd0ce3493cae",
-      "optimized_sha256": "f0613c73c35f6299bf68967c6b2baf30a9e2f417c3be702fbd5f97972389769e",
-      "status": "pass",
-      "records": [
-        {
-          "kind": "baseline",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-256-SM3-packed10/baseline-0.json",
-          "sha256": "4d6ee8582448a3c04a18648b1d464dcd6a71541653d895eadd5864a995364dc2",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-256-SM3-packed10/optimized-0.json",
-          "sha256": "9d090d3f8427ad12e5ad3413b0f5961cb8b2af8fa75e69d783015cf2cc55762a",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-256-SM3-packed10/optimized-1.json",
-          "sha256": "bea58ea218b1e373e43ffdaa7838ea21b7caca85685392a74ce6fe006d0f1994",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-256-SM3-packed10/baseline-1.json",
-          "sha256": "44beef53de3a06421fb9a6e889a61a57d248c1167f243fe881b307131c2e9d0c",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-256-SM3-packed10/baseline-2.json",
-          "sha256": "048cfc65c91ad9a7dd275a1abb742cca88d89bc1ef8c942504d7de339fd88f5c",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-256-SM3-packed10/optimized-2.json",
-          "sha256": "2ea1b53da68ea1048dc5654afb5f681888f90230198a8eee31ccf69248933304",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "summary": [
-        {
-          "operation": "decaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 68715562.0,
-          "optimized_wall_median_ns": 25834187.5,
-          "baseline_wall_mean_ns": 68198820.87777779,
-          "optimized_wall_mean_ns": 25653912.02222222,
-          "wall_speedup": 2.65986929141859,
-          "baseline_cpu_median_ns": 68691583.5,
-          "optimized_cpu_median_ns": 25834667.0,
-          "baseline_cpu_mean_ns": 68182015.03333333,
-          "optimized_cpu_mean_ns": 25642459.67777778,
-          "cpu_speedup": 2.658891771277718,
-          "performance_status": "pass"
-        },
-        {
-          "operation": "encaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 68311166.5,
-          "optimized_wall_median_ns": 25677062.5,
-          "baseline_wall_mean_ns": 67826309.73333333,
-          "optimized_wall_mean_ns": 25510624.588888887,
-          "wall_speedup": 2.660396472532635,
-          "baseline_cpu_median_ns": 68290333.0,
-          "optimized_cpu_median_ns": 25673521.0,
-          "baseline_cpu_mean_ns": 67798083.84444444,
-          "optimized_cpu_mean_ns": 25501179.98888889,
-          "cpu_speedup": 2.6599519793175235,
-          "performance_status": "pass"
-        },
-        {
-          "operation": "keygen",
-          "samples": 90,
-          "baseline_wall_median_ns": 66263520.5,
-          "optimized_wall_median_ns": 21678729.5,
-          "baseline_wall_mean_ns": 65704263.96666667,
-          "optimized_wall_mean_ns": 21534141.21111111,
-          "wall_speedup": 3.056614572362278,
-          "baseline_cpu_median_ns": 66242395.5,
-          "optimized_cpu_median_ns": 21659125.5,
-          "baseline_cpu_mean_ns": 65662885.9,
-          "optimized_cpu_mean_ns": 21508657.744444445,
-          "cpu_speedup": 3.058405820678217,
-          "performance_status": "pass"
-        },
-        {
-          "operation": "end_to_end",
-          "samples": 90,
-          "baseline_wall_median_ns": 203373000.5,
-          "optimized_wall_median_ns": 73201438.0,
-          "baseline_wall_mean_ns": 201729394.57777777,
-          "optimized_wall_mean_ns": 72698677.82222222,
-          "wall_speedup": 2.778265100475212,
-          "baseline_cpu_median_ns": 203280291.0,
-          "optimized_cpu_median_ns": 73180354.0,
-          "baseline_cpu_mean_ns": 201642984.7777778,
-          "optimized_cpu_mean_ns": 72652297.41111112,
-          "cpu_speedup": 2.777798683510058,
-          "performance_status": "pass"
-        }
-      ],
-      "kat": {
-        "status": "pass",
-        "exit_code": 0,
-        "command": [
-          "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/bin/ngcc_kat",
-          "--out-dir",
-          "/home/k3/pqf-rva23-evidence/kem-35-aes-sm3-qualify2/kem-35/Scloudplus-256-SM3-packed10/kat-generated",
-          "--kat-dir",
-          "Implementations and Test_Vectors/Test_Vectors",
-          "--kat-sha",
-          "kat.sha256",
-          "--label",
-          "Scloudplus-256-SM3-packed10",
-          "--timeout",
-          "0",
-          "/home/k3/pqf-rva23-build/modules/kem-35/lib/libScloudplus-256-SM3-packed10.so"
-        ],
-        "log_sha256": "74f72c9fbb31832d38b50c3747c78ab6b2453a68768671efd290096c09c31d08",
-        "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6",
-        "generated_sha256": {
-          "KAT_KEM_Scloudplus-256-SM3-packed10.txt": "46e0947025f27f1be74c6981a8fd3f84c7666a7c31b377a653e9790e45005bb0"
-        }
-      },
-      "qualified": true
-    },
-    {
-      "id": "kem-35",
-      "parameter": "Scloudplus-384-SM3-packed10",
-      "module": "kem-35/lib/libScloudplus-384-SM3-packed10.so",
-      "hash_repetitions": 1,
-      "baseline_sha256": "081d9896dce928651e3ac6a5d0f3dcf93ce21b938a460b29287f241d07eb8d8f",
-      "optimized_sha256": "d93c2d842c9f3f49de53fdfae93970067044db4121d801453c25357325300dd7",
-      "status": "below_target",
-      "records": [
-        {
-          "kind": "baseline",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-384-SM3-packed10/baseline-0.json",
-          "sha256": "cbe4e90b57e0ca54fe98ae7e9441ce0f353421c6cb2a734203d3d7f63eef2034",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-384-SM3-packed10/optimized-0.json",
-          "sha256": "d3426ad93ea41500699b7ef47c65b324ec520329c620faddf3552ebd4de855f6",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-384-SM3-packed10/optimized-1.json",
-          "sha256": "27b69b83e3346d574f369be5dcd9f300c1f1fe860054f861dd81eb94e5f9425c",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-384-SM3-packed10/baseline-1.json",
-          "sha256": "2ff6b4a79a923f37da7b7058f9792a24f2e5bc010c7e5d1953d225f0e00340bb",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-384-SM3-packed10/baseline-2.json",
-          "sha256": "0088e875e44b9fbc40a11b19f794a02fca2b3c984b4e7e1753e732671186680c",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-384-SM3-packed10/optimized-2.json",
-          "sha256": "c30113b3dd505fde1a96502891a540daad0ba0310927ae94c5bd1e732385af8f",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "summary": [
-        {
-          "operation": "decaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 133232979.5,
-          "optimized_wall_median_ns": 56623125.0,
-          "baseline_wall_mean_ns": 134571567.7111111,
-          "optimized_wall_mean_ns": 56669839.41111111,
-          "wall_speedup": 2.352978213406625,
-          "baseline_cpu_median_ns": 133173686.5,
-          "optimized_cpu_median_ns": 56610833.0,
-          "baseline_cpu_mean_ns": 134506549.83333334,
-          "optimized_cpu_mean_ns": 56647321.61111111,
-          "cpu_speedup": 2.3524417402584414,
-          "performance_status": "below_target"
-        },
-        {
-          "operation": "encaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 132573000.0,
-          "optimized_wall_median_ns": 56445333.5,
-          "baseline_wall_mean_ns": 133750659.28888889,
-          "optimized_wall_mean_ns": 56440472.155555554,
-          "wall_speedup": 2.348697257674986,
-          "baseline_cpu_median_ns": 132537915.5,
-          "optimized_cpu_median_ns": 56428104.0,
-          "baseline_cpu_mean_ns": 133684625.43333334,
-          "optimized_cpu_mean_ns": 56419050.37777778,
-          "cpu_speedup": 2.348792642403863,
-          "performance_status": "below_target"
-        },
-        {
-          "operation": "keygen",
-          "samples": 90,
-          "baseline_wall_median_ns": 126858833.5,
-          "optimized_wall_median_ns": 45107520.5,
-          "baseline_wall_mean_ns": 128160946.87777779,
-          "optimized_wall_mean_ns": 45097638.01111111,
-          "wall_speedup": 2.8123654790557597,
-          "baseline_cpu_median_ns": 126782897.0,
-          "optimized_cpu_median_ns": 45075666.5,
-          "baseline_cpu_mean_ns": 128078543.92222223,
-          "optimized_cpu_mean_ns": 45059896.244444445,
-          "cpu_speedup": 2.812668271915624,
-          "performance_status": "pass"
-        },
-        {
-          "operation": "end_to_end",
-          "samples": 90,
-          "baseline_wall_median_ns": 392354335.0,
-          "optimized_wall_median_ns": 158207458.0,
-          "baseline_wall_mean_ns": 396483173.87777776,
-          "optimized_wall_mean_ns": 158207949.57777777,
-          "wall_speedup": 2.4799989833601903,
-          "baseline_cpu_median_ns": 392147206.5,
-          "optimized_cpu_median_ns": 158151875.0,
-          "baseline_cpu_mean_ns": 396269719.1888889,
-          "optimized_cpu_mean_ns": 158126268.23333332,
-          "cpu_speedup": 2.4795609062491355,
-          "performance_status": "below_target"
-        }
-      ],
-      "kat": {
-        "status": "pass",
-        "exit_code": 0,
-        "command": [
-          "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/bin/ngcc_kat",
-          "--out-dir",
-          "/home/k3/pqf-rva23-evidence/kem-35-aes-sm3-qualify2/kem-35/Scloudplus-384-SM3-packed10/kat-generated",
-          "--kat-dir",
-          "Implementations and Test_Vectors/Test_Vectors",
-          "--kat-sha",
-          "kat.sha256",
-          "--label",
-          "Scloudplus-384-SM3-packed10",
-          "--timeout",
-          "0",
-          "/home/k3/pqf-rva23-build/modules/kem-35/lib/libScloudplus-384-SM3-packed10.so"
-        ],
-        "log_sha256": "74745fa0a3760109f51b3c044aca1bdd4d6e1c864137e90294d073f1621ec8c1",
-        "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6",
-        "generated_sha256": {
-          "KAT_KEM_Scloudplus-384-SM3-packed10.txt": "5e5dbe22f97b8e2045de8417503e1e7773ed9eb73dd9049cf79e95af7869b57c"
-        }
-      },
-      "qualified": false
-    },
-    {
-      "id": "kem-35",
-      "parameter": "Scloudplus-512-SM3-packed10",
-      "module": "kem-35/lib/libScloudplus-512-SM3-packed10.so",
-      "hash_repetitions": 1,
-      "baseline_sha256": "0c3cc750e446162c81aee156bb6e551396860e4a1fe1b8b2791111dcef300734",
-      "optimized_sha256": "bd0ff93ec210ac8bbe9654c531786d2fad24d0d248ea66fa6343d0c1c9c59da1",
-      "status": "pass",
-      "records": [
-        {
-          "kind": "baseline",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-512-SM3-packed10/baseline-0.json",
-          "sha256": "59fd3ed35f5a49ba4f395e0681f068bb00140276e25411344bc5ce2df0a33fbf",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 0,
-          "raw": "kem-35/Scloudplus-512-SM3-packed10/optimized-0.json",
-          "sha256": "c1df9d2b7b6d5a3e73d8c40da7270fe00e452a400c7ca0c57bb24e1aa57f48bd",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-512-SM3-packed10/optimized-1.json",
-          "sha256": "79c57e409f6ed0724ec241298959ed64347453cf78e68e37419bdd95bfeaf6db",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 1,
-          "raw": "kem-35/Scloudplus-512-SM3-packed10/baseline-1.json",
-          "sha256": "8fcb7e9100a98cb23ca582da9fb0f532a8c618541346b5c3944cd635cb0b3a47",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "baseline",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-512-SM3-packed10/baseline-2.json",
-          "sha256": "15168a749f5a8850e00eb5081413229f9c8730cf311daf2f2c382bb5e5e51cdb",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "kind": "optimized",
-          "batch": 2,
-          "raw": "kem-35/Scloudplus-512-SM3-packed10/optimized-2.json",
-          "sha256": "9e8dddde68c616ed685c442575a85c527d6debf286ddc8545d659dc29fcf6473",
-          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "summary": [
-        {
-          "operation": "decaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 281037083.5,
-          "optimized_wall_median_ns": 112880187.5,
-          "baseline_wall_mean_ns": 281334412.64444447,
-          "optimized_wall_mean_ns": 112257386.23333333,
-          "wall_speedup": 2.4896936275907584,
-          "baseline_cpu_median_ns": 280926874.5,
-          "optimized_cpu_median_ns": 112851917.0,
-          "baseline_cpu_mean_ns": 281231829.54444444,
-          "optimized_cpu_mean_ns": 112209535.33333333,
-          "cpu_speedup": 2.4893407393336524,
-          "performance_status": "below_target"
-        },
-        {
-          "operation": "encaps",
-          "samples": 90,
-          "baseline_wall_median_ns": 281835479.0,
-          "optimized_wall_median_ns": 112956541.5,
-          "baseline_wall_mean_ns": 282087903.8111111,
-          "optimized_wall_mean_ns": 112369145.43333334,
-          "wall_speedup": 2.4950788618116464,
-          "baseline_cpu_median_ns": 281742603.5,
-          "optimized_cpu_median_ns": 112930562.0,
-          "baseline_cpu_mean_ns": 281981032.6666667,
-          "optimized_cpu_mean_ns": 112308094.87777779,
-          "cpu_speedup": 2.494830438371501,
-          "performance_status": "below_target"
-        },
-        {
-          "operation": "keygen",
-          "samples": 90,
-          "baseline_wall_median_ns": 269577791.5,
-          "optimized_wall_median_ns": 97072499.5,
-          "baseline_wall_mean_ns": 269911368.2111111,
-          "optimized_wall_mean_ns": 96637597.32222222,
-          "wall_speedup": 2.7770768537797874,
-          "baseline_cpu_median_ns": 269435187.5,
-          "optimized_cpu_median_ns": 97019792.5,
-          "baseline_cpu_mean_ns": 269791530.8333333,
-          "optimized_cpu_mean_ns": 96564461.27777778,
-          "cpu_speedup": 2.7771156849258363,
-          "performance_status": "pass"
-        },
-        {
-          "operation": "end_to_end",
-          "samples": 90,
-          "baseline_wall_median_ns": 832533271.5,
-          "optimized_wall_median_ns": 322982187.5,
-          "baseline_wall_mean_ns": 833333684.6666666,
-          "optimized_wall_mean_ns": 321264128.98888886,
-          "wall_speedup": 2.5776445380598583,
-          "baseline_cpu_median_ns": 832221581.5,
-          "optimized_cpu_median_ns": 322856456.5,
-          "baseline_cpu_mean_ns": 833004393.0444444,
-          "optimized_cpu_mean_ns": 321082091.48888886,
-          "cpu_speedup": 2.5776829446804017,
-          "performance_status": "pass"
-        }
-      ],
-      "kat": {
-        "status": "pass",
-        "exit_code": 0,
-        "command": [
-          "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/bin/ngcc_kat",
-          "--out-dir",
-          "/home/k3/pqf-rva23-evidence/kem-35-aes-sm3-qualify2/kem-35/Scloudplus-512-SM3-packed10/kat-generated",
-          "--kat-dir",
-          "Implementations and Test_Vectors/Test_Vectors",
-          "--kat-sha",
-          "kat.sha256",
-          "--label",
-          "Scloudplus-512-SM3-packed10",
-          "--timeout",
-          "0",
-          "/home/k3/pqf-rva23-build/modules/kem-35/lib/libScloudplus-512-SM3-packed10.so"
-        ],
-        "log_sha256": "06514e6a1978713b9b225baec8188e257b1f33d3dd4bde52b972039c2d6c9030",
-        "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6",
-        "generated_sha256": {
-          "KAT_KEM_Scloudplus-512-SM3-packed10.txt": "5cfc03103c5cf260de575947cd2175deda5902cab7127a83a628c72f24cc9aae"
-        }
-      },
-      "qualified": true
+     "operation": "end_to_end",
+     "samples": 90,
+     "baseline_wall_median_ns": 96013812.0,
+     "optimized_wall_median_ns": 24611062.5,
+     "baseline_wall_mean_ns": 95956034.26666667,
+     "optimized_wall_mean_ns": 24638768.588888887,
+     "wall_speedup": 3.901246116456776,
+     "baseline_cpu_median_ns": 95957667.0,
+     "optimized_cpu_median_ns": 24603666.5,
+     "baseline_cpu_mean_ns": 95897363.3888889,
+     "optimized_cpu_mean_ns": 24594432.388888888,
+     "cpu_speedup": 3.9001368759408277,
+     "performance_status": "target"
     }
-  ],
-  "qualified": 9
+   ],
+   "kat": {
+    "status": "pass",
+    "exit_code": 0,
+    "log_sha256": "f472b671787660adca66a7ea4f115b9496a74e5c51cd3c559fd9747c7ab9ae09",
+    "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6"
+   },
+   "qualified": true
+  },
+  {
+   "id": "kem-35",
+   "parameter": "Scloudplus-256-AES-packed10",
+   "module": "kem-35/lib/libScloudplus-256-AES-packed10.so",
+   "hash_repetitions": 1,
+   "baseline_sha256": "53640b2de6cfb2302848502b19b6c513a7b62d84f395b321ff75b393d301c08c",
+   "optimized_sha256": "3d3b0798f4f42c3786667f5b0d68ebcd5d9e298e3e37816a8ee7566bddcffba6",
+   "status": "target",
+   "summary": [
+    {
+     "operation": "decaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 64564708.0,
+     "optimized_wall_median_ns": 18244875.5,
+     "baseline_wall_mean_ns": 64530368.6,
+     "optimized_wall_mean_ns": 18222572.733333334,
+     "wall_speedup": 3.5387858908656296,
+     "baseline_cpu_median_ns": 64552937.5,
+     "optimized_cpu_median_ns": 18243750.5,
+     "baseline_cpu_mean_ns": 64501732.677777775,
+     "optimized_cpu_mean_ns": 18214437.888888888,
+     "cpu_speedup": 3.538358930089512,
+     "performance_status": "target"
+    },
+    {
+     "operation": "encaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 63852437.5,
+     "optimized_wall_median_ns": 17618187.5,
+     "baseline_wall_mean_ns": 63835155.56666667,
+     "optimized_wall_mean_ns": 17690578.755555555,
+     "wall_speedup": 3.6242341898109554,
+     "baseline_cpu_median_ns": 63827769.5,
+     "optimized_cpu_median_ns": 17615250.0,
+     "baseline_cpu_mean_ns": 63807989.97777778,
+     "optimized_cpu_mean_ns": 17673767.1,
+     "cpu_speedup": 3.623438185662991,
+     "performance_status": "target"
+    },
+    {
+     "operation": "keygen",
+     "samples": 90,
+     "baseline_wall_median_ns": 62093688.0,
+     "optimized_wall_median_ns": 13959583.0,
+     "baseline_wall_mean_ns": 62061699.1,
+     "optimized_wall_mean_ns": 13976152.277777778,
+     "wall_speedup": 4.448104789376588,
+     "baseline_cpu_median_ns": 62046812.5,
+     "optimized_cpu_median_ns": 13933104.0,
+     "baseline_cpu_mean_ns": 61999023.87777778,
+     "optimized_cpu_mean_ns": 13950152.688888889,
+     "cpu_speedup": 4.453193810941195,
+     "performance_status": "target"
+    },
+    {
+     "operation": "end_to_end",
+     "samples": 90,
+     "baseline_wall_median_ns": 190415979.0,
+     "optimized_wall_median_ns": 49855063.0,
+     "baseline_wall_mean_ns": 190427223.26666668,
+     "optimized_wall_mean_ns": 49889303.766666666,
+     "wall_speedup": 3.819391001471606,
+     "baseline_cpu_median_ns": 190339146.5,
+     "optimized_cpu_median_ns": 49824437.5,
+     "baseline_cpu_mean_ns": 190308746.53333333,
+     "optimized_cpu_mean_ns": 49838357.677777775,
+     "cpu_speedup": 3.8201965952952306,
+     "performance_status": "target"
+    }
+   ],
+   "kat": {
+    "status": "pass",
+    "exit_code": 0,
+    "log_sha256": "150c86ef6e23626bd1eeb1fd27bcd1a9032ddf6e004b498bd3f91b129568d860",
+    "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6"
+   },
+   "qualified": true
+  },
+  {
+   "id": "kem-35",
+   "parameter": "Scloudplus-384-AES-packed10",
+   "module": "kem-35/lib/libScloudplus-384-AES-packed10.so",
+   "hash_repetitions": 1,
+   "baseline_sha256": "eca0e8aa70c54c93b7195dcf25aa9b714264b8f75cc48e0770b3ded57852e945",
+   "optimized_sha256": "7138522879431c776f655e90d6bcd6e4e4e04e02056223bde2e68f536c1d201f",
+   "status": "target",
+   "summary": [
+    {
+     "operation": "decaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 129535271.0,
+     "optimized_wall_median_ns": 39240021.0,
+     "baseline_wall_mean_ns": 129523388.43333334,
+     "optimized_wall_mean_ns": 39240393.02222222,
+     "wall_speedup": 3.3011009601651335,
+     "baseline_cpu_median_ns": 129493854.0,
+     "optimized_cpu_median_ns": 39219395.5,
+     "baseline_cpu_mean_ns": 129477512.93333334,
+     "optimized_cpu_mean_ns": 39225962.166666664,
+     "cpu_speedup": 3.301780977220824,
+     "performance_status": "pass"
+    },
+    {
+     "operation": "encaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 127735812.0,
+     "optimized_wall_median_ns": 38098084.0,
+     "baseline_wall_mean_ns": 127719507.87777779,
+     "optimized_wall_mean_ns": 38100756.54444444,
+     "wall_speedup": 3.352814592985831,
+     "baseline_cpu_median_ns": 127671561.5,
+     "optimized_cpu_median_ns": 38083812.0,
+     "baseline_cpu_mean_ns": 127661540.27777778,
+     "optimized_cpu_mean_ns": 38086652.666666664,
+     "cpu_speedup": 3.3523839866660405,
+     "performance_status": "pass"
+    },
+    {
+     "operation": "keygen",
+     "samples": 90,
+     "baseline_wall_median_ns": 123748083.5,
+     "optimized_wall_median_ns": 27950749.5,
+     "baseline_wall_mean_ns": 123560663.05555555,
+     "optimized_wall_mean_ns": 27950145.844444446,
+     "wall_speedup": 4.427361903121775,
+     "baseline_cpu_median_ns": 123684999.5,
+     "optimized_cpu_median_ns": 27914458.5,
+     "baseline_cpu_mean_ns": 123490250.9,
+     "optimized_cpu_mean_ns": 27918702.733333334,
+     "cpu_speedup": 4.430857919024294,
+     "performance_status": "target"
+    },
+    {
+     "operation": "end_to_end",
+     "samples": 90,
+     "baseline_wall_median_ns": 380804083.5,
+     "optimized_wall_median_ns": 105304563.0,
+     "baseline_wall_mean_ns": 380803559.3666667,
+     "optimized_wall_mean_ns": 105291295.41111112,
+     "wall_speedup": 3.6162163599691306,
+     "baseline_cpu_median_ns": 380616830.0,
+     "optimized_cpu_median_ns": 105249083.5,
+     "baseline_cpu_mean_ns": 380629304.1111111,
+     "optimized_cpu_mean_ns": 105231317.56666666,
+     "cpu_speedup": 3.61634341452484,
+     "performance_status": "target"
+    }
+   ],
+   "kat": {
+    "status": "pass",
+    "exit_code": 0,
+    "log_sha256": "01bba83e0a5365daea844b3534659cc5d34a9d594ac014c85c9c836384dd7cf5",
+    "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6"
+   },
+   "qualified": true
+  },
+  {
+   "id": "kem-35",
+   "parameter": "Scloudplus-512-AES-packed10",
+   "module": "kem-35/lib/libScloudplus-512-AES-packed10.so",
+   "hash_repetitions": 1,
+   "baseline_sha256": "c3eed71d7e598f72e4b2018cc805ed1c1f63937ee192473deb6725500e499a2a",
+   "optimized_sha256": "24dc6accbcf4dd51db2cdb52b0d01b29cd3c4a02e6e35c44776b6fff60df4291",
+   "status": "target",
+   "summary": [
+    {
+     "operation": "decaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 269790229.0,
+     "optimized_wall_median_ns": 79792000.0,
+     "baseline_wall_mean_ns": 269815098.3333333,
+     "optimized_wall_mean_ns": 79806238.05555555,
+     "wall_speedup": 3.381168901644275,
+     "baseline_cpu_median_ns": 269709727.0,
+     "optimized_cpu_median_ns": 79762832.5,
+     "baseline_cpu_mean_ns": 269720164.15555555,
+     "optimized_cpu_mean_ns": 79777349.76666667,
+     "cpu_speedup": 3.381396053105311,
+     "performance_status": "pass"
+    },
+    {
+     "operation": "encaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 268034521.5,
+     "optimized_wall_median_ns": 78751958.0,
+     "baseline_wall_mean_ns": 268123285.76666668,
+     "optimized_wall_mean_ns": 78760318.18888889,
+     "wall_speedup": 3.4035283478285074,
+     "baseline_cpu_median_ns": 267911918.0,
+     "optimized_cpu_median_ns": 78721082.5,
+     "baseline_cpu_mean_ns": 267993191.74444443,
+     "optimized_cpu_mean_ns": 78726476.63333334,
+     "cpu_speedup": 3.4033058170916286,
+     "performance_status": "pass"
+    },
+    {
+     "operation": "keygen",
+     "samples": 90,
+     "baseline_wall_median_ns": 259885021.0,
+     "optimized_wall_median_ns": 64150833.5,
+     "baseline_wall_mean_ns": 259906310.7888889,
+     "optimized_wall_mean_ns": 64117231.93333333,
+     "wall_speedup": 4.051155796752041,
+     "baseline_cpu_median_ns": 259770227.5,
+     "optimized_cpu_median_ns": 64120062.5,
+     "baseline_cpu_mean_ns": 259750845.75555557,
+     "optimized_cpu_mean_ns": 64071855.833333336,
+     "cpu_speedup": 4.051309642750271,
+     "performance_status": "target"
+    },
+    {
+     "operation": "end_to_end",
+     "samples": 90,
+     "baseline_wall_median_ns": 797699479.0,
+     "optimized_wall_median_ns": 222715167.0,
+     "baseline_wall_mean_ns": 797844694.8888888,
+     "optimized_wall_mean_ns": 222683788.17777777,
+     "wall_speedup": 3.581702538471482,
+     "baseline_cpu_median_ns": 797370933.5,
+     "optimized_cpu_median_ns": 222613624.0,
+     "baseline_cpu_mean_ns": 797464201.6555556,
+     "optimized_cpu_mean_ns": 222575682.23333332,
+     "cpu_speedup": 3.581860441299855,
+     "performance_status": "target"
+    }
+   ],
+   "kat": {
+    "status": "pass",
+    "exit_code": 0,
+    "log_sha256": "0800afb70d0a65fe0524f12694c53e255a1e199126f9ff3a3a4e2bce30fad94b",
+    "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6"
+   },
+   "qualified": true
+  },
+  {
+   "id": "kem-35",
+   "parameter": "Scloudplus-128-SM3-packed10",
+   "module": "kem-35/lib/libScloudplus-128-SM3-packed10.so",
+   "hash_repetitions": 1,
+   "baseline_sha256": "9bc8279e2a1a30c2c8c43cc111ce6b0b50d2f24d6f61b75b99080fdff04070af",
+   "optimized_sha256": "08cde7738ed837f28d77714d52f3f37ad47ebb8fca3be12e0f5edbea2bd972c8",
+   "status": "pass",
+   "summary": [
+    {
+     "operation": "decaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 17860166.0,
+     "optimized_wall_median_ns": 5940145.5,
+     "baseline_wall_mean_ns": 17791586.555555556,
+     "optimized_wall_mean_ns": 5991781.9,
+     "wall_speedup": 3.0066883041837946,
+     "baseline_cpu_median_ns": 17858458.0,
+     "optimized_cpu_median_ns": 5939646.0,
+     "baseline_cpu_mean_ns": 17787527.266666666,
+     "optimized_cpu_mean_ns": 5990147.3,
+     "cpu_speedup": 3.0066535951805884,
+     "performance_status": "pass"
+    },
+    {
+     "operation": "encaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 17999646.0,
+     "optimized_wall_median_ns": 6052874.5,
+     "baseline_wall_mean_ns": 17845202.78888889,
+     "optimized_wall_mean_ns": 6100531.877777778,
+     "wall_speedup": 2.9737352063056983,
+     "baseline_cpu_median_ns": 18000187.5,
+     "optimized_cpu_median_ns": 6049332.5,
+     "baseline_cpu_mean_ns": 17836814.266666666,
+     "optimized_cpu_mean_ns": 6097963.855555556,
+     "cpu_speedup": 2.975565899212847,
+     "performance_status": "pass"
+    },
+    {
+     "operation": "keygen",
+     "samples": 90,
+     "baseline_wall_median_ns": 17573562.5,
+     "optimized_wall_median_ns": 5286062.5,
+     "baseline_wall_mean_ns": 17472434.32222222,
+     "optimized_wall_mean_ns": 5332497.2,
+     "wall_speedup": 3.3245090272769193,
+     "baseline_cpu_median_ns": 17549834.0,
+     "optimized_cpu_median_ns": 5286937.0,
+     "baseline_cpu_mean_ns": 17446259.122222222,
+     "optimized_cpu_mean_ns": 5331156.9,
+     "cpu_speedup": 3.3194709904808777,
+     "performance_status": "pass"
+    },
+    {
+     "operation": "end_to_end",
+     "samples": 90,
+     "baseline_wall_median_ns": 53447208.5,
+     "optimized_wall_median_ns": 17270896.0,
+     "baseline_wall_mean_ns": 53109223.666666664,
+     "optimized_wall_mean_ns": 17424810.97777778,
+     "wall_speedup": 3.0946401680607654,
+     "baseline_cpu_median_ns": 53410374.0,
+     "optimized_cpu_median_ns": 17266667.5,
+     "baseline_cpu_mean_ns": 53070600.655555554,
+     "optimized_cpu_mean_ns": 17419268.055555556,
+     "cpu_speedup": 3.093264754186064,
+     "performance_status": "pass"
+    }
+   ],
+   "kat": {
+    "status": "pass",
+    "exit_code": 0,
+    "log_sha256": "5b1ceff431ecc79789739863d7cba726f5a717ec850949c6524fe1aee2636d8b",
+    "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6"
+   },
+   "qualified": true
+  },
+  {
+   "id": "kem-35",
+   "parameter": "Scloudplus-192-SM3-packed10",
+   "module": "kem-35/lib/libScloudplus-192-SM3-packed10.so",
+   "hash_repetitions": 1,
+   "baseline_sha256": "204be9903a61fc9bea2ecb556c20bce9b4096aea47ad5b33b4b3950430ba29de",
+   "optimized_sha256": "d4b44b538ae733d92c3fd1324b55ed521a407931c12208c54529894a3a5a1bff",
+   "status": "pass",
+   "summary": [
+    {
+     "operation": "decaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 34495167.0,
+     "optimized_wall_median_ns": 13940875.0,
+     "baseline_wall_mean_ns": 34506464.844444446,
+     "optimized_wall_mean_ns": 13871080.5,
+     "wall_speedup": 2.4743903808046483,
+     "baseline_cpu_median_ns": 34491229.0,
+     "optimized_cpu_median_ns": 13941167.0,
+     "baseline_cpu_mean_ns": 34493657.38888889,
+     "optimized_cpu_mean_ns": 13866937.944444444,
+     "cpu_speedup": 2.4740560815317685,
+     "performance_status": "below_target"
+    },
+    {
+     "operation": "encaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 34151875.5,
+     "optimized_wall_median_ns": 13678083.0,
+     "baseline_wall_mean_ns": 34138417.64444444,
+     "optimized_wall_mean_ns": 13620661.6,
+     "wall_speedup": 2.496832012205219,
+     "baseline_cpu_median_ns": 34141563.0,
+     "optimized_cpu_median_ns": 13675021.0,
+     "baseline_cpu_mean_ns": 34129322.98888889,
+     "optimized_cpu_mean_ns": 13616076.3,
+     "cpu_speedup": 2.496636970429515,
+     "performance_status": "below_target"
+    },
+    {
+     "operation": "keygen",
+     "samples": 90,
+     "baseline_wall_median_ns": 32919625.5,
+     "optimized_wall_median_ns": 11733062.5,
+     "baseline_wall_mean_ns": 32920332.922222223,
+     "optimized_wall_mean_ns": 11656467.044444444,
+     "wall_speedup": 2.805714663158063,
+     "baseline_cpu_median_ns": 32890790.5,
+     "optimized_cpu_median_ns": 11716896.0,
+     "baseline_cpu_mean_ns": 32884994.755555555,
+     "optimized_cpu_mean_ns": 11632692.855555555,
+     "cpu_speedup": 2.8071248989493465,
+     "performance_status": "pass"
+    },
+    {
+     "operation": "end_to_end",
+     "samples": 90,
+     "baseline_wall_median_ns": 101557396.5,
+     "optimized_wall_median_ns": 39408707.5,
+     "baseline_wall_mean_ns": 101565215.41111112,
+     "optimized_wall_mean_ns": 39148209.14444444,
+     "wall_speedup": 2.577029365908537,
+     "baseline_cpu_median_ns": 101509375.0,
+     "optimized_cpu_median_ns": 39375293.0,
+     "baseline_cpu_mean_ns": 101507975.13333334,
+     "optimized_cpu_mean_ns": 39115707.1,
+     "cpu_speedup": 2.577996689446857,
+     "performance_status": "pass"
+    }
+   ],
+   "kat": {
+    "status": "pass",
+    "exit_code": 0,
+    "log_sha256": "f67e7cc08bba9cd2832579e8c5c4e8ef67c9eb81e2a5aba73b410a69fbe4c20d",
+    "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6"
+   },
+   "qualified": true
+  },
+  {
+   "id": "kem-35",
+   "parameter": "Scloudplus-256-SM3-packed10",
+   "module": "kem-35/lib/libScloudplus-256-SM3-packed10.so",
+   "hash_repetitions": 1,
+   "baseline_sha256": "6a908706f638eee47e4ce7ae7c294d9c26855f5445544cc3b6a0cd0ce3493cae",
+   "optimized_sha256": "f0613c73c35f6299bf68967c6b2baf30a9e2f417c3be702fbd5f97972389769e",
+   "status": "pass",
+   "summary": [
+    {
+     "operation": "decaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 68715562.0,
+     "optimized_wall_median_ns": 25834187.5,
+     "baseline_wall_mean_ns": 68198820.87777779,
+     "optimized_wall_mean_ns": 25653912.02222222,
+     "wall_speedup": 2.65986929141859,
+     "baseline_cpu_median_ns": 68691583.5,
+     "optimized_cpu_median_ns": 25834667.0,
+     "baseline_cpu_mean_ns": 68182015.03333333,
+     "optimized_cpu_mean_ns": 25642459.67777778,
+     "cpu_speedup": 2.658891771277718,
+     "performance_status": "pass"
+    },
+    {
+     "operation": "encaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 68311166.5,
+     "optimized_wall_median_ns": 25677062.5,
+     "baseline_wall_mean_ns": 67826309.73333333,
+     "optimized_wall_mean_ns": 25510624.588888887,
+     "wall_speedup": 2.660396472532635,
+     "baseline_cpu_median_ns": 68290333.0,
+     "optimized_cpu_median_ns": 25673521.0,
+     "baseline_cpu_mean_ns": 67798083.84444444,
+     "optimized_cpu_mean_ns": 25501179.98888889,
+     "cpu_speedup": 2.6599519793175235,
+     "performance_status": "pass"
+    },
+    {
+     "operation": "keygen",
+     "samples": 90,
+     "baseline_wall_median_ns": 66263520.5,
+     "optimized_wall_median_ns": 21678729.5,
+     "baseline_wall_mean_ns": 65704263.96666667,
+     "optimized_wall_mean_ns": 21534141.21111111,
+     "wall_speedup": 3.056614572362278,
+     "baseline_cpu_median_ns": 66242395.5,
+     "optimized_cpu_median_ns": 21659125.5,
+     "baseline_cpu_mean_ns": 65662885.9,
+     "optimized_cpu_mean_ns": 21508657.744444445,
+     "cpu_speedup": 3.058405820678217,
+     "performance_status": "pass"
+    },
+    {
+     "operation": "end_to_end",
+     "samples": 90,
+     "baseline_wall_median_ns": 203373000.5,
+     "optimized_wall_median_ns": 73201438.0,
+     "baseline_wall_mean_ns": 201729394.57777777,
+     "optimized_wall_mean_ns": 72698677.82222222,
+     "wall_speedup": 2.778265100475212,
+     "baseline_cpu_median_ns": 203280291.0,
+     "optimized_cpu_median_ns": 73180354.0,
+     "baseline_cpu_mean_ns": 201642984.7777778,
+     "optimized_cpu_mean_ns": 72652297.41111112,
+     "cpu_speedup": 2.777798683510058,
+     "performance_status": "pass"
+    }
+   ],
+   "kat": {
+    "status": "pass",
+    "exit_code": 0,
+    "log_sha256": "74f72c9fbb31832d38b50c3747c78ab6b2453a68768671efd290096c09c31d08",
+    "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6"
+   },
+   "qualified": true
+  },
+  {
+   "id": "kem-35",
+   "parameter": "Scloudplus-384-SM3-packed10",
+   "module": "kem-35/lib/libScloudplus-384-SM3-packed10.so",
+   "hash_repetitions": 1,
+   "baseline_sha256": "081d9896dce928651e3ac6a5d0f3dcf93ce21b938a460b29287f241d07eb8d8f",
+   "optimized_sha256": "d93c2d842c9f3f49de53fdfae93970067044db4121d801453c25357325300dd7",
+   "status": "below_target",
+   "summary": [
+    {
+     "operation": "decaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 133232979.5,
+     "optimized_wall_median_ns": 56623125.0,
+     "baseline_wall_mean_ns": 134571567.7111111,
+     "optimized_wall_mean_ns": 56669839.41111111,
+     "wall_speedup": 2.352978213406625,
+     "baseline_cpu_median_ns": 133173686.5,
+     "optimized_cpu_median_ns": 56610833.0,
+     "baseline_cpu_mean_ns": 134506549.83333334,
+     "optimized_cpu_mean_ns": 56647321.61111111,
+     "cpu_speedup": 2.3524417402584414,
+     "performance_status": "below_target"
+    },
+    {
+     "operation": "encaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 132573000.0,
+     "optimized_wall_median_ns": 56445333.5,
+     "baseline_wall_mean_ns": 133750659.28888889,
+     "optimized_wall_mean_ns": 56440472.155555554,
+     "wall_speedup": 2.348697257674986,
+     "baseline_cpu_median_ns": 132537915.5,
+     "optimized_cpu_median_ns": 56428104.0,
+     "baseline_cpu_mean_ns": 133684625.43333334,
+     "optimized_cpu_mean_ns": 56419050.37777778,
+     "cpu_speedup": 2.348792642403863,
+     "performance_status": "below_target"
+    },
+    {
+     "operation": "keygen",
+     "samples": 90,
+     "baseline_wall_median_ns": 126858833.5,
+     "optimized_wall_median_ns": 45107520.5,
+     "baseline_wall_mean_ns": 128160946.87777779,
+     "optimized_wall_mean_ns": 45097638.01111111,
+     "wall_speedup": 2.8123654790557597,
+     "baseline_cpu_median_ns": 126782897.0,
+     "optimized_cpu_median_ns": 45075666.5,
+     "baseline_cpu_mean_ns": 128078543.92222223,
+     "optimized_cpu_mean_ns": 45059896.244444445,
+     "cpu_speedup": 2.812668271915624,
+     "performance_status": "pass"
+    },
+    {
+     "operation": "end_to_end",
+     "samples": 90,
+     "baseline_wall_median_ns": 392354335.0,
+     "optimized_wall_median_ns": 158207458.0,
+     "baseline_wall_mean_ns": 396483173.87777776,
+     "optimized_wall_mean_ns": 158207949.57777777,
+     "wall_speedup": 2.4799989833601903,
+     "baseline_cpu_median_ns": 392147206.5,
+     "optimized_cpu_median_ns": 158151875.0,
+     "baseline_cpu_mean_ns": 396269719.1888889,
+     "optimized_cpu_mean_ns": 158126268.23333332,
+     "cpu_speedup": 2.4795609062491355,
+     "performance_status": "below_target"
+    }
+   ],
+   "kat": {
+    "status": "pass",
+    "exit_code": 0,
+    "log_sha256": "74745fa0a3760109f51b3c044aca1bdd4d6e1c864137e90294d073f1621ec8c1",
+    "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6"
+   },
+   "qualified": false
+  },
+  {
+   "id": "kem-35",
+   "parameter": "Scloudplus-512-SM3-packed10",
+   "module": "kem-35/lib/libScloudplus-512-SM3-packed10.so",
+   "hash_repetitions": 1,
+   "baseline_sha256": "0c3cc750e446162c81aee156bb6e551396860e4a1fe1b8b2791111dcef300734",
+   "optimized_sha256": "bd0ff93ec210ac8bbe9654c531786d2fad24d0d248ea66fa6343d0c1c9c59da1",
+   "status": "pass",
+   "summary": [
+    {
+     "operation": "decaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 281037083.5,
+     "optimized_wall_median_ns": 112880187.5,
+     "baseline_wall_mean_ns": 281334412.64444447,
+     "optimized_wall_mean_ns": 112257386.23333333,
+     "wall_speedup": 2.4896936275907584,
+     "baseline_cpu_median_ns": 280926874.5,
+     "optimized_cpu_median_ns": 112851917.0,
+     "baseline_cpu_mean_ns": 281231829.54444444,
+     "optimized_cpu_mean_ns": 112209535.33333333,
+     "cpu_speedup": 2.4893407393336524,
+     "performance_status": "below_target"
+    },
+    {
+     "operation": "encaps",
+     "samples": 90,
+     "baseline_wall_median_ns": 281835479.0,
+     "optimized_wall_median_ns": 112956541.5,
+     "baseline_wall_mean_ns": 282087903.8111111,
+     "optimized_wall_mean_ns": 112369145.43333334,
+     "wall_speedup": 2.4950788618116464,
+     "baseline_cpu_median_ns": 281742603.5,
+     "optimized_cpu_median_ns": 112930562.0,
+     "baseline_cpu_mean_ns": 281981032.6666667,
+     "optimized_cpu_mean_ns": 112308094.87777779,
+     "cpu_speedup": 2.494830438371501,
+     "performance_status": "below_target"
+    },
+    {
+     "operation": "keygen",
+     "samples": 90,
+     "baseline_wall_median_ns": 269577791.5,
+     "optimized_wall_median_ns": 97072499.5,
+     "baseline_wall_mean_ns": 269911368.2111111,
+     "optimized_wall_mean_ns": 96637597.32222222,
+     "wall_speedup": 2.7770768537797874,
+     "baseline_cpu_median_ns": 269435187.5,
+     "optimized_cpu_median_ns": 97019792.5,
+     "baseline_cpu_mean_ns": 269791530.8333333,
+     "optimized_cpu_mean_ns": 96564461.27777778,
+     "cpu_speedup": 2.7771156849258363,
+     "performance_status": "pass"
+    },
+    {
+     "operation": "end_to_end",
+     "samples": 90,
+     "baseline_wall_median_ns": 832533271.5,
+     "optimized_wall_median_ns": 322982187.5,
+     "baseline_wall_mean_ns": 833333684.6666666,
+     "optimized_wall_mean_ns": 321264128.98888886,
+     "wall_speedup": 2.5776445380598583,
+     "baseline_cpu_median_ns": 832221581.5,
+     "optimized_cpu_median_ns": 322856456.5,
+     "baseline_cpu_mean_ns": 833004393.0444444,
+     "optimized_cpu_mean_ns": 321082091.48888886,
+     "cpu_speedup": 2.5776829446804017,
+     "performance_status": "pass"
+    }
+   ],
+   "kat": {
+    "status": "pass",
+    "exit_code": 0,
+    "log_sha256": "06514e6a1978713b9b225baec8188e257b1f33d3dd4bde52b972039c2d6c9030",
+    "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6"
+   },
+   "qualified": true
+  }
+ ],
+ "qualified": 9
 }

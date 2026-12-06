@@ -46,4 +46,4 @@ python3 tools/benchmark_rva23_optimization.py \
 
 亚微秒哈希可指定 `--hash-repetitions 512` 摊薄计时开销（K3 `CLOCK_MONOTONIC_RAW` 分辨率 1 ns）。基线和优化实现使用相同重复次数、消息和接口。KAT、消息篡改检查与确定性输出校验保持完整。
 
-归档使用 `tools/archive_rva23_optimization.py --evidence <确认目录> --output <新目录>`，产物含逐成员 SHA-256 清单、可复现 tar.gz（规范化元数据）、源码快照、基线/优化模块二进制与完整 KAT 生成向量；证据发布到 `benchmarks/ngcc-opt-rva23/evidence/<算法>/`，汇总入 `comparison.csv`（backend=RVA23_Assembly）。
+归档使用 `tools/archive_rva23_optimization.py --evidence <确认目录> --output <新目录>`，产物含逐成员 SHA-256 清单、可复现 tar.gz（规范化元数据）、源码快照、基线/优化模块二进制与完整 KAT 生成向量。**仓库内每算法证据目录 ≤100KB**：`benchmarks/ngcc-opt-rva23/evidence/<算法>/` 仅保留 README/RESULT（含完整包 sha256 与缓存位置）、配对统计 comparison.csv、裁剪后的 results.json（摘要+KAT 状态+收据哈希）、plan.json 与 archive.json；完整 evidence.tar.gz 与 manifest.json 存放工作区外缓存（宿主机 `~/pqforge-evidence-cache/rva23/<算法>/` 与板卡归档目录）。汇总入 `benchmarks/ngcc-opt-rva23/comparison.csv`（backend=RVA23_Assembly）。
