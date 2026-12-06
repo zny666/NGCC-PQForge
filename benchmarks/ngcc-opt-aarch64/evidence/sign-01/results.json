@@ -1,0 +1,232 @@
+{
+  "candidate_id": "sign-01",
+  "adopted_parameters": {
+    "Aigis-sig2": {
+      "status": "PASS",
+      "samples_per_side": 90,
+      "gain_percent": {
+        "wall": {
+          "mean_us": 9.11012877186238,
+          "median_us": 5.810497231164524
+        },
+        "cpu": {
+          "mean_us": 8.981150671430338,
+          "median_us": 5.850340136054422
+        }
+      },
+      "final_statistics": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 197.13337777777778,
+          "median_us": 193.604,
+          "p95_us": 237.0545,
+          "stdev_us": 22.838960350203163,
+          "min_us": 166.334,
+          "max_us": 270.459
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 356.2190444444445,
+          "median_us": 317.4165,
+          "p95_us": 710.37965,
+          "stdev_us": 167.29125084229608,
+          "min_us": 175.791,
+          "max_us": 1046.75
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 185.47501111111112,
+          "median_us": 182.854,
+          "p95_us": 222.44375,
+          "stdev_us": 20.11761482136982,
+          "min_us": 156.291,
+          "max_us": 241.167
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 738.8274333333334,
+          "median_us": 690.645,
+          "p95_us": 1068.40465,
+          "stdev_us": 178.66881876574658,
+          "min_us": 501.875,
+          "max_us": 1522.084
+        }
+      },
+      "control_statistics": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 215.42317777777777,
+          "median_us": 193.917,
+          "p95_us": 297.04155,
+          "stdev_us": 46.86613910631091,
+          "min_us": 172.0,
+          "max_us": 379.542
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 393.2412,
+          "median_us": 334.5835,
+          "p95_us": 815.47325,
+          "stdev_us": 214.66474216060936,
+          "min_us": 181.458,
+          "max_us": 1404.542
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 204.21765555555558,
+          "median_us": 180.042,
+          "p95_us": 302.99619999999993,
+          "stdev_us": 48.28226461277942,
+          "min_us": 160.917,
+          "max_us": 361.5
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 812.8820333333333,
+          "median_us": 733.2505,
+          "p95_us": 1335.7832999999998,
+          "stdev_us": 272.62178832391857,
+          "min_us": 521.416,
+          "max_us": 2008.251
+        }
+      },
+      "module_sha256": "8e565f58f1a1e748a5f9ecf431d306717d43aa39bc71064c1c3538a9696d90ae",
+      "full_kat_sha256": {
+        "KAT_SIG_Aigis-sig2.txt": "4ca728485201f4e6254aba14eeed23323612f7251ff1f1dc80ee2be936f21f29"
+      },
+      "raw_sha256": {
+        "formal-current-0.json": "b03a07689f3287bd1e8ecb9692fd19f82c52115582adf9fed1ef487973f2c24e",
+        "formal-current-1.json": "87a79f777e5ab3c26f52bf4375879fd5d9fd067f8caffed241c2358ca4408a6a",
+        "formal-current-2.json": "520c08ecea247bb407fcdd6e3b1c450b30643c1c579400aa2531ac3182cfa0b5",
+        "formal-candidate-0.json": "9d136013e8aa1745ab4910c3487d59a60d90dde826ef20280b518552d442c878",
+        "formal-candidate-1.json": "6d7f0a3482909ca0ad522333f9817e2e5d60ce9cc092b9c5c2012fb59b3175b1",
+        "formal-candidate-2.json": "129c0558942c0efe30b33534f0f442dbeab525fe7a729ae7b5dc2ed852e03912"
+      },
+      "api_cases": 46,
+      "rng_state_bytes": 165,
+      "sm3_bridge_checks_per_side": 529,
+      "abi_checks_per_side": 7,
+      "actual_main_verified": true,
+      "compiler_dependencies_equal": true,
+      "validation_scope": "Exact pk/sk/signature, API lengths/returns, RNG states/probes, cross verification, tampering, offsets/guards, scalar SM3 lanes, bit XOF, page bounds, aliasing and AArch64 ABI.",
+      "limitations": "No sanitizer, allocation failure, NULL injection or side-channel certification."
+    },
+    "Aigis-sig3": {
+      "status": "PASS",
+      "samples_per_side": 90,
+      "gain_percent": {
+        "wall": {
+          "mean_us": 5.369483676837639,
+          "median_us": 5.136558803279712
+        },
+        "cpu": {
+          "mean_us": 5.069926426144766,
+          "median_us": 5.106382978723401
+        }
+      },
+      "final_statistics": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 529.6999222222222,
+          "median_us": 521.1455,
+          "p95_us": 613.4770500000001,
+          "stdev_us": 43.23656483907771,
+          "min_us": 477.5,
+          "max_us": 627.166
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 957.7800888888889,
+          "median_us": 831.7085,
+          "p95_us": 1590.13955,
+          "stdev_us": 402.91500878845807,
+          "min_us": 525.333,
+          "max_us": 2476.209
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 537.0448555555555,
+          "median_us": 526.3955,
+          "p95_us": 616.31045,
+          "stdev_us": 41.44992540228879,
+          "min_us": 480.167,
+          "max_us": 643.334
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 2024.5248666666666,
+          "median_us": 1894.5415,
+          "p95_us": 2717.4576,
+          "stdev_us": 418.4210694110458,
+          "min_us": 1489.999,
+          "max_us": 3556.625
+        }
+      },
+      "control_statistics": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 556.6629777777778,
+          "median_us": 555.8335,
+          "p95_us": 630.7855999999999,
+          "stdev_us": 41.30345111950724,
+          "min_us": 492.542,
+          "max_us": 655.375
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 1024.7175777777777,
+          "median_us": 868.4795,
+          "p95_us": 1772.6662999999996,
+          "stdev_us": 462.1066370737819,
+          "min_us": 554.25,
+          "max_us": 2657.292
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 558.0190222222221,
+          "median_us": 554.3755,
+          "p95_us": 613.61875,
+          "stdev_us": 64.73082881188574,
+          "min_us": 491.708,
+          "max_us": 1068.625
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 2139.3995777777777,
+          "median_us": 1997.125,
+          "p95_us": 2969.88885,
+          "stdev_us": 477.73469736894947,
+          "min_us": 1603.958,
+          "max_us": 3870.084
+        }
+      },
+      "module_sha256": "ed18c15260417255adfaff7f42209f3c90365c77d24df93b2c877ff8b287d8ab",
+      "full_kat_sha256": {
+        "KAT_SIG_Aigis-sig3.txt": "df512a370d67a33fda4b93d77827c8dd541f87210e35f1fba6c1b7796eab5513"
+      },
+      "raw_sha256": {
+        "formal-current-0.json": "e6e1975eda8e502bec068f4ffc023320fabc5acba6072cffd23f4d317a56a66e",
+        "formal-current-1.json": "0a9ed1f946502901a3fd1eebf6254361753290b92ff78acc18fa5f993cdac1f0",
+        "formal-current-2.json": "58103ff9deb69cdac45eae47d6bfa6a73e6082f44e7f1bcd11466d1a03e3fd27",
+        "formal-candidate-0.json": "33280e2ba11c8bc7979fc832fbc39a2add42169819bb2a289c45eeea5d98fc62",
+        "formal-candidate-1.json": "36b3d4c4d6e69a45b0e89efa06beeae36e0ac391e607661ca22323c8e890302e",
+        "formal-candidate-2.json": "49d623484771bdc02321b3d5f1647a7c2b75f55fa1117b4216ec67950f86e274"
+      },
+      "api_cases": 46,
+      "rng_state_bytes": 165,
+      "sm3_bridge_checks_per_side": 529,
+      "abi_checks_per_side": 7,
+      "actual_main_verified": true,
+      "compiler_dependencies_equal": true,
+      "validation_scope": "Exact pk/sk/signature, API lengths/returns, RNG states/probes, cross verification, tampering, offsets/guards, scalar SM3 lanes, bit XOF, page bounds, aliasing and AArch64 ABI.",
+      "limitations": "No sanitizer, allocation failure, NULL injection or side-channel certification."
+    }
+  },
+  "source_sha256": {
+    "sm3/xof_neon.h": "efd05398af26bf52581a04dc7d323aceca3458b1fd9a06e2e7cb4cc2a1855316",
+    "auxfunc_neon.c": "e6d6142ba36882740c74bc510e16356701dfca25f9fd6bc68dfc8abca9d44d03",
+    "drng_neon.c": "55e0aab6ff1ebe9386695f7a0474e78aeadb7d65a4494cbf8f8fe14885019a98",
+    "implementation.json": "5ca2a48ae91929f1764b74633607020fcccd5f615a1c74935486ede8d42063a3"
+  },
+  "measurement_and_validation_cache": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/aigis-selected-r242"
+}

@@ -1,9 +1,22 @@
 {
   "schema": 1,
   "id": "sign-01",
-  "parameters": ["Aigis-sig1", "Aigis-sig2", "Aigis-sig3"],
-  "assembly": ["asm/arithmetic.S", "asm/sm3.S", "asm/keccak.S", "asm/sparse.S", "asm/sampler.S"],
-  "required_features": ["AdvSIMD", "FEAT_SHA3"],
+  "parameters": [
+    "Aigis-sig1",
+    "Aigis-sig2",
+    "Aigis-sig3"
+  ],
+  "assembly": [
+    "asm/arithmetic.S",
+    "asm/sm3.S",
+    "asm/keccak.S",
+    "asm/sparse.S",
+    "asm/sampler.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
   "default": {
     "replace": {
       "ntt.c": "ntt_asm.c",
@@ -13,6 +26,36 @@
       "fips202.c": "fips202_asm.c",
       "pspm.c": "pspm_asm.c"
     },
-    "include_dirs": ["."]
+    "include_dirs": [
+      "."
+    ]
+  },
+  "overrides": {
+    "Aigis-sig2": {
+      "replace": {
+        "ntt.c": "ntt_asm.c",
+        "poly.c": "poly_asm.c",
+        "auxfunc.c": "auxfunc_neon.c",
+        "drng.c": "drng_neon.c",
+        "fips202.c": "fips202_asm.c",
+        "pspm.c": "pspm_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "Aigis-sig3": {
+      "replace": {
+        "ntt.c": "ntt_asm.c",
+        "poly.c": "poly_asm.c",
+        "auxfunc.c": "auxfunc_neon.c",
+        "drng.c": "drng_neon.c",
+        "fips202.c": "fips202_asm.c",
+        "pspm.c": "pspm_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    }
   }
 }
