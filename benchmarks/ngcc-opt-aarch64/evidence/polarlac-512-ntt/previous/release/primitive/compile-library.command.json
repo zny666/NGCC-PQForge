@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "clang",
+    "-O3",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-I/Users/bytedance/dev/PQForge/vendor/ngcc/kem-30/Implementations/Reference_Implementation/x86/POLARLAC-512",
+    "-shared",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-polarlac-pointwise-r163/POLARLAC-512/ntt.c",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-polarlac-pointwise-r163/POLARLAC-512/candidate.dylib"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-polarlac-pointwise-r163/POLARLAC-512",
+  "native_limit": 4,
+  "jobs": 1
+}

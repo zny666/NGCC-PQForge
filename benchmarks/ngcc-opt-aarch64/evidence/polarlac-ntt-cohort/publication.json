@@ -1,0 +1,22 @@
+{
+  "state": "RELEASED",
+  "workflow": "polarlac-ntt-cohort",
+  "profiles": [
+    {
+      "parameter": "POLARLAC-512",
+      "path": "polarlac-512-ntt",
+      "manifest_sha256": "b8c0e43cf8976553ec82b02b855722d4503cf40dd411637d6f944ec672952232"
+    },
+    {
+      "parameter": "POLARLAC-512-Star",
+      "path": "polarlac-512-star-ntt",
+      "manifest_sha256": "c3cea6b2df976a88f1fba04109e3f76b750017bc75eee9451755b7ea4e925e5c"
+    }
+  ],
+  "comparison_sha256": "8e7e483b867875c0d8b9be764b4d2f28255c5a47f0d2672413d91031b71e30f6",
+  "native_limit": 4,
+  "excluded": [
+    "UVW",
+    "UVW-KEM"
+  ]
+}

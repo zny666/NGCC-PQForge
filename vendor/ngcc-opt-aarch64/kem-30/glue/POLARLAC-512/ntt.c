@@ -9,6 +9,8 @@ File Description: Implements NTT arithmetic routines for the reference POLARLAC-
 #include <stdio.h>
 #include "params.h"
 #include "ntt.h"
+#include <arm_neon.h>
+static inline int16x8_t pqf_polar_mulq(int16x8_t, int16x8_t, int16_t, int16_t);
 
 #include <arm_neon.h>
 #include <stddef.h>
@@ -97,32 +99,22 @@ static inline int16_t fqmul(int16_t a, int16_t b)
  * @param[in,out] a Polynomial coefficients array (length RL_KEM_N).
  */
 
-void mq_poly_ntt(int16_t *a) 
+void mq_poly_ntt(int16_t *a)
 {
-  unsigned int len, start, j, k;
-  int16_t t, zeta;
-
-  k = 1;
-  for(len = RL_KEM_N >> 1; len >= 8; len >>= 1) 
-  {
-    for(start = 0; start < RL_KEM_N; start = j + len) 
-    {
-      zeta = f[k++];
-      for(j = start; j < start + len; j++) 
-      {
-        t = fqmul(zeta, a[j + len]);
-        a[j + len] = a[j] - t;
-        a[j] = a[j] + t;
-      }
+    unsigned k=1;
+    for (unsigned len=RL_KEM_N >> 1;
+         len >= 8;
+         len >>= 1) {
+        for (unsigned start=0; start<RL_KEM_N; start+=2*len) {
+            int16x8_t z=vdupq_n_s16(f[k++]);
+            for (unsigned j=start; j<start+len; j+=8) {
+                int16x8_t x=vld1q_s16(a+j), y=vld1q_s16(a+j+len);
+                int16x8_t t=pqf_polar_mulq(z,y,QINV,RL_KEM_Q);
+                vst1q_s16(a+j+len,vsubq_s16(x,t));
+                vst1q_s16(a+j,vaddq_s16(x,t));
+            }
+        }
     }
-  }
-
-//   for(j = 0; j < RL_KEM_N; j++)
-//   {
-//     a[j] = fqmul(a[j], 171);
-//     a[j] += (a[j] >> 15) & RL_KEM_Q;
-//   }
-
 }
 
 
@@ -133,32 +125,24 @@ void mq_poly_ntt(int16_t *a)
  * @param[in,out] a Polynomial coefficients array (length RL_KEM_N).
  */
 
-void mq_poly_intt(int16_t *a) 
+void mq_poly_intt(int16_t *a)
 {
-  unsigned int start, len, j, k;
-  int16_t t, zeta;
-
-  k = 0;
-  for(len = 8; len <= RL_KEM_N >> 1; len <<= 1)
-  {
-    for(start = 0; start < RL_KEM_N; start =j + len)
-    {
-      zeta = fn[k++];
-      for(j = start; j < start + len; j++) 
-      {
-        t = a[j];
-        a[j] = (t + a[j + len]);
-        a[j + len] = t - a[j + len];
-        a[j + len] = fqmul(zeta, a[j + len]);
-      }
+    unsigned k=0;
+    for (unsigned len=8;
+         len <= RL_KEM_N >> 1;
+         len <<= 1) {
+        for (unsigned start=0; start<RL_KEM_N; start+=2*len) {
+            int16x8_t z=vdupq_n_s16(fn[k++]);
+            for (unsigned j=start; j<start+len; j+=8) {
+                int16x8_t x=vld1q_s16(a+j), y=vld1q_s16(a+j+len);
+                vst1q_s16(a+j, vaddq_s16(x,y));
+                vst1q_s16(a+j+len, pqf_polar_mulq(z,vsubq_s16(x,y),QINV,RL_KEM_Q));
+            }
+        }
     }
-  }
-
-  for(j = 0; j < RL_KEM_N; j++)
-  {
-    a[j] = fqmul(a[j], fn[127]);
-    // a[j] += (a[j] >> 15) & RL_KEM_Q;
-  }
+    int16x8_t z=vdupq_n_s16(fn[127]);
+    for (unsigned j=0;j<RL_KEM_N;j+=8)
+        vst1q_s16(a+j,pqf_polar_mulq(vld1q_s16(a+j),z,QINV,RL_KEM_Q));
 }
 
 
@@ -292,17 +276,17 @@ static inline int16_t con_fqmul_769(int16_t a, int16_t b)
 
 void con_poly_ntt(int16_t *a)
 {
-    unsigned int len, start, j, k;
-    int16_t t, zeta;
-
-    k = 1;
-    for (len = RL_KEM_N >> 1; len >= 8; len >>= 1) {
-        for (start = 0; start < RL_KEM_N; start = j + len) {
-            zeta = con_ntt_f_769[k++];
-            for (j = start; j < start + len; j++) {
-                t = con_fqmul_769(zeta, a[j + len]);
-                a[j + len] = a[j] - t;
-                a[j] = a[j] + t;
+    unsigned k=1;
+    for (unsigned len=RL_KEM_N >> 1;
+         len >= 8;
+         len >>= 1) {
+        for (unsigned start=0; start<RL_KEM_N; start+=2*len) {
+            int16x8_t z=vdupq_n_s16(con_ntt_f_769[k++]);
+            for (unsigned j=start; j<start+len; j+=8) {
+                int16x8_t x=vld1q_s16(a+j), y=vld1q_s16(a+j+len);
+                int16x8_t t=pqf_polar_mulq(z,y,-767,CONJ_NTT_Q);
+                vst1q_s16(a+j+len,vsubq_s16(x,t));
+                vst1q_s16(a+j,vaddq_s16(x,t));
             }
         }
     }
@@ -310,25 +294,22 @@ void con_poly_ntt(int16_t *a)
 
 void con_poly_intt(int16_t *a)
 {
-    unsigned int start, len, j, k;
-    int16_t t, zeta;
-
-    k = 0;
-    for (len = 8; len <= RL_KEM_N >> 1; len <<= 1) {
-        for (start = 0; start < RL_KEM_N; start = j + len) {
-            zeta = con_ntt_fn_769[k++];
-            for (j = start; j < start + len; j++) {
-                t = a[j];
-                a[j] = t + a[j + len];
-                a[j + len] = t - a[j + len];
-                a[j + len] = con_fqmul_769(zeta, a[j + len]);
+    unsigned k=0;
+    for (unsigned len=8;
+         len <= RL_KEM_N >> 1;
+         len <<= 1) {
+        for (unsigned start=0; start<RL_KEM_N; start+=2*len) {
+            int16x8_t z=vdupq_n_s16(con_ntt_fn_769[k++]);
+            for (unsigned j=start; j<start+len; j+=8) {
+                int16x8_t x=vld1q_s16(a+j), y=vld1q_s16(a+j+len);
+                vst1q_s16(a+j, vaddq_s16(x,y));
+                vst1q_s16(a+j+len, pqf_polar_mulq(z,vsubq_s16(x,y),-767,CONJ_NTT_Q));
             }
         }
     }
-
-    for (j = 0; j < RL_KEM_N; j++) {
-        a[j] = con_fqmul_769(a[j], con_ntt_fn_769[127]);
-    }
+    int16x8_t z=vdupq_n_s16(con_ntt_fn_769[127]);
+    for (unsigned j=0;j<RL_KEM_N;j+=8)
+        vst1q_s16(a+j,pqf_polar_mulq(vld1q_s16(a+j),z,-767,CONJ_NTT_Q));
 }
 
 static void con_basemul_769(int16_t *r, const int16_t *a, const int16_t *b, int16_t zeta)
