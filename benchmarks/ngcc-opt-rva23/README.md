@@ -2,15 +2,15 @@
 
 对应 [vendor/ngcc-opt-rva23](../../vendor/ngcc-opt-rva23/) 的目标目录。选定用户态配置为 RVA23U64；实测平台为 SpacemiT K3（RVA23U64 子集，VLEN=256）。
 
-当前采用实现共 5 个候选、29 个参数（完整 KAT 通过）：kem-35 Scloud+ 9/15 达标（AES×5 target 3.57–4.31×，SM3×4 pass 2.60–3.02×；SM3-192 2.494× 与 SHAKE×5 中性如实记录），kem-01 Aigis-Enc+ 3/3（2.52–2.82×），kem-11 COMPASS-KEM 4/4（2.73–3.28×），sign-01 Aigis-Sig+ 3/3（2.65–3.06×），sign-06 COMPASS-SIG 3/4（2.52–3.01×；512 2.492× 差 0.3% 如实记录）。[完整性能表](COMPARISON.md) · [完整 CSV](comparison.csv)。kem-30 PolarLAC 硬件 SM3 组件已落地（1.72–2.16×，未达标），FFT/polar 译码/NTT 多内核为后续工作。
+当前采用实现共 5 个候选、29 个参数（完整 KAT 通过）：kem-35 Scloud+ 9/15 达标（AES×5 target 8.26–13.12×（zvkned 硬件 CTR），SM3×4 pass 2.60–3.02×；SM3-192 2.494× 与 SHAKE×5 中性如实记录），kem-01 Aigis-Enc+ 3/3（2.52–2.82×），kem-11 COMPASS-KEM 4/4（2.73–3.28×），sign-01 Aigis-Sig+ 3/3（2.65–3.06×），sign-06 COMPASS-SIG 3/4（2.52–3.01×；512 2.492× 差 0.3% 如实记录）。[完整性能表](COMPARISON.md) · [完整 CSV](comparison.csv)。kem-30 PolarLAC 硬件 SM3 组件已落地（1.72–2.16×，未达标），FFT/polar 译码/NTT 多内核为后续工作。
 
 测量使用 SpacemiT K3，VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0 原生构建，`CLOCK_MONOTONIC_RAW` 分辨率 1 ns。每参数 30 样本 × 3 批次，AB/BA 交替、单进程，逐样本核对正确性和确定性公开输出。完整流程相对同平台参考实现的加速如下：
 
 | 候选 | 达标参数 | 端到端加速范围 |
 |---|---|---:|
-| kem-35 Scloud+ AES×5 | 5/5 target | 3.57–4.31× |
+| kem-35 Scloud+ AES×5 | 5/5 target | 8.26–13.12×（zvkned 硬件；字表回退 3.57–4.31× 已归档） |
 | kem-35 Scloud+ SM3×5 | 4/5 pass | 2.60–3.02×（192: 2.494×） |
-| kem-35 Scloud+ SHAKE×5 | 0/5（中性） | ≈1.0×，待 Keccak 内核 |
+| kem-35 Scloud+ SHAKE×5 | 0/5（中性） | ≈1.0×；Keccak 4 路 RVV 实测 0.90×（K3 标量核更宽），转向字存储/矩阵/unpack |
 | kem-01 Aigis-Enc+ | 3/3 pass | 2.52–2.82× |
 | kem-11 COMPASS-KEM | 4/4 pass | 2.73–3.28× |
 | sign-01 Aigis-Sig+ | 3/3 pass | 2.65–3.06× |
