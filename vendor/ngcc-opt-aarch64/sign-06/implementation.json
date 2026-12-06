@@ -37,6 +37,17 @@
       "include_dirs": [
         "."
       ]
+    },
+    "COMPASS-SIG-128": {
+      "replace": {
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c",
+        "ntt.c": "ntt_asm.c",
+        "poly.c": "poly_norm_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
     }
   }
 }

@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "clang",
+    "-O3",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-UNDEBUG",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-polarlac-quartic-r210/ntt.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-polarlac-quartic-r210/reference.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-polarlac-quartic-r210/test.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-polarlac-quartic-r210/whole.S",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-polarlac-quartic-r210/native"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-polarlac-quartic-r210",
+  "native_limit": 4,
+  "jobs": 1
+}

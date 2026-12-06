@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-DN=512",
+    "-DQ=257",
+    "-DQINV=-255",
+    "-DMINLEN=4",
+    "-DGENERATOR=3",
+    "-DROOTFACTOR=1",
+    "-DSCALE=255",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/next_polarlac_large_micro.c",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/polarlac-large-screen-01/POLARLAC-256/whole.S",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/polarlac-large-screen-01/POLARLAC-256/runner"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/polarlac-large-screen-01/POLARLAC-256",
+  "native_limit": 4,
+  "jobs": 1
+}
