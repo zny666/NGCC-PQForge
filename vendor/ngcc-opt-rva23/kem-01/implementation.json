@@ -7,14 +7,16 @@
     "Aigis-enc3"
   ],
   "assembly": [
-    "asm/ntt.S"
+    "asm/ntt.S",
+    "asm/sm3.S"
   ],
   "required_features": [
     "v"
   ],
   "default": {
     "replace": {
-      "/ntt.c": "ntt_rvv.c"
+      "/ntt.c": "ntt_rvv.c",
+      "/kat_test/auxfunc.c": "auxfunc_rvv.c"
     }
   }
 }
