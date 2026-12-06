@@ -106,26 +106,36 @@
     },
     "Scloudplus-128-SHAKE-packed10": {
       "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/hash_aes_shake.c": "hash_shake_fast.c",
         "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-192-SHAKE-packed10": {
       "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/hash_aes_shake.c": "hash_shake_fast.c",
         "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-256-SHAKE-packed10": {
       "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/hash_aes_shake.c": "hash_shake_fast.c",
         "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-384-SHAKE-packed10": {
       "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/hash_aes_shake.c": "hash_shake_fast.c",
         "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-512-SHAKE-packed10": {
       "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/hash_aes_shake.c": "hash_shake_fast.c",
         "/drng.c": "drng_rvv.c"
       }
     }
