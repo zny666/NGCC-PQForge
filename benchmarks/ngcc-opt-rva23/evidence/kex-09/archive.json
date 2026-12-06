@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "804af19b12e85e47a186a4df51456ddbb546153e4f5c56f88ec53f8d45bc5460",
+ "bytes": 8507298,
+ "members": 162,
+ "manifest_sha256": "49009eac415aa18f1cceb7221d3c6dcafba9bb09c581e5ea6943a16d468b6da8",
+ "qualified": 4,
+ "results": [
+  {
+   "id": "kex-09",
+   "parameter": "TriQ-KEX-128",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 3.820308054721422,
+   "cpu_speedup": 3.820114654473676,
+   "run": 0
+  },
+  {
+   "id": "kex-09",
+   "parameter": "TriQ-KEX-256",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 5.535362179072843,
+   "cpu_speedup": 5.540464949401541,
+   "run": 0
+  },
+  {
+   "id": "kex-09",
+   "parameter": "TriQ-KEX-384",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 4.67303758778087,
+   "cpu_speedup": 4.67417235434287,
+   "run": 0
+  },
+  {
+   "id": "kex-09",
+   "parameter": "TriQ-KEX-512",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 6.273812268054893,
+   "cpu_speedup": 6.273174461096539,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/triq-kex-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/triq-kex-1/"
+}

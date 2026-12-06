@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "a3e4c0f6c652b44e351de49c66404e265d2292d601f7d19e5290ee122557b45e",
+ "bytes": 2183708,
+ "members": 162,
+ "manifest_sha256": "98732cf9a3a44d2f067afc880e6b400ade1d392de605ec5c66851da57128e827",
+ "qualified": 4,
+ "results": [
+  {
+   "id": "kem-16",
+   "parameter": "HARE-128-kr",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 3.4636474961924533,
+   "cpu_speedup": 3.462346689051539,
+   "run": 0
+  },
+  {
+   "id": "kem-16",
+   "parameter": "HARE-256-kr",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 3.662037140422282,
+   "cpu_speedup": 3.662306486671453,
+   "run": 0
+  },
+  {
+   "id": "kem-16",
+   "parameter": "HARE-384-kr",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 5.320659575268292,
+   "cpu_speedup": 5.320986276222398,
+   "run": 0
+  },
+  {
+   "id": "kem-16",
+   "parameter": "HARE-512-kr",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 4.9666950444025675,
+   "cpu_speedup": 4.967045678928904,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/hare-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/hare-1/"
+}

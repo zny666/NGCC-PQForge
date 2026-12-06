@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "kex-09",
+  "parameters": ["TriQ-KEX-128", "TriQ-KEX-256", "TriQ-KEX-384", "TriQ-KEX-512"],
+  "assembly": ["asm/gf2.S"],
+  "required_features": ["v", "zvbc"],
+  "default": {
+    "replace": {"/gf2x.c": "gf2x_rvv.c"}
+  }
+}
