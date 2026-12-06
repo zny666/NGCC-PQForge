@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "24bcd86e8704500ffd71819ff28a97700394a355a46711953c40e69c5d00a3ff",
+ "bytes": 1075932,
+ "members": 145,
+ "manifest_sha256": "7102469852bc39cab6c83b4d8abc9575a1c1655a27b326bb99f3005698609857",
+ "qualified": 3,
+ "results": [
+  {
+   "id": "kem-07",
+   "parameter": "BRQC-128",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 74.64408291924933,
+   "cpu_speedup": 74.61506796886233,
+   "run": 0
+  },
+  {
+   "id": "kem-07",
+   "parameter": "BRQC-256",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 24.41294848812502,
+   "cpu_speedup": 24.412309288626254,
+   "run": 0
+  },
+  {
+   "id": "kem-07",
+   "parameter": "BRQC-512",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 58.577445875359736,
+   "cpu_speedup": 58.59644582777119,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/brqc-1/",
+ "board": "k3-p212:~/pqf-rva23-archive/brqc-1/"
+}
