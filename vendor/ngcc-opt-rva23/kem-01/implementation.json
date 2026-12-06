@@ -8,7 +8,8 @@
   ],
   "assembly": [
     "asm/ntt.S",
-    "asm/sm3.S"
+    "asm/sm3.S",
+    "asm/poly.S"
   ],
   "required_features": [
     "v"
@@ -16,7 +17,9 @@
   "default": {
     "replace": {
       "/ntt.c": "ntt_rvv.c",
-      "/kat_test/auxfunc.c": "auxfunc_rvv.c"
+      "/kat_test/auxfunc.c": "auxfunc_rvv.c",
+      "/kat_test/drng.c": "drng_rvv.c",
+      "/poly.c": "poly_rvv.c"
     }
   }
 }

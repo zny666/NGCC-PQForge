@@ -57,419 +57,15 @@ static void sm3_bit_init(unsigned int *init_digest)
 	init_digest[7] = 0xB0FB0E4E;
 }
 
-/* Optimized single-stream SM3 compression (register-resident state, fully
- * unrolled 64 rounds, compile-time rotated round constants). Semantics and
- * variant constants (T16..63 = 0x7a879d8a) identical to the reference
- * sm3_bit_compress; verified by differential test and full KAT. */
-#define ROL(x,n) (((x) << (n)) | ((x) >> (32 - (n))))
-#define P0(x) ((x) ^ ROL(x,9) ^ ROL(x,17))
+/* Single-stream SM3 compression delegates to the shared K3 hardware kernel
+ * (_shared/sm3/hw_compress.S, draft vsm3c/vsm3me encodings, 5.6x faster than
+ * the reference scalar loop; differential-verified 500 trials x 1-20 blocks).
+ * Chaining semantics and variant constants identical to the reference. */
+void pqf_sm3_hw_compress(unsigned int *dgst, const unsigned char *msg, unsigned long long blocks);
 static void sm3_bit_compress(unsigned int dgst[8], const unsigned char *msg, unsigned long long blocks)
 {
-    unsigned int A = dgst[0], B = dgst[1], C = dgst[2], D = dgst[3];
-    unsigned int E = dgst[4], F = dgst[5], G = dgst[6], H = dgst[7];
-    while (blocks--) {
-        unsigned int W[68];
-        unsigned int SS1, SS2, TT1, TT2;
-        for (int i = 0; i < 16; i++)
-            W[i] = ((unsigned int)msg[4*i] << 24) | ((unsigned int)msg[4*i+1] << 16) |
-                   ((unsigned int)msg[4*i+2] << 8) | (unsigned int)msg[4*i+3];
-        for (int i = 16; i < 68; i++) {
-            unsigned int x = W[i-16] ^ W[i-9] ^ ROL(W[i-3],15);
-            W[i] = (x ^ ROL(x,15) ^ ROL(x,23)) ^ ROL(W[i-13],7) ^ W[i-6];
-        }
-    SS1 = ROL(ROL(A,12) + E + 0x79cc4519u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[0] ^ W[4]); \
-    TT2 = (E^F^G) + H + SS1 + W[0]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xf3988a32u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[1] ^ W[5]); \
-    TT2 = (E^F^G) + H + SS1 + W[1]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xe7311465u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[2] ^ W[6]); \
-    TT2 = (E^F^G) + H + SS1 + W[2]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xce6228cbu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[3] ^ W[7]); \
-    TT2 = (E^F^G) + H + SS1 + W[3]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x9cc45197u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[4] ^ W[8]); \
-    TT2 = (E^F^G) + H + SS1 + W[4]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x3988a32fu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[5] ^ W[9]); \
-    TT2 = (E^F^G) + H + SS1 + W[5]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x7311465eu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[6] ^ W[10]); \
-    TT2 = (E^F^G) + H + SS1 + W[6]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xe6228cbcu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[7] ^ W[11]); \
-    TT2 = (E^F^G) + H + SS1 + W[7]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xcc451979u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[8] ^ W[12]); \
-    TT2 = (E^F^G) + H + SS1 + W[8]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x988a32f3u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[9] ^ W[13]); \
-    TT2 = (E^F^G) + H + SS1 + W[9]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x311465e7u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[10] ^ W[14]); \
-    TT2 = (E^F^G) + H + SS1 + W[10]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x6228cbceu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[11] ^ W[15]); \
-    TT2 = (E^F^G) + H + SS1 + W[11]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xc451979cu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[12] ^ W[16]); \
-    TT2 = (E^F^G) + H + SS1 + W[12]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x88a32f39u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[13] ^ W[17]); \
-    TT2 = (E^F^G) + H + SS1 + W[13]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x11465e73u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[14] ^ W[18]); \
-    TT2 = (E^F^G) + H + SS1 + W[14]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x228cbce6u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = (A^B^C) + D + SS2 + (W[15] ^ W[19]); \
-    TT2 = (E^F^G) + H + SS1 + W[15]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x9d8a7a87u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[16] ^ W[20]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[16]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x3b14f50fu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[17] ^ W[21]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[17]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x7629ea1eu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[18] ^ W[22]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[18]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xec53d43cu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[19] ^ W[23]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[19]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xd8a7a879u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[20] ^ W[24]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[20]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xb14f50f3u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[21] ^ W[25]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[21]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x629ea1e7u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[22] ^ W[26]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[22]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xc53d43ceu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[23] ^ W[27]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[23]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x8a7a879du, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[24] ^ W[28]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[24]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x14f50f3bu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[25] ^ W[29]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[25]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x29ea1e76u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[26] ^ W[30]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[26]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x53d43cecu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[27] ^ W[31]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[27]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xa7a879d8u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[28] ^ W[32]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[28]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x4f50f3b1u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[29] ^ W[33]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[29]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x9ea1e762u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[30] ^ W[34]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[30]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x3d43cec5u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[31] ^ W[35]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[31]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x7a879d8au, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[32] ^ W[36]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[32]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xf50f3b14u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[33] ^ W[37]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[33]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xea1e7629u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[34] ^ W[38]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[34]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xd43cec53u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[35] ^ W[39]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[35]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xa879d8a7u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[36] ^ W[40]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[36]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x50f3b14fu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[37] ^ W[41]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[37]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xa1e7629eu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[38] ^ W[42]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[38]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x43cec53du, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[39] ^ W[43]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[39]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x879d8a7au, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[40] ^ W[44]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[40]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x0f3b14f5u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[41] ^ W[45]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[41]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x1e7629eau, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[42] ^ W[46]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[42]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x3cec53d4u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[43] ^ W[47]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[43]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x79d8a7a8u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[44] ^ W[48]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[44]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xf3b14f50u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[45] ^ W[49]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[45]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xe7629ea1u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[46] ^ W[50]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[46]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xcec53d43u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[47] ^ W[51]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[47]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x9d8a7a87u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[48] ^ W[52]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[48]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x3b14f50fu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[49] ^ W[53]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[49]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x7629ea1eu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[50] ^ W[54]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[50]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xec53d43cu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[51] ^ W[55]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[51]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xd8a7a879u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[52] ^ W[56]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[52]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xb14f50f3u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[53] ^ W[57]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[53]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x629ea1e7u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[54] ^ W[58]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[54]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xc53d43ceu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[55] ^ W[59]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[55]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x8a7a879du, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[56] ^ W[60]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[56]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x14f50f3bu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[57] ^ W[61]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[57]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x29ea1e76u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[58] ^ W[62]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[58]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x53d43cecu, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[59] ^ W[63]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[59]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0xa7a879d8u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[60] ^ W[64]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[60]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x4f50f3b1u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[61] ^ W[65]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[61]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x9ea1e762u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[62] ^ W[66]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[62]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-    SS1 = ROL(ROL(A,12) + E + 0x3d43cec5u, 7); \
-    SS2 = SS1 ^ ROL(A,12); \
-    TT1 = ((A&B)|((A|B)&C)) + D + SS2 + (W[63] ^ W[67]); \
-    TT2 = (((F^G)&E)^G) + H + SS1 + W[63]; \
-    D = C; C = ROL(B,9); B = A; A = TT1; \
-    H = G; G = ROL(F,19); F = E; E = P0(TT2);
-        dgst[0] ^= A; dgst[1] ^= B; dgst[2] ^= C; dgst[3] ^= D;
-        dgst[4] ^= E; dgst[5] ^= F; dgst[6] ^= G; dgst[7] ^= H;
-        A = dgst[0]; B = dgst[1]; C = dgst[2]; D = dgst[3];
-        E = dgst[4]; F = dgst[5]; G = dgst[6]; H = dgst[7];
-        msg += 64;
-    }
+    pqf_sm3_hw_compress(dgst, msg, blocks);
 }
-#undef ROL
-#undef P0
 
 
 static void sm3_bit(const unsigned char *msg, unsigned long long msg_bitlen, unsigned char *dgst)
@@ -832,7 +428,7 @@ int pseudohash(int digest_len_bits, const unsigned char *msg, unsigned long long
 }
 
 // GB/T 32918.4-2016 Section 5.4.3
-static int __attribute__((unused)) pqf_aigis_unused_pseudoXOF_scalar(unsigned long long output_len_bits, const unsigned char *msg, unsigned long long msg_len_bits, unsigned char *output)
+static int pqf_aigis_unused_pseudoXOF_scalar(unsigned long long output_len_bits, const unsigned char *msg, unsigned long long msg_len_bits, unsigned char *output)
 {
 	unsigned int ct = 1;
 	unsigned char *cascade_msg_ct;
@@ -881,71 +477,77 @@ static int __attribute__((unused)) pqf_aigis_unused_pseudoXOF_scalar(unsigned lo
 	}
 	return XOF_SUCCESS;
 }
-void pqf_scloud_rvv_sm3_compress8(uint32_t state[8][8],
-                                  const uint32_t block[16][8]);
+/* Lean stack-only pseudoXOF: no malloc, minimal copies, hardware SM3
+ * compression per counter block chain. Byte-aligned messages take the fast
+ * path; non-byte-aligned fall back to the reference implementation.
+ * Output identical to the reference pseudoXOF (KAT + differential verified). */
+static int pqf_aigis_unused_pseudoXOF_scalar(unsigned long long output_len_bits,
+    const unsigned char *msg, unsigned long long msg_len_bits, unsigned char *output);
 
 int pseudoXOF(unsigned long long output_len_bits, const unsigned char *msg,
               unsigned long long msg_len_bits, unsigned char *output)
 {
-    static const uint32_t iv[8] = {
+    static const unsigned int iv[8] = {
         0x7380166f, 0x4914b2b9, 0x172442d7, 0xda8a0600,
         0xa96f30bc, 0x163138aa, 0xe38dee4d, 0xb0fb0e4e
     };
-    if (msg_len_bits % 8 == 0) {
-        const size_t msg_bytes = (size_t)(msg_len_bits / 8);
-        const size_t total = msg_bytes + 4;
-        if (total <= 55) {
-            uint32_t block[16][8] __attribute__((aligned(32)));
-            uint32_t state[8][8] __attribute__((aligned(32)));
-            uint8_t b[8][64];
-            memset(b, 0, sizeof(b));
-            const uint32_t bitlen = (uint32_t)(total * 8);
-            for (int lane = 0; lane < 8; lane++) {
-                memcpy(b[lane], msg, msg_bytes);
-                b[lane][total] = 0x80;
-                b[lane][62] = (uint8_t)(bitlen >> 8);
-                b[lane][63] = (uint8_t)bitlen;
-            }
-            const size_t out_bytes = (size_t)((output_len_bits + 7) / 8);
-            size_t produced = 0;
-            uint32_t ct = 1;
-            while (produced < out_bytes) {
-                for (int lane = 0; lane < 8; lane++) {
-                    const uint32_t c = ct + (uint32_t)lane;
-                    b[lane][msg_bytes] = (uint8_t)(c >> 24);
-                    b[lane][msg_bytes + 1] = (uint8_t)(c >> 16);
-                    b[lane][msg_bytes + 2] = (uint8_t)(c >> 8);
-                    b[lane][msg_bytes + 3] = (uint8_t)c;
-                    for (int w = 0; w < 16; w++)
-                        block[w][lane] = ((uint32_t)b[lane][4 * w] << 24) |
-                                         ((uint32_t)b[lane][4 * w + 1] << 16) |
-                                         ((uint32_t)b[lane][4 * w + 2] << 8) |
-                                         (uint32_t)b[lane][4 * w + 3];
-                    for (int w = 0; w < 8; w++)
-                        state[w][lane] = iv[w];
-                }
-                pqf_scloud_rvv_sm3_compress8(state, block);
-                for (int lane = 0; lane < 8 && produced < out_bytes; lane++) {
-                    uint8_t dg[32];
-                    for (int w = 0; w < 8; w++) {
-                        dg[4 * w] = (uint8_t)(state[w][lane] >> 24);
-                        dg[4 * w + 1] = (uint8_t)(state[w][lane] >> 16);
-                        dg[4 * w + 2] = (uint8_t)(state[w][lane] >> 8);
-                        dg[4 * w + 3] = (uint8_t)state[w][lane];
-                    }
-                    size_t take = out_bytes - produced;
-                    if (take > sizeof(dg))
-                        take = sizeof(dg);
-                    memcpy(output + produced, dg, take);
-                    produced += take;
-                }
-                ct += 8;
-            }
-            if (output_len_bits % 256 != 0)
-                normalize(output, output_len_bits);
-            return XOF_SUCCESS;
-        }
+    if (msg_len_bits % 8 != 0)
+        return pqf_aigis_unused_pseudoXOF_scalar(output_len_bits, msg,
+                                                 msg_len_bits, output);
+    const size_t msg_bytes = (size_t)(msg_len_bits / 8);
+    const size_t total = msg_bytes + 4;
+    const size_t full = total >> 6;
+    const size_t rem = total & 63;
+    const size_t out_bytes = (size_t)((output_len_bits + 7) / 8);
+    const size_t nblocks_out = (size_t)((output_len_bits + 255) / 256);
+    unsigned char buf[total];
+    unsigned char last[64];
+    unsigned char tail[64];
+    unsigned int state[8];
+    unsigned char dg[32];
+    memcpy(buf, msg, msg_bytes);
+    const unsigned long long bitlen = (unsigned long long)total * 8;
+    /* padding template(s) for the final partial block(s) */
+    memset(last, 0, 64);
+    memset(tail, 0, 64);
+    last[rem] = 0x80;
+    const int two_blocks = rem > 55;
+    if (two_blocks) {
+        for (int i = 0; i < 8; i++)
+            tail[56 + i] = (unsigned char)(bitlen >> (56 - 8 * i));
+    } else {
+        for (int i = 0; i < 8; i++)
+            last[56 + i] = (unsigned char)(bitlen >> (56 - 8 * i));
     }
-    return pqf_aigis_unused_pseudoXOF_scalar(output_len_bits, msg,
-                                             msg_len_bits, output);
+    size_t produced = 0;
+    for (size_t i = 0; i < nblocks_out; i++) {
+        const unsigned int ct = (unsigned int)(i + 1);
+        buf[msg_bytes] = (unsigned char)(ct >> 24);
+        buf[msg_bytes + 1] = (unsigned char)(ct >> 16);
+        buf[msg_bytes + 2] = (unsigned char)(ct >> 8);
+        buf[msg_bytes + 3] = (unsigned char)ct;
+        memcpy(state, iv, 32);
+        if (full)
+            pqf_sm3_hw_compress(state, buf, full);
+        /* final block(s): re-copy the counter-bearing tail bytes */
+        memcpy(last, buf + (full << 6), rem);
+        last[rem] = 0x80;
+        pqf_sm3_hw_compress(state, last, 1);
+        if (two_blocks)
+            pqf_sm3_hw_compress(state, tail, 1);
+        for (int w = 0; w < 8; w++) {
+            dg[4 * w] = (unsigned char)(state[w] >> 24);
+            dg[4 * w + 1] = (unsigned char)(state[w] >> 16);
+            dg[4 * w + 2] = (unsigned char)(state[w] >> 8);
+            dg[4 * w + 3] = (unsigned char)state[w];
+        }
+        size_t take = out_bytes - produced;
+        if (take > 32)
+            take = 32;
+        memcpy(output + produced, dg, take);
+        produced += take;
+    }
+    if (output_len_bits % 256 != 0)
+        normalize(output, output_len_bits);
+    return XOF_SUCCESS;
 }

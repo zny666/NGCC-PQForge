@@ -2272,4 +2272,6 @@ pqf_scloud_rvv_sm3_compress8:
     vse32.v v10, (t1)
     ret
 .size pqf_scloud_rvv_sm3_compress8, .-pqf_scloud_rvv_sm3_compress8
+#include "../../_shared/sm3/hw_compress.S"
+
 .section .note.GNU-stack,"",@progbits
