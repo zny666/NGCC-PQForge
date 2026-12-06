@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 20 个候选、86 个参数、358 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 23 个候选、94 个参数、374 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -12,6 +12,22 @@
 | hash-03 | C Hash | CHash_1024 | hash | 0.038071 | 0.037979 | 90 |
 | hash-03 | C Hash | CHash_512 | end_to_end | 0.038080 | 0.038000 | 90 |
 | hash-03 | C Hash | CHash_512 | hash | 0.038080 | 0.038000 | 90 |
+| hash-04 | CHAMP | CHAMP-1024 | end_to_end | 0.102070 | 0.102084 | 90 |
+| hash-04 | CHAMP | CHAMP-1024 | hash | 0.102070 | 0.102084 | 90 |
+| hash-04 | CHAMP | CHAMP-512 | end_to_end | 0.027088 | 0.027000 | 90 |
+| hash-04 | CHAMP | CHAMP-512 | hash | 0.027088 | 0.027000 | 90 |
+| hash-05 | uHash | uHash-1024 | end_to_end | 0.048275 | 0.048000 | 90 |
+| hash-05 | uHash | uHash-1024 | hash | 0.048275 | 0.048000 | 90 |
+| hash-05 | uHash | uHash-512 | end_to_end | 0.012859 | 0.012875 | 90 |
+| hash-05 | uHash | uHash-512 | hash | 0.012859 | 0.012875 | 90 |
+| hash-05 | uHash | uHash-768 | end_to_end | 0.019759 | 0.018750 | 90 |
+| hash-05 | uHash | uHash-768 | hash | 0.019759 | 0.018750 | 90 |
+| hash-22 | Pavelor | Pavelor-1024 | end_to_end | 0.007924 | 0.007916 | 90 |
+| hash-22 | Pavelor | Pavelor-1024 | hash | 0.007924 | 0.007916 | 90 |
+| hash-22 | Pavelor | Pavelor-512 | end_to_end | 0.005046 | 0.005041 | 90 |
+| hash-22 | Pavelor | Pavelor-512 | hash | 0.005046 | 0.005041 | 90 |
+| hash-22 | Pavelor | Pavelor-768 | end_to_end | 0.005105 | 0.005083 | 90 |
+| hash-22 | Pavelor | Pavelor-768 | hash | 0.005105 | 0.005083 | 90 |
 | hash-24 | QuantaSylva | QSH-1024 | end_to_end | 0.044631 | 0.044395 | 90 |
 | hash-24 | QuantaSylva | QSH-1024 | hash | 0.044631 | 0.044395 | 90 |
 | hash-24 | QuantaSylva | QSH-512 | end_to_end | 0.028251 | 0.028250 | 90 |

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "hash-22",
+  "parameters": ["Pavelor-512", "Pavelor-768", "Pavelor-1024"],
+  "assembly": ["asm/pavelor.S"],
+  "required_features": ["v", "zvkned"],
+  "default": {
+    "replace": {"/CryptHash_AlgorithmInstance.c": "pavelor_rvv.c"}
+  }
+}
