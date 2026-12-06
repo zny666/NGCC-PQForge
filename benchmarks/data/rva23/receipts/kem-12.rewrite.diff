@@ -1,0 +1,285 @@
+diff -ru "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-12/Implementations and Test_Vectors/KEM-CTL-x86-Reference_Implementation/crypto_kem/Implementations/CTL-257-512/ntru_solver.c" "/home/k3/kem12-work/kem-12/Implementations and Test_Vectors/KEM-CTL-x86-Reference_Implementation/crypto_kem/Implementations/CTL-257-512/ntru_solver.c"
+--- "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-12/Implementations and Test_Vectors/KEM-CTL-x86-Reference_Implementation/crypto_kem/Implementations/CTL-257-512/ntru_solver.c"	2026-12-06 10:51:16.959728573 +0800
++++ "/home/k3/kem12-work/kem-12/Implementations and Test_Vectors/KEM-CTL-x86-Reference_Implementation/crypto_kem/Implementations/CTL-257-512/ntru_solver.c"	2026-12-06 11:21:20.167484689 +0800
+@@ -410,7 +410,7 @@
+ static void
+ fft_q(qcplx *a, size_t n, int invert)
+ {
+-    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751Q;
++    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751L;
+     size_t i, j;
+ 
+     for (i = 1, j = 0; i < n; i++) {
+@@ -439,7 +439,7 @@
+             qcplx wlen;
+             size_t base;
+ 
+-            ang = 2.0Q * PI_Q / (qflt)len;
++            ang = 2.0L * PI_Q / (qflt)len;
+             if (!invert) {
+                 ang = -ang;
+             }
+@@ -448,7 +448,7 @@
+                 qcplx w;
+                 size_t u;
+ 
+-                w = 1.0Q + 0.0Q * I;
++                w = 1.0L + 0.0L * I;
+                 for (u = 0; u < (len >> 1); u++) {
+                     qcplx x, y;
+ 
+@@ -465,7 +465,7 @@
+     if (invert) {
+         qflt inv_n;
+ 
+-        inv_n = 1.0Q / (qflt)n;
++        inv_n = 1.0L / (qflt)n;
+         for (i = 0; i < n; i++) {
+             a[i] *= inv_n;
+         }
+@@ -475,7 +475,7 @@
+ static qcplx *
+ negacyclic_fft_q(const qflt *a, size_t n)
+ {
+-    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751Q;
++    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751L;
+     size_t i;
+     qcplx *v;
+     qcplx zeta;
+@@ -486,7 +486,7 @@
+         return NULL;
+     }
+     zeta = cosq(PI_Q / (qflt)n) + sinq(PI_Q / (qflt)n) * I;
+-    pw = 1.0Q + 0.0Q * I;
++    pw = 1.0L + 0.0L * I;
+     for (i = 0; i < n; i++) {
+         v[i] = a[i] * pw;
+         pw *= zeta;
+@@ -498,7 +498,7 @@
+ static qflt *
+ negacyclic_ifft_real_q(const qcplx *A, size_t n)
+ {
+-    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751Q;
++    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751L;
+     size_t i;
+     qcplx *v;
+     qflt *a;
+@@ -517,7 +517,7 @@
+     }
+     fft_q(v, n, 1);
+     zeta_inv = cosq(-PI_Q / (qflt)n) + sinq(-PI_Q / (qflt)n) * I;
+-    pw = 1.0Q + 0.0Q * I;
++    pw = 1.0L + 0.0L * I;
+     for (i = 0; i < n; i++) {
+         a[i] = crealq(v[i] * pw);
+         pw *= zeta_inv;
+@@ -1308,8 +1308,8 @@
+     const int32_t *G,
+     int32_t *w_out)
+ {
+-    static const qflt qp = 64513.0Q;
+-    static const qflt gamma2 = 21.0Q;
++    static const qflt qp = 64513.0L;
++    static const qflt gamma2 = 21.0L;
+     size_t i;
+     qflt *f_q, *g_q, *F_q, *G_q;
+     qflt *af_q, *ag_q;
+@@ -1384,7 +1384,7 @@
+         den_re = crealq(den[i]);
+         den_im = cimagq(den[i]);
+         den_norm2 = (den_re * den_re) + (den_im * den_im);
+-        if (den_norm2 < 1e-60Q) {
++        if (den_norm2 < 1e-60L) {
+             ok = 0;
+             break;
+         }
+diff -ru "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-12/Implementations and Test_Vectors/KEM-CTL-x86-Reference_Implementation/crypto_kem/Implementations/CTL-3329-2048/ntru_solver.c" "/home/k3/kem12-work/kem-12/Implementations and Test_Vectors/KEM-CTL-x86-Reference_Implementation/crypto_kem/Implementations/CTL-3329-2048/ntru_solver.c"
+--- "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-12/Implementations and Test_Vectors/KEM-CTL-x86-Reference_Implementation/crypto_kem/Implementations/CTL-3329-2048/ntru_solver.c"	2026-12-06 10:51:16.963728615 +0800
++++ "/home/k3/kem12-work/kem-12/Implementations and Test_Vectors/KEM-CTL-x86-Reference_Implementation/crypto_kem/Implementations/CTL-3329-2048/ntru_solver.c"	2026-12-06 11:21:20.169783022 +0800
+@@ -410,7 +410,7 @@
+ static void
+ fft_q(qcplx *a, size_t n, int invert)
+ {
+-    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751Q;
++    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751L;
+     size_t i, j;
+ 
+     for (i = 1, j = 0; i < n; i++) {
+@@ -439,7 +439,7 @@
+             qcplx wlen;
+             size_t base;
+ 
+-            ang = 2.0Q * PI_Q / (qflt)len;
++            ang = 2.0L * PI_Q / (qflt)len;
+             if (!invert) {
+                 ang = -ang;
+             }
+@@ -448,7 +448,7 @@
+                 qcplx w;
+                 size_t u;
+ 
+-                w = 1.0Q + 0.0Q * I;
++                w = 1.0L + 0.0L * I;
+                 for (u = 0; u < (len >> 1); u++) {
+                     qcplx x, y;
+ 
+@@ -465,7 +465,7 @@
+     if (invert) {
+         qflt inv_n;
+ 
+-        inv_n = 1.0Q / (qflt)n;
++        inv_n = 1.0L / (qflt)n;
+         for (i = 0; i < n; i++) {
+             a[i] *= inv_n;
+         }
+@@ -475,7 +475,7 @@
+ static qcplx *
+ negacyclic_fft_q(const qflt *a, size_t n)
+ {
+-    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751Q;
++    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751L;
+     size_t i;
+     qcplx *v;
+     qcplx zeta;
+@@ -486,7 +486,7 @@
+         return NULL;
+     }
+     zeta = cosq(PI_Q / (qflt)n) + sinq(PI_Q / (qflt)n) * I;
+-    pw = 1.0Q + 0.0Q * I;
++    pw = 1.0L + 0.0L * I;
+     for (i = 0; i < n; i++) {
+         v[i] = a[i] * pw;
+         pw *= zeta;
+@@ -498,7 +498,7 @@
+ static qflt *
+ negacyclic_ifft_real_q(const qcplx *A, size_t n)
+ {
+-    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751Q;
++    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751L;
+     size_t i;
+     qcplx *v;
+     qflt *a;
+@@ -517,7 +517,7 @@
+     }
+     fft_q(v, n, 1);
+     zeta_inv = cosq(-PI_Q / (qflt)n) + sinq(-PI_Q / (qflt)n) * I;
+-    pw = 1.0Q + 0.0Q * I;
++    pw = 1.0L + 0.0L * I;
+     for (i = 0; i < n; i++) {
+         a[i] = crealq(v[i] * pw);
+         pw *= zeta_inv;
+@@ -1308,8 +1308,8 @@
+     const int32_t *G,
+     int32_t *w_out)
+ {
+-    static const qflt qp = 64513.0Q;
+-    static const qflt gamma2 = 21.0Q;
++    static const qflt qp = 64513.0L;
++    static const qflt gamma2 = 21.0L;
+     size_t i;
+     qflt *f_q, *g_q, *F_q, *G_q;
+     qflt *af_q, *ag_q;
+@@ -1384,7 +1384,7 @@
+         den_re = crealq(den[i]);
+         den_im = cimagq(den[i]);
+         den_norm2 = (den_re * den_re) + (den_im * den_im);
+-        if (den_norm2 < 1e-60Q) {
++        if (den_norm2 < 1e-60L) {
+             ok = 0;
+             break;
+         }
+diff -ru "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-12/Implementations and Test_Vectors/KEM-CTL-x86-Reference_Implementation/crypto_kem/Implementations/CTL-769-1024/ntru_solver.c" "/home/k3/kem12-work/kem-12/Implementations and Test_Vectors/KEM-CTL-x86-Reference_Implementation/crypto_kem/Implementations/CTL-769-1024/ntru_solver.c"
+--- "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-12/Implementations and Test_Vectors/KEM-CTL-x86-Reference_Implementation/crypto_kem/Implementations/CTL-769-1024/ntru_solver.c"	2026-12-06 10:51:16.967728656 +0800
++++ "/home/k3/kem12-work/kem-12/Implementations and Test_Vectors/KEM-CTL-x86-Reference_Implementation/crypto_kem/Implementations/CTL-769-1024/ntru_solver.c"	2026-12-06 11:21:20.168713481 +0800
+@@ -410,7 +410,7 @@
+ static void
+ fft_q(qcplx *a, size_t n, int invert)
+ {
+-    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751Q;
++    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751L;
+     size_t i, j;
+ 
+     for (i = 1, j = 0; i < n; i++) {
+@@ -439,7 +439,7 @@
+             qcplx wlen;
+             size_t base;
+ 
+-            ang = 2.0Q * PI_Q / (qflt)len;
++            ang = 2.0L * PI_Q / (qflt)len;
+             if (!invert) {
+                 ang = -ang;
+             }
+@@ -448,7 +448,7 @@
+                 qcplx w;
+                 size_t u;
+ 
+-                w = 1.0Q + 0.0Q * I;
++                w = 1.0L + 0.0L * I;
+                 for (u = 0; u < (len >> 1); u++) {
+                     qcplx x, y;
+ 
+@@ -465,7 +465,7 @@
+     if (invert) {
+         qflt inv_n;
+ 
+-        inv_n = 1.0Q / (qflt)n;
++        inv_n = 1.0L / (qflt)n;
+         for (i = 0; i < n; i++) {
+             a[i] *= inv_n;
+         }
+@@ -475,7 +475,7 @@
+ static qcplx *
+ negacyclic_fft_q(const qflt *a, size_t n)
+ {
+-    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751Q;
++    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751L;
+     size_t i;
+     qcplx *v;
+     qcplx zeta;
+@@ -486,7 +486,7 @@
+         return NULL;
+     }
+     zeta = cosq(PI_Q / (qflt)n) + sinq(PI_Q / (qflt)n) * I;
+-    pw = 1.0Q + 0.0Q * I;
++    pw = 1.0L + 0.0L * I;
+     for (i = 0; i < n; i++) {
+         v[i] = a[i] * pw;
+         pw *= zeta;
+@@ -498,7 +498,7 @@
+ static qflt *
+ negacyclic_ifft_real_q(const qcplx *A, size_t n)
+ {
+-    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751Q;
++    static const qflt PI_Q = 3.1415926535897932384626433832795028841971693993751L;
+     size_t i;
+     qcplx *v;
+     qflt *a;
+@@ -517,7 +517,7 @@
+     }
+     fft_q(v, n, 1);
+     zeta_inv = cosq(-PI_Q / (qflt)n) + sinq(-PI_Q / (qflt)n) * I;
+-    pw = 1.0Q + 0.0Q * I;
++    pw = 1.0L + 0.0L * I;
+     for (i = 0; i < n; i++) {
+         a[i] = crealq(v[i] * pw);
+         pw *= zeta_inv;
+@@ -1308,8 +1308,8 @@
+     const int32_t *G,
+     int32_t *w_out)
+ {
+-    static const qflt qp = 64513.0Q;
+-    static const qflt gamma2 = 21.0Q;
++    static const qflt qp = 64513.0L;
++    static const qflt gamma2 = 21.0L;
+     size_t i;
+     qflt *f_q, *g_q, *F_q, *G_q;
+     qflt *af_q, *ag_q;
+@@ -1384,7 +1384,7 @@
+         den_re = crealq(den[i]);
+         den_im = cimagq(den[i]);
+         den_norm2 = (den_re * den_re) + (den_im * den_im);
+-        if (den_norm2 < 1e-60Q) {
++        if (den_norm2 < 1e-60L) {
+             ok = 0;
+             break;
+         }
