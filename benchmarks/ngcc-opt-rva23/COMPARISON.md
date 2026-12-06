@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 15 个候选、71 个参数、296 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 18 个候选、81 个参数、348 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -29,6 +29,22 @@
 | kem-01 | Aigis-Enc+ | Aigis-enc3 | encaps | 0.392376 | 0.388917 | 90 |
 | kem-01 | Aigis-Enc+ | Aigis-enc3 | end_to_end | 1.175323 | 1.171563 | 90 |
 | kem-01 | Aigis-Enc+ | Aigis-enc3 | keygen | 0.262607 | 0.261625 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_128 | decaps | 4.470816 | 4.384417 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_128 | encaps | 1.307556 | 1.295271 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_128 | end_to_end | 6.678726 | 6.566000 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_128 | keygen | 0.900354 | 0.877604 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_256 | decaps | 21.034758 | 20.929188 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_256 | encaps | 6.422335 | 6.384104 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_256 | end_to_end | 30.287578 | 30.133686 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_256 | keygen | 2.830485 | 2.791458 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_384 | decaps | 52.476798 | 52.227228 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_384 | encaps | 15.703874 | 15.353938 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_384 | end_to_end | 76.543546 | 76.291416 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_384 | keygen | 8.362875 | 8.228312 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_512 | decaps | 185.223453 | 184.889854 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_512 | encaps | 55.431917 | 55.390417 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_512 | end_to_end | 286.526033 | 285.867500 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_512 | keygen | 45.870663 | 45.565937 | 90 |
 | kem-06 | BRA | BRA-128 | decaps | 5.416410 | 5.408854 | 90 |
 | kem-06 | BRA | BRA-128 | encaps | 0.965258 | 0.962896 | 90 |
 | kem-06 | BRA | BRA-128 | end_to_end | 6.910611 | 6.905645 | 90 |
@@ -81,6 +97,18 @@
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | encaps | 1.720042 | 1.737729 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | end_to_end | 5.177177 | 5.247917 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | keygen | 1.569881 | 1.589771 | 90 |
+| kem-13 | DKEM | DKEM-128 | decaps | 0.094370 | 0.094125 | 90 |
+| kem-13 | DKEM | DKEM-128 | encaps | 0.076839 | 0.076229 | 90 |
+| kem-13 | DKEM | DKEM-128 | end_to_end | 0.233483 | 0.231979 | 90 |
+| kem-13 | DKEM | DKEM-128 | keygen | 0.062274 | 0.061687 | 90 |
+| kem-13 | DKEM | DKEM-256 | decaps | 0.227100 | 0.225729 | 90 |
+| kem-13 | DKEM | DKEM-256 | encaps | 0.196874 | 0.195875 | 90 |
+| kem-13 | DKEM | DKEM-256 | end_to_end | 0.602306 | 0.600125 | 90 |
+| kem-13 | DKEM | DKEM-256 | keygen | 0.178332 | 0.178500 | 90 |
+| kem-13 | DKEM | DKEM-512 | decaps | 0.595323 | 0.590042 | 90 |
+| kem-13 | DKEM | DKEM-512 | encaps | 0.520220 | 0.515646 | 90 |
+| kem-13 | DKEM | DKEM-512 | end_to_end | 1.600405 | 1.592062 | 90 |
+| kem-13 | DKEM | DKEM-512 | keygen | 0.484862 | 0.478292 | 90 |
 | kem-16 | HARE | HARE-128-kr | decaps | 4.098934 | 4.097500 | 90 |
 | kem-16 | HARE | HARE-128-kr | encaps | 1.925852 | 1.920896 | 90 |
 | kem-16 | HARE | HARE-128-kr | end_to_end | 6.588844 | 6.584292 | 90 |
@@ -254,6 +282,30 @@
 
 | 候选 | 算法 | 参数 | 操作 | 均值 ms | 中位数 ms | N |
 |---|---|---|---|---:|---:|---:|
+| kex-01 | ADKEX | ADKEX-128 | complete_protocol | 0.498615 | 0.496501 | 90 |
+| kex-01 | ADKEX | ADKEX-128 | derive_a | 0.103504 | 0.103833 | 90 |
+| kex-01 | ADKEX | ADKEX-128 | derive_b | 0.000746 | 0.000750 | 90 |
+| kex-01 | ADKEX | ADKEX-128 | end_to_end | 0.986545 | 0.982354 | 90 |
+| kex-01 | ADKEX | ADKEX-128 | init_a | 0.000441 | 0.000417 | 90 |
+| kex-01 | ADKEX | ADKEX-128 | init_b | 0.063505 | 0.062583 | 90 |
+| kex-01 | ADKEX | ADKEX-128 | pass_1 | 0.138195 | 0.138125 | 90 |
+| kex-01 | ADKEX | ADKEX-128 | pass_2 | 0.181540 | 0.179875 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | complete_protocol | 1.250262 | 1.244563 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | derive_a | 0.244066 | 0.242521 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | derive_b | 0.000759 | 0.000750 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | end_to_end | 2.489116 | 2.477874 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | init_a | 0.000425 | 0.000375 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | init_b | 0.179536 | 0.177187 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | pass_1 | 0.373682 | 0.371208 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | pass_2 | 0.440387 | 0.437708 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | complete_protocol | 3.352694 | 3.348645 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | derive_a | 0.665616 | 0.663292 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | derive_b | 0.002110 | 0.002084 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | end_to_end | 6.692202 | 6.684063 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | init_a | 0.000458 | 0.000417 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | init_b | 0.481749 | 0.479333 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | pass_1 | 1.003226 | 1.001416 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | pass_2 | 1.186349 | 1.184001 | 90 |
 | kex-09 | TriQ-KEX | TriQ-KEX-128 | complete_protocol | 10.591399 | 10.588833 | 90 |
 | kex-09 | TriQ-KEX | TriQ-KEX-128 | derive_a | 3.995512 | 3.988750 | 90 |
 | kex-09 | TriQ-KEX | TriQ-KEX-128 | derive_b | 0.828987 | 0.826250 | 90 |
