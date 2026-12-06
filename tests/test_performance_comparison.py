@@ -123,6 +123,11 @@ class ComparisonTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "RVA23U64"):
             measured_target({"architecture": "riscv64"})
         self.assertEqual(measured_target({"architecture": "riscv64", "isa_profile": "RVA23U64"}), "rva23")
+        subset = {"architecture": "riscv64", "isa_profile": "RVA23U64-subset",
+                  "isa_actual": "rv64gcv_zvbb", "isa_deviations": ["Zacas", "Zabha"]}
+        self.assertEqual(measured_target(subset), "rva23")
+        with self.assertRaisesRegex(ValueError, "RVA23U64"):
+            measured_target({"architecture": "riscv64", "isa_profile": "RVA23U64-subset"})
 
 
 if __name__ == "__main__":
