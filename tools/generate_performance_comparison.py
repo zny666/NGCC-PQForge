@@ -21,9 +21,16 @@ SIMD_ARCHITECTURES = {"neon": "aarch64", "avx2": "x86_64", "rvv": "rva23"}
 def measured_target(environment):
     architecture = ARCHITECTURES.get(environment["architecture"])
     if architecture == "riscv64":
-        if environment.get("isa_profile") != "RVA23U64":
-            raise ValueError("RISC-V results require explicit RVA23U64 profile evidence")
-        return "rva23"
+        profile = environment.get("isa_profile")
+        if profile == "RVA23U64":
+            return "rva23"
+        # A measured subset target (e.g. SpacemiT K3) is acceptable only with the
+        # actual ISA string and an explicit list of missing RVA23U64 mandates.
+        if (profile == "RVA23U64-subset" and environment.get("isa_actual")
+                and environment.get("isa_deviations")):
+            return "rva23"
+        raise ValueError("RISC-V results require explicit RVA23U64 profile evidence "
+                         "or a declared RVA23U64-subset with isa_actual and isa_deviations")
     if architecture not in ("aarch64", "x86_64"):
         raise ValueError("unknown measured architecture")
     return architecture
