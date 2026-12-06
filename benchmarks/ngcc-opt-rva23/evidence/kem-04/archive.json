@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "2cd7aa17e866fb30afadce252c868f52b4679afbf91f17c972cd35daa12c3a02",
+ "bytes": 898685,
+ "members": 162,
+ "manifest_sha256": "f1f883a3a9ae895bbe8a6e910e4e7c8372ccf320faf1adc3231bbbe4654802b1",
+ "qualified": 3,
+ "results": [
+  {
+   "id": "kem-04",
+   "parameter": "bag_piglet_128",
+   "status": "below_target",
+   "qualified": false,
+   "wall_speedup": 2.0758770998992615,
+   "cpu_speedup": 2.074721423436377,
+   "run": 0
+  },
+  {
+   "id": "kem-04",
+   "parameter": "bag_piglet_256",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 2.8639881648732226,
+   "cpu_speedup": 2.863241918849791,
+   "run": 0
+  },
+  {
+   "id": "kem-04",
+   "parameter": "bag_piglet_384",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 2.5502607134726665,
+   "cpu_speedup": 2.5529413609841027,
+   "run": 0
+  },
+  {
+   "id": "kem-04",
+   "parameter": "bag_piglet_512",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 2.5065389463764487,
+   "cpu_speedup": 2.5062235399485435,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/bag-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/bag-1/"
+}

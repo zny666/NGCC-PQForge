@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "10c878e2522758977405822f60d50642431b08a0997ae58d03f0496641ea031e",
+ "bytes": 799712,
+ "members": 149,
+ "manifest_sha256": "e6e3d00f8332eb78c7efb8cc9a960dc0360bcbef69a5733301d108af89d1c1f8",
+ "qualified": 1,
+ "results": [
+  {
+   "id": "kex-01",
+   "parameter": "ADKEX-128",
+   "status": "below_target",
+   "qualified": false,
+   "wall_speedup": 2.261578789950866,
+   "cpu_speedup": 2.257319304895665,
+   "run": 0
+  },
+  {
+   "id": "kex-01",
+   "parameter": "ADKEX-256",
+   "status": "below_target",
+   "qualified": false,
+   "wall_speedup": 2.3911016923617736,
+   "cpu_speedup": 2.388397105957087,
+   "run": 0
+  },
+  {
+   "id": "kex-01",
+   "parameter": "ADKEX-512",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 3.051127836613341,
+   "cpu_speedup": 3.045130574679636,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/adkex-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/adkex-1/"
+}
