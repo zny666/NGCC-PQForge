@@ -37,36 +37,58 @@
     "Phoenix-SHAKE-128f": {
       "replace": {
         "../api/drng.c": "glue/Phoenix-SHAKE-128f/drng.c",
-        "../api/auxfunc.c": "glue/Phoenix-SHAKE-128f/auxfunc.c"
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-128f/auxfunc.c",
+        "hash_shake.c": "glue/phoenix-shake/hash.c",
+        "fips202.c": "glue/phoenix-shake/fips202.c",
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
       },
-      "add": [],
+      "add": [
+        "asm/keccak.S"
+      ],
       "include_dirs": [],
-      "defines": []
+      "defines": [
+        "-DPQF_PHOENIX_NO_CONTEXT_RESEED"
+      ]
     },
     "Phoenix-SHAKE-128s": {
       "replace": {
         "../api/drng.c": "glue/Phoenix-SHAKE-128s/drng.c",
-        "../api/auxfunc.c": "glue/Phoenix-SHAKE-128s/auxfunc.c"
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-128s/auxfunc.c",
+        "hash_shake.c": "glue/phoenix-shake/hash.c",
+        "fips202.c": "glue/phoenix-shake/fips202.c",
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
       },
-      "add": [],
+      "add": [
+        "asm/keccak.S"
+      ],
       "include_dirs": [],
       "defines": []
     },
     "Phoenix-SHAKE-192f": {
       "replace": {
         "../api/drng.c": "glue/Phoenix-SHAKE-192f/drng.c",
-        "../api/auxfunc.c": "glue/Phoenix-SHAKE-192f/auxfunc.c"
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-192f/auxfunc.c",
+        "hash_shake.c": "glue/phoenix-shake/hash.c",
+        "fips202.c": "glue/phoenix-shake/fips202.c",
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
       },
-      "add": [],
+      "add": [
+        "asm/keccak.S"
+      ],
       "include_dirs": [],
       "defines": []
     },
     "Phoenix-SHAKE-192s": {
       "replace": {
         "../api/drng.c": "glue/Phoenix-SHAKE-192s/drng.c",
-        "../api/auxfunc.c": "glue/Phoenix-SHAKE-192s/auxfunc.c"
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-192s/auxfunc.c",
+        "hash_shake.c": "glue/phoenix-shake/hash.c",
+        "fips202.c": "glue/phoenix-shake/fips202.c",
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
       },
-      "add": [],
+      "add": [
+        "asm/keccak.S"
+      ],
       "include_dirs": [],
       "defines": []
     },
@@ -87,18 +109,28 @@
     "Phoenix-SHAKE-256s": {
       "replace": {
         "../api/drng.c": "glue/Phoenix-SHAKE-256s/drng.c",
-        "../api/auxfunc.c": "glue/Phoenix-SHAKE-256s/auxfunc.c"
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-256s/auxfunc.c",
+        "hash_shake.c": "glue/phoenix-shake/hash.c",
+        "fips202.c": "glue/phoenix-shake/fips202.c",
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
       },
-      "add": [],
+      "add": [
+        "asm/keccak.S"
+      ],
       "include_dirs": [],
       "defines": []
     },
     "Phoenix-SHAKE-384f": {
       "replace": {
         "../api/drng.c": "glue/Phoenix-SHAKE-384f/drng.c",
-        "../api/auxfunc.c": "glue/Phoenix-SHAKE-384f/auxfunc.c"
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-384f/auxfunc.c",
+        "hash_shake.c": "glue/phoenix-shake/hash.c",
+        "fips202.c": "glue/phoenix-shake/fips202.c",
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
       },
-      "add": [],
+      "add": [
+        "asm/keccak.S"
+      ],
       "include_dirs": [],
       "defines": []
     },
@@ -132,7 +164,8 @@
     "Phoenix-SM3-128f": {
       "replace": {
         "src/Phoenix-SM3-128f/drng.c": "glue/Phoenix-SM3-128f/drng.c",
-        "src/Phoenix-SM3-128f/auxfunc.c": "glue/Phoenix-SM3-128f/auxfunc.c"
+        "src/Phoenix-SM3-128f/auxfunc.c": "glue/Phoenix-SM3-128f/auxfunc.c",
+        "src/Phoenix-SM3-128f/sm3_drng.c": "glue/Phoenix-SM3-128f/sm3_drng.c"
       },
       "add": [],
       "include_dirs": [],

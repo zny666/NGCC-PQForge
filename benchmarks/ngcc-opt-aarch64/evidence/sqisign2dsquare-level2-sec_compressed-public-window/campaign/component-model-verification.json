@@ -1,0 +1,1723 @@
+{
+  "status": "PASS",
+  "profile": "2-sec",
+  "cases": 240,
+  "scalar_inputs": 24,
+  "operations": [
+    "exp",
+    "inv",
+    "square",
+    "sqrt",
+    "half"
+  ],
+  "exact_reference_and_integer_parity": true,
+  "end_page_guarded": true,
+  "records": [
+    {
+      "op": "exp",
+      "case": 0,
+      "alias": "separate",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 0,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 0,
+      "alias": "separate",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 0,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "square",
+      "case": 0,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 0,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 0,
+      "alias": "separate",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 0,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "half",
+      "case": 0,
+      "alias": "separate",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "half",
+      "case": 0,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 1,
+      "alias": "separate",
+      "guarded": true,
+      "output": "c3d8443db4ff1500000000000000000000000000006d899ea87202bc2bb44abf5a93f89f5a250d44e300000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 1,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "c3d8443db4ff1500000000000000000000000000006d899ea87202bc2bb44abf5a93f89f5a250d44e300000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 1,
+      "alias": "separate",
+      "guarded": true,
+      "output": "c3d8443db4ff1500000000000000000000000000006d899ea87202bc2bb44abf5a93f89f5a250d44e300000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 1,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "c3d8443db4ff1500000000000000000000000000006d899ea87202bc2bb44abf5a93f89f5a250d44e300000000000000"
+    },
+    {
+      "op": "square",
+      "case": 1,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 1,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 1,
+      "alias": "separate",
+      "guarded": true,
+      "output": "3c27bbc24b00eaffffffffffffffffffffffffffff83049c0d9d25687d7c9bc1688e7a84f3f1bfccbf0a000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 1,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "3c27bbc24b00eaffffffffffffffffffffffffffff83049c0d9d25687d7c9bc1688e7a84f3f1bfccbf0a000000000000"
+    },
+    {
+      "op": "half",
+      "case": 1,
+      "alias": "separate",
+      "guarded": true,
+      "output": "616ca21edaff0a0000000000000000000000000000af8b6c2f4115706a7218208fda3562541e6d2a4306000000000000"
+    },
+    {
+      "op": "half",
+      "case": 1,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "616ca21edaff0a0000000000000000000000000000af8b6c2f4115706a7218208fda3562541e6d2a4306000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 2,
+      "alias": "separate",
+      "guarded": true,
+      "output": "836fcc943008b6886367066faf69878e000142e76022099ac0984a53174a6729bd7fb983bb92d7a0a303000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 2,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "836fcc943008b6886367066faf69878e000142e76022099ac0984a53174a6729bd7fb983bb92d7a0a303000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 2,
+      "alias": "separate",
+      "guarded": true,
+      "output": "616ca21edaff0a0000000000000000000000000000af8b6c2f4115706a7218208fda3562541e6d2a4306000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 2,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "616ca21edaff0a0000000000000000000000000000af8b6c2f4115706a7218208fda3562541e6d2a4306000000000000"
+    },
+    {
+      "op": "square",
+      "case": 2,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 2,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 2,
+      "alias": "separate",
+      "guarded": true,
+      "output": "f92067d69eef93ee3831f321a12cf1e2fefd7b313eac7b0635de927d7a9c172e4922001dd7f11dcf5b04000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 2,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "f92067d69eef93ee3831f321a12cf1e2fefd7b313eac7b0635de927d7a9c172e4922001dd7f11dcf5b04000000000000"
+    },
+    {
+      "op": "half",
+      "case": 2,
+      "alias": "separate",
+      "guarded": true,
+      "output": "c3d8443db4ff1500000000000000000000000000006d899ea87202bc2bb44abf5a93f89f5a250d44e300000000000000"
+    },
+    {
+      "op": "half",
+      "case": 2,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "c3d8443db4ff1500000000000000000000000000006d899ea87202bc2bb44abf5a93f89f5a250d44e300000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 3,
+      "alias": "separate",
+      "guarded": true,
+      "output": "7cab695bb685d9970216822223e7f7753f4c015737e4966e3987bc83e4d2edc60af1c460ec8278b6e604000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 3,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "7cab695bb685d9970216822223e7f7753f4c015737e4966e3987bc83e4d2edc60af1c460ec8278b6e604000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 3,
+      "alias": "separate",
+      "guarded": true,
+      "output": "969dc16991aa5c55555555555555555555555555551f5d48ca8063f5464c10c0b491ce968d69f3c62c04000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 3,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "969dc16991aa5c55555555555555555555555555551f5d48ca8063f5464c10c0b491ce968d69f3c62c04000000000000"
+    },
+    {
+      "op": "square",
+      "case": 3,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 3,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 3,
+      "alias": "separate",
+      "guarded": true,
+      "output": "75023d1223918cc70742866769b5e761bee40305a6bb3611f6850d670448e3d35cb1dbfd76719c121103000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 3,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "75023d1223918cc70742866769b5e761bee40305a6bb3611f6850d670448e3d35cb1dbfd76719c121103000000000000"
+    },
+    {
+      "op": "half",
+      "case": 3,
+      "alias": "separate",
+      "guarded": true,
+      "output": "2445e75b8eff2000000000000000000000000000001c150bd8b3172c962663dfe96d2e02af437a6e2607000000000000"
+    },
+    {
+      "op": "half",
+      "case": 3,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "2445e75b8eff2000000000000000000000000000001c150bd8b3172c962663dfe96d2e02af437a6e2607000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 4,
+      "alias": "separate",
+      "guarded": true,
+      "output": "3c27bbc24b00eaffffffffffffffffffffffffffff83049c0d9d25687d7c9bc1688e7a84f3f1bfccbf0a000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 4,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "3c27bbc24b00eaffffffffffffffffffffffffffff83049c0d9d25687d7c9bc1688e7a84f3f1bfccbf0a000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 4,
+      "alias": "separate",
+      "guarded": true,
+      "output": "3c27bbc24b00eaffffffffffffffffffffffffffff83049c0d9d25687d7c9bc1688e7a84f3f1bfccbf0a000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 4,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "3c27bbc24b00eaffffffffffffffffffffffffffff83049c0d9d25687d7c9bc1688e7a84f3f1bfccbf0a000000000000"
+    },
+    {
+      "op": "square",
+      "case": 4,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 4,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 4,
+      "alias": "separate",
+      "guarded": true,
+      "output": "3c27bbc24b00eaffffffffffffffffffffffffffff83049c0d9d25687d7c9bc1688e7a84f3f1bfccbf0a000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 4,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "3c27bbc24b00eaffffffffffffffffffffffffffff83049c0d9d25687d7c9bc1688e7a84f3f1bfccbf0a000000000000"
+    },
+    {
+      "op": "half",
+      "case": 4,
+      "alias": "separate",
+      "guarded": true,
+      "output": "9e935de12500f5ffffffffffffffffffffffffffff4102ce86ce12b43ebecd6034473dc2f9f85fe65f05000000000000"
+    },
+    {
+      "op": "half",
+      "case": 4,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "9e935de12500f5ffffffffffffffffffffffffffff4102ce86ce12b43ebecd6034473dc2f9f85fe65f05000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 5,
+      "alias": "separate",
+      "guarded": true,
+      "output": "7c90336bcff749779c98f99050967871fffebd189fce84a0f576ddd091e67e5706a2b9a09284f56fff07000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 5,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "7c90336bcff749779c98f99050967871fffebd189fce84a0f576ddd091e67e5706a2b9a09284f56fff07000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 5,
+      "alias": "separate",
+      "guarded": true,
+      "output": "9e935de12500f5ffffffffffffffffffffffffffff4102ce86ce12b43ebecd6034473dc2f9f85fe65f05000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 5,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "9e935de12500f5ffffffffffffffffffffffffffff4102ce86ce12b43ebecd6034473dc2f9f85fe65f05000000000000"
+    },
+    {
+      "op": "square",
+      "case": 5,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 5,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 5,
+      "alias": "separate",
+      "guarded": true,
+      "output": "f92067d69eef93ee3831f321a12cf1e2fefd7b313eac7b0635de927d7a9c172e4922001dd7f11dcf5b04000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 5,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "f92067d69eef93ee3831f321a12cf1e2fefd7b313eac7b0635de927d7a9c172e4922001dd7f11dcf5b04000000000000"
+    },
+    {
+      "op": "half",
+      "case": 5,
+      "alias": "separate",
+      "guarded": true,
+      "output": "3c27bbc24b00eaffffffffffffffffffffffffffff83049c0d9d25687d7c9bc1688e7a84f3f1bfccbf0a000000000000"
+    },
+    {
+      "op": "half",
+      "case": 5,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "3c27bbc24b00eaffffffffffffffffffffffffffff83049c0d9d25687d7c9bc1688e7a84f3f1bfccbf0a000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 6,
+      "alias": "separate",
+      "guarded": true,
+      "output": "f92067d69eef93ee3831f321a12cf1e2fefd7b313eac7b0635de927d7a9c172e4922001dd7f11dcf5b04000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 6,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "f92067d69eef93ee3831f321a12cf1e2fefd7b313eac7b0635de927d7a9c172e4922001dd7f11dcf5b04000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 6,
+      "alias": "separate",
+      "guarded": true,
+      "output": "794e76859700d4ffffffffffffffffffffffffffff167bfd642a23ac51c850020efb81e498ccb288dc09000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 6,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "794e76859700d4ffffffffffffffffffffffffffff167bfd642a23ac51c850020efb81e498ccb288dc09000000000000"
+    },
+    {
+      "op": "square",
+      "case": 6,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 6,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 6,
+      "alias": "separate",
+      "guarded": true,
+      "output": "836fcc943008b6886367066faf69878e000142e76022099ac0984a53174a6729bd7fb983bb92d7a0a303000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 6,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "836fcc943008b6886367066faf69878e000142e76022099ac0984a53174a6729bd7fb983bb92d7a0a303000000000000"
+    },
+    {
+      "op": "half",
+      "case": 6,
+      "alias": "separate",
+      "guarded": true,
+      "output": "cfc9aef01280faffffffffffffffffffffffffffff2001674367095a1fdf66309aa31ee17cfc2ff3af02000000000000"
+    },
+    {
+      "op": "half",
+      "case": 6,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "cfc9aef01280faffffffffffffffffffffffffffff2001674367095a1fdf66309aa31ee17cfc2ff3af02000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 7,
+      "alias": "separate",
+      "guarded": true,
+      "output": "06df982961106c11c7ce0cde5ed30e1d010284cec1441234813195a62e94ce527aff72077725af414707000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 7,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "06df982961106c11c7ce0cde5ed30e1d010284cec1441234813195a62e94ce527aff72077725af414707000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 7,
+      "alias": "separate",
+      "guarded": true,
+      "output": "86b1897a68ff2b0000000000000000000000000000da123d51e504785768957eb526f13fb54a1a88c601000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 7,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "86b1897a68ff2b0000000000000000000000000000da123d51e504785768957eb526f13fb54a1a88c601000000000000"
+    },
+    {
+      "op": "square",
+      "case": 7,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 7,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 7,
+      "alias": "separate",
+      "guarded": true,
+      "output": "836fcc943008b6886367066faf69878e000142e76022099ac0984a53174a6729bd7fb983bb92d7a0a303000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 7,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "836fcc943008b6886367066faf69878e000142e76022099ac0984a53174a6729bd7fb983bb92d7a0a303000000000000"
+    },
+    {
+      "op": "half",
+      "case": 7,
+      "alias": "separate",
+      "guarded": true,
+      "output": "3036510fed7f050000000000000000000000000000d08cd372a81eca89517f50297e5443d11a9d1df308000000000000"
+    },
+    {
+      "op": "half",
+      "case": 7,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "3036510fed7f050000000000000000000000000000d08cd372a81eca89517f50297e5443d11a9d1df308000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 8,
+      "alias": "separate",
+      "guarded": true,
+      "output": "e6d32ea661737df40a50e422def56eb6aa3a01b5b49e932c606b58408eddafca2900ae0c5e7327a1aa06000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 8,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "e6d32ea661737df40a50e422def56eb6aa3a01b5b49e932c606b58408eddafca2900ae0c5e7327a1aa06000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 8,
+      "alias": "separate",
+      "guarded": true,
+      "output": "b04eac18a45ab0fc6fc12a448adec8004b33a39eee853b0f62a3ed56f94c7a94e827abd7c78a352a7e0a000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 8,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "b04eac18a45ab0fc6fc12a448adec8004b33a39eee853b0f62a3ed56f94c7a94e827abd7c78a352a7e0a000000000000"
+    },
+    {
+      "op": "square",
+      "case": 8,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 8,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 8,
+      "alias": "separate",
+      "guarded": true,
+      "output": "434a043054d95c39d5750e6b0bf583aefe625a9e998c447b5207a75f57e1cee00c0a4e7c70f7cd1dfd0a000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 8,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "434a043054d95c39d5750e6b0bf583aefe625a9e998c447b5207a75f57e1cee00c0a4e7c70f7cd1dfd0a000000000000"
+    },
+    {
+      "op": "half",
+      "case": 8,
+      "alias": "separate",
+      "guarded": true,
+      "output": "79667600242339e1cd4b710aafd93dbd809b24dc47c2914be28f63851264b4e8a7f761400ce81193c501000000000000"
+    },
+    {
+      "op": "half",
+      "case": 8,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "79667600242339e1cd4b710aafd93dbd809b24dc47c2914be28f63851264b4e8a7f761400ce81193c501000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 9,
+      "alias": "separate",
+      "guarded": true,
+      "output": "bcae55338ab44172a591579c65decaa86594631ba57d07800895fd4ea1d72b5c3291e715285afd63ab07000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 9,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "bcae55338ab44172a591579c65decaa86594631ba57d07800895fd4ea1d72b5c3291e715285afd63ab07000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 9,
+      "alias": "separate",
+      "guarded": true,
+      "output": "833dc1756f31a98b0b665cce95e74892398f721476b157ea0cd9f74d4df7a80ed8e009e430071751410b000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 9,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "833dc1756f31a98b0b665cce95e74892398f721476b157ea0cd9f74d4df7a80ed8e009e430071751410b000000000000"
+    },
+    {
+      "op": "square",
+      "case": 9,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 9,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 9,
+      "alias": "separate",
+      "guarded": true,
+      "output": "c29a8fd0002f013993c6681324cc96de6184e0b77b8c28fab7c1a21d35383492b2281cc148f43df0dc06000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 9,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "c29a8fd0002f013993c6681324cc96de6184e0b77b8c28fab7c1a21d35383492b2281cc148f43df0dc06000000000000"
+    },
+    {
+      "op": "half",
+      "case": 9,
+      "alias": "separate",
+      "guarded": true,
+      "output": "d5cd55c498b35c5c4a110242ed0588a8167d81b823d45b75844822afa641528cd46d6cf861b001a39c0b000000000000"
+    },
+    {
+      "op": "half",
+      "case": 9,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "d5cd55c498b35c5c4a110242ed0588a8167d81b823d45b75844822afa641528cd46d6cf861b001a39c0b000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 10,
+      "alias": "separate",
+      "guarded": true,
+      "output": "11675f459330198a916789115aad37c24d38fbd91ba332a2ccc1844dd2dd26038be88eea7038e60c4b0b000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 10,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "11675f459330198a916789115aad37c24d38fbd91ba332a2ccc1844dd2dd26038be88eea7038e60c4b0b000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 10,
+      "alias": "separate",
+      "guarded": true,
+      "output": "8fdef2dcdadbcfa72df3197c255be3771748b86fe56e6cf36baac4605eca936576d0f026ec3ee3dc1f00000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 10,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "8fdef2dcdadbcfa72df3197c255be3771748b86fe56e6cf36baac4605eca936576d0f026ec3ee3dc1f00000000000000"
+    },
+    {
+      "op": "square",
+      "case": 10,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 10,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 10,
+      "alias": "separate",
+      "guarded": true,
+      "output": "bdd9618500f39860701ed57f76a487944caadf4394dfa2f1f52dff00f929ebc92568a8be7b552677ed04000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 10,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "bdd9618500f39860701ed57f76a487944caadf4394dfa2f1f52dff00f929ebc92568a8be7b552677ed04000000000000"
+    },
+    {
+      "op": "half",
+      "case": 10,
+      "alias": "separate",
+      "guarded": true,
+      "output": "6975962bed2c4a29462646547e96e76e8ef1617b22e01a25df4806c618087e61204f6b5e0b09b3bf7704000000000000"
+    },
+    {
+      "op": "half",
+      "case": 10,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "6975962bed2c4a29462646547e96e76e8ef1617b22e01a25df4806c618087e61204f6b5e0b09b3bf7704000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 11,
+      "alias": "separate",
+      "guarded": true,
+      "output": "0efed5be4b69aff6d965798d43a771ed655125dad7e99247515dcb6720716d197a1e7f4157a2ca255807000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 11,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "0efed5be4b69aff6d965798d43a771ed655125dad7e99247515dcb6720716d197a1e7f4157a2ca255807000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 11,
+      "alias": "separate",
+      "guarded": true,
+      "output": "96a2f08471531c162ce58912103553745d0ec177baf36f3d6cdc800096cc9667fd7356637cfca8c17d04000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 11,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "96a2f08471531c162ce58912103553745d0ec177baf36f3d6cdc800096cc9667fd7356637cfca8c17d04000000000000"
+    },
+    {
+      "op": "square",
+      "case": 11,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 11,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 11,
+      "alias": "separate",
+      "guarded": true,
+      "output": "0bb6c552dcd43a708f662ee609fd0f9753b7b33c3101a49c8d4c78496f4dba91a245879efb585f2a0705000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 11,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "0bb6c552dcd43a708f662ee609fd0f9753b7b33c3101a49c8d4c78496f4dba91a245879efb585f2a0705000000000000"
+    },
+    {
+      "op": "half",
+      "case": 11,
+      "alias": "separate",
+      "guarded": true,
+      "output": "aa5e5a8ff4d7091813d52ba81aae14b4bae24cf7647d97ae0cc2a457b27f6826633ff8311e9e886ee809000000000000"
+    },
+    {
+      "op": "half",
+      "case": 11,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "aa5e5a8ff4d7091813d52ba81aae14b4bae24cf7647d97ae0cc2a457b27f6826633ff8311e9e886ee809000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 12,
+      "alias": "separate",
+      "guarded": true,
+      "output": "32d3f2cfe87c2718699fd7f07c488a7fc91b73424c8cb6871e544f25ed9de81c9e98416b47efbb03a10a000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 12,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "32d3f2cfe87c2718699fd7f07c488a7fc91b73424c8cb6871e544f25ed9de81c9e98416b47efbb03a10a000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 12,
+      "alias": "separate",
+      "guarded": true,
+      "output": "f69a029d59d52f88650aabd28aa17ad3bb8625ec9f17a6925920a565c17238b707a28c8a87dfc385a504000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 12,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "f69a029d59d52f88650aabd28aa17ad3bb8625ec9f17a6925920a565c17238b707a28c8a87dfc385a504000000000000"
+    },
+    {
+      "op": "square",
+      "case": 12,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 12,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 12,
+      "alias": "separate",
+      "guarded": true,
+      "output": "72dc817f17051c562e8b166e19d78be291d45e5a7b23c6be4b44f6721d40530cdd7a58280ffd830c4a05000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 12,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "72dc817f17051c562e8b166e19d78be291d45e5a7b23c6be4b44f6721d40530cdd7a58280ffd830c4a05000000000000"
+    },
+    {
+      "op": "half",
+      "case": 12,
+      "alias": "separate",
+      "guarded": true,
+      "output": "5d41f79d289ad093f1babe287d3df88f96dcaa899737b387ca72d847b3613cfbab7ab196ce98a05e3b07000000000000"
+    },
+    {
+      "op": "half",
+      "case": 12,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "5d41f79d289ad093f1babe287d3df88f96dcaa899737b387ca72d847b3613cfbab7ab196ce98a05e3b07000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 13,
+      "alias": "separate",
+      "guarded": true,
+      "output": "e7733a75fd352387f9f7eb3b6518567a71f1ee758194117533a129ebdd052f867efc5e9abe54889b8f06000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 13,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "e7733a75fd352387f9f7eb3b6518567a71f1ee758194117533a129ebdd052f867efc5e9abe54889b8f06000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 13,
+      "alias": "separate",
+      "guarded": true,
+      "output": "17d6bfa4f52add8eb02335b5c32680cda5a119a3a4aeb477b1f6430ce80430750acbd8d368b022a07904000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 13,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "17d6bfa4f52add8eb02335b5c32680cda5a119a3a4aeb477b1f6430ce80430750acbd8d368b022a07904000000000000"
+    },
+    {
+      "op": "square",
+      "case": 13,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 13,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 13,
+      "alias": "separate",
+      "guarded": true,
+      "output": "7dc02cbaec6d4388621dac430e27c92d4043b532447e1850e3781920b354178d12f029842b2abd6cc002000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 13,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "7dc02cbaec6d4388621dac430e27c92d4043b532447e1850e3781920b354178d12f029842b2abd6cc002000000000000"
+    },
+    {
+      "op": "half",
+      "case": 13,
+      "alias": "separate",
+      "guarded": true,
+      "output": "7110ebffaf698aac4e848d5e7fd73ca8842d012c550957a3b2959853fcf5d7af618ccf077417481c5700000000000000"
+    },
+    {
+      "op": "half",
+      "case": 13,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "7110ebffaf698aac4e848d5e7fd73ca8842d012c550957a3b2959853fcf5d7af618ccf077417481c5700000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 14,
+      "alias": "separate",
+      "guarded": true,
+      "output": "8a8dbd98b0de705bc0c8d8f09074e36942063708646aeafc04330065d0a25e9e79d7e625466615e8dc05000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 14,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "8a8dbd98b0de705bc0c8d8f09074e36942063708646aeafc04330065d0a25e9e79d7e625466615e8dc05000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 14,
+      "alias": "separate",
+      "guarded": true,
+      "output": "767c46c725e0e07d24dd271a7542b926e1a138c7cf55b95623bd9481226a8f2126ac17ba3e530a09a507000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 14,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "767c46c725e0e07d24dd271a7542b926e1a138c7cf55b95623bd9481226a8f2126ac17ba3e530a09a507000000000000"
+    },
+    {
+      "op": "square",
+      "case": 14,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 14,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 14,
+      "alias": "separate",
+      "guarded": true,
+      "output": "a9e444f5d530ecf2f59078c717c0df99c3aa5c2774ecde1461ceacb8d0ada0095f412d39f41df09ecc0a000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 14,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "a9e444f5d530ecf2f59078c717c0df99c3aa5c2774ecde1461ceacb8d0ada0095f412d39f41df09ecc0a000000000000"
+    },
+    {
+      "op": "half",
+      "case": 14,
+      "alias": "separate",
+      "guarded": true,
+      "output": "24f8452506e6eb3c22c33c0f855e9677a164b87ef28eb92545ffa38fa4b6e0b86836169f5ddb4e377501000000000000"
+    },
+    {
+      "op": "half",
+      "case": 14,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "24f8452506e6eb3c22c33c0f855e9677a164b87ef28eb92545ffa38fa4b6e0b86836169f5ddb4e377501000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 15,
+      "alias": "separate",
+      "guarded": true,
+      "output": "9cb108b38227ae19323ca24ffa3a4e787c47ac01983928bd5ea792e05af9e608b73b6ff803d3bad19f06000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 15,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "9cb108b38227ae19323ca24ffa3a4e787c47ac01983928bd5ea792e05af9e608b73b6ff803d3bad19f06000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 15,
+      "alias": "separate",
+      "guarded": true,
+      "output": "1007d751ecdcbb311e20bb81ba1a2e48e5cd3db91451c2189ce8a3652090ed6fb5ac468fdcd65e4c6d03000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 15,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "1007d751ecdcbb311e20bb81ba1a2e48e5cd3db91451c2189ce8a3652090ed6fb5ac468fdcd65e4c6d03000000000000"
+    },
+    {
+      "op": "square",
+      "case": 15,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 15,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 15,
+      "alias": "separate",
+      "guarded": true,
+      "output": "4f2d9161afc3e3e53035aefb7f921177f9519bcc630a0cb19718b90e6f211c5d5a44d1e1b4020c0ca801000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 15,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "4f2d9161afc3e3e53035aefb7f921177f9519bcc630a0cb19718b90e6f211c5d5a44d1e1b4020c0ca801000000000000"
+    },
+    {
+      "op": "half",
+      "case": 15,
+      "alias": "separate",
+      "guarded": true,
+      "output": "e80938d73e4cc3bd0a278e893bbb0d0c27f8ee42d09a1bdf85178c8ee5696bfb53e6edb44270c82c630a000000000000"
+    },
+    {
+      "op": "half",
+      "case": 15,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "e80938d73e4cc3bd0a278e893bbb0d0c27f8ee42d09a1bdf85178c8ee5696bfb53e6edb44270c82c630a000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 16,
+      "alias": "separate",
+      "guarded": true,
+      "output": "73f7906f74434e1ceb68879824fd6a9e9e5ab0ea5c04cb039ee7cff0f0be4691bbc663f8ecb9a7d21601000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 16,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "73f7906f74434e1ceb68879824fd6a9e9e5ab0ea5c04cb039ee7cff0f0be4691bbc663f8ecb9a7d21601000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 16,
+      "alias": "separate",
+      "guarded": true,
+      "output": "8099376f14817003a29b7c8999030a9239530d1217235a11a19a527e0c5e4199944fcb9dacbebcce6500000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 16,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "8099376f14817003a29b7c8999030a9239530d1217235a11a19a527e0c5e4199944fcb9dacbebcce6500000000000000"
+    },
+    {
+      "op": "square",
+      "case": 16,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 16,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 16,
+      "alias": "separate",
+      "guarded": true,
+      "output": "882649404f144de4b4d41aaa1efa2051f26032305e30222fbaa3b556e776caeb6883e4fc2ff25cff9901000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 16,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "882649404f144de4b4d41aaa1efa2051f26032305e30222fbaa3b556e776caeb6883e4fc2ff25cff9901000000000000"
+    },
+    {
+      "op": "half",
+      "case": 16,
+      "alias": "separate",
+      "guarded": true,
+      "output": "4bd3c158ef92e9b34bdad24100ac81aceacb70d22f512b44f2aea8cdb2f0a6d34f052d1ad683c80eaa0a000000000000"
+    },
+    {
+      "op": "half",
+      "case": 16,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "4bd3c158ef92e9b34bdad24100ac81aceacb70d22f512b44f2aea8cdb2f0a6d34f052d1ad683c80eaa0a000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 17,
+      "alias": "separate",
+      "guarded": true,
+      "output": "f1a7f780494654c8a413c11b1e4c6c76984f565893a61153062ca1cdbf41287bbd013237eb88ea7fae06000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 17,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "f1a7f780494654c8a413c11b1e4c6c76984f565893a61153062ca1cdbf41287bbd013237eb88ea7fae06000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 17,
+      "alias": "separate",
+      "guarded": true,
+      "output": "73154cd2b8ac6fbfd648dbf3ffd14f0ffab80df5cdeac0f192223e6f2e871124583cad4af931457c1807000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 17,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "73154cd2b8ac6fbfd648dbf3ffd14f0ffab80df5cdeac0f192223e6f2e871124583cad4af931457c1807000000000000"
+    },
+    {
+      "op": "square",
+      "case": 17,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 17,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 17,
+      "alias": "separate",
+      "guarded": true,
+      "output": "56d875d8b65776f7994d1bb50964e21d5cd7174f3b2fe0d985d9590b02603b2efe0b0d0193c77b018607000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 17,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "56d875d8b65776f7994d1bb50964e21d5cd7174f3b2fe0d985d9590b02603b2efe0b0d0193c77b018607000000000000"
+    },
+    {
+      "op": "half",
+      "case": 17,
+      "alias": "separate",
+      "guarded": true,
+      "output": "bcbd7ce487aeb61f25fab7fa21c668368cea944ebe1560969b5e948268e5bea7e61fb7bccc972e4e4206000000000000"
+    },
+    {
+      "op": "half",
+      "case": 17,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "bcbd7ce487aeb61f25fab7fa21c668368cea944ebe1560969b5e948268e5bea7e61fb7bccc972e4e4206000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 18,
+      "alias": "separate",
+      "guarded": true,
+      "output": "ecb3767356681c3ac7c424636e7adf54c223e2da211adedeb61442bc27143f91b55abca5c8c9a810380a000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 18,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "ecb3767356681c3ac7c424636e7adf54c223e2da211adedeb61442bc27143f91b55abca5c8c9a810380a000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 18,
+      "alias": "separate",
+      "guarded": true,
+      "output": "3a6d8bfe42eb2527b87806a2f197e3881c1cf60f9b303eca90a5f479e0e79f79e315570628f636bf1b05000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 18,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "3a6d8bfe42eb2527b87806a2f197e3881c1cf60f9b303eca90a5f479e0e79f79e315570628f636bf1b05000000000000"
+    },
+    {
+      "op": "square",
+      "case": 18,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 18,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 18,
+      "alias": "separate",
+      "guarded": true,
+      "output": "fff62439cda4b852ca6fc95cd38c74c304e89fa5d72c52597a8119613ca56a042839ffd7506acdcb8108000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 18,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "fff62439cda4b852ca6fc95cd38c74c304e89fa5d72c52597a8119613ca56a042839ffd7506acdcb8108000000000000"
+    },
+    {
+      "op": "half",
+      "case": 18,
+      "alias": "separate",
+      "guarded": true,
+      "output": "d01890726a3f5c8516811c6c77cbcf01c98d4443435d54963725ccb8af4ab2b5c2de125149f403cb2001000000000000"
+    },
+    {
+      "op": "half",
+      "case": 18,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "d01890726a3f5c8516811c6c77cbcf01c98d4443435d54963725ccb8af4ab2b5c2de125149f403cb2001000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 19,
+      "alias": "separate",
+      "guarded": true,
+      "output": "e10707ffb4bc46f454397d70dea1e6e3ae7ec8f130d63d5dd8f1ae8c0176708124b3e233849402cf6600000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 19,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "e10707ffb4bc46f454397d70dea1e6e3ae7ec8f130d63d5dd8f1ae8c0176708124b3e233849402cf6600000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 19,
+      "alias": "separate",
+      "guarded": true,
+      "output": "cac97d813ff22cca954a472458e2858b2918e129b80448ff4aacfbc502c6f3e4a895c303efb31a3c3104000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 19,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "cac97d813ff22cca954a472458e2858b2918e129b80448ff4aacfbc502c6f3e4a895c303efb31a3c3104000000000000"
+    },
+    {
+      "op": "square",
+      "case": 19,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 19,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 19,
+      "alias": "separate",
+      "guarded": true,
+      "output": "7b0289d513cd756faa63111a51550d7bd82681dfe3ab2d6c79557cdebf67964e1d2d127ee7d3671d450b000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 19,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "7b0289d513cd756faa63111a51550d7bd82681dfe3ab2d6c79557cdebf67964e1d2d127ee7d3671d450b000000000000"
+    },
+    {
+      "op": "half",
+      "case": 19,
+      "alias": "separate",
+      "guarded": true,
+      "output": "22806ff39665f30cf34358419fdb045bef3af6f7eada1d2ffc70b4a0f65f317e3098fed1506a70144405000000000000"
+    },
+    {
+      "op": "half",
+      "case": 19,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "22806ff39665f30cf34358419fdb045bef3af6f7eada1d2ffc70b4a0f65f317e3098fed1506a70144405000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 20,
+      "alias": "separate",
+      "guarded": true,
+      "output": "1b7657262e8a319a95694c8e0d46678fbcaa14c3a08a9450b552fb584afda33b732c3f9ceb3dc368a404000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 20,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "1b7657262e8a319a95694c8e0d46678fbcaa14c3a08a9450b552fb584afda33b732c3f9ceb3dc368a404000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 20,
+      "alias": "separate",
+      "guarded": true,
+      "output": "e2d44a7599c07b8004234ed3f192ac157710c3b3bde0b27842625cbcdc5a55959e41f6e141fac776e609000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 20,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "e2d44a7599c07b8004234ed3f192ac157710c3b3bde0b27842625cbcdc5a55959e41f6e141fac776e609000000000000"
+    },
+    {
+      "op": "square",
+      "case": 20,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 20,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 20,
+      "alias": "separate",
+      "guarded": true,
+      "output": "991194261cc105c9a7348e29d3cf505b2b84f319bff55f68b044ac5b2daed284100e7984b96f2efcb90a000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 20,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "991194261cc105c9a7348e29d3cf505b2b84f319bff55f68b044ac5b2daed284100e7984b96f2efcb90a000000000000"
+    },
+    {
+      "op": "half",
+      "case": 20,
+      "alias": "separate",
+      "guarded": true,
+      "output": "7d5439fd5a8229263519edaca1c0199c50be732d209065dce6d00970c645539c7bd7dae3eebeb32bab09000000000000"
+    },
+    {
+      "op": "half",
+      "case": 20,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "7d5439fd5a8229263519edaca1c0199c50be732d209065dce6d00970c645539c7bd7dae3eebeb32bab09000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 21,
+      "alias": "separate",
+      "guarded": true,
+      "output": "0ad7963e6703f1726b0ad952a4afd8bd5347da6866b26b0cebc0536dae8a068cae0948e1f03193712c08000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 21,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "0ad7963e6703f1726b0ad952a4afd8bd5347da6866b26b0cebc0536dae8a068cae0948e1f03193712c08000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 21,
+      "alias": "separate",
+      "guarded": true,
+      "output": "0670f8741e088b1c043509b3f6b42bee51b8cf7c9430e2351124ab8fa368125a2c24b570144a278a2702000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 21,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "0670f8741e088b1c043509b3f6b42bee51b8cf7c9430e2351124ab8fa368125a2c24b570144a278a2702000000000000"
+    },
+    {
+      "op": "square",
+      "case": 21,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 21,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 21,
+      "alias": "separate",
+      "guarded": true,
+      "output": "82ec6df11a7856b0229093424c95639371826f2f042a3d833811b46bd2644b709c5c8348b0b11f92d904000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 21,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "82ec6df11a7856b0229093424c95639371826f2f042a3d833811b46bd2644b709c5c8348b0b11f92d904000000000000"
+    },
+    {
+      "op": "half",
+      "case": 21,
+      "alias": "separate",
+      "guarded": true,
+      "output": "b61de217f5d5bcdff19d57c6d85a8c4b15db85dcf21be21e11ed8b2d43e8cf3543902bd3d955bae8210b000000000000"
+    },
+    {
+      "op": "half",
+      "case": 21,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "b61de217f5d5bcdff19d57c6d85a8c4b15db85dcf21be21e11ed8b2d43e8cf3543902bd3d955bae8210b000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 22,
+      "alias": "separate",
+      "guarded": true,
+      "output": "742f14330ea9b97840a9df5bdfd2f34da774b3e1940e45af8cdd9907552641cd34f0d2992055b65b0908000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 22,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "742f14330ea9b97840a9df5bdfd2f34da774b3e1940e45af8cdd9907552641cd34f0d2992055b65b0908000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 22,
+      "alias": "separate",
+      "guarded": true,
+      "output": "9a287d7c0cc547624b3c3b47e0791825f04460534295cec49d804518fc7fa54bff749f994b6b5ea1f00a000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 22,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "9a287d7c0cc547624b3c3b47e0791825f04460534295cec49d804518fc7fa54bff749f994b6b5ea1f00a000000000000"
+    },
+    {
+      "op": "square",
+      "case": 22,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 22,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 22,
+      "alias": "separate",
+      "guarded": true,
+      "output": "c3fd679c1c63ca9c4c4c809f609843d655675791257e8758c309c690016d220ecfcd7b804545e7a3c406000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 22,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "c3fd679c1c63ca9c4c4c809f609843d655675791257e8758c309c690016d220ecfcd7b804545e7a3c406000000000000"
+    },
+    {
+      "op": "half",
+      "case": 22,
+      "alias": "separate",
+      "guarded": true,
+      "output": "dc8eb5c9b308bca8f0143f1ecc3ad3875195eeb3d31cf5b9bc3424352c382114c94826c42b6e6750f806000000000000"
+    },
+    {
+      "op": "half",
+      "case": 22,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "dc8eb5c9b308bca8f0143f1ecc3ad3875195eeb3d31cf5b9bc3424352c382114c94826c42b6e6750f806000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 23,
+      "alias": "separate",
+      "guarded": true,
+      "output": "f578df9887a96a74df0c7c1d19369a129b1936221131429fac83c1cd17a34b9a834dd5caab43503ca806000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 23,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "f578df9887a96a74df0c7c1d19369a129b1936221131429fac83c1cd17a34b9a834dd5caab43503ca806000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 23,
+      "alias": "separate",
+      "guarded": true,
+      "output": "b77de00a2339636841442ede6613f4ad417f5af941d60d95d01feefa85099941d57f0f8dd5ca33146506000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 23,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "b77de00a2339636841442ede6613f4ad417f5af941d60d95d01feefa85099941d57f0f8dd5ca33146506000000000000"
+    },
+    {
+      "op": "square",
+      "case": 23,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 23,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 23,
+      "alias": "separate",
+      "guarded": true,
+      "output": "94a311eca0c5f496f44343262190ce2709143d89e1b5767f010e84bacd137983374968bbd0a414a62d00000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 23,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "94a311eca0c5f496f44343262190ce2709143d89e1b5767f010e84bacd137983374968bbd0a414a62d00000000000000"
+    },
+    {
+      "op": "half",
+      "case": 23,
+      "alias": "separate",
+      "guarded": true,
+      "output": "fecf9c8fe0de61ce64a2f8f7e1e9bdd904d30fb378c568e1a076e6248144ee34564d46b24ca3cf1b1b01000000000000"
+    },
+    {
+      "op": "half",
+      "case": 23,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "fecf9c8fe0de61ce64a2f8f7e1e9bdd904d30fb378c568e1a076e6248144ee34564d46b24ca3cf1b1b01000000000000"
+    }
+  ],
+  "modulus": "0xba310cd174e247321c380e630a924280fb63a8df0ffffffffffffffffffffffffffffffffffffffffff",
+  "public_exponent": "0x2e8c43345d3891cc870e0398c2a490a03ed8ea37c3fffffffffffffffffffffffffffffffffffffffff",
+  "original_exponent_squarings": 382,
+  "original_exponent_multiplications": 237,
+  "window_exponent_squarings": 384,
+  "window_exponent_multiplications": 93,
+  "source_sha256": {
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/fp.c": "6d7e14923ddba1dbbdb7bc3d7bb3f4c98a19ac9ce30c42c724e1fc7be91bf30c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/mp.c": "dcc146c05bc2ebf4f83804f102bad8d8da06696c16624545b6bc36312f93ea3e",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/ec_arithmetic/fp_p332.c": "966bccaece5e250b039298ac2b1b7eefec589af528bf19abfe271f5b8af4a3a3",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/ec_arithmetic/include/fp_constants.h": "11f9082de50eaa7d5ad9683e3ca8ca34b76fc3c14697c46c434ef47a3202fe9b",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/tutil.h": "320172bc1f080085a84fe20a5064429b5a453faa0701137c5448be920b924b51",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/fp.h": "ab518df41cc8600f36aeaab7e667bfaaa4b48f82b51655014eabfc6c067e72c0",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/mp.h": "50030f1df45573a0e35ad6542ee85460aa702791553c33f3f2fb045832861af5",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/fp_portable.h": "a8e050d96b1e22245091546bb391118e05fbe47a07f60305d3b18de8edd684af",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-sec/ec_arithmetic/include/encoded_sizes.h": "0543bd12206ba19a5fc195b329463f6113f608d8a868f4425f5a62cb70a50b69"
+  },
+  "coordinator_sha256": "0b391fd8ee562e104ba50c93170084730156f8b9c27705f8fe2d596b05c739dc",
+  "guarded_allocator_sha256": "90a046cea8797bbdd1e4b64560b3f886ced2e819555d6e18a368e3f3434a5ebf",
+  "candidate_sha256": "89b87b937bf54954a937dab2d5e3c1b591063f9abdc4d2dc14c29365ceb40b33",
+  "libraries": {
+    "reference": "21be674bcc9cadd454a2debfc7b68438d2fdaf8c444f65f0a73a2cdfd7b8fd32",
+    "candidate": "56f0d90c8efb25ec0e7fb769891cbc0ad14729536244ce31ddc67598e092a93e"
+  },
+  "full_api_acceptance_pending": true,
+  "performance_acceptance_pending": true
+}

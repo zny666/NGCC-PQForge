@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-fPIC",
+    "-std=gnu11",
+    "-D_GNU_SOURCE",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-Wno-error=implicit-function-declaration",
+    "-Wno-error=incompatible-pointer-types",
+    "-Wno-error=int-conversion",
+    "-Wno-error=implicit-int",
+    "-I/Users/bytedance/Library/Caches/pqforge/bundled-delivery-clean-20261202/tools/compat/arm",
+    "-I/opt/homebrew/opt/openssl@3/include",
+    "-I/opt/homebrew/opt/gmp/include",
+    "-I/Users/bytedance/Library/Caches/pqforge/bundled-delivery-clean-20261202/tools/compat/macos",
+    "-include",
+    "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-clean-20261202/tools/compat/macos/zero.h",
+    "-DBIT_USE_SHAKE=0",
+    "-DRL_KEM_USE_CONJ_NTT_REJECTION=0",
+    "-Isrc/POLARLAC-512",
+    "-I../api",
+    "src/POLARLAC-512/fft.c",
+    "-M",
+    "-MT",
+    "proof"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-clean-20261202/vendor/ngcc/kem-30",
+  "native_limit": 4,
+  "jobs": 1
+}

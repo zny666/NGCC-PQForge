@@ -150,7 +150,11 @@ static void llh_round(word_t *state, word_t rc)
 }
 
 extern void pqf_llh32(void *, const void *, unsigned);
-static void permutation(State *s) { pqf_llh32(s->row, RC, NR_DEFAULT); }
+static void permutation(State *s)
+{
+    for (int r = 0; r < NR_DEFAULT; r++)
+        llh_round(s->row, RC[r]);
+}
 
 static void xor_rate(State *s, const uint8_t *block)
 {
@@ -191,12 +195,26 @@ void hash_init(HashCtx *ctx, uint64_t msg_len_bits)
 
 void hash_absorb(HashCtx *ctx, const uint8_t *data, size_t len)
 {
-    for (size_t i = 0; i < len; i++) {
-        ctx->buf[ctx->buf_len++] = data[i];
+    if (ctx->buf_len != 0) {
+        size_t take = RATE_BYTES - ctx->buf_len;
+        if (take > len) take = len;
+        if (take) memcpy(ctx->buf + ctx->buf_len, data, take);
+        ctx->buf_len += take;
+        if (take) data += take;
+        len -= take;
         if (ctx->buf_len == RATE_BYTES) {
             hash_process_block(ctx, ctx->buf);
             ctx->buf_len = 0;
         }
+    }
+    while (len >= RATE_BYTES) {
+        hash_process_block(ctx, data);
+        data += RATE_BYTES;
+        len -= RATE_BYTES;
+    }
+    if (len) {
+        memcpy(ctx->buf + ctx->buf_len, data, len);
+        ctx->buf_len += len;
     }
 }
 

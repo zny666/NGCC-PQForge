@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-dynamiclib",
+    "-DALPHA512_TEST_HOOKS",
+    "-I/Users/bytedance/dev/PQForge/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-512s",
+    "-I/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/alpha512s-draft",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/alpha512s-draft/alpha512s_batch.c",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/alpha_draft_constants.c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-512s/address.c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-512s/utils.c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-512s/auxfunc.c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-512s/hash_sm3.c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-04/Implementations/Reference_Implementation/CEDRUSALPHA-512s/thash_sm3_simple.c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc-opt-aarch64/sign-04/asm/sm3.S",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/alpha512s-draft/draft-model.dylib"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/alpha512s-draft",
+  "native_limit": 4,
+  "jobs": 1
+}

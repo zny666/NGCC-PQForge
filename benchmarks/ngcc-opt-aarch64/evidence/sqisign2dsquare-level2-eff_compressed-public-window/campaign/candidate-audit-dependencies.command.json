@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-I/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-eff",
+    "-I/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-eff/ec_arithmetic/include",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/sqisquare-2-eff-window-draft/candidate_bridge.c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-eff/mp.c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level2-eff/ec_arithmetic/fp_p320.c",
+    "-M",
+    "-MT",
+    "proof"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/sqisquare-2-eff-window-draft",
+  "native_limit": 4,
+  "jobs": 1
+}

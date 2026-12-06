@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "integer_checks": 1154,
+  "lengths": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    31,
+    32,
+    55,
+    56,
+    63,
+    64,
+    65,
+    119,
+    120,
+    127,
+    128,
+    129,
+    255,
+    256,
+    257,
+    1023,
+    1024,
+    4096
+  ],
+  "raw_compression_cases": 192,
+  "incremental_state_bytes": 40,
+  "mgf1_counter_starts_at": 0,
+  "api_alias_deltas": [
+    -7,
+    0,
+    7
+  ],
+  "callee_saved_abi": true,
+  "page_guards": true,
+  "limitations": "Bounded integer model; assembly itself is not sanitizer instrumented.",
+  "libraries": [
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/phoenix-sm3-128f-screen-01/reference.dylib",
+      "sha256": "af4de5d450e953b8ad245ed4f4d54b7f142b239e8ecad8df36329ec96523e015"
+    },
+    {
+      "path": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/phoenix-sm3-128f-screen-01/candidate.dylib",
+      "sha256": "68aeaa4587b3b9a76efe7e6502e5b1f67a76f90262d74301f3f1a09b23a38c73"
+    }
+  ]
+}

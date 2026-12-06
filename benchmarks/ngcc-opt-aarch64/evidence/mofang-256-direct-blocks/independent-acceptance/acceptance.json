@@ -1,0 +1,200 @@
+{
+  "status": "PASS",
+  "decision": "PROMOTE",
+  "parameter": "MoFang-256",
+  "audit_coordinator_sha256": "db65ace2a937e33d41f3d1201f96e36dcb45124ef3bb2f2d3945cbb42da61f6f",
+  "cohort_receipt_sha256": "999fe63d25f2e67f7efe8202a388324795ebb9a801e524b274f7adaac33da8be",
+  "dual_baseline_reductions_percent": {
+    "wall": {
+      "reference": [
+        32.0173855519329,
+        30.06220782567085
+      ],
+      "current": [
+        24.53362542811427,
+        21.516791275971748
+      ]
+    },
+    "cpu": {
+      "reference": [
+        30.269847477512712,
+        28.57142857142857
+      ],
+      "current": [
+        24.03067746058799,
+        19.999999999999996
+      ]
+    }
+  },
+  "runner_replay": [
+    {
+      "side": "reference",
+      "fingerprints": [
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230"
+      ]
+    },
+    {
+      "side": "current",
+      "fingerprints": [
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230"
+      ]
+    },
+    {
+      "side": "candidate",
+      "fingerprints": [
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230"
+      ]
+    },
+    {
+      "side": "parent",
+      "fingerprints": [
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230",
+        "72f5c06e5c1d8230"
+      ]
+    }
+  ],
+  "generated_kat_hashes": {
+    "KAT_2_12_MoFang_256.txt": "a968c0aa719efbe1c2665064fe4e88a4b3c92ceaa2a781ce5363da18c8505c42",
+    "KAT_2_23_MoFang_256.txt": "eab985423be154c9fe0ba495a43cf212ca5ed820456337f09c65be1e23a8a9e0"
+  },
+  "generated_kat_records_per_side": 4100,
+  "official_vectors_checked": false,
+  "compiler_receipts": {
+    "current": "18f45bd83d2fbd24c6cae5706aa58333ef6ba5f00bb0e80761ea393a02519b0c",
+    "candidate": "0d323c81f075004ec70886716cf87105118be8675d48a38e2e0b0af25f7e47bc",
+    "parent": "a8612849d5374fc157f2262547a465f921d72f8ac2019a65971e661fda485ba6"
+  },
+  "raw_sha256": {
+    "formal-reference-0": "abb732aeb65127373c0010a29d8a74fb322c3de43a2e062ecbaf5b8ce3532e7d",
+    "formal-current-0": "2d56174294bf530d84c432c7d6c304e4cceb31cefd0c2827335cff81dc74a44e",
+    "formal-candidate-0": "4e6bc062ebda5386de3e949ee63573c79bde44226ec20b1cfbe675345ccbb745",
+    "formal-candidate-1": "2ab4c39904bdb0b4cbb22f6d0da2a6a15fbcee26841fdfb95c9146a97aa8c831",
+    "formal-reference-1": "d833751fc7180c8ae65ae776703fda91f60494c06725f41308f835b1757abcad",
+    "formal-current-1": "8e70b6ff905470549f44939cc45d7682e4bc4987e602828786737fc77c66fc70",
+    "formal-current-2": "764c4cb2c8afedb620cdc64f5ca1cd883663347662db2bc5217ff5632bdf2f45",
+    "formal-candidate-2": "af7bcc2ffe9b9199f87107b7a1873186c8358792973b4f6fe9be67a756f2ebed",
+    "formal-reference-2": "812c47180d9334eeb6383bebc879360b2404506b97a683602bbe824307160d01"
+  },
+  "api_abi_verified": [
+    "current",
+    "candidate",
+    "parent"
+  ],
+  "publication_pending": true,
+  "remaining_release_gates": "Actual compiler dependency replay, reference flags/source closure, prior raw archival and staged actual-main verification."
+}

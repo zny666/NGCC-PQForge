@@ -1,0 +1,65 @@
+{
+  "status": "parity_pass",
+  "performance_claim": null,
+  "cases": [
+    {
+      "case": 0,
+      "message_bytes": 0,
+      "parity": true,
+      "baseline_keygen_success": true,
+      "baseline_sign_success": true
+    },
+    {
+      "case": 1,
+      "message_bytes": 1,
+      "parity": true,
+      "baseline_keygen_success": true,
+      "baseline_sign_success": true
+    },
+    {
+      "case": 2,
+      "message_bytes": 56,
+      "parity": true,
+      "baseline_keygen_success": true,
+      "baseline_sign_success": true
+    },
+    {
+      "case": 3,
+      "message_bytes": 73,
+      "parity": true,
+      "baseline_keygen_success": true,
+      "baseline_sign_success": true
+    },
+    {
+      "case": 4,
+      "message_bytes": 135,
+      "parity": true,
+      "baseline_keygen_success": true,
+      "baseline_sign_success": true
+    },
+    {
+      "case": 5,
+      "message_bytes": 136,
+      "parity": true,
+      "baseline_keygen_success": true,
+      "baseline_sign_success": true
+    },
+    {
+      "case": 6,
+      "message_bytes": 137,
+      "parity": true,
+      "baseline_keygen_success": true,
+      "baseline_sign_success": true
+    },
+    {
+      "case": 7,
+      "message_bytes": 272,
+      "parity": true,
+      "baseline_keygen_success": true,
+      "baseline_sign_success": true
+    }
+  ],
+  "baseline_sha256": "2d3550c1c5aa78a369f25c833277a2c23bf4d80a12b98c96ec42cb409df66dcc",
+  "candidate_sha256": "9263e8de97a65193bbc6e39b19470bceb7e7380029433c725910c997b099ac97",
+  "tool_sha256": "797dbfe940d732b337715a50b39748d6c31d0b4d366fe9df4760d540244a2e10"
+}

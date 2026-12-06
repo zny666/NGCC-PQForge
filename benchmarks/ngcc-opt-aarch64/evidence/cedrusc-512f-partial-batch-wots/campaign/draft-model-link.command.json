@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-dynamiclib",
+    "-DCEDRUSC_TEST_HOOKS",
+    "-I/Users/bytedance/dev/PQForge/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-512f",
+    "-I/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/cedrus512f-partial-draft",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/cedrus512f-partial-draft/cedrusc_batch.c",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/cedrus384_constants.c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-512f/address.c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-512f/utils.c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-512f/auxfunc.c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-512f/hash_sm3.c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-512f/thash_sm3_simple.c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc-opt-aarch64/sign-03/asm/sm3.S",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/cedrus512f-partial-draft/draft-model.dylib"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/cedrus512f-partial-draft",
+  "native_limit": 4,
+  "jobs": 1
+}

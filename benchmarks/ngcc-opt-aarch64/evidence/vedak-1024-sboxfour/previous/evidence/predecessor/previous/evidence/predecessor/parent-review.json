@@ -1,0 +1,217 @@
+{
+  "candidate_id": "hash-27",
+  "parameter": "Vedak-1024",
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/formal-installed-0.json": "500cbcaafc84842d95b03d10f09420a7eaf92ed4deba422cd2e591127854345e",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/formal-installed-1.json": "20f9a6f76f0a7bd1fa808427658c65957ed694ec889eafb9821530968e74569e",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/formal-installed-2.json": "17255623f531db2781a84d16d29a42cb3ca3e749b699d9abe87dcb8120f7e4c5",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/formal-candidate-0.json": "2d902b6d3641f807cac27b90a99d578096a5cd5e59f853791a8a3892332af727",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/formal-candidate-1.json": "524cecef885b38db6ed0b8d5185e7c2c89d30e70cf314d32286a47c2ba2c7200",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/formal-candidate-2.json": "33b85a2005d295c9d2194b1fb0be6a949caca312ff532b429f04ecbd700f6132"
+  },
+  "all_public_checksums_equal": true,
+  "hash_repetitions": 256,
+  "actual_samples_per_side": 90,
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 5.7699870225694445,
+          "median_us": 5.752361328125,
+          "p95_us": 5.940869726562499,
+          "stdev_us": 0.09528080241753954,
+          "min_us": 5.4970703125,
+          "max_us": 6.10042578125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 5.7699870225694445,
+          "median_us": 5.752361328125,
+          "p95_us": 5.940869726562499,
+          "stdev_us": 0.09528080241753954,
+          "min_us": 5.4970703125,
+          "max_us": 6.10042578125
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 3.4666501302083335,
+          "median_us": 3.40030859375,
+          "p95_us": 3.69778515625,
+          "stdev_us": 0.369988524020889,
+          "min_us": 3.2981796875,
+          "max_us": 6.5665703125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 3.4666501302083335,
+          "median_us": 3.40030859375,
+          "p95_us": 3.69778515625,
+          "stdev_us": 0.369988524020889,
+          "min_us": 3.2981796875,
+          "max_us": 6.5665703125
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 39.919273359741595,
+        "median": 40.8884734495922
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 5.770269097222223,
+          "median_us": 5.75390625,
+          "p95_us": 5.93984375,
+          "stdev_us": 0.08883894494737052,
+          "min_us": 5.5,
+          "max_us": 6.0390625
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 5.770269097222223,
+          "median_us": 5.75390625,
+          "p95_us": 5.93984375,
+          "stdev_us": 0.08883894494737052,
+          "min_us": 5.5,
+          "max_us": 6.0390625
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 3.4446614583333335,
+          "median_us": 3.40234375,
+          "p95_us": 3.6175781249999996,
+          "stdev_us": 0.2543688727871127,
+          "min_us": 3.30078125,
+          "max_us": 5.4453125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 3.4446614583333335,
+          "median_us": 3.40234375,
+          "p95_us": 3.6175781249999996,
+          "stdev_us": 0.2543688727871127,
+          "min_us": 3.30078125,
+          "max_us": 5.4453125
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 40.30327875017865,
+        "median": 40.868974881194845
+      }
+    }
+  },
+  "parent_timing_gate": "PASS",
+  "scope": "Complete hash API; raw native batch elapsed times retain repetition binding.",
+  "p95_method": "Linear interpolation at 0.95*(n-1); sample standard deviation.",
+  "decision": "PROMOTE",
+  "parent_source_gate": "PASS",
+  "parent_evidence_gate": "PASS",
+  "parent_correctness_gate": "PASS",
+  "libraries": {
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/candidate/build/modules/hash-27/lib/libVedak-1024.so",
+      "sha256": "cad633f3019f1454739fb9d4520cc703bf2138ae8abecd2b18c6d456ba0002b6"
+    },
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/installed/build/modules/hash-27/lib/libVedak-1024.so",
+      "sha256": "d604b918f06904044400aeafc801cc0bd0b6cb2e1aad421ea5f21a91a18eee74"
+    }
+  },
+  "accepted_build_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/candidate/build/hash-27.build.json",
+  "accepted_overlay_sha256": {
+    "vendor/ngcc-opt-aarch64/hash-27/glue/Vedak-1024/CryptHash_AlgorithmInstance.c": "4f71ef5be8948e5b8bd3136e7d2cbb6de20c7f9ec7ce8a7babc44e0ec53cbcba",
+    "vendor/ngcc-opt-aarch64/hash-27/glue/Vedak-512/CryptHash_AlgorithmInstance.c": "97ad0dfe0c550af408825e26140f40319ef56c26666a54ed31516af3e238d8e7",
+    "vendor/ngcc-opt-aarch64/hash-27/glue/Vedak-768/CryptHash_AlgorithmInstance.c": "b9f9612fa31f7fc5b4b023fd8495123a9a41bccb5b8ea08351494945c7738bcd",
+    "vendor/ngcc-opt-aarch64/hash-27/asm/sbox1024.S": "56082c111ea5ea2b6038d34cffd2c961e6e3dce874dfb551c86081643df813b8",
+    "vendor/ngcc-opt-aarch64/hash-27/asm/sbox.S": "186e31fe397986362f26e66858a1a97f8008dabcc41c3fffe023a77644ede6d8",
+    "vendor/ngcc-opt-aarch64/hash-27/asm/sbox768.S": "91e7df6de9296e20c8f26138039c48c40d4ed89e73549d0fd3c99c5135fc99dd",
+    "vendor/ngcc-opt-aarch64/hash-27/implementation.json": "241479a8066f62e1357b72ddebe748cc15acc5cffd88b202db1c1b4d2c0dcc3a"
+  },
+  "patch_outputs_sha256": {
+    "vendor/ngcc-opt-aarch64/hash-27/asm/sbox1024.S": "56082c111ea5ea2b6038d34cffd2c961e6e3dce874dfb551c86081643df813b8",
+    "vendor/ngcc-opt-aarch64/hash-27/glue/Vedak-1024/CryptHash_AlgorithmInstance.c": "4f71ef5be8948e5b8bd3136e7d2cbb6de20c7f9ec7ce8a7babc44e0ec53cbcba",
+    "vendor/ngcc-opt-aarch64/hash-27/implementation.json": "241479a8066f62e1357b72ddebe748cc15acc5cffd88b202db1c1b4d2c0dcc3a"
+  },
+  "result_sha256": "ab41b304f506c7beff2581c16e8e7ab8a4ef3fa26280ee5d64260741d9efc9ea",
+  "limitations": [
+    "KAT exits 2 are NOKAT; 4100 complete generated records per side, not submitted-vector certification.",
+    "ASan+UBSan covers the lane C oracle, included candidate hash C, and dense candidate API calls. Assembly and the two dynamically loaded production modules are uninstrumented; guards and inaccessible pages separately bound assembly accesses.",
+    "Native timing measures 56-byte complete pqf_ngcc_hash calls including locking and CryptHash; setup, seed, validation and checksum are outside timed regions. Hash and end_to_end are the same measured operation.",
+    "Fixed 1024 instance metadata drives formal timing. Direct CryptHash validation separately covers accepted runtime 512/768/1024 requests and preserves squeeze behavior.",
+    "Explicit NULL/negative/invalid requested-length failures and offsets 0..15 are covered. Large-message parity reaches 1048576 bits; no forced allocation failure, overflowing bit length or physically short allocations were tested.",
+    "Leaf assembly touches only x0-x2 and v0-v3; callee-saved registers, x18 and stack are untouched. Export/import sets are byte-identical.",
+    "Reference and candidate retain ordinary distinct build flags: candidate builder adds -march=armv8.4-a+crypto+sha3. Full flags are bound in normal build receipts; module metadata has the existing truncated flag string.",
+    "Frozen runner provenance is retained from the r03 runner lineage, including original command/exit receipts, source units, support.c, dependencies and binary. Its historical budget receipts are not this campaign's concurrency configuration.",
+    "One arithmetic approach, one formal sequence, no retiming. Existing global asm/sbox.S remains selected unchanged by the ordinary builder; the new parameter-specific asm/sbox1024.S is compiled and called by the 1024 override.",
+    "All source snapshots and binaries remain in the lane cache. Main repository, parameter specifications, commits and remote state were untouched.",
+    "The full-binding tool session reported ProcessLost under disk pressure; its exit is null, not a claimed success. Retained complete output proof was checked and vendor preservation completed by recover-binding. Archive was losslessly compressed; formal timing was not repeated."
+  ],
+  "parent_verification": {
+    "status": "PASS",
+    "source_inputs_equal_accepted": true,
+    "normal_flags_equal": true,
+    "exports_equal": true,
+    "undefined_symbols_equal": true,
+    "native_dependencies_equal": true,
+    "build_receipt": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/vedak1024-parent-build/build/hash-27.build.json",
+      "sha256": "ab61dfa0e6777195cebb8557caf23846bdb928f26b5501e5251d899fefdbace0"
+    },
+    "module": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/vedak1024-parent-build/build/modules/hash-27/lib/libVedak-1024.so",
+      "sha256": "cad633f3019f1454739fb9d4520cc703bf2138ae8abecd2b18c6d456ba0002b6"
+    },
+    "native_full_output_receipt": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/vedak1024-parent-build/integer-api.json",
+      "sha256": "aecbb33866017b6f623ce5920270c7f816b1996d4daf4fb88b4f3469c409c890"
+    },
+    "commands": [
+      {
+        "argv": [
+          "nm",
+          "-g",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/vedak1024-parent-build/build/modules/hash-27/lib/libVedak-1024.so"
+        ],
+        "exit": 0,
+        "log": "parent-symbols.txt",
+        "sha256": "6fc6dbce41d99d08fbd9da8882a4a51d21744edb31f665df686131e9bbfa9249"
+      },
+      {
+        "argv": [
+          "otool",
+          "-L",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/vedak1024-parent-build/build/modules/hash-27/lib/libVedak-1024.so"
+        ],
+        "exit": 0,
+        "log": "parent-dependencies.txt",
+        "sha256": "8ed71b94dd5e7daac774662cfb16b028da80a8975f78a17135067cacf9a4872f"
+      },
+      {
+        "argv": [
+          "nm",
+          "-g",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/candidate/build/modules/hash-27/lib/libVedak-1024.so"
+        ],
+        "exit": 0,
+        "log": "candidate-symbols.txt",
+        "sha256": "6fc6dbce41d99d08fbd9da8882a4a51d21744edb31f665df686131e9bbfa9249"
+      },
+      {
+        "argv": [
+          "otool",
+          "-L",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/candidate/build/modules/hash-27/lib/libVedak-1024.so"
+        ],
+        "exit": 0,
+        "log": "candidate-dependencies.txt",
+        "sha256": "13999496d29dd95d0b2e2470366f350ac36a435230ef8e53ab4f6d898c408015"
+      }
+    ]
+  }
+}

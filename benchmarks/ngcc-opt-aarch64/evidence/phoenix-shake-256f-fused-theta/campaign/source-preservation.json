@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "changed_files": [
+    "asm/keccak.S"
+  ],
+  "descriptor_unchanged": true,
+  "all_glue_sources_unchanged": true,
+  "promotion_requires_profiles": [
+    "Phoenix-SHAKE-128f",
+    "Phoenix-SHAKE-192f",
+    "Phoenix-SHAKE-256f",
+    "Phoenix-SHAKE-384f"
+  ],
+  "theta_draft_origin": {
+    "status": "DRAFT_NOT_BUILT",
+    "source": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix128f-breadth-r26/candidate/project/vendor/ngcc-opt-aarch64/sign-19/asm/keccak.S",
+    "source_sha256": "0ca533e02fd624f74f4278fbde944a627f7296912ddf0721940336099f4ebe6c",
+    "changed_scope": "Theta only: XAR rotate plus EOR3 per output; one zero register per round.",
+    "instructions_saved_per_round": 9,
+    "instructions_saved_per_permutation": 216,
+    "prerequisites": "Publish and actually rebuild all accepted r26 profiles before starting the next comparison; all four require same-batch current-versus-candidate measurements.",
+    "validation_required": "Independent Keccak model, full incremental state, fused-entry alias/guards/ABI, 100 generated KAT, full API/DRNG, parent and workspace compiler closures."
+  },
+  "change": "Theta XAR and EOR3 with zero register initialized once per round.",
+  "shared_assembly_gate": "All four current fused profiles must independently PROMOTE; no rejected-profile projection permitted."
+}

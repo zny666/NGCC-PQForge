@@ -1,0 +1,16 @@
+library     = /Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/hash-24/lib/libQSH-768.so
+id          = hash-24
+type        = hash
+algorithm   = QSH
+instance    = QSH-768
+variant     = Reference_Implementation
+source_dir  = QSH/Implementations/03_Implementations/1_Reference_Implementation/QSH-768
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+digest_bits = 768
+digest_len  = 96
+timing  KAT_2_12 0.141 s
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/qsh-inplace-r115/QSH-768/kat-reference/KAT_2_12_QSH-768.txt (3067030 bytes)
+timing  KAT_2_23 0.078 s
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/qsh-inplace-r115/QSH-768/kat-reference/KAT_2_23_QSH-768.txt (1007 bytes)
+RESULT hash-24 QSH-768 NOKAT 

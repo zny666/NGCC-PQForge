@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-fPIC",
+    "-march=armv8.4-a+crypto+sha3",
+    "-Isrc/Thunder-XOF-256",
+    "-I../api",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof256-breadth-r14/candidate/project/vendor/ngcc-opt-aarch64/hash-33/asm/pho.S",
+    "-M",
+    "-MT",
+    "proof"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof256-breadth-r14/parent/work/hash-33",
+  "native_limit": 4,
+  "jobs": 1
+}

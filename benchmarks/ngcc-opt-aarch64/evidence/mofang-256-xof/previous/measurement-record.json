@@ -1,0 +1,114 @@
+{
+  "source": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-19/results.json",
+  "source_sha256": "c92346749277baec8e4c711030ba48b47014d6bedb5e02d22a5a9bec0bc0d85c",
+  "record": {
+    "id": "hash-19",
+    "parameter": "MoFang-256-XOF",
+    "module": "hash-19/lib/libMoFang-256-XOF.so",
+    "hash_repetitions": 256,
+    "baseline_sha256": "83ca4660acdf3870ee36b79f473816d403d2a0d3cf60027cde05d613ff8355b7",
+    "optimized_sha256": "43195f8df39e10bb09c9da05fb7d093106c649cfa72ff1f2cb835b41b7e7a2d1",
+    "status": "below_target",
+    "records": [
+      {
+        "kind": "baseline",
+        "batch": 0,
+        "raw": "hash-19/MoFang-256-XOF/baseline-0.json",
+        "sha256": "2e356c7440caa4829901b0bd5679d22d16aff8a9d5d8096003a694b858756073",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "optimized",
+        "batch": 0,
+        "raw": "hash-19/MoFang-256-XOF/optimized-0.json",
+        "sha256": "b7718d976d1139355f12fe4d1a1bdff5e85856552872b4d8bceb114735e5d936",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "optimized",
+        "batch": 1,
+        "raw": "hash-19/MoFang-256-XOF/optimized-1.json",
+        "sha256": "8f064b366a6b052e8172faa1002182d65d037a593702b56f92fc882d433038a9",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "baseline",
+        "batch": 1,
+        "raw": "hash-19/MoFang-256-XOF/baseline-1.json",
+        "sha256": "04001183ed6f3f8897a25de6abb5fc6e1ab45c7c874e41c9d92c978607b57fd1",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "baseline",
+        "batch": 2,
+        "raw": "hash-19/MoFang-256-XOF/baseline-2.json",
+        "sha256": "4f17849fe7ebcbd6c16babaaee0499cf0bad1b10bca3b92e83b821988559c458",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "optimized",
+        "batch": 2,
+        "raw": "hash-19/MoFang-256-XOF/optimized-2.json",
+        "sha256": "43eb0dde85735579900dbb5eacdf4266e28ef88fb80dcfe526a63ee94b0f9ad2",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "summary": [
+      {
+        "operation": "hash",
+        "samples": 90,
+        "baseline_wall_median_ns": 127.9296875,
+        "optimized_wall_median_ns": 151.775390625,
+        "baseline_wall_mean_ns": 128.84331597222223,
+        "optimized_wall_mean_ns": 154.44006076388888,
+        "wall_speedup": 0.842888211146714,
+        "baseline_cpu_median_ns": 130.859375,
+        "optimized_cpu_median_ns": 156.25,
+        "baseline_cpu_mean_ns": 131.51041666666666,
+        "optimized_cpu_mean_ns": 154.94791666666666,
+        "cpu_speedup": 0.8375,
+        "performance_status": "below_target"
+      },
+      {
+        "operation": "end_to_end",
+        "samples": 90,
+        "baseline_wall_median_ns": 127.9296875,
+        "optimized_wall_median_ns": 151.775390625,
+        "baseline_wall_mean_ns": 128.84331597222223,
+        "optimized_wall_mean_ns": 154.44006076388888,
+        "wall_speedup": 0.842888211146714,
+        "baseline_cpu_median_ns": 130.859375,
+        "optimized_cpu_median_ns": 156.25,
+        "baseline_cpu_mean_ns": 131.51041666666666,
+        "optimized_cpu_mean_ns": 154.94791666666666,
+        "cpu_speedup": 0.8375,
+        "performance_status": "below_target"
+      }
+    ],
+    "kat": {
+      "status": "pass",
+      "exit_code": 0,
+      "command": [
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+        "--out-dir",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-19/confirmation02-30x3/hash-19/MoFang-256-XOF/kat-generated",
+        "--kat-dir",
+        "MoFang/Test_Vectors/Test_Vector",
+        "--kat-sha",
+        "kat.sha256",
+        "--label",
+        "MoFang-256-XOF",
+        "--timeout",
+        "0",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-19/build02/modules/hash-19/lib/libMoFang-256-XOF.so"
+      ],
+      "log_sha256": "ca8a40d8c3ac94e82164cdabcdb88bd844bef36034d93fd0244beef3009e88bf",
+      "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+      "generated_sha256": {
+        "KAT_2_12_MoFang_256_XOF.txt": "74e5e6115e121bbb1928629453bc32226c180c89891f81a619a12f430fc22cba",
+        "KAT_2_23_MoFang_256_XOF.txt": "181fc739f80f155f24eb025bb7135da269b6d1a5ded0c10d7862c0bb5c1c28cc"
+      }
+    },
+    "qualified": false
+  }
+}

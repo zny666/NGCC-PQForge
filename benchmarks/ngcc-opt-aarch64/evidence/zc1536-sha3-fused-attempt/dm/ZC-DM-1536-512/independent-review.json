@@ -1,0 +1,213 @@
+{
+  "status": "PASS",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "reference": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.26898315972222225,
+          "median_us": 0.265951171875,
+          "p95_us": 0.29360976562499996,
+          "stdev_us": 0.01710640750421426,
+          "min_us": 0.23405078125,
+          "max_us": 0.38639453125
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.26898315972222225,
+          "median_us": 0.265951171875,
+          "p95_us": 0.29360976562499996,
+          "stdev_us": 0.01710640750421426,
+          "min_us": 0.23405078125,
+          "max_us": 0.38639453125
+        }
+      },
+      "current": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.2654819444444444,
+          "median_us": 0.26416015625,
+          "p95_us": 0.28239628906249997,
+          "stdev_us": 0.008043030739484605,
+          "min_us": 0.242515625,
+          "max_us": 0.2967109375
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.2654819444444444,
+          "median_us": 0.26416015625,
+          "p95_us": 0.28239628906249997,
+          "stdev_us": 0.008043030739484605,
+          "min_us": 0.242515625,
+          "max_us": 0.2967109375
+        }
+      },
+      "candidate": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.2554234809027778,
+          "median_us": 0.254234375,
+          "p95_us": 0.26890273437499995,
+          "stdev_us": 0.008286864581416593,
+          "min_us": 0.221515625,
+          "max_us": 0.3048515625
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.2554234809027778,
+          "median_us": 0.254234375,
+          "p95_us": 0.26890273437499995,
+          "stdev_us": 0.008286864581416593,
+          "min_us": 0.221515625,
+          "max_us": 0.3048515625
+        }
+      },
+      "installed": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.26898315972222225,
+          "median_us": 0.265951171875,
+          "p95_us": 0.29360976562499996,
+          "stdev_us": 0.01710640750421426,
+          "min_us": 0.23405078125,
+          "max_us": 0.38639453125
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.26898315972222225,
+          "median_us": 0.265951171875,
+          "p95_us": 0.29360976562499996,
+          "stdev_us": 0.01710640750421426,
+          "min_us": 0.23405078125,
+          "max_us": 0.38639453125
+        }
+      }
+    },
+    "cpu": {
+      "reference": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.2705295138888889,
+          "median_us": 0.26953125,
+          "p95_us": 0.2890625,
+          "stdev_us": 0.012290883680744727,
+          "min_us": 0.23828125,
+          "max_us": 0.34765625
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.2705295138888889,
+          "median_us": 0.26953125,
+          "p95_us": 0.2890625,
+          "stdev_us": 0.012290883680744727,
+          "min_us": 0.23828125,
+          "max_us": 0.34765625
+        }
+      },
+      "current": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.2680121527777778,
+          "median_us": 0.26953125,
+          "p95_us": 0.2833984375,
+          "stdev_us": 0.008191610189331087,
+          "min_us": 0.24609375,
+          "max_us": 0.29296875
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.2680121527777778,
+          "median_us": 0.26953125,
+          "p95_us": 0.2833984375,
+          "stdev_us": 0.008191610189331087,
+          "min_us": 0.24609375,
+          "max_us": 0.29296875
+        }
+      },
+      "candidate": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.2583333333333333,
+          "median_us": 0.2578125,
+          "p95_us": 0.265625,
+          "stdev_us": 0.006707287877686278,
+          "min_us": 0.2265625,
+          "max_us": 0.2890625
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.2583333333333333,
+          "median_us": 0.2578125,
+          "p95_us": 0.265625,
+          "stdev_us": 0.006707287877686278,
+          "min_us": 0.2265625,
+          "max_us": 0.2890625
+        }
+      },
+      "installed": {
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.2705295138888889,
+          "median_us": 0.26953125,
+          "p95_us": 0.2890625,
+          "stdev_us": 0.012290883680744727,
+          "min_us": 0.23828125,
+          "max_us": 0.34765625
+        },
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.2705295138888889,
+          "median_us": 0.26953125,
+          "p95_us": 0.2890625,
+          "stdev_us": 0.012290883680744727,
+          "min_us": 0.23828125,
+          "max_us": 0.34765625
+        }
+      }
+    }
+  },
+  "raw_sha256": {
+    "formal-reference-0": "ad467e0b29c229b9b4b7330eb73b41639e3d220a34722370f0a2b902ac388019",
+    "formal-reference-1": "f1bc270df34d18acff2f7dc648d7708f12ab043dc63a770a542117b2838588fb",
+    "formal-reference-2": "940fb232740738ace0e161f1fd1e1ffa3b9c0fdfb302151dffd398147d31ef58",
+    "formal-current-0": "14e3e339c1249e6359941d442308946d4f3d642ef7ea4fbb54eba7e486611adf",
+    "formal-current-1": "d536d11b5b840616ebaa2c8770bd3eab6477088c2dd0bc787ebccb98f4a60777",
+    "formal-current-2": "9f29e47c20a7b5028ba41762539e789de1e49a31a6cae11ad05e6c5b6a3987f8",
+    "formal-candidate-0": "e8f24c943013118a6aa6fae319696f6ddd8ccb19346884bdac281751f10780a6",
+    "formal-candidate-1": "c0e413c3362bd57faa67d1e488d0b941d241c40599ff1cffe8090886603d9af8",
+    "formal-candidate-2": "1a972c110967cfa939f45223249a957b4f0ba31698c31e2203be04aaad3ae3ab"
+  },
+  "fingerprints": [
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8",
+    "7cdcf83002b814b8"
+  ]
+}

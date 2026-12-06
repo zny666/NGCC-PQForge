@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "hash-27",
+  "parameters": [
+    "Vedak-512"
+  ],
+  "required_features": [],
+  "assembly": [
+    "asm/sbox.S"
+  ],
+  "overrides": {
+    "Vedak-512": {
+      "replace": {
+        "src/Vedak-512/CryptHash_AlgorithmInstance.c": "glue/Vedak-512/CryptHash_AlgorithmInstance.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

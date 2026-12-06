@@ -1,0 +1,16 @@
+library     = /Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/kem-30/lib/libPOLARLAC-512-Star.so
+id          = kem-30
+type        = kem
+algorithm   = PolarLAC
+instance    = POLARLAC-512-Star
+variant     = Reference_Implementation
+source_dir  = Implementations/Reference_Implementation/x86/POLARLAC-512-Star
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+pk_len      = 2522
+sk_len      = 6682
+ct_len      = 2970
+ss_len      = 64
+timing  keygen 0.120 ms  enc 0.164 ms  dec 0.200 ms (avg over 100)
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlac-large-whole-r94/POLARLAC-512-Star/kat-reference/KAT_KEM_POLARLAC-512-Star.txt (2471590 bytes)
+RESULT kem-30 POLARLAC-512-Star NOKAT 

@@ -23,7 +23,7 @@ benchmarks/
 
 算法名称与编号见 [全部候选索引](../vendor/CANDIDATES.md)，测量与生成命令见 [采集说明](../docs/performance-collection.md)。
 
-参考数据使用 `Reference_Implementation / reference`，实测环境为 Apple M4 Pro/macOS，AArch64，单线程、未硬绑核。包含 589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。独立保存的 [AArch64 优化完整 CSV](ngcc-opt-aarch64/comparison.csv) 包含 103 个候选、508 个参数、2050 行实测操作统计；部分长耗时档位为限时降采样测量（5 个样本 × 1 个批次）。
+参考数据使用 `Reference_Implementation / reference`，实测环境为 Apple M4 Pro/macOS，AArch64，单线程、未硬绑核。包含 589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。独立保存的 [AArch64 优化完整 CSV](ngcc-opt-aarch64/comparison.csv) 包含 114 个候选、552 个参数、2168 行实测操作统计；部分长耗时档位为限时降采样测量（5 个样本 × 1 个批次）。
 
 表格耗时为“均值 / 中位数”，单位 ms；CSV 保留全部操作统计、样本数、后端、接口及计时精度，耗时单位 µs。
 

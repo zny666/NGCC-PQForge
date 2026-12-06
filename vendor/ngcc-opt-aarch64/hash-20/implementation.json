@@ -17,7 +17,8 @@
     "asm/mozi.S"
   ],
   "required_features": [
-    "AdvSIMD"
+    "AdvSIMD",
+    "FEAT_SHA3"
   ],
   "overrides": {
     "MOZI-384": {

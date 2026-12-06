@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "mean_us": 1.3403429253472223,
+          "median_us": 1.33349609375,
+          "p95_us": 1.3901707031250001,
+          "stdev_us": 0.05102153136989857,
+          "min_us": 1.2890625,
+          "max_us": 1.71256640625,
+          "samples": 90
+        },
+        "end_to_end": {
+          "mean_us": 1.3403429253472223,
+          "median_us": 1.33349609375,
+          "p95_us": 1.3901707031250001,
+          "stdev_us": 0.05102153136989857,
+          "min_us": 1.2890625,
+          "max_us": 1.71256640625,
+          "samples": 90
+        }
+      },
+      "current": {
+        "hash": {
+          "mean_us": 1.0927624131944444,
+          "median_us": 1.08211328125,
+          "p95_us": 1.119831640625,
+          "stdev_us": 0.11834412401073485,
+          "min_us": 1.04622265625,
+          "max_us": 2.191734375,
+          "samples": 90
+        },
+        "end_to_end": {
+          "mean_us": 1.0927624131944444,
+          "median_us": 1.08211328125,
+          "p95_us": 1.119831640625,
+          "stdev_us": 0.11834412401073485,
+          "min_us": 1.04622265625,
+          "max_us": 2.191734375,
+          "samples": 90
+        }
+      },
+      "candidate": {
+        "hash": {
+          "mean_us": 0.9887279079861111,
+          "median_us": 0.989826171875,
+          "p95_us": 1.0255115234375,
+          "stdev_us": 0.018104521559487306,
+          "min_us": 0.94987109375,
+          "max_us": 1.03857421875,
+          "samples": 90
+        },
+        "end_to_end": {
+          "mean_us": 0.9887279079861111,
+          "median_us": 0.989826171875,
+          "p95_us": 1.0255115234375,
+          "stdev_us": 0.018104521559487306,
+          "min_us": 0.94987109375,
+          "max_us": 1.03857421875,
+          "samples": 90
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 26.233213210717963,
+        "median": 25.77209813255218
+      },
+      "incremental_reduction_percent": {
+        "mean": 9.520322437172046,
+        "median": 8.528414813317408
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "mean_us": 1.3373697916666667,
+          "median_us": 1.3359375,
+          "p95_us": 1.36328125,
+          "stdev_us": 0.025900873206107053,
+          "min_us": 1.29296875,
+          "max_us": 1.515625,
+          "samples": 90
+        },
+        "end_to_end": {
+          "mean_us": 1.3373697916666667,
+          "median_us": 1.3359375,
+          "p95_us": 1.36328125,
+          "stdev_us": 0.025900873206107053,
+          "min_us": 1.29296875,
+          "max_us": 1.515625,
+          "samples": 90
+        }
+      },
+      "current": {
+        "hash": {
+          "mean_us": 1.0946614583333332,
+          "median_us": 1.08203125,
+          "p95_us": 1.1076171875,
+          "stdev_us": 0.11895473704210341,
+          "min_us": 1.05078125,
+          "max_us": 2.203125,
+          "samples": 90
+        },
+        "end_to_end": {
+          "mean_us": 1.0946614583333332,
+          "median_us": 1.08203125,
+          "p95_us": 1.1076171875,
+          "stdev_us": 0.11895473704210341,
+          "min_us": 1.05078125,
+          "max_us": 2.203125,
+          "samples": 90
+        }
+      },
+      "candidate": {
+        "hash": {
+          "mean_us": 0.9901041666666667,
+          "median_us": 0.9921875,
+          "p95_us": 1.0138671875,
+          "stdev_us": 0.016408548862482383,
+          "min_us": 0.94921875,
+          "max_us": 1.03125,
+          "samples": 90
+        },
+        "end_to_end": {
+          "mean_us": 0.9901041666666667,
+          "median_us": 0.9921875,
+          "p95_us": 1.0138671875,
+          "stdev_us": 0.016408548862482383,
+          "min_us": 0.94921875,
+          "max_us": 1.03125,
+          "samples": 90
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 25.96631291987148,
+        "median": 25.730994152046783
+      },
+      "incremental_reduction_percent": {
+        "mean": 9.551564172713201,
+        "median": 8.30324909747292
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/llh-wide-direct-r81/LLH-768/formal-reference-0.json": "c5de74445a839cb3414ef97d58ae15912291452eb2bda02074af342c3e6451e7",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/llh-wide-direct-r81/LLH-768/formal-reference-1.json": "50a314b50be5d3a95e8a94f1df08c11f5c975c11ef0c47113b1c4fcf1101861e",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/llh-wide-direct-r81/LLH-768/formal-reference-2.json": "34d2a202cd8ff8ff58b4bc726b77a8ea7880dbdd57c37bcc267dec9f28d0aa37",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/llh-wide-direct-r81/LLH-768/formal-current-0.json": "176020ba9cdd93456a8dba35fcfd150c63ae6e6e53d60d65bc282855217fd48e",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/llh-wide-direct-r81/LLH-768/formal-current-1.json": "c741e69cc23a4083949d1ae7827205fcbba5be986c8e84399728c3dc97e3efdd",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/llh-wide-direct-r81/LLH-768/formal-current-2.json": "eac73f08f1251988b4b272620b86eecd19a1b89035d61d795cec3c7a9ba79076",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/llh-wide-direct-r81/LLH-768/formal-candidate-0.json": "e1f5b1172d9f6f6e3105ae1e8ea853952f0b3178aeb28d1f543937fc999e65d9",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/llh-wide-direct-r81/LLH-768/formal-candidate-1.json": "ed314dda3d69657a803b7604cda2ffb46b76e29941a926f0be706c28f5d515c4",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/llh-wide-direct-r81/LLH-768/formal-candidate-2.json": "56eae6be5e04fadbbd9f43deb8b504a218466a23177f9b2da21d64c9fc33bcd1"
+  }
+}

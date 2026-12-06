@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "arithmetic_only": true,
+  "statistics": {
+    "wall_ns": {
+      "reference": {
+        "mean_ns": 17.686822001139323,
+        "median_ns": 16.401283264160156
+      },
+      "candidate": {
+        "mean_ns": 25.260309346516927,
+        "median_ns": 24.109519958496094
+      }
+    },
+    "cpu_ns": {
+      "reference": {
+        "mean_ns": 17.63504892985026,
+        "median_ns": 16.405418395996094
+      },
+      "candidate": {
+        "mean_ns": 25.212627665201822,
+        "median_ns": 24.085365295410156
+      }
+    }
+  },
+  "reductions_percent": {
+    "wall_ns": {
+      "mean_ns": -42.81994439074326,
+      "median_ns": -46.99776578568009
+    },
+    "cpu_ns": {
+      "mean_ns": -42.96885574570335,
+      "median_ns": -46.81347780370191
+    }
+  },
+  "decision": "HOLD",
+  "raw_sha256": "0d8e19e37fba035846eacf340b909dea478bab8b9bc4f113a88825f8502cb7f5",
+  "correctness_sha256": "6351d9ec10d98f0342e9ebe250a0872c56b80d246be1f138339885fb20d95d1b"
+}

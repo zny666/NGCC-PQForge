@@ -1,0 +1,303 @@
+{
+  "status": "PASS",
+  "identity": "hash-04",
+  "parameter": "CHAMP-512",
+  "prior_table_rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-04",
+      "algorithm": "CHAMP",
+      "parameter": "CHAMP-512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "3.111500",
+      "median_us": "2.750000",
+      "p95_us": "3.958550",
+      "stdev_us": "1.060342",
+      "min_us": "2.500000",
+      "max_us": "11.834000"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-04",
+      "algorithm": "CHAMP",
+      "parameter": "CHAMP-512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "3.111500",
+      "median_us": "2.750000",
+      "p95_us": "3.958550",
+      "stdev_us": "1.060342",
+      "min_us": "2.500000",
+      "max_us": "11.834000"
+    }
+  ],
+  "statistics": {
+    "baseline": {
+      "wall": {
+        "mean_us": 11.352788888888888,
+        "median_us": 10.6665
+      },
+      "cpu": {
+        "mean_us": 11.833333333333334,
+        "median_us": 11.5
+      }
+    },
+    "optimized": {
+      "wall": {
+        "mean_us": 3.1115,
+        "median_us": 2.75
+      },
+      "cpu": {
+        "mean_us": 3.8777777777777778,
+        "median_us": 4.0
+      }
+    }
+  },
+  "provenance": {
+    "kind": "qualified",
+    "record": {
+      "id": "hash-04",
+      "parameter": "CHAMP-512",
+      "module": "hash-04/lib/libCHAMP-512.so",
+      "hash_repetitions": 1,
+      "baseline_sha256": "e3f9a28c6a4053e8c00ed70f021bbe2287b233fcca6d53ded1228a75fbc43c33",
+      "optimized_sha256": "18f60ea2d401191a7f48fd5b72bcc7e4a79146169f8e499a3b3f54c5b5c88c69",
+      "status": "target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-04/CHAMP-512/baseline-0.json",
+          "sha256": "8e0907b8fd085443e4f6003a85b9dc83f7503720c3e5f0f1c2aafc4c4477b373",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-04/CHAMP-512/optimized-0.json",
+          "sha256": "cd155f5ea19868971f3f900534c5c061a94b54e059949471ad17a808eedc91fc",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-04/CHAMP-512/optimized-1.json",
+          "sha256": "44738b7ecaa32f8b84ec4171231cce7135b483442d01752ff1287b29477667c2",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-04/CHAMP-512/baseline-1.json",
+          "sha256": "ba07ab3e244579c494fe05baa04e9c6a9441fc287d78e73313eaa460e7d3e53c",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-04/CHAMP-512/baseline-2.json",
+          "sha256": "8429d95f078b1e27bf844fc78193e65788280b5fba675e09a27d5e158f22426f",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-04/CHAMP-512/optimized-2.json",
+          "sha256": "cdabb8cdcf30e85093f9936ef1fa7c04faeb02a1f6974bffaaa6ca7b621708be",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 10666.5,
+          "optimized_wall_median_ns": 2750.0,
+          "baseline_wall_mean_ns": 11352.788888888888,
+          "optimized_wall_mean_ns": 3111.5,
+          "wall_speedup": 3.878727272727273,
+          "baseline_cpu_median_ns": 11500.0,
+          "optimized_cpu_median_ns": 4000.0,
+          "baseline_cpu_mean_ns": 11833.333333333334,
+          "optimized_cpu_mean_ns": 3877.777777777778,
+          "cpu_speedup": 2.875,
+          "performance_status": "target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 10666.5,
+          "optimized_wall_median_ns": 2750.0,
+          "baseline_wall_mean_ns": 11352.788888888888,
+          "optimized_wall_mean_ns": 3111.5,
+          "wall_speedup": 3.878727272727273,
+          "baseline_cpu_median_ns": 11500.0,
+          "optimized_cpu_median_ns": 4000.0,
+          "baseline_cpu_mean_ns": 11833.333333333334,
+          "optimized_cpu_mean_ns": 3877.777777777778,
+          "cpu_speedup": 2.875,
+          "performance_status": "target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-04/hash-04/CHAMP-512/kat-generated",
+          "--kat-dir",
+          "CHAMP/Implementations and Test_Vectors/API_CryptHash/Test_Vectors",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "CHAMP-512",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-all/hash-04/modules/hash-04/lib/libCHAMP-512.so"
+        ],
+        "log_sha256": "4ff8a1e8b1bdf251873a4ee0c175ce27484eb36adbbe97a7a1bb02ca88c224f4",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_23_CHAMP-512.txt": "e62fbc957a0aeb2dcca891c0d5dced616b2320fe9b8c64c1294ce30651c46e31",
+          "KAT_2_12_CHAMP-512.txt": "aef6d05d7bd2edd937ba26f65d6d87ca760b5c6136ed41dd8a2107249f5e111d"
+        }
+      },
+      "qualified": true
+    },
+    "libraries": {
+      "baseline": {
+        "path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/hash-04/lib/libCHAMP-512.so",
+        "sha256": "e3f9a28c6a4053e8c00ed70f021bbe2287b233fcca6d53ded1228a75fbc43c33"
+      },
+      "optimized": {
+        "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-all/hash-04/modules/hash-04/lib/libCHAMP-512.so",
+        "sha256": "18f60ea2d401191a7f48fd5b72bcc7e4a79146169f8e499a3b3f54c5b5c88c69"
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-04/hash-04/CHAMP-512/baseline-0.json": "8e0907b8fd085443e4f6003a85b9dc83f7503720c3e5f0f1c2aafc4c4477b373",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-04/hash-04/CHAMP-512/optimized-0.json": "cd155f5ea19868971f3f900534c5c061a94b54e059949471ad17a808eedc91fc",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-04/hash-04/CHAMP-512/optimized-1.json": "44738b7ecaa32f8b84ec4171231cce7135b483442d01752ff1287b29477667c2",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-04/hash-04/CHAMP-512/baseline-1.json": "ba07ab3e244579c494fe05baa04e9c6a9441fc287d78e73313eaa460e7d3e53c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-04/hash-04/CHAMP-512/baseline-2.json": "8429d95f078b1e27bf844fc78193e65788280b5fba675e09a27d5e158f22426f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-04/hash-04/CHAMP-512/optimized-2.json": "cdabb8cdcf30e85093f9936ef1fa7c04faeb02a1f6974bffaaa6ca7b621708be"
+  },
+  "samples_per_side": 90,
+  "fingerprints": {
+    "0": [
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9"
+    ],
+    "1": [
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9"
+    ],
+    "2": [
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9",
+      "49f55635263a8ac9"
+    ]
+  },
+  "copied_artifacts": {
+    "qualification/results.json": "99d3ccd35f72915c4e79b4f7fb69d3eb11d3741e1bbb034a20f37cc0ee0b4aa1",
+    "qualification/plan.json": "d92418b756b40ed45f6626e6626f615a6d6ac811c93123854954c17c83374f73",
+    "qualification/raw/00-baseline-0.json": "8e0907b8fd085443e4f6003a85b9dc83f7503720c3e5f0f1c2aafc4c4477b373",
+    "qualification/raw/01-optimized-0.json": "cd155f5ea19868971f3f900534c5c061a94b54e059949471ad17a808eedc91fc",
+    "qualification/raw/02-optimized-1.json": "44738b7ecaa32f8b84ec4171231cce7135b483442d01752ff1287b29477667c2",
+    "qualification/raw/03-baseline-1.json": "ba07ab3e244579c494fe05baa04e9c6a9441fc287d78e73313eaa460e7d3e53c",
+    "qualification/raw/04-baseline-2.json": "8429d95f078b1e27bf844fc78193e65788280b5fba675e09a27d5e158f22426f",
+    "qualification/raw/05-optimized-2.json": "cdabb8cdcf30e85093f9936ef1fa7c04faeb02a1f6974bffaaa6ca7b621708be"
+  },
+  "coordinator_sha256": "338a119dc8523bf799c982c5d63cc1e53e843bf44f3660b5b3a4fa071aee7fae",
+  "source_table_rows_sha256": "bc48c31da2e2ffcbff663b48287e7e8ae68d100f2c27b18f9e091b85d6db6596"
+}

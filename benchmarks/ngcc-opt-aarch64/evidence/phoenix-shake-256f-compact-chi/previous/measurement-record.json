@@ -1,0 +1,143 @@
+{
+  "source": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/sign-19/results.json",
+  "source_sha256": "89f77753054fdde8e578b593e4ed85f70a5f42847e003cdf72bc84fd633f6eb8",
+  "record": {
+    "id": "sign-19",
+    "parameter": "Phoenix-SHAKE-256f",
+    "module": "sign-19/lib/libPhoenix-SHAKE-256f.so",
+    "hash_repetitions": 1,
+    "baseline_sha256": "20653950f9b2a60c5d19946a4bfdc4f9ff3591ec6a51e773021df2ce18b711ec",
+    "optimized_sha256": "23943f0047737b7e208cefa82b8474688c4c90b0418585f4a470a3964ae5ee76",
+    "status": "below_target",
+    "records": [
+      {
+        "kind": "baseline",
+        "batch": 0,
+        "raw": "sign-19/Phoenix-SHAKE-256f/baseline-0.json",
+        "sha256": "4fd09755b10e944225c4fa48e27c6740878c08b3e1f9a1f4231f3a74b7b25f03",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "optimized",
+        "batch": 0,
+        "raw": "sign-19/Phoenix-SHAKE-256f/optimized-0.json",
+        "sha256": "cf28d1ea68a916c2d1f628519adb3b1f8dfa91ba32234ebf2b597555636b5e39",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "optimized",
+        "batch": 1,
+        "raw": "sign-19/Phoenix-SHAKE-256f/optimized-1.json",
+        "sha256": "f01079b7253f13e25faa37b571559ffe93a90fa66d1c07301257bf5d6ff27c47",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "baseline",
+        "batch": 1,
+        "raw": "sign-19/Phoenix-SHAKE-256f/baseline-1.json",
+        "sha256": "dd694107ac381605ee0464b25c2b7aa23e5b3946582dbf6a611e05062f827c43",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "baseline",
+        "batch": 2,
+        "raw": "sign-19/Phoenix-SHAKE-256f/baseline-2.json",
+        "sha256": "2a38d65264a5a574cb3ffcbb7db112de64d00a75d5192c030a55c841f5aeccbf",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "optimized",
+        "batch": 2,
+        "raw": "sign-19/Phoenix-SHAKE-256f/optimized-2.json",
+        "sha256": "039de55e5665237ab64b9acf8531872309654bf68455973c21a18b67280624ad",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "summary": [
+      {
+        "operation": "keygen",
+        "samples": 90,
+        "baseline_wall_median_ns": 4364250.0,
+        "optimized_wall_median_ns": 4166687.5,
+        "baseline_wall_mean_ns": 4367181.055555556,
+        "optimized_wall_mean_ns": 4188189.811111111,
+        "wall_speedup": 1.0474147629261854,
+        "baseline_cpu_median_ns": 4360500.0,
+        "optimized_cpu_median_ns": 4148500.0,
+        "baseline_cpu_mean_ns": 4361111.111111111,
+        "optimized_cpu_mean_ns": 4178511.111111111,
+        "cpu_speedup": 1.0511028082439435,
+        "performance_status": "below_target"
+      },
+      {
+        "operation": "sign",
+        "samples": 90,
+        "baseline_wall_median_ns": 85798458.0,
+        "optimized_wall_median_ns": 81217625.0,
+        "baseline_wall_mean_ns": 86153280.0,
+        "optimized_wall_mean_ns": 81803045.41111112,
+        "wall_speedup": 1.0564019570875165,
+        "baseline_cpu_median_ns": 85668500.0,
+        "optimized_cpu_median_ns": 81016000.0,
+        "baseline_cpu_mean_ns": 85958111.1111111,
+        "optimized_cpu_mean_ns": 81618077.77777778,
+        "cpu_speedup": 1.0574269280142194,
+        "performance_status": "below_target"
+      },
+      {
+        "operation": "verify",
+        "samples": 90,
+        "baseline_wall_median_ns": 2330833.5,
+        "optimized_wall_median_ns": 2138916.5,
+        "baseline_wall_mean_ns": 2331702.388888889,
+        "optimized_wall_mean_ns": 2156400.4777777777,
+        "wall_speedup": 1.0897262702868484,
+        "baseline_cpu_median_ns": 2331000.0,
+        "optimized_cpu_median_ns": 2138500.0,
+        "baseline_cpu_mean_ns": 2325955.5555555555,
+        "optimized_cpu_mean_ns": 2153011.111111111,
+        "cpu_speedup": 1.0900163666121112,
+        "performance_status": "below_target"
+      },
+      {
+        "operation": "end_to_end",
+        "samples": 90,
+        "baseline_wall_median_ns": 92458708.5,
+        "optimized_wall_median_ns": 87439561.0,
+        "baseline_wall_mean_ns": 92852163.44444445,
+        "optimized_wall_mean_ns": 88147635.7,
+        "wall_speedup": 1.0574013346201498,
+        "baseline_cpu_median_ns": 92299000.0,
+        "optimized_cpu_median_ns": 87252500.0,
+        "baseline_cpu_mean_ns": 92645177.77777778,
+        "optimized_cpu_mean_ns": 87949600.0,
+        "cpu_speedup": 1.0578378843013094,
+        "performance_status": "below_target"
+      }
+    ],
+    "kat": {
+      "status": "pass",
+      "exit_code": 0,
+      "command": [
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+        "--out-dir",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix-release-parent/run-r02/confirmation/sign-19/Phoenix-SHAKE-256f/kat-generated",
+        "--kat-dir",
+        "Implementations and Test_Vectors/Test_Vectors",
+        "--kat-sha",
+        "kat.sha256",
+        "--label",
+        "Phoenix-SHAKE-256f",
+        "--timeout",
+        "0",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix-release-parent/run-r02/build-candidate/modules/sign-19/lib/libPhoenix-SHAKE-256f.so"
+      ],
+      "log_sha256": "61c9b16636f21764c80c789a1e94a43d369606b98c9d111ef5f847bce6ccf4fc",
+      "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+      "generated_sha256": {
+        "KAT_SIG_Phoenix-SHAKE-256f.txt": "93cba24edd3708886484acbf53f96ba16fc1bc54e2fa7e7d9aef4a79973bc16d"
+      }
+    },
+    "qualified": false
+  }
+}

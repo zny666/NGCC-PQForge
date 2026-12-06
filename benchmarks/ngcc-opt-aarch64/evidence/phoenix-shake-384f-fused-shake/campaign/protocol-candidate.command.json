@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py",
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix384f-breadth-r25/protocol.py",
+    "--release-tests",
+    "--baseline",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix384f-breadth-r25/installed/prefix/lib/pqforge/modules/sign-19/lib/libPhoenix-SHAKE-384f.so",
+    "--candidate",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix384f-breadth-r25/candidate/build/modules/sign-19/lib/libPhoenix-SHAKE-384f.so",
+    "--output",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix384f-breadth-r25/protocol-candidate.json"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix384f-breadth-r25",
+  "native_limit": 4,
+  "jobs": 1
+}

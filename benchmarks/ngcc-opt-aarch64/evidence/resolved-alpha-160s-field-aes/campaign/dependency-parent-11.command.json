@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-fPIC",
+    "-march=armv8.4-a+crypto+sha3",
+    "-std=c99",
+    "-DXOF_PSEUDO",
+    "-Isrc/ReSolveD-alpha-160s",
+    "-I../api",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved160s-breadth-r76/candidate/project/vendor/ngcc-opt-aarch64/sign-21/asm/sm3.S",
+    "-M",
+    "-MT",
+    "proof"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved160s-breadth-r76/parent/work/sign-21",
+  "native_limit": 4,
+  "jobs": 1
+}

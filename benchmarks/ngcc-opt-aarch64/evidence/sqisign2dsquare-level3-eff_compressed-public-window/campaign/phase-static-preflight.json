@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "routes": 16,
+  "synthetic_contract_checks": [
+    {
+      "case": "both baselines and both clocks improve",
+      "expected": "PROMOTE",
+      "observed": "PROMOTE"
+    },
+    {
+      "case": "reference gain but current wall below one percent",
+      "expected": "HOLD",
+      "observed": "HOLD"
+    },
+    {
+      "case": "mean improves but median does not",
+      "expected": "HOLD",
+      "observed": "HOLD"
+    },
+    {
+      "case": "cpu equal to frozen current",
+      "expected": "HOLD",
+      "observed": "HOLD"
+    },
+    {
+      "case": "cpu median regresses despite better mean",
+      "expected": "HOLD",
+      "observed": "HOLD"
+    },
+    {
+      "case": "mismatched fingerprint",
+      "observed": "REJECT"
+    },
+    {
+      "case": "invalid elapsed value",
+      "observed": "REJECT"
+    },
+    {
+      "case": "invalid elapsed value",
+      "observed": "REJECT"
+    }
+  ],
+  "helper_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/next_sqisquare_build_support.py": "57843dcf1ad83ffe46a0f2a566d105b0b1294a758baa5a84ee03a5ecb58f2783",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/next_sqisquare_timing_review.py": "93bafca5aae3df510abf29a3cbf552270e7c6ee6ccb1877fb58e24afde1ea30f",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/next_sqisquare_window_phase.py": "c7856bba85c48d8a5e8a559f5a744a8f4fda336ef22227f66c3a0885d94281dc",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/next_setup_sqisquare_window.py": "cba43ddf012cb6fbc9de3cee454560664cebe7cbd8f40664fba198bdc2b594c2",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/next_sqisquare_phase_preflight.py": "1de745c1692f936a711e60f5703c84df490e186eaab40b04d9c7c1545564193f"
+  },
+  "native_build_pending": true,
+  "native_full_harness_pending": true,
+  "actual_performance_pending": true,
+  "publication_integration_pending": true,
+  "scope": "Syntax, explicit process-local routes, and synthetic acceptance/rejection only."
+}

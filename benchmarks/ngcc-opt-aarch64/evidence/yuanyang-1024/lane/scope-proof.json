@@ -1,0 +1,40 @@
+{
+  "head": "4b3a7cd11303037397425bde4b4fe79fd4db4ef2",
+  "physical_parameter": "yuanyang-1024",
+  "reference_metadata_instance": "YuanYang-KEM",
+  "original": "398c7a3f54aba95a75a15a0f3b2d976df032f6598d25314886751a6b6caaaf86",
+  "glue": "79789ab49d6e09865738b3c299f480ec3989ab7123ee6bb20b2295f6fd7098c8",
+  "source_copy_transform": "one extern and one wide forward-stage dispatch",
+  "unchanged_suffix": true,
+  "partial_logn": "1..10; n power of two; ht=512..4 assembly, ht=2/1 original scalar",
+  "range": "canonical [0,2147352576]; every multiply/add/sub reduces, no deferred reduction",
+  "bounds": "(q-1)^2+(2^32-1)*q < 2^64; post-shift <2q; q<2^31",
+  "root": "1024 table psi=1606082042, bitrev10; source comment says 512 and is stale",
+  "preserved_512_files_sha256": {
+    "glue/ntt.c": "d44947e3dfd60b298b5cf1fb898e72267b5ce0a1bc518fa4eca41e1029c1810f",
+    "asm/forward.S": "81173de426f3bfb5364bbe36d9f9622cf7cadf9c4d1d04efa62fb500dd3e7e87"
+  },
+  "preserved_512_config": {
+    "schema": 1,
+    "id": "kem-40",
+    "parameters": [
+      "yuanyang-512"
+    ],
+    "required_features": [],
+    "assembly": [
+      "asm/forward.S"
+    ],
+    "overrides": {
+      "yuanyang-512": {
+        "replace": {
+          "src/yuanyang-512/ntt.c": "glue/ntt.c"
+        },
+        "include_dirs": [],
+        "add": [],
+        "defines": []
+      }
+    }
+  },
+  "behavior": "all API, PRNG, 255-attempt keygen, parity/invertibility rejections unchanged",
+  "known_reference_limit": "qntt_inverse_residue uses 512-style first stage even for 1024; unchanged and not claimed as a correct 1024 inverse"
+}

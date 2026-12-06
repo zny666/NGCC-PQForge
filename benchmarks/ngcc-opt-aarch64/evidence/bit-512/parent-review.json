@@ -1,0 +1,288 @@
+{
+  "candidate_id": "sign-02",
+  "parameter": "BiT-512",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 237.18147777777776,
+          "median_us": 201.188,
+          "stdev_us": 78.3832389592026,
+          "p95_us": 367.58955,
+          "min_us": 153.958,
+          "max_us": 637.875
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 576.5666111111111,
+          "median_us": 458.521,
+          "stdev_us": 256.6950063088553,
+          "p95_us": 1170.2913,
+          "min_us": 392.583,
+          "max_us": 1409.209
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 166.79722222222222,
+          "median_us": 165.917,
+          "stdev_us": 13.652994571120695,
+          "p95_us": 182.20844999999997,
+          "min_us": 141.334,
+          "max_us": 264.167
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 980.5453111111111,
+          "median_us": 860.312,
+          "stdev_us": 291.6641441719654,
+          "p95_us": 1575.7733999999998,
+          "min_us": 697.041,
+          "max_us": 2234.875
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 223.24298888888887,
+          "median_us": 209.6045,
+          "stdev_us": 64.34344193143653,
+          "p95_us": 350.2353,
+          "min_us": 143.833,
+          "max_us": 375.667
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 553.4906555555556,
+          "median_us": 445.6875,
+          "stdev_us": 236.99182392682016,
+          "p95_us": 1134.21655,
+          "min_us": 387.875,
+          "max_us": 1137.208
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 152.15874444444447,
+          "median_us": 151.833,
+          "stdev_us": 11.749753067031016,
+          "p95_us": 161.41060000000002,
+          "min_us": 129.292,
+          "max_us": 221.583
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 928.8923888888888,
+          "median_us": 833.437,
+          "stdev_us": 253.93751346303856,
+          "p95_us": 1513.6246,
+          "min_us": 682.041,
+          "max_us": 1586.833
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 5.267775148880316,
+        "median": 3.1238666902240086
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 233.17777777777778,
+          "median_us": 199.5,
+          "stdev_us": 65.34774357628471,
+          "p95_us": 366.65,
+          "min_us": 154.0,
+          "max_us": 384.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 573.3,
+          "median_us": 459.0,
+          "stdev_us": 250.53679224749192,
+          "p95_us": 1170.65,
+          "min_us": 392.0,
+          "max_us": 1249.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 166.15555555555557,
+          "median_us": 166.0,
+          "stdev_us": 9.840196297383311,
+          "p95_us": 179.2,
+          "min_us": 141.0,
+          "max_us": 221.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 972.6333333333333,
+          "median_us": 860.5,
+          "stdev_us": 271.6499916759212,
+          "p95_us": 1576.0,
+          "min_us": 698.0,
+          "max_us": 1777.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 223.0,
+          "median_us": 197.5,
+          "stdev_us": 63.910576571900904,
+          "p95_us": 351.1,
+          "min_us": 145.0,
+          "max_us": 376.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 552.2111111111111,
+          "median_us": 446.0,
+          "stdev_us": 237.0884012083164,
+          "p95_us": 1134.1,
+          "min_us": 388.0,
+          "max_us": 1138.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 151.56666666666666,
+          "median_us": 152.0,
+          "stdev_us": 9.54121750410681,
+          "p95_us": 161.1,
+          "min_us": 129.0,
+          "max_us": 211.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 926.7777777777777,
+          "median_us": 830.5,
+          "stdev_us": 253.5223668867506,
+          "p95_us": 1514.85,
+          "min_us": 685.0,
+          "max_us": 1559.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 4.714577835658074,
+        "median": 3.4863451481696672
+      }
+    }
+  },
+  "parent_timing_gate": "PASS",
+  "all_public_checksums_equal": true,
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit512-breadth-r11/formal-installed-0.json": "6537676bd4b748c4e4564d94d46abcfbd2e09a0c75b7448ae1b40887d591a763",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit512-breadth-r11/formal-installed-1.json": "1d76b450d6692503a92bdfeef3653f8869a53ffbc5a57683ae6661e73f48b202",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit512-breadth-r11/formal-installed-2.json": "20ce37a8da290641d3a6a93e7c60fd08ebccccc4f3a5a458a44fb40e9286c187",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit512-breadth-r11/formal-candidate-0.json": "12d447ff331762baa714217044b1be2a74d23b23c55d2ba97341becb5785776c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit512-breadth-r11/formal-candidate-1.json": "e821a953073cce710acd5bb42fff8cb9a39457099beb37df6d5a54fc8da8d385",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit512-breadth-r11/formal-candidate-2.json": "37395d9fefc4557011305d4900599cc6a56e32f9dfe5b422207441dabef6ded4"
+  },
+  "p95_method": "linear interpolation at 0.95*(n-1); sample standard deviation",
+  "decision": "PROMOTE",
+  "parent_source_gate": "PASS",
+  "parent_evidence_gate": "PASS",
+  "parent_correctness_gate": "PASS",
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit512-breadth-r11/installed/prefix/lib/pqforge/modules/sign-02/lib/libBiT-512.so",
+      "sha256": "332c35cf2470692e7de0798bc91c9d70e4ad279040a13b14fc9913268686377a"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit512-breadth-r11/candidate/build/modules/sign-02/lib/libBiT-512.so",
+      "sha256": "20324692fef6d98533336782c570f4e771020172c0da6dcd0a59a39f73798299"
+    }
+  },
+  "accepted_build_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit512-breadth-r11/candidate/build/sign-02.build.json",
+  "accepted_overlay_sha256": {
+    "vendor/ngcc-opt-aarch64/sign-02/asm/butterfly256.S": "be1aa0889abc1d9816db3cf97fb4716340189212c1ecb85e3fad9b0be0b3f79e",
+    "vendor/ngcc-opt-aarch64/sign-02/asm/butterfly512.S": "df391446850db4b25a11c1f27fbba1402187a0a7d055393ca96d027642998ff6",
+    "vendor/ngcc-opt-aarch64/sign-02/asm/butterfly.S": "96d6d1760d78de5cc516e91a78591c9bb3ab51514f50096d567ef1656a49d2e8",
+    "vendor/ngcc-opt-aarch64/sign-02/glue/ntt512.c": "19138604a34bd2d321cd80f2f6b0319b18d0bd1a3726b77d4020c609fcaadca6",
+    "vendor/ngcc-opt-aarch64/sign-02/glue/ntt256.c": "17ee94523c4a5eaac20319bc9fc9832da052bbaf24dab62a1207af4e8afb9dba",
+    "vendor/ngcc-opt-aarch64/sign-02/glue/ntt.c": "315c1161e9ec8b2be5458e0f3ac54e38f5a4864379a588e18dccb92b00b1ec81",
+    "vendor/ngcc-opt-aarch64/sign-02/implementation.json": "4f20fb24f91169169e19e1a1c1ba3896777d9561de0d1e172c77b94632e629e0"
+  },
+  "patch_outputs_sha256": {
+    "vendor/ngcc-opt-aarch64/sign-02/implementation.json": "4f20fb24f91169169e19e1a1c1ba3896777d9561de0d1e172c77b94632e629e0",
+    "vendor/ngcc-opt-aarch64/sign-02/asm/butterfly512.S": "df391446850db4b25a11c1f27fbba1402187a0a7d055393ca96d027642998ff6",
+    "vendor/ngcc-opt-aarch64/sign-02/glue/ntt512.c": "19138604a34bd2d321cd80f2f6b0319b18d0bd1a3726b77d4020c609fcaadca6"
+  },
+  "result_sha256": "38bd4da9baae2f19581b0f66f1dbce7a773ab56a35fc94f40eb5c90ac73f6035",
+  "limitations": [
+    "Generated KAT parity; official vectors not compared.",
+    "Full selected C and API ASan/UBSan pass; assembly and system libraries uninstrumented.",
+    "Independent parent rebuild required before promotion."
+  ],
+  "parent_verification": {
+    "status": "PASS",
+    "source_inputs_equal_accepted": true,
+    "normal_flags_equal": true,
+    "exports_equal": true,
+    "undefined_symbols_equal": true,
+    "native_dependencies_equal": true,
+    "build_receipt": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/bit512-parent-build/build/sign-02.build.json",
+      "sha256": "17a1e65e23b19c9d4ecce3ba9e659146cfae7e92d97f8a0ad8a4f35e68b22bb1"
+    },
+    "module": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/bit512-parent-build/build/modules/sign-02/lib/libBiT-512.so",
+      "sha256": "20324692fef6d98533336782c570f4e771020172c0da6dcd0a59a39f73798299"
+    },
+    "native_full_output_receipt": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/bit512-parent-build/integer-api.json",
+      "sha256": "7a5d6e58ad0141590190b5c03a99291e6cc8e36081e342f61348f9da23cd5a19"
+    },
+    "commands": [
+      {
+        "argv": [
+          "/opt/homebrew/opt/python@3.12/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/parent_bit512.py"
+        ],
+        "exit": 0,
+        "log": "integer-api-output.txt",
+        "sha256": "44ae5ef4ab214844835883aaabc3b4e843e5e0fa537f95b1d16b49d804e1db65"
+      },
+      {
+        "argv": [
+          "nm",
+          "-g",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/bit512-parent-build/build/modules/sign-02/lib/libBiT-512.so"
+        ],
+        "exit": 0,
+        "log": "parent-symbols.txt",
+        "sha256": "a2d4e49864517923ea5389eecbee0f5a5a999cfecf6d26b2237e7d8f7bcc16cc"
+      },
+      {
+        "argv": [
+          "otool",
+          "-L",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/bit512-parent-build/build/modules/sign-02/lib/libBiT-512.so"
+        ],
+        "exit": 0,
+        "log": "parent-dependencies.txt",
+        "sha256": "69824c46a4349ac3ca1934fe4785dcddf3d38c10a3c83be027d6612562c35f6b"
+      },
+      {
+        "argv": [
+          "nm",
+          "-g",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit512-breadth-r11/candidate/build/modules/sign-02/lib/libBiT-512.so"
+        ],
+        "exit": 0,
+        "log": "candidate-symbols.txt",
+        "sha256": "a2d4e49864517923ea5389eecbee0f5a5a999cfecf6d26b2237e7d8f7bcc16cc"
+      },
+      {
+        "argv": [
+          "otool",
+          "-L",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit512-breadth-r11/candidate/build/modules/sign-02/lib/libBiT-512.so"
+        ],
+        "exit": 0,
+        "log": "candidate-dependencies.txt",
+        "sha256": "e5d0e1b75e50759d8ac9bbd8f2424163f9b7274e47b5030bde644fac0995ab3c"
+      }
+    ]
+  }
+}

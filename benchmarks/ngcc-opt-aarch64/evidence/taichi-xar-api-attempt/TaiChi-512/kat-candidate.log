@@ -1,0 +1,16 @@
+library     = /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/taichi-xar-r102/candidate/TaiChi-512/build/modules/hash-25/lib/libTaiChi-512.so
+id          = hash-25
+type        = hash
+algorithm   = TaiChi
+instance    = TaiChi-512
+variant     = AArch64_Assembly
+source_dir  = TaiChi/Implementations/Reference_Implementation/TaiChi-512
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+digest_bits = 512
+digest_len  = 64
+timing  KAT_2_12 0.061 s
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/taichi-xar-r102/TaiChi-512/kat-candidate/KAT_2_12_TaiChi-512.txt (2804822 bytes)
+timing  KAT_2_23 0.013 s
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/taichi-xar-r102/TaiChi-512/kat-candidate/KAT_2_23_TaiChi-512.txt (815 bytes)
+RESULT hash-25 TaiChi-512 NOKAT 

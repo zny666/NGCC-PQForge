@@ -1,0 +1,534 @@
+{
+  "candidate_id": "sign-19",
+  "parameter": "Phoenix-SHAKE-192s",
+  "decision": "PROMOTE",
+  "rows": [
+    {
+      "category": "sign",
+      "candidate_id": "sign-19",
+      "algorithm": "Phoenix",
+      "parameter": "Phoenix-SHAKE-192s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "keygen",
+      "samples": "90",
+      "mean_us": "64768.377789",
+      "median_us": "64713.270500",
+      "p95_us": "65351.064250",
+      "stdev_us": "592.774311",
+      "min_us": "64062.667000",
+      "max_us": "68927.834000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-19",
+      "algorithm": "Phoenix",
+      "parameter": "Phoenix-SHAKE-192s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "sign",
+      "samples": "90",
+      "mean_us": "674606.704156",
+      "median_us": "667776.500000",
+      "p95_us": "728045.810450",
+      "stdev_us": "18986.056327",
+      "min_us": "659652.250000",
+      "max_us": "745369.916000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-19",
+      "algorithm": "Phoenix",
+      "parameter": "Phoenix-SHAKE-192s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "verify",
+      "samples": "90",
+      "mean_us": "2307.911167",
+      "median_us": "2303.937500",
+      "p95_us": "2374.793750",
+      "stdev_us": "36.313391",
+      "min_us": "2246.917000",
+      "max_us": "2422.084000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-19",
+      "algorithm": "Phoenix",
+      "parameter": "Phoenix-SHAKE-192s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "741682.993111",
+      "median_us": "735384.209500",
+      "p95_us": "794963.899700",
+      "stdev_us": "19000.593289",
+      "min_us": "726146.084000",
+      "max_us": "812490.957000"
+    }
+  ],
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 82897.1149,
+          "median_us": 82403.0415,
+          "p95_us": 85222.7766,
+          "stdev_us": 2339.8604250986637,
+          "min_us": 81466.542,
+          "max_us": 102739.5
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 855136.3142777778,
+          "median_us": 848346.9995,
+          "p95_us": 907466.0955,
+          "stdev_us": 22115.38397423927,
+          "min_us": 833506.125,
+          "max_us": 932391.542
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 2970.1119777777776,
+          "median_us": 2959.3955,
+          "p95_us": 3059.5186,
+          "stdev_us": 87.57267234856525,
+          "min_us": 2871.625,
+          "max_us": 3620.417
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 941003.5411555556,
+          "median_us": 933665.104,
+          "p95_us": 992710.3727999999,
+          "stdev_us": 22466.680491196505,
+          "min_us": 919341.792,
+          "max_us": 1017966.334
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 64768.37778888889,
+          "median_us": 64713.2705,
+          "p95_us": 65351.06425,
+          "stdev_us": 592.7743106789169,
+          "min_us": 64062.667,
+          "max_us": 68927.834
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 674606.7041555556,
+          "median_us": 667776.5,
+          "p95_us": 728045.8104499999,
+          "stdev_us": 18986.056326955564,
+          "min_us": 659652.25,
+          "max_us": 745369.916
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 2307.9111666666663,
+          "median_us": 2303.9375,
+          "p95_us": 2374.79375,
+          "stdev_us": 36.313391163328426,
+          "min_us": 2246.917,
+          "max_us": 2422.084
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 741682.9931111111,
+          "median_us": 735384.2095,
+          "p95_us": 794963.8997,
+          "stdev_us": 19000.593288836164,
+          "min_us": 726146.084,
+          "max_us": 812490.957
+        }
+      },
+      "current": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 82470.80606666666,
+          "median_us": 82323.459,
+          "p95_us": 84138.9917,
+          "stdev_us": 841.1148160063724,
+          "min_us": 81189.625,
+          "max_us": 84919.834
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 856584.0638555555,
+          "median_us": 851135.25,
+          "p95_us": 914405.5561,
+          "stdev_us": 21874.769145394323,
+          "min_us": 835260.0,
+          "max_us": 940607.875
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 2965.668533333333,
+          "median_us": 2960.6255,
+          "p95_us": 3082.9997000000003,
+          "stdev_us": 59.25690837479902,
+          "min_us": 2861.125,
+          "max_us": 3177.125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 942020.5384555556,
+          "median_us": 936819.9585,
+          "p95_us": 1000572.4334,
+          "stdev_us": 22211.501857628708,
+          "min_us": 920172.583,
+          "max_us": 1025691.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 21.18170010281557,
+        "median": 21.236832527051376
+      },
+      "incremental_reduction_percent": {
+        "mean": 21.266791663894956,
+        "median": 21.502077018355926
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 82631.56666666667,
+          "median_us": 82228.0,
+          "p95_us": 84667.3,
+          "stdev_us": 1965.5271474634305,
+          "min_us": 81339.0,
+          "max_us": 98846.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 851965.7888888888,
+          "median_us": 844569.5,
+          "p95_us": 905838.85,
+          "stdev_us": 21208.206027090448,
+          "min_us": 831501.0,
+          "max_us": 930740.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 2965.288888888889,
+          "median_us": 2957.0,
+          "p95_us": 3037.65,
+          "stdev_us": 83.1115730991853,
+          "min_us": 2872.0,
+          "max_us": 3597.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 937562.6444444444,
+          "median_us": 930109.0,
+          "p95_us": 990827.9,
+          "stdev_us": 21578.958768036264,
+          "min_us": 916556.0,
+          "max_us": 1016147.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 64630.45555555555,
+          "median_us": 64601.0,
+          "p95_us": 65128.95,
+          "stdev_us": 512.1856703616816,
+          "min_us": 63963.0,
+          "max_us": 67941.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 672955.8111111112,
+          "median_us": 666193.0,
+          "p95_us": 726702.25,
+          "stdev_us": 18598.395323974633,
+          "min_us": 658375.0,
+          "max_us": 743468.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 2304.0,
+          "median_us": 2303.0,
+          "p95_us": 2365.55,
+          "stdev_us": 32.367274359114674,
+          "min_us": 2247.0,
+          "max_us": 2404.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 739890.2666666666,
+          "median_us": 733307.0,
+          "p95_us": 793501.15,
+          "stdev_us": 18611.02927787774,
+          "min_us": 724754.0,
+          "max_us": 810463.0
+        }
+      },
+      "current": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 82285.46666666667,
+          "median_us": 82158.0,
+          "p95_us": 83985.95,
+          "stdev_us": 812.6529339215087,
+          "min_us": 81057.0,
+          "max_us": 84645.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 853382.0222222222,
+          "median_us": 847187.0,
+          "p95_us": 912639.45,
+          "stdev_us": 21148.640604958582,
+          "min_us": 833639.0,
+          "max_us": 933741.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 2958.111111111111,
+          "median_us": 2954.5,
+          "p95_us": 3040.55,
+          "stdev_us": 51.898441111104646,
+          "min_us": 2861.0,
+          "max_us": 3165.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 938625.6,
+          "median_us": 932180.5,
+          "p95_us": 998591.8,
+          "stdev_us": 21483.71922940928,
+          "min_us": 918372.0,
+          "max_us": 1018688.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 21.083644804866264,
+        "median": 21.15902544755507
+      },
+      "incremental_reduction_percent": {
+        "mean": 21.173014387561285,
+        "median": 21.334226579509007
+      }
+    }
+  },
+  "source_table_sha256": "1913f191d1a28b9697923f56b7d800d6d5c730e5360ff9bc9a58fbab0cd1b6b1",
+  "published_table_sha256": "56369bab239ee10b62f6e20a04f190f320f4072ece86c7252fe23597bc4c4901",
+  "preserved_rows": 2108,
+  "replaced_rows": [
+    {
+      "category": "sign",
+      "candidate_id": "sign-19",
+      "algorithm": "Phoenix",
+      "parameter": "Phoenix-SHAKE-192s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "keygen",
+      "samples": "5",
+      "mean_us": "79380.474800",
+      "median_us": "79573.500000",
+      "p95_us": "79814.133200",
+      "stdev_us": "448.706093",
+      "min_us": "78791.208000",
+      "max_us": "79854.625000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-19",
+      "algorithm": "Phoenix",
+      "parameter": "Phoenix-SHAKE-192s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "sign",
+      "samples": "5",
+      "mean_us": "819222.750200",
+      "median_us": "815345.625000",
+      "p95_us": "828831.192200",
+      "stdev_us": "7984.256669",
+      "min_us": "812332.042000",
+      "max_us": "829537.459000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-19",
+      "algorithm": "Phoenix",
+      "parameter": "Phoenix-SHAKE-192s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "verify",
+      "samples": "5",
+      "mean_us": "2803.108200",
+      "median_us": "2829.750000",
+      "p95_us": "2896.225200",
+      "stdev_us": "99.192975",
+      "min_us": "2645.208000",
+      "max_us": "2907.292000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-19",
+      "algorithm": "Phoenix",
+      "parameter": "Phoenix-SHAKE-192s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "5",
+      "mean_us": "901406.333200",
+      "median_us": "896918.166000",
+      "p95_us": "911384.092000",
+      "stdev_us": "8116.212753",
+      "min_us": "894735.292000",
+      "max_us": "912244.042000"
+    }
+  ],
+  "cache_only_identities": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/installed/prefix/lib/pqforge/modules/sign-19/lib/libPhoenix-SHAKE-192s.so": "6ed52173650a2f9ac751969eb7c80a1a3cd2a65fb9010836db331ab9e3ad6734",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/candidate/build/modules/sign-19/lib/libPhoenix-SHAKE-192s.so": "21759e003eef9991de44e2614a3c15567729872ac3f8e63c1d41ea73faa1f38f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/current/build/modules/sign-19/lib/libPhoenix-SHAKE-192s.so": "186a7569795dd90fa757fe2e55453fcee217bce4b7e4ccd32c8af0547999960f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/timing-runner": "c7c3795c27bacad2665fc50cebab1e4db58451d84f5201a745352427f7decc30",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/installed/cmake/lib/libpqforge.0.2.0.dylib": "26ac2af21361068523b4a2e0ea15fc1c0e184d39054f14d3d83dc4354d9db5b8"
+  },
+  "comparison_scope": "\u53c2\u8003\u5b9e\u73b0\u2192\u5f53\u524d\u4f18\u5316\u5b9e\u73b0\uff08\u540c\u6279\u6d4b\u91cf\uff09",
+  "accepted_source_inputs_sha256": {
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-256f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/aux_helpers.inc": "9ab314c3f3a0259d1a3ce409f9ad57f527a66911541c1f31a1e4f8d231864137",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/xof.h": "55b4f18b8b4c984f099a90564c398cb4cd9b14417b264a5ef7bd4b124240ce4d",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-256f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/drng_helpers.inc": "366cf4df63c826ce5c3de9c0bd7a86c0ebdffa474d7e8b890cbaf8e586f765e9",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/drng_batch.h": "58d277735af823082cd137129e5d184e32a68ace1afc858dea8755e495fe65b6",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-256f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-256f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-192f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-192f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-192f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-192f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-256s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-256s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-256s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-256s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-192s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-192s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-192s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-192s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-192f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-192f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-192f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-192f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-256f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-256f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-256f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-256f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-192s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-192s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-192s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-192s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-256s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-256s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-256s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-256s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/kernel.h": "e5d708b0fbaa9a3318f255798243476a94659ba4c62f36f98cefa1481e640f0c",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/fips202.c": "cbad06cfa8f1a4d82a02f9ba8c3cd89568b16249771dae062fd95193aba82829",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/hash.c": "64fc20babe5c5bc59fa8206563b2681e11a3e59431a83f89c59667123ad8b424",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/thash.c": "1e81b1613880e083e740f84239f5c81d032bfbb17f51a27c49676c35bec92ed4",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-128s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-128s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-128s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-128s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-128f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-128f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-128f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-128f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-128s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-128s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-128s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-128s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-128f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-128f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-128f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-128f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384s-PQForge-Wide-v1/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384s-PQForge-Wide-v1/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384s-PQForge-Wide-v1/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384s-PQForge-Wide-v1/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384f-PQForge-Wide-v1/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384f-PQForge-Wide-v1/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384f-PQForge-Wide-v1/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384f-PQForge-Wide-v1/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-384f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-384f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-384f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-384f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-384s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-384s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-384s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-384s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-512s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-512s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-512s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-512s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512s-PQForge-Wide-v1/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512s-PQForge-Wide-v1/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512s-PQForge-Wide-v1/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512s-PQForge-Wide-v1/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512f-PQForge-Wide-v1/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512f-PQForge-Wide-v1/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512f-PQForge-Wide-v1/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512f-PQForge-Wide-v1/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384s/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-512f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-512f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-512f/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-512f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-19/asm/sm3.S": "6d768d5f6b6fe50e46f87d33c4946bc33226d0b9bd5c4369399cb1fe1d59f1f1",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/kernel.inc": "2a7f3897a7ee59e9355281014643a3edfb3f94fa70ff0f402e78edab13ac96b3",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/ring.inc": "53883bc51af4241f1e32e2becde8f6e0e6ad2ec4405d4a034a9e9ca395507e96",
+    "vendor/ngcc-opt-aarch64/sign-19/asm/keccak.S": "0415136bdf92e700bb3a96eb97325c52c8f2be9791b7bb78fb860a7a9ef567c2",
+    "vendor/ngcc-opt-aarch64/sign-19/implementation.json": "67251afd1cfd3473b96112bdc789f6003560da654957e48e3f035fe7dd5b3dd8"
+  },
+  "unrelated_published_parameter_sources": {},
+  "incremental_comparison_scope": "\u51bb\u7ed3\u7684\u5df2\u4f18\u5316\u5b9e\u73b0\u2192\u65b0\u4f18\u5316\u5b9e\u73b0\uff08\u540c\u6279\u6d4b\u91cf\uff0c3\u00d730\u6837\u672c\uff09",
+  "current_baseline_verification": {
+    "status": "PASS",
+    "frozen_current_overlay": true,
+    "all_inputs_verified": true,
+    "ordinary_flags_equal": true,
+    "library": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/current/build/modules/sign-19/lib/libPhoenix-SHAKE-192s.so",
+      "sha256": "186a7569795dd90fa757fe2e55453fcee217bce4b7e4ccd32c8af0547999960f"
+    },
+    "compiler_receipt_sha256": "d71e749022469e3aa524566d6bbddc66f25153adb6e841980d3dbed0354c2941",
+    "full_api_checks": 202,
+    "raw_sha256": {
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/formal-installed-1.json": "183017c71dace8e5f1de645016ac97524b5205a2281150945efa6aeaa5b90953",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/formal-installed-0.json": "72247c8ec3f3140b46f1579a83078be41025aed02fe97d4a338803bccd9095a0",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/formal-candidate-2.json": "f532133c48cdc29dcef74c8eb4d64d3653200313744259c09ffa43c0a0b83622",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/formal-candidate-0.json": "c4e3037d0fa97f059f46abca52522d69a3673c41795621b2296f7459131db894",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/formal-candidate-1.json": "4eea812c94b1bec2a609ed6194e676c44e2f2706677aa7735b7097d66a71b4d2",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/formal-installed-2.json": "e5b541979da30025d7fc3462ea5d728fbc56692671e9d55b7004704df2169cf5",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/incremental-current-0.json": "4b92ad11db656f4c5c27e172d88c7c90e0277fc3d0cdbb7bd05abbc35ba2e6a4",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/incremental-current-1.json": "34488bf7efabdfe160114dde5677c120329452eecbf36f3a3f6a748e05734be3",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/incremental-current-2.json": "011fa6266cc4e8c009489cdc1c6a512d653a457178345b4bbd138b1aee604214"
+    }
+  }
+}

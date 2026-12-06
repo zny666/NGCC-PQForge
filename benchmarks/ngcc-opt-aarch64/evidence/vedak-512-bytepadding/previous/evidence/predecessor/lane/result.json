@@ -1,0 +1,421 @@
+{
+  "actual_samples_per_side": 90,
+  "approaches": 1,
+  "baseline_head": "408916e27cced1a6814ae0e7cb9815bef505b5f0",
+  "correctness": {
+    "api_paired_exact_checks": 1988,
+    "boolean_sbox_inputs": 256,
+    "candidate_sanitized_hash_bitlength_cases": 18435,
+    "guarded_sbox_offset_cases": 4096,
+    "inaccessible_page_edges": 2,
+    "independent_permutation_states": 128,
+    "input_bits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      504,
+      505,
+      510,
+      511,
+      512,
+      513,
+      514,
+      519,
+      520,
+      1016,
+      1017,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1031,
+      1032,
+      1528,
+      1529,
+      1534,
+      1535,
+      1536,
+      1537,
+      1538,
+      1543,
+      1544,
+      2040,
+      2041,
+      2046,
+      2047,
+      2048,
+      2049,
+      2050,
+      2055,
+      2056,
+      3064,
+      3065,
+      3070,
+      3071,
+      3072,
+      3073,
+      3074,
+      3079,
+      3080,
+      4600,
+      4601,
+      4606,
+      4607,
+      4608,
+      4609,
+      4610,
+      4615,
+      4616
+    ],
+    "kat_exact_file_parity": true,
+    "kat_records_per_side": 4100,
+    "official_vectors": "NOKAT: generated parity; official submitted vectors not compared",
+    "requested_digest_bits": [
+      0,
+      1,
+      7,
+      8,
+      511,
+      512,
+      513,
+      704,
+      705,
+      768,
+      1024,
+      1408,
+      1416,
+      2048
+    ]
+  },
+  "hash_repetitions": 256,
+  "id": "hash-27",
+  "libraries": {
+    "candidate": {
+      "backend": "AArch64_Assembly",
+      "build_receipt": {
+        "path": "candidate/build/hash-27.build.json",
+        "sha256": "f2a06d29fcfa6af3093e1bdbd3cf2031a3359f5951fa93eb30a3e09a5ca9d717"
+      },
+      "exports": [
+        "_CryptHash",
+        "_drng_algorithm",
+        "_get_random_number",
+        "_init_random_number",
+        "_ngcc_build_flags",
+        "_ngcc_meta",
+        "_ngcc_random",
+        "_ngcc_seed"
+      ],
+      "id": "hash-27",
+      "imports": [
+        "___memcpy_chk",
+        "___stack_chk_fail",
+        "___stack_chk_guard",
+        "___stderrp",
+        "_bzero",
+        "_calloc",
+        "_fprintf",
+        "_free",
+        "_malloc",
+        "_memcpy"
+      ],
+      "lane_path": "candidate/build/modules/hash-27/lib/libVedak-512.so",
+      "parameter": "Vedak-512",
+      "sha256": "d245bee0ad24174f61c0e160bb5fb01d72f3a18afe31298dcca002b3acacc3f8"
+    },
+    "installed": {
+      "backend": "Reference_Implementation",
+      "build_receipt": {
+        "path": "installed/build/build.json",
+        "sha256": "7f5742f85815f3f348d9abbcad5d3e03dd9e221b17c6139ff2b94f1c08b96e3e"
+      },
+      "exports": [
+        "_CryptHash",
+        "_drng_algorithm",
+        "_get_random_number",
+        "_init_random_number",
+        "_ngcc_build_flags",
+        "_ngcc_meta",
+        "_ngcc_random",
+        "_ngcc_seed"
+      ],
+      "id": "hash-27",
+      "imports": [
+        "___memcpy_chk",
+        "___stack_chk_fail",
+        "___stack_chk_guard",
+        "___stderrp",
+        "_bzero",
+        "_calloc",
+        "_fprintf",
+        "_free",
+        "_malloc",
+        "_memcpy"
+      ],
+      "lane_path": "installed/build/modules/hash-27/lib/libVedak-512.so",
+      "parameter": "Vedak-512",
+      "sha256": "b8cd75c3d7bac5c9112349512015f6833b618abe4350c930e8392e776e55cb5f"
+    }
+  },
+  "limitations": [
+    "KAT exits 2 are NOKAT; 4100 complete generated records per side, not submitted-vector certification.",
+    "ASan+UBSan covers the lane C oracle, included candidate hash C, and dense candidate API calls. Assembly and the two dynamically loaded production modules are uninstrumented; guards and inaccessible pages separately bound assembly accesses.",
+    "Native timing measures 56-byte complete pqf_ngcc_hash calls including locking and CryptHash; setup, seed, validation and checksum are outside timed regions. Hash and end_to_end are the same measured operation.",
+    "Fixed 512 instance metadata drives formal timing. Direct CryptHash validation separately covers accepted runtime 512/768/1024 requests and preserves squeeze behavior.",
+    "The API header declares no alignment or disjointness requirement. C padding copies the whole input before output; this path is unchanged. Parent verifier uses full allocations and offsets 0/1/3/7; no NULL, negative, huge or physically short allocations were tested.",
+    "Leaf assembly touches only x0-x2 and v0-v3; callee-saved registers, x18 and stack are untouched. Export/import sets are byte-identical.",
+    "Reference and candidate retain ordinary distinct build flags: candidate builder adds -march=armv8.4-a+crypto+sha3. Full flags are bound in normal build receipts; module metadata has the existing truncated flag string.",
+    "Frozen runner provenance is retained from the r03 runner lineage, including original command/exit receipts, source units, support.c, dependencies and binary. Its historical budget receipts are not this campaign's concurrency configuration.",
+    "One initial oracle constant-transcription failure is preserved as oracle.stderr, oracle.exit.json, oracle-failed-first.c and original binaries. No candidate revision or second arithmetic approach.",
+    "All source snapshots and binaries remain in the lane cache. Main repository, parameter specifications, commits and remote state were untouched."
+  ],
+  "mechanism": "Exact nibble-factorized NEON TBL apply_S over 320 bytes",
+  "message_bytes": 56,
+  "operations": [
+    "hash"
+  ],
+  "parameter": "Vedak-512",
+  "parent_application_required": true,
+  "promotion_patch": {
+    "path": "promotion.patch",
+    "sha256": "1f89401d710825278784840f6c932fd415adf958ebbbcdc9e914f837ae0e7280"
+  },
+  "proof_manifest": {
+    "path": "proof-manifest.json",
+    "sha256": "64c6a9336dbf932cabca40c496d76b0faceb4bd68ba622f8e2d2d93e932428c1"
+  },
+  "raw": [
+    {
+      "batch": 0,
+      "command": "formal-installed-0.command.json",
+      "exit": "formal-installed-0.exit.json",
+      "library_sha256": "b8cd75c3d7bac5c9112349512015f6833b618abe4350c930e8392e776e55cb5f",
+      "path": "formal-installed-0.json",
+      "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+      "sha256": "d35986e2a26cf432546a2aab5cf8c0943c25e23ee4f4967ae0da02a918ce5fb9",
+      "side": "installed"
+    },
+    {
+      "batch": 0,
+      "command": "formal-candidate-0.command.json",
+      "exit": "formal-candidate-0.exit.json",
+      "library_sha256": "d245bee0ad24174f61c0e160bb5fb01d72f3a18afe31298dcca002b3acacc3f8",
+      "path": "formal-candidate-0.json",
+      "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+      "sha256": "937d897219e127a52c33804c088a97acc661e6256802661ccc3b9ba264e4cea3",
+      "side": "candidate"
+    },
+    {
+      "batch": 1,
+      "command": "formal-installed-1.command.json",
+      "exit": "formal-installed-1.exit.json",
+      "library_sha256": "b8cd75c3d7bac5c9112349512015f6833b618abe4350c930e8392e776e55cb5f",
+      "path": "formal-installed-1.json",
+      "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+      "sha256": "a6561089d38cced4da349f8083701caa830d6b1344454b3056eed828ecb68577",
+      "side": "installed"
+    },
+    {
+      "batch": 1,
+      "command": "formal-candidate-1.command.json",
+      "exit": "formal-candidate-1.exit.json",
+      "library_sha256": "d245bee0ad24174f61c0e160bb5fb01d72f3a18afe31298dcca002b3acacc3f8",
+      "path": "formal-candidate-1.json",
+      "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+      "sha256": "82bbdd0f8fb3d18e9dc8aafbcd7d025d8f5895036eeb1582fcf2384b5a65c3f3",
+      "side": "candidate"
+    },
+    {
+      "batch": 2,
+      "command": "formal-installed-2.command.json",
+      "exit": "formal-installed-2.exit.json",
+      "library_sha256": "b8cd75c3d7bac5c9112349512015f6833b618abe4350c930e8392e776e55cb5f",
+      "path": "formal-installed-2.json",
+      "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+      "sha256": "b5a0f554b02f7e6a355d9c9ba8fdcb50163b7723e55abac0008295ddecf52a08",
+      "side": "installed"
+    },
+    {
+      "batch": 2,
+      "command": "formal-candidate-2.command.json",
+      "exit": "formal-candidate-2.exit.json",
+      "library_sha256": "d245bee0ad24174f61c0e160bb5fb01d72f3a18afe31298dcca002b3acacc3f8",
+      "path": "formal-candidate-2.json",
+      "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+      "sha256": "e3cf1391a78a4755112ce021fe3814116bdc7bfe0fa05562f42b9a27305cbe86",
+      "side": "candidate"
+    }
+  ],
+  "reason": "Exact KAT/API/arithmetic parity and one paired formal campaign pass all wall and CPU gates.",
+  "repository_modified": false,
+  "runner": {
+    "path": "timing-runner",
+    "sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025"
+  },
+  "schema": 1,
+  "source_manifest": {
+    "path": "source-manifest.json",
+    "sha256": "c843f942a4a42d69d55e6677e4ea18c54b0798fcc6a8e23e44f40444d45c393c"
+  },
+  "statistics": {
+    "cpu": {
+      "candidate": {
+        "end_to_end": {
+          "max_us": 2.1171875,
+          "mean_us": 1.969140625,
+          "median_us": 1.96484375,
+          "min_us": 1.90625,
+          "p95_us": 2.0294921875,
+          "samples": 90,
+          "stdev_us": 0.0392160342937053
+        },
+        "hash": {
+          "max_us": 2.1171875,
+          "mean_us": 1.969140625,
+          "median_us": 1.96484375,
+          "min_us": 1.90625,
+          "p95_us": 2.0294921875,
+          "samples": 90,
+          "stdev_us": 0.0392160342937053
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 37.16553099551271,
+        "median": 37.125
+      },
+      "installed": {
+        "end_to_end": {
+          "max_us": 3.2578125,
+          "mean_us": 3.1338541666666666,
+          "median_us": 3.125,
+          "min_us": 2.82421875,
+          "p95_us": 3.2404296875,
+          "samples": 90,
+          "stdev_us": 0.06288777614543432
+        },
+        "hash": {
+          "max_us": 3.2578125,
+          "mean_us": 3.1338541666666666,
+          "median_us": 3.125,
+          "min_us": 2.82421875,
+          "p95_us": 3.2404296875,
+          "samples": 90,
+          "stdev_us": 0.06288777614543432
+        }
+      }
+    },
+    "wall": {
+      "candidate": {
+        "end_to_end": {
+          "max_us": 2.18050390625,
+          "mean_us": 1.9679599392361111,
+          "median_us": 1.96240234375,
+          "min_us": 1.90006640625,
+          "p95_us": 2.02783203125,
+          "samples": 90,
+          "stdev_us": 0.04560329160415253
+        },
+        "hash": {
+          "max_us": 2.18050390625,
+          "mean_us": 1.9679599392361111,
+          "median_us": 1.96240234375,
+          "min_us": 1.90006640625,
+          "p95_us": 2.02783203125,
+          "samples": 90,
+          "stdev_us": 0.04560329160415253
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 37.17463702886551,
+        "median": 37.201476538759145
+      },
+      "installed": {
+        "end_to_end": {
+          "max_us": 3.2713203125,
+          "mean_us": 3.1324290798611107,
+          "median_us": 3.12491796875,
+          "min_us": 2.81803515625,
+          "p95_us": 3.2382330078125,
+          "samples": 90,
+          "stdev_us": 0.06472308314913497
+        },
+        "hash": {
+          "max_us": 3.2713203125,
+          "mean_us": 3.1324290798611107,
+          "median_us": 3.12491796875,
+          "min_us": 2.81803515625,
+          "p95_us": 3.2382330078125,
+          "samples": 90,
+          "stdev_us": 0.06472308314913497
+        }
+      }
+    }
+  },
+  "status": "PROMOTE",
+  "summary": {
+    "cpu": {
+      "candidate": {
+        "max_ns": 2117.1875,
+        "mean_ns": 1969.140625,
+        "median_ns": 1964.84375,
+        "min_ns": 1906.25,
+        "p95_ns": 2029.4921874999998,
+        "samples": 90,
+        "stdev_ns": 39.2160342937053
+      },
+      "installed": {
+        "max_ns": 3257.8125,
+        "mean_ns": 3133.8541666666665,
+        "median_ns": 3125.0,
+        "min_ns": 2824.21875,
+        "p95_ns": 3240.4296875,
+        "samples": 90,
+        "stdev_ns": 62.88777614543432
+      },
+      "reduction_pct": {
+        "mean_ns": 37.16553099551271,
+        "median_ns": 37.125
+      }
+    },
+    "wall": {
+      "candidate": {
+        "max_ns": 2180.50390625,
+        "mean_ns": 1967.959939236111,
+        "median_ns": 1962.40234375,
+        "min_ns": 1900.06640625,
+        "p95_ns": 2027.83203125,
+        "samples": 90,
+        "stdev_ns": 45.60329160415253
+      },
+      "installed": {
+        "max_ns": 3271.3203125,
+        "mean_ns": 3132.429079861111,
+        "median_ns": 3124.91796875,
+        "min_ns": 2818.03515625,
+        "p95_ns": 3238.2330078125,
+        "samples": 90,
+        "stdev_ns": 64.72308314913496
+      },
+      "reduction_pct": {
+        "mean_ns": 37.17463702886551,
+        "median_ns": 37.201476538759145
+      }
+    }
+  },
+  "upstream_source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999"
+}

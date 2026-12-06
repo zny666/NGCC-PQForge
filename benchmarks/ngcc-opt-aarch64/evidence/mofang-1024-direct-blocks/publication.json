@@ -1,0 +1,228 @@
+{
+  "candidate_id": "hash-19",
+  "parameter": "MoFang-1024",
+  "workflow": "hash-direct-blocks",
+  "state": "RELEASED",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.2915076822916666,
+          "median_us": 0.290283203125,
+          "p95_us": 0.2963310546875,
+          "stdev_us": 0.011939882793137348,
+          "min_us": 0.2804375,
+          "max_us": 0.3763046875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.2915076822916666,
+          "median_us": 0.290283203125,
+          "p95_us": 0.2963310546875,
+          "stdev_us": 0.011939882793137348,
+          "min_us": 0.2804375,
+          "max_us": 0.3763046875
+        }
+      },
+      "current": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.1617150173611111,
+          "median_us": 0.16145703125,
+          "p95_us": 0.16467343750000002,
+          "stdev_us": 0.0026715486835284814,
+          "min_us": 0.154625,
+          "max_us": 0.1767578125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.1617150173611111,
+          "median_us": 0.16145703125,
+          "p95_us": 0.16467343750000002,
+          "stdev_us": 0.0026715486835284814,
+          "min_us": 0.154625,
+          "max_us": 0.1767578125
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.13563025173611112,
+          "median_us": 0.13541796875,
+          "p95_us": 0.1368828125,
+          "stdev_us": 0.0013884843292617174,
+          "min_us": 0.13265234375,
+          "max_us": 0.14632421875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.13563025173611112,
+          "median_us": 0.13541796875,
+          "p95_us": 0.1368828125,
+          "stdev_us": 0.0013884843292617174,
+          "min_us": 0.13265234375,
+          "max_us": 0.14632421875
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 53.472837947232236,
+        "median": 53.34970563498737
+      },
+      "incremental_reduction_percent": {
+        "mean": 16.130082444200255,
+        "median": 16.127549415721088
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.29409722222222223,
+          "median_us": 0.29296875,
+          "p95_us": 0.3068359375,
+          "stdev_us": 0.007008400676928869,
+          "min_us": 0.28125,
+          "max_us": 0.328125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.29409722222222223,
+          "median_us": 0.29296875,
+          "p95_us": 0.3068359375,
+          "stdev_us": 0.007008400676928869,
+          "min_us": 0.28125,
+          "max_us": 0.328125
+        }
+      },
+      "current": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.16566840277777778,
+          "median_us": 0.1640625,
+          "p95_us": 0.1779296875,
+          "stdev_us": 0.005852624987349554,
+          "min_us": 0.15234375,
+          "max_us": 0.1875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.16566840277777778,
+          "median_us": 0.1640625,
+          "p95_us": 0.1779296875,
+          "stdev_us": 0.005852624987349554,
+          "min_us": 0.15234375,
+          "max_us": 0.1875
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.139453125,
+          "median_us": 0.140625,
+          "p95_us": 0.1484375,
+          "stdev_us": 0.004514981328779503,
+          "min_us": 0.1328125,
+          "max_us": 0.15234375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.139453125,
+          "median_us": 0.140625,
+          "p95_us": 0.1484375,
+          "stdev_us": 0.004514981328779503,
+          "min_us": 0.1328125,
+          "max_us": 0.15234375
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 52.582644628099175,
+        "median": 52.0
+      },
+      "incremental_reduction_percent": {
+        "mean": 15.823945506942616,
+        "median": 14.28571428571429
+      }
+    }
+  },
+  "replaced_rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-19",
+      "algorithm": "MoFang Hash Function",
+      "parameter": "MoFang-1024",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.170226",
+      "median_us": "0.170086",
+      "p95_us": "0.179947",
+      "stdev_us": "0.009026",
+      "min_us": "0.148438",
+      "max_us": "0.218102"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-19",
+      "algorithm": "MoFang Hash Function",
+      "parameter": "MoFang-1024",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.170226",
+      "median_us": "0.170086",
+      "p95_us": "0.179947",
+      "stdev_us": "0.009026",
+      "min_us": "0.148438",
+      "max_us": "0.218102"
+    }
+  ],
+  "staged_source_sha256": {
+    "vendor/ngcc-opt-aarch64/hash-19/MoFang-1024.c": "a3da5288f252ea3fa3f4758311a137cb8a0a98d64803b0bbcc94578f95c1490e"
+  },
+  "comparison_scope": "\u53c2\u8003\u5b9e\u73b0\u2192\u5f53\u524d\u4f18\u5316\u5b9e\u73b0\uff08\u540c\u6279\u6d4b\u91cf\uff09",
+  "cache_only_identities": {
+    "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/hash-19/lib/libMoFang-1024.so": "d49b4936b3ba7ad468eec5ce254342b7e79b49d71a64ecf9a5f5353a82e40241",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang-streaming-r78/current/MoFang-1024/build/modules/hash-19/lib/libMoFang-1024.so": "450ffe3fee9e85e2cd6ec32c858759c261acc9a0a9c11074f61763e15becfe29",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang-streaming-r78/candidate/MoFang-1024/build/modules/hash-19/lib/libMoFang-1024.so": "65f3af760f620a6270a28dd1951fc556195bfd7d9836d14489599b706e8cd89b",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang-streaming-r78/parent/MoFang-1024/build/modules/hash-19/lib/libMoFang-1024.so": "65f3af760f620a6270a28dd1951fc556195bfd7d9836d14489599b706e8cd89b"
+  },
+  "rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-19",
+      "algorithm": "MoFang Hash Function",
+      "parameter": "MoFang-1024",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.135630",
+      "median_us": "0.135418",
+      "p95_us": "0.136883",
+      "stdev_us": "0.001388",
+      "min_us": "0.132652",
+      "max_us": "0.146324"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-19",
+      "algorithm": "MoFang Hash Function",
+      "parameter": "MoFang-1024",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.135630",
+      "median_us": "0.135418",
+      "p95_us": "0.136883",
+      "stdev_us": "0.001388",
+      "min_us": "0.132652",
+      "max_us": "0.146324"
+    }
+  ],
+  "published_table_sha256": "a6379c716489b8351a5f6730f6b12e804b71100bb81789a4279d39e526742b8e"
+}

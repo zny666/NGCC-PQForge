@@ -1,0 +1,336 @@
+{
+  "status": "PASS",
+  "identity": "hash-23",
+  "parameter": "QILIN-512",
+  "prior_table_rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-23",
+      "algorithm": "QILIN",
+      "parameter": "QILIN-512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.725411",
+      "median_us": "0.625000",
+      "p95_us": "1.083000",
+      "stdev_us": "0.641834",
+      "min_us": "0.416000",
+      "max_us": "6.500000"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-23",
+      "algorithm": "QILIN",
+      "parameter": "QILIN-512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.725411",
+      "median_us": "0.625000",
+      "p95_us": "1.083000",
+      "stdev_us": "0.641834",
+      "min_us": "0.416000",
+      "max_us": "6.500000"
+    }
+  ],
+  "statistics": {
+    "baseline": {
+      "wall": {
+        "mean_us": 2.3828444444444443,
+        "median_us": 2.25
+      },
+      "cpu": {
+        "mean_us": 3.2,
+        "median_us": 3.0
+      }
+    },
+    "optimized": {
+      "wall": {
+        "mean_us": 0.7254111111111111,
+        "median_us": 0.625
+      },
+      "cpu": {
+        "mean_us": 1.4222222222222223,
+        "median_us": 1.0
+      }
+    }
+  },
+  "provenance": {
+    "kind": "qualified",
+    "record": {
+      "id": "hash-23",
+      "parameter": "QILIN-512",
+      "module": "hash-23/lib/libQILIN-512.so",
+      "hash_repetitions": 1,
+      "baseline_sha256": "4ee75f35dfb8cc2ac0e5c267d6cd9c31d92e5a6cbd93565416e64ef52d534264",
+      "optimized_sha256": "32736d853de83d643cdc39a03b2ed392beb2e143d87c6f1fbf2202c30898de85",
+      "status": "target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-23/QILIN-512/baseline-0.json",
+          "sha256": "9a106b63d1add1db12458771e9e91f7235755229f6c0ca144ff75684ac3ee5e8",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-23/QILIN-512/optimized-0.json",
+          "sha256": "a288f0bc1a1738775a5c1a1716a2c5103bf076e4905ee8a390e28c5d3d95d651",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-23/QILIN-512/optimized-1.json",
+          "sha256": "8532736f3860854343ee48c58053029c3b30c7472589a7f7e3cd98f9a1739d06",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-23/QILIN-512/baseline-1.json",
+          "sha256": "d84c0144a792bdfbac26c05b5ec70d304988bc04548043b2d7b17d2ce9326e73",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-23/QILIN-512/baseline-2.json",
+          "sha256": "564532395c7836f72ff44170614e7e19fe45f9a0ffc4bca2d6c55a35adce629c",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-23/QILIN-512/optimized-2.json",
+          "sha256": "ad91ff4c39f48c18a4184e258914f988fd082fc96304d6d3720e723446331b54",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 2250.0,
+          "optimized_wall_median_ns": 625.0,
+          "baseline_wall_mean_ns": 2382.8444444444444,
+          "optimized_wall_mean_ns": 725.4111111111112,
+          "wall_speedup": 3.6,
+          "baseline_cpu_median_ns": 3000.0,
+          "optimized_cpu_median_ns": 1000.0,
+          "baseline_cpu_mean_ns": 3200.0,
+          "optimized_cpu_mean_ns": 1422.2222222222222,
+          "cpu_speedup": 3.0,
+          "performance_status": "target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 2250.0,
+          "optimized_wall_median_ns": 625.0,
+          "baseline_wall_mean_ns": 2382.8444444444444,
+          "optimized_wall_mean_ns": 725.4111111111112,
+          "wall_speedup": 3.6,
+          "baseline_cpu_median_ns": 3000.0,
+          "optimized_cpu_median_ns": 1000.0,
+          "baseline_cpu_mean_ns": 3200.0,
+          "optimized_cpu_mean_ns": 1422.2222222222222,
+          "cpu_speedup": 3.0,
+          "performance_status": "target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-23/hash-23/QILIN-512/kat-generated",
+          "--kat-dir",
+          "QILIN/Test_Vectors",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "QILIN-512",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-all/hash-23/modules/hash-23/lib/libQILIN-512.so"
+        ],
+        "log_sha256": "0e2ec8f5d7f8466632926f9d35c488ff342d4c6a1e9a6be37f0985edbb35f00a",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_12_QILIN-512.txt": "3d175328caca9f5dc3d2ecb32d40c353af998c7baf8599719fcce104c46d4c52",
+          "KAT_2_23_QILIN-512.txt": "7bf5059d890a8a2aa6812ecc0702114cfc040f683ee2d4ae0f1eeae16d329f7c"
+        }
+      },
+      "qualified": true
+    },
+    "libraries": {
+      "baseline": {
+        "path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/hash-23/lib/libQILIN-512.so",
+        "sha256": "4ee75f35dfb8cc2ac0e5c267d6cd9c31d92e5a6cbd93565416e64ef52d534264"
+      },
+      "optimized": {
+        "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-all/hash-23/modules/hash-23/lib/libQILIN-512.so",
+        "sha256": "32736d853de83d643cdc39a03b2ed392beb2e143d87c6f1fbf2202c30898de85"
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-23/hash-23/QILIN-512/baseline-0.json": "9a106b63d1add1db12458771e9e91f7235755229f6c0ca144ff75684ac3ee5e8",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-23/hash-23/QILIN-512/optimized-0.json": "a288f0bc1a1738775a5c1a1716a2c5103bf076e4905ee8a390e28c5d3d95d651",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-23/hash-23/QILIN-512/optimized-1.json": "8532736f3860854343ee48c58053029c3b30c7472589a7f7e3cd98f9a1739d06",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-23/hash-23/QILIN-512/baseline-1.json": "d84c0144a792bdfbac26c05b5ec70d304988bc04548043b2d7b17d2ce9326e73",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-23/hash-23/QILIN-512/baseline-2.json": "564532395c7836f72ff44170614e7e19fe45f9a0ffc4bca2d6c55a35adce629c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-23/hash-23/QILIN-512/optimized-2.json": "ad91ff4c39f48c18a4184e258914f988fd082fc96304d6d3720e723446331b54"
+  },
+  "samples_per_side": 90,
+  "fingerprints": {
+    "0": [
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834"
+    ],
+    "1": [
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834"
+    ],
+    "2": [
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834",
+      "89375a79116b9834"
+    ]
+  },
+  "copied_artifacts": {
+    "qualification/results.json": "74e014a1bf7cbaaa12b2c6d0dd1fe8442dcb6fe209380d9b07742522d0ce7f21",
+    "qualification/plan.json": "67792fb33f6ea8c2d887daab28ae5440be95ea0caba6fe16bd6accc22d3c3d52",
+    "qualification/raw/00-baseline-0.json": "9a106b63d1add1db12458771e9e91f7235755229f6c0ca144ff75684ac3ee5e8",
+    "qualification/raw/01-optimized-0.json": "a288f0bc1a1738775a5c1a1716a2c5103bf076e4905ee8a390e28c5d3d95d651",
+    "qualification/raw/02-optimized-1.json": "8532736f3860854343ee48c58053029c3b30c7472589a7f7e3cd98f9a1739d06",
+    "qualification/raw/03-baseline-1.json": "d84c0144a792bdfbac26c05b5ec70d304988bc04548043b2d7b17d2ce9326e73",
+    "qualification/raw/04-baseline-2.json": "564532395c7836f72ff44170614e7e19fe45f9a0ffc4bca2d6c55a35adce629c",
+    "qualification/raw/05-optimized-2.json": "ad91ff4c39f48c18a4184e258914f988fd082fc96304d6d3720e723446331b54"
+  },
+  "coordinator_sha256": "bb65ae6066adbd50fafce8f64cef9e8f98d6ea795719f1026deaedd191215f80",
+  "source_table_rows_sha256": "98925ff29ea0075ce9cf459c2fd1ca879554ff57f3f196883ba3b358b4630d38",
+  "legacy_cpu_quantization": {
+    "repetitions": 1,
+    "resolution_ns": 1000,
+    "zero_samples": [
+      {
+        "raw_sha256": "a288f0bc1a1738775a5c1a1716a2c5103bf076e4905ee8a390e28c5d3d95d651",
+        "sample_indices": [
+          8,
+          11,
+          25
+        ]
+      },
+      {
+        "raw_sha256": "8532736f3860854343ee48c58053029c3b30c7472589a7f7e3cd98f9a1739d06",
+        "sample_indices": [
+          20,
+          27,
+          28
+        ]
+      },
+      {
+        "raw_sha256": "ad91ff4c39f48c18a4184e258914f988fd082fc96304d6d3720e723446331b54",
+        "sample_indices": [
+          3,
+          15,
+          19,
+          20
+        ]
+      }
+    ],
+    "sample_values_unchanged": true,
+    "adaptation_helper_sha256": "c0f2f0767d28fbdbaa84eb06c0c7487fc59e2b39ff3d36ea06babefe43923194"
+  }
+}

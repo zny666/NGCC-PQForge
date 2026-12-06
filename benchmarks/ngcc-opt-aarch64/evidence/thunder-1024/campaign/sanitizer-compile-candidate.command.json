@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-1024",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/sanitizer.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/candidate/project/vendor/ngcc-opt-aarch64/hash-33/glue/thunder1024/CryptHash_AlgorithmInstance.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/candidate/project/vendor/ngcc-opt-aarch64/hash-33/asm/pho.S",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/sanitizer-candidate"
+  ],
+  "admission_argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/candidate/project/vendor/ngcc/hash-33/Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-1024",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/sanitizer.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/candidate/project/vendor/ngcc-opt-aarch64/hash-33/glue/thunder1024/CryptHash_AlgorithmInstance.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/candidate/project/vendor/ngcc-opt-aarch64/hash-33/asm/pho.S",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10/sanitizer-candidate"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunder1024-breadth-r10"
+}

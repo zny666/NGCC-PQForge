@@ -1,0 +1,16 @@
+library     = /Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/hash-27/lib/libVedak-768.so
+id          = hash-27
+type        = hash
+algorithm   = Vedak
+instance    = Vedak-768
+variant     = Reference_Implementation
+source_dir  = Vedak/Implementations/Reference_Implementation/Vedak-768
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+digest_bits = 768
+digest_len  = 96
+timing  KAT_2_12 0.117 s
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak-blockstream-r121/Vedak-768/kat-reference/KAT_2_12_Vedak-768.txt (3067030 bytes)
+timing  KAT_2_23 0.109 s
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak-blockstream-r121/Vedak-768/kat-reference/KAT_2_23_Vedak-768.txt (1007 bytes)
+RESULT hash-27 Vedak-768 NOKAT 

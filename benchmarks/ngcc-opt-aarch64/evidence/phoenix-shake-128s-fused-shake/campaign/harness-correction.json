@@ -1,0 +1,19 @@
+{
+  "status": "CORRECTED",
+  "error": "Candidate-only oracle required an optimized kernel symbol in the frozen baseline.",
+  "correction": "Use the reference scalar integer/ABI oracle for r43 frozen current profiles.",
+  "algorithm_sources_unchanged": true,
+  "formal_measurements_unchanged": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix128s-breadth-r43/formal-installed-0.json": "be853f6a30b4fa8cd7dd70dcc08a6d497db824acec3a8580b52dcf07eb27d98b",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix128s-breadth-r43/formal-installed-1.json": "5de9688028cf80d13c563f42ef68bfde565d26b293a388c595c4c1826738f24e",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix128s-breadth-r43/formal-installed-2.json": "bb003dac4c27957e1afcaf56adda73cae94b8e9869bde26e3932140ff001e630",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix128s-breadth-r43/formal-candidate-0.json": "41f9d9dc3568c8c89a33459c74ae3bfff35c162ded4f1cbf38649f1b0db6b70b",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix128s-breadth-r43/formal-candidate-1.json": "71cc90f724a0e570f6dee40fddde89daba8c2c36c3e21e0b4a296f55acffd91e",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix128s-breadth-r43/formal-candidate-2.json": "d20e2a91183ae6f4c3316a60ac3463f721ad1a5ec882c765ba81a32c3616609f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix128s-breadth-r43/incremental-current-0.json": "429ae730c81491da7e662c60b312a4eef333d387d57e4eb887c492fd4202dbaa",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix128s-breadth-r43/incremental-current-1.json": "5cc11b36a942e318ef615db2538db0168fc164c4377a3e96ac564f0d1564a651",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix128s-breadth-r43/incremental-current-2.json": "07855f5a93dcb0f93cad1df607d783547931808432d002ee81ef23ce197bdf42"
+  },
+  "failed_attempt_preserved": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix128s-breadth-r43/initial-current-oracle",
+  "corrected_verifier_sha256": "7870ab41bf3ac0f9713a4d5cfbb2a77d9edc80220d29455d83d61c95c8474fd8"
+}

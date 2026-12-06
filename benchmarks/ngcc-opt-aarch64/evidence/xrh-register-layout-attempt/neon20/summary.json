@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "direct_permutation_only": true,
+  "timings": {
+    "timing-0-9": {
+      "wall_ns": {
+        "reference": {
+          "mean": 171.6064453125,
+          "median": 155.517578125
+        },
+        "candidate": {
+          "mean": 321.6634114583333,
+          "median": 299.8046875
+        }
+      },
+      "cpu_ns": {
+        "reference": {
+          "mean": 171.30533854166666,
+          "median": 155.517578125
+        },
+        "candidate": {
+          "mean": 321.7529296875,
+          "median": 299.9267578125
+        }
+      }
+    },
+    "timing-9-18": {
+      "wall_ns": {
+        "reference": {
+          "mean": 118.75813802083333,
+          "median": 118.65234375
+        },
+        "candidate": {
+          "mean": 226.0986328125,
+          "median": 226.1962890625
+        }
+      },
+      "cpu_ns": {
+        "reference": {
+          "mean": 118.80696614583333,
+          "median": 118.896484375
+        },
+        "candidate": {
+          "mean": 226.10677083333334,
+          "median": 226.4404296875
+        }
+      }
+    },
+    "timing-0-18": {
+      "wall_ns": {
+        "reference": {
+          "mean": 219.52311197916666,
+          "median": 218.75
+        },
+        "candidate": {
+          "mean": 420.7600911458333,
+          "median": 413.330078125
+        }
+      },
+      "cpu_ns": {
+        "reference": {
+          "mean": 219.58821614583334,
+          "median": 219.1162109375
+        },
+        "candidate": {
+          "mean": 419.8567708333333,
+          "median": 413.57421875
+        }
+      }
+    },
+    "timing-0-24": {
+      "wall_ns": {
+        "reference": {
+          "mean": 299.4954427083333,
+          "median": 297.36328125
+        },
+        "candidate": {
+          "mean": 560.693359375,
+          "median": 558.10546875
+        }
+      },
+      "cpu_ns": {
+        "reference": {
+          "mean": 299.5442708333333,
+          "median": 297.119140625
+        },
+        "candidate": {
+          "mean": 560.6770833333334,
+          "median": 558.2275390625
+        }
+      }
+    }
+  }
+}

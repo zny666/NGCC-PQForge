@@ -1,0 +1,170 @@
+{
+  "status": "PASS",
+  "prior_table_rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-27",
+      "algorithm": "Vedak",
+      "parameter": "Vedak-512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "1.967960",
+      "median_us": "1.962402",
+      "p95_us": "2.027832",
+      "stdev_us": "0.045603",
+      "min_us": "1.900066",
+      "max_us": "2.180504"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-27",
+      "algorithm": "Vedak",
+      "parameter": "Vedak-512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "1.967960",
+      "median_us": "1.962402",
+      "p95_us": "2.027832",
+      "stdev_us": "0.045603",
+      "min_us": "1.900066",
+      "max_us": "2.180504"
+    }
+  ],
+  "raw_sha256": {
+    "raw/formal-installed-0.json": "d35986e2a26cf432546a2aab5cf8c0943c25e23ee4f4967ae0da02a918ce5fb9",
+    "raw/formal-installed-1.json": "a6561089d38cced4da349f8083701caa830d6b1344454b3056eed828ecb68577",
+    "raw/formal-installed-2.json": "b5a0f554b02f7e6a355d9c9ba8fdcb50163b7723e55abac0008295ddecf52a08",
+    "raw/formal-candidate-0.json": "937d897219e127a52c33804c088a97acc661e6256802661ccc3b9ba264e4cea3",
+    "raw/formal-candidate-1.json": "82bbdd0f8fb3d18e9dc8aafbcd7d025d8f5895036eeb1582fcf2384b5a65c3f3",
+    "raw/formal-candidate-2.json": "e3cf1391a78a4755112ce021fe3814116bdc7bfe0fa05562f42b9a27305cbe86"
+  },
+  "predecessor_manifest_sha256": "0f0a79836390b059a0deec89afa33afb4e51a86f616ec92ae0bc89db2c3321a0",
+  "prior_statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 3.1324290798611107,
+          "median_us": 3.12491796875,
+          "p95_us": 3.2382330078125,
+          "stdev_us": 0.06472308314913497,
+          "min_us": 2.81803515625,
+          "max_us": 3.2713203125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 3.1324290798611107,
+          "median_us": 3.12491796875,
+          "p95_us": 3.2382330078125,
+          "stdev_us": 0.06472308314913497,
+          "min_us": 2.81803515625,
+          "max_us": 3.2713203125
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 1.9679599392361111,
+          "median_us": 1.96240234375,
+          "p95_us": 2.02783203125,
+          "stdev_us": 0.04560329160415253,
+          "min_us": 1.90006640625,
+          "max_us": 2.18050390625
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 1.9679599392361111,
+          "median_us": 1.96240234375,
+          "p95_us": 2.02783203125,
+          "stdev_us": 0.04560329160415253,
+          "min_us": 1.90006640625,
+          "max_us": 2.18050390625
+        }
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 3.1338541666666666,
+          "median_us": 3.125,
+          "p95_us": 3.2404296875,
+          "stdev_us": 0.06288777614543432,
+          "min_us": 2.82421875,
+          "max_us": 3.2578125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 3.1338541666666666,
+          "median_us": 3.125,
+          "p95_us": 3.2404296875,
+          "stdev_us": 0.06288777614543432,
+          "min_us": 2.82421875,
+          "max_us": 3.2578125
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 1.969140625,
+          "median_us": 1.96484375,
+          "p95_us": 2.0294921875,
+          "stdev_us": 0.0392160342937053,
+          "min_us": 1.90625,
+          "max_us": 2.1171875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 1.969140625,
+          "median_us": 1.96484375,
+          "p95_us": 2.0294921875,
+          "stdev_us": 0.0392160342937053,
+          "min_us": 1.90625,
+          "max_us": 2.1171875
+        }
+      }
+    }
+  },
+  "fingerprints": [
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5",
+    "c47df9b424c146a5"
+  ],
+  "adopted_inputs_sha256": {
+    "vendor/ngcc-opt-aarch64/hash-27/glue/Vedak-512/CryptHash_AlgorithmInstance.c": "97ad0dfe0c550af408825e26140f40319ef56c26666a54ed31516af3e238d8e7",
+    "vendor/ngcc-opt-aarch64/hash-27/asm/sbox.S": "186e31fe397986362f26e66858a1a97f8008dabcc41c3fffe023a77644ede6d8"
+  },
+  "repetitions": 256,
+  "collector_sha256": "91437c7b85faf2c5046be38ac2088f9a9da1e5ec1f5af8ffd39300517c72f9bd"
+}

@@ -1,0 +1,745 @@
+{
+  "schema": 1,
+  "host": {
+    "architecture": "arm64",
+    "os": "macOS-26.5.1-arm64-arm-64bit",
+    "logical_cpus": 14,
+    "features": {
+      "FEAT_CRC32": "1",
+      "FEAT_FlagM": "1",
+      "FEAT_FlagM2": "1",
+      "FEAT_FHM": "1",
+      "FEAT_DotProd": "1",
+      "FEAT_SHA3": "1",
+      "FEAT_RDM": "1",
+      "FEAT_LSE": "1",
+      "FEAT_SHA256": "1",
+      "FEAT_SHA512": "1",
+      "FEAT_SHA1": "1",
+      "FEAT_AES": "1",
+      "FEAT_PMULL": "1",
+      "FEAT_SPECRES": "0",
+      "FEAT_SPECRES2": "0",
+      "FEAT_SB": "1",
+      "FEAT_FRINTTS": "1",
+      "FEAT_PACIMP": "1",
+      "FEAT_LRCPC": "1",
+      "FEAT_LRCPC2": "1",
+      "FEAT_FCMA": "1",
+      "FEAT_JSCVT": "1",
+      "FEAT_PAuth": "1",
+      "FEAT_PAuth2": "1",
+      "FEAT_FPAC": "1",
+      "FEAT_FPACCOMBINE": "1",
+      "FEAT_DPB": "1",
+      "FEAT_DPB2": "1",
+      "FEAT_BF16": "1",
+      "FEAT_EBF16": "0",
+      "FEAT_I8MM": "1",
+      "FEAT_WFxT": "1",
+      "FEAT_RPRES": "1",
+      "FEAT_CSSC": "0",
+      "FEAT_HBC": "0",
+      "FEAT_ECV": "1",
+      "FEAT_AFP": "1",
+      "FEAT_LSE2": "1",
+      "FEAT_CSV2": "1",
+      "FEAT_CSV3": "1",
+      "FEAT_DIT": "1",
+      "AdvSIMD": "1",
+      "AdvSIMD_HPFPCvt": "1",
+      "FEAT_FP16": "1",
+      "FEAT_SSBS": "0",
+      "FEAT_BTI": "1",
+      "FEAT_SME": "1",
+      "FEAT_SME2": "1",
+      "FEAT_SME2p1": "0",
+      "FEAT_MTE": "0",
+      "FEAT_MTE2": "0",
+      "FEAT_MTE3": "0",
+      "FEAT_MTE4": "0",
+      "FEAT_MTE_ASYNC": "0",
+      "FEAT_MTE_STORE_ONLY": "0",
+      "SME_F32F32": "1",
+      "SME_BI32I32": "1",
+      "SME_B16F32": "1",
+      "SME_F16F32": "1",
+      "SME_I8I32": "1",
+      "SME_I16I32": "1",
+      "FEAT_SME_F64F64": "1",
+      "FEAT_SME_I16I64": "1",
+      "FEAT_SME_F16F16": "0",
+      "FEAT_SME_B16B16": "0",
+      "FEAT_SVE_B16B16": "0",
+      "FP_SyncExceptions": "1",
+      "FEAT_MTE_CANONICAL_TAGS": "0",
+      "FEAT_MTE_NO_ADDRESS_TAGS": "0",
+      "caps": "1152375837601820671",
+      "sme_max_svl_b": "64"
+    }
+  },
+  "status": "complete",
+  "results": [
+    {
+      "id": "hash-19",
+      "parameter": "MoFang-256",
+      "module": "hash-19/lib/libMoFang-256.so",
+      "hash_repetitions": 256,
+      "baseline_sha256": "e0a53fc61a9e1e2a252f0d1774a320c18832f7aec9b28929add0700b95573eb1",
+      "optimized_sha256": "591f71670d5f3da2ab20ec1a12968fa4dd19e3a950c406a804271c78ca1b31b1",
+      "status": "below_target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-19/MoFang-256/baseline-0.json",
+          "sha256": "553b285ad1ce9528e5a8200b1a44b9046b1f63841b7a53c305b93f83b75a0dd4",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-19/MoFang-256/optimized-0.json",
+          "sha256": "d78d23d1e92301b6499212d702b0607f9cf7093429aec994096b4e7c17bd35be",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-19/MoFang-256/optimized-1.json",
+          "sha256": "3b8b26e267efa2851a8f7a3404eb1c589aaa231505d553caa7ce5793e1f482d1",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-19/MoFang-256/baseline-1.json",
+          "sha256": "ec95411d4ca92e856895f1a4e2fcffac0e08fcdafbdbae9916319ee562709f56",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-19/MoFang-256/baseline-2.json",
+          "sha256": "0cce365eb0237b786b3fe97653effef76dffec8c26a7f41743f3865878f2cc41",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-19/MoFang-256/optimized-2.json",
+          "sha256": "2e8611b3fb8dcd9c67424fb2e08d167fac6b6c6df315d81b9cb2acad85cde3b8",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 112.95703125,
+          "optimized_wall_median_ns": 147.4609375,
+          "baseline_wall_mean_ns": 114.21271701388889,
+          "optimized_wall_mean_ns": 148.16805555555555,
+          "wall_speedup": 0.7660132450331126,
+          "baseline_cpu_median_ns": 117.1875,
+          "optimized_cpu_median_ns": 152.34375,
+          "baseline_cpu_mean_ns": 116.49305555555556,
+          "optimized_cpu_mean_ns": 150.78125,
+          "cpu_speedup": 0.7692307692307693,
+          "performance_status": "below_target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 112.95703125,
+          "optimized_wall_median_ns": 147.4609375,
+          "baseline_wall_mean_ns": 114.21271701388889,
+          "optimized_wall_mean_ns": 148.16805555555555,
+          "wall_speedup": 0.7660132450331126,
+          "baseline_cpu_median_ns": 117.1875,
+          "optimized_cpu_median_ns": 152.34375,
+          "baseline_cpu_mean_ns": 116.49305555555556,
+          "optimized_cpu_mean_ns": 150.78125,
+          "cpu_speedup": 0.7692307692307693,
+          "performance_status": "below_target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-19/confirmation02-30x3/hash-19/MoFang-256/kat-generated",
+          "--kat-dir",
+          "MoFang/Test_Vectors/Test_Vector",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "MoFang-256",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-19/build02/modules/hash-19/lib/libMoFang-256.so"
+        ],
+        "log_sha256": "c2ba3e8d4fe0cb42c42081679bc0f7e6c8a016131a630164057f7e69cd8cc414",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_23_MoFang_256.txt": "eab985423be154c9fe0ba495a43cf212ca5ed820456337f09c65be1e23a8a9e0",
+          "KAT_2_12_MoFang_256.txt": "a968c0aa719efbe1c2665064fe4e88a4b3c92ceaa2a781ce5363da18c8505c42"
+        }
+      },
+      "qualified": false
+    },
+    {
+      "id": "hash-19",
+      "parameter": "MoFang-512",
+      "module": "hash-19/lib/libMoFang-512.so",
+      "hash_repetitions": 256,
+      "baseline_sha256": "a9b9519cbee53fc797c67fa0398399862b5c8c93cf55726b45b2877d46513e6a",
+      "optimized_sha256": "0fbcbfab8ae5d44a579ae9a28c7601b9e3fcda658853707ac9aa9273bf0894da",
+      "status": "below_target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-19/MoFang-512/baseline-0.json",
+          "sha256": "07d436f3fac6920f431a89c62bf55a21381ea6aa9161374897dc7866ac4dfff6",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-19/MoFang-512/optimized-0.json",
+          "sha256": "1046ea6d3976b97ca9c30fcdcfcc383ef16b5b229d798f2643c7cb5fd7892d81",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-19/MoFang-512/optimized-1.json",
+          "sha256": "99fd243a95e729d9cbb5c4cdac653e1f462ccde1e41256335346c4257563dfca",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-19/MoFang-512/baseline-1.json",
+          "sha256": "344058c3675fcfa82eeff066330b1e531c43e7b7eea1bc3df5bb4df34fa59f51",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-19/MoFang-512/baseline-2.json",
+          "sha256": "1f694f994003f9a456387c36fb238bb2334d342d2b173b76180ef5e7d6644dcb",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-19/MoFang-512/optimized-2.json",
+          "sha256": "56f1ad64bb37f3b488e068f10a40cb2823d717e565e6f611a41c5f85150a6be0",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 122.71875,
+          "optimized_wall_median_ns": 148.4375,
+          "baseline_wall_mean_ns": 122.3978298611111,
+          "optimized_wall_mean_ns": 149.0743923611111,
+          "wall_speedup": 0.8267368421052631,
+          "baseline_cpu_median_ns": 125.0,
+          "optimized_cpu_median_ns": 152.34375,
+          "baseline_cpu_mean_ns": 125.17361111111111,
+          "optimized_cpu_mean_ns": 152.12673611111111,
+          "cpu_speedup": 0.8205128205128205,
+          "performance_status": "below_target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 122.71875,
+          "optimized_wall_median_ns": 148.4375,
+          "baseline_wall_mean_ns": 122.3978298611111,
+          "optimized_wall_mean_ns": 149.0743923611111,
+          "wall_speedup": 0.8267368421052631,
+          "baseline_cpu_median_ns": 125.0,
+          "optimized_cpu_median_ns": 152.34375,
+          "baseline_cpu_mean_ns": 125.17361111111111,
+          "optimized_cpu_mean_ns": 152.12673611111111,
+          "cpu_speedup": 0.8205128205128205,
+          "performance_status": "below_target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-19/confirmation02-30x3/hash-19/MoFang-512/kat-generated",
+          "--kat-dir",
+          "MoFang/Test_Vectors/Test_Vector",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "MoFang-512",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-19/build02/modules/hash-19/lib/libMoFang-512.so"
+        ],
+        "log_sha256": "13e1d616d8a1a36a140189069e03280898478ba79ffc9e1dab6f764261b89c6e",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_12_MoFang_512.txt": "095b80ebe7a6642e82cf437a5e0f8da7a0e2dfc2c80d0ca57bbc861c8cf26c8e",
+          "KAT_2_23_MoFang_512.txt": "e5b088c862892ee2ee0e34b96e87b7ac07d971203874b720bbf26837d9f7f31f"
+        }
+      },
+      "qualified": false
+    },
+    {
+      "id": "hash-19",
+      "parameter": "MoFang-768",
+      "module": "hash-19/lib/libMoFang-768.so",
+      "hash_repetitions": 256,
+      "baseline_sha256": "f6d52865df8f92dd06b6488acf67828b33c545d749ef06620893e7a15429d822",
+      "optimized_sha256": "da8e1b6dd336cac7dc4f2958b70360ce00a889f1107773ae35441f88627b7bf5",
+      "status": "below_target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-19/MoFang-768/baseline-0.json",
+          "sha256": "f9e4578a2da622251a05abbd0d27f567b594000f4882839c4fbbc4610d597009",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-19/MoFang-768/optimized-0.json",
+          "sha256": "89a9d6cfadb411ad999c4124282bb3efc1792c0c8abd274fdb2ae5348cec23b7",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-19/MoFang-768/optimized-1.json",
+          "sha256": "f279c86993d242427539c335b1b43fec44dc374c9cab22847e9126f326ac07fe",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-19/MoFang-768/baseline-1.json",
+          "sha256": "bfed3d7e148e604030dd80533baf35667b02ed9945925927c2a54c32ecf0a8dc",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-19/MoFang-768/baseline-2.json",
+          "sha256": "2fffbb630783edbbb48debf7d7533df2fd164ccb21250fcd1543f5f2011f1200",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-19/MoFang-768/optimized-2.json",
+          "sha256": "bc85d649d06ddaa38051447a19459bd3c06065b32c1acf643bae0efc3874cb53",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 301.109375,
+          "optimized_wall_median_ns": 164.38671875,
+          "baseline_wall_mean_ns": 299.8372395833333,
+          "optimized_wall_mean_ns": 164.30833333333334,
+          "wall_speedup": 1.831713518522919,
+          "baseline_cpu_median_ns": 304.6875,
+          "optimized_cpu_median_ns": 167.96875,
+          "baseline_cpu_mean_ns": 302.30034722222223,
+          "optimized_cpu_mean_ns": 167.1875,
+          "cpu_speedup": 1.813953488372093,
+          "performance_status": "below_target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 301.109375,
+          "optimized_wall_median_ns": 164.38671875,
+          "baseline_wall_mean_ns": 299.8372395833333,
+          "optimized_wall_mean_ns": 164.30833333333334,
+          "wall_speedup": 1.831713518522919,
+          "baseline_cpu_median_ns": 304.6875,
+          "optimized_cpu_median_ns": 167.96875,
+          "baseline_cpu_mean_ns": 302.30034722222223,
+          "optimized_cpu_mean_ns": 167.1875,
+          "cpu_speedup": 1.813953488372093,
+          "performance_status": "below_target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-19/confirmation02-30x3/hash-19/MoFang-768/kat-generated",
+          "--kat-dir",
+          "MoFang/Test_Vectors/Test_Vector",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "MoFang-768",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-19/build02/modules/hash-19/lib/libMoFang-768.so"
+        ],
+        "log_sha256": "1d1b6d52c6e9c6b50debbd2dd39b92e93c02cb6c0c4f742b311d0012e417cb3a",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_23_MoFang_768.txt": "8874ee8744e0698c1a2d1bb0ce131e92a9cd038ebe0fbaeee3d357afe6fac4a7",
+          "KAT_2_12_MoFang_768.txt": "2c7bc77e074520fdadb4f9127894427871dc44f570f1ecd09e301cd1a5a35720"
+        }
+      },
+      "qualified": false
+    },
+    {
+      "id": "hash-19",
+      "parameter": "MoFang-1024",
+      "module": "hash-19/lib/libMoFang-1024.so",
+      "hash_repetitions": 256,
+      "baseline_sha256": "d49b4936b3ba7ad468eec5ce254342b7e79b49d71a64ecf9a5f5353a82e40241",
+      "optimized_sha256": "3007a9b8283e92b02c3897eecb3fc49c82e3df5071bdd7dcfd9db721ef2ba567",
+      "status": "below_target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-19/MoFang-1024/baseline-0.json",
+          "sha256": "31eab12d1ec9388acbe23fc1aafa2e4351433e80a13cf44d00486efebcf5c588",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-19/MoFang-1024/optimized-0.json",
+          "sha256": "eb5f65d8047a3d3fe8b23d17e620940771fe6fb4e123ce41c0ea0b6b45a6c1ba",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-19/MoFang-1024/optimized-1.json",
+          "sha256": "58c6655b2bb3b264205edeacab102d73b101269b8dd51e3237f71f923fc34680",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-19/MoFang-1024/baseline-1.json",
+          "sha256": "f90a80bfbace4b349836ad47f78b3c546d8d197357fa39f4b06908c61f6de703",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-19/MoFang-1024/baseline-2.json",
+          "sha256": "be9270a47913437fe232a70174b5fdfc05ab437cfb5fb934a237abffc6c68ca5",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-19/MoFang-1024/optimized-2.json",
+          "sha256": "65fbc37de12cb11dfd95847e90b9e0b5b317bfc01e9fda725fcd12cbf5ac1df5",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 301.025390625,
+          "optimized_wall_median_ns": 170.0859375,
+          "baseline_wall_mean_ns": 301.9692274305556,
+          "optimized_wall_mean_ns": 170.22552083333332,
+          "wall_speedup": 1.7698429102935098,
+          "baseline_cpu_median_ns": 304.6875,
+          "optimized_cpu_median_ns": 171.875,
+          "baseline_cpu_mean_ns": 303.94965277777777,
+          "optimized_cpu_mean_ns": 173.74131944444446,
+          "cpu_speedup": 1.7727272727272727,
+          "performance_status": "below_target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 301.025390625,
+          "optimized_wall_median_ns": 170.0859375,
+          "baseline_wall_mean_ns": 301.9692274305556,
+          "optimized_wall_mean_ns": 170.22552083333332,
+          "wall_speedup": 1.7698429102935098,
+          "baseline_cpu_median_ns": 304.6875,
+          "optimized_cpu_median_ns": 171.875,
+          "baseline_cpu_mean_ns": 303.94965277777777,
+          "optimized_cpu_mean_ns": 173.74131944444446,
+          "cpu_speedup": 1.7727272727272727,
+          "performance_status": "below_target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-19/confirmation02-30x3/hash-19/MoFang-1024/kat-generated",
+          "--kat-dir",
+          "MoFang/Test_Vectors/Test_Vector",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "MoFang-1024",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-19/build02/modules/hash-19/lib/libMoFang-1024.so"
+        ],
+        "log_sha256": "09f35ac7563f115f137ce22af2619ee32c971db101004d60d074431580093d99",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_23_MoFang_1024.txt": "13acc7ae5a4e9732db192d18b0b9b24a739578b9a650d0375c45f6653721d7eb",
+          "KAT_2_12_MoFang_1024.txt": "eee099f8932b3259abf2f840a1241b8dca92d5c800713b150f199a9c59206e09"
+        }
+      },
+      "qualified": false
+    },
+    {
+      "id": "hash-19",
+      "parameter": "MoFang-256-XOF",
+      "module": "hash-19/lib/libMoFang-256-XOF.so",
+      "hash_repetitions": 256,
+      "baseline_sha256": "83ca4660acdf3870ee36b79f473816d403d2a0d3cf60027cde05d613ff8355b7",
+      "optimized_sha256": "43195f8df39e10bb09c9da05fb7d093106c649cfa72ff1f2cb835b41b7e7a2d1",
+      "status": "below_target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-19/MoFang-256-XOF/baseline-0.json",
+          "sha256": "2e356c7440caa4829901b0bd5679d22d16aff8a9d5d8096003a694b858756073",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-19/MoFang-256-XOF/optimized-0.json",
+          "sha256": "b7718d976d1139355f12fe4d1a1bdff5e85856552872b4d8bceb114735e5d936",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-19/MoFang-256-XOF/optimized-1.json",
+          "sha256": "8f064b366a6b052e8172faa1002182d65d037a593702b56f92fc882d433038a9",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-19/MoFang-256-XOF/baseline-1.json",
+          "sha256": "04001183ed6f3f8897a25de6abb5fc6e1ab45c7c874e41c9d92c978607b57fd1",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-19/MoFang-256-XOF/baseline-2.json",
+          "sha256": "4f17849fe7ebcbd6c16babaaee0499cf0bad1b10bca3b92e83b821988559c458",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-19/MoFang-256-XOF/optimized-2.json",
+          "sha256": "43eb0dde85735579900dbb5eacdf4266e28ef88fb80dcfe526a63ee94b0f9ad2",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 127.9296875,
+          "optimized_wall_median_ns": 151.775390625,
+          "baseline_wall_mean_ns": 128.84331597222223,
+          "optimized_wall_mean_ns": 154.44006076388888,
+          "wall_speedup": 0.842888211146714,
+          "baseline_cpu_median_ns": 130.859375,
+          "optimized_cpu_median_ns": 156.25,
+          "baseline_cpu_mean_ns": 131.51041666666666,
+          "optimized_cpu_mean_ns": 154.94791666666666,
+          "cpu_speedup": 0.8375,
+          "performance_status": "below_target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 127.9296875,
+          "optimized_wall_median_ns": 151.775390625,
+          "baseline_wall_mean_ns": 128.84331597222223,
+          "optimized_wall_mean_ns": 154.44006076388888,
+          "wall_speedup": 0.842888211146714,
+          "baseline_cpu_median_ns": 130.859375,
+          "optimized_cpu_median_ns": 156.25,
+          "baseline_cpu_mean_ns": 131.51041666666666,
+          "optimized_cpu_mean_ns": 154.94791666666666,
+          "cpu_speedup": 0.8375,
+          "performance_status": "below_target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-19/confirmation02-30x3/hash-19/MoFang-256-XOF/kat-generated",
+          "--kat-dir",
+          "MoFang/Test_Vectors/Test_Vector",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "MoFang-256-XOF",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-19/build02/modules/hash-19/lib/libMoFang-256-XOF.so"
+        ],
+        "log_sha256": "ca8a40d8c3ac94e82164cdabcdb88bd844bef36034d93fd0244beef3009e88bf",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_12_MoFang_256_XOF.txt": "74e5e6115e121bbb1928629453bc32226c180c89891f81a619a12f430fc22cba",
+          "KAT_2_23_MoFang_256_XOF.txt": "181fc739f80f155f24eb025bb7135da269b6d1a5ded0c10d7862c0bb5c1c28cc"
+        }
+      },
+      "qualified": false
+    },
+    {
+      "id": "hash-19",
+      "parameter": "MoFang-768-XOF",
+      "module": "hash-19/lib/libMoFang-768-XOF.so",
+      "hash_repetitions": 256,
+      "baseline_sha256": "f405f8a74ef5d5beedd8ffb346f00f1f59850b68d6d8497aed38f7afbe2e8ede",
+      "optimized_sha256": "67c577c1d7e7f33cc3c92335e4dedbc2bcfbc0f4b290e7454b85e90a9b1bd9e5",
+      "status": "below_target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-19/MoFang-768-XOF/baseline-0.json",
+          "sha256": "5d0a6bbfb2fb8b87c3c61f868128d7936494a7a3066f8bd404b26ae0b9eea722",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-19/MoFang-768-XOF/optimized-0.json",
+          "sha256": "85fe189ce51ed744b755feee70bbe24fe418ccb5281f2ee1cf69fb7eb7cd7658",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-19/MoFang-768-XOF/optimized-1.json",
+          "sha256": "5a8b83cb7abfbdaadb71d481c49df28c49302ec787ad84b5593bd7d35942048a",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-19/MoFang-768-XOF/baseline-1.json",
+          "sha256": "8c36961a60e2b74096888ece0ffa76631d718ee11d826adba8a7da58fde9038c",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-19/MoFang-768-XOF/baseline-2.json",
+          "sha256": "f08545af6d3541fa166951576e12dded418a6ede1752aa49cb9e128731894491",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-19/MoFang-768-XOF/optimized-2.json",
+          "sha256": "99b6855c80ef75a516af56584f8c394e24610317bb1cb19fee2ef8dac68d51f4",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 406.005859375,
+          "optimized_wall_median_ns": 266.763671875,
+          "baseline_wall_mean_ns": 404.8427517361111,
+          "optimized_wall_mean_ns": 268.86762152777777,
+          "wall_speedup": 1.5219683269513775,
+          "baseline_cpu_median_ns": 408.203125,
+          "optimized_cpu_median_ns": 269.53125,
+          "baseline_cpu_mean_ns": 407.1614583333333,
+          "optimized_cpu_mean_ns": 269.57465277777777,
+          "cpu_speedup": 1.5144927536231885,
+          "performance_status": "below_target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 406.005859375,
+          "optimized_wall_median_ns": 266.763671875,
+          "baseline_wall_mean_ns": 404.8427517361111,
+          "optimized_wall_mean_ns": 268.86762152777777,
+          "wall_speedup": 1.5219683269513775,
+          "baseline_cpu_median_ns": 408.203125,
+          "optimized_cpu_median_ns": 269.53125,
+          "baseline_cpu_mean_ns": 407.1614583333333,
+          "optimized_cpu_mean_ns": 269.57465277777777,
+          "cpu_speedup": 1.5144927536231885,
+          "performance_status": "below_target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-19/confirmation02-30x3/hash-19/MoFang-768-XOF/kat-generated",
+          "--kat-dir",
+          "MoFang/Test_Vectors/Test_Vector",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "MoFang-768-XOF",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-19/build02/modules/hash-19/lib/libMoFang-768-XOF.so"
+        ],
+        "log_sha256": "5608e42bc4aa8b66f76375f66c7df1c11790f8b0e46e1a0bd291f21c90f77562",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_23_MoFang_768_XOF.txt": "a89a5ead651e5ce54386b6daa23f4e22e547a2ed6c5ff95c46eef9ebcaf7939d",
+          "KAT_2_12_MoFang_768_XOF.txt": "5a1d0d76f29121062cec4f45effffa07dd62d64827d13b749dea6dd59468a8be"
+        }
+      },
+      "qualified": false
+    }
+  ],
+  "qualified": 0
+}

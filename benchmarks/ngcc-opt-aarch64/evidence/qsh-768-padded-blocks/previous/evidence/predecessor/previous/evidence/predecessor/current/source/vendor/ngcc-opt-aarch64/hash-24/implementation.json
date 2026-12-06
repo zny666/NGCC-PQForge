@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "hash-24",
+  "parameters": [
+    "QSH-512",
+    "QSH-768",
+    "QSH-1024"
+  ],
+  "assembly": [
+    "asm/arx32.S",
+    "asm/arx64.S"
+  ],
+  "required_features": [
+    "AdvSIMD"
+  ],
+  "default": {
+    "replace": {
+      "CryptHash_AlgorithmInstance.c": "hash_asm.c"
+    }
+  }
+}

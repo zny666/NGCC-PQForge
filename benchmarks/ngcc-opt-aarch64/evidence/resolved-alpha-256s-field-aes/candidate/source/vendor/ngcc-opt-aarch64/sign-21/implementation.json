@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "id": "sign-21",
+  "parameters": [
+    "ReSolveD-alpha-160f",
+    "ReSolveD-alpha-160s",
+    "ReSolveD-alpha-256f",
+    "ReSolveD-alpha-256s",
+    "ReSolveD-alpha-384f",
+    "ReSolveD-alpha-384s",
+    "ReSolveD-alpha-512f",
+    "ReSolveD-alpha-512s"
+  ],
+  "required_features": [
+    "FEAT_SHA3",
+    "FEAT_AES",
+    "FEAT_PMULL"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "ReSolveD-alpha-160f": {
+      "replace": {
+        "src/ReSolveD-alpha-160f/drng.c": "glue/ReSolveD-alpha-160f/drng.c",
+        "src/ReSolveD-alpha-160f/auxfunc.c": "glue/ReSolveD-alpha-160f/auxfunc.c",
+        "src/ReSolveD-alpha-160f/fields.c": "glue/fields.c",
+        "src/ReSolveD-alpha-160f/enc.c": "glue/enc.c",
+        "src/ReSolveD-alpha-160f/prg.c": "glue/prg.c",
+        "src/ReSolveD-alpha-160f/tccr.c": "glue/tccr.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "ReSolveD-alpha-160s": {
+      "replace": {
+        "src/ReSolveD-alpha-160s/drng.c": "glue/ReSolveD-alpha-160s/drng.c",
+        "src/ReSolveD-alpha-160s/auxfunc.c": "glue/ReSolveD-alpha-160s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "ReSolveD-alpha-256f": {
+      "replace": {
+        "src/ReSolveD-alpha-256f/drng.c": "glue/ReSolveD-alpha-256f/drng.c",
+        "src/ReSolveD-alpha-256f/auxfunc.c": "glue/ReSolveD-alpha-256f/auxfunc.c",
+        "src/ReSolveD-alpha-256f/fields.c": "glue/fields.c",
+        "src/ReSolveD-alpha-256f/enc.c": "glue/enc.c",
+        "src/ReSolveD-alpha-256f/prg.c": "glue/prg.c",
+        "src/ReSolveD-alpha-256f/tccr.c": "glue/tccr.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "ReSolveD-alpha-256s": {
+      "replace": {
+        "src/ReSolveD-alpha-256s/drng.c": "glue/ReSolveD-alpha-256s/drng.c",
+        "src/ReSolveD-alpha-256s/auxfunc.c": "glue/ReSolveD-alpha-256s/auxfunc.c",
+        "src/ReSolveD-alpha-256s/fields.c": "glue/fields.c",
+        "src/ReSolveD-alpha-256s/enc.c": "glue/enc.c",
+        "src/ReSolveD-alpha-256s/prg.c": "glue/prg.c",
+        "src/ReSolveD-alpha-256s/tccr.c": "glue/tccr.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "ReSolveD-alpha-384f": {
+      "replace": {
+        "src/ReSolveD-alpha-384f/drng.c": "glue/ReSolveD-alpha-384f/drng.c",
+        "src/ReSolveD-alpha-384f/auxfunc.c": "glue/ReSolveD-alpha-384f/auxfunc.c",
+        "src/ReSolveD-alpha-384f/fields.c": "glue/gf384/fields.c",
+        "src/ReSolveD-alpha-384f/universal_hashing.c": "glue/ReSolveD-alpha-384f/universal_hashing.c"
+      },
+      "add": [
+        "asm/gf384.S"
+      ],
+      "include_dirs": [],
+      "defines": []
+    },
+    "ReSolveD-alpha-384s": {
+      "replace": {
+        "src/ReSolveD-alpha-384s/drng.c": "glue/ReSolveD-alpha-384s/drng.c",
+        "src/ReSolveD-alpha-384s/auxfunc.c": "glue/ReSolveD-alpha-384s/auxfunc.c",
+        "src/ReSolveD-alpha-384s/fields.c": "glue/gf384/fields.c",
+        "src/ReSolveD-alpha-384s/universal_hashing.c": "glue/ReSolveD-alpha-384s/universal_hashing.c"
+      },
+      "add": [
+        "asm/gf384.S"
+      ],
+      "include_dirs": [],
+      "defines": []
+    },
+    "ReSolveD-alpha-512f": {
+      "replace": {
+        "src/ReSolveD-alpha-512f/drng.c": "glue/ReSolveD-alpha-512f/drng.c",
+        "src/ReSolveD-alpha-512f/auxfunc.c": "glue/ReSolveD-alpha-512f/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "ReSolveD-alpha-512s": {
+      "replace": {
+        "src/ReSolveD-alpha-512s/drng.c": "glue/ReSolveD-alpha-512s/drng.c",
+        "src/ReSolveD-alpha-512s/auxfunc.c": "glue/ReSolveD-alpha-512s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

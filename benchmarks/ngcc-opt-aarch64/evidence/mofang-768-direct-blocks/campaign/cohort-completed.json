@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "parameters": [
+    "MoFang-256",
+    "MoFang-512",
+    "MoFang-768",
+    "MoFang-1024",
+    "MoFang-256-XOF",
+    "MoFang-768-XOF"
+  ],
+  "decisions": {
+    "MoFang-256": "PROMOTE",
+    "MoFang-512": "PROMOTE",
+    "MoFang-768": "PROMOTE",
+    "MoFang-1024": "PROMOTE",
+    "MoFang-256-XOF": "PROMOTE",
+    "MoFang-768-XOF": "PROMOTE"
+  },
+  "publication_pending": true
+}

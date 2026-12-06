@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "changed_files": [
+    "private/256s/cedrusc_batch.c"
+  ],
+  "descriptor_unchanged": true,
+  "shared_assembly_unchanged": true,
+  "change": "Vectorize two and three active lanes; preserve full-batch and singleton paths.",
+  "draft_origin": {
+    "status": "DRAFT_COMPILED_NOT_VERIFIED",
+    "source": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/cedrus256s-draft/cedrusc_batch.c",
+    "source_sha256": "d3ac80c76e3586cfccced9a57068b6696c87846b58e6df38a69d188e062695af",
+    "kernel_sha256": "344f705032d4293291e288276fd601fcae1fbeaf3517f8cc82960e26559d4a66",
+    "changed_scope": "Vectorize counts 2 and 3 using staged inactive lanes; preserve exact full-batch and singleton code paths.",
+    "prerequisites": "Accept and actually verify original s-profile kernel first, then independent batch guards/aliases, full leaf/API/KAT, parent/main rebuilds and same-batch incremental timing.",
+    "full_batch_original_path_preserved": true,
+    "initial_copy_staging_preserved": "initial-staged-full-batch"
+  }
+}

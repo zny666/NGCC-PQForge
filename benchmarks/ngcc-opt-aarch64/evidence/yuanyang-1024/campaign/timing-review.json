@@ -1,0 +1,197 @@
+{
+  "head": "4b3a7cd11303037397425bde4b4fe79fd4db4ef2",
+  "candidate_id": "kem-40",
+  "parameter": "yuanyang-1024",
+  "metadata_alias": "YuanYang-KEM",
+  "timing_gate": "PASS",
+  "approaches": 1,
+  "formal_campaigns": 1,
+  "samples_per_side": 90,
+  "all_public_checksums_equal": true,
+  "raw_sha256": {
+    "formal-installed-0.json": "81823c04fbf2637c18807934020bbfa52f2a303023bcf19bc668a6024720b190",
+    "formal-installed-1.json": "f8fd4fac9eb3ee8200af3e9e2d7d40e7ae409c658a8c32170f6645839cb49d9a",
+    "formal-installed-2.json": "6e4bbc4567b6cdeb2c954526471078251d75320b652a933460aab97e5f1dae30",
+    "formal-candidate-0.json": "f9cfac0749c3be37375f5116648b5cd0c31c85ad5577665ddb2293cc86cb239b",
+    "formal-candidate-1.json": "f3fac0ce49b8025e25e0478cccdb14e14aa1cfab71940e5b73f4de298556bfb4",
+    "formal-candidate-2.json": "ba61b3cb06eb237f986fad4a69eb6315c9e05bbdfa4299b7b299f263be756f52"
+  },
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 134.53472222222223,
+          "median_us": 132.333,
+          "p95_us": 153.64794999999998,
+          "stdev_us": 9.45892714065975,
+          "min_us": 122.792,
+          "max_us": 158.167
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 58.12354444444444,
+          "median_us": 56.6665,
+          "p95_us": 69.49025,
+          "stdev_us": 8.302136476295496,
+          "min_us": 52.708,
+          "max_us": 126.5
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 85.0875,
+          "median_us": 85.0005,
+          "p95_us": 89.5,
+          "stdev_us": 3.278406859086874,
+          "min_us": 72.708,
+          "max_us": 106.875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 277.74576666666667,
+          "median_us": 276.1665,
+          "p95_us": 297.08765,
+          "stdev_us": 12.176262747473283,
+          "min_us": 259.458,
+          "max_us": 323.708
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 129.70653333333334,
+          "median_us": 126.9375,
+          "p95_us": 154.57295,
+          "stdev_us": 10.590193564559216,
+          "min_us": 115.5,
+          "max_us": 162.959
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 54.91247777777778,
+          "median_us": 54.709,
+          "p95_us": 58.6795,
+          "stdev_us": 3.4710195802482757,
+          "min_us": 50.708,
+          "max_us": 78.5
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 76.52361111111111,
+          "median_us": 76.1045,
+          "p95_us": 80.2359,
+          "stdev_us": 2.153715674506904,
+          "min_us": 72.792,
+          "max_us": 84.459
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 261.1426222222222,
+          "median_us": 259.1875,
+          "p95_us": 286.3277,
+          "stdev_us": 12.343933067949513,
+          "min_us": 240.041,
+          "max_us": 298.168
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 5.977820884078689,
+        "median": 6.148102684431311
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 135.17777777777778,
+          "median_us": 133.0,
+          "p95_us": 154.65,
+          "stdev_us": 9.560661179921262,
+          "min_us": 123.0,
+          "max_us": 159.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 58.044444444444444,
+          "median_us": 57.0,
+          "p95_us": 65.0,
+          "stdev_us": 6.782182723642802,
+          "min_us": 53.0,
+          "max_us": 115.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 85.23333333333333,
+          "median_us": 85.0,
+          "p95_us": 90.0,
+          "stdev_us": 2.7068369533710066,
+          "min_us": 74.0,
+          "max_us": 98.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 278.4555555555556,
+          "median_us": 277.0,
+          "p95_us": 296.55,
+          "stdev_us": 11.349564275268541,
+          "min_us": 261.0,
+          "max_us": 315.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 130.35555555555555,
+          "median_us": 128.0,
+          "p95_us": 154.75,
+          "stdev_us": 10.526916928757858,
+          "min_us": 116.0,
+          "max_us": 164.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 54.94444444444444,
+          "median_us": 55.0,
+          "p95_us": 58.55,
+          "stdev_us": 2.4511456212207103,
+          "min_us": 51.0,
+          "max_us": 64.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 76.84444444444443,
+          "median_us": 76.5,
+          "p95_us": 80.55,
+          "stdev_us": 2.2078059224625983,
+          "min_us": 73.0,
+          "max_us": 85.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 262.14444444444445,
+          "median_us": 260.0,
+          "p95_us": 285.0,
+          "stdev_us": 11.835540755233325,
+          "min_us": 241.0,
+          "max_us": 299.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 5.8577071944455605,
+        "median": 6.137184115523464
+      }
+    }
+  },
+  "e2e_definition": "sum of actual complete keygen + encaps + decaps wall/CPU ns per sample",
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/installed/prefix/lib/pqforge/modules/kem-40/lib/libyuanyang-1024.so",
+      "sha256": "33e9b2797e8a6d6c5eab644eac21840b9c184f8c54570f5da6c878bf1261e864"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/candidate/build/modules/kem-40/lib/libyuanyang-1024.so",
+      "sha256": "b834b01a04fc5854b2bd1d8503f05aa6480f81358303bc9543c74e16c6294679"
+    }
+  },
+  "p95_method": "linear interpolation at .95*(n-1), sample stdev"
+}

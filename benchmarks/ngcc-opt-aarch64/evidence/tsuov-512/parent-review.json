@@ -1,0 +1,194 @@
+{
+  "candidate_id": "sign-31",
+  "parameter": "TSUOV_512",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 123224.8615,
+          "median_us": 120597.958,
+          "p95_us": 132853.36875,
+          "stdev_us": 4959.631594181589,
+          "min_us": 118079.375,
+          "max_us": 141541.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 121519.31992222223,
+          "median_us": 119230.0,
+          "p95_us": 129497.95465,
+          "stdev_us": 4259.694028725792,
+          "min_us": 116879.084,
+          "max_us": 133404.542
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 118484.98890000001,
+          "median_us": 116007.6875,
+          "p95_us": 127562.20015,
+          "stdev_us": 4647.118142259139,
+          "min_us": 114195.917,
+          "max_us": 135231.792
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 363229.1703222222,
+          "median_us": 358947.875,
+          "p95_us": 386265.61335,
+          "stdev_us": 12389.228594163129,
+          "min_us": 350897.833,
+          "max_us": 401600.459
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 110595.587,
+          "median_us": 108827.313,
+          "p95_us": 117262.59345,
+          "stdev_us": 3889.56883788355,
+          "min_us": 106889.958,
+          "max_us": 128311.042
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 111762.88056666666,
+          "median_us": 110314.812,
+          "p95_us": 118255.25015,
+          "stdev_us": 3067.793399976771,
+          "min_us": 108962.541,
+          "max_us": 121200.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 108332.46107777777,
+          "median_us": 106806.5005,
+          "p95_us": 116940.63315,
+          "stdev_us": 3500.163832854458,
+          "min_us": 105075.708,
+          "max_us": 119556.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 330690.92864444444,
+          "median_us": 328329.6875,
+          "p95_us": 342389.2538,
+          "stdev_us": 7180.523541346651,
+          "min_us": 322570.749,
+          "max_us": 360953.875
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 8.958047518296219,
+        "median": 8.529981546763576
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 122996.0111111111,
+          "median_us": 120479.0,
+          "p95_us": 132000.85,
+          "stdev_us": 4547.477743907697,
+          "min_us": 118064.0,
+          "max_us": 135871.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 121454.95555555556,
+          "median_us": 119217.5,
+          "p95_us": 129399.6,
+          "stdev_us": 4230.44900241658,
+          "min_us": 116865.0,
+          "max_us": 133232.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 118449.64444444445,
+          "median_us": 116001.5,
+          "p95_us": 127372.05,
+          "stdev_us": 4608.234325910183,
+          "min_us": 114171.0,
+          "max_us": 135098.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 362900.6111111111,
+          "median_us": 358914.5,
+          "p95_us": 385705.65,
+          "stdev_us": 12113.32572254826,
+          "min_us": 350876.0,
+          "max_us": 401046.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 110557.12222222223,
+          "median_us": 108775.5,
+          "p95_us": 117257.1,
+          "stdev_us": 3891.009120222918,
+          "min_us": 106865.0,
+          "max_us": 128233.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 111721.14444444445,
+          "median_us": 110277.0,
+          "p95_us": 118225.15,
+          "stdev_us": 3065.254387819621,
+          "min_us": 108599.0,
+          "max_us": 121201.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 108221.84444444445,
+          "median_us": 106671.5,
+          "p95_us": 115945.75,
+          "stdev_us": 3357.0453130628957,
+          "min_us": 105068.0,
+          "max_us": 119437.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 330500.1111111111,
+          "median_us": 328302.5,
+          "p95_us": 342374.0,
+          "stdev_us": 7114.263672755821,
+          "min_us": 322538.0,
+          "max_us": 360765.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 8.928202104922821,
+        "median": 8.529050790647908
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov512-breadth-r12/formal-installed-0.json": "e51afab9eecc6cce387a8c321b1257b953e24d39ecaf70da92ed065607dbf852",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov512-breadth-r12/formal-installed-1.json": "72548db3fb2c1ff95fac9fba4a09ff5c03fe692d58ef831bb058740acf977755",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov512-breadth-r12/formal-installed-2.json": "e1763487ed800710884017fcdc1bdbe1896501ad4f4eb38336980688eed59405",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov512-breadth-r12/formal-candidate-0.json": "97bc0581cdf31d33cf45b49666eae72cbcb01537cc0e5a5e2666f7347acfeb14",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov512-breadth-r12/formal-candidate-1.json": "3c0bc887cda8811196c861cbb6f9d02b7dc6e2e7c422ce4178f70e57ecfa317a",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov512-breadth-r12/formal-candidate-2.json": "56328b10e2b51e8f67aa5fc4803edfc84178cc7118333194abddeefbeb405a2d"
+  },
+  "all_public_checksums_equal": true,
+  "parent_source_gate": "PASS",
+  "parent_evidence_gate": "PASS",
+  "parent_correctness_gate": "PASS",
+  "parent_timing_gate": "PASS",
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov512-breadth-r12/installed/prefix/lib/pqforge/modules/sign-31/lib/libTSUOV_512.so",
+      "sha256": "4d780f334580b98b6817839661bfe16c0798a870adaefb5c8661e55fbfb0448f"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov512-breadth-r12/candidate/build/modules/sign-31/lib/libTSUOV_512.so",
+      "sha256": "ced190da4b245bbebf16d1588ee7a14ca05bbcb8476bd3a66ffa9e8a0f6b2985"
+    }
+  }
+}

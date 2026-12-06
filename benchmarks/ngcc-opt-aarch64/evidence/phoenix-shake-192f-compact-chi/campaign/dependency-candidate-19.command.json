@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-fPIC",
+    "-march=armv8.4-a+crypto+sha3",
+    "-std=c99",
+    "-DPARAMS=phoenix-shake-192f",
+    "-DALLOW_DEEP_TREES",
+    "-DSUBMISSION_DRNG",
+    "-DPARAMNAME=\"Phoenix-SHAKE-192f\"",
+    "-Isrc/Phoenix-SHAKE-192f",
+    "-I../api",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192f-breadth-r26/candidate/project/vendor/ngcc-opt-aarch64/sign-19/asm/keccak.S",
+    "-M",
+    "-MT",
+    "proof"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192f-breadth-r26/candidate/work/sign-19",
+  "native_limit": 4,
+  "jobs": 1
+}

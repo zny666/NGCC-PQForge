@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "hash-23",
+  "parameters": [
+    "QILIN-512",
+    "QILIN-768",
+    "QILIN-1024"
+  ],
+  "assembly": [
+    "asm/permutation.S"
+  ],
+  "required_features": [
+    "AdvSIMD",
+    "FEAT_SHA3"
+  ],
+  "default": {
+    "replace": {
+      "CryptHash_AlgorithmInstance.c": "hash_asm.c"
+    }
+  }
+}

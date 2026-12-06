@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "statistics": {
+        "reference": {
+          "mean_ns": 5157.852256944445,
+          "median_ns": 5140.54296875
+        },
+        "current": {
+          "mean_ns": 1009.2936197916666,
+          "median_ns": 1001.380859375
+        },
+        "candidate": {
+          "mean_ns": 892.6957465277778,
+          "median_ns": 899.333984375
+        }
+      },
+      "reductions_percent": {
+        "reference": {
+          "mean_ns": 82.6924909427976,
+          "median_ns": 82.50507796856941
+        },
+        "current": {
+          "mean_ns": 11.552423494756303,
+          "median_ns": 10.1906156927836
+        }
+      }
+    },
+    "cpu": {
+      "statistics": {
+        "reference": {
+          "mean_ns": 5141.927083333333,
+          "median_ns": 5142.578125
+        },
+        "current": {
+          "mean_ns": 1007.3784722222222,
+          "median_ns": 1003.90625
+        },
+        "candidate": {
+          "mean_ns": 893.8368055555555,
+          "median_ns": 902.34375
+        }
+      },
+      "reductions_percent": {
+        "reference": {
+          "mean_ns": 82.61669621001097,
+          "median_ns": 82.45347512343335
+        },
+        "current": {
+          "mean_ns": 11.271003877638941,
+          "median_ns": 10.116731517509725
+        }
+      }
+    }
+  },
+  "raw_sha256": {
+    "formal-reference-0": "24ea5dcad43acde472bb7d3a3a95b2287a05a526dd12290692d3e61974036f95",
+    "formal-current-0": "47556358544439e9917242b9aef65c8957944a4236a0be3e0aa36bfe4878854c",
+    "formal-candidate-0": "e68a2eeeec89398b353d193829caae02e4331ee204681fee3b1c70511f1973d7",
+    "formal-candidate-1": "c9bc3800d8d25ccc3095d628bb67ba3c1106ed4df8784bbfec7e106bf9f8ede3",
+    "formal-reference-1": "d2f43e14e7aa868f68c1973c3fee9c65d7e77ff8f27e4febaad6c094457ee44b",
+    "formal-current-1": "a86abd4bff1a5b7419387de77051aa469d5c240e9d284d43280605cbaaf85826",
+    "formal-current-2": "fa6f56aa8b46aecc3e3d8715c4927294e1f09d82e8faea37ea5a1119e1aedf94",
+    "formal-candidate-2": "f4d6e2cb705845a176d7533c15e91e0a26cb29e702a15872db336c6be1a44330",
+    "formal-reference-2": "04c788f2c729347b4a00c114afd38e484c600fa316faa28fb7456423af67298a"
+  },
+  "samples_per_side": 90,
+  "fingerprints": [
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b",
+    "a314a68d1a7c026b"
+  ],
+  "publication_pending": true,
+  "remaining_release_gates": "Independent raw audit, compiler dependency closure, prior raw preservation and actual-main verification."
+}

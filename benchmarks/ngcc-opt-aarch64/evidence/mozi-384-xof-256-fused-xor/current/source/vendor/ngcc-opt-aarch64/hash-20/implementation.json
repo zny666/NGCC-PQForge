@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "hash-20",
+  "parameters": [
+    "MOZI-384",
+    "MOZI-512",
+    "MOZI-768",
+    "MOZI-1024",
+    "MOZI-384-XOF-256",
+    "MOZI-384-XOF-1024",
+    "MOZI-384-XOF-2048",
+    "MOZI-512-XOF-256",
+    "MOZI-512-XOF-1024",
+    "MOZI-512-XOF-2048"
+  ],
+  "assembly": [
+    "asm/mozi.S"
+  ],
+  "required_features": [
+    "AdvSIMD"
+  ],
+  "overrides": {
+    "MOZI-384": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "MOZI-384.c"
+      }
+    },
+    "MOZI-512": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "MOZI-512.c"
+      }
+    },
+    "MOZI-768": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "MOZI-768.c"
+      }
+    },
+    "MOZI-1024": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "MOZI-1024.c"
+      }
+    },
+    "MOZI-384-XOF-256": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "MOZI-384-XOF.c"
+      }
+    },
+    "MOZI-384-XOF-1024": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "MOZI-384-XOF.c"
+      }
+    },
+    "MOZI-384-XOF-2048": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "MOZI-384-XOF.c"
+      }
+    },
+    "MOZI-512-XOF-256": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "MOZI-512-XOF.c"
+      }
+    },
+    "MOZI-512-XOF-1024": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "MOZI-512-XOF.c"
+      }
+    },
+    "MOZI-512-XOF-2048": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "MOZI-512-XOF.c"
+      }
+    }
+  }
+}

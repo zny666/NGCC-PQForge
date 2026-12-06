@@ -16,6 +16,32 @@ void pqf_qilin_permute(uint64_t *, int);
 void Qilinf(uint64_t x[7][7], int R) { pqf_qilin_permute(&x[0][0], R); }
 
 
+
+static void pqf_qilin_final_fragment(uint64_t x[7][7], const unsigned char *msg,
+                                    unsigned long long processed_bits,
+                                    int remaining_bits, int rate_words)
+{
+    int complete_words = remaining_bits / 64;
+    for (int j = 0; j < complete_words; j++) {
+        uint64_t val;
+        memcpy(&val, msg + processed_bits / 8 + j * 8, 8);
+        x[j % 7][j / 7] ^= val;
+    }
+    unsigned char tail[8] = {0};
+    int tail_bits = remaining_bits % 64;
+    int tail_bytes = (tail_bits + 7) / 8;
+    if (tail_bytes)
+        memcpy(tail, msg + processed_bits / 8 + complete_words * 8, tail_bytes);
+    if (tail_bits % 8)
+        tail[tail_bits / 8] &= (unsigned char)(0xffu << (8 - tail_bits % 8));
+    tail[tail_bits / 8] |= (unsigned char)(1u << (7 - tail_bits % 8));
+    uint64_t val;
+    memcpy(&val, tail, 8);
+    x[complete_words % 7][complete_words / 7] ^= val;
+    int last = rate_words - 1;
+    x[last % 7][last / 7] ^= 1ULL << 56;
+}
+
 int CryptHash(int digest_len_bits, const unsigned char *msg, unsigned long long msg_len_bits, unsigned char *digest)
 {
 
@@ -46,8 +72,13 @@ int CryptHash(int digest_len_bits, const unsigned char *msg, unsigned long long 
     }
 
     // 2. 处理最后的消息碎片并添加填充
-    uint8_t last_block[265] = {0}; 
     int remaining_bits = msg_len_bits - processed_bits;
+    if (remaining_bits + 1 < rate_bits) {
+        pqf_qilin_final_fragment(x, msg, processed_bits, remaining_bits, rate_words);
+        Qilinf(x, R);
+        goto pqf_qilin_output;
+    }
+    uint8_t last_block[265] = {0};
     int remaining_bytes = (remaining_bits + 7) / 8;
     
     // 拷贝剩余字节
@@ -87,6 +118,7 @@ int CryptHash(int digest_len_bits, const unsigned char *msg, unsigned long long 
     }
     Qilinf(x,R);
 
+pqf_qilin_output:
     // 3. 输出阶段
     for (int i = 0; i < digest_len_bits / 64; i++) {
         uint64_t out_val = x[i % 7][i / 7];

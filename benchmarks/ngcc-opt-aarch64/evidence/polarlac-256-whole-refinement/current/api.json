@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "full_records": 30,
+  "cross_decapsulations": 60,
+  "implicit_rejection_and_mutated_sk_cases": 1318,
+  "null_or_length_failures": 25,
+  "exact_drng_state_bytes": 165,
+  "post_failure_draw_bytes": 64,
+  "byte_offsets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "limitations": [
+    "No induced bit_xof/allocation/DRNG internal failures; no unsupported overlapping KEM buffers.",
+    "ctypes harness and loaded ordinary modules are not sanitizer-instrumented."
+  ],
+  "library_sha256": "4c65a43cd682a5b02928dfc7210c3af4e6c9b972c5f210f7d72f0c71db129db9"
+}

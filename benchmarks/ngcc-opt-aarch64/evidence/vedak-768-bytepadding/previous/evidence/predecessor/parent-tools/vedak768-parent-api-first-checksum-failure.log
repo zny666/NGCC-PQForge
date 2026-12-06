@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r07/parent_vedak.py", line 130, in <module>
+    main()
+  File "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r07/parent_vedak.py", line 118, in main
+    assert json.loads(Path(filename).read_text())["public_case_fnv1a64"] == [r["public_case_fnv1a64"] for r in formal]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

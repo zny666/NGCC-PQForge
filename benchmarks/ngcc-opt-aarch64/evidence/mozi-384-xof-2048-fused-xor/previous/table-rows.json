@@ -1,0 +1,34 @@
+[
+  {
+    "category": "hash",
+    "candidate_id": "hash-20",
+    "algorithm": "Mozi Hash Function",
+    "parameter": "MOZI-384-XOF-2048",
+    "backend": "AArch64_Assembly",
+    "api": "reference",
+    "operation": "hash",
+    "samples": "90",
+    "mean_us": "0.385008",
+    "median_us": "0.381672",
+    "p95_us": "0.443839",
+    "stdev_us": "0.025954",
+    "min_us": "0.333332",
+    "max_us": "0.483398"
+  },
+  {
+    "category": "hash",
+    "candidate_id": "hash-20",
+    "algorithm": "Mozi Hash Function",
+    "parameter": "MOZI-384-XOF-2048",
+    "backend": "AArch64_Assembly",
+    "api": "reference",
+    "operation": "end_to_end",
+    "samples": "90",
+    "mean_us": "0.385008",
+    "median_us": "0.381672",
+    "p95_us": "0.443839",
+    "stdev_us": "0.025954",
+    "min_us": "0.333332",
+    "max_us": "0.483398"
+  }
+]

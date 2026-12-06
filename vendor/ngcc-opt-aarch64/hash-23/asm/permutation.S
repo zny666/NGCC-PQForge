@@ -12,6 +12,9 @@ SYM(pqf_qilin_permute):
     cmp w1, #0
     b.le L_qilin_ret
     sub sp, sp, #416
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    movi v30.16b, #0
+#endif
 #ifdef __APPLE__
     adrp x2, L_qilin_rc@PAGE
     add x2, x2, L_qilin_rc@PAGEOFF
@@ -42,47 +45,103 @@ L_qilin_round:
     eor v18.16b, v1.16b, v6.16b
     eor v19.16b, v6.16b, v3.16b
     eor v20.16b, v3.16b, v0.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v7.2d, v30.2d, #63
+#else
     shl v29.2d, v7.2d, #1
     sri v29.2d, v7.2d, #63
+#endif
     eor v21.16b, v0.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v5.2d, v30.2d, #25
+#else
     shl v29.2d, v5.2d, #39
     sri v29.2d, v5.2d, #25
+#endif
     eor v22.16b, v7.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v20.2d, v30.2d, #41
+#else
     shl v29.2d, v20.2d, #23
     sri v29.2d, v20.2d, #41
+#endif
     eor v23.16b, v18.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v17.2d, v30.2d, #46
+#else
     shl v29.2d, v17.2d, #18
     sri v29.2d, v17.2d, #46
+#endif
     eor v24.16b, v19.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v21.2d, v30.2d, #18
+#else
     shl v29.2d, v21.2d, #46
     sri v29.2d, v21.2d, #18
+#endif
     eor v25.16b, v22.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v23.2d, v30.2d, #10
+#else
     shl v29.2d, v23.2d, #54
     sri v29.2d, v23.2d, #10
+#endif
     eor v26.16b, v16.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v25.2d, v30.2d, #59
+#else
     shl v29.2d, v25.2d, #5
     sri v29.2d, v25.2d, #59
+#endif
     eor v27.16b, v24.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v26.2d, v30.2d, #49
+#else
     shl v29.2d, v26.2d, #15
     sri v29.2d, v26.2d, #49
+#endif
     eor v28.16b, v20.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v27.2d, v30.2d, #38
+#else
     shl v29.2d, v27.2d, #26
     sri v29.2d, v27.2d, #38
+#endif
     eor v2.16b, v17.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v28.2d, v30.2d, #31
+#else
     shl v29.2d, v28.2d, #33
     sri v29.2d, v28.2d, #31
+#endif
     eor v4.16b, v21.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v2.2d, v30.2d, #18
+#else
     shl v29.2d, v2.2d, #46
     sri v29.2d, v2.2d, #18
+#endif
     eor v1.16b, v19.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v4.2d, v30.2d, #20
+#else
     shl v29.2d, v4.2d, #44
     sri v29.2d, v4.2d, #20
+#endif
     eor v6.16b, v16.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v1.2d, v30.2d, #55
+#else
     shl v29.2d, v1.2d, #9
     sri v29.2d, v1.2d, #55
+#endif
     eor v3.16b, v26.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v6.2d, v30.2d, #34
+#else
     shl v29.2d, v6.2d, #30
     sri v29.2d, v6.2d, #34
+#endif
     eor v0.16b, v27.16b, v29.16b
     eor v5.16b, v28.16b, v6.16b
     eor v7.16b, v6.16b, v4.16b
@@ -90,11 +149,19 @@ L_qilin_round:
     eor v22.16b, v3.16b, v1.16b
     eor v23.16b, v1.16b, v2.16b
     eor v24.16b, v2.16b, v0.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v5.2d, v30.2d, #63
+#else
     shl v29.2d, v5.2d, #1
     sri v29.2d, v5.2d, #63
+#endif
     eor v25.16b, v0.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v28.2d, v30.2d, #25
+#else
     shl v29.2d, v28.2d, #39
     sri v29.2d, v28.2d, #25
+#endif
     eor v20.16b, v5.16b, v29.16b
     mov v29.16b, v7.16b
     add x17, sp, #0
@@ -137,47 +204,103 @@ L_qilin_round:
     eor v18.16b, v1.16b, v6.16b
     eor v19.16b, v6.16b, v3.16b
     eor v20.16b, v3.16b, v0.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v7.2d, v30.2d, #63
+#else
     shl v29.2d, v7.2d, #1
     sri v29.2d, v7.2d, #63
+#endif
     eor v21.16b, v0.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v5.2d, v30.2d, #25
+#else
     shl v29.2d, v5.2d, #39
     sri v29.2d, v5.2d, #25
+#endif
     eor v22.16b, v7.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v20.2d, v30.2d, #41
+#else
     shl v29.2d, v20.2d, #23
     sri v29.2d, v20.2d, #41
+#endif
     eor v23.16b, v18.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v17.2d, v30.2d, #46
+#else
     shl v29.2d, v17.2d, #18
     sri v29.2d, v17.2d, #46
+#endif
     eor v24.16b, v19.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v21.2d, v30.2d, #18
+#else
     shl v29.2d, v21.2d, #46
     sri v29.2d, v21.2d, #18
+#endif
     eor v25.16b, v22.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v23.2d, v30.2d, #10
+#else
     shl v29.2d, v23.2d, #54
     sri v29.2d, v23.2d, #10
+#endif
     eor v26.16b, v16.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v25.2d, v30.2d, #59
+#else
     shl v29.2d, v25.2d, #5
     sri v29.2d, v25.2d, #59
+#endif
     eor v27.16b, v24.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v26.2d, v30.2d, #49
+#else
     shl v29.2d, v26.2d, #15
     sri v29.2d, v26.2d, #49
+#endif
     eor v28.16b, v20.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v27.2d, v30.2d, #38
+#else
     shl v29.2d, v27.2d, #26
     sri v29.2d, v27.2d, #38
+#endif
     eor v2.16b, v17.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v28.2d, v30.2d, #31
+#else
     shl v29.2d, v28.2d, #33
     sri v29.2d, v28.2d, #31
+#endif
     eor v4.16b, v21.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v2.2d, v30.2d, #18
+#else
     shl v29.2d, v2.2d, #46
     sri v29.2d, v2.2d, #18
+#endif
     eor v1.16b, v19.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v4.2d, v30.2d, #20
+#else
     shl v29.2d, v4.2d, #44
     sri v29.2d, v4.2d, #20
+#endif
     eor v6.16b, v16.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v1.2d, v30.2d, #55
+#else
     shl v29.2d, v1.2d, #9
     sri v29.2d, v1.2d, #55
+#endif
     eor v3.16b, v26.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v6.2d, v30.2d, #34
+#else
     shl v29.2d, v6.2d, #30
     sri v29.2d, v6.2d, #34
+#endif
     eor v0.16b, v27.16b, v29.16b
     eor v5.16b, v28.16b, v6.16b
     eor v7.16b, v6.16b, v4.16b
@@ -185,11 +308,19 @@ L_qilin_round:
     eor v22.16b, v3.16b, v1.16b
     eor v23.16b, v1.16b, v2.16b
     eor v24.16b, v2.16b, v0.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v5.2d, v30.2d, #63
+#else
     shl v29.2d, v5.2d, #1
     sri v29.2d, v5.2d, #63
+#endif
     eor v25.16b, v0.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v28.2d, v30.2d, #25
+#else
     shl v29.2d, v28.2d, #39
     sri v29.2d, v28.2d, #25
+#endif
     eor v20.16b, v5.16b, v29.16b
     mov v29.16b, v7.16b
     add x17, sp, #16
@@ -232,47 +363,103 @@ L_qilin_round:
     eor v18.16b, v1.16b, v6.16b
     eor v19.16b, v6.16b, v3.16b
     eor v20.16b, v3.16b, v0.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v7.2d, v30.2d, #63
+#else
     shl v29.2d, v7.2d, #1
     sri v29.2d, v7.2d, #63
+#endif
     eor v21.16b, v0.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v5.2d, v30.2d, #25
+#else
     shl v29.2d, v5.2d, #39
     sri v29.2d, v5.2d, #25
+#endif
     eor v22.16b, v7.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v20.2d, v30.2d, #41
+#else
     shl v29.2d, v20.2d, #23
     sri v29.2d, v20.2d, #41
+#endif
     eor v23.16b, v18.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v17.2d, v30.2d, #46
+#else
     shl v29.2d, v17.2d, #18
     sri v29.2d, v17.2d, #46
+#endif
     eor v24.16b, v19.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v21.2d, v30.2d, #18
+#else
     shl v29.2d, v21.2d, #46
     sri v29.2d, v21.2d, #18
+#endif
     eor v25.16b, v22.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v23.2d, v30.2d, #10
+#else
     shl v29.2d, v23.2d, #54
     sri v29.2d, v23.2d, #10
+#endif
     eor v26.16b, v16.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v25.2d, v30.2d, #59
+#else
     shl v29.2d, v25.2d, #5
     sri v29.2d, v25.2d, #59
+#endif
     eor v27.16b, v24.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v26.2d, v30.2d, #49
+#else
     shl v29.2d, v26.2d, #15
     sri v29.2d, v26.2d, #49
+#endif
     eor v28.16b, v20.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v27.2d, v30.2d, #38
+#else
     shl v29.2d, v27.2d, #26
     sri v29.2d, v27.2d, #38
+#endif
     eor v2.16b, v17.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v28.2d, v30.2d, #31
+#else
     shl v29.2d, v28.2d, #33
     sri v29.2d, v28.2d, #31
+#endif
     eor v4.16b, v21.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v2.2d, v30.2d, #18
+#else
     shl v29.2d, v2.2d, #46
     sri v29.2d, v2.2d, #18
+#endif
     eor v1.16b, v19.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v4.2d, v30.2d, #20
+#else
     shl v29.2d, v4.2d, #44
     sri v29.2d, v4.2d, #20
+#endif
     eor v6.16b, v16.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v1.2d, v30.2d, #55
+#else
     shl v29.2d, v1.2d, #9
     sri v29.2d, v1.2d, #55
+#endif
     eor v3.16b, v26.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v6.2d, v30.2d, #34
+#else
     shl v29.2d, v6.2d, #30
     sri v29.2d, v6.2d, #34
+#endif
     eor v0.16b, v27.16b, v29.16b
     eor v5.16b, v28.16b, v6.16b
     eor v7.16b, v6.16b, v4.16b
@@ -280,11 +467,19 @@ L_qilin_round:
     eor v22.16b, v3.16b, v1.16b
     eor v23.16b, v1.16b, v2.16b
     eor v24.16b, v2.16b, v0.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v5.2d, v30.2d, #63
+#else
     shl v29.2d, v5.2d, #1
     sri v29.2d, v5.2d, #63
+#endif
     eor v25.16b, v0.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v28.2d, v30.2d, #25
+#else
     shl v29.2d, v28.2d, #39
     sri v29.2d, v28.2d, #25
+#endif
     eor v20.16b, v5.16b, v29.16b
     mov v29.16b, v7.16b
     add x17, sp, #32
@@ -320,47 +515,103 @@ L_qilin_round:
     eor v18.16b, v1.16b, v6.16b
     eor v19.16b, v6.16b, v3.16b
     eor v20.16b, v3.16b, v0.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v7.2d, v30.2d, #63
+#else
     shl v29.2d, v7.2d, #1
     sri v29.2d, v7.2d, #63
+#endif
     eor v21.16b, v0.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v5.2d, v30.2d, #25
+#else
     shl v29.2d, v5.2d, #39
     sri v29.2d, v5.2d, #25
+#endif
     eor v22.16b, v7.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v20.2d, v30.2d, #41
+#else
     shl v29.2d, v20.2d, #23
     sri v29.2d, v20.2d, #41
+#endif
     eor v23.16b, v18.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v17.2d, v30.2d, #46
+#else
     shl v29.2d, v17.2d, #18
     sri v29.2d, v17.2d, #46
+#endif
     eor v24.16b, v19.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v21.2d, v30.2d, #18
+#else
     shl v29.2d, v21.2d, #46
     sri v29.2d, v21.2d, #18
+#endif
     eor v25.16b, v22.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v23.2d, v30.2d, #10
+#else
     shl v29.2d, v23.2d, #54
     sri v29.2d, v23.2d, #10
+#endif
     eor v26.16b, v16.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v25.2d, v30.2d, #59
+#else
     shl v29.2d, v25.2d, #5
     sri v29.2d, v25.2d, #59
+#endif
     eor v27.16b, v24.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v26.2d, v30.2d, #49
+#else
     shl v29.2d, v26.2d, #15
     sri v29.2d, v26.2d, #49
+#endif
     eor v28.16b, v20.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v27.2d, v30.2d, #38
+#else
     shl v29.2d, v27.2d, #26
     sri v29.2d, v27.2d, #38
+#endif
     eor v2.16b, v17.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v28.2d, v30.2d, #31
+#else
     shl v29.2d, v28.2d, #33
     sri v29.2d, v28.2d, #31
+#endif
     eor v4.16b, v21.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v2.2d, v30.2d, #18
+#else
     shl v29.2d, v2.2d, #46
     sri v29.2d, v2.2d, #18
+#endif
     eor v1.16b, v19.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v4.2d, v30.2d, #20
+#else
     shl v29.2d, v4.2d, #44
     sri v29.2d, v4.2d, #20
+#endif
     eor v6.16b, v16.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v1.2d, v30.2d, #55
+#else
     shl v29.2d, v1.2d, #9
     sri v29.2d, v1.2d, #55
+#endif
     eor v3.16b, v26.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v6.2d, v30.2d, #34
+#else
     shl v29.2d, v6.2d, #30
     sri v29.2d, v6.2d, #34
+#endif
     eor v0.16b, v27.16b, v29.16b
     eor v5.16b, v28.16b, v6.16b
     eor v7.16b, v6.16b, v4.16b
@@ -368,11 +619,19 @@ L_qilin_round:
     eor v22.16b, v3.16b, v1.16b
     eor v23.16b, v1.16b, v2.16b
     eor v24.16b, v2.16b, v0.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v5.2d, v30.2d, #63
+#else
     shl v29.2d, v5.2d, #1
     sri v29.2d, v5.2d, #63
+#endif
     eor v25.16b, v0.16b, v29.16b
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_QILIN_FORCE_NEON)
+    xar v29.2d, v28.2d, v30.2d, #25
+#else
     shl v29.2d, v28.2d, #39
     sri v29.2d, v28.2d, #25
+#endif
     eor v20.16b, v5.16b, v29.16b
     mov v29.16b, v7.16b
     str d29, [sp, #48]

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "selected_parameter": "ReSolveD-alpha-256s",
+  "source_bytes_unchanged": true,
+  "other_parameter_overrides_unchanged": true,
+  "changed_scope": "Selected override reuses existing fields/AES/PRG/TCCR.",
+  "component_proof_sha256": "d40f6c1cffd7d79b5597783830723cd825bdf6d8de30fc596186debe30dc6bcb",
+  "completed_audit_sha256": "754093996e6c993ed06535ab3bc023e9ad8c8030b1402b8605f7cf61c355fdb4",
+  "interface_sha256": "4b3f436ca728051367f22491bb7b9b8ba36d828eb6f09f6aae742d8f2e72c7a9",
+  "helper_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/parent_signature_api.py": "c986891d44484210e00ca03e67978e344a4f75ff48cc62d42168b955532d2c78",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r03/parent_kem_api.py": "161f187000e5de3ef9f3cb63cf2756b560bf200e81e2ac2eb9255ef3b6511ba6",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/next_resolved_s_verify.py": "b5cad05f88074a688c7b6d7a8f2b3e8c2ef5904e380f7d8e478653952ff5fbf0",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/next_resolved_s_bound_verify.py": "7e57e9d271e1e2e279a2ed6d7a6130f4ec01cc01c2d5bfbee36a08c7d4e15cff"
+  },
+  "verifier_sha256": "7e57e9d271e1e2e279a2ed6d7a6130f4ec01cc01c2d5bfbee36a08c7d4e15cff",
+  "checksum_replay": "Runner flips message byte zero before public checksum; corrected verifier checks rejection and records exact checksum message.",
+  "full_api_acceptance_pending": true
+}

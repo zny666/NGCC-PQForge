@@ -1,0 +1,228 @@
+{
+  "candidate_id": "hash-09",
+  "parameter": "Eijen-256",
+  "workflow": "hash-direct-blocks",
+  "state": "RELEASED",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "mean_us": 0.15706380208333334,
+          "median_us": 0.156087890625,
+          "p95_us": 0.15904804687500002,
+          "stdev_us": 0.0052236776289367485,
+          "min_us": 0.1536484375,
+          "max_us": 0.18912890625,
+          "samples": 90
+        },
+        "end_to_end": {
+          "mean_us": 0.15706380208333334,
+          "median_us": 0.156087890625,
+          "p95_us": 0.15904804687500002,
+          "stdev_us": 0.0052236776289367485,
+          "min_us": 0.1536484375,
+          "max_us": 0.18912890625,
+          "samples": 90
+        }
+      },
+      "current": {
+        "hash": {
+          "mean_us": 0.14565811631944445,
+          "median_us": 0.1446953125,
+          "p95_us": 0.14825019531249997,
+          "stdev_us": 0.006222489660447254,
+          "min_us": 0.14111328125,
+          "max_us": 0.18001171875,
+          "samples": 90
+        },
+        "end_to_end": {
+          "mean_us": 0.14565811631944445,
+          "median_us": 0.1446953125,
+          "p95_us": 0.14825019531249997,
+          "stdev_us": 0.006222489660447254,
+          "min_us": 0.14111328125,
+          "max_us": 0.18001171875,
+          "samples": 90
+        }
+      },
+      "candidate": {
+        "hash": {
+          "mean_us": 0.13957447916666665,
+          "median_us": 0.137859375,
+          "p95_us": 0.1404541015625,
+          "stdev_us": 0.009898562515976891,
+          "min_us": 0.1349296875,
+          "max_us": 0.217609375,
+          "samples": 90
+        },
+        "end_to_end": {
+          "mean_us": 0.13957447916666665,
+          "median_us": 0.137859375,
+          "p95_us": 0.1404541015625,
+          "stdev_us": 0.009898562515976891,
+          "min_us": 0.1349296875,
+          "max_us": 0.217609375,
+          "samples": 90
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 11.135170984455966,
+        "median": 11.678366305041477
+      },
+      "incremental_reduction_percent": {
+        "mean": 4.176655106149873,
+        "median": 4.724366934830737
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "mean_us": 0.15985243055555554,
+          "median_us": 0.16015625,
+          "p95_us": 0.1662109375,
+          "stdev_us": 0.003667557085795271,
+          "min_us": 0.15234375,
+          "max_us": 0.171875,
+          "samples": 90
+        },
+        "end_to_end": {
+          "mean_us": 0.15985243055555554,
+          "median_us": 0.16015625,
+          "p95_us": 0.1662109375,
+          "stdev_us": 0.003667557085795271,
+          "min_us": 0.15234375,
+          "max_us": 0.171875,
+          "samples": 90
+        }
+      },
+      "current": {
+        "hash": {
+          "mean_us": 0.14839409722222222,
+          "median_us": 0.1484375,
+          "p95_us": 0.1583984375,
+          "stdev_us": 0.005220936588710391,
+          "min_us": 0.140625,
+          "max_us": 0.171875,
+          "samples": 90
+        },
+        "end_to_end": {
+          "mean_us": 0.14839409722222222,
+          "median_us": 0.1484375,
+          "p95_us": 0.1583984375,
+          "stdev_us": 0.005220936588710391,
+          "min_us": 0.140625,
+          "max_us": 0.171875,
+          "samples": 90
+        }
+      },
+      "candidate": {
+        "hash": {
+          "mean_us": 0.14197048611111113,
+          "median_us": 0.140625,
+          "p95_us": 0.1466796875,
+          "stdev_us": 0.005976306068452467,
+          "min_us": 0.13671875,
+          "max_us": 0.17578125,
+          "samples": 90
+        },
+        "end_to_end": {
+          "mean_us": 0.14197048611111113,
+          "median_us": 0.140625,
+          "p95_us": 0.1466796875,
+          "stdev_us": 0.005976306068452467,
+          "min_us": 0.13671875,
+          "max_us": 0.17578125,
+          "samples": 90
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 11.186532717893005,
+        "median": 12.195121951219512
+      },
+      "incremental_reduction_percent": {
+        "mean": 4.3287510968119225,
+        "median": 5.263157894736848
+      }
+    }
+  },
+  "replaced_rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-09",
+      "algorithm": "Eijen Hash Function",
+      "parameter": "Eijen-256",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.151159",
+      "median_us": "0.151855",
+      "p95_us": "0.155306",
+      "stdev_us": "0.006148",
+      "min_us": "0.131184",
+      "max_us": "0.179527"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-09",
+      "algorithm": "Eijen Hash Function",
+      "parameter": "Eijen-256",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.151159",
+      "median_us": "0.151855",
+      "p95_us": "0.155306",
+      "stdev_us": "0.006148",
+      "min_us": "0.131184",
+      "max_us": "0.179527"
+    }
+  ],
+  "staged_source_sha256": {
+    "vendor/ngcc-opt-aarch64/hash-09/glue/Eijen-256/eijen_ref.c": "7ee982e5fc087f11ae1e45826770f6b30465c3b2bb632aec48fcec2fac94c4bc"
+  },
+  "comparison_scope": "\u53c2\u8003\u5b9e\u73b0\u2192\u5f53\u524d\u4f18\u5316\u5b9e\u73b0\uff08\u540c\u6279\u6d4b\u91cf\uff09",
+  "cache_only_identities": {
+    "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/hash-09/lib/libEijen-256.so": "e84eaee55171ad0f3f4b737e8c3e6908f5a5b6fe546c123bb55d995831f1d9a1",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/eijen-direct-r82/current/Eijen-256/build/modules/hash-09/lib/libEijen-256.so": "70ddac4fad44327cbb095160eb8a8778b5402f4652fcf61a1a3aec83d22ae9d2",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/eijen-direct-r82/candidate/Eijen-256/build/modules/hash-09/lib/libEijen-256.so": "657488fc3448ae9207d2b50498ab616de7b3ce169104f30ac564f927c2ea1ee3",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/eijen-direct-r82/parent/Eijen-256/build/modules/hash-09/lib/libEijen-256.so": "657488fc3448ae9207d2b50498ab616de7b3ce169104f30ac564f927c2ea1ee3"
+  },
+  "rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-09",
+      "algorithm": "Eijen Hash Function",
+      "parameter": "Eijen-256",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.139574",
+      "median_us": "0.137859",
+      "p95_us": "0.140454",
+      "stdev_us": "0.009899",
+      "min_us": "0.134930",
+      "max_us": "0.217609"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-09",
+      "algorithm": "Eijen Hash Function",
+      "parameter": "Eijen-256",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.139574",
+      "median_us": "0.137859",
+      "p95_us": "0.140454",
+      "stdev_us": "0.009899",
+      "min_us": "0.134930",
+      "max_us": "0.217609"
+    }
+  ],
+  "published_table_sha256": "1c2eaba93a0c2ec0e5aabf840df5692598047e9ab05493044f4e808ff8301d8e"
+}

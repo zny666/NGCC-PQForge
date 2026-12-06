@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "compression_only": true,
+  "current_control": "r98 fused tables",
+  "stats": {
+    "wall_ns": {
+      "current": {
+        "mean": 578.0924479166666,
+        "median": 575.3173828125
+      },
+      "candidate": {
+        "mean": 576.2179904513889,
+        "median": 568.84765625
+      }
+    },
+    "cpu_ns": {
+      "current": {
+        "mean": 577.5851779513889,
+        "median": 575.439453125
+      },
+      "candidate": {
+        "mean": 575.6591796875,
+        "median": 568.84765625
+      }
+    }
+  },
+  "reduction_percent": {
+    "wall_ns": {
+      "mean": 0.3242487377292158,
+      "median": 1.1245491194568191
+    },
+    "cpu_ns": {
+      "mean": 0.33345700987690297,
+      "median": 1.1455239711497645
+    }
+  }
+}

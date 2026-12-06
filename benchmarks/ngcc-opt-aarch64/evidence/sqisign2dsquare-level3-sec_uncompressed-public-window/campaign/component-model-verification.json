@@ -1,0 +1,1723 @@
+{
+  "status": "PASS",
+  "profile": "3-sec",
+  "cases": 240,
+  "scalar_inputs": 24,
+  "operations": [
+    "exp",
+    "inv",
+    "square",
+    "sqrt",
+    "half"
+  ],
+  "exact_reference_and_integer_parity": true,
+  "end_page_guarded": true,
+  "records": [
+    {
+      "op": "exp",
+      "case": 0,
+      "alias": "separate",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 0,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 0,
+      "alias": "separate",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 0,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "square",
+      "case": 0,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 0,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 0,
+      "alias": "separate",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 0,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "half",
+      "case": 0,
+      "alias": "separate",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "half",
+      "case": 0,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 1,
+      "alias": "separate",
+      "guarded": true,
+      "output": "9302608a8a40320000000000000000000000000000000000000000000000000000ff41db80a1dc25a250eae0539fbb56b5cb96f8be3edce53a0998d256a61ed15201000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 1,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "9302608a8a40320000000000000000000000000000000000000000000000000000ff41db80a1dc25a250eae0539fbb56b5cb96f8be3edce53a0998d256a61ed15201000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 1,
+      "alias": "separate",
+      "guarded": true,
+      "output": "9302608a8a40320000000000000000000000000000000000000000000000000000ff41db80a1dc25a250eae0539fbb56b5cb96f8be3edce53a0998d256a61ed15201000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 1,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "9302608a8a40320000000000000000000000000000000000000000000000000000ff41db80a1dc25a250eae0539fbb56b5cb96f8be3edce53a0998d256a61ed15201000000000000"
+    },
+    {
+      "op": "square",
+      "case": 1,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 1,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 1,
+      "alias": "separate",
+      "guarded": true,
+      "output": "6cfd9f7575bfcdffffffffffffffffffffffffffffffffffffffffffffffffffff9b33b76990241ec7f02e906d25a0ee6063dfd03749a8124a144fcf1fc8c753c503000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 1,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "6cfd9f7575bfcdffffffffffffffffffffffffffffffffffffffffffffffffffff9b33b76990241ec7f02e906d25a0ee6063dfd03749a8124a144fcf1fc8c753c503000000000000"
+    },
+    {
+      "op": "half",
+      "case": 1,
+      "alias": "separate",
+      "guarded": true,
+      "output": "490130454520190000000000000000000000000000000000000000000000000000cddbb6b5e9eeb405c901a90ab20bce657d06e15a6330ef5f933fba668a027b3503000000000000"
+    },
+    {
+      "op": "half",
+      "case": 1,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "490130454520190000000000000000000000000000000000000000000000000000cddbb6b5e9eeb405c901a90ab20bce657d06e15a6330ef5f933fba668a027b3503000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 2,
+      "alias": "separate",
+      "guarded": true,
+      "output": "a20bd76457edf505c0ed4b69911f19097911d579f2cff4a189775730719c176cd71043ec78ca4c0f7a67f6a246c366b9c3ef0900aa092c3ae9b5f5466afaf6c78001000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 2,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "a20bd76457edf505c0ed4b69911f19097911d579f2cff4a189775730719c176cd71043ec78ca4c0f7a67f6a246c366b9c3ef0900aa092c3ae9b5f5466afaf6c78001000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 2,
+      "alias": "separate",
+      "guarded": true,
+      "output": "490130454520190000000000000000000000000000000000000000000000000000cddbb6b5e9eeb405c901a90ab20bce657d06e15a6330ef5f933fba668a027b3503000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 2,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "490130454520190000000000000000000000000000000000000000000000000000cddbb6b5e9eeb405c901a90ab20bce657d06e15a6330ef5f933fba668a027b3503000000000000"
+    },
+    {
+      "op": "square",
+      "case": 2,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 2,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 2,
+      "alias": "separate",
+      "guarded": true,
+      "output": "bbe85136512514f47f24682dddc0cded0ddd550c1b6016bcec10519f1dc7d0275179efb9f89c672575722c2b343e8ed28e4f62c9a2742c84b2b1fb13a279f8941602000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 2,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "bbe85136512514f47f24682dddc0cded0ddd550c1b6016bcec10519f1dc7d0275179efb9f89c672575722c2b343e8ed28e4f62c9a2742c84b2b1fb13a279f8941602000000000000"
+    },
+    {
+      "op": "half",
+      "case": 2,
+      "alias": "separate",
+      "guarded": true,
+      "output": "9302608a8a40320000000000000000000000000000000000000000000000000000ff41db80a1dc25a250eae0539fbb56b5cb96f8be3edce53a0998d256a61ed15201000000000000"
+    },
+    {
+      "op": "half",
+      "case": 2,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "9302608a8a40320000000000000000000000000000000000000000000000000000ff41db80a1dc25a250eae0539fbb56b5cb96f8be3edce53a0998d256a61ed15201000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 3,
+      "alias": "separate",
+      "guarded": true,
+      "output": "d806a4e642e63ff06483a0f2e901674bc80da40fc9a115f6ea46ef092c817edb16d9616754af7a51a93d2e6f41b2c59c59f6cb14959d9b21706a3f8fd75e42dc9e00000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 3,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "d806a4e642e63ff06483a0f2e901674bc80da40fc9a115f6ea46ef092c817edb16d9616754af7a51a93d2e6f41b2c59c59f6cb14959d9b21706a3f8fd75e42dc9e00000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 3,
+      "alias": "separate",
+      "guarded": true,
+      "output": "315675838315665555555555555555555555555555555555555555555555555555aac0f32a8b49b7e01a4ea0c6df93c791eedc52ea14f4a11303889bc78c5ff07000000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 3,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "315675838315665555555555555555555555555555555555555555555555555555aac0f32a8b49b7e01a4ea0c6df93c791eedc52ea14f4a11303889bc78c5ff07000000000000000"
+    },
+    {
+      "op": "square",
+      "case": 3,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 3,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 3,
+      "alias": "separate",
+      "guarded": true,
+      "output": "8814ecb3c8b2bfd02e8ae1d7bd0535e25829ec2e5be540e2c0d4cd1d84837b92448b2536fd0d70f4fbb88a4dc41651d60ce3633ebfd8d264503fbead861cc794dc01000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 3,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "8814ecb3c8b2bfd02e8ae1d7bd0535e25829ec2e5be540e2c0d4cd1d84837b92448b2536fd0d70f4fbb88a4dc41651d60ce3633ebfd8d264503fbead861cc794dc01000000000000"
+    },
+    {
+      "op": "half",
+      "case": 3,
+      "alias": "separate",
+      "guarded": true,
+      "output": "dc0390cfcf604b0000000000000000000000000000000000000000000000000000cc1d92368bcbdaa719ec895e51c7241b499dd919a20cd59a9cd78cbd30214c8804000000000000"
+    },
+    {
+      "op": "half",
+      "case": 3,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "dc0390cfcf604b0000000000000000000000000000000000000000000000000000cc1d92368bcbdaa719ec895e51c7241b499dd919a20cd59a9cd78cbd30214c8804000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 4,
+      "alias": "separate",
+      "guarded": true,
+      "output": "6cfd9f7575bfcdffffffffffffffffffffffffffffffffffffffffffffffffffff9b33b76990241ec7f02e906d25a0ee6063dfd03749a8124a144fcf1fc8c753c503000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 4,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "6cfd9f7575bfcdffffffffffffffffffffffffffffffffffffffffffffffffffff9b33b76990241ec7f02e906d25a0ee6063dfd03749a8124a144fcf1fc8c753c503000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 4,
+      "alias": "separate",
+      "guarded": true,
+      "output": "6cfd9f7575bfcdffffffffffffffffffffffffffffffffffffffffffffffffffff9b33b76990241ec7f02e906d25a0ee6063dfd03749a8124a144fcf1fc8c753c503000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 4,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "6cfd9f7575bfcdffffffffffffffffffffffffffffffffffffffffffffffffffff9b33b76990241ec7f02e906d25a0ee6063dfd03749a8124a144fcf1fc8c753c503000000000000"
+    },
+    {
+      "op": "square",
+      "case": 4,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 4,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 4,
+      "alias": "separate",
+      "guarded": true,
+      "output": "6cfd9f7575bfcdffffffffffffffffffffffffffffffffffffffffffffffffffff9b33b76990241ec7f02e906d25a0ee6063dfd03749a8124a144fcf1fc8c753c503000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 4,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "6cfd9f7575bfcdffffffffffffffffffffffffffffffffffffffffffffffffffff9b33b76990241ec7f02e906d25a0ee6063dfd03749a8124a144fcf1fc8c753c503000000000000"
+    },
+    {
+      "op": "half",
+      "case": 4,
+      "alias": "separate",
+      "guarded": true,
+      "output": "b6fecfbabadfe6ffffffffffffffffffffffffffffffffffffffffffffffffffffcd99db3448128f637817c8b6125077b0b16fe89b245409258aa7e70fe4e3a9e201000000000000"
+    },
+    {
+      "op": "half",
+      "case": 4,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "b6fecfbabadfe6ffffffffffffffffffffffffffffffffffffffffffffffffffffcd99db3448128f637817c8b6125077b0b16fe89b245409258aa7e70fe4e3a9e201000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 5,
+      "alias": "separate",
+      "guarded": true,
+      "output": "5df4289ba8120afa3f12b4966ee0e6f686ee2a860d300b5e7688a8cf8e63e893288a32a67167b434efd922ce7a01f58b523f6cc94c7e58be9b67f15a0c74ef5c9703000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 5,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "5df4289ba8120afa3f12b4966ee0e6f686ee2a860d300b5e7688a8cf8e63e893288a32a67167b434efd922ce7a01f58b523f6cc94c7e58be9b67f15a0c74ef5c9703000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 5,
+      "alias": "separate",
+      "guarded": true,
+      "output": "b6fecfbabadfe6ffffffffffffffffffffffffffffffffffffffffffffffffffffcd99db3448128f637817c8b6125077b0b16fe89b245409258aa7e70fe4e3a9e201000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 5,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "b6fecfbabadfe6ffffffffffffffffffffffffffffffffffffffffffffffffffffcd99db3448128f637817c8b6125077b0b16fe89b245409258aa7e70fe4e3a9e201000000000000"
+    },
+    {
+      "op": "square",
+      "case": 5,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 5,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 5,
+      "alias": "separate",
+      "guarded": true,
+      "output": "bbe85136512514f47f24682dddc0cded0ddd550c1b6016bcec10519f1dc7d0275179efb9f89c672575722c2b343e8ed28e4f62c9a2742c84b2b1fb13a279f8941602000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 5,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "bbe85136512514f47f24682dddc0cded0ddd550c1b6016bcec10519f1dc7d0275179efb9f89c672575722c2b343e8ed28e4f62c9a2742c84b2b1fb13a279f8941602000000000000"
+    },
+    {
+      "op": "half",
+      "case": 5,
+      "alias": "separate",
+      "guarded": true,
+      "output": "6cfd9f7575bfcdffffffffffffffffffffffffffffffffffffffffffffffffffff9b33b76990241ec7f02e906d25a0ee6063dfd03749a8124a144fcf1fc8c753c503000000000000"
+    },
+    {
+      "op": "half",
+      "case": 5,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "6cfd9f7575bfcdffffffffffffffffffffffffffffffffffffffffffffffffffff9b33b76990241ec7f02e906d25a0ee6063dfd03749a8124a144fcf1fc8c753c503000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 6,
+      "alias": "separate",
+      "guarded": true,
+      "output": "bbe85136512514f47f24682dddc0cded0ddd550c1b6016bcec10519f1dc7d0275179efb9f89c672575722c2b343e8ed28e4f62c9a2742c84b2b1fb13a279f8941602000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 6,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "bbe85136512514f47f24682dddc0cded0ddd550c1b6016bcec10519f1dc7d0275179efb9f89c672575722c2b343e8ed28e4f62c9a2742c84b2b1fb13a279f8941602000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 6,
+      "alias": "separate",
+      "guarded": true,
+      "output": "d9fa3febea7e9bffffffffffffffffffffffffffffffffffffffffffffffffffff9cf1dbe8ee47f824a044af1986e497ab9748d8780acc2c0f0bb7fcc821a9827202000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 6,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "d9fa3febea7e9bffffffffffffffffffffffffffffffffffffffffffffffffffff9cf1dbe8ee47f824a044af1986e497ab9748d8780acc2c0f0bb7fcc821a9827202000000000000"
+    },
+    {
+      "op": "square",
+      "case": 6,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 6,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 6,
+      "alias": "separate",
+      "guarded": true,
+      "output": "5df4289ba8120afa3f12b4966ee0e6f686ee2a860d300b5e7688a8cf8e63e893288a32a67167b434efd922ce7a01f58b523f6cc94c7e58be9b67f15a0c74ef5c9703000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 6,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "5df4289ba8120afa3f12b4966ee0e6f686ee2a860d300b5e7688a8cf8e63e893288a32a67167b434efd922ce7a01f58b523f6cc94c7e58be9b67f15a0c74ef5c9703000000000000"
+    },
+    {
+      "op": "half",
+      "case": 6,
+      "alias": "separate",
+      "guarded": true,
+      "output": "5bff675ddd6ff3ffffffffffffffffffffffffffffffffffffffffffffffffffffe6cc6d1a2489c731bc0b645b09a83bd8d837f44d12aa8412c5d3f307f2f154f100000000000000"
+    },
+    {
+      "op": "half",
+      "case": 6,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "5bff675ddd6ff3ffffffffffffffffffffffffffffffffffffffffffffffffffffe6cc6d1a2489c731bc0b645b09a83bd8d837f44d12aa8412c5d3f307f2f154f100000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 7,
+      "alias": "separate",
+      "guarded": true,
+      "output": "4417aec9aedaeb0b80db97d2223f3212f222aaf3e49fe94313efae60e2382fd8ae2186d8f194991ef4ceec458d86cd7287df130054135874d26beb8dd4f4ed8f0103000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 7,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "4417aec9aedaeb0b80db97d2223f3212f222aaf3e49fe94313efae60e2382fd8ae2186d8f194991ef4ceec458d86cd7287df130054135874d26beb8dd4f4ed8f0103000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 7,
+      "alias": "separate",
+      "guarded": true,
+      "output": "2605c0141581640000000000000000000000000000000000000000000000000000fe83b60143b94b44a1d4c1a73e77ad6a972df17d7db8cb751230a5ad4c3da2a502000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 7,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "2605c0141581640000000000000000000000000000000000000000000000000000fe83b60143b94b44a1d4c1a73e77ad6a972df17d7db8cb751230a5ad4c3da2a502000000000000"
+    },
+    {
+      "op": "square",
+      "case": 7,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 7,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 7,
+      "alias": "separate",
+      "guarded": true,
+      "output": "5df4289ba8120afa3f12b4966ee0e6f686ee2a860d300b5e7688a8cf8e63e893288a32a67167b434efd922ce7a01f58b523f6cc94c7e58be9b67f15a0c74ef5c9703000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 7,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "5df4289ba8120afa3f12b4966ee0e6f686ee2a860d300b5e7688a8cf8e63e893288a32a67167b434efd922ce7a01f58b523f6cc94c7e58be9b67f15a0c74ef5c9703000000000000"
+    },
+    {
+      "op": "half",
+      "case": 7,
+      "alias": "separate",
+      "guarded": true,
+      "output": "a40098a222900c0000000000000000000000000000000000000000000000000000b4a824d00d787c37850d0d66bbb3093e563ed5a875da73725813ae6e7cf4cf2604000000000000"
+    },
+    {
+      "op": "half",
+      "case": 7,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "a40098a222900c0000000000000000000000000000000000000000000000000000b4a824d00d787c37850d0d66bbb3093e563ed5a875da73725813ae6e7cf4cf2604000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 8,
+      "alias": "separate",
+      "guarded": true,
+      "output": "4fda2b3a1a99f075257c3493768ece1fba7dd8387667a1f8faca03eec99cc963c3ebcfec9692e3e34df82d8e469f54793109564e95cd8c0bfd178eecb75a00dbdc00000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 8,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "4fda2b3a1a99f075257c3493768ece1fba7dd8387667a1f8faca03eec99cc963c3ebcfec9692e3e34df82d8e469f54793109564e95cd8c0bfd178eecb75a00dbdc00000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 8,
+      "alias": "separate",
+      "guarded": true,
+      "output": "afc1f1b69d72847da4185865df20bd2b4f094d487eae6ba6778319a6f3a22b249051de100a17a2bafc4299f6e7aa7a1c1d5757d066fb8af41ccc379dae0acec8f201000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 8,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "afc1f1b69d72847da4185865df20bd2b4f094d487eae6ba6778319a6f3a22b249051de100a17a2bafc4299f6e7aa7a1c1d5757d066fb8af41ccc379dae0acec8f201000000000000"
+    },
+    {
+      "op": "square",
+      "case": 8,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 8,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 8,
+      "alias": "separate",
+      "guarded": true,
+      "output": "95c7ff23923325a101938dc6544152d3f246345a1959bd84106bb102e3edaeed7b885ba76401956d5a6eab2fd4a6e6b5f52534bccc9b2974950dc720bd1b38fb0904000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 8,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "95c7ff23923325a101938dc6544152d3f246345a1959bd84106bb102e3edaeed7b885ba76401956d5a6eab2fd4a6e6b5f52534bccc9b2974950dc720bd1b38fb0904000000000000"
+    },
+    {
+      "op": "half",
+      "case": 8,
+      "alias": "separate",
+      "guarded": true,
+      "output": "6926b5d27c8503205d645d643837b7a09c0a7602d7ddfb63e2e337fec299bf9cec877a512a9b9dac2ee7c846b7f44ab0d6f2c595f61d4d22f89d9c9e1d89be0dfc00000000000000"
+    },
+    {
+      "op": "half",
+      "case": 8,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "6926b5d27c8503205d645d643837b7a09c0a7602d7ddfb63e2e337fec299bf9cec877a512a9b9dac2ee7c846b7f44ab0d6f2c595f61d4d22f89d9c9e1d89be0dfc00000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 9,
+      "alias": "separate",
+      "guarded": true,
+      "output": "e086eb5ddbaca7079b6fbe4a3bdd178c14148dde518faf612da26f07b7a27431fc8e84644586fc62cfca0317026665e30fc4830b091e70f08bdaa3fcefd305d0f904000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 9,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "e086eb5ddbaca7079b6fbe4a3bdd178c14148dde518faf612da26f07b7a27431fc8e84644586fc62cfca0317026665e30fc4830b091e70f08bdaa3fcefd305d0f904000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 9,
+      "alias": "separate",
+      "guarded": true,
+      "output": "af620ef8f3f5d136c9b42f2bdea3f7789abcf602456ce0a47d68e4a736af8ead622b7b4f5f5c8393dd4082ef9abc39cc35a65bb09fc6cca2a4e21cdacc606cfef504000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 9,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "af620ef8f3f5d136c9b42f2bdea3f7789abcf602456ce0a47d68e4a736af8ead622b7b4f5f5c8393dd4082ef9abc39cc35a65bb09fc6cca2a4e21cdacc606cfef504000000000000"
+    },
+    {
+      "op": "square",
+      "case": 9,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 9,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 9,
+      "alias": "separate",
+      "guarded": true,
+      "output": "243fbd120bc6b5adc2d08caec72929e4ef7d551c7357bebc630d0f9eb84664b7298b061461de1f44e3d8a4374c7c5eef59bda556c6e4c1f1e66b7aec18867f6b3b01000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 9,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "243fbd120bc6b5adc2d08caec72929e4ef7d551c7357bebc630d0f9eb84664b7298b061461de1f44e3d8a4374c7c5eef59bda556c6e4c1f1e66b7aec18867f6b3b01000000000000"
+    },
+    {
+      "op": "half",
+      "case": 9,
+      "alias": "separate",
+      "guarded": true,
+      "output": "c4ede979d55459bdbd1fd4e672a9638d45347d793808011944a16097e680478abe967c067a0bfa4cb1dfe8d949d526aaadc0c659dc6b09836eb86ecd26645b654904000000000000"
+    },
+    {
+      "op": "half",
+      "case": 9,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "c4ede979d55459bdbd1fd4e672a9638d45347d793808011944a16097e680478abe967c067a0bfa4cb1dfe8d949d526aaadc0c659dc6b09836eb86ecd26645b654904000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 10,
+      "alias": "separate",
+      "guarded": true,
+      "output": "9a677e949ebfe31167f62d226feca92c01479a1d28604f2667b78823c776488e4d423e490312bbe8b859a0a3e953a1d83f46a27d4c6da44ac48f2228c39464530f05000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 10,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "9a677e949ebfe31167f62d226feca92c01479a1d28604f2667b78823c776488e4d423e490312bbe8b859a0a3e953a1d83f46a27d4c6da44ac48f2228c39464530f05000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 10,
+      "alias": "separate",
+      "guarded": true,
+      "output": "1dd748e616727f77c0ca03380b152d6b34b0e7a2213e68b520cacf6690dc25bd120370bbba2fe3d280e592b567f96b9432d4032b9e840367668620f9ea6129515600000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 10,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "1dd748e616727f77c0ca03380b152d6b34b0e7a2213e68b520cacf6690dc25bd120370bbba2fe3d280e592b567f96b9432d4032b9e840367668620f9ea6129515600000000000000"
+    },
+    {
+      "op": "square",
+      "case": 10,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 10,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 10,
+      "alias": "separate",
+      "guarded": true,
+      "output": "87e88bbefe06752801e463402b7471fde33ff630c84c8a90388edc09a2b654d509599cd6673f2d676412c2537fe1714fe32da7593a356d2a75e3900dba372ac40b03000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 10,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "87e88bbefe06752801e463402b7471fde33ff630c84c8a90388edc09a2b654d509599cd6673f2d676412c2537fe1714fe32da7593a356d2a75e3900dba372ac40b03000000000000"
+    },
+    {
+      "op": "half",
+      "case": 10,
+      "alias": "separate",
+      "guarded": true,
+      "output": "e5355bcb91ddc31d0697e65a2e6a22b0d819f9bef1b3d29d412db458f77cae4c9919f05ab0f6501db516762ea77df1d559eb9a931d17376a55a1bc8763e6008e8003000000000000"
+    },
+    {
+      "op": "half",
+      "case": 10,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "e5355bcb91ddc31d0697e65a2e6a22b0d819f9bef1b3d29d412db458f77cae4c9919f05ab0f6501db516762ea77df1d559eb9a931d17376a55a1bc8763e6008e8003000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 11,
+      "alias": "separate",
+      "guarded": true,
+      "output": "cd9779e6188398b7de06f962e7fa1d1348aaf7ce7280275ac2a2adaa4325c089ea1438d1669268922aba00b321d83e58dcf59b815bd7f66be820104ced5ce688ce04000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 11,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "cd9779e6188398b7de06f962e7fa1d1348aaf7ce7280275ac2a2adaa4325c089ea1438d1669268922aba00b321d83e58dcf59b815bd7f66be820104ced5ce688ce04000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 11,
+      "alias": "separate",
+      "guarded": true,
+      "output": "ef6155e0097aba72bc0f68c417139edb3b098e796c6bc2a66bd591baf77e0d37aa751d366c4233b5d741d717f9a8b49c618dad7db56c9ca30c19604b199f17153402000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 11,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "ef6155e0097aba72bc0f68c417139edb3b098e796c6bc2a66bd591baf77e0d37aa751d366c4233b5d741d717f9a8b49c618dad7db56c9ca30c19604b199f17153402000000000000"
+    },
+    {
+      "op": "square",
+      "case": 11,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 11,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 11,
+      "alias": "separate",
+      "guarded": true,
+      "output": "0545a0015d560abdd62e5d755980174abf1526d8a504afd38b054e21660e31ea7416e9fbc49bd836ed606d00949981f3c72d24d1a9835b52738fe0c50b3a70883503000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 11,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "0545a0015d560abdd62e5d755980174abf1526d8a504afd38b054e21660e31ea7416e9fbc49bd836ed606d00949981f3c72d24d1a9835b52738fe0c50b3a70883503000000000000"
+    },
+    {
+      "op": "half",
+      "case": 11,
+      "alias": "separate",
+      "guarded": true,
+      "output": "5e93a133c658c6e948962551d6735eee9dd44ca98d9830e2e9083de52f0b2f9b0e5cfab29dce68cfa1df1b3ca137adef1b3389dc8a24e5f2a65e01374f28c6d15704000000000000"
+    },
+    {
+      "op": "half",
+      "case": 11,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "5e93a133c658c6e948962551d6735eee9dd44ca98d9830e2e9083de52f0b2f9b0e5cfab29dce68cfa1df1b3ca137adef1b3389dc8a24e5f2a65e01374f28c6d15704000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 12,
+      "alias": "separate",
+      "guarded": true,
+      "output": "03077bd0d4b4e3d92096849219e9e9295c016ff2626d071c95f2b833a86f89bb9dff9e955aa21933371b34698ee085a893a29645f312b28cff87cc90b478b7a76402000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 12,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "03077bd0d4b4e3d92096849219e9e9295c016ff2626d071c95f2b833a86f89bb9dff9e955aa21933371b34698ee085a893a29645f312b28cff87cc90b478b7a76402000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 12,
+      "alias": "separate",
+      "guarded": true,
+      "output": "573b6fbc02bb4c4a41c2fb0872a597be0d49189442e1c91bed30ecb138985c85645e30440e3a2aa6ed2185d991eb9a6e65e0450df3bdae674865f641ca0320640b01000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 12,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "573b6fbc02bb4c4a41c2fb0872a597be0d49189442e1c91bed30ecb138985c85645e30440e3a2aa6ed2185d991eb9a6e65e0450df3bdae674865f641ca0320640b01000000000000"
+    },
+    {
+      "op": "square",
+      "case": 12,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 12,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 12,
+      "alias": "separate",
+      "guarded": true,
+      "output": "5440b85eee5c521810c6a1fdcd794a52483469fb885b50613a5a43e072ffb5fdcdb5ce1061430350a8dc03e535fb75e0baf4b716ed33286711e46ea0c1f2932e4002000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 12,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "5440b85eee5c521810c6a1fdcd794a52483469fb885b50613a5a43e072ffb5fdcdb5ce1061430350a8dc03e535fb75e0baf4b716ed33286711e46ea0c1f2932e4002000000000000"
+    },
+    {
+      "op": "half",
+      "case": 12,
+      "alias": "separate",
+      "guarded": true,
+      "output": "c4f740ac93634c8fa9cc1420eb090a34d53666b797f0c6c097ce3f5a373e6c7db73304183d3d6553489fa2bf34c29040926e959b512d2faefd3247f6dd6143750901000000000000"
+    },
+    {
+      "op": "half",
+      "case": 12,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "c4f740ac93634c8fa9cc1420eb090a34d53666b797f0c6c097ce3f5a373e6c7db73304183d3d6553489fa2bf34c29040926e959b512d2faefd3247f6dd6143750901000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 13,
+      "alias": "separate",
+      "guarded": true,
+      "output": "3b544bb3b3ffbd6bc61b57fe6a241d369fcef277bfceaa902e52860a20d9922da9fb9f585afe3c1af1066825b11fb8b4225f6c8f37e61a9a890e4c072a0af8c98e02000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 13,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "3b544bb3b3ffbd6bc61b57fe6a241d369fcef277bfceaa902e52860a20d9922da9fb9f585afe3c1af1066825b11fb8b4225f6c8f37e61a9a890e4c072a0af8c98e02000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 13,
+      "alias": "separate",
+      "guarded": true,
+      "output": "9bbc7babb98f08249dfced7c22b60bc5966872a6f0dc0cd9a86432c87bfef819c9be1bb58ae73cc43f4062f80b67821b216e69f9062a78876e39af52218c28bd9202000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 13,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "9bbc7babb98f08249dfced7c22b60bc5966872a6f0dc0cd9a86432c87bfef819c9be1bb58ae73cc43f4062f80b67821b216e69f9062a78876e39af52218c28bd9202000000000000"
+    },
+    {
+      "op": "square",
+      "case": 13,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 13,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 13,
+      "alias": "separate",
+      "guarded": true,
+      "output": "f44dfd3c822b5efd9682d1a2ba94ae20c8cf447a864824a38405bfec4fd0d15907161749416b870572b40aeeaa66d4bf2c64bd18e699be2fb52ccda138fce6dd3602000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 13,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "f44dfd3c822b5efd9682d1a2ba94ae20c8cf447a864824a38405bfec4fd0d15907161749416b870572b40aeeaa66d4bf2c64bd18e699be2fb52ccda138fce6dd3602000000000000"
+    },
+    {
+      "op": "half",
+      "case": 13,
+      "alias": "separate",
+      "guarded": true,
+      "output": "09b8915b823b2ecc612aada5d844d191dfa06ef4c2398f9bed662b9a78f474715e480c4f02c3627712b20146874cf946afc541e19de222ab91494c670e5b3e77b901000000000000"
+    },
+    {
+      "op": "half",
+      "case": 13,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "09b8915b823b2ecc612aada5d844d191dfa06ef4c2398f9bed662b9a78f474715e480c4f02c3627712b20146874cf946afc541e19de222ab91494c670e5b3e77b901000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 14,
+      "alias": "separate",
+      "guarded": true,
+      "output": "67c8d6c405da95db0562f509488db46ec7730832fe0b3445cbd42ed258d0c002e946c873e699724b221a98475e27d18f53f96dc1232d624b91c89390b950cdcc4304000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 14,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "67c8d6c405da95db0562f509488db46ec7730832fe0b3445cbd42ed258d0c002e946c873e699724b221a98475e27d18f53f96dc1232d624b91c89390b950cdcc4304000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 14,
+      "alias": "separate",
+      "guarded": true,
+      "output": "602535b79edb1c3ed763c9c88bfaf06b4a73493d250684fee777c223d73ffbe9120b7306a6e98d2b3314a9ab40bc82f47c1171593080aa216547f90c1cc4c1b82b03000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 14,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "602535b79edb1c3ed763c9c88bfaf06b4a73493d250684fee777c223d73ffbe9120b7306a6e98d2b3314a9ab40bc82f47c1171593080aa216547f90c1cc4c1b82b03000000000000"
+    },
+    {
+      "op": "square",
+      "case": 14,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 14,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 14,
+      "alias": "separate",
+      "guarded": true,
+      "output": "1e3efc21d753bb5ef7b758aa245bb5279113fd24e7535f90b2e811a62653aae598220bf1f054f7ea936e5a518b7d3dd67b5dc828e8bb2bf70acf61c7c99db922c300000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 14,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "1e3efc21d753bb5ef7b758aa245bb5279113fd24e7535f90b2e811a62653aae598220bf1f054f7ea936e5a518b7d3dd67b5dc828e8bb2bf70acf61c7c99db922c300000000000000"
+    },
+    {
+      "op": "half",
+      "case": 14,
+      "alias": "separate",
+      "guarded": true,
+      "output": "219fb8b02eed5ead08ec7e77b6fc2afdb2602a0ded515f12d80fe588b27370c1c663ed1919a4596596a41462402cb77f2622e88f5d9218a2dc6837c5f4558f22b604000000000000"
+    },
+    {
+      "op": "half",
+      "case": 14,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "219fb8b02eed5ead08ec7e77b6fc2afdb2602a0ded515f12d80fe588b27370c1c663ed1919a4596596a41462402cb77f2622e88f5d9218a2dc6837c5f4558f22b604000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 15,
+      "alias": "separate",
+      "guarded": true,
+      "output": "0641e25f63ee8fdd25289623e78655f786b318a0aae9d61e21d839eafc0fc6534e781b21d040cd528d922df2ca56472fefe9f23c709e03c4741278b87d24669acb00000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 15,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "0641e25f63ee8fdd25289623e78655f786b318a0aae9d61e21d839eafc0fc6534e781b21d040cd528d922df2ca56472fefe9f23c709e03c4741278b87d24669acb00000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 15,
+      "alias": "separate",
+      "guarded": true,
+      "output": "d3e8b6fc1943f770a057ad4c524828a822e25c7bc24e311e313c7585ec7680b80555ae28e1ea001b3788dec651470ba524a15cbf3975bef7e7edcd55b0d24e81be02000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 15,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "d3e8b6fc1943f770a057ad4c524828a822e25c7bc24e311e313c7585ec7680b80555ae28e1ea001b3788dec651470ba524a15cbf3975bef7e7edcd55b0d24e81be02000000000000"
+    },
+    {
+      "op": "square",
+      "case": 15,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 15,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 15,
+      "alias": "separate",
+      "guarded": true,
+      "output": "f919d7f3a30b10b9108d3d36f2008d0f4b59db51a7598f5f433397f238e11edc84631355acf87d981dcf7f53ab57bb8ac7e01493e7d398df5e3a0eda0bf72d19b300000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 15,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "f919d7f3a30b10b9108d3d36f2008d0f4b59db51a7598f5f433397f238e11edc84631355acf87d981dcf7f53ab57bb8ac7e01493e7d398df5e3a0eda0bf72d19b300000000000000"
+    },
+    {
+      "op": "half",
+      "case": 15,
+      "alias": "separate",
+      "guarded": true,
+      "output": "8fbafbd998c72725c7258f7f1b579a52d19489ac6afc41357996620e8f701e5a0e7138075fc3db7651a83393fdcc33abb657f5529d2c6f91c131268ee8799a6b4d00000000000000"
+    },
+    {
+      "op": "half",
+      "case": 15,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "8fbafbd998c72725c7258f7f1b579a52d19489ac6afc41357996620e8f701e5a0e7138075fc3db7651a83393fdcc33abb657f5529d2c6f91c131268ee8799a6b4d00000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 16,
+      "alias": "separate",
+      "guarded": true,
+      "output": "15d7cba3ea7c25767062321b61b84bec281899a9d04e08e2b876332fc221bdd983dff473cb5131185a97028cacb4ef8add91f84f60e20181d6ae0cc848e9da704201000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 16,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "15d7cba3ea7c25767062321b61b84bec281899a9d04e08e2b876332fc221bdd983dff473cb5131185a97028cacb4ef8add91f84f60e20181d6ae0cc848e9da704201000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 16,
+      "alias": "separate",
+      "guarded": true,
+      "output": "435697b5795691c27935ca8f461e1d8f1ea8a0bce247cd23ac8fcc81482170a02b47aaf8cda1e54d76dd51978281b0847e8831c25d1ae0e0a1df985e274d5b96e304000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 16,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "435697b5795691c27935ca8f461e1d8f1ea8a0bce247cd23ac8fcc81482170a02b47aaf8cda1e54d76dd51978281b0847e8831c25d1ae0e0a1df985e274d5b96e304000000000000"
+    },
+    {
+      "op": "square",
+      "case": 16,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 16,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 16,
+      "alias": "separate",
+      "guarded": true,
+      "output": "c3bed498919001e3b2c67a00758c9fe02d42f82dd8e1d4772f327d649234fe9d98a9536b7f1d8f953a6affe32741047195a693ad92c5f269aba85f3856816b557b02000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 16,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "c3bed498919001e3b2c67a00758c9fe02d42f82dd8e1d4772f327d649234fe9d98a9536b7f1d8f953a6affe32741047195a693ad92c5f269aba85f3856816b557b02000000000000"
+    },
+    {
+      "op": "half",
+      "case": 16,
+      "alias": "separate",
+      "guarded": true,
+      "output": "9800aba2ba0b2f2578c7c6b30f594f6e2cb3017a30b8dd57d65c52ca898e6e26c69ccece913ec34771323722dc69b245ae23b3b4745184598de9a73ac51196ee7104000000000000"
+    },
+    {
+      "op": "half",
+      "case": 16,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "9800aba2ba0b2f2578c7c6b30f594f6e2cb3017a30b8dd57d65c52ca898e6e26c69ccece913ec34771323722dc69b245ae23b3b4745184598de9a73ac51196ee7104000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 17,
+      "alias": "separate",
+      "guarded": true,
+      "output": "5c66122002510fcda73c730255eef6a39053ce38fe8e01df580fb2d492696010936e2e51b1c8f0af1119345b0c8c9f47d8a23fcf769629b46fef368a799e68f20205000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 17,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "5c66122002510fcda73c730255eef6a39053ce38fe8e01df580fb2d492696010936e2e51b1c8f0af1119345b0c8c9f47d8a23fcf769629b46fef368a799e68f20205000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 17,
+      "alias": "separate",
+      "guarded": true,
+      "output": "200c7a0f2dda2a0e2a43704a0b5bc61acecfe929163cc0f3f3ae6b01cabdeb7fab94ecafc83c486fa9c3567f62ec42096ef14635cb3a8c69711f85e02b2f57ec1005000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 17,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "200c7a0f2dda2a0e2a43704a0b5bc61acecfe929163cc0f3f3ae6b01cabdeb7fab94ecafc83c486fa9c3567f62ec42096ef14635cb3a8c69711f85e02b2f57ec1005000000000000"
+    },
+    {
+      "op": "square",
+      "case": 17,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 17,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 17,
+      "alias": "separate",
+      "guarded": true,
+      "output": "e34cf4822a26299495dd859d8a4761e35e969675f36a1a074553152f88c8ebe95bc1ebf011f345edce6232737c7f64d5dcde03f04f3322d62a921fd0ae13bf33d801000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 17,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "e34cf4822a26299495dd859d8a4761e35e969675f36a1a074553152f88c8ebe95bc1ebf011f345edce6232737c7f64d5dcde03f04f3322d62a921fd0ae13bf33d801000000000000"
+    },
+    {
+      "op": "half",
+      "case": 17,
+      "alias": "separate",
+      "guarded": true,
+      "output": "17972745ff926a3c4f5a71caefe0798f3587322514279246cdc6433d4877186fb09c1139b2cdf71390f3bf637b72e252629bcb9467d04a208c78728febb77b92ed01000000000000"
+    },
+    {
+      "op": "half",
+      "case": 17,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "17972745ff926a3c4f5a71caefe0798f3587322514279246cdc6433d4877186fb09c1139b2cdf71390f3bf637b72e252629bcb9467d04a208c78728febb77b92ed01000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 18,
+      "alias": "separate",
+      "guarded": true,
+      "output": "815e24d083f24dda44f7719dbe445b884438f02708de9e8287a6d67669c6b00d9237d16e882e0049722bf77b246833aae470fb93e3bd88af9a4db040e582abc25601000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 18,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "815e24d083f24dda44f7719dbe445b884438f02708de9e8287a6d67669c6b00d9237d16e882e0049722bf77b246833aae470fb93e3bd88af9a4db040e582abc25601000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 18,
+      "alias": "separate",
+      "guarded": true,
+      "output": "211f736cafcfdf99b7a36fc191af028342620192f5209ae527a2c9b6a1a0687e48a03da72b0fee3ba518a7e519d4d3549bd626c02a412a3043ca4d3611f904e4b102000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 18,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "211f736cafcfdf99b7a36fc191af028342620192f5209ae527a2c9b6a1a0687e48a03da72b0fee3ba518a7e519d4d3549bd626c02a412a3043ca4d3611f904e4b102000000000000"
+    },
+    {
+      "op": "square",
+      "case": 18,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 18,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 18,
+      "alias": "separate",
+      "guarded": true,
+      "output": "466170a12d4676df7dc4c5617af87da6490b1010709770cfb217fd6403f57d86cc2c80a519e6bfc9cc92e6b07ea52434ed7543d2a17bd26afd19f88eb202fcccf402000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 18,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "466170a12d4676df7dc4c5617af87da6490b1010709770cfb217fd6403f57d86cc2c80a519e6bfc9cc92e6b07ea52434ed7543d2a17bd26afd19f88eb202fcccf402000000000000"
+    },
+    {
+      "op": "half",
+      "case": 18,
+      "alias": "separate",
+      "guarded": true,
+      "output": "ef7ec4c4d3bc515e29214550b9921ab805c422332f437ef4fa5df6b692cdd1cfe0646a90dbc273ba39f09d83eb05653f630d7e831f5dedffec540f12a6b72c209901000000000000"
+    },
+    {
+      "op": "half",
+      "case": 18,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "ef7ec4c4d3bc515e29214550b9921ab805c422332f437ef4fa5df6b692cdd1cfe0646a90dbc273ba39f09d83eb05653f630d7e831f5dedffec540f12a6b72c209901000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 19,
+      "alias": "separate",
+      "guarded": true,
+      "output": "0cb8cd4ab77d9d77a73c09932014468eebb6d036bc0e13ccf71a85ba0e43023c5aaf2410621b29951f95b04a95bacb2c3f959abca9f07c4bac66bf112ff2220fcb00000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 19,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "0cb8cd4ab77d9d77a73c09932014468eebb6d036bc0e13ccf71a85ba0e43023c5aaf2410621b29951f95b04a95bacb2c3f959abca9f07c4bac66bf112ff2220fcb00000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 19,
+      "alias": "separate",
+      "guarded": true,
+      "output": "f7d8fd443caeb3e69e18f3406278c192c7d049d7b037b7fadefcdf18b01ba67d67beab5f86e943b575186d3863fd439516d980d42ebe61dd7a9fabc4baa0187cfd03000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 19,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "f7d8fd443caeb3e69e18f3406278c192c7d049d7b037b7fadefcdf18b01ba67d67beab5f86e943b575186d3863fd439516d980d42ebe61dd7a9fabc4baa0187cfd03000000000000"
+    },
+    {
+      "op": "square",
+      "case": 19,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 19,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 19,
+      "alias": "separate",
+      "guarded": true,
+      "output": "8c536eb74a473ef569349b73472b7d4bc885c33b06eb6cb57f02f48f8f162a558c13d459189a1010f8832f7a6685441c80cc6a5c86394a1cd6a453c0cc67e2de3e02000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 19,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "8c536eb74a473ef569349b73472b7d4bc885c33b06eb6cb57f02f48f8f162a558c13d459189a1010f8832f7a6685441c80cc6a5c86394a1cd6a453c0cc67e2de3e02000000000000"
+    },
+    {
+      "op": "half",
+      "case": 19,
+      "alias": "separate",
+      "guarded": true,
+      "output": "b21305d514955626723218a7712825ae8f805216363c6fe9b3ff4e6941952d4f8d860093871e82586a102128e90701b964ebec587185fd1c0af626438f7b0fce1003000000000000"
+    },
+    {
+      "op": "half",
+      "case": 19,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "b21305d514955626723218a7712825ae8f805216363c6fe9b3ff4e6941952d4f8d860093871e82586a102128e90701b964ebec587185fd1c0af626438f7b0fce1003000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 20,
+      "alias": "separate",
+      "guarded": true,
+      "output": "5b0d0aab17384b7d280536ddbe19b7ba5691669207740152ebe8fb0c81145506f155fb68c75b8357b31d7af61afd4e6c996759be734a9a809495b3a6713c9ef99902000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 20,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "5b0d0aab17384b7d280536ddbe19b7ba5691669207740152ebe8fb0c81145506f155fb68c75b8357b31d7af61afd4e6c996759be734a9a809495b3a6713c9ef99902000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 20,
+      "alias": "separate",
+      "guarded": true,
+      "output": "e08217aa3ce832a4b06906dccf2c243cbeb09ebd3226d9a4e026fad36cb898aefc394efa764896ec75c7c6e8a9bcb90b676be61abeeac0dff10363d3cbc916d39b01000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 20,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "e08217aa3ce832a4b06906dccf2c243cbeb09ebd3226d9a4e026fad36cb898aefc394efa764896ec75c7c6e8a9bcb90b676be61abeeac0dff10363d3cbc916d39b01000000000000"
+    },
+    {
+      "op": "square",
+      "case": 20,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 20,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 20,
+      "alias": "separate",
+      "guarded": true,
+      "output": "92d1265cf0f6952e3b5126e70b7ba7e7e6c433d8a670ab0136744902c74a489bac85ef566ac5e569de375abd623f073322b652f56015f8e534688b3bc56018b90300000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 20,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "92d1265cf0f6952e3b5126e70b7ba7e7e6c433d8a670ab0136744902c74a489bac85ef566ac5e569de375abd623f073322b652f56015f8e534688b3bc56018b90300000000000000"
+    },
+    {
+      "op": "half",
+      "case": 20,
+      "alias": "separate",
+      "guarded": true,
+      "output": "7bf5d4eac9e4f750a6e922ffbc296f7d2b964f385085bcbfbaf49c4d9ef48fb9c87a1e829b1645023f83a57b8f925d239a7285e9dc52f77ea1f791dfc7cadc85ad04000000000000"
+    },
+    {
+      "op": "half",
+      "case": 20,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "7bf5d4eac9e4f750a6e922ffbc296f7d2b964f385085bcbfbaf49c4d9ef48fb9c87a1e829b1645023f83a57b8f925d239a7285e9dc52f77ea1f791dfc7cadc85ad04000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 21,
+      "alias": "separate",
+      "guarded": true,
+      "output": "f9e628e4f044e8aa9c549baf40a934b4bbf7d79854e6db5a1428e184c617575d806bc978edbad1b7a306351452e0a7f116ba19f7b35a7025582b0dd33c7c488c8500000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 21,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "f9e628e4f044e8aa9c549baf40a934b4bbf7d79854e6db5a1428e184c617575d806bc978edbad1b7a306351452e0a7f116ba19f7b35a7025582b0dd33c7c488c8500000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 21,
+      "alias": "separate",
+      "guarded": true,
+      "output": "7a4932002d01b88277bb4fcce1cf0ea4882eaf738ced4c4cd830990989e26c04766b118b243400f6615730cb378eef437a16997e5c9e743f26d6316c5c3692620001000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 21,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "7a4932002d01b88277bb4fcce1cf0ea4882eaf738ced4c4cd830990989e26c04766b118b243400f6615730cb378eef437a16997e5c9e743f26d6316c5c3692620001000000000000"
+    },
+    {
+      "op": "square",
+      "case": 21,
+      "alias": "separate",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "square",
+      "case": 21,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 4294967295
+    },
+    {
+      "op": "sqrt",
+      "case": 21,
+      "alias": "separate",
+      "guarded": true,
+      "output": "4f88901859c3a87037dcdce62bee7c7acf82f016b82549551b41e921ff600d9e81767091cbf5ab4701254561beb2b661ffcbfbd27b48debe8e09497c33d85792ac01000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 21,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "4f88901859c3a87037dcdce62bee7c7acf82f016b82549551b41e921ff600d9e81767091cbf5ab4701254561beb2b661ffcbfbd27b48debe8e09497c33d85792ac01000000000000"
+    },
+    {
+      "op": "half",
+      "case": 21,
+      "alias": "separate",
+      "guarded": true,
+      "output": "38f09555131b9c8508f4b37bfc0e9b3fe14cce5675917b63cd9184a3a035a68c3e39d28ff2f46be430ed23121b84d79f9a2689597a2f1f8ef1faff79cc2a37eaaf04000000000000"
+    },
+    {
+      "op": "half",
+      "case": 21,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "38f09555131b9c8508f4b37bfc0e9b3fe14cce5675917b63cd9184a3a035a68c3e39d28ff2f46be430ed23121b84d79f9a2689597a2f1f8ef1faff79cc2a37eaaf04000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 22,
+      "alias": "separate",
+      "guarded": true,
+      "output": "5dc8a713e5a906b0ec9d5ec0bfee397b5d9b120dcf0b770fd540f911ad56510ecc2ab594cfb4bf749a224571a47266df06355618c54c4a6ed419c78152739824e400000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 22,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "5dc8a713e5a906b0ec9d5ec0bfee397b5d9b120dcf0b770fd540f911ad56510ecc2ab594cfb4bf749a224571a47266df06355618c54c4a6ed419c78152739824e400000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 22,
+      "alias": "separate",
+      "guarded": true,
+      "output": "66a009884856d8149395a41dd5750caac3184d9d90e80b2563f763191e897d8ca41f3931cdde0b0e9b16afc0ca5f5bcd6c9f4e9c3dcee49821ceeac9eeadd4ac8802000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 22,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "66a009884856d8149395a41dd5750caac3184d9d90e80b2563f763191e897d8ca41f3931cdde0b0e9b16afc0ca5f5bcd6c9f4e9c3dcee49821ceeac9eeadd4ac8802000000000000"
+    },
+    {
+      "op": "square",
+      "case": 22,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 22,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 22,
+      "alias": "separate",
+      "guarded": true,
+      "output": "458a59c1b10e86e1a66e0e6433591d2abc266b6c281f26a69cf78632e5634523199aa68bc6f88ffb77d9a659511219328647a52a324780ef7b2c5590e045f994f701000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 22,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "458a59c1b10e86e1a66e0e6433591d2abc266b6c281f26a69cf78632e5634523199aa68bc6f88ffb77d9a659511219328647a52a324780ef7b2c5590e045f994f701000000000000"
+    },
+    {
+      "op": "half",
+      "case": 22,
+      "alias": "separate",
+      "guarded": true,
+      "output": "0799e7496517c19ab1d7e832af0d2909a6f40c497c8c6f12258149f0521c7d73c1c385d67b4ad839518d48378d205664d04fc795079505fb6ad02e21b7999b620f05000000000000"
+    },
+    {
+      "op": "half",
+      "case": 22,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "0799e7496517c19ab1d7e832af0d2909a6f40c497c8c6f12258149f0521c7d73c1c385d67b4ad839518d48378d205664d04fc795079505fb6ad02e21b7999b620f05000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 23,
+      "alias": "separate",
+      "guarded": true,
+      "output": "f1d1b06700c348616b425c59e3ff27dc5d30e026bfbab7710d027fa60d1af7a474f6345ca918f95e1c42ff557c6f30712e7f07fe8572d7f4a02a274c65bf9d834c03000000000000"
+    },
+    {
+      "op": "exp",
+      "case": 23,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "f1d1b06700c348616b425c59e3ff27dc5d30e026bfbab7710d027fa60d1af7a474f6345ca918f95e1c42ff557c6f30712e7f07fe8572d7f4a02a274c65bf9d834c03000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 23,
+      "alias": "separate",
+      "guarded": true,
+      "output": "c44fd2f69f8392ea33abcd6f65147e84186ef5fd55663d1b1c9e991ee45a1514a89811e02200698e5c7b09b107eae2acdab5f5677dd2db3d4ea6cb59f5fee9f27004000000000000"
+    },
+    {
+      "op": "inv",
+      "case": 23,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "c44fd2f69f8392ea33abcd6f65147e84186ef5fd55663d1b1c9e991ee45a1514a89811e02200698e5c7b09b107eae2acdab5f5677dd2db3d4ea6cb59f5fee9f27004000000000000"
+    },
+    {
+      "op": "square",
+      "case": 23,
+      "alias": "separate",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "square",
+      "case": 23,
+      "alias": "in-place",
+      "guarded": true,
+      "output": 0
+    },
+    {
+      "op": "sqrt",
+      "case": 23,
+      "alias": "separate",
+      "guarded": true,
+      "output": "b4809fc8dcbcb5970fc1edafe3d9f714563919703f50bb1b695e796268ff5914049cacbb990534a63ef39dbd9069057ee9fca0dd00f7002d04d1ce705aae2cacfe04000000000000"
+    },
+    {
+      "op": "sqrt",
+      "case": 23,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "b4809fc8dcbcb5970fc1edafe3d9f714563919703f50bb1b695e796268ff5914049cacbb990534a63ef39dbd9069057ee9fca0dd00f7002d04d1ce705aae2cacfe04000000000000"
+    },
+    {
+      "op": "half",
+      "case": 23,
+      "alias": "separate",
+      "guarded": true,
+      "output": "4aca925fc20f6fb1c1a369aa11b9c6e3eb9e498059c90aba3e1fbd746050c592a8d49665ce8748bfffc3738fa6f84a02124d34fa311a0e00e8158d7569dbdfa86f00000000000000"
+    },
+    {
+      "op": "half",
+      "case": 23,
+      "alias": "in-place",
+      "guarded": true,
+      "output": "4aca925fc20f6fb1c1a369aa11b9c6e3eb9e498059c90aba3e1fbd746050c592a8d49665ce8748bfffc3738fa6f84a02124d34fa311a0e00e8158d7569dbdfa86f00000000000000"
+    }
+  ],
+  "modulus": "0x51824e66e76a1e71d84f88487f6c9762f16455bc4c171194169440131ea92759affffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "public_exponent": "0x14609399b9da879c7613e2121fdb25d8bc59156f1305c46505a51004c7aa49d66bfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "original_exponent_squarings": 574,
+  "original_exponent_multiplications": 382,
+  "window_exponent_squarings": 576,
+  "window_exponent_multiplications": 140,
+  "source_sha256": {
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/fp.c": "6d7e14923ddba1dbbdb7bc3d7bb3f4c98a19ac9ce30c42c724e1fc7be91bf30c",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/mp.c": "dcc146c05bc2ebf4f83804f102bad8d8da06696c16624545b6bc36312f93ea3e",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/ec_arithmetic/fp_p523.c": "b3f0cac1e0a3a459c503d8d809a53cc6c37e89e680fba9e3358b51529b4511d7",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/ec_arithmetic/include/fp_constants.h": "6a104ca1e1d4dd9ca1abf80859e034cd679da87b7ba74a0cddb4bb5dbfb3f824",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/tutil.h": "320172bc1f080085a84fe20a5064429b5a453faa0701137c5448be920b924b51",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/fp.h": "ab518df41cc8600f36aeaab7e667bfaaa4b48f82b51655014eabfc6c067e72c0",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/mp.h": "50030f1df45573a0e35ad6542ee85460aa702791553c33f3f2fb045832861af5",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/fp_portable.h": "a8e050d96b1e22245091546bb391118e05fbe47a07f60305d3b18de8edd684af",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-25/Implementations/Reference_Implementation/SQISign2Dsquare-Level3-sec/ec_arithmetic/include/encoded_sizes.h": "2b21ecafeabce823ced0d36037e42d63d233d3c9de56e57c74853b0eb2575959"
+  },
+  "coordinator_sha256": "0b391fd8ee562e104ba50c93170084730156f8b9c27705f8fe2d596b05c739dc",
+  "guarded_allocator_sha256": "90a046cea8797bbdd1e4b64560b3f886ced2e819555d6e18a368e3f3434a5ebf",
+  "candidate_sha256": "89b87b937bf54954a937dab2d5e3c1b591063f9abdc4d2dc14c29365ceb40b33",
+  "libraries": {
+    "reference": "c6e55131fd7949372a9ae55bab2003250fcff7e36e800314c943fa940f3fb515",
+    "candidate": "957341cb43d22f448d507715c6a952d21b5980e8d922175acae65a1da3ddbf39"
+  },
+  "full_api_acceptance_pending": true,
+  "performance_acceptance_pending": true
+}

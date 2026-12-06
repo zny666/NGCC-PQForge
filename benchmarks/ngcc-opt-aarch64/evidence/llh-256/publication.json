@@ -1,0 +1,190 @@
+{
+  "candidate_id": "hash-16",
+  "parameter": "LLH-256",
+  "decision": "PROMOTE",
+  "rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-16",
+      "algorithm": "LLH",
+      "parameter": "LLH-256",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.259579",
+      "median_us": "0.260254",
+      "p95_us": "0.262369",
+      "stdev_us": "0.003207",
+      "min_us": "0.246910",
+      "max_us": "0.274414"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-16",
+      "algorithm": "LLH",
+      "parameter": "LLH-256",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.259579",
+      "median_us": "0.260254",
+      "p95_us": "0.262369",
+      "stdev_us": "0.003207",
+      "min_us": "0.246910",
+      "max_us": "0.274414"
+    }
+  ],
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.3239508680555555,
+          "median_us": 0.32177734375,
+          "p95_us": 0.33903125,
+          "stdev_us": 0.01091830481655524,
+          "min_us": 0.31396484375,
+          "max_us": 0.382484375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.3239508680555555,
+          "median_us": 0.32177734375,
+          "p95_us": 0.33903125,
+          "stdev_us": 0.01091830481655524,
+          "min_us": 0.31396484375,
+          "max_us": 0.382484375
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.25957929687500003,
+          "median_us": 0.26025390625,
+          "p95_us": 0.2623693359375,
+          "stdev_us": 0.0032068498532871175,
+          "min_us": 0.24691015625,
+          "max_us": 0.2744140625
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.25957929687500003,
+          "median_us": 0.26025390625,
+          "p95_us": 0.2623693359375,
+          "stdev_us": 0.0032068498532871175,
+          "min_us": 0.24691015625,
+          "max_us": 0.2744140625
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 19.870782124132525,
+        "median": 19.119878603945374
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.32625868055555557,
+          "median_us": 0.32421875,
+          "p95_us": 0.3359375,
+          "stdev_us": 0.0081818372160766,
+          "min_us": 0.3125,
+          "max_us": 0.3828125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.32625868055555557,
+          "median_us": 0.32421875,
+          "p95_us": 0.3359375,
+          "stdev_us": 0.0081818372160766,
+          "min_us": 0.3125,
+          "max_us": 0.3828125
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.2620659722222222,
+          "median_us": 0.26171875,
+          "p95_us": 0.265625,
+          "stdev_us": 0.004248702308399531,
+          "min_us": 0.25,
+          "max_us": 0.28125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.2620659722222222,
+          "median_us": 0.26171875,
+          "p95_us": 0.265625,
+          "stdev_us": 0.004248702308399531,
+          "min_us": 0.25,
+          "max_us": 0.28125
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 19.675402421178667,
+        "median": 19.277108433734934
+      }
+    }
+  },
+  "source_table_sha256": "f08464f88bde97373f40ef6936ba0ceeb7f0521a8a538ac30fde26c58d404933",
+  "published_table_sha256": "cb972e431807f5c22721ce5605bafa3abde5e5f95beefdcd4fc696e9cfc37908",
+  "preserved_rows": 2110,
+  "replaced_rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-16",
+      "algorithm": "LLH",
+      "parameter": "LLH-256",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.404790",
+      "median_us": "0.408771",
+      "p95_us": "0.424910",
+      "stdev_us": "0.039625",
+      "min_us": "0.352703",
+      "max_us": "0.716961"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-16",
+      "algorithm": "LLH",
+      "parameter": "LLH-256",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.404790",
+      "median_us": "0.408771",
+      "p95_us": "0.424910",
+      "stdev_us": "0.039625",
+      "min_us": "0.352703",
+      "max_us": "0.716961"
+    }
+  ],
+  "cache_only_identities": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/llh256-breadth-r20/installed/prefix/lib/pqforge/modules/hash-16/lib/libLLH-256.so": "8418b3964eae50c43301166346d7a4cefd45cbf0135b71959d2771c7be31fedf",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/llh256-breadth-r20/candidate/build/modules/hash-16/lib/libLLH-256.so": "90a684a23d9de293d271bc8966c4a14d149811aa112454c61d929234bda0789a",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/llh256-breadth-r20/timing-runner": "f177da50691b1222d274173d243789e7e600248a85d6557e0577faebf0e10dfc",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/llh256-breadth-r20/installed/cmake/lib/libpqforge.0.2.0.dylib": "26ac2af21361068523b4a2e0ea15fc1c0e184d39054f14d3d83dc4354d9db5b8"
+  },
+  "comparison_scope": "\u53c2\u8003\u5b9e\u73b0\u2192\u5f53\u524d\u4f18\u5316\u5b9e\u73b0\uff08\u540c\u6279\u6d4b\u91cf\uff09",
+  "accepted_source_inputs_sha256": {
+    "vendor/ngcc-opt-aarch64/hash-16/LLH-768/llh_core.c": "ad12a768b00ef4d05ad80e9d7f83c067f5370662cadef3981558106756d865ad",
+    "vendor/ngcc-opt-aarch64/hash-16/LLH-768/hash.c": "4a28fede9852aa13ef14dd4512342bbc550a28d9ed19921fa3244921c69ab84c",
+    "vendor/ngcc-opt-aarch64/hash-16/LLH-512/llh_core.c": "9230bd25ff002bfcc8c2b3749ccdf4880b3018257797f2d1ffde9f50efb6947d",
+    "vendor/ngcc-opt-aarch64/hash-16/LLH-512/hash.c": "9ffe2ab70990b755cd87dd449cddcd0083826d650de495959c908fc39b5a3e04",
+    "vendor/ngcc-opt-aarch64/hash-16/LLH-1024/llh_core.c": "9de623c040da1693b0d57c3514706a3de27deebd96f1cca5298e8fc69bbd213a",
+    "vendor/ngcc-opt-aarch64/hash-16/LLH-1024/hash.c": "b2c9a3281f351e91f84ea67bc744b3c270ccfd5ba237b0c3d7eb27a739b06a06",
+    "vendor/ngcc-opt-aarch64/hash-16/asm/llh.S": "df21192a5404cf88d32f63d3473d807707b8567a38953438a30c9afeae21c426",
+    "vendor/ngcc-opt-aarch64/hash-16/LLH-256/llh_core.c": "175332c922200a0385eeb976eb3efddcc4cd508b4a95817a0f24adf259c75761",
+    "vendor/ngcc-opt-aarch64/hash-16/LLH-256/hash.c": "a7ba5f4919e37a3504d3493a2c10a835e304e91b19b45b7cc5f2cc45dc38b31c",
+    "vendor/ngcc-opt-aarch64/hash-16/implementation.json": "8357ba4b3b3bfba7bbad92b70897682a9c914f1f2bb6029b00fcec582aeadaab"
+  },
+  "unrelated_published_parameter_sources": {}
+}

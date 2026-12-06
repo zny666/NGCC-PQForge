@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-fPIC",
+    "-march=armv8.4-a+crypto+sha3",
+    "-Isrc/CEDRUSALPHA-256s",
+    "-I../api",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha256s-breadth-r37/candidate/project/vendor/ngcc-opt-aarch64/sign-04/private/256s",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha256s-breadth-r37/candidate/project/vendor/ngcc-opt-aarch64/sign-04/asm/sm3.S",
+    "-M",
+    "-MT",
+    "proof"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha256s-breadth-r37/parent/work/sign-04",
+  "native_limit": 4,
+  "jobs": 1
+}

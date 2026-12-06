@@ -1,0 +1,122 @@
+{
+  "candidate_id": "hash-10",
+  "parameter": "FEILIAN768",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.203564453125,
+          "median_us": 0.199380859375,
+          "p95_us": 0.20725839843750002,
+          "stdev_us": 0.02831728345052826,
+          "min_us": 0.1935234375,
+          "max_us": 0.46061328125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.203564453125,
+          "median_us": 0.199380859375,
+          "p95_us": 0.20725839843750002,
+          "stdev_us": 0.02831728345052826,
+          "min_us": 0.1935234375,
+          "max_us": 0.46061328125
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.1897154079861111,
+          "median_us": 0.18636328125,
+          "p95_us": 0.20913828124999997,
+          "stdev_us": 0.015483883113128451,
+          "min_us": 0.1837578125,
+          "max_us": 0.31982421875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.1897154079861111,
+          "median_us": 0.18636328125,
+          "p95_us": 0.20913828124999997,
+          "stdev_us": 0.015483883113128451,
+          "min_us": 0.1837578125,
+          "max_us": 0.31982421875
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 6.803272833879692,
+        "median": 6.529000911023375
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.20407986111111112,
+          "median_us": 0.203125,
+          "p95_us": 0.2109375,
+          "stdev_us": 0.008828569935231846,
+          "min_us": 0.1953125,
+          "max_us": 0.26953125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.20407986111111112,
+          "median_us": 0.203125,
+          "p95_us": 0.2109375,
+          "stdev_us": 0.008828569935231846,
+          "min_us": 0.1953125,
+          "max_us": 0.26953125
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.19131944444444446,
+          "median_us": 0.19140625,
+          "p95_us": 0.203125,
+          "stdev_us": 0.0068533843314549136,
+          "min_us": 0.18359375,
+          "max_us": 0.23828125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.19131944444444446,
+          "median_us": 0.19140625,
+          "p95_us": 0.203125,
+          "stdev_us": 0.0068533843314549136,
+          "min_us": 0.18359375,
+          "max_us": 0.23828125
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 6.252658443215653,
+        "median": 5.769230769230771
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/formal-installed-0.json": "b9b728cb333f7bb54a60d3d7df1d994fa9a71c558887a0bd451ce81ef6a31afc",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/formal-installed-1.json": "191dec1621efa6075444b1a085782ffa752debc45bee8b5a62a193a874306236",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/formal-installed-2.json": "a0b549a3aef65da6b55b2e2716afedc506a20a2a249052626b70d9ce10cd1763",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/formal-candidate-0.json": "395b01fcdc1b6eb47d8b6204b09daf2dc414e6fafd5d0713a0ac1b92e6ee0158",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/formal-candidate-1.json": "61a95952b7041e76adbf1bbd579a486df20641372a66ab549cc176ef93125c6e",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/formal-candidate-2.json": "ea80e94dfc1f3a21a45770a55fb42c457771cddeaf4dd432f9d5dc14de2ecee6"
+  },
+  "all_public_checksums_equal": true,
+  "parent_source_gate": "PASS",
+  "parent_evidence_gate": "PASS",
+  "parent_correctness_gate": "PASS",
+  "parent_timing_gate": "PASS",
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/installed/prefix/lib/pqforge/modules/hash-10/lib/libFEILIAN768.so",
+      "sha256": "219b53c449c1ff0ab3a69d831e4808e0f0cf588c6aac19d0322301877b7a14f9"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/candidate/build/modules/hash-10/lib/libFEILIAN768.so",
+      "sha256": "b5796cacc1e0e40ef99a2195904885895ef521b94e96bcb3bc161b1ca851c6eb"
+    }
+  }
+}

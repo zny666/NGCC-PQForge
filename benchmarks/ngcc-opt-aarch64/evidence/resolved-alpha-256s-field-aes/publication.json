@@ -1,0 +1,617 @@
+{
+  "candidate_id": "sign-21",
+  "parameter": "ReSolveD-alpha-256s",
+  "decision": "PROMOTE",
+  "rows": [
+    {
+      "category": "sign",
+      "candidate_id": "sign-21",
+      "algorithm": "ReSolveD-\u0251",
+      "parameter": "ReSolveD-alpha-256s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "keygen",
+      "samples": "90",
+      "mean_us": "2300.071789",
+      "median_us": "2297.084000",
+      "p95_us": "2366.966450",
+      "stdev_us": "35.350937",
+      "min_us": "2235.791000",
+      "max_us": "2426.333000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-21",
+      "algorithm": "ReSolveD-\u0251",
+      "parameter": "ReSolveD-alpha-256s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "sign",
+      "samples": "90",
+      "mean_us": "58115.902722",
+      "median_us": "57003.312000",
+      "p95_us": "68263.128650",
+      "stdev_us": "5814.966065",
+      "min_us": "50858.084000",
+      "max_us": "75980.000000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-21",
+      "algorithm": "ReSolveD-\u0251",
+      "parameter": "ReSolveD-alpha-256s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "verify",
+      "samples": "90",
+      "mean_us": "48379.819433",
+      "median_us": "48346.541500",
+      "p95_us": "49365.798400",
+      "stdev_us": "562.616350",
+      "min_us": "47388.625000",
+      "max_us": "49820.833000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-21",
+      "algorithm": "ReSolveD-\u0251",
+      "parameter": "ReSolveD-alpha-256s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "108795.793944",
+      "median_us": "107812.750000",
+      "p95_us": "119577.399550",
+      "stdev_us": "5807.744581",
+      "min_us": "100699.417000",
+      "max_us": "126844.708000"
+    }
+  ],
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 4226.018477777779,
+          "median_us": 4212.8955,
+          "p95_us": 4446.94345,
+          "stdev_us": 97.2489591155674,
+          "min_us": 4056.75,
+          "max_us": 4530.459
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 1452112.1083222223,
+          "median_us": 1446909.25,
+          "p95_us": 1489693.0229500001,
+          "stdev_us": 18757.211692220153,
+          "min_us": 1430220.875,
+          "max_us": 1524099.083
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 1437377.6439666667,
+          "median_us": 1429509.646,
+          "p95_us": 1480486.13355,
+          "stdev_us": 18516.354995447302,
+          "min_us": 1418664.375,
+          "max_us": 1503820.5
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 2893715.770766667,
+          "median_us": 2881813.6675,
+          "p95_us": 2966990.5689000003,
+          "stdev_us": 34720.086767465786,
+          "min_us": 2854666.458,
+          "max_us": 3032214.083
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 2300.071788888889,
+          "median_us": 2297.084,
+          "p95_us": 2366.9664500000003,
+          "stdev_us": 35.35093708609496,
+          "min_us": 2235.791,
+          "max_us": 2426.333
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 58115.90272222222,
+          "median_us": 57003.312,
+          "p95_us": 68263.12865,
+          "stdev_us": 5814.9660653373385,
+          "min_us": 50858.084,
+          "max_us": 75980.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 48379.81943333333,
+          "median_us": 48346.5415,
+          "p95_us": 49365.7984,
+          "stdev_us": 562.6163502215811,
+          "min_us": 47388.625,
+          "max_us": 49820.833
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 108795.79394444445,
+          "median_us": 107812.75,
+          "p95_us": 119577.39955,
+          "stdev_us": 5807.744581027701,
+          "min_us": 100699.417,
+          "max_us": 126844.708
+        }
+      },
+      "current": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 3468.012477777778,
+          "median_us": 3451.813,
+          "p95_us": 3627.30175,
+          "stdev_us": 81.59444002183623,
+          "min_us": 3310.667,
+          "max_us": 3867.375
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 1445932.7602666668,
+          "median_us": 1440667.3955,
+          "p95_us": 1475046.984,
+          "stdev_us": 17609.889311685267,
+          "min_us": 1419219.25,
+          "max_us": 1497998.625
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 1433549.5356111112,
+          "median_us": 1428978.8745,
+          "p95_us": 1469617.1897,
+          "stdev_us": 18251.988753956484,
+          "min_us": 1410836.459,
+          "max_us": 1484967.25
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 2882950.3083555554,
+          "median_us": 2875959.813,
+          "p95_us": 2940627.7756,
+          "stdev_us": 31533.580379687377,
+          "min_us": 2837731.0,
+          "max_us": 2973382.584
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 96.24027366324164,
+        "median": 96.25885770423427
+      },
+      "incremental_reduction_percent": {
+        "mean": 96.22623415918319,
+        "median": 96.25124281943505
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 4216.788888888889,
+          "median_us": 4209.0,
+          "p95_us": 4405.65,
+          "stdev_us": 85.49295186725207,
+          "min_us": 4059.0,
+          "max_us": 4483.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 1447654.9555555556,
+          "median_us": 1443913.5,
+          "p95_us": 1477533.75,
+          "stdev_us": 16335.32205046428,
+          "min_us": 1427673.0,
+          "max_us": 1508496.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 1433633.4,
+          "median_us": 1426756.5,
+          "p95_us": 1473950.3,
+          "stdev_us": 16943.832632779413,
+          "min_us": 1416406.0,
+          "max_us": 1487726.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 2885505.1444444447,
+          "median_us": 2875189.5,
+          "p95_us": 2958847.15,
+          "stdev_us": 31429.14717999913,
+          "min_us": 2850019.0,
+          "max_us": 3000509.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 2298.788888888889,
+          "median_us": 2297.0,
+          "p95_us": 2359.55,
+          "stdev_us": 32.361891322781425,
+          "min_us": 2237.0,
+          "max_us": 2420.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 58020.46666666667,
+          "median_us": 56937.0,
+          "p95_us": 68146.9,
+          "stdev_us": 5811.05045175216,
+          "min_us": 50781.0,
+          "max_us": 75894.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 48303.711111111115,
+          "median_us": 48266.5,
+          "p95_us": 49288.5,
+          "stdev_us": 558.6534622522195,
+          "min_us": 47329.0,
+          "max_us": 49744.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 108622.96666666667,
+          "median_us": 107649.0,
+          "p95_us": 119383.1,
+          "stdev_us": 5802.445504297052,
+          "min_us": 100548.0,
+          "max_us": 126675.0
+        }
+      },
+      "current": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 3463.1,
+          "median_us": 3448.0,
+          "p95_us": 3615.15,
+          "stdev_us": 78.8089782713859,
+          "min_us": 3313.0,
+          "max_us": 3867.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 1442695.0222222223,
+          "median_us": 1438186.0,
+          "p95_us": 1468552.05,
+          "stdev_us": 16538.2163182208,
+          "min_us": 1417068.0,
+          "max_us": 1492566.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 1429395.3666666667,
+          "median_us": 1425340.0,
+          "p95_us": 1460934.2,
+          "stdev_us": 16420.39889992275,
+          "min_us": 1408894.0,
+          "max_us": 1473089.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 2875553.4888888886,
+          "median_us": 2868519.0,
+          "p95_us": 2931510.5,
+          "stdev_us": 29735.959007116435,
+          "min_us": 2833415.0,
+          "max_us": 2957915.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 96.23556496248838,
+        "median": 96.25593373932396
+      },
+      "incremental_reduction_percent": {
+        "mean": 96.22253708420362,
+        "median": 96.2472272277088
+      }
+    }
+  },
+  "source_table_sha256": "b1b5e3bf2033e24bb21917d9d87c6999e483cb44ce292b9825e0c9eca4a4b2c7",
+  "published_table_sha256": "d18dbb3c76d79bb3667cc0c1797d68275298b1c851835c4b28a4304d0470d938",
+  "preserved_rows": 2108,
+  "replaced_rows": [
+    {
+      "category": "sign",
+      "candidate_id": "sign-21",
+      "algorithm": "ReSolveD-\u0251",
+      "parameter": "ReSolveD-alpha-256s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "keygen",
+      "samples": "5",
+      "mean_us": "3281.583200",
+      "median_us": "3296.167000",
+      "p95_us": "3383.933000",
+      "stdev_us": "105.343599",
+      "min_us": "3114.583000",
+      "max_us": "3395.958000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-21",
+      "algorithm": "ReSolveD-\u0251",
+      "parameter": "ReSolveD-alpha-256s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "sign",
+      "samples": "5",
+      "mean_us": "1410435.591600",
+      "median_us": "1398987.416000",
+      "p95_us": "1447728.266800",
+      "stdev_us": "27170.625578",
+      "min_us": "1394261.209000",
+      "max_us": "1458535.792000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-21",
+      "algorithm": "ReSolveD-\u0251",
+      "parameter": "ReSolveD-alpha-256s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "verify",
+      "samples": "5",
+      "mean_us": "1404976.141600",
+      "median_us": "1397622.375000",
+      "p95_us": "1461064.533600",
+      "stdev_us": "42349.085633",
+      "min_us": "1364214.333000",
+      "max_us": "1476441.667000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-21",
+      "algorithm": "ReSolveD-\u0251",
+      "parameter": "ReSolveD-alpha-256s",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "5",
+      "mean_us": "2818693.316400",
+      "median_us": "2796783.125000",
+      "p95_us": "2910121.408800",
+      "stdev_us": "68153.289567",
+      "min_us": "2766316.332000",
+      "max_us": "2938373.417000"
+    }
+  ],
+  "cache_only_identities": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/installed/project/vendor/ngcc-opt-aarch64/sign-21/tests/__pycache__/protocol_oracle.cpython-312.pyc": "d30701f2bba4d70c1621ae6a988320f10e667101490a9596b8d4ec4f9973f80a",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/installed/prefix/lib/pqforge/modules/sign-21/lib/libReSolveD-alpha-256s.so": "b5df03779a3c1a7d9e92c95597b9eeca90a15aa76ba5ac050fc182f2d90fa925",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/candidate/build/modules/sign-21/lib/libReSolveD-alpha-256s.so": "8dcd47c6f23f07a134c8559326d94a33abbf4e8c1195b4ea3e2a99120e75e1b8",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/current/build/modules/sign-21/lib/libReSolveD-alpha-256s.so": "878e74b6e931acfb4209f32ab94df3748c823c66177a227058483b0b94d3cd01",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/timing-runner": "57a7b48ce5ef746bb826a47453ac94e786a5f3568738d066a49be863a1b4056d",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/installed/cmake/lib/libpqforge.0.2.0.dylib": "26ac2af21361068523b4a2e0ea15fc1c0e184d39054f14d3d83dc4354d9db5b8"
+  },
+  "comparison_scope": "\u53c2\u8003\u5b9e\u73b0\u2192\u5f53\u524d\u4f18\u5316\u5b9e\u73b0\uff08\u540c\u6279\u6d4b\u91cf\uff09",
+  "accepted_source_inputs_sha256": {
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-384s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/aux_helpers.inc": "9ab314c3f3a0259d1a3ce409f9ad57f527a66911541c1f31a1e4f8d231864137",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/xof.h": "55b4f18b8b4c984f099a90564c398cb4cd9b14417b264a5ef7bd4b124240ce4d",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-384s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/drng_helpers.inc": "366cf4df63c826ce5c3de9c0bd7a86c0ebdffa474d7e8b890cbaf8e586f765e9",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/drng_batch.h": "58d277735af823082cd137129e5d184e32a68ace1afc858dea8755e495fe65b6",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-384s/drng.h": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-384s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-384s/universal_hashing.c": "5e60ecad1502a83e5b1a04b6c64824652266343aa778697e1e2145675231ac4e",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/gf384/gf384.h": "926349e720bce1c0971bc29952c5a7a2b2bfb9717d2f729c8afcf1c444d7bdba",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-384f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-384f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-384f/drng.h": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-384f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-384f/universal_hashing.c": "5e60ecad1502a83e5b1a04b6c64824652266343aa778697e1e2145675231ac4e",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-512f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-512f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-512f/drng.h": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-512f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-512s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-512s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-512s/drng.h": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-512s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-160f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-160f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-160f/drng.h": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-160f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-160s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-160s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-160s/drng.h": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-160s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/gf384/fields.c": "5bcf7b01ec433a6a0588403e6491199c014b54633ef3c490cde02dae9d8d247d",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-256s/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-256s/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-256s/drng.h": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-256s/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-256f/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-256f/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-256f/drng.h": "8f79069411ff49e25e8039b6f047ecb81d00e1beb7951959183a4d0f3c299dc2",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/ReSolveD-alpha-256f/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-21/tests/page_abi384.c": "55f74f4a99adaeb2054d6f6a430f862919765c32b188d3543ea422a2e66fc5ba",
+    "vendor/ngcc-opt-aarch64/sign-21/tests/field_bridge384.c": "5881614530d9add7f637599e40878ec458c7708adcf2eed186683e75ee2e97d2",
+    "vendor/ngcc-opt-aarch64/sign-21/tests/page_abi.c": "3d67c7874e4fed1b3b2e3333781e7730421bd694b5a35fe50b5193fe6b43c311",
+    "vendor/ngcc-opt-aarch64/sign-21/tests/abi_probe.S": "7cc0ecdd7974e99c4b26a80d8c48563e99bc00ffcfe3bef4c45a37005e82e962",
+    "vendor/ngcc-opt-aarch64/sign-21/tests/field_bridge.c": "94bb7988390700b2b874b5eee8d9d70f05a0008d222917154da130bc7e524c98",
+    "vendor/ngcc-opt-aarch64/sign-21/tests/component_benchmark.c": "275d769122dd4c575f231d4ecd2637928ad3984438641335bddfd1d4e13b9316",
+    "vendor/ngcc-opt-aarch64/sign-21/asm/sm3.S": "6d768d5f6b6fe50e46f87d33c4946bc33226d0b9bd5c4369399cb1fe1d59f1f1",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/kernel.inc": "2a7f3897a7ee59e9355281014643a3edfb3f94fa70ff0f402e78edab13ac96b3",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/ring.inc": "53883bc51af4241f1e32e2becde8f6e0e6ad2ec4405d4a034a9e9ca395507e96",
+    "vendor/ngcc-opt-aarch64/sign-21/asm/gf384.S": "8f05825ab3ec1f8c65fe9c4c259ef9c933aabdaec30e42f68c0232ee3f09aafa",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/prg.c": "0e2bac98e450cfe3f40c8ffbd98edc0a8a91b78b70568528e7ac8cbf964a55b1",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/aes_batch.h": "56e3bce9d719c961b597fc5839d2f4b110e102d50b0a99a9d94e699fdbc9959f",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/tccr.c": "1790e27f3361f60441173f772ae76d61b63d9d38e2dfdb8c60a779bcd429e9bf",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/enc.c": "7f84361c42d527c5e303fb9724d83359967bac49b4eeb14cb538a9ac2149f18b",
+    "vendor/ngcc-opt-aarch64/sign-21/glue/fields.c": "54255048af6fd20ad2dbce6725739ab4574e18e43af0375a6bcdf06f0bf2df24",
+    "vendor/ngcc-opt-aarch64/sign-21/implementation.json": "ba6d577cde676923f89971090d1337426446c21490a70f8bf2b555f6c40cc456"
+  },
+  "unrelated_published_parameter_sources": {},
+  "incremental_comparison_scope": "\u51bb\u7ed3\u7684\u5df2\u4f18\u5316\u5b9e\u73b0\u2192\u65b0\u4f18\u5316\u5b9e\u73b0\uff08\u540c\u6279\u6d4b\u91cf\uff0c3\u00d730\u6837\u672c\uff09",
+  "current_baseline_verification": {
+    "status": "PASS",
+    "frozen_current_overlay": true,
+    "all_inputs_verified": true,
+    "ordinary_flags_equal": true,
+    "library": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/current/build/modules/sign-21/lib/libReSolveD-alpha-256s.so",
+      "sha256": "878e74b6e931acfb4209f32ab94df3748c823c66177a227058483b0b94d3cd01"
+    },
+    "compiler_receipt_sha256": "fdaffd197d32b0bd6327a5cb62a801abea7c6731ee32beaa971583a577d903a6",
+    "full_api_checks": 198,
+    "raw_sha256": {
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/formal-installed-0.json": "7ab0e4b90445a7bd857695d137ad6eedfb0cf8b956cb60c6451e58990d4dbf78",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/formal-installed-1.json": "4ee18b5bbc476dd75f1bcb5b412fa6f31efb7c3cf36cd3d07611066f21487813",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/formal-installed-2.json": "f2da5104547f20e4ce0dadb936d820b7fc3f3a94450b5208580684feaabb374e",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/formal-candidate-0.json": "8d0d8c4a1c61051620cf204c36ab44b79354bfdf89686614313290a65e0c25c6",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/formal-candidate-1.json": "347033e652a6afe3037684a61621cd2556ef3f794843f92ad0376bb7cc0be4e8",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/formal-candidate-2.json": "11c5f91bc427cd5737400d74ad4404be78ae4a180d6317cde136b1246fbd2fee",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/incremental-current-0.json": "612378eda52ac036732e05bd3876bf8a1e2d2b515912489dceab4fc3f03030d1",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/incremental-current-1.json": "f96383da23f6b8c3639269fccf521b172ba839cd87f6acb98d17e2e2e14154be",
+      "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved256s-breadth-r77/incremental-current-2.json": "8cd71ae9d30274bcb8291bb3d5666e04989a872a780dd0329fa2691ec861fe22"
+    }
+  },
+  "descriptor_projection": {
+    "status": "PASS",
+    "selected_profile": "ReSolveD-alpha-256s",
+    "preserved_other_profiles": [
+      "ReSolveD-alpha-160s"
+    ],
+    "other_profile_publications": {
+      "ReSolveD-alpha-160s": "/Users/bytedance/dev/PQForge/benchmarks/ngcc-opt-aarch64/evidence/resolved-alpha-160s-field-aes/publication.json"
+    },
+    "selected_profile_entry_equal": true,
+    "all_global_configuration_equal": true,
+    "accepted_config_sha256": "ba6d577cde676923f89971090d1337426446c21490a70f8bf2b555f6c40cc456",
+    "current_config_sha256": "960d2d9ac5c77f96530c30af0a496643dcb49834981f9aed2d7e2d2a2d265ee1",
+    "published_config": {
+      "schema": 1,
+      "id": "sign-21",
+      "parameters": [
+        "ReSolveD-alpha-160f",
+        "ReSolveD-alpha-160s",
+        "ReSolveD-alpha-256f",
+        "ReSolveD-alpha-256s",
+        "ReSolveD-alpha-384f",
+        "ReSolveD-alpha-384s",
+        "ReSolveD-alpha-512f",
+        "ReSolveD-alpha-512s"
+      ],
+      "required_features": [
+        "FEAT_SHA3",
+        "FEAT_AES",
+        "FEAT_PMULL"
+      ],
+      "assembly": [
+        "asm/sm3.S"
+      ],
+      "overrides": {
+        "ReSolveD-alpha-160f": {
+          "replace": {
+            "src/ReSolveD-alpha-160f/drng.c": "glue/ReSolveD-alpha-160f/drng.c",
+            "src/ReSolveD-alpha-160f/auxfunc.c": "glue/ReSolveD-alpha-160f/auxfunc.c",
+            "src/ReSolveD-alpha-160f/fields.c": "glue/fields.c",
+            "src/ReSolveD-alpha-160f/enc.c": "glue/enc.c",
+            "src/ReSolveD-alpha-160f/prg.c": "glue/prg.c",
+            "src/ReSolveD-alpha-160f/tccr.c": "glue/tccr.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "ReSolveD-alpha-160s": {
+          "replace": {
+            "src/ReSolveD-alpha-160s/drng.c": "glue/ReSolveD-alpha-160s/drng.c",
+            "src/ReSolveD-alpha-160s/auxfunc.c": "glue/ReSolveD-alpha-160s/auxfunc.c",
+            "src/ReSolveD-alpha-160s/fields.c": "glue/fields.c",
+            "src/ReSolveD-alpha-160s/enc.c": "glue/enc.c",
+            "src/ReSolveD-alpha-160s/prg.c": "glue/prg.c",
+            "src/ReSolveD-alpha-160s/tccr.c": "glue/tccr.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "ReSolveD-alpha-256f": {
+          "replace": {
+            "src/ReSolveD-alpha-256f/drng.c": "glue/ReSolveD-alpha-256f/drng.c",
+            "src/ReSolveD-alpha-256f/auxfunc.c": "glue/ReSolveD-alpha-256f/auxfunc.c",
+            "src/ReSolveD-alpha-256f/fields.c": "glue/fields.c",
+            "src/ReSolveD-alpha-256f/enc.c": "glue/enc.c",
+            "src/ReSolveD-alpha-256f/prg.c": "glue/prg.c",
+            "src/ReSolveD-alpha-256f/tccr.c": "glue/tccr.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "ReSolveD-alpha-256s": {
+          "replace": {
+            "src/ReSolveD-alpha-256s/drng.c": "glue/ReSolveD-alpha-256s/drng.c",
+            "src/ReSolveD-alpha-256s/auxfunc.c": "glue/ReSolveD-alpha-256s/auxfunc.c",
+            "src/ReSolveD-alpha-256s/fields.c": "glue/fields.c",
+            "src/ReSolveD-alpha-256s/enc.c": "glue/enc.c",
+            "src/ReSolveD-alpha-256s/prg.c": "glue/prg.c",
+            "src/ReSolveD-alpha-256s/tccr.c": "glue/tccr.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "ReSolveD-alpha-384f": {
+          "replace": {
+            "src/ReSolveD-alpha-384f/drng.c": "glue/ReSolveD-alpha-384f/drng.c",
+            "src/ReSolveD-alpha-384f/auxfunc.c": "glue/ReSolveD-alpha-384f/auxfunc.c",
+            "src/ReSolveD-alpha-384f/fields.c": "glue/gf384/fields.c",
+            "src/ReSolveD-alpha-384f/universal_hashing.c": "glue/ReSolveD-alpha-384f/universal_hashing.c"
+          },
+          "add": [
+            "asm/gf384.S"
+          ],
+          "include_dirs": [],
+          "defines": []
+        },
+        "ReSolveD-alpha-384s": {
+          "replace": {
+            "src/ReSolveD-alpha-384s/drng.c": "glue/ReSolveD-alpha-384s/drng.c",
+            "src/ReSolveD-alpha-384s/auxfunc.c": "glue/ReSolveD-alpha-384s/auxfunc.c",
+            "src/ReSolveD-alpha-384s/fields.c": "glue/gf384/fields.c",
+            "src/ReSolveD-alpha-384s/universal_hashing.c": "glue/ReSolveD-alpha-384s/universal_hashing.c"
+          },
+          "add": [
+            "asm/gf384.S"
+          ],
+          "include_dirs": [],
+          "defines": []
+        },
+        "ReSolveD-alpha-512f": {
+          "replace": {
+            "src/ReSolveD-alpha-512f/drng.c": "glue/ReSolveD-alpha-512f/drng.c",
+            "src/ReSolveD-alpha-512f/auxfunc.c": "glue/ReSolveD-alpha-512f/auxfunc.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "ReSolveD-alpha-512s": {
+          "replace": {
+            "src/ReSolveD-alpha-512s/drng.c": "glue/ReSolveD-alpha-512s/drng.c",
+            "src/ReSolveD-alpha-512s/auxfunc.c": "glue/ReSolveD-alpha-512s/auxfunc.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        }
+      }
+    },
+    "note": "Only the selected override changes; preserve disjoint profiles from verified parent publications. Actual-workspace compiled dependencies and full API must match the accepted selected profile."
+  }
+}

@@ -1,0 +1,15 @@
+library     = /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix128f-breadth-r26/candidate/build/modules/sign-19/lib/libPhoenix-SHAKE-128f.so
+id          = sign-19
+type        = sig
+algorithm   = Phoenix
+instance    = Phoenix-SHAKE-128f
+variant     = AArch64_Assembly
+source_dir  = Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SHAKE-128f
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+pk_len      = 32
+sk_len      = 64
+sn_len      = 13670
+timing  keygen 1.423 ms  sign 26.947 ms  verify 0.740 ms (avg over 100)
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix128f-breadth-r26/kat-candidate/KAT_SIG_Phoenix-SHAKE-128f.txt (2859376 bytes)
+RESULT sign-19 Phoenix-SHAKE-128f NOKAT 

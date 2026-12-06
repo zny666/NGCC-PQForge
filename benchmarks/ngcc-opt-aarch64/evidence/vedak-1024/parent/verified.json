@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "source_inputs_equal_accepted": true,
+  "normal_flags_equal": true,
+  "exports_equal": true,
+  "undefined_symbols_equal": true,
+  "native_dependencies_equal": true,
+  "build_receipt": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/vedak1024-parent-build/build/hash-27.build.json",
+    "sha256": "ab61dfa0e6777195cebb8557caf23846bdb928f26b5501e5251d899fefdbace0"
+  },
+  "module": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/vedak1024-parent-build/build/modules/hash-27/lib/libVedak-1024.so",
+    "sha256": "cad633f3019f1454739fb9d4520cc703bf2138ae8abecd2b18c6d456ba0002b6"
+  },
+  "native_full_output_receipt": {
+    "path": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/vedak1024-parent-build/integer-api.json",
+    "sha256": "aecbb33866017b6f623ce5920270c7f816b1996d4daf4fb88b4f3469c409c890"
+  },
+  "commands": [
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/vedak1024-parent-build/build/modules/hash-27/lib/libVedak-1024.so"
+      ],
+      "exit": 0,
+      "log": "parent-symbols.txt",
+      "sha256": "6fc6dbce41d99d08fbd9da8882a4a51d21744edb31f665df686131e9bbfa9249"
+    },
+    {
+      "argv": [
+        "otool",
+        "-L",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/vedak1024-parent-build/build/modules/hash-27/lib/libVedak-1024.so"
+      ],
+      "exit": 0,
+      "log": "parent-dependencies.txt",
+      "sha256": "8ed71b94dd5e7daac774662cfb16b028da80a8975f78a17135067cacf9a4872f"
+    },
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/candidate/build/modules/hash-27/lib/libVedak-1024.so"
+      ],
+      "exit": 0,
+      "log": "candidate-symbols.txt",
+      "sha256": "6fc6dbce41d99d08fbd9da8882a4a51d21744edb31f665df686131e9bbfa9249"
+    },
+    {
+      "argv": [
+        "otool",
+        "-L",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak1024-breadth-r09/candidate/build/modules/hash-27/lib/libVedak-1024.so"
+      ],
+      "exit": 0,
+      "log": "candidate-dependencies.txt",
+      "sha256": "13999496d29dd95d0b2e2470366f350ac36a435230ef8e53ab4f6d898c408015"
+    }
+  ]
+}

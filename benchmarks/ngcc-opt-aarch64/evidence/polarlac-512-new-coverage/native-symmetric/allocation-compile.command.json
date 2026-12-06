@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-march=armv8.4-a+crypto+sha3",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlac-family-sm3-r93/candidate/project/vendor/ngcc-opt-aarch64/kem-30/sm3",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlac-family-sm3-r93/candidate/project/vendor/ngcc-opt-aarch64/kem-30/glue/POLARLAC-512",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlac-family-sm3-r93/test_alloc.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlac-family-sm3-r93/candidate/project/vendor/ngcc-opt-aarch64/kem-30/asm/sm3.S",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlac-family-sm3-r93/POLARLAC-512/allocation"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlac-family-sm3-r93/POLARLAC-512",
+  "native_limit": 4,
+  "jobs": 1
+}

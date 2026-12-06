@@ -1,0 +1,1401 @@
+{
+  "candidate_id": "kem-40",
+  "parameter": "yuanyang-1024",
+  "decision": "PROMOTE",
+  "parent_source_gate": "PASS",
+  "parent_evidence_gate": "PASS",
+  "parent_timing_gate": "PASS",
+  "parent_correctness_gate": "PASS",
+  "review_mode": "independent-static-only",
+  "execution_policy": "No native library loading, builds, timing, subprocesses, delegation or lane writes.",
+  "checks": {
+    "binding": {
+      "status": "PASS",
+      "manifest_entries_verified": 1034,
+      "original_FINAL_BINDING_verified": true,
+      "installed_library_bytes_equal_builder": true
+    },
+    "frozen_origins_and_baseline": {
+      "status": "PASS",
+      "actual_frozen_data_rows": 2070,
+      "sha256": "c17d2b09ca662d60cc1bfd149936a66eae7810e53e0a8f1f4c7e38f4ad3eb9c4",
+      "supplied_table_rows": 2054,
+      "field_error_preserved": true,
+      "proof": "Streaming frozen tar member == installed project == sealed frozen snapshot == supplied CSV == baseline table_sha256.",
+      "archive_pax_headers": {
+        "comment": "4b3a7cd11303037397425bde4b4fe79fd4db4ef2"
+      },
+      "selected_frozen_sources_verified": 187,
+      "reference_hashes_verified_archive_and_repo": 250
+    },
+    "tools_and_dependencies": {
+      "status": "PASS",
+      "compile_units": {
+        "candidate": 12,
+        "installed": 10
+      },
+      "closure_entries": 163,
+      "runner_dependency_entries": 236,
+      "tools_verified": 10,
+      "runtime_limit": "macOS libSystem in dyld shared cache; no standalone runtime file on this OS"
+    },
+    "patch_and_source": {
+      "status": "PASS",
+      "patch_changed_files": 3,
+      "accepted_overlay_files": 5,
+      "source_snapshot": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/candidate/build/sources/0f0615083393220aa42344c5e1823ba608a391cdc425af5e33b0d843e127bee6",
+      "ntt_reference_tokens_equal_after_dispatch_removal": true,
+      "preserved_512_config_exact": true,
+      "ordinary_O2_receipts_verified": true,
+      "flags_note": "Reference lacks ISA flag; candidate adds armv8.4 crypto/sha3. Other effective C options and include sets are checked below."
+    },
+    "assembly_integer_ABI_tail": {
+      "status": "PASS",
+      "bounded_integer_cases": 343,
+      "roots_verified": 2048,
+      "wide_call_ranges_checked": 502,
+      "scalar_tail_ranges_checked": 1534,
+      "leaf_instructions": 33,
+      "leaf_bytes_sha256": "f3852b3e87c9a4a0f96f8935e1b5e2808db7e6a166a90a51dac1b58138746374",
+      "object_text_equals_candidate_leaf_bytes": true,
+      "range_bound_u64": 13833932174702804991,
+      "proof": "For canonical inputs, m=-b*s*q^-1 mod 2^32 cancels lowword; sum has no uint64 overflow and highword<2q. high-q in [-q,q) lies in signed32; SSHR/AND correction equals reference unsigned mask. Add/sub remain canonical since q<2^31. UZP2 selects highword lanes 0,1,2,3. Disjoint halves, 16-byte loads/stores, positive count multiple4, unchanged scalar ht1/2.",
+      "abi": "Only x0-x4 and v0-v6/v16-v17 written; x30 only implicit RET read. No x18, callee-saved GPR/SIMD, SP, calls or stack accesses. NZCV is caller-clobbered. Static only; dynamic ABI sentinel pending."
+    },
+    "full_KAT": {
+      "status": "PASS",
+      "records_per_side": 100,
+      "validated_byte_fields_per_side": 500,
+      "complete_file_exact_equal": true,
+      "official_matched_records": 10,
+      "sha256": "826e38712e07a15e0b0e65389a257720de74eb40443aafa0bf99b7d6e3763ad2"
+    },
+    "formal_full_records_DRNG_rejections": {
+      "status": "PASS",
+      "records_per_side": 30,
+      "reconstructed_checksums_per_side": 90,
+      "full_pk_sk_ct_ss_lengths_status_drng_exact_equal": true,
+      "records_sha256": {
+        "installed": "33c1362c04d098e1389deeb27003e2de10688d5baa9234f36eddf7f5ca9163dc",
+        "candidate": "29e14d5e95a9c2fbd2dbaa0c6b594ff26b237a0e59a88e37055ed54eccd2aa5d"
+      },
+      "seed_schedule": "original-48-byte-sample-index-v1",
+      "independent_drng": "SM3_df seed, 1024-byte sampling refills, post-keygen state,32-byte encaps refill,next64 and resulting165-byte state independently reconstructed. No native scheme invocation.",
+      "keygen_rejections_per_sample": [
+        {
+          "attempts": 2,
+          "parity_rejections": 1,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "875162e6eb26815d11e70ec7fbbffd3e184a4eacb0898be9a6df4a3b4f651318",
+            "b6d80540336288238b795e61944f9ae7c7146fc0879c4fb5623c59f66ca6a5c2"
+          ],
+          "accepted_g_stream_sha256": "f03454ab9c31333d359e3e002a543307542617993a0f781559b55d3028510c00"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "311f1692d06185161e068bd8dbc0a63e4cb884be372b7add5c83ec729347bdef"
+          ],
+          "accepted_g_stream_sha256": "69795ef424ef07c3b25e58435777264175e9fdc11ff682f072662249ebe77ff2"
+        },
+        {
+          "attempts": 2,
+          "parity_rejections": 1,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "034cf5eb0505a501b9f13dda01dc798e0afcb2fcd50f7802da02bf2d75cd41ad",
+            "a659e87fdb46010fc76b498359475edc8a5609426dfff30f23431a845c017a15"
+          ],
+          "accepted_g_stream_sha256": "45aba6cfbcb41cfe8b0560249e5e26eb0f79b5bde3c43e9e774d0e3060c1d619"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "f9f4e74cb0856753cade66f563f71e1767d727acfeb93945079970d3ecdaa726"
+          ],
+          "accepted_g_stream_sha256": "ecbede3f5b2c92b6706988e29b571815629c2a808db83219856739323b2995b0"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "cbf62cbbf17317fc4dcddcd97b74657ba222ef85799060af3cae0e5a98ea5a96"
+          ],
+          "accepted_g_stream_sha256": "5153f8713a7ae14469260a021f20b09aca925cb2b3e05b6d349ef897ffb10989"
+        },
+        {
+          "attempts": 2,
+          "parity_rejections": 1,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "7b413b5071a4cbaf9a27f1323e0bf98817dfbb0123a4e2ffa18d46edb7820428",
+            "fb1cf86cab5e8f106a5b0a70fd1cecf6666def68d558d9e96909a1d0d9f821d1"
+          ],
+          "accepted_g_stream_sha256": "182263b7629d0dcb1bcb8458a04e1c1274920356b3eec56526d7aa98bde25d5a"
+        },
+        {
+          "attempts": 2,
+          "parity_rejections": 1,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "31a38a0bbfb3eb71077965e0f84012390b392f5805089b7e260f4d3cfc087ca5",
+            "43e52e39d5c7adefa5d7f133b12929b73237f5d60299e2705471a0217c284f49"
+          ],
+          "accepted_g_stream_sha256": "00206c7079455786ef1e993fd4fa9f7d530606a724a46b5e160a7185ac6c17ad"
+        },
+        {
+          "attempts": 3,
+          "parity_rejections": 2,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "8b867852854fd35cf7c868dd644262db19346045f068decf96724c2812a20643",
+            "1e16011f4781e1eaaa8cf65800a141ec4d9abf6cca3c6516718e8169ebd7f2f8",
+            "d9f91ea198cec01cb06937dcb9343683e60a733b4a5065e65dfb33cdcef13118"
+          ],
+          "accepted_g_stream_sha256": "30cd6d9a8bd5327595278e487708c8a7d72d5adb500dd2584b03da7cb4515016"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "43457b893ba2bf3d1eb83a355ebfe87ec883f74e93a76d9873d045eefbd6b709"
+          ],
+          "accepted_g_stream_sha256": "405e2442c79bf30d6ff486d549fa5b20039dd1df92b7f4c297c569e8826f28f2"
+        },
+        {
+          "attempts": 3,
+          "parity_rejections": 2,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "10dc928f51a7d33473d260adbab57a7d9c2ce70b5251ed3e680aea8f7460557b",
+            "d5a8ff06b820e71e56dd1f17aa62ed5e4d35ad0e2c3efdf88ecfda46119c7918",
+            "87fa3856181225761d121630cae605faee281734943d66a3600bee28d1d40ca0"
+          ],
+          "accepted_g_stream_sha256": "f8fc75f78c0cb30ce1bb18c4685b93da99ae7fc71e8687a54e772186ae00f6b4"
+        },
+        {
+          "attempts": 4,
+          "parity_rejections": 3,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "d3909a6f28a856f86c38a7a474166f35ce12245254da4c19cb92e7b76af18a79",
+            "95b088d653e8cba0e3f192cc8fd6878c108b11649cc05b96bc35e60e6abe8cd3",
+            "94f4fc9e20d479b0c3d29b4b8054695c8fe4efe040b9fc9989fdae0d79465414",
+            "1059157f8244c7436e80424bcc093ac416da8fa2ad50bba809b8a413de771061"
+          ],
+          "accepted_g_stream_sha256": "cea9af4e16522c4c6ce9ed8c97bb7011c40ce1285f573ee59e6eb9a0f4614ab2"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "13076385daf0284d9c78e5e9d9aad6a9efa9d342b73f8820a35050a5dac18f82"
+          ],
+          "accepted_g_stream_sha256": "54a5c3ba7e124c7ebd6083d45b771c67b37bcf4773e090de7ce84fe86871f612"
+        },
+        {
+          "attempts": 2,
+          "parity_rejections": 1,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "c96a2e36843852ccded43f207c18065450d5faba4ee2f152a10dcccf7f599379",
+            "18c57cb5cbfe290272de209190a78320418d5682e0b956f12c07631fb954099b"
+          ],
+          "accepted_g_stream_sha256": "92a181f8ae80b4baab6a4936887548d79d621b49d7c5b6044f03a8a798a5eae5"
+        },
+        {
+          "attempts": 4,
+          "parity_rejections": 3,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "a7179b1ef009b0780f4dded7cfdd14f1feb0bd60307a0a6db054cfde34c378e4",
+            "280216e984dcafa5b3822857a94f1d944806592e8ae5dcf5a4b847321910ce1c",
+            "25eabd2a587217cc3cfa82f49dafab3960fba8702b5729cdf3c559735c9f2f2a",
+            "edb8fda5a9e332d947784a14d6b1d491ecebce8b43a175aa6b4bf0b3dfe4c764"
+          ],
+          "accepted_g_stream_sha256": "a69e82c9173508b2f8ea72cfc7fe6549621ad1c90fd5406c4ebe691fe146ae2d"
+        },
+        {
+          "attempts": 2,
+          "parity_rejections": 1,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "6e6dac6b7e492694312208d60c37a286d0e5c7c1c5aa2ab791b1585901ed622b",
+            "e1ee017191b15a1387dda67ca26f44c5de07357fda895b17b9d4ac9b3232a1cd"
+          ],
+          "accepted_g_stream_sha256": "b732075bff72a3fd68cc431693b82bed1fd33243346e2587a8616b2a867b5244"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "d4f3218d51f308286355677ee6d3b51a2c44478cc23dbb1fdafc833efcc9066b"
+          ],
+          "accepted_g_stream_sha256": "9f3378f8858724c208f5ffca30c3717eb88b812f489f75323c087ac6b2384958"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "d914bd4405702e352f8be4aa0d355a3e62dd963fd8ff7c3df908736ca3f57b53"
+          ],
+          "accepted_g_stream_sha256": "65e8c91a90ef7cd6dca9e552782cfa195882aca7a5e8a1838a89283d23ead9c8"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "69c312c612abd447690b49c354fd7621686bd14621c26bad973f0a6d7d774290"
+          ],
+          "accepted_g_stream_sha256": "10ec4f7b32c94246fdc7c5df3b74c8590ddb72ef4d4bee72492647a22fb3305a"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "8db7a4f802bb8f022834b9e188be04b6a00e05bd181c413d607f8aae6d8170c2"
+          ],
+          "accepted_g_stream_sha256": "2064cec7b6a65cec7f76b81e555a54164dba0575af5f0bbdb0a85ffb153f4c90"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "8ad7565cc7df28f7e56bed0286e68ad7be57c117e1a4d2e78c130fab6adac562"
+          ],
+          "accepted_g_stream_sha256": "2ecef7a2b9200069ff2501710ee7788550effee7153354f366e05e0b12c3b74e"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "fb451137c3aa0160bc2f80b851b6ae782c5b00a7ff7c6c55dfac9c16ba032def"
+          ],
+          "accepted_g_stream_sha256": "cf7071290540a24fb0592c95debb72a26cf601fdc78b3216b0a15c24cf89b57a"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "727e005b12efbf0c4b2125bb9a150231ac38f29dbf861e12c1c2ca87743dcfa0"
+          ],
+          "accepted_g_stream_sha256": "d792d7a783e794ecf7ade283ffebc03bfd2199474523ce47ebe94c117a8092f3"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "3d17bb7b61ac0ee4a9f1af3f1046351dc4d4cdd212edb6d916876c2f390ed2d0"
+          ],
+          "accepted_g_stream_sha256": "7ad9446cc9511ff5b5df43d15155c9484da17136235d3e1f2f4893aa1375c9a1"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "474639b8f8570f216fd0eb33a58e36b4e3a045568c9b73cb730546962c54a967"
+          ],
+          "accepted_g_stream_sha256": "b784805f74cb6e2563068eecd27578f32c21b79d4d7683a0efeebe71107f388a"
+        },
+        {
+          "attempts": 4,
+          "parity_rejections": 3,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "bcd9c268e2d0dcce977de32afa2ce869f485da00b4bf047565dcf842a0902157",
+            "808c64e1a7ed9a454b5c3ccb88bf6f61665a13373b67b9a7649736a9ab7e36d3",
+            "43b942a37774fa169d934730af6d86f026ef27b51a7e41bf3b3a79f9f98c81c1",
+            "9f067a301c307a63622a605e33444eeaac34bac739a7c09105078e392d0980ff"
+          ],
+          "accepted_g_stream_sha256": "8f883339ae57b681a203830b076fc5918cbcf0374d904f7e2151a1805a9d2f52"
+        },
+        {
+          "attempts": 6,
+          "parity_rejections": 5,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "8a60da74ef995df295d24bf4b9e74d01fa45a76cffaa5b8d36e75a8261968da4",
+            "78b637c5dbd2bfd3fa0717d2e98cba2782f99bc0045ec0c00120930bddba48f3",
+            "e6a5e6675f46c58677eb6e6845552ca27454629b8d26b68eb91c2da9610ce0eb",
+            "19569cc5467aa1fb2a548b393935090d2a7efd9aea430916b019298c680baba0",
+            "7783be1548f0b0e36c92c2bb94c291996436774e7d2e1b0109cc00eb0e7ca98f",
+            "2cee0c92d987cb702f9e9cc340a33bf282719cb03653572bcc9a8382750ec5f7"
+          ],
+          "accepted_g_stream_sha256": "239c0ff2242b51d8bf70f84b0dae6dfdaca0aef3a1873012d125daf33b255a76"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "63764edaf281250c3618c8e57476b55ca0865719fba1e038720ccf6de7c5525a"
+          ],
+          "accepted_g_stream_sha256": "7539c63fb208d0d7e970a8b15c7ee6b986df263ac198db7eac3d27e5baff59db"
+        },
+        {
+          "attempts": 3,
+          "parity_rejections": 2,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "0b485cbf22e0d712cc28c34e649fb58a876cc89e2e5c560d52b99de0cd272614",
+            "5c44f189e21ee810e34d25f631e652120cb6637f6f697e07728d0317d2a84099",
+            "ad7f723d542171ce2e30fce8671a40ac6984dbde86fa0c58990444c588565756"
+          ],
+          "accepted_g_stream_sha256": "00402d5af409969db41e8821522d8b1bf44d106d8147dae0b11ca6aa138374da"
+        },
+        {
+          "attempts": 1,
+          "parity_rejections": 0,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "76a126eee5d186b996ae611164c463483622fde53d35de6b2ab4c04e87e12d2d"
+          ],
+          "accepted_g_stream_sha256": "c3a388a8b2e1a98c70881cd5634c704a277fa87ebbad6624bae8a9bebc582482"
+        },
+        {
+          "attempts": 2,
+          "parity_rejections": 1,
+          "invertibility_rejections": 0,
+          "sampled_f_sha256": [
+            "893aa15926077703eaaecc8126c1f7e1976a95cfa22c1f23cdbdf4c24980ee3c",
+            "609bed744234e874221415fba1270a2e3f00db3cdee92c7bf85f043f773ac05d"
+          ],
+          "accepted_g_stream_sha256": "8a93807f20618b8346bd903b1cd8b8c708ea8da09f633ffbc0ebe6baa19fa266"
+        }
+      ],
+      "parity_rejections_per_side": 27,
+      "invertibility_rejections_per_side": 0,
+      "scope": "Accepted f and Kprime sampled exactly; parity-rejected attempts reconstructed. Algebraic correctness of accepted public key/inverse remains native-parent work."
+    },
+    "full_API_failure_implicit_reject": {
+      "status": "PASS",
+      "paired_exact_checks": 450,
+      "cross_decapsulations": 60,
+      "length_failures": 180,
+      "independently_checked_implicit_rejections": 90,
+      "record_rows": 510,
+      "sha256": "99c639d212380b31a2ef214d4c72fd06f3281ea0dcdc93b42cbac4afdf68ba0a",
+      "byte_descriptors_verified_against_complete_values": true,
+      "implicit_secret_oracle": "Independent hashlib SM3(Kprime||corrupt_ct||43||02||00); no installed pseudohash call.",
+      "evidence_limit": "450 paired checks store only one complete tuple plus exact_equal flag. Two-sided execution equality and guards/input immutability are frozen harness assertions with successful exit, not independently recorded second tuples. Parent fullAPI/ABI runtime validation is pending.",
+      "drng_scope": "All510 recorded state+next64+state_after independently rebuilt; failure and decaps state equal seeded state; all encaps records consume exactly one32-byte generate.",
+      "offsets": [
+        0,
+        1,
+        3,
+        7,
+        15
+      ]
+    },
+    "independent_raw_timing": {
+      "status": "PASS",
+      "raw_batches_per_side": 3,
+      "samples_per_side": 90,
+      "wall_stage_values": 540,
+      "cpu_stage_values": 540,
+      "raw_CSV_exact_equal_JSON": true,
+      "result_statistics_exact_within_1e-11": true
+    },
+    "reference_limits_and_existing_oracle": {
+      "status": "PASS",
+      "helper_limit_confirmed_from_actual_frozen_tokens": true,
+      "oracle_record_sha256": "d0b2037fcdd08e3cb568ccbdc2b6b902493d9720f0ba1ec6e4db1f2b03e1e35b",
+      "oracle_sealed_counts": {
+        "status": "PASS",
+        "scalar_checks": 41130609,
+        "kernel_cases": 11280,
+        "partial_forward_cases": 640,
+        "pointwise_alias_cases": 2560,
+        "oracle": "uint64 modulo, Fermat inverseR, independently generated zeta^2 bitrev10 roots",
+        "sanitizer_scope": "ASAN+UBSAN C oracle and full glue; assembly uninstrumented; guards and protected pages"
+      }
+    },
+    "effective_reference_candidate_flags": {
+      "status": "PASS",
+      "paired_C_translation_units": 10,
+      "effective_options_equal_except_candidate_ISA": true,
+      "normalization": "Sorted actual compiler option tokens; replace side project roots; validate shim backend and flags metadata separately; remove verified candidate march flag.",
+      "per_source_normalized_options": {
+        "link_shim.c": [
+          "-DNGCC_ALG=\"YuanYang.KEM\"",
+          "-DNGCC_BUILD_KEM",
+          "-DNGCC_ID=\"kem-40\"",
+          "-DNGCC_SRCDIR=\"Implementations/Reference_Implementation/yuanyang-1024\"",
+          "-D_GNU_SOURCE",
+          "-I../api",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I<PROJECT>/tools/compat/arm",
+          "-I<PROJECT>/tools/compat/macos",
+          "-Isrc/yuanyang-1024",
+          "-O2",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=implicit-int",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-fPIC",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-include",
+          "-std=gnu11",
+          "<PROJECT>/tools/compat/macos/zero.h"
+        ],
+        "prng.c": [
+          "-D_GNU_SOURCE",
+          "-I../api",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I<PROJECT>/tools/compat/arm",
+          "-I<PROJECT>/tools/compat/macos",
+          "-Isrc/yuanyang-1024",
+          "-O2",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=implicit-int",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-fPIC",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-include",
+          "-std=gnu11",
+          "<PROJECT>/tools/compat/macos/zero.h"
+        ],
+        "auxfunc.c": [
+          "-D_GNU_SOURCE",
+          "-I../api",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I<PROJECT>/tools/compat/arm",
+          "-I<PROJECT>/tools/compat/macos",
+          "-Isrc/yuanyang-1024",
+          "-O2",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=implicit-int",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-fPIC",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-include",
+          "-std=gnu11",
+          "<PROJECT>/tools/compat/macos/zero.h"
+        ],
+        "drng.c": [
+          "-D_GNU_SOURCE",
+          "-I../api",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I<PROJECT>/tools/compat/arm",
+          "-I<PROJECT>/tools/compat/macos",
+          "-Isrc/yuanyang-1024",
+          "-O2",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=implicit-int",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-fPIC",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-include",
+          "-std=gnu11",
+          "<PROJECT>/tools/compat/macos/zero.h"
+        ],
+        "ntt.c": [
+          "-D_GNU_SOURCE",
+          "-I../api",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I<PROJECT>/tools/compat/arm",
+          "-I<PROJECT>/tools/compat/macos",
+          "-Isrc/yuanyang-1024",
+          "-O2",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=implicit-int",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-fPIC",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-include",
+          "-std=gnu11",
+          "<PROJECT>/tools/compat/macos/zero.h"
+        ],
+        "codec.c": [
+          "-D_GNU_SOURCE",
+          "-I../api",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I<PROJECT>/tools/compat/arm",
+          "-I<PROJECT>/tools/compat/macos",
+          "-Isrc/yuanyang-1024",
+          "-O2",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=implicit-int",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-fPIC",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-include",
+          "-std=gnu11",
+          "<PROJECT>/tools/compat/macos/zero.h"
+        ],
+        "poly_inv_ntt.c": [
+          "-D_GNU_SOURCE",
+          "-I../api",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I<PROJECT>/tools/compat/arm",
+          "-I<PROJECT>/tools/compat/macos",
+          "-Isrc/yuanyang-1024",
+          "-O2",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=implicit-int",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-fPIC",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-include",
+          "-std=gnu11",
+          "<PROJECT>/tools/compat/macos/zero.h"
+        ],
+        "KEM_AlgorithmInstance.c": [
+          "-D_GNU_SOURCE",
+          "-I../api",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I<PROJECT>/tools/compat/arm",
+          "-I<PROJECT>/tools/compat/macos",
+          "-Isrc/yuanyang-1024",
+          "-O2",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=implicit-int",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-fPIC",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-include",
+          "-std=gnu11",
+          "<PROJECT>/tools/compat/macos/zero.h"
+        ],
+        "kem.c": [
+          "-D_GNU_SOURCE",
+          "-I../api",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I<PROJECT>/tools/compat/arm",
+          "-I<PROJECT>/tools/compat/macos",
+          "-Isrc/yuanyang-1024",
+          "-O2",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=implicit-int",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-fPIC",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-include",
+          "-std=gnu11",
+          "<PROJECT>/tools/compat/macos/zero.h"
+        ],
+        "kem-keygen.c": [
+          "-D_GNU_SOURCE",
+          "-I../api",
+          "-I/opt/homebrew/opt/gmp/include",
+          "-I/opt/homebrew/opt/openssl@3/include",
+          "-I<PROJECT>/tools/compat/arm",
+          "-I<PROJECT>/tools/compat/macos",
+          "-Isrc/yuanyang-1024",
+          "-O2",
+          "-Wno-error=implicit-function-declaration",
+          "-Wno-error=implicit-int",
+          "-Wno-error=incompatible-pointer-types",
+          "-Wno-error=int-conversion",
+          "-fPIC",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-include",
+          "-std=gnu11",
+          "<PROJECT>/tools/compat/macos/zero.h"
+        ]
+      }
+    },
+    "seal_stability": {
+      "status": "PASS",
+      "same_FINAL_BINDING_bytes": true
+    }
+  },
+  "errors": [],
+  "diagnostics": [
+    {
+      "kind": "preexisting_seal_failure",
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/seal.stderr",
+      "sha256": "d8f51780d52aa36866304017cae6ff5df55daa266227e7b479c2db123520821c",
+      "exit": 1,
+      "text": "Traceback (most recent call last):\n  File \"/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/seal.py\", line 288, in <module>\n    {\"patch\": patch, \"seal\": seal, \"verify\": verify}[sys.argv[1]]()\n  File \"/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/seal.py\", line 100, in seal\n    assert baseline[\"head\"] == HEAD and baseline[\"table_rows\"] == 2070\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "resolution": "Frozen CSV independently proves 2070 rows; stale supplied table_rows=2054 is preserved."
+    }
+  ],
+  "source_count": 686,
+  "manifest_count": 348,
+  "baseline_HEAD": "4b3a7cd11303037397425bde4b4fe79fd4db4ef2",
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/installed/prefix/lib/pqforge/modules/kem-40/lib/libyuanyang-1024.so",
+      "sha256": "33e9b2797e8a6d6c5eab644eac21840b9c184f8c54570f5da6c878bf1261e864"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/candidate/build/modules/kem-40/lib/libyuanyang-1024.so",
+      "sha256": "b834b01a04fc5854b2bd1d8503f05aa6480f81358303bc9543c74e16c6294679"
+    }
+  },
+  "result_sha256": "008bb51600452dd6af769090d572f6b77b904b4bf7c9cadb3e7c8194df461292",
+  "final_binding_sha256": "2f3fdae4fa83ab94c1337dce60db67587de157178ac87b750c8984bf5f1807b4",
+  "frozen_archive_sha256": "5a1e3b3727dc16f7f3bd2100ac56462a47685197fee6f02286aaa1856494d6ed",
+  "limitations": [
+    "100 generated KAT records exact per side; only first 10 match submitted strict KAT manifest.",
+    "ASAN/UBSAN covers C oracle and glue only. Assembly uninstrumented; guards and protected pages exercise accesses.",
+    "Complete API libraries ordinary O2, not sanitizer builds. Static ABI/disassembly audit only; no dynamic ABI sentinel.",
+    "No NULL or physically short buffers; full buffers with changed claims and byte offsets tested.",
+    "Unchanged qntt_inverse_residue has 512-style stages for 1024; no 1024 mathematical inverse claim for that helper.",
+    "Reference encapsulation hashes claimed pk length without validation; preserved, not hardened.",
+    "Implicit rejection oracle derives H(Kprime||ct||43) independently but uses the installed pseudohash primitive.",
+    "Full native reference build stdout/stderr combined; actual make command retained in tool-build_ngcc command record.",
+    "One shared-budget formal sequence, no retiming; unpinned macOS, no cross-OS or big-endian claim.",
+    "libSystem runtime in dyld cache; SDK stub and OS identity retained rather than standalone runtime hash.",
+    "Promoted 512 config entry and source bytes exactly preserved; shared assembly list gains separate 1024 leaf.",
+    "Supplied baseline.json table_rows is stale at 2054; frozen CSV independently parsed and bound at 2070.",
+    "Seal/verification self logs excluded from their own hashes to avoid circular binding."
+  ],
+  "result_decision": "PROMOTE",
+  "parent_native_status": "not run in this static review",
+  "baseline_csv": {
+    "actual_frozen_data_rows": 2070,
+    "sha256": "c17d2b09ca662d60cc1bfd149936a66eae7810e53e0a8f1f4c7e38f4ad3eb9c4",
+    "supplied_table_rows": 2054,
+    "field_error_preserved": true,
+    "proof": "Streaming frozen tar member == installed project == sealed frozen snapshot == supplied CSV == baseline table_sha256.",
+    "archive_pax_headers": {
+      "comment": "4b3a7cd11303037397425bde4b4fe79fd4db4ef2"
+    },
+    "selected_frozen_sources_verified": 187,
+    "reference_hashes_verified_archive_and_repo": 250
+  },
+  "accepted_build_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/candidate/build/kem-40.build.json",
+  "accepted_overlay_sha256": {
+    "vendor/ngcc-opt-aarch64/kem-40/asm/forward.S": "81173de426f3bfb5364bbe36d9f9622cf7cadf9c4d1d04efa62fb500dd3e7e87",
+    "vendor/ngcc-opt-aarch64/kem-40/asm/forward1024.S": "ef7dbd821b3633c88c01f52214c83e6333201af993db273a10880b41865d24bb",
+    "vendor/ngcc-opt-aarch64/kem-40/glue/ntt1024.c": "79789ab49d6e09865738b3c299f480ec3989ab7123ee6bb20b2295f6fd7098c8",
+    "vendor/ngcc-opt-aarch64/kem-40/glue/ntt.c": "d44947e3dfd60b298b5cf1fb898e72267b5ce0a1bc518fa4eca41e1029c1810f",
+    "vendor/ngcc-opt-aarch64/kem-40/implementation.json": "8a4096a89b190e5070ea1301bd6a94d021cedd703a2781dcad4a2c00d84507a4"
+  },
+  "patch_outputs_sha256": {
+    "vendor/ngcc-opt-aarch64/kem-40/asm/forward1024.S": "ef7dbd821b3633c88c01f52214c83e6333201af993db273a10880b41865d24bb",
+    "vendor/ngcc-opt-aarch64/kem-40/glue/ntt1024.c": "79789ab49d6e09865738b3c299f480ec3989ab7123ee6bb20b2295f6fd7098c8",
+    "vendor/ngcc-opt-aarch64/kem-40/implementation.json": "8a4096a89b190e5070ea1301bd6a94d021cedd703a2781dcad4a2c00d84507a4"
+  },
+  "normalized_flags": {
+    "compile_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+    "assembly_flags": "-O2 -fPIC -march=armv8.4-a+crypto+sha3"
+  },
+  "source_review": "Exact in-memory unified patch bytes match accepted snapshot. All reference NTT tokens retained except one extern and ht>=4 dispatch; ht1/2 scalar, inverse, alias paths and remaining source retained. Existing 512 bytes/config preserved.",
+  "assembly_review": {
+    "bounded_integer_cases": 343,
+    "roots_verified": 2048,
+    "wide_call_ranges_checked": 502,
+    "scalar_tail_ranges_checked": 1534,
+    "leaf_instructions": 33,
+    "leaf_bytes_sha256": "f3852b3e87c9a4a0f96f8935e1b5e2808db7e6a166a90a51dac1b58138746374",
+    "object_text_equals_candidate_leaf_bytes": true,
+    "range_bound_u64": 13833932174702804991,
+    "proof": "For canonical inputs, m=-b*s*q^-1 mod 2^32 cancels lowword; sum has no uint64 overflow and highword<2q. high-q in [-q,q) lies in signed32; SSHR/AND correction equals reference unsigned mask. Add/sub remain canonical since q<2^31. UZP2 selects highword lanes 0,1,2,3. Disjoint halves, 16-byte loads/stores, positive count multiple4, unchanged scalar ht1/2.",
+    "abi": "Only x0-x4 and v0-v6/v16-v17 written; x30 only implicit RET read. No x18, callee-saved GPR/SIMD, SP, calls or stack accesses. NZCV is caller-clobbered. Static only; dynamic ABI sentinel pending."
+  },
+  "kat_records_per_side": 100,
+  "kat_sha256": "826e38712e07a15e0b0e65389a257720de74eb40443aafa0bf99b7d6e3763ad2",
+  "official_matched_records": 10,
+  "kat_canonical_sha256": "c6d58aa13ff7c448558b456ffd0c56ad4f35d87362bc2c533cabbc3197828008",
+  "kat_scope": "100 complete generated full-byte KAT records per side, 500 sized byte fields each. Only first10 match frozen official strict manifest; no 100-official-vector claim.",
+  "complete_record_review": {
+    "records_per_side": 30,
+    "reconstructed_checksums_per_side": 90,
+    "full_pk_sk_ct_ss_lengths_status_drng_exact_equal": true,
+    "records_sha256": {
+      "installed": "33c1362c04d098e1389deeb27003e2de10688d5baa9234f36eddf7f5ca9163dc",
+      "candidate": "29e14d5e95a9c2fbd2dbaa0c6b594ff26b237a0e59a88e37055ed54eccd2aa5d"
+    },
+    "seed_schedule": "original-48-byte-sample-index-v1",
+    "independent_drng": "SM3_df seed, 1024-byte sampling refills, post-keygen state,32-byte encaps refill,next64 and resulting165-byte state independently reconstructed. No native scheme invocation.",
+    "keygen_rejections_per_sample": [
+      {
+        "attempts": 2,
+        "parity_rejections": 1,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "875162e6eb26815d11e70ec7fbbffd3e184a4eacb0898be9a6df4a3b4f651318",
+          "b6d80540336288238b795e61944f9ae7c7146fc0879c4fb5623c59f66ca6a5c2"
+        ],
+        "accepted_g_stream_sha256": "f03454ab9c31333d359e3e002a543307542617993a0f781559b55d3028510c00"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "311f1692d06185161e068bd8dbc0a63e4cb884be372b7add5c83ec729347bdef"
+        ],
+        "accepted_g_stream_sha256": "69795ef424ef07c3b25e58435777264175e9fdc11ff682f072662249ebe77ff2"
+      },
+      {
+        "attempts": 2,
+        "parity_rejections": 1,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "034cf5eb0505a501b9f13dda01dc798e0afcb2fcd50f7802da02bf2d75cd41ad",
+          "a659e87fdb46010fc76b498359475edc8a5609426dfff30f23431a845c017a15"
+        ],
+        "accepted_g_stream_sha256": "45aba6cfbcb41cfe8b0560249e5e26eb0f79b5bde3c43e9e774d0e3060c1d619"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "f9f4e74cb0856753cade66f563f71e1767d727acfeb93945079970d3ecdaa726"
+        ],
+        "accepted_g_stream_sha256": "ecbede3f5b2c92b6706988e29b571815629c2a808db83219856739323b2995b0"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "cbf62cbbf17317fc4dcddcd97b74657ba222ef85799060af3cae0e5a98ea5a96"
+        ],
+        "accepted_g_stream_sha256": "5153f8713a7ae14469260a021f20b09aca925cb2b3e05b6d349ef897ffb10989"
+      },
+      {
+        "attempts": 2,
+        "parity_rejections": 1,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "7b413b5071a4cbaf9a27f1323e0bf98817dfbb0123a4e2ffa18d46edb7820428",
+          "fb1cf86cab5e8f106a5b0a70fd1cecf6666def68d558d9e96909a1d0d9f821d1"
+        ],
+        "accepted_g_stream_sha256": "182263b7629d0dcb1bcb8458a04e1c1274920356b3eec56526d7aa98bde25d5a"
+      },
+      {
+        "attempts": 2,
+        "parity_rejections": 1,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "31a38a0bbfb3eb71077965e0f84012390b392f5805089b7e260f4d3cfc087ca5",
+          "43e52e39d5c7adefa5d7f133b12929b73237f5d60299e2705471a0217c284f49"
+        ],
+        "accepted_g_stream_sha256": "00206c7079455786ef1e993fd4fa9f7d530606a724a46b5e160a7185ac6c17ad"
+      },
+      {
+        "attempts": 3,
+        "parity_rejections": 2,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "8b867852854fd35cf7c868dd644262db19346045f068decf96724c2812a20643",
+          "1e16011f4781e1eaaa8cf65800a141ec4d9abf6cca3c6516718e8169ebd7f2f8",
+          "d9f91ea198cec01cb06937dcb9343683e60a733b4a5065e65dfb33cdcef13118"
+        ],
+        "accepted_g_stream_sha256": "30cd6d9a8bd5327595278e487708c8a7d72d5adb500dd2584b03da7cb4515016"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "43457b893ba2bf3d1eb83a355ebfe87ec883f74e93a76d9873d045eefbd6b709"
+        ],
+        "accepted_g_stream_sha256": "405e2442c79bf30d6ff486d549fa5b20039dd1df92b7f4c297c569e8826f28f2"
+      },
+      {
+        "attempts": 3,
+        "parity_rejections": 2,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "10dc928f51a7d33473d260adbab57a7d9c2ce70b5251ed3e680aea8f7460557b",
+          "d5a8ff06b820e71e56dd1f17aa62ed5e4d35ad0e2c3efdf88ecfda46119c7918",
+          "87fa3856181225761d121630cae605faee281734943d66a3600bee28d1d40ca0"
+        ],
+        "accepted_g_stream_sha256": "f8fc75f78c0cb30ce1bb18c4685b93da99ae7fc71e8687a54e772186ae00f6b4"
+      },
+      {
+        "attempts": 4,
+        "parity_rejections": 3,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "d3909a6f28a856f86c38a7a474166f35ce12245254da4c19cb92e7b76af18a79",
+          "95b088d653e8cba0e3f192cc8fd6878c108b11649cc05b96bc35e60e6abe8cd3",
+          "94f4fc9e20d479b0c3d29b4b8054695c8fe4efe040b9fc9989fdae0d79465414",
+          "1059157f8244c7436e80424bcc093ac416da8fa2ad50bba809b8a413de771061"
+        ],
+        "accepted_g_stream_sha256": "cea9af4e16522c4c6ce9ed8c97bb7011c40ce1285f573ee59e6eb9a0f4614ab2"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "13076385daf0284d9c78e5e9d9aad6a9efa9d342b73f8820a35050a5dac18f82"
+        ],
+        "accepted_g_stream_sha256": "54a5c3ba7e124c7ebd6083d45b771c67b37bcf4773e090de7ce84fe86871f612"
+      },
+      {
+        "attempts": 2,
+        "parity_rejections": 1,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "c96a2e36843852ccded43f207c18065450d5faba4ee2f152a10dcccf7f599379",
+          "18c57cb5cbfe290272de209190a78320418d5682e0b956f12c07631fb954099b"
+        ],
+        "accepted_g_stream_sha256": "92a181f8ae80b4baab6a4936887548d79d621b49d7c5b6044f03a8a798a5eae5"
+      },
+      {
+        "attempts": 4,
+        "parity_rejections": 3,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "a7179b1ef009b0780f4dded7cfdd14f1feb0bd60307a0a6db054cfde34c378e4",
+          "280216e984dcafa5b3822857a94f1d944806592e8ae5dcf5a4b847321910ce1c",
+          "25eabd2a587217cc3cfa82f49dafab3960fba8702b5729cdf3c559735c9f2f2a",
+          "edb8fda5a9e332d947784a14d6b1d491ecebce8b43a175aa6b4bf0b3dfe4c764"
+        ],
+        "accepted_g_stream_sha256": "a69e82c9173508b2f8ea72cfc7fe6549621ad1c90fd5406c4ebe691fe146ae2d"
+      },
+      {
+        "attempts": 2,
+        "parity_rejections": 1,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "6e6dac6b7e492694312208d60c37a286d0e5c7c1c5aa2ab791b1585901ed622b",
+          "e1ee017191b15a1387dda67ca26f44c5de07357fda895b17b9d4ac9b3232a1cd"
+        ],
+        "accepted_g_stream_sha256": "b732075bff72a3fd68cc431693b82bed1fd33243346e2587a8616b2a867b5244"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "d4f3218d51f308286355677ee6d3b51a2c44478cc23dbb1fdafc833efcc9066b"
+        ],
+        "accepted_g_stream_sha256": "9f3378f8858724c208f5ffca30c3717eb88b812f489f75323c087ac6b2384958"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "d914bd4405702e352f8be4aa0d355a3e62dd963fd8ff7c3df908736ca3f57b53"
+        ],
+        "accepted_g_stream_sha256": "65e8c91a90ef7cd6dca9e552782cfa195882aca7a5e8a1838a89283d23ead9c8"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "69c312c612abd447690b49c354fd7621686bd14621c26bad973f0a6d7d774290"
+        ],
+        "accepted_g_stream_sha256": "10ec4f7b32c94246fdc7c5df3b74c8590ddb72ef4d4bee72492647a22fb3305a"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "8db7a4f802bb8f022834b9e188be04b6a00e05bd181c413d607f8aae6d8170c2"
+        ],
+        "accepted_g_stream_sha256": "2064cec7b6a65cec7f76b81e555a54164dba0575af5f0bbdb0a85ffb153f4c90"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "8ad7565cc7df28f7e56bed0286e68ad7be57c117e1a4d2e78c130fab6adac562"
+        ],
+        "accepted_g_stream_sha256": "2ecef7a2b9200069ff2501710ee7788550effee7153354f366e05e0b12c3b74e"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "fb451137c3aa0160bc2f80b851b6ae782c5b00a7ff7c6c55dfac9c16ba032def"
+        ],
+        "accepted_g_stream_sha256": "cf7071290540a24fb0592c95debb72a26cf601fdc78b3216b0a15c24cf89b57a"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "727e005b12efbf0c4b2125bb9a150231ac38f29dbf861e12c1c2ca87743dcfa0"
+        ],
+        "accepted_g_stream_sha256": "d792d7a783e794ecf7ade283ffebc03bfd2199474523ce47ebe94c117a8092f3"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "3d17bb7b61ac0ee4a9f1af3f1046351dc4d4cdd212edb6d916876c2f390ed2d0"
+        ],
+        "accepted_g_stream_sha256": "7ad9446cc9511ff5b5df43d15155c9484da17136235d3e1f2f4893aa1375c9a1"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "474639b8f8570f216fd0eb33a58e36b4e3a045568c9b73cb730546962c54a967"
+        ],
+        "accepted_g_stream_sha256": "b784805f74cb6e2563068eecd27578f32c21b79d4d7683a0efeebe71107f388a"
+      },
+      {
+        "attempts": 4,
+        "parity_rejections": 3,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "bcd9c268e2d0dcce977de32afa2ce869f485da00b4bf047565dcf842a0902157",
+          "808c64e1a7ed9a454b5c3ccb88bf6f61665a13373b67b9a7649736a9ab7e36d3",
+          "43b942a37774fa169d934730af6d86f026ef27b51a7e41bf3b3a79f9f98c81c1",
+          "9f067a301c307a63622a605e33444eeaac34bac739a7c09105078e392d0980ff"
+        ],
+        "accepted_g_stream_sha256": "8f883339ae57b681a203830b076fc5918cbcf0374d904f7e2151a1805a9d2f52"
+      },
+      {
+        "attempts": 6,
+        "parity_rejections": 5,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "8a60da74ef995df295d24bf4b9e74d01fa45a76cffaa5b8d36e75a8261968da4",
+          "78b637c5dbd2bfd3fa0717d2e98cba2782f99bc0045ec0c00120930bddba48f3",
+          "e6a5e6675f46c58677eb6e6845552ca27454629b8d26b68eb91c2da9610ce0eb",
+          "19569cc5467aa1fb2a548b393935090d2a7efd9aea430916b019298c680baba0",
+          "7783be1548f0b0e36c92c2bb94c291996436774e7d2e1b0109cc00eb0e7ca98f",
+          "2cee0c92d987cb702f9e9cc340a33bf282719cb03653572bcc9a8382750ec5f7"
+        ],
+        "accepted_g_stream_sha256": "239c0ff2242b51d8bf70f84b0dae6dfdaca0aef3a1873012d125daf33b255a76"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "63764edaf281250c3618c8e57476b55ca0865719fba1e038720ccf6de7c5525a"
+        ],
+        "accepted_g_stream_sha256": "7539c63fb208d0d7e970a8b15c7ee6b986df263ac198db7eac3d27e5baff59db"
+      },
+      {
+        "attempts": 3,
+        "parity_rejections": 2,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "0b485cbf22e0d712cc28c34e649fb58a876cc89e2e5c560d52b99de0cd272614",
+          "5c44f189e21ee810e34d25f631e652120cb6637f6f697e07728d0317d2a84099",
+          "ad7f723d542171ce2e30fce8671a40ac6984dbde86fa0c58990444c588565756"
+        ],
+        "accepted_g_stream_sha256": "00402d5af409969db41e8821522d8b1bf44d106d8147dae0b11ca6aa138374da"
+      },
+      {
+        "attempts": 1,
+        "parity_rejections": 0,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "76a126eee5d186b996ae611164c463483622fde53d35de6b2ab4c04e87e12d2d"
+        ],
+        "accepted_g_stream_sha256": "c3a388a8b2e1a98c70881cd5634c704a277fa87ebbad6624bae8a9bebc582482"
+      },
+      {
+        "attempts": 2,
+        "parity_rejections": 1,
+        "invertibility_rejections": 0,
+        "sampled_f_sha256": [
+          "893aa15926077703eaaecc8126c1f7e1976a95cfa22c1f23cdbdf4c24980ee3c",
+          "609bed744234e874221415fba1270a2e3f00db3cdee92c7bf85f043f773ac05d"
+        ],
+        "accepted_g_stream_sha256": "8a93807f20618b8346bd903b1cd8b8c708ea8da09f633ffbc0ebe6baa19fa266"
+      }
+    ],
+    "parity_rejections_per_side": 27,
+    "invertibility_rejections_per_side": 0,
+    "scope": "Accepted f and Kprime sampled exactly; parity-rejected attempts reconstructed. Algebraic correctness of accepted public key/inverse remains native-parent work."
+  },
+  "direct_api_review": {
+    "paired_exact_checks": 450,
+    "cross_decapsulations": 60,
+    "length_failures": 180,
+    "independently_checked_implicit_rejections": 90,
+    "record_rows": 510,
+    "sha256": "99c639d212380b31a2ef214d4c72fd06f3281ea0dcdc93b42cbac4afdf68ba0a",
+    "byte_descriptors_verified_against_complete_values": true,
+    "implicit_secret_oracle": "Independent hashlib SM3(Kprime||corrupt_ct||43||02||00); no installed pseudohash call.",
+    "evidence_limit": "450 paired checks store only one complete tuple plus exact_equal flag. Two-sided execution equality and guards/input immutability are frozen harness assertions with successful exit, not independently recorded second tuples. Parent fullAPI/ABI runtime validation is pending.",
+    "drng_scope": "All510 recorded state+next64+state_after independently rebuilt; failure and decaps state equal seeded state; all encaps records consume exactly one32-byte generate.",
+    "offsets": [
+      0,
+      1,
+      3,
+      7,
+      15
+    ]
+  },
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 134.53472222222223,
+          "median_us": 132.333,
+          "p95_us": 153.64794999999998,
+          "stdev_us": 9.45892714065975,
+          "min_us": 122.792,
+          "max_us": 158.167
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 58.12354444444444,
+          "median_us": 56.6665,
+          "p95_us": 69.49025,
+          "stdev_us": 8.302136476295496,
+          "min_us": 52.708,
+          "max_us": 126.5
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 85.0875,
+          "median_us": 85.0005,
+          "p95_us": 89.5,
+          "stdev_us": 3.278406859086874,
+          "min_us": 72.708,
+          "max_us": 106.875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 277.74576666666667,
+          "median_us": 276.1665,
+          "p95_us": 297.08765,
+          "stdev_us": 12.176262747473283,
+          "min_us": 259.458,
+          "max_us": 323.708
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 129.70653333333334,
+          "median_us": 126.9375,
+          "p95_us": 154.57295,
+          "stdev_us": 10.590193564559216,
+          "min_us": 115.5,
+          "max_us": 162.959
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 54.91247777777778,
+          "median_us": 54.709,
+          "p95_us": 58.6795,
+          "stdev_us": 3.4710195802482757,
+          "min_us": 50.708,
+          "max_us": 78.5
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 76.52361111111111,
+          "median_us": 76.1045,
+          "p95_us": 80.2359,
+          "stdev_us": 2.153715674506904,
+          "min_us": 72.792,
+          "max_us": 84.459
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 261.1426222222222,
+          "median_us": 259.1875,
+          "p95_us": 286.3277,
+          "stdev_us": 12.343933067949513,
+          "min_us": 240.041,
+          "max_us": 298.168
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 5.977820884078689,
+        "median": 6.148102684431311
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 135.17777777777778,
+          "median_us": 133.0,
+          "p95_us": 154.65,
+          "stdev_us": 9.560661179921262,
+          "min_us": 123.0,
+          "max_us": 159.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 58.044444444444444,
+          "median_us": 57.0,
+          "p95_us": 65.0,
+          "stdev_us": 6.782182723642802,
+          "min_us": 53.0,
+          "max_us": 115.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 85.23333333333333,
+          "median_us": 85.0,
+          "p95_us": 90.0,
+          "stdev_us": 2.7068369533710066,
+          "min_us": 74.0,
+          "max_us": 98.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 278.4555555555556,
+          "median_us": 277.0,
+          "p95_us": 296.55,
+          "stdev_us": 11.349564275268541,
+          "min_us": 261.0,
+          "max_us": 315.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 130.35555555555555,
+          "median_us": 128.0,
+          "p95_us": 154.75,
+          "stdev_us": 10.526916928757858,
+          "min_us": 116.0,
+          "max_us": 164.0
+        },
+        "encaps": {
+          "samples": 90,
+          "mean_us": 54.94444444444444,
+          "median_us": 55.0,
+          "p95_us": 58.55,
+          "stdev_us": 2.4511456212207103,
+          "min_us": 51.0,
+          "max_us": 64.0
+        },
+        "decaps": {
+          "samples": 90,
+          "mean_us": 76.84444444444443,
+          "median_us": 76.5,
+          "p95_us": 80.55,
+          "stdev_us": 2.2078059224625983,
+          "min_us": 73.0,
+          "max_us": 85.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 262.14444444444445,
+          "median_us": 260.0,
+          "p95_us": 285.0,
+          "stdev_us": 11.835540755233325,
+          "min_us": 241.0,
+          "max_us": 299.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 5.8577071944455605,
+        "median": 6.137184115523464
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/formal-installed-0.json": "81823c04fbf2637c18807934020bbfa52f2a303023bcf19bc668a6024720b190",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/formal-installed-1.json": "f8fd4fac9eb3ee8200af3e9e2d7d40e7ae409c658a8c32170f6645839cb49d9a",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/formal-installed-2.json": "6e4bbc4567b6cdeb2c954526471078251d75320b652a933460aab97e5f1dae30",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/formal-candidate-0.json": "f9cfac0749c3be37375f5116648b5cd0c31c85ad5577665ddb2293cc86cb239b",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/formal-candidate-1.json": "f3fac0ce49b8025e25e0478cccdb14e14aa1cfab71940e5b73f4de298556bfb4",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/formal-candidate-2.json": "ba61b3cb06eb237f986fad4a69eb6315c9e05bbdfa4299b7b299f263be756f52"
+  },
+  "all_public_checksums_equal": true,
+  "actual_samples_per_side": 90,
+  "scope": "Complete keygen+encaps+decaps API per sample.",
+  "p95_method": "Linear interpolation at0.95*(n-1); sample standard deviation.",
+  "reference_helper_limits": [
+    "qntt_inverse_residue starts HM=256 instead of HM=512 for1024 and omits that required stage. It is preserved; no mathematical1024 inverse claim for this helper.",
+    "ntt.c comment still describes d512/bitrev9/psi898500465; actual1024 tables independently verify bitrev10/psi1606082042.",
+    "Reference encapsulation decodes a full public key but hashes claimed pk length without validating it; pkclaim0/1567/1569 parity preserves this behavior and does not claim hardened bounds.",
+    "Keygen255-attempt cap, even-parity rejection and public_key_from_pair invertibility failure path retained exactly. Formal seeds have independently reconstructed parity rejections, no observed invertibility rejection.",
+    "Native oracle counters are sealed evidence only, not rerun here. Assembly uninstrumented; ordinary API libraries not sanitizer builds. Parent rebuild/fullAPI/integer/dynamic ABI work is separate."
+  ],
+  "decision_scope": "Static promotion recommendation only; publication blocked until parent_correctness_gate=PASS from separate ordinaryO2 rebuild and independent fullAPI/integer/ABI.",
+  "review_script_sha256": "f6c5716b7b061c15bcfc0e19c1918314da40fbba66c6345bd7c19ddb20fa97b8",
+  "read_only_inputs": {
+    "repo": "/Users/bytedance/dev/PQForge",
+    "lane": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08"
+  },
+  "generated_files": [
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/review_yuanyang1024.py",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-parent-review.json"
+  ],
+  "parent_verification": {
+    "status": "PASS",
+    "source_inputs_equal_accepted": true,
+    "source_tokens_equal_accepted": true,
+    "normal_flags_equal": true,
+    "normalized_flags": {
+      "compile_flags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -march=armv8.4-a+crypto+sha3 -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+      "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include -I<PROJECT>/tools/compat/macos -include <PROJECT>/tools/compat/macos/zero.h -I<PROJECT>/tools/compat/arm",
+      "assembly_flags": "-O2 -fPIC -march=armv8.4-a+crypto+sha3"
+    },
+    "reference_and_adapted_api_sha256": {
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/prng.h": "1c1b8ed02cc2ec0e8ee9960405e1fb2387a92354842f47128dfb9d0c9d5cb5b8",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/poly_inv_ntt.c": "bf5aede8c9f48688cb9affe8e670ce1d6bc48e5210fc18f9ea1bf3bf72f2b859",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/codec.c": "fecff791b38a429fcaa1505ebe7a3436752214cfc607d178d17cd20417f75cf4",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/ntt.c": "398c7a3f54aba95a75a15a0f3b2d976df032f6598d25314886751a6b6caaaf86",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/params.h": "b6442c879d9ec0e5d906ba7ed5ad788dfcf3fb1d2c112a56d5f987cee04b8787",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/drng.h": "35bce53098a5698310119b98c246023e61ee474e5cbffab5993a1c5ed5c1e5a5",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/KAT_KEM.c": "62e33b3557c1d7bdb1f16fea4ffa050829a502c4edd0104813a0192fada4213d",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/kem-keygen.c": "7de35a243de0a807ad986037690552858f69b4399f9e1d42a3e925690e02ce50",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/KEM_AlgorithmInstance.c": "11ef0208e5c3cda684d5925d3a2ae24ac1e99d0ad36caa5f84338205bad4b1fe",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/ntttable.h": "f0deda53d5ede8b2bf4785f49a2e2c9cc267c5e6e0b738ae77c8a037e09d53aa",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/drng_algorithm.c": "b4222c38deec6f43493844c591e7cb0cf7fc96be0ad4a9c14de1ad6f04190054",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/kem.c": "3b3257c8a2088f6df94001507b832422dcb516be78b879e9dfb3a00cc0a92c78",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/yy_kem_inner.h": "aa32522c0cb3393f5535258f805e5e4b6cf10bb3faef72c71d7017a91a867c67",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/ntt.h": "a0578800d8ea2edbd4d6673a986947010ba8fdc24fc76e276d12ffb1a0bfe2fe",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/codec.h": "322398a94532af444018c7126fa2dbab232ab617eacebe0f9ee8b6e5785788ab",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/prng.c": "1d9a2c051d2ec952aa1aaffed9ab27cd2f4df434caeaf5c06d94d193347c531c",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/poly_inv_ntt.h": "1f4443adee17364ad31e3a1046826f7f35e9448ad04160fd29e6a95515a058c5",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/drng.c": "96dd4ed74277134a4addf48d2503e31447d87c727adb62ef00675568e8d58e0a",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+      "vendor/ngcc/kem-40/Implementations/Reference_Implementation/yuanyang-1024/KEM_AlgorithmInstance.h": "214ad3ed5a09a3b9184e5c7056b1f45d11a3faa99c9a8371a0759f30cf27e3b8",
+      "adapted-api/link_hash.h": "61041b210eb1dc349849d93fd4d442a31a39f1f905cd24b619b01595a21d5627",
+      "adapted-api/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+      "adapted-api/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+      "adapted-api/link_common.h": "e24d7fd990f9e29b842ce0126b1546da4f01ad6371b452c6acdd00cfb92347ec",
+      "adapted-api/link_shim.c": "98f6a0e0d0a4b59915ab6972927cdf71dee0ada0409c435f8485978378e0193a",
+      "adapted-api/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "adapted-api/ngcc_kat.c": "9bcdfa30bfca83007e71d78a82f199cdba9d8b98ed9d6f655ddc31c10bcc924c",
+      "adapted-api/link_kem.h": "4d9cdd8e4518e9f5fff3aaa181b66904987897105172aafa23275183ceea12c6",
+      "adapted-api/link_sig.h": "662f22e91e46fe015e7a2fdb3275b05dec455ea8c417ae557bb434e9aaa46271",
+      "adapted-api/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+      "adapted-api/link_kex.h": "892487658082900af3173cbf4c771bc78345a56f1115f83842abdab20b1407c6",
+      "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+      "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.c": "2c38170c6daa581334c83df4a6a0ecbea68d79b61c2ddf175c03eab3d0ef01b5",
+      "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/KAT_CryptHash.c": "ab4d08d943b3cfaff3e9418964753f99b28226f84dfc70427fc677baec868268",
+      "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "adapted-api/API_CryptHash/Implementations/Reference_Implementation/AlgorithmInstance/CryptHash_AlgorithmInstance.h": "bb13459ace3aa864539fb4d9b7aab625bae7cfd6b464fcf81bb37a8d3702bafd",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEM.c": "62e33b3557c1d7bdb1f16fea4ffa050829a502c4edd0104813a0192fada4213d",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.c": "17b255c027e2d2ed33200222a4b56186a105fca09c684d5fac0cbf5e0d5b6750",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_KEX.c": "ea58379cd73c1d169ee8570d526e04eefc27d2e4bf63d6043deb71d3a6391596",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KAT_SIG.c": "2403e000378a375e12c57350aa8a09bba580e3bcd4ee31fdda1944929cf61dfd",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.c": "0a6294fccb231c080a7f0102ac00f1263a0a252be1f0101775e3649a93744524",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.c": "d2e9e4a7ae9ae01101953d4f6eb38e1ae8a87d879ee0673310113ed7f6c20b00",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/drng.c": "0df0ac78c828bd43bf05724398fa530767d753aa7801a1d1fa5d621321ec797e",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.c": "27446371eccf14383e5a333dfed6333ed9a2232580d0a52c1c681bc2074a8368",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEM_AlgorithmInstance.h": "f7e24df32003cf4a951cd84d64b3424883d162818973798d8c562e5a89bacd21",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/SIG_AlgorithmInstance.h": "2387de60af5e25f0ecb2dc1e17da8465f2fef94772eef286eadcc80bf8ddb0a4",
+      "adapted-api/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/KEX_AlgorithmInstance.h": "cd2c80aab4bb11042734674237aa746e104332a73fd0fa3759578717e7465023"
+    },
+    "exports_equal": true,
+    "undefined_symbols_equal": true,
+    "native_dependencies_equal": true,
+    "build_receipt": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-parent-build/build/kem-40.build.json",
+      "sha256": "9feaba6aaad7e7d93001da4be9c1f6af8494c05f1da47fc62fe5f393b2b29b4e"
+    },
+    "module": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-parent-build/build/modules/kem-40/lib/libyuanyang-1024.so",
+      "sha256": "b834b01a04fc5854b2bd1d8503f05aa6480f81358303bc9543c74e16c6294679"
+    },
+    "independent_api_checks": 180,
+    "independent_integer_checks": 320,
+    "commands": [
+      {
+        "argv": [
+          "/opt/homebrew/opt/python@3.12/bin/python3.12",
+          "-B",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/parent_yuanyang1024.py",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-parent-build/build/modules/kem-40/lib/libyuanyang-1024.so",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-parent-build/integer-api.json"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-parent-build",
+        "exit": 0,
+        "log": "integer-api-output.txt",
+        "sha256": "b2b23bb07a7805a26f0c271709a1ed2d519fe7edd84cb8b16939a26c8ed41b24"
+      },
+      {
+        "argv": [
+          "nm",
+          "-g",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-parent-build/build/modules/kem-40/lib/libyuanyang-1024.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-parent-build",
+        "exit": 0,
+        "log": "parent-symbols.txt",
+        "sha256": "7a056a5429fabf8c4c7b6c101c268328d7631b2db0fea79039d49fc00cc1a6a9"
+      },
+      {
+        "argv": [
+          "otool",
+          "-L",
+          "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-parent-build/build/modules/kem-40/lib/libyuanyang-1024.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-parent-build",
+        "exit": 0,
+        "log": "parent-dependencies.txt",
+        "sha256": "aa145508cdd53f9513a57cf28fee925fcaecb671ba8213f2db965e9119d02e23"
+      },
+      {
+        "argv": [
+          "nm",
+          "-g",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/candidate/build/modules/kem-40/lib/libyuanyang-1024.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-parent-build",
+        "exit": 0,
+        "log": "candidate-symbols.txt",
+        "sha256": "7a056a5429fabf8c4c7b6c101c268328d7631b2db0fea79039d49fc00cc1a6a9"
+      },
+      {
+        "argv": [
+          "otool",
+          "-L",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/candidate/build/modules/kem-40/lib/libyuanyang-1024.so"
+        ],
+        "cwd": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-parent-build",
+        "exit": 0,
+        "log": "candidate-dependencies.txt",
+        "sha256": "327de1d1ff91254138f847760f30f34f764bd0e6e67b89babf607567161a2a32"
+      }
+    ]
+  }
+}

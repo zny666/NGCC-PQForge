@@ -1,0 +1,194 @@
+{
+  "candidate_id": "sign-19",
+  "parameter": "Phoenix-SHAKE-384f",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 10661.267511111111,
+          "median_us": 10635.875,
+          "p95_us": 10962.4734,
+          "stdev_us": 207.3348485521978,
+          "min_us": 10236.416,
+          "max_us": 11719.958
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 334488.08060000004,
+          "median_us": 333751.5415,
+          "p95_us": 339351.30655000004,
+          "stdev_us": 3503.4528043437117,
+          "min_us": 328997.667,
+          "max_us": 350709.375
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 5946.7185,
+          "median_us": 5950.5835,
+          "p95_us": 6114.8686,
+          "stdev_us": 112.83267465540848,
+          "min_us": 5707.834,
+          "max_us": 6246.125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 351096.0666111111,
+          "median_us": 350282.9175,
+          "p95_us": 355892.55395,
+          "stdev_us": 3528.4635203116695,
+          "min_us": 345377.626,
+          "max_us": 367232.791
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 9077.726466666667,
+          "median_us": 9056.375,
+          "p95_us": 9499.979650000001,
+          "stdev_us": 255.53456496565053,
+          "min_us": 8722.375,
+          "max_us": 10420.334
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 295747.1042,
+          "median_us": 295333.9795,
+          "p95_us": 299140.2587,
+          "stdev_us": 3976.3456443441905,
+          "min_us": 289120.375,
+          "max_us": 323740.625
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 5036.082466666667,
+          "median_us": 5014.6665,
+          "p95_us": 5366.974999999999,
+          "stdev_us": 235.9303093543715,
+          "min_us": 4673.167,
+          "max_us": 6348.083
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 309860.9131333333,
+          "median_us": 309520.4585,
+          "p95_us": 313271.96935,
+          "stdev_us": 4077.865593657697,
+          "min_us": 303143.292,
+          "max_us": 338316.001
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 11.744692521278399,
+        "median": 11.637010246153379
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 10627.344444444445,
+          "median_us": 10618.0,
+          "p95_us": 10901.55,
+          "stdev_us": 176.5941936714,
+          "min_us": 10212.0,
+          "max_us": 11413.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 333079.1777777778,
+          "median_us": 332608.5,
+          "p95_us": 337541.2,
+          "stdev_us": 2878.910997206705,
+          "min_us": 327736.0,
+          "max_us": 347187.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 5928.788888888889,
+          "median_us": 5935.5,
+          "p95_us": 6099.9,
+          "stdev_us": 106.91995267325194,
+          "min_us": 5691.0,
+          "max_us": 6207.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 349635.3111111111,
+          "median_us": 349108.0,
+          "p95_us": 354170.4,
+          "stdev_us": 2918.4156608574585,
+          "min_us": 344079.0,
+          "max_us": 363644.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 9050.655555555555,
+          "median_us": 9048.0,
+          "p95_us": 9400.9,
+          "stdev_us": 225.36124115236152,
+          "min_us": 8715.0,
+          "max_us": 10106.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 294960.8,
+          "median_us": 294832.5,
+          "p95_us": 298941.9,
+          "stdev_us": 3689.9829213087914,
+          "min_us": 288246.0,
+          "max_us": 317945.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 5010.366666666667,
+          "median_us": 5012.0,
+          "p95_us": 5313.2,
+          "stdev_us": 179.4923208898558,
+          "min_us": 4673.0,
+          "max_us": 5559.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 309021.8222222222,
+          "median_us": 308902.5,
+          "p95_us": 313037.95,
+          "stdev_us": 3791.3662491845444,
+          "min_us": 302185.0,
+          "max_us": 332515.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 11.615957427132473,
+        "median": 11.516636685495607
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix384f-breadth-r25/formal-installed-0.json": "f274db4d344c2de870ffdaa5cb2c1e76e82b6bfc5e13c08f109581646f753e7d",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix384f-breadth-r25/formal-installed-1.json": "98709ca3424fb9a1a1015b9f54a262112f2797718f52f50637951f1db297a971",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix384f-breadth-r25/formal-installed-2.json": "ea24e5f524840650a435a22ad69be29274d96e1100857d1b44dd7a216e4b6210",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix384f-breadth-r25/formal-candidate-0.json": "729b54d7be510ec2de98556842ac7b4e10da624b83afac42432fc455ef6ad363",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix384f-breadth-r25/formal-candidate-1.json": "2a52c0f0033d8213da55246bb9a465fadfc6741e887f1434ff5bc07ea1718a13",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix384f-breadth-r25/formal-candidate-2.json": "cc5ecfc1eae7bef8c2771d8923a8360393b52fd69d70c57684eb2e6f3908e2a2"
+  },
+  "all_public_checksums_equal": true,
+  "parent_source_gate": "PASS",
+  "parent_evidence_gate": "PASS",
+  "parent_correctness_gate": "PASS",
+  "parent_timing_gate": "PASS",
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix384f-breadth-r25/installed/prefix/lib/pqforge/modules/sign-19/lib/libPhoenix-SHAKE-384f.so",
+      "sha256": "ce5e93cc833a7f9a34f14456f0ae8e9b64f7de0998b1545f95716b5ef1d462da"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix384f-breadth-r25/candidate/build/modules/sign-19/lib/libPhoenix-SHAKE-384f.so",
+      "sha256": "babdef45cd4585c4335dc204bf1788ea2d44dfdd5afef4fa5fc4da9fa1bcfe95"
+    }
+  }
+}

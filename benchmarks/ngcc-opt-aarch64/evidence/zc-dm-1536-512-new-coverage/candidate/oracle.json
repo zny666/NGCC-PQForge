@@ -1,0 +1,2260 @@
+{
+  "status": "PASS",
+  "id": "hash-30",
+  "checks": 316,
+  "permutation_records": [
+    {
+      "rounds": 0,
+      "vectors": 1570
+    },
+    {
+      "rounds": 1,
+      "vectors": 1570
+    },
+    {
+      "rounds": 2,
+      "vectors": 1570
+    },
+    {
+      "rounds": 6,
+      "vectors": 1570
+    },
+    {
+      "rounds": 11,
+      "vectors": 1570
+    },
+    {
+      "rounds": 12,
+      "vectors": 1570
+    },
+    {
+      "rounds": 13,
+      "vectors": 1570
+    },
+    {
+      "rounds": 4294967295,
+      "vectors": 1570
+    }
+  ],
+  "permutation_basis_bits": 1536,
+  "fixed_round_checks": 64,
+  "records": [
+    {
+      "message_bits": 0,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "14bc2df684f9666b524194cbeae87016f077acb1a6e7518148d7469f78a47ad3ada7d3f6d0e11caeb7afa558a00b53ea110a5a03a3555ad5b04ce68bd8a5319a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 0,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "14bc2df684f9666b524194cbeae87016f077acb1a6e7518148d7469f78a47ad3ada7d3f6d0e11caeb7afa558a00b53ea110a5a03a3555ad5b04ce68bd8a5319a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "ed8ceb637248d8827f5df5a5638705232b0a8b1f24fe747ed4b0b6243782a60bf93b1547e4662e40b3720a9a2dface097a8b8f75c9bad71247a8cca26190b366",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "ed8ceb637248d8827f5df5a5638705232b0a8b1f24fe747ed4b0b6243782a60bf93b1547e4662e40b3720a9a2dface097a8b8f75c9bad71247a8cca26190b366",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "edce40a38a9506a50abeb9383b2e8ed9bdf4aa01e5cf99dd72475750fb8bbe4b4715349104cb612155adb3b5ee084713c7fadb99b97179e5acd5857c6c57b99c",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "baf43f0f5038d9bafb92a726175dc17db89fc4f7c1a9a6a418be487e3a0124e0f05cfce7d72360d490fa8122ac3094b5c9a155bb1966ece655aa11b92244f7b6",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 3,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "655c9dc3d18a3d72d510ba8b41977316d6ac147d80409fd1a08094581e2b419feb164dda746437a2e55ad6de40638f0232c6665bf970128c73cde81ca57db8c9",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 3,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "47efb02a17b05621f8d1fcc0752818bbc7307c30f7904395c86b31702d13df6aa3589b5b560572c21c490cd514bb8a4f7f75071cd6c465232758126042e52c5b",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 4,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "20664bb10f3345e211447601d110957e1e5f37465ae0abbd0a1e3afec53daabf05e3a72a7bc42e5e758e1d1d486f7e7f32886eef43e884c26a7bf0deb56711fe",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 4,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "0a8cb743a299db362834924ac3677a0ea469851ee7cf6c95672fa6045222519394e8ff1392d1a8fd1ddd509fa692504d4eaa276f7f7b64791ed92bdf5df64063",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 5,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "7ce45d0fc04c90b87b9c16c32b91711fb3c81c1a3a6827bf9c8192c45faa16322c9d4896b616454153c7c807891511dbb333a0f76165a24a30e8c0965dc98a11",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 5,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "9847e48567890feb4e7a6ba3384eb9bb5fade8f2bb53f5e3005a178dcf962a708654e6e96e5d722459fddbb1a3c8df17b2b52896ca285fb0c84b5d74f756ed29",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 6,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "081296bd5ed9bafcd33de17488d1ba23a4d67cf33e1fd566d89f790e2cd1faafc0a8b131741156afc1f5876a8e505969350311587bad685eb88cb4228d5fa437",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 6,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "51d7171a0576b8b69f171eec5713bc491ced275bc34037db532602c28c6cf5173f728144150a0dff7df61fb8d0bbc6f5a15bb126537ebe6d623b47ce7923b3a9",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 7,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "183c5c5e68ae8d10820f9c7ebf22f3acbc87bd6e117487d5016c6bb5dfcb2cb1cf88dcc292df9d21941fb32f6e49885617d05a7bdd575aad44c2048c59cbf291",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 7,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "2b21283b0e9e1ef55952d2614b1be8f9fbd2421c6478127b1baf8d46076e719bf4eb8b9d1226166f51e995b05ab12898089eac79e5879a8cf69064108edc5adc",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "10429f07d96b8d8bb99ca6c218bdb4195299114ec0c73b4b1b73233e7652d74eba692ffb65fc77c617ccffbe0f5442239b9a80d562f5551a307bfbd7975a9c83",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "66233b155aba0ef2b2b2aafd408085f1377967d1cc42885fc7229e4f3d2e205c00e46debeb9d4ba0c8b183144246370eaa9abf193b4002556cdbde4a019152aa",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 9,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "d0ada105f85706cc0e6a405ffed99009a9ad039aadc8cf4c4cb54b7391d75a5e2bfbe10dbf72ad186d6fe107aec32eb94587c001a224f022c8a6d04d04f9d50d",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 9,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "6c89a6846aed787633aecb81b0a5381448ae316a9572f49f53df144771f518ecd30c430cf76e8a10b4893a96f9a36a77410f7d234db68fcd3831932cffe8952f",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 10,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "e86b80c2d475b0d3de459b5d23fd5b88df6687297f04b6b18ed6d3610d943ff0be23ccc277df51e0bfd61183efb5c18b35eba6ea45a33fbde9049b5b58e7ec4a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 10,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "6bdf540270fa0bcc9d4a1a2511f7d4389ec185cf86ec958a5264a6791aa22cb0c72fcf29be49fb5b117b619f217ef7d03d707e39adae05a3d62e4c6f14b54ee0",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 11,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "836e3a4237455d936f8c6bc76712789703cc89ba132220c3e8bfcc61f2f193e09666e5f055496ef5aa86c59e3aef81fd3409e466261f3454291dc5f77a1f4fbb",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 11,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "c8907d7efb70628aa4334204ab3b28836fe8bf12dd324e7bcb6005c2c22cc6d607e2564a3a0b70f7ff819dff4405b7c0b9c8b4ae9bff2997ff060bd1d63b6ffa",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 12,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "a57d37b4502b0cf4020852531ea9a74c5c49ff43a23c0e0ee090c8c696e5a5a0b879fad45806d981aa4a98cc794db65977c0d00980fd4ec8937dafcd69faddb5",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 12,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "2cc68360c4a4ce0e55c63dae63836e1a464d8fe1401398f89880a051acb3febcdc8793c29bc760c0eb0f6274e047cced990a8c565b08dd7aa96475c5384af0df",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 13,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "a51fe7b725bdaaa115eb8f121b301449e9c5291d17e13e3685612bd9da488dea1d0b19f5cf5013b5f3b04075085b4b3d03ec18f61b8613051593bbae8e820d44",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 13,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "1573bf314726c97316984596ad42e04635ee5a934682b0ef32e544319352e4aaf9a75b1640d778e2299e91be6466dba240d193c9b035bef74501b0405809aa3e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 14,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "19b14f73dd2f3e950b7e8f894d327640a414f75d82dbdb085fb56abafec0cc375e1cb44a3d3a8fdede8b8530dac94f708341194f4d87091f814744072298bc30",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 14,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "0bbcf924a1a064c680cf86c3a4731f1aa4739bc6b5bdbfd908276f2870dc25d59255578cd2ae6a05fd9bd6ab3101a8906097b7e0bcf7e7d0fc88c7a47f0bfa3a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 15,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "53889619e6c3b868e88d018315704003fdcc13787f21cdc81dd4a38d59f1768188c3daf061b597ad7a984a7cba7da22056921298ff4e1e4b9f823ca67348029d",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 15,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "a958e10324827952e13042b62adee567e5eb856de75b0c117971fd0e88f85bbb0a51c2b7cf031032cac7e248be598f8a0bee8ddb17040274be74a2a293392f53",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 16,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "cd7da8df52c0e1a4a2f73034d61687ab70431ad97f10023261037c1e0e452ff083d682a284b421d015f844d0d1b0cbf1fd6aedec1501e79fa7c21e0c2ebf6a62",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 16,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "f14fedab11a63799a714410c8dcef0d3d1a6053a039fe9e13d7c98f53c58eb3f28878836d7b5f03fb37399d42a203c18f02441acff520aa8de862bbd227b3a20",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 448,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "cb1b7074846955b18df7c3e51977b1bcb79ceae732c27f3752b01c55b0a70f7071ee2075cd2aa96649f2ed91be8147508d7f51aea1daa8488bf13a3bd4fdbf2c",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 448,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "ea2d1685e8f0b5032e67be8b1c56cdc419e1539c7fc6ed21258963fd431fb706c5be9ca94d89528671d99cfab0a6e116b81f8ac9177dc00f25a13a9c3744a63a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 952,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "1381452286855f3c4976349db33b44d6a95b4d6b4ceeea3467f2e2d3ddcdab0c000c78dd702e9baf2be317c8bf28670351e72d6dc41f94b7efd992b522239983",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 952,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "85e5087b4d04bb54e6d95f17d3ff1e543e554532143f00bff3d592c3812c463797ca7a45652cbc30e9c30fbd7d2174a774b167df434959fd45c61a86abb7f3e5",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 953,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "43d853b7cf100f61e7f0f8601cdd9674b4ba87bf2549bb95686306a6fccdc5a4df7f461d7e397ad4aeb3cf9dc560cc644f0c74da4d963c08031f468422b66f95",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 953,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "ffdfa860455f1a0a37fa970098a7b09ff7c82d58abe18ded3d97993f3f2c414783bf9ad5041f6507bc9d783e8404cca639ac0441da061ff178bd18f3c462963d",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 957,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "f9f461ddf9748e409a79f84eed71158dc8250d6cdd75c3d7efd373e9d64122ddbf27c8026f78a5bccedc95cffbc7b296d3cd456f271e9e700832e83ae79a83b4",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 957,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "f3d7e3cf630552b1c92704d120ae91590bac6d80e3508f1929c57e654800a331f2d519b90079d8c0edd96e3ab428da2d2ca08347a7e57ed4dba51413b5bc4bc8",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 958,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "4eb650ef7da84d9d9f7946834abfbc39ff76370e2deef0249a4847d8eac47e431078b27b78000866a2dc5531a4110442c3993078f7c749f6fe7abf94d66e522b",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 958,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "c3ca67449b8de1d78429b102bb0f4a88f1294367379e966772f1779c93251e6c35f7615350eb86f0e337e9fc91fafc37bca1d4b24d13d53b7a34e29ac6d685b1",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 959,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "9c6b43c4e472d0ad51657d1da6c02dfd8c8579cb0a4af4d0183351decf3fb45d9e3ca1975d5c9247146fb707f4f0833f8736e9ce60bdbdecbd82dbc38df380f5",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 959,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "909bf5c7d988c30334507a4f658e174d36db0be15b638ae64cc92041691eb0f556db2f4f000eb22e44d60b445e4bf7c60431e5b90d3048761915f875e131b52d",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 960,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "e4ff575a6805c1ba8956b6ce88bff593b1d5765fcbe655025d07d5fa2138ab01e2bf2c3c572dad0043ed6fc953ced9e509085d895a846bb5822cec0a1e67fdd4",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 960,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "483c3bcafd69ace74f63a054a1cdec2e2ea4a8a9462c42cf1d6a7248cd5ef524259cb095dae37753def5f4eaa312de5c008c519d201c221697d5afecf65774a4",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 961,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "1823b1a31b76744c19f3ee52ac873a2528475eed256f6d51d6eb8fcd64fd35338bef8eb8b34983dfaa487fe5c53ca5d34333b8d0a41cd56fc5d2f5f52b5abaf3",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 961,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "e6200dc4a5a28929e898568aefdd5ac057fc5edcc3a275cc85d66f7eaa178da16417bd2c5c8ba2ed5c5f888a0968f60676d401f918fa0b15673a29b104f86536",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 962,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "37afa80c8f7f775b3a1a44ab873e12f0a0390ac10e1118b86154e4c85ed9ef1d423bb5dc08c3e32a84e1d81023f1897091204aba3f9b36010c6b9dddc0476cde",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 962,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "eae855eab5000c7ace7220783d93d988c9649571a06609dda91018ae7497fe081d7eb8f9553dbde95fb16beb77010f250ee0a2b22e4bef95cf0bea56accd242e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 963,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "64d2654df3c60a687206c5b81291a9430991abf0f51f13e74ab9bc8bcd4cf2d2a6ea1bb613c760480bb29685a74f6b46ca6e6a5e0fdc93ce2ee2a22441da859d",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 963,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "5c5a26b996c1d3ec345df014e41d97ac932fad17ccbc3c86c552d7eb17329e5e2384cf1df02bd0e17774f2ebb770752e38d16a8822abe3421c4cbd6ecc43afde",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 967,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "afce620c42fd08a2bcc96403264c1c41fd1223aefc876c4af02f7e8b64dd442cd59ffdbed5aa1776ab9a8e052cfc0327110693b41613eef9e78598da4623301b",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 967,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "c54321b4d54c0cad1abeec35902d31d887bb67cbd13fbc0f918f5851b0dcfcf57d2c47e887dfa219b8d82c3dee88708c7de6f79842636f007283252802aba7ba",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 968,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "9ea1d4c80684c94ff16691d20c88968eaca9eb27fab63b28279010e51a828ebe4d325174c53daeb69adbf0c34656bc89448aaa0093ff2b825cb9158eb801ea44",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 968,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "9eaddc8c7090551f6175409df50b2bcd54cc011ddebbcb481178679f148af797b4f6d0e1b53255a11e89bc742d77e5f2d0c6c9749472859a0ae6d068bda91716",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1912,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "ed96617b8352ea6129959f53f6c5e59cd1b4a7a29123c43930662dfa4291bcfb1852b19f73763a0356584390267d33f890cb2b26207fc19c64eeb0978a58a1e8",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1912,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "e6ff863878dc670c6082b885311aa7248faa5fa0963c18a80f5c733c0640b320fdfffc037be071768557c13c3ac1bf1a5100ab1a62b8d04e9311e194e23a3737",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1913,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "018b8faa58f9873324f077139213d003ae05cafbed8adf98c80fa338fd61a676804dc0c8ab04e289c2c4887581fd1aa90d58e191eb3673fdb77404d720b10ae8",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1913,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "8185662670ff424892de3f1ae14a25c3fc30fbc5d0e731bd299bd6273588f746048863a622f577f6973019f701a285b46fdcc3c19e7c4c4caa3a1b667eaa6e81",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1917,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "f8a7e312eaaf30ecc7a77aab84385ee2166c724349f77ad2f0af10f8b144bf36c022bce219f8d1b11c9c97f395c0393069d15b508c14bd024aacfc60614fcb13",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1917,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "7e08f40caa8f418a80e5ca86639addededa66f651f26d4c76f28148e1af0dc808e2b0fe56cdb7c1087e95d3dead6eebac4e2bad4b0de04cb6f47b2ded774db3e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1918,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "78d9286d86dce11bc38d14ab0caf00d04035872d39fe5fa92b0aae524c9496e176babf27bbe2cc9803162321e966e41be04c300ad1f493eff3947aba2ea0301e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1918,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "7f6758773437d198e0d6e40a18e0806610503a2b29365700c9b776c6a8afcbcbd64fa89fc8f9798bf71df54fbab8fe22723e7fbeac797389d210e935a261658f",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1919,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "eb38c691e417f6fd189041a287ec757a6fa173842c50ac234d8b6ce58b4af0a13fe972cd25076134cb958725a2eb65a46460ff6539f53d5985543dd05b9cec29",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1919,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "f2d944e0c707658fb78f234491e90835036dfeace2bbdc2998fb96115dd713fc9a9cd5241d206925562e09a2a666470dd1a3d31be44b723f0d11c30fce429f27",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1920,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "c8492fccf74f39bec5b47e60e31c8358789cd599f69177df20f9b03b08e84e60e31b53e0a00303e99a523578b01edb467a8f0cb8450f083f32b7d6e61c069a7f",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1920,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "ccea333e8582587f8e4aa321f7a8891f6b8834ac5f08cc89ebb0bd4a60d47bcb2ff62cf8c08e66d9011f0c40ee07d5bb607a77e67e1f9c311357520f0397f87d",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1921,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "53d4f377c395fdda81c1e646bfff5a8098dea899aee71eb5766056ba826919d1256b5d4c9bf70db800cdee468fa1fb14fe13cdcb8017723a9ec706eebeda113d",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1921,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "5ad3dda726562b282f6b59c30c11d98327b4eb8e4f8e443a49d642b1f5b78229d71635517f8e326c1b1593a9789870ee5fc21ff85eba4cfaacbda25b5a96a96c",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1922,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "5a02dfbfa07abc83e74d8902084196626ef86d095727c7f34b0f888183f31914dccf78036448526cf1e35bec2b86bf9b390244b1c13c02eaf4e93e183a29f025",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1922,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "4c6a709a92db477d987189c7e56e8757258d5a97ec54fb70e63898f85f4f64f36d6cf074daf7eaec10e8a7be610edfa9d95ad2362ce1ad971a15758d8ea08476",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1923,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "9916166f78892a413edebe40706874885e769d59d9a971cb4474f41fdb8daf085bee516c5d644d02a15d39ed45531f37d608314a604a58d2979e58e327a16c95",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1923,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "ca854277d17cac82f35402c801fae9ed0eb053a8209b0e33a39ba1c1dff1fbb9908e8d6fa9e5777e3ea725fb4bc49ef415b43d029cba093720e52699472f8b2e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1927,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "7d0b5d0800db237eac8b9fb0ffa9f0bffc7953410b87fece51cf67908678f2f91aa794f8179ae0f3927078af59b7de71dcc33fe3e27b1f21fa8b0a48cf1267ad",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1927,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "2b8c1a822410ea8e3dbbf2f5a2f64e7db9c664b29d8aba98841a30e7bd48b5fd02e5153883fe0a50962ac9647e8a567cbd9bdd727bf376d9b64d37d089ef3a5c",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1928,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "950511802af15fe56424fc9b675f12be5c280aa4923771c86adb9edb434f31eaa928c2af0c12c21958b4abf6592aa6d81b3e2be9fb5bebb9d8775e67c7251698",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1928,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "178f9d6c8029d36d1461d062a93a4d3217775f97ec57e881bc412c4c944a77f417813f050f708d6ff6cf7e3aa46f5ea4e42dc21c5b29090a38fa2300a30ecd45",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2872,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "107c6c08aa4528b53cb702151996a9e403d61c05dd9cfff5262f5e2857dc3ace51443bd4f27902ee0080862d9d09b84f169ceee04f186dad5d543717089d9b48",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2872,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "a5f990b3429d0e836b340f3e8d4f1c5519dd141adb1bd62ebc19204228501896d3fb37a8c1ec18a67dc8a95c3f170d34c98bdd383e39829e6abfafb08248a202",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2873,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "debddc4a78d3e4c0bbf9c30dad6c122b8c02107009c4705419b716fd43b85b2821168961e705c68b27204679087dec02a4890e30b0cdb07da99e9d9399376b93",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2873,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "2c65c62ed04628cbdb929dfe1f5747ff0fe8286be9f0a2d6e7ba74385528412dc58e76a52c5616781bbca870d6e78319d54ee57e4616003e82532f239636a01b",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2877,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "9696630432123e99d870481e5bda7aa918319c102923f0068b50a9900c376f5d22c1f92cf594c94d113ce9dd093fddb1fe5ae00bf74536f25b04dd171ab0f2c4",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2877,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "5867715a9d826c189098decce7298fce0c74d60893b61876969e677796db313518882c26d9676e9c73bb844a2791698e30d72cbe64c3072840525d62575045f4",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2878,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "4f8d45dc8af37791ffc61de3c9297f000471e60804f200f6cdccfa1b3fc3098f49f6f9c2bf7eb2b4fee7fc98e43b0a9029d98a9e6d6f3e8a94824047b2f42fa3",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2878,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "84e91349f6ccca648d0989204f663b52284f53367d13e48fa9207f38231caba11b18c7ae42c90b274e3188f5c11036ef6b5127e01875c31cc930225818b16fbd",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2879,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "5e79361c6dca4585ed200048c484b8df65dec4a67f83fc071012a19a97b7da92459177fbc5011717596c38ba757e279b5e80fc31db86c980644040a7f7fccc2a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2879,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "79ebb37128333ed69afcd7bbbd9b389bf2efacc32e61e4437d1d61e446dffbaaa363c2a5badceccf5e06a8666e3f9a2faf36a07ff71e86661f89c461e8eec0cb",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2880,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "a27050392090401a06117dd71f6779a6f4e6534672be53bd490dd529e08b3278b886e6ee0609f94e22324de6ad51e8b0cc63884780f4771651f36343db37676f",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2880,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "50b23e41fa55feffc28c5792989a449d4beed99160599c0900c1b27892e6c4e96f04cb443539b9780892c3de79a18c26231b2ac2e9bc36597ef2c41051415191",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2881,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "cf33e230e92e7a0cf4d3ff645880e41133046cd89575280075871d614d7c3a6248337d597d9579a1e07f5b8ec372dd4692f7b3ecb8e31f2017ebc084dfc2e848",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2881,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "6d01d77022a9dd7ffbc3bf199e080f5376d2636970fe450d31bb2b13f179f914fed0c121519f74c2310e978a035ff72127cb5d59daa0ad3d42c091554a3fa5a3",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2882,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "546ba0e5b68934c79c1b678bef1ece957fece49a152214df12bd83dbe14c717f09e4ca95e672d96ba3d09e1a458e06392ba375b0fb1bc8529654eb6182ac107f",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2882,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "6d5997c987b982b65af10b068b007778e530c1d0dc910d01db02149debdceae07c8a0841ae36fdc3004fdc4e2f9799885b6aeb19111425c616ed6260ff93cb61",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2883,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "1f3a28ebce2f458ebf874eb6a4e244d2390e83fa4434b647f8ba243a5dd79a82b16412afde707705e42392bd96878afd13bb9313e3cd5e59c9a7927f78f46044",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2883,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "ef31169bc77300d5d5f1afe38400f108479e06fd66f2e49fb33f4dd7e1d2bb353ffc13997d4d850b7595287bbb3a9c6eda6ab98ed65a04e93d41d29dbc8cc7d8",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2887,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "10984d2152e5363bb3ec0d8b55372994e616cdc0134e23c56d9ff14330b80a2abb56c2a353dc27fde09a34a99c9d2952e6a9664122aebdc433e946d8c560ddc2",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2887,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "6c0019bf42243072a4559c82d3d18cb3c476c260f67580787f8b8397c17c5357fa9b9be3f6de5ac5b741a5d335792e7c3b7f9d623a0654ae00e07c71baf33545",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2888,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "0713a566eb48002ff53c77a89b9a950fd33a02a44355db406c089af47035182310856a0a8d23d47f7d774d08ea3c03a0e3454810572537a37e877bc436d659dc",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2888,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "a3f279d2741d10d311b729dbfc554ebe03bc06c015ccaa4bf8dc66a4830f87345688fb7427da45f028f327a42ef77c2d7afdc26bb0a3fb4569a4d3bcbc8a2c5c",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8191,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "5443c6e99e1c5a527626f4495af6b5089dfd9fcf089b86a5d7d61db759227aa1fdf66478ec881b15f06e0782acbdc60c228186532889ec6c8f022f0d1da906c9",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8191,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "d63b9162cdca4f9df74b32e490f3145d664ebe9e5b8a793e7e694fc443c05071b0c2b5c8be06430a3c12b689ddc4e0de40e3f5f56f430c3d06867e4c5d80552b",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8192,
+      "output_bits": 512,
+      "pattern": 0,
+      "expected_digest_hex": "54c20c28b9aa07188474f819e2e0dee03c500df2a4c0fcb5828279f4d0b456d8ecddaa81951e0093b3a9785fe9e177afaf5da2b680f975c5ade55e6e97ca6917",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8192,
+      "output_bits": 512,
+      "pattern": 1,
+      "expected_digest_hex": "1723ac5be74aae2e15f02637be932311e9f69ba9fabb2814f5ff55fefff530e16dfb75311af3ba6d0f9fffa8c45c376dc1407ccfcd8b52c1a2b72bc1a4d6a0c1",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 0,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "b429544e276a355f06bf8ed7e8c99687a37976b287e38a56acf54d73cf8da5e5f33cdd56755f6f20e7a8417ce0198294c1df073b72bc0cfad3c7bcdca7d3e40cd7acf82c160dd5b51c61a3a67f4c3dba40a049726e50ecb2e29efa07f8eff0de",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 0,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "b429544e276a355f06bf8ed7e8c99687a37976b287e38a56acf54d73cf8da5e5f33cdd56755f6f20e7a8417ce0198294c1df073b72bc0cfad3c7bcdca7d3e40cd7acf82c160dd5b51c61a3a67f4c3dba40a049726e50ecb2e29efa07f8eff0de",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "46f27283ee3904d130717a7d9083c9e8f48e07f0d5a6e90ecc1945d3b169e65bf151c3372f354d53390babe47b7dc1c33a125b57650c6c34064ad32abb9f19f83c7a4c131e6a9336592250f08bd27dbbc53b56e3bf70f82f35eeedafc7ddce29",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "46f27283ee3904d130717a7d9083c9e8f48e07f0d5a6e90ecc1945d3b169e65bf151c3372f354d53390babe47b7dc1c33a125b57650c6c34064ad32abb9f19f83c7a4c131e6a9336592250f08bd27dbbc53b56e3bf70f82f35eeedafc7ddce29",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "001d5965fd571150718726aac0c93dd06ac3eacfb32f899ca33013d02bd8af8047ffccf2921c6f0cfc1a4b72b86406c5f04e40fce2b92d2b424a341197a20b623158413a89b0cf9fc1d44f23ec841c26478984e8105adf66dac20f842030f102",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "c0311d7faafc5c685499837f7402b4c2f7a3f395d9919820600b30a435fb8f86e81eb51c65bf973a89baa08a50bf052e35ea8cc89a47b061052d2d6673c8b8dc748b421b403b9f8e9815447c4fbb9e7146a9dac4bbcad52cc2c36987ccf3f850",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 3,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "7ba2de399e156bb525c1aeaef8bbae15192714fb42ad8e071560df476aa43ad053840f240d3190074aedd1101988a16414df44b946de3863d83a26dab947952f54855b728753ac89dd0d623d7d2163356d7f17bb382196f0a7bed19228126de0",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 3,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "1fe9ac799072595f02463e463ae4ca73e2c9066716cebdc6fd5331ec4a2e099a11a5ff44bc552fd586a6bad27208d26bff22f3d705eb3c38bce1f612d1ec3a461dc01aed79407440c12304d0b293638d9bff6718bae4395d6b5b2aaedd8980be",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 4,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "d61dbd50539388d3663bbe4875e5ace1fa10a71fdc73a11538b673895f38927d805b2a61233c8e4dd4b543535856652db17647e90956a044dbf1b4ede1b97535f7fdd5a352b855ed373978c02a50ddf63386d2cefbf50d86c8bf3eddd1be0b38",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 4,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "9b9b124be9337182160d6c38fbb4f51f998fed1d2176283cf23ab0d3c875503e37504e7f57b69b1537fac1d386e046c2c7336a72844e4f053b552a6f8c2dce5d35ed0b2dfcbeccd5e2d02779b9ed0dd2f65975b2d69c22564b14afa6c6d24f91",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 5,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "c0a048ae3f2a7781e653ef0b154dc9959abf4ccf10462c1f2d2062d71fb98e4bad92150bf906833d5446e31845e5af8b11ba029748cada4535f9b9de3a5e0394b0f600c38781d0cb6aa49e8bb7b4ce422285a5558403323da16a564fd912f2f3",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 5,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "9157187d79e86d382e368fe13dfd0326227ebd2794924b784ca4507b93a14a334c947823d34b3580e48b56ae4467aa8909472d2df8d9a3314372c4fd8e89f4ccf563c55a353597ed801333b878244058acb63fced037397bb57710c9a1b003ad",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 6,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "12209387801e71a69b17e7ad49b5d2439c3682787397ec41396de91611fe443e084b29945fd317418e853a4ad4cbca9a19e8c84462bd521393f990d34937d5935b031917baa6092ccb012cdc514c45b73e9cfbc619d54d581fdb2d9373985f5f",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 6,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "1238bda5d17f4796af23535d36b51e576433cb41161ae2e33aebdb76fdb912f707499fe94c72a2c8ba3207469e4152b853f66286e109cb26e4c4f855d5099cd1dbda9cc4d0845a34b71d63e74aab5ae3253a1efc7fc7ad3d84ccb4e1e701b5bb",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 7,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "e095f14cbb7165e925bbcc177a32b49eea1618dc2bf5410aac8db931c443f5d1ef41a4a31aa8870cd176ec34202358d42835c9ce09524327ec489b6ab3bb8f99a10c1575bd4bb3aad94a98227fa4994087375fe7c8742d3a64fb94c1537627ed",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 7,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "30c7897659bec8b5f05b7af57e86d1ae7444b8ebccf903b12372b3ea9ae548367ce66734f49dea7fd469265232b478b89470755698f47eb2568345b1c2c93d20fd8b149f60e008546054aed5e4d8ddc11f7199ec564c79c4a638aa165e90cc14",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "4b6dbd12c589b5a8354ae4396c729abcc1b166c7d485f4fc1b805ae4dab99b9586d9c6965e4ca11a83691cc0cc992159dc80d66fe1ed908e8e9a055da3fd9c3dd57b01c4c5b4a5cb8e0cbe66f5f48132fdc66defdd9a88f99c63bdf677c7afd8",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "e3f7d87f749f117d0adaa80ab63a06465c0f0fce8affb84d7a94e52cd34f8c7b0222adc568cdde47c232054826e514d8237d499da58e69b00dd2218f80def9e651cad77ec355f612f7be711439a6cbe724f75da700e7aba3c5201d2c534b3588",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 9,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "bf3477253865bb3220f9606c5034b325744e84576699be3f08b406562cbddf4b89ce827e5077195bb96ad98abfc022d90435df890ab983616961040fc25bf8cbeefe6a4f2b15f628aad038537c2584ef382982f37235cebb2876c1b0460aa884",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 9,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "5fd4ab8768be6d9903a7cac8f6b7ca7d3a875c5de2974399a02496b45210811c55c8b3af1cb37be2d6ec9844a2d3039b49f62f6d1b38e17ad3f896be4fb4778b392629b78a1935c01de09fb65c75a2983a5e3069a18a6aa96e54f94d5947c6d3",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 10,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "1d2fb866b82d1d2d1735aaa0c296e8b64527a5b91c4a0a5e7cfd210e1377529f8ec3e5491e8c9f3c27a6dc61d54ca7dc004d911b4571835f6b857c2584ea75c13f7b59dd76f7d3a73b94ec076868ca7b6db14eefabffd7bbf5156a75949d1e05",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 10,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "4a08334a62141d41b896d2d86400e52ec47168600318bba3340eee0a7bc087819e609ea2568a54a3ad7658666581288f3d40f8279b55892b1168c453bcd72deac0faa6b5571f3e5ad15455313a99c50d522e2a12b76995a1e7fd03cc16408950",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 11,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "6e73314a85864d801a9c7046ca64f57aed29f02a7526938602d37366cd2467f19bb14e3cb1105e35201a8e4af6679084912851227d0d1b988b4e8409a4a4051e9452829befa16e326427b40d91c7d2ffd6c743a512358c138bda9b692acb478d",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 11,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "22818cc6756c67dc60e4d297eec790cac5c86c4e4e0583e85ad00a7de7ba870553dd106026fac983bae6d0a3aeb46365e126a0b727f6cb5b570ae06632354a4a732c6eb42ece3972d77892e7f719b99bd222505b41a627f0c43ef0789aa03591",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 12,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "84e9b028e148931bf5c6c7a6d005690a34f22553664e6f58017119d38335ce29147401e133f3e88b0457a90d28d24a5b1b369a45a25b56ee144df5c497962b1a1e1a55a1b58b5d72ae676815d40efbe9dbe337463accd1bc9caac470c3755e4d",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 12,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "1823b81970cf1edb6cbbf3501755b2b2b76d7c7cbbbd7e7a2ac40ea36a35f25987e645fd3de7b1b88261a0cbc1b58a176acac7dce4ab587e499ed45f8ad3aa9bb8584eec6bd7ffb9a95c5f5e7b70e0c0331518658b0266cb1c9933f8bce856e4",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 13,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "8d5599176da67e8928d86a13c5b452937f812d1e16ca52763d915c5fc0a49dafead24d755e00eb983e95427830558e44b3cbce72b336e9298b306b3bab0733847a698829d81a4ce4a5238e0440aa7ed2076a91891760f0cc1d4260033f0f2669",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 13,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "2ec932995da2232ecf89e803eb70103c3f666b06819794a7b16024f727ce9867a99f2305b343990fdea50a7831c2151a49c5bdf0eb7e240d0f81622bb04d0b1d1fbb9b19efd1e3926fe0bff20064bdde6ab738665bc33cf32a6b9251eee94b76",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 14,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "8beddfb5814c55ec14713c24d2380c76100be35ec55e934634d2721a11338cd889ea35efccc7754ec42721e0eb951a39d9e599fc4161d0e24f5cc9329101cd5620fc2872b924059c40ad8e4d3938c1e97fb52129fa8aecc9aa2161e39af5ceeb",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 14,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "cc3b6e5c5907ff343467a884ec38b545152f5cb15321817b588f352f9d4961239e072e06f8002f00edc459ef004088aac657e4b9bc706a627909903a1c0bf458a0d4c21d59c725c040f7bfafc61a7ec79e219b138ccede54c57412f1101ec3c1",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 15,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "4044780e77bdb25b38f4df4e19667f7bee41eee60ea89e5bfd0d4fa6891a2cbe234209edc2f8e6a15caae4943d4850aeef667b95872628920b7bcaa7e806a9cd73fccadbe8d636abfb1e853e9650eeb40e58176bdad5fcd972a4145000d9f6f2",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 15,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "aa6df8a5c7168ba62980a463718f7a557694d378f7ae2933d194cde65d7c47dfd29a65b5dd6e788c60b04ce1cac4afad511f952968c1b9aff2e595e5379c1cd58bb105bee21ea6c7dd6a946590fa16e549dd2339772bfa9acdfeddb68d08b62e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 16,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "02ec8dc19261a5a98e61d17776c9efc445aa5b4ef2cbd969af22d6b000799346d512e9b007852204a289ee85483ae2d6ab8f17b18235d519fa8ff87f140f7637c82bb423e8ef9eeb17b5fea9a3183c2efc34adae6706d4ec5cf3017e9d55e19f",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 16,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "6eba90fbfaa7ae722814305010a8db92e5320149100c4480bd721c997e73028e749c9eebf7ec5231330f7a4f9c8c87174f6b2eae51130fae616eb2410e7f52fa8ac1d745a3e32a1f76cb8400fcdad3b1692051e179c14eb1f3ccc5a935f1e425",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 448,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "cabca86ba6db12507f318b5915eb775b4b8d61ff0efb8785ea502c78af39c32c21b6575997612bb0c561ee5899cb42209135582e3b72014ad67acbe8016a3b7af9e795f343fa96acf7fc740ac792684d83ae0ba90812a9ce6b6d3c4827e329e6",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 448,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "686a27018320ffeaca553dd31a06e634e2da32eccde82b0327c5b8b7dbd62572a4eec27c4a9942b6f58a7df1f89409c5bde416f3086fa0e08be9df1465b01dbffc50778bcbe54a1b74c1189a37d64cb7d0fc0a60e97c81d3f8fd5e4d4b316af8",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 696,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "1de4f8d5af6f1faed69425061bbf3f2f90cdcd12c2b0558546293344deb87e19eabccb8feaa3f0441e23589df98e3e109987d3294930f228b1905ca576aab2a4574dfd4060f76f373b9c8d7dddd86c120fb770ceafd59d7ae69c8e684fac348f",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 696,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "309f5e4d657b414dc2f91d41d5ddd9e42eebb0bbe06c6aef6ccbb3a7e397315969a170b3065a56ffddeffc1e01ea64d99a2152fc04b2fd1436fdea2f8505fdab298aee966c5e50787fe496d32a1f842a5353b819c69b24a401a602bff4459e66",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 697,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "0cbad01c8b0028e692da295497a5032266d37b0d337cf80e7d2ec15e3ff6371d1db779bb330bdec1d67a858e30ef547f9c9c0a79ca482b7dfdecb9f2e95178aab4dd5dba670b23697c16d0fc3f57b7469c3462225bec39cf40f03624d7527529",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 697,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "d366da6eee78552f6451f536247c946aea648505aa3ae0933f24de0eaa20ba26f0802ccfaf6ce2db29b7358d23c6fbf75f083e25f327da469265fab7552a49fa0f7b5d865a62def867547f9c25ffbd13c48a5d131182e575fc574430968e18ca",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 701,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "b471e502470abb12c9d8bef05601ac1785b2d45591ee5a3af4a58a9f0a6166a5bcfeb510862f4c454ee1a1f211cab7f4ae026b8208a5ce640dc1949188685231a52dbe1e506fdb1c6f44808ead5767a1c18995cbf3f6b595f873ac4215b687f1",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 701,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "508c881ee9f1975c313fd657f90c69a72118ddaf12fd6db7e0b871e8c9e73212ad13879edc71b7074b85b65e91617bb48a321f3e84f6df3ba5c462de3f283703dd10033083e1c87b14631a5e2b8fe49a8c0e89d7b4ec454044589e870a3bae4e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 702,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "a5aabe6af41d055c1e58e14f69c949c7beee134580d5d6e84d47d6e3096b90b16157c59c81c1aa31d4b235712d076cf4afb13c3cef14316f3ac234e94dd97ff8194323a791cbffb65cdcf6105734ca3554120a191f84f64b101a5edf203d464b",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 702,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "796ab6ad069e9c536450b549b91e564094980d339aba753175fdad8da4a2b979fc3540b26c91380bad36baaeb95c426511023eca9ffaf1c02ed84a7e57823300d306d59d2988038ea04f1607a4d0ff7f8b9cc9f2b78a382bf3eec0455b76ac02",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 703,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "ad9e33b0f3a8385792b7fa9eb47791532f4d9e798cc3095ee48fe76f258b3d5533827f81877c16d13e8e833eb973b60217d07709a9748f443069057365eb58e442d43b6d5b3f20af923c71d7c28e52f3dd46007b68a8aacffc085c339ae8a3f7",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 703,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "96f5e9b37d5d91224e57b0fe2e115f499a3f5100fc861928fe53366df40c952320a0f95a7e1a57f41a0f6afe620c5e0b241c9d87d7fabbe4a8d5853faadd9a1b627e01c10ab4fa9aa85d4c2ad0193de39b791d3ae81ca89a97f1ab5ac3c1c1f3",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 704,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "aedd898fc9fe463c3185fe3d220df377749b6cbf14a5b6c87933fa41ad236584dcc7648000d1af768dfb345f543b3ba23e0077da8ad0e9d4eaaed9f4bb8a50e0b77069b508f4b5f574e95a7b2b12ee19501fd26bbede6c6f6d24eef6c311412f",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 704,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "868017dd2dfe13df40790f25f48b8cc6309a442b442bf323ad172444bae7b9a9e2fd96d05d9a3cd8d4630c65de0ab148b9d24ade2adf706c94b89de0e79d3897cd9d03be1bbe93e665dedec4ec97213799ed112d6a194ca3cfbf95f75887e1c4",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 705,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "439e580b12a9d9533427422d13f764eadda3cd0ffb3684f4ea36c687a365f533c1112219bdba1fe4d713fbce1804cbdd1314d63f648148c18e1f822021b627b78106b038e294c768efee307dcfff3952afd8707d2203cf322a9d6aa42cb189c8",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 705,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "21581f55093b28cb2e08acde0942f84bc6a33437130bf11c9e7b231498441548d9722a82df5b3674b4b72baedf8f4dd908195c57a51e39bcf6bebd99e1ba9bc9283fa6c739c1115f19d6e1a9e0fda79639b044e31a0a813daaf93d1df856d0f5",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 706,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "ccab52636463f826658d96933b2e96f539eebd35d3526bc562d486f5fa603dd11ea3eea81cc618144965e1f4af0c771cd00eba209832bdf010d4e32cd214fdc8e24f90b3502a084bb7aca61e8060f8fb6f9a1dc6839c992a64d214144d62e8e3",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 706,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "ff5cae23992160e6cc9c180d340f1c6140408c441603fa0774bea4f253ac58e7da5caddcaf208fc8036732a4052548ba83748f06ce989401833ba751d312d02c9bad1315e2360b7e8768bf2716d6bc5e85ac2a971cacc178e3a2c3e9c796ec95",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 707,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "7ecd2cad315f7d97d461701ce8674871340ea96dab1a974e5d78586bdda3e2e26e0caeb4a8a26e218d18564eb77458970430dc35ed1f8fd250cd1e4bde2324c688ee3d14f1019c6a2193982658b894be7a4cd04714ae12be05d5cda48c731b05",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 707,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "63851847af3df8466beb9b3a25267e61ee347effaecb5ab85f57f3e8be1d681406ca9b496fff30edb5a50a1d1c90ca60abd3e9a95df347f7718b07aead0b47fa5a0f77be17eff85aae5d200e68e5044a5982c214ae90f4382479a1055cf505a8",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 711,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "8748964409fd00587e6327485ab0d014ed30fbfa5041955f07da4beab06d052ca89cbf51859b5a45a3cca0f7fd63796fed0d97085d742433720ad905be15e4bf918345d39311d7e51839f06cb9ea5d519457b1015fe677604ae309da3215a557",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 711,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "53b310dbba7dcbe9eb549f9ff607ca1a84aeeee5436fe167c6c2c36963b5e0c63114d365a0bb9a167e5763071f1ba76e8ebfdd80f5f0bdeaae334afc374dde3ce2c80689eb26a36990bd2b36d6b5d97d1f322e5c67052fe89971f8c9153703e2",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 712,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "24de44331eb1eb3da57a87d3af02fba43be1ed7d8a2ae237647753e8dd21f1b2c3f0ee3d14e26fb73a9d3940a635df178e2c1c8239889e987342c421d4bfc7f3adcb44f9e76d617127d6a30e5389361ff77b3e6b3db7e0bf2614fbf98f8fc777",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 712,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "bdc6f5f713b3cb2429530659e325587f83a204d9dbab8b771e395179f972dbbd41aa3455758111df1b489500f84ac28962ffd686bbb4c41c64be585a43ffc6b52528329a2b143055cf5fd568bae9eb079c7a06069f2c1b6f1f43e65602d76157",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1400,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "1fa86173312cde6d59230917dabe1b83b27515bfeb953ae0581a38b5751446376b6d428efa8ee611095102bf83bc5d83de72ad710ca2c957ad1558d34c2996456a6a4529b277145a0e8ab0835806139a2b01f39ec7167217a0c5205e657d92de",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1400,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "ef579b1b66149c1afddd808a1b8249c43ab231712eb5e611d8c6ba8078d9676c2228856a4f80157895c491b6144f4f65cd2ec220d1f8d43d3d232671ddd3d3963174f08dd515085a9f24d27611b897ddb99d7e86f416677e18d013bcf6b94c48",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1401,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "81fd30349f92be0792b389d012394e24f3fa2a23ff4dd7777380d79093c1fe4e765a649ec6046eb33f59fc8dfd8d797e3c22366879ff7e608d7826f6471b20ac8c066ba1a1066a6a820c1251c0ea0299ba11a070d6f08cfdf31474d74bd96896",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1401,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "be99a6b243c83ccce6b289cda723861b6dbba548844367fe6e5502aed960193ac57944de1fbb3092d081eaa61ee6e75d8f33323bedbe715c4291fa9f6cdbc7921755aefc44a1e875db26f4fac227804bd739d15fb97ea1443d5cd02b64c3d134",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1405,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "9663799ee657a6b2d08a14eb3c30175edb087441fadf4dd83022149ec1cf4bff49c945f80381e056b49961dd77daa636f5c54a16c63b2e6c0ac9b15b1e1bed74b12f16f88c178f4f386a2817f36487292ebb85cdb6f961922c77311e6a2023b4",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1405,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "add1652aaae245fde003a48ac8e941d36c17f2724a918f0cf398a6c5cbfd9c09bfe93fe32009c9d9074e3317d7db90c8373f522161b4c6e220db8bb33803aaaef0d4cc7144ef72627d0a8dadceeb80e04968dfdaa35bd0672d8c404a9319e42d",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1406,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "7f1d464935311929047a55e594c30863b1d2bfbbf1e5c655d26604a388d43e810d3d02459e05b6e4bd178b85b4b93a4682ff34af8fc82a82aa3bc2fc53acacb359c7eba36f6bee2b1249cd956527ee7ec1130423ba705fb03be2c5dca7107352",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1406,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "bd84e84bb6e7cf0da3c4aa437875f6b46ca5526ffa9bef3301efd1630024c3a2127c45e3fc1f44ebaaab5aace78b952b7c8954e0a74859dd79428840721bb6b5b9c6858b6fbfc3b2fdf4bba11867d73b2ca2747b97c048247936f97e8e74d413",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1407,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "9ed24d664c7ce158d2369a8313587fc2621088a74fbe3eae6a189419ba8131f020f5421a1c8006bb60eb4c3f46ba22355c6302a3488b88c8acfc6ab2f420dedf6cfcd2e7f3cd45001858714ac503a6c04fb3ee7342fe015044a37418ec893688",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1407,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "1d0d0b772cd2839e3afbd23588f49219999e2618ee2e64224add8033f1f91c0043be1d906084ee4bafcec38ff374341035f1081575223418764cb8ad98dc93c5482d2e80015056b217c7abd6e123f52f9473b5b6760bf952965ed226b3abba63",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1408,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "b30ef6fd9e05e91eedfdc890ae065b8ed5b90f14f1b51235746924598c2e91216d96b5b2d95acbc60351e42936447ac8b50fd67a00db7431b12fb6343a2431facba254ede40b4dd3d47c6107027ed28904b25d09fa6f7c2b5514645a866b5745",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1408,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "fad8033b7fa1b5171b2f316c34cae57626d0786b06885f72d5cbcbba5161e706a256556e867d0a501ff88207489102312df77df57f9f95bb50e4f2e07356e275aa9bcf67a16d81ed19f1c2d89409674224988e783323e5f084f4783fae7c4b54",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1409,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "457678173942d7eea28972f4fbd2114654851524f95f9147dc953499d6028bd9c747e732e481459438fb8f0ad6344ef6a6b6de55ca7914ad025357705817acc362b440d2222e445c7bb3d696ac6d336a34c2dcdb64c2c3456d6d01e27f4b6cc9",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1409,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "d47215c51ff1af59ddb3b9ce169f3131b216464bd8af46c48a6d3b0b2e5226a4b00762ad90bd575000ebba2f075e3926fc5ad5a053f4c22a835d1cafc55e2b86cb8cf20ffd9ae8fecd0a6a79d1ccdaf402bdb6592ff1a47bcb03ddcc8399123c",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1410,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "725064a328243e93fc429ee367ac8059decfc36161cd18f16e75c7f6d756c77e694855d84c5f09796c9e993209561781ef7357de8764b5129e92037272bc7a8aa2a73ad2c51b06211dcdbd99a8ca2f72418e6eda94edc04c2749042f64ecf16c",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1410,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "0e98b71a9ce3813bf248f521e4eea02f8be1139d182f358ec4e7dab38055323a113bceef06426cdde48e7dd660467e942f392331d40434f3cff9e94ee49646aaa5c640c20d5e52937698575013361d7ab76185a21ec0f1d54bc5c3230b4415f7",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1411,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "d39c1c566e2bb65ea51d7a9465b392bd1d3096511399569315cf0d461a958695c136ff81f5a8b94bb62e221f85019c87ce9406fa71ae04d46c4a618ab3d0542dd11f731113d4d768178652c682265096382c3aba9322910ae4766ceb262f8f89",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1411,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "e5413954dea7c4272bd867923884de2e94793e8b0706b99f44ee2941125efe5a9c21dcb1b2be6a557c0a5d6249695661e1356e20d99cc6c0353d0349945db8b7701dd2c73e0c78a3262f6c143450f27e9d874f152b4a2adbc66f9e95b472c07b",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1415,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "abb095db10e1d83d43849a9ded3f70a29429922f9e5cf6429fc951a32c6c4ce24239af59dcbdf5ef1ae42394743f82eaee6273cedb939914c8088bd087f6527d3d6cd697f4a9503ef89acac5e0026e01415d2d72e02de9cd7782780adb01e3e4",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1415,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "57b5ccb696af8a1e7ad1d36d4b80af01f7c51dd28b94de5ba31b9521adeafb6f97d3ea904cd08950453721c12981274b038e19a1cf485563ad3633556b79222a865d4fd87e79c20b2e5285af4b8ddc4ae926d5d0222a80ae32ac165d55206898",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1416,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "21d901a088e42aec5ab12acaf2d226d632818f583820067f21dd2c91234670e7bd23713a9dbd6d63a7824315fe0285ae5c605326d40b8c6353113d783b49d1b185b05d86d9a88cc4f624b8c1b347155b314115d3c77b8a0142b93c4d22267061",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1416,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "a44c76543d5c4442fff39dfaa570eb141deead012f2e8a91e9095b126abc9df4def87b631a4a77baee7590269fee1024af84cff99eab090d6feeadcd0103f9112c27b470342cd02914a57ebe5091a8ee6ca0298ea8d0eda663fa537c4d86539e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2104,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "6ca0f1c0eb901570f3467e6dfcbe4367e02f263e76a93b454c001cea79244720194ddd7a456b24544f6115758c80c011e882d1101bee4c9ddd1ec821cc349309a03e6bed5fdab6b89e2c35d5efbc21542e16efcd3aa0ce0d9686cbfbfbbb285e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2104,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "22f801c5cd61bd5a86447a7ae91c44c6bc097d97dd7a0d93737ea0b4d946cb54ee34c7da284486b15fda9b5a574d18a62148f6606c5a176d3aad4b83106334fbec055d2721bded2b2fabc21cf51d6becc574ae5f27d8467983794a46f75b47d3",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2105,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "64433c07079c63522870a28e5929461e41321c526fe4baa644a17394925d62cffb053bc2cf6f9b06bb2e54968e74f23e8f404bf07a70c7e0677257aaf516fae0c6793b7a16dd1204f7ab5d61d2767d832d454a71b8bae44a81d1146e9669dac7",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2105,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "70d5730fa912e675cbe0ac1656d7e45424a7191e1f906d380df658c1de76f0730ede00e2d66481291e29d181be926a2fec57562a61d929b99754dda93c81e022c38c0799c4e6b91958ba2cdbc7240eb5054f5c16ca5b58d6b735fd3af1b1f5af",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2109,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "6e657538052b69e788a9354972766d361fbbd15220988206fd53dc0e1e65f8645e494faac7203f70678cdf9764f0a27057e8de9df5c6c38ed53a33bfb5261d30f4700dc74acb6694017aa224dd42fd90213dce568d1fd3d8c53fe7a429e31770",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2109,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "11abb0efaf4a8eb87fd068fe90c36bc95b9b10b914bd6e38a4aa604fc0c73a8c4f2b742bc3b7164c114b90f29d762cbc9512e84e06e5ce336068633684db6988958cf81ddb828ea6e3f94f667ef6e108f105e47f431446b7b603a6cf296f4602",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2110,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "e867af40016d66131e31102c4eac18007d3a19331e39ecb95367dfb928489270637b66b8147885300489bbb5e3796b263caf18acdf44c263e2918c4679d87d812c9133e66ad7f409e89eb3179c98f8d664f23f196c5d55125b5c9ce509072133",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2110,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "6db2f0ff485f1ae6e086e6190f937614d6391c110881470faf5011ac43e678790ac9709bb67995be04dbdcec3cbd3a9f6f17cf8f45f08bf1fcd5eb3f8a22b309211e61d224e547c2388b5eb594e2a08aab78cae3a13f02b044b9191bc40ad8c8",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2111,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "59c47c1bd26bc9b1434ecef3e31620da4137a1bfe3a75ff83add54122380550a3ad9a27621b443cfda33d26d5a6da66cfa7ef82ff84d76ef04d889a67cadb2ab6ad50c31dd23c30109801d15692292da421e2f045caad80368971c61db223c78",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2111,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "605fc8d68767d767d9dbf6ca37a0f73cf116a55d0f9c6dae7e39afea6ecc0563fa003c1ca95e4f8f5541ab57134cdf8ccba312a382d3da9cee246e8035aa75021badf667d501fa321e1f739677569ce2dc2187d975c6a81b934feb58ccbd1c0c",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2112,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "0302280c9c6cd4ecc203f2be96c3324a0cde7db4c950f0c4461f2671fdf885a4f3182d303370571350947ef2cf58dd59585d6eeab0c53687d6199a58d6f4b4c4b87d0fc4d7c4544d9657bf87c9a8f754445ec9c510e6d91be2fcb563d5537411",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2112,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "30d6f5a76bf6c104dddfa52103c9cc47cd94f914daa418a764aa49f4e98352aa844e25931fffac972fb0895a5d9b29a3659b7ae528399005c73350cbbb386614216d8d986720622c47c755b9bff981d83c140b67a2b11753a1ebdbebd1e37b95",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2113,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "bb9a55a57a8b6c5a6b4d75eae0d56e9177a9b9c07f799260af096a3e4f0e73a8b1f9378bbede1187f3f0a608dc97ad6eb352660fa8af4843d9efe2d09c7b3114b0cfcf92a7c8e814d1eb6040af2e2d1d89732f0a290e57aa4d84da2be73e08ee",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2113,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "9d89dd66dfdc9e096b6a3b36c6b9f6017686d7dd11874cbe7fb406cb9a220bd5a3537d023d154fae75306e3ce862de8ba06c424e780d7268d0d8c3ab27992a41876137d4cfdea8165bbda900d3a14bce01e627e30bd37080334b382dbd638918",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2114,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "58b0d4745f16e3c74c38c641424fac00ca01e2b851d9b9b8f5b8323603e9363cadf555fa2722667a71589c9a11e1d97e4951de260312dce9bbbf901639d9b93a410379d3723bdda9d5075d45eafd92cf5c4119c71c24eac32b973ab73290af05",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2114,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "82eb65dc8e4f7aa8bf4756af264162b8fff7fb7c97518eec9c4185e1f36ea9fe800a800522977be13720c5698c349294d9428b7d1d43c7c692c79bc662f17911832f06053e91dbc94814aaf528961ab027cf1db161ce6bca130b918519138c0e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2115,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "b03ad16c8fd3418accb67236a5fd934134ccfc852cfdf1a26a43da82f451d9f06740b7385557d1ba9de6500481551bcf1693db532ecca3f424b2fb63dda98404c6d92a79b5889a903b7be5f21f037060c6977ed0b141effdcef81f85c9def55a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2115,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "098597225e35730a77349c5feb0a496927307a1190be152988816edd239f1478e75f86583fc6c034bdaef1a822175d259137eeca5bc5d615bfe15dfc2ef336f12c092d5a69787b068f4b4b3c00536466be7274a3e4f9e94f928dfbbd8b16ce43",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2119,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "0c5e4182169a4806c221a78377d97ba12d9c6a61c63225238a2f5671e389e6e4a3dc669ab1c18c6209563c4abe53226b92291d95ef5bf869b22b8eaa1fb168ad82be5bedbaca92ca9fe1d6de2eb02c9931ed56c0f1c345839afe6eceef22d6f9",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2119,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "2094a42c14e2f41ba2fe084a435f3cb422fc52687581ce7f83f83dfb3802c1b4d58136185dc683f0a72f946d76a22bef9744346ed506d7a6d06f8ec612d26f2f6b813b2149dfdf40f05f399a1e79bb7b1a0d59861e83e42c6fea1193e66899dc",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2120,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "80c71b8cc424c70d7bc4b1bc17c0a4c8c81b2822937085afd999e1af63e86c80e4b4c151aa729e1d26e222f82eee93958d76a2b5b6f46b820d5241e6a3fba067fe643ccd7a7233d64af705db7c72c905413042b1fbf052e55b0e971391a868c2",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2120,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "2c65b7ce7610dd3a2a577ba374b3408cf7b0f3827b0e79873f9432dd2a0ecfe8f8e1a31752ae48753c2401ed0f46a09527023141b0d02b3b91e622bde242efc1348f249ec1ea7758c3585a70ce26d98f01850ff079d56e01a3924668ae069872",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8191,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "112b07755833e1e588720a5d482d0544188096cc4f8aff42d0bbc9f516d0aa21061d23b017dfa499a4b552f5e47c9497cf5c971d8e43b1962d9587f9831f9e77797599ba566069d132bf9415c162f69cf4f463bc0ef098fefeea8bdee0afdd05",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8191,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "bd07be5b645a1f74be504f57b282ba97385b698edef450131e8750c361878bcbe0cd83decdb1a41b6ea5e061a2d8f0758e28d055f55808abdf3d3b386ff3837c8a9f8f3a797c825a650aa785df6d2b495289137b712384d881dd5a203881f30c",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8192,
+      "output_bits": 768,
+      "pattern": 0,
+      "expected_digest_hex": "9527340d4753bce761e55ce32cdc79e18672a5c0e99fde759a296c6e6ccb3164deabba320db83f3ea7eea6be4883f8a19cd46f00162c1bdac0d8267249c4daf963a23b375773b2a2021d3fda349921873ad00ff15dcad8633bf056eb1321d885",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8192,
+      "output_bits": 768,
+      "pattern": 1,
+      "expected_digest_hex": "b364d3706cbaec48f0465c966946724b1fee35e98c8b85637395210b9f4b2112dbccdddc4674385d34367b5e778174f2e5da2c6f3ce52a95a0c13449c7b808c8d65cdfe4d342012faefb37e17b2054f5270f8a0d0a6ba7b91a1744e78c809876",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 0,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "5a91fcdf1a3e60784d3f164bfa4574367773dfc2452d52b3040d9a0b372a26943b178bc70b1c8259ce0bd836f4a6da2b29cc68532043cfb6f2fa3283b293e7c939ff9516c78245cb16d32dbd59e94e92379ded184db69b929457fc0ee19042032ca48b26a0720b8d3ea422866bd729f5b76379fac1e2d37364e8b77b60ad82eb",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 0,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "5a91fcdf1a3e60784d3f164bfa4574367773dfc2452d52b3040d9a0b372a26943b178bc70b1c8259ce0bd836f4a6da2b29cc68532043cfb6f2fa3283b293e7c939ff9516c78245cb16d32dbd59e94e92379ded184db69b929457fc0ee19042032ca48b26a0720b8d3ea422866bd729f5b76379fac1e2d37364e8b77b60ad82eb",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "e8a3749c1d7e7ea3b52b034ef3079cb5d279ce60e1371df1e14bd7c0ed8f6ea47a33986de1f33c237d91465b8c34ee7031c5f260a7f5ccace9d4dda09ce745914bed154d4be6f9029fadea3195d01dd04fa596304572acca9fb161172afeaf224cf2a051967b6e33a219c58c7e1ca9feff37b7623f4fe693e9c9b9aa3cc222ab",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "e8a3749c1d7e7ea3b52b034ef3079cb5d279ce60e1371df1e14bd7c0ed8f6ea47a33986de1f33c237d91465b8c34ee7031c5f260a7f5ccace9d4dda09ce745914bed154d4be6f9029fadea3195d01dd04fa596304572acca9fb161172afeaf224cf2a051967b6e33a219c58c7e1ca9feff37b7623f4fe693e9c9b9aa3cc222ab",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "13c2b7f2cb34ec10ecee28e9c9152dd6db72b0da018a67544db57bcee3991625b979cb8756df9eea0c3e88bcfe3b204ebe9f83a4271246d849d3b709d80ff0a3fcf284a1323bd18df83e99830adb93d012c254199117b15412853f80ad82e51ed83dc2dcef0b7f05af12c2bb6b3a1bed8c79e4d5ffd3e8c583f7473fdde7e364",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 2,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "e1334e3821a0bd29752bd0c14c3ff83f5d4d73fde0f1bd2342880558c99003231802319108053e4f11a500fe18646899eabcaa551e0db7e0e0c18d9cb40b25c52558c3334e363f526fa9da537a0f4d5df61570930abeae81be1cdcb35f842ccc63991ffe451611be302c2e68023ebf8755fc3790b038b454b014130f839a0118",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 3,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "086e76283d8bc7d6be46bcfb50193e30ef41d559116fec64ea7c40cd9adc60fea5c5f988cd3a8034eb5d29cb4249647abbf7ebe8ec29365854515e3a382ead2d1df07a707099ba6b0a4591e3284c4de5f83f32d929237a5c5becc749317d146917ed9db9465f2cca59292d20d0288fe81c8c8be10ebf7427ebeddea66485e6a1",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 3,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "af17c760be8d2bddc7fa2b0c11c08084780272e3a050fb59a08864715a0dfb066440b415eedd36ed968f41bac677634324d05507fd43fdcaa7df45c3d1db88c37c90ef6e42eeabe8517c960b739622152f08fd56f3077584c299b5deb78fd279013bc87e0697564cf37ea76bdc1118545f2ae7d5e73b58c096b21ef57a0b4a59",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 4,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "917ca3a013fd1db2150e28a7d953d9cd33def0ffdfac755f7741cb9b2111200302718381f01d81d09815c04bcf68e66388c9102e0e5a636cb1dcc3d9fba9cc2840a518ca937e0781f468a48875beabacf3c9873dee476a8152f6f9bc10499702da5838b300b52a9b48e6e2c4f669838f4d559fd2270f0e7d9aaa86605d05b8e2",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 4,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "8e201ec0e4a3b219e70ebd55421a6f31998a0e99f72784404a23dcce1fd532cb584bdf3901e92d9820a761e75a62ac3854397d64413f511df48986603e3d4c307334956f37148c9da466bdb588efb2c5d24e3756a7234dd15f359c94406986da8bb382dcfc45ff48117e1ecbb6a4990671f1d3c4ec9da6e038dda2a2fb7bf59b",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 5,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "6b2eabbcd8c6abeec85db6634f84d7d74c3bb38cee4dc17aff48e84b8fcf27f83f819789745a80d9cb5a08cf3aa5c376c569956cddfbacf04c3f4cd996a57bc408cf20fbaee5f54cfb4496de557fa9b21670dd40375e5074189e7d5d29d08e886620b691fc35fdfd657f9373cc12f93f7b361f834050d778e90b3546f1d80e5b",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 5,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "f3471fb267146e116664e05b9165f2bc33e7de6cb22b3b78e996d12b4735f0c227f2565abf295448436ed849e2decd22ba85c61e6e75255262cb2aea8048a81ea11375eec349402ffc7b1a6d92955e31db543722393e80446e6420f5a033d0ef25ec61345a31cd4d348353298d8c0ea130825421906bd181ad5e04e807ed2723",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 6,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "d62b8575f8c44f3e86d69e7ba181ff3d8e93c12891bfabcb571fba25415e858baed95aa260118829babbcc9af28340708e6dbdc205d5775647e7abc6fd459e2bfe248aa715eacee2ffe5e7f4cc98d8721e5ad07c1d48255b247d63143bfc824560182c923eca8fb9dbfb9625a0309349983408a125d16c471ca8d84d469afd5f",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 6,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "a225f4242dfdb91c8827ec1cf58e686499e561cab128c29b5c2599107e0b111f14204988451dcec7f3407e5a30bafb1dd872651846e380047385c4558ad5c64961fa42e087ede406b52bd6677b36feca1b8ce26555328929eba82f1e5a8e5e62d391878fd94034f3ce5f792c46fdec0431179fd92bcf9b5cfe18bcd8e59f5491",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 7,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "8d8a3bc5309f8ac6ad4a8653238ee1cf51129a76994138d0ae0733ba2a53eaa360ed6d5ad98dbb5b608dad5c4a90d56b4f56fc5aac5618586b82a53fe4f9b6389332980b2429735b6a4aecca7101ec9f574863251696149728707f940c2112dbd8829dbe44ccb08b598d1ec88494964582aeae7235839c369224c6b6ea56772a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 7,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "03c372fe83fa697303c264d97223184cb73d46204527847de262774780f2b76f79f34b2c97a67988fd450ee9387340a6d4a275f82da6a43fa973092e884aef6aa5b2f6b02d30f439f3b19fb2f81bdb3ffdbb022c0e153355afd890c8cffb208b3839a7e4c1e07fe0429c8edd454ed887c4ae038dc33598f354ecd72543b38c98",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "35eb339bd48e37a2328b1399ab607886ae1f63e0275a8f9a7e6b58f089f578da843980c67c60bf91aa0fa4c2f79cf7e5ac4b92a57033a7e41283b23ecaca6580bd690ab48cfc752c489fbf0d090d3adddff1c3ba43474c2438e390075335fb79af189f41bab2d546d73681fa5d0f4e539e0c9c6e841f15ac527c47b4bf920015",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "dc0b67ab4ee6fcb7736e187075f4a8abb52de1e5c4f516fa8dfbaad098e68c9c70aef50fa0c8567f1e0c63807f925fb30dbbd68d6b733a9c60d7bf98b00dd595ac1e115e962d99792e47f3f97ce88cfdc054b30f174f1edb9da6a08afdfceb650f5a0ffd82d79faaf06abb37b5e55106457f16d820bbdc0800a6128b8ae7e8b8",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 9,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "c76c8aa2dc15b74328ce37cfbff37a267e796b209d4ac78a4f7d4400194fb9378a8829a9b5957e0a4851ddb9f15bd108bf45ce73a2d27726a3de5dc3654b968c702d8fdf0ab13da3c323d6efa66cbfedd960d7245cfd6b5fa7fbede4ed5138264b0acd50c90d368b6e9e41fadc8ec640a1f131484011c04080f2eb92bc0750da",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 9,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "ca375e91005254f135293df77cb32f62bc679d5b3bd2ca4141bd1b2200964203cea9535352d720be48e10a31adf72ca7956112375a76c4ced24144705494d1f575efb18a630668738b641de786992bcb410e5cb88e555e76349ef9e1776d7d9e177f90c5b8b591f09d46e65c522cd6c53b574d46f041ca4ada6e1620b1eae6ce",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 10,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "f3093e2ab4cc7e9999ca948d36e4d77fa87bb6e480bc8e0ac53ba8601dc5bf29db0c06dcd85b34bd260330569138461d9b8f56f629f4a49a338483d44b3f5ae4452b2c70ef49554806fa0b9e48e0e73ece4775482c926ea55898a6ff5624c3dc49f5bcc741cbf08d4489ca440bf6a1a6023102df47b3c74c9fd6f52ab3680122",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 10,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "7eca9a8b5539817c7f876e2f1cd44e245c9c93eaa0e4fb77938275d730681e35209ba2a7eecc4708e925470f5fc346fc212ab97afb01598523f5bfc7cbe28555e93e49333998680f635cfa1f56e8693ecf7fdc2fcaf0f45e6498e116a4d12239726b2481e831ce568fb2f4e12d0ffbfc9d37c6658946c9ca266766c2d096ccf3",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 11,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "62b4d6654a457aaf8b216e20dac53736f58c3de9ce38a282163d20511603980e8211c5625114f771dea40080f684367c350e9f1aa1ed9a7021e6a6ef58a0d7d56e4be7a5d232b68019920055000cccd754bf39b8f52152b18283052f8e4aad242e15a543e4641b5c53e11836277500702d5e6653b8e77e7e1092fdd61d083f4a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 11,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "9de672abf68272ae667e3cd6a9300c7022207620332874e4cc48da140fc61f5dde0751eea284f477800d8929e08d7c3acb9ff9d50ed7a0085047cc880f3d15e902aba190ce48102b65f90f0a10463b8251df47df94fd060710f52c6579bdcdb792b85441fe24f10edee7b266f4c0c33ea5953837c7501091a91465f5ae8d460c",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 12,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "21d3af866df5bae4c4be9fb89d879529d112daadcea250aa7e39ede4e184ae773fc1632770d67113d4cf406c61a3defc0c440d60367aea06cb580d9aa5b567e73c2d401d047cb7b0d00475c5ef6ba1f92dc05f5e6ee4f1034ac06514fbe575ddba2f7f2cb7e8fbd373747ccb5f5aeeedea23327d517d44de2ab4ab1a863511c6",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 12,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "1870dadd90fc28edab166f727161b4caefa0af7c950794b3de05703f6303acc233d985dedf8286157f5f4401c505d9ec651cb4b2527ed5231a0caafb4c7734e3e1c3342aaa6300c1c8cea47444d020eb36b640d500cbac7b3d85c95ae0e01ac27d52db59649ecf0d426debab5b2d6b0b9a3c93c226d407ff2f02f8c0fc9c7a5e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 13,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "cd0f86ea06ffd36f2e5025e2694da718a9e03d5bcda7df46055986b2d5ee8f70c0c77c17296e006f1954e5ff6cce0c2fa188a6a545f5855bc1e3a7b586632c49b7381412cc9a7c6aaebdfe089d9636f372060646e362620ed3c8db80a1c421991c9bf56be140acaaf6e9148444dadbba8761579d5f693f47ef7390180ec10cf0",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 13,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "a79455bd926fa84759bc3e2323d162957ef565ac032f407a72558490c9eb0d384419deabb2be223137c23efa6725528208e903ff8065c1491f8855b454f462258db01566acdb70ed30ff642e1c1e87e7d9a8cb483666cdb3162cfe533553a4f53548d564ea76c102ad3b3e13fcd887dbe92e61657e2a99ca36c673711e24c0d6",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 14,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "a9f13762de5cc70d5153a64a0415970bd0496c6c6b02598c6573a016576dfde2e8e55f4dab68025c893c2be87b578f1ec428c958efd1e136763aa28f27f31cb90ddff20e401d74db41fbd7f383e730910832023de688965d20b9d853c9f2147356e541cef76f24cb41918f5f8d8244eab8f9f298a831c60ab9529af754728281",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 14,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "b55e72711fd7308d240a7461bf29f62d043f741a875e22c11338da117563eaf5c8b7eed2bdea74178dfc1c048c233315d8a0c8a3093c2fe13bba1653b32ab2e156e430a099712541059cc262ef1d75ba80ab23112b08212fe29cb43d2e35cfd0238405e89c857c780869bc8ed41f782c07ab17b23f6c38216830b98876b5403d",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 15,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "cbb70a27754b588031614c87d619e9b4b91cf3a06332dd536799abf4c5ded3ccab8c7bf04378d6a8a504d4d1c53c565a62178a7a6c6e106805033ef207c8048326f7b52bb428597b8a4723ea93826907a96db4dfe37db35b836dee12f4abeca0f642a24cda78eca5db87eb36fca204930ebebbfc7c5356913ac4a2c8d67e07e8",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 15,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "34e3d0b8959d20052ebac86a68a6b47d44e63eb52a5edd4b96bd7389db5ae66c7226ad96ceae008f2b6e1815ec1afb850c217eddefdfce946412ce7a4a8d5351b5a96ba1e68266325aabf1e0cbe157ac6c853736233a8d05120fd66a3f13ab7a675fea57561386efb8ba9c4c96e206f5b5393f36588023a20d8cbbb4573e3adf",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 16,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "fa8d71021b8471af459ae1a1193f59c2821c81367a8626900feb2efe083e43c6aeb0e0a6ebb7384f221fe890a003e3ce3283e18ae1aa86388501a9acbcad062c5582585eacceec67fd3e87ebc0e7eddef3dfc6d28ba7572472b6c3ae3d06ea3e8aed23ecca3460d13334ff5b7ea984ada76acfc56301d6e8afafe7529bbefb6e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 16,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "453c5dc308170e4b10d90706698fcf737c63078608a4f2f4bc13cecd3fb4ff0f0d3d79aa4b5086a6274182264d5df8fdf15ad4a33893d9221038819df997c3f5191b2f40aefce58398b56d0f715a8151f71f305abdd488d95863a7801752a9b12fee35069fab1e6f3580c1556aee87a3633d16c20423bf1c1135d6de80e69e2a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 440,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "9573cef6492daa60a8440af8f0d65c4ea13bf2970db59b2f6570f47990582ea3f66ca2fad4b2fa1c5fe10e410669c775d26a93bfe2fa70b6e3c473b6f1ef3906a3c265902fe51c6cb688e0f8ead78e3ebad44366c32fed33dab8ade93f0dace058b05fa5930f4dc2b4e7482671093b16545fed5c780acd857fed7a9801e8bf21",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 440,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "c565c244473c76a778063bb7c603c27b48109c286c3b55c30714a391ccb785fd42095714631321895fbce91878dc8b355419955fac1a024b89c29ba1303f811681c0d674b7e77b95f4a4d68e109a63493d7486126a2cfd849e828fda7ccba57b8d156eed79719309e4bc18e0da5f651666fbcbc0544477f8c2be278bb66cb33a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 441,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "a33ae89526479688d73c144afdb8cd3b7659fec3789a0012e54594eea6b1bb1d0ffbce45ffdf2bea6ba9a40f23107306ce925f41309c1987ab1cafce1e7be5e9fc603f8cc2604b40f355349868a05c1c28db30294ddf5fe41054bca74b6a77adfd3972351494967eba8779298ed541e07279fc8aa7ea4eda5367131df7473cc0",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 441,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "8fafbd54829cdf62f11b715ac665089db6c115a388d89d79f19330e18fb214db8eb9e488c15b8cd605fcc7f312e9ca3b980a8e3b23cbe58504a035af0ba995306957408756f26e4621e88d99d4a508ce17616388ad27db7ac153e2dd759dee0bb94d600b4fcebe1abdea53d304ff3aaca2019643552c44ca85be1751adb285c2",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 445,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "b562485262eef44293bff2aa2bc4500324eab2c827d0394ec3cf79b65fb7b31a30e32405f91d2bf6faf663718e3accc79489032922f99316a378fa0fc291fff784015a3f9d84ef722c980ffe743e50eab982fb70142bf7b89d3aec68d90c8719dbfbcaeb6d5f052b8eb1bb3792f77b5d747980d562a2e79d97036bfa0ef5dc2e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 445,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "2acfb74d54ea0c062b75cd7f7e37737f77868cdc9e35fca08a9bdbd5822316b18c610491bb4c4c895e4a68b6bbb24bb07adb0c537895c37d0de62f9226fa45b51d83d0dd012082c36bfb7943b66e4686f483c7a2edaad74647b6778cc854f2d384d99e9773a8d604b7fda1323b25e08c1ba0246c45727e198b165466ec4d3a0f",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 446,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "7914c1dd50fabfa92db96bf5de079e041ff860066b931e639479719cf719501332277573d80ef5d09313d6890ec74fe291817eb2589597157ae3d1af294e8478d2d52a8f05a3156fb9c5b7dcd01fb4b5d7198dbf50fd4be633dd77dbbb348549611a949184cc6f344599ba034b38b30c3d5ca5656af64aa71c7e7e41c27dc878",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 446,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "a98f5b23275cc274118086044c2c8faaab6f3674ef0bd6332cc687be132682347cba044f0db1d79969f811a1e464450207824f3103fb4f5051b2e9c06cb7c3632a9e52c8bd2c0ef36f4bc3f90ebbc0a56782a277f69f2582f08b95a2d4d841ef2e2befbc3360e423362de1de76f5f24c954349d21a6e163f236678fadc5a164a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 447,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "4bd7379595fee9260daf0222b814664eae630368a45573c6b581303209e89939763359b1076b683bea5ca485898ba4cd535ae032ff778c92d04042dfe2dfe217abb3ccbe41289acbce27dc4cdbbdc36bbc5c61d8e4d679eec5a734b9ec270e00c476f3424f411e025f50277ead80c983b114eba97a3fa67f5b990c5f9c79aca7",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 447,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "5f874ebd13999676348ed88ac84567ca2cb38ad874cd9bdb7e1f3372a0e9f35329b433a43eb696dafc42b34ec60484e222f54055e4ba2d84514efebaf26d9e655af7ad35defff33a3675c91309b73b5fc18e282e25ddcb20b7748ef4522527c09240526645d3a8c00ff2e081bf2b751cc5d3ff63223fb9f80fa84248cc9a5843",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 448,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "e5fe56b060232c31a7622a31eefcc0ba61faf94ceca71467eb2c732f597acf706595d2052f97d34989e38149fea1d3864aed429f26a0eeab3ccd852e2985a8195a6f361a9aba8a5b103b6497698049a297df507260778c93c45f2376855d902be9092553cf224dd4d028b39ab560af7576e8d3cd335a75e5b25f722b251811d8",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 448,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "23d6b21b3f30ddcca2fb07e90d9799cb762da9d1cd75a305793f0761cc9ddfaea0a6420496bb14b376d04e5495095dbc1ba2ff6100f430cd7ee23cddeb4da7e7256dcd721177b27efaf8988f3773ba3f1e71df5b61179e5ad2c503a2cdbb51dcde1c87c705643b3dfacee393cfb8a6ce149e63b3991863fb13ed46819727ba81",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 449,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "e02d7f4804d540602b1f8c932f80b49efea31f0176828277226e9b4cb552d9f3b05c1297b8f915ae3008d9d79378426933b814c6b02a5ae8ad2d74f70739556eb83a6efa8cb35c80b10e7b40f1d16967bfc0f8233edc2ab385334bee2e668edbc063885e28f04ebe7b6db972be754aafc9fa49e56e3bf58548333bd09d0d9c96",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 449,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "65fd7c3bed78bcbea06cc581db164953fc93c7b0ecc641bf36ab71e402abb710da91ce7e8c1738c6b5e89daa68be7af49127f7d8e75ceef0b3206ac3fa741f0a7acd47b0faed50554699c0c8eb23d9a09a8f7013de4340a0f388842d58dfa13996de11c35eca4dc5d3cae9d13b764fcb75ab9b4645288150c5728a6d7e151ed3",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 450,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "56e7303498a1cf492ce8dfa6f9f4bc9c60687e07e47357ba9e69c48693f43fc1acd8334ee6c2323f3de0bad5dd2aadb8b3565ea53181e7593c0b0faa95104fdd18f86165a7feec43a8e57b1491091139e2349f79c705f66f9e420772effc5aa1f4ccc3d0c974624f1e4af5e02143d233a437023a8f399ac7a52a43bb322aa4ef",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 450,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "5cbd5413b41b19a09f09e90cc0cc429103f044e2fd3cfc7968d7599cdf205c766e70e06d27dd85d9b721bc6145e2e40d6b36b05d71afd5a1efcd03a22ff559482bb6b0ee53e7b0202699de2309132f1963f21bdc517387fb9b08c8887e89c179b320c54c79ed406e9e7baaf2f0fdd16025020f5a13c3f82ac7cb410a5efccc6d",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 451,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "160068c63fe7ca15e89b53385076553817a6a22aab6da98ec3fcd8b4ddcb3feb6f8b5035c847fe4b757f06ed553d674bdb4be725bf305a36b90de6329a5bd64dccdd8af28c49d198179b23677735a4b6936340572e98b993654cf0c36aa8e99fe2b70674e61867e9b177c405272087c3a73a9332df2e1fbcfc7d4040ac91da22",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 451,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "d9f1957f10cfa96906d61073e1e4a80c6596e967567eea026c0d51d3f9e08034990d43665b8911be4c8b10dbcd782df9df8d3b17b70e1bbb5ad298d26b39b2cbb92a69a0994cebfb32e60f85401c9b1246d1ebd28ec1506e0b400eaeda2bb76c1fe85ce06edc5538df1aab2ff98eb7f59f4219c7486debfe1b4616ed73b651f1",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 455,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "ffbddfb66f062dc5649e470f389822ef10c0b27892bb8ed56f9f23c43430def0c3945dc1644b7ff63add8cc6cad462e4d5e692cd5a806b33b2edb17ffe31b9f9a4e502dfd416cc8304f38fb456a560e47612242527e6903dadd641ccc0c25d0cac7d1110b7ee695161ba72ed0219f8ac4f25ea2fdb46e18a14191391ac907a21",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 455,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "926836cac27107d4ebfe84d06bffe11856ee9f811dafad232ebb4f44eb22acf1d1b7f215bee95f14f2b4155561f3ecbe98cae7fa8ed850a853b2dc470847707d38903617987c265b797def4813ea860282b994da90f3a8c6942110c2b13561a9ff96dba27cc3375359f6157c92d3e30a7480d10eb652cb585f5bc2696f189e74",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 456,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "fdb9e90d1aaed509089418fd263c32fa02b4150ad3634e281de987412ccda597aae33c3d4edec601fe5f513723ce8190301a7a5a7e885dc4621d2132fdaee1a7da0075e696b863644a0dcba702bd92afec99d954084a2c1931a5b3a9c2ead1ba57d13a48f3547aede3c5d04d253862ce4f53ada4b6903b44c9e207247177c179",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 456,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "cf2e92bd6b1ed200e43e99d7f9c923965030ec8fe4529273f93593191df8eb0d40f906d0152ad6a3e8c324878ccd64d84420447c7a99a9f0be19c638bd3ff30de0d3b96ee6e74132c25a1fb0c5b303146d4741a360ba265d6a11965707fb738659212333eff6a4c77abbe42f36423a6f34b9e37d190fb1dcd1dbe00e886fd898",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 888,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "6dec7dcc1a5f7eec41923661215d42b513fca5168f53d3a741bc062c7b39702d20366ff6dfc552ccd23188461841f1cea7123d65f652de566ab4304bea4587e3aeddd30748faa3aa0522be7ac8b977e486854410d87c28c4e4d4b17eb548bfebb47fdb20daf72803cb6acbe3ad2a0d4e1f6b34044c14c6befd830c72146c440e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 888,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "f8adaeb18dc02a2b85bfe62eebec71cc1466d4000a06dd272f8c96ff2981cadd93f468bf9c79defa68abbbe8721317dd880b6d3b2cd907b7cd876443906a6fbc971a09eaf6df3819b3ad33d512d28911ee09e3405bec738dd12b13dd43f85f97edbdcd6699122b2a3b1fbb85937b223d9d8cc57da1f1b18a1d7e90583d159ea2",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 889,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "838afae4c84104e3c687a4983acd3d2434ddd14e53768dc6845309385ec169abc5f55601278bea6b787cb08f60c77101050b712df792f1939e4947514eab7938ae08644969d5507e960a0e1a5553c37a144587cb2c457937a654590b884959cedbe3a0b0a8e9b63f2fc2d1526149f42dc4fac4a510a3f84777a8e285ad98c578",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 889,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "ee6caec22dc58bac4adfc1198412c8ca801992f4f25e9fc1ab2e34fe72749a6ee14d5d04f439ca42bd4e2ed9c537c5cd9d7fc4be4787d3608d4a29f98a9e6c922710819827e17a236f9e821bd74d15da9944934f7704bfe83bc54a69811f3baeac6da0e801f62f4ebeb49eeae10d70141005b4e81375321090b0a88ec5182210",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 893,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "6d1b3383233c2496026b9b33c096d99f3a0ea5bfe4fc8fe153fe49eab28d5956cc8f7ffb33661729dd2f0289e6159b26b1db879e42fbc0c84e57b6887b4f04edd0e7598a54e770ffb8f6b0a2ef14f580ba77b995c7dce195257c9672872e2669b0d7078ca0a8d7bddc96b3ee8c8a7e9f14c22cd06362354a5835fb5103751657",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 893,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "14ac89660526d2912d832627cb0453b951709724cef9c6bfc2a7157cccc7ac29675f8ef83d3ee89a96db3fe20b43cfc413d16d3720fe598c381b996840bca3f6368118d8d59eae50bdd92cb6a0339d370bf1bf53c95bb551421e1cd991c6bb7b41b87f9ec5e5cd20f585bc9bacb8ebf47825bdb4ccbe98dee80a855441167cee",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 894,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "b3c4d5258deeb67ccdf868cf798507d392be93d6c0890e9662c761c6f4a97da3a5750f1b2590fe29c179dcb607f25a87cf661b18283904b2edb8e229b511f5457f1c923d72bcade4be052c7d3969cfb0f6f2f97c9bd668eba8e4ecb637d495ef229327c319444808d103dbc1cc2e2ab64c7ea510079cb87b6332fda5ecca6cf5",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 894,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "fb7b6006901996414911e946428206e5d2d2dd004109221eadb981ff5a7c36681159608ed88fe3f574461bc02cf5d1ee5e5697f0468e098c4b096740980e16d1d4bd552e244efda2beb6b50bb534394f07623eb56b614ab02fd924a351bc01b7b8db5e489481bdc1ac0d13108b951bffa1cf0d403c12c17c4f1f3d5d27563d18",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 895,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "b6dfa754026e24635ef241bf449562bfde37e5394f8261ee5de9c2c4b712f506bbdf606bb3fe9d8557167d6d1185c48c311a3e3b55919de4e5ba0ef760f1a4b6eb0bb79fa9b6868c99eceb7db59b4c0e8cc9f5ad50898ee91c65c4410be9af05e86867659b04ca73252776fadf6b86a2af74789c647b0574bbafa4e07aaae3b9",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 895,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "72b95b3e5cee846ccbbe0d1dd111baf2c6f3d13e3c72ebae2eeb9f182bfc630c7bcabd675506c89e1c908cb8d213895fcc2a3454318d081a14a3550abb4fe4582bc95dfcd127eedfffea3eeb51c6a8ea52a849a5cb9df43b1ebc6ad916fb68af333ad97dd569d23446d49b1273f2666e38b02b3b5e09cf6ab1ece7d77d7ec609",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 896,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "416ec0d07a71767dd6b585a471d61ede272bc544c033509624ed484594f1af0c6de14c87fe928dcec11af4e67cd3f525c777d046ca585b70b541f64493a7016b40d5f562e88405b0446618c8d129267972c68a38ea4eba24a8b9f4ba6b1610b465e9cd9d5921478d13aad093f583e293a34ec9ae6d1d6bd8d5c2778364d420e9",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 896,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "ce9cc960a88769397aa42f71bca5c7a03aa86fccd05aa7e2981021832620e6c1c10ed1448a936c4ed33bab684443b9a477d50720fbb696e71152ba49ccbc25f20d06f89f2e398a657d12cbae45abc1347e22ab854af0f1f6a3db1e024b2e69aa9010e2fc0412319e6242eb3b8ff81b9e7e55a6e4b70c36e080fc5ff4144e2923",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 897,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "13220917bde469cc014aa67d948712f60f9be6caf7f460f556b95cc683ff4fa2ad94fe8d160054a5598aaac00bc1cb0a7f365eb77e8a3c107e183b7bf4bc77a7c0fb58803a85cfdcb16fcb0c9f57cdf6df88e7fd866d82dd307a3b650c57e14e172de48ca0906c2326f74512233e7f9235bda1a4ac4027624292a682f06811f2",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 897,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "e4685b2453b208daafd8e386093234216a2809288660b7ac30f73c99f964ff4818b0bb07fca4d254be06b6f8a7e7f5d1b0a86db14b8c0ad5590314ef58c5726805413f38b86592d2388a791d9c1673b68449203ac322b20a7d2f2ad73457a07ce7f17edd276f959d6b47d94f485c35c316e0dda480f43ac6837bac51599c84cc",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 898,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "3018cbeba31bad43626b7e8025b6fc112920bb4cae4c4d46d6b24253383b867512e9e6b768e3a5aba7e6cb641bd6fc17c38ba667928c0b6ebd04d7575743d8b2fd42507332fa439035e599fb95230ea7a59aff5d6b995f29ae202092a1a68a7712ce5cd4461236aa3f9331a711be073456cd7e4185e771a18e0ccb409cb1a25a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 898,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "b3072ff7602525d391e8a2b076b83b70fd7951eff7c00a085b014831716b477ddab825f25449fddc49e7b994401a0da2eccc9c0eb6ead5afe4e45bf1d8b5178b9b1e5732e867a89b9d893f7a69fe74ffc15301cbb1e00863c0c1a6d9bd93dafd52489399d7bb21d1585500e144d352eb0dde2a78a56d72d03c6e53b788abebce",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 899,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "b82941b47d09e52f04c3eedfa67f4b72dea3c8cc8381a7853f81622a6b334415a1660bf8ea432003dfc1eeb459d4bdcd03ec74cf3bbaa1fb50f7c77d7bb97502ffc8eab552566c3c9446f3f9f94b016e45f3904185c9a1048264425ac8a723b3a089b50f7c4d57edee09a820b26cce8f29bd31ddbdda382cfa9c22df6b17acac",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 899,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "786509c968ab36e763f8b60ead7cc3c53cb826439fb4d37ade06814c0a2ec34bd9b2c0be933b1de3d6823685fbf5423a7a825bfbee6934345392e434ea4ab7f460954b0b6a2019a26a2e1294284b2682a78c0c0865758ded29de10c1bcc544d04a12fd053e85fb6ceafa9542b56219386fdeb003076b16f17f33cbacb9247716",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 903,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "2dc5548f3ff3bb362a479bb0decb45e106fbf5c3fc35a5223ddf72a8f98eb75479da9f48e8aa5850790fe1f5579b436ded32929e060226370cdb81f922d77aa535ad02b4c462bce0f39a96fa3ed08f22bd957b40b42779574632e0d349e948a4469825888cb21f11913fa5e206b5bf5e0074236ea7f00c4a978618e40b5d134a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 903,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "db4511d47d55847143cb2720d152eddf43c96bdbbe22485a41221504b015a122bbbf35a29a337595fed8c6d32f00ca0765321ac7408b5d26bd0b68fdc577e9e68c1592a40964be3c9385b4d297fe8a2e565d429fab916ad3b315ed760017ce58a261dca01efcecbac1eee224f81c8871887330db6caba87e7eb59b339fd446b2",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 904,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "c61bbd6426d211d393fcddf022d1f2126c2562b7e0ca81fa558aa32b5a18d910ccc72254455aab9b46913dceec3e36eb532bcd3d23e12c94abaaa1e4b3e843802703f6e0661db9df82aefeb2534dfa58e8814255b39282d5da5302468b99d6f2a262132d2889b00c6ee795f7b119669761db64535747e8a16f640ed8c27689ac",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 904,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "b78550d013c5ca9ca9a8357405c1c8ed81d8edef68328b36e83dfd320235be87155c6025f6fae52e190428260d4f65b92204490033180f971b8de99737c8a11bea052b99b0222fd96d0625c51c994778e56700123bc1b871c40316fe99d49650baae59cec18b7bd0703d7906c5ea08be487a723cfc3a9b34dd0e4b19b02a8a5b",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1336,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "eb9ab1512a91b9f56e00d2aeac06a2e7662c81911d960d82c5322f5648c16a87292849cad6be5335879192ee445e897f814e7ca4b3641bbdec5387c2f33f39cb6dc46a265db69f8ed984ed09aa4bd6f41c6f9c7422b4c7a1c1871aeee3cafe2b370709acfa55a3fab9f17e2f33f6c57b4c9cebcf9968f6a83bfadf0cf8e9097b",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1336,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "0e7c3b5264fd8c0e949512e6baf19c618c820a5c610f5c11870191a3b4de13e62dba097f647768673d6f205b0f788017235fa5d60414c42f32dd76d75865873073b5b40d21ccd6b793cf5ef6c81e598a425932d7d7485ca1c241cf6d085ff8b778ce9f94192830a894ae0296e3e88dbe666430d93b2560b95652c3689c4def87",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1337,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "b6fe995bafe1f57169d81c8573f4d8f174529e0d4f61ce6f5b3e4a7182ad8c14d678fe2db25ea10830dc0325c8bf5347580e1019ec2a3f7ea9b03dff7b9c63eb109de68f64ccaae669d47ead9861a4b40bc7e7063db18e96d4ba09613493d0117c59620b894016861e25e65f7f0ee9852bc87d74621bad3bd08fc0a386dd6aba",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1337,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "f51910063320dc5a09d4e9aaf5d3930d24c2d3d755fe8e4ab13f20a2d3f4c8aff99f62ec17805d8eef7ffa16987c468aceff913d5ef43c574c0a782a98022f8e3da7a2cd213a16efa0e61941f716ac1bc0a4110ba13cc8a8ac75b31262b415a9d60c212ee7ed5a9f56fc10f0dd7ca606e459755650e6f6beaea7fd34119e9e70",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1341,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "24d347a10cee3f6891b49afd170aad1e53ff60b6118b3a3fc6d73885a174555e92004c4409b9c0b119ba022d47508668f5d3677bfd19b6bed91d1669b991316f4630dcdcf82207b37885b18a1c02507567060cec0d651263beacda9f4171f2f1e6416c6a93fb48b348f04536e0c716f9ab372a319940b02973c5c0bfa2c736d0",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1341,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "cb391763870716cdff16f9e2de21bbf6920c16d607287633670a4e283d0e3961e10e4b80bbcc55587093618c17fb63df4384c4480cda723b2784e99adf567d455c64710aae7e8fb903e9a1d4fafaa46967fcc5b11f2baa55d7ce572811a1bdfeb10d6c22f85e7b6af6a3185f392bc9e94904ca6e3ef849ee37a13abe8018baa6",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1342,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "879d765e40035c6c69d51ba44829b4edc8cf30168aeb18e26f7c15e662492a042a9cd711b112a7945341cc613a8e864b4f16f5ec7e0ebc80a039753774053f1e9a0f5fbf1b1dd437bbb5450f88a26a71fcf63d52148bf5308bb901ae5660c5a744993a3671903c127b9bc2c58158273ce8401bba408838d28f424548d4bd607e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1342,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "cb7a6931eeffc6d7394875a90069abbb485e6035453f495905de0ef3313dbc953a6e6d5d2085d89646597a0c8386595b2da7be04ff45c8d175417e0d1622f8beb8746f3dc261eb3d799cbe50654171ef1a02d19ed691d64dc04221c8f6e076d7b40a469ffbc6f79eec6c122c61cb89dfc04226f66fea9660cdf9976ce6ba5826",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1343,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "58d2affb34322b6ec7d70914e9e4e8581f8d996d93aa9b9099d434420296b24f24cd9c52638655699e7acf61013579070e8daca53a54c25573517260e9a92a53d1b0f08ee84c4c754be013bd72c84785748ec8f81e5b923431a2c593f3e094d22952b7c2bf7f0424da0f5a2146f8d98d29ecfae80aef3200d9fc0534ef4e88d2",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1343,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "ad89e45373d4b3830da66dcdb8d18985d70c59665bf03f5c6e3deff0245dccc179c8d44731ebe1e33bc80007833033759e7c4c46e40426ef3b61451044995f41f250d7a98f2199f3497853aff8dc251def0647c213ca4d44d2cda37aaf3582d3a57d567e247ae377a8059d5ebf201aaa980d3dd8e2d0ce7faeffd92c6bb30d3a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1344,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "d364ff16cf076d3cf9d9b133bae12c24336da3414a2c35924963c5fd7fe01edfd4fef601b3bd5f7ca5e8b0f510abd194eeef37d3ec09bb737a1fec01e3f4c9edd81e01982f02f2ba1b941b87bcc88896f1fb5a27bbb3adee43869ea3d27756f4bcc65cd3f62023ab72cc72e720ef5097e403eaebbdde345441063d715eaaa5dc",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1344,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "754d382b6849ebf5ea4a8886a484d6fee89e36d42309fc850b1330c01587b15d3094bef3788cf8eb4672d8f6392ffc7387a31f11ad8ea1ea0495853745c5383a86d03913e94e33142ee70e00f86eb3578c4b9a701e23f6c7ff29b5112611edc0140cdbd4c9490ada4172d2d6548ddbc9035b484518596de5d51cae311a09367d",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1345,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "a6906f81f957895912d49db4ae19f43ccb568273e73fb7d1ef1a60f339060532bd1b42859c0cdc9d2e01bf0140be3bc5623c4ad55321ff7d771f35f29fba37ba9898f9fb94757ddc97d6e15ad79ce271f017ad380fc4b63508d30589ae0b771fce5912fe87f576c8e4935bc399cb383e7498aa985025be9c8da9c19328e5f1a0",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1345,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "f3366668d1786e6a6d5b469164b1c174bf7941cf3e2140ca9f9d58236ecf3dcfde391dc61c255af94abd56fb5bc27d308cf91e45ebc6c77bfc937482729e0af1db66dc85e6ab42f815b453988143e5eb87946b31a0c2705958622d264e65c9368187d79cd22b300f8a29c13d306ba853d2ebb329ec83a8c7c5979ea4d01d1075",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1346,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "baba013d740f72ecdf2749805467cdb3dcd0140351767a3df8cad43af0b10b766eef5bb5c90c506f644a6740a1fad5b39bde36aede7ce61e308f65f78a395cae728f15fc4d796ef907ad4693b3f8609d20edff60e4743d68dfb2bc8dcbabda444a39a237de299a676523e93d995f45486f4de9a8d18827d85fd55775cfa14c21",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1346,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "8a5d2b1ae38a0a99ab0b455dd33dd11bd0b27ab6a0906ef7fb7956449451ca6899751ccda910c02061db2c2391bf6036dbc79ce00857f29e566a562adb69fadfc1298e2edf1d5d71a9788cd41dc411ab316a38c7bfaafee4a8077c157648d8a50e8605ed9109aa526196884252baea6fa805d75f9a57b6b37f1f2240f01f020e",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1347,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "a82920de838c0341375cd858bc5e0ff1affff2e0f9b1075f104db41ffc36e01818631cd7ced4850d301915acd7a78dc0e199a33b05e87347c5592ae550fe7f91b668ca4c554ebb6a159d64d906108fdbf96eed3c646724ce36eda27248f5f319a38dbced44d6c7bd152663a365abbe828ad27b583e97a7db2ea77e0abe4124db",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1347,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "ada65dc174fa1b731d5f89ac2eefcfa4bbc710038dd3695443789ae912bf1ea7ffbb418f5d54159cc61e203b5c86722e5129ec1c0aea75192c62a4a09d190f2fa66a3d866274afa4b610733c6e19879c2b3cd111f65024402c029c8cea2ebeb99c8fac41efa5a86b82d0f15c27e8ee39687f43257b5b9874480786389c725284",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1351,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "469192fed41f89b1d7c95cb806e72c535bbd1d42bc6d875c08b115376addb5e76501ab764dfe8e92fc510a6052095f696a98676159c544ccf45271ef25d69d02d358527b87971d7b373a25185b9c0b07ba393da47cbb888ce9bb2460174bbc8a82901973987229247336d7e00fc8855ba32400a0b1a1f90aaa57076cac100018",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1351,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "bd7432354c8bf49a98d6445ce3d0e3628a407dee5660a1c8b2852161ffbc4fdd6ec601ff98ce6df7b6705634f651fe02bdf4b39d58f4b40e0d0b5edb2ce0dc69d60407eeb78ca22a0b3f9dc86d40ed8264bf3f53f4ac023a9b8e881353e364d5cd8568b89075acfde03afac3de1e04308cbb9bacc329b71d6424578267fdccd3",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1352,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "6b42cfd9760f68e00aa3ad5b23280dc868690c84bf5a5e750be7781f39e6407e48dc3fab9efc6a504160a108da835a4a1716a2b467351871f604c0aa95aa5109a4cac6a9906933cd39fd2c084248245c2b48d6f75755367cfd62bfe71c3420f1f8cc5b327151121ab58e6d654053b7360e473e37746e73e08c847dfef77f2b0f",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 1352,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "dd00cdeb25f20e340bfe3650078acd7dcbd357212998943e2256572ce20bd5c1abe8b14c50516c77d6767a52bdfaf63d1a6ae1391861450d2e19562f2e5edda000e625109f8faf82e20bc0cd8eab395d34b359082a66a94a3b76e60d12f89a79f5af6fbfee0a1736a9ff622a8a64b677ba937cfc44c1211fb35b0fa6e1f317da",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8191,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "aed05d399bb245e548bb19de4d53f8926b0d66f55d07e4df87a56d687de5ece231991589c2cbb0ccd3fef063b655c24223041e37d68455af6188d562f78dfe93beb02119605934dfe79e5803387fc3d24637b50a2efd3fd361d99ae8642d05d022294080fed3df3ae639ccea5b8d258b69cd97db22a8e1cdf29b31c09d86def6",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8191,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "e9205e9827b15e4f18d3933b99c9b92f74442ffed7208a03505f06151a3d1d7479000a914b5adf39984938004151c74b1b9c9066dc2a494edaf6f35ac5e2503708a3d38b9bdde6d0b38823137fad8d4a0e000af382957309047f46368a2134204b19e730c8d6d8daab388dd8d551b5c68447431e5d73ee32418b155e1db81317",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8192,
+      "output_bits": 1024,
+      "pattern": 0,
+      "expected_digest_hex": "d3c3364549000cbbdf8a25f35933f8ab473f147c94b86ef53d49cdb875940e6dfa612949771847ec78ddfde9cdd26f0060702dfb7e6f73bcdba4830e1d4f8a420472197b28a33674c10ca4e255aea8e567f039b0889f99bcba89529ae86d43f8ac14ad02c5a745680a02148227ff6df262e0b6f726605faa95b3a642000ba80a",
+      "exact_equal": true
+    },
+    {
+      "message_bits": 8192,
+      "output_bits": 1024,
+      "pattern": 1,
+      "expected_digest_hex": "0df7f9298511271e152f1139faea11df8a5b25efdfa9e4dbcada6bb8bf76b8b62255a2dbf9d2c961d14054fedf362c320b92226b55624aa03068b0acf42699fd54214a68afa10cfd739c4e345050838ac2cabaff4b01da490dce5cd06a8dde40f2658e38422cee31ceac8869ca7b69c982ccc2afcac1761e40b6b4e621bae591",
+      "exact_equal": true
+    }
+  ],
+  "library": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/zc1536-scalar-dm-r89/candidate/ZC-DM-1536-512/build/modules/hash-30/lib/libZC-DM-1536-512.so",
+  "library_sha256": "00e38505b274b697c71eb9a0abffb7aab12e36905ecc059494b63e3aa5a0cc6b",
+  "oracle_sha256": "9403fb2e0f14458012a89d7a42eeaa278d93cf36aaa012a0508aaa56a6acd2fc",
+  "official_vectors": false,
+  "scope": "Independent integer 3x8 sequential chi, rho, theta20/56; full MSB sponge digest."
+}

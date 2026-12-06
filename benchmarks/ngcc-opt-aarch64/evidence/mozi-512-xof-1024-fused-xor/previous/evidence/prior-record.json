@@ -1,0 +1,303 @@
+{
+  "status": "PASS",
+  "identity": "hash-20",
+  "parameter": "MOZI-512-XOF-1024",
+  "prior_table_rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-20",
+      "algorithm": "Mozi Hash Function",
+      "parameter": "MOZI-512-XOF-1024",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.212460",
+      "median_us": "0.210123",
+      "p95_us": "0.244566",
+      "stdev_us": "0.014687",
+      "min_us": "0.182293",
+      "max_us": "0.276691"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-20",
+      "algorithm": "Mozi Hash Function",
+      "parameter": "MOZI-512-XOF-1024",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.212460",
+      "median_us": "0.210123",
+      "p95_us": "0.244566",
+      "stdev_us": "0.014687",
+      "min_us": "0.182293",
+      "max_us": "0.276691"
+    }
+  ],
+  "statistics": {
+    "baseline": {
+      "wall": {
+        "mean_us": 0.5455618923611111,
+        "median_us": 0.536783203125
+      },
+      "cpu": {
+        "mean_us": 0.5442708333333334,
+        "median_us": 0.5390625
+      }
+    },
+    "optimized": {
+      "wall": {
+        "mean_us": 0.2124601996527778,
+        "median_us": 0.210123046875
+      },
+      "cpu": {
+        "mean_us": 0.21488715277777778,
+        "median_us": 0.21484375
+      }
+    }
+  },
+  "provenance": {
+    "kind": "qualified",
+    "record": {
+      "id": "hash-20",
+      "parameter": "MOZI-512-XOF-1024",
+      "module": "hash-20/lib/libMOZI-512-XOF-1024.so",
+      "hash_repetitions": 256,
+      "baseline_sha256": "3006e4b41938d915d1d671a91826f598e2ec78ac7980d5817f38ea823f1906fc",
+      "optimized_sha256": "e3770e9a05682f55cfba33b5d8580d73ebd89bd83023de95bad19b2a90cbb47e",
+      "status": "pass",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-20/MOZI-512-XOF-1024/baseline-0.json",
+          "sha256": "4788dca71e20e2af149c23c529e7464e2ac43b301cb55e3578c7b4cb7a44ad28",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-20/MOZI-512-XOF-1024/optimized-0.json",
+          "sha256": "ce55cda9335191e24cc4ab27469fd14de22c992311a4fe7c9f2d2ea864318691",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-20/MOZI-512-XOF-1024/optimized-1.json",
+          "sha256": "a931043f999a7bc1a6f65c72b65532c880e1fd8380f6dcca1ffe10c9afe06c6a",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-20/MOZI-512-XOF-1024/baseline-1.json",
+          "sha256": "a98c0b6201c541d04ab44e7b3f993d5091084ac5c6cd56d853b6574ca6d52c3d",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-20/MOZI-512-XOF-1024/baseline-2.json",
+          "sha256": "dc96b367cb337ccc553425499cac4b1ec7a971554443af33ff85d87fd3a76626",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-20/MOZI-512-XOF-1024/optimized-2.json",
+          "sha256": "e148f51f4f814e609fca2db92bc28d32606a24ed507c370ac1fd64cf6f6dba26",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 536.783203125,
+          "optimized_wall_median_ns": 210.123046875,
+          "baseline_wall_mean_ns": 545.5618923611111,
+          "optimized_wall_mean_ns": 212.4601996527778,
+          "wall_speedup": 2.554613647137559,
+          "baseline_cpu_median_ns": 539.0625,
+          "optimized_cpu_median_ns": 214.84375,
+          "baseline_cpu_mean_ns": 544.2708333333334,
+          "optimized_cpu_mean_ns": 214.88715277777777,
+          "cpu_speedup": 2.5090909090909093,
+          "performance_status": "pass"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 536.783203125,
+          "optimized_wall_median_ns": 210.123046875,
+          "baseline_wall_mean_ns": 545.5618923611111,
+          "optimized_wall_mean_ns": 212.4601996527778,
+          "wall_speedup": 2.554613647137559,
+          "baseline_cpu_median_ns": 539.0625,
+          "optimized_cpu_median_ns": 214.84375,
+          "baseline_cpu_mean_ns": 544.2708333333334,
+          "optimized_cpu_mean_ns": 214.88715277777777,
+          "cpu_speedup": 2.5090909090909093,
+          "performance_status": "pass"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-20/static-register-r2-Lb3V33q1/released-01/confirmation-30x3/hash-20/MOZI-512-XOF-1024/kat-generated",
+          "--kat-dir",
+          "Mozi/Test_Vectors/Test_Vector",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "MOZI-512-XOF-1024",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-20/static-register-r2-Lb3V33q1/released-01/build/modules/hash-20/lib/libMOZI-512-XOF-1024.so"
+        ],
+        "log_sha256": "a3c340e82c4191fe0aa789402c7d7355a1e0305a2979fafac2f7e64e1c9f9dde",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_12_MOZI-512-XOF-1024.txt": "1d13fbd6b796fe3a71351c104921654b2e460309fefbeec3d27ede0bc25854cf",
+          "KAT_2_23_MOZI-512-XOF-1024.txt": "934d06d39df58bbdb15aec915676c063c569ddc5a62c3bd9b61b94b0af2b811c"
+        }
+      },
+      "qualified": true
+    },
+    "libraries": {
+      "baseline": {
+        "path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/hash-20/lib/libMOZI-512-XOF-1024.so",
+        "sha256": "3006e4b41938d915d1d671a91826f598e2ec78ac7980d5817f38ea823f1906fc"
+      },
+      "optimized": {
+        "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-20/static-register-r2-Lb3V33q1/released-01/build/modules/hash-20/lib/libMOZI-512-XOF-1024.so",
+        "sha256": "e3770e9a05682f55cfba33b5d8580d73ebd89bd83023de95bad19b2a90cbb47e"
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-20/hash-20/MOZI-512-XOF-1024/baseline-0.json": "4788dca71e20e2af149c23c529e7464e2ac43b301cb55e3578c7b4cb7a44ad28",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-20/hash-20/MOZI-512-XOF-1024/optimized-0.json": "ce55cda9335191e24cc4ab27469fd14de22c992311a4fe7c9f2d2ea864318691",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-20/hash-20/MOZI-512-XOF-1024/optimized-1.json": "a931043f999a7bc1a6f65c72b65532c880e1fd8380f6dcca1ffe10c9afe06c6a",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-20/hash-20/MOZI-512-XOF-1024/baseline-1.json": "a98c0b6201c541d04ab44e7b3f993d5091084ac5c6cd56d853b6574ca6d52c3d",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-20/hash-20/MOZI-512-XOF-1024/baseline-2.json": "dc96b367cb337ccc553425499cac4b1ec7a971554443af33ff85d87fd3a76626",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-20/hash-20/MOZI-512-XOF-1024/optimized-2.json": "e148f51f4f814e609fca2db92bc28d32606a24ed507c370ac1fd64cf6f6dba26"
+  },
+  "samples_per_side": 90,
+  "fingerprints": {
+    "0": [
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d"
+    ],
+    "1": [
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d"
+    ],
+    "2": [
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d",
+      "5b8af385d19d5f7d"
+    ]
+  },
+  "copied_artifacts": {
+    "qualification/results.json": "dc4beae0e54eaa5a2ffc6e6f04ca6d875110097ef4a84b084462a101a38312a4",
+    "qualification/plan.json": "fcfad253a172bf3818523e40b07af720d3c71d166842f8b074380e2914466bea",
+    "qualification/raw/00-baseline-0.json": "4788dca71e20e2af149c23c529e7464e2ac43b301cb55e3578c7b4cb7a44ad28",
+    "qualification/raw/01-optimized-0.json": "ce55cda9335191e24cc4ab27469fd14de22c992311a4fe7c9f2d2ea864318691",
+    "qualification/raw/02-optimized-1.json": "a931043f999a7bc1a6f65c72b65532c880e1fd8380f6dcca1ffe10c9afe06c6a",
+    "qualification/raw/03-baseline-1.json": "a98c0b6201c541d04ab44e7b3f993d5091084ac5c6cd56d853b6574ca6d52c3d",
+    "qualification/raw/04-baseline-2.json": "dc96b367cb337ccc553425499cac4b1ec7a971554443af33ff85d87fd3a76626",
+    "qualification/raw/05-optimized-2.json": "e148f51f4f814e609fca2db92bc28d32606a24ed507c370ac1fd64cf6f6dba26"
+  },
+  "coordinator_sha256": "338a119dc8523bf799c982c5d63cc1e53e843bf44f3660b5b3a4fa071aee7fae",
+  "source_table_rows_sha256": "c0fd91971adb3a033bbb4ed714feb6b3e2931f856586e592fa076013abb054d9"
+}

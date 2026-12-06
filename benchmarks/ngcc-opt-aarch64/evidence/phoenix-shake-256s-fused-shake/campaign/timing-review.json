@@ -1,0 +1,267 @@
+{
+  "candidate_id": "sign-19",
+  "parameter": "Phoenix-SHAKE-256s",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 60768.6606,
+          "median_us": 60505.166,
+          "p95_us": 61470.46905,
+          "stdev_us": 1837.7938405370949,
+          "min_us": 59725.209,
+          "max_us": 77561.542
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 804456.0574444444,
+          "median_us": 799608.917,
+          "p95_us": 834132.47675,
+          "stdev_us": 31544.126744409066,
+          "min_us": 776149.334,
+          "max_us": 951065.625
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 5294.536133333334,
+          "median_us": 5285.438,
+          "p95_us": 5423.3061,
+          "stdev_us": 93.52214342587955,
+          "min_us": 5149.833,
+          "max_us": 5724.375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 870519.2541777778,
+          "median_us": 865264.063,
+          "p95_us": 905951.5915499999,
+          "stdev_us": 31767.322529544857,
+          "min_us": 841886.085,
+          "max_us": 1016664.292
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 45729.56336666667,
+          "median_us": 45445.146,
+          "p95_us": 45907.0715,
+          "stdev_us": 2641.935336890719,
+          "min_us": 44544.916,
+          "max_us": 70357.375
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 607865.0352222222,
+          "median_us": 602428.5415,
+          "p95_us": 632385.25395,
+          "stdev_us": 26870.561036424395,
+          "min_us": 583228.333,
+          "max_us": 734427.542
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 3961.822711111111,
+          "median_us": 3948.521,
+          "p95_us": 4047.0481,
+          "stdev_us": 81.9112561707252,
+          "min_us": 3853.875,
+          "max_us": 4531.375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 657556.4212999999,
+          "median_us": 651974.4575,
+          "p95_us": 681558.3523500001,
+          "stdev_us": 26948.81504227345,
+          "min_us": 632448.916,
+          "max_us": 783952.417
+        }
+      },
+      "current": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 60589.60642222222,
+          "median_us": 60432.1045,
+          "p95_us": 61679.65625,
+          "stdev_us": 550.561967390031,
+          "min_us": 59913.208,
+          "max_us": 62984.583
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 800465.3448444444,
+          "median_us": 795655.1455,
+          "p95_us": 825494.74185,
+          "stdev_us": 28647.560721963408,
+          "min_us": 774910.083,
+          "max_us": 949164.458
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 5301.269477777778,
+          "median_us": 5291.1455,
+          "p95_us": 5423.0395499999995,
+          "stdev_us": 118.90441535675184,
+          "min_us": 5158.375,
+          "max_us": 6176.167
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 866356.2207444445,
+          "median_us": 861820.9165,
+          "p95_us": 891180.86045,
+          "stdev_us": 28637.101680785585,
+          "min_us": 840662.042,
+          "max_us": 1015052.958
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 24.46388541732203,
+        "median": 24.650232757904334
+      },
+      "incremental_reduction_percent": {
+        "mean": 24.100917664679155,
+        "median": 24.349195405029366
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 60543.92222222222,
+          "median_us": 60359.5,
+          "p95_us": 61262.75,
+          "stdev_us": 1409.0171666467086,
+          "min_us": 59601.0,
+          "max_us": 73287.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 801679.2111111112,
+          "median_us": 797431.5,
+          "p95_us": 829864.75,
+          "stdev_us": 31182.79980276308,
+          "min_us": 772663.0,
+          "max_us": 948934.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 5278.388888888889,
+          "median_us": 5277.0,
+          "p95_us": 5394.6,
+          "stdev_us": 73.35456366162583,
+          "min_us": 5140.0,
+          "max_us": 5518.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 867501.5222222222,
+          "median_us": 862913.0,
+          "p95_us": 896419.35,
+          "stdev_us": 31329.784560572072,
+          "min_us": 838391.0,
+          "max_us": 1014408.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 45479.211111111115,
+          "median_us": 45347.0,
+          "p95_us": 45655.95,
+          "stdev_us": 1482.96504913427,
+          "min_us": 44466.0,
+          "max_us": 59191.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 606054.3,
+          "median_us": 601097.0,
+          "p95_us": 631130.9,
+          "stdev_us": 26822.56614149002,
+          "min_us": 580604.0,
+          "max_us": 732545.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 3950.522222222222,
+          "median_us": 3944.5,
+          "p95_us": 4023.55,
+          "stdev_us": 69.8238920794208,
+          "min_us": 3854.0,
+          "max_us": 4434.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 655484.0333333333,
+          "median_us": 650653.0,
+          "p95_us": 680206.25,
+          "stdev_us": 26844.20560808633,
+          "min_us": 629693.0,
+          "max_us": 781494.0
+        }
+      },
+      "current": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 60430.277777777774,
+          "median_us": 60308.5,
+          "p95_us": 61332.7,
+          "stdev_us": 440.49270237875544,
+          "min_us": 59813.0,
+          "max_us": 62507.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 798198.7666666666,
+          "median_us": 793857.0,
+          "p95_us": 823588.45,
+          "stdev_us": 27758.137015349595,
+          "min_us": 773067.0,
+          "max_us": 931260.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 5288.566666666667,
+          "median_us": 5283.5,
+          "p95_us": 5400.5,
+          "stdev_us": 95.99930360234303,
+          "min_us": 5158.0,
+          "max_us": 5957.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 863917.6111111111,
+          "median_us": 859879.5,
+          "p95_us": 889148.85,
+          "stdev_us": 27758.023375251323,
+          "min_us": 838733.0,
+          "max_us": 997030.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 24.440013470613565,
+        "median": 24.59807651524545
+      },
+      "incremental_reduction_percent": {
+        "mean": 24.126557335682154,
+        "median": 24.3320721101038
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix256s-breadth-r43/formal-installed-0.json": "f3e79a0a59b78a2270eabbfcfbdc09b65392a89923705b5cc823a5e7c4e43e81",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix256s-breadth-r43/formal-installed-1.json": "dcc32848f1585f566122423e6e63c454486818b4a7c869a62b6da44d4b49ef3d",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix256s-breadth-r43/formal-installed-2.json": "67b411614432cfacb9f597ec4850d12faff3e1e9ca7fdf993fa802e347b6ea9f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix256s-breadth-r43/formal-candidate-0.json": "8a47210965684650425d019dbbef4cecaa4727f1df46684a951e6277ce8452d0",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix256s-breadth-r43/formal-candidate-1.json": "04cb3611589a83d646a619c6aa5f7d31d616d9d524f187f8117e07658c935c3e",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix256s-breadth-r43/formal-candidate-2.json": "963f63ec2e3c88b59fd8a060a55a8e162e0b43536479a2687d5ed65a5e01c507",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix256s-breadth-r43/incremental-current-0.json": "453afde1f1be6e9edc04ef60dcf33fb39584535abedd35971e41ccad99158161",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix256s-breadth-r43/incremental-current-1.json": "6bec5eebfde8731086f38e3afce462db628b596c7e772b1688b4b54d8b24b82c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix256s-breadth-r43/incremental-current-2.json": "04b9f3d2722001d681f4b4c956967faed1c743e0253d9634f0163057dd495f0f"
+  },
+  "all_public_checksums_equal": true
+}

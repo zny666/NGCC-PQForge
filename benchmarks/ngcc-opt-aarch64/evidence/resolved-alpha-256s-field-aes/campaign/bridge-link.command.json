@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-I/Users/bytedance/dev/PQForge/vendor/ngcc/sign-21/Implementations/Reference_Implementation/ReSolveD-alpha-256s",
+    "-dynamiclib",
+    "/Users/bytedance/dev/PQForge/vendor/ngcc-opt-aarch64/sign-21/tests/field_bridge.c",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/resolved256s-draft/bridge.dylib"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/resolved256s-draft",
+  "native_limit": 4,
+  "jobs": 1
+}

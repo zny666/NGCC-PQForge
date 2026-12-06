@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "records": [
+    {
+      "kind": "baseline",
+      "batch": 0,
+      "raw": "sign-19/Phoenix-SM3-128f/baseline-0.json",
+      "sha256": "72994573b75be814430d91aa78bc2dd1402048d169dc1c076533ceb25dee7ddd",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "optimized",
+      "batch": 0,
+      "raw": "sign-19/Phoenix-SM3-128f/optimized-0.json",
+      "sha256": "a5ebc9261cdd879c6a20e528b00f5ff152438c47475d62e886f6d1fd88012265",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "profile": {
+    "id": "sign-19",
+    "path": "sign-19/lib/libPhoenix-SM3-128f.so",
+    "sha256": "e17b4a4a69adc7707cdf8a89e62855d5a54c1c771521c07a5797e8879a70090b",
+    "backend": "AArch64_Assembly",
+    "parameter": "Phoenix-SM3-128f",
+    "label": "Phoenix-SM3-128f",
+    "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SM3-128f.so",
+    "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SM3-128f.so",
+    "baseline_sha256": "0925549a09bd63117292a7ed4eb55a9f702fb35b56b94c106ac7e08ef7bd28e5"
+  },
+  "prior_result": {
+    "id": "sign-19",
+    "parameter": "Phoenix-SM3-128f",
+    "module": "sign-19/lib/libPhoenix-SM3-128f.so",
+    "hash_repetitions": 1,
+    "baseline_sha256": "0925549a09bd63117292a7ed4eb55a9f702fb35b56b94c106ac7e08ef7bd28e5",
+    "optimized_sha256": "e17b4a4a69adc7707cdf8a89e62855d5a54c1c771521c07a5797e8879a70090b",
+    "status": "below_target",
+    "records": [
+      {
+        "kind": "baseline",
+        "batch": 0,
+        "raw": "sign-19/Phoenix-SM3-128f/baseline-0.json",
+        "sha256": "72994573b75be814430d91aa78bc2dd1402048d169dc1c076533ceb25dee7ddd",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "optimized",
+        "batch": 0,
+        "raw": "sign-19/Phoenix-SM3-128f/optimized-0.json",
+        "sha256": "a5ebc9261cdd879c6a20e528b00f5ff152438c47475d62e886f6d1fd88012265",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "summary": [
+      {
+        "operation": "keygen",
+        "samples": 5,
+        "baseline_wall_median_ns": 1336791.0,
+        "optimized_wall_median_ns": 1376834.0,
+        "baseline_wall_mean_ns": 1351324.8,
+        "optimized_wall_mean_ns": 1386233.6,
+        "wall_speedup": 0.9709166101360077,
+        "baseline_cpu_median_ns": 1337000.0,
+        "optimized_cpu_median_ns": 1377000.0,
+        "baseline_cpu_mean_ns": 1352200.0,
+        "optimized_cpu_mean_ns": 1387000.0,
+        "cpu_speedup": 0.9709513435003632,
+        "performance_status": "below_target"
+      },
+      {
+        "operation": "sign",
+        "samples": 5,
+        "baseline_wall_median_ns": 26904459.0,
+        "optimized_wall_median_ns": 27349042.0,
+        "baseline_wall_mean_ns": 27852708.6,
+        "optimized_wall_mean_ns": 28088650.0,
+        "wall_speedup": 0.9837441106712257,
+        "baseline_cpu_median_ns": 26905000.0,
+        "optimized_cpu_median_ns": 27349000.0,
+        "baseline_cpu_mean_ns": 27850200.0,
+        "optimized_cpu_mean_ns": 28089000.0,
+        "cpu_speedup": 0.9837654027569563,
+        "performance_status": "below_target"
+      },
+      {
+        "operation": "verify",
+        "samples": 5,
+        "baseline_wall_median_ns": 770125.0,
+        "optimized_wall_median_ns": 793167.0,
+        "baseline_wall_mean_ns": 762650.0,
+        "optimized_wall_mean_ns": 797350.0,
+        "wall_speedup": 0.9709493713177679,
+        "baseline_cpu_median_ns": 770000.0,
+        "optimized_cpu_median_ns": 794000.0,
+        "baseline_cpu_mean_ns": 762800.0,
+        "optimized_cpu_mean_ns": 798000.0,
+        "cpu_speedup": 0.9697732997481109,
+        "performance_status": "below_target"
+      },
+      {
+        "operation": "end_to_end",
+        "samples": 5,
+        "baseline_wall_median_ns": 29003084.0,
+        "optimized_wall_median_ns": 29506584.0,
+        "baseline_wall_mean_ns": 29966683.4,
+        "optimized_wall_mean_ns": 30272233.6,
+        "wall_speedup": 0.9829360118406115,
+        "baseline_cpu_median_ns": 29005000.0,
+        "optimized_cpu_median_ns": 29508000.0,
+        "baseline_cpu_mean_ns": 29965200.0,
+        "optimized_cpu_mean_ns": 30274000.0,
+        "cpu_speedup": 0.9829537752473906,
+        "performance_status": "below_target"
+      }
+    ],
+    "kat": {
+      "status": "pass",
+      "exit_code": 0,
+      "command": [
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+        "--out-dir",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/sign-19/sign-19/Phoenix-SM3-128f/kat-generated",
+        "--kat-dir",
+        "Implementations and Test_Vectors/Test_Vectors",
+        "--kat-sha",
+        "kat.sha256",
+        "--label",
+        "Phoenix-SM3-128f",
+        "--timeout",
+        "0",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SM3-128f.so"
+      ],
+      "log_sha256": "c08331e4fb89bf3231f4be86744edce7541ef06e6ff4c276513a729919f8aab2",
+      "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+      "generated_sha256": {
+        "KAT_SIG_Phoenix-SM3-128f.txt": "dfa2d704f7db83fb74004490e571b60f21ae8e0317a825995bdd08d8badea7c3"
+      }
+    },
+    "qualified": false
+  },
+  "source_results_sha256": "89f77753054fdde8e578b593e4ed85f70a5f42847e003cdf72bc84fd633f6eb8",
+  "source_plan_sha256": "dcf6fa1fa482f279075b03a63d4826fa4bb2f3ce3355a6853cca45e57b5eb3b4"
+}

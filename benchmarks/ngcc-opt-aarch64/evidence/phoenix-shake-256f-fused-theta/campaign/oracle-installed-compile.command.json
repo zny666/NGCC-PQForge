@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-march=armv8.4-a+crypto+sha3",
+    "-DPARAMS=phoenix-shake-256f",
+    "-I/Users/bytedance/dev/PQForge/vendor/ngcc/sign-19/Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SHAKE-256f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix256f-breadth-r28/oracle-c02r02.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix256f-breadth-r28/abi.S",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix256f-breadth-r28/oracle-installed"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix256f-breadth-r28",
+  "native_limit": 4,
+  "jobs": 1
+}

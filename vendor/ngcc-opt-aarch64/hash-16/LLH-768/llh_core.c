@@ -313,8 +313,20 @@ void hash_final(HashCtx *ctx, uint8_t *out)
 void hash(const uint8_t *msg, size_t msg_len, uint8_t *out)
 {
     HashCtx ctx;
-
-    hash_init(&ctx, (uint64_t)msg_len * 8ULL);
-    hash_absorb(&ctx, msg, msg_len);
-    hash_final(&ctx, out);
+    const uint64_t msg_len_bits = (uint64_t)msg_len * 8ULL;
+    memset(&ctx.state, 0, sizeof(ctx.state));
+    ctx.state.row[23] = (word_t){0u, msg_len_bits};
+    while (msg_len >= RATE_BYTES) {
+        hash_process_block(&ctx, msg);
+        msg += RATE_BYTES;
+        msg_len -= RATE_BYTES;
+    }
+    if (msg_len != 0) {
+        uint8_t final_block[RATE_BYTES];
+        memcpy(final_block, msg, msg_len);
+        memset(final_block + msg_len, 0xFF, RATE_BYTES - msg_len);
+        hash_process_block(&ctx, final_block);
+    }
+    permutation(&ctx.state);
+    squeeze_rate(&ctx.state, out);
 }

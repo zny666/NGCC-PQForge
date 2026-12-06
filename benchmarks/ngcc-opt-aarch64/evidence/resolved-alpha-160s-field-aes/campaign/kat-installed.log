@@ -1,0 +1,15 @@
+library     = /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved160s-breadth-r76/installed/prefix/lib/pqforge/modules/sign-21/lib/libReSolveD-alpha-160s.so
+id          = sign-21
+type        = sig
+algorithm   = ReSolveD-alpha
+instance    = ReSolveD-alpha-160s
+variant     = Reference_Implementation
+source_dir  = Implementations/Reference_Implementation/ReSolveD-alpha-160s
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+pk_len      = 121
+sk_len      = 40
+sn_len      = 5307
+timing  keygen 1.807 ms  sign 509.242 ms  verify 502.487 ms (avg over 100)
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/resolved160s-breadth-r76/kat-installed/KAT_SIG_ReSolveD-alpha-160s.txt (1207584 bytes)
+RESULT sign-21 ReSolveD-alpha-160s NOKAT 

@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-fPIC",
+    "-march=armv8.4-a+crypto+sha3",
+    "-Isrc/CEDRUSC-384s",
+    "-I../api",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cedrus384s-breadth-r45/candidate/project/vendor/ngcc-opt-aarch64/sign-03/private/384s",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cedrus384s-breadth-r45/candidate/project/vendor/ngcc-opt-aarch64/sign-03/asm/sm3.S",
+    "-M",
+    "-MT",
+    "proof"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cedrus384s-breadth-r45/parent/work/sign-03",
+  "native_limit": 4,
+  "jobs": 1
+}

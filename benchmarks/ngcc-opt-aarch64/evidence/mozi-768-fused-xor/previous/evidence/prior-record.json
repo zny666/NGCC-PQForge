@@ -1,0 +1,303 @@
+{
+  "status": "PASS",
+  "identity": "hash-20",
+  "parameter": "MOZI-768",
+  "prior_table_rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-20",
+      "algorithm": "Mozi Hash Function",
+      "parameter": "MOZI-768",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.237447",
+      "median_us": "0.234047",
+      "p95_us": "0.268353",
+      "stdev_us": "0.015422",
+      "min_us": "0.215656",
+      "max_us": "0.328613"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-20",
+      "algorithm": "Mozi Hash Function",
+      "parameter": "MOZI-768",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.237447",
+      "median_us": "0.234047",
+      "p95_us": "0.268353",
+      "stdev_us": "0.015422",
+      "min_us": "0.215656",
+      "max_us": "0.328613"
+    }
+  ],
+  "statistics": {
+    "baseline": {
+      "wall": {
+        "mean_us": 0.7991393229166667,
+        "median_us": 0.663005859375
+      },
+      "cpu": {
+        "mean_us": 0.7789496527777778,
+        "median_us": 0.654296875
+      }
+    },
+    "optimized": {
+      "wall": {
+        "mean_us": 0.23744735243055556,
+        "median_us": 0.234046875
+      },
+      "cpu": {
+        "mean_us": 0.23932291666666666,
+        "median_us": 0.23828125
+      }
+    }
+  },
+  "provenance": {
+    "kind": "qualified",
+    "record": {
+      "id": "hash-20",
+      "parameter": "MOZI-768",
+      "module": "hash-20/lib/libMOZI-768.so",
+      "hash_repetitions": 256,
+      "baseline_sha256": "dc280a574f3132c7b8b7e6b7f3e0227583d5a2a12a77407d3322e1c2acf88a4c",
+      "optimized_sha256": "739438c21920d88ff1f7b3a6dad9bad208e46ce4383f90cf68bb1d7ec5bceb49",
+      "status": "pass",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-20/MOZI-768/baseline-0.json",
+          "sha256": "1529623365f6d445d33a92bad62c5a0236f50f7915d4b0ef036060dbed05b174",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-20/MOZI-768/optimized-0.json",
+          "sha256": "e908343bad70bb0ed7a250ce0bc35e383a5bcf6e9718086920aa3b3e5068ac91",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-20/MOZI-768/optimized-1.json",
+          "sha256": "7ccc467651c479ca7457310bca33af5b3a9c262fd47edef94c50b85ae306413b",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-20/MOZI-768/baseline-1.json",
+          "sha256": "b5ae6f0c7f42d9a07e1d0ce5c9995ebb754cc9784d8f2820f943701a8ec56e98",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-20/MOZI-768/baseline-2.json",
+          "sha256": "dac4d5f477139a6a530e55273cc683b9bb4d0221a2c6a42e3a95c90e0bca1db1",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-20/MOZI-768/optimized-2.json",
+          "sha256": "4558e77668578b808abe06798490cd46c20291bf5b149b0ac7ce30e5077ab46b",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 663.005859375,
+          "optimized_wall_median_ns": 234.046875,
+          "baseline_wall_mean_ns": 799.1393229166666,
+          "optimized_wall_mean_ns": 237.44735243055555,
+          "wall_speedup": 2.8327909072701782,
+          "baseline_cpu_median_ns": 654.296875,
+          "optimized_cpu_median_ns": 238.28125,
+          "baseline_cpu_mean_ns": 778.9496527777778,
+          "optimized_cpu_mean_ns": 239.32291666666666,
+          "cpu_speedup": 2.7459016393442623,
+          "performance_status": "pass"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 663.005859375,
+          "optimized_wall_median_ns": 234.046875,
+          "baseline_wall_mean_ns": 799.1393229166666,
+          "optimized_wall_mean_ns": 237.44735243055555,
+          "wall_speedup": 2.8327909072701782,
+          "baseline_cpu_median_ns": 654.296875,
+          "optimized_cpu_median_ns": 238.28125,
+          "baseline_cpu_mean_ns": 778.9496527777778,
+          "optimized_cpu_mean_ns": 239.32291666666666,
+          "cpu_speedup": 2.7459016393442623,
+          "performance_status": "pass"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-20/static-register-r2-Lb3V33q1/released-01/confirmation-30x3/hash-20/MOZI-768/kat-generated",
+          "--kat-dir",
+          "Mozi/Test_Vectors/Test_Vector",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "MOZI-768",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-20/static-register-r2-Lb3V33q1/released-01/build/modules/hash-20/lib/libMOZI-768.so"
+        ],
+        "log_sha256": "a48b4b854c1677ff2b8fbc214179ba41bb497f8cbe1baa86d306205fbdc715ee",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_12_MOZI-768.txt": "3db2ad978055fe114a53c5250099f1f03d6bc8aa3b94e96d1733056dfa9b5928",
+          "KAT_2_23_MOZI-768.txt": "2aae164e5029223e7331832635a8e93c807800bcf429d494ae602141034d4e45"
+        }
+      },
+      "qualified": true
+    },
+    "libraries": {
+      "baseline": {
+        "path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/hash-20/lib/libMOZI-768.so",
+        "sha256": "dc280a574f3132c7b8b7e6b7f3e0227583d5a2a12a77407d3322e1c2acf88a4c"
+      },
+      "optimized": {
+        "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-20/static-register-r2-Lb3V33q1/released-01/build/modules/hash-20/lib/libMOZI-768.so",
+        "sha256": "739438c21920d88ff1f7b3a6dad9bad208e46ce4383f90cf68bb1d7ec5bceb49"
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-20/hash-20/MOZI-768/baseline-0.json": "1529623365f6d445d33a92bad62c5a0236f50f7915d4b0ef036060dbed05b174",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-20/hash-20/MOZI-768/optimized-0.json": "e908343bad70bb0ed7a250ce0bc35e383a5bcf6e9718086920aa3b3e5068ac91",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-20/hash-20/MOZI-768/optimized-1.json": "7ccc467651c479ca7457310bca33af5b3a9c262fd47edef94c50b85ae306413b",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-20/hash-20/MOZI-768/baseline-1.json": "b5ae6f0c7f42d9a07e1d0ce5c9995ebb754cc9784d8f2820f943701a8ec56e98",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-20/hash-20/MOZI-768/baseline-2.json": "dac4d5f477139a6a530e55273cc683b9bb4d0221a2c6a42e3a95c90e0bca1db1",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-20/hash-20/MOZI-768/optimized-2.json": "4558e77668578b808abe06798490cd46c20291bf5b149b0ac7ce30e5077ab46b"
+  },
+  "samples_per_side": 90,
+  "fingerprints": {
+    "0": [
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39"
+    ],
+    "1": [
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39"
+    ],
+    "2": [
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39",
+      "78508dd85a5c7b39"
+    ]
+  },
+  "copied_artifacts": {
+    "qualification/results.json": "dc4beae0e54eaa5a2ffc6e6f04ca6d875110097ef4a84b084462a101a38312a4",
+    "qualification/plan.json": "fcfad253a172bf3818523e40b07af720d3c71d166842f8b074380e2914466bea",
+    "qualification/raw/00-baseline-0.json": "1529623365f6d445d33a92bad62c5a0236f50f7915d4b0ef036060dbed05b174",
+    "qualification/raw/01-optimized-0.json": "e908343bad70bb0ed7a250ce0bc35e383a5bcf6e9718086920aa3b3e5068ac91",
+    "qualification/raw/02-optimized-1.json": "7ccc467651c479ca7457310bca33af5b3a9c262fd47edef94c50b85ae306413b",
+    "qualification/raw/03-baseline-1.json": "b5ae6f0c7f42d9a07e1d0ce5c9995ebb754cc9784d8f2820f943701a8ec56e98",
+    "qualification/raw/04-baseline-2.json": "dac4d5f477139a6a530e55273cc683b9bb4d0221a2c6a42e3a95c90e0bca1db1",
+    "qualification/raw/05-optimized-2.json": "4558e77668578b808abe06798490cd46c20291bf5b149b0ac7ce30e5077ab46b"
+  },
+  "coordinator_sha256": "338a119dc8523bf799c982c5d63cc1e53e843bf44f3660b5b3a4fa071aee7fae",
+  "source_table_rows_sha256": "c0fd91971adb3a033bbb4ed714feb6b3e2931f856586e592fa076013abb054d9"
+}

@@ -1,0 +1,303 @@
+{
+  "status": "PASS",
+  "identity": "hash-09",
+  "parameter": "Eijen-768",
+  "prior_table_rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-09",
+      "algorithm": "Eijen Hash Function",
+      "parameter": "Eijen-768",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.161348",
+      "median_us": "0.155438",
+      "p95_us": "0.173339",
+      "stdev_us": "0.027665",
+      "min_us": "0.149414",
+      "max_us": "0.351562"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-09",
+      "algorithm": "Eijen Hash Function",
+      "parameter": "Eijen-768",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.161348",
+      "median_us": "0.155438",
+      "p95_us": "0.173339",
+      "stdev_us": "0.027665",
+      "min_us": "0.149414",
+      "max_us": "0.351562"
+    }
+  ],
+  "statistics": {
+    "baseline": {
+      "wall": {
+        "mean_us": 0.16686197916666665,
+        "median_us": 0.16650390625
+      },
+      "cpu": {
+        "mean_us": 0.16996527777777778,
+        "median_us": 0.16796875
+      }
+    },
+    "optimized": {
+      "wall": {
+        "mean_us": 0.16134830729166666,
+        "median_us": 0.1554375
+      },
+      "cpu": {
+        "mean_us": 0.16267361111111112,
+        "median_us": 0.16015625
+      }
+    }
+  },
+  "provenance": {
+    "kind": "qualified",
+    "record": {
+      "id": "hash-09",
+      "parameter": "Eijen-768",
+      "module": "hash-09/lib/libEijen-768.so",
+      "hash_repetitions": 256,
+      "baseline_sha256": "4f13fa14e3d484a4913d15adb41a71c5e8f01f33739dda73e84d208737891ded",
+      "optimized_sha256": "582d01d8f3cea4c79c8a8830c790973695a981579c1ee393a0438c284240118c",
+      "status": "below_target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-09/Eijen-768/baseline-0.json",
+          "sha256": "4b2c16aeaf623cb3eb7d64c7addfdae46387bae78365f55d5e5cc661ce5a1185",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-09/Eijen-768/optimized-0.json",
+          "sha256": "02e971c85a787cdad8d40fe9d7ed5479ec5488e24d50b147b8915738f13d5563",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-09/Eijen-768/optimized-1.json",
+          "sha256": "28dd4944ec7e1bc51333fab41588c2d924d1d5ebd561116a83fbd24998f0397b",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-09/Eijen-768/baseline-1.json",
+          "sha256": "06901a812fe2a78be843bb210f38a20340e75280378888cb9eb8cb8ed745993b",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-09/Eijen-768/baseline-2.json",
+          "sha256": "ad10eb992cb22f0f02e206487c70757876fab4635e7e1c95ce2c1d51353611cf",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-09/Eijen-768/optimized-2.json",
+          "sha256": "72d34ed3d6942da2664c32cf74b0fb479e8538e14cbda7b8b2a127abbcb58d7d",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 166.50390625,
+          "optimized_wall_median_ns": 155.4375,
+          "baseline_wall_mean_ns": 166.86197916666666,
+          "optimized_wall_mean_ns": 161.34830729166666,
+          "wall_speedup": 1.0711952151186168,
+          "baseline_cpu_median_ns": 167.96875,
+          "optimized_cpu_median_ns": 160.15625,
+          "baseline_cpu_mean_ns": 169.96527777777777,
+          "optimized_cpu_mean_ns": 162.67361111111111,
+          "cpu_speedup": 1.048780487804878,
+          "performance_status": "below_target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 166.50390625,
+          "optimized_wall_median_ns": 155.4375,
+          "baseline_wall_mean_ns": 166.86197916666666,
+          "optimized_wall_mean_ns": 161.34830729166666,
+          "wall_speedup": 1.0711952151186168,
+          "baseline_cpu_median_ns": 167.96875,
+          "optimized_cpu_median_ns": 160.15625,
+          "baseline_cpu_mean_ns": 169.96527777777777,
+          "optimized_cpu_mean_ns": 162.67361111111111,
+          "cpu_speedup": 1.048780487804878,
+          "performance_status": "below_target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-09/confirmation02-30x3/hash-09/Eijen-768/kat-generated",
+          "--kat-dir",
+          "Eijen/Test_Vectors",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "Eijen-768",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-09/build02/modules/hash-09/lib/libEijen-768.so"
+        ],
+        "log_sha256": "e4d5447885ce0c25319a58450c1616e0a2700130655b1f9428dad30499f0ba1e",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_12_Eijen-768.txt": "aa754d0cab3640e8bbcb346ca758e530d73a9bff47da484e6dec47f63dc2e990",
+          "KAT_2_23_Eijen-768.txt": "56e35c169d676d0769a7be9c1e4e23524480c9d42c3f3cb5a7036698fd94d8c8"
+        }
+      },
+      "qualified": false
+    },
+    "libraries": {
+      "baseline": {
+        "path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/hash-09/lib/libEijen-768.so",
+        "sha256": "4f13fa14e3d484a4913d15adb41a71c5e8f01f33739dda73e84d208737891ded"
+      },
+      "optimized": {
+        "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-09/build02/modules/hash-09/lib/libEijen-768.so",
+        "sha256": "582d01d8f3cea4c79c8a8830c790973695a981579c1ee393a0438c284240118c"
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-09/hash-09/Eijen-768/baseline-0.json": "4b2c16aeaf623cb3eb7d64c7addfdae46387bae78365f55d5e5cc661ce5a1185",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-09/hash-09/Eijen-768/optimized-0.json": "02e971c85a787cdad8d40fe9d7ed5479ec5488e24d50b147b8915738f13d5563",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-09/hash-09/Eijen-768/optimized-1.json": "28dd4944ec7e1bc51333fab41588c2d924d1d5ebd561116a83fbd24998f0397b",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-09/hash-09/Eijen-768/baseline-1.json": "06901a812fe2a78be843bb210f38a20340e75280378888cb9eb8cb8ed745993b",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-09/hash-09/Eijen-768/baseline-2.json": "ad10eb992cb22f0f02e206487c70757876fab4635e7e1c95ce2c1d51353611cf",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-09/hash-09/Eijen-768/optimized-2.json": "72d34ed3d6942da2664c32cf74b0fb479e8538e14cbda7b8b2a127abbcb58d7d"
+  },
+  "samples_per_side": 90,
+  "fingerprints": {
+    "0": [
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea"
+    ],
+    "1": [
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea"
+    ],
+    "2": [
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea",
+      "c833ad093c3ad8ea"
+    ]
+  },
+  "copied_artifacts": {
+    "qualification/results.json": "af578f2f8d5eb64e0b035fcccc8496c6d12a29cf45365374dc1197eb62832c04",
+    "qualification/plan.json": "3981074e4260f393cbbf1e81040fbb6d2afb225d24b4c087838c7353881f8587",
+    "qualification/raw/00-baseline-0.json": "4b2c16aeaf623cb3eb7d64c7addfdae46387bae78365f55d5e5cc661ce5a1185",
+    "qualification/raw/01-optimized-0.json": "02e971c85a787cdad8d40fe9d7ed5479ec5488e24d50b147b8915738f13d5563",
+    "qualification/raw/02-optimized-1.json": "28dd4944ec7e1bc51333fab41588c2d924d1d5ebd561116a83fbd24998f0397b",
+    "qualification/raw/03-baseline-1.json": "06901a812fe2a78be843bb210f38a20340e75280378888cb9eb8cb8ed745993b",
+    "qualification/raw/04-baseline-2.json": "ad10eb992cb22f0f02e206487c70757876fab4635e7e1c95ce2c1d51353611cf",
+    "qualification/raw/05-optimized-2.json": "72d34ed3d6942da2664c32cf74b0fb479e8538e14cbda7b8b2a127abbcb58d7d"
+  },
+  "coordinator_sha256": "338a119dc8523bf799c982c5d63cc1e53e843bf44f3660b5b3a4fa071aee7fae",
+  "source_table_rows_sha256": "1102d9ca292fefeed1bb6db694b6c2db56618332da3de49a79f41f756c7e2c6c"
+}

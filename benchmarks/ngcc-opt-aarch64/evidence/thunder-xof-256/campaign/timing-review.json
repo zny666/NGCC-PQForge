@@ -1,0 +1,108 @@
+{
+  "candidate_id": "hash-33",
+  "parameter": "Thunder-XOF-256",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 1.9264412326388887,
+          "median_us": 1.924396484375,
+          "p95_us": 1.9810296875,
+          "stdev_us": 0.03348732706024236,
+          "min_us": 1.7890625,
+          "max_us": 2.11376953125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 1.9264412326388887,
+          "median_us": 1.924396484375,
+          "p95_us": 1.9810296875,
+          "stdev_us": 0.03348732706024236,
+          "min_us": 1.7890625,
+          "max_us": 2.11376953125
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.2914588107638889,
+          "median_us": 0.290447265625,
+          "p95_us": 0.301921875,
+          "stdev_us": 0.0038954044998937318,
+          "min_us": 0.28678515625,
+          "max_us": 0.30891796875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.2914588107638889,
+          "median_us": 0.290447265625,
+          "p95_us": 0.301921875,
+          "stdev_us": 0.0038954044998937318,
+          "min_us": 0.28678515625,
+          "max_us": 0.30891796875
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 84.87060981535154,
+        "median": 84.9070985120132
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 1.9288628472222222,
+          "median_us": 1.9296875,
+          "p95_us": 1.9724609375,
+          "stdev_us": 0.0345611026822138,
+          "min_us": 1.765625,
+          "max_us": 2.12109375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 1.9288628472222222,
+          "median_us": 1.9296875,
+          "p95_us": 1.9724609375,
+          "stdev_us": 0.0345611026822138,
+          "min_us": 1.765625,
+          "max_us": 2.12109375
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.2953125,
+          "median_us": 0.29296875,
+          "p95_us": 0.30859375,
+          "stdev_us": 0.006409268095583724,
+          "min_us": 0.28515625,
+          "max_us": 0.3203125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.2953125,
+          "median_us": 0.29296875,
+          "p95_us": 0.30859375,
+          "stdev_us": 0.006409268095583724,
+          "min_us": 0.28515625,
+          "max_us": 0.3203125
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 84.68981346054319,
+        "median": 84.81781376518218
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof256-breadth-r14/formal-installed-0.json": "3121e57b3ddede605eab158c6e06d39e7869a74bd5dd2d1a9417ebbeb1617fbb",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof256-breadth-r14/formal-installed-1.json": "7b20a99669d8f086fc0bb01365c0e7a9dba51b1ae7bfb985d4297d8c620d7b09",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof256-breadth-r14/formal-installed-2.json": "884c32ab3e2ef650283b18f205d0c3c7f49c2198a8583fc28ce3af046ee88a84",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof256-breadth-r14/formal-candidate-0.json": "f5c5818923c9a581359251bdb0ad13abebe9c8d50877b63ffcee5f609ffa3eb3",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof256-breadth-r14/formal-candidate-1.json": "0ac08e8547ca7c22cc13712135e1a38424da42a0a67ed46c72dd28544136c5cf",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof256-breadth-r14/formal-candidate-2.json": "a41f51a4a2c9589daf156e4855ed640a020c0631a37d695d52f2131fd3ca90ad"
+  },
+  "all_public_checksums_equal": true
+}

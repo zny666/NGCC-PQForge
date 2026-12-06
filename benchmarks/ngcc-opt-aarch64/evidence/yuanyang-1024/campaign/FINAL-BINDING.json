@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "status": "PROMOTE",
+  "head": "4b3a7cd11303037397425bde4b4fe79fd4db4ef2",
+  "parameter": "yuanyang-1024",
+  "reference_metadata_instance": "YuanYang-KEM",
+  "source_manifest_sha256": "685282ea5507110bc835df828997826982db5fdf11bef36de773c96cb4859cc7",
+  "proof_manifest_sha256": "e4aac961b4755d6d96da0d105fec86ece3502e8236461a2e460134a6653512eb",
+  "result_sha256": "008bb51600452dd6af769090d572f6b77b904b4bf7c9cadb3e7c8194df461292",
+  "patch_sha256": "0fb6a0a667380871934dde7a8b9ca459ac69530f49022fecbe2dc63cfeb09543",
+  "frozen_archive_sha256": "5a1e3b3727dc16f7f3bd2100ac56462a47685197fee6f02286aaa1856494d6ed",
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/installed/prefix/lib/pqforge/modules/kem-40/lib/libyuanyang-1024.so",
+      "sha256": "33e9b2797e8a6d6c5eab644eac21840b9c184f8c54570f5da6c878bf1261e864"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/candidate/build/modules/kem-40/lib/libyuanyang-1024.so",
+      "sha256": "b834b01a04fc5854b2bd1d8503f05aa6480f81358303bc9543c74e16c6294679"
+    }
+  },
+  "runner_sha256": "3b36ca581079fe4cd1406273085379e50b06d0a219e6b42a0a6db414aa75f025",
+  "source_entries": 686,
+  "proof_entries": 348,
+  "self_log_exclusions": [
+    "seal*",
+    "verify-seal.*"
+  ]
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/seal.py", line 288, in <module>
+    {"patch": patch, "seal": seal, "verify": verify}[sys.argv[1]]()
+  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/seal.py", line 100, in seal
+    assert baseline["head"] == HEAD and baseline["table_rows"] == 2070
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

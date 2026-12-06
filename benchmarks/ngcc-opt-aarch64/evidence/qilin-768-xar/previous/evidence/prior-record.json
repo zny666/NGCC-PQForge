@@ -1,0 +1,328 @@
+{
+  "status": "PASS",
+  "identity": "hash-23",
+  "parameter": "QILIN-768",
+  "prior_table_rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-23",
+      "algorithm": "QILIN",
+      "parameter": "QILIN-768",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.652289",
+      "median_us": "0.625000",
+      "p95_us": "0.795650",
+      "stdev_us": "0.136601",
+      "min_us": "0.416000",
+      "max_us": "1.583000"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-23",
+      "algorithm": "QILIN",
+      "parameter": "QILIN-768",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.652289",
+      "median_us": "0.625000",
+      "p95_us": "0.795650",
+      "stdev_us": "0.136601",
+      "min_us": "0.416000",
+      "max_us": "1.583000"
+    }
+  ],
+  "statistics": {
+    "baseline": {
+      "wall": {
+        "mean_us": 2.6278333333333337,
+        "median_us": 2.542
+      },
+      "cpu": {
+        "mean_us": 3.4111111111111114,
+        "median_us": 3.0
+      }
+    },
+    "optimized": {
+      "wall": {
+        "mean_us": 0.6522888888888889,
+        "median_us": 0.625
+      },
+      "cpu": {
+        "mean_us": 1.4333333333333333,
+        "median_us": 1.0
+      }
+    }
+  },
+  "provenance": {
+    "kind": "qualified",
+    "record": {
+      "id": "hash-23",
+      "parameter": "QILIN-768",
+      "module": "hash-23/lib/libQILIN-768.so",
+      "hash_repetitions": 1,
+      "baseline_sha256": "d2b3a2dbb5b13b0e8a5dd992c2c26c611ef796f574729597e7300ab3dcf3303d",
+      "optimized_sha256": "6a91381d0c830311cced39094bdd3c4f6d2ffff7d4ecf120a75e602da549592b",
+      "status": "target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-23/QILIN-768/baseline-0.json",
+          "sha256": "16827ef76ff2a53db7dffb26faf9f766416d391e9d410511a9630381c9ad508f",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-23/QILIN-768/optimized-0.json",
+          "sha256": "4f98945c18d786f2e0bc99beeb8f490827645b15141aea0160efbe8129d473cc",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-23/QILIN-768/optimized-1.json",
+          "sha256": "fcbb73c1149658792e667ec0ec1bebbdd441d7fce90a287b032c7f46b45a24ef",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-23/QILIN-768/baseline-1.json",
+          "sha256": "a12b4766b6e960d5da0cb8779d7bd08a6dd9580f68bc3f3b10722057e7213b3b",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-23/QILIN-768/baseline-2.json",
+          "sha256": "6f48cd11b2e97be62ae7f9b215185e827d286ac435ec70ac97035ea7ab5f27cc",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-23/QILIN-768/optimized-2.json",
+          "sha256": "4a09d22a54d41696a4cf3946d61c357f7eaaa1c43299339585222d19dc790430",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 2542.0,
+          "optimized_wall_median_ns": 625.0,
+          "baseline_wall_mean_ns": 2627.8333333333335,
+          "optimized_wall_mean_ns": 652.2888888888889,
+          "wall_speedup": 4.0672,
+          "baseline_cpu_median_ns": 3000.0,
+          "optimized_cpu_median_ns": 1000.0,
+          "baseline_cpu_mean_ns": 3411.1111111111113,
+          "optimized_cpu_mean_ns": 1433.3333333333333,
+          "cpu_speedup": 3.0,
+          "performance_status": "target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 2542.0,
+          "optimized_wall_median_ns": 625.0,
+          "baseline_wall_mean_ns": 2627.8333333333335,
+          "optimized_wall_mean_ns": 652.2888888888889,
+          "wall_speedup": 4.0672,
+          "baseline_cpu_median_ns": 3000.0,
+          "optimized_cpu_median_ns": 1000.0,
+          "baseline_cpu_mean_ns": 3411.1111111111113,
+          "optimized_cpu_mean_ns": 1433.3333333333333,
+          "cpu_speedup": 3.0,
+          "performance_status": "target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-23/hash-23/QILIN-768/kat-generated",
+          "--kat-dir",
+          "QILIN/Test_Vectors",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "QILIN-768",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-all/hash-23/modules/hash-23/lib/libQILIN-768.so"
+        ],
+        "log_sha256": "826ecf9ac06fe0d637ee3c3101d40ddf31aee1757b7a40955d690bad88c31f8f",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_23_QILIN-768.txt": "df7749ec6ee11b90f97de443b8fb206b7bbb6cbe462b80ced90e17b9a470a759",
+          "KAT_2_12_QILIN-768.txt": "d1e38fc7c9a93d91fee32039bc7e5a7cda827cb828e631dc535d2f9f31516390"
+        }
+      },
+      "qualified": true
+    },
+    "libraries": {
+      "baseline": {
+        "path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/hash-23/lib/libQILIN-768.so",
+        "sha256": "d2b3a2dbb5b13b0e8a5dd992c2c26c611ef796f574729597e7300ab3dcf3303d"
+      },
+      "optimized": {
+        "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-all/hash-23/modules/hash-23/lib/libQILIN-768.so",
+        "sha256": "6a91381d0c830311cced39094bdd3c4f6d2ffff7d4ecf120a75e602da549592b"
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-23/hash-23/QILIN-768/baseline-0.json": "16827ef76ff2a53db7dffb26faf9f766416d391e9d410511a9630381c9ad508f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-23/hash-23/QILIN-768/optimized-0.json": "4f98945c18d786f2e0bc99beeb8f490827645b15141aea0160efbe8129d473cc",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-23/hash-23/QILIN-768/optimized-1.json": "fcbb73c1149658792e667ec0ec1bebbdd441d7fce90a287b032c7f46b45a24ef",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-23/hash-23/QILIN-768/baseline-1.json": "a12b4766b6e960d5da0cb8779d7bd08a6dd9580f68bc3f3b10722057e7213b3b",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-23/hash-23/QILIN-768/baseline-2.json": "6f48cd11b2e97be62ae7f9b215185e827d286ac435ec70ac97035ea7ab5f27cc",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-23/hash-23/QILIN-768/optimized-2.json": "4a09d22a54d41696a4cf3946d61c357f7eaaa1c43299339585222d19dc790430"
+  },
+  "samples_per_side": 90,
+  "fingerprints": {
+    "0": [
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f"
+    ],
+    "1": [
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f"
+    ],
+    "2": [
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f",
+      "666a71f725f2423f"
+    ]
+  },
+  "copied_artifacts": {
+    "qualification/results.json": "74e014a1bf7cbaaa12b2c6d0dd1fe8442dcb6fe209380d9b07742522d0ce7f21",
+    "qualification/plan.json": "67792fb33f6ea8c2d887daab28ae5440be95ea0caba6fe16bd6accc22d3c3d52",
+    "qualification/raw/00-baseline-0.json": "16827ef76ff2a53db7dffb26faf9f766416d391e9d410511a9630381c9ad508f",
+    "qualification/raw/01-optimized-0.json": "4f98945c18d786f2e0bc99beeb8f490827645b15141aea0160efbe8129d473cc",
+    "qualification/raw/02-optimized-1.json": "fcbb73c1149658792e667ec0ec1bebbdd441d7fce90a287b032c7f46b45a24ef",
+    "qualification/raw/03-baseline-1.json": "a12b4766b6e960d5da0cb8779d7bd08a6dd9580f68bc3f3b10722057e7213b3b",
+    "qualification/raw/04-baseline-2.json": "6f48cd11b2e97be62ae7f9b215185e827d286ac435ec70ac97035ea7ab5f27cc",
+    "qualification/raw/05-optimized-2.json": "4a09d22a54d41696a4cf3946d61c357f7eaaa1c43299339585222d19dc790430"
+  },
+  "coordinator_sha256": "bb65ae6066adbd50fafce8f64cef9e8f98d6ea795719f1026deaedd191215f80",
+  "source_table_rows_sha256": "98925ff29ea0075ce9cf459c2fd1ca879554ff57f3f196883ba3b358b4630d38",
+  "legacy_cpu_quantization": {
+    "repetitions": 1,
+    "resolution_ns": 1000,
+    "zero_samples": [
+      {
+        "raw_sha256": "4f98945c18d786f2e0bc99beeb8f490827645b15141aea0160efbe8129d473cc",
+        "sample_indices": [
+          5,
+          7,
+          10,
+          22,
+          26
+        ]
+      },
+      {
+        "raw_sha256": "4a09d22a54d41696a4cf3946d61c357f7eaaa1c43299339585222d19dc790430",
+        "sample_indices": [
+          0,
+          18
+        ]
+      }
+    ],
+    "sample_values_unchanged": true,
+    "adaptation_helper_sha256": "c0f2f0767d28fbdbaa84eb06c0c7487fc59e2b39ff3d36ea06babefe43923194"
+  }
+}

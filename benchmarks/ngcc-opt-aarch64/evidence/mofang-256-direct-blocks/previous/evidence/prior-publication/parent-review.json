@@ -1,0 +1,122 @@
+{
+  "candidate_id": "hash-19",
+  "parameter": "MoFang-256",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.10511080729166666,
+          "median_us": 0.10400390625,
+          "p95_us": 0.113510546875,
+          "stdev_us": 0.006060527053542732,
+          "min_us": 0.0924453125,
+          "max_us": 0.144859375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.10511080729166666,
+          "median_us": 0.10400390625,
+          "p95_us": 0.113510546875,
+          "stdev_us": 0.006060527053542732,
+          "min_us": 0.0924453125,
+          "max_us": 0.144859375
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.1011790798611111,
+          "median_us": 0.092771484375,
+          "p95_us": 0.0974921875,
+          "stdev_us": 0.07297817665529667,
+          "min_us": 0.08854296875,
+          "max_us": 0.78401953125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.1011790798611111,
+          "median_us": 0.092771484375,
+          "p95_us": 0.0974921875,
+          "stdev_us": 0.07297817665529667,
+          "min_us": 0.08854296875,
+          "max_us": 0.78401953125
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 3.7405548790483634,
+        "median": 10.799999999999999
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.10737847222222223,
+          "median_us": 0.10546875,
+          "p95_us": 0.1171875,
+          "stdev_us": 0.00568470468650881,
+          "min_us": 0.09375,
+          "max_us": 0.1328125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.10737847222222223,
+          "median_us": 0.10546875,
+          "p95_us": 0.1171875,
+          "stdev_us": 0.00568470468650881,
+          "min_us": 0.09375,
+          "max_us": 0.1328125
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.09665798611111111,
+          "median_us": 0.09765625,
+          "p95_us": 0.1015625,
+          "stdev_us": 0.00491884043716542,
+          "min_us": 0.08984375,
+          "max_us": 0.125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.09665798611111111,
+          "median_us": 0.09765625,
+          "p95_us": 0.1015625,
+          "stdev_us": 0.00491884043716542,
+          "min_us": 0.08984375,
+          "max_us": 0.125
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 9.983831851253044,
+        "median": 7.4074074074074066
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang256-breadth-r19/formal-installed-0.json": "d1a3633c0c80645c6be946c319bf86ee7bb7723834b093fedc10b0c3ab4d137a",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang256-breadth-r19/formal-installed-1.json": "317fa8f1cbea330de86109d2b0b4eba4436358de40993825289733be367be1f2",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang256-breadth-r19/formal-installed-2.json": "38fad9db6dde77f96b569962b050ed7c56324947b3514caeda6060f76e9da31a",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang256-breadth-r19/formal-candidate-0.json": "be8fb37b955797f8156eb407e709e97005a2c2533f350ddc192b52f5062cc73f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang256-breadth-r19/formal-candidate-1.json": "2f27ce3d9fcd7f0d58db16628d9ae4f0b2441d9bc8d57bb868b7719c3ea5072f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang256-breadth-r19/formal-candidate-2.json": "844832aa1fc69c2757fe88c6f15db17e7ddcfb1f236047e1dab9855c96a53ff0"
+  },
+  "all_public_checksums_equal": true,
+  "parent_source_gate": "PASS",
+  "parent_evidence_gate": "PASS",
+  "parent_correctness_gate": "PASS",
+  "parent_timing_gate": "PASS",
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang256-breadth-r19/installed/prefix/lib/pqforge/modules/hash-19/lib/libMoFang-256.so",
+      "sha256": "9f1c842aa71a5ef37ce7135184718bfe0865ef20f402f5a95ca0115065090de9"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang256-breadth-r19/candidate/build/modules/hash-19/lib/libMoFang-256.so",
+      "sha256": "744cda1519e461efa18802e09cea6b777509527c893b804cb7c5a4461b6d4fd8"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "hash-32",
+  "parameters": [
+    "ZC-EDMC-1280-512",
+    "ZC-EDMC-1280-768",
+    "ZC-EDMC-1280-1024",
+    "ZC-EDMC-1536-512",
+    "ZC-EDMC-1536-768",
+    "ZC-EDMC-1536-1024"
+  ],
+  "assembly": [
+    "asm/rounds.S",
+    "asm/rounds1536.S"
+  ],
+  "overrides": {
+    "ZC-EDMC-1280-512": {
+      "replace": {
+        "ZuD1280-plain.c": "glue/plain/ZuD1280-plain.c"
+      }
+    },
+    "ZC-EDMC-1280-768": {
+      "replace": {
+        "ZuD1280-plain.c": "glue/plain/ZuD1280-plain.c"
+      }
+    },
+    "ZC-EDMC-1280-1024": {
+      "replace": {
+        "ZuD1280-plain.c": "glue/plain/ZuD1280-plain.c"
+      }
+    },
+    "ZC-EDMC-1536-512": {
+      "replace": {
+        "ZuD1536-plain.c": "glue/1536/plain/ZuD1536-plain.c"
+      }
+    },
+    "ZC-EDMC-1536-768": {
+      "replace": {
+        "ZuD1536-plain.c": "glue/1536/plain/ZuD1536-plain.c"
+      }
+    },
+    "ZC-EDMC-1536-1024": {
+      "replace": {
+        "ZuD1536-plain.c": "glue/1536/plain/ZuD1536-plain.c"
+      }
+    }
+  },
+  "description": "ZC-EDMC-1280-512 scalar register-resident ZuD1280 arithmetic leaf; original constants, API and bytewise utility bodies preserved. 1536-bit coverage uses 24-lane register-resident NEON arithmetic; reference glue and sponge retained.",
+  "required_features": []
+}

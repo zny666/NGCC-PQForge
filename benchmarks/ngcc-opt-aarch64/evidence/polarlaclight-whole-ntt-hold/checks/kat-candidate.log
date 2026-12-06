@@ -1,0 +1,16 @@
+library     = /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-whole-r91/candidate/POLARLAC-Light/build/modules/kem-30/lib/libPOLARLAC-Light.so
+id          = kem-30
+type        = kem
+algorithm   = PolarLAC
+instance    = POLARLAC-Light
+variant     = AArch64_Assembly
+source_dir  = Implementations/Reference_Implementation/x86/POLARLAC-Light
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+pk_len      = 530
+sk_len      = 1570
+ct_len      = 608
+ss_len      = 16
+timing  keygen 0.018 ms  enc 0.023 ms  dec 0.028 ms (avg over 100)
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/polarlaclight-whole-r91/POLARLAC-Light/kat-candidate/KAT_KEM_POLARLAC-Light.txt (568590 bytes)
+RESULT kem-30 POLARLAC-Light NOKAT 

@@ -1,0 +1,15 @@
+library     = /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cedrus384f-breadth-r41/installed/prefix/lib/pqforge/modules/sign-03/lib/libCEDRUSC-384f.so
+id          = sign-03
+type        = sig
+algorithm   = CEDRUS+C
+instance    = CEDRUSC-384f
+variant     = Reference_Implementation
+source_dir  = Implementations/Reference_Implementation/CEDRUSC-384f
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+pk_len      = 96
+sk_len      = 192
+sn_len      = 75988
+timing  keygen 87.132 ms  sign 1644.412 ms  verify 16.827 ms (avg over 100)
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/cedrus384f-breadth-r41/kat-installed/KAT_SIG_CEDRUSC-384f.txt (15369284 bytes)
+RESULT sign-03 CEDRUSC-384f NOKAT 

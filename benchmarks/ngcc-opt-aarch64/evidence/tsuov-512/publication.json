@@ -1,0 +1,277 @@
+{
+  "candidate_id": "sign-31",
+  "parameter": "TSUOV_512",
+  "decision": "PROMOTE",
+  "rows": [
+    {
+      "category": "sign",
+      "candidate_id": "sign-31",
+      "algorithm": "TSUOV",
+      "parameter": "TSUOV_512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "keygen",
+      "samples": "90",
+      "mean_us": "110595.587000",
+      "median_us": "108827.313000",
+      "p95_us": "117262.593450",
+      "stdev_us": "3889.568838",
+      "min_us": "106889.958000",
+      "max_us": "128311.042000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-31",
+      "algorithm": "TSUOV",
+      "parameter": "TSUOV_512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "sign",
+      "samples": "90",
+      "mean_us": "111762.880567",
+      "median_us": "110314.812000",
+      "p95_us": "118255.250150",
+      "stdev_us": "3067.793400",
+      "min_us": "108962.541000",
+      "max_us": "121200.000000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-31",
+      "algorithm": "TSUOV",
+      "parameter": "TSUOV_512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "verify",
+      "samples": "90",
+      "mean_us": "108332.461078",
+      "median_us": "106806.500500",
+      "p95_us": "116940.633150",
+      "stdev_us": "3500.163833",
+      "min_us": "105075.708000",
+      "max_us": "119556.000000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-31",
+      "algorithm": "TSUOV",
+      "parameter": "TSUOV_512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "330690.928644",
+      "median_us": "328329.687500",
+      "p95_us": "342389.253800",
+      "stdev_us": "7180.523541",
+      "min_us": "322570.749000",
+      "max_us": "360953.875000"
+    }
+  ],
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 123224.8615,
+          "median_us": 120597.958,
+          "p95_us": 132853.36875,
+          "stdev_us": 4959.631594181589,
+          "min_us": 118079.375,
+          "max_us": 141541.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 121519.31992222223,
+          "median_us": 119230.0,
+          "p95_us": 129497.95465,
+          "stdev_us": 4259.694028725792,
+          "min_us": 116879.084,
+          "max_us": 133404.542
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 118484.98890000001,
+          "median_us": 116007.6875,
+          "p95_us": 127562.20015,
+          "stdev_us": 4647.118142259139,
+          "min_us": 114195.917,
+          "max_us": 135231.792
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 363229.1703222222,
+          "median_us": 358947.875,
+          "p95_us": 386265.61335,
+          "stdev_us": 12389.228594163129,
+          "min_us": 350897.833,
+          "max_us": 401600.459
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 110595.587,
+          "median_us": 108827.313,
+          "p95_us": 117262.59345,
+          "stdev_us": 3889.56883788355,
+          "min_us": 106889.958,
+          "max_us": 128311.042
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 111762.88056666666,
+          "median_us": 110314.812,
+          "p95_us": 118255.25015,
+          "stdev_us": 3067.793399976771,
+          "min_us": 108962.541,
+          "max_us": 121200.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 108332.46107777777,
+          "median_us": 106806.5005,
+          "p95_us": 116940.63315,
+          "stdev_us": 3500.163832854458,
+          "min_us": 105075.708,
+          "max_us": 119556.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 330690.92864444444,
+          "median_us": 328329.6875,
+          "p95_us": 342389.2538,
+          "stdev_us": 7180.523541346651,
+          "min_us": 322570.749,
+          "max_us": 360953.875
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 8.958047518296219,
+        "median": 8.529981546763576
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 122996.0111111111,
+          "median_us": 120479.0,
+          "p95_us": 132000.85,
+          "stdev_us": 4547.477743907697,
+          "min_us": 118064.0,
+          "max_us": 135871.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 121454.95555555556,
+          "median_us": 119217.5,
+          "p95_us": 129399.6,
+          "stdev_us": 4230.44900241658,
+          "min_us": 116865.0,
+          "max_us": 133232.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 118449.64444444445,
+          "median_us": 116001.5,
+          "p95_us": 127372.05,
+          "stdev_us": 4608.234325910183,
+          "min_us": 114171.0,
+          "max_us": 135098.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 362900.6111111111,
+          "median_us": 358914.5,
+          "p95_us": 385705.65,
+          "stdev_us": 12113.32572254826,
+          "min_us": 350876.0,
+          "max_us": 401046.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 110557.12222222223,
+          "median_us": 108775.5,
+          "p95_us": 117257.1,
+          "stdev_us": 3891.009120222918,
+          "min_us": 106865.0,
+          "max_us": 128233.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 111721.14444444445,
+          "median_us": 110277.0,
+          "p95_us": 118225.15,
+          "stdev_us": 3065.254387819621,
+          "min_us": 108599.0,
+          "max_us": 121201.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 108221.84444444445,
+          "median_us": 106671.5,
+          "p95_us": 115945.75,
+          "stdev_us": 3357.0453130628957,
+          "min_us": 105068.0,
+          "max_us": 119437.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 330500.1111111111,
+          "median_us": 328302.5,
+          "p95_us": 342374.0,
+          "stdev_us": 7114.263672755821,
+          "min_us": 322538.0,
+          "max_us": 360765.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 8.928202104922821,
+        "median": 8.529050790647908
+      }
+    }
+  },
+  "source_table_sha256": "36c61514b7f02399982651d3d9a9aee5c6caecaa5ac9874f0e6d8875838b0684",
+  "published_table_sha256": "a22611df83f634d89b6be1501f2a79ee90fd377d2bc42a68f6771a391cd107b2",
+  "preserved_rows": 2102,
+  "cache_only_identities": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov512-breadth-r12/installed/prefix/lib/pqforge/modules/sign-31/lib/libTSUOV_512.so": "4d780f334580b98b6817839661bfe16c0798a870adaefb5c8661e55fbfb0448f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov512-breadth-r12/candidate/build/modules/sign-31/lib/libTSUOV_512.so": "ced190da4b245bbebf16d1588ee7a14ca05bbcb8476bd3a66ffa9e8a0f6b2985",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov512-breadth-r12/timing-runner": "f22f300236e6125c1fcf756265bd37fe4860a402bb57b589ac6175ee76ec9bfd",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/tsuov512-breadth-r12/installed/cmake/lib/libpqforge.0.2.0.dylib": "26ac2af21361068523b4a2e0ea15fc1c0e184d39054f14d3d83dc4354d9db5b8"
+  },
+  "comparison_scope": "\u53c2\u8003\u5b9e\u73b0\u2192\u5f53\u524d\u4f18\u5316\u5b9e\u73b0\uff08\u540c\u6279\u6d4b\u91cf\uff09",
+  "accepted_source_inputs_sha256": {
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_512/SIG_AlgorithmInstance.h": "4611e1abc6fcb3365a73842c2912a7ea7cd02dcaa32b9d06126d227ce775d538",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_512/tsuov_params.h": "8d641acc252485faec45ea8aacf79e70ec0cf59323cdc32e711fbd11a4c22886",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_512/tsuov_core.c": "524baacd1e28a636e2317543013c30461b130bfda63b7ece4aa7a06bc1505ccf",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_512/tsuov_core.h": "2611c1d9d98dc47f9e199d8f10bfe2160f52cf160dda95b7d85fe6e7680e5d64",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_512/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_512/mgf.h": "97ac16685cbeee482101eae0a26f6389cb0018ae9fbbd8f78f59042306c65cd6",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_512/Fql.h": "5ca938da60a1b8ea9aed42b1d04e1b80b40608ff7e4cdb8ee2efb29434e7f5e3",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_512/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_128/SIG_AlgorithmInstance.h": "4611e1abc6fcb3365a73842c2912a7ea7cd02dcaa32b9d06126d227ce775d538",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_128/tsuov_params.h": "2c4b69f645a3d9dd436f82a4c02a959f083c6c8151572987a9ccb131a7225b18",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_128/tsuov_core.c": "dc95cb54f6e5a90b32c3c24ed3bbbaa509c5ff5475d7ff9498a69a986a0a7593",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_128/tsuov_core.h": "2611c1d9d98dc47f9e199d8f10bfe2160f52cf160dda95b7d85fe6e7680e5d64",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_128/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_128/mgf.h": "97ac16685cbeee482101eae0a26f6389cb0018ae9fbbd8f78f59042306c65cd6",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_128/Fql.h": "5ca938da60a1b8ea9aed42b1d04e1b80b40608ff7e4cdb8ee2efb29434e7f5e3",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_128/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/SIG_AlgorithmInstance.h": "4611e1abc6fcb3365a73842c2912a7ea7cd02dcaa32b9d06126d227ce775d538",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/tsuov_params.h": "b3778ae21f4fc8580cbc7dac49d3ed36b0278201cd3f39684ef8f5d234bd546a",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/tsuov_core.c": "9f2628c3de431f004ad9a16610af54fe6b93fd0a05d61383911d5405bcd885f5",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/tsuov_core.h": "2611c1d9d98dc47f9e199d8f10bfe2160f52cf160dda95b7d85fe6e7680e5d64",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/mgf.h": "97ac16685cbeee482101eae0a26f6389cb0018ae9fbbd8f78f59042306c65cd6",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/Fql.h": "5ca938da60a1b8ea9aed42b1d04e1b80b40608ff7e4cdb8ee2efb29434e7f5e3",
+    "vendor/ngcc-opt-aarch64/sign-31/glue/TSUOV_256/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-31/asm/dot4_256.S": "c67d30f2bca786ed2419ddd991f72fa38c83808c61cafe249f22017782c06838",
+    "vendor/ngcc-opt-aarch64/sign-31/asm/dot4_512.S": "d0aec8a880756f1b89d753b562bb171f0c25a6ef394bb98c379e4c4f971bdef8",
+    "vendor/ngcc-opt-aarch64/sign-31/asm/dot4.S": "eb1b5c61f905f0e9b5404093ff63390334e81824f33cffebd3cab04ca28d4005",
+    "vendor/ngcc-opt-aarch64/sign-31/implementation.json": "ba0775cadf655994de26a10e09ca30be308fed8bd8fcbdfc4eeee4d865298b88"
+  }
+}

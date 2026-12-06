@@ -1,0 +1,263 @@
+{
+  "parameter": "SQISign2Dsquare-Level3-eff_compressed",
+  "previous_table_rows": [
+    {
+      "category": "sign",
+      "candidate_id": "sign-25",
+      "algorithm": "SQIsign2D2",
+      "parameter": "SQISign2Dsquare-Level3-eff_compressed",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "keygen",
+      "samples": "90",
+      "mean_us": "30461.383778",
+      "median_us": "29640.687500",
+      "p95_us": "38380.039950",
+      "stdev_us": "3385.473340",
+      "min_us": "26966.375000",
+      "max_us": "42243.416000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-25",
+      "algorithm": "SQIsign2D2",
+      "parameter": "SQISign2Dsquare-Level3-eff_compressed",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "sign",
+      "samples": "90",
+      "mean_us": "101590.910211",
+      "median_us": "99428.291500",
+      "p95_us": "110895.639550",
+      "stdev_us": "6008.642806",
+      "min_us": "91996.417000",
+      "max_us": "121027.917000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-25",
+      "algorithm": "SQIsign2D2",
+      "parameter": "SQISign2Dsquare-Level3-eff_compressed",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "verify",
+      "samples": "90",
+      "mean_us": "22499.600489",
+      "median_us": "22014.375000",
+      "p95_us": "25499.916600",
+      "stdev_us": "1726.740540",
+      "min_us": "20765.291000",
+      "max_us": "32809.375000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-25",
+      "algorithm": "SQIsign2D2",
+      "parameter": "SQISign2Dsquare-Level3-eff_compressed",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "154551.894478",
+      "median_us": "154712.875000",
+      "p95_us": "166396.395800",
+      "stdev_us": "6717.779198",
+      "min_us": "141458.376000",
+      "max_us": "174964.542000"
+    }
+  ],
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/sign-25/sign-25/SQISign2Dsquare-Level3-eff_compressed/baseline-0.json": "54b79ea349e6f15e30abff62e160e46c844f2b78255a677e6f7048dfc64c769b",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/sign-25/sign-25/SQISign2Dsquare-Level3-eff_compressed/optimized-0.json": "4f6642fc0dbf1f5e4e673066db0e419ca207e9f3f97e2e239d272b6142918fd1",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/sign-25/sign-25/SQISign2Dsquare-Level3-eff_compressed/optimized-1.json": "6894938a7a85e3311dfebf6935542dcf84bb66c4a60eb5b04e7bb6e240a09319",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/sign-25/sign-25/SQISign2Dsquare-Level3-eff_compressed/baseline-1.json": "92adc83e0d8fbbfec38202c65a40c7bee55e6ecd15d46875ce0b11392358dea9",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/sign-25/sign-25/SQISign2Dsquare-Level3-eff_compressed/baseline-2.json": "0aa5555ccb414273eecd15f49c3ae66695dd22180458295b3bc81fa361ffc715",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/sign-25/sign-25/SQISign2Dsquare-Level3-eff_compressed/optimized-2.json": "52594ee799abca4c726d8ffb3c270d3f5224ca9c554ce11ee69c83871dfce7d4"
+  },
+  "libraries": {
+    "baseline": {
+      "path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-25/lib/libSQISign2Dsquare-Level3-eff_compressed.so",
+      "sha256": "0b45a1812314e5e0b857f5c781d5650294da540b2bb3c4621855af70c53d111d"
+    },
+    "optimized": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-25/modules/sign-25/lib/libSQISign2Dsquare-Level3-eff_compressed.so",
+      "sha256": "ba4732bd50e0ef42f1d49b9c66b434fd874c45e420c8789b4a08b617d5bdf66f"
+    }
+  },
+  "public_case_fingerprints": {
+    "0": [
+      "2e6eb11dac33f0fb",
+      "fd5647551cca6908",
+      "9d429bb0338f54c7",
+      "820736ebbd3ff9cf",
+      "881045a5bc2d8288",
+      "bd860f09a539560f",
+      "f80509257f2451f5",
+      "f5683d8123bc7fed",
+      "d895ff06ffce37c8",
+      "fcc42490e7ee0a8d",
+      "d853e593d9c1b1f9",
+      "32130df86452b5f2",
+      "e1fb2d6ef2988308",
+      "327208fd45aa9173",
+      "c0afccb9f342b01f",
+      "7393d9b75b123113",
+      "df9b85227ec75916",
+      "ccb47983e4ce693a",
+      "c154dc4599fe4158",
+      "e73a540e6381bac0",
+      "c419b81fc8f09f2e",
+      "1144e8143e0b43e6",
+      "60e2722b43f7e731",
+      "829244fdcdd164e4",
+      "cb09add433761fc2",
+      "8c2313bb1952be66",
+      "57748256952cc96d",
+      "98c7c90147e8346a",
+      "8010281e5de4218b",
+      "976e9223b4018023"
+    ],
+    "1": [
+      "2e6eb11dac33f0fb",
+      "fd5647551cca6908",
+      "9d429bb0338f54c7",
+      "820736ebbd3ff9cf",
+      "881045a5bc2d8288",
+      "bd860f09a539560f",
+      "f80509257f2451f5",
+      "f5683d8123bc7fed",
+      "d895ff06ffce37c8",
+      "fcc42490e7ee0a8d",
+      "d853e593d9c1b1f9",
+      "32130df86452b5f2",
+      "e1fb2d6ef2988308",
+      "327208fd45aa9173",
+      "c0afccb9f342b01f",
+      "7393d9b75b123113",
+      "df9b85227ec75916",
+      "ccb47983e4ce693a",
+      "c154dc4599fe4158",
+      "e73a540e6381bac0",
+      "c419b81fc8f09f2e",
+      "1144e8143e0b43e6",
+      "60e2722b43f7e731",
+      "829244fdcdd164e4",
+      "cb09add433761fc2",
+      "8c2313bb1952be66",
+      "57748256952cc96d",
+      "98c7c90147e8346a",
+      "8010281e5de4218b",
+      "976e9223b4018023"
+    ],
+    "2": [
+      "2e6eb11dac33f0fb",
+      "fd5647551cca6908",
+      "9d429bb0338f54c7",
+      "820736ebbd3ff9cf",
+      "881045a5bc2d8288",
+      "bd860f09a539560f",
+      "f80509257f2451f5",
+      "f5683d8123bc7fed",
+      "d895ff06ffce37c8",
+      "fcc42490e7ee0a8d",
+      "d853e593d9c1b1f9",
+      "32130df86452b5f2",
+      "e1fb2d6ef2988308",
+      "327208fd45aa9173",
+      "c0afccb9f342b01f",
+      "7393d9b75b123113",
+      "df9b85227ec75916",
+      "ccb47983e4ce693a",
+      "c154dc4599fe4158",
+      "e73a540e6381bac0",
+      "c419b81fc8f09f2e",
+      "1144e8143e0b43e6",
+      "60e2722b43f7e731",
+      "829244fdcdd164e4",
+      "cb09add433761fc2",
+      "8c2313bb1952be66",
+      "57748256952cc96d",
+      "98c7c90147e8346a",
+      "8010281e5de4218b",
+      "976e9223b4018023"
+    ]
+  },
+  "statistics": {
+    "baseline": {
+      "wall": {
+        "keygen": {
+          "mean_us": 30246.776844444445,
+          "median_us": 29372.125
+        },
+        "sign": {
+          "mean_us": 101658.39495555556,
+          "median_us": 100880.1045
+        },
+        "verify": {
+          "mean_us": 22311.62781111111,
+          "median_us": 22022.7085
+        },
+        "end_to_end": {
+          "mean_us": 154216.7996111111,
+          "median_us": 154244.0205
+        }
+      },
+      "cpu": {
+        "keygen": {
+          "mean_us": 29970.81111111111,
+          "median_us": 29141.0
+        },
+        "sign": {
+          "mean_us": 101091.33333333333,
+          "median_us": 99912.0
+        },
+        "verify": {
+          "mean_us": 22299.844444444443,
+          "median_us": 22017.5
+        },
+        "end_to_end": {
+          "mean_us": 153361.98888888888,
+          "median_us": 152816.5
+        }
+      }
+    },
+    "optimized": {
+      "wall": {
+        "keygen": {
+          "mean_us": 30461.383777777777,
+          "median_us": 29640.6875
+        },
+        "sign": {
+          "mean_us": 101590.91021111111,
+          "median_us": 99428.2915
+        },
+        "verify": {
+          "mean_us": 22499.60048888889,
+          "median_us": 22014.375
+        },
+        "end_to_end": {
+          "mean_us": 154551.89447777777,
+          "median_us": 154712.875
+        }
+      },
+      "cpu": {
+        "keygen": {
+          "mean_us": 29983.977777777774,
+          "median_us": 29556.5
+        },
+        "sign": {
+          "mean_us": 101164.1888888889,
+          "median_us": 99408.5
+        },
+        "verify": {
+          "mean_us": 22311.055555555555,
+          "median_us": 21989.0
+        },
+        "end_to_end": {
+          "mean_us": 153459.22222222222,
+          "median_us": 152988.5
+        }
+      }
+    }
+  }
+}

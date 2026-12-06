@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "hash-33",
+  "parameters": [
+    "Thunder-512",
+    "Thunder-768",
+    "Thunder-1024",
+    "Thunder-XOF-256",
+    "Thunder-XOF-384"
+  ],
+  "assembly": [
+    "asm/pho.S"
+  ],
+  "overrides": {
+    "Thunder-512": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "Thunder-768": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/thunder768/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "Thunder-1024": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/thunder1024/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "Thunder-XOF-256": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/Thunder-XOF-256/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "Thunder-XOF-384": {
+      "replace": {
+        "CryptHash_AlgorithmInstance.c": "glue/Thunder-XOF-384/CryptHash_AlgorithmInstance.c"
+      }
+    }
+  },
+  "description": "Thunder-512 fixed-offset, fixed-immediate scalar AArch64 PHO rotations; all other reference logic preserved.",
+  "required_features": []
+}

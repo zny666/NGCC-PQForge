@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "clang",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/candidate/project/vendor/ngcc/hash-27/Vedak/Implementations/Reference_Implementation/Vedak-512",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/oracle.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/candidate/project/vendor/ngcc-opt-aarch64/hash-27/asm/sbox.S",
+    "-o",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/oracle"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04",
+  "admission": "native",
+  "threads": 1,
+  "jobs": 1
+}

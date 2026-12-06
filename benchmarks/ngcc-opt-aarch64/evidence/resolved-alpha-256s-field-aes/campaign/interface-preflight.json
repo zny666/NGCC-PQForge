@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "parameter": "ReSolveD-alpha-256s",
+  "sizes": {
+    "pk": 194,
+    "sk": 64,
+    "sig": 13973
+  },
+  "library": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-21/modules/sign-21/lib/libReSolveD-alpha-256s.so",
+  "library_sha256": "dbf9504be557a03f474a7cf98ee89ca57570b17ac237f1a3c05d4ee2d0f29102",
+  "prior_audit_sha256": "35edc44ddbb525d63ea09eddfb67f54945bfac651b0ac660d290172db581b721",
+  "offsets": [
+    1,
+    7,
+    15
+  ],
+  "message_lengths": [
+    56,
+    0,
+    257
+  ],
+  "coordinator_sha256": "b5cad05f88074a688c7b6d7a8f2b3e8c2ef5904e380f7d8e478653952ff5fbf0",
+  "helper_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r06/parent_signature_api.py": "c986891d44484210e00ca03e67978e344a4f75ff48cc62d42168b955532d2c78",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/breadth-r03/parent_kem_api.py": "161f187000e5de3ef9f3cb63cf2756b560bf200e81e2ac2eb9255ef3b6511ba6"
+  },
+  "full_candidate_acceptance_pending": true
+}

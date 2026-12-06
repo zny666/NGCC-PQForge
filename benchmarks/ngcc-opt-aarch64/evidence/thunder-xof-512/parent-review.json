@@ -1,0 +1,122 @@
+{
+  "candidate_id": "hash-33",
+  "parameter": "Thunder-XOF-512",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 1.6123229600694444,
+          "median_us": 1.6185703125,
+          "p95_us": 1.66926953125,
+          "stdev_us": 0.04727527752586853,
+          "min_us": 1.36979296875,
+          "max_us": 1.70344921875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 1.6123229600694444,
+          "median_us": 1.6185703125,
+          "p95_us": 1.66926953125,
+          "stdev_us": 0.04727527752586853,
+          "min_us": 1.36979296875,
+          "max_us": 1.70344921875
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.29249157986111113,
+          "median_us": 0.2890625,
+          "p95_us": 0.325389453125,
+          "stdev_us": 0.013023143282052764,
+          "min_us": 0.24658203125,
+          "max_us": 0.33984375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.29249157986111113,
+          "median_us": 0.2890625,
+          "p95_us": 0.325389453125,
+          "stdev_us": 0.013023143282052764,
+          "min_us": 0.24658203125,
+          "max_us": 0.33984375
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 81.85899555455607,
+        "median": 82.14087471099592
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 1.6125,
+          "median_us": 1.62109375,
+          "p95_us": 1.6484375,
+          "stdev_us": 0.04404339573096113,
+          "min_us": 1.375,
+          "max_us": 1.66796875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 1.6125,
+          "median_us": 1.62109375,
+          "p95_us": 1.6484375,
+          "stdev_us": 0.04404339573096113,
+          "min_us": 1.375,
+          "max_us": 1.66796875
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.29409722222222223,
+          "median_us": 0.29296875,
+          "p95_us": 0.3125,
+          "stdev_us": 0.010010439867834696,
+          "min_us": 0.25,
+          "max_us": 0.34375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.29409722222222223,
+          "median_us": 0.29296875,
+          "p95_us": 0.3125,
+          "stdev_us": 0.010010439867834696,
+          "min_us": 0.25,
+          "max_us": 0.34375
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 81.76141257536607,
+        "median": 81.92771084337349
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof512-breadth-r14/formal-installed-0.json": "a81a99da7f8139f04d4b5c17745f5995cb6d48793e4dcb5c54f3c571d52562d5",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof512-breadth-r14/formal-installed-1.json": "dfbc22aa2d62e124e03ed4b06b9bf72410d1ab60b16e2e6eb35574d053e6c29f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof512-breadth-r14/formal-installed-2.json": "c91aa4ba142ff347f4fbccc3b3569d832aad7deb03e3f9b2c5e23e6b915f206d",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof512-breadth-r14/formal-candidate-0.json": "2d1a4f8ba75f43f7516c4ebaeba4ff05157028ce3ffa542700391cf3c6ed9c21",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof512-breadth-r14/formal-candidate-1.json": "c8a5b3183738ec959d8b2c21cd3b459ddfe0bc6b0486f2f881dbef41249b5369",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof512-breadth-r14/formal-candidate-2.json": "93b752bc5d267e5a90b45d6ef4869aa90be01146e7f98037ba89db9f6eb3604f"
+  },
+  "all_public_checksums_equal": true,
+  "parent_source_gate": "PASS",
+  "parent_evidence_gate": "PASS",
+  "parent_correctness_gate": "PASS",
+  "parent_timing_gate": "PASS",
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof512-breadth-r14/installed/prefix/lib/pqforge/modules/hash-33/lib/libThunder-XOF-512.so",
+      "sha256": "6faf8f303c931d19945d341428c725e22258a8657feee2caf3572d3887512e9a"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof512-breadth-r14/candidate/build/modules/hash-33/lib/libThunder-XOF-512.so",
+      "sha256": "e99cd213e809d1ed6e8d29f5c99741a1972ddfac2df08f12063b5d6f6682db6f"
+    }
+  }
+}

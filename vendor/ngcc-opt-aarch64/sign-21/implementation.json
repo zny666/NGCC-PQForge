@@ -36,7 +36,11 @@
     "ReSolveD-alpha-160s": {
       "replace": {
         "src/ReSolveD-alpha-160s/drng.c": "glue/ReSolveD-alpha-160s/drng.c",
-        "src/ReSolveD-alpha-160s/auxfunc.c": "glue/ReSolveD-alpha-160s/auxfunc.c"
+        "src/ReSolveD-alpha-160s/auxfunc.c": "glue/ReSolveD-alpha-160s/auxfunc.c",
+        "src/ReSolveD-alpha-160s/fields.c": "glue/fields.c",
+        "src/ReSolveD-alpha-160s/enc.c": "glue/enc.c",
+        "src/ReSolveD-alpha-160s/prg.c": "glue/prg.c",
+        "src/ReSolveD-alpha-160s/tccr.c": "glue/tccr.c"
       },
       "add": [],
       "include_dirs": [],
@@ -58,7 +62,11 @@
     "ReSolveD-alpha-256s": {
       "replace": {
         "src/ReSolveD-alpha-256s/drng.c": "glue/ReSolveD-alpha-256s/drng.c",
-        "src/ReSolveD-alpha-256s/auxfunc.c": "glue/ReSolveD-alpha-256s/auxfunc.c"
+        "src/ReSolveD-alpha-256s/auxfunc.c": "glue/ReSolveD-alpha-256s/auxfunc.c",
+        "src/ReSolveD-alpha-256s/fields.c": "glue/fields.c",
+        "src/ReSolveD-alpha-256s/enc.c": "glue/enc.c",
+        "src/ReSolveD-alpha-256s/prg.c": "glue/prg.c",
+        "src/ReSolveD-alpha-256s/tccr.c": "glue/tccr.c"
       },
       "add": [],
       "include_dirs": [],
@@ -71,7 +79,9 @@
         "src/ReSolveD-alpha-384f/fields.c": "glue/gf384/fields.c",
         "src/ReSolveD-alpha-384f/universal_hashing.c": "glue/ReSolveD-alpha-384f/universal_hashing.c"
       },
-      "add": ["asm/gf384.S"],
+      "add": [
+        "asm/gf384.S"
+      ],
       "include_dirs": [],
       "defines": []
     },
@@ -82,7 +92,9 @@
         "src/ReSolveD-alpha-384s/fields.c": "glue/gf384/fields.c",
         "src/ReSolveD-alpha-384s/universal_hashing.c": "glue/ReSolveD-alpha-384s/universal_hashing.c"
       },
-      "add": ["asm/gf384.S"],
+      "add": [
+        "asm/gf384.S"
+      ],
       "include_dirs": [],
       "defines": []
     },

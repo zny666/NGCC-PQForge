@@ -1,0 +1,108 @@
+{
+  "candidate_id": "hash-19",
+  "parameter": "MoFang-512",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.11379856770833334,
+          "median_us": 0.11328125,
+          "p95_us": 0.12612304687499998,
+          "stdev_us": 0.007701809733319794,
+          "min_us": 0.099609375,
+          "max_us": 0.16585546875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.11379856770833334,
+          "median_us": 0.11328125,
+          "p95_us": 0.12612304687499998,
+          "stdev_us": 0.007701809733319794,
+          "min_us": 0.099609375,
+          "max_us": 0.16585546875
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.10122821180555557,
+          "median_us": 0.09993359375,
+          "p95_us": 0.11248515625000001,
+          "stdev_us": 0.006629581033973776,
+          "min_us": 0.08837890625,
+          "max_us": 0.13737109375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.10122821180555557,
+          "median_us": 0.09993359375,
+          "p95_us": 0.11248515625000001,
+          "stdev_us": 0.006629581033973776,
+          "min_us": 0.08837890625,
+          "max_us": 0.13737109375
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 11.04614597171003,
+        "median": 11.782758620689659
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.11644965277777777,
+          "median_us": 0.1171875,
+          "p95_us": 0.125,
+          "stdev_us": 0.007072930758137132,
+          "min_us": 0.1015625,
+          "max_us": 0.15625
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.11644965277777777,
+          "median_us": 0.1171875,
+          "p95_us": 0.125,
+          "stdev_us": 0.007072930758137132,
+          "min_us": 0.1015625,
+          "max_us": 0.15625
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.10377604166666667,
+          "median_us": 0.1015625,
+          "p95_us": 0.11542968749999999,
+          "stdev_us": 0.006114949350283361,
+          "min_us": 0.08984375,
+          "max_us": 0.12890625
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.10377604166666667,
+          "median_us": 0.1015625,
+          "p95_us": 0.11542968749999999,
+          "stdev_us": 0.006114949350283361,
+          "min_us": 0.08984375,
+          "max_us": 0.12890625
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 10.883339545285132,
+        "median": 13.33333333333333
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang512-breadth-r19/formal-installed-0.json": "067af518bb62fdf81cc6ec89716f5acc17174a39e106f5b2b1d436135a82612d",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang512-breadth-r19/formal-installed-1.json": "eb94fe279d264d455addac46549cb0cd1570c4bf08ac10729b214bd250162ccc",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang512-breadth-r19/formal-installed-2.json": "cd8fabafec7a0a068080d56743c342a6d5070e4ef72a98ea23db40fcc41d752a",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang512-breadth-r19/formal-candidate-0.json": "82b8b44e5cc2ad161ae91262b70811df0200e594dadfcc82971b798d53da05eb",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang512-breadth-r19/formal-candidate-1.json": "0be59ca6f1b4712a7601e5f6aa627a0dffbca1023ef6fa6d9e8db9ffe40482ad",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/mofang512-breadth-r19/formal-candidate-2.json": "50b78d82dbd906b88a914bf7388ead140ca8479aa953842368995339ca763fe5"
+  },
+  "all_public_checksums_equal": true
+}

@@ -96,28 +96,64 @@
     eor \a2\().16b, \a2\().16b, \b2\().16b
     eor \a3\().16b, \a3\().16b, \b3\().16b
     /* MUL(B/D): logical planes now (3,0,1,2), with plane 0 ^= plane 3. */
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_MOZI_FORCE_NEON)
+    eor3 \b0\().16b, \b0\().16b, \b3\().16b, \c1\().16b
+#else
     eor \b0\().16b, \b0\().16b, \b3\().16b
+#endif
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_MOZI_FORCE_NEON)
+    eor3 \d0\().16b, \d0\().16b, \d3\().16b, \a1\().16b
+#else
     eor \d0\().16b, \d0\().16b, \d3\().16b
+#endif
     eor \b3\().16b, \b3\().16b, \c0\().16b
+#if !defined(__ARM_FEATURE_SHA3) || defined(PQF_MOZI_FORCE_NEON)
     eor \b0\().16b, \b0\().16b, \c1\().16b
+#endif
     eor \b1\().16b, \b1\().16b, \c2\().16b
     eor \b2\().16b, \b2\().16b, \c3\().16b
     eor \d3\().16b, \d3\().16b, \a0\().16b
+#if !defined(__ARM_FEATURE_SHA3) || defined(PQF_MOZI_FORCE_NEON)
     eor \d0\().16b, \d0\().16b, \a1\().16b
+#endif
     eor \d1\().16b, \d1\().16b, \a2\().16b
     eor \d2\().16b, \d2\().16b, \a3\().16b
     /* MUL(MUL(A/C)): (2,3,0,1), using two XORs and no register copies. */
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_MOZI_FORCE_NEON)
+    eor3 \a0\().16b, \a0\().16b, \a3\().16b, \b1\().16b
+#else
     eor \a0\().16b, \a0\().16b, \a3\().16b
+#endif
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_MOZI_FORCE_NEON)
+    eor3 \c0\().16b, \c0\().16b, \c3\().16b, \d1\().16b
+#else
     eor \c0\().16b, \c0\().16b, \c3\().16b
+#endif
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_MOZI_FORCE_NEON)
+    eor3 \a3\().16b, \a3\().16b, \a2\().16b, \b0\().16b
+#else
     eor \a3\().16b, \a3\().16b, \a2\().16b
+#endif
+#if defined(__ARM_FEATURE_SHA3) && !defined(PQF_MOZI_FORCE_NEON)
+    eor3 \c3\().16b, \c3\().16b, \c2\().16b, \d0\().16b
+#else
     eor \c3\().16b, \c3\().16b, \c2\().16b
+#endif
     eor \c2\().16b, \c2\().16b, \d3\().16b
+#if !defined(__ARM_FEATURE_SHA3) || defined(PQF_MOZI_FORCE_NEON)
     eor \c3\().16b, \c3\().16b, \d0\().16b
+#endif
+#if !defined(__ARM_FEATURE_SHA3) || defined(PQF_MOZI_FORCE_NEON)
     eor \c0\().16b, \c0\().16b, \d1\().16b
+#endif
     eor \c1\().16b, \c1\().16b, \d2\().16b
     eor \a2\().16b, \a2\().16b, \b3\().16b
+#if !defined(__ARM_FEATURE_SHA3) || defined(PQF_MOZI_FORCE_NEON)
     eor \a3\().16b, \a3\().16b, \b0\().16b
+#endif
+#if !defined(__ARM_FEATURE_SHA3) || defined(PQF_MOZI_FORCE_NEON)
     eor \a0\().16b, \a0\().16b, \b1\().16b
+#endif
     eor \a1\().16b, \a1\().16b, \b2\().16b
     eor \b3\().16b, \b3\().16b, \c2\().16b
     eor \b0\().16b, \b0\().16b, \c3\().16b

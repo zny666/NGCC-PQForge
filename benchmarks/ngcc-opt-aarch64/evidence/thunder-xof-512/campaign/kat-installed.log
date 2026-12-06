@@ -1,0 +1,16 @@
+library     = /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof512-breadth-r14/installed/prefix/lib/pqforge/modules/hash-33/lib/libThunder-XOF-512.so
+id          = hash-33
+type        = hash
+algorithm   = Thunder
+instance    = Thunder-XOF-512
+variant     = Reference_Implementation
+source_dir  = Thunder/Implementations and Test_vector/Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-512
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+digest_bits = 1024
+digest_len  = 128
+timing  KAT_2_12 0.086 s
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof512-breadth-r14/kat-installed/KAT_2_12_Thunder-XOF-512.txt (3333335 bytes)
+timing  KAT_2_23 0.020 s
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/thunderxof512-breadth-r14/kat-installed/KAT_2_23_Thunder-XOF-512.txt (1202 bytes)
+RESULT hash-33 Thunder-XOF-512 NOKAT 

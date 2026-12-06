@@ -1,0 +1,15 @@
+library     = /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha512f-breadth-r54/installed/prefix/lib/pqforge/modules/sign-04/lib/libCEDRUSALPHA-512f.so
+id          = sign-04
+type        = sig
+algorithm   = CEDRUS-alpha
+instance    = CEDRUSALPHA-512f
+variant     = Reference_Implementation
+source_dir  = Implementations/Reference_Implementation/CEDRUSALPHA-512f
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+pk_len      = 128
+sk_len      = 256
+sn_len      = 127488
+timing  keygen 209.064 ms  sign 2744.885 ms  verify 19.371 ms (avg over 100)
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha512f-breadth-r54/kat-installed/KAT_SIG_CEDRUSALPHA-512f.txt (25688684 bytes)
+RESULT sign-04 CEDRUSALPHA-512f NOKAT 

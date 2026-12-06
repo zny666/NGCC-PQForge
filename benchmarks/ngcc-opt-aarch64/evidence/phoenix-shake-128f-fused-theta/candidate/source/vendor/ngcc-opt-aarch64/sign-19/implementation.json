@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "id": "sign-19",
+  "parameters": [
+    "Phoenix-SHAKE-128f",
+    "Phoenix-SHAKE-128s",
+    "Phoenix-SHAKE-192f",
+    "Phoenix-SHAKE-192s",
+    "Phoenix-SHAKE-256f",
+    "Phoenix-SHAKE-256s",
+    "Phoenix-SHAKE-384f",
+    "Phoenix-SHAKE-384s",
+    "Phoenix-SHAKE-512f",
+    "Phoenix-SHAKE-512s",
+    "Phoenix-SM3-128f",
+    "Phoenix-SM3-128s",
+    "Phoenix-SM3-192f",
+    "Phoenix-SM3-192s",
+    "Phoenix-SM3-256f",
+    "Phoenix-SM3-256s",
+    "Phoenix-SM3-384f",
+    "Phoenix-SM3-384s",
+    "Phoenix-SM3-512f",
+    "Phoenix-SM3-512s",
+    "Phoenix-SM3-384f-PQForge-Wide-v1",
+    "Phoenix-SM3-384s-PQForge-Wide-v1",
+    "Phoenix-SM3-512f-PQForge-Wide-v1",
+    "Phoenix-SM3-512s-PQForge-Wide-v1"
+  ],
+  "required_features": [
+    "FEAT_SHA3"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "overrides": {
+    "Phoenix-SHAKE-128f": {
+      "replace": {
+        "../api/drng.c": "glue/Phoenix-SHAKE-128f/drng.c",
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-128f/auxfunc.c",
+        "hash_shake.c": "glue/phoenix-shake/hash.c",
+        "fips202.c": "glue/phoenix-shake/fips202.c",
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
+      },
+      "add": [
+        "asm/keccak.S"
+      ],
+      "include_dirs": [],
+      "defines": [
+        "-DPQF_PHOENIX_NO_CONTEXT_RESEED"
+      ]
+    },
+    "Phoenix-SHAKE-128s": {
+      "replace": {
+        "../api/drng.c": "glue/Phoenix-SHAKE-128s/drng.c",
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-128s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SHAKE-192f": {
+      "replace": {
+        "../api/drng.c": "glue/Phoenix-SHAKE-192f/drng.c",
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-192f/auxfunc.c",
+        "hash_shake.c": "glue/phoenix-shake/hash.c",
+        "fips202.c": "glue/phoenix-shake/fips202.c",
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
+      },
+      "add": [
+        "asm/keccak.S"
+      ],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SHAKE-192s": {
+      "replace": {
+        "../api/drng.c": "glue/Phoenix-SHAKE-192s/drng.c",
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-192s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SHAKE-256f": {
+      "replace": {
+        "../api/drng.c": "glue/Phoenix-SHAKE-256f/drng.c",
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-256f/auxfunc.c",
+        "hash_shake.c": "glue/phoenix-shake/hash.c",
+        "fips202.c": "glue/phoenix-shake/fips202.c",
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
+      },
+      "add": [
+        "asm/keccak.S"
+      ],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SHAKE-256s": {
+      "replace": {
+        "../api/drng.c": "glue/Phoenix-SHAKE-256s/drng.c",
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-256s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SHAKE-384f": {
+      "replace": {
+        "../api/drng.c": "glue/Phoenix-SHAKE-384f/drng.c",
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-384f/auxfunc.c",
+        "hash_shake.c": "glue/phoenix-shake/hash.c",
+        "fips202.c": "glue/phoenix-shake/fips202.c",
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
+      },
+      "add": [
+        "asm/keccak.S"
+      ],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SHAKE-384s": {
+      "replace": {
+        "../api/drng.c": "glue/Phoenix-SHAKE-384s/drng.c",
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-384s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SHAKE-512f": {
+      "replace": {
+        "../api/drng.c": "glue/Phoenix-SHAKE-512f/drng.c",
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-512f/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SHAKE-512s": {
+      "replace": {
+        "../api/drng.c": "glue/Phoenix-SHAKE-512s/drng.c",
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-512s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SM3-128f": {
+      "replace": {
+        "src/Phoenix-SM3-128f/drng.c": "glue/Phoenix-SM3-128f/drng.c",
+        "src/Phoenix-SM3-128f/auxfunc.c": "glue/Phoenix-SM3-128f/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SM3-128s": {
+      "replace": {
+        "src/Phoenix-SM3-128s/drng.c": "glue/Phoenix-SM3-128s/drng.c",
+        "src/Phoenix-SM3-128s/auxfunc.c": "glue/Phoenix-SM3-128s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SM3-192f": {
+      "replace": {
+        "src/Phoenix-SM3-192f/drng.c": "glue/Phoenix-SM3-192f/drng.c",
+        "src/Phoenix-SM3-192f/auxfunc.c": "glue/Phoenix-SM3-192f/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SM3-192s": {
+      "replace": {
+        "src/Phoenix-SM3-192s/drng.c": "glue/Phoenix-SM3-192s/drng.c",
+        "src/Phoenix-SM3-192s/auxfunc.c": "glue/Phoenix-SM3-192s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SM3-256f": {
+      "replace": {
+        "src/Phoenix-SM3-256f/drng.c": "glue/Phoenix-SM3-256f/drng.c",
+        "src/Phoenix-SM3-256f/auxfunc.c": "glue/Phoenix-SM3-256f/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SM3-256s": {
+      "replace": {
+        "src/Phoenix-SM3-256s/drng.c": "glue/Phoenix-SM3-256s/drng.c",
+        "src/Phoenix-SM3-256s/auxfunc.c": "glue/Phoenix-SM3-256s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SM3-384f": {
+      "replace": {
+        "src/Phoenix-SM3-384f/drng.c": "glue/Phoenix-SM3-384f/drng.c",
+        "src/Phoenix-SM3-384f/auxfunc.c": "glue/Phoenix-SM3-384f/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SM3-384s": {
+      "replace": {
+        "src/Phoenix-SM3-384s/drng.c": "glue/Phoenix-SM3-384s/drng.c",
+        "src/Phoenix-SM3-384s/auxfunc.c": "glue/Phoenix-SM3-384s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SM3-512f": {
+      "replace": {
+        "src/Phoenix-SM3-512f/drng.c": "glue/Phoenix-SM3-512f/drng.c",
+        "src/Phoenix-SM3-512f/auxfunc.c": "glue/Phoenix-SM3-512f/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SM3-512s": {
+      "replace": {
+        "src/Phoenix-SM3-512s/drng.c": "glue/Phoenix-SM3-512s/drng.c",
+        "src/Phoenix-SM3-512s/auxfunc.c": "glue/Phoenix-SM3-512s/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SM3-384f-PQForge-Wide-v1": {
+      "replace": {
+        "src/Phoenix-SM3-384f-PQForge-Wide-v1/drng.c": "glue/Phoenix-SM3-384f-PQForge-Wide-v1/drng.c",
+        "src/Phoenix-SM3-384f-PQForge-Wide-v1/auxfunc.c": "glue/Phoenix-SM3-384f-PQForge-Wide-v1/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SM3-384s-PQForge-Wide-v1": {
+      "replace": {
+        "src/Phoenix-SM3-384s-PQForge-Wide-v1/drng.c": "glue/Phoenix-SM3-384s-PQForge-Wide-v1/drng.c",
+        "src/Phoenix-SM3-384s-PQForge-Wide-v1/auxfunc.c": "glue/Phoenix-SM3-384s-PQForge-Wide-v1/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SM3-512f-PQForge-Wide-v1": {
+      "replace": {
+        "src/Phoenix-SM3-512f-PQForge-Wide-v1/drng.c": "glue/Phoenix-SM3-512f-PQForge-Wide-v1/drng.c",
+        "src/Phoenix-SM3-512f-PQForge-Wide-v1/auxfunc.c": "glue/Phoenix-SM3-512f-PQForge-Wide-v1/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    },
+    "Phoenix-SM3-512s-PQForge-Wide-v1": {
+      "replace": {
+        "src/Phoenix-SM3-512s-PQForge-Wide-v1/drng.c": "glue/Phoenix-SM3-512s-PQForge-Wide-v1/drng.c",
+        "src/Phoenix-SM3-512s-PQForge-Wide-v1/auxfunc.c": "glue/Phoenix-SM3-512s-PQForge-Wide-v1/auxfunc.c"
+      },
+      "add": [],
+      "include_dirs": [],
+      "defines": []
+    }
+  }
+}

@@ -1,0 +1,407 @@
+{
+  "schema": 1,
+  "host": {
+    "architecture": "arm64",
+    "os": "macOS-26.5.1-arm64-arm-64bit",
+    "logical_cpus": 14,
+    "features": {
+      "FEAT_CRC32": "1",
+      "FEAT_FlagM": "1",
+      "FEAT_FlagM2": "1",
+      "FEAT_FHM": "1",
+      "FEAT_DotProd": "1",
+      "FEAT_SHA3": "1",
+      "FEAT_RDM": "1",
+      "FEAT_LSE": "1",
+      "FEAT_SHA256": "1",
+      "FEAT_SHA512": "1",
+      "FEAT_SHA1": "1",
+      "FEAT_AES": "1",
+      "FEAT_PMULL": "1",
+      "FEAT_SPECRES": "0",
+      "FEAT_SPECRES2": "0",
+      "FEAT_SB": "1",
+      "FEAT_FRINTTS": "1",
+      "FEAT_PACIMP": "1",
+      "FEAT_LRCPC": "1",
+      "FEAT_LRCPC2": "1",
+      "FEAT_FCMA": "1",
+      "FEAT_JSCVT": "1",
+      "FEAT_PAuth": "1",
+      "FEAT_PAuth2": "1",
+      "FEAT_FPAC": "1",
+      "FEAT_FPACCOMBINE": "1",
+      "FEAT_DPB": "1",
+      "FEAT_DPB2": "1",
+      "FEAT_BF16": "1",
+      "FEAT_EBF16": "0",
+      "FEAT_I8MM": "1",
+      "FEAT_WFxT": "1",
+      "FEAT_RPRES": "1",
+      "FEAT_CSSC": "0",
+      "FEAT_HBC": "0",
+      "FEAT_ECV": "1",
+      "FEAT_AFP": "1",
+      "FEAT_LSE2": "1",
+      "FEAT_CSV2": "1",
+      "FEAT_CSV3": "1",
+      "FEAT_DIT": "1",
+      "AdvSIMD": "1",
+      "AdvSIMD_HPFPCvt": "1",
+      "FEAT_FP16": "1",
+      "FEAT_SSBS": "0",
+      "FEAT_BTI": "1",
+      "FEAT_SME": "1",
+      "FEAT_SME2": "1",
+      "FEAT_SME2p1": "0",
+      "FEAT_MTE": "0",
+      "FEAT_MTE2": "0",
+      "FEAT_MTE3": "0",
+      "FEAT_MTE4": "0",
+      "FEAT_MTE_ASYNC": "0",
+      "FEAT_MTE_STORE_ONLY": "0",
+      "SME_F32F32": "1",
+      "SME_BI32I32": "1",
+      "SME_B16F32": "1",
+      "SME_F16F32": "1",
+      "SME_I8I32": "1",
+      "SME_I16I32": "1",
+      "FEAT_SME_F64F64": "1",
+      "FEAT_SME_I16I64": "1",
+      "FEAT_SME_F16F16": "0",
+      "FEAT_SME_B16B16": "0",
+      "FEAT_SVE_B16B16": "0",
+      "FP_SyncExceptions": "1",
+      "FEAT_MTE_CANONICAL_TAGS": "0",
+      "FEAT_MTE_NO_ADDRESS_TAGS": "0",
+      "caps": "1152375837601820671",
+      "sme_max_svl_b": "64"
+    }
+  },
+  "profiles": [
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-128f.so",
+      "sha256": "9e8e6a5566adb8340b7602d8c476a0d8a646d72a4d7bbeec193b049cc85cb4fd",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SHAKE-128f",
+      "label": "Phoenix-SHAKE-128f",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SHAKE-128f.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SHAKE-128f.so",
+      "baseline_sha256": "c1ba821e293cc6375e37a3ca204d0b21da36b27bf57dfe7fc9a067b3a7fb7bf0"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-128s.so",
+      "sha256": "167eea143feb6b553dbd2d101dd11d87b11a9abb99b2e9279a9581c11e776685",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SHAKE-128s",
+      "label": "Phoenix-SHAKE-128s",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SHAKE-128s.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SHAKE-128s.so",
+      "baseline_sha256": "0a1163ab799c8afad08d8ba9ad4e939a0ed7bc9c422d01eebcfe46d98d452c10"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-192f.so",
+      "sha256": "da0cb7a3212c57276d6f4a1520c3266f9f5ae86225c8e6d0c44e2b218a060e23",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SHAKE-192f",
+      "label": "Phoenix-SHAKE-192f",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SHAKE-192f.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SHAKE-192f.so",
+      "baseline_sha256": "0cfce1d4d00af6b6b20c78619e4c50e5010b269d3deaecf95fb0310207bfa8d8"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-192s.so",
+      "sha256": "25f382243fb167db224d904502a421280bbe3dffce6db66afc7581261991befe",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SHAKE-192s",
+      "label": "Phoenix-SHAKE-192s",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SHAKE-192s.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SHAKE-192s.so",
+      "baseline_sha256": "178bc667549fb3a00568f396660c57ec06e85faff2ea33b2f29e06c5ea99b9ba"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-256f.so",
+      "sha256": "23943f0047737b7e208cefa82b8474688c4c90b0418585f4a470a3964ae5ee76",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SHAKE-256f",
+      "label": "Phoenix-SHAKE-256f",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SHAKE-256f.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix-release-parent/run-r02/build-candidate/modules/sign-19/lib/libPhoenix-SHAKE-256f.so",
+      "baseline_sha256": "20653950f9b2a60c5d19946a4bfdc4f9ff3591ec6a51e773021df2ce18b711ec"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-256s.so",
+      "sha256": "a03d874f7049aa202b838adcff396fd299d7913b32a25f4516937ebdca95f301",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SHAKE-256s",
+      "label": "Phoenix-SHAKE-256s",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SHAKE-256s.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SHAKE-256s.so",
+      "baseline_sha256": "21f7f9b3591dd031da1ec8e064f50c6fbebb066011dc46eb4c40c9cbf2fab347"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-384f.so",
+      "sha256": "cb6bc767912c5158de12fb7cd5b6d12fadf3c56513287124bdadaaece5e32ede",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SHAKE-384f",
+      "label": "Phoenix-SHAKE-384f",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SHAKE-384f.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SHAKE-384f.so",
+      "baseline_sha256": "268f3e41938ab4fa2a8cef232ace3f90be9cd76df9ec4d664f1ae6e81e6053fa"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-384s.so",
+      "sha256": "fe65d4331cafc6c3b76c7a50946b8ab6557a79d83dda55b64fb51ed41727c0b2",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SHAKE-384s",
+      "label": "Phoenix-SHAKE-384s",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SHAKE-384s.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SHAKE-384s.so",
+      "baseline_sha256": "b14e7f5e06ad3810cb8f4eac0669fdc03005ed45991385740992a9eddb22e5a5"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-512f.so",
+      "sha256": "c68616a42816d97c156c6b05eabad51f63e70b50aeb6b48755935fc8ec514ec5",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SHAKE-512f",
+      "label": "Phoenix-SHAKE-512f",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SHAKE-512f.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SHAKE-512f.so",
+      "baseline_sha256": "1485a15a5dfc091907d28954ba329a200b22e10cc8fa0ff7525a006562adcc2f"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SHAKE-512s.so",
+      "sha256": "3e9dbda393864c8ac3fef894e826bbc1b63b431383c90836ba31f675fdd7f728",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SHAKE-512s",
+      "label": "Phoenix-SHAKE-512s",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SHAKE-512s.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SHAKE-512s.so",
+      "baseline_sha256": "fecde5549165e887a237e41a4501a5470a18270f6cea23f046898f747bcb9a3d"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-128f.so",
+      "sha256": "e17b4a4a69adc7707cdf8a89e62855d5a54c1c771521c07a5797e8879a70090b",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SM3-128f",
+      "label": "Phoenix-SM3-128f",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SM3-128f.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SM3-128f.so",
+      "baseline_sha256": "0925549a09bd63117292a7ed4eb55a9f702fb35b56b94c106ac7e08ef7bd28e5"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-128s.so",
+      "sha256": "e6413c0ba0a2faea6103eb345dee7b1d5c4a5643ec7483659c1c3039595202b9",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SM3-128s",
+      "label": "Phoenix-SM3-128s",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SM3-128s.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SM3-128s.so",
+      "baseline_sha256": "b9d6d9346907a4b0b3f247d26aaa8455bd63f73ccd23073b99a8f485700db77a"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-192f.so",
+      "sha256": "99007699126f97721fc528fd3648f9ad6eb329922b358d807f503d33f2936e62",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SM3-192f",
+      "label": "Phoenix-SM3-192f",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SM3-192f.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SM3-192f.so",
+      "baseline_sha256": "8ee2b1ed59f9485ad1daae40063e6976afc6c925505c15a26a565815d649767f"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-192s.so",
+      "sha256": "6dd9fc415b41ee24aa275b584b2cc33576baa278597adacb33965c65ee0bd391",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SM3-192s",
+      "label": "Phoenix-SM3-192s",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SM3-192s.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SM3-192s.so",
+      "baseline_sha256": "3212afd5e40f837341f950889cd20528d54b94a483aa1042ffa1bc07f6c66a92"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-256f.so",
+      "sha256": "1760847bfc07125eeefea3ead1d91719cc2831a1200cc5cdf5a77a6a90caab6c",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SM3-256f",
+      "label": "Phoenix-SM3-256f",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SM3-256f.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SM3-256f.so",
+      "baseline_sha256": "2b3207ec4df483c4a267fe49acace8cbfef51c8652022637dfb4a9a2e963ae19"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-256s.so",
+      "sha256": "d2a66114b5f0dbdd4e99dca97e265894836ab4050067132b1aeb06f99f83a9a6",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SM3-256s",
+      "label": "Phoenix-SM3-256s",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SM3-256s.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SM3-256s.so",
+      "baseline_sha256": "6212d985247c8b4348b361c6787fe43f5d6cb54093f65bf1a4efbb1ee8b62bc0"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-384f-PQForge-Wide-v1.so",
+      "sha256": "792455c4461ce1d33c4fd404fb00ac6c4cecb5f121dabc58d4055a78079b3c39",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SM3-384f-PQForge-Wide-v1",
+      "label": "Phoenix-SM3-384f-PQForge-Wide-v1",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SM3-384f-PQForge-Wide-v1.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SM3-384f-PQForge-Wide-v1.so",
+      "baseline_sha256": "22319c367621a6bc01df695bb6deb492dc1935d961cfffda5d2d89f9bf5f917c"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-384s-PQForge-Wide-v1.so",
+      "sha256": "b9949cf6091eeb410efa2be8e54d52fb25e4e333f9ed77ff3448eaaa71fc2cf9",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SM3-384s-PQForge-Wide-v1",
+      "label": "Phoenix-SM3-384s-PQForge-Wide-v1",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SM3-384s-PQForge-Wide-v1.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SM3-384s-PQForge-Wide-v1.so",
+      "baseline_sha256": "286771747f95caa8da15121e83fe4a8b71e04cc2a5e3a27a4ba9e3e7f85ce4ac"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-512f-PQForge-Wide-v1.so",
+      "sha256": "980baf932e9b433872c3ff85baae33b62532f6fa6bfbe02bf4eb3b9968a27a8e",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SM3-512f-PQForge-Wide-v1",
+      "label": "Phoenix-SM3-512f-PQForge-Wide-v1",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SM3-512f-PQForge-Wide-v1.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SM3-512f-PQForge-Wide-v1.so",
+      "baseline_sha256": "7c0cadbcb7d9aea43bf1e8afe69c615560af0bd486406e806ef6cce29d3bc4c1"
+    },
+    {
+      "id": "sign-19",
+      "path": "sign-19/lib/libPhoenix-SM3-512s-PQForge-Wide-v1.so",
+      "sha256": "9d363620aa11fee094eb873a1a3b0fc87bb31d8f30891b45b74ca358421f4648",
+      "backend": "AArch64_Assembly",
+      "parameter": "Phoenix-SM3-512s-PQForge-Wide-v1",
+      "label": "Phoenix-SM3-512s-PQForge-Wide-v1",
+      "baseline_path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-19/lib/libPhoenix-SM3-512s-PQForge-Wide-v1.so",
+      "optimized_path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SM3-512s-PQForge-Wide-v1.so",
+      "baseline_sha256": "d0860546d7db762b7d34721790ef18a95f5eb221e3b055bf524d837006b2c48f"
+    }
+  ],
+  "workers": 1,
+  "samples": 5,
+  "batches": 1,
+  "message_bytes": 56,
+  "hash_repetitions": 1,
+  "cpu_affinity": "not pinned",
+  "threshold": 2.5,
+  "target": 3.5,
+  "measurement_order": "alternating baseline/optimized by batch",
+  "qualification_run": true,
+  "concurrent_load": "coordinated serial confirmation",
+  "runner_sha256": "cd7443b98f7e2ab0a44bcfcaecfe6604191933de77d59be3ac664934f66dcc4e",
+  "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+  "runner": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/hash-batch-runner",
+  "harness": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+  "baseline_manifest": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/modules.json",
+  "baseline_manifest_sha256": "1ff1cc613b39b0d20871c495e50de9a726ab48a0e246e49ebc451daa2a531bc1",
+  "build_reports_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/sign-19.build.json": "40df3764ba1201416ad5096abc046edb08f973fc56c0394064be78ef0d669266",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix-release-parent/run-r02/build-candidate/sign-19.build.json": "233666a187b7366d28b1ae3b0cc261ab8e53b95cc9243d1d42028e5a44532758"
+  },
+  "per_profile_sampling": {
+    "Phoenix-SHAKE-128f": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SHAKE-128s": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SHAKE-192f": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SHAKE-192s": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SHAKE-256f": {
+      "samples": 30,
+      "batches": 3
+    },
+    "Phoenix-SHAKE-256s": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SHAKE-384f": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SHAKE-384s": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SHAKE-512f": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SHAKE-512s": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SM3-128f": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SM3-128s": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SM3-192f": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SM3-192s": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SM3-256f": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SM3-256s": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SM3-384f-PQForge-Wide-v1": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SM3-384s-PQForge-Wide-v1": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SM3-512f-PQForge-Wide-v1": {
+      "samples": 5,
+      "batches": 1
+    },
+    "Phoenix-SM3-512s-PQForge-Wide-v1": {
+      "samples": 5,
+      "batches": 1
+    }
+  },
+  "sampling_scope": "profile-specific; original non256f plan/sample records preserved"
+}

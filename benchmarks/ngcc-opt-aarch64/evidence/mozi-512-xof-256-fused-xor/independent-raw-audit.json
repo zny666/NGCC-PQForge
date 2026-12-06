@@ -1,0 +1,689 @@
+{
+  "status": "PASS",
+  "shared_decision": "PROMOTE",
+  "parameters": {
+    "MOZI-384": {
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 566.7951822916667,
+              "median_ns": 522.8671875
+            },
+            "current": {
+              "mean_ns": 194.96145833333333,
+              "median_ns": 187.3359375
+            },
+            "candidate": {
+              "mean_ns": 183.257421875,
+              "median_ns": 183.26953125
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 67.66778765937045,
+              "median_ns": 64.94912367206061
+            },
+            "current": {
+              "mean_ns": 6.003256519718104,
+              "median_ns": 2.1706493181533837
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 569.7482638888889,
+              "median_ns": 527.34375
+            },
+            "current": {
+              "mean_ns": 197.00520833333334,
+              "median_ns": 191.40625
+            },
+            "candidate": {
+              "mean_ns": 186.54513888888889,
+              "median_ns": 187.5
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 67.25832254132705,
+              "median_ns": 64.44444444444444
+            },
+            "current": {
+              "mean_ns": 5.30953954615555,
+              "median_ns": 2.0408163265306145
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "836c4dcc187efc8a24e4d9abef3cbed6cfe2c906739ce7d800ab33ff031aaf39",
+        "formal-current-0": "37f8fea78d62241e2cc1daa582ea0733dc7b0d5744a7e266aeeb3a601e93512e",
+        "formal-candidate-0": "d2d23103366d51346214ed78e42c06f6cbb07a4672209c66073c972b25c8324b",
+        "formal-candidate-1": "0002c21fc0c7870e3550368cae7da04c0ed00bbfd36f756c31362bc8af03cbdc",
+        "formal-reference-1": "1ef701c09099a18f2a91337da2028a4bcd4cc211597b25b9328a7169365d1378",
+        "formal-current-1": "fff08d5dd4c29df8dd321a3308ccda1f218c20c84ab6c9bdbbef145858708f65",
+        "formal-current-2": "4712e74c2b848226bdfc870590314a37f4c4d526125d0233858326f612aab39d",
+        "formal-candidate-2": "7b7ba7a19a6e2f8b23c499a11684b7f224545e946d848a48ba585f2c77d8f489",
+        "formal-reference-2": "a28cb6b92245f8f1c169f6a31ddafa9066ae6a19350313c34440c433d2d11f61"
+      }
+    },
+    "MOZI-512": {
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 521.7845052083334,
+              "median_ns": 512.9375
+            },
+            "current": {
+              "mean_ns": 181.19765625,
+              "median_ns": 178.955078125
+            },
+            "candidate": {
+              "mean_ns": 174.96549479166666,
+              "median_ns": 173.74609375
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 66.46786306507741,
+              "median_ns": 66.12723894236628
+            },
+            "current": {
+              "mean_ns": 3.439427190898525,
+              "median_ns": 2.910777626193728
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 523.5677083333334,
+              "median_ns": 515.625
+            },
+            "current": {
+              "mean_ns": 183.984375,
+              "median_ns": 183.59375
+            },
+            "candidate": {
+              "mean_ns": 178.16840277777777,
+              "median_ns": 175.78125
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 65.97032247367984,
+              "median_ns": 65.90909090909092
+            },
+            "current": {
+              "mean_ns": 3.161122906345837,
+              "median_ns": 4.255319148936165
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "e8f75246570737473b34dc6c856e24091567175999e19cb283b13defeeefa504",
+        "formal-current-0": "c694abcb486b2efbd636b91a8e02514c4eb3db4cd1f9754fc259af80505fe6c3",
+        "formal-candidate-0": "d0008c1db222fa688f1ce8c29f98dc39b70145b1ceca5391fd64158f2f44dec5",
+        "formal-candidate-1": "7d158b7c8d2e28d8f060f28f68da797ad276a20ea494260c9db17b3cc2199964",
+        "formal-reference-1": "7adfdf3ec2aa4b23fc53af6867f5f495203d7e4fed6b0d6815e5df49d7936edd",
+        "formal-current-1": "1f0622d411883b4ee7b1c7511cae0c363ccf2dc03ab3ff3f6fdce89dd7782a5f",
+        "formal-current-2": "2c8d1b819bf0bdbb88144c1dd03922eee3792ea5a2728bd4c9c06e5387ba0151",
+        "formal-candidate-2": "4e41c820af3f6ba5d63f02d1b31568f6f94b3b5491539016f0eba4ef6b573ffc",
+        "formal-reference-2": "a7c618a306f2c1eaa0081495e550672bad6e3849a755b3cecb554c875346f70f"
+      }
+    },
+    "MOZI-768": {
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 606.3713541666667,
+              "median_ns": 606.4453125
+            },
+            "current": {
+              "mean_ns": 228.49197048611111,
+              "median_ns": 222.736328125
+            },
+            "candidate": {
+              "mean_ns": 215.8419704861111,
+              "median_ns": 215.576171875
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 64.4043259954551,
+              "median_ns": 64.4524959742351
+            },
+            "current": {
+              "mean_ns": 5.536299578968762,
+              "median_ns": 3.214633333625627
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 608.8975694444445,
+              "median_ns": 609.375
+            },
+            "current": {
+              "mean_ns": 230.90277777777777,
+              "median_ns": 226.5625
+            },
+            "candidate": {
+              "mean_ns": 218.44618055555554,
+              "median_ns": 218.75
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 64.1243139211633,
+              "median_ns": 64.1025641025641
+            },
+            "current": {
+              "mean_ns": 5.394736842105264,
+              "median_ns": 3.4482758620689613
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "8200922270041a797f88cadd5546ae85c5a9529222408cf0c367f519e5764cb9",
+        "formal-current-0": "5223ee261faff9007c2e0ca48a02e2b487dd1199e2b9168c5054a08cf9ac5ea2",
+        "formal-candidate-0": "6ce24564d0a2abb1f149d84c444fc9086fc116d390c69153d96236e05441c4ad",
+        "formal-candidate-1": "de75c7e9cca9c9dd7bc64963378b63fd0bef575d59862b15add23e843e7e0bb0",
+        "formal-reference-1": "53d07ebe2f33b1b32b906c88c04e66cd3507348ff9765558532f3a2895f97c79",
+        "formal-current-1": "801b4f5cba83b848d74dbad9994a79664df26a5386c9e6fb227a31da5f99b2ad",
+        "formal-current-2": "a699115f672667423a9fab8b1a0d2d9a1497727094358b488ee94dd5be6545dc",
+        "formal-candidate-2": "75801713c6277bd1b1fe0c3cfacccd97ebbdb1ce0ec099ac0ec79f599567c769",
+        "formal-reference-2": "e4fb6ff30f0ca37a9835150058bd2c3e17ed4fb5c0433d301cdd55a891bab9de"
+      }
+    },
+    "MOZI-1024": {
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 593.1770833333334,
+              "median_ns": 600.177734375
+            },
+            "current": {
+              "mean_ns": 221.9909722222222,
+              "median_ns": 218.505859375
+            },
+            "candidate": {
+              "mean_ns": 211.80572916666668,
+              "median_ns": 211.1015625
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 64.29300201949249,
+              "median_ns": 64.82682538701101
+            },
+            "current": {
+              "mean_ns": 4.588133901841596,
+              "median_ns": 3.3886033519553105
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 596.0069444444445,
+              "median_ns": 601.5625
+            },
+            "current": {
+              "mean_ns": 225.30381944444446,
+              "median_ns": 222.65625
+            },
+            "candidate": {
+              "mean_ns": 215.32118055555554,
+              "median_ns": 214.84375
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 63.87270608796971,
+              "median_ns": 64.28571428571428
+            },
+            "current": {
+              "mean_ns": 4.430745521094215,
+              "median_ns": 3.508771929824561
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "219146ebe229f98b44f56df5a05fc041217516eed5bc7f0db70c26ce80e9b5dc",
+        "formal-current-0": "7b954c2f7a9b338208c20c85a7030c88abded39f8c3269b2ad709573e0b3823f",
+        "formal-candidate-0": "84147e310558072e63c546517121c29cd0b433ea33621380ba8181aa0231ddc5",
+        "formal-candidate-1": "977102e645238c337c78b66b6d34a3c867640f2d7fb30d213b79c96761331eaa",
+        "formal-reference-1": "2a929b771f8578524043ed85ba07a45548d815118f9da172b222bc7e9ce0f768",
+        "formal-current-1": "ecbe22b72b0227c4bffa586c98957fadcb7ff8c156ea76c23094a6984fdc4ce5",
+        "formal-current-2": "37a6c3cb59cce515822e749c4766edb5c6a83a0b07ea18f63659779d876c23eb",
+        "formal-candidate-2": "756ba49c9a4804536b04e26376c0262c663d0a7d1fc853e2bc365f21765d2bad",
+        "formal-reference-2": "84cebf9ea4e7f9494fe8b74c769e50dbcf73040ae856af303c419714e9d62944"
+      }
+    },
+    "MOZI-384-XOF-256": {
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 521.9651041666667,
+              "median_ns": 522.705078125
+            },
+            "current": {
+              "mean_ns": 195.212890625,
+              "median_ns": 191.814453125
+            },
+            "candidate": {
+              "mean_ns": 188.3572482638889,
+              "median_ns": 185.466796875
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 63.913823594662134,
+              "median_ns": 64.51788883699206
+            },
+            "current": {
+              "mean_ns": 3.5118799476622,
+              "median_ns": 3.3092690079320586
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 524.4357638888889,
+              "median_ns": 525.390625
+            },
+            "current": {
+              "mean_ns": 198.13368055555554,
+              "median_ns": 195.3125
+            },
+            "candidate": {
+              "mean_ns": 190.97222222222223,
+              "median_ns": 187.5
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 63.58520235040967,
+              "median_ns": 64.31226765799256
+            },
+            "current": {
+              "mean_ns": 3.6144578313252906,
+              "median_ns": 4.0000000000000036
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "4f019449735f93ea8911b2f9c43a6451a387b0a46d047b6f9e6f5cd22b803199",
+        "formal-current-0": "212d7674290226139615655f293dafec9ff629b5e903c11aeb96e6882c9d1c24",
+        "formal-candidate-0": "738ce920388bbf30606ddd54fe15d3c63eaf90033fefd26fdcafbd3c1935a4dd",
+        "formal-candidate-1": "4f15ca61c4d92a52a543f233935b933c1696b92284979c679db0dfadaf27a55f",
+        "formal-reference-1": "c1362ed03bbfaeb41e746461e8eaa446d05f2e7f7a83858763e8b14390d828ee",
+        "formal-current-1": "6f2b67c2563c512fd34a68a37d595ce749e27a1ec89970179269f4c20b7499a5",
+        "formal-current-2": "ed6b1bf86a1f2d21a4d3a60b0e794a2fc79815cc943d2e10aaf0836b5a54ec8c",
+        "formal-candidate-2": "eb7853705f58cc955898bc5614ac1dc9bbc0bdfc357099516b77549a4c8d62a2",
+        "formal-reference-2": "4a938923172a3ef09d73e0ce2ac900041e3fbfdd53833f372c0008fc61875cf6"
+      }
+    },
+    "MOZI-384-XOF-1024": {
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 529.3710069444444,
+              "median_ns": 531.90234375
+            },
+            "current": {
+              "mean_ns": 206.95334201388889,
+              "median_ns": 204.099609375
+            },
+            "candidate": {
+              "mean_ns": 200.95112847222222,
+              "median_ns": 199.21875
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 62.03964217229764,
+              "median_ns": 62.545991319482695
+            },
+            "current": {
+              "mean_ns": 2.90027379275849,
+              "median_ns": 2.3914104441190798
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 532.5086805555555,
+              "median_ns": 535.15625
+            },
+            "current": {
+              "mean_ns": 209.24479166666666,
+              "median_ns": 207.03125
+            },
+            "candidate": {
+              "mean_ns": 203.73263888888889,
+              "median_ns": 203.125
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 61.74097318444861,
+              "median_ns": 62.04379562043796
+            },
+            "current": {
+              "mean_ns": 2.6343082348060487,
+              "median_ns": 1.8867924528301883
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "6b060d471ced20758bd57d3156c6002e8c35ee0be841d60082844c43bc85f1ab",
+        "formal-current-0": "60e16f0b6fb3f0239339fb60e8316a1936505f4c13ebfb49b4ff7f73ed7b5f56",
+        "formal-candidate-0": "cffd5a2244861c4a8d1aa37278cd8ff1ef186e518e95e1bff0e1c00157acf10f",
+        "formal-candidate-1": "3013d5630d6b103db85f6a5737fc96a8be32f212c61938798a3c6986c7673b6b",
+        "formal-reference-1": "4652e54ddc6c958a7aa566b725e40476c3fabefcf25eec55a27196be90027c56",
+        "formal-current-1": "637436a6474dcc6d7e3cabb26a0cb0a37645b20ef5959be9597a39b11722384e",
+        "formal-current-2": "8ebaa83de386bd149a758286f5b2e507a247f62d68ef7f84904ea70ee2ca29e6",
+        "formal-candidate-2": "670cc730da21ab078535263feeafab1584b12b16003e5d31b104c9d30b95a2ec",
+        "formal-reference-2": "15980d66389c3a770f779efe237274d9411eba5b0203470baedac2a2f0829e18"
+      }
+    },
+    "MOZI-384-XOF-2048": {
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 998.1390625,
+              "median_ns": 1007.404296875
+            },
+            "current": {
+              "mean_ns": 371.6217013888889,
+              "median_ns": 371.583984375
+            },
+            "candidate": {
+              "mean_ns": 363.48016493055553,
+              "median_ns": 361.65234375
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 63.584216008923555,
+              "median_ns": 64.10057562074562
+            },
+            "current": {
+              "mean_ns": 2.190812976719436,
+              "median_ns": 2.6727848999479664
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 1000.3472222222222,
+              "median_ns": 1011.71875
+            },
+            "current": {
+              "mean_ns": 373.52430555555554,
+              "median_ns": 375.0
+            },
+            "candidate": {
+              "mean_ns": 366.88368055555554,
+              "median_ns": 367.1875
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 63.32436653939604,
+              "median_ns": 63.70656370656371
+            },
+            "current": {
+              "mean_ns": 1.777829421333954,
+              "median_ns": 2.083333333333337
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "9c0d5b347a7e5dc085aee0bb5aaf6faf13b3c1a317ecc2705e28cecaee9e0bb5",
+        "formal-current-0": "d5daed7098a6aa385dffdcd6250505ec87fce4ce8ddf6a130481468d22d56057",
+        "formal-candidate-0": "01a4688f34f4e13b09624f841f86d57c2d7b0ecd49c65048b7550916c0dd7749",
+        "formal-candidate-1": "80a7be7f03e80e8a23033f1915677f2b486c509e8eae41106f8b1f236c62c1ea",
+        "formal-reference-1": "c601e98081251803cef2dfde2be05f7d180a91ef2d4e94ce68c2fe43c610bc5e",
+        "formal-current-1": "5431a70f67600485579202d35d220cf493eb95c74835295366e42c67fe620e41",
+        "formal-current-2": "58b5e7a95a95f7213cbc895a64bb6aac40c52ffd53af7b47dcdbfe2ba1e59498",
+        "formal-candidate-2": "eb9ee92a33c47c62e34299fe511ffdd9a870af9dfbb6600b6f6bd4cc00d0aa23",
+        "formal-reference-2": "2b634cd3b2fd623865264d509934061a19b8ba866c62d4440b29deb3b3ada9a3"
+      }
+    },
+    "MOZI-512-XOF-256": {
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 514.2055121527778,
+              "median_ns": 516.4375
+            },
+            "current": {
+              "mean_ns": 210.07847222222222,
+              "median_ns": 185.46484375
+            },
+            "candidate": {
+              "mean_ns": 186.919921875,
+              "median_ns": 180.58203125
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 63.64879071551777,
+              "median_ns": 65.03312961394168
+            },
+            "current": {
+              "mean_ns": 11.023761788749574,
+              "median_ns": 2.6327428968596633
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 517.6215277777778,
+              "median_ns": 519.53125
+            },
+            "current": {
+              "mean_ns": 204.55729166666666,
+              "median_ns": 189.453125
+            },
+            "candidate": {
+              "mean_ns": 189.27951388888889,
+              "median_ns": 183.59375
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 63.43283582089553,
+              "median_ns": 64.66165413533835
+            },
+            "current": {
+              "mean_ns": 7.468703585826431,
+              "median_ns": 3.0927835051546393
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "95875559154c9166d7ea3c5dad07fdfebd45fd90c9a8a626acabf42add2f399d",
+        "formal-current-0": "18d576205a9956b6cfd93d26b517ad48f34bd7987276abc3a6e21143517e54de",
+        "formal-candidate-0": "fbd03da6a219f6387cbd0ed3e67372cae29a00cf303d9af8389b77166166b778",
+        "formal-candidate-1": "3c00d7426fe08b260056dd9fe1a1da8ade38aa86f3ceae2efdefee8c48df33a7",
+        "formal-reference-1": "7660a4030e58c15195b5e2f8ea48459f9d55e2636f702fcf0dc0d21100cd665f",
+        "formal-current-1": "2c67902217498fb589161de5898eced8ad52329445935d4280766314c0111cdb",
+        "formal-current-2": "f681029591cd55df3be1d4fc0e92053653dec5a082a4ec54947a042b527f27c9",
+        "formal-candidate-2": "270de15807fe926af078bdca64aa41d28c1cbb3a2ac0fce007039da3198a40de",
+        "formal-reference-2": "57ec64605502c57ba9c1ebe13661096732a94446cc9247e79df481fd7b9454cc"
+      }
+    },
+    "MOZI-512-XOF-1024": {
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 532.8087673611111,
+              "median_ns": 529.052734375
+            },
+            "current": {
+              "mean_ns": 208.315234375,
+              "median_ns": 201.171875
+            },
+            "candidate": {
+              "mean_ns": 199.78658854166667,
+              "median_ns": 195.39453125
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 62.503134186179544,
+              "median_ns": 63.06709736963544
+            },
+            "current": {
+              "mean_ns": 4.094105675430548,
+              "median_ns": 2.8718446601941783
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 534.7222222222222,
+              "median_ns": 531.25
+            },
+            "current": {
+              "mean_ns": 205.38194444444446,
+              "median_ns": 203.125
+            },
+            "candidate": {
+              "mean_ns": 203.16840277777777,
+              "median_ns": 199.21875
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 62.00487012987013,
+              "median_ns": 62.5
+            },
+            "current": {
+              "mean_ns": 1.0777683854606979,
+              "median_ns": 1.9230769230769273
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "52f0f3babcc103246572f16a374019f95690cae69215b95f7853e854f5b8c3f5",
+        "formal-current-0": "bbecba7198ac283a32a060c2b480b88cf1896e6b501c1ece499dfa8d8f49d905",
+        "formal-candidate-0": "6d2ba70ce07f95000a36d42c794fe781d4490b2f71cc25c31ce10e5e9e242531",
+        "formal-candidate-1": "279a5fe199a18c5723c6c50b7c056270100bb0264fdead6edc8b7ede5bfaf0e8",
+        "formal-reference-1": "5b5cb2e21ff3bd42672eb677de3b052e66efd51cf144ed42b8917a0cc108e878",
+        "formal-current-1": "f2dd4a7c917796fa55eec1ef2bc615c4d6b3244888571c0cc5d5d27aa556e68d",
+        "formal-current-2": "4c149335a4e8a69b45238d9d5afe5a471a9b9021f83176c4e0ff2cfe3d898667",
+        "formal-candidate-2": "ea2bdcd6f7e5bfe3feaa753f30842198d750f8e5a2f3f761441f1cd7da271842",
+        "formal-reference-2": "31db93bfd3007deb804ebd27ab07bd34b67ea80be746920613e67dc9209579ad"
+      }
+    },
+    "MOZI-512-XOF-2048": {
+      "decision": "PROMOTE",
+      "statistics": {
+        "wall": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 1002.5408854166667,
+              "median_ns": 1007.73046875
+            },
+            "current": {
+              "mean_ns": 364.62847222222223,
+              "median_ns": 367.431640625
+            },
+            "candidate": {
+              "mean_ns": 354.6892361111111,
+              "median_ns": 355.794921875
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 64.62097044913051,
+              "median_ns": 64.69344404001876
+            },
+            "current": {
+              "mean_ns": 2.725852989629862,
+              "median_ns": 3.167043189368768
+            }
+          }
+        },
+        "cpu": {
+          "statistics": {
+            "reference": {
+              "mean_ns": 1002.6909722222222,
+              "median_ns": 1011.71875
+            },
+            "current": {
+              "mean_ns": 367.1875,
+              "median_ns": 371.09375
+            },
+            "candidate": {
+              "mean_ns": 356.68402777777777,
+              "median_ns": 359.375
+            }
+          },
+          "reductions_percent": {
+            "reference": {
+              "mean_ns": 64.42732230975673,
+              "median_ns": 64.47876447876449
+            },
+            "current": {
+              "mean_ns": 2.8605200945626463,
+              "median_ns": 3.157894736842104
+            }
+          }
+        }
+      },
+      "raw_sha256": {
+        "formal-reference-0": "038aa1b5bdba7c3061f8e21926162d078cb1e316c38170cad214ced0a875e27c",
+        "formal-current-0": "b3a54c918af53257497a8a01af573e58973b247020e29952c5ddf5ca5fad57ea",
+        "formal-candidate-0": "d2cf45438bfe8d5770bd471d317346aa6b0b64cafaa28b3c91ca9bbc8534bffa",
+        "formal-candidate-1": "1628497a6be9217b3d1d0fbd3ec84696f41302ae32fa5ff8be03bfe7b7229ec0",
+        "formal-reference-1": "4112fdab139bd2d2d0cc91dea317d24f8267700f4649e24ea6cf03f608c0c862",
+        "formal-current-1": "56f7339274234853682932c359669098db1a290a482bcbff812b54839e21a4aa",
+        "formal-current-2": "cf6054647e28fdcdb36edfd6bb2901d1fd5a629bb696736adf32bbcd67decd0c",
+        "formal-candidate-2": "30c64219a246f1677001c0a966292c71592afd8e2f2a7b27518fc2e0d0289f09",
+        "formal-reference-2": "a6b2558b92fa4d0cd39517bfc2c8e84ffeb92ec3f0d1e52e6c538b07614c5565"
+      }
+    }
+  },
+  "raw_records": 90,
+  "total_samples": 2700,
+  "helper_sha256": "a49772cadceb44ac21007672c8e6d223ce3cfdf8bcded4290c2dcca1d8734b73"
+}

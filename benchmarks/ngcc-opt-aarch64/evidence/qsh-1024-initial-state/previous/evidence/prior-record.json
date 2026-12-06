@@ -1,0 +1,262 @@
+{
+  "status": "PASS",
+  "prior_table_rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-24",
+      "algorithm": "QuantaSylva Hash",
+      "parameter": "QSH-1024",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "2.926971",
+      "median_us": "2.972654",
+      "p95_us": "3.113273",
+      "stdev_us": "0.241176",
+      "min_us": "2.646324",
+      "max_us": "4.708336"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-24",
+      "algorithm": "QuantaSylva Hash",
+      "parameter": "QSH-1024",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "2.926971",
+      "median_us": "2.972654",
+      "p95_us": "3.113273",
+      "stdev_us": "0.241176",
+      "min_us": "2.646324",
+      "max_us": "4.708336"
+    }
+  ],
+  "raw_sha256": {
+    "formal-reference-0": "1ffe17d7a8e25727995b40c854100559b204239efb7e340c51e5dd1bd811d07d",
+    "formal-reference-1": "765aa3e70a90b3c14052871159ac73731638c1302988bd2fbbc5b3e71a3f7b08",
+    "formal-reference-2": "dc6ac82b07192192df910f44428376093da7c9efd6d005982b722fa4dbe71c2a",
+    "formal-current-0": "cdcadc8f78133fdf031fcc0f0c2fc01d67cd8278fdabe0d7342e1c4009246864",
+    "formal-current-1": "82bbd76f6671af196855fa3fde2f61db8e5d5bd43cef71882593ac1deb46e8ff",
+    "formal-current-2": "32792e51e1c8c9067c830fb204d50be7c06e2f6b7c0cb56aa169d29f83d19f93",
+    "formal-candidate-0": "5de33905b11c430f9f71f446d7934f5ad7100d0a0c0da96658353c73c5cde03d",
+    "formal-candidate-1": "7a9e96ef5ef3600c97db896d21fd76db2fbda7f8a10b20c4eee7c6882b7261bd",
+    "formal-candidate-2": "0fb4361d97f7369e0f4d4b6e40570683ff8be30d4f8651b6c98102972486839c"
+  },
+  "predecessor_manifest_sha256": "0e953de1510c200674f196987805530a781c8b9b923dbc709b4c18abbfd6d106",
+  "predecessor_workflow": "hash-qsh-xar",
+  "prior_statistics": {
+    "wall": {
+      "reference": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 15.121770269097222,
+          "median_us": 15.09049609375,
+          "p95_us": 15.632551953124999,
+          "stdev_us": 0.4644973759196905,
+          "min_us": 14.3982734375,
+          "max_us": 17.673015625
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 15.121770269097222,
+          "median_us": 15.09049609375,
+          "p95_us": 15.632551953124999,
+          "stdev_us": 0.4644973759196905,
+          "min_us": 14.3982734375,
+          "max_us": 17.673015625
+        }
+      },
+      "current": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 3.8772569878472223,
+          "median_us": 3.89151953125,
+          "p95_us": 4.1667810546875,
+          "stdev_us": 0.1868730323484019,
+          "min_us": 3.6271171875,
+          "max_us": 4.45866015625
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 3.8772569878472223,
+          "median_us": 3.89151953125,
+          "p95_us": 4.1667810546875,
+          "stdev_us": 0.1868730323484019,
+          "min_us": 3.6271171875,
+          "max_us": 4.45866015625
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 2.9269710069444446,
+          "median_us": 2.972654296875,
+          "p95_us": 3.11327265625,
+          "stdev_us": 0.24117598705786603,
+          "min_us": 2.64632421875,
+          "max_us": 4.7083359375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 2.9269710069444446,
+          "median_us": 2.972654296875,
+          "p95_us": 3.11327265625,
+          "stdev_us": 0.24117598705786603,
+          "min_us": 2.64632421875,
+          "max_us": 4.7083359375
+        }
+      },
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 15.121770269097222,
+          "median_us": 15.09049609375,
+          "p95_us": 15.632551953124999,
+          "stdev_us": 0.4644973759196905,
+          "min_us": 14.3982734375,
+          "max_us": 17.673015625
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 15.121770269097222,
+          "median_us": 15.09049609375,
+          "p95_us": 15.632551953124999,
+          "stdev_us": 0.4644973759196905,
+          "min_us": 14.3982734375,
+          "max_us": 17.673015625
+        }
+      }
+    },
+    "cpu": {
+      "reference": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 15.086545138888889,
+          "median_us": 15.078125,
+          "p95_us": 15.5509765625,
+          "stdev_us": 0.4032063214430868,
+          "min_us": 14.3828125,
+          "max_us": 16.85546875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 15.086545138888889,
+          "median_us": 15.078125,
+          "p95_us": 15.5509765625,
+          "stdev_us": 0.4032063214430868,
+          "min_us": 14.3828125,
+          "max_us": 16.85546875
+        }
+      },
+      "current": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 3.8776475694444446,
+          "median_us": 3.890625,
+          "p95_us": 4.162109375,
+          "stdev_us": 0.1813096847577395,
+          "min_us": 3.62890625,
+          "max_us": 4.3828125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 3.8776475694444446,
+          "median_us": 3.890625,
+          "p95_us": 4.162109375,
+          "stdev_us": 0.1813096847577395,
+          "min_us": 3.62890625,
+          "max_us": 4.3828125
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 2.9203993055555557,
+          "median_us": 2.974609375,
+          "p95_us": 3.10625,
+          "stdev_us": 0.18819417541505204,
+          "min_us": 2.6484375,
+          "max_us": 4.0234375
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 2.9203993055555557,
+          "median_us": 2.974609375,
+          "p95_us": 3.10625,
+          "stdev_us": 0.18819417541505204,
+          "min_us": 2.6484375,
+          "max_us": 4.0234375
+        }
+      },
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 15.086545138888889,
+          "median_us": 15.078125,
+          "p95_us": 15.5509765625,
+          "stdev_us": 0.4032063214430868,
+          "min_us": 14.3828125,
+          "max_us": 16.85546875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 15.086545138888889,
+          "median_us": 15.078125,
+          "p95_us": 15.5509765625,
+          "stdev_us": 0.4032063214430868,
+          "min_us": 14.3828125,
+          "max_us": 16.85546875
+        }
+      }
+    }
+  },
+  "fingerprints": [
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e",
+    "34807859505cb62e"
+  ],
+  "adopted_inputs_sha256": {
+    "vendor/ngcc-opt-aarch64/hash-24/asm/arx64.S": "5cd60ff46c628b4adba1b95df3eb9bbbf5ab7e19e29927b7c7eae2fe6a104318",
+    "vendor/ngcc-opt-aarch64/hash-24/asm/arx32.S": "679ff3daba78ef6f61618f191197d09405df34f77ad28d619ad3932fa696e8da",
+    "vendor/ngcc-opt-aarch64/hash-24/hash_asm.c": "e3c1c928e312f0112da6963d89912e35d93c083a9675f234946de6359c4950a9",
+    "vendor/ngcc-opt-aarch64/hash-24/implementation.json": "8d1c19ae48dda14743bf83ee490d35ef739509f6139965c52160c897394442bf"
+  },
+  "predecessor_validation": {
+    "status": "PASS",
+    "parameter": "QSH-1024",
+    "raw_records": 9,
+    "prior_raw_records": 6
+  },
+  "repetitions": 256,
+  "collector_sha256": "e9451c78cb24d5bbf2f448c26136018ae2ce90b9b0a3b39864af59d87c401886"
+}

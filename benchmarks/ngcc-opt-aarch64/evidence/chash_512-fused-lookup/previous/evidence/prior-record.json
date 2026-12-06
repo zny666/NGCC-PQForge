@@ -1,0 +1,303 @@
+{
+  "status": "PASS",
+  "identity": "hash-03",
+  "parameter": "CHash_512",
+  "prior_table_rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-03",
+      "algorithm": "C Hash",
+      "parameter": "CHash_512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "1.575933",
+      "median_us": "1.541500",
+      "p95_us": "1.981100",
+      "stdev_us": "0.233500",
+      "min_us": "1.209000",
+      "max_us": "2.750000"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-03",
+      "algorithm": "C Hash",
+      "parameter": "CHash_512",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "1.575933",
+      "median_us": "1.541500",
+      "p95_us": "1.981100",
+      "stdev_us": "0.233500",
+      "min_us": "1.209000",
+      "max_us": "2.750000"
+    }
+  ],
+  "statistics": {
+    "baseline": {
+      "wall": {
+        "mean_us": 39.1714,
+        "median_us": 38.875
+      },
+      "cpu": {
+        "mean_us": 39.955555555555556,
+        "median_us": 40.0
+      }
+    },
+    "optimized": {
+      "wall": {
+        "mean_us": 1.5759333333333334,
+        "median_us": 1.5415
+      },
+      "cpu": {
+        "mean_us": 2.3111111111111113,
+        "median_us": 2.0
+      }
+    }
+  },
+  "provenance": {
+    "kind": "qualified",
+    "record": {
+      "id": "hash-03",
+      "parameter": "CHash_512",
+      "module": "hash-03/lib/libCHash_512.so",
+      "hash_repetitions": 1,
+      "baseline_sha256": "c4cdd9c34cd78b6c7064480f895c8628a07458506cd5c8752a4d6c7a532bb359",
+      "optimized_sha256": "49c3f44f86bc9f78178e25a3141156503bd2b71dae7259bdef90f71e6aba490d",
+      "status": "target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-03/CHash_512/baseline-0.json",
+          "sha256": "30d42797fa5f5653609dc6636cf01671d39f7990a385a8ea59ae850dd9662af6",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-03/CHash_512/optimized-0.json",
+          "sha256": "afcc1255fdbbbbfc80ce9572c44e54c7640f2e8e35bf088d11cb5caa17cf0f83",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-03/CHash_512/optimized-1.json",
+          "sha256": "3b78f62b1f6cd0cb32ad98f2639536d5b1260b4f159b246aa9ca5f2b05e7f28a",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-03/CHash_512/baseline-1.json",
+          "sha256": "95c756b12ab535943fdc53775f8bd97dca4d23951abb057d4fe211de274e011f",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-03/CHash_512/baseline-2.json",
+          "sha256": "3f92dc1994c63c5c4f61b92c09154ac1541a6659470f2cce29f9b3a101d16285",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-03/CHash_512/optimized-2.json",
+          "sha256": "6d155b9b17b83b9f528cfddc8619c5ddb547e4b55c02e5c81767af0cb3a1e42d",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 38875.0,
+          "optimized_wall_median_ns": 1541.5,
+          "baseline_wall_mean_ns": 39171.4,
+          "optimized_wall_mean_ns": 1575.9333333333334,
+          "wall_speedup": 25.218942588387932,
+          "baseline_cpu_median_ns": 40000.0,
+          "optimized_cpu_median_ns": 2000.0,
+          "baseline_cpu_mean_ns": 39955.555555555555,
+          "optimized_cpu_mean_ns": 2311.1111111111113,
+          "cpu_speedup": 20.0,
+          "performance_status": "target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 38875.0,
+          "optimized_wall_median_ns": 1541.5,
+          "baseline_wall_mean_ns": 39171.4,
+          "optimized_wall_mean_ns": 1575.9333333333334,
+          "wall_speedup": 25.218942588387932,
+          "baseline_cpu_median_ns": 40000.0,
+          "optimized_cpu_median_ns": 2000.0,
+          "baseline_cpu_mean_ns": 39955.555555555555,
+          "optimized_cpu_mean_ns": 2311.1111111111113,
+          "cpu_speedup": 20.0,
+          "performance_status": "target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-03/hash-03/CHash_512/kat-generated",
+          "--kat-dir",
+          "C Hash/Test_Vectors",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "CHash_512",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-all/hash-03/modules/hash-03/lib/libCHash_512.so"
+        ],
+        "log_sha256": "9d78a879cbaaf93f0de650ba07c2cdf7a01964891610e08736af37b4578d1875",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_12_CHash_512.txt": "a98d1f5054f2a277b41273c95dbe246a8b79af683472219bcb8c0112b0f362df",
+          "KAT_2_23_CHash_512.txt": "2aeee5a94ef381f17222863acbec398114dafbedb7044e08f20480f305af6420"
+        }
+      },
+      "qualified": true
+    },
+    "libraries": {
+      "baseline": {
+        "path": "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/hash-03/lib/libCHash_512.so",
+        "sha256": "c4cdd9c34cd78b6c7064480f895c8628a07458506cd5c8752a4d6c7a532bb359"
+      },
+      "optimized": {
+        "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-all/hash-03/modules/hash-03/lib/libCHash_512.so",
+        "sha256": "49c3f44f86bc9f78178e25a3141156503bd2b71dae7259bdef90f71e6aba490d"
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-03/hash-03/CHash_512/baseline-0.json": "30d42797fa5f5653609dc6636cf01671d39f7990a385a8ea59ae850dd9662af6",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-03/hash-03/CHash_512/optimized-0.json": "afcc1255fdbbbbfc80ce9572c44e54c7640f2e8e35bf088d11cb5caa17cf0f83",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-03/hash-03/CHash_512/optimized-1.json": "3b78f62b1f6cd0cb32ad98f2639536d5b1260b4f159b246aa9ca5f2b05e7f28a",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-03/hash-03/CHash_512/baseline-1.json": "95c756b12ab535943fdc53775f8bd97dca4d23951abb057d4fe211de274e011f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-03/hash-03/CHash_512/baseline-2.json": "3f92dc1994c63c5c4f61b92c09154ac1541a6659470f2cce29f9b3a101d16285",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-03/hash-03/CHash_512/optimized-2.json": "6d155b9b17b83b9f528cfddc8619c5ddb547e4b55c02e5c81767af0cb3a1e42d"
+  },
+  "samples_per_side": 90,
+  "fingerprints": {
+    "0": [
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41"
+    ],
+    "1": [
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41"
+    ],
+    "2": [
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41",
+      "ae59f23301adac41"
+    ]
+  },
+  "copied_artifacts": {
+    "qualification/results.json": "6a53d606b7d36f05c914bb3fdfd28c6f36ba3f0134735a07142a7261426d3548",
+    "qualification/plan.json": "42dbb0f2406eba6deb9ca89e1f3b8248a2723817365121f9d121344e1f397975",
+    "qualification/raw/00-baseline-0.json": "30d42797fa5f5653609dc6636cf01671d39f7990a385a8ea59ae850dd9662af6",
+    "qualification/raw/01-optimized-0.json": "afcc1255fdbbbbfc80ce9572c44e54c7640f2e8e35bf088d11cb5caa17cf0f83",
+    "qualification/raw/02-optimized-1.json": "3b78f62b1f6cd0cb32ad98f2639536d5b1260b4f159b246aa9ca5f2b05e7f28a",
+    "qualification/raw/03-baseline-1.json": "95c756b12ab535943fdc53775f8bd97dca4d23951abb057d4fe211de274e011f",
+    "qualification/raw/04-baseline-2.json": "3f92dc1994c63c5c4f61b92c09154ac1541a6659470f2cce29f9b3a101d16285",
+    "qualification/raw/05-optimized-2.json": "6d155b9b17b83b9f528cfddc8619c5ddb547e4b55c02e5c81767af0cb3a1e42d"
+  },
+  "coordinator_sha256": "338a119dc8523bf799c982c5d63cc1e53e843bf44f3660b5b3a4fa071aee7fae",
+  "source_table_rows_sha256": "e02e560729f1ac6b6a7b8176aac63ef1628d2d3447536b0fee16ecaa64e00321"
+}

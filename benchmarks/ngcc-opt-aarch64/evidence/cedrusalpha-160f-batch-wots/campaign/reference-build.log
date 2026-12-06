@@ -1,0 +1,19 @@
+[  7%] Building C object CMakeFiles/pqforge.dir/src/core/crypto.c.o
+[ 15%] Building C object CMakeFiles/pqforge.dir/src/core/platform.c.o
+[ 23%] Building C object CMakeFiles/pqforge.dir/src/core/ngcc.c.o
+[ 30%] Linking C shared library lib/libpqforge.dylib
+[ 30%] Built target pqforge
+[ 38%] Building C object CMakeFiles/pqforge_ngcc.dir/tools/ngcc_main.c.o
+[ 46%] Building C object CMakeFiles/pqforge_ngcc.dir/tools/ngcc_runner.c.o
+[ 53%] Linking C executable pqforge-ngcc
+[ 53%] Built target pqforge_ngcc
+[ 61%] Build selected NGCC reference modules
+sign-04: exit=0, modules=1
+Built 1 modules; report: /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha160f-breadth-r33/installed/cmake/ngcc-reports/build.json
+[ 61%] Built target pqforge_reference_modules
+[ 69%] Building C object CMakeFiles/pqforge_cli.dir/tools/pqforge.c.o
+[ 76%] Building C object CMakeFiles/pqforge_cli.dir/tools/evp_runner.c.o
+[ 84%] Building C object CMakeFiles/pqforge_cli.dir/tests/selftest.c.o
+[ 92%] Building C object CMakeFiles/pqforge_cli.dir/tools/ngcc_runner.c.o
+[100%] Linking C executable pqforge
+[100%] Built target pqforge_cli

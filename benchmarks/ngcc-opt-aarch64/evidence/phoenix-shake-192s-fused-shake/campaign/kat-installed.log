@@ -1,0 +1,15 @@
+library     = /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/installed/prefix/lib/pqforge/modules/sign-19/lib/libPhoenix-SHAKE-192s.so
+id          = sign-19
+type        = sig
+algorithm   = Phoenix
+instance    = Phoenix-SHAKE-192s
+variant     = Reference_Implementation
+source_dir  = Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SHAKE-192s
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+pk_len      = 48
+sk_len      = 96
+sn_len      = 13332
+timing  keygen 82.659 ms  sign 858.896 ms  verify 2.984 ms (avg over 100)
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/phoenix192s-breadth-r43/kat-installed/KAT_SIG_Phoenix-SHAKE-192s.txt (2796944 bytes)
+RESULT sign-19 Phoenix-SHAKE-192s NOKAT 

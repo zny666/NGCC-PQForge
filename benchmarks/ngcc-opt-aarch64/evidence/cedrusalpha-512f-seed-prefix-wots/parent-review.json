@@ -1,0 +1,281 @@
+{
+  "candidate_id": "sign-04",
+  "parameter": "CEDRUSALPHA-512f",
+  "decision": "PROMOTE",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 213886.5065,
+          "median_us": 209831.8125,
+          "p95_us": 232807.66005,
+          "stdev_us": 9369.771456988472,
+          "min_us": 205874.583,
+          "max_us": 250319.125
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 2804703.0874888888,
+          "median_us": 2759374.7085,
+          "p95_us": 3042209.41715,
+          "stdev_us": 106859.27074667776,
+          "min_us": 2725132.0,
+          "max_us": 3060812.333
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 19474.648566666667,
+          "median_us": 19145.604,
+          "p95_us": 21086.90655,
+          "stdev_us": 769.9914290134685,
+          "min_us": 18667.791,
+          "max_us": 22078.584
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 3038064.2425555554,
+          "median_us": 2987932.812,
+          "p95_us": 3296532.4458000003,
+          "stdev_us": 115915.7393284837,
+          "min_us": 2951343.041,
+          "max_us": 3314605.041
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 50841.798144444445,
+          "median_us": 50500.3125,
+          "p95_us": 51951.2625,
+          "stdev_us": 1688.2802220186954,
+          "min_us": 49810.834,
+          "max_us": 61139.292
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 869689.9782555555,
+          "median_us": 868395.25,
+          "p95_us": 885627.6207999999,
+          "stdev_us": 7577.575348565172,
+          "min_us": 854451.917,
+          "max_us": 894739.375
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 13298.756022222222,
+          "median_us": 13097.646,
+          "p95_us": 14043.3792,
+          "stdev_us": 825.0786869117254,
+          "min_us": 12485.959,
+          "max_us": 19862.833
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 933830.5324222223,
+          "median_us": 932116.3755,
+          "p95_us": 950771.63315,
+          "stdev_us": 8006.410578493447,
+          "min_us": 917451.501,
+          "max_us": 959026.374
+        }
+      },
+      "current": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 147580.5073666667,
+          "median_us": 147151.417,
+          "p95_us": 151140.2189,
+          "stdev_us": 2821.0928938825014,
+          "min_us": 142839.125,
+          "max_us": 162349.042
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 1936350.3157333334,
+          "median_us": 1934422.167,
+          "p95_us": 1964275.28315,
+          "stdev_us": 13838.970986247554,
+          "min_us": 1909107.625,
+          "max_us": 1975566.25
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 13439.447277777777,
+          "median_us": 13302.812,
+          "p95_us": 14294.07515,
+          "stdev_us": 807.168022116875,
+          "min_us": 12564.125,
+          "max_us": 18921.667
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 2097370.270377778,
+          "median_us": 2095429.0845,
+          "p95_us": 2123644.3955,
+          "stdev_us": 14733.532005503805,
+          "min_us": 2067949.459,
+          "max_us": 2137756.417
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 69.26231778309257,
+        "median": 68.80397136921967
+      },
+      "incremental_reduction_percent": {
+        "mean": 55.47612428710449,
+        "median": 55.51668236377388
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 212909.86666666667,
+          "median_us": 209444.0,
+          "p95_us": 230966.2,
+          "stdev_us": 8121.55534752558,
+          "min_us": 205649.0,
+          "max_us": 234714.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 2794794.255555555,
+          "median_us": 2752166.0,
+          "p95_us": 3017615.15,
+          "stdev_us": 99675.47075909056,
+          "min_us": 2721418.0,
+          "max_us": 3024260.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 19424.5,
+          "median_us": 19114.0,
+          "p95_us": 20888.05,
+          "stdev_us": 716.9968305761049,
+          "min_us": 18646.0,
+          "max_us": 21860.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 3027128.6222222224,
+          "median_us": 2981276.5,
+          "p95_us": 3266649.8,
+          "stdev_us": 107764.46022573175,
+          "min_us": 2947393.0,
+          "max_us": 3276194.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 50690.46666666667,
+          "median_us": 50423.0,
+          "p95_us": 51824.2,
+          "stdev_us": 1287.958223902023,
+          "min_us": 49762.0,
+          "max_us": 60020.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 867448.8555555556,
+          "median_us": 866734.0,
+          "p95_us": 879430.45,
+          "stdev_us": 6071.454327676251,
+          "min_us": 853297.0,
+          "max_us": 883971.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 13238.5,
+          "median_us": 13078.0,
+          "p95_us": 13983.3,
+          "stdev_us": 602.8431746801376,
+          "min_us": 12482.0,
+          "max_us": 17265.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 931377.8222222222,
+          "median_us": 930308.0,
+          "p95_us": 944678.9,
+          "stdev_us": 6377.089254612827,
+          "min_us": 916209.0,
+          "max_us": 947261.0
+        }
+      },
+      "current": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 147173.5777777778,
+          "median_us": 146916.5,
+          "p95_us": 150323.15,
+          "stdev_us": 2321.0636702379315,
+          "min_us": 142677.0,
+          "max_us": 158961.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 1931579.0333333332,
+          "median_us": 1930558.0,
+          "p95_us": 1956787.75,
+          "stdev_us": 12276.739307836762,
+          "min_us": 1907168.0,
+          "max_us": 1972452.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 13403.811111111112,
+          "median_us": 13279.0,
+          "p95_us": 14282.45,
+          "stdev_us": 747.625753496284,
+          "min_us": 12559.0,
+          "max_us": 18364.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 2092156.4222222224,
+          "median_us": 2091187.0,
+          "p95_us": 2116896.7,
+          "stdev_us": 12957.263222772768,
+          "min_us": 2065827.0,
+          "max_us": 2134408.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 69.2323010200176,
+        "median": 68.79497758762061
+      },
+      "incremental_reduction_percent": {
+        "mean": 55.48240024840293,
+        "median": 55.51292160863663
+      }
+    }
+  },
+  "raw_sha256": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha512f-breadth-r54/formal-installed-0.json": "857ccc240a24525b064e4c670196e87a11762687f38f9a12e7f54d74cf044c2e",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha512f-breadth-r54/formal-installed-1.json": "48e3f55ef30047dd2f01de5e8e68876543056609f8705b63ac9d6a51cd31d469",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha512f-breadth-r54/formal-installed-2.json": "0a0b649b41c2c379dc5f892c4f35157c824ad70c0573628eef40316de78a8fcd",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha512f-breadth-r54/formal-candidate-0.json": "e2cd028bffc54cbe364df3b23e7a999b95b2e1095c7a4e9a81d4e458c9cadb1e",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha512f-breadth-r54/formal-candidate-1.json": "ae15f8533ab2e9ea6e4e8da65784a59c87a1d04c49c7d8ca5c777fd647b3559f",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha512f-breadth-r54/formal-candidate-2.json": "fd113cbdb1da98dc9761c2fa750a501489ea9e37be46df7d5cd51f8deb9a5bc0",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha512f-breadth-r54/incremental-current-0.json": "9f0eee6900e482fc6422e4cc9fa46cda1bdd675353c139c3c77b8d181e18478d",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha512f-breadth-r54/incremental-current-1.json": "066bbc3b56c478a82e2fac80a18c28c7476e14ae389e93c1a7bc615c1f176ddf",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha512f-breadth-r54/incremental-current-2.json": "d5a86270420a1acb29279fb504657fbc077dc61b559fd608ffc25c2a0252b1cb"
+  },
+  "all_public_checksums_equal": true,
+  "parent_source_gate": "PASS",
+  "parent_evidence_gate": "PASS",
+  "parent_correctness_gate": "PASS",
+  "parent_timing_gate": "PASS",
+  "libraries": {
+    "installed": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha512f-breadth-r54/installed/prefix/lib/pqforge/modules/sign-04/lib/libCEDRUSALPHA-512f.so",
+      "sha256": "8db8cf812a8deb45fb693eec0b2b257b32bb0f0ece5177135dbb03b5f9c30974"
+    },
+    "candidate": {
+      "path": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/alpha512f-breadth-r54/candidate/build/modules/sign-04/lib/libCEDRUSALPHA-512f.so",
+      "sha256": "adb09db39a949e4e830c5111a5a996b7c65dbc8c756865581a1674ff9117169b"
+    }
+  }
+}

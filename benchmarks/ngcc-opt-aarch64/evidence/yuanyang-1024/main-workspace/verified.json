@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "name": "yuanyang1024",
+  "source_inputs_equal_accepted": true,
+  "normalized_flags_equal": true,
+  "module_sha256": "1264b7f9f0ef618df316a31e0d4ab2e2980eca474a2f6d2af5f60ddddd6e5abf",
+  "build_receipt_sha256": "de67fc08b451f3c44ab7406c9687b0ed994f03e0325bd87d706f85e7c92dd00d",
+  "smoke": {
+    "generated_KAT_exact": true,
+    "records": 10,
+    "files": {
+      "KAT_KEM_YuanYang-KEM.txt": "000f1e5755d026234be74a270e2f77c8d6e9da08382728cb561b55720e1161d6"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/kat-runner",
+        "--count",
+        "10",
+        "--timeout",
+        "0",
+        "--out-dir",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-main-parent-build/smoke-kat-reference",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/installed/prefix/lib/pqforge/modules/kem-40/lib/libyuanyang-1024.so"
+      ],
+      "exit": 2,
+      "log": "smoke-kat-reference.log"
+    },
+    {
+      "argv": [
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/yuanyang1024-breadth-r08/kat-runner",
+        "--count",
+        "10",
+        "--timeout",
+        "0",
+        "--out-dir",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-main-parent-build/smoke-kat-main",
+        "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/yuanyang1024-main-parent-build/build/modules/kem-40/lib/libyuanyang-1024.so"
+      ],
+      "exit": 2,
+      "log": "smoke-kat-main.log"
+    }
+  ]
+}

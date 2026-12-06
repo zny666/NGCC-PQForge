@@ -1,0 +1,114 @@
+{
+  "source": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-10/results.json",
+  "source_sha256": "6df06d8c6e4859218048ebbeae4150ba04ee2ab3751721a89011d8c279bf0063",
+  "record": {
+    "id": "hash-10",
+    "parameter": "FEILIAN768",
+    "module": "hash-10/lib/libFEILIAN768.so",
+    "hash_repetitions": 1,
+    "baseline_sha256": "ec9f8f3e60818f34b8f444b51c72fce3491a65a4690f2032cce1277aeefc6c59",
+    "optimized_sha256": "50705f939945a7865b069bbff53cb3128c8e5f34b7455a35b5f80b11177bff95",
+    "status": "below_target",
+    "records": [
+      {
+        "kind": "baseline",
+        "batch": 0,
+        "raw": "hash-10/FEILIAN768/baseline-0.json",
+        "sha256": "71c1db8e45115df416a9b8337726cf0ace1e047d41e9fcd5c4b47f3ea2efa032",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "optimized",
+        "batch": 0,
+        "raw": "hash-10/FEILIAN768/optimized-0.json",
+        "sha256": "0cb9cf9afc90e1996373882b7c28e88f2ae406de5379b805db8ffb9a6fea5bc2",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "optimized",
+        "batch": 1,
+        "raw": "hash-10/FEILIAN768/optimized-1.json",
+        "sha256": "4428e81888fd6d26897ad4988751302e0f93e57431f5b66d763239c4a6b3dbfe",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "baseline",
+        "batch": 1,
+        "raw": "hash-10/FEILIAN768/baseline-1.json",
+        "sha256": "3be1ad002363202e842430faec23ecade6d8ac69946938bf5cbfa8df89eac693",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "baseline",
+        "batch": 2,
+        "raw": "hash-10/FEILIAN768/baseline-2.json",
+        "sha256": "89327fefdbd54970b74bdcbd60253a7d6a55bc05933b125e95a5217a7b7b0a27",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "optimized",
+        "batch": 2,
+        "raw": "hash-10/FEILIAN768/optimized-2.json",
+        "sha256": "37ec99240bf9f03ed946447959fc2fc0bc771001908eab30cbb98bd6d39e73df",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "summary": [
+      {
+        "operation": "hash",
+        "samples": 90,
+        "baseline_wall_median_ns": 417.0,
+        "optimized_wall_median_ns": 458.0,
+        "baseline_wall_mean_ns": 451.3222222222222,
+        "optimized_wall_mean_ns": 475.03333333333336,
+        "wall_speedup": 0.9104803493449781,
+        "baseline_cpu_median_ns": 1000.0,
+        "optimized_cpu_median_ns": 1000.0,
+        "baseline_cpu_mean_ns": 1166.6666666666667,
+        "optimized_cpu_mean_ns": 1355.5555555555557,
+        "cpu_speedup": 1.0,
+        "performance_status": "below_target"
+      },
+      {
+        "operation": "end_to_end",
+        "samples": 90,
+        "baseline_wall_median_ns": 417.0,
+        "optimized_wall_median_ns": 458.0,
+        "baseline_wall_mean_ns": 451.3222222222222,
+        "optimized_wall_mean_ns": 475.03333333333336,
+        "wall_speedup": 0.9104803493449781,
+        "baseline_cpu_median_ns": 1000.0,
+        "optimized_cpu_median_ns": 1000.0,
+        "baseline_cpu_mean_ns": 1166.6666666666667,
+        "optimized_cpu_mean_ns": 1355.5555555555557,
+        "cpu_speedup": 1.0,
+        "performance_status": "below_target"
+      }
+    ],
+    "kat": {
+      "status": "pass",
+      "exit_code": 0,
+      "command": [
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+        "--out-dir",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/hash-10/hash-10/FEILIAN768/kat-generated",
+        "--kat-dir",
+        "FEILIAN/Test_Vectors",
+        "--kat-sha",
+        "kat.sha256",
+        "--label",
+        "FEILIAN768",
+        "--timeout",
+        "0",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-all/hash-10/modules/hash-10/lib/libFEILIAN768.so"
+      ],
+      "log_sha256": "3169fbe477b618e4924701b3c5baef866986976e968fa3944e620a0a6c9ce63f",
+      "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+      "generated_sha256": {
+        "KAT_2_23_FEILIAN768.txt": "a989d5abc78f7de2cf26d91f91ac558a3f7599575ebc21bfad73fc940f614b16",
+        "KAT_2_12_FEILIAN768.txt": "27f9d89927d7f0eaf5f0017ed6582cc790dab202a2d3c1c3b0d51ab43cef968f"
+      }
+    },
+    "qualified": false
+  }
+}

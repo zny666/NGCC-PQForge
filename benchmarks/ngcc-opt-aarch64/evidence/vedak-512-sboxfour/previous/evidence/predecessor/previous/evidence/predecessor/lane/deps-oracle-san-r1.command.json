@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "clang",
+    "-M",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/candidate/project/vendor/ngcc/hash-27/Vedak/Implementations/Reference_Implementation/Vedak-512",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/oracle.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/candidate/project/vendor/ngcc-opt-aarch64/hash-27/asm/sbox.S"
+  ],
+  "cwd": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04",
+  "execution_argv": [
+    "/opt/homebrew/bin/python3.12",
+    "/Users/bytedance/Library/Caches/pqforge-supervision/run_four_native.py",
+    "clang",
+    "-M",
+    "-O2",
+    "-std=gnu11",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-I/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/candidate/project/vendor/ngcc/hash-27/Vedak/Implementations/Reference_Implementation/Vedak-512",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/oracle.c",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/vedak512-breadth-r04/candidate/project/vendor/ngcc-opt-aarch64/hash-27/asm/sbox.S"
+  ],
+  "admission": "native",
+  "threads": 1,
+  "jobs": 1
+}

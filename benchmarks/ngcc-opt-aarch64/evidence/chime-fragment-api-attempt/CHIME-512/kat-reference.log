@@ -1,0 +1,16 @@
+library     = /Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/hash-26/lib/libCHIME-512.so
+id          = hash-26
+type        = hash
+algorithm   = CHIME
+instance    = CHIME-512
+variant     = Reference_Implementation
+source_dir  = CHIME/Implementations/Reference_Implementation/CHIME-512
+compiler    = clang 21.0.0 (clang-2100.1.1.101)
+build_flags = -O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatibl
+digest_bits = 512
+digest_len  = 64
+timing  KAT_2_12 0.069 s
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chime-fragment-r114/CHIME-512/kat-reference/KAT_2_12_CHIME-512.txt (2804822 bytes)
+timing  KAT_2_23 0.014 s
+wrote  /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chime-fragment-r114/CHIME-512/kat-reference/KAT_2_23_CHIME-512.txt (815 bytes)
+RESULT hash-26 CHIME-512 NOKAT 

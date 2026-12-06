@@ -1,0 +1,635 @@
+{
+  "schema": 1,
+  "host": {
+    "architecture": "arm64",
+    "os": "macOS-26.5.1-arm64-arm-64bit",
+    "logical_cpus": 14,
+    "features": {
+      "FEAT_CRC32": "1",
+      "FEAT_FlagM": "1",
+      "FEAT_FlagM2": "1",
+      "FEAT_FHM": "1",
+      "FEAT_DotProd": "1",
+      "FEAT_SHA3": "1",
+      "FEAT_RDM": "1",
+      "FEAT_LSE": "1",
+      "FEAT_SHA256": "1",
+      "FEAT_SHA512": "1",
+      "FEAT_SHA1": "1",
+      "FEAT_AES": "1",
+      "FEAT_PMULL": "1",
+      "FEAT_SPECRES": "0",
+      "FEAT_SPECRES2": "0",
+      "FEAT_SB": "1",
+      "FEAT_FRINTTS": "1",
+      "FEAT_PACIMP": "1",
+      "FEAT_LRCPC": "1",
+      "FEAT_LRCPC2": "1",
+      "FEAT_FCMA": "1",
+      "FEAT_JSCVT": "1",
+      "FEAT_PAuth": "1",
+      "FEAT_PAuth2": "1",
+      "FEAT_FPAC": "1",
+      "FEAT_FPACCOMBINE": "1",
+      "FEAT_DPB": "1",
+      "FEAT_DPB2": "1",
+      "FEAT_BF16": "1",
+      "FEAT_EBF16": "0",
+      "FEAT_I8MM": "1",
+      "FEAT_WFxT": "1",
+      "FEAT_RPRES": "1",
+      "FEAT_CSSC": "0",
+      "FEAT_HBC": "0",
+      "FEAT_ECV": "1",
+      "FEAT_AFP": "1",
+      "FEAT_LSE2": "1",
+      "FEAT_CSV2": "1",
+      "FEAT_CSV3": "1",
+      "FEAT_DIT": "1",
+      "AdvSIMD": "1",
+      "AdvSIMD_HPFPCvt": "1",
+      "FEAT_FP16": "1",
+      "FEAT_SSBS": "0",
+      "FEAT_BTI": "1",
+      "FEAT_SME": "1",
+      "FEAT_SME2": "1",
+      "FEAT_SME2p1": "0",
+      "FEAT_MTE": "0",
+      "FEAT_MTE2": "0",
+      "FEAT_MTE3": "0",
+      "FEAT_MTE4": "0",
+      "FEAT_MTE_ASYNC": "0",
+      "FEAT_MTE_STORE_ONLY": "0",
+      "SME_F32F32": "1",
+      "SME_BI32I32": "1",
+      "SME_B16F32": "1",
+      "SME_F16F32": "1",
+      "SME_I8I32": "1",
+      "SME_I16I32": "1",
+      "FEAT_SME_F64F64": "1",
+      "FEAT_SME_I16I64": "1",
+      "FEAT_SME_F16F16": "0",
+      "FEAT_SME_B16B16": "0",
+      "FEAT_SVE_B16B16": "0",
+      "FP_SyncExceptions": "1",
+      "FEAT_MTE_CANONICAL_TAGS": "0",
+      "FEAT_MTE_NO_ADDRESS_TAGS": "0",
+      "caps": "1152375837601820671",
+      "sme_max_svl_b": "64"
+    }
+  },
+  "status": "complete",
+  "results": [
+    {
+      "id": "hash-09",
+      "parameter": "Eijen-256",
+      "module": "hash-09/lib/libEijen-256.so",
+      "hash_repetitions": 256,
+      "baseline_sha256": "e84eaee55171ad0f3f4b737e8c3e6908f5a5b6fe546c123bb55d995831f1d9a1",
+      "optimized_sha256": "efcae063aaeac2a6a33b681ddd62ffa3eb9ab72f44a8c2c85a5a0ef6864ab21b",
+      "status": "below_target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-09/Eijen-256/baseline-0.json",
+          "sha256": "cc29fe3b34331b7e874ccfd9d67a3721db4aed6e2d874cd1558ae7d32798fef7",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-09/Eijen-256/optimized-0.json",
+          "sha256": "a45f061bad5e74a819e767173a5bec47b2fdc6a6cef76660c6b4477ce6b3389d",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-09/Eijen-256/optimized-1.json",
+          "sha256": "1dd87d9d2c0e59c1e9eda5d0a52b4efc1695351e4d59cc9472af7801a7dfa25f",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-09/Eijen-256/baseline-1.json",
+          "sha256": "eb6c7f56d0c9eb4c1d5597e9eb362fd9f9ab4f76f9dd2481569e7d8624d7980c",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-09/Eijen-256/baseline-2.json",
+          "sha256": "c4ac596e7763b63bcc2ac2344b873a4a6731a5497dcdd9c0322b65916a4f7eda",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-09/Eijen-256/optimized-2.json",
+          "sha256": "790f40bed101387184fd3f3abdc5f303012a0385cdc693f89ab112745e50371e",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 163.734375,
+          "optimized_wall_median_ns": 151.85546875,
+          "baseline_wall_mean_ns": 165.13515625,
+          "optimized_wall_mean_ns": 151.15911458333332,
+          "wall_speedup": 1.0782250803858522,
+          "baseline_cpu_median_ns": 167.96875,
+          "optimized_cpu_median_ns": 152.34375,
+          "baseline_cpu_mean_ns": 167.66493055555554,
+          "optimized_cpu_mean_ns": 153.86284722222223,
+          "cpu_speedup": 1.1025641025641026,
+          "performance_status": "below_target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 163.734375,
+          "optimized_wall_median_ns": 151.85546875,
+          "baseline_wall_mean_ns": 165.13515625,
+          "optimized_wall_mean_ns": 151.15911458333332,
+          "wall_speedup": 1.0782250803858522,
+          "baseline_cpu_median_ns": 167.96875,
+          "optimized_cpu_median_ns": 152.34375,
+          "baseline_cpu_mean_ns": 167.66493055555554,
+          "optimized_cpu_mean_ns": 153.86284722222223,
+          "cpu_speedup": 1.1025641025641026,
+          "performance_status": "below_target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-09/confirmation02-30x3/hash-09/Eijen-256/kat-generated",
+          "--kat-dir",
+          "Eijen/Test_Vectors",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "Eijen-256",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-09/build02/modules/hash-09/lib/libEijen-256.so"
+        ],
+        "log_sha256": "130fcf22f9ddaa67bc678a4aa4207d61ced497e1bddce8aad1d32c57f9f0fa5c",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_12_Eijen-256.txt": "ae96fba851ae851a91718eeedcac88f6fc5305ee1d6ea74ccdc5ecd54baedb18",
+          "KAT_2_23_Eijen-256.txt": "e46d9b6bc8651e14028b7a67ae9f37d88647be6e656dc9b2471e7af2949d21b8"
+        }
+      },
+      "qualified": false
+    },
+    {
+      "id": "hash-09",
+      "parameter": "Eijen-384",
+      "module": "hash-09/lib/libEijen-384.so",
+      "hash_repetitions": 256,
+      "baseline_sha256": "a6802e890de6fc0688327698486ed5775edc83e6d38bacbb3fcea3d4abe705a4",
+      "optimized_sha256": "41684950f22700ec21b02909232f31dea1283e2c6eec5442b7ba4c6a716cf5f7",
+      "status": "below_target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-09/Eijen-384/baseline-0.json",
+          "sha256": "6d0ec68254f9ca635298b0089881e3907b1092b9d99963f4fdddca7f6b58d222",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-09/Eijen-384/optimized-0.json",
+          "sha256": "1c91bcebf53dc503ff6f4f8d660f48162155353a5c85a18942ac9827854fdb56",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-09/Eijen-384/optimized-1.json",
+          "sha256": "a1c9427ac8045fc31fd0fa49fa1fb4aa6a81179a59e25aea8974ef6b55af5599",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-09/Eijen-384/baseline-1.json",
+          "sha256": "5666b0732a70a64d591cdd4e273129904bac919fb1b25cb53726516ebd05db22",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-09/Eijen-384/baseline-2.json",
+          "sha256": "56bb8a398d5adffb3429c2d0872b1d3641eb45c859b788b31741bbeccf6d9d0c",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-09/Eijen-384/optimized-2.json",
+          "sha256": "b18db0e9003f4a51f6b488e8869da51e76329f67f1b9cc5865bb825a99eae42a",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 164.875,
+          "optimized_wall_median_ns": 152.751953125,
+          "baseline_wall_mean_ns": 166.40950520833334,
+          "optimized_wall_mean_ns": 153.33142361111112,
+          "wall_speedup": 1.0793642675395414,
+          "baseline_cpu_median_ns": 167.96875,
+          "optimized_cpu_median_ns": 156.25,
+          "baseline_cpu_mean_ns": 168.66319444444446,
+          "optimized_cpu_mean_ns": 155.94618055555554,
+          "cpu_speedup": 1.075,
+          "performance_status": "below_target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 164.875,
+          "optimized_wall_median_ns": 152.751953125,
+          "baseline_wall_mean_ns": 166.40950520833334,
+          "optimized_wall_mean_ns": 153.33142361111112,
+          "wall_speedup": 1.0793642675395414,
+          "baseline_cpu_median_ns": 167.96875,
+          "optimized_cpu_median_ns": 156.25,
+          "baseline_cpu_mean_ns": 168.66319444444446,
+          "optimized_cpu_mean_ns": 155.94618055555554,
+          "cpu_speedup": 1.075,
+          "performance_status": "below_target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-09/confirmation02-30x3/hash-09/Eijen-384/kat-generated",
+          "--kat-dir",
+          "Eijen/Test_Vectors",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "Eijen-384",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-09/build02/modules/hash-09/lib/libEijen-384.so"
+        ],
+        "log_sha256": "3ec7884762f769c331652c75ef43c8882321626ad79016f0cd85a0640b1a32eb",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_12_Eijen-384.txt": "30afffe48c8ba4e1defd7b0a169820cde1a014f52283da24bd788e2c1fcaeaee",
+          "KAT_2_23_Eijen-384.txt": "8d3b6d9c413eef28f64157b61163c2b94687b146c50d7184b5ab84ee50a5957e"
+        }
+      },
+      "qualified": false
+    },
+    {
+      "id": "hash-09",
+      "parameter": "Eijen-512",
+      "module": "hash-09/lib/libEijen-512.so",
+      "hash_repetitions": 256,
+      "baseline_sha256": "0c0d969daa12984771f6d8c2b666f6fc5a88fa8dd4aa3a0d38c698670bd5edcd",
+      "optimized_sha256": "fb1e855e82451a6bcbf9723cd6f0c6ec98f5d6941a3165b26ba754eceaa7278d",
+      "status": "below_target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-09/Eijen-512/baseline-0.json",
+          "sha256": "1819b26ac772c1b8becf47644a97c4ce600f4e9784282a89b55ab73b105bcc5b",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-09/Eijen-512/optimized-0.json",
+          "sha256": "c8c6ab00bc9209949fdd09b4208793b340e7a35f83d1278aa61cfe7f51215c06",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-09/Eijen-512/optimized-1.json",
+          "sha256": "368a5f9bb982d1cb27b67f864f58d599c4dd61117b94e90c398257f8f30c5ca9",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-09/Eijen-512/baseline-1.json",
+          "sha256": "33fc6460eac21b0ea378e1210d56fdabe3677104f8298a66919b862d7bf9f3b6",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-09/Eijen-512/baseline-2.json",
+          "sha256": "aac76fe19b8270e439e3af38a801d9a97ace062669c482b020df3f3531d8fb69",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-09/Eijen-512/optimized-2.json",
+          "sha256": "86bf8e660d04d03989ecfefc57ba8d45931b362a23140e56c9f6014d780b829e",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 164.875,
+          "optimized_wall_median_ns": 153.64453125,
+          "baseline_wall_mean_ns": 164.93776041666666,
+          "optimized_wall_mean_ns": 157.5990451388889,
+          "wall_speedup": 1.0730938397783032,
+          "baseline_cpu_median_ns": 167.96875,
+          "optimized_cpu_median_ns": 156.25,
+          "baseline_cpu_mean_ns": 168.01215277777777,
+          "optimized_cpu_mean_ns": 160.41666666666666,
+          "cpu_speedup": 1.075,
+          "performance_status": "below_target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 164.875,
+          "optimized_wall_median_ns": 153.64453125,
+          "baseline_wall_mean_ns": 164.93776041666666,
+          "optimized_wall_mean_ns": 157.5990451388889,
+          "wall_speedup": 1.0730938397783032,
+          "baseline_cpu_median_ns": 167.96875,
+          "optimized_cpu_median_ns": 156.25,
+          "baseline_cpu_mean_ns": 168.01215277777777,
+          "optimized_cpu_mean_ns": 160.41666666666666,
+          "cpu_speedup": 1.075,
+          "performance_status": "below_target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-09/confirmation02-30x3/hash-09/Eijen-512/kat-generated",
+          "--kat-dir",
+          "Eijen/Test_Vectors",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "Eijen-512",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-09/build02/modules/hash-09/lib/libEijen-512.so"
+        ],
+        "log_sha256": "d19c5bf721dc55ced2392c070223d3cbdf994945423041cc15b0bf90c0bbd750",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_23_Eijen-512.txt": "9a24f7ea7334739622af3bab7cb85d40a94a2dee7d86ed5def83bb3aa0472dad",
+          "KAT_2_12_Eijen-512.txt": "c4fbc06aefc1c72968366b0cc19f2ed15aaecbc373df4896bcba7b35149817da"
+        }
+      },
+      "qualified": false
+    },
+    {
+      "id": "hash-09",
+      "parameter": "Eijen-768",
+      "module": "hash-09/lib/libEijen-768.so",
+      "hash_repetitions": 256,
+      "baseline_sha256": "4f13fa14e3d484a4913d15adb41a71c5e8f01f33739dda73e84d208737891ded",
+      "optimized_sha256": "582d01d8f3cea4c79c8a8830c790973695a981579c1ee393a0438c284240118c",
+      "status": "below_target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-09/Eijen-768/baseline-0.json",
+          "sha256": "4b2c16aeaf623cb3eb7d64c7addfdae46387bae78365f55d5e5cc661ce5a1185",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-09/Eijen-768/optimized-0.json",
+          "sha256": "02e971c85a787cdad8d40fe9d7ed5479ec5488e24d50b147b8915738f13d5563",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-09/Eijen-768/optimized-1.json",
+          "sha256": "28dd4944ec7e1bc51333fab41588c2d924d1d5ebd561116a83fbd24998f0397b",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-09/Eijen-768/baseline-1.json",
+          "sha256": "06901a812fe2a78be843bb210f38a20340e75280378888cb9eb8cb8ed745993b",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-09/Eijen-768/baseline-2.json",
+          "sha256": "ad10eb992cb22f0f02e206487c70757876fab4635e7e1c95ce2c1d51353611cf",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-09/Eijen-768/optimized-2.json",
+          "sha256": "72d34ed3d6942da2664c32cf74b0fb479e8538e14cbda7b8b2a127abbcb58d7d",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 166.50390625,
+          "optimized_wall_median_ns": 155.4375,
+          "baseline_wall_mean_ns": 166.86197916666666,
+          "optimized_wall_mean_ns": 161.34830729166666,
+          "wall_speedup": 1.0711952151186168,
+          "baseline_cpu_median_ns": 167.96875,
+          "optimized_cpu_median_ns": 160.15625,
+          "baseline_cpu_mean_ns": 169.96527777777777,
+          "optimized_cpu_mean_ns": 162.67361111111111,
+          "cpu_speedup": 1.048780487804878,
+          "performance_status": "below_target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 166.50390625,
+          "optimized_wall_median_ns": 155.4375,
+          "baseline_wall_mean_ns": 166.86197916666666,
+          "optimized_wall_mean_ns": 161.34830729166666,
+          "wall_speedup": 1.0711952151186168,
+          "baseline_cpu_median_ns": 167.96875,
+          "optimized_cpu_median_ns": 160.15625,
+          "baseline_cpu_mean_ns": 169.96527777777777,
+          "optimized_cpu_mean_ns": 162.67361111111111,
+          "cpu_speedup": 1.048780487804878,
+          "performance_status": "below_target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-09/confirmation02-30x3/hash-09/Eijen-768/kat-generated",
+          "--kat-dir",
+          "Eijen/Test_Vectors",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "Eijen-768",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-09/build02/modules/hash-09/lib/libEijen-768.so"
+        ],
+        "log_sha256": "e4d5447885ce0c25319a58450c1616e0a2700130655b1f9428dad30499f0ba1e",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_12_Eijen-768.txt": "aa754d0cab3640e8bbcb346ca758e530d73a9bff47da484e6dec47f63dc2e990",
+          "KAT_2_23_Eijen-768.txt": "56e35c169d676d0769a7be9c1e4e23524480c9d42c3f3cb5a7036698fd94d8c8"
+        }
+      },
+      "qualified": false
+    },
+    {
+      "id": "hash-09",
+      "parameter": "Eijen-1024",
+      "module": "hash-09/lib/libEijen-1024.so",
+      "hash_repetitions": 256,
+      "baseline_sha256": "7fa286a714193ff02082dca56f468be1dd03560a9987d8ccafe93ce549089d55",
+      "optimized_sha256": "8b5823e1428502c0b3a5a6110c9ad8c610d890e85e8ec29b9a90478fbf06bfbf",
+      "status": "below_target",
+      "records": [
+        {
+          "kind": "baseline",
+          "batch": 0,
+          "raw": "hash-09/Eijen-1024/baseline-0.json",
+          "sha256": "5f85d0350adfee2d2a8b94c74bc9f8f87e75fd220caec3d52e422dd41ce90254",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 0,
+          "raw": "hash-09/Eijen-1024/optimized-0.json",
+          "sha256": "2835c3644810e0b2342aac37e6ac9df0ea90929e50c9efdeb2ac50b7275c277e",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 1,
+          "raw": "hash-09/Eijen-1024/optimized-1.json",
+          "sha256": "0fc39abb14eb0287b7349a2eb136e1c33b2b1a919cb64d5281ad300d4818e0b6",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 1,
+          "raw": "hash-09/Eijen-1024/baseline-1.json",
+          "sha256": "9cb1a4196c4b0fc45dc5b4bfc048b768ace4299c55ad589d450fa01ab9a915f3",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "baseline",
+          "batch": 2,
+          "raw": "hash-09/Eijen-1024/baseline-2.json",
+          "sha256": "461e99c9c0226d8c20b332f1ec48308b0c9df173706df9774927347fa4afa07e",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "optimized",
+          "batch": 2,
+          "raw": "hash-09/Eijen-1024/optimized-2.json",
+          "sha256": "d955e965f23c40b7d1b4584a8681a372bbbdbb1286759fe362f5678ec18133dc",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summary": [
+        {
+          "operation": "hash",
+          "samples": 90,
+          "baseline_wall_median_ns": 166.9921875,
+          "optimized_wall_median_ns": 155.353515625,
+          "baseline_wall_mean_ns": 167.42960069444445,
+          "optimized_wall_mean_ns": 156.6784722222222,
+          "wall_speedup": 1.0749173382280837,
+          "baseline_cpu_median_ns": 171.875,
+          "optimized_cpu_median_ns": 160.15625,
+          "baseline_cpu_mean_ns": 170.57291666666666,
+          "optimized_cpu_mean_ns": 159.67881944444446,
+          "cpu_speedup": 1.0731707317073171,
+          "performance_status": "below_target"
+        },
+        {
+          "operation": "end_to_end",
+          "samples": 90,
+          "baseline_wall_median_ns": 166.9921875,
+          "optimized_wall_median_ns": 155.353515625,
+          "baseline_wall_mean_ns": 167.42960069444445,
+          "optimized_wall_mean_ns": 156.6784722222222,
+          "wall_speedup": 1.0749173382280837,
+          "baseline_cpu_median_ns": 171.875,
+          "optimized_cpu_median_ns": 160.15625,
+          "baseline_cpu_mean_ns": 170.57291666666666,
+          "optimized_cpu_mean_ns": 159.67881944444446,
+          "cpu_speedup": 1.0731707317073171,
+          "performance_status": "below_target"
+        }
+      ],
+      "kat": {
+        "status": "pass",
+        "exit_code": 0,
+        "command": [
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+          "--out-dir",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-09/confirmation02-30x3/hash-09/Eijen-1024/kat-generated",
+          "--kat-dir",
+          "Eijen/Test_Vectors",
+          "--kat-sha",
+          "kat.sha256",
+          "--label",
+          "Eijen-1024",
+          "--timeout",
+          "0",
+          "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-09/build02/modules/hash-09/lib/libEijen-1024.so"
+        ],
+        "log_sha256": "0ac7f808bbdf0515ed4e55570a23add082fc74dac3d7919b56d5ab0a02246046",
+        "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+        "generated_sha256": {
+          "KAT_2_23_Eijen-1024.txt": "2782af787772aa53f785996b4f5a33eb3cab9f8b9f84b00855aaf77e7d2724fe",
+          "KAT_2_12_Eijen-1024.txt": "cb71785e899ba51fcf7e955f9cfec453827f871af0b3415cce648726e334f61e"
+        }
+      },
+      "qualified": false
+    }
+  ],
+  "qualified": 0
+}

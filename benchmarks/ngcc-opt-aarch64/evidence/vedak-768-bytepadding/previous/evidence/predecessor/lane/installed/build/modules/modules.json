@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+  "architecture": "arm64",
+  "selection": {
+    "schema": 1,
+    "candidates": [
+      {
+        "id": "hash-27",
+        "parameters": [
+          "Vedak-768"
+        ],
+        "backends": [
+          "reference"
+        ]
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "hash-27",
+      "path": "hash-27/lib/libVedak-768.so",
+      "sha256": "28b494266100f85f5a70cec9b5063ffa1e0d3250f8aae6c0326f2bcb0e696a67"
+    }
+  ]
+}

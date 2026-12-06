@@ -1,0 +1,115 @@
+{
+  "source": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/sign-19/results.json",
+  "source_sha256": "89f77753054fdde8e578b593e4ed85f70a5f42847e003cdf72bc84fd633f6eb8",
+  "record": {
+    "id": "sign-19",
+    "parameter": "Phoenix-SHAKE-192f",
+    "module": "sign-19/lib/libPhoenix-SHAKE-192f.so",
+    "hash_repetitions": 1,
+    "baseline_sha256": "0cfce1d4d00af6b6b20c78619e4c50e5010b269d3deaecf95fb0310207bfa8d8",
+    "optimized_sha256": "da0cb7a3212c57276d6f4a1520c3266f9f5ae86225c8e6d0c44e2b218a060e23",
+    "status": "below_target",
+    "records": [
+      {
+        "kind": "baseline",
+        "batch": 0,
+        "raw": "sign-19/Phoenix-SHAKE-192f/baseline-0.json",
+        "sha256": "eefd16918bfafde4681b091020c1e2fb1ef4fd7fbdbdec5c49ec0bc5452c3634",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "optimized",
+        "batch": 0,
+        "raw": "sign-19/Phoenix-SHAKE-192f/optimized-0.json",
+        "sha256": "c9a64e4ad91896b3f248c2247157033dbce2cbcbd96a20a15bfcd488d1caedea",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "summary": [
+      {
+        "operation": "keygen",
+        "samples": 5,
+        "baseline_wall_median_ns": 2119833.0,
+        "optimized_wall_median_ns": 2141250.0,
+        "baseline_wall_mean_ns": 2075850.0,
+        "optimized_wall_mean_ns": 2142950.0,
+        "wall_speedup": 0.9899978984238179,
+        "baseline_cpu_median_ns": 2121000.0,
+        "optimized_cpu_median_ns": 2142000.0,
+        "baseline_cpu_mean_ns": 2077000.0,
+        "optimized_cpu_mean_ns": 2143800.0,
+        "cpu_speedup": 0.9901960784313726,
+        "performance_status": "below_target"
+      },
+      {
+        "operation": "sign",
+        "samples": 5,
+        "baseline_wall_median_ns": 42376167.0,
+        "optimized_wall_median_ns": 42841166.0,
+        "baseline_wall_mean_ns": 42375850.0,
+        "optimized_wall_mean_ns": 43112241.4,
+        "wall_speedup": 0.9891459770259288,
+        "baseline_cpu_median_ns": 42377000.0,
+        "optimized_cpu_median_ns": 42842000.0,
+        "baseline_cpu_mean_ns": 42375400.0,
+        "optimized_cpu_mean_ns": 43112400.0,
+        "cpu_speedup": 0.9891461649782923,
+        "performance_status": "below_target"
+      },
+      {
+        "operation": "verify",
+        "samples": 5,
+        "baseline_wall_median_ns": 1163000.0,
+        "optimized_wall_median_ns": 1170958.0,
+        "baseline_wall_mean_ns": 1164358.4,
+        "optimized_wall_mean_ns": 1182925.0,
+        "wall_speedup": 0.9932038553048017,
+        "baseline_cpu_median_ns": 1163000.0,
+        "optimized_cpu_median_ns": 1171000.0,
+        "baseline_cpu_mean_ns": 1164200.0,
+        "optimized_cpu_mean_ns": 1183000.0,
+        "cpu_speedup": 0.9931682322801024,
+        "performance_status": "below_target"
+      },
+      {
+        "operation": "end_to_end",
+        "samples": 5,
+        "baseline_wall_median_ns": 45529833.0,
+        "optimized_wall_median_ns": 46141708.0,
+        "baseline_wall_mean_ns": 45616058.4,
+        "optimized_wall_mean_ns": 46438116.4,
+        "wall_speedup": 0.9867392208368186,
+        "baseline_cpu_median_ns": 45532000.0,
+        "optimized_cpu_median_ns": 46143000.0,
+        "baseline_cpu_mean_ns": 45616600.0,
+        "optimized_cpu_mean_ns": 46439200.0,
+        "cpu_speedup": 0.9867585549270745,
+        "performance_status": "below_target"
+      }
+    ],
+    "kat": {
+      "status": "pass",
+      "exit_code": 0,
+      "command": [
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+        "--out-dir",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/sign-19/sign-19/Phoenix-SHAKE-192f/kat-generated",
+        "--kat-dir",
+        "Implementations and Test_Vectors/Test_Vectors",
+        "--kat-sha",
+        "kat.sha256",
+        "--label",
+        "Phoenix-SHAKE-192f",
+        "--timeout",
+        "0",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-19/modules/sign-19/lib/libPhoenix-SHAKE-192f.so"
+      ],
+      "log_sha256": "1f58b6adb602099aca22e84bf8434f9254fed8b4c618c5e6f6402d4987ade7f2",
+      "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+      "generated_sha256": {
+        "KAT_SIG_Phoenix-SHAKE-192f.txt": "f7403ba7101931de82cc0116ebd4297890486d6a6f0b6c8a6b18bd192f04e63c"
+      }
+    },
+    "qualified": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "changed_files": [
+    "private/160f/cedrusc_batch.c"
+  ],
+  "descriptor_unchanged": true,
+  "shared_assembly_unchanged": true,
+  "change": "Cache seed/address words during full four-chain leaf rounds; update hash byte and value words.",
+  "draft_origin": {
+    "status": "DRAFT_COMPILED_NOT_VERIFIED",
+    "source": "/Users/bytedance/dev/PQForge/vendor/ngcc-opt-aarch64/sign-03/private/160f/cedrusc_batch.c",
+    "source_sha256": "4b6b8b76de6cecf53874cd87fd4576f143158f56e1041d7c2e63e9158893fdcb",
+    "kernel_sha256": "93b8b592e2b3f85fa45c8ea623baa557b9008027bbf88a3f206fa18569f581d1",
+    "parameter_header": "/Users/bytedance/dev/PQForge/vendor/ngcc/sign-03/Implementations/Reference_Implementation/CEDRUSC-160f/params/params-cedrusc-sm3-160f.h",
+    "parameter_header_sha256": "6f0f19f9017e43af5d25d824f165e2f8b06ee26c4ef757b6e6b5dd8309210ec0",
+    "descriptor_unchanged": true,
+    "shared_assembly_unchanged": true,
+    "shape_compile_tag": "shape-compile-resumed",
+    "initial_shape_attempt_preserved": true,
+    "changed_scope": "Cache seed/address word layout for full four-chain leaf steps; update the hash byte and value words. Public batches, PRF and partial scheduling retain installed paths.",
+    "prerequisite": "Independent cached-kernel guards/aliases and captured full leaves, exact installed source, full API/KAT, three-way timing, parent/main and prior raw gates."
+  }
+}

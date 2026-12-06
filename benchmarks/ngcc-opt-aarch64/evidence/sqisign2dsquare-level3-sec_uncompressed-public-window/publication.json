@@ -1,0 +1,672 @@
+{
+  "candidate_id": "sign-25",
+  "parameter": "SQISign2Dsquare-Level3-sec_uncompressed",
+  "decision": "PROMOTE",
+  "workflow": "sqisquare-public-window",
+  "state": "RELEASED",
+  "statistics": {
+    "wall": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 20787.038433333335,
+          "median_us": 19680.9585,
+          "p95_us": 27468.789699999998,
+          "stdev_us": 3290.8262498393074,
+          "min_us": 17369.333,
+          "max_us": 31389.333
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 115711.92037777779,
+          "median_us": 114512.7085,
+          "p95_us": 126139.26264999999,
+          "stdev_us": 7024.556879250696,
+          "min_us": 104632.583,
+          "max_us": 137172.75
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 23034.57038888889,
+          "median_us": 22886.3335,
+          "p95_us": 23530.739550000002,
+          "stdev_us": 636.6729620035511,
+          "min_us": 22557.125,
+          "max_us": 28001.5
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 159533.5292,
+          "median_us": 158936.1875,
+          "p95_us": 170650.6368,
+          "stdev_us": 6887.838109069863,
+          "min_us": 146584.417,
+          "max_us": 183789.792
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 20530.65932222222,
+          "median_us": 19449.542,
+          "p95_us": 27329.83545,
+          "stdev_us": 3318.580920829398,
+          "min_us": 17226.542,
+          "max_us": 31091.75
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 113594.9731111111,
+          "median_us": 112144.0205,
+          "p95_us": 124354.73575,
+          "stdev_us": 6676.221691785811,
+          "min_us": 103494.542,
+          "max_us": 129362.791
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 22574.068055555555,
+          "median_us": 22322.271,
+          "p95_us": 23066.842149999997,
+          "stdev_us": 1730.4877770500314,
+          "min_us": 21978.0,
+          "max_us": 38556.25
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 156699.7004888889,
+          "median_us": 156215.479,
+          "p95_us": 167591.26105,
+          "stdev_us": 6383.051719987727,
+          "min_us": 144230.875,
+          "max_us": 170321.832
+        }
+      },
+      "current": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 20839.320344444448,
+          "median_us": 19995.4375,
+          "p95_us": 27526.0728,
+          "stdev_us": 3310.973624508075,
+          "min_us": 17527.458,
+          "max_us": 31166.917
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 115911.8389,
+          "median_us": 114208.729,
+          "p95_us": 128106.45814999999,
+          "stdev_us": 7820.334327260481,
+          "min_us": 105472.292,
+          "max_us": 148673.916
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 22931.546733333333,
+          "median_us": 22908.4585,
+          "p95_us": 23291.12705,
+          "stdev_us": 248.77671565937428,
+          "min_us": 22224.5,
+          "max_us": 23953.542
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 159682.70597777778,
+          "median_us": 158987.6875,
+          "p95_us": 170486.6125,
+          "stdev_us": 7722.559395734179,
+          "min_us": 147364.833,
+          "max_us": 194070.957
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 1.7763217082463312,
+        "median": 1.7118244389749293
+      },
+      "incremental_reduction_percent": {
+        "mean": 1.8680830028669604,
+        "median": 1.7436623826609265
+      }
+    },
+    "cpu": {
+      "installed": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 20756.822222222225,
+          "median_us": 19666.0,
+          "p95_us": 27410.85,
+          "stdev_us": 3282.2154979192824,
+          "min_us": 17338.0,
+          "max_us": 31332.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 115422.88888888889,
+          "median_us": 114089.5,
+          "p95_us": 125956.0,
+          "stdev_us": 6826.840620954916,
+          "min_us": 104397.0,
+          "max_us": 131429.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 22982.71111111111,
+          "median_us": 22857.0,
+          "p95_us": 23471.85,
+          "stdev_us": 571.2429429543582,
+          "min_us": 22526.0,
+          "max_us": 27471.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 159162.4222222222,
+          "median_us": 158680.0,
+          "p95_us": 170366.65,
+          "stdev_us": 6630.999812724665,
+          "min_us": 146454.0,
+          "max_us": 176835.0
+        }
+      },
+      "candidate": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 20494.63333333333,
+          "median_us": 19427.0,
+          "p95_us": 27311.65,
+          "stdev_us": 3309.0203120927945,
+          "min_us": 17199.0,
+          "max_us": 31043.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 113393.37777777777,
+          "median_us": 111995.5,
+          "p95_us": 124133.65,
+          "stdev_us": 6643.886416068007,
+          "min_us": 103313.0,
+          "max_us": 129183.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 22491.68888888889,
+          "median_us": 22285.5,
+          "p95_us": 23012.25,
+          "stdev_us": 1365.5703639784658,
+          "min_us": 21966.0,
+          "max_us": 35016.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 156379.7,
+          "median_us": 155996.0,
+          "p95_us": 167387.9,
+          "stdev_us": 6296.141735355502,
+          "min_us": 144011.0,
+          "max_us": 170056.0
+        }
+      },
+      "current": {
+        "keygen": {
+          "samples": 90,
+          "mean_us": 20734.466666666667,
+          "median_us": 19892.0,
+          "p95_us": 27491.45,
+          "stdev_us": 3281.149867642833,
+          "min_us": 17511.0,
+          "max_us": 31123.0
+        },
+        "sign": {
+          "samples": 90,
+          "mean_us": 115655.11111111111,
+          "median_us": 113974.0,
+          "p95_us": 127905.94999999998,
+          "stdev_us": 7622.611536684852,
+          "min_us": 105371.0,
+          "max_us": 145987.0
+        },
+        "verify": {
+          "samples": 90,
+          "mean_us": 22895.222222222223,
+          "median_us": 22876.0,
+          "p95_us": 23244.05,
+          "stdev_us": 242.5491391324295,
+          "min_us": 22223.0,
+          "max_us": 23916.0
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 159284.8,
+          "median_us": 158779.0,
+          "p95_us": 170247.35,
+          "stdev_us": 7254.582860261815,
+          "min_us": 147132.0,
+          "max_us": 189088.0
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 1.7483537780902614,
+        "median": 1.6914544996218805
+      },
+      "incremental_reduction_percent": {
+        "mean": 1.8238400650909425,
+        "median": 1.7527506786161884
+      }
+    }
+  },
+  "replaced_rows": [
+    {
+      "category": "sign",
+      "candidate_id": "sign-25",
+      "algorithm": "SQIsign2D2",
+      "parameter": "SQISign2Dsquare-Level3-sec_uncompressed",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "keygen",
+      "samples": "90",
+      "mean_us": "20587.281967",
+      "median_us": "19576.166500",
+      "p95_us": "27291.266700",
+      "stdev_us": "3259.071584",
+      "min_us": "17142.709000",
+      "max_us": "31092.375000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-25",
+      "algorithm": "SQIsign2D2",
+      "parameter": "SQISign2Dsquare-Level3-sec_uncompressed",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "sign",
+      "samples": "90",
+      "mean_us": "115007.261522",
+      "median_us": "114495.708000",
+      "p95_us": "127901.691850",
+      "stdev_us": "7222.213829",
+      "min_us": "104261.125000",
+      "max_us": "135446.959000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-25",
+      "algorithm": "SQIsign2D2",
+      "parameter": "SQISign2Dsquare-Level3-sec_uncompressed",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "verify",
+      "samples": "90",
+      "mean_us": "23187.520367",
+      "median_us": "22699.229500",
+      "p95_us": "23193.312500",
+      "stdev_us": "3082.975233",
+      "min_us": "21856.500000",
+      "max_us": "47338.500000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-25",
+      "algorithm": "SQIsign2D2",
+      "parameter": "SQISign2Dsquare-Level3-sec_uncompressed",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "158782.063856",
+      "median_us": "157243.771000",
+      "p95_us": "170578.939950",
+      "stdev_us": "7940.181666",
+      "min_us": "144857.583000",
+      "max_us": "185380.125000"
+    }
+  ],
+  "descriptor_projection": {
+    "status": "PASS",
+    "selected_profile": "SQISign2Dsquare-Level3-sec_uncompressed",
+    "preserved_other_profiles": [
+      "SQISign2Dsquare-Level2-sec_compressed",
+      "SQISign2Dsquare-Level3-eff_uncompressed"
+    ],
+    "other_profile_publications": {
+      "SQISign2Dsquare-Level2-sec_compressed": "/Users/bytedance/dev/PQForge/benchmarks/ngcc-opt-aarch64/evidence/sqisign2dsquare-level2-sec_compressed-public-window/publication.json",
+      "SQISign2Dsquare-Level3-eff_uncompressed": "/Users/bytedance/dev/PQForge/benchmarks/ngcc-opt-aarch64/evidence/sqisign2dsquare-level3-eff_uncompressed-public-window/publication.json"
+    },
+    "published_config": {
+      "schema": 1,
+      "id": "sign-25",
+      "parameters": [
+        "SQISign2Dsquare-Level1-eff_uncompressed",
+        "SQISign2Dsquare-Level1-eff_compressed",
+        "SQISign2Dsquare-Level1-sec_uncompressed",
+        "SQISign2Dsquare-Level1-sec_compressed",
+        "SQISign2Dsquare-Level2-eff_uncompressed",
+        "SQISign2Dsquare-Level2-eff_compressed",
+        "SQISign2Dsquare-Level2-sec_uncompressed",
+        "SQISign2Dsquare-Level2-sec_compressed",
+        "SQISign2Dsquare-Level3-eff_uncompressed",
+        "SQISign2Dsquare-Level3-eff_compressed",
+        "SQISign2Dsquare-Level3-sec_uncompressed",
+        "SQISign2Dsquare-Level3-sec_compressed",
+        "SQISign2Dsquare-Level5-eff_uncompressed",
+        "SQISign2Dsquare-Level5-eff_compressed",
+        "SQISign2Dsquare-Level5-sec_uncompressed",
+        "SQISign2Dsquare-Level5-sec_compressed"
+      ],
+      "required_features": [
+        "FEAT_SHA3"
+      ],
+      "assembly": [
+        "asm/sm3.S"
+      ],
+      "overrides": {
+        "SQISign2Dsquare-Level1-eff_uncompressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level1-eff_uncompressed/auxfunc.c": "glue/SQISign2Dsquare-Level1-eff_uncompressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level1-eff_uncompressed/drng.c": "glue/SQISign2Dsquare-Level1-eff_uncompressed/drng.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level1-eff_compressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level1-eff_compressed/auxfunc.c": "glue/SQISign2Dsquare-Level1-eff_compressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level1-eff_compressed/drng.c": "glue/SQISign2Dsquare-Level1-eff_compressed/drng.c",
+            "src/SQISign2Dsquare-Level1-eff_compressed/fp.c": "glue/SQISign2Dsquare-Level1-eff_compressed/fp.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level1-sec_uncompressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level1-sec_uncompressed/auxfunc.c": "glue/SQISign2Dsquare-Level1-sec_uncompressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level1-sec_uncompressed/drng.c": "glue/SQISign2Dsquare-Level1-sec_uncompressed/drng.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level1-sec_compressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level1-sec_compressed/auxfunc.c": "glue/SQISign2Dsquare-Level1-sec_compressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level1-sec_compressed/drng.c": "glue/SQISign2Dsquare-Level1-sec_compressed/drng.c",
+            "src/SQISign2Dsquare-Level1-sec_compressed/fp.c": "glue/SQISign2Dsquare-Level1-sec_compressed/fp.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level2-eff_uncompressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level2-eff_uncompressed/auxfunc.c": "glue/SQISign2Dsquare-Level2-eff_uncompressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level2-eff_uncompressed/drng.c": "glue/SQISign2Dsquare-Level2-eff_uncompressed/drng.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level2-eff_compressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level2-eff_compressed/auxfunc.c": "glue/SQISign2Dsquare-Level2-eff_compressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level2-eff_compressed/drng.c": "glue/SQISign2Dsquare-Level2-eff_compressed/drng.c",
+            "src/SQISign2Dsquare-Level2-eff_compressed/fp.c": "glue/SQISign2Dsquare-Level2-eff_compressed/fp.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level2-sec_uncompressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level2-sec_uncompressed/auxfunc.c": "glue/SQISign2Dsquare-Level2-sec_uncompressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level2-sec_uncompressed/drng.c": "glue/SQISign2Dsquare-Level2-sec_uncompressed/drng.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level2-sec_compressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level2-sec_compressed/auxfunc.c": "glue/SQISign2Dsquare-Level2-sec_compressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level2-sec_compressed/drng.c": "glue/SQISign2Dsquare-Level2-sec_compressed/drng.c",
+            "src/SQISign2Dsquare-Level2-sec_compressed/fp.c": "glue/SQISign2Dsquare-Level2-sec_compressed/fp.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level3-eff_uncompressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level3-eff_uncompressed/auxfunc.c": "glue/SQISign2Dsquare-Level3-eff_uncompressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level3-eff_uncompressed/drng.c": "glue/SQISign2Dsquare-Level3-eff_uncompressed/drng.c",
+            "src/SQISign2Dsquare-Level3-eff_uncompressed/fp.c": "glue/SQISign2Dsquare-Level3-eff_uncompressed/fp.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level3-eff_compressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level3-eff_compressed/auxfunc.c": "glue/SQISign2Dsquare-Level3-eff_compressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level3-eff_compressed/drng.c": "glue/SQISign2Dsquare-Level3-eff_compressed/drng.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level3-sec_uncompressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level3-sec_uncompressed/auxfunc.c": "glue/SQISign2Dsquare-Level3-sec_uncompressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level3-sec_uncompressed/drng.c": "glue/SQISign2Dsquare-Level3-sec_uncompressed/drng.c",
+            "src/SQISign2Dsquare-Level3-sec_uncompressed/fp.c": "glue/SQISign2Dsquare-Level3-sec_uncompressed/fp.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level3-sec_compressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level3-sec_compressed/auxfunc.c": "glue/SQISign2Dsquare-Level3-sec_compressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level3-sec_compressed/drng.c": "glue/SQISign2Dsquare-Level3-sec_compressed/drng.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level5-eff_uncompressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level5-eff_uncompressed/auxfunc.c": "glue/SQISign2Dsquare-Level5-eff_uncompressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level5-eff_uncompressed/drng.c": "glue/SQISign2Dsquare-Level5-eff_uncompressed/drng.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level5-eff_compressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level5-eff_compressed/auxfunc.c": "glue/SQISign2Dsquare-Level5-eff_compressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level5-eff_compressed/drng.c": "glue/SQISign2Dsquare-Level5-eff_compressed/drng.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level5-sec_uncompressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level5-sec_uncompressed/auxfunc.c": "glue/SQISign2Dsquare-Level5-sec_uncompressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level5-sec_uncompressed/drng.c": "glue/SQISign2Dsquare-Level5-sec_uncompressed/drng.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        },
+        "SQISign2Dsquare-Level5-sec_compressed": {
+          "replace": {
+            "src/SQISign2Dsquare-Level5-sec_compressed/auxfunc.c": "glue/SQISign2Dsquare-Level5-sec_compressed/auxfunc.c",
+            "src/SQISign2Dsquare-Level5-sec_compressed/drng.c": "glue/SQISign2Dsquare-Level5-sec_compressed/drng.c"
+          },
+          "add": [],
+          "include_dirs": [],
+          "defines": []
+        }
+      }
+    },
+    "selected_profile_entry_equal": true
+  },
+  "accepted_source_inputs_sha256": {
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-sec_uncompressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/aux_helpers.inc": "9ab314c3f3a0259d1a3ce409f9ad57f527a66911541c1f31a1e4f8d231864137",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/xof.h": "55b4f18b8b4c984f099a90564c398cb4cd9b14417b264a5ef7bd4b124240ce4d",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-sec_uncompressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/drng_helpers.inc": "366cf4df63c826ce5c3de9c0bd7a86c0ebdffa474d7e8b890cbaf8e586f765e9",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/drng_batch.h": "58d277735af823082cd137129e5d184e32a68ace1afc858dea8755e495fe65b6",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-sec_uncompressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-sec_uncompressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-sec_compressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-sec_compressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-sec_compressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-sec_compressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-sec_compressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-sec_compressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-sec_compressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-sec_compressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-eff_uncompressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-eff_uncompressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-eff_uncompressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-eff_uncompressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-sec_compressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-sec_compressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-sec_compressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-sec_compressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-sec_compressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-sec_compressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-sec_compressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-sec_compressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-sec_compressed/fp.c": "89b87b937bf54954a937dab2d5e3c1b591063f9abdc4d2dc14c29365ceb40b33",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-sec_uncompressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-sec_uncompressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-sec_uncompressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-sec_uncompressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-sec_uncompressed/fp.c": "89b87b937bf54954a937dab2d5e3c1b591063f9abdc4d2dc14c29365ceb40b33",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-eff_uncompressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-eff_uncompressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-eff_uncompressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-eff_uncompressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-eff_uncompressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-eff_uncompressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-eff_uncompressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-eff_uncompressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-eff_compressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-eff_compressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-eff_compressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-eff_compressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-eff_compressed/fp.c": "89b87b937bf54954a937dab2d5e3c1b591063f9abdc4d2dc14c29365ceb40b33",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-eff_uncompressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-eff_uncompressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-eff_uncompressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-eff_uncompressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-sec_uncompressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-sec_uncompressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-sec_uncompressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level1-sec_uncompressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-eff_compressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-eff_compressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-eff_compressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-eff_compressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-eff_compressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-eff_compressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-eff_compressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-eff_compressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level2-eff_compressed/fp.c": "a0569072767f6c48bc2a099e011e2429bc7fc058fc7734117c8d862f85eefbc7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-sec_uncompressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-sec_uncompressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-sec_uncompressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-sec_uncompressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-eff_compressed/auxfunc.c": "0655fc891d626200b916f6f9fc68564979bcfb1a9673408b37d861260e8f0e4f",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-eff_compressed/drng.c": "07411cc9b919d3d3fe6f14da113a938d6948f967dfa740614d8193f9b49a5e74",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-eff_compressed/drng.h": "d758aa7f5618bb781960fb7193b536897a09b1fdd7acca5ad8a45495d0e147a7",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level5-eff_compressed/auxfunc.h": "39986e91d9af503eafb568b0c18e50eb9ab5fceca140ddd26924343a09284e74",
+    "vendor/ngcc-opt-aarch64/sign-25/asm/sm3.S": "6d768d5f6b6fe50e46f87d33c4946bc33226d0b9bd5c4369399cb1fe1d59f1f1",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/kernel.inc": "2a7f3897a7ee59e9355281014643a3edfb3f94fa70ff0f402e78edab13ac96b3",
+    "vendor/ngcc-opt-aarch64/_shared/sm3/ring.inc": "53883bc51af4241f1e32e2becde8f6e0e6ad2ec4405d4a034a9e9ca395507e96",
+    "vendor/ngcc-opt-aarch64/sign-25/implementation.json": "90e5a967f29f1464471e951027f402702c6e72fa6a0322b83249683347eab83d"
+  },
+  "comparison_scope": "\u53c2\u8003\u5b9e\u73b0\u2192\u5f53\u524d\u4f18\u5316\u5b9e\u73b0\uff08\u540c\u6279\u6d4b\u91cf\uff09",
+  "incremental_comparison_scope": "\u51bb\u7ed3\u7684\u5df2\u4f18\u5316\u5b9e\u73b0\u2192\u65b0\u4f18\u5316\u5b9e\u73b0\uff08\u540c\u6279\u6d4b\u91cf\uff0c3\u00d730\u6837\u672c\uff09",
+  "cache_only_identities": {
+    "/Users/bytedance/Library/Caches/pqforge/bundled-delivery-verification-20261202/modules/sign-25/lib/libSQISign2Dsquare-Level3-sec_uncompressed.so": "373b5317ef10b9c9acab5163948e1ac13289ad3b0fc5ca85d663bc108832ba0e",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-25/modules/sign-25/lib/libSQISign2Dsquare-Level3-sec_uncompressed.so": "e0bbbe380f1a49e6c8089e4acf3c2d2fb47cc05e2a77d44b1832edd7af3ba5f2"
+  },
+  "staged_source_sha256": {
+    "vendor/ngcc-opt-aarch64/sign-25/implementation.json": "fc83da0fdeb54fca99d7c63a148c31ce476878e59f13e5358f96e4b233b29e35",
+    "vendor/ngcc-opt-aarch64/sign-25/glue/SQISign2Dsquare-Level3-sec_uncompressed/fp.c": "89b87b937bf54954a937dab2d5e3c1b591063f9abdc4d2dc14c29365ceb40b33"
+  },
+  "rows": [
+    {
+      "category": "sign",
+      "candidate_id": "sign-25",
+      "algorithm": "SQIsign2D2",
+      "parameter": "SQISign2Dsquare-Level3-sec_uncompressed",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "keygen",
+      "samples": "90",
+      "mean_us": "20530.659322",
+      "median_us": "19449.542000",
+      "p95_us": "27329.835450",
+      "stdev_us": "3318.580921",
+      "min_us": "17226.542000",
+      "max_us": "31091.750000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-25",
+      "algorithm": "SQIsign2D2",
+      "parameter": "SQISign2Dsquare-Level3-sec_uncompressed",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "sign",
+      "samples": "90",
+      "mean_us": "113594.973111",
+      "median_us": "112144.020500",
+      "p95_us": "124354.735750",
+      "stdev_us": "6676.221692",
+      "min_us": "103494.542000",
+      "max_us": "129362.791000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-25",
+      "algorithm": "SQIsign2D2",
+      "parameter": "SQISign2Dsquare-Level3-sec_uncompressed",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "verify",
+      "samples": "90",
+      "mean_us": "22574.068056",
+      "median_us": "22322.271000",
+      "p95_us": "23066.842150",
+      "stdev_us": "1730.487777",
+      "min_us": "21978.000000",
+      "max_us": "38556.250000"
+    },
+    {
+      "category": "sign",
+      "candidate_id": "sign-25",
+      "algorithm": "SQIsign2D2",
+      "parameter": "SQISign2Dsquare-Level3-sec_uncompressed",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "156699.700489",
+      "median_us": "156215.479000",
+      "p95_us": "167591.261050",
+      "stdev_us": "6383.051720",
+      "min_us": "144230.875000",
+      "max_us": "170321.832000"
+    }
+  ],
+  "source_table_sha256": "437a665cbd4efb1aaae74285ed2d8c1cb7e47dfb75c907f4260a27ef9360dbee",
+  "published_table_sha256": "dd8929e93ef932c9284fc101536e1697eeb112089164d2fcc828e5124d4e7898"
+}

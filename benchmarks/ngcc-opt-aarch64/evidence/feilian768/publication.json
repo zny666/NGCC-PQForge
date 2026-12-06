@@ -1,0 +1,204 @@
+{
+  "candidate_id": "hash-10",
+  "parameter": "FEILIAN768",
+  "decision": "PROMOTE",
+  "rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-10",
+      "algorithm": "FEILIAN",
+      "parameter": "FEILIAN768",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.189715",
+      "median_us": "0.186363",
+      "p95_us": "0.209138",
+      "stdev_us": "0.015484",
+      "min_us": "0.183758",
+      "max_us": "0.319824"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-10",
+      "algorithm": "FEILIAN",
+      "parameter": "FEILIAN768",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.189715",
+      "median_us": "0.186363",
+      "p95_us": "0.209138",
+      "stdev_us": "0.015484",
+      "min_us": "0.183758",
+      "max_us": "0.319824"
+    }
+  ],
+  "statistics": {
+    "wall": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.203564453125,
+          "median_us": 0.199380859375,
+          "p95_us": 0.20725839843750002,
+          "stdev_us": 0.02831728345052826,
+          "min_us": 0.1935234375,
+          "max_us": 0.46061328125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.203564453125,
+          "median_us": 0.199380859375,
+          "p95_us": 0.20725839843750002,
+          "stdev_us": 0.02831728345052826,
+          "min_us": 0.1935234375,
+          "max_us": 0.46061328125
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.1897154079861111,
+          "median_us": 0.18636328125,
+          "p95_us": 0.20913828124999997,
+          "stdev_us": 0.015483883113128451,
+          "min_us": 0.1837578125,
+          "max_us": 0.31982421875
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.1897154079861111,
+          "median_us": 0.18636328125,
+          "p95_us": 0.20913828124999997,
+          "stdev_us": 0.015483883113128451,
+          "min_us": 0.1837578125,
+          "max_us": 0.31982421875
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 6.803272833879692,
+        "median": 6.529000911023375
+      }
+    },
+    "cpu": {
+      "installed": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.20407986111111112,
+          "median_us": 0.203125,
+          "p95_us": 0.2109375,
+          "stdev_us": 0.008828569935231846,
+          "min_us": 0.1953125,
+          "max_us": 0.26953125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.20407986111111112,
+          "median_us": 0.203125,
+          "p95_us": 0.2109375,
+          "stdev_us": 0.008828569935231846,
+          "min_us": 0.1953125,
+          "max_us": 0.26953125
+        }
+      },
+      "candidate": {
+        "hash": {
+          "samples": 90,
+          "mean_us": 0.19131944444444446,
+          "median_us": 0.19140625,
+          "p95_us": 0.203125,
+          "stdev_us": 0.0068533843314549136,
+          "min_us": 0.18359375,
+          "max_us": 0.23828125
+        },
+        "end_to_end": {
+          "samples": 90,
+          "mean_us": 0.19131944444444446,
+          "median_us": 0.19140625,
+          "p95_us": 0.203125,
+          "stdev_us": 0.0068533843314549136,
+          "min_us": 0.18359375,
+          "max_us": 0.23828125
+        }
+      },
+      "e2e_reduction_percent": {
+        "mean": 6.252658443215653,
+        "median": 5.769230769230771
+      }
+    }
+  },
+  "source_table_sha256": "145bb49b1c4947dfbf933719963d070b0e6012811842d01a467e08a1de796e3e",
+  "published_table_sha256": "cd3d1e4b167f7b92c03aac631543f9b9cf9d401797e45ddf5d3a85ee836d74f0",
+  "preserved_rows": 2110,
+  "replaced_rows": [
+    {
+      "category": "hash",
+      "candidate_id": "hash-10",
+      "algorithm": "FEILIAN",
+      "parameter": "FEILIAN768",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "hash",
+      "samples": "90",
+      "mean_us": "0.475033",
+      "median_us": "0.458000",
+      "p95_us": "0.754650",
+      "stdev_us": "0.141885",
+      "min_us": "0.250000",
+      "max_us": "1.084000"
+    },
+    {
+      "category": "hash",
+      "candidate_id": "hash-10",
+      "algorithm": "FEILIAN",
+      "parameter": "FEILIAN768",
+      "backend": "AArch64_Assembly",
+      "api": "reference",
+      "operation": "end_to_end",
+      "samples": "90",
+      "mean_us": "0.475033",
+      "median_us": "0.458000",
+      "p95_us": "0.754650",
+      "stdev_us": "0.141885",
+      "min_us": "0.250000",
+      "max_us": "1.084000"
+    }
+  ],
+  "cache_only_identities": {
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/installed/project/vendor/ngcc-opt-aarch64/hash-10/.DS_Store": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/installed/project/vendor/ngcc-opt-aarch64/hash-10/asm/.DS_Store": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/installed/project/vendor/ngcc-opt-aarch64/hash-10/config/.DS_Store": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/installed/project/vendor/ngcc-opt-aarch64/hash-10/tests/.DS_Store": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/installed/project/vendor/ngcc-opt-aarch64/hash-10/glue/FEILIAN512/.DS_Store": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/installed/project/vendor/ngcc-opt-aarch64/hash-10/glue/FEILIAN1024/.DS_Store": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/installed/project/vendor/ngcc-opt-aarch64/hash-10/glue/FEILIAN768/.DS_Store": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/installed/prefix/lib/pqforge/modules/hash-10/lib/libFEILIAN768.so": "219b53c449c1ff0ab3a69d831e4808e0f0cf588c6aac19d0322301877b7a14f9",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/candidate/build/modules/hash-10/lib/libFEILIAN768.so": "b5796cacc1e0e40ef99a2195904885895ef521b94e96bcb3bc161b1ca851c6eb",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/timing-runner": "f48643851b8e52b472ac9b1b9c4d9e8ad7d05c3fc97529642877efa06936272d",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/feilian768-breadth-r22/installed/cmake/lib/libpqforge.0.2.0.dylib": "26ac2af21361068523b4a2e0ea15fc1c0e184d39054f14d3d83dc4354d9db5b8"
+  },
+  "comparison_scope": "\u53c2\u8003\u5b9e\u73b0\u2192\u5f53\u524d\u4f18\u5316\u5b9e\u73b0\uff08\u540c\u6279\u6d4b\u91cf\uff09",
+  "accepted_source_inputs_sha256": {
+    "vendor/ngcc-opt-aarch64/hash-10/glue/FEILIAN768/CryptHash_AlgorithmInstance.h": "6794993d4891dc96a6f4fb48971d9a3fd55392ab05dea223753e1e65a3674313",
+    "vendor/ngcc-opt-aarch64/hash-10/glue/FEILIAN768/CryptHash_AlgorithmInstance.c": "7cccb7d2a67b472617ed138eb1dbf60e3ac43e7058d0b0a5eb92415fd6874bfb",
+    "vendor/ngcc-opt-aarch64/hash-10/glue/FEILIAN768/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc-opt-aarch64/hash-10/glue/FEILIAN1024/CryptHash_AlgorithmInstance.h": "c014d8ceadd7edc8f3ee2d45507ac4f16f5ad16d5560399bf09238e0edae72f9",
+    "vendor/ngcc-opt-aarch64/hash-10/glue/FEILIAN1024/CryptHash_AlgorithmInstance.c": "de767f9cd51bc8aa72917d6fae2c84d7df93b92a65b18158845b0dfe8c931671",
+    "vendor/ngcc-opt-aarch64/hash-10/glue/FEILIAN1024/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc-opt-aarch64/hash-10/glue/FEILIAN512/CryptHash_AlgorithmInstance.h": "aa66e9634bcfa59b184861b0789e60e9f98c35bb38a0c422d4a2afa5c8372d3b",
+    "vendor/ngcc-opt-aarch64/hash-10/glue/FEILIAN512/CryptHash_AlgorithmInstance.c": "63fbcacde4df7957a5e68197561c841e814e9595ee02c8ce7c239383369128f8",
+    "vendor/ngcc-opt-aarch64/hash-10/glue/FEILIAN512/drng.h": "c4f85a800786e8979bc0cf51ad1f6d474be68d69ae4bc0f8de5df0e0fbe38479",
+    "vendor/ngcc-opt-aarch64/hash-10/asm/permutation.S": "eac9ad47d34b9c37c9607027c40f4cb38eebd8b31fc24f718b969858d4049bfd",
+    "vendor/ngcc-opt-aarch64/hash-10/implementation.json": "10544f4d50c7d859d2ec5ee9c0d069e47411736549ef0a1ca8a33c405dffe0e3"
+  },
+  "unrelated_published_parameter_sources": {
+    "vendor/ngcc-opt-aarch64/hash-10/glue/FEILIAN512/CryptHash_AlgorithmInstance.c": {
+      "trial_sha256": "63fbcacde4df7957a5e68197561c841e814e9595ee02c8ce7c239383369128f8",
+      "workspace_sha256": "229ee27c9ebd90fc0df22a29237c9c806a47c5bff7fc81caa14d20c00dd9458a",
+      "not_a_compiled_dependency": true
+    }
+  }
+}

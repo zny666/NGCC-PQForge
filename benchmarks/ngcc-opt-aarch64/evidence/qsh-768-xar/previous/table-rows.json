@@ -1,0 +1,34 @@
+[
+  {
+    "category": "hash",
+    "candidate_id": "hash-24",
+    "algorithm": "QuantaSylva Hash",
+    "parameter": "QSH-768",
+    "backend": "AArch64_Assembly",
+    "api": "reference",
+    "operation": "hash",
+    "samples": "90",
+    "mean_us": "5.058378",
+    "median_us": "4.479500",
+    "p95_us": "5.587200",
+    "stdev_us": "3.112162",
+    "min_us": "3.917000",
+    "max_us": "32.291000"
+  },
+  {
+    "category": "hash",
+    "candidate_id": "hash-24",
+    "algorithm": "QuantaSylva Hash",
+    "parameter": "QSH-768",
+    "backend": "AArch64_Assembly",
+    "api": "reference",
+    "operation": "end_to_end",
+    "samples": "90",
+    "mean_us": "5.058378",
+    "median_us": "4.479500",
+    "p95_us": "5.587200",
+    "stdev_us": "3.112162",
+    "min_us": "3.917000",
+    "max_us": "32.291000"
+  }
+]

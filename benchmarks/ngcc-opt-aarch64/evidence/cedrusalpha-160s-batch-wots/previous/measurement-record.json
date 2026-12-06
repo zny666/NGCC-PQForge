@@ -1,0 +1,115 @@
+{
+  "source": "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/sign-04/results.json",
+  "source_sha256": "22e6bf2206dd0211c2f3e6d1673ab4fdef24ccc0d30234c306c9a51ad60b307a",
+  "record": {
+    "id": "sign-04",
+    "parameter": "CEDRUSALPHA-160s",
+    "module": "sign-04/lib/libCEDRUSALPHA-160s.so",
+    "hash_repetitions": 1,
+    "baseline_sha256": "fcbe3e57b956846969788e6a697d3576b47824199a43c96956aa6d2b66e35862",
+    "optimized_sha256": "0e348dc05fc1cbf3bf72edfe0fe7432ad3d92808ff164f48794557cde5d4c674",
+    "status": "below_target",
+    "records": [
+      {
+        "kind": "baseline",
+        "batch": 0,
+        "raw": "sign-04/CEDRUSALPHA-160s/baseline-0.json",
+        "sha256": "d30cbd99046a398e45dd40981c4aa78f04ba326ece8e6b1daf04b149b5b9aea2",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "optimized",
+        "batch": 0,
+        "raw": "sign-04/CEDRUSALPHA-160s/optimized-0.json",
+        "sha256": "b1d923ce418641f415b055c6a32730b10ddeaebe5074d9c0ed8811af9219f7fd",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "summary": [
+      {
+        "operation": "keygen",
+        "samples": 5,
+        "baseline_wall_median_ns": 62059375.0,
+        "optimized_wall_median_ns": 61040834.0,
+        "baseline_wall_mean_ns": 63476158.2,
+        "optimized_wall_mean_ns": 61243050.2,
+        "wall_speedup": 1.0166862235204717,
+        "baseline_cpu_median_ns": 62060000.0,
+        "optimized_cpu_median_ns": 61042000.0,
+        "baseline_cpu_mean_ns": 63473800.0,
+        "optimized_cpu_mean_ns": 61242000.0,
+        "cpu_speedup": 1.0166770420366305,
+        "performance_status": "below_target"
+      },
+      {
+        "operation": "sign",
+        "samples": 5,
+        "baseline_wall_median_ns": 926363334.0,
+        "optimized_wall_median_ns": 943578084.0,
+        "baseline_wall_mean_ns": 932433641.8,
+        "optimized_wall_mean_ns": 940654516.6,
+        "wall_speedup": 0.9817558819011316,
+        "baseline_cpu_median_ns": 925724000.0,
+        "optimized_cpu_median_ns": 943448000.0,
+        "baseline_cpu_mean_ns": 931986400.0,
+        "optimized_cpu_mean_ns": 940343600.0,
+        "cpu_speedup": 0.981213590998126,
+        "performance_status": "below_target"
+      },
+      {
+        "operation": "verify",
+        "samples": 5,
+        "baseline_wall_median_ns": 2277958.0,
+        "optimized_wall_median_ns": 2249792.0,
+        "baseline_wall_mean_ns": 2282158.4,
+        "optimized_wall_mean_ns": 2248691.8,
+        "wall_speedup": 1.0125193795693113,
+        "baseline_cpu_median_ns": 2278000.0,
+        "optimized_cpu_median_ns": 2250000.0,
+        "baseline_cpu_mean_ns": 2282200.0,
+        "optimized_cpu_mean_ns": 2249200.0,
+        "cpu_speedup": 1.0124444444444445,
+        "performance_status": "below_target"
+      },
+      {
+        "operation": "end_to_end",
+        "samples": 5,
+        "baseline_wall_median_ns": 994445167.0,
+        "optimized_wall_median_ns": 1006427460.0,
+        "baseline_wall_mean_ns": 998191958.4,
+        "optimized_wall_mean_ns": 1004146258.6,
+        "wall_speedup": 0.9880942308549491,
+        "baseline_cpu_median_ns": 993097000.0,
+        "optimized_cpu_median_ns": 1006299000.0,
+        "baseline_cpu_mean_ns": 997742400.0,
+        "optimized_cpu_mean_ns": 1003834800.0,
+        "cpu_speedup": 0.986880638855847,
+        "performance_status": "below_target"
+      }
+    ],
+    "kat": {
+      "status": "pass",
+      "exit_code": 0,
+      "command": [
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/ngcc_kat",
+        "--out-dir",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/qualified-all/sign-04/sign-04/CEDRUSALPHA-160s/kat-generated",
+        "--kat-dir",
+        "Test_Vectors",
+        "--kat-sha",
+        "kat.sha256",
+        "--label",
+        "CEDRUSALPHA-160s",
+        "--timeout",
+        "0",
+        "/Users/bytedance/Library/Caches/pqforge-arm-optimization/repo-compat/build-unverified/sign-04/modules/sign-04/lib/libCEDRUSALPHA-160s.so"
+      ],
+      "log_sha256": "c71f5b3488191a98ea83563e813dc857215e8c2724c23037ddb977c4fa1fdbd7",
+      "harness_sha256": "a8640e3da855adceb1ff824b6e1fc5be49339da4929a665d6bde6f723013e870",
+      "generated_sha256": {
+        "KAT_SIG_CEDRUSALPHA-160s.txt": "34438d79065e395dfc87346d0eaa1e9af75dc3308de8ddb528d91376ddc91362"
+      }
+    },
+    "qualified": false
+  }
+}
