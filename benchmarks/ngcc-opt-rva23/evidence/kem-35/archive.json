@@ -208,6 +208,65 @@
    "covers": "AES x5 (zvkned hardware CTR upgrade)",
    "cache": "~/pqforge-evidence-cache/rva23/scloud-plus-aeshw1/",
    "board": "k3-p212:~/pqf-rva23-archive/scloud-plus-aeshw1/"
+  },
+  {
+   "schema": 1,
+   "archive": "evidence.tar.gz",
+   "sha256": "ab000ec12c6a6e18024ac551097a428b9c7e3e6d023cad57bc183b08bbdfde2e",
+   "bytes": 4502677,
+   "members": 188,
+   "manifest_sha256": "68c72ac511e5f6cad45821b7bb3d111aa3a83953ab6202b65f6648efe375ff67",
+   "qualified": 0,
+   "results": [
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-128-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 1.3524478671131985,
+     "cpu_speedup": 1.3525323265595295,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-192-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 1.227723840180734,
+     "cpu_speedup": 1.2282770253339612,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-256-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 1.1478224025316741,
+     "cpu_speedup": 1.1480730233933023,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-384-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 1.0976902316818387,
+     "cpu_speedup": 1.0977925806342728,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-512-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 1.0772280834073322,
+     "cpu_speedup": 1.0774208598694348,
+     "run": 0
+    }
+   ],
+   "covers": "SHAKE x5 (word-access squeeze/absorb + RVV matrix; below_target)",
+   "cache": "~/pqforge-evidence-cache/rva23/scloud-plus-shake1/",
+   "board": "k3-p212:~/pqf-rva23-archive/scloud-plus-shake1/"
   }
  ]
 }

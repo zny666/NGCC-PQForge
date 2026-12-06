@@ -10,6 +10,7 @@ other purposes.
 */
 
 #include <string.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include "drng.h"
@@ -81,24 +82,27 @@ static void sm3_bit(const unsigned char *msg, unsigned long long msg_bitlen, uns
     block[remain >> 3] &= ((0xFF00 >> (remain & 0x7)) & 0xFF);
     block[remain >> 3] |= (1 << (7 - (remain & 0x7)));
     /***************************Padding****************************/
-    if (remain <= 512 - 65)
-    {
-        memset(block + (remain >> 3) + 1, 0, (512 - remain - 65) >> 3);
-    }
-    else
+    if (remain > 512 - 65)
     {
         memset(block + (remain >> 3) + 1, 0, (512 - remain - 1) >> 3);
         sm3_bit_compress(digest, block, 1);
         memset(block, 0, 64 - 8);
     }
-    PUT32(block + 56, block_num >> 32 << 9);
-    PUT32(block + 60, (block_num << 9) + (remain));
+    {
+        unsigned int hi = __builtin_bswap32((unsigned int)(block_num >> 32 << 9));
+        unsigned int lo = __builtin_bswap32((unsigned int)((block_num << 9) + remain));
+        memcpy(block + 56, &hi, 4);
+        memcpy(block + 60, &lo, 4);
+    }
     /************************Round function************************/
     sm3_bit_compress(digest, block, 1);
     /**********************Output hash value***********************/
     for (int i = 0; i < 8; i++)
     {
-        PUT32(dgst + i * 4, digest[i]);
+        {
+            unsigned int be = __builtin_bswap32(digest[i]);
+            memcpy(dgst + i * 4, &be, 4);
+        }
     }
 }
 
