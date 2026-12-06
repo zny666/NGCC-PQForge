@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 9 个候选、43 个参数、168 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 12 个候选、53 个参数、208 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -29,6 +29,18 @@
 | kem-01 | Aigis-Enc+ | Aigis-enc3 | encaps | 0.392376 | 0.388917 | 90 |
 | kem-01 | Aigis-Enc+ | Aigis-enc3 | end_to_end | 1.175323 | 1.171563 | 90 |
 | kem-01 | Aigis-Enc+ | Aigis-enc3 | keygen | 0.262607 | 0.261625 | 90 |
+| kem-06 | BRA | BRA-128 | decaps | 5.416410 | 5.408854 | 90 |
+| kem-06 | BRA | BRA-128 | encaps | 0.965258 | 0.962896 | 90 |
+| kem-06 | BRA | BRA-128 | end_to_end | 6.910611 | 6.905645 | 90 |
+| kem-06 | BRA | BRA-128 | keygen | 0.528943 | 0.525396 | 90 |
+| kem-06 | BRA | BRA-256 | decaps | 9.183748 | 9.155603 | 90 |
+| kem-06 | BRA | BRA-256 | encaps | 1.673596 | 1.670583 | 90 |
+| kem-06 | BRA | BRA-256 | end_to_end | 11.774748 | 11.746604 | 90 |
+| kem-06 | BRA | BRA-256 | keygen | 0.917405 | 0.913542 | 90 |
+| kem-06 | BRA | BRA-512 | decaps | 17.975794 | 17.966583 | 90 |
+| kem-06 | BRA | BRA-512 | encaps | 2.725558 | 2.724875 | 90 |
+| kem-06 | BRA | BRA-512 | end_to_end | 22.174580 | 22.164520 | 90 |
+| kem-06 | BRA | BRA-512 | keygen | 1.473228 | 1.469459 | 90 |
 | kem-07 | BRQC | BRQC-128 | decaps | 4.916689 | 4.903666 | 90 |
 | kem-07 | BRQC | BRQC-128 | encaps | 1.099417 | 1.096708 | 90 |
 | kem-07 | BRQC | BRQC-128 | end_to_end | 6.591491 | 6.578979 | 90 |
@@ -41,6 +53,18 @@
 | kem-07 | BRQC | BRQC-512 | encaps | 7.496682 | 6.919354 | 90 |
 | kem-07 | BRQC | BRQC-512 | end_to_end | 55.603329 | 53.304188 | 90 |
 | kem-07 | BRQC | BRQC-512 | keygen | 4.657159 | 4.075208 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-128 | decaps | 12.419899 | 12.383584 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-128 | encaps | 3.322472 | 3.307605 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-128 | end_to_end | 17.635980 | 17.608021 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-128 | keygen | 1.893610 | 1.881938 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-256 | decaps | 25.298298 | 25.263437 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-256 | encaps | 6.587038 | 6.591895 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-256 | end_to_end | 36.265031 | 36.236105 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-256 | keygen | 4.379694 | 4.391625 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-512 | decaps | 107.927121 | 107.866270 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-512 | encaps | 28.423058 | 28.407271 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-512 | end_to_end | 156.540287 | 156.482270 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-512 | keygen | 20.190107 | 20.176792 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-128 | decaps | 0.403012 | 0.407896 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-128 | encaps | 0.379500 | 0.383917 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-128 | end_to_end | 1.137950 | 1.156937 | 90 |
@@ -153,6 +177,22 @@
 | kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | encaps | 111.640962 | 110.982104 | 90 |
 | kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | end_to_end | 319.380499 | 317.400187 | 90 |
 | kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | keygen | 96.117209 | 95.579459 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-128 | decaps | 2.149231 | 2.148042 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-128 | encaps | 1.001128 | 1.001125 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-128 | end_to_end | 3.781905 | 3.779146 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-128 | keygen | 0.631546 | 0.629187 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-256 | decaps | 7.267649 | 7.265271 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-256 | encaps | 4.272759 | 4.271562 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-256 | end_to_end | 13.777818 | 13.765896 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-256 | keygen | 2.237410 | 2.226750 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-384 | decaps | 19.816081 | 19.805937 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-384 | encaps | 11.203214 | 11.195979 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-384 | end_to_end | 36.808592 | 36.794249 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-384 | keygen | 5.789297 | 5.785042 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-512 | decaps | 40.236223 | 40.354292 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-512 | encaps | 24.769620 | 24.858584 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-512 | end_to_end | 78.013227 | 78.337875 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-512 | keygen | 13.007384 | 13.102417 | 90 |
 
 ## sign
 
