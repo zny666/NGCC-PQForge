@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "exit_code": 0,
+  "command": [
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-scloud-gates-r138/ngcc_kat",
+    "--out-dir",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-scloud-gates-r138/Scloudplus-192-SHAKE-packed10/kat-parent/kat-generated",
+    "--kat-dir",
+    "Implementations and Test_Vectors/Test_Vectors",
+    "--kat-sha",
+    "kat.sha256",
+    "--label",
+    "Scloudplus-192-SHAKE-packed10",
+    "--timeout",
+    "0",
+    "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/focus-scloud-gates-r138/parent/Scloudplus-192-SHAKE-packed10/build/modules/kem-35/lib/libScloudplus-192-SHAKE-packed10.so"
+  ],
+  "log_sha256": "fb8c15422338c01f055ed2ac877a189ba36d8552815c7471161b5dcf588a4df0",
+  "harness_sha256": "084f9e4dcc37311872ab62552072e3d02f9fc09e68a5c8de1a17a814837ac025",
+  "generated_sha256": {
+    "KAT_KEM_Scloudplus-192-SHAKE-packed10.txt": "67768d848e5104cd5dfc557abf83f765e2d969d774ff1f410130839266317a00"
+  },
+  "module_sha256": "95e2795aca6b58fc4c570de95026913256d669bdd8dd5ba462bea323d29ed877"
+}
