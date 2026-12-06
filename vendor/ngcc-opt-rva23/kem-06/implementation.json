@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "kem-06",
+  "parameters": ["BRA-128", "BRA-256", "BRA-512"],
+  "assembly": ["asm/gf2.S"],
+  "required_features": ["v", "zvbc"],
+  "default": {
+    "replace": {"/rbc_elt.c": "rbc_elt_rvv.c"}
+  }
+}

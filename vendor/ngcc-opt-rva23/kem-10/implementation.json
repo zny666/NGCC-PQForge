@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "kem-10",
+  "parameters": ["CMultiURAG-128", "CMultiURAG-256", "CMultiURAG-512"],
+  "assembly": ["asm/gf2.S"],
+  "required_features": ["v", "zvbc"],
+  "default": {
+    "replace": {"/rbc_elt.c": "rbc_elt_rvv.c"}
+  }
+}
