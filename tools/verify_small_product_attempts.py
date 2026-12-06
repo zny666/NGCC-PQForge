@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-def validate(directory):
+def validate(directory, expected_failed_builds=()):
     d=Path(directory)
     index=json.loads((d/"index.json").read_text())
     manifest=json.loads((d/"manifest.json").read_text())
@@ -22,6 +22,7 @@ def validate(directory):
         assert not Path(label).is_absolute() and ".." not in Path(label).parts
         content(label)
     builds=raws=reviews=0
+    failures=set()
     for label in index:
         if label.endswith("/timing-review.json"):
             rec=json.loads(content(label))
@@ -35,7 +36,13 @@ def validate(directory):
             reviews+=1
         elif label.endswith(".build.json"):
             rec=json.loads(content(label))
-            assert rec["build_exit"]==0
+            if label in expected_failed_builds:
+                assert rec["build_exit"] != 0 and rec["modules"] == []
+                log = label.removesuffix(".json")+".log"
+                assert b"gen_a" in content(log) and b"gen_at" in content(log)
+                failures.add(label)
+            else:
+                assert rec["build_exit"]==0
             lane=Path(label).parts[1]
             snapshot=Path(rec["source_snapshot"])
             parts=snapshot.parts
@@ -45,6 +52,7 @@ def validate(directory):
                 key="trials/"+lane+"/"+str(relative/rel)
                 assert index[key]==value,key
             builds+=1
+    assert failures == set(expected_failed_builds)
     assert reviews and builds and raws==reviews*9
     return dict(status="PASS",paths=len(index),objects=len(set(index.values())),
                 reviews=reviews,builds=builds,raw_records=raws)
