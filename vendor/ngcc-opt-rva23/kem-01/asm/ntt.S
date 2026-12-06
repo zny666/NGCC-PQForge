@@ -121,20 +121,27 @@ pqf_aigis_rvv_fwd128:
     mv a2, a0
     li t4, 8
     li t5, 8
-.Lf8_b:
+    # fwd small step=8 kbase=8 blocks=8
+    li t4, 8
+    li t5, 1
+    .Lfs8_c:
+    vsetivli a6, 8, e16, m1, ta, mu
     slli t6, t4, 1
     add t6, a1, t6
-    lh t6, 0(t6)
-    li a3, 8
-    mv a4, a2
-    addi a5, a2, 16
-.Lf8_j:
-    vsetvli a6, a3, e16, m1, ta, mu
-    sub a3, a3, a6
-    vle16.v v8, (a4)
-    vle16.v v9, (a5)
-    vmul.vx v10, v9, t6
-    vmulh.vx v11, v9, t6
+    vle16.v v17, (t6)
+    li a3, 1
+    sub a3, a3, t5
+    li t6, 256
+    mul a3, a3, t6
+    add a3, a2, a3
+    li a4, 8
+    .Lfs8_j:
+    li t6, 32
+    addi a5, a3, 16
+    vlse16.v v8, (a3), t6
+    vlse16.v v9, (a5), t6
+    vmul.vv v10, v9, v17
+    vmulh.vv v11, v9, v17
     vmul.vx v12, v10, t1
     vmul.vx v13, v12, t2
     vmulh.vx v14, v12, t2
@@ -144,33 +151,38 @@ pqf_aigis_rvv_fwd128:
     vsub.vx v12, v12, t3, v0.t
     vadd.vv v15, v8, v12
     vsub.vv v16, v8, v12
-    vse16.v v15, (a4)
-    vse16.v v16, (a5)
-    slli a6, a6, 1
-    add a4, a4, a6
-    add a5, a5, a6
-    bnez a3, .Lf8_j
-    addi a2, a2, 32
-    addi t4, t4, 1
+    vsse16.v v15, (a3), t6
+    vsse16.v v16, (a5), t6
+    addi a3, a3, 2
+    addi a4, a4, -1
+    bnez a4, .Lfs8_j
+    addi t4, t4, 8
     addi t5, t5, -1
-    bnez t5, .Lf8_b
+    bnez t5, .Lfs8_c
     mv a2, a0
     li t4, 16
     li t5, 16
-.Lf4_b:
+    # fwd small step=4 kbase=16 blocks=16
+    li t4, 16
+    li t5, 2
+    .Lfs4_c:
+    vsetivli a6, 8, e16, m1, ta, mu
     slli t6, t4, 1
     add t6, a1, t6
-    lh t6, 0(t6)
-    li a3, 4
-    mv a4, a2
-    addi a5, a2, 8
-.Lf4_j:
-    vsetvli a6, a3, e16, m1, ta, mu
-    sub a3, a3, a6
-    vle16.v v8, (a4)
-    vle16.v v9, (a5)
-    vmul.vx v10, v9, t6
-    vmulh.vx v11, v9, t6
+    vle16.v v17, (t6)
+    li a3, 2
+    sub a3, a3, t5
+    li t6, 128
+    mul a3, a3, t6
+    add a3, a2, a3
+    li a4, 4
+    .Lfs4_j:
+    li t6, 16
+    addi a5, a3, 8
+    vlse16.v v8, (a3), t6
+    vlse16.v v9, (a5), t6
+    vmul.vv v10, v9, v17
+    vmulh.vv v11, v9, v17
     vmul.vx v12, v10, t1
     vmul.vx v13, v12, t2
     vmulh.vx v14, v12, t2
@@ -180,33 +192,38 @@ pqf_aigis_rvv_fwd128:
     vsub.vx v12, v12, t3, v0.t
     vadd.vv v15, v8, v12
     vsub.vv v16, v8, v12
-    vse16.v v15, (a4)
-    vse16.v v16, (a5)
-    slli a6, a6, 1
-    add a4, a4, a6
-    add a5, a5, a6
-    bnez a3, .Lf4_j
-    addi a2, a2, 16
-    addi t4, t4, 1
+    vsse16.v v15, (a3), t6
+    vsse16.v v16, (a5), t6
+    addi a3, a3, 2
+    addi a4, a4, -1
+    bnez a4, .Lfs4_j
+    addi t4, t4, 8
     addi t5, t5, -1
-    bnez t5, .Lf4_b
+    bnez t5, .Lfs4_c
     mv a2, a0
     li t4, 32
     li t5, 32
-.Lf2_b:
+    # fwd small step=2 kbase=32 blocks=32
+    li t4, 32
+    li t5, 4
+    .Lfs2_c:
+    vsetivli a6, 8, e16, m1, ta, mu
     slli t6, t4, 1
     add t6, a1, t6
-    lh t6, 0(t6)
-    li a3, 2
-    mv a4, a2
-    addi a5, a2, 4
-.Lf2_j:
-    vsetvli a6, a3, e16, m1, ta, mu
-    sub a3, a3, a6
-    vle16.v v8, (a4)
-    vle16.v v9, (a5)
-    vmul.vx v10, v9, t6
-    vmulh.vx v11, v9, t6
+    vle16.v v17, (t6)
+    li a3, 4
+    sub a3, a3, t5
+    li t6, 64
+    mul a3, a3, t6
+    add a3, a2, a3
+    li a4, 2
+    .Lfs2_j:
+    li t6, 8
+    addi a5, a3, 4
+    vlse16.v v8, (a3), t6
+    vlse16.v v9, (a5), t6
+    vmul.vv v10, v9, v17
+    vmulh.vv v11, v9, v17
     vmul.vx v12, v10, t1
     vmul.vx v13, v12, t2
     vmulh.vx v14, v12, t2
@@ -216,16 +233,14 @@ pqf_aigis_rvv_fwd128:
     vsub.vx v12, v12, t3, v0.t
     vadd.vv v15, v8, v12
     vsub.vv v16, v8, v12
-    vse16.v v15, (a4)
-    vse16.v v16, (a5)
-    slli a6, a6, 1
-    add a4, a4, a6
-    add a5, a5, a6
-    bnez a3, .Lf2_j
-    addi a2, a2, 8
-    addi t4, t4, 1
+    vsse16.v v15, (a3), t6
+    vsse16.v v16, (a5), t6
+    addi a3, a3, 2
+    addi a4, a4, -1
+    bnez a4, .Lfs2_j
+    addi t4, t4, 8
     addi t5, t5, -1
-    bnez t5, .Lf2_b
+    bnez t5, .Lfs2_c
     addi a3, a1, 128
     li a4, 64
     mv a5, a0
@@ -313,22 +328,29 @@ pqf_aigis_rvv_inv128:
     mv a2, a0
     li t4, 64
     li t5, 32
-.Li2_b:
+    # inv small step=2 kbase=64 blocks=32
+    li t4, 64
+    li t5, 4
+    .Lis2_c:
+    vsetivli a6, 8, e16, m1, ta, mu
     slli t6, t4, 1
     add t6, a1, t6
-    lh t6, 0(t6)
-    li a3, 2
-    mv a4, a2
-    addi a5, a2, 4
-.Li2_j:
-    vsetvli a6, a3, e16, m1, ta, mu
-    sub a3, a3, a6
-    vle16.v v8, (a4)
-    vle16.v v9, (a5)
+    vle16.v v17, (t6)
+    li a3, 4
+    sub a3, a3, t5
+    li t6, 64
+    mul a3, a3, t6
+    add a3, a2, a3
+    li a4, 2
+    .Lis2_j:
+    li t6, 8
+    addi a5, a3, 4
+    vlse16.v v8, (a3), t6
+    vlse16.v v9, (a5), t6
     vsub.vv v16, v8, v9
     vadd.vv v15, v8, v9
-    vmul.vx v10, v16, t6
-    vmulh.vx v11, v16, t6
+    vmul.vv v10, v16, v17
+    vmulh.vv v11, v16, v17
     vmul.vx v12, v10, t1
     vmul.vx v13, v12, t2
     vmulh.vx v14, v12, t2
@@ -336,31 +358,36 @@ pqf_aigis_rvv_inv128:
     vsub.vv v16, v11, v14
     li t3, 1
     vsub.vx v16, v16, t3, v0.t
-    vse16.v v15, (a4)
-    vse16.v v16, (a5)
-    slli a6, a6, 1
-    add a4, a4, a6
-    add a5, a5, a6
-    bnez a3, .Li2_j
-    addi a2, a2, 8
-    addi t4, t4, 1
+    vsse16.v v15, (a3), t6
+    vsse16.v v16, (a5), t6
+    addi a3, a3, 2
+    addi a4, a4, -1
+    bnez a4, .Lis2_j
+    addi t4, t4, 8
     addi t5, t5, -1
-    bnez t5, .Li2_b
+    bnez t5, .Lis2_c
     mv a2, a0
     li t4, 96
     li t5, 16
-.Li4_b:
+    # inv small step=4 kbase=96 blocks=16
+    li t4, 96
+    li t5, 2
+    .Lis4_c:
+    vsetivli a6, 8, e16, m1, ta, mu
     slli t6, t4, 1
     add t6, a1, t6
-    lh t6, 0(t6)
-    li a3, 4
-    mv a4, a2
-    addi a5, a2, 8
-.Li4_j:
-    vsetvli a6, a3, e16, m1, ta, mu
-    sub a3, a3, a6
-    vle16.v v8, (a4)
-    vle16.v v9, (a5)
+    vle16.v v17, (t6)
+    li a3, 2
+    sub a3, a3, t5
+    li t6, 128
+    mul a3, a3, t6
+    add a3, a2, a3
+    li a4, 4
+    .Lis4_j:
+    li t6, 16
+    addi a5, a3, 8
+    vlse16.v v8, (a3), t6
+    vlse16.v v9, (a5), t6
     vsub.vv v16, v8, v9
     vadd.vv v15, v8, v9
     mv t0, a6
@@ -374,8 +401,8 @@ pqf_aigis_rvv_inv128:
     vnclip.wx v20, v18, x0
     vmul.vx v20, v20, t2
     vsub.vv v15, v15, v20
-    vmul.vx v10, v16, t6
-    vmulh.vx v11, v16, t6
+    vmul.vv v10, v16, v17
+    vmulh.vv v11, v16, v17
     vmul.vx v12, v10, t1
     vmul.vx v13, v12, t2
     vmulh.vx v14, v12, t2
@@ -383,35 +410,40 @@ pqf_aigis_rvv_inv128:
     vsub.vv v16, v11, v14
     li t3, 1
     vsub.vx v16, v16, t3, v0.t
-    vse16.v v15, (a4)
-    vse16.v v16, (a5)
-    slli a6, a6, 1
-    add a4, a4, a6
-    add a5, a5, a6
-    bnez a3, .Li4_j
-    addi a2, a2, 16
-    addi t4, t4, 1
+    vsse16.v v15, (a3), t6
+    vsse16.v v16, (a5), t6
+    addi a3, a3, 2
+    addi a4, a4, -1
+    bnez a4, .Lis4_j
+    addi t4, t4, 8
     addi t5, t5, -1
-    bnez t5, .Li4_b
+    bnez t5, .Lis4_c
     mv a2, a0
     li t4, 112
     li t5, 8
-.Li8_b:
+    # inv small step=8 kbase=112 blocks=8
+    li t4, 112
+    li t5, 1
+    .Lis8_c:
+    vsetivli a6, 8, e16, m1, ta, mu
     slli t6, t4, 1
     add t6, a1, t6
-    lh t6, 0(t6)
-    li a3, 8
-    mv a4, a2
-    addi a5, a2, 16
-.Li8_j:
-    vsetvli a6, a3, e16, m1, ta, mu
-    sub a3, a3, a6
-    vle16.v v8, (a4)
-    vle16.v v9, (a5)
+    vle16.v v17, (t6)
+    li a3, 1
+    sub a3, a3, t5
+    li t6, 256
+    mul a3, a3, t6
+    add a3, a2, a3
+    li a4, 8
+    .Lis8_j:
+    li t6, 32
+    addi a5, a3, 16
+    vlse16.v v8, (a3), t6
+    vlse16.v v9, (a5), t6
     vsub.vv v16, v8, v9
     vadd.vv v15, v8, v9
-    vmul.vx v10, v16, t6
-    vmulh.vx v11, v16, t6
+    vmul.vv v10, v16, v17
+    vmulh.vv v11, v16, v17
     vmul.vx v12, v10, t1
     vmul.vx v13, v12, t2
     vmulh.vx v14, v12, t2
@@ -419,16 +451,14 @@ pqf_aigis_rvv_inv128:
     vsub.vv v16, v11, v14
     li t3, 1
     vsub.vx v16, v16, t3, v0.t
-    vse16.v v15, (a4)
-    vse16.v v16, (a5)
-    slli a6, a6, 1
-    add a4, a4, a6
-    add a5, a5, a6
-    bnez a3, .Li8_j
-    addi a2, a2, 32
-    addi t4, t4, 1
+    vsse16.v v15, (a3), t6
+    vsse16.v v16, (a5), t6
+    addi a3, a3, 2
+    addi a4, a4, -1
+    bnez a4, .Lis8_j
+    addi t4, t4, 8
     addi t5, t5, -1
-    bnez t5, .Li8_b
+    bnez t5, .Lis8_c
     mv a2, a0
     li t4, 120
     li t5, 4

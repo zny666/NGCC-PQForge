@@ -35,61 +35,96 @@
     "Scloudplus-128-AES-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/aes_reference.c": "aes_word.c"
+        "/aes_reference.c": "aes_word.c",
+        "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-192-AES-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/aes_reference.c": "aes_word.c"
+        "/aes_reference.c": "aes_word.c",
+        "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-256-AES-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/aes_reference.c": "aes_word.c"
+        "/aes_reference.c": "aes_word.c",
+        "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-384-AES-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/aes_reference.c": "aes_word.c"
+        "/aes_reference.c": "aes_word.c",
+        "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-512-AES-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/aes_reference.c": "aes_word.c"
+        "/aes_reference.c": "aes_word.c",
+        "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-128-SM3-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/hash_sm3_portable.c": "sm3_xof_rvv.c"
+        "/hash_sm3_portable.c": "sm3_xof_rvv.c",
+        "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-192-SM3-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/hash_sm3_portable.c": "sm3_xof_rvv.c"
+        "/hash_sm3_portable.c": "sm3_xof_rvv.c",
+        "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-256-SM3-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/hash_sm3_portable.c": "sm3_xof_rvv.c"
+        "/hash_sm3_portable.c": "sm3_xof_rvv.c",
+        "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-384-SM3-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/hash_sm3_portable.c": "sm3_xof_rvv.c"
+        "/hash_sm3_portable.c": "sm3_xof_rvv.c",
+        "/drng.c": "drng_rvv.c"
       }
     },
     "Scloudplus-512-SM3-packed10": {
       "replace": {
         "/matrix_reference.c": "matrix_rvv.c",
-        "/hash_sm3_portable.c": "sm3_xof_rvv.c"
+        "/hash_sm3_portable.c": "sm3_xof_rvv.c",
+        "/drng.c": "drng_rvv.c"
+      }
+    },
+    "Scloudplus-128-SHAKE-packed10": {
+      "replace": {
+        "/drng.c": "drng_rvv.c"
+      }
+    },
+    "Scloudplus-192-SHAKE-packed10": {
+      "replace": {
+        "/drng.c": "drng_rvv.c"
+      }
+    },
+    "Scloudplus-256-SHAKE-packed10": {
+      "replace": {
+        "/drng.c": "drng_rvv.c"
+      }
+    },
+    "Scloudplus-384-SHAKE-packed10": {
+      "replace": {
+        "/drng.c": "drng_rvv.c"
+      }
+    },
+    "Scloudplus-512-SHAKE-packed10": {
+      "replace": {
+        "/drng.c": "drng_rvv.c"
       }
     }
   }

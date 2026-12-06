@@ -49,3 +49,15 @@ python3 tools/benchmark_rva23_optimization.py \
 归档工具 `tools/archive_rva23_optimization.py --evidence <确认目录> --output <工作区外缓存目录>` 用于保存本地验证材料。源码快照、模块二进制、完整 KAT 生成向量、日志、未采纳尝试和前序归档均留在工作区外。仓库发布当前采用源码、最终 `comparison.csv`（backend=RVA23_Assembly）与必要的环境和验证说明；展示表使用 `tools/generate_optimized_comparison.py` 生成。
 
 采用实现的精简证据可放在 `benchmarks/ngcc-opt-rva23/evidence/<候选 ID>/`，每算法目录总文件大小最多 100 KB（100,000 字节），所有参数和子目录合并计算。发布前执行 `python3 tools/check_evidence_size.py`，完整验证材料仍在工作区外缓存。
+
+## K3 实测 quirks（2026-12-06，重要资产）
+
+1. **草案向量密码编码可用，ratified 编码 SIGILL**：K3 实现的是 ratification 前的草案编码（vs1 字段为真实寄存器）。板上 Bianbu OpenSSL 的指令字（vsm3me/vsm3rnds2/vaesem/vsha2 等）全部可执行；binutils 2.46 按 ratified 编码发射则 SIGILL。提取 OpenSSL 函数体（.byte 嵌入）或按草案字码 .insn 发射。SM3 硬件压缩已验证 5.6×（170ns/block vs 参考 947ns），500 轮×1-20 块差分逐位一致。
+2. **binutils vnsrl.wx 编码错误**：发射 funct6=101100（SIGILL）；ratified 101000 编码可执行但不窄化（行为错误）。**用 vnclip.wx（101111，正确）替代**；输出在 int16 范围内时裁剪≡截断。
+3. **vnclip 源寄存器必须偶数**（EMUL2 组对齐，奇数源 SIGILL）；窄化按当前 vtype SEW 的 2×SEW→SEW：32→16 窄化须先切 e16 vtype。
+4. **march 必须保留厂商默认**（gcc -### 探测，含 zvl256b）+ `-mtune=spacemit-x100`；手写精简 march 曾使 AES 慢 2×。工具已自动探测并追加密码扩展。
+5. **DRNG 有独立 SM3 副本**：api_pkc/drng.c、api/drng.c、各候选 kat_test/drng.c 都自带 static sm3_bit_compress——只优化 auxfunc 不够，DRNG 副本必须一并替换（kem-01 教训：1.37×→2.45×）。
+6. **perf/gprof 对 dlopen 模块符号归因错误**（全部归到 ld-linux/错误符号）。可靠方案：LD_PRELOAD + ITIMER_PROF + SIGPROF 记录 PC（ucontext.__gregs[0]）+ 轮询线程抓 /proc/pid/maps + 离线 objdump 符号化；注意 openssl speed 子进程 _exit 跳过 destructor，需 atfork 重臂 + 周期落盘。
+7. **clock_gettime 无 vDSO 加速**（~µs 级），高频插桩会淹没被测函数；用批处理计时或 PC 采样。
+8. **深层 Karatsuba 的 int16 截断点**：参考 barrett_reduce(int16_t) 先截断再归约；SEW=32 内核必须在 barrett 前显式截断（vsll16+vsra16），否则大范围输入差分失败。
+9. 板卡 SSH 偶发瞬断（分钟级恢复）：板上长任务一律 nohup + 日志落盘 + 轮询。
