@@ -1,0 +1,720 @@
+{
+  "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+  "system": "Linux-6.18.3-generic-riscv64-with-glibc2.43",
+  "architecture": "riscv64",
+  "cflags": "-O2 -fPIC -std=gnu11 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-int -I/home/k3/zny-test/NGCC-PQForge/tools/compat/riscv",
+  "cxxflags": "-O2 -fPIC -std=gnu++17 -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -I/home/k3/zny-test/NGCC-PQForge/tools/compat/riscv",
+  "candidates": [
+    {
+      "id": "sign-04",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-04/lib/libCEDRUSALPHA-160f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-04/lib/libCEDRUSALPHA-160s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-04/lib/libCEDRUSALPHA-256f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-04/lib/libCEDRUSALPHA-256s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-04/lib/libCEDRUSALPHA-384f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-04/lib/libCEDRUSALPHA-384s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-04/lib/libCEDRUSALPHA-512f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-04/lib/libCEDRUSALPHA-512s.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/sign-04.build.log"
+    },
+    {
+      "id": "sign-05",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-05/lib/libsm4th_d3_128f_loose.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-05/lib/libsm4th_d3_128f_tight.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-05/lib/libsm4th_d3_128s_loose.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-05/lib/libsm4th_d3_128s_tight.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-05/lib/libsm4th_em_d2_128f_loose.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-05/lib/libsm4th_em_d2_128f_tight.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-05/lib/libsm4th_em_d2_128s_loose.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-05/lib/libsm4th_em_d2_128s_tight.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-05/lib/libublockith_d3_256f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-05/lib/libublockith_d3_256s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-05/lib/libublockith_em_d3_256f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-05/lib/libublockith_em_d3_256s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-05/lib/libvistrutith_d3_512f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-05/lib/libvistrutith_d3_512s.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/sign-05.build.log"
+    },
+    {
+      "id": "sign-08",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-08/lib/libDARTS128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-08/lib/libDARTS256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-08/lib/libDARTS512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/sign-08.build.log"
+    },
+    {
+      "id": "sign-09",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-09/lib/libdove_classic_128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-09/lib/libdove_classic_256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-09/lib/libdove_classic_512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-09/lib/libdove_pkc_skc_128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-09/lib/libdove_pkc_skc_256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-09/lib/libdove_pkc_skc_512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/sign-09.build.log"
+    },
+    {
+      "id": "sign-11",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-11/lib/libFlextree-160f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-11/lib/libFlextree-160s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-11/lib/libFlextree-256f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-11/lib/libFlextree-256s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-11/lib/libFlextree-384f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-11/lib/libFlextree-384s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-11/lib/libFlextree-512f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-11/lib/libFlextree-512s.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/sign-11.build.log"
+    },
+    {
+      "id": "sign-14",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-14/lib/libLynxer-160f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-14/lib/libLynxer-160s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-14/lib/libLynxer-256f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-14/lib/libLynxer-256s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-14/lib/libLynxer-384f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-14/lib/libLynxer-384s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-14/lib/libLynxer-512f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-14/lib/libLynxer-512s.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/sign-14.build.log"
+    },
+    {
+      "id": "sign-15",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-15/lib/liblwrdsa128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-15/lib/liblwrdsa192.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-15/lib/liblwrdsa256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-15/lib/liblwrdsa512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/sign-15.build.log"
+    },
+    {
+      "id": "sign-16",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-16/lib/libOctarine-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-16/lib/libOctarine-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-16/lib/libOctarine-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/sign-16.build.log"
+    },
+    {
+      "id": "sign-17",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-17/lib/libOPSsig-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-17/lib/libOPSsig-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-17/lib/libOPSsig-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/sign-17.build.log"
+    },
+    {
+      "id": "sign-18",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-18/lib/libOrigami-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-18/lib/libOrigami-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-18/lib/libOrigami-384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-18/lib/libOrigami-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/sign-18.build.log"
+    },
+    {
+      "id": "sign-19",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SHAKE-128f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SHAKE-128s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SHAKE-192f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SHAKE-192s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SHAKE-256f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SHAKE-256s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SHAKE-384f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SHAKE-384s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SHAKE-512f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SHAKE-512s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SM3-128f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SM3-128s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SM3-192f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SM3-192s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SM3-256f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SM3-256s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SM3-384f-PQForge-Wide-v1.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SM3-384f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SM3-384s-PQForge-Wide-v1.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SM3-384s.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SM3-512f-PQForge-Wide-v1.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SM3-512f.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SM3-512s-PQForge-Wide-v1.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-19/lib/libPhoenix-SM3-512s.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/sign-19.build.log"
+    },
+    {
+      "id": "sign-26",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-26/lib/libSQIsign2D-lvl1.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-26/lib/libSQIsign2D-lvl2.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-26/lib/libSQIsign2D-lvl3.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-26/lib/libSQIsign2D-lvl4.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/sign-26.build.log"
+    },
+    {
+      "id": "sign-29",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-29/lib/libTins128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-29/lib/libTins256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-29/lib/libTins512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/sign-29.build.log"
+    },
+    {
+      "id": "sign-33",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-33/lib/libvdoo_128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-33/lib/libvdoo_256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/sign-33/lib/libvdoo_512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/sign-33.build.log"
+    },
+    {
+      "id": "kem-01",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-01/lib/libAigis-enc1.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-01/lib/libAigis-enc2.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-01/lib/libAigis-enc3.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-01.build.log"
+    },
+    {
+      "id": "kem-02",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-02/lib/libAmoeba128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-02/lib/libAmoeba192.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-02/lib/libAmoeba256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-02/lib/libAmoeba384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-02/lib/libAmoeba512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-02.build.log"
+    },
+    {
+      "id": "kem-03",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-03/lib/libBAG-Loong-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-03/lib/libBAG-Loong-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-03/lib/libBAG-Loong-384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-03/lib/libBAG-Loong-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-03.build.log"
+    },
+    {
+      "id": "kem-04",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-04/lib/libbag_piglet_128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-04/lib/libbag_piglet_256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-04/lib/libbag_piglet_384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-04/lib/libbag_piglet_512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-04.build.log"
+    },
+    {
+      "id": "kem-06",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-06/lib/libBRA-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-06/lib/libBRA-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-06/lib/libBRA-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-06.build.log"
+    },
+    {
+      "id": "kem-09",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-09/lib/libCheetah128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-09/lib/libCheetah256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-09/lib/libCheetah384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-09/lib/libCheetah512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-09.build.log"
+    },
+    {
+      "id": "kem-13",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-13/lib/libDKEM-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-13/lib/libDKEM-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-13/lib/libDKEM-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-13.build.log"
+    },
+    {
+      "id": "kem-16",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-16/lib/libHARE-128-kr.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-16/lib/libHARE-256-kr.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-16/lib/libHARE-384-kr.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-16/lib/libHARE-512-kr.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-16.build.log"
+    },
+    {
+      "id": "kem-18",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-18/lib/libLoong128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-18/lib/libLoong256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-18/lib/libLoong384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-18/lib/libLoong512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-18.build.log"
+    },
+    {
+      "id": "kem-20",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-20/lib/libMAMBA-Frost-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-20/lib/libMAMBA-Frost-192.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-20/lib/libMAMBA-Frost-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-20/lib/libMAMBA-Frost-384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-20/lib/libMAMBA-Frost-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-20/lib/libMAMBA-Frost-CC-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-20/lib/libMAMBA-Frost-CC-192.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-20/lib/libMAMBA-Frost-CC-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-20/lib/libMAMBA-Frost-CC-384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-20/lib/libMAMBA-Frost-CC-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-20.build.log"
+    },
+    {
+      "id": "kem-21",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-21/lib/libMAMBA-Viper-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-21/lib/libMAMBA-Viper-192.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-21/lib/libMAMBA-Viper-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-21/lib/libMAMBA-Viper-384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-21/lib/libMAMBA-Viper-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-21.build.log"
+    },
+    {
+      "id": "kem-22",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-22/lib/libMithril-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-22/lib/libMithril-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-22/lib/libMithril-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-22.build.log"
+    },
+    {
+      "id": "kem-23",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-23/lib/libMito-1-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-23/lib/libMito-1-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-23/lib/libMito-1-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-23/lib/libMito-1-E-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-23/lib/libMito-1-E-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-23/lib/libMito-1-E-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-23/lib/libMito-2-E-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-23/lib/libMito-2-E-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-23/lib/libMito-2-E-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-23.build.log"
+    },
+    {
+      "id": "kem-26",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-26/lib/libHQC-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-26/lib/libHQC-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-26/lib/libHQC-384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-26/lib/libHQC-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-26.build.log"
+    },
+    {
+      "id": "kem-29",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-29/lib/libPolarKEM-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-29/lib/libPolarKEM-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-29/lib/libPolarKEM-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-29.build.log"
+    },
+    {
+      "id": "kem-32",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-32/lib/libQCTM128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-32/lib/libQCTM256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-32/lib/libQCTM512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-32.build.log"
+    },
+    {
+      "id": "kem-33",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-33/lib/libqube-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-33/lib/libqube-192.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-33/lib/libqube-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-33/lib/libqube-384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-33/lib/libqube-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-33.build.log"
+    },
+    {
+      "id": "kem-34",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-34/lib/liblwekem128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-34/lib/liblwekem256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-34/lib/liblwekem512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-34.build.log"
+    },
+    {
+      "id": "kem-35",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-128-AES-packed10.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-128-SHAKE-packed10.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-128-SM3-packed10.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-192-AES-packed10.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-192-SHAKE-packed10.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-192-SM3-packed10.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-256-AES-packed10.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-256-SHAKE-packed10.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-256-SM3-packed10.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-384-AES-packed10.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-384-SHAKE-packed10.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-384-SM3-packed10.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-512-AES-packed10.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-512-SHAKE-packed10.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-35/lib/libScloudplus-512-SM3-packed10.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-35.build.log"
+    },
+    {
+      "id": "kem-37",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-37/lib/libTriQ-KEM-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-37/lib/libTriQ-KEM-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-37/lib/libTriQ-KEM-384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-37/lib/libTriQ-KEM-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-37.build.log"
+    },
+    {
+      "id": "kem-38",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-38/lib/libUVW-KEM-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-38/lib/libUVW-KEM-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-38/lib/libUVW-KEM-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-38.build.log"
+    },
+    {
+      "id": "kem-40",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-40/lib/libyuanyang-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-40/lib/libyuanyang-2048.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-40/lib/libyuanyang-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-40.build.log"
+    },
+    {
+      "id": "kem-41",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-41/lib/libZEN_128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-41/lib/libZEN_256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kem-41/lib/libZEN_512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kem-41.build.log"
+    },
+    {
+      "id": "kex-01",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kex-01/lib/libADKEX-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kex-01/lib/libADKEX-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kex-01/lib/libADKEX-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kex-01.build.log"
+    },
+    {
+      "id": "kex-02",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kex-02/lib/libAFS_KEX_C128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kex-02/lib/libAFS_KEX_C256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kex-02/lib/libAFS_KEX_C512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kex-02.build.log"
+    },
+    {
+      "id": "kex-04",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kex-04/lib/libDKEX-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kex-04/lib/libDKEX-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kex-04/lib/libDKEX-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kex-04.build.log"
+    },
+    {
+      "id": "kex-09",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kex-09/lib/libTriQ-KEX-128.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kex-09/lib/libTriQ-KEX-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kex-09/lib/libTriQ-KEX-384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/kex-09/lib/libTriQ-KEX-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/kex-09.build.log"
+    },
+    {
+      "id": "hash-01",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-01/lib/libAFS-TrEDM-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-01/lib/libAFS-TrEDM-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-01/lib/libAFS-TrEDM-768.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-01.build.log"
+    },
+    {
+      "id": "hash-02",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-02/lib/libAXIS-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-02/lib/libAXIS-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-02/lib/libAXIS-768.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-02.build.log"
+    },
+    {
+      "id": "hash-03",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-03/lib/libCHash_1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-03/lib/libCHash_512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-03.build.log"
+    },
+    {
+      "id": "hash-05",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-05/lib/libuHash-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-05/lib/libuHash-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-05/lib/libuHash-768.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-05.build.log"
+    },
+    {
+      "id": "hash-07",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-07/lib/libDragon-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-07/lib/libDragon-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-07/lib/libDragon-768.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-07/lib/libDragon-XOF-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-07/lib/libDragon-XOF-384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-07/lib/libDragon-XOF-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-07.build.log"
+    },
+    {
+      "id": "hash-15",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-15/lib/liblitchi_1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-15/lib/liblitchi_512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-15/lib/liblitchi_768.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-15/lib/liblitchi_xof.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-15.build.log"
+    },
+    {
+      "id": "hash-19",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-19/lib/libMoFang-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-19/lib/libMoFang-256-XOF.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-19/lib/libMoFang-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-19/lib/libMoFang-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-19/lib/libMoFang-768-XOF.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-19/lib/libMoFang-768.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-19.build.log"
+    },
+    {
+      "id": "hash-20",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-20/lib/libMOZI-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-20/lib/libMOZI-384-XOF-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-20/lib/libMOZI-384-XOF-2048.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-20/lib/libMOZI-384-XOF-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-20/lib/libMOZI-384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-20/lib/libMOZI-512-XOF-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-20/lib/libMOZI-512-XOF-2048.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-20/lib/libMOZI-512-XOF-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-20/lib/libMOZI-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-20/lib/libMOZI-768.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-20.build.log"
+    },
+    {
+      "id": "hash-22",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-22/lib/libPavelor-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-22/lib/libPavelor-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-22/lib/libPavelor-768.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-22.build.log"
+    },
+    {
+      "id": "hash-24",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-24/lib/libQSH-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-24/lib/libQSH-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-24/lib/libQSH-768.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-24.build.log"
+    },
+    {
+      "id": "hash-26",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-26/lib/libCHIME-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-26/lib/libCHIME-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-26.build.log"
+    },
+    {
+      "id": "hash-27",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-27/lib/libVedak-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-27/lib/libVedak-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-27/lib/libVedak-768.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-27.build.log"
+    },
+    {
+      "id": "hash-28",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-28/lib/libXRH-1-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-28/lib/libXRH-1-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-28/lib/libXRH-1-768.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-28.build.log"
+    },
+    {
+      "id": "hash-29",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-29/lib/libXRH-2-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-29/lib/libXRH-2-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-29/lib/libXRH-2-768.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-29.build.log"
+    },
+    {
+      "id": "hash-31",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-31/lib/libZC-DMC-1280-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-31/lib/libZC-DMC-1280-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-31/lib/libZC-DMC-1280-768.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-31/lib/libZC-DMC-1536-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-31/lib/libZC-DMC-1536-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-31/lib/libZC-DMC-1536-768.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-31.build.log"
+    },
+    {
+      "id": "hash-32",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-32/lib/libZC-EDMC-1280-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-32/lib/libZC-EDMC-1280-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-32/lib/libZC-EDMC-1280-768.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-32/lib/libZC-EDMC-1536-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-32/lib/libZC-EDMC-1536-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-32/lib/libZC-EDMC-1536-768.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-32.build.log"
+    },
+    {
+      "id": "hash-33",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-33/lib/libThunder-1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-33/lib/libThunder-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-33/lib/libThunder-768.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-33/lib/libThunder-XOF-256.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-33/lib/libThunder-XOF-384.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-33/lib/libThunder-XOF-512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-33.build.log"
+    },
+    {
+      "id": "hash-34",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-34/lib/libWChain-V1-512.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-34/lib/libWChain-V2-1024.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-34.build.log"
+    },
+    {
+      "id": "hash-35",
+      "build_exit": 0,
+      "libraries": [
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-35/lib/libWish1024.so",
+        "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/hash-35/lib/libWish512.so"
+      ],
+      "log": "/home/k3/pqforge-ngcc-build/hash-35.build.log"
+    }
+  ]
+}

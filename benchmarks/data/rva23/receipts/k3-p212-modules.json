@@ -1,0 +1,2246 @@
+{
+  "schema": 1,
+  "source_commit": "455fed5b6879ad7d5e2dbc4af68b73dc0ca5d999",
+  "architecture": "riscv64",
+  "selection": {
+    "schema": 1,
+    "candidates": [
+      {
+        "id": "sign-01",
+        "parameters": [
+          "Aigis-sig1",
+          "Aigis-sig2",
+          "Aigis-sig3"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-02",
+        "parameters": [
+          "BiT-128",
+          "BiT-256",
+          "BiT-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-03",
+        "parameters": [
+          "CEDRUSC-160f",
+          "CEDRUSC-160s",
+          "CEDRUSC-256f",
+          "CEDRUSC-256s",
+          "CEDRUSC-384f",
+          "CEDRUSC-384s",
+          "CEDRUSC-512f",
+          "CEDRUSC-512s"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-06",
+        "parameters": [
+          "COMPASS-SIG-128",
+          "COMPASS-SIG-256",
+          "COMPASS-SIG-384",
+          "COMPASS-SIG-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-07",
+        "parameters": [
+          "CS-128",
+          "CS-256",
+          "CS-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-10",
+        "parameters": [
+          "Facto-DSA-128",
+          "Facto-DSA-256",
+          "Facto-DSA-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-12",
+        "parameters": [
+          "Galas-160F",
+          "Galas-160S",
+          "Galas-256F",
+          "Galas-256S",
+          "Galas-384F",
+          "Galas-384S",
+          "Galas-512F",
+          "Galas-512S"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-13",
+        "parameters": [
+          "GreatWall128f",
+          "GreatWall128s",
+          "GreatWall192f",
+          "GreatWall192s",
+          "GreatWall256f",
+          "GreatWall256s",
+          "GreatWall512f",
+          "GreatWall512s"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-20",
+        "parameters": [
+          "QingLuan-128",
+          "QingLuan-256",
+          "QingLuan-384",
+          "QingLuan-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-21",
+        "parameters": [
+          "ReSolveD-alpha-160f",
+          "ReSolveD-alpha-160s",
+          "ReSolveD-alpha-256f",
+          "ReSolveD-alpha-256s",
+          "ReSolveD-alpha-384f",
+          "ReSolveD-alpha-384s",
+          "ReSolveD-alpha-512f",
+          "ReSolveD-alpha-512s"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-22",
+        "parameters": [
+          "Rhyme-SHAKE-128",
+          "Rhyme-SHAKE-256",
+          "Rhyme-SHAKE-384",
+          "Rhyme-SHAKE-512",
+          "Rhyme-SM3-128",
+          "Rhyme-SM3-256",
+          "Rhyme-SM3-384",
+          "Rhyme-SM3-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-23",
+        "parameters": [
+          "SHUTTLE-128",
+          "SHUTTLE-256",
+          "SHUTTLE-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-24",
+        "parameters": [
+          "Sigurd-128",
+          "Sigurd-256",
+          "Sigurd-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-25",
+        "parameters": [
+          "SQISign2Dsquare-Level1-eff_compressed",
+          "SQISign2Dsquare-Level1-eff_uncompressed",
+          "SQISign2Dsquare-Level1-sec_compressed",
+          "SQISign2Dsquare-Level1-sec_uncompressed",
+          "SQISign2Dsquare-Level2-eff_compressed",
+          "SQISign2Dsquare-Level2-eff_uncompressed",
+          "SQISign2Dsquare-Level2-sec_compressed",
+          "SQISign2Dsquare-Level2-sec_uncompressed",
+          "SQISign2Dsquare-Level3-eff_compressed",
+          "SQISign2Dsquare-Level3-eff_uncompressed",
+          "SQISign2Dsquare-Level3-sec_compressed",
+          "SQISign2Dsquare-Level3-sec_uncompressed",
+          "SQISign2Dsquare-Level5-eff_compressed",
+          "SQISign2Dsquare-Level5-eff_uncompressed",
+          "SQISign2Dsquare-Level5-sec_compressed",
+          "SQISign2Dsquare-Level5-sec_uncompressed"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-27",
+        "parameters": [
+          "SQIsignTriangle_lvl1",
+          "SQIsignTriangle_lvl2",
+          "SQIsignTriangle_lvl5",
+          "SQIsignTriangle_lvl6"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-28",
+        "parameters": [
+          "sydo_160f",
+          "sydo_160s",
+          "sydo_256f",
+          "sydo_256s",
+          "sydo_512f",
+          "sydo_512s"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-30",
+        "parameters": [
+          "TRINE-128-Balanced",
+          "TRINE-128-ShortSig",
+          "TRINE-256-Balanced",
+          "TRINE-256-ShortSig",
+          "TRINE-512-Balanced",
+          "TRINE-512-ShortSig"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-31",
+        "parameters": [
+          "TSUOV_128",
+          "TSUOV_256",
+          "TSUOV_512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "sign-34",
+        "parameters": [
+          "yuanyang-1024",
+          "yuanyang-2048",
+          "yuanyang-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-05",
+        "parameters": [
+          "BIKE_v2_128",
+          "BIKE_v2_256",
+          "BIKE_v2_512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-07",
+        "parameters": [
+          "BRQC-128",
+          "BRQC-256",
+          "BRQC-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-08",
+        "parameters": [
+          "BW_KEM_C128",
+          "BW_KEM_C256",
+          "BW_KEM_C512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-10",
+        "parameters": [
+          "CMultiURAG-128",
+          "CMultiURAG-256",
+          "CMultiURAG-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-11",
+        "parameters": [
+          "COMPASS-KEM-128",
+          "COMPASS-KEM-256",
+          "COMPASS-KEM-384",
+          "COMPASS-KEM-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-12",
+        "parameters": [
+          "CTL-257-512",
+          "CTL-3329-2048",
+          "CTL-769-1024"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-14",
+        "parameters": [
+          "DTRU-1024-PACK_PK",
+          "DTRU-1024",
+          "DTRU-1536-PACK_PK",
+          "DTRU-1536",
+          "DTRU-2048-PACK_PK",
+          "DTRU-2048",
+          "DTRU-648-PACK_PK",
+          "DTRU-648",
+          "DTRU-768-PACK_PK",
+          "DTRU-768",
+          "DTRU-Light",
+          "DTRU-Prime"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-15",
+        "parameters": [
+          "FLIT128_REF",
+          "FLIT256_REF",
+          "FLIT512_REF"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-17",
+        "parameters": [
+          "hep-qc-1",
+          "hep-qc-3",
+          "hep-qc-5",
+          "hep-qc-7"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-19",
+        "parameters": [
+          "Lore-SHAKE-L1",
+          "Lore-SHAKE-L2",
+          "Lore-SHAKE-L3",
+          "Lore-SHAKE-L4",
+          "Lore-SM3-L1",
+          "Lore-SM3-L2",
+          "Lore-SM3-L3",
+          "Lore-SM3-L4"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-24",
+        "parameters": [
+          "scabbard128",
+          "scabbard256",
+          "scabbard512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-25",
+        "parameters": [
+          "NEV_1024_1409_ICCS",
+          "NEV_1024_3329_ICCS",
+          "NEV_1024_769_C_ICCS",
+          "NEV_1024_769_ICCS",
+          "NEV_2048_1409_ICCS",
+          "NEV_2048_3329_ICCS",
+          "NEV_2048_769_C_ICCS",
+          "NEV_2048_769_ICCS",
+          "NEV_512_1409_ICCS",
+          "NEV_512_3329_ICCS",
+          "NEV_512_769_C_ICCS",
+          "NEV_512_769_ICCS"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-27",
+        "parameters": [
+          "NTRE-128",
+          "NTRE-256",
+          "NTRE-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-28",
+        "parameters": [
+          "OAEP-NTRU-1296",
+          "OAEP-NTRU-2592",
+          "OAEP-NTRU-648"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-30",
+        "parameters": [
+          "POLARLAC-128",
+          "POLARLAC-256",
+          "POLARLAC-512-Star",
+          "POLARLAC-512",
+          "POLARLAC-Light"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-31",
+        "parameters": [
+          "NGCC-1",
+          "NGCC-2",
+          "NGCC-3"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-36",
+        "parameters": [
+          "TRIKE-2",
+          "TRIKE-5",
+          "TRIKE-7",
+          "TRIKE-9"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kem-39",
+        "parameters": [
+          "WeaverKEM-128",
+          "WeaverKEM-256",
+          "WeaverKEM-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kex-03",
+        "parameters": [
+          "CreTAKE-K2K-PLAC128",
+          "CreTAKE-K2K-PLAC256",
+          "CreTAKE-K2K-PLAC512",
+          "CreTAKE-K2K-PLAC512Star",
+          "CreTAKE-K2K-ZEN128",
+          "CreTAKE-K2K-ZEN256",
+          "CreTAKE-K2K-ZEN512",
+          "CreTAKE-K2S-PLAC128-BiT128",
+          "CreTAKE-K2S-PLAC256-BiT256",
+          "CreTAKE-K2S-PLAC512-BiT512",
+          "CreTAKE-K2S-ZEN128-BiT128",
+          "CreTAKE-K2S-ZEN256-BiT256",
+          "CreTAKE-K2S-ZEN512-BiT512",
+          "CreTAKE-S2K-BiT128-PLAC128",
+          "CreTAKE-S2K-BiT128-ZEN128",
+          "CreTAKE-S2K-BiT256-PLAC256",
+          "CreTAKE-S2K-BiT256-ZEN256",
+          "CreTAKE-S2K-BiT512-PLAC512",
+          "CreTAKE-S2K-BiT512-ZEN512",
+          "CreTAKE-S2S-BiT128-ePLAC128",
+          "CreTAKE-S2S-BiT128-eZEN128",
+          "CreTAKE-S2S-BiT256-ePLAC256",
+          "CreTAKE-S2S-BiT256-eZEN256",
+          "CreTAKE-S2S-BiT512-ePLAC512",
+          "CreTAKE-S2S-BiT512-eZEN512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kex-05",
+        "parameters": [
+          "LoomKEX-128",
+          "LoomKEX-256",
+          "LoomKEX-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kex-06",
+        "parameters": [
+          "MAMBA-NIKE-128",
+          "MAMBA-NIKE-192",
+          "MAMBA-NIKE-256",
+          "MAMBA-NIKE-384",
+          "MAMBA-NIKE-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kex-07",
+        "parameters": [
+          "NEV_AKE_1024_1409",
+          "NEV_AKE_1024_769",
+          "NEV_AKE_1024_769_C",
+          "NEV_AKE_2048_1409",
+          "NEV_AKE_2048_769",
+          "NEV_AKE_2048_769_C",
+          "NEV_AKE_512_1409",
+          "NEV_AKE_512_769",
+          "NEV_AKE_512_769_C"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "kex-08",
+        "parameters": [
+          "NIIKE-lv128",
+          "NIIKE-lv256"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-04",
+        "parameters": [
+          "CHAMP-1024",
+          "CHAMP-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-06",
+        "parameters": [
+          "Cuishen-1024",
+          "Cuishen-512",
+          "Cuishen-768"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-08",
+        "parameters": [
+          "Duet-1024",
+          "Duet-512",
+          "Duet-768"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-09",
+        "parameters": [
+          "Eijen-1024",
+          "Eijen-256",
+          "Eijen-384",
+          "Eijen-512",
+          "Eijen-768"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-10",
+        "parameters": [
+          "FEILIAN1024",
+          "FEILIAN512",
+          "FEILIAN768"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-11",
+        "parameters": [
+          "Garnet_1024",
+          "Garnet_1024_DM4x4",
+          "Garnet_512_Cap1024",
+          "Garnet_512_Cap512",
+          "Garnet_512_Cap640",
+          "Garnet_512_Cap768",
+          "Garnet_512_Cap896",
+          "Garnet_768"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-12",
+        "parameters": [
+          "Iphe-1024",
+          "Iphe-512",
+          "Iphe-768"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-13",
+        "parameters": [
+          "JuziHash-1024",
+          "JuziHash-512"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-14",
+        "parameters": [
+          "Laurus-1024",
+          "Laurus-512",
+          "Laurus-768",
+          "Laurus-XOF"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-16",
+        "parameters": [
+          "LLH-1024",
+          "LLH-256",
+          "LLH-512",
+          "LLH-768"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-17",
+        "parameters": [
+          "MasterCube-1024",
+          "MasterCube-512",
+          "MasterCube-768"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-18",
+        "parameters": [
+          "MEGASCON-1024",
+          "MEGASCON-384-XOF-1024",
+          "MEGASCON-384-XOF-2048",
+          "MEGASCON-384-XOF-256",
+          "MEGASCON-384",
+          "MEGASCON-512-XOF-1024",
+          "MEGASCON-512-XOF-2048",
+          "MEGASCON-512-XOF-256",
+          "MEGASCON-512",
+          "MEGASCON-768"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-21",
+        "parameters": [
+          "Neulaser-1024",
+          "Neulaser-512",
+          "Neulaser-768"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-23",
+        "parameters": [
+          "QILIN-1024",
+          "QILIN-512",
+          "QILIN-768"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-25",
+        "parameters": [
+          "TaiChi-1024",
+          "TaiChi-512",
+          "TaiChi-768"
+        ],
+        "backends": [
+          "reference"
+        ]
+      },
+      {
+        "id": "hash-30",
+        "parameters": [
+          "ZC-DM-1280-1024",
+          "ZC-DM-1280-512",
+          "ZC-DM-1280-768",
+          "ZC-DM-1536-1024",
+          "ZC-DM-1536-512",
+          "ZC-DM-1536-768"
+        ],
+        "backends": [
+          "reference"
+        ]
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "sign-01",
+      "path": "sign-01/lib/libAigis-sig1.so",
+      "sha256": "7f977be1c1e7de80b74179965103f0b8c826f173c418eedd609992d25d6c5853"
+    },
+    {
+      "id": "sign-01",
+      "path": "sign-01/lib/libAigis-sig2.so",
+      "sha256": "a6e47bc9dcfdec5cc3b5de284edbb79e6a0a603dc4a8baaf373a761e2f77ca81"
+    },
+    {
+      "id": "sign-01",
+      "path": "sign-01/lib/libAigis-sig3.so",
+      "sha256": "2afcf101124123daf9e6e0c4273cd638f2fc3ed0d00be28a4d1e787cce96dfb5"
+    },
+    {
+      "id": "sign-02",
+      "path": "sign-02/lib/libBiT-128.so",
+      "sha256": "8599d6cf9592744c368e25232dba10fc0a4afc098cc834f43f62031063eb85bc"
+    },
+    {
+      "id": "sign-02",
+      "path": "sign-02/lib/libBiT-256.so",
+      "sha256": "d08a7fa2271f413aef198e6be5caeae24b050175158f488c70755d57e94c3b51"
+    },
+    {
+      "id": "sign-02",
+      "path": "sign-02/lib/libBiT-512.so",
+      "sha256": "bd63a4b175c7dd401932cd60a5425f41a619e21cd39339f7401c83b4b2adfe15"
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-160f.so",
+      "sha256": "d4bb47184d11ede4941d4caefcb2fed027c1282d1b00efdcf3befcbf41583993"
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-160s.so",
+      "sha256": "5742504c4b02eb2f1fa6a9583574bed75aef6b172ba12aea5e01f53df0a46034"
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-256f.so",
+      "sha256": "2a20b0ed4c7c371b9bc4329b3f833c32938a102a50e9cb25113a0035855a640e"
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-256s.so",
+      "sha256": "6f8c2d74b0ec07d2ef6857703e1e16f1aad8edc674cd4b2f89cb89c8751f2078"
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-384f.so",
+      "sha256": "91fd0a49cdcc771d308de20761a40a488e626e0a0184d4d5bb9e012101bc7e46"
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-384s.so",
+      "sha256": "9c952802b85fa0f922c0b9587139e84cd5871d5b1412872a881853df3134391d"
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-512f.so",
+      "sha256": "33f1a230fc5833922bfb490ceb987e956817fe2d14750ef7a3401f90da8b0ce4"
+    },
+    {
+      "id": "sign-03",
+      "path": "sign-03/lib/libCEDRUSC-512s.so",
+      "sha256": "3ed9fa50396a5eacf6676be2189c5127a142a2d6436c0454cac8d1d3e59032ed"
+    },
+    {
+      "id": "sign-06",
+      "path": "sign-06/lib/libCOMPASS-SIG-128.so",
+      "sha256": "08b5b0a8eb4495153b7478aa60e5590f3a568256da75abbb7a0d50355d99b1d7"
+    },
+    {
+      "id": "sign-06",
+      "path": "sign-06/lib/libCOMPASS-SIG-256.so",
+      "sha256": "fca17cf2752402aa2132f9859dcef6eceda7c86c94342d56668b4a7db635599e"
+    },
+    {
+      "id": "sign-06",
+      "path": "sign-06/lib/libCOMPASS-SIG-384.so",
+      "sha256": "965a69af3620dd215af039d6c074fb3dc043c3bbc7e8fe84aa6ea03673466d50"
+    },
+    {
+      "id": "sign-06",
+      "path": "sign-06/lib/libCOMPASS-SIG-512.so",
+      "sha256": "35ed2ad76d42a99ffe03a5e38f40ed4562c1af12e44b96f0e4567c7ba0a654dd"
+    },
+    {
+      "id": "sign-07",
+      "path": "sign-07/lib/libCS-128.so",
+      "sha256": "b45af6ea219a2b3797b2a072b9b3a5e1c4506d966515d388b98938b45e6eccd8"
+    },
+    {
+      "id": "sign-07",
+      "path": "sign-07/lib/libCS-256.so",
+      "sha256": "4aee974448a5e0b4083db2cbc9954b54fb9b1b00c2dfddeab46207b9b25f621b"
+    },
+    {
+      "id": "sign-07",
+      "path": "sign-07/lib/libCS-512.so",
+      "sha256": "5866b43bd8cbaffb23b49a1a349091f55b57e276ba2d419349444ee9548ebeaf"
+    },
+    {
+      "id": "sign-10",
+      "path": "sign-10/lib/libFacto-DSA-128.so",
+      "sha256": "22bf4d1790ef40d109265ea74b3bb2054bae9e6a9e63d35c852f49f6511fd823"
+    },
+    {
+      "id": "sign-10",
+      "path": "sign-10/lib/libFacto-DSA-256.so",
+      "sha256": "ef2939a641d0a0f394f1156b4d3c05ea5c9eba5d1772fb8ca5b0e94f65647bae"
+    },
+    {
+      "id": "sign-10",
+      "path": "sign-10/lib/libFacto-DSA-512.so",
+      "sha256": "14e5870e74dd9e3907e55177a97f42155bd2e7a945bfca1b618b3794214022d9"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-160F.so",
+      "sha256": "6a9e307e0d36ee40f6e7ad8baa74379f428af2600823dc3cc3bf85f8346aebcc"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-160S.so",
+      "sha256": "2ffe700a1a48cc55873d972b350dfb6cfb8c59e2be7cdea35285d1b50d41b812"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-256F.so",
+      "sha256": "462db8ee79053647765249db5295e01ec7bbdf91dbef169763c076ae68ab9252"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-256S.so",
+      "sha256": "c2eaf76d4a9fdfc41ec3787c1174d7220ad6f16671f633025adafc048d829573"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-384F.so",
+      "sha256": "82cce1b0feaedcb7c7666e18e034ca37f4700cc5d160107dff2e79a61c9c9ee1"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-384S.so",
+      "sha256": "b155af577776dfe73c2c49b8276f5d4548d17e0639986459fca151b1145d259f"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-512F.so",
+      "sha256": "8a844c05954f0179b9f43088456a886164a7a283a4569b4f133daaa7ca055654"
+    },
+    {
+      "id": "sign-12",
+      "path": "sign-12/lib/libGalas-512S.so",
+      "sha256": "cafa76c0ee9c0c3bc4279e6320592f1a6ec284be4effc9d79cfcfa81390ff332"
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall128f.so",
+      "sha256": "227777774c9b1ee055c50d3a3c007252ad0e7ba477268897fb5af82a14d47e91"
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall128s.so",
+      "sha256": "be3e00fa18a7b4eac825819310e52a975dd5e4be51b3d5fd311891ad898866e9"
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall192f.so",
+      "sha256": "d4c04105d4a102d538f8c8ec16d622ab1ac9ffcfc13276ca2ff580b18bb2a246"
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall192s.so",
+      "sha256": "f67f6f388be3e8afa6932c6bad811818b58b48b02caa48e0040c9568a48b30d4"
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall256f.so",
+      "sha256": "2223d583c4f6c624a4c0009bff3780b86ee3010f5b31bc4043648e3d7a9f926d"
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall256s.so",
+      "sha256": "68b8ad08fca027ce42f3a4713e229010efd45396334b54769c02251bee353bab"
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall512f.so",
+      "sha256": "a9af340915bd73701cd8e7bfe2205f4ce2923f78518c3d43b4cbc3baec1b9d3a"
+    },
+    {
+      "id": "sign-13",
+      "path": "sign-13/lib/libGreatWall512s.so",
+      "sha256": "866ce60303927fdf14a668a46a5e8cfc3fdefedb51b6455986bf2e6df4142f18"
+    },
+    {
+      "id": "sign-20",
+      "path": "sign-20/lib/libQingLuan-128.so",
+      "sha256": "45ba9f33376aa25d39325dcad3a215a27f8512c44523db53ec49b952b404abe3"
+    },
+    {
+      "id": "sign-20",
+      "path": "sign-20/lib/libQingLuan-256.so",
+      "sha256": "0715061074d0d1551f32e0ace55a9ed97d0e0adee8682265ddf437a0378f0a27"
+    },
+    {
+      "id": "sign-20",
+      "path": "sign-20/lib/libQingLuan-384.so",
+      "sha256": "3ca5798cbd69d87f1b336ca4ca55b10b0147f2e7eaaa97c5cfad5283856e0983"
+    },
+    {
+      "id": "sign-20",
+      "path": "sign-20/lib/libQingLuan-512.so",
+      "sha256": "2daba5885b3952cf03926fe045baa54f1d20e4a28a6b12c891eee10899db95ef"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-160f.so",
+      "sha256": "1973ae01be6cbda720e9cfa30d8e269b97e3a65915034c153b5a78404b44ce92"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-160s.so",
+      "sha256": "c83144880d1ac650a6bfb82f715ed520e6278f41f96488e553ba8066e651a3c5"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-256f.so",
+      "sha256": "c77f4f3c1eaaae3c44a5b6613c1a341bfb9057bae944bcb796b6aea1e2c571ad"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-256s.so",
+      "sha256": "df59700b806d81907f9421ff5af2b58052cdf68997ddfc35ff02fa6652deab7c"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-384f.so",
+      "sha256": "fb753859683d662b767d0a8fc1f3b471bf406218bf86965c8bffb292a943ca64"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-384s.so",
+      "sha256": "00c7b93359d922896131a33d248a4a7fda6b61ae00fc7ab9dce2ff9e8f43d2d6"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-512f.so",
+      "sha256": "df10467e8633e41f186583853e230ac1ba44cfb06bf2f8c2c34fd9b9d552565d"
+    },
+    {
+      "id": "sign-21",
+      "path": "sign-21/lib/libReSolveD-alpha-512s.so",
+      "sha256": "c596a65d746ec6da63b25bd405e35c377cb0556a0e272d058b01e7a32ecc8211"
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SHAKE-128.so",
+      "sha256": "506d21ec3207a8a874434967413c2e71b1c9a27367f6a850ca46cd8060d44dbe"
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SHAKE-256.so",
+      "sha256": "4e9fc232e68a1e4d5bdf90c2af5336a99458f3eb922be763d33a5a0a8c744b71"
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SHAKE-384.so",
+      "sha256": "feec1516cd0431b40c345991aa8a746ea0b7d173c9145c3dbd5d5b176aa80225"
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SHAKE-512.so",
+      "sha256": "c8b7346a7b0621617aeb48e507dbde7acf5533d609fcc6e31b9f159a2ddef6e8"
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SM3-128.so",
+      "sha256": "18de2a10d9067c8ec5462a7c73e03608e63add04e45c509bf4ec536a02f136ac"
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SM3-256.so",
+      "sha256": "888485d20a4e8fc1e0110d8b1ab86fd8056095cccdb4f600c71c16ef884c3958"
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SM3-384.so",
+      "sha256": "814cfe1bb3ea63c7bbc8ff984052be545d8e0e945492845b6822fb37c32c9c8e"
+    },
+    {
+      "id": "sign-22",
+      "path": "sign-22/lib/libRhyme-SM3-512.so",
+      "sha256": "210a1ce8fa4e03fd82cda37dd9c0255666dfb262723ee47ac671a9b4ebbeffbf"
+    },
+    {
+      "id": "sign-23",
+      "path": "sign-23/lib/libSHUTTLE-128.so",
+      "sha256": "e981257b10b4101fe66cc2b61b34e4723628e07f8f8aff6a691c12b889fcc87e"
+    },
+    {
+      "id": "sign-23",
+      "path": "sign-23/lib/libSHUTTLE-256.so",
+      "sha256": "af198d4ac30c0298a3a13a6d32bfe1d4bccae6a757eb1be96e30c722bb3bf1dc"
+    },
+    {
+      "id": "sign-23",
+      "path": "sign-23/lib/libSHUTTLE-512.so",
+      "sha256": "64d302d6338eb9583f8ee88a3a42e32993cd4e32cb5eca34323823a509ced542"
+    },
+    {
+      "id": "sign-24",
+      "path": "sign-24/lib/libSigurd-128.so",
+      "sha256": "71219fc58831c394dd3679086a3f25145754b3dce41323369ce3846dcee58a80"
+    },
+    {
+      "id": "sign-24",
+      "path": "sign-24/lib/libSigurd-256.so",
+      "sha256": "3dc819c7172b7628205e45db2f0b629d46ef074def89d2b3f27567bee9eda16e"
+    },
+    {
+      "id": "sign-24",
+      "path": "sign-24/lib/libSigurd-512.so",
+      "sha256": "69baa4f4fd7a01d019558eb3822bb7d9baf0595c8a571316511659ceb80438a7"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level1-eff_compressed.so",
+      "sha256": "ce823ceab75df178cab2e4b34a3f55a8cce1ccfde82c5a54727d394f3d653ba3"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level1-eff_uncompressed.so",
+      "sha256": "1b8e2848b8b1b4b96e05ab36e97111e7f43718b90b936082499eda3f3ca99c99"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level1-sec_compressed.so",
+      "sha256": "5d72199f10722ca88a0be75b745877fa407dc925608e71b4608c64f46b849202"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level1-sec_uncompressed.so",
+      "sha256": "f4efc89ffbb60fa99e9cacb61c40197ca298e868b5c31030d969f2dc6270b2a2"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level2-eff_compressed.so",
+      "sha256": "ebd10cd143337eb02817a155b41c3b9ad29e2ecf448f5c347ae439b25c351967"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level2-eff_uncompressed.so",
+      "sha256": "cdfe035a7b9fd409f99ad4d7c2acc100a6ec9ac4a110bce0c0204d02f28e3f74"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level2-sec_compressed.so",
+      "sha256": "2ab4ccaef29702954e3e0fdd76d42d41d9b0c96f634a04316a46da9c18545d72"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level2-sec_uncompressed.so",
+      "sha256": "10c486792509a2bd1256b30b68fe5b17fbaecad49f7eef80a2652588bb0cb992"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level3-eff_compressed.so",
+      "sha256": "47951d25d270b006f1cea70e5f5d41850bbca3e442a64bd0ed137199d9e18807"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level3-eff_uncompressed.so",
+      "sha256": "c99be9136041f20a4d496c5026751afbd1eea0ecf423559f966805eca70bddee"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level3-sec_compressed.so",
+      "sha256": "d11df75f06380725bbeadbcc167e93f073bc1116b3ed843b5e40af29f02be256"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level3-sec_uncompressed.so",
+      "sha256": "c7e43b66b79e4d4eb763b516290a09b636c1e5942e54b1f05909fb25a95f9649"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level5-eff_compressed.so",
+      "sha256": "1d9f9f076ce248337422f388ebe7c0f03979c38346453fc249b05a4bb346637f"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level5-eff_uncompressed.so",
+      "sha256": "b4f5b78a102979ed572708f9597bc9cf2ec32cf8ecbf90964cb7455ee414e077"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level5-sec_compressed.so",
+      "sha256": "10bd571df62e4ff02c72a994daf8ded42e9ff179be7a6e83017a787fd684c8be"
+    },
+    {
+      "id": "sign-25",
+      "path": "sign-25/lib/libSQISign2Dsquare-Level5-sec_uncompressed.so",
+      "sha256": "66bc7f4e2ebec462b2d484138c053555f62e4f73cab24f40dd347eaab654030c"
+    },
+    {
+      "id": "sign-27",
+      "path": "sign-27/lib/libSQIsignTriangle_lvl1.so",
+      "sha256": "b241f5289849297fd1700d4bc1e9d2e6231059b51518a38b52aed2ddf9b3e8e8"
+    },
+    {
+      "id": "sign-27",
+      "path": "sign-27/lib/libSQIsignTriangle_lvl2.so",
+      "sha256": "46a5bc2cc9f2fccf394a514d9df35d1d41f45494cb1e473201d5f5ddbaa431d0"
+    },
+    {
+      "id": "sign-27",
+      "path": "sign-27/lib/libSQIsignTriangle_lvl5.so",
+      "sha256": "a0606d060227b6c05a776e9c8c15959ed50009bfb1047ee09e9cf0d72a648535"
+    },
+    {
+      "id": "sign-27",
+      "path": "sign-27/lib/libSQIsignTriangle_lvl6.so",
+      "sha256": "f99926571744820b539776a5d55ab6bd80b067c03a101353d9cedd1663380497"
+    },
+    {
+      "id": "sign-28",
+      "path": "sign-28/lib/libsydo_160f.so",
+      "sha256": "9d6e959f29ddd0eb96d6073ce24e9f0039200e68c415a0dbc88e407b391e8821"
+    },
+    {
+      "id": "sign-28",
+      "path": "sign-28/lib/libsydo_160s.so",
+      "sha256": "195972b1c353a895d5efdf18839ce62221b497a79453c601f43b39ef0ec12f00"
+    },
+    {
+      "id": "sign-28",
+      "path": "sign-28/lib/libsydo_256f.so",
+      "sha256": "43f4da63b6dc139797572d6720400e553aa90f549ecf7d517f968b0fe9e82021"
+    },
+    {
+      "id": "sign-28",
+      "path": "sign-28/lib/libsydo_256s.so",
+      "sha256": "2f2f35badc57bc12e5a60fefbd87ab4b18bbc0cb44d776c0ea7bd51c0d62e862"
+    },
+    {
+      "id": "sign-28",
+      "path": "sign-28/lib/libsydo_512f.so",
+      "sha256": "eb92b3ec5486a97b94f7730b37fac058c492d7a62f535c61e0940fafd760d024"
+    },
+    {
+      "id": "sign-28",
+      "path": "sign-28/lib/libsydo_512s.so",
+      "sha256": "e49789520a9b29d5ca0d677637bb1b895929956ad2298e334ea863fb5075008a"
+    },
+    {
+      "id": "sign-30",
+      "path": "sign-30/lib/libTRINE-128-Balanced.so",
+      "sha256": "2b4d7f0749c0bb84a5968f4b13a384c9a497e2d269627e76f3d85c8713a3217b"
+    },
+    {
+      "id": "sign-30",
+      "path": "sign-30/lib/libTRINE-128-ShortSig.so",
+      "sha256": "7a79f9e782c3cc7d07798586b2633a9f62734a74b4e2eb89d7f22ed9ae498d58"
+    },
+    {
+      "id": "sign-30",
+      "path": "sign-30/lib/libTRINE-256-Balanced.so",
+      "sha256": "f1b4f6aeaf5eb0303950073c116cb86b4280d1cb7ba2f14205a5383795aee86c"
+    },
+    {
+      "id": "sign-30",
+      "path": "sign-30/lib/libTRINE-256-ShortSig.so",
+      "sha256": "7c7879cd2ca0644ae271d9de656f2bf69699ceadfc8ce1980e98c29b3c6b185e"
+    },
+    {
+      "id": "sign-30",
+      "path": "sign-30/lib/libTRINE-512-Balanced.so",
+      "sha256": "caf0b1976e7a93c2b0069710ce77d4e13da9031099567e986c9a7d2c550a57c3"
+    },
+    {
+      "id": "sign-30",
+      "path": "sign-30/lib/libTRINE-512-ShortSig.so",
+      "sha256": "0b8d61896d7ee1be0a579b5a094bf9dfca11349585e26245f4f272fd13505bad"
+    },
+    {
+      "id": "sign-31",
+      "path": "sign-31/lib/libTSUOV_128.so",
+      "sha256": "9397ae3293ea8eeca46db3d3bdf44efd909732368136ab8f1f4df6b958334222"
+    },
+    {
+      "id": "sign-31",
+      "path": "sign-31/lib/libTSUOV_256.so",
+      "sha256": "f7411b8d7689719139725150a39c8925a8457cd13236cf42a44c37b97d30371a"
+    },
+    {
+      "id": "sign-31",
+      "path": "sign-31/lib/libTSUOV_512.so",
+      "sha256": "88c3d1d48b0fbec42344144a8d6880c032562901ab9beb347805cc70703f99eb"
+    },
+    {
+      "id": "sign-34",
+      "path": "sign-34/lib/libyuanyang-1024.so",
+      "sha256": "551f4e4e4d614e86d94c79be3642dc64a9f25c674f98245d5af9e3729d520607"
+    },
+    {
+      "id": "sign-34",
+      "path": "sign-34/lib/libyuanyang-2048.so",
+      "sha256": "4e97e6484ce45f89792d8fe9949bd7f26b8d3437e487e89c805841536669c365"
+    },
+    {
+      "id": "sign-34",
+      "path": "sign-34/lib/libyuanyang-512.so",
+      "sha256": "bbd5d773b3580ca7127549d62cbd3c958f196398f1ce908861aa140d468cf101"
+    },
+    {
+      "id": "kem-05",
+      "path": "kem-05/lib/libBIKE_v2_128.so",
+      "sha256": "ff5809e0b1a85c2054c3db04eaf56407b56977d909f118a605a0564dd3d1fa8f"
+    },
+    {
+      "id": "kem-05",
+      "path": "kem-05/lib/libBIKE_v2_256.so",
+      "sha256": "301fcab6846b68bbede204fd5fc452bd85cdb64af9fc1ddd9081d9ceef34852f"
+    },
+    {
+      "id": "kem-05",
+      "path": "kem-05/lib/libBIKE_v2_512.so",
+      "sha256": "0be6d4ed68641a62a8173cf2d1c722c44c0bdaded0769c43ba56a09b5aba3d84"
+    },
+    {
+      "id": "kem-07",
+      "path": "kem-07/lib/libBRQC-128.so",
+      "sha256": "380dc422ed88283d50623ec2a2ebcf4597739cf49f9bbc0323f0b328b5c774e1"
+    },
+    {
+      "id": "kem-07",
+      "path": "kem-07/lib/libBRQC-256.so",
+      "sha256": "4b6d1ae7e4beae85656cbe4c8f1526afebc1eb8f1252a8b0d4c754277c5be2d9"
+    },
+    {
+      "id": "kem-07",
+      "path": "kem-07/lib/libBRQC-512.so",
+      "sha256": "f314f30bd9d470182e6fb5aa1b0ceb0824b80f5228b071c00088c8c9bc0a1585"
+    },
+    {
+      "id": "kem-08",
+      "path": "kem-08/lib/libBW_KEM_C128.so",
+      "sha256": "a537862da16d696e5eda4a8373062b43a50aa59ac5aaa0f16804c0095ed2cd9c"
+    },
+    {
+      "id": "kem-08",
+      "path": "kem-08/lib/libBW_KEM_C256.so",
+      "sha256": "ecdd1048b7ef86ee396c42b8f8f4e5d217586a9ace04dd5e3aa56dfe6a89eb58"
+    },
+    {
+      "id": "kem-08",
+      "path": "kem-08/lib/libBW_KEM_C512.so",
+      "sha256": "93d4f1a0e1a8fd1f075e22a568ad242970ab0089520a50f142f1f047fb4341b5"
+    },
+    {
+      "id": "kem-10",
+      "path": "kem-10/lib/libCMultiURAG-128.so",
+      "sha256": "73ecdfccce2914de2e1b29695f5036ae8e4aa0b52a9968105527e8b986175ceb"
+    },
+    {
+      "id": "kem-10",
+      "path": "kem-10/lib/libCMultiURAG-256.so",
+      "sha256": "608c41c4179317cd2af8aebc22fe4623c26f38b560181d4fdafc374f49723297"
+    },
+    {
+      "id": "kem-10",
+      "path": "kem-10/lib/libCMultiURAG-512.so",
+      "sha256": "1ceeb6ad3705ae25de5289d5a252f3f861e29fe55dff8cafec22541df50a39c2"
+    },
+    {
+      "id": "kem-11",
+      "path": "kem-11/lib/libCOMPASS-KEM-128.so",
+      "sha256": "c2694a83f3a0db887dcacc428943bc1894c49593870ffb2ae14ec5c7b5ca944a"
+    },
+    {
+      "id": "kem-11",
+      "path": "kem-11/lib/libCOMPASS-KEM-256.so",
+      "sha256": "0dbf240861db55c6ffb4083f7ef4ed853ac3c0e47971ac89957c041c37faa354"
+    },
+    {
+      "id": "kem-11",
+      "path": "kem-11/lib/libCOMPASS-KEM-384.so",
+      "sha256": "5878a9fcbbfe551eb4a89cc6fd8aad8af107236dca9faa0987a37a75f43058e2"
+    },
+    {
+      "id": "kem-11",
+      "path": "kem-11/lib/libCOMPASS-KEM-512.so",
+      "sha256": "f372d0c14ba873f09915c42d4b6a11921e2bfdacbbd14c72421b22512e59d12f"
+    },
+    {
+      "id": "kem-12",
+      "path": "kem-12/lib/libCTL-257-512.so",
+      "sha256": "555c278c860a383b584cc1efdcaf1c2946665a61a0e6d89194bd0162f1d0635c"
+    },
+    {
+      "id": "kem-12",
+      "path": "kem-12/lib/libCTL-3329-2048.so",
+      "sha256": "4228ba228945d50bc10edcdafc9436d9e99c251d1ffcd5b3d1118f43a78ec09c"
+    },
+    {
+      "id": "kem-12",
+      "path": "kem-12/lib/libCTL-769-1024.so",
+      "sha256": "2a2e5646c873455c8f30ab37fef5e4b30fad17899dcc4bc0f71d08011fb490f2"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-1024-PACK_PK.so",
+      "sha256": "bab8696b2d98b562312bed10be61472e52d4255560994c1f6e0826a7fb02bbae"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-1024.so",
+      "sha256": "140d4053fedd66632e28bbe870de99381a74ace4cc2fe61e847c808efa946897"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-1536-PACK_PK.so",
+      "sha256": "747a42bf2f57fed4a7a3e4b1d1262badc220cd3cb13186d37ebfb59e8269cc2e"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-1536.so",
+      "sha256": "f76998b540e33647929d4dfd0f799ae06b9feb42272fb795c403bd3a934928df"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-2048-PACK_PK.so",
+      "sha256": "9307bff86e8ec5da08b4e7d1b96db147154826d8a8ea31b401368141401d73d0"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-2048.so",
+      "sha256": "d27f8b8c7619de93a2ebfe3ccb485dd556250e7f702dde06ec2681f8a52fec30"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-648-PACK_PK.so",
+      "sha256": "2422b1b0c0bffd22f90f4c97924a3545c22f0939875a6257753cb4a4c5196549"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-648.so",
+      "sha256": "076e7784429a2450846c27b5e75010a957ea456739d0f6aeb9c4ed52af7af857"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-768-PACK_PK.so",
+      "sha256": "54022c721af8023c474eca8d68fdb17bc3f93351a17493d4f61f137a6b84f660"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-768.so",
+      "sha256": "4556cde82ee03516898869594f93f21a9a4168d8d8d3c377f83ee08e1899361b"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-Light.so",
+      "sha256": "febe5fec4734fdf1a205504956b93e8dc1c467bcaed6ba8928807fe9575c66c9"
+    },
+    {
+      "id": "kem-14",
+      "path": "kem-14/lib/libDTRU-Prime.so",
+      "sha256": "374ff5dbbded54530c764d19d012f536c1afa161cb73d6c673a2634645b2fd60"
+    },
+    {
+      "id": "kem-15",
+      "path": "kem-15/lib/libFLIT128_REF.so",
+      "sha256": "3a0481d85ab413d760d266709bc19fdb62dfb7c9c64ebb706d5d95afe1801913"
+    },
+    {
+      "id": "kem-15",
+      "path": "kem-15/lib/libFLIT256_REF.so",
+      "sha256": "c81a46849d11a92eade6c9842083f40375ac2f43f186d759cce1fe273971ea4e"
+    },
+    {
+      "id": "kem-15",
+      "path": "kem-15/lib/libFLIT512_REF.so",
+      "sha256": "52a9c33b96a431d8f82e1a7ffb4ce9f22ac7aee5984fbf9dcbbdd0b15594374f"
+    },
+    {
+      "id": "kem-17",
+      "path": "kem-17/lib/libhep-qc-1.so",
+      "sha256": "1b5a96b9dc3b8b6b56e715d36b2aa093d0e6cf64b9a2b81a7ca1abe6077d8dc2"
+    },
+    {
+      "id": "kem-17",
+      "path": "kem-17/lib/libhep-qc-3.so",
+      "sha256": "6ef4ce8718b422c2c672bc531b4f61ab8cba18b811f12b8a86a736cd49148fa5"
+    },
+    {
+      "id": "kem-17",
+      "path": "kem-17/lib/libhep-qc-5.so",
+      "sha256": "1388970679b8921f7d8eb8c500418789315ea964cbe37a877051663c9c270854"
+    },
+    {
+      "id": "kem-17",
+      "path": "kem-17/lib/libhep-qc-7.so",
+      "sha256": "56170f475dc845c70d3eed01df31c1fe9057262a8c98fbee80b28db9b681501b"
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SHAKE-L1.so",
+      "sha256": "d24f0bb869a418fa150096a2b385c7e5b7452c6a0c9fe3cac9193004023b4e0c"
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SHAKE-L2.so",
+      "sha256": "b829353129a526053e9227a14842e1ca5779c044174f0c0db01394d0af81b5de"
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SHAKE-L3.so",
+      "sha256": "b7b17a51b5aa72a64a0d43dd89edf42520c543f2756e213e1662cebb57c2225e"
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SHAKE-L4.so",
+      "sha256": "6a5b287403cc9a8c19f4263ae129e2019a5e3ccc4e0cc5de513aeb9b0f08a0ec"
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SM3-L1.so",
+      "sha256": "62e893957a6f1212d048e920a652ea9a62295ccf3c918a9f4215e1cdbb3cdd1b"
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SM3-L2.so",
+      "sha256": "f6a023e98b5c86a70e816549b0a52932e7248b3272cd4030349ef6f701c8c4dd"
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SM3-L3.so",
+      "sha256": "273c98d8d095fe4be8dd8aeb03ce4ce364fc91dd2d088a69fa89ff019fbadb52"
+    },
+    {
+      "id": "kem-19",
+      "path": "kem-19/lib/libLore-SM3-L4.so",
+      "sha256": "11d03c92ae55b62fc02a4ee6366d0d71c6794cd59c15d25ab14a322390949557"
+    },
+    {
+      "id": "kem-24",
+      "path": "kem-24/lib/libscabbard128.so",
+      "sha256": "02342869fbaef43e02c0c129df8bd5448da1a1cc382d740d596b78b6274ede05"
+    },
+    {
+      "id": "kem-24",
+      "path": "kem-24/lib/libscabbard256.so",
+      "sha256": "6c193b58e8a8391704286aea02f801a2d03390f80ce888cfb4b6527e1f0b3c95"
+    },
+    {
+      "id": "kem-24",
+      "path": "kem-24/lib/libscabbard512.so",
+      "sha256": "c623af77733e3d9c56c1506473256f2a4e962a958fe6bc9a90e78ecbc247d43f"
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_1024_1409_ICCS.so",
+      "sha256": "de980173878f2a919e49d9702536ebba11d3a71093ee85b15748f66fbcaedb72"
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_1024_3329_ICCS.so",
+      "sha256": "2ffb1cf6756ac6f68b454d5a7febc259b9fdcf60496e843963065814c92f486c"
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_1024_769_C_ICCS.so",
+      "sha256": "bbfc78a209e58a481d9fc347bd6dad9dfeed8083021c3f200bc4747553188c2a"
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_1024_769_ICCS.so",
+      "sha256": "fd86316efafbd31086505f7e7f6b96c264aa4c7b5b57be772b021bc3baeae3fa"
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_2048_1409_ICCS.so",
+      "sha256": "08175789e140152e6fe52c36ec0b793c3e49244d7ae2285df037d65146924f65"
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_2048_3329_ICCS.so",
+      "sha256": "469505c6c189a1e4d379f35c3025e5aaac060e1b56b92924ef07ef9c64b148a2"
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_2048_769_C_ICCS.so",
+      "sha256": "b3de2e91e140f07d4125ad15567ba8f1c4e3b54e2f514e0fa6f4eba9392b679b"
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_2048_769_ICCS.so",
+      "sha256": "868b2680344bc9d92a5fce7ab9b503e128265e83936a390f0345de53bcebb6f9"
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_512_1409_ICCS.so",
+      "sha256": "41a0ef3d3446e36f1c5c2ab41f78456757d2833d38a69614f121c21edea3f063"
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_512_3329_ICCS.so",
+      "sha256": "31f5cd04cba1fe539592b7805191b31a3f9c6454abcd51b01e1a3dfc3c93966e"
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_512_769_C_ICCS.so",
+      "sha256": "0385fe9b3c10937cf7ae8b7bedfec4dcf769c5d6db9cb6299b031928cb8790b5"
+    },
+    {
+      "id": "kem-25",
+      "path": "kem-25/lib/libNEV_512_769_ICCS.so",
+      "sha256": "ebee5ca3bf126d475f45fdddde909db0dce9c727c3ae9ecaa5ce2ebf674179dd"
+    },
+    {
+      "id": "kem-27",
+      "path": "kem-27/lib/libNTRE-128.so",
+      "sha256": "14da4d0314c265935235c0aab9d249da80d6f5ffea52bc8f4a70246cb80fb083"
+    },
+    {
+      "id": "kem-27",
+      "path": "kem-27/lib/libNTRE-256.so",
+      "sha256": "4326ee217717348cee9f1c44518ebe5d9f5d54e6aa5499137ebfa5bedd7c79f8"
+    },
+    {
+      "id": "kem-27",
+      "path": "kem-27/lib/libNTRE-512.so",
+      "sha256": "5ae28d5300db099dab6adf5bbe153e413c31d4f6b0b571ab38b3dce13cc2368e"
+    },
+    {
+      "id": "kem-28",
+      "path": "kem-28/lib/libOAEP-NTRU-1296.so",
+      "sha256": "4bba423a5ba524abb0e839b995818a2ef703cf163de0bbfe606791629867e21e"
+    },
+    {
+      "id": "kem-28",
+      "path": "kem-28/lib/libOAEP-NTRU-2592.so",
+      "sha256": "f5c7db1ea27795d5a2af5d838a9830456609688db6295ba8c9a7675136406629"
+    },
+    {
+      "id": "kem-28",
+      "path": "kem-28/lib/libOAEP-NTRU-648.so",
+      "sha256": "960b894ba6c5c229cba31ba41557b29552fba65f8e4b0c7b5cb6c8818dc92373"
+    },
+    {
+      "id": "kem-30",
+      "path": "kem-30/lib/libPOLARLAC-128.so",
+      "sha256": "2a09f909e6e1f4a4cb4cb8c70791879a58513dce832da880a684ceb8fb29990d"
+    },
+    {
+      "id": "kem-30",
+      "path": "kem-30/lib/libPOLARLAC-256.so",
+      "sha256": "859c580098d93941b284fc519bdeb334c592658d8f61aaab3e01977071ad8b94"
+    },
+    {
+      "id": "kem-30",
+      "path": "kem-30/lib/libPOLARLAC-512-Star.so",
+      "sha256": "9c0dcdf56cc72de52b430ff1f1a0470dd9f52df469d3833e194de7f5459d5f33"
+    },
+    {
+      "id": "kem-30",
+      "path": "kem-30/lib/libPOLARLAC-512.so",
+      "sha256": "21562e484bf919d5b305e9b6c9c69b608b6ccbdd51f706ef9ffbdb4d122a4ffc"
+    },
+    {
+      "id": "kem-30",
+      "path": "kem-30/lib/libPOLARLAC-Light.so",
+      "sha256": "98957170ed5c1323163b59eba3f1ce243d5dbf0d79ba51c7119d26e56ee3de93"
+    },
+    {
+      "id": "kem-31",
+      "path": "kem-31/lib/libNGCC-1.so",
+      "sha256": "4fbd1d72e9c4c80472f3b667ca61dc43a50fc91b627df08529e8f20de883b9f0"
+    },
+    {
+      "id": "kem-31",
+      "path": "kem-31/lib/libNGCC-2.so",
+      "sha256": "952f535714182e7af5dce8cc6c9939c11efbadc430a7706c5c48f1731ffb7144"
+    },
+    {
+      "id": "kem-31",
+      "path": "kem-31/lib/libNGCC-3.so",
+      "sha256": "2312707a89fcc8fabd7b2bf967046923eaf1b808743f18bc88a8183f3e21a843"
+    },
+    {
+      "id": "kem-36",
+      "path": "kem-36/lib/libTRIKE-2.so",
+      "sha256": "431a7810b4522b11d3643039456a57ebf8845ac0c78fa5668a184c89c0d9a9a8"
+    },
+    {
+      "id": "kem-36",
+      "path": "kem-36/lib/libTRIKE-5.so",
+      "sha256": "5b5a2000d0039018221e4cbfb585401279c8f95fa569642f39bcdc62bb9719ee"
+    },
+    {
+      "id": "kem-36",
+      "path": "kem-36/lib/libTRIKE-7.so",
+      "sha256": "64269db9d70fbc6522902a5c6c5c284c5e23d7dbe9fae5851eaa942813ac54cc"
+    },
+    {
+      "id": "kem-36",
+      "path": "kem-36/lib/libTRIKE-9.so",
+      "sha256": "36269fe6333945153e29c57bf90506ae64e9724de3d2689159ea13c62f995cd1"
+    },
+    {
+      "id": "kem-39",
+      "path": "kem-39/lib/libWeaverKEM-128.so",
+      "sha256": "e794916e00b37285028bd896daf2bf8b2bb5577e2330ac02457d5e019bf9cdf3"
+    },
+    {
+      "id": "kem-39",
+      "path": "kem-39/lib/libWeaverKEM-256.so",
+      "sha256": "0178e93bea5808831c4924c964e60a5abe63ae7b01ffc2930c0d53a247988444"
+    },
+    {
+      "id": "kem-39",
+      "path": "kem-39/lib/libWeaverKEM-512.so",
+      "sha256": "83f0a09b87dabecdb31ecc77afc9e3597f82159558e88c6d81e014274793d016"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2K-PLAC128.so",
+      "sha256": "1bfd4f42616f0bdf775600c39554c53c2a336068df3bc0bb8f4fc75e79823cb1"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2K-PLAC256.so",
+      "sha256": "0c0e82a0b28756ae891d3a14dd3a8e177ee2565034afddbf2902bcffe9b85e94"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2K-PLAC512.so",
+      "sha256": "7452ceda12db775c9032843f926458eee1ef70e1b13bf8b1322e56c1c277b7e8"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2K-PLAC512Star.so",
+      "sha256": "8835a7092802b57d4431fa222e5f034f0b3accb9b36df7de60b13f066854438d"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2K-ZEN128.so",
+      "sha256": "e2f0444b86f6ed763ced9967090807f8147fd1a953a73ee2fdb76ed507e27843"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2K-ZEN256.so",
+      "sha256": "c6784037a45be7e24e8c753c4611341c0eae090e7f951041c99a54b240cdb2d5"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2K-ZEN512.so",
+      "sha256": "afbef51e0702042147fbf2901dfd63f65cfca6d3c49cb911c819dd54e840fdee"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2S-PLAC128-BiT128.so",
+      "sha256": "19d51d3fed3c98be18b187d5777a6e2c03df8d2c228190466911390b32e36136"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2S-PLAC256-BiT256.so",
+      "sha256": "c2806cc4655050a4af85f2221718a6fe694ae43cd3b191e8bc40369fbebdeb84"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2S-PLAC512-BiT512.so",
+      "sha256": "25c9d2f88681bf85011d886d87a77663300f464c140d40a0338a808eb348633c"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2S-ZEN128-BiT128.so",
+      "sha256": "5a83eee351defa5ad5ceda61389c9e2e0709a836ff7848b4b1b4405fdc18af03"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2S-ZEN256-BiT256.so",
+      "sha256": "1223a82ba9a110433f7e1ab7f99f432938744da6c27b3f5266d0219987dc2539"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-K2S-ZEN512-BiT512.so",
+      "sha256": "2ed252415fc2d6a9fac50da83f75135f012bf0401942c986d9631f49371f09e6"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2K-BiT128-PLAC128.so",
+      "sha256": "779d2b4d1fbaa679f2116b10f364e1e43f5eeb8df5f0995cad73c2375ee10508"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2K-BiT128-ZEN128.so",
+      "sha256": "52ab39291b55d240fd754156386a7223d5621c3172d24619f16dcf070e182ff2"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2K-BiT256-PLAC256.so",
+      "sha256": "9df86e1c04f5c974869e243ded58e081237304cf8eba5f4f644a4cbf1663a3ac"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2K-BiT256-ZEN256.so",
+      "sha256": "f1ac2d7d5e03ef8a444cead9c5bb8063b2421198e4876650887781e6556f3e6f"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2K-BiT512-PLAC512.so",
+      "sha256": "7d148e9b732341be9dd1f1ad1511cba5ee8cf7251a1242f813b32cd8596927cb"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2K-BiT512-ZEN512.so",
+      "sha256": "41dceac8ba31031f80d0b673b721f1cb761af86c35cb02a76bf470a4df450556"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2S-BiT128-ePLAC128.so",
+      "sha256": "adb71a70890eb15f2030d6ed4d4cb689b013636fdefb50995c5d4fcf5ce8436e"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2S-BiT128-eZEN128.so",
+      "sha256": "14832d0112baed1ddf3fa6f6de047ae138103ea5d5802fbb22eea8e4825c8b88"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2S-BiT256-ePLAC256.so",
+      "sha256": "26dcf4f38de897ada36f781e3a6ab9155f0e3dc78e0431a6d848a656e259ec94"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2S-BiT256-eZEN256.so",
+      "sha256": "3bdaabab22aba969d0d72693d11f5e9068798a47387a4b3ca13264f75d40b7f4"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2S-BiT512-ePLAC512.so",
+      "sha256": "962007f443eca26062f4267a556c1137f81cb82f40fd63f7a268e778be684494"
+    },
+    {
+      "id": "kex-03",
+      "path": "kex-03/lib/libCreTAKE-S2S-BiT512-eZEN512.so",
+      "sha256": "d7a452b2acb8fe6fa8e50323c4aef6c7af01aa77b71c297f058bae38a0b9f7c7"
+    },
+    {
+      "id": "kex-05",
+      "path": "kex-05/lib/libLoomKEX-128.so",
+      "sha256": "fd6a6485a6f95ff08ec88c5a5e98a874c25ae0be9da41378b4bfe4cecfc9f79b"
+    },
+    {
+      "id": "kex-05",
+      "path": "kex-05/lib/libLoomKEX-256.so",
+      "sha256": "915ce2ca378e889e25ee3e2b089fefc36de7d7fcd401cc054132cd092e720796"
+    },
+    {
+      "id": "kex-05",
+      "path": "kex-05/lib/libLoomKEX-512.so",
+      "sha256": "f450dfbeb1b4a005869a6f6c9ace18125e29c536eb85e9792bed2ac56f864673"
+    },
+    {
+      "id": "kex-06",
+      "path": "kex-06/lib/libMAMBA-NIKE-128.so",
+      "sha256": "d9fd361edc786e1ea93309d4b62dfea31fd4838ecce97a76180b49c97a03e705"
+    },
+    {
+      "id": "kex-06",
+      "path": "kex-06/lib/libMAMBA-NIKE-192.so",
+      "sha256": "d58b141d79c863e4e8a905b79812491764650238742afeeff406bd1432317e7e"
+    },
+    {
+      "id": "kex-06",
+      "path": "kex-06/lib/libMAMBA-NIKE-256.so",
+      "sha256": "62f43bfecdbe174fc51bc4b170266ffaa565ab3349549aaa3cb088ea4e89953b"
+    },
+    {
+      "id": "kex-06",
+      "path": "kex-06/lib/libMAMBA-NIKE-384.so",
+      "sha256": "e2894441113306ca841a78f8c0bf42a939946ab5805658166b998b2e89f8ac74"
+    },
+    {
+      "id": "kex-06",
+      "path": "kex-06/lib/libMAMBA-NIKE-512.so",
+      "sha256": "9a3f8abb86ef9a228f8c92d7fb335eca52b6f46d3fccb3c27bc80ad94ae04dcc"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_1024_1409.so",
+      "sha256": "6e1c125c9fbaef692d0a4d64df8d67e450d100835cdc599e7ba47fa1f0897c64"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_1024_769.so",
+      "sha256": "427fc4db2e218d9da1015d2c2b0e85ca00c3895520c3860e1738ae165c54219c"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_1024_769_C.so",
+      "sha256": "0eb74ea4fae31be7915f011887c79e9ad18ca61b76d4bbce959a441712c4240b"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_2048_1409.so",
+      "sha256": "e2117485719035355d49c4739950f036129e816cdb57e4bf24ca68e8e2551849"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_2048_769.so",
+      "sha256": "cba9b67563a336c91ea3c9740f5c3f786ab6eba48b12e36af8a320d5a6127412"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_2048_769_C.so",
+      "sha256": "cd1c222aa6fdb1a658196567bdac62a3c4cac45c06563a8c25c1d2e9c4b948b0"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_512_1409.so",
+      "sha256": "7f0a879a8585768704bd1c41c8f2070519c89b53201827ecc360e35b4b1012aa"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_512_769.so",
+      "sha256": "a409a0707927c45d3d552aa79227937f38ee20400ed3c9941cc3c405bd862482"
+    },
+    {
+      "id": "kex-07",
+      "path": "kex-07/lib/libNEV_AKE_512_769_C.so",
+      "sha256": "53faedb57196b13c6dafbbd5faaf078c40a709c4943a24aea95ea0cc491900c2"
+    },
+    {
+      "id": "kex-08",
+      "path": "kex-08/lib/libNIIKE-lv128.so",
+      "sha256": "94761803c4cefb2396a26077b1c30b0f91ca8a611b5c9d8a43aa8b1887adab4a"
+    },
+    {
+      "id": "kex-08",
+      "path": "kex-08/lib/libNIIKE-lv256.so",
+      "sha256": "e931c797cc4daf4515c978912e7db797dc45223bce17c888b733bee5f364981a"
+    },
+    {
+      "id": "hash-04",
+      "path": "hash-04/lib/libCHAMP-1024.so",
+      "sha256": "306c5f02e8c9cfc067f2cbae42026b22ad3577b4525d539bf7d3f0ce8a4b6ea7"
+    },
+    {
+      "id": "hash-04",
+      "path": "hash-04/lib/libCHAMP-512.so",
+      "sha256": "029226699878e07d818fa82b689feb41652965d11715aed6a6ce522f8a683d06"
+    },
+    {
+      "id": "hash-06",
+      "path": "hash-06/lib/libCuishen-1024.so",
+      "sha256": "d81535f961b7456082ec61424247f40a32edf610813e3873d2192c92f14faa14"
+    },
+    {
+      "id": "hash-06",
+      "path": "hash-06/lib/libCuishen-512.so",
+      "sha256": "4db953392c505bd5e94e77c6b38d5a916147a55efddbcc968581157ffb60fbe6"
+    },
+    {
+      "id": "hash-06",
+      "path": "hash-06/lib/libCuishen-768.so",
+      "sha256": "4f20b717c54c8fc3f07eed91543644dfb6feea976c14c7aa029d20adb41ca459"
+    },
+    {
+      "id": "hash-08",
+      "path": "hash-08/lib/libDuet-1024.so",
+      "sha256": "cc0b34bd27842e1dd73ff52a6f1d7c68e3f28b02c29b172b18da868f73d5f3c4"
+    },
+    {
+      "id": "hash-08",
+      "path": "hash-08/lib/libDuet-512.so",
+      "sha256": "b50a63c4428b9afc16e6763a7a60282ed9871adec038985be5988f35a36c2846"
+    },
+    {
+      "id": "hash-08",
+      "path": "hash-08/lib/libDuet-768.so",
+      "sha256": "e21c66382ca659b56d72962708d5937e48744566a867c46ae6ee3846dbaae5f0"
+    },
+    {
+      "id": "hash-09",
+      "path": "hash-09/lib/libEijen-1024.so",
+      "sha256": "31a692e71f1ee9375d44d806bad90fb77959414ba59b5aed45842cee681bc963"
+    },
+    {
+      "id": "hash-09",
+      "path": "hash-09/lib/libEijen-256.so",
+      "sha256": "fa16be7f079dfd59eb95c091223e56f4eec77770e9239a46ecff67fee4c7386e"
+    },
+    {
+      "id": "hash-09",
+      "path": "hash-09/lib/libEijen-384.so",
+      "sha256": "8dd3e63d23992fd422430ee996a8454786c83a3514f2e34ea624bcb48d02b23e"
+    },
+    {
+      "id": "hash-09",
+      "path": "hash-09/lib/libEijen-512.so",
+      "sha256": "aa92b37f52fbb5cf437f3469adfe03a5b37e057e3963d537de9f4da4d9b64078"
+    },
+    {
+      "id": "hash-09",
+      "path": "hash-09/lib/libEijen-768.so",
+      "sha256": "4a707ad557ae3da255f5ba214ffbcf1b56bcc211f0c7485df0036fc56c6cd5bb"
+    },
+    {
+      "id": "hash-10",
+      "path": "hash-10/lib/libFEILIAN1024.so",
+      "sha256": "2b0cbf1a31a779a9ceca838b3376fcab0735ffee66852b89a57b32a12f9f4169"
+    },
+    {
+      "id": "hash-10",
+      "path": "hash-10/lib/libFEILIAN512.so",
+      "sha256": "4512c6c7733cb2c5a9a5d7267fdff5c3e686c032b21f39a8513f4e13bd201bcc"
+    },
+    {
+      "id": "hash-10",
+      "path": "hash-10/lib/libFEILIAN768.so",
+      "sha256": "703e598e441558035a047c296d5b2a7086f28697e38abb551e3b1702121b6385"
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_1024.so",
+      "sha256": "42e19587fd77a15a44cc55f1cb11e0565cd65832b618e62a7702782c2bfe500e"
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_1024_DM4x4.so",
+      "sha256": "75f6e15c470445c3d125462e2009576e14b847586bb6db68ef78207644b6f32a"
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_512_Cap1024.so",
+      "sha256": "0802fd346caaabb4ea4f1418e801f4efbf07413e305cedecbb706056ce5ee811"
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_512_Cap512.so",
+      "sha256": "7881446c2afbbb389338b2a39da22fea81c5f9efd155894de20b6423937279d7"
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_512_Cap640.so",
+      "sha256": "ebafcd2c59d4a77b9cd185dfff077169ccb29a6adb620bc2f3ca0ce496410e4d"
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_512_Cap768.so",
+      "sha256": "0b9b20eca67a701643bc9c2916348c0e278d71c606289f85762049bcab96cdee"
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_512_Cap896.so",
+      "sha256": "ea4cbd3efcc17ebfdba514a1b46b8e6b5280468e473ceed09f5ce6eeb1a0005e"
+    },
+    {
+      "id": "hash-11",
+      "path": "hash-11/lib/libGarnet_768.so",
+      "sha256": "b8369a62e40e8767d49f6d0f088801c5cd2e86a411e683372563591031846289"
+    },
+    {
+      "id": "hash-12",
+      "path": "hash-12/lib/libIphe-1024.so",
+      "sha256": "d46862db6cf743c7cf67bc0ed97bd9273ee1ed91369a2a135085ee2cd70a8bce"
+    },
+    {
+      "id": "hash-12",
+      "path": "hash-12/lib/libIphe-512.so",
+      "sha256": "5054844f01e0af46e845b74b86606cff941b1d8ef1c95a6dbe9021dcf988a71e"
+    },
+    {
+      "id": "hash-12",
+      "path": "hash-12/lib/libIphe-768.so",
+      "sha256": "b92b5cd69c8073d8a04faa8bde48bf35ef5ace604aa2233d1780fea784ca20ef"
+    },
+    {
+      "id": "hash-13",
+      "path": "hash-13/lib/libJuziHash-1024.so",
+      "sha256": "af90f8db78838d3f9d7deaefe236700e29e3e743285cf9cc123e7a2863ff0b02"
+    },
+    {
+      "id": "hash-13",
+      "path": "hash-13/lib/libJuziHash-512.so",
+      "sha256": "61f491c42e3afbd15f8fdd91e7474f86d33c4170a38912855ac2eed9c53dc959"
+    },
+    {
+      "id": "hash-14",
+      "path": "hash-14/lib/libLaurus-1024.so",
+      "sha256": "af6f446586cfc52cd911cd66998f10447b1d0e3f3fb6e5f508b27c0c8cb0f0de"
+    },
+    {
+      "id": "hash-14",
+      "path": "hash-14/lib/libLaurus-512.so",
+      "sha256": "e1ebb39f51e320f035b4f143b6dd16152cc78df0a45ddeac6c28cc3ce80cef73"
+    },
+    {
+      "id": "hash-14",
+      "path": "hash-14/lib/libLaurus-768.so",
+      "sha256": "6dae057d89ac24cc194317ce73a5f3ef9a9bb9d61c6281bcaf4174e9ce204634"
+    },
+    {
+      "id": "hash-14",
+      "path": "hash-14/lib/libLaurus-XOF.so",
+      "sha256": "e381ace3e30682715b6efc6fa51c087cbe71220ad671d5af8259335dee46c568"
+    },
+    {
+      "id": "hash-16",
+      "path": "hash-16/lib/libLLH-1024.so",
+      "sha256": "d06172d78ab09abebb2da8c80e3ae45768f8011bb1603faaa360491dfde12d08"
+    },
+    {
+      "id": "hash-16",
+      "path": "hash-16/lib/libLLH-256.so",
+      "sha256": "53fa16af88cb0d7dc88c284f04466eb778c38fc948101eb1c288d543002e66f8"
+    },
+    {
+      "id": "hash-16",
+      "path": "hash-16/lib/libLLH-512.so",
+      "sha256": "a354b7b3e4d38f4d6af5467f42ceb764133c9c5cd47439f53b844972c73088a2"
+    },
+    {
+      "id": "hash-16",
+      "path": "hash-16/lib/libLLH-768.so",
+      "sha256": "58887c1f3b470f902523b03d75a92d7bd2351ed3d698eecc77567ed708dee31a"
+    },
+    {
+      "id": "hash-17",
+      "path": "hash-17/lib/libMasterCube-1024.so",
+      "sha256": "b7745428c631a3b51e755b9079b0d41fa6b47031ca750c6c8c983b2a92a04892"
+    },
+    {
+      "id": "hash-17",
+      "path": "hash-17/lib/libMasterCube-512.so",
+      "sha256": "0a95f8e410d0d636b1fb8f834891d516aac8b059b8bf9a79aa8b64652994d297"
+    },
+    {
+      "id": "hash-17",
+      "path": "hash-17/lib/libMasterCube-768.so",
+      "sha256": "4c3342f3b6712f8e7fade86e359b8637d4e204000e87d5b844fe7ecc9bed3b1b"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-1024.so",
+      "sha256": "ee15dea01522b6255640d96c73aa9fb36333919a58a8b31c4686103f528342a4"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-384-XOF-1024.so",
+      "sha256": "cf1ad844cc166fdb0e3124ea4357a69b79ffbd8b4ab2b5cb191fd8c37912f0d6"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-384-XOF-2048.so",
+      "sha256": "aa484ab586bd70fbb83116dadf60e93f79c44b401ccd28c130387325b4c37b26"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-384-XOF-256.so",
+      "sha256": "56bcad76fca7e8c0b2be88cf74e6e7c42cb9752e60f8aca337bbf0f4ddfd2d65"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-384.so",
+      "sha256": "1d17071756328ccbec0b0809b9e292427f92bcfc04a8ab0e23648b7acd9dd208"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-512-XOF-1024.so",
+      "sha256": "0230f54e694a3ee2ea1bbe4890169399f8599c19e112fab74f755e18da8e32b3"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-512-XOF-2048.so",
+      "sha256": "977d36512de3c15fa0050d6c00ce9af45ac9725d7dd853432db84052c33d2b0c"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-512-XOF-256.so",
+      "sha256": "ab66bdb5896d83f3804e99161345853beeb779009e33f85b228f9a1319bbf8e2"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-512.so",
+      "sha256": "66425c02d5453ea6a75cfc5bb34de779c13e6662510c4a30f28df300328a8b68"
+    },
+    {
+      "id": "hash-18",
+      "path": "hash-18/lib/libMEGASCON-768.so",
+      "sha256": "8a2a4b8c3829e2bb7944b4e547d3fadfa6e1e7e78ea4042db37d500cb96b8ee2"
+    },
+    {
+      "id": "hash-21",
+      "path": "hash-21/lib/libNeulaser-1024.so",
+      "sha256": "6847760cc89aac0a7f21169bd0d3950e067c9875d0d29b7a11069f73a99e59d2"
+    },
+    {
+      "id": "hash-21",
+      "path": "hash-21/lib/libNeulaser-512.so",
+      "sha256": "a1eb5289ae8d8a52bda48ff5c61ec62f372b3a8d0e0b62dfd3e83bb15ff34ee0"
+    },
+    {
+      "id": "hash-21",
+      "path": "hash-21/lib/libNeulaser-768.so",
+      "sha256": "db09ad8a8e1096631369437353465c060fcda6200578c479d73dd84608cb52dd"
+    },
+    {
+      "id": "hash-23",
+      "path": "hash-23/lib/libQILIN-1024.so",
+      "sha256": "52cfb12581306b218636f662f92fe09c356ef6a48f13c39c51835d35f5161c76"
+    },
+    {
+      "id": "hash-23",
+      "path": "hash-23/lib/libQILIN-512.so",
+      "sha256": "b7ba90b26496364b5897119754f4ca01939409df2a61c960246806649eaa4cf3"
+    },
+    {
+      "id": "hash-23",
+      "path": "hash-23/lib/libQILIN-768.so",
+      "sha256": "3df5ed3aaffcfef1085f625568c23332bbca799d79c3edfda1ca9e63e53dff43"
+    },
+    {
+      "id": "hash-25",
+      "path": "hash-25/lib/libTaiChi-1024.so",
+      "sha256": "f46d4bd29a45425d93202d706de21e2afb6b1039ff342336244a2c8ac88aa935"
+    },
+    {
+      "id": "hash-25",
+      "path": "hash-25/lib/libTaiChi-512.so",
+      "sha256": "a995e8b6924964074a0c65b0f42f381bf950a2b5aad4253cacfe6165f4c028d5"
+    },
+    {
+      "id": "hash-25",
+      "path": "hash-25/lib/libTaiChi-768.so",
+      "sha256": "dabe5f914b381d16c9f9911bcdeda35189fa5b9182ad72f17377f1a31a11046c"
+    },
+    {
+      "id": "hash-30",
+      "path": "hash-30/lib/libZC-DM-1280-1024.so",
+      "sha256": "9b5d5725fe7ccdcfdf14386aa25663172e8928553ab474a5623b0f0d6f893545"
+    },
+    {
+      "id": "hash-30",
+      "path": "hash-30/lib/libZC-DM-1280-512.so",
+      "sha256": "d59158ef00963c07f6da2ca6f65670ace013ce960c4248b837633401080e675d"
+    },
+    {
+      "id": "hash-30",
+      "path": "hash-30/lib/libZC-DM-1280-768.so",
+      "sha256": "5754cd7cd6d98535db7b56bf42907bfa017d2e9133fab915e11558cd8b1e2a61"
+    },
+    {
+      "id": "hash-30",
+      "path": "hash-30/lib/libZC-DM-1536-1024.so",
+      "sha256": "761e31f839b0520c99bc7dd19d0ce9a3cc54c546b500f8e43f136129bf47ae65"
+    },
+    {
+      "id": "hash-30",
+      "path": "hash-30/lib/libZC-DM-1536-512.so",
+      "sha256": "b1f515c5c74246a4b9407e9ae0453dfc44a4ae950cd058d8e2155bd93c0bd098"
+    },
+    {
+      "id": "hash-30",
+      "path": "hash-30/lib/libZC-DM-1536-768.so",
+      "sha256": "79cdf00dee8686ff70f4d69fb2d68924703e4c558a9bf12e64e5e730d2d8033d"
+    }
+  ]
+}

@@ -56,6 +56,9 @@ def main():
     if platform.machine() in ("arm64", "aarch64"):
         flags += f" -I{compat / 'arm'}"
         cppflags += f" -I{compat / 'arm'}"
+    elif platform.machine() == "riscv64":
+        flags += f" -I{compat / 'riscv'}"
+        cppflags += f" -I{compat / 'riscv'}"
     if platform.system() == "Darwin":
         includes = " -I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/gmp/include"
         includes += f" -I{compat / 'macos'} -include {compat / 'macos/zero.h'}"
