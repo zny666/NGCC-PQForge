@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "abf59eb4ff40c189c1147ce7aec54c191e7f54e3a2e08c8e9286bd113c0fb6a0",
+ "bytes": 5335372,
+ "members": 147,
+ "manifest_sha256": "110e28460128779cedffd75b936434477d6b3fd3f8644380d3af1b033d0593ae",
+ "qualified": 2,
+ "results": [
+  {
+   "id": "hash-24",
+   "parameter": "QSH-512",
+   "status": "below_target",
+   "qualified": false,
+   "wall_speedup": 2.120955752212389,
+   "cpu_speedup": 2.066398322851153,
+   "run": 0
+  },
+  {
+   "id": "hash-24",
+   "parameter": "QSH-768",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 2.6255757247358438,
+   "cpu_speedup": 2.5722070844686646,
+   "run": 0
+  },
+  {
+   "id": "hash-24",
+   "parameter": "QSH-1024",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 2.5936412474237254,
+   "cpu_speedup": 2.539459941685887,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/qsh-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/qsh-1/"
+}

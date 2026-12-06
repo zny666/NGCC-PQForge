@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "hash-03",
+  "parameters": ["CHash_512", "CHash_1024"],
+  "assembly": ["asm/chash.S"],
+  "required_features": ["v"],
+  "default": {
+    "replace": {"/CryptHash_AlgorithmInstance.c": "chash_rvv.c"}
+  }
+}

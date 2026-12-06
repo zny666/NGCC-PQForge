@@ -2,12 +2,22 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 18 个候选、81 个参数、348 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 20 个候选、86 个参数、358 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
 | 候选 | 算法 | 参数 | 操作 | 均值 ms | 中位数 ms | N |
 |---|---|---|---|---:|---:|---:|
+| hash-03 | C Hash | CHash_1024 | end_to_end | 0.038071 | 0.037979 | 90 |
+| hash-03 | C Hash | CHash_1024 | hash | 0.038071 | 0.037979 | 90 |
+| hash-03 | C Hash | CHash_512 | end_to_end | 0.038080 | 0.038000 | 90 |
+| hash-03 | C Hash | CHash_512 | hash | 0.038080 | 0.038000 | 90 |
+| hash-24 | QuantaSylva | QSH-1024 | end_to_end | 0.044631 | 0.044395 | 90 |
+| hash-24 | QuantaSylva | QSH-1024 | hash | 0.044631 | 0.044395 | 90 |
+| hash-24 | QuantaSylva | QSH-512 | end_to_end | 0.028251 | 0.028250 | 90 |
+| hash-24 | QuantaSylva | QSH-512 | hash | 0.028251 | 0.028250 | 90 |
+| hash-24 | QuantaSylva | QSH-768 | end_to_end | 0.045475 | 0.044292 | 90 |
+| hash-24 | QuantaSylva | QSH-768 | hash | 0.045475 | 0.044292 | 90 |
 | hash-35 | Wish Hash Function | Wish1024 | end_to_end | 0.003274 | 0.003291 | 90 |
 | hash-35 | Wish Hash Function | Wish1024 | hash | 0.003274 | 0.003291 | 90 |
 | hash-35 | Wish Hash Function | Wish512 | end_to_end | 0.002480 | 0.002459 | 90 |
