@@ -124,6 +124,11 @@ if((pqf_reference_candidates OR pqf_assembly_candidates) AND CMAKE_CROSSCOMPILIN
 endif()
 set(assembly_test_outputs "")
 if(pqf_assembly_candidates)
+  if(pqf_arch STREQUAL "rva23")
+    set(pqf_asm_tool "${CMAKE_CURRENT_SOURCE_DIR}/tools/rva23_optimization.py")
+  else()
+    set(pqf_asm_tool "${CMAKE_CURRENT_SOURCE_DIR}/tools/arm_optimization.py")
+  endif()
   enable_language(CXX)
   file(READ "${CMAKE_BINARY_DIR}/generated/selection.json" assembly_selection)
   string(JSON assembly_count LENGTH "${assembly_selection}" candidates)
@@ -151,15 +156,15 @@ if(pqf_assembly_candidates)
       "${PQFORGE_OPT_SOURCE}/_shared/*.S" "${PQFORGE_OPT_SOURCE}/_shared/*.inc")
     add_custom_command(OUTPUT ${assembly_outputs}
       "${CMAKE_BINARY_DIR}/assembly-reports/${identity}.build.json"
-      COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/arm_optimization.py" build
+      COMMAND "${Python3_EXECUTABLE}" "${pqf_asm_tool}" build
         --id "${identity}" ${assembly_arguments}
         --work "${CMAKE_BINARY_DIR}/assembly-work/${identity}"
         --output "${CMAKE_BINARY_DIR}/assembly-reports"
         --module-root "${CMAKE_BINARY_DIR}/asm-modules"
       DEPENDS "${CMAKE_BINARY_DIR}/generated/selection.json"
-        "${CMAKE_CURRENT_SOURCE_DIR}/tools/arm_optimization.py"
+        "${pqf_asm_tool}"
         ${assembly_inputs}
-      VERBATIM COMMENT "Build ${identity} AArch64 assembly parameter modules")
+      VERBATIM COMMENT "Build ${identity} ${pqf_arch} assembly parameter modules")
     add_custom_target("pqforge_assembly_${identity}" ALL DEPENDS ${assembly_outputs})
     install(DIRECTORY "${CMAKE_BINARY_DIR}/asm-modules/${identity}" DESTINATION lib/pqforge/asm-modules)
     install(FILES "${CMAKE_BINARY_DIR}/assembly-reports/${identity}.build.json"

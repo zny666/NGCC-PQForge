@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "id": "kem-35",
+  "parameters": [
+    "Scloudplus-128-AES-packed10",
+    "Scloudplus-128-SHAKE-packed10",
+    "Scloudplus-128-SM3-packed10",
+    "Scloudplus-192-AES-packed10",
+    "Scloudplus-192-SHAKE-packed10",
+    "Scloudplus-192-SM3-packed10",
+    "Scloudplus-256-AES-packed10",
+    "Scloudplus-256-SHAKE-packed10",
+    "Scloudplus-256-SM3-packed10",
+    "Scloudplus-384-AES-packed10",
+    "Scloudplus-384-SHAKE-packed10",
+    "Scloudplus-384-SM3-packed10",
+    "Scloudplus-512-AES-packed10",
+    "Scloudplus-512-SHAKE-packed10",
+    "Scloudplus-512-SM3-packed10"
+  ],
+  "assembly": [
+    "asm/matrix.S",
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvbb"
+  ],
+  "default": {
+    "replace": {
+      "/matrix_reference.c": "matrix_rvv.c"
+    }
+  },
+  "overrides": {
+    "Scloudplus-128-AES-packed10": {
+      "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/aes_reference.c": "aes_word.c"
+      }
+    },
+    "Scloudplus-192-AES-packed10": {
+      "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/aes_reference.c": "aes_word.c"
+      }
+    },
+    "Scloudplus-256-AES-packed10": {
+      "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/aes_reference.c": "aes_word.c"
+      }
+    },
+    "Scloudplus-384-AES-packed10": {
+      "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/aes_reference.c": "aes_word.c"
+      }
+    },
+    "Scloudplus-512-AES-packed10": {
+      "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/aes_reference.c": "aes_word.c"
+      }
+    },
+    "Scloudplus-128-SM3-packed10": {
+      "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/hash_sm3_portable.c": "sm3_xof_rvv.c"
+      }
+    },
+    "Scloudplus-192-SM3-packed10": {
+      "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/hash_sm3_portable.c": "sm3_xof_rvv.c"
+      }
+    },
+    "Scloudplus-256-SM3-packed10": {
+      "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/hash_sm3_portable.c": "sm3_xof_rvv.c"
+      }
+    },
+    "Scloudplus-384-SM3-packed10": {
+      "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/hash_sm3_portable.c": "sm3_xof_rvv.c"
+      }
+    },
+    "Scloudplus-512-SM3-packed10": {
+      "replace": {
+        "/matrix_reference.c": "matrix_rvv.c",
+        "/hash_sm3_portable.c": "sm3_xof_rvv.c"
+      }
+    }
+  }
+}
