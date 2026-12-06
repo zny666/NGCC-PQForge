@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 14 个候选、61 个参数、256 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 15 个候选、71 个参数、296 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -97,6 +97,46 @@
 | kem-16 | HARE | HARE-512-kr | encaps | 35.891814 | 35.892542 | 90 |
 | kem-16 | HARE | HARE-512-kr | end_to_end | 135.217259 | 135.023104 | 90 |
 | kem-16 | HARE | HARE-512-kr | keygen | 14.533710 | 14.401938 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-128 | decaps | 27.656136 | 26.131291 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-128 | encaps | 28.143673 | 27.291313 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-128 | end_to_end | 58.949794 | 58.008917 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-128 | keygen | 3.149985 | 1.577500 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-192 | decaps | 22.063734 | 23.052980 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-192 | encaps | 21.809211 | 22.628229 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-192 | end_to_end | 53.412983 | 54.267667 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-192 | keygen | 9.540038 | 8.971271 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-256 | decaps | 96.481859 | 96.087541 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-256 | encaps | 95.664869 | 95.623896 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-256 | end_to_end | 206.793009 | 207.208792 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-256 | keygen | 14.646280 | 15.532479 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-384 | decaps | 410.941969 | 341.579708 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-384 | encaps | 413.100643 | 340.273021 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-384 | end_to_end | 842.417413 | 696.872896 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-384 | keygen | 18.374802 | 15.123833 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-512 | decaps | 49.353690 | 49.336479 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-512 | encaps | 45.888402 | 45.825458 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-512 | end_to_end | 128.962140 | 128.650542 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-512 | keygen | 33.720048 | 33.423521 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-128 | decaps | 13.996259 | 14.024041 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-128 | encaps | 13.745474 | 13.733459 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-128 | end_to_end | 29.479492 | 29.464917 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-128 | keygen | 1.737759 | 1.727438 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-192 | decaps | 10.959198 | 10.955750 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-192 | encaps | 10.508817 | 10.506563 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-192 | end_to_end | 26.350880 | 26.321355 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-192 | keygen | 4.882865 | 4.856312 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-256 | decaps | 46.519421 | 46.462792 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-256 | encaps | 46.343277 | 46.256083 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-256 | end_to_end | 100.476503 | 100.292375 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-256 | keygen | 7.613804 | 7.555666 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-384 | decaps | 232.741490 | 232.674042 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-384 | encaps | 231.454166 | 231.353458 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-384 | end_to_end | 486.451882 | 486.221875 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-384 | keygen | 22.256226 | 22.118146 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | decaps | 29.526915 | 29.348624 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | encaps | 28.199070 | 28.186063 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | end_to_end | 106.290492 | 105.911853 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | keygen | 48.564507 | 48.483833 | 90 |
 | kem-26 | NSS-HQC | HQC-128 | decaps | 3.077205 | 3.075042 | 90 |
 | kem-26 | NSS-HQC | HQC-128 | encaps | 1.743708 | 1.743646 | 90 |
 | kem-26 | NSS-HQC | HQC-128 | end_to_end | 5.507630 | 5.509146 | 90 |
