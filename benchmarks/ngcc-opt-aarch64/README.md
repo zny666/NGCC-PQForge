@@ -503,3 +503,6 @@ PolarLAC-128 二次基乘法候选通过整数、NTT、完整 API 与内存检�
 Scloud+ 直接点积的六组完整 KEM 未达到采纳门槛，COMPASS 四累加器平方范数
 在局部测量中回退；保留已接受实现及主表数据。
 [源码、完整样本与首次失败记录](evidence/dot-squared-norm-attempts/README.md)。
+
+Scloud+ 10 位打包候选通过局部正确性与性能检查，六组完整 KEM 均为 HOLD。
+[打包源码、全部样本与决定](evidence/scloud-pack10-attempt/README.md)。
