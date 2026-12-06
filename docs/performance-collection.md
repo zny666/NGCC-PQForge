@@ -67,6 +67,6 @@ python3 tools/publish_benchmark_results.py \
 python3 tools/generate_performance_comparison.py
 ```
 
-核对后将确认数据纳入 `benchmarks/data/<target>/`。当前输入为 `benchmarks/data/aarch64/performance.json`；生成器按证据中的实测目标输出到 `benchmarks/ngcc/<target>/`。RVA23 发布需要环境明确记录 `isa_profile: RVA23U64`。
+核对后将确认数据纳入 `benchmarks/data/<target>/`。当前输入为 `benchmarks/data/aarch64/performance.json`；生成器按证据中的实测目标输出到 `benchmarks/ngcc/<target>/`。RVA23 发布需要环境明确记录 `isa_profile: RVA23U64`；实测平台为 RVA23U64 子集（如 SpacemiT K3，缺 Zacas/Zabha/Zicclsm）时，须记录 `isa_profile: RVA23U64-subset` 并附完整 `isa_actual` 字符串与 `isa_deviations` 差异清单。
 
 AArch64 优化实测结果位于 `benchmarks/ngcc-opt-aarch64/`，参考样本和统计独立保存。重新生成参考表时保留已有优化 CSV 与 README。完整日志、进程记录、失效测量与暂存输出留在工作区外缓存。样本正确性与完整 KAT 覆盖按独立验证记录分别追踪。
