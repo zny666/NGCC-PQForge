@@ -8,7 +8,8 @@
     "COMPASS-SIG-512"
   ],
   "assembly": [
-    "asm/sm3.S"
+    "asm/sm3.S",
+    "asm/ntt32.S"
   ],
   "required_features": [
     "v"
@@ -16,7 +17,8 @@
   "default": {
     "replace": {
       "/auxfunc.c": "auxfunc_rvv.c",
-      "/drng.c": "drng_rvv.c"
+      "/drng.c": "drng_rvv.c",
+      "/ntt.c": "ntt_rvv.c"
     }
   }
 }

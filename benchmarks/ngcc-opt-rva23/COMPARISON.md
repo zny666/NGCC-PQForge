@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 2 个候选、18 个参数、72 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 5 个候选、29 个参数、116 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## kem
 
@@ -20,6 +20,22 @@
 | kem-01 | Aigis-Enc+ | Aigis-enc3 | encaps | 0.392376 | 0.388917 | 90 |
 | kem-01 | Aigis-Enc+ | Aigis-enc3 | end_to_end | 1.175323 | 1.171563 | 90 |
 | kem-01 | Aigis-Enc+ | Aigis-enc3 | keygen | 0.262607 | 0.261625 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-128 | decaps | 0.403012 | 0.407896 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-128 | encaps | 0.379500 | 0.383917 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-128 | end_to_end | 1.137950 | 1.156937 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-128 | keygen | 0.355438 | 0.362104 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-256 | decaps | 1.431870 | 1.440438 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-256 | encaps | 1.391400 | 1.402000 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-256 | end_to_end | 4.175598 | 4.214000 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-256 | keygen | 1.352327 | 1.359624 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-384 | decaps | 1.187238 | 1.206500 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-384 | encaps | 1.060212 | 1.077937 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-384 | end_to_end | 3.191126 | 3.251042 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-384 | keygen | 0.943675 | 0.959417 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-512 | decaps | 1.887254 | 1.906688 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-512 | encaps | 1.720042 | 1.737729 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-512 | end_to_end | 5.177177 | 5.247917 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-512 | keygen | 1.569881 | 1.589771 | 90 |
 | kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | decaps | 4.266624 | 4.269896 | 90 |
 | kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | encaps | 4.230265 | 4.230521 | 90 |
 | kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | end_to_end | 12.011536 | 12.010397 | 90 |
@@ -80,3 +96,36 @@
 | kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | encaps | 111.640962 | 110.982104 | 90 |
 | kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | end_to_end | 319.380499 | 317.400187 | 90 |
 | kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | keygen | 96.117209 | 95.579459 | 90 |
+
+## sign
+
+| 候选 | 算法 | 参数 | 操作 | 均值 ms | 中位数 ms | N |
+|---|---|---|---|---:|---:|---:|
+| sign-01 | Aigis-Sig+ | Aigis-sig1 | end_to_end | 1.077193 | 0.891104 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig1 | keygen | 0.155921 | 0.156542 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig1 | sign | 0.775388 | 0.591188 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig1 | verify | 0.145884 | 0.146625 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig2 | end_to_end | 2.160982 | 2.076978 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig2 | keygen | 0.449467 | 0.447145 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig2 | sign | 1.258482 | 1.181021 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig2 | verify | 0.453033 | 0.451728 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig3 | end_to_end | 7.254622 | 6.386584 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig3 | keygen | 1.429816 | 1.415895 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig3 | sign | 4.289330 | 3.363187 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig3 | verify | 1.535476 | 1.526875 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-128 | end_to_end | 1.492701 | 1.402521 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-128 | keygen | 0.345721 | 0.347291 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-128 | sign | 0.797623 | 0.695063 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-128 | verify | 0.349357 | 0.349708 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-256 | end_to_end | 4.553596 | 4.318771 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-256 | keygen | 1.237887 | 1.252375 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-256 | sign | 2.086670 | 1.865646 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-256 | verify | 1.229039 | 1.243583 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-384 | end_to_end | 4.443696 | 4.236396 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-384 | keygen | 1.001007 | 0.982729 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-384 | sign | 2.472479 | 2.310771 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-384 | verify | 0.970209 | 0.955396 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-512 | end_to_end | 6.615580 | 6.258979 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-512 | keygen | 1.573143 | 1.596479 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-512 | sign | 3.507666 | 3.196000 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-512 | verify | 1.534770 | 1.560917 | 90 |
