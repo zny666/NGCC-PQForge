@@ -56,25 +56,18 @@ void mq_poly_intt(int16_t *a) { PL_INTT(a, fn); }
 void con_poly_ntt(int16_t *a) { PL_CNTT(a, PL_CON_F); }
 void con_poly_intt(int16_t *a) { PL_CINTT(a, PL_CON_FN); }
 
-#if RL_KEM_N == 256
+#if RL_KEM_N == 256 || RL_KEM_N == 512 || RL_KEM_N == 1024
 
-#define PL_PW PL_CAT(pqf_pl_pw_, RL_KEM_N, _, RL_KEM_Q)
-#define PL_CPW PL_CAT(pqf_pl_pw_, RL_KEM_N, _, CONJ_NTT_Q)
-#define PL_CADJ PL_CAT(pqf_pl_adj_, RL_KEM_N, _, CONJ_NTT_Q)
-extern void PL_PW(int16_t *r, const int16_t *a, const int16_t *b, const int16_t *zpairs);
-extern void PL_CPW(int16_t *r, const int16_t *a, const int16_t *b, const int16_t *zpairs);
-extern void PL_CADJ(int16_t *r, const int16_t *a, const int16_t *zpairs);
-
-/* Interleaved (+z,-z) per-block zeta tables for the pair kernels. Idempotent
- * lazy init; module usage is single-threaded like the reference. */
-static int16_t zpairs_mq[RL_KEM_N / 2];
-static int16_t zpairs_con[RL_KEM_N / 2];
+/* Interleaved (+z,-z) per-block zeta tables (f[64..127], 128 entries) for
+ * the block kernels. Idempotent lazy init; single-threaded like the reference. */
+static int16_t zpairs_mq[128];
+static int16_t zpairs_con[128];
 static int zpairs_ready;
 
 static void zpairs_init(void)
 {
     if (!zpairs_ready) {
-        for (int k = 0; k < RL_KEM_N / 4; k++) {
+        for (int k = 0; k < 64; k++) {
             zpairs_mq[2 * k] = f[64 + k];
             zpairs_mq[2 * k + 1] = (int16_t)-f[64 + k];
             zpairs_con[2 * k] = PL_CON_F[64 + k];
@@ -83,6 +76,16 @@ static void zpairs_init(void)
         zpairs_ready = 1;
     }
 }
+#endif
+
+#if RL_KEM_N == 256
+
+#define PL_PW PL_CAT(pqf_pl_pw_, RL_KEM_N, _, RL_KEM_Q)
+#define PL_CPW PL_CAT(pqf_pl_pw_, RL_KEM_N, _, CONJ_NTT_Q)
+#define PL_CADJ PL_CAT(pqf_pl_adj_, RL_KEM_N, _, CONJ_NTT_Q)
+extern void PL_PW(int16_t *r, const int16_t *a, const int16_t *b, const int16_t *zpairs);
+extern void PL_CPW(int16_t *r, const int16_t *a, const int16_t *b, const int16_t *zpairs);
+extern void PL_CADJ(int16_t *r, const int16_t *a, const int16_t *zpairs);
 
 void mq_poly_pointwise_mul(int16_t *r, int16_t *a, int16_t *b)
 {
@@ -102,21 +105,58 @@ void con_poly_adjoint_ntt(int16_t *r, const int16_t *a)
     PL_CADJ(r, a, zpairs_con);
 }
 
-#else
+#elif RL_KEM_N == 512
+
+#define PL_PW4 PL_CAT(pqf_pl_pw4_, RL_KEM_N, _, RL_KEM_Q)
+#define PL_CPW4 PL_CAT(pqf_pl_pw4_, RL_KEM_N, _, CONJ_NTT_Q)
+#define PL_CADJ4 PL_CAT(pqf_pl_adj4_, RL_KEM_N, _, CONJ_NTT_Q)
+extern void PL_PW4(int16_t *r, const int16_t *a, const int16_t *b, const int16_t *zpairs);
+extern void PL_CPW4(int16_t *r, const int16_t *a, const int16_t *b, const int16_t *zpairs);
+extern void PL_CADJ4(int16_t *r, const int16_t *a, const int16_t *zpairs);
 
 void mq_poly_pointwise_mul(int16_t *r, int16_t *a, int16_t *b)
 {
-    pqf_pl_ref_mq_poly_pointwise_mul(r, a, b);
+    zpairs_init();
+    PL_PW4(r, a, b, zpairs_mq);
 }
 
 void con_poly_mul_ntt(int16_t *r, const int16_t *a, const int16_t *b)
 {
-    pqf_pl_ref_con_poly_mul_ntt(r, a, b);
+    zpairs_init();
+    PL_CPW4(r, a, b, zpairs_con);
 }
 
 void con_poly_adjoint_ntt(int16_t *r, const int16_t *a)
 {
-    pqf_pl_ref_con_poly_adjoint_ntt(r, a);
+    zpairs_init();
+    PL_CADJ4(r, a, zpairs_con);
+}
+
+#elif RL_KEM_N == 1024
+
+#define PL_PW8 PL_CAT(pqf_pl_pw8_, RL_KEM_N, _, RL_KEM_Q)
+#define PL_CPW8 PL_CAT(pqf_pl_pw8_, RL_KEM_N, _, CONJ_NTT_Q)
+#define PL_CADJ8 PL_CAT(pqf_pl_adj8_, RL_KEM_N, _, CONJ_NTT_Q)
+extern void PL_PW8(int16_t *r, const int16_t *a, const int16_t *b, const int16_t *zpairs);
+extern void PL_CPW8(int16_t *r, const int16_t *a, const int16_t *b, const int16_t *zpairs);
+extern void PL_CADJ8(int16_t *r, const int16_t *a, const int16_t *zpairs);
+
+void mq_poly_pointwise_mul(int16_t *r, int16_t *a, int16_t *b)
+{
+    zpairs_init();
+    PL_PW8(r, a, b, zpairs_mq);
+}
+
+void con_poly_mul_ntt(int16_t *r, const int16_t *a, const int16_t *b)
+{
+    zpairs_init();
+    PL_CPW8(r, a, b, zpairs_con);
+}
+
+void con_poly_adjoint_ntt(int16_t *r, const int16_t *a)
+{
+    zpairs_init();
+    PL_CADJ8(r, a, zpairs_con);
 }
 
 #endif

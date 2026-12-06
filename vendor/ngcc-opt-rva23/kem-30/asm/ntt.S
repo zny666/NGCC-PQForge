@@ -1893,6 +1893,265 @@ pqf_pl_intt_512_257:
     bnez a3, .Lsc512_257
     ret
 .size pqf_pl_intt_512_257, .-pqf_pl_intt_512_257
+.globl pqf_pl_pw4_512_257
+.type pqf_pl_pw4_512_257, @function
+pqf_pl_pw4_512_257:
+    /* r=a0, a=a1, b=a2, ztable4=a3 (+z,-z per 4-coef block) */
+    li t1, -255
+    li t2, 257
+    li t0, 128
+    li t6, 8
+.Lpw4512_257:
+    vsetivli a6, 16, e16, m1, ta, mu
+    addi t4, a1, 0
+    vlse16.v v1, (t4), t6
+    addi t4, a1, 2
+    vlse16.v v2, (t4), t6
+    addi t4, a1, 4
+    vlse16.v v3, (t4), t6
+    addi t4, a1, 6
+    vlse16.v v4, (t4), t6
+    addi t4, a2, 0
+    vlse16.v v5, (t4), t6
+    addi t4, a2, 2
+    vlse16.v v6, (t4), t6
+    addi t4, a2, 4
+    vlse16.v v7, (t4), t6
+    addi t4, a2, 6
+    vlse16.v v8, (t4), t6
+    vle16.v v9, (a3)
+    vmul.vv v10, v1, v5
+    vmulh.vv v11, v1, v5
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v16, v11, v14
+    li t3, 1
+    vsub.vx v16, v16, t3, v0.t
+    vmul.vv v10, v2, v6
+    vmulh.vv v11, v2, v6
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v17, v11, v14
+    li t3, 1
+    vsub.vx v17, v17, t3, v0.t
+    vmul.vv v10, v3, v7
+    vmulh.vv v11, v3, v7
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v18, v11, v14
+    li t3, 1
+    vsub.vx v18, v18, t3, v0.t
+    vmul.vv v10, v4, v8
+    vmulh.vv v11, v4, v8
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v19, v11, v14
+    li t3, 1
+    vsub.vx v19, v19, t3, v0.t
+    vadd.vv v30, v2, v4
+    vadd.vv v31, v6, v8
+    vmul.vv v10, v30, v31
+    vmulh.vv v11, v30, v31
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    vadd.vv v30, v3, v4
+    vadd.vv v31, v7, v8
+    vmul.vv v10, v30, v31
+    vmulh.vv v11, v30, v31
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v21, v11, v14
+    li t3, 1
+    vsub.vx v21, v21, t3, v0.t
+    vadd.vv v30, v1, v2
+    vadd.vv v31, v5, v6
+    vmul.vv v10, v30, v31
+    vmulh.vv v11, v30, v31
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v22, v11, v14
+    li t3, 1
+    vsub.vx v22, v22, t3, v0.t
+    vadd.vv v30, v1, v3
+    vadd.vv v31, v5, v7
+    vmul.vv v10, v30, v31
+    vmulh.vv v11, v30, v31
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v23, v11, v14
+    li t3, 1
+    vsub.vx v23, v23, t3, v0.t
+    vadd.vv v30, v1, v4
+    vadd.vv v31, v5, v8
+    vmul.vv v10, v30, v31
+    vmulh.vv v11, v30, v31
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v24, v11, v14
+    li t3, 1
+    vsub.vx v24, v24, t3, v0.t
+    vadd.vv v30, v2, v3
+    vadd.vv v31, v6, v7
+    vmul.vv v10, v30, v31
+    vmulh.vv v11, v30, v31
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v25, v11, v14
+    li t3, 1
+    vsub.vx v25, v25, t3, v0.t
+    vsub.vv v26, v20, v17
+    vsub.vv v26, v26, v19
+    vadd.vv v26, v26, v18
+    vmul.vv v10, v26, v9
+    vmulh.vv v11, v26, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v26, v11, v14
+    li t3, 1
+    vsub.vx v26, v26, t3, v0.t
+    vadd.vv v26, v26, v16
+    vsub.vv v27, v21, v18
+    vsub.vv v27, v27, v19
+    vmul.vv v10, v27, v9
+    vmulh.vv v11, v27, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v27, v11, v14
+    li t3, 1
+    vsub.vx v27, v27, t3, v0.t
+    vadd.vv v27, v27, v22
+    vsub.vv v27, v27, v16
+    vsub.vv v27, v27, v17
+    vmul.vv v10, v19, v9
+    vmulh.vv v11, v19, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v28, v11, v14
+    li t3, 1
+    vsub.vx v28, v28, t3, v0.t
+    vadd.vv v28, v28, v17
+    vadd.vv v28, v28, v23
+    vsub.vv v28, v28, v16
+    vsub.vv v28, v28, v18
+    vsub.vv v29, v24, v16
+    vsub.vv v29, v29, v19
+    vadd.vv v29, v29, v25
+    vsub.vv v29, v29, v17
+    vsub.vv v29, v29, v18
+    addi t4, a0, 0
+    vsse16.v v26, (t4), t6
+    addi t4, a0, 2
+    vsse16.v v27, (t4), t6
+    addi t4, a0, 4
+    vsse16.v v28, (t4), t6
+    addi t4, a0, 6
+    vsse16.v v29, (t4), t6
+    addi a0, a0, 128
+    addi a1, a1, 128
+    addi a2, a2, 128
+    addi a3, a3, 32
+    addi t0, t0, -16
+    bnez t0, .Lpw4512_257
+    ret
+.size pqf_pl_pw4_512_257, .-pqf_pl_pw4_512_257
+.globl pqf_pl_adj4_512_257
+.type pqf_pl_adj4_512_257, @function
+pqf_pl_adj4_512_257:
+    /* r=a0, a=a1, ztable4=a2 */
+    li t1, -255
+    li t2, 257
+    vsetivli a6, 16, e16, m1, ta, mu
+    vid.v v9
+    vrsub.vi v9, v9, 15
+    li t0, 128
+    li t6, 8
+    li t4, 896
+    add a4, a0, t4
+.Ladj4512_257:
+    addi t4, a1, 0
+    vlse16.v v1, (t4), t6
+    addi t4, a1, 2
+    vlse16.v v2, (t4), t6
+    addi t4, a1, 4
+    vlse16.v v3, (t4), t6
+    addi t4, a1, 6
+    vlse16.v v4, (t4), t6
+    vle16.v v5, (a2)
+    vmul.vv v10, v4, v5
+    vmulh.vv v11, v4, v5
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v6, v11, v14
+    li t3, 1
+    vsub.vx v6, v6, t3, v0.t
+    vmul.vv v10, v3, v5
+    vmulh.vv v11, v3, v5
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v7, v11, v14
+    li t3, 1
+    vsub.vx v7, v7, t3, v0.t
+    vmul.vv v10, v2, v5
+    vmulh.vv v11, v2, v5
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v8, v11, v14
+    li t3, 1
+    vsub.vx v8, v8, t3, v0.t
+    vrgather.vv v16, v1, v9
+    vrgather.vv v17, v6, v9
+    vrgather.vv v18, v7, v9
+    vrgather.vv v19, v8, v9
+    addi t4, a4, 0
+    vsse16.v v16, (t4), t6
+    addi t4, a4, 2
+    vsse16.v v17, (t4), t6
+    addi t4, a4, 4
+    vsse16.v v18, (t4), t6
+    addi t4, a4, 6
+    vsse16.v v19, (t4), t6
+    addi a1, a1, 128
+    addi a2, a2, 32
+    addi a4, a4, -128
+    addi t0, t0, -16
+    bnez t0, .Ladj4512_257
+    ret
+.size pqf_pl_adj4_512_257, .-pqf_pl_adj4_512_257
 .globl pqf_pl_ntt_512_769
 .type pqf_pl_ntt_512_769, @function
 pqf_pl_ntt_512_769:
@@ -2449,6 +2708,265 @@ pqf_pl_intt_512_769:
     bnez a3, .Lsc512_769
     ret
 .size pqf_pl_intt_512_769, .-pqf_pl_intt_512_769
+.globl pqf_pl_pw4_512_769
+.type pqf_pl_pw4_512_769, @function
+pqf_pl_pw4_512_769:
+    /* r=a0, a=a1, b=a2, ztable4=a3 (+z,-z per 4-coef block) */
+    li t1, -767
+    li t2, 769
+    li t0, 128
+    li t6, 8
+.Lpw4512_769:
+    vsetivli a6, 16, e16, m1, ta, mu
+    addi t4, a1, 0
+    vlse16.v v1, (t4), t6
+    addi t4, a1, 2
+    vlse16.v v2, (t4), t6
+    addi t4, a1, 4
+    vlse16.v v3, (t4), t6
+    addi t4, a1, 6
+    vlse16.v v4, (t4), t6
+    addi t4, a2, 0
+    vlse16.v v5, (t4), t6
+    addi t4, a2, 2
+    vlse16.v v6, (t4), t6
+    addi t4, a2, 4
+    vlse16.v v7, (t4), t6
+    addi t4, a2, 6
+    vlse16.v v8, (t4), t6
+    vle16.v v9, (a3)
+    vmul.vv v10, v1, v5
+    vmulh.vv v11, v1, v5
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v16, v11, v14
+    li t3, 1
+    vsub.vx v16, v16, t3, v0.t
+    vmul.vv v10, v2, v6
+    vmulh.vv v11, v2, v6
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v17, v11, v14
+    li t3, 1
+    vsub.vx v17, v17, t3, v0.t
+    vmul.vv v10, v3, v7
+    vmulh.vv v11, v3, v7
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v18, v11, v14
+    li t3, 1
+    vsub.vx v18, v18, t3, v0.t
+    vmul.vv v10, v4, v8
+    vmulh.vv v11, v4, v8
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v19, v11, v14
+    li t3, 1
+    vsub.vx v19, v19, t3, v0.t
+    vadd.vv v30, v2, v4
+    vadd.vv v31, v6, v8
+    vmul.vv v10, v30, v31
+    vmulh.vv v11, v30, v31
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    vadd.vv v30, v3, v4
+    vadd.vv v31, v7, v8
+    vmul.vv v10, v30, v31
+    vmulh.vv v11, v30, v31
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v21, v11, v14
+    li t3, 1
+    vsub.vx v21, v21, t3, v0.t
+    vadd.vv v30, v1, v2
+    vadd.vv v31, v5, v6
+    vmul.vv v10, v30, v31
+    vmulh.vv v11, v30, v31
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v22, v11, v14
+    li t3, 1
+    vsub.vx v22, v22, t3, v0.t
+    vadd.vv v30, v1, v3
+    vadd.vv v31, v5, v7
+    vmul.vv v10, v30, v31
+    vmulh.vv v11, v30, v31
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v23, v11, v14
+    li t3, 1
+    vsub.vx v23, v23, t3, v0.t
+    vadd.vv v30, v1, v4
+    vadd.vv v31, v5, v8
+    vmul.vv v10, v30, v31
+    vmulh.vv v11, v30, v31
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v24, v11, v14
+    li t3, 1
+    vsub.vx v24, v24, t3, v0.t
+    vadd.vv v30, v2, v3
+    vadd.vv v31, v6, v7
+    vmul.vv v10, v30, v31
+    vmulh.vv v11, v30, v31
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v25, v11, v14
+    li t3, 1
+    vsub.vx v25, v25, t3, v0.t
+    vsub.vv v26, v20, v17
+    vsub.vv v26, v26, v19
+    vadd.vv v26, v26, v18
+    vmul.vv v10, v26, v9
+    vmulh.vv v11, v26, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v26, v11, v14
+    li t3, 1
+    vsub.vx v26, v26, t3, v0.t
+    vadd.vv v26, v26, v16
+    vsub.vv v27, v21, v18
+    vsub.vv v27, v27, v19
+    vmul.vv v10, v27, v9
+    vmulh.vv v11, v27, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v27, v11, v14
+    li t3, 1
+    vsub.vx v27, v27, t3, v0.t
+    vadd.vv v27, v27, v22
+    vsub.vv v27, v27, v16
+    vsub.vv v27, v27, v17
+    vmul.vv v10, v19, v9
+    vmulh.vv v11, v19, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v28, v11, v14
+    li t3, 1
+    vsub.vx v28, v28, t3, v0.t
+    vadd.vv v28, v28, v17
+    vadd.vv v28, v28, v23
+    vsub.vv v28, v28, v16
+    vsub.vv v28, v28, v18
+    vsub.vv v29, v24, v16
+    vsub.vv v29, v29, v19
+    vadd.vv v29, v29, v25
+    vsub.vv v29, v29, v17
+    vsub.vv v29, v29, v18
+    addi t4, a0, 0
+    vsse16.v v26, (t4), t6
+    addi t4, a0, 2
+    vsse16.v v27, (t4), t6
+    addi t4, a0, 4
+    vsse16.v v28, (t4), t6
+    addi t4, a0, 6
+    vsse16.v v29, (t4), t6
+    addi a0, a0, 128
+    addi a1, a1, 128
+    addi a2, a2, 128
+    addi a3, a3, 32
+    addi t0, t0, -16
+    bnez t0, .Lpw4512_769
+    ret
+.size pqf_pl_pw4_512_769, .-pqf_pl_pw4_512_769
+.globl pqf_pl_adj4_512_769
+.type pqf_pl_adj4_512_769, @function
+pqf_pl_adj4_512_769:
+    /* r=a0, a=a1, ztable4=a2 */
+    li t1, -767
+    li t2, 769
+    vsetivli a6, 16, e16, m1, ta, mu
+    vid.v v9
+    vrsub.vi v9, v9, 15
+    li t0, 128
+    li t6, 8
+    li t4, 896
+    add a4, a0, t4
+.Ladj4512_769:
+    addi t4, a1, 0
+    vlse16.v v1, (t4), t6
+    addi t4, a1, 2
+    vlse16.v v2, (t4), t6
+    addi t4, a1, 4
+    vlse16.v v3, (t4), t6
+    addi t4, a1, 6
+    vlse16.v v4, (t4), t6
+    vle16.v v5, (a2)
+    vmul.vv v10, v4, v5
+    vmulh.vv v11, v4, v5
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v6, v11, v14
+    li t3, 1
+    vsub.vx v6, v6, t3, v0.t
+    vmul.vv v10, v3, v5
+    vmulh.vv v11, v3, v5
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v7, v11, v14
+    li t3, 1
+    vsub.vx v7, v7, t3, v0.t
+    vmul.vv v10, v2, v5
+    vmulh.vv v11, v2, v5
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v8, v11, v14
+    li t3, 1
+    vsub.vx v8, v8, t3, v0.t
+    vrgather.vv v16, v1, v9
+    vrgather.vv v17, v6, v9
+    vrgather.vv v18, v7, v9
+    vrgather.vv v19, v8, v9
+    addi t4, a4, 0
+    vsse16.v v16, (t4), t6
+    addi t4, a4, 2
+    vsse16.v v17, (t4), t6
+    addi t4, a4, 4
+    vsse16.v v18, (t4), t6
+    addi t4, a4, 6
+    vsse16.v v19, (t4), t6
+    addi a1, a1, 128
+    addi a2, a2, 32
+    addi a4, a4, -128
+    addi t0, t0, -16
+    bnez t0, .Ladj4512_769
+    ret
+.size pqf_pl_adj4_512_769, .-pqf_pl_adj4_512_769
 .globl pqf_pl_ntt_1024_257
 .type pqf_pl_ntt_1024_257, @function
 pqf_pl_ntt_1024_257:
@@ -2999,6 +3517,1026 @@ pqf_pl_intt_1024_257:
     bnez a3, .Lsc1024_257
     ret
 .size pqf_pl_intt_1024_257, .-pqf_pl_intt_1024_257
+.globl pqf_pl_pw8_1024_257
+.type pqf_pl_pw8_1024_257, @function
+pqf_pl_pw8_1024_257:
+    /* r=a0, a=a1, b=a2, ztable8=a3 */
+    li t1, -255
+    li t2, 257
+    addi sp, sp, -512
+    mv t5, sp
+    li t0, 128
+    li t6, 16
+.Lpw81024_257:
+    vsetivli a6, 16, e16, m1, ta, mu
+    addi t4, a1, 0
+    vlse16.v v1, (t4), t6
+    addi t4, a1, 2
+    vlse16.v v2, (t4), t6
+    addi t4, a1, 4
+    vlse16.v v3, (t4), t6
+    addi t4, a1, 6
+    vlse16.v v4, (t4), t6
+    addi t4, a1, 8
+    vlse16.v v5, (t4), t6
+    addi t4, a1, 10
+    vlse16.v v6, (t4), t6
+    addi t4, a1, 12
+    vlse16.v v7, (t4), t6
+    addi t4, a1, 14
+    vlse16.v v8, (t4), t6
+    addi t4, a2, 0
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 0
+    vse16.v v16, (t4)
+    vmul.vv v10, v1, v16
+    vmulh.vv v11, v1, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 256
+    vse16.v v20, (t4)
+    addi t4, a2, 2
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 32
+    vse16.v v16, (t4)
+    vmul.vv v10, v2, v16
+    vmulh.vv v11, v2, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 288
+    vse16.v v20, (t4)
+    addi t4, a2, 4
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 64
+    vse16.v v16, (t4)
+    vmul.vv v10, v3, v16
+    vmulh.vv v11, v3, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 320
+    vse16.v v20, (t4)
+    addi t4, a2, 6
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 96
+    vse16.v v16, (t4)
+    vmul.vv v10, v4, v16
+    vmulh.vv v11, v4, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 352
+    vse16.v v20, (t4)
+    addi t4, a2, 8
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 128
+    vse16.v v16, (t4)
+    vmul.vv v10, v5, v16
+    vmulh.vv v11, v5, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 384
+    vse16.v v20, (t4)
+    addi t4, a2, 10
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 160
+    vse16.v v16, (t4)
+    vmul.vv v10, v6, v16
+    vmulh.vv v11, v6, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 416
+    vse16.v v20, (t4)
+    addi t4, a2, 12
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 192
+    vse16.v v16, (t4)
+    vmul.vv v10, v7, v16
+    vmulh.vv v11, v7, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 448
+    vse16.v v20, (t4)
+    addi t4, a2, 14
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 224
+    vse16.v v16, (t4)
+    vmul.vv v10, v8, v16
+    vmulh.vv v11, v8, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 480
+    vse16.v v20, (t4)
+    vle16.v v9, (a3)
+    vmv.v.i v23, 0
+    vmv.v.i v24, 0
+    vmv.v.i v25, 0
+    vmv.v.i v26, 0
+    vmv.v.i v27, 0
+    vmv.v.i v28, 0
+    vmv.v.i v29, 0
+    vmv.v.i v30, 0
+    addi t4, t5, 256
+    vle16.v v23, (t4)
+    addi t4, t5, 288
+    vle16.v v16, (t4)
+    vadd.vv v25, v25, v16
+    addi t4, t5, 320
+    vle16.v v16, (t4)
+    vadd.vv v27, v27, v16
+    addi t4, t5, 352
+    vle16.v v16, (t4)
+    vadd.vv v29, v29, v16
+    addi t4, t5, 0
+    vle16.v v16, (t4)
+    addi t4, t5, 32
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v1, v2
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 256
+    vle16.v v18, (t4)
+    addi t4, t5, 288
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v24, v24, v31
+    addi t4, t5, 0
+    vle16.v v16, (t4)
+    addi t4, t5, 64
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v1, v3
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 256
+    vle16.v v18, (t4)
+    addi t4, t5, 320
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v25, v25, v31
+    addi t4, t5, 0
+    vle16.v v16, (t4)
+    addi t4, t5, 96
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v1, v4
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 256
+    vle16.v v18, (t4)
+    addi t4, t5, 352
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v26, v26, v31
+    addi t4, t5, 0
+    vle16.v v16, (t4)
+    addi t4, t5, 128
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v1, v5
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 256
+    vle16.v v18, (t4)
+    addi t4, t5, 384
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v27, v27, v31
+    addi t4, t5, 0
+    vle16.v v16, (t4)
+    addi t4, t5, 160
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v1, v6
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 256
+    vle16.v v18, (t4)
+    addi t4, t5, 416
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v28, v28, v31
+    addi t4, t5, 0
+    vle16.v v16, (t4)
+    addi t4, t5, 192
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v1, v7
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 256
+    vle16.v v18, (t4)
+    addi t4, t5, 448
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v29, v29, v31
+    addi t4, t5, 0
+    vle16.v v16, (t4)
+    addi t4, t5, 224
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v1, v8
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 256
+    vle16.v v18, (t4)
+    addi t4, t5, 480
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v30, v30, v31
+    addi t4, t5, 384
+    vle16.v v1, (t4)
+    addi t4, t5, 32
+    vle16.v v16, (t4)
+    addi t4, t5, 64
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v2, v3
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 288
+    vle16.v v18, (t4)
+    addi t4, t5, 320
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v26, v26, v31
+    addi t4, t5, 32
+    vle16.v v16, (t4)
+    addi t4, t5, 96
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v2, v4
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 288
+    vle16.v v18, (t4)
+    addi t4, t5, 352
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v27, v27, v31
+    addi t4, t5, 32
+    vle16.v v16, (t4)
+    addi t4, t5, 128
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v2, v5
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 288
+    vle16.v v18, (t4)
+    addi t4, t5, 384
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v28, v28, v31
+    addi t4, t5, 32
+    vle16.v v16, (t4)
+    addi t4, t5, 160
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v2, v6
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 288
+    vle16.v v18, (t4)
+    addi t4, t5, 416
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v29, v29, v31
+    addi t4, t5, 32
+    vle16.v v16, (t4)
+    addi t4, t5, 192
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v2, v7
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 288
+    vle16.v v18, (t4)
+    addi t4, t5, 448
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v30, v30, v31
+    addi t4, t5, 32
+    vle16.v v16, (t4)
+    addi t4, t5, 224
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v2, v8
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 288
+    vle16.v v18, (t4)
+    addi t4, t5, 480
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v1, v1, v31
+    vmv.v.i v2, 0
+    addi t4, t5, 64
+    vle16.v v16, (t4)
+    addi t4, t5, 96
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v3, v4
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 320
+    vle16.v v18, (t4)
+    addi t4, t5, 352
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v28, v28, v31
+    addi t4, t5, 64
+    vle16.v v16, (t4)
+    addi t4, t5, 128
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v3, v5
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 320
+    vle16.v v18, (t4)
+    addi t4, t5, 384
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v29, v29, v31
+    addi t4, t5, 64
+    vle16.v v16, (t4)
+    addi t4, t5, 160
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v3, v6
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 320
+    vle16.v v18, (t4)
+    addi t4, t5, 416
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v30, v30, v31
+    addi t4, t5, 64
+    vle16.v v16, (t4)
+    addi t4, t5, 192
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v3, v7
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 320
+    vle16.v v18, (t4)
+    addi t4, t5, 448
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v1, v1, v31
+    addi t4, t5, 64
+    vle16.v v16, (t4)
+    addi t4, t5, 224
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v3, v8
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 320
+    vle16.v v18, (t4)
+    addi t4, t5, 480
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v2, v2, v31
+    vmv.v.i v3, 0
+    addi t4, t5, 96
+    vle16.v v16, (t4)
+    addi t4, t5, 128
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v4, v5
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 352
+    vle16.v v18, (t4)
+    addi t4, t5, 384
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v30, v30, v31
+    addi t4, t5, 96
+    vle16.v v16, (t4)
+    addi t4, t5, 160
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v4, v6
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 352
+    vle16.v v18, (t4)
+    addi t4, t5, 416
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v1, v1, v31
+    addi t4, t5, 96
+    vle16.v v16, (t4)
+    addi t4, t5, 192
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v4, v7
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 352
+    vle16.v v18, (t4)
+    addi t4, t5, 448
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v2, v2, v31
+    addi t4, t5, 96
+    vle16.v v16, (t4)
+    addi t4, t5, 224
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v4, v8
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 352
+    vle16.v v18, (t4)
+    addi t4, t5, 480
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v3, v3, v31
+    vmv.v.i v4, 0
+    addi t4, t5, 128
+    vle16.v v16, (t4)
+    addi t4, t5, 160
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v5, v6
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 384
+    vle16.v v18, (t4)
+    addi t4, t5, 416
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v2, v2, v31
+    addi t4, t5, 128
+    vle16.v v16, (t4)
+    addi t4, t5, 192
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v5, v7
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 384
+    vle16.v v18, (t4)
+    addi t4, t5, 448
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v3, v3, v31
+    addi t4, t5, 416
+    vle16.v v16, (t4)
+    vadd.vv v3, v3, v16
+    addi t4, t5, 128
+    vle16.v v16, (t4)
+    addi t4, t5, 224
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v5, v8
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 384
+    vle16.v v18, (t4)
+    addi t4, t5, 480
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v4, v4, v31
+    vmv.v.i v5, 0
+    addi t4, t5, 160
+    vle16.v v16, (t4)
+    addi t4, t5, 192
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v6, v7
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 416
+    vle16.v v18, (t4)
+    addi t4, t5, 448
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v4, v4, v31
+    addi t4, t5, 160
+    vle16.v v16, (t4)
+    addi t4, t5, 224
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v6, v8
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 416
+    vle16.v v18, (t4)
+    addi t4, t5, 480
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v5, v5, v31
+    addi t4, t5, 448
+    vle16.v v16, (t4)
+    vadd.vv v5, v5, v16
+    addi t4, t5, 192
+    vle16.v v16, (t4)
+    addi t4, t5, 224
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v7, v8
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 448
+    vle16.v v18, (t4)
+    addi t4, t5, 480
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vmul.vv v10, v31, v9
+    vmulh.vv v11, v31, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    vadd.vv v28, v28, v31
+    vmul.vv v10, v1, v9
+    vmulh.vv v11, v1, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    vadd.vv v23, v23, v20
+    vmul.vv v10, v2, v9
+    vmulh.vv v11, v2, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    vadd.vv v24, v24, v20
+    vmul.vv v10, v3, v9
+    vmulh.vv v11, v3, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    vadd.vv v25, v25, v20
+    vmul.vv v10, v4, v9
+    vmulh.vv v11, v4, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    vadd.vv v26, v26, v20
+    vmul.vv v10, v5, v9
+    vmulh.vv v11, v5, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    vadd.vv v27, v27, v20
+    addi t4, t5, 480
+    vle16.v v16, (t4)
+    vmul.vv v10, v16, v9
+    vmulh.vv v11, v16, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    vadd.vv v29, v29, v20
+    addi t4, a0, 0
+    vsse16.v v23, (t4), t6
+    addi t4, a0, 2
+    vsse16.v v24, (t4), t6
+    addi t4, a0, 4
+    vsse16.v v25, (t4), t6
+    addi t4, a0, 6
+    vsse16.v v26, (t4), t6
+    addi t4, a0, 8
+    vsse16.v v27, (t4), t6
+    addi t4, a0, 10
+    vsse16.v v28, (t4), t6
+    addi t4, a0, 12
+    vsse16.v v29, (t4), t6
+    addi t4, a0, 14
+    vsse16.v v30, (t4), t6
+    addi a0, a0, 256
+    addi a1, a1, 256
+    addi a2, a2, 256
+    addi a3, a3, 32
+    addi t0, t0, -16
+    bnez t0, .Lpw81024_257
+    addi sp, sp, 512
+    ret
+.size pqf_pl_pw8_1024_257, .-pqf_pl_pw8_1024_257
+.globl pqf_pl_adj8_1024_257
+.type pqf_pl_adj8_1024_257, @function
+pqf_pl_adj8_1024_257:
+    /* r=a0, a=a1, ztable8=a2 */
+    li t1, -255
+    li t2, 257
+    vsetivli a6, 16, e16, m1, ta, mu
+    vid.v v24
+    vrsub.vi v24, v24, 15
+    li t0, 128
+    li t6, 16
+    li t4, 1792
+    add a4, a0, t4
+.Ladj81024_257:
+    addi t4, a1, 0
+    vlse16.v v1, (t4), t6
+    addi t4, a1, 2
+    vlse16.v v2, (t4), t6
+    addi t4, a1, 4
+    vlse16.v v3, (t4), t6
+    addi t4, a1, 6
+    vlse16.v v4, (t4), t6
+    addi t4, a1, 8
+    vlse16.v v5, (t4), t6
+    addi t4, a1, 10
+    vlse16.v v6, (t4), t6
+    addi t4, a1, 12
+    vlse16.v v7, (t4), t6
+    addi t4, a1, 14
+    vlse16.v v8, (t4), t6
+    vle16.v v9, (a2)
+    vmul.vv v10, v2, v9
+    vmulh.vv v11, v2, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    vmul.vv v10, v8, v9
+    vmulh.vv v11, v8, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v2, v11, v14
+    li t3, 1
+    vsub.vx v2, v2, t3, v0.t
+    vmv.v.v v8, v31
+    vmul.vv v10, v3, v9
+    vmulh.vv v11, v3, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    vmul.vv v10, v7, v9
+    vmulh.vv v11, v7, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v3, v11, v14
+    li t3, 1
+    vsub.vx v3, v3, t3, v0.t
+    vmv.v.v v7, v31
+    vmul.vv v10, v4, v9
+    vmulh.vv v11, v4, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    vmul.vv v10, v6, v9
+    vmulh.vv v11, v6, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v4, v11, v14
+    li t3, 1
+    vsub.vx v4, v4, t3, v0.t
+    vmv.v.v v6, v31
+    vmul.vv v10, v5, v9
+    vmulh.vv v11, v5, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v5, v11, v14
+    li t3, 1
+    vsub.vx v5, v5, t3, v0.t
+    vrgather.vv v16, v1, v24
+    vrgather.vv v17, v2, v24
+    vrgather.vv v18, v3, v24
+    vrgather.vv v19, v4, v24
+    vrgather.vv v20, v5, v24
+    vrgather.vv v21, v6, v24
+    vrgather.vv v22, v7, v24
+    vrgather.vv v23, v8, v24
+    addi t4, a4, 0
+    vsse16.v v16, (t4), t6
+    addi t4, a4, 2
+    vsse16.v v17, (t4), t6
+    addi t4, a4, 4
+    vsse16.v v18, (t4), t6
+    addi t4, a4, 6
+    vsse16.v v19, (t4), t6
+    addi t4, a4, 8
+    vsse16.v v20, (t4), t6
+    addi t4, a4, 10
+    vsse16.v v21, (t4), t6
+    addi t4, a4, 12
+    vsse16.v v22, (t4), t6
+    addi t4, a4, 14
+    vsse16.v v23, (t4), t6
+    addi a1, a1, 256
+    addi a2, a2, 32
+    addi a4, a4, -256
+    addi t0, t0, -16
+    bnez t0, .Ladj81024_257
+    ret
+.size pqf_pl_adj8_1024_257, .-pqf_pl_adj8_1024_257
 .globl pqf_pl_ntt_1024_769
 .type pqf_pl_ntt_1024_769, @function
 pqf_pl_ntt_1024_769:
@@ -3549,4 +5087,1024 @@ pqf_pl_intt_1024_769:
     bnez a3, .Lsc1024_769
     ret
 .size pqf_pl_intt_1024_769, .-pqf_pl_intt_1024_769
+.globl pqf_pl_pw8_1024_769
+.type pqf_pl_pw8_1024_769, @function
+pqf_pl_pw8_1024_769:
+    /* r=a0, a=a1, b=a2, ztable8=a3 */
+    li t1, -767
+    li t2, 769
+    addi sp, sp, -512
+    mv t5, sp
+    li t0, 128
+    li t6, 16
+.Lpw81024_769:
+    vsetivli a6, 16, e16, m1, ta, mu
+    addi t4, a1, 0
+    vlse16.v v1, (t4), t6
+    addi t4, a1, 2
+    vlse16.v v2, (t4), t6
+    addi t4, a1, 4
+    vlse16.v v3, (t4), t6
+    addi t4, a1, 6
+    vlse16.v v4, (t4), t6
+    addi t4, a1, 8
+    vlse16.v v5, (t4), t6
+    addi t4, a1, 10
+    vlse16.v v6, (t4), t6
+    addi t4, a1, 12
+    vlse16.v v7, (t4), t6
+    addi t4, a1, 14
+    vlse16.v v8, (t4), t6
+    addi t4, a2, 0
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 0
+    vse16.v v16, (t4)
+    vmul.vv v10, v1, v16
+    vmulh.vv v11, v1, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 256
+    vse16.v v20, (t4)
+    addi t4, a2, 2
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 32
+    vse16.v v16, (t4)
+    vmul.vv v10, v2, v16
+    vmulh.vv v11, v2, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 288
+    vse16.v v20, (t4)
+    addi t4, a2, 4
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 64
+    vse16.v v16, (t4)
+    vmul.vv v10, v3, v16
+    vmulh.vv v11, v3, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 320
+    vse16.v v20, (t4)
+    addi t4, a2, 6
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 96
+    vse16.v v16, (t4)
+    vmul.vv v10, v4, v16
+    vmulh.vv v11, v4, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 352
+    vse16.v v20, (t4)
+    addi t4, a2, 8
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 128
+    vse16.v v16, (t4)
+    vmul.vv v10, v5, v16
+    vmulh.vv v11, v5, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 384
+    vse16.v v20, (t4)
+    addi t4, a2, 10
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 160
+    vse16.v v16, (t4)
+    vmul.vv v10, v6, v16
+    vmulh.vv v11, v6, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 416
+    vse16.v v20, (t4)
+    addi t4, a2, 12
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 192
+    vse16.v v16, (t4)
+    vmul.vv v10, v7, v16
+    vmulh.vv v11, v7, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 448
+    vse16.v v20, (t4)
+    addi t4, a2, 14
+    vlse16.v v16, (t4), t6
+    addi t4, t5, 224
+    vse16.v v16, (t4)
+    vmul.vv v10, v8, v16
+    vmulh.vv v11, v8, v16
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    addi t4, t5, 480
+    vse16.v v20, (t4)
+    vle16.v v9, (a3)
+    vmv.v.i v23, 0
+    vmv.v.i v24, 0
+    vmv.v.i v25, 0
+    vmv.v.i v26, 0
+    vmv.v.i v27, 0
+    vmv.v.i v28, 0
+    vmv.v.i v29, 0
+    vmv.v.i v30, 0
+    addi t4, t5, 256
+    vle16.v v23, (t4)
+    addi t4, t5, 288
+    vle16.v v16, (t4)
+    vadd.vv v25, v25, v16
+    addi t4, t5, 320
+    vle16.v v16, (t4)
+    vadd.vv v27, v27, v16
+    addi t4, t5, 352
+    vle16.v v16, (t4)
+    vadd.vv v29, v29, v16
+    addi t4, t5, 0
+    vle16.v v16, (t4)
+    addi t4, t5, 32
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v1, v2
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 256
+    vle16.v v18, (t4)
+    addi t4, t5, 288
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v24, v24, v31
+    addi t4, t5, 0
+    vle16.v v16, (t4)
+    addi t4, t5, 64
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v1, v3
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 256
+    vle16.v v18, (t4)
+    addi t4, t5, 320
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v25, v25, v31
+    addi t4, t5, 0
+    vle16.v v16, (t4)
+    addi t4, t5, 96
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v1, v4
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 256
+    vle16.v v18, (t4)
+    addi t4, t5, 352
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v26, v26, v31
+    addi t4, t5, 0
+    vle16.v v16, (t4)
+    addi t4, t5, 128
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v1, v5
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 256
+    vle16.v v18, (t4)
+    addi t4, t5, 384
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v27, v27, v31
+    addi t4, t5, 0
+    vle16.v v16, (t4)
+    addi t4, t5, 160
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v1, v6
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 256
+    vle16.v v18, (t4)
+    addi t4, t5, 416
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v28, v28, v31
+    addi t4, t5, 0
+    vle16.v v16, (t4)
+    addi t4, t5, 192
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v1, v7
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 256
+    vle16.v v18, (t4)
+    addi t4, t5, 448
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v29, v29, v31
+    addi t4, t5, 0
+    vle16.v v16, (t4)
+    addi t4, t5, 224
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v1, v8
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 256
+    vle16.v v18, (t4)
+    addi t4, t5, 480
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v30, v30, v31
+    addi t4, t5, 384
+    vle16.v v1, (t4)
+    addi t4, t5, 32
+    vle16.v v16, (t4)
+    addi t4, t5, 64
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v2, v3
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 288
+    vle16.v v18, (t4)
+    addi t4, t5, 320
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v26, v26, v31
+    addi t4, t5, 32
+    vle16.v v16, (t4)
+    addi t4, t5, 96
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v2, v4
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 288
+    vle16.v v18, (t4)
+    addi t4, t5, 352
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v27, v27, v31
+    addi t4, t5, 32
+    vle16.v v16, (t4)
+    addi t4, t5, 128
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v2, v5
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 288
+    vle16.v v18, (t4)
+    addi t4, t5, 384
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v28, v28, v31
+    addi t4, t5, 32
+    vle16.v v16, (t4)
+    addi t4, t5, 160
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v2, v6
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 288
+    vle16.v v18, (t4)
+    addi t4, t5, 416
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v29, v29, v31
+    addi t4, t5, 32
+    vle16.v v16, (t4)
+    addi t4, t5, 192
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v2, v7
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 288
+    vle16.v v18, (t4)
+    addi t4, t5, 448
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v30, v30, v31
+    addi t4, t5, 32
+    vle16.v v16, (t4)
+    addi t4, t5, 224
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v2, v8
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 288
+    vle16.v v18, (t4)
+    addi t4, t5, 480
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v1, v1, v31
+    vmv.v.i v2, 0
+    addi t4, t5, 64
+    vle16.v v16, (t4)
+    addi t4, t5, 96
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v3, v4
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 320
+    vle16.v v18, (t4)
+    addi t4, t5, 352
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v28, v28, v31
+    addi t4, t5, 64
+    vle16.v v16, (t4)
+    addi t4, t5, 128
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v3, v5
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 320
+    vle16.v v18, (t4)
+    addi t4, t5, 384
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v29, v29, v31
+    addi t4, t5, 64
+    vle16.v v16, (t4)
+    addi t4, t5, 160
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v3, v6
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 320
+    vle16.v v18, (t4)
+    addi t4, t5, 416
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v30, v30, v31
+    addi t4, t5, 64
+    vle16.v v16, (t4)
+    addi t4, t5, 192
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v3, v7
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 320
+    vle16.v v18, (t4)
+    addi t4, t5, 448
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v1, v1, v31
+    addi t4, t5, 64
+    vle16.v v16, (t4)
+    addi t4, t5, 224
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v3, v8
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 320
+    vle16.v v18, (t4)
+    addi t4, t5, 480
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v2, v2, v31
+    vmv.v.i v3, 0
+    addi t4, t5, 96
+    vle16.v v16, (t4)
+    addi t4, t5, 128
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v4, v5
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 352
+    vle16.v v18, (t4)
+    addi t4, t5, 384
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v30, v30, v31
+    addi t4, t5, 96
+    vle16.v v16, (t4)
+    addi t4, t5, 160
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v4, v6
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 352
+    vle16.v v18, (t4)
+    addi t4, t5, 416
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v1, v1, v31
+    addi t4, t5, 96
+    vle16.v v16, (t4)
+    addi t4, t5, 192
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v4, v7
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 352
+    vle16.v v18, (t4)
+    addi t4, t5, 448
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v2, v2, v31
+    addi t4, t5, 96
+    vle16.v v16, (t4)
+    addi t4, t5, 224
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v4, v8
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 352
+    vle16.v v18, (t4)
+    addi t4, t5, 480
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v3, v3, v31
+    vmv.v.i v4, 0
+    addi t4, t5, 128
+    vle16.v v16, (t4)
+    addi t4, t5, 160
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v5, v6
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 384
+    vle16.v v18, (t4)
+    addi t4, t5, 416
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v2, v2, v31
+    addi t4, t5, 128
+    vle16.v v16, (t4)
+    addi t4, t5, 192
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v5, v7
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 384
+    vle16.v v18, (t4)
+    addi t4, t5, 448
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v3, v3, v31
+    addi t4, t5, 416
+    vle16.v v16, (t4)
+    vadd.vv v3, v3, v16
+    addi t4, t5, 128
+    vle16.v v16, (t4)
+    addi t4, t5, 224
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v5, v8
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 384
+    vle16.v v18, (t4)
+    addi t4, t5, 480
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v4, v4, v31
+    vmv.v.i v5, 0
+    addi t4, t5, 160
+    vle16.v v16, (t4)
+    addi t4, t5, 192
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v6, v7
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 416
+    vle16.v v18, (t4)
+    addi t4, t5, 448
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v4, v4, v31
+    addi t4, t5, 160
+    vle16.v v16, (t4)
+    addi t4, t5, 224
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v6, v8
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 416
+    vle16.v v18, (t4)
+    addi t4, t5, 480
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vadd.vv v5, v5, v31
+    addi t4, t5, 448
+    vle16.v v16, (t4)
+    vadd.vv v5, v5, v16
+    addi t4, t5, 192
+    vle16.v v16, (t4)
+    addi t4, t5, 224
+    vle16.v v17, (t4)
+    vadd.vv v15, v16, v17
+    vadd.vv v31, v7, v8
+    vmul.vv v10, v31, v15
+    vmulh.vv v11, v31, v15
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    addi t4, t5, 448
+    vle16.v v18, (t4)
+    addi t4, t5, 480
+    vle16.v v19, (t4)
+    vsub.vv v31, v31, v18
+    vsub.vv v31, v31, v19
+    vmul.vv v10, v31, v9
+    vmulh.vv v11, v31, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    vadd.vv v28, v28, v31
+    vmul.vv v10, v1, v9
+    vmulh.vv v11, v1, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    vadd.vv v23, v23, v20
+    vmul.vv v10, v2, v9
+    vmulh.vv v11, v2, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    vadd.vv v24, v24, v20
+    vmul.vv v10, v3, v9
+    vmulh.vv v11, v3, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    vadd.vv v25, v25, v20
+    vmul.vv v10, v4, v9
+    vmulh.vv v11, v4, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    vadd.vv v26, v26, v20
+    vmul.vv v10, v5, v9
+    vmulh.vv v11, v5, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    vadd.vv v27, v27, v20
+    addi t4, t5, 480
+    vle16.v v16, (t4)
+    vmul.vv v10, v16, v9
+    vmulh.vv v11, v16, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v20, v11, v14
+    li t3, 1
+    vsub.vx v20, v20, t3, v0.t
+    vadd.vv v29, v29, v20
+    addi t4, a0, 0
+    vsse16.v v23, (t4), t6
+    addi t4, a0, 2
+    vsse16.v v24, (t4), t6
+    addi t4, a0, 4
+    vsse16.v v25, (t4), t6
+    addi t4, a0, 6
+    vsse16.v v26, (t4), t6
+    addi t4, a0, 8
+    vsse16.v v27, (t4), t6
+    addi t4, a0, 10
+    vsse16.v v28, (t4), t6
+    addi t4, a0, 12
+    vsse16.v v29, (t4), t6
+    addi t4, a0, 14
+    vsse16.v v30, (t4), t6
+    addi a0, a0, 256
+    addi a1, a1, 256
+    addi a2, a2, 256
+    addi a3, a3, 32
+    addi t0, t0, -16
+    bnez t0, .Lpw81024_769
+    addi sp, sp, 512
+    ret
+.size pqf_pl_pw8_1024_769, .-pqf_pl_pw8_1024_769
+.globl pqf_pl_adj8_1024_769
+.type pqf_pl_adj8_1024_769, @function
+pqf_pl_adj8_1024_769:
+    /* r=a0, a=a1, ztable8=a2 */
+    li t1, -767
+    li t2, 769
+    vsetivli a6, 16, e16, m1, ta, mu
+    vid.v v24
+    vrsub.vi v24, v24, 15
+    li t0, 128
+    li t6, 16
+    li t4, 1792
+    add a4, a0, t4
+.Ladj81024_769:
+    addi t4, a1, 0
+    vlse16.v v1, (t4), t6
+    addi t4, a1, 2
+    vlse16.v v2, (t4), t6
+    addi t4, a1, 4
+    vlse16.v v3, (t4), t6
+    addi t4, a1, 6
+    vlse16.v v4, (t4), t6
+    addi t4, a1, 8
+    vlse16.v v5, (t4), t6
+    addi t4, a1, 10
+    vlse16.v v6, (t4), t6
+    addi t4, a1, 12
+    vlse16.v v7, (t4), t6
+    addi t4, a1, 14
+    vlse16.v v8, (t4), t6
+    vle16.v v9, (a2)
+    vmul.vv v10, v2, v9
+    vmulh.vv v11, v2, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    vmul.vv v10, v8, v9
+    vmulh.vv v11, v8, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v2, v11, v14
+    li t3, 1
+    vsub.vx v2, v2, t3, v0.t
+    vmv.v.v v8, v31
+    vmul.vv v10, v3, v9
+    vmulh.vv v11, v3, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    vmul.vv v10, v7, v9
+    vmulh.vv v11, v7, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v3, v11, v14
+    li t3, 1
+    vsub.vx v3, v3, t3, v0.t
+    vmv.v.v v7, v31
+    vmul.vv v10, v4, v9
+    vmulh.vv v11, v4, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v31, v11, v14
+    li t3, 1
+    vsub.vx v31, v31, t3, v0.t
+    vmul.vv v10, v6, v9
+    vmulh.vv v11, v6, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v4, v11, v14
+    li t3, 1
+    vsub.vx v4, v4, t3, v0.t
+    vmv.v.v v6, v31
+    vmul.vv v10, v5, v9
+    vmulh.vv v11, v5, v9
+    vmul.vx v12, v10, t1
+    vmul.vx v13, v12, t2
+    vmulh.vx v14, v12, t2
+    vmsltu.vv v0, v10, v13
+    vsub.vv v5, v11, v14
+    li t3, 1
+    vsub.vx v5, v5, t3, v0.t
+    vrgather.vv v16, v1, v24
+    vrgather.vv v17, v2, v24
+    vrgather.vv v18, v3, v24
+    vrgather.vv v19, v4, v24
+    vrgather.vv v20, v5, v24
+    vrgather.vv v21, v6, v24
+    vrgather.vv v22, v7, v24
+    vrgather.vv v23, v8, v24
+    addi t4, a4, 0
+    vsse16.v v16, (t4), t6
+    addi t4, a4, 2
+    vsse16.v v17, (t4), t6
+    addi t4, a4, 4
+    vsse16.v v18, (t4), t6
+    addi t4, a4, 6
+    vsse16.v v19, (t4), t6
+    addi t4, a4, 8
+    vsse16.v v20, (t4), t6
+    addi t4, a4, 10
+    vsse16.v v21, (t4), t6
+    addi t4, a4, 12
+    vsse16.v v22, (t4), t6
+    addi t4, a4, 14
+    vsse16.v v23, (t4), t6
+    addi a1, a1, 256
+    addi a2, a2, 32
+    addi a4, a4, -256
+    addi t0, t0, -16
+    bnez t0, .Ladj81024_769
+    ret
+.size pqf_pl_adj8_1024_769, .-pqf_pl_adj8_1024_769
 .section .note.GNU-stack,"",@progbits

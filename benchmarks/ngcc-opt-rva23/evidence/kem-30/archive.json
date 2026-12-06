@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "3ac911d5713e81323d6ac60ebd22c07ce2b0874d97e4c28868d14366380d275f",
+ "bytes": 653983,
+ "members": 130,
+ "manifest_sha256": "adc2c407bb800fe6038a372719a7aeb5c8242b838927f7dbbb82aff3820789a0",
+ "qualified": 2,
+ "results": [
+  {
+   "id": "kem-30",
+   "parameter": "POLARLAC-512",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 2.7419791778479796,
+   "cpu_speedup": 2.734298336165657,
+   "run": 0
+  },
+  {
+   "id": "kem-30",
+   "parameter": "POLARLAC-512-Star",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 2.603032265095616,
+   "cpu_speedup": 2.596989954452978,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/polarlac-1/",
+ "board": "k3-p212:~/pqf-rva23-archive/polarlac-1/"
+}

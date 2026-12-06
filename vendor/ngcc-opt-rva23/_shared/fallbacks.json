@@ -9,7 +9,7 @@
     {
       "path": "fft/fft_rvv.c",
       "primary": "fft/fft.S",
-      "reason": "PolarLAC FFT combine/bound RVV kernels, bit-exact (5 variants x 500 trials x 13 bounds). Measured 0.62x vs reference on K3: ci16_mul_tw has 3 independent multiplies (high scalar ILP on the wide X100 core) and runtime recursion overhead dominates; NOT adopted. Kept as platform asset; see docs/rva23-optimization.md quirk 10."
+      "reason": "PolarLAC FFT combine/bound RVV kernels, bit-exact (5 variants x 500 trials x 13 bounds). Combine kernel standalone microbenchmark 1.74x vs scalar model, but full FFT only 1.02-1.04x: reference in-context gcc codegen is better than the standalone model and mul_tw has high scalar ILP; runtime-recursion variant measured 0.62x. NOT adopted. Kept as platform asset; see docs/rva23-optimization.md quirk 10."
     }
   ]
 }
