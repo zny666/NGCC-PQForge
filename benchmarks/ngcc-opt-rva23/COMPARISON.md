@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 6 个候选、31 个参数、124 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 6 个候选、34 个参数、136 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## kem
 
@@ -36,14 +36,26 @@
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | encaps | 1.720042 | 1.737729 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | end_to_end | 5.177177 | 5.247917 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | keygen | 1.569881 | 1.589771 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512 | decaps | 0.452528 | 0.445667 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512 | encaps | 0.333584 | 0.326166 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512 | end_to_end | 1.055670 | 1.038749 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512 | keygen | 0.269558 | 0.265958 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512-Star | decaps | 0.489751 | 0.486125 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512-Star | encaps | 0.375806 | 0.372230 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512-Star | end_to_end | 1.180947 | 1.169917 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512-Star | keygen | 0.315390 | 0.310105 | 90 |
+| kem-30 | PolarLAC | POLARLAC-128 | decaps | 0.092739 | 0.091938 | 90 |
+| kem-30 | PolarLAC | POLARLAC-128 | encaps | 0.067164 | 0.066417 | 90 |
+| kem-30 | PolarLAC | POLARLAC-128 | end_to_end | 0.217441 | 0.215562 | 90 |
+| kem-30 | PolarLAC | POLARLAC-128 | keygen | 0.057537 | 0.057250 | 90 |
+| kem-30 | PolarLAC | POLARLAC-256 | decaps | 0.186448 | 0.184958 | 90 |
+| kem-30 | PolarLAC | POLARLAC-256 | encaps | 0.136356 | 0.134437 | 90 |
+| kem-30 | PolarLAC | POLARLAC-256 | end_to_end | 0.436112 | 0.431166 | 90 |
+| kem-30 | PolarLAC | POLARLAC-256 | keygen | 0.113307 | 0.111584 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | decaps | 0.443604 | 0.433479 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | encaps | 0.334712 | 0.327021 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | end_to_end | 1.046056 | 1.029187 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | keygen | 0.267740 | 0.266270 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | decaps | 0.477826 | 0.475667 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | encaps | 0.375602 | 0.372146 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | end_to_end | 1.167078 | 1.159646 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | keygen | 0.313649 | 0.311188 | 90 |
+| kem-30 | PolarLAC | POLARLAC-Light | decaps | 0.089928 | 0.089813 | 90 |
+| kem-30 | PolarLAC | POLARLAC-Light | encaps | 0.065110 | 0.064791 | 90 |
+| kem-30 | PolarLAC | POLARLAC-Light | end_to_end | 0.211387 | 0.210499 | 90 |
+| kem-30 | PolarLAC | POLARLAC-Light | keygen | 0.056349 | 0.055750 | 90 |
 | kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | decaps | 1.573957 | 1.579813 | 90 |
 | kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | encaps | 1.544035 | 1.544375 | 90 |
 | kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | end_to_end | 3.934238 | 3.944021 | 90 |

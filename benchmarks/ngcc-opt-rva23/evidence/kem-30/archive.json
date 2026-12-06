@@ -1,19 +1,37 @@
 {
  "schema": 1,
  "archive": "evidence.tar.gz",
- "sha256": "3ac911d5713e81323d6ac60ebd22c07ce2b0874d97e4c28868d14366380d275f",
- "bytes": 653983,
- "members": 130,
- "manifest_sha256": "adc2c407bb800fe6038a372719a7aeb5c8242b838927f7dbbb82aff3820789a0",
+ "sha256": "e43014fe7241a9398ce617a7998cd87bad6916dad707f925838940249c88b629",
+ "bytes": 1036135,
+ "members": 187,
+ "manifest_sha256": "d8f4aab73d89be53ba6700f6febcfc3d4ffcb9427e0673f5c591a55f44137b7d",
  "qualified": 2,
  "results": [
+  {
+   "id": "kem-30",
+   "parameter": "POLARLAC-128",
+   "status": "below_target",
+   "qualified": false,
+   "wall_speedup": 2.2521519280951,
+   "cpu_speedup": 2.229408855656312,
+   "run": 0
+  },
+  {
+   "id": "kem-30",
+   "parameter": "POLARLAC-256",
+   "status": "below_target",
+   "qualified": false,
+   "wall_speedup": 2.166024222689173,
+   "cpu_speedup": 2.1553185866130424,
+   "run": 0
+  },
   {
    "id": "kem-30",
    "parameter": "POLARLAC-512",
    "status": "pass",
    "qualified": true,
-   "wall_speedup": 2.7419791778479796,
-   "cpu_speedup": 2.734298336165657,
+   "wall_speedup": 2.7657331632962894,
+   "cpu_speedup": 2.757250834774601,
    "run": 0
   },
   {
@@ -21,11 +39,25 @@
    "parameter": "POLARLAC-512-Star",
    "status": "pass",
    "qualified": true,
-   "wall_speedup": 2.603032265095616,
-   "cpu_speedup": 2.596989954452978,
+   "wall_speedup": 2.6271679577939984,
+   "cpu_speedup": 2.6205420649701403,
+   "run": 0
+  },
+  {
+   "id": "kem-30",
+   "parameter": "POLARLAC-Light",
+   "status": "below_target",
+   "qualified": false,
+   "wall_speedup": 2.1604425674231234,
+   "cpu_speedup": 2.1378237350917995,
    "run": 0
   }
  ],
- "cache": "~/pqforge-evidence-cache/rva23/polarlac-1/",
- "board": "k3-p212:~/pqf-rva23-archive/polarlac-1/"
+ "cache": "~/pqforge-evidence-cache/rva23/polarlac-2/",
+ "board": "k3-p212:~/pqf-rva23-archive/polarlac-2/",
+ "supersedes": {
+  "archive": "polarlac-1",
+  "cache": "~/pqforge-evidence-cache/rva23/polarlac-1/",
+  "note": "first confirmation of 512/512-Star before polar kernels; unified 5-param run is authoritative"
+ }
 }

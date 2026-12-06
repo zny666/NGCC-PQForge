@@ -77,8 +77,30 @@
  "profiles": [
   {
    "id": "kem-30",
+   "path": "kem-30/lib/libPOLARLAC-128.so",
+   "sha256": "4d4932a9fd2c3696163f06c2d0dfe6bdaa1b647ba4f8bd1d88c6b775015d5574",
+   "backend": "RVA23_Assembly",
+   "parameter": "POLARLAC-128",
+   "label": "POLARLAC-128",
+   "baseline_path": "/home/k3/zny-test/NGCC-PQForge/build/modules/kem-30/lib/libPOLARLAC-128.so",
+   "optimized_path": "/home/k3/pqf-rva23-build/modules/kem-30/lib/libPOLARLAC-128.so",
+   "baseline_sha256": "2a09f909e6e1f4a4cb4cb8c70791879a58513dce832da880a684ceb8fb29990d"
+  },
+  {
+   "id": "kem-30",
+   "path": "kem-30/lib/libPOLARLAC-256.so",
+   "sha256": "ea2ed4790082cb3a1d1f2fa5901b8aa5f52febb357aee0c36e488b9aaa0fcb18",
+   "backend": "RVA23_Assembly",
+   "parameter": "POLARLAC-256",
+   "label": "POLARLAC-256",
+   "baseline_path": "/home/k3/zny-test/NGCC-PQForge/build/modules/kem-30/lib/libPOLARLAC-256.so",
+   "optimized_path": "/home/k3/pqf-rva23-build/modules/kem-30/lib/libPOLARLAC-256.so",
+   "baseline_sha256": "859c580098d93941b284fc519bdeb334c592658d8f61aaab3e01977071ad8b94"
+  },
+  {
+   "id": "kem-30",
    "path": "kem-30/lib/libPOLARLAC-512.so",
-   "sha256": "56a5bce6d4905d9e9b953f0e944aa6d98eb3d0509d83ea94cc324080460d0d20",
+   "sha256": "28359f037b6bc9e391d9b0aec8c23232cbca75240786b3a1f31e38519693cb09",
    "backend": "RVA23_Assembly",
    "parameter": "POLARLAC-512",
    "label": "POLARLAC-512",
@@ -89,13 +111,24 @@
   {
    "id": "kem-30",
    "path": "kem-30/lib/libPOLARLAC-512-Star.so",
-   "sha256": "d14a45080517f919989cc323e0dcdb76229ceb63639dda91a00ddeb94243e237",
+   "sha256": "38e8f707c3a3bc90cb86dfdf7296d46e6a2ed52e23cf7dac42ef6313e53a1b60",
    "backend": "RVA23_Assembly",
    "parameter": "POLARLAC-512-Star",
    "label": "POLARLAC-512-Star",
    "baseline_path": "/home/k3/zny-test/NGCC-PQForge/build/modules/kem-30/lib/libPOLARLAC-512-Star.so",
    "optimized_path": "/home/k3/pqf-rva23-build/modules/kem-30/lib/libPOLARLAC-512-Star.so",
    "baseline_sha256": "9c0dcdf56cc72de52b430ff1f1a0470dd9f52df469d3833e194de7f5459d5f33"
+  },
+  {
+   "id": "kem-30",
+   "path": "kem-30/lib/libPOLARLAC-Light.so",
+   "sha256": "50e0dd1d4bcd9299fbe0d1f2f91935be1cc1ac84ad65ecf66d6ca406ac1deec1",
+   "backend": "RVA23_Assembly",
+   "parameter": "POLARLAC-Light",
+   "label": "POLARLAC-Light",
+   "baseline_path": "/home/k3/zny-test/NGCC-PQForge/build/modules/kem-30/lib/libPOLARLAC-Light.so",
+   "optimized_path": "/home/k3/pqf-rva23-build/modules/kem-30/lib/libPOLARLAC-Light.so",
+   "baseline_sha256": "98957170ed5c1323163b59eba3f1ce243d5dbf0d79ba51c7119d26e56ee3de93"
   }
  ],
  "workers": 1,
@@ -117,6 +150,6 @@
  "baseline_manifest": "/home/k3/zny-test/NGCC-PQForge/build/modules/modules.json",
  "baseline_manifest_sha256": "1b7a04c42317b8b5817da59585c7dd42842b7ce646266b7c59e1ef5175d9c962",
  "build_reports_sha256": {
-  "/home/k3/pqf-rva23-build/kem-30.build.json": "68be97d3e50ab82431d56429817c216b224cd7742924421020900e0dd8f76c53"
+  "/home/k3/pqf-rva23-build/kem-30.build.json": "e53b3b03ab6b97d2bdbd8c5df1be793b2c51accc22104cac931b925a8d2f7e23"
  }
 }
