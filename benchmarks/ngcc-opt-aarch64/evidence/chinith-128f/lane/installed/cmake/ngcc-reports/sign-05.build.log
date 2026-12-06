@@ -1,9 +1,0 @@
-src/sm4th_em_d2_128f_loose/random_oracle.c:284:28: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
-  284 |     uint8_t stack_lane_buf[4u * stack_stride];
-      |                            ^~~~~~~~~~~~~~~~~
-1 warning generated.
-src/sm4th_em_d2_128f_loose/sm4th_sm4_128.c:944:22: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
-  944 |   bfSSS_t w_flat_key[(SM4_ROUNDS + 4) * N_word];
-      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~
-1 warning generated.
-ld: warning: -undefined error is deprecated

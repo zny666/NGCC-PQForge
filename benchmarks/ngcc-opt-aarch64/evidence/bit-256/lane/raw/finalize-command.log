@@ -1,7 +1,0 @@
-Traceback (most recent call last):
-  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit256-breadth-r08/finalize.py", line 257, in <module>
-    main()
-  File "/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/bit256-breadth-r08/finalize.py", line 55, in main
-    assert frozen[path] == digest, path
-           ~~~~~~^^^^^^
-KeyError: 'vendor/ngcc-opt-aarch64/hash-10/.DS_Store'

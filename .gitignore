@@ -8,3 +8,10 @@
 *.o
 __pycache__/
 .DS_Store
+
+# Optimization publication contains adopted source and final tables only.
+/benchmarks/ngcc-opt-*/evidence/
+/benchmarks/ngcc-opt-*/components/
+/benchmarks/ngcc-opt-*/attempts/
+/benchmarks/ngcc-opt-*/snapshots/
+/benchmarks/ngcc-opt-*/compiled-closure/

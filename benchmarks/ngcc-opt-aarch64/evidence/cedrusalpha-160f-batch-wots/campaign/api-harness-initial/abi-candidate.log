@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/next_alpha_components.py", line 105, in <module>
-    if __name__=="__main__": components(*sys.argv[1:])
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/bytedance/Library/Caches/pqforge-supervision/resume-optimization/next_alpha_components.py", line 81, in components
-    info=LeafInfo(signature.pointer,signing,step.pointer,
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: incompatible types, LP_c_ubyte instance instead of c_void_p instance

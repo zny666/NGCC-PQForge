@@ -7,8 +7,8 @@ The four other parameters retain the existing SM3 aux/DRNG overlay. Parameter
 identities, field headers, key/signature packing and protocol source are unchanged.
 
 The GF384 candidate has passed all-eight full KAT and component arithmetic,
-transcript, page/alias and ABI checks. Its component measurements and complete
-raw samples are in [the component results](../../../benchmarks/ngcc-opt-aarch64/components/sign-21/).
+transcript, page/alias and ABI checks. Component measurements and complete
+raw samples are retained outside the repository.
 Full algorithm acceptance and end-to-end measurements remain pending; the
 384f/384s rows in the main performance table still describe the preceding code.
 
