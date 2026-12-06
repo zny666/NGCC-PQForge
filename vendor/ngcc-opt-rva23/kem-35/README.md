@@ -20,7 +20,7 @@ SHAKE 家族暂未优化（参考 Keccak 已较快，基线 ~3.9ms，端到端 2
 全部内核 `vsetvli` 驱动、VLEN 无关（SEW=16/32，LMUL=1）；在 VLEN 128/256/512 下功能正确。
 K3 实测 VLEN=256：dot8/sa 用 16 lane，SM3 用 8 lane。
 
-## K3 密码指令实测记录（2026-12-06，重要）
+## K3 密码指令约束
 
 - `/proc/cpuinfo` 宣称 zvkned/zvksh/zvknha/zvksed，但用户态实测：
   - `vaesem/vaesef/vaesdf/vaeskf1`（zvkned）与标量 `aes32esmi/aes32esi`（zkned 编码）：**SIGILL**（模块/KAT 上下文）；孤立探针中 vaesem 偶尔可执行，行为不一致，疑与 vtype 状态相关 —— **不依赖**。
@@ -33,4 +33,4 @@ K3 实测 VLEN=256：dot8/sa 用 16 lane，SM3 用 8 lane。
 ## 验证与测量
 
 - 每参数：完整 KAT（ngcc_kat，冻结清单）+ 配对测量（30 样本×3 批次，AB/BA 交替，--cpu 2 绑核 2.2GHz）。
-- 探索结果见 `benchmarks/ngcc-opt-rva23/evidence/`（达标确认 run 以 --qualify 串行重跑后归档）。
+- 最终性能见 [完整表](../../../benchmarks/ngcc-opt-rva23/COMPARISON.md)。完整确认与中间验证材料保存在工作区外缓存，采用前以 `--qualify` 串行确认。

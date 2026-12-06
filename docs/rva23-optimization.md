@@ -29,7 +29,7 @@ CMake 选择文件中的 `backends: ["asm"]` 接入已经存在且覆盖对应�
 
 比较工具交替运行基线与优化模块（AB/BA 批次交替），记录墙钟和进程 CPU 时间、原始样本、确定性公开输出校验值及模块摘要。K3 测量纪律：`--cpu 2` 严格绑核、测前核验 2.2GHz 定频、每变体独立进程、确认运行期间板上无其他计算负载。多任务并行的数据标为探索结果。候选实现稳定后，协调停止其他优化测试与构建，用串行确认及完整 KAT 决定是否达到归档目标。正式确认入口如下。
 
-长耗时算法按组件推进：先固定单个热点的输入和对照实现，做小范围正确性检查及微基准；充分优化各组件后合并，再运行完整 KAT、协议检查和端到端性能测量。组件源码及验证入口放在候选目录，数据按 `benchmarks/ngcc-opt-rva23/components/<候选 ID>/` 保存。
+长耗时算法按组件推进：先固定单个热点的输入和对照实现，做小范围正确性检查及微基准；充分优化各组件后合并，再运行完整 KAT、协议检查和端到端性能测量。组件源码及验证入口放在候选目录，中间数据保存在工作区外缓存。
 
 ```sh
 python3 tools/benchmark_rva23_optimization.py \
@@ -46,4 +46,4 @@ python3 tools/benchmark_rva23_optimization.py \
 
 亚微秒哈希可指定 `--hash-repetitions 512` 摊薄计时开销（K3 `CLOCK_MONOTONIC_RAW` 分辨率 1 ns）。基线和优化实现使用相同重复次数、消息和接口。KAT、消息篡改检查与确定性输出校验保持完整。
 
-归档使用 `tools/archive_rva23_optimization.py --evidence <确认目录> --output <新目录>`，产物含逐成员 SHA-256 清单、可复现 tar.gz（规范化元数据）、源码快照、基线/优化模块二进制与完整 KAT 生成向量；证据发布到 `benchmarks/ngcc-opt-rva23/evidence/<算法>/`，汇总入 `comparison.csv`（backend=RVA23_Assembly）。
+归档工具 `tools/archive_rva23_optimization.py --evidence <确认目录> --output <工作区外缓存目录>` 用于保存本地验证材料。源码快照、模块二进制、完整 KAT 生成向量、日志、未采纳尝试和前序归档均留在工作区外。仓库发布当前采用源码、最终 `comparison.csv`（backend=RVA23_Assembly）与必要的环境和验证说明；展示表使用 `tools/generate_optimized_comparison.py` 生成。

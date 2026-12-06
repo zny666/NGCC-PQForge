@@ -52,7 +52,7 @@ calibrated repeat counts and checks every output against the oracle.
 Component measurements are separate from full-algorithm acceptance and
 the main end-to-end performance table.
 
-The [published component results](../../../benchmarks/ngcc-opt-aarch64/components/sign-30/)
+Component results retained outside the repository
 contain all eight rows, 1,440 raw samples and validation receipts. The changed
 256 parameters passed three strict KAT records each; both 128 parameters passed
 ten records each. The two 512 KAT runs and new end-to-end measurements remain

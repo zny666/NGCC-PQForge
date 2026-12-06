@@ -1,6 +1,6 @@
 # 本机 AArch64 汇编优化
 
-优化范围为 119 个候选、589 个已登记参数模块。目标机器为 Apple M4 Pro；构建与功能测试可使用全部 14 个核心。基线源码、基线模块与已经发布的参考数据保持原样。
+优化范围为 119 个候选、589 个已登记参数模块。目标机器为 Apple M4 Pro；当前调优最多并行 4 个原生任务，单次构建 `jobs=1`，单线程采样。基线源码、基线模块与已经发布的参考数据保持原样。
 
 每个候选的目录组织为：
 
@@ -18,7 +18,7 @@ vendor/ngcc-opt-aarch64/<候选 ID>/
 ```sh
 python3 tools/arm_optimization.py build --id kem-35 \
   --work /tmp/pqforge-arm-work/kem-35 \
-  --output /tmp/pqforge-arm-build --jobs 14
+  --output /tmp/pqforge-arm-build --jobs 1
 ```
 
 CMake 选择文件中的 `backends: ["asm"]` 接入已经存在且覆盖对应参数的汇编实现；可与 `reference` 同时选择。CMake 将两者分别构建到 `asm-modules/` 和 `modules/`，安装到各自目录。`performance.py selected --backend asm` 可采集实际构建的汇编模块。
@@ -29,8 +29,7 @@ CMake 选择文件中的 `backends: ["asm"]` 接入已经存在且覆盖对应�
 
 长耗时算法按组件推进：先固定单个热点的输入和对照实现，做小范围正确性
 检查及微基准；充分优化各组件后合并，再运行完整 KAT、协议检查和端到端
-性能测量。组件源码及验证入口放在候选目录，数据按
-`benchmarks/ngcc-opt-aarch64/components/<候选 ID>/` 保存，明确组件规模、
+性能测量。组件源码及验证入口放在候选目录，数据在工作区外缓存保存，明确组件规模、
 样本、重复次数、实际模块摘要和整体验收状态。
 
 ```sh
@@ -60,4 +59,4 @@ python3 tools/archive_arm_optimization.py \
   --supplement /path/to/differential-test.py
 ```
 
-归档输出包括 `evidence.tar.gz`、文件清单和摘要回执。探索记录也可归档以保留调优依据，逐参数状态保留当时的验证结论。`arm_optimization_coverage.py` 将测量状态映射回全部 119 个候选、589 个参数，便于连续推进剩余项目。
+归档输出包括 `evidence.tar.gz`、文件清单和摘要回执，保存在工作区外缓存。仓库仅发布当前采用源码、最终性能 CSV、展示表与必要说明；未采纳尝试、重复源码和系统头文件、前序整包归档及中间验证记录留在工作区外。`arm_optimization_coverage.py` 可在缓存中将测量状态映射回全部候选与参数。

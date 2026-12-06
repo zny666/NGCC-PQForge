@@ -1,7 +1,0 @@
-{
-  "schema": 1,
-  "id": "hash-03",
-  "parameters": ["CHash_512", "CHash_1024"],
-  "assembly": ["asm/permute.S"],
-  "default": {"replace": {"CryptHash_AlgorithmInstance.c": "hash_asm.c"}}
-}

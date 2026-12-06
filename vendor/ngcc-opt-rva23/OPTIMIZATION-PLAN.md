@@ -93,9 +93,8 @@
    向量化固定开销测小输入盈亏平衡点，必要时设尺寸门槛（base64 教训：24B 负收益→48B 门槛）。
    **指令数少 ≠ 更快**：perf stat cycles/instructions 验 CPI（array-hash 教训：指令 0.72× 但 CPI 1.38→1.93 净负收益）。
    <2.5× 时迭代或如实记负结果。
-7. **归档**：`benchmarks/ngcc-opt-rva23/evidence/<算法>/`（README、accepted-build.json、artifact-origins.json、manifest.json、
-   generated-kat/{candidate,installed}/、lane/ 逐命令 command/exit/log 收据、api-parity.c、FINAL-BINDING.json、RESULT.md）；
-   原始样本 `benchmarks/data/rva23/`、参考结果 `benchmarks/ngcc/rva23/`；汇总 `COMPARISON.md` + `comparison.csv`（backend=RVA23_Assembly，记录 K3/工具链/ISA/VLEN=256）。
+7. **发布**：仓库保留采用的 overlay 源码、最终 `COMPARISON.md` + `comparison.csv`（backend=RVA23_Assembly）及 K3/工具链/ISA/VLEN 条件说明。
+   原始样本、完整 KAT、源码与二进制快照、逐命令收据、未采纳尝试和前序归档保存在工作区外缓存；参考结果 `benchmarks/ngcc/rva23/` 独立保存。
 
 ## 5. 风险与对策
 
@@ -116,4 +115,4 @@
 - **M2**：P2 四候选（Aigis-Sig+、BiT、NSS-HQC、Wish/Pavelor）。
 - **M3**：P3 择机 + 总 COMPARISON.md 汇总报告。
 
-每里程碑交付：overlay 代码 + 完整证据目录 + comparison 更新 + git 提交（单候选单提交，提交信息含加速比与证据路径，沿用 aarch64 提交风格）。
+每里程碑交付：当前采用 overlay 代码、最终 comparison 更新和必要说明，确认后提交。完整验证材料留在工作区外缓存。
