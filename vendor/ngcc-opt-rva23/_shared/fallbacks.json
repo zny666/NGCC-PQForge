@@ -5,6 +5,11 @@
       "path": "aes/aes_word.c",
       "primary": "aes/hw_ctr.S",
       "reason": "Word-table AES-128 CTR for hosts without usable zvkned (RVA23 does not mandate vector crypto). Qualified on K3 at 3.571-4.305x end-to-end with full KAT (archive scloud-plus-final); primary zvkned path reaches 8.255-13.117x (archive scloud-plus-aeshw1). Switch at build time via the /aes_reference.c override."
+    },
+    {
+      "path": "fft/fft_rvv.c",
+      "primary": "fft/fft.S",
+      "reason": "PolarLAC FFT combine/bound RVV kernels, bit-exact (5 variants x 500 trials x 13 bounds). Measured 0.62x vs reference on K3: ci16_mul_tw has 3 independent multiplies (high scalar ILP on the wide X100 core) and runtime recursion overhead dominates; NOT adopted. Kept as platform asset; see docs/rva23-optimization.md quirk 10."
     }
   ]
 }
