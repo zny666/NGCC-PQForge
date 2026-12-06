@@ -2,7 +2,16 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 6 个候选、34 个参数、136 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 7 个候选、36 个参数、140 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+
+## hash
+
+| 候选 | 算法 | 参数 | 操作 | 均值 ms | 中位数 ms | N |
+|---|---|---|---|---:|---:|---:|
+| hash-35 | Wish Hash Function | Wish1024 | end_to_end | 0.003274 | 0.003291 | 90 |
+| hash-35 | Wish Hash Function | Wish1024 | hash | 0.003274 | 0.003291 | 90 |
+| hash-35 | Wish Hash Function | Wish512 | end_to_end | 0.002480 | 0.002459 | 90 |
+| hash-35 | Wish Hash Function | Wish512 | hash | 0.002480 | 0.002459 | 90 |
 
 ## kem
 

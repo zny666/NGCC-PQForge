@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "hash-35",
+  "parameters": ["Wish512", "Wish1024"],
+  "assembly": ["asm/wish.S"],
+  "required_features": ["v", "zvkned"],
+  "default": {
+    "replace": {"/wish.c": "wish_rvv.c"}
+  }
+}

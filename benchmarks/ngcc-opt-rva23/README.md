@@ -2,7 +2,7 @@
 
 对应 [vendor/ngcc-opt-rva23](../../vendor/ngcc-opt-rva23/) 的目标目录。选定用户态配置为 RVA23U64；实测平台为 SpacemiT K3（RVA23U64 子集，VLEN=256）。
 
-当前采用实现共 6 个候选、34 个参数（完整 KAT 通过）：kem-35 Scloud+ 9/15 达标（AES×5 target 8.26–13.12×（zvkned 硬件 CTR），SM3×4 pass 2.60–3.02×；SM3-192 2.494× 与 SHAKE×5 中性如实记录），kem-01 Aigis-Enc+ 3/3（2.52–2.82×），kem-11 COMPASS-KEM 4/4（2.73–3.28×），sign-01 Aigis-Sig+ 3/3（2.65–3.06×），sign-06 COMPASS-SIG 3/4（2.52–3.01×；512 2.492× 差 0.3% 如实记录），kem-30 PolarLAC 2/5（512/512-Star 2.63–2.77× pass；128/256/Light 2.16–2.25× 如实记录 below_target，FFT/硬件 SM3 主导剩余耗时）。[完整性能表](COMPARISON.md) · [完整 CSV](comparison.csv)。kem-30 PolarLAC NTT/点积/伴随（2×2/4×4/8×8）/polar 译码 RVV 内核 + 硬件 SM3 字访问全部落地并统一确认：512/512-Star 达标，128/256/Light 2.16–2.25× below_target（FFT ~34% 与硬件 SM3 ~12% 主导剩余耗时，FFT RVV 实测 1.02–1.04× 不采用，见平台 quirks）。
+当前采用实现共 7 个候选、36 个参数（完整 KAT 通过）：kem-35 Scloud+ 9/15 达标（AES×5 target 8.26–13.12×（zvkned 硬件 CTR），SM3×4 pass 2.60–3.02×；SM3-192 2.494× 与 SHAKE×5 中性如实记录），kem-01 Aigis-Enc+ 3/3（2.52–2.82×），kem-11 COMPASS-KEM 4/4（2.73–3.28×），sign-01 Aigis-Sig+ 3/3（2.65–3.06×），sign-06 COMPASS-SIG 3/4（2.52–3.01×；512 2.492× 差 0.3% 如实记录），kem-30 PolarLAC 2/5（512/512-Star 2.63–2.77× pass；128/256/Light 2.16–2.25× below_target），hash-35 Wish 2/2 target（87.3×/164.9×，zvkned vaesem 全 lane 并行 + vrgather 混合层）。[完整性能表](COMPARISON.md) · [完整 CSV](comparison.csv)。kem-30 PolarLAC NTT/点积/伴随（2×2/4×4/8×8）/polar 译码 RVV 内核 + 硬件 SM3 字访问全部落地并统一确认：512/512-Star 达标，128/256/Light 2.16–2.25× below_target（FFT ~34% 与硬件 SM3 ~12% 主导剩余耗时，FFT RVV 实测 1.02–1.04× 不采用，见平台 quirks）。
 
 测量使用 SpacemiT K3，VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0 原生构建，`CLOCK_MONOTONIC_RAW` 分辨率 1 ns。每参数 30 样本 × 3 批次，AB/BA 交替、单进程，逐样本核对正确性和确定性公开输出。完整流程相对同平台参考实现的加速如下：
 
@@ -16,6 +16,7 @@
 | sign-01 Aigis-Sig+ | 3/3 pass | 2.65–3.06× |
 | sign-06 COMPASS-SIG | 3/4 pass | 2.52–3.01×（512: 2.492×） |
 | kem-30 PolarLAC | 2/5 pass | 2.63–2.77×（512/512-Star；128: 2.252×、256: 2.166×、Light: 2.160× below_target） |
+| hash-35 Wish | 2/2 target | 87.3×/164.9×（zvkned vaesem 全 lane + vrgather 混合层） |
 
 发布前需在测量证据中明确 RVA23U64 配置，以及实际 CPU、系统、工具链、可选密码扩展和向量长度条件。通用 `riscv64` 平台名称不足以生成 RVA23 结果。实测平台为 RVA23U64 子集时（当前参考基线实测于 SpacemiT K3，VLEN=256，缺 Zacas/Zabha/Zicclsm），证据须记录 `isa_profile: RVA23U64-subset`、完整 `isa_actual` ISA 字符串与 `isa_deviations` 差异清单；优化内核不得依赖缺失扩展。
 
