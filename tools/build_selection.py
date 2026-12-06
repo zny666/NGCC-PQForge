@@ -106,8 +106,8 @@ def resolve_selection(document, source, work, architecture=None, simd=True, leve
             if identity == "kem-35" and simd and arch == "x86_64":
                 backends.append("avx2")
         supported = {"reference"}
-        assembly_manifest = ROOT / "vendor/ngcc-opt-aarch64" / identity / "implementation.json"
-        if arch == "aarch64" and assembly_manifest.is_file():
+        assembly_manifest = ROOT / f"vendor/ngcc-opt-{arch}" / identity / "implementation.json"
+        if arch in ("aarch64", "rva23") and assembly_manifest.is_file():
             supported.add("asm")
         if identity in ("kem-20", "kem-35"):
             supported.add("scalar")
