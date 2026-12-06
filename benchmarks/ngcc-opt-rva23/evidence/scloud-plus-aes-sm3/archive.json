@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "archive": "evidence.tar.gz",
+  "sha256": "2023816b81cbd094b0a9473a1d7edd3571061039d5e4496bef3786c2035bc66c",
+  "bytes": 8853432,
+  "members": 273,
+  "manifest_sha256": "a521efe016349fff8522379f794b57bbd2807a5119b56d60af319a71ece2d225",
+  "qualified": 9,
+  "results": [
+    {
+      "id": "kem-35",
+      "parameter": "Scloudplus-128-AES-packed10",
+      "status": "target",
+      "qualified": true,
+      "wall_speedup": 4.302003478928754,
+      "cpu_speedup": 4.298717812396987,
+      "run": 0
+    },
+    {
+      "id": "kem-35",
+      "parameter": "Scloudplus-192-AES-packed10",
+      "status": "target",
+      "qualified": true,
+      "wall_speedup": 3.901246116456776,
+      "cpu_speedup": 3.9001368759408277,
+      "run": 0
+    },
+    {
+      "id": "kem-35",
+      "parameter": "Scloudplus-256-AES-packed10",
+      "status": "target",
+      "qualified": true,
+      "wall_speedup": 3.819391001471606,
+      "cpu_speedup": 3.8201965952952306,
+      "run": 0
+    },
+    {
+      "id": "kem-35",
+      "parameter": "Scloudplus-384-AES-packed10",
+      "status": "target",
+      "qualified": true,
+      "wall_speedup": 3.6162163599691306,
+      "cpu_speedup": 3.61634341452484,
+      "run": 0
+    },
+    {
+      "id": "kem-35",
+      "parameter": "Scloudplus-512-AES-packed10",
+      "status": "target",
+      "qualified": true,
+      "wall_speedup": 3.581702538471482,
+      "cpu_speedup": 3.581860441299855,
+      "run": 0
+    },
+    {
+      "id": "kem-35",
+      "parameter": "Scloudplus-128-SM3-packed10",
+      "status": "pass",
+      "qualified": true,
+      "wall_speedup": 3.0946401680607654,
+      "cpu_speedup": 3.093264754186064,
+      "run": 0
+    },
+    {
+      "id": "kem-35",
+      "parameter": "Scloudplus-192-SM3-packed10",
+      "status": "pass",
+      "qualified": true,
+      "wall_speedup": 2.577029365908537,
+      "cpu_speedup": 2.577996689446857,
+      "run": 0
+    },
+    {
+      "id": "kem-35",
+      "parameter": "Scloudplus-256-SM3-packed10",
+      "status": "pass",
+      "qualified": true,
+      "wall_speedup": 2.778265100475212,
+      "cpu_speedup": 2.777798683510058,
+      "run": 0
+    },
+    {
+      "id": "kem-35",
+      "parameter": "Scloudplus-384-SM3-packed10",
+      "status": "below_target",
+      "qualified": false,
+      "wall_speedup": 2.4799989833601903,
+      "cpu_speedup": 2.4795609062491355,
+      "run": 0
+    },
+    {
+      "id": "kem-35",
+      "parameter": "Scloudplus-512-SM3-packed10",
+      "status": "pass",
+      "qualified": true,
+      "wall_speedup": 2.5776445380598583,
+      "cpu_speedup": 2.5776829446804017,
+      "run": 0
+    }
+  ]
+}

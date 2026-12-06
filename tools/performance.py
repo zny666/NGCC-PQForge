@@ -146,7 +146,10 @@ def optimized_jobs(listing, architecture, identity=None, parameter=None, api="na
 
 
 def assembly_jobs(modules, reports, selection, identity=None, parameter=None):
-    from arm_optimization import BACKEND
+    if platform.machine() == "riscv64":
+        from rva23_optimization import BACKEND
+    else:
+        from arm_optimization import BACKEND
     expected = {f"{r['id']}/lib/lib{p}.so" for r in selection["candidates"]
                 if "asm" in r["backends"] and (identity is None or identity == r["id"])
                 for p in r["parameters"] if parameter_matches(p, parameter)}
