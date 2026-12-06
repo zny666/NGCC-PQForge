@@ -25,5 +25,18 @@
     "include_dirs": [
       "."
     ]
+  },
+  "overrides": {
+    "COMPASS-SIG-384": {
+      "replace": {
+        "auxfunc.c": "auxfunc_asm.c",
+        "drng.c": "drng_asm.c",
+        "ntt.c": "ntt_asm.c",
+        "poly.c": "poly_rejection_asm.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    }
   }
 }

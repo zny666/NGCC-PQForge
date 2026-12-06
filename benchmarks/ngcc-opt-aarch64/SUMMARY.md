@@ -63,3 +63,9 @@ PolarLAC 正逆 NTT 进一步采用八系数 NEON 蝶形，保留完整整数转
 页面边界、ABI、二次构建与实际主树验证均通过，最终数据直接替换主表。
 五侧完整生成 KAT 一致，参考实现原有作者向量不匹配仍存在。
 完整证据见[PolarLAC NTT 交付](evidence/polarlac-ntt-cohort/README.md)。
+
+COMPASS-SIG-384 使用八系数 NEON 拒绝采样，完整流程平均耗时进一步下降
+3.41%，中位数下降 2.46%。仅 384 参数启用，独立复测最终数据直接替换主表。
+完整 API、随机数状态、整数与采样模型、作者 KAT、页面边界、ABI、
+二次构建和实际主树验证通过，首轮和前序完整证据保留。
+[完整交付证据](evidence/compass-rejection-cohort/README.md)。
