@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 7 个候选、36 个参数、140 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 9 个候选、43 个参数、168 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -29,6 +29,18 @@
 | kem-01 | Aigis-Enc+ | Aigis-enc3 | encaps | 0.392376 | 0.388917 | 90 |
 | kem-01 | Aigis-Enc+ | Aigis-enc3 | end_to_end | 1.175323 | 1.171563 | 90 |
 | kem-01 | Aigis-Enc+ | Aigis-enc3 | keygen | 0.262607 | 0.261625 | 90 |
+| kem-07 | BRQC | BRQC-128 | decaps | 4.916689 | 4.903666 | 90 |
+| kem-07 | BRQC | BRQC-128 | encaps | 1.099417 | 1.096708 | 90 |
+| kem-07 | BRQC | BRQC-128 | end_to_end | 6.591491 | 6.578979 | 90 |
+| kem-07 | BRQC | BRQC-128 | keygen | 0.575386 | 0.571729 | 90 |
+| kem-07 | BRQC | BRQC-256 | decaps | 15.433712 | 15.210354 | 90 |
+| kem-07 | BRQC | BRQC-256 | encaps | 3.267557 | 3.157501 | 90 |
+| kem-07 | BRQC | BRQC-256 | end_to_end | 20.646352 | 20.204730 | 90 |
+| kem-07 | BRQC | BRQC-256 | keygen | 1.945082 | 1.833542 | 90 |
+| kem-07 | BRQC | BRQC-512 | decaps | 43.449487 | 42.303584 | 90 |
+| kem-07 | BRQC | BRQC-512 | encaps | 7.496682 | 6.919354 | 90 |
+| kem-07 | BRQC | BRQC-512 | end_to_end | 55.603329 | 53.304188 | 90 |
+| kem-07 | BRQC | BRQC-512 | keygen | 4.657159 | 4.075208 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-128 | decaps | 0.403012 | 0.407896 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-128 | encaps | 0.379500 | 0.383917 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-128 | end_to_end | 1.137950 | 1.156937 | 90 |
@@ -45,6 +57,22 @@
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | encaps | 1.720042 | 1.737729 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | end_to_end | 5.177177 | 5.247917 | 90 |
 | kem-11 | COMPASS-KEM | COMPASS-KEM-512 | keygen | 1.569881 | 1.589771 | 90 |
+| kem-26 | NSS-HQC | HQC-128 | decaps | 3.077205 | 3.075042 | 90 |
+| kem-26 | NSS-HQC | HQC-128 | encaps | 1.743708 | 1.743646 | 90 |
+| kem-26 | NSS-HQC | HQC-128 | end_to_end | 5.507630 | 5.509146 | 90 |
+| kem-26 | NSS-HQC | HQC-128 | keygen | 0.686717 | 0.686688 | 90 |
+| kem-26 | NSS-HQC | HQC-256 | decaps | 5.239808 | 5.239312 | 90 |
+| kem-26 | NSS-HQC | HQC-256 | encaps | 3.040156 | 3.040167 | 90 |
+| kem-26 | NSS-HQC | HQC-256 | end_to_end | 9.280704 | 9.285500 | 90 |
+| kem-26 | NSS-HQC | HQC-256 | keygen | 1.000740 | 0.998667 | 90 |
+| kem-26 | NSS-HQC | HQC-384 | decaps | 10.456990 | 10.459334 | 90 |
+| kem-26 | NSS-HQC | HQC-384 | encaps | 6.293822 | 6.293374 | 90 |
+| kem-26 | NSS-HQC | HQC-384 | end_to_end | 18.726550 | 18.727583 | 90 |
+| kem-26 | NSS-HQC | HQC-384 | keygen | 1.975738 | 1.973292 | 90 |
+| kem-26 | NSS-HQC | HQC-512 | decaps | 18.268546 | 18.260355 | 90 |
+| kem-26 | NSS-HQC | HQC-512 | encaps | 11.167041 | 11.158666 | 90 |
+| kem-26 | NSS-HQC | HQC-512 | end_to_end | 33.069445 | 33.066042 | 90 |
+| kem-26 | NSS-HQC | HQC-512 | keygen | 3.633858 | 3.632020 | 90 |
 | kem-30 | PolarLAC | POLARLAC-128 | decaps | 0.092739 | 0.091938 | 90 |
 | kem-30 | PolarLAC | POLARLAC-128 | encaps | 0.067164 | 0.066417 | 90 |
 | kem-30 | PolarLAC | POLARLAC-128 | end_to_end | 0.217441 | 0.215562 | 90 |
