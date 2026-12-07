@@ -13,7 +13,8 @@
   ],
   "required_features": [
     "FEAT_SHA3",
-    "FEAT_AES"
+    "FEAT_AES",
+    "FEAT_PMULL"
   ],
   "assembly": [
     "asm/sm3.S"
@@ -23,81 +24,145 @@
       "replace": {
         "src/GreatWall128f/drng.c": "glue/GreatWall128f/drng.c",
         "src/GreatWall128f/auxfunc.c": "glue/GreatWall128f/auxfunc.c",
-        "src/GreatWall128f/aes_impl.c": "glue/GreatWall128f/aes_neon.c"
+        "src/GreatWall128f/aes_impl.c": "glue/GreatWall128f/aes_neon.c",
+        "src/GreatWall128f/vector_com.c": "glue/GreatWall128f/vector_com.c"
       },
-      "add": [],
-      "include_dirs": [],
-      "defines": []
+      "add": [
+        "glue/batch_xof.c"
+      ],
+      "include_dirs": [
+        "glue/GreatWall128f"
+      ],
+      "defines": [
+        "-include",
+        "preinclude.h"
+      ]
     },
     "GreatWall128s": {
       "replace": {
         "src/GreatWall128s/drng.c": "glue/GreatWall128s/drng.c",
         "src/GreatWall128s/auxfunc.c": "glue/GreatWall128s/auxfunc.c",
-        "src/GreatWall128s/aes_impl.c": "glue/GreatWall128s/aes_neon.c"
+        "src/GreatWall128s/aes_impl.c": "glue/GreatWall128s/aes_neon.c",
+        "src/GreatWall128s/vector_com.c": "glue/GreatWall128s/vector_com.c"
       },
-      "add": [],
-      "include_dirs": [],
-      "defines": []
+      "add": [
+        "glue/batch_xof.c"
+      ],
+      "include_dirs": [
+        "glue/GreatWall128s"
+      ],
+      "defines": [
+        "-include",
+        "preinclude.h"
+      ]
     },
     "GreatWall192f": {
       "replace": {
         "src/GreatWall192f/drng.c": "glue/GreatWall192f/drng.c",
         "src/GreatWall192f/auxfunc.c": "glue/GreatWall192f/auxfunc.c",
-        "src/GreatWall192f/aes_impl.c": "glue/GreatWall192f/aes_neon.c"
+        "src/GreatWall192f/aes_impl.c": "glue/GreatWall192f/aes_neon.c",
+        "src/GreatWall192f/vector_com.c": "glue/GreatWall192f/vector_com.c"
       },
-      "add": [],
-      "include_dirs": [],
-      "defines": []
+      "add": [
+        "glue/batch_xof.c"
+      ],
+      "include_dirs": [
+        "glue/GreatWall192f"
+      ],
+      "defines": [
+        "-include",
+        "preinclude.h"
+      ]
     },
     "GreatWall192s": {
       "replace": {
         "src/GreatWall192s/drng.c": "glue/GreatWall192s/drng.c",
         "src/GreatWall192s/auxfunc.c": "glue/GreatWall192s/auxfunc.c",
-        "src/GreatWall192s/aes_impl.c": "glue/GreatWall192s/aes_neon.c"
+        "src/GreatWall192s/aes_impl.c": "glue/GreatWall192s/aes_neon.c",
+        "src/GreatWall192s/vector_com.c": "glue/GreatWall192s/vector_com.c"
       },
-      "add": [],
-      "include_dirs": [],
-      "defines": []
+      "add": [
+        "glue/batch_xof.c"
+      ],
+      "include_dirs": [
+        "glue/GreatWall192s"
+      ],
+      "defines": [
+        "-include",
+        "preinclude.h"
+      ]
     },
     "GreatWall256f": {
       "replace": {
         "src/GreatWall256f/drng.c": "glue/GreatWall256f/drng.c",
         "src/GreatWall256f/auxfunc.c": "glue/GreatWall256f/auxfunc.c",
-        "src/GreatWall256f/aes_impl.c": "glue/GreatWall256f/aes_neon.c"
+        "src/GreatWall256f/aes_impl.c": "glue/GreatWall256f/aes_neon.c",
+        "src/GreatWall256f/vector_com.c": "glue/GreatWall256f/vector_com.c"
       },
-      "add": [],
-      "include_dirs": [],
-      "defines": []
+      "add": [
+        "glue/batch_xof.c"
+      ],
+      "include_dirs": [
+        "glue/GreatWall256f"
+      ],
+      "defines": [
+        "-include",
+        "preinclude.h"
+      ]
     },
     "GreatWall256s": {
       "replace": {
         "src/GreatWall256s/drng.c": "glue/GreatWall256s/drng.c",
         "src/GreatWall256s/auxfunc.c": "glue/GreatWall256s/auxfunc.c",
-        "src/GreatWall256s/aes_impl.c": "glue/GreatWall256s/aes_neon.c"
+        "src/GreatWall256s/aes_impl.c": "glue/GreatWall256s/aes_neon.c",
+        "src/GreatWall256s/vector_com.c": "glue/GreatWall256s/vector_com.c"
       },
-      "add": [],
-      "include_dirs": [],
-      "defines": []
+      "add": [
+        "glue/batch_xof.c"
+      ],
+      "include_dirs": [
+        "glue/GreatWall256s"
+      ],
+      "defines": [
+        "-include",
+        "preinclude.h"
+      ]
     },
     "GreatWall512f": {
       "replace": {
         "src/GreatWall512f/drng.c": "glue/GreatWall512f/drng.c",
         "src/GreatWall512f/auxfunc.c": "glue/GreatWall512f/auxfunc.c",
-        "src/GreatWall512f/aes_impl.c": "glue/GreatWall512f/aes_neon.c"
+        "src/GreatWall512f/aes_impl.c": "glue/GreatWall512f/aes_neon.c",
+        "src/GreatWall512f/vector_com.c": "glue/GreatWall512f/vector_com.c"
       },
-      "add": [],
-      "include_dirs": [],
-      "defines": []
+      "add": [
+        "glue/batch_xof.c"
+      ],
+      "include_dirs": [
+        "glue/GreatWall512f"
+      ],
+      "defines": [
+        "-include",
+        "preinclude.h"
+      ]
     },
     "GreatWall512s": {
       "replace": {
         "src/GreatWall512s/drng.c": "glue/GreatWall512s/drng.c",
         "src/GreatWall512s/auxfunc.c": "glue/GreatWall512s/auxfunc.c",
-        "src/GreatWall512s/aes_impl.c": "glue/GreatWall512s/aes_neon.c"
+        "src/GreatWall512s/aes_impl.c": "glue/GreatWall512s/aes_neon.c",
+        "src/GreatWall512s/vector_com.c": "glue/GreatWall512s/vector_com.c"
       },
-      "add": [],
-      "include_dirs": [],
-      "defines": []
+      "add": [
+        "glue/batch_xof.c"
+      ],
+      "include_dirs": [
+        "glue/GreatWall512s"
+      ],
+      "defines": [
+        "-include",
+        "preinclude.h"
+      ]
     }
   }
 }

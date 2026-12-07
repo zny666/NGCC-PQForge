@@ -151,10 +151,7 @@ block128 aes_add_counter_to_iv_portable(block128 iv, uint32_t ctr)
 
 void aes_keygen(aes_round_keys* round_keys, block_secpar key)
 {
-	uint8_t expanded[16 * (AES_ROUNDS + 1)];
-	rijndael_key_expand(expanded, (const uint8_t*)&key, 4, SECURITY_PARAM / 32, AES_ROUNDS);
-	for (size_t round = 0; round <= AES_ROUNDS; ++round)
-		memcpy(&round_keys->keys[round], expanded + 16 * round, 16);
+#include "../aes_schedule.inc"
 }
 
 void aes_encrypt_block_portable(

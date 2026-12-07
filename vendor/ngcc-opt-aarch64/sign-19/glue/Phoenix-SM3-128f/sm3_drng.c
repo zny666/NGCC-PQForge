@@ -76,8 +76,8 @@ static const uint32_t sm3_Tj[64] = {
     0xa7a879d8u, 0x4f50f3b1u, 0x9ea1e762u, 0x3d43cec5u
 };
 
-#if SPX_N != 16
-#error "This refinement is validated for Phoenix-SM3-128f only"
+#if SPX_N > 32
+#error "Measured SM3 overlay supports nodes of at most 32 bytes"
 #endif
 extern void pqf_sm3_compress(uint32_t *, const uint8_t *, unsigned long long);
 

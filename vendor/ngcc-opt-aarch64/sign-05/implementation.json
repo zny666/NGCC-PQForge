@@ -18,123 +18,276 @@
     "vistrutith_d3_512s"
   ],
   "assembly": [
-    "asm/inverse_sm4.S"
+    "asm/inverse_sm4.S",
+    "asm/sm3.S"
   ],
   "overrides": {
     "sm4th_em_d2_128f_loose": {
       "replace": {
-        "sm4th_em_d2_128f_loose/fields.c": "glue/sm4th_em_d2_128f_loose/fields_pmull.c"
+        "sm4th_em_d2_128f_loose/fields.c": "glue/sm4th_em_d2_128f_loose/fields_pmull.c",
+        "sm4th_em_d2_128f_loose/auxfunc.c": "hash/auxfunc.c",
+        "sm4th_em_d2_128f_loose/utils_sm4/sm4_core.c": "glue/sm4th_em_d2_128f_loose/utils_sm4/sm4_core.c",
+        "sm4th_em_d2_128f_loose/bavc.c": "glue/sm4th_em_d2_128f_loose/bavc.c"
       },
       "include_dirs": [
-        "."
+        ".",
+        "sm3",
+        "glue/sm4th_em_d2_128f_loose",
+        "glue/sm4th_em_d2_128f_loose/utils_sm4"
+      ],
+      "add": [
+        "hash/batch.c"
       ]
     },
     "sm4th_d3_128f_loose": {
       "replace": {
-        "sm4th_d3_128f_loose/fields.c": "glue/sm4th_d3_128f_loose/fields_pmull.c"
+        "sm4th_d3_128f_loose/fields.c": "glue/sm4th_d3_128f_loose/fields_pmull.c",
+        "sm4th_d3_128f_loose/auxfunc.c": "hash/auxfunc.c",
+        "sm4th_d3_128f_loose/utils_sm4/sm4_core.c": "glue/sm4th_d3_128f_loose/utils_sm4/sm4_core.c",
+        "sm4th_d3_128f_loose/bavc.c": "glue/sm4th_d3_128f_loose/bavc.c"
       },
       "include_dirs": [
-        "."
+        ".",
+        "sm3",
+        "glue/sm4th_d3_128f_loose",
+        "glue/sm4th_d3_128f_loose/utils_sm4"
+      ],
+      "add": [
+        "hash/batch.c"
       ]
     },
     "sm4th_d3_128f_tight": {
       "replace": {
-        "sm4th_d3_128f_tight/fields.c": "glue/sm4th_d3_128f_tight/fields_pmull.c"
+        "sm4th_d3_128f_tight/fields.c": "glue/sm4th_d3_128f_tight/fields_pmull.c",
+        "sm4th_d3_128f_tight/auxfunc.c": "hash/auxfunc.c",
+        "sm4th_d3_128f_tight/utils_sm4/sm4_core.c": "glue/sm4th_d3_128f_tight/utils_sm4/sm4_core.c",
+        "sm4th_d3_128f_tight/prg.c": "glue/sm4th_d3_128f_tight/prg.c",
+        "sm4th_d3_128f_tight/bavc.c": "glue/sm4th_d3_128f_tight/bavc.c",
+        "sm4th_d3_128f_tight/sm4th_sm4_128.c": "glue/sm4th_d3_128f_tight/sm4th_sm4_128.c",
+        "sm4th_d3_128f_tight/random_oracle.c": "glue/sm4th_d3_128f_tight/random_oracle.c"
       },
       "include_dirs": [
-        "."
+        ".",
+        "sm3",
+        "glue/sm4th_d3_128f_tight",
+        "glue/sm4th_d3_128f_tight/utils_sm4",
+        "glue/sm4th_d3_128f_tight/utils_ballet"
+      ],
+      "add": [
+        "hash/batch.c"
       ]
     },
     "sm4th_d3_128s_loose": {
       "replace": {
-        "sm4th_d3_128s_loose/fields.c": "glue/sm4th_d3_128s_loose/fields_pmull.c"
+        "sm4th_d3_128s_loose/fields.c": "glue/sm4th_d3_128s_loose/fields_pmull.c",
+        "sm4th_d3_128s_loose/auxfunc.c": "hash/auxfunc.c",
+        "sm4th_d3_128s_loose/utils_sm4/sm4_core.c": "glue/sm4th_d3_128s_loose/utils_sm4/sm4_core.c",
+        "sm4th_d3_128s_loose/bavc.c": "glue/sm4th_d3_128s_loose/bavc.c"
       },
       "include_dirs": [
-        "."
+        ".",
+        "sm3",
+        "glue/sm4th_d3_128s_loose",
+        "glue/sm4th_d3_128s_loose/utils_sm4"
+      ],
+      "add": [
+        "hash/batch.c"
       ]
     },
     "sm4th_d3_128s_tight": {
       "replace": {
-        "sm4th_d3_128s_tight/fields.c": "glue/sm4th_d3_128s_tight/fields_pmull.c"
+        "sm4th_d3_128s_tight/fields.c": "glue/sm4th_d3_128s_tight/fields_pmull.c",
+        "sm4th_d3_128s_tight/auxfunc.c": "hash/auxfunc.c",
+        "sm4th_d3_128s_tight/utils_sm4/sm4_core.c": "glue/sm4th_d3_128s_tight/utils_sm4/sm4_core.c",
+        "sm4th_d3_128s_tight/prg.c": "glue/sm4th_d3_128s_tight/prg.c",
+        "sm4th_d3_128s_tight/bavc.c": "glue/sm4th_d3_128s_tight/bavc.c",
+        "sm4th_d3_128s_tight/sm4th_sm4_128.c": "glue/sm4th_d3_128s_tight/sm4th_sm4_128.c",
+        "sm4th_d3_128s_tight/random_oracle.c": "glue/sm4th_d3_128s_tight/random_oracle.c"
       },
       "include_dirs": [
-        "."
+        ".",
+        "sm3",
+        "glue/sm4th_d3_128s_tight",
+        "glue/sm4th_d3_128s_tight/utils_sm4",
+        "glue/sm4th_d3_128s_tight/utils_ballet"
+      ],
+      "add": [
+        "hash/batch.c"
       ]
     },
     "sm4th_em_d2_128f_tight": {
       "replace": {
-        "sm4th_em_d2_128f_tight/fields.c": "glue/sm4th_em_d2_128f_tight/fields_pmull.c"
+        "sm4th_em_d2_128f_tight/fields.c": "glue/sm4th_em_d2_128f_tight/fields_pmull.c",
+        "sm4th_em_d2_128f_tight/auxfunc.c": "hash/auxfunc.c",
+        "sm4th_em_d2_128f_tight/utils_sm4/sm4_core.c": "glue/sm4th_em_d2_128f_tight/utils_sm4/sm4_core.c",
+        "sm4th_em_d2_128f_tight/prg.c": "glue/sm4th_em_d2_128f_tight/prg.c",
+        "sm4th_em_d2_128f_tight/bavc.c": "glue/sm4th_em_d2_128f_tight/bavc.c"
       },
       "include_dirs": [
-        "."
+        ".",
+        "sm3",
+        "glue/sm4th_em_d2_128f_tight",
+        "glue/sm4th_em_d2_128f_tight/utils_sm4",
+        "glue/sm4th_em_d2_128f_tight/utils_ballet"
+      ],
+      "add": [
+        "hash/batch.c"
       ]
     },
     "sm4th_em_d2_128s_loose": {
       "replace": {
-        "sm4th_em_d2_128s_loose/fields.c": "glue/sm4th_em_d2_128s_loose/fields_pmull.c"
+        "sm4th_em_d2_128s_loose/fields.c": "glue/sm4th_em_d2_128s_loose/fields_pmull.c",
+        "sm4th_em_d2_128s_loose/auxfunc.c": "hash/auxfunc.c",
+        "sm4th_em_d2_128s_loose/utils_sm4/sm4_core.c": "glue/sm4th_em_d2_128s_loose/utils_sm4/sm4_core.c",
+        "sm4th_em_d2_128s_loose/bavc.c": "glue/sm4th_em_d2_128s_loose/bavc.c"
       },
       "include_dirs": [
-        "."
+        ".",
+        "sm3",
+        "glue/sm4th_em_d2_128s_loose",
+        "glue/sm4th_em_d2_128s_loose/utils_sm4"
+      ],
+      "add": [
+        "hash/batch.c"
       ]
     },
     "sm4th_em_d2_128s_tight": {
       "replace": {
-        "sm4th_em_d2_128s_tight/fields.c": "glue/sm4th_em_d2_128s_tight/fields_pmull.c"
+        "sm4th_em_d2_128s_tight/fields.c": "glue/sm4th_em_d2_128s_tight/fields_pmull.c",
+        "sm4th_em_d2_128s_tight/auxfunc.c": "hash/auxfunc.c",
+        "sm4th_em_d2_128s_tight/utils_sm4/sm4_core.c": "glue/sm4th_em_d2_128s_tight/utils_sm4/sm4_core.c",
+        "sm4th_em_d2_128s_tight/prg.c": "glue/sm4th_em_d2_128s_tight/prg.c",
+        "sm4th_em_d2_128s_tight/bavc.c": "glue/sm4th_em_d2_128s_tight/bavc.c"
       },
       "include_dirs": [
-        "."
+        ".",
+        "sm3",
+        "glue/sm4th_em_d2_128s_tight",
+        "glue/sm4th_em_d2_128s_tight/utils_sm4",
+        "glue/sm4th_em_d2_128s_tight/utils_ballet"
+      ],
+      "add": [
+        "hash/batch.c"
       ]
     },
     "ublockith_d3_256f": {
       "replace": {
-        "ublockith_d3_256f/fields.c": "glue/ublockith_d3_256f/fields_karatsuba.c"
+        "ublockith_d3_256f/fields.c": "glue/ublockith_d3_256f/fields_karatsuba.c",
+        "ublockith_d3_256f/auxfunc.c": "hash/auxfunc.c",
+        "ublockith_d3_256f/utils_ublock/ublock_core.c": "glue/ublockith_d3_256f/utils_ublock/ublock_core.c",
+        "ublockith_d3_256f/prg.c": "glue/ublockith_d3_256f/prg.c",
+        "ublockith_d3_256f/bavc.c": "glue/ublockith_d3_256f/bavc.c",
+        "ublockith_d3_256f/random_oracle.c": "glue/ublockith_d3_256f/random_oracle.c"
       },
       "include_dirs": [
-        "."
+        ".",
+        "sm3",
+        "glue/ublockith_d3_256f",
+        "glue/ublockith_d3_256f/utils_ublock",
+        "glue/ublockith_d3_256f/utils_ballet"
+      ],
+      "add": [
+        "hash/batch.c"
       ]
     },
     "ublockith_d3_256s": {
       "replace": {
-        "ublockith_d3_256s/fields.c": "glue/ublockith_d3_256s/fields_karatsuba.c"
+        "ublockith_d3_256s/fields.c": "glue/ublockith_d3_256s/fields_karatsuba.c",
+        "ublockith_d3_256s/auxfunc.c": "hash/auxfunc.c",
+        "ublockith_d3_256s/utils_ublock/ublock_core.c": "glue/ublockith_d3_256s/utils_ublock/ublock_core.c",
+        "ublockith_d3_256s/prg.c": "glue/ublockith_d3_256s/prg.c",
+        "ublockith_d3_256s/random_oracle.c": "glue/ublockith_d3_256s/random_oracle.c",
+        "ublockith_d3_256s/bavc.c": "glue/ublockith_d3_256s/bavc.c"
       },
       "include_dirs": [
-        "."
+        ".",
+        "sm3",
+        "glue/ublockith_d3_256s",
+        "glue/ublockith_d3_256s/utils_ublock",
+        "glue/ublockith_d3_256s/utils_ballet"
+      ],
+      "add": [
+        "hash/batch.c"
       ]
     },
     "ublockith_em_d3_256f": {
       "replace": {
-        "ublockith_em_d3_256f/fields.c": "glue/ublockith_em_d3_256f/fields_karatsuba.c"
+        "ublockith_em_d3_256f/fields.c": "glue/ublockith_em_d3_256f/fields_karatsuba.c",
+        "ublockith_em_d3_256f/auxfunc.c": "hash/auxfunc.c",
+        "ublockith_em_d3_256f/utils_ublock/ublock_core.c": "glue/ublockith_em_d3_256f/utils_ublock/ublock_core.c",
+        "ublockith_em_d3_256f/prg.c": "glue/ublockith_em_d3_256f/prg.c",
+        "ublockith_em_d3_256f/bavc.c": "glue/ublockith_em_d3_256f/bavc.c",
+        "ublockith_em_d3_256f/random_oracle.c": "glue/ublockith_em_d3_256f/random_oracle.c"
       },
       "include_dirs": [
-        "."
+        ".",
+        "sm3",
+        "glue/ublockith_em_d3_256f",
+        "glue/ublockith_em_d3_256f/utils_ublock",
+        "glue/ublockith_em_d3_256f/utils_ballet"
+      ],
+      "add": [
+        "hash/batch.c"
       ]
     },
     "ublockith_em_d3_256s": {
       "replace": {
-        "ublockith_em_d3_256s/fields.c": "glue/ublockith_em_d3_256s/fields_karatsuba.c"
+        "ublockith_em_d3_256s/fields.c": "glue/ublockith_em_d3_256s/fields_karatsuba.c",
+        "ublockith_em_d3_256s/auxfunc.c": "hash/auxfunc.c",
+        "ublockith_em_d3_256s/utils_ublock/ublock_core.c": "glue/ublockith_em_d3_256s/utils_ublock/ublock_core.c",
+        "ublockith_em_d3_256s/prg.c": "glue/ublockith_em_d3_256s/prg.c",
+        "ublockith_em_d3_256s/bavc.c": "glue/ublockith_em_d3_256s/bavc.c",
+        "ublockith_em_d3_256s/random_oracle.c": "glue/ublockith_em_d3_256s/random_oracle.c"
       },
       "include_dirs": [
-        "."
+        ".",
+        "sm3",
+        "glue/ublockith_em_d3_256s",
+        "glue/ublockith_em_d3_256s/utils_ublock",
+        "glue/ublockith_em_d3_256s/utils_ballet"
+      ],
+      "add": [
+        "hash/batch.c"
       ]
     },
     "vistrutith_d3_512f": {
       "replace": {
-        "vistrutith_d3_512f/fields.c": "glue/vistrutith_d3_512f/fields_karatsuba.c"
+        "vistrutith_d3_512f/fields.c": "glue/vistrutith_d3_512f/fields_karatsuba.c",
+        "vistrutith_d3_512f/auxfunc.c": "hash/auxfunc.c",
+        "vistrutith_d3_512f/utils_vistrutah/vistrutah.c": "glue/vistrutith_d3_512f/utils_vistrutah/vistrutah.c",
+        "vistrutith_d3_512f/bavc.c": "glue/vistrutith_d3_512f/bavc.c"
       },
       "include_dirs": [
-        "."
+        ".",
+        "sm3",
+        "glue/vistrutith_d3_512f",
+        "glue/vistrutith_d3_512f/utils_vistrutah"
+      ],
+      "add": [
+        "hash/batch.c"
       ]
     },
     "vistrutith_d3_512s": {
       "replace": {
-        "vistrutith_d3_512s/fields.c": "glue/vistrutith_d3_512s/fields_karatsuba.c"
+        "vistrutith_d3_512s/fields.c": "glue/vistrutith_d3_512s/fields_karatsuba.c",
+        "vistrutith_d3_512s/auxfunc.c": "hash/auxfunc.c",
+        "vistrutith_d3_512s/utils_vistrutah/vistrutah.c": "glue/vistrutith_d3_512s/utils_vistrutah/vistrutah.c",
+        "vistrutith_d3_512s/bavc.c": "glue/vistrutith_d3_512s/bavc.c"
       },
       "include_dirs": [
-        "."
+        ".",
+        "sm3",
+        "glue/vistrutith_d3_512s",
+        "glue/vistrutith_d3_512s/utils_vistrutah"
+      ],
+      "add": [
+        "hash/batch.c"
       ]
     }
   },
   "required_features": [
-    "FEAT_PMULL"
+    "FEAT_PMULL",
+    "FEAT_AES",
+    "FEAT_SHA3"
   ]
 }
