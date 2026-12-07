@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "sign-04",
+  "parameters": [
+    "CEDRUSALPHA-160f",
+    "CEDRUSALPHA-160s",
+    "CEDRUSALPHA-256f",
+    "CEDRUSALPHA-256s",
+    "CEDRUSALPHA-384f",
+    "CEDRUSALPHA-384s",
+    "CEDRUSALPHA-512f",
+    "CEDRUSALPHA-512s"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "CEDRUSALPHA-160f": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSALPHA-160f_rvv.c",
+        "/drng.c": "drng_CEDRUSALPHA-160f_rvv.c"
+      }
+    },
+    "CEDRUSALPHA-160s": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSALPHA-160s_rvv.c",
+        "/drng.c": "drng_CEDRUSALPHA-160s_rvv.c"
+      }
+    },
+    "CEDRUSALPHA-256f": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSALPHA-256f_rvv.c",
+        "/drng.c": "drng_CEDRUSALPHA-256f_rvv.c"
+      }
+    },
+    "CEDRUSALPHA-256s": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSALPHA-256s_rvv.c",
+        "/drng.c": "drng_CEDRUSALPHA-256s_rvv.c"
+      }
+    },
+    "CEDRUSALPHA-384f": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSALPHA-384f_rvv.c",
+        "/drng.c": "drng_CEDRUSALPHA-384f_rvv.c"
+      }
+    },
+    "CEDRUSALPHA-384s": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSALPHA-384s_rvv.c",
+        "/drng.c": "drng_CEDRUSALPHA-384s_rvv.c"
+      }
+    },
+    "CEDRUSALPHA-512f": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSALPHA-512f_rvv.c",
+        "/drng.c": "drng_CEDRUSALPHA-512f_rvv.c"
+      }
+    },
+    "CEDRUSALPHA-512s": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSALPHA-512s_rvv.c",
+        "/drng.c": "drng_CEDRUSALPHA-512s_rvv.c"
+      }
+    }
+  }
+}
