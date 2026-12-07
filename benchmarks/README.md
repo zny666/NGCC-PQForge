@@ -31,7 +31,7 @@ benchmarks/
 
 算法名称与编号见 [全部候选索引](../vendor/CANDIDATES.md)，测量与生成命令见 [采集说明](../docs/performance-collection.md)。
 
-参考数据使用 `Reference_Implementation / reference`。AArch64 实测环境为 Apple M4 Pro/macOS，单线程、未硬绑核，共 15,472 个成功样本。RISC-V 参考基线实测于 2× SpacemiT K3（VLEN=256，绑核 cpu2 @2.2GHz，gcc 15.2 原生构建，`CLOCK_MONOTONIC_RAW` 1 ns），共 13,549 个成功样本；两数据集均覆盖 589 个参考参数条目：580 项成功、5 项排除、4 项官方受限。独立保存的 [AArch64 优化完整 CSV](ngcc-opt-aarch64/comparison.csv) 包含 114 个候选、567 个参数、2228 行实测操作统计；部分长耗时档位为限时降采样测量（5 个样本 × 1 个批次）。
+参考数据使用 `Reference_Implementation / reference`。AArch64 实测环境为 Apple M4 Pro/macOS，单线程、未硬绑核，共 15,472 个成功样本。RISC-V 参考基线实测于 2× SpacemiT K3（VLEN=256，绑核 cpu2 @2.2GHz，gcc 15.2 原生构建，`CLOCK_MONOTONIC_RAW` 1 ns），共 13,549 个成功样本；两数据集均覆盖 589 个参考参数条目：580 项成功、5 项排除、4 项官方受限。独立保存的 [AArch64 优化完整 CSV](ngcc-opt-aarch64/comparison.csv) 包含 116 个候选、572 个参数、2252 行实测操作统计；部分长耗时档位为限时降采样测量（5 个样本 × 1 个批次）。
 
 表格耗时为“均值 / 中位数”，单位 ms；CSV 保留全部操作统计、样本数、后端、接口及计时精度，耗时单位 µs。
 

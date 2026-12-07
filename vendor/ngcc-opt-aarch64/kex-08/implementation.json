@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "kex-08",
+  "parameters": [
+    "NIIKE-lv128",
+    "NIIKE-lv256"
+  ],
+  "assembly": [
+    "asm/select.S"
+  ],
+  "required_features": [
+    "AdvSIMD"
+  ],
+  "overrides": {
+    "NIIKE-lv128": {
+      "replace": {
+        "NIIKE-lv128/gf/fp.c": "field128.c",
+        "NIIKE-lv128/gf/fp2.c": "fp2_fused.c",
+        "gf/bundle_fp2.c": "bundle_fused.c",
+        "ec/bundle_ec.c": "curve_reference.c"
+      },
+      "defines": [
+        "-DPQF_NIIKE_LIMBS=5"
+      ]
+    },
+    "NIIKE-lv256": {
+      "replace": {
+        "NIIKE-lv256/gf/fp.c": "field256.c",
+        "NIIKE-lv256/gf/fp2.c": "fp2_fused.c",
+        "gf/bundle_fp2.c": "bundle_fused.c",
+        "ec/bundle_ec.c": "curve_reference.c"
+      },
+      "defines": [
+        "-DPQF_NIIKE_LIMBS=9"
+      ]
+    }
+  }
+}

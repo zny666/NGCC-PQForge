@@ -51,7 +51,7 @@ ARM 的 baseline 表和 opt 表均提供 `mean_cycles_estimated`、`median_cycle
 
 [参考表](../benchmarks/ngcc/aarch64/COMPARISON.md) 保留 589 个参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。成功操作统计为 1,698 行，CSV 加上未测量状态共 1,707 行。
 
-[AArch64 优化完整 CSV](../benchmarks/ngcc-opt-aarch64/comparison.csv) 收录 114 个候选、567 个参数、2228 行实测操作统计；部分长耗时档位采用 5 个样本 × 1 个批次，样本数按实测记录保留。
+[AArch64 优化完整 CSV](../benchmarks/ngcc-opt-aarch64/comparison.csv) 收录 116 个候选、572 个参数、2252 行实测操作统计；部分长耗时档位采用 5 个样本 × 1 个批次，样本数按实测记录保留。
 
 候选默认纳入采集；`metadata/ngcc/performance-policy.json` 仅记录例外，通过 `performance_collection` 排除候选，通过 `performance_excluded_modules` 排除个别模块。UVW 签名三参数不采集性能。TRINE-512 两组参数在参考自动采集中仍按性能策略排除，优化采集已完成，Balanced 每侧 6 次、ShortSig 每侧 9 次。参考排除项样本数为 0。
 
@@ -79,4 +79,4 @@ AArch64 优化实测结果位于 `benchmarks/ngcc-opt-aarch64/`，参考样本�
 
 仓库内证据按 `benchmarks/ngcc-opt-<target>/evidence/<候选 ID>/` 组织，每算法目录的全部文件总大小最多 **100 KB（100,000 字节）**，包含全部参数与所有子目录。可保存采用实现的验证摘要、最终配对统计、源码／模块摘要及完整证据的缓存位置；完整归档和未采纳尝试继续留在工作区外。符号链接不用于绕过限制。发布前运行 `python3 tools/check_evidence_size.py`；展示表生成和 CI 同样执行检查，超限即失败。
 
-AArch64 的 114 个算法目录仅发布 `README.md`，按算法说明优化方法与参数源码接入，并保留已有采用记录的配对变化、样本数和验证范围。最终性能仍由 CSV 保存；原始样本、摘要和机器可读运行记录保存在工作区外缓存。
+AArch64 的 116 个算法目录仅发布 `README.md`，按算法说明优化方法与参数源码接入，并保留已有采用记录的配对变化、样本数和验证范围。最终性能仍由 CSV 保存；原始样本、摘要和机器可读运行记录保存在工作区外缓存。
