@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "hash-02",
+  "parameters": ["AXIS-512", "AXIS-768", "AXIS-1024"],
+  "assembly": ["asm/axis.S"],
+  "required_features": ["v"],
+  "default": { "replace": {} },
+  "overrides": {
+    "AXIS-512": { "replace": { "/axis_core.c": "axis_512_rvv.c" } },
+    "AXIS-768": { "replace": { "/axis_core.c": "axis_768_rvv.c" } },
+    "AXIS-1024": { "replace": { "/axis_core.c": "axis_1024_rvv.c" } }
+  }
+}

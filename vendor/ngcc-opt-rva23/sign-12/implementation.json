@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "sign-12",
+  "parameters": [
+    "Galas-160F",
+    "Galas-160S",
+    "Galas-256F",
+    "Galas-256S",
+    "Galas-384F",
+    "Galas-384S",
+    "Galas-512F",
+    "Galas-512S"
+  ],
+  "assembly": [
+    "asm/gf2.S"
+  ],
+  "required_features": [
+    "v",
+    "zvbc"
+  ],
+  "default": {
+    "replace": {
+      "/gf2n.c": "gf2n_rvv.c"
+    }
+  }
+}
