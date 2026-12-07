@@ -32,6 +32,23 @@
 
 enum layout { TRI, TRI_TRANSPOSE, TRI_SYMMETRIC, RECT, RECT_TRANSPOSE };
 
+static void reduce_four(uint8_t *out[4], const uint8_t **src,
+                        const uint8_t *tables, unsigned count, size_t bytes)
+{
+    if (!count) return;
+    size_t bulk = bytes & ~(size_t)31;
+    pqf_vdoo_reduce4(out, src, tables, count, bulk);
+    if (bulk == bytes) return;
+    uint8_t single[(size_t)count * 32];
+    const uint8_t *tail[count];
+    for (unsigned k = 0; k < count; ++k) tail[k] = src[k] + bulk;
+    for (unsigned lane = 0; lane < 4; ++lane) {
+        for (unsigned k = 0; k < count; ++k)
+            memcpy(single + (size_t)k * 32, tables + ((size_t)k * 4 + lane) * 32, 32);
+        pqf_vdoo_reduce(out[lane] + bulk, tail, single, count, bytes - bulk);
+    }
+}
+
 static void batch(uint8_t *c, const uint8_t *a, unsigned height,
                   const uint8_t *b, unsigned inner, unsigned bstride,
                   unsigned width, unsigned bytes, enum layout layout, int packed)
@@ -40,7 +57,40 @@ static void batch(uint8_t *c, const uint8_t *a, unsigned height,
     uint8_t tables[(size_t)inner * 32];
     uint8_t selected[(size_t)inner * 32];
     const uint8_t *sources[inner];
-    for (unsigned j = 0; j < width; ++j) {
+    unsigned first = 0;
+    if (!packed && bytes >= 32) {
+        uint8_t maps[(size_t)inner * 128], chosen[(size_t)inner * 128];
+        for (; first + 4 <= width; first += 4) {
+            for (unsigned k = 0; k < inner; ++k)
+                for (unsigned lane = 0; lane < 4; ++lane)
+                    pqf_vdoo_table256(maps + ((size_t)k * 4 + lane) * 32,
+                                     b[(size_t)(first + lane) * bstride + k]);
+            for (unsigned i = 0; i < height; ++i) {
+                unsigned count = 0;
+                uint8_t *out[4];
+                for (unsigned lane = 0; lane < 4; ++lane)
+                    out[lane] = c + ((size_t)i * width + first + lane) * bytes;
+                for (unsigned k = 0; k < inner; ++k) {
+                    size_t index;
+                    if (layout == TRI && k < i) continue;
+                    if (layout == TRI_TRANSPOSE && k > i) continue;
+                    if (layout == TRI_SYMMETRIC && k == i) continue;
+                    if (layout == TRI) index = idx_of_trimat(i, k, inner);
+                    else if (layout == TRI_TRANSPOSE) index = idx_of_trimat(k, i, inner);
+                    else if (layout == TRI_SYMMETRIC) index = idx_of_2trimat(i, k, inner);
+                    else if (layout == RECT_TRANSPOSE) index = i + (size_t)k * height;
+                    else index = (size_t)i * inner + k;
+                    sources[count] = a + index * bytes;
+                    if (layout == TRI_SYMMETRIC)
+                        memcpy(chosen + (size_t)count * 128, maps + (size_t)k * 128, 128);
+                    ++count;
+                }
+                reduce_four(out, sources, layout == TRI_SYMMETRIC ? chosen :
+                            maps + (layout == TRI ? (size_t)i * 128 : 0), count, bytes);
+            }
+        }
+    }
+    for (unsigned j = first; j < width; ++j) {
         for (unsigned k = 0; k < inner; ++k) {
             unsigned scalar = packed ? gf16v_get_ele(b + (size_t)j * bstride, k)
                                      : b[(size_t)j * bstride + k];
@@ -102,7 +152,23 @@ static void mat_transpose(uint8_t *c, const uint8_t *a, unsigned inner, unsigned
     uint8_t tables[(size_t)inner * 32];
     const uint8_t *sources[inner];
     size_t bulk = rowbytes & ~(size_t)63;
-    for (unsigned i = 0; i < height; ++i) {
+    unsigned first = 0;
+    if (!packed && rowbytes >= 32) {
+        uint8_t maps[(size_t)inner * 128];
+        for (unsigned k = 0; k < inner; ++k) sources[k] = b + (size_t)k * rowbytes;
+        for (; first + 4 <= height; first += 4) {
+            uint8_t *out[4];
+            for (unsigned lane = 0; lane < 4; ++lane) {
+                out[lane] = c + lane * rowbytes;
+                for (unsigned k = 0; k < inner; ++k)
+                    pqf_vdoo_table256(maps + ((size_t)k * 4 + lane) * 32,
+                                     a[(size_t)(first + lane) * stride + k]);
+            }
+            reduce_four(out, sources, maps, inner, rowbytes);
+            c += 4 * rowbytes;
+        }
+    }
+    for (unsigned i = first; i < height; ++i) {
         for (unsigned k = 0; k < inner; ++k) {
             unsigned scalar = packed ? gf16v_get_ele(a + (size_t)i * stride, k)
                                      : a[(size_t)i * stride + k];

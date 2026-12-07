@@ -9,8 +9,12 @@
     ushr \src\().16b, \src\().16b, #4
     tbl v20.16b, {v0.16b}, v20.16b
     tbl \src\().16b, {v1.16b}, \src\().16b
+#if defined(VDOO_256) || defined(VDOO_512)
+    eor3 \acc\().16b, \acc\().16b, v20.16b, \src\().16b
+#else
     eor \acc\().16b, \acc\().16b, v20.16b
     eor \acc\().16b, \acc\().16b, \src\().16b
+#endif
 .endm
 
 /* Public-size gather tiles share each table load across 2 or 4 vectors. */
@@ -71,30 +75,10 @@ SYM(pqf_vdoo_reduce64):
     ldp q3, q4, [x6]
     ldp q5, q6, [x6, #32]
     add x6, x6, x2
-    and v20.16b, v3.16b, v2.16b
-    ushr v3.16b, v3.16b, #4
-    tbl v20.16b, {v0.16b}, v20.16b
-    tbl v3.16b, {v1.16b}, v3.16b
-    eor v16.16b, v16.16b, v20.16b
-    eor v16.16b, v16.16b, v3.16b
-    and v20.16b, v4.16b, v2.16b
-    ushr v4.16b, v4.16b, #4
-    tbl v20.16b, {v0.16b}, v20.16b
-    tbl v4.16b, {v1.16b}, v4.16b
-    eor v17.16b, v17.16b, v20.16b
-    eor v17.16b, v17.16b, v4.16b
-    and v20.16b, v5.16b, v2.16b
-    ushr v5.16b, v5.16b, #4
-    tbl v20.16b, {v0.16b}, v20.16b
-    tbl v5.16b, {v1.16b}, v5.16b
-    eor v18.16b, v18.16b, v20.16b
-    eor v18.16b, v18.16b, v5.16b
-    and v20.16b, v6.16b, v2.16b
-    ushr v6.16b, v6.16b, #4
-    tbl v20.16b, {v0.16b}, v20.16b
-    tbl v6.16b, {v1.16b}, v6.16b
-    eor v19.16b, v19.16b, v20.16b
-    eor v19.16b, v19.16b, v6.16b
+    product_xor v16, v3
+    product_xor v17, v4
+    product_xor v18, v5
+    product_xor v19, v6
     subs x9, x9, #1
     b.ne 2b
     stp q16, q17, [x0]
@@ -167,6 +151,59 @@ SYM(pqf_vdoo_reduce):
     subs x4, x4, #1
     b.ne 3b
 5:
+    ret
+/* Four outputs share source loads and nibble extraction.
+ * (output_ptrs[4], source_ptrs, tables[count][4][32], count, bytes).
+ * Only caller-saved registers; no stack. Byte tails remain with the caller. */
+.macro four_product lo, hi
+    ldp q0, q1, [x7], #32
+    tbl v24.16b, {v0.16b}, v3.16b
+    tbl v25.16b, {v1.16b}, v4.16b
+    eor3 \lo\().16b, \lo\().16b, v24.16b, v25.16b
+    tbl v24.16b, {v0.16b}, v5.16b
+    tbl v25.16b, {v1.16b}, v6.16b
+    eor3 \hi\().16b, \hi\().16b, v24.16b, v25.16b
+.endm
+.p2align 4
+.globl SYM(pqf_vdoo_reduce4)
+SYM(pqf_vdoo_reduce4):
+    cbz x3, 4f
+    ldp x11, x12, [x0]
+    ldp x13, x14, [x0, #16]
+    movi v2.16b, #15
+    mov x5, #0
+1:
+    cmp x4, #32
+    b.lo 4f
+    ldp q16, q17, [x11]
+    ldp q18, q19, [x12]
+    ldp q20, q21, [x13]
+    ldp q22, q23, [x14]
+    mov x6, x1
+    mov x7, x2
+    mov x9, x3
+2:
+    ldr x10, [x6], #8
+    add x10, x10, x5
+    ldp q4, q6, [x10]
+    and v3.16b, v4.16b, v2.16b
+    and v5.16b, v6.16b, v2.16b
+    ushr v4.16b, v4.16b, #4
+    ushr v6.16b, v6.16b, #4
+    four_product v16, v17
+    four_product v18, v19
+    four_product v20, v21
+    four_product v22, v23
+    subs x9, x9, #1
+    b.ne 2b
+    stp q16, q17, [x11], #32
+    stp q18, q19, [x12], #32
+    stp q20, q21, [x13], #32
+    stp q22, q23, [x14], #32
+    add x5, x5, #32
+    sub x4, x4, #32
+    b 1b
+4:
     ret
 #ifndef __APPLE__
 .section .note.GNU-stack,"",%progbits

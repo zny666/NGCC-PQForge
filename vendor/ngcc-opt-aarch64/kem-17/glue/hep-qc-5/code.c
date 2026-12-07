@@ -162,23 +162,24 @@ static void matrix_fill_random_tail(shake256_xof_ctx *xof_ctx, uint64_t intermed
  */
 
 static void matrix_permute_columns(uint64_t intermediate_matrix[MSG_BIT][VEC_N_SIZE_64], const uint32_t p[VEC_N_SIZE_64_BIT]) {
-    uint64_t (*tmp)[VEC_N_SIZE_64] = calloc(MSG_BIT, sizeof(*tmp));
-    for (size_t new_col = 0; new_col < VEC_N_SIZE_64_BIT; ++new_col) {
-        size_t old_col = p[new_col];
-        const size_t src_word = old_col >> 6;
-        const unsigned src_bit = (unsigned)(old_col & 63u);
-        const size_t dst_word = new_col >> 6;
-        const uint64_t dst_mask = 1ULL << (new_col & 63u);
-        for (size_t row = 0; row < MSG_BIT; ++row) {
-            uint64_t bit = (intermediate_matrix[row][src_word] >> src_bit) & 1ULL;
-            uint64_t *word = &tmp[row][dst_word];
-            *word = (*word & ~dst_mask) | (bit << (new_col & 63u));
+    /* A row fits in cache. Build complete output words before storing them,
+     * and retain only one row of scratch instead of a second full matrix. */
+    uint64_t tmp[VEC_N_SIZE_64];
+    for (size_t row = 0; row < MSG_BIT; ++row) {
+        const uint64_t *src = intermediate_matrix[row];
+        for (size_t word = 0; word < VEC_N_SIZE_64; ++word) {
+            uint64_t result = 0;
+            for (unsigned bit = 0; bit < 64; bit += 4) {
+                const uint32_t *q = p + word * 64 + bit;
+                result |= ((src[q[0] >> 6] >> (q[0] & 63)) & 1ULL) << bit;
+                result |= ((src[q[1] >> 6] >> (q[1] & 63)) & 1ULL) << (bit + 1);
+                result |= ((src[q[2] >> 6] >> (q[2] & 63)) & 1ULL) << (bit + 2);
+                result |= ((src[q[3] >> 6] >> (q[3] & 63)) & 1ULL) << (bit + 3);
+            }
+            tmp[word] = result;
         }
+        memcpy(intermediate_matrix[row], tmp, sizeof(tmp));
     }
-
-    memcpy(intermediate_matrix, tmp, (size_t)MSG_BIT * VEC_N_SIZE_64 * sizeof(uint64_t));
-
-    free(tmp);
 }
 
 /**
