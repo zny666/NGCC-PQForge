@@ -17,7 +17,7 @@
 
 ## NEV-AKE
 
-[采用证据](../benchmarks/ngcc-opt-aarch64/evidence/kex-07/results.json)。正值表示耗时降低，负值表示回退。
+[优化说明与采用证据](../benchmarks/ngcc-opt-aarch64/evidence/kex-07/README.md)。正值表示耗时降低，负值表示回退。
 
 | 参数 | 每侧正式样本数 | 完整流程均值变化 | 完整流程中位数变化 |
 | --- | ---: | ---: | ---: |
@@ -33,7 +33,7 @@
 
 ## PolarLAC
 
-[采用证据](../benchmarks/ngcc-opt-aarch64/evidence/kem-30/results.json)。正值表示耗时降低，负值表示回退。
+[优化说明与采用证据](../benchmarks/ngcc-opt-aarch64/evidence/kem-30/README.md)。正值表示耗时降低，负值表示回退。
 
 | 参数 | 每侧正式样本数 | 完整流程均值变化 | 完整流程中位数变化 |
 | --- | ---: | ---: | ---: |
@@ -45,7 +45,7 @@
 
 ## CreTAKE
 
-[采用证据](../benchmarks/ngcc-opt-aarch64/evidence/kex-03/results.json)。正值表示耗时降低，负值表示回退。
+[优化说明与采用证据](../benchmarks/ngcc-opt-aarch64/evidence/kex-03/README.md)。正值表示耗时降低，负值表示回退。
 
 | 参数 | 每侧正式样本数 | 完整流程均值变化 | 完整流程中位数变化 |
 | --- | ---: | ---: | ---: |
@@ -76,7 +76,7 @@
 
 ## Chinith
 
-[采用证据](../benchmarks/ngcc-opt-aarch64/evidence/sign-05/results.json)。正值表示耗时降低，负值表示回退。
+[优化说明与采用证据](../benchmarks/ngcc-opt-aarch64/evidence/sign-05/README.md)。正值表示耗时降低，负值表示回退。
 
 | 参数 | 每侧正式样本数 | 完整流程均值变化 | 完整流程中位数变化 |
 | --- | ---: | ---: | ---: |
@@ -97,7 +97,7 @@
 
 ## GreatWall
 
-[采用证据](../benchmarks/ngcc-opt-aarch64/evidence/sign-13/results.json)。正值表示耗时降低，负值表示回退。
+[优化说明与采用证据](../benchmarks/ngcc-opt-aarch64/evidence/sign-13/README.md)。正值表示耗时降低，负值表示回退。
 
 | 参数 | 每侧正式样本数 | 完整流程均值变化 | 完整流程中位数变化 |
 | --- | ---: | ---: | ---: |
@@ -112,7 +112,7 @@
 
 ## TRINE
 
-[采用证据](../benchmarks/ngcc-opt-aarch64/evidence/sign-30/results.json)。正值表示耗时降低，负值表示回退。
+[优化说明与采用证据](../benchmarks/ngcc-opt-aarch64/evidence/sign-30/README.md)。正值表示耗时降低，负值表示回退。
 
 | 参数 | 每侧正式样本数 | 完整流程均值变化 | 完整流程中位数变化 |
 | --- | ---: | ---: | ---: |
@@ -129,7 +129,7 @@ QIMEN-PIKE 与 QingLuan 本轮各参数每侧采集 90 次，分为 3 批、每�
 
 ## QIMEN-PIKE
 
-候选与当前实现配对测量；正值表示候选耗时降低，负值表示回退。组件收益与完整流程变化分别记录，采用结果按完整流程或稳定组件收益判断。采用后的最终数据直接覆盖主 CSV，[采用证据](../benchmarks/ngcc-opt-aarch64/evidence/kem-31/results.json)。
+候选与当前实现配对测量；正值表示候选耗时降低，负值表示回退。组件收益与完整流程变化分别记录，采用结果按完整流程或稳定组件收益判断。采用后的最终数据直接覆盖主 CSV，[优化说明与采用证据](../benchmarks/ngcc-opt-aarch64/evidence/kem-31/README.md)。
 
 | 参数 | 结果 | 每侧正式样本数 | 完整流程均值变化 | 完整流程中位数变化 | 采用组件均值降低 |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -138,7 +138,7 @@ QIMEN-PIKE 与 QingLuan 本轮各参数每侧采集 90 次，分为 3 批、每�
 
 ## QingLuan
 
-候选与当前实现配对测量；正值表示候选耗时降低，负值表示回退。组件收益与完整流程变化分别记录，采用结果按完整流程或稳定组件收益判断。采用后的最终数据直接覆盖主 CSV，[采用证据](../benchmarks/ngcc-opt-aarch64/evidence/sign-20/results.json)。
+候选与当前实现配对测量；正值表示候选耗时降低，负值表示回退。组件收益与完整流程变化分别记录，采用结果按完整流程或稳定组件收益判断。采用后的最终数据直接覆盖主 CSV，[优化说明与采用证据](../benchmarks/ngcc-opt-aarch64/evidence/sign-20/README.md)。
 
 128 参数保留现有源码，主 CSV 使用现有实现本次的 90 次测量结果；下表展示待采用候选相对现有实现的变化。
 
