@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 37 个候选、148 个参数、581 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 38 个候选、152 个参数、597 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -592,6 +592,22 @@
 | sign-12 | Galas | Galas-512S | keygen | 26.168664 | 26.149625 | 15 |
 | sign-12 | Galas | Galas-512S | sign | 17765.382400 | 17751.139675 | 15 |
 | sign-12 | Galas | Galas-512S | verify | 15995.960216 | 15989.022507 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-160f | end_to_end | 136.812300 | 136.478791 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-160f | keygen | 5.644003 | 5.637250 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-160f | sign | 70.955208 | 70.547084 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-160f | verify | 60.213089 | 60.214208 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-160s | end_to_end | 428.208839 | 421.960584 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-160s | keygen | 5.534411 | 5.534834 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-160s | sign | 222.276992 | 215.468834 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-160s | verify | 200.397436 | 200.236500 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-256f | end_to_end | 171.785303 | 171.128543 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-256f | keygen | 14.718772 | 14.568584 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-256f | sign | 87.784567 | 87.169501 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-256f | verify | 69.281964 | 69.203958 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-256s | end_to_end | 839.482206 | 837.023251 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-256s | keygen | 14.341806 | 14.322250 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-256s | sign | 435.932442 | 434.493125 | 15 |
+| sign-21 | ReSolveD-alpha | ReSolveD-alpha-256s | verify | 389.207959 | 388.181042 | 15 |
 | sign-31 | TSUOV | TSUOV_128 | end_to_end | 17.021769 | 16.831603 | 24 |
 | sign-31 | TSUOV | TSUOV_128 | keygen | 3.937990 | 3.881063 | 24 |
 | sign-31 | TSUOV | TSUOV_128 | sign | 7.595715 | 7.525000 | 24 |
