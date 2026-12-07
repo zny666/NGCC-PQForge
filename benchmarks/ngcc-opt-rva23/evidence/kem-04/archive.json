@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "archive": "evidence.tar.gz",
- "sha256": "2cd7aa17e866fb30afadce252c868f52b4679afbf91f17c972cd35daa12c3a02",
- "bytes": 898685,
- "members": 162,
- "manifest_sha256": "f1f883a3a9ae895bbe8a6e910e4e7c8372ccf320faf1adc3231bbbe4654802b1",
- "qualified": 3,
+ "sha256": "e552c8c564fb76b9429e4f4bb515c64fd091026939773279f9d40a24aa2dc118",
+ "bytes": 903096,
+ "members": 166,
+ "manifest_sha256": "0ba2821c4dc0766c02bd977125254521c989d4807ca2e9789cccb2bfb7a6b9fc",
+ "qualified": 4,
  "results": [
   {
    "id": "kem-04",
    "parameter": "bag_piglet_128",
-   "status": "below_target",
-   "qualified": false,
-   "wall_speedup": 2.0758770998992615,
-   "cpu_speedup": 2.074721423436377,
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 2.8116424485372282,
+   "cpu_speedup": 2.8147861205915814,
    "run": 0
   },
   {
@@ -21,8 +21,8 @@
    "parameter": "bag_piglet_256",
    "status": "pass",
    "qualified": true,
-   "wall_speedup": 2.8639881648732226,
-   "cpu_speedup": 2.863241918849791,
+   "wall_speedup": 3.293146832267166,
+   "cpu_speedup": 3.295437578047682,
    "run": 0
   },
   {
@@ -30,20 +30,20 @@
    "parameter": "bag_piglet_384",
    "status": "pass",
    "qualified": true,
-   "wall_speedup": 2.5502607134726665,
-   "cpu_speedup": 2.5529413609841027,
+   "wall_speedup": 3.237285311926434,
+   "cpu_speedup": 3.2368518420411037,
    "run": 0
   },
   {
    "id": "kem-04",
    "parameter": "bag_piglet_512",
-   "status": "pass",
+   "status": "target",
    "qualified": true,
-   "wall_speedup": 2.5065389463764487,
-   "cpu_speedup": 2.5062235399485435,
+   "wall_speedup": 4.0529491717248005,
+   "cpu_speedup": 4.054177741079584,
    "run": 0
   }
  ],
- "cache": "~/pqforge-evidence-cache/rva23/bag-1/",
- "board": "k3-p213:~/pqf-rva23-archive/bag-1/"
+ "cache": "~/pqforge-evidence-cache/rva23/bag-2/",
+ "board": "k3-p212:~/pqf-rva23-archive/bag-2/"
 }

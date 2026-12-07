@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "id": "kem-04",
-  "parameters": ["bag_piglet_128", "bag_piglet_256", "bag_piglet_384", "bag_piglet_512"],
-  "assembly": ["asm/gf2.S"],
-  "required_features": ["v", "zvbc"],
+  "parameters": [
+    "bag_piglet_128",
+    "bag_piglet_256",
+    "bag_piglet_384",
+    "bag_piglet_512"
+  ],
+  "assembly": [
+    "asm/gf2.S",
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvbc"
+  ],
   "default": {
-    "replace": {"/rbc_elt.c": "rbc_elt_rvv.c"}
+    "replace": {
+      "/rbc_elt.c": "rbc_elt_rvv.c",
+      "/auxfunc.c": "auxfunc_rvv.c"
+    }
   }
 }

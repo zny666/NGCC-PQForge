@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "archive": "evidence.tar.gz",
- "sha256": "80d4d72a415f00ceeeea08468498b4d72a371c21a7686d0c39dc7fbdbaf6cd26",
- "bytes": 8890963,
- "members": 269,
- "manifest_sha256": "99174cc95c87ba1a603025ce53ec6621ed8051aa9e16767a5b2b2a4e0b93c559",
- "qualified": 9,
+ "sha256": "1e91c7c6d348921a89de37c7bd59d67f1beaa36620c0f5bfa69283572e9e3d4c",
+ "bytes": 8894768,
+ "members": 282,
+ "manifest_sha256": "3096f0099041d0e807a546d0a6dc945cf3e1702914f078c587444516d33b3125",
+ "qualified": 10,
  "results": [
   {
    "id": "kem-20",
    "parameter": "MAMBA-Frost-128",
-   "status": "pass",
+   "status": "target",
    "qualified": true,
-   "wall_speedup": 3.4400724116259576,
-   "cpu_speedup": 3.393657455753113,
+   "wall_speedup": 18.51942232070903,
+   "cpu_speedup": 18.51230680504804,
    "run": 0
   },
   {
@@ -21,8 +21,8 @@
    "parameter": "MAMBA-Frost-192",
    "status": "target",
    "qualified": true,
-   "wall_speedup": 8.993050300034552,
-   "cpu_speedup": 9.18221942549363,
+   "wall_speedup": 19.146792780672023,
+   "cpu_speedup": 19.13667596383914,
    "run": 0
   },
   {
@@ -30,17 +30,17 @@
    "parameter": "MAMBA-Frost-256",
    "status": "target",
    "qualified": true,
-   "wall_speedup": 5.021614063557689,
-   "cpu_speedup": 5.0379457991966055,
+   "wall_speedup": 20.288072131657945,
+   "cpu_speedup": 20.327538439278616,
    "run": 0
   },
   {
    "id": "kem-20",
    "parameter": "MAMBA-Frost-384",
-   "status": "below_target",
-   "qualified": false,
-   "wall_speedup": 2.427057852598704,
-   "cpu_speedup": 2.4239777420844932,
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 27.081846412710963,
+   "cpu_speedup": 27.1100660495535,
    "run": 0
   },
   {
@@ -48,17 +48,17 @@
    "parameter": "MAMBA-Frost-512",
    "status": "target",
    "qualified": true,
-   "wall_speedup": 14.65330188814906,
-   "cpu_speedup": 14.657039478097358,
+   "wall_speedup": 16.73557571710849,
+   "cpu_speedup": 16.741346309353354,
    "run": 0
   },
   {
    "id": "kem-20",
    "parameter": "MAMBA-Frost-CC-128",
-   "status": "pass",
+   "status": "target",
    "qualified": true,
-   "wall_speedup": 3.3442993127097442,
-   "cpu_speedup": 3.3454586160098407,
+   "wall_speedup": 17.395018526487693,
+   "cpu_speedup": 17.37593992924069,
    "run": 0
   },
   {
@@ -66,8 +66,8 @@
    "parameter": "MAMBA-Frost-CC-192",
    "status": "target",
    "qualified": true,
-   "wall_speedup": 9.08264506296589,
-   "cpu_speedup": 9.094810352196294,
+   "wall_speedup": 18.009375973353645,
+   "cpu_speedup": 18.003932119150868,
    "run": 0
   },
   {
@@ -75,17 +75,17 @@
    "parameter": "MAMBA-Frost-CC-256",
    "status": "target",
    "qualified": true,
-   "wall_speedup": 5.1222831303091745,
-   "cpu_speedup": 5.124130815154495,
+   "wall_speedup": 19.01904859983091,
+   "cpu_speedup": 19.058737257797482,
    "run": 0
   },
   {
    "id": "kem-20",
    "parameter": "MAMBA-Frost-CC-384",
-   "status": "pass",
+   "status": "target",
    "qualified": true,
-   "wall_speedup": 3.0914755541475016,
-   "cpu_speedup": 3.091681963778302,
+   "wall_speedup": 25.02693607882036,
+   "cpu_speedup": 25.054630722680052,
    "run": 0
   },
   {
@@ -93,11 +93,11 @@
    "parameter": "MAMBA-Frost-CC-512",
    "status": "target",
    "qualified": true,
-   "wall_speedup": 17.362331168920253,
-   "cpu_speedup": 17.38321386622865,
+   "wall_speedup": 17.821632832178626,
+   "cpu_speedup": 17.826589082182227,
    "run": 0
   }
  ],
- "cache": "~/pqforge-evidence-cache/rva23/frost-1/",
- "board": "k3-p213:~/pqf-rva23-archive/frost-1/"
+ "cache": "~/pqforge-evidence-cache/rva23/frost-2/",
+ "board": "k3-p212:~/pqf-rva23-archive/frost-2/"
 }

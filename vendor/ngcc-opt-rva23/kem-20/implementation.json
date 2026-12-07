@@ -1,10 +1,91 @@
 {
   "schema": 1,
   "id": "kem-20",
-  "parameters": ["MAMBA-Frost-128", "MAMBA-Frost-192", "MAMBA-Frost-256", "MAMBA-Frost-384", "MAMBA-Frost-512", "MAMBA-Frost-CC-128", "MAMBA-Frost-CC-192", "MAMBA-Frost-CC-256", "MAMBA-Frost-CC-384", "MAMBA-Frost-CC-512"],
-  "assembly": ["asm/aes_ecb.S"],
-  "required_features": ["v", "zvkned"],
+  "parameters": [
+    "MAMBA-Frost-128",
+    "MAMBA-Frost-192",
+    "MAMBA-Frost-256",
+    "MAMBA-Frost-384",
+    "MAMBA-Frost-512",
+    "MAMBA-Frost-CC-128",
+    "MAMBA-Frost-CC-192",
+    "MAMBA-Frost-CC-256",
+    "MAMBA-Frost-CC-384",
+    "MAMBA-Frost-CC-512"
+  ],
+  "assembly": [
+    "asm/aes_ecb.S",
+    "asm/macrify.S"
+  ],
+  "required_features": [
+    "v",
+    "zvkned"
+  ],
   "default": {
-    "replace": {"/aes_c.c": "aes_rvv.c"}
+    "replace": {
+      "/aes_c.c": "aes_rvv.c"
+    }
+  },
+  "overrides": {
+    "MAMBA-Frost-128": {
+      "replace": {
+        "/aes_c.c": "aes_rvv.c",
+        "/frost128.c": "frostinc_MAMBA-Frost-128.c"
+      }
+    },
+    "MAMBA-Frost-192": {
+      "replace": {
+        "/aes_c.c": "aes_rvv.c",
+        "/frost192.c": "frostinc_MAMBA-Frost-192.c"
+      }
+    },
+    "MAMBA-Frost-256": {
+      "replace": {
+        "/aes_c.c": "aes_rvv.c",
+        "/frost256.c": "frostinc_MAMBA-Frost-256.c"
+      }
+    },
+    "MAMBA-Frost-384": {
+      "replace": {
+        "/aes_c.c": "aes_rvv.c",
+        "/frost384.c": "frostinc_MAMBA-Frost-384.c"
+      }
+    },
+    "MAMBA-Frost-512": {
+      "replace": {
+        "/aes_c.c": "aes_rvv.c",
+        "/frost512.c": "frostinc_MAMBA-Frost-512.c"
+      }
+    },
+    "MAMBA-Frost-CC-128": {
+      "replace": {
+        "/aes_c.c": "aes_rvv.c",
+        "/frostcc128.c": "frostinc_MAMBA-Frost-CC-128.c"
+      }
+    },
+    "MAMBA-Frost-CC-192": {
+      "replace": {
+        "/aes_c.c": "aes_rvv.c",
+        "/frostcc192.c": "frostinc_MAMBA-Frost-CC-192.c"
+      }
+    },
+    "MAMBA-Frost-CC-256": {
+      "replace": {
+        "/aes_c.c": "aes_rvv.c",
+        "/frostcc256.c": "frostinc_MAMBA-Frost-CC-256.c"
+      }
+    },
+    "MAMBA-Frost-CC-384": {
+      "replace": {
+        "/aes_c.c": "aes_rvv.c",
+        "/frostcc384.c": "frostinc_MAMBA-Frost-CC-384.c"
+      }
+    },
+    "MAMBA-Frost-CC-512": {
+      "replace": {
+        "/aes_c.c": "aes_rvv.c",
+        "/frostcc512.c": "frostinc_MAMBA-Frost-CC-512.c"
+      }
+    }
   }
 }

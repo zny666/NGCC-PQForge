@@ -4,3 +4,6 @@
 
 ## 验证
 4 域 × 500 × 3 运算 = 6000 次差分逐位一致；完整 KAT + 30×3 确认 2.08×/2.86×/2.55×/2.51×（3/4 达标，128 below_target）。
+
+## 复核更新（硬件 SM3）
+pcprof 剖面证实 bag_piglet_128 软件 sm3_bit_compress 占 35.5%、rbc_elt_reduce 33.3%（修正「其他运算主导」含糊归因）。新增 `asm/sm3.S` + `auxfunc_rvv.c` 硬件 SM3。结果：4/4 达标（128 2.08×→2.81× pass）。剩余点：rbc_elt_reduce 迭代 gf2 折叠未向量化。

@@ -1,31 +1,31 @@
 {
  "schema": 1,
  "archive": "evidence.tar.gz",
- "sha256": "3a17cf32940453d2d837a7209d74c2c58141fd4ae91cb474de5280c336f57ab8",
- "bytes": 3633488,
- "members": 129,
- "manifest_sha256": "cf79568354f45078838fc9bc5aeedc30e7661920ccda6d351e4cba992a9586fd",
- "qualified": 1,
+ "sha256": "81de7ee8c01490fdb1733096e80104d8037931927b3094f5007edfe0de05f950",
+ "bytes": 3634956,
+ "members": 130,
+ "manifest_sha256": "74c0c9f05fc4b82a435bae9a74a9b6a9e355c7919f90e469d104153ba8612e4c",
+ "qualified": 2,
  "results": [
   {
    "id": "hash-04",
    "parameter": "CHAMP-512",
-   "status": "below_target",
-   "qualified": false,
-   "wall_speedup": 2.412796296296296,
-   "cpu_speedup": 2.3386588185831405,
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 3.007699421965318,
+   "cpu_speedup": 2.8632089648362027,
    "run": 0
   },
   {
    "id": "hash-04",
    "parameter": "CHAMP-1024",
-   "status": "pass",
+   "status": "target",
    "qualified": true,
-   "wall_speedup": 3.113260223248615,
-   "cpu_speedup": 3.0787180722891567,
+   "wall_speedup": 3.6388473609129814,
+   "cpu_speedup": 3.587301143199279,
    "run": 0
   }
  ],
- "cache": "~/pqforge-evidence-cache/rva23/champ-1/",
- "board": "k3-p212:~/pqf-rva23-archive/champ-1/"
+ "cache": "~/pqforge-evidence-cache/rva23/champ-2/",
+ "board": "k3-p212:~/pqf-rva23-archive/champ-2/"
 }

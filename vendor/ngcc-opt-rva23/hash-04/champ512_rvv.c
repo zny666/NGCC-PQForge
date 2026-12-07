@@ -97,13 +97,20 @@ static void mulmod(u128 *r, const u128 *a, const u128 *b)
     pqf_champ_mulmod128(r->w, a->w, b->w);
 }
 
-/* r = a^(2^n) by n repeated squarings. */
-static void sqn(u128 *r, const u128 *a, int n)
-{
-    u128 t = *a;
-    int i;
-    for (i = 0; i < n; i++) mulmod(&t, &t, &t);
-    *r = t;
+/* Binary extended Euclid helpers (128-bit). CHAMP is a hash over public
+ * inputs, so variable-time inversion is acceptable and far cheaper than
+ * constant-time Fermat exponentiation. */
+static void shr1(u128 *x){ x->w[0] = (x->w[0] >> 1) | (x->w[1] << 63); x->w[1] >>= 1; }
+static int is_one(const u128 *x){ return x->w[0] == 1 && x->w[1] == 0; }
+/* x = x/2 mod P (x<P): if odd, (x+P)>>1 with 129-bit carry. */
+static void half_mod(u128 *x){
+    if (x->w[0] & 1){ uint64_t c = u128_add(x, x, &P); shr1(x); if (c) x->w[1] |= 1ULL << 63; }
+    else shr1(x);
+}
+/* r = (a-b) mod P, a,b<P. */
+static void sub_mod(u128 *r, const u128 *a, const u128 *b){
+    if (u128_gte(a, b)) u128_sub(r, a, b);
+    else { u128 pb; u128_sub(&pb, &P, b); u128_add(r, a, &pb); }
 }
 
 /* 2x2 matrix multiplication over F_p  */
@@ -116,33 +123,20 @@ static void mat2x2_mul(u128 r[4], const u128 x[4], const u128 y[4])
     mulmod(&t0, &x[1], &y[2]); mulmod(&t1, &x[3], &y[3]); addmod(&r[3], &t0, &t1);
 }
 
-/* Modular inverse: r = a^(p-2) mod p, p-2 = (2^112-1)*2^16 + 0xC3A5.
- * B = a^(2^112-1) from b16 = a^(2^16-1) plus 6 increments of (B^2^16 * b16);
- * then r = B^(2^16) * a^0xC3A5. ~162 mulmod vs 248 for LSB-first. */
+/* Modular inverse via binary extended Euclid (variable-time; public hash
+ * inputs). ~256 shift/subtract iterations on 2 limbs vs ~162 full mulmods
+ * for Fermat — far cheaper since inversion dominates CHAMP runtime. */
 static void invmod(u128 *r, const u128 *a)
 {
-    u128 t, b2, b4, b8, b16, B, res, ap, acc;
-    uint64_t L = 0xC3A5ULL;
-    int i;
-
-    mulmod(&t, a, a);            /* a^2 */
-    mulmod(&b2, &t, a);          /* a^3 */
-    sqn(&t, &b2, 2);  mulmod(&b4, &t, &b2);    /* a^15 */
-    sqn(&t, &b4, 4);  mulmod(&b8, &t, &b4);    /* a^255 */
-    sqn(&t, &b8, 8);  mulmod(&b16, &t, &b8);   /* a^65535 */
-
-    B = b16;
-    for (i = 0; i < 6; i++) { sqn(&t, &B, 16); mulmod(&B, &t, &b16); }
-
-    sqn(&res, &B, 16);
-    ap = *a;
-    acc = (u128){{1,0}};
-    for (i = 0; i < 16; i++) {
-        if (L & 1ULL) mulmod(&acc, &acc, &ap);
-        mulmod(&ap, &ap, &ap);
-        L >>= 1;
+    u128 u = *a, v = P, x1 = {{1,0}}, x2 = {{0,0}};
+    if (u128_is_zero(&u)) { *r = (u128){{0,0}}; return; }
+    while (!is_one(&u) && !is_one(&v)) {
+        while (!(u.w[0] & 1)) { shr1(&u); half_mod(&x1); }
+        while (!(v.w[0] & 1)) { shr1(&v); half_mod(&x2); }
+        if (u128_gte(&u, &v)) { u128_sub(&u, &u, &v); sub_mod(&x1, &x1, &x2); }
+        else { u128_sub(&v, &v, &u); sub_mod(&x2, &x2, &x1); }
     }
-    mulmod(r, &res, &acc);
+    *r = is_one(&u) ? x1 : x2;
 }
 
 /* -------------------------------------------------------------------------

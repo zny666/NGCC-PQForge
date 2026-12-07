@@ -78,7 +78,7 @@
   {
    "id": "kem-18",
    "path": "kem-18/lib/libLoong128.so",
-   "sha256": "44d92eebb0ed746fefd851cae63106c6814b78be84f4263b6ccb1d16814a00fe",
+   "sha256": "435e3be454823779a8f223c3a7a0b0717159e5f5a38eb2ad31e7b3f868c60f0e",
    "backend": "RVA23_Assembly",
    "parameter": "Loong128",
    "label": "Loong128",
@@ -89,7 +89,7 @@
   {
    "id": "kem-18",
    "path": "kem-18/lib/libLoong256.so",
-   "sha256": "dcf309fb8dbe6bf2898852932f493bfda607ff6e579f88bc73000c455c97de07",
+   "sha256": "f2100a891700078dae6aece064a305342be9ec7d0800a2b81e0a6bf76cda295f",
    "backend": "RVA23_Assembly",
    "parameter": "Loong256",
    "label": "Loong256",
@@ -100,7 +100,7 @@
   {
    "id": "kem-18",
    "path": "kem-18/lib/libLoong384.so",
-   "sha256": "032901a33ee763c949d8b3f856a10018cc80874ee21a578f2ecf612c73beff05",
+   "sha256": "43e5f5e8199446c413b3dc0833b658d4be4a5771eaec4f7ef1e716a781865395",
    "backend": "RVA23_Assembly",
    "parameter": "Loong384",
    "label": "Loong384",
@@ -111,7 +111,7 @@
   {
    "id": "kem-18",
    "path": "kem-18/lib/libLoong512.so",
-   "sha256": "f24b563a61ea7ddcb0713d399e9f3cdf96a4b2ffd5077abf5d7c111fc2c7c78b",
+   "sha256": "93c93335b4f1dfa1616cf936f9cde1d8676c9f8c5740d6cda2beb053d4c4cc09",
    "backend": "RVA23_Assembly",
    "parameter": "Loong512",
    "label": "Loong512",
@@ -137,8 +137,8 @@
  "runner": "/home/k3/zny-test/NGCC-PQForge/build/pqforge-ngcc",
  "harness": "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/bin/ngcc_kat",
  "baseline_manifest": "/home/k3/zny-test/NGCC-PQForge/build/modules/modules.json",
- "baseline_manifest_sha256": "cf9c7493e33c19a3f6d57ecee694055f512fff7c37a0b7cd6661264b88facbee",
+ "baseline_manifest_sha256": "5bb2b48e7746d82578bc2173ef501e729d51658250ac31df87a2d032889617fc",
  "build_reports_sha256": {
-  "/home/k3/pqf-rva23-build/kem-18.build.json": "61a16d99b63b8446096b5003d8267204ae8c9796f3333ece5576ebb4b31a2a06"
+  "/home/k3/pqf-rva23-build/kem-18.build.json": "27640b4cabca306499433143296104e665237140d7862d3be27375911f8329bc"
  }
 }

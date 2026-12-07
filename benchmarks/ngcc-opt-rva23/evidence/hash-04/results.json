@@ -82,47 +82,47 @@
    "module": "hash-04/lib/libCHAMP-512.so",
    "hash_repetitions": 1,
    "baseline_sha256": "029226699878e07d818fa82b689feb41652965d11715aed6a6ce522f8a683d06",
-   "optimized_sha256": "bbe05477b3ee440e479c0b1ea411c269e3bda9601084286fa9c45271753763b0",
-   "status": "below_target",
+   "optimized_sha256": "b0669d9a5199ca749f44331f41abc525ed5ae275a8c8eb36f22016d4eceb8419",
+   "status": "pass",
    "summary": [
     {
      "operation": "hash",
      "samples": 90,
-     "baseline_wall_median_ns": 65145.5,
-     "optimized_wall_median_ns": 27000.0,
-     "baseline_wall_mean_ns": 67058.77777777778,
-     "optimized_wall_mean_ns": 27087.955555555556,
-     "wall_speedup": 2.412796296296296,
-     "baseline_cpu_median_ns": 66750.0,
-     "optimized_cpu_median_ns": 28542.0,
-     "baseline_cpu_mean_ns": 68680.11111111111,
-     "optimized_cpu_mean_ns": 28699.066666666666,
-     "cpu_speedup": 2.3386588185831405,
-     "performance_status": "below_target"
+     "baseline_wall_median_ns": 65041.5,
+     "optimized_wall_median_ns": 21625.0,
+     "baseline_wall_mean_ns": 66721.72222222222,
+     "optimized_wall_mean_ns": 21616.222222222223,
+     "wall_speedup": 3.007699421965318,
+     "baseline_cpu_median_ns": 66687.0,
+     "optimized_cpu_median_ns": 23291.0,
+     "baseline_cpu_mean_ns": 68319.41111111111,
+     "optimized_cpu_mean_ns": 23311.533333333333,
+     "cpu_speedup": 2.8632089648362027,
+     "performance_status": "pass"
     },
     {
      "operation": "end_to_end",
      "samples": 90,
-     "baseline_wall_median_ns": 65145.5,
-     "optimized_wall_median_ns": 27000.0,
-     "baseline_wall_mean_ns": 67058.77777777778,
-     "optimized_wall_mean_ns": 27087.955555555556,
-     "wall_speedup": 2.412796296296296,
-     "baseline_cpu_median_ns": 66750.0,
-     "optimized_cpu_median_ns": 28542.0,
-     "baseline_cpu_mean_ns": 68680.11111111111,
-     "optimized_cpu_mean_ns": 28699.066666666666,
-     "cpu_speedup": 2.3386588185831405,
-     "performance_status": "below_target"
+     "baseline_wall_median_ns": 65041.5,
+     "optimized_wall_median_ns": 21625.0,
+     "baseline_wall_mean_ns": 66721.72222222222,
+     "optimized_wall_mean_ns": 21616.222222222223,
+     "wall_speedup": 3.007699421965318,
+     "baseline_cpu_median_ns": 66687.0,
+     "optimized_cpu_median_ns": 23291.0,
+     "baseline_cpu_mean_ns": 68319.41111111111,
+     "optimized_cpu_mean_ns": 23311.533333333333,
+     "cpu_speedup": 2.8632089648362027,
+     "performance_status": "pass"
     }
    ],
    "kat": {
     "status": "pass",
     "exit_code": 0,
-    "log_sha256": "b37cfc42e34ccd2bd3de872dabd27a50b852256866e046185454902ed75fef45",
+    "log_sha256": "4ead57ffe1bd51c3da260b2b7fb9bfca9402107ccc7049ac189c205c21d20bf2",
     "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6"
    },
-   "qualified": false
+   "qualified": true
   },
   {
    "id": "hash-04",
@@ -130,48 +130,48 @@
    "module": "hash-04/lib/libCHAMP-1024.so",
    "hash_repetitions": 1,
    "baseline_sha256": "306c5f02e8c9cfc067f2cbae42026b22ad3577b4525d539bf7d3f0ce8a4b6ea7",
-   "optimized_sha256": "e69f868a5f2fb67cee3843b6cb60a481dde3c5fb5f28a0b71d43ca8a93151f2b",
-   "status": "pass",
+   "optimized_sha256": "ebe1213a97d98463bbd6b847241823d6e4cefeb44c3c79d013b1fb4db2f17127",
+   "status": "target",
    "summary": [
     {
      "operation": "hash",
      "samples": 90,
-     "baseline_wall_median_ns": 317812.5,
-     "optimized_wall_median_ns": 102083.5,
-     "baseline_wall_mean_ns": 319540.22222222225,
-     "optimized_wall_mean_ns": 102069.52222222222,
-     "wall_speedup": 3.113260223248615,
-     "baseline_cpu_median_ns": 319417.0,
-     "optimized_cpu_median_ns": 103750.0,
-     "baseline_cpu_mean_ns": 321244.93333333335,
-     "optimized_cpu_mean_ns": 103768.97777777778,
-     "cpu_speedup": 3.0787180722891567,
-     "performance_status": "pass"
+     "baseline_wall_median_ns": 318854.0,
+     "optimized_wall_median_ns": 87625.0,
+     "baseline_wall_mean_ns": 320543.44444444444,
+     "optimized_wall_mean_ns": 87686.54444444444,
+     "wall_speedup": 3.6388473609129814,
+     "baseline_cpu_median_ns": 320541.5,
+     "optimized_cpu_median_ns": 89354.5,
+     "baseline_cpu_mean_ns": 322308.4,
+     "optimized_cpu_mean_ns": 89416.2,
+     "cpu_speedup": 3.587301143199279,
+     "performance_status": "target"
     },
     {
      "operation": "end_to_end",
      "samples": 90,
-     "baseline_wall_median_ns": 317812.5,
-     "optimized_wall_median_ns": 102083.5,
-     "baseline_wall_mean_ns": 319540.22222222225,
-     "optimized_wall_mean_ns": 102069.52222222222,
-     "wall_speedup": 3.113260223248615,
-     "baseline_cpu_median_ns": 319417.0,
-     "optimized_cpu_median_ns": 103750.0,
-     "baseline_cpu_mean_ns": 321244.93333333335,
-     "optimized_cpu_mean_ns": 103768.97777777778,
-     "cpu_speedup": 3.0787180722891567,
-     "performance_status": "pass"
+     "baseline_wall_median_ns": 318854.0,
+     "optimized_wall_median_ns": 87625.0,
+     "baseline_wall_mean_ns": 320543.44444444444,
+     "optimized_wall_mean_ns": 87686.54444444444,
+     "wall_speedup": 3.6388473609129814,
+     "baseline_cpu_median_ns": 320541.5,
+     "optimized_cpu_median_ns": 89354.5,
+     "baseline_cpu_mean_ns": 322308.4,
+     "optimized_cpu_mean_ns": 89416.2,
+     "cpu_speedup": 3.587301143199279,
+     "performance_status": "target"
     }
    ],
    "kat": {
     "status": "pass",
     "exit_code": 0,
-    "log_sha256": "47763b9e822bab395942270e27b6c14215a90637a1eaff2b8c11c0834249ee79",
+    "log_sha256": "115364750bcdd0532d533efea93c42861f6b8684bfb9c38d3dfefc3791084cde",
     "harness_sha256": "00d41028ec683d4bb3b4a4759ca87a322347feef0f0d9f5170de77b1378273a6"
    },
    "qualified": true
   }
  ],
- "qualified": 1
+ "qualified": 2
 }
