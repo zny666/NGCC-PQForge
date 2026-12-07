@@ -108,6 +108,15 @@ def number(value):
     return "" if value is None else f"{value:.6f}"
 
 
+def estimated_cycles(us, frequency):
+    if us in ("", None) or frequency is None:
+        return ""
+    value = Decimal(us).quantize(Decimal("0.000001"))
+    if not value.is_finite() or value < 0:
+        raise ValueError(f"Invalid cycle estimation time: {us}")
+    return str((value * frequency * 1000).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
 def generate(root=ROOT):
     directory = root / "benchmarks"
     frequency_config = json.loads((directory / "overview-frequencies.json").read_text())
@@ -151,9 +160,7 @@ def generate(root=ROOT):
             for kind in ("baseline", "best"):
                 us = row[f"{platform}_{kind}_us"]
                 frequency = frequencies[platform]
-                cycles = (Decimal(us) * frequency * 1000).quantize(
-                    Decimal("1"), rounding=ROUND_HALF_UP) if us and frequency is not None else None
-                row[f"{platform}_{kind}_cycles_estimated"] = "" if cycles is None else str(cycles)
+                row[f"{platform}_{kind}_cycles_estimated"] = estimated_cycles(us, frequency)
         rows.append(row)
     rows.sort(key=lambda row: (ORDER[row["category"]], row["candidate_id"], row["parameter"],
                               row["api"], OPERATIONS.get(row["operation"], 99), row["operation"]))
