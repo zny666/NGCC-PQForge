@@ -3,12 +3,14 @@
 import argparse
 import collections
 import csv
+from decimal import Decimal
 import hashlib
 import json
 import math
 from pathlib import Path
 import re
 import statistics
+from estimated_cycles import estimated_cycles
 
 ORDER = {"kem": 0, "sign": 1, "kex": 2, "hash": 3}
 LABELS = {"kem": "KEM", "sign": "签名", "kex": "密钥交换", "hash": "哈希"}
@@ -39,6 +41,8 @@ def measured_target(environment):
 def write_csv(path, rows):
     first = ["category", "candidate_id", "algorithm", "parameter", "backend", "api", "operation",
              "status", "samples", "mean_us", "median_us", "p95_us", "stdev_us", "min_us", "max_us"]
+    if any("mean_cycles_estimated" in row for row in rows):
+        first += ["mean_cycles_estimated", "median_cycles_estimated"]
     fields = first + sorted({k for r in rows for k in r} - set(first))
     with path.open("w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=fields, lineterminator="\n")
@@ -226,6 +230,27 @@ def generate(data_path, inventory_path, output):
         raise ValueError("reference comparison coverage differs")
     baseline = output / "ngcc" / architecture
     baseline.mkdir(parents=True, exist_ok=True)
+    # Preserve published variance formatting across Python versions when numerically equal.
+    if (baseline / "comparison.csv").exists():
+        with (baseline / "comparison.csv").open(newline="") as handle:
+            previous = {(*profile_identity(r), r["operation"]): r for r in csv.DictReader(handle)}
+        for row in rows:
+            old = previous.get((*profile_identity(row), row["operation"]), {})
+            for field in ("stdev_us", "stdev_cpu_us"):
+                if (field in row and old.get(field) and math.isclose(
+                        float(old[field]), row[field], rel_tol=1e-14, abs_tol=0)):
+                    row[field] = old[field]
+    cycles_enabled = architecture == "aarch64"
+    if cycles_enabled:
+        config_path = Path(__file__).resolve().parents[1] / "benchmarks/overview-frequencies.json"
+        value = json.loads(config_path.read_text())["aarch64"]["frequency_ghz"]
+        frequency = Decimal(value) if value is not None else None
+        if frequency is not None and (not frequency.is_finite() or frequency <= 0):
+            raise ValueError("Invalid ARM estimation frequency")
+        for row in rows:
+            for metric in ("mean", "median"):
+                row[f"{metric}_cycles_estimated"] = estimated_cycles(
+                    row.get(f"{metric}_us"), frequency) if row["status"] == "pass" else ""
     write_csv(baseline / "comparison.csv", rows)
     text = ["# 全部候选参考实现性能对比", "",
             "**全部 119 个候选、589 个参考参数条目的最终结果。** 580 项有成功采样，5 项按范围排除，4 项官方受限。", "",
@@ -235,6 +260,12 @@ def generate(data_path, inventory_path, output):
             f"[完整 CSV](comparison.csv) · [样本与证据](../../data/{architecture}/performance.json) · "
             f"[数据质量](../../data/{architecture}/data-quality.md) · "
             "[候选名称与源码索引](../../../vendor/CANDIDATES.md)", ""]
+    if cycles_enabled:
+        text += [f"cycle 列为均值 / 中位数的频率估算值：对应 µs × 假定 {frequency} GHz × 1000；"
+                 "µs 按 6 位小数计算，结果四舍五入到整数。"
+                 "CSV 列名为 mean_cycles_estimated、median_cycles_estimated。"
+                 "原测量未绑核、未记录实际运行频率，估算值不是硬件计数器实测。"
+                 "频率及依据见 [配置](../../overview-frequencies.json)。", ""]
     groups = {"kem": [("keygen", "密钥生成"), ("encaps", "封装"), ("decaps", "解封装")],
               "sign": [("keygen", "密钥生成"), ("sign", "签名"), ("verify", "验签")],
               "kex": [("complete_protocol", "完整协议")], "hash": [("hash", "哈希")]}
@@ -242,6 +273,8 @@ def generate(data_path, inventory_path, output):
         selected = [r for r in profiles if r["category"] == category]
         text += [f"## {LABELS[category]}（{len(selected)} 条目）", ""]
         headings = ["候选", "参数", "后端 / 接口", "状态", "N"] + [label for _, label in groups[category]] + ["说明"]
+        if cycles_enabled:
+            headings[-1:-1] = [label + " cycles（估算）" for _, label in groups[category]]
         text += ["| " + " | ".join(headings) + " |", "|" + "|".join(["---"] * len(headings)) + "|"]
         for profile in selected:
             values = [profile["candidate_id"] + " " + profile["algorithm"], profile["parameter"],
@@ -249,6 +282,11 @@ def generate(data_path, inventory_path, output):
             for operation, _ in groups[category]:
                 stat = profile["statistics"].get(operation)
                 values.append(f"{stat['mean_us']/1000:.6g} / {stat['median_us']/1000:.6g}" if stat else "—")
+            if cycles_enabled:
+                for operation, _ in groups[category]:
+                    stat = profile["statistics"].get(operation)
+                    values.append(f"{stat['mean_cycles_estimated']} / {stat['median_cycles_estimated']}"
+                                  if stat else "—")
             values.append(profile["note"])
             text.append("| " + " | ".join(str(v).replace("|", "\\|").replace("\n", " ") for v in values) + " |")
         text += [""]

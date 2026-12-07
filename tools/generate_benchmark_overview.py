@@ -2,10 +2,11 @@
 """Join published platform baselines and adopted optimization means."""
 import argparse
 import csv
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal
 import json
 from pathlib import Path
 from generate_performance_comparison import display_label
+from estimated_cycles import estimated_cycles
 
 ROOT = Path(__file__).resolve().parents[1]
 IDENTITY = ("category", "candidate_id", "algorithm", "parameter", "backend", "api", "operation")
@@ -106,15 +107,6 @@ def parameter_aliases(path, baseline):
 
 def number(value):
     return "" if value is None else f"{value:.6f}"
-
-
-def estimated_cycles(us, frequency):
-    if us in ("", None) or frequency is None:
-        return ""
-    value = Decimal(us).quantize(Decimal("0.000001"))
-    if not value.is_finite() or value < 0:
-        raise ValueError(f"Invalid cycle estimation time: {us}")
-    return str((value * frequency * 1000).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
 def generate(root=ROOT):
