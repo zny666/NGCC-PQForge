@@ -4,7 +4,7 @@
 #elif NGCC_PIKE_LEVEL == 2
 #include "../../ngcc/kem-31/Implementations/Implementations/src/gf/ref/NGCC_2/fp_p765.c"
 #elif NGCC_PIKE_LEVEL == 3
-#include "../../ngcc/kem-31/Implementations/Implementations/src/gf/ref/NGCC_3/fp_p1534.c"
+#include "fp_p1534_local.inc"
 #else
 #error "Unsupported PIKE level"
 #endif
