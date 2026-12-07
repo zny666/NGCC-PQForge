@@ -1,6 +1,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "tsuov_core.h"
+#include <arm_neon.h>
 
 #if TSUOV_VARIANT != 512 || TSUOV_q != 31 || TSUOV_L != 2 || TSUOV_V != 218 || TSUOV_N != 230
 #error "This overlay is specific to TSUOV_512"
@@ -12,40 +13,53 @@ extern void pqf_tsuov512_dot4(const uint8_t *, const uint8_t *,
    scalar F_{q^L} linear algebra (replaces fast_matrix_opt / matrix.c AVX)
    ===================================================================== */
 
-static void MATRIX_mul_MATRIX(const uint8_t *A, const uint8_t *B, uint8_t *C,
-                              int A_rows, int A_cols, int B_cols, int C_rows)
+/* Four columns share every load of the left coefficient planes. */
+static void pqf_dot_columns(const uint8_t *a0,const uint8_t *a1,
+                            const uint8_t *b,unsigned len,unsigned cols,
+                            uint32_t out[4][4])
 {
-    int A_colsPADDED = (A_cols + 31) & ~31;
-    for (int i = 0; i < A_rows; i++) {
-        const uint8_t *A_ptr0 = &A[i * 2 * A_colsPADDED];
-        const uint8_t *A_ptr1 = &A[i * 2 * A_colsPADDED + A_colsPADDED];
-        for (int j = 0; j < B_cols; j++) {
-            uint32_t sums[4];
-            pqf_tsuov512_dot4(A_ptr0, A_ptr1, &B[j * 2 * A_colsPADDED],
-                             &B[j * 2 * A_colsPADDED + A_colsPADDED],
-                             (size_t)A_colsPADDED, sums);
-            uint32_t acc00 = sums[0], acc11 = sums[1], acc01 = sums[2], acc10 = sums[3];
-            C[j * 2 * C_rows + i] = (uint8_t)((acc00 + 3 * acc11) % TSUOV_q);
-            C[j * 2 * C_rows + C_rows + i] = (uint8_t)((acc01 + acc10) % TSUOV_q);
+    uint32x4_t acc[4][4];
+    for(unsigned c=0;c<4;c++) for(unsigned k=0;k<4;k++) acc[c][k]=vdupq_n_u32(0);
+    for(unsigned pos=0;pos<len;pos+=16) {
+        uint8x16_t x=vld1q_u8(a0+pos),y=vld1q_u8(a1+pos);
+        #pragma clang loop unroll(full)
+        for(unsigned c=0;c<4;c++) {
+            if(c>=cols) break;
+            uint8x16_t u=vld1q_u8(b+c*2*len+pos),v=vld1q_u8(b+c*2*len+len+pos);
+            acc[c][0]=vdotq_u32(acc[c][0],x,u);
+            acc[c][1]=vdotq_u32(acc[c][1],y,v);
+            acc[c][2]=vdotq_u32(acc[c][2],x,v);
+            acc[c][3]=vdotq_u32(acc[c][3],y,u);
+        }
+    }
+    for(unsigned c=0;c<cols;c++) for(unsigned k=0;k<4;k++) out[c][k]=vaddvq_u32(acc[c][k]);
+}
+static void MATRIX_mul_MATRIX(const uint8_t *A,const uint8_t *B,uint8_t *C,
+                              int A_rows,int A_cols,int B_cols,int C_rows)
+{
+    unsigned len=(A_cols+31)&~31;
+    for(int i=0;i<A_rows;i++) for(int j=0;j<B_cols;j+=4) {
+        unsigned cols=B_cols-j<4?B_cols-j:4;
+        uint32_t sums[4][4];
+        pqf_dot_columns(A+i*2*len,A+i*2*len+len,B+j*2*len,len,cols,sums);
+        for(unsigned c=0;c<cols;c++) {
+            C[(j+c)*2*C_rows+i]=(sums[c][0]+3*sums[c][1])%31;
+            C[(j+c)*2*C_rows+C_rows+i]=(sums[c][2]+sums[c][3])%31;
         }
     }
 }
-
-static void VECTOR_mul_MATRIX(const uint8_t *V, const uint8_t *M, uint8_t *C,
-                              int V_cols, int M_cols, int C_cols)
+static void VECTOR_mul_MATRIX(const uint8_t *V,const uint8_t *M,uint8_t *C,
+                              int V_cols,int M_cols,int C_cols)
 {
-    int V_colsPADDED = (V_cols + 31) & ~31;
-    const uint8_t *V_ptr0 = V;
-    const uint8_t *V_ptr1 = &V[V_colsPADDED];
-    for (int j = 0; j < M_cols; j++) {
-        const uint8_t *M_col_j0 = &M[j * 2 * V_colsPADDED];
-        const uint8_t *M_col_j1 = &M[j * 2 * V_colsPADDED + V_colsPADDED];
-        uint32_t sums[4];
-        pqf_tsuov512_dot4(V_ptr0, V_ptr1, M_col_j0, M_col_j1,
-                         (size_t)V_colsPADDED, sums);
-        uint32_t acc00 = sums[0], acc11 = sums[1], acc01 = sums[2], acc10 = sums[3];
-        C[j] = (uint8_t)((acc00 + 3 * acc11) % TSUOV_q);
-        C[C_cols + j] = (uint8_t)((acc01 + acc10) % TSUOV_q);
+    unsigned len=(V_cols+31)&~31;
+    for(int j=0;j<M_cols;j+=4) {
+        unsigned cols=M_cols-j<4?M_cols-j:4;
+        uint32_t sums[4][4];
+        pqf_dot_columns(V,V+len,M+j*2*len,len,cols,sums);
+        for(unsigned c=0;c<cols;c++) {
+            C[j+c]=(sums[c][0]+3*sums[c][1])%31;
+            C[C_cols+j+c]=(sums[c][2]+sums[c][3])%31;
+        }
     }
 }
 
@@ -129,22 +143,49 @@ static void MATRIX_TRANSPOSE_m2xLO(const Fq A[TSUOV_m1][TSUOV_k][TSUOV_o],
             memset(C[k * TSUOV_o + lo] + TSUOV_m1, 0, (TSUOV_m2 - TSUOV_m1) * sizeof(Fq));
 }
 
+
+static uint8x8_t pqf_reduce31(uint16x8_t x)
+{
+    x = vaddq_u16(vandq_u16(x, vdupq_n_u16(31)), vshrq_n_u16(x, 5));
+    x = vaddq_u16(vandq_u16(x, vdupq_n_u16(31)), vshrq_n_u16(x, 5));
+    x = vsubq_u16(x, vandq_u16(vcgeq_u16(x, vdupq_n_u16(31)), vdupq_n_u16(31)));
+    return vmovn_u16(x);
+}
+static void pqf_row_madd31(uint8_t *dst, const uint8_t *src,
+                           uint8_t scalar, unsigned len, int subtract)
+{
+    unsigned i=0;
+    for (; i+16<=len; i+=16) {
+        uint8x16_t a=vld1q_u8(dst+i), b=vld1q_u8(src+i);
+        uint8x8_t s=vdup_n_u8(scalar);
+        uint16x8_t lo=vmull_u8(vget_low_u8(b),s);
+        uint16x8_t hi=vmull_u8(vget_high_u8(b),s);
+        uint8x16_t product=vcombine_u8(pqf_reduce31(lo),pqf_reduce31(hi));
+        if (subtract) {
+            uint8x16_t sum=vsubq_u8(vaddq_u8(a,vdupq_n_u8(31)),product);
+            sum=vsubq_u8(sum,vandq_u8(vcgeq_u8(sum,vdupq_n_u8(31)),vdupq_n_u8(31)));
+            vst1q_u8(dst+i,sum);
+        } else vst1q_u8(dst+i,product);
+    }
+    for (;i<len;i++)
+        dst[i]=subtract?Fq_sub(dst[i],Fq_mul(src[i],scalar)):Fq_mul(src[i],scalar);
+}
 static void whipk_accumulate_o_terms(vector_V acc, const MATRIX_OxV A, int l1,
                                      const MATRIX_kxO a, int i, int l2)
 {
-    vector_V tmp;
-#if (TSUOV_O <= 8)
-    for (int j = 0; j < TSUOV_O; j++) {
-        vector_mul_scalar_fp31(A[j][l1], a[i][l2][j], BLOCK_ALIGNED_BYTES(TSUOV_V), tmp);
-        vector_add_no_mod(acc, tmp, BLOCK_ALIGNED_BYTES(TSUOV_V), acc);
+    _Static_assert(TSUOV_O * 900 + 30 < 16384, "Bounded unreduced Fq31 sum");
+    for (unsigned offset = 0; offset < BLOCK_ALIGNED_BYTES(TSUOV_V); offset += 16) {
+        uint8x16_t initial = vld1q_u8(acc+offset);
+        uint16x8_t lo = vmovl_u8(vget_low_u8(initial));
+        uint16x8_t hi = vmovl_u8(vget_high_u8(initial));
+        for (unsigned j = 0; j < TSUOV_O; ++j) {
+            uint8x16_t value = vld1q_u8(A[j][l1]+offset);
+            uint8x8_t scalar = vdup_n_u8(a[i][l2][j]);
+            lo = vmlal_u8(lo, vget_low_u8(value), scalar);
+            hi = vmlal_u8(hi, vget_high_u8(value), scalar);
+        }
+        vst1q_u8(acc+offset, vcombine_u8(pqf_reduce31(lo), pqf_reduce31(hi)));
     }
-    vector_mod31(acc, BLOCK_ALIGNED_BYTES(TSUOV_V), acc);
-#else
-    for (int j = 0; j < TSUOV_O; j++) {
-        vector_mul_scalar_fp31(A[j][l1], a[i][l2][j], BLOCK_ALIGNED_BYTES(TSUOV_V), tmp);
-        vector_add_mod31(acc, tmp, BLOCK_ALIGNED_BYTES(TSUOV_V), acc);
-    }
-#endif
 }
 
 static void MATRIX_VxO_dot_VECTOR_O_whipk(const MATRIX_OxV A, const MATRIX_kxO a, MATRIX_kxV res)
@@ -710,14 +751,12 @@ static void LU_decompose(Fq A[TSUOV_m2][TSUOV_m2], ECHELON_FORM echelon_form)
         Fq inv = Fq_inv(pivot);
 
         EQN(i, i) = pivot;
-        for (int k = c + 1; k < TSUOV_m2; k++)
-            EQN(i, k) = Fq_mul(inv, EQN(i, k));
+        pqf_row_madd31(eqn[i]->col+c+1,eqn[i]->col+c+1,inv,TSUOV_m2-c-1,0);
 
         for (j = i + 1; j < TSUOV_m2; j++) {
             Fq mul = EQN(j, c);
             EQN(j, i) = mul;
-            for (int k = c + 1; k < TSUOV_m2; k++)
-                EQN(j, k) = Fq_sub(EQN(j, k), Fq_mul(mul, EQN(i, k)));
+            pqf_row_madd31(eqn[j]->col+c+1,eqn[i]->col+c+1,mul,TSUOV_m2-c-1,1);
         }
     }
 }
