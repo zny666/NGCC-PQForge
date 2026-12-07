@@ -1,6 +1,6 @@
 # 优化结果与提交范围
 
-本次按用户要求停止额外 API、ABI、KAT 验证；Chinith Karatsuba 与 TRINE 的最终源码确认构建及模块加载成功，候选实现的完整流程性能采集已完成。既有验证记录保留，本次发布不声明完整功能验证通过。慢参数正式统计每侧 9 次；TRINE-512-Balanced 使用前两轮每侧 6 次，第三轮中止记录保留但不纳入统计。逐参数样本数见 CSV。
+各算法的优化方法与实际验证范围见本页链接的 evidence README；逐参数采样数量与采用评估结果列于下表，当前实现的绝对耗时见[最终 CSV](../benchmarks/ngcc-opt-aarch64/comparison.csv)。
 
 主表直接覆盖对应参数的最终数据，每参数保留一套结果。局部组件收益与完整流程变化分别记录，各阶段收益不能相加。
 
@@ -122,10 +122,6 @@
 | TRINE-256-ShortSig | 9 | -0.76% | -0.38% |
 | TRINE-512-Balanced | 6 | 34.93% | 34.89% |
 | TRINE-512-ShortSig | 9 | 34.71% | 34.73% |
-
-QIMEN-PIKE、QingLuan 已完成后续构建、元数据加载及性能采集。此前 RVA23、NEV、Chinith、PolarLAC 成果继续保留。
-
-QIMEN-PIKE 与 QingLuan 本轮各参数每侧采集 90 次，分为 3 批、每批 30 次，每批每侧预热 1 次。构建后仅通过 open/info/close 读取元数据；按用户要求停止额外 API、ABI、KAT 与模型验证。候选完整流程已经完成性能采集，本轮发布不声明完整功能验证通过。
 
 ## QIMEN-PIKE
 
