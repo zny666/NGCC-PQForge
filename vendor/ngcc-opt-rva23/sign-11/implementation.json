@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "sign-11",
+  "parameters": [
+    "Flextree-160f",
+    "Flextree-160s",
+    "Flextree-256s"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "Flextree-160f": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Flextree-160f_rvv.c",
+        "/drng.c": "drng_Flextree-160f_rvv.c"
+      }
+    },
+    "Flextree-160s": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Flextree-160s_rvv.c",
+        "/drng.c": "drng_Flextree-160s_rvv.c"
+      }
+    },
+    "Flextree-256s": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Flextree-256s_rvv.c",
+        "/drng.c": "drng_Flextree-256s_rvv.c"
+      }
+    }
+  }
+}
