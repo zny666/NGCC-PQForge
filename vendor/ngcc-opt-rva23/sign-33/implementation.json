@@ -2,9 +2,7 @@
   "schema": 1,
   "id": "sign-33",
   "parameters": [
-    "vdoo_128",
-    "vdoo_256",
-    "vdoo_512"
+    "vdoo_256"
   ],
   "assembly": [
     "asm/gf256.S"
@@ -16,22 +14,10 @@
     "replace": {}
   },
   "overrides": {
-    "vdoo_128": {
-      "replace": {
-        "/parallel_matrix_op.c": "rvv_parallel_matrix_op_vdoo_128.c",
-        "/blas_comm.c": "rvv_blas_comm_vdoo_128.c"
-      }
-    },
     "vdoo_256": {
       "replace": {
         "/parallel_matrix_op.c": "rvv_parallel_matrix_op_vdoo_256.c",
         "/blas_comm.c": "rvv_blas_comm_vdoo_256.c"
-      }
-    },
-    "vdoo_512": {
-      "replace": {
-        "/parallel_matrix_op.c": "rvv_parallel_matrix_op_vdoo_512.c",
-        "/blas_comm.c": "rvv_blas_comm_vdoo_512.c"
       }
     }
   }
