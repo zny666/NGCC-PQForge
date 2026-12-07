@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "sign-18",
+  "parameters": [
+    "Origami-128",
+    "Origami-256",
+    "Origami-384",
+    "Origami-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "Origami-128": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Origami-128_rvv.c",
+        "/drng.c": "drng_Origami-128_rvv.c"
+      }
+    },
+    "Origami-256": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Origami-256_rvv.c",
+        "/drng.c": "drng_Origami-256_rvv.c"
+      }
+    },
+    "Origami-384": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Origami-384_rvv.c",
+        "/drng.c": "drng_Origami-384_rvv.c"
+      }
+    },
+    "Origami-512": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Origami-512_rvv.c",
+        "/drng.c": "drng_Origami-512_rvv.c"
+      }
+    }
+  }
+}
