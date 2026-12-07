@@ -1,15 +1,19 @@
 # 性能结果
 
+[三平台 Overview](overview.md) · [Overview CSV](overview.csv)：前 7 列标识，后 9 列为各平台参考均值 µs、当前采用优化均值 µs、优化倍数。x86_64 尚未实测，保留空列。
+
 按实现范围与实测目标组织结果，目录与 `vendor/` 的源码分类对应。参考源码可跨平台构建，参考性能按实际测量目标分别保存。
 
 ```text
 benchmarks/
+  overview.md                 三平台完整总览
+  overview.csv                三平台总览 CSV（16 列）
   ngcc/                       参考实现性能
     aarch64/                  本机参考表与 CSV
     rva23/                    SpacemiT K3 实测参考表与 CSV
   ngcc-opt-aarch64/            AArch64 算法内核优化实测结果
   ngcc-opt-x86_64/             x86_64 优化目标，待实测
-  ngcc-opt-rva23/              RVA23 优化目标，待实现和实测（参考基线已在 K3 采集）
+  ngcc-opt-rva23/              RVA23 优化实测结果
   data/
     aarch64/                  本机原始样本、证据与数据质量说明
     rva23/                    K3 原始样本、合并报告、构建收据与数据质量说明
@@ -21,7 +25,7 @@ benchmarks/
 | 全部 119 个候选的 RISC-V（K3）参考结果 | [对比表](ngcc/rva23/COMPARISON.md) · [CSV](ngcc/rva23/comparison.csv) | [vendor/ngcc](../vendor/ngcc/) |
 | AArch64 优化实测结果 | [完整表](ngcc-opt-aarch64/COMPARISON.md) · [CSV](ngcc-opt-aarch64/comparison.csv) · [说明](ngcc-opt-aarch64/README.md) | [vendor/ngcc-opt-aarch64](../vendor/ngcc-opt-aarch64/) |
 | x86_64 优化状态 | [说明](ngcc-opt-x86_64/README.md) | [vendor/ngcc-opt-x86_64](../vendor/ngcc-opt-x86_64/) |
-| RVA23 优化状态 | [说明](ngcc-opt-rva23/README.md) | [vendor/ngcc-opt-rva23](../vendor/ngcc-opt-rva23/) |
+| RVA23 优化实测结果 | [完整表](ngcc-opt-rva23/COMPARISON.md) · [CSV](ngcc-opt-rva23/comparison.csv) · [说明](ngcc-opt-rva23/README.md) | [vendor/ngcc-opt-rva23](../vendor/ngcc-opt-rva23/) |
 | 原始样本与测量证据 | AArch64：[数据说明](data/aarch64/README.md) · [JSON](data/aarch64/performance.json) · [数据质量](data/aarch64/data-quality.md)；K3：[JSON](data/rva23/performance.json) · [数据质量](data/rva23/data-quality.md) | — |
 
 算法名称与编号见 [全部候选索引](../vendor/CANDIDATES.md)，测量与生成命令见 [采集说明](../docs/performance-collection.md)。

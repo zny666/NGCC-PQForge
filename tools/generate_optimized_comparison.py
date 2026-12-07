@@ -4,6 +4,7 @@ import csv
 from collections import Counter
 from pathlib import Path
 from check_evidence_size import check as check_evidence_size
+from generate_benchmark_overview import generate as generate_overview
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -49,3 +50,4 @@ if __name__ == "__main__":
     check_evidence_size(ROOT)
     for target in ("aarch64", "rva23"):
         render(ROOT / f"benchmarks/ngcc-opt-{target}")
+    generate_overview(ROOT)
