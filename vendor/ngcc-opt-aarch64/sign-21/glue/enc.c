@@ -108,14 +108,14 @@ static void shift_row(aes_block_t state, unsigned int block_words) {
 }
 
 static void mix_column(aes_block_t state, unsigned int block_words) {
-  for (unsigned int c = 0; c < block_words; c++) {
-    bf8_t tmp[4];
-    tmp[0] = bf8_mul(state[c][0], 0x02) ^ bf8_mul(state[c][1], 0x03) ^ state[c][2] ^ state[c][3];
-    tmp[1] = state[c][0] ^ bf8_mul(state[c][1], 0x02) ^ bf8_mul(state[c][2], 0x03) ^ state[c][3];
-    tmp[2] = state[c][0] ^ state[c][1] ^ bf8_mul(state[c][2], 0x02) ^ bf8_mul(state[c][3], 0x03);
-    tmp[3] = bf8_mul(state[c][0], 0x03) ^ state[c][1] ^ state[c][2] ^ bf8_mul(state[c][3], 0x02);
-
-    memcpy(state[c], tmp, sizeof(tmp));
+  for (unsigned c = 0; c < block_words; ++c) {
+    uint8_t a = state[c][0], b = state[c][1], d = state[c][2], e = state[c][3];
+    const uint8_t t = a ^ b ^ d ^ e;
+    const uint8_t ab = a ^ b, bd = b ^ d, de = d ^ e, ea = e ^ a;
+    state[c][0] = a ^ t ^ (uint8_t)((ab << 1) ^ (0x1b & -(ab >> 7)));
+    state[c][1] = b ^ t ^ (uint8_t)((bd << 1) ^ (0x1b & -(bd >> 7)));
+    state[c][2] = d ^ t ^ (uint8_t)((de << 1) ^ (0x1b & -(de >> 7)));
+    state[c][3] = e ^ t ^ (uint8_t)((ea << 1) ^ (0x1b & -(ea >> 7)));
   }
 }
 
@@ -143,30 +143,24 @@ static void rot_word(bf8_t* words) {
 #endif
 }
 
+static inline uint32_t arm_subword(uint32_t w) {
+  return vgetq_lane_u32(vreinterpretq_u32_u8(
+      vaeseq_u8(vreinterpretq_u8_u32(vdupq_n_u32(w)), vdupq_n_u8(0))), 0);
+}
 void expand_key(aes_round_keys_t* round_keys, const uint8_t* key, unsigned int key_words,
                 unsigned int block_words, unsigned int num_rounds) {
-  for (unsigned int k = 0; k < key_words; k++) {
-    memcpy(round_keys->round_keys[k / block_words][k % block_words], &key[4 * k], 4);
+  uint32_t words[120];
+  const unsigned count = block_words * (num_rounds + 1);
+  memcpy(words, key, key_words * 4);
+  for (unsigned k = key_words; k < count; ++k) {
+    uint32_t w = words[k-1];
+    if (k % key_words == 0)
+      w = arm_subword((w >> 8) | (w << 24)) ^ round_constants[k/key_words-1];
+    else if (key_words > 6 && k % key_words == 4) w = arm_subword(w);
+    words[k] = words[k-key_words] ^ w;
   }
-
-  for (unsigned int k = key_words; k < block_words * (num_rounds + 1); ++k) {
-    bf8_t tmp[AES_NR];
-    memcpy(tmp, round_keys->round_keys[(k - 1) / block_words][(k - 1) % block_words], sizeof(tmp));
-
-    if (k % key_words == 0) {
-      rot_word(tmp);
-      sub_words(tmp);
-      tmp[0] ^= round_constants[(k / key_words) - 1];
-    }
-
-    if (key_words > 6 && (k % key_words) == 4) {
-      sub_words(tmp);
-    }
-
-    const unsigned int m = k - key_words;
-    xor_u8_array(round_keys->round_keys[m / block_words][m % block_words], tmp,
-                 round_keys->round_keys[k / block_words][k % block_words], 4);
-  }
+  for (unsigned r = 0; r <= num_rounds; ++r)
+    memcpy(round_keys->round_keys[r], words + r*block_words, block_words*4);
 }
 
 // Calling Functions
@@ -518,45 +512,9 @@ static inline void store32be(uint8_t* p, uint32_t x) {
   p[3] = (uint8_t)x;
 }
 
+#include "../../sign-14/glue/shacal-kernel.h"
 static void shacal2_encrypt(const uint8_t* key, const uint8_t* plaintext, uint8_t* ciphertext) {
-  uint32_t W[64];
-  for (int i = 0; i < 16; i++) {
-    W[i] = load32be(key + i * 4);
-  }
-  for (int i = 16; i < 64; i++) {
-    W[i] = sigma1(W[i - 2]) + W[i - 7] + sigma0(W[i - 15]) + W[i - 16];
-  }
-
-  uint32_t a = load32be(plaintext + 0);
-  uint32_t b = load32be(plaintext + 4);
-  uint32_t c = load32be(plaintext + 8);
-  uint32_t d = load32be(plaintext + 12);
-  uint32_t e = load32be(plaintext + 16);
-  uint32_t f = load32be(plaintext + 20);
-  uint32_t g = load32be(plaintext + 24);
-  uint32_t h = load32be(plaintext + 28);
-
-  for (int i = 0; i < 64; i++) {
-    uint32_t T1 = h + Sigma1(e) + Ch(e, f, g) + K_SHA256[i] + W[i];
-    uint32_t T2 = Sigma0(a) + Maj(a, b, c);
-    h = g;
-    g = f;
-    f = e;
-    e = d + T1;
-    d = c;
-    c = b;
-    b = a;
-    a = T1 + T2;
-  }
-
-  store32be(ciphertext + 0, a);
-  store32be(ciphertext + 4, b);
-  store32be(ciphertext + 8, c);
-  store32be(ciphertext + 12, d);
-  store32be(ciphertext + 16, e);
-  store32be(ciphertext + 20, f);
-  store32be(ciphertext + 24, g);
-  store32be(ciphertext + 28, h);
+  pqf_shacal2_encrypt(key, plaintext, ciphertext);
 }
 
 /* -------------------------------------------------------------------------- */

@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: MIT */
+#include "blas_neon.h"
+#define matrix_mul_col_vec matrix_mul_col_vec_predecessor
+#define quadratic_form quadratic_form_predecessor
+#include "../../../ngcc/sign-09/Implementations/Digital_Signature-DOVE-x86-reference_implementation/API_PKC/Implementations/Reference_Implementation/DOVE_classic_ref/matrix.c"
+#undef matrix_mul_col_vec
+#undef quadratic_form
+#include "matrix_dot.h"
