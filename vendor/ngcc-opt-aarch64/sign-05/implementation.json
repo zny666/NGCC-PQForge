@@ -1,13 +1,140 @@
 {
   "schema": 1,
   "id": "sign-05",
-  "parameters": ["sm4th_em_d2_128f_loose"],
-  "assembly": ["asm/inverse_sm4.S"],
+  "parameters": [
+    "sm4th_em_d2_128f_loose",
+    "sm4th_d3_128f_loose",
+    "sm4th_d3_128f_tight",
+    "sm4th_d3_128s_loose",
+    "sm4th_d3_128s_tight",
+    "sm4th_em_d2_128f_tight",
+    "sm4th_em_d2_128s_loose",
+    "sm4th_em_d2_128s_tight",
+    "ublockith_d3_256f",
+    "ublockith_d3_256s",
+    "ublockith_em_d3_256f",
+    "ublockith_em_d3_256s",
+    "vistrutith_d3_512f",
+    "vistrutith_d3_512s"
+  ],
+  "assembly": [
+    "asm/inverse_sm4.S"
+  ],
   "overrides": {
     "sm4th_em_d2_128f_loose": {
       "replace": {
-        "sm4th_em_d2_128f_loose/fields.c": "glue/sm4th_em_d2_128f_loose/fields.c"
-      }
+        "sm4th_em_d2_128f_loose/fields.c": "glue/sm4th_em_d2_128f_loose/fields_pmull.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "sm4th_d3_128f_loose": {
+      "replace": {
+        "sm4th_d3_128f_loose/fields.c": "glue/sm4th_d3_128f_loose/fields_pmull.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "sm4th_d3_128f_tight": {
+      "replace": {
+        "sm4th_d3_128f_tight/fields.c": "glue/sm4th_d3_128f_tight/fields_pmull.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "sm4th_d3_128s_loose": {
+      "replace": {
+        "sm4th_d3_128s_loose/fields.c": "glue/sm4th_d3_128s_loose/fields_pmull.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "sm4th_d3_128s_tight": {
+      "replace": {
+        "sm4th_d3_128s_tight/fields.c": "glue/sm4th_d3_128s_tight/fields_pmull.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "sm4th_em_d2_128f_tight": {
+      "replace": {
+        "sm4th_em_d2_128f_tight/fields.c": "glue/sm4th_em_d2_128f_tight/fields_pmull.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "sm4th_em_d2_128s_loose": {
+      "replace": {
+        "sm4th_em_d2_128s_loose/fields.c": "glue/sm4th_em_d2_128s_loose/fields_pmull.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "sm4th_em_d2_128s_tight": {
+      "replace": {
+        "sm4th_em_d2_128s_tight/fields.c": "glue/sm4th_em_d2_128s_tight/fields_pmull.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "ublockith_d3_256f": {
+      "replace": {
+        "ublockith_d3_256f/fields.c": "glue/ublockith_d3_256f/fields_karatsuba.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "ublockith_d3_256s": {
+      "replace": {
+        "ublockith_d3_256s/fields.c": "glue/ublockith_d3_256s/fields_karatsuba.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "ublockith_em_d3_256f": {
+      "replace": {
+        "ublockith_em_d3_256f/fields.c": "glue/ublockith_em_d3_256f/fields_karatsuba.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "ublockith_em_d3_256s": {
+      "replace": {
+        "ublockith_em_d3_256s/fields.c": "glue/ublockith_em_d3_256s/fields_karatsuba.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "vistrutith_d3_512f": {
+      "replace": {
+        "vistrutith_d3_512f/fields.c": "glue/vistrutith_d3_512f/fields_karatsuba.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "vistrutith_d3_512s": {
+      "replace": {
+        "vistrutith_d3_512s/fields.c": "glue/vistrutith_d3_512s/fields_karatsuba.c"
+      },
+      "include_dirs": [
+        "."
+      ]
     }
-  }
+  },
+  "required_features": [
+    "FEAT_PMULL"
+  ]
 }

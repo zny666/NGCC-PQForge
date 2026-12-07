@@ -26,7 +26,7 @@ benchmarks/
 
 算法名称与编号见 [全部候选索引](../vendor/CANDIDATES.md)，测量与生成命令见 [采集说明](../docs/performance-collection.md)。
 
-参考数据使用 `Reference_Implementation / reference`。AArch64 实测环境为 Apple M4 Pro/macOS，单线程、未硬绑核，共 15,472 个成功样本。RISC-V 参考基线实测于 2× SpacemiT K3（VLEN=256，绑核 cpu2 @2.2GHz，gcc 15.2 原生构建，`CLOCK_MONOTONIC_RAW` 1 ns），共 13,549 个成功样本；两数据集均覆盖 589 个参考参数条目：580 项成功、5 项排除、4 项官方受限。独立保存的 [AArch64 优化完整 CSV](ngcc-opt-aarch64/comparison.csv) 包含 114 个候选、552 个参数、2168 行实测操作统计；部分长耗时档位为限时降采样测量（5 个样本 × 1 个批次）。
+参考数据使用 `Reference_Implementation / reference`。AArch64 实测环境为 Apple M4 Pro/macOS，单线程、未硬绑核，共 15,472 个成功样本。RISC-V 参考基线实测于 2× SpacemiT K3（VLEN=256，绑核 cpu2 @2.2GHz，gcc 15.2 原生构建，`CLOCK_MONOTONIC_RAW` 1 ns），共 13,549 个成功样本；两数据集均覆盖 589 个参考参数条目：580 项成功、5 项排除、4 项官方受限。独立保存的 [AArch64 优化完整 CSV](ngcc-opt-aarch64/comparison.csv) 包含 114 个候选、567 个参数、2228 行实测操作统计；部分长耗时档位为限时降采样测量（5 个样本 × 1 个批次）。
 
 表格耗时为“均值 / 中位数”，单位 ms；CSV 保留全部操作统计、样本数、后端、接口及计时精度，耗时单位 µs。
 
@@ -39,3 +39,5 @@ python3 tools/generate_performance_comparison.py
 ```
 
 优化展示表通过 `python3 tools/generate_optimized_comparison.py` 从最终 CSV 生成。优化发布保留采用源码、最终性能表和必要说明；采样运行目录、计划、日志、未采纳尝试、源码快照、系统头文件副本和前序归档保存在工作区外缓存中。
+
+本次按用户要求停止额外 API、ABI、KAT 验证；Chinith Karatsuba 与 TRINE 的最终源码确认构建及模块加载成功，候选实现的完整流程性能采集已完成。既有验证记录保留，本次发布不声明完整功能验证通过。慢参数正式统计每侧 9 次；TRINE-512-Balanced 使用前两轮每侧 6 次，第三轮中止记录保留但不纳入统计。逐参数样本数见 CSV。 [本次优化结果](../docs/priority-optimization.md)。

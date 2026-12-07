@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 114 个候选、552 个参数、2168 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 114 个候选、567 个参数、2228 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -823,26 +823,26 @@
 | kem-29 | Polar-KEM | PolarKEM-512 | encaps | 0.112130 | 0.111354 | 90 |
 | kem-29 | Polar-KEM | PolarKEM-512 | end_to_end | 0.366100 | 0.363707 | 90 |
 | kem-29 | Polar-KEM | PolarKEM-512 | keygen | 0.042582 | 0.042395 | 90 |
-| kem-30 | PolarLAC | POLARLAC-128 | decaps | 0.018716 | 0.018375 | 90 |
-| kem-30 | PolarLAC | POLARLAC-128 | encaps | 0.013211 | 0.013125 | 90 |
-| kem-30 | PolarLAC | POLARLAC-128 | end_to_end | 0.043525 | 0.043125 | 90 |
-| kem-30 | PolarLAC | POLARLAC-128 | keygen | 0.011598 | 0.011437 | 90 |
-| kem-30 | PolarLAC | POLARLAC-256 | decaps | 0.039023 | 0.036062 | 90 |
-| kem-30 | PolarLAC | POLARLAC-256 | encaps | 0.026974 | 0.024583 | 90 |
-| kem-30 | PolarLAC | POLARLAC-256 | end_to_end | 0.088395 | 0.080688 | 90 |
-| kem-30 | PolarLAC | POLARLAC-256 | keygen | 0.022398 | 0.019834 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512 | decaps | 0.078746 | 0.077708 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512 | encaps | 0.055054 | 0.053687 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512 | end_to_end | 0.177705 | 0.174562 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512 | keygen | 0.043905 | 0.042334 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512-Star | decaps | 0.081959 | 0.080875 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512-Star | encaps | 0.058182 | 0.056875 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512-Star | end_to_end | 0.186375 | 0.183875 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512-Star | keygen | 0.046234 | 0.045479 | 90 |
-| kem-30 | PolarLAC | POLARLAC-Light | decaps | 0.019987 | 0.019417 | 90 |
-| kem-30 | PolarLAC | POLARLAC-Light | encaps | 0.014193 | 0.013646 | 90 |
-| kem-30 | PolarLAC | POLARLAC-Light | end_to_end | 0.046896 | 0.045750 | 90 |
-| kem-30 | PolarLAC | POLARLAC-Light | keygen | 0.012716 | 0.012292 | 90 |
+| kem-30 | PolarLAC | POLARLAC-128 | decaps | 0.017627 | 0.017209 | 90 |
+| kem-30 | PolarLAC | POLARLAC-128 | encaps | 0.012759 | 0.012333 | 90 |
+| kem-30 | PolarLAC | POLARLAC-128 | end_to_end | 0.041047 | 0.040126 | 90 |
+| kem-30 | PolarLAC | POLARLAC-128 | keygen | 0.010661 | 0.010521 | 90 |
+| kem-30 | PolarLAC | POLARLAC-256 | decaps | 0.033006 | 0.032834 | 90 |
+| kem-30 | PolarLAC | POLARLAC-256 | encaps | 0.023057 | 0.022458 | 90 |
+| kem-30 | PolarLAC | POLARLAC-256 | end_to_end | 0.074492 | 0.073646 | 90 |
+| kem-30 | PolarLAC | POLARLAC-256 | keygen | 0.018429 | 0.017959 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | decaps | 0.071837 | 0.070041 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | encaps | 0.051133 | 0.050021 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | end_to_end | 0.162492 | 0.160667 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | keygen | 0.039522 | 0.038958 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | decaps | 0.075641 | 0.076333 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | encaps | 0.055128 | 0.055167 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | end_to_end | 0.173976 | 0.175625 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | keygen | 0.043208 | 0.042730 | 90 |
+| kem-30 | PolarLAC | POLARLAC-Light | decaps | 0.017168 | 0.016583 | 90 |
+| kem-30 | PolarLAC | POLARLAC-Light | encaps | 0.012274 | 0.012000 | 90 |
+| kem-30 | PolarLAC | POLARLAC-Light | end_to_end | 0.040243 | 0.039145 | 90 |
+| kem-30 | PolarLAC | POLARLAC-Light | keygen | 0.010801 | 0.010521 | 90 |
 | kem-31 | QIMEN-PIKE | NGCC-1 | decaps | 24.700315 | 24.605750 | 30 |
 | kem-31 | QIMEN-PIKE | NGCC-1 | encaps | 16.068243 | 16.025291 | 30 |
 | kem-31 | QIMEN-PIKE | NGCC-1 | end_to_end | 90.728750 | 91.610896 | 30 |
@@ -1086,30 +1086,30 @@
 | kex-02 | AFS-KEX | AFS_KEX_C512 | pass_2 | 0.277219 | 0.273188 | 90 |
 | kex-02 | AFS-KEX | AFS_KEX_C512 | pass_3 | 0.264199 | 0.261396 | 90 |
 | kex-02 | AFS-KEX | AFS_KEX_C512 | pass_4 | 0.106628 | 0.106041 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | complete_protocol | 0.162138 | 0.160062 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | derive_a | 0.048120 | 0.047417 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | derive_b | 0.000078 | 0.000083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | end_to_end | 0.162138 | 0.160062 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | init_a | 0.012314 | 0.012166 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | init_b | 0.011746 | 0.011750 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | pass_1 | 0.028205 | 0.027583 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | pass_2 | 0.058500 | 0.057146 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | complete_protocol | 0.318771 | 0.316708 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | derive_a | 0.098066 | 0.096250 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | derive_b | 0.000075 | 0.000083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | end_to_end | 0.318771 | 0.316708 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | init_a | 0.022570 | 0.022417 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | init_b | 0.022201 | 0.022084 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | pass_1 | 0.053636 | 0.053417 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | pass_2 | 0.118475 | 0.117313 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | complete_protocol | 0.680442 | 0.673667 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | derive_a | 0.230962 | 0.228042 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | derive_b | 0.000100 | 0.000084 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | end_to_end | 0.680442 | 0.673667 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | init_a | 0.046446 | 0.046312 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | init_b | 0.046120 | 0.045750 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | pass_1 | 0.112092 | 0.111208 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | pass_2 | 0.240661 | 0.237167 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | complete_protocol | 0.159461 | 0.157688 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | derive_a | 0.047606 | 0.047063 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | derive_b | 0.000041 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | end_to_end | 0.159461 | 0.157688 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | init_a | 0.011829 | 0.011625 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | init_b | 0.011695 | 0.011500 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | pass_1 | 0.027368 | 0.026980 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC128 | pass_2 | 0.057738 | 0.056792 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | complete_protocol | 0.328341 | 0.316917 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | derive_a | 0.101353 | 0.097062 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | derive_b | 0.000056 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | end_to_end | 0.328341 | 0.316917 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | init_a | 0.022765 | 0.021958 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | init_b | 0.022534 | 0.021875 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | pass_1 | 0.055214 | 0.053375 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC256 | pass_2 | 0.122957 | 0.117855 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | complete_protocol | 0.689848 | 0.686791 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | derive_a | 0.233007 | 0.230375 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | derive_b | 0.000079 | 0.000083 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | end_to_end | 0.689848 | 0.686791 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | init_a | 0.047157 | 0.046458 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | init_b | 0.047115 | 0.046125 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | pass_1 | 0.113866 | 0.112834 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-PLAC512 | pass_2 | 0.244453 | 0.243625 | 90 |
 | kex-03 | CreTAKE | CreTAKE-K2K-PLAC512Star | complete_protocol | 0.753773 | 0.751916 | 90 |
 | kex-03 | CreTAKE | CreTAKE-K2K-PLAC512Star | derive_a | 0.254635 | 0.255083 | 90 |
 | kex-03 | CreTAKE | CreTAKE-K2K-PLAC512Star | derive_b | 0.000112 | 0.000125 | 90 |
@@ -1118,174 +1118,174 @@
 | kex-03 | CreTAKE | CreTAKE-K2K-PLAC512Star | init_b | 0.051213 | 0.050875 | 90 |
 | kex-03 | CreTAKE | CreTAKE-K2K-PLAC512Star | pass_1 | 0.124117 | 0.123250 | 90 |
 | kex-03 | CreTAKE | CreTAKE-K2K-PLAC512Star | pass_2 | 0.266944 | 0.267666 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | complete_protocol | 0.145732 | 0.145375 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | derive_a | 0.042900 | 0.041875 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | derive_b | 0.000085 | 0.000083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | end_to_end | 0.145732 | 0.145375 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | init_a | 0.015343 | 0.015083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | init_b | 0.014632 | 0.014541 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | pass_1 | 0.025375 | 0.025250 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | pass_2 | 0.044196 | 0.045146 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | complete_protocol | 0.228816 | 0.229187 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | derive_a | 0.074564 | 0.074438 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | derive_b | 0.000076 | 0.000083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | end_to_end | 0.228816 | 0.229187 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | init_a | 0.024065 | 0.023646 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | init_b | 0.022857 | 0.022521 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | pass_1 | 0.037264 | 0.036458 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | pass_2 | 0.066838 | 0.064125 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | complete_protocol | 0.543641 | 0.543354 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | derive_a | 0.171448 | 0.172730 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | derive_b | 0.000096 | 0.000084 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | end_to_end | 0.543641 | 0.543354 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | init_a | 0.061681 | 0.060146 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | init_b | 0.060713 | 0.058708 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | pass_1 | 0.087693 | 0.086125 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | pass_2 | 0.158406 | 0.158812 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | complete_protocol | 0.347940 | 0.323084 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | derive_a | 0.078732 | 0.079021 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | derive_b | 0.000088 | 0.000083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | end_to_end | 0.347940 | 0.323084 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | init_a | 0.012671 | 0.012020 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | init_b | 0.039888 | 0.039500 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | pass_1 | 0.011145 | 0.011042 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | pass_2 | 0.201976 | 0.178125 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | complete_protocol | 0.682779 | 0.672000 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | derive_a | 0.208848 | 0.204230 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | derive_b | 0.000086 | 0.000083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | end_to_end | 0.682779 | 0.672000 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | init_a | 0.022565 | 0.022270 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | init_b | 0.108876 | 0.107229 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | pass_1 | 0.021400 | 0.021167 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | pass_2 | 0.317706 | 0.302167 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | complete_protocol | 1.551694 | 1.402208 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | derive_a | 0.410935 | 0.401062 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | derive_b | 0.000112 | 0.000125 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | end_to_end | 1.551694 | 1.402208 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | init_a | 0.046667 | 0.046292 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | init_b | 0.201502 | 0.199500 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | pass_1 | 0.045531 | 0.045083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | pass_2 | 0.842323 | 0.694917 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | complete_protocol | 0.353629 | 0.328438 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | derive_a | 0.070885 | 0.069667 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | derive_b | 0.000077 | 0.000083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | end_to_end | 0.353629 | 0.328438 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | init_a | 0.015354 | 0.014959 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | init_b | 0.039611 | 0.039395 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | pass_1 | 0.012156 | 0.011834 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | pass_2 | 0.212083 | 0.185188 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | complete_protocol | 0.623799 | 0.600333 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | derive_a | 0.190806 | 0.191625 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | derive_b | 0.000086 | 0.000083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | end_to_end | 0.623799 | 0.600333 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | init_a | 0.024383 | 0.023667 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | init_b | 0.110293 | 0.108105 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | pass_1 | 0.020157 | 0.019020 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | pass_2 | 0.274563 | 0.248438 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | complete_protocol | 1.384774 | 1.245479 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | derive_a | 0.378419 | 0.374396 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | derive_b | 0.000106 | 0.000084 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | end_to_end | 1.384774 | 1.245479 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | init_a | 0.061388 | 0.059896 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | init_b | 0.201465 | 0.199687 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | pass_1 | 0.043611 | 0.039958 | 90 |
-| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | pass_2 | 0.695370 | 0.540188 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | complete_protocol | 0.353325 | 0.315041 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | derive_a | 0.027745 | 0.027125 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | derive_b | 0.000094 | 0.000084 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | end_to_end | 0.353325 | 0.315041 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | init_a | 0.041198 | 0.040459 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | init_b | 0.012547 | 0.012125 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | pass_1 | 0.183194 | 0.141146 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | pass_2 | 0.085080 | 0.084646 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | complete_protocol | 0.362503 | 0.314104 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | derive_a | 0.027190 | 0.026583 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | derive_b | 0.000074 | 0.000083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | end_to_end | 0.362503 | 0.314104 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | init_a | 0.039593 | 0.039438 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | init_b | 0.014606 | 0.014500 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | pass_1 | 0.207142 | 0.155250 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | pass_2 | 0.070249 | 0.069146 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | complete_protocol | 0.704576 | 0.674312 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | derive_a | 0.055352 | 0.053813 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | derive_b | 0.000082 | 0.000083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | end_to_end | 0.704576 | 0.674312 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | init_a | 0.108633 | 0.108041 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | init_b | 0.022174 | 0.022000 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | pass_1 | 0.297339 | 0.256812 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | pass_2 | 0.217559 | 0.213708 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | complete_protocol | 0.697044 | 0.652667 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | derive_a | 0.054772 | 0.052458 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | derive_b | 0.000103 | 0.000084 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | end_to_end | 0.697044 | 0.652667 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | init_a | 0.114581 | 0.110812 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | init_b | 0.024495 | 0.023667 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | pass_1 | 0.309060 | 0.283250 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | pass_2 | 0.189866 | 0.178500 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | complete_protocol | 1.587298 | 1.443458 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | derive_a | 0.114280 | 0.111228 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | derive_b | 0.000109 | 0.000125 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | end_to_end | 1.587298 | 1.443458 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | init_a | 0.202780 | 0.200979 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | init_b | 0.046887 | 0.046500 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | pass_1 | 0.788277 | 0.655833 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | pass_2 | 0.429908 | 0.422084 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | complete_protocol | 1.491329 | 1.367188 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | derive_a | 0.115311 | 0.114375 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | derive_b | 0.000095 | 0.000084 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | end_to_end | 1.491329 | 1.367188 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | init_a | 0.201654 | 0.199979 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | init_b | 0.060713 | 0.058584 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | pass_1 | 0.753110 | 0.625730 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | pass_2 | 0.355718 | 0.353583 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | complete_protocol | 0.589388 | 0.548000 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | derive_a | 0.070369 | 0.070479 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | derive_b | 0.000097 | 0.000084 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | end_to_end | 0.589388 | 0.548000 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | init_a | 0.041203 | 0.041021 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | init_b | 0.039616 | 0.039313 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | pass_1 | 0.202392 | 0.182125 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | pass_2 | 0.232114 | 0.193938 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | complete_protocol | 0.598030 | 0.570646 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | derive_a | 0.067297 | 0.066270 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | derive_b | 0.000069 | 0.000083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | end_to_end | 0.598030 | 0.570646 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | init_a | 0.039219 | 0.038937 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | init_b | 0.038728 | 0.038396 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | pass_1 | 0.218631 | 0.124313 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | pass_2 | 0.230428 | 0.175063 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | complete_protocol | 1.097545 | 1.069792 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | derive_a | 0.184531 | 0.180125 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | derive_b | 0.000083 | 0.000083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | end_to_end | 1.097545 | 1.069792 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | init_a | 0.109068 | 0.108500 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | init_b | 0.107789 | 0.106750 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | pass_1 | 0.288285 | 0.243354 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | pass_2 | 0.403507 | 0.372312 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | complete_protocol | 1.030245 | 1.024875 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | derive_a | 0.178213 | 0.175042 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | derive_b | 0.000083 | 0.000083 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | end_to_end | 1.030245 | 1.024875 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | init_a | 0.107277 | 0.107041 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | init_b | 0.106853 | 0.105980 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | pass_1 | 0.235833 | 0.209438 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | pass_2 | 0.398131 | 0.385271 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | complete_protocol | 2.370127 | 2.294938 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | derive_a | 0.365043 | 0.355396 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | derive_b | 0.000107 | 0.000084 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | end_to_end | 2.370127 | 2.294938 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | init_a | 0.202462 | 0.200292 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | init_b | 0.201376 | 0.199167 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | pass_1 | 0.701417 | 0.704542 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | pass_2 | 0.893826 | 0.840626 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | complete_protocol | 2.314510 | 2.265896 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | derive_a | 0.356617 | 0.350021 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | derive_b | 0.000102 | 0.000084 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | end_to_end | 2.314510 | 2.265896 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | init_a | 0.202735 | 0.200417 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | init_b | 0.200994 | 0.198667 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | pass_1 | 0.691092 | 0.582958 | 90 |
-| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | pass_2 | 0.857191 | 0.803125 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | complete_protocol | 0.134876 | 0.132542 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | derive_a | 0.039751 | 0.038687 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | derive_b | 0.000048 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | end_to_end | 0.134876 | 0.132542 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | init_a | 0.013977 | 0.013688 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | init_b | 0.013906 | 0.013666 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | pass_1 | 0.023518 | 0.023375 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN128 | pass_2 | 0.040447 | 0.038583 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | complete_protocol | 0.221689 | 0.218812 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | derive_a | 0.072145 | 0.070458 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | derive_b | 0.000049 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | end_to_end | 0.221689 | 0.218812 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | init_a | 0.023095 | 0.022730 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | init_b | 0.022219 | 0.022021 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | pass_1 | 0.036169 | 0.035480 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN256 | pass_2 | 0.064669 | 0.061917 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | complete_protocol | 0.539515 | 0.538895 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | derive_a | 0.170068 | 0.169375 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | derive_b | 0.000075 | 0.000083 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | end_to_end | 0.539515 | 0.538895 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | init_a | 0.060992 | 0.058875 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | init_b | 0.060482 | 0.057688 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | pass_1 | 0.086026 | 0.085437 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2K-ZEN512 | pass_2 | 0.157713 | 0.160750 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | complete_protocol | 0.341645 | 0.316708 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | derive_a | 0.078008 | 0.075833 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | derive_b | 0.000052 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | end_to_end | 0.341645 | 0.316708 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | init_a | 0.011965 | 0.011709 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | init_b | 0.039570 | 0.038666 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | pass_1 | 0.011097 | 0.010916 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC128-BiT128 | pass_2 | 0.197261 | 0.174417 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | complete_protocol | 0.676607 | 0.674646 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | derive_a | 0.206344 | 0.203249 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | derive_b | 0.000065 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | end_to_end | 0.676607 | 0.674646 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | init_a | 0.022602 | 0.022083 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | init_b | 0.107247 | 0.105416 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | pass_1 | 0.021729 | 0.021250 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC256-BiT256 | pass_2 | 0.314706 | 0.302104 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | complete_protocol | 1.573083 | 1.431687 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | derive_a | 0.411657 | 0.403500 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | derive_b | 0.000090 | 0.000084 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | end_to_end | 1.573083 | 1.431687 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | init_a | 0.046778 | 0.046520 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | init_b | 0.203847 | 0.203104 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | pass_1 | 0.045958 | 0.045354 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-PLAC512-BiT512 | pass_2 | 0.859962 | 0.716958 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | complete_protocol | 0.339813 | 0.307812 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | derive_a | 0.067626 | 0.065396 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | derive_b | 0.000044 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | end_to_end | 0.339813 | 0.307812 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | init_a | 0.014341 | 0.013813 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | init_b | 0.038855 | 0.038395 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | pass_1 | 0.011249 | 0.011125 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN128-BiT128 | pass_2 | 0.204209 | 0.174458 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | complete_protocol | 0.694338 | 0.607146 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | derive_a | 0.203204 | 0.181479 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | derive_b | 0.000089 | 0.000063 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | end_to_end | 0.694338 | 0.607146 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | init_a | 0.028897 | 0.024979 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | init_b | 0.117397 | 0.108791 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | pass_1 | 0.032147 | 0.018980 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN256-BiT256 | pass_2 | 0.308407 | 0.250583 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | complete_protocol | 1.381015 | 1.264792 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | derive_a | 0.366563 | 0.361250 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | derive_b | 0.000092 | 0.000083 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | end_to_end | 1.381015 | 1.264792 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | init_a | 0.061910 | 0.059041 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | init_b | 0.200287 | 0.197646 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | pass_1 | 0.043376 | 0.039334 | 90 |
+| kex-03 | CreTAKE | CreTAKE-K2S-ZEN512-BiT512 | pass_2 | 0.703528 | 0.556646 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | complete_protocol | 0.338624 | 0.299084 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | derive_a | 0.026878 | 0.026312 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | derive_b | 0.000043 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | end_to_end | 0.338624 | 0.299084 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | init_a | 0.038782 | 0.038500 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | init_b | 0.011654 | 0.011542 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | pass_1 | 0.175626 | 0.135292 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-PLAC128 | pass_2 | 0.082465 | 0.081042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | complete_protocol | 0.358876 | 0.307229 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | derive_a | 0.026346 | 0.025666 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | derive_b | 0.000044 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | end_to_end | 0.358876 | 0.307229 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | init_a | 0.039989 | 0.039000 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | init_b | 0.014082 | 0.013895 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | pass_1 | 0.205747 | 0.153562 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT128-ZEN128 | pass_2 | 0.069068 | 0.067229 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | complete_protocol | 0.691518 | 0.668646 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | derive_a | 0.055512 | 0.053833 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | derive_b | 0.000054 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | end_to_end | 0.691518 | 0.668646 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | init_a | 0.107607 | 0.105480 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | init_b | 0.022490 | 0.022020 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | pass_1 | 0.286435 | 0.250688 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-PLAC256 | pass_2 | 0.215769 | 0.211333 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | complete_protocol | 0.653421 | 0.626792 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | derive_a | 0.050851 | 0.049230 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | derive_b | 0.000064 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | end_to_end | 0.653421 | 0.626792 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | init_a | 0.108238 | 0.107041 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | init_b | 0.023262 | 0.022583 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | pass_1 | 0.289613 | 0.272562 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT256-ZEN256 | pass_2 | 0.177868 | 0.172417 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | complete_protocol | 1.535743 | 1.419479 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | derive_a | 0.113014 | 0.111187 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | derive_b | 0.000084 | 0.000083 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | end_to_end | 1.535743 | 1.419479 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | init_a | 0.198832 | 0.195937 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | init_b | 0.047172 | 0.046146 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | pass_1 | 0.749560 | 0.629875 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-PLAC512 | pass_2 | 0.422008 | 0.415313 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | complete_protocol | 1.443384 | 1.318417 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | derive_a | 0.112917 | 0.109479 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | derive_b | 0.000079 | 0.000083 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | end_to_end | 1.443384 | 1.318417 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | init_a | 0.198320 | 0.195980 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | init_b | 0.060055 | 0.057959 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | pass_1 | 0.720646 | 0.600166 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2K-BiT512-ZEN512 | pass_2 | 0.346203 | 0.342417 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | complete_protocol | 0.570259 | 0.527458 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | derive_a | 0.068483 | 0.066854 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | derive_b | 0.000048 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | end_to_end | 0.570259 | 0.527458 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | init_a | 0.039410 | 0.038792 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | init_b | 0.038641 | 0.038187 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | pass_1 | 0.193968 | 0.174397 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-ePLAC128 | pass_2 | 0.225792 | 0.188438 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | complete_protocol | 0.610410 | 0.591604 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | derive_a | 0.067880 | 0.067020 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | derive_b | 0.000046 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | end_to_end | 0.610410 | 0.591604 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | init_a | 0.039680 | 0.039146 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | init_b | 0.038754 | 0.038375 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | pass_1 | 0.223066 | 0.126333 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT128-eZEN128 | pass_2 | 0.237424 | 0.179479 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | complete_protocol | 1.072081 | 1.037937 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | derive_a | 0.180425 | 0.178500 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | derive_b | 0.000057 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | end_to_end | 1.072081 | 1.037937 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | init_a | 0.106405 | 0.105167 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | init_b | 0.106269 | 0.104667 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | pass_1 | 0.276441 | 0.243605 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-ePLAC256 | pass_2 | 0.397548 | 0.376875 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | complete_protocol | 1.033601 | 1.017125 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | derive_a | 0.179701 | 0.177458 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | derive_b | 0.000069 | 0.000042 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | end_to_end | 1.033601 | 1.017125 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | init_a | 0.107443 | 0.106355 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | init_b | 0.106327 | 0.104938 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | pass_1 | 0.237624 | 0.213104 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT256-eZEN256 | pass_2 | 0.397483 | 0.379667 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | complete_protocol | 2.304397 | 2.202104 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | derive_a | 0.350925 | 0.348646 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | derive_b | 0.000083 | 0.000083 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | end_to_end | 2.304397 | 2.202104 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | init_a | 0.198627 | 0.197000 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | init_b | 0.195876 | 0.195375 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | pass_1 | 0.662057 | 0.669479 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-ePLAC512 | pass_2 | 0.891093 | 0.840771 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | complete_protocol | 2.287509 | 2.238646 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | derive_a | 0.364281 | 0.366374 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | derive_b | 0.000124 | 0.000083 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | end_to_end | 2.287509 | 2.238646 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | init_a | 0.200246 | 0.198667 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | init_b | 0.198774 | 0.197750 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | pass_1 | 0.652517 | 0.556604 | 90 |
+| kex-03 | CreTAKE | CreTAKE-S2S-BiT512-eZEN512 | pass_2 | 0.865117 | 0.814105 | 90 |
 | kex-04 | DKEX (Ding Key Exchange) | DKEX-128 | complete_protocol | 0.335370 | 0.326854 | 90 |
 | kex-04 | DKEX (Ding Key Exchange) | DKEX-128 | derive_a | 0.000440 | 0.000417 | 90 |
 | kex-04 | DKEX (Ding Key Exchange) | DKEX-128 | derive_b | 0.030533 | 0.030416 | 90 |
@@ -1378,78 +1378,78 @@
 | kex-06 | MAMBA-NIKE | MAMBA-NIKE-512 | init_a | 0.065628 | 0.060916 | 30 |
 | kex-06 | MAMBA-NIKE | MAMBA-NIKE-512 | init_b | 0.060628 | 0.059771 | 30 |
 | kex-06 | MAMBA-NIKE | MAMBA-NIKE-512 | pass_1 | 0.123737 | 0.119104 | 30 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | complete_protocol | 0.179479 | 0.168958 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | derive_a | 0.058971 | 0.055084 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | derive_b | 0.000035 | 0.000041 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | end_to_end | 0.179479 | 0.168958 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | init_a | 0.012486 | 0.011959 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | init_b | 0.012149 | 0.011750 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | pass_1 | 0.019447 | 0.019042 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | pass_2 | 0.073025 | 0.067562 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769 | complete_protocol | 0.158205 | 0.152521 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769 | derive_a | 0.054843 | 0.052334 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769 | derive_b | 0.000032 | 0.000041 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769 | end_to_end | 0.158205 | 0.152521 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769 | init_a | 0.009101 | 0.008208 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769 | init_b | 0.008660 | 0.008000 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769 | pass_1 | 0.016169 | 0.014833 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769 | pass_2 | 0.066531 | 0.063000 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | complete_protocol | 0.148218 | 0.145104 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | derive_a | 0.052150 | 0.050916 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | derive_b | 0.000024 | 0.000041 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | end_to_end | 0.148218 | 0.145104 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | init_a | 0.009142 | 0.008604 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | init_b | 0.008594 | 0.008209 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | pass_1 | 0.013820 | 0.013021 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | pass_2 | 0.061575 | 0.061041 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | complete_protocol | 0.409375 | 0.401146 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | derive_a | 0.124028 | 0.120479 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | derive_b | 0.000035 | 0.000041 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | end_to_end | 0.409375 | 0.401146 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | init_a | 0.036691 | 0.035458 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | init_b | 0.035656 | 0.034938 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | pass_1 | 0.054584 | 0.053938 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | pass_2 | 0.154814 | 0.151458 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769 | complete_protocol | 0.338633 | 0.336062 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769 | derive_a | 0.112831 | 0.110979 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769 | derive_b | 0.000029 | 0.000041 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769 | end_to_end | 0.338633 | 0.336062 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769 | init_a | 0.023144 | 0.023083 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769 | init_b | 0.022465 | 0.022667 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769 | pass_1 | 0.039744 | 0.039313 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769 | pass_2 | 0.136869 | 0.135771 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | complete_protocol | 0.302338 | 0.300375 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | derive_a | 0.100224 | 0.099584 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | derive_b | 0.000039 | 0.000042 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | end_to_end | 0.302338 | 0.300375 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | init_a | 0.023899 | 0.022979 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | init_b | 0.022435 | 0.022666 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | pass_1 | 0.032977 | 0.033458 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | pass_2 | 0.119220 | 0.118416 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_1409 | complete_protocol | 0.095610 | 0.090166 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_1409 | derive_a | 0.030313 | 0.027625 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_1409 | derive_b | 0.000028 | 0.000041 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_1409 | end_to_end | 0.095610 | 0.090166 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_1409 | init_a | 0.006852 | 0.006709 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_1409 | init_b | 0.006692 | 0.006583 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_1409 | pass_1 | 0.011371 | 0.010708 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_1409 | pass_2 | 0.037436 | 0.035583 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769 | complete_protocol | 0.085144 | 0.083145 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769 | derive_a | 0.027071 | 0.026542 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769 | derive_b | 0.000030 | 0.000041 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769 | end_to_end | 0.085144 | 0.083145 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769 | init_a | 0.005875 | 0.005625 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769 | init_b | 0.005736 | 0.005500 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769 | pass_1 | 0.009537 | 0.009146 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769 | pass_2 | 0.033765 | 0.033230 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769_C | complete_protocol | 0.093775 | 0.093563 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769_C | derive_a | 0.030325 | 0.030750 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769_C | derive_b | 0.000038 | 0.000042 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769_C | end_to_end | 0.093775 | 0.093563 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769_C | init_a | 0.006824 | 0.006542 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769_C | init_b | 0.006630 | 0.006417 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769_C | pass_1 | 0.009578 | 0.009209 | 90 |
-| kex-07 | NEV-AKE | NEV_AKE_512_769_C | pass_2 | 0.037162 | 0.037270 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | complete_protocol | 0.176379 | 0.175437 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | derive_a | 0.059866 | 0.057729 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | derive_b | 0.000026 | 0.000041 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | end_to_end | 0.176379 | 0.175437 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | init_a | 0.011572 | 0.011000 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | init_b | 0.011125 | 0.010834 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | pass_1 | 0.018047 | 0.017625 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_1409 | pass_2 | 0.071719 | 0.070771 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769 | complete_protocol | 0.162091 | 0.157750 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769 | derive_a | 0.056638 | 0.054291 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769 | derive_b | 0.000036 | 0.000042 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769 | end_to_end | 0.162091 | 0.157750 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769 | init_a | 0.008834 | 0.008396 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769 | init_b | 0.008414 | 0.008250 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769 | pass_1 | 0.015696 | 0.015417 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769 | pass_2 | 0.068577 | 0.065937 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | complete_protocol | 0.135247 | 0.130396 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | derive_a | 0.047679 | 0.045479 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | derive_b | 0.000030 | 0.000041 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | end_to_end | 0.135247 | 0.130396 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | init_a | 0.007881 | 0.007646 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | init_b | 0.007566 | 0.007354 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | pass_1 | 0.012301 | 0.011958 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_1024_769_C | pass_2 | 0.056873 | 0.055063 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | complete_protocol | 0.385636 | 0.376646 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | derive_a | 0.119520 | 0.115084 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | derive_b | 0.000035 | 0.000042 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | end_to_end | 0.385636 | 0.376646 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | init_a | 0.032028 | 0.031042 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | init_b | 0.031554 | 0.030645 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | pass_1 | 0.049021 | 0.047792 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_1409 | pass_2 | 0.149591 | 0.145687 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769 | complete_protocol | 0.335862 | 0.331854 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769 | derive_a | 0.112797 | 0.111104 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769 | derive_b | 0.000034 | 0.000041 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769 | end_to_end | 0.335862 | 0.331854 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769 | init_a | 0.021839 | 0.020833 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769 | init_b | 0.020847 | 0.020458 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769 | pass_1 | 0.036588 | 0.036042 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769 | pass_2 | 0.138991 | 0.135687 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | complete_protocol | 0.291252 | 0.287562 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | derive_a | 0.097826 | 0.097500 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | derive_b | 0.000037 | 0.000041 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | end_to_end | 0.291252 | 0.287562 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | init_a | 0.021496 | 0.020667 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | init_b | 0.020690 | 0.020375 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | pass_1 | 0.030435 | 0.030000 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_2048_769_C | pass_2 | 0.117281 | 0.115375 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_1409 | complete_protocol | 0.092739 | 0.090771 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_1409 | derive_a | 0.029066 | 0.027937 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_1409 | derive_b | 0.000036 | 0.000041 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_1409 | end_to_end | 0.092739 | 0.090771 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_1409 | init_a | 0.006677 | 0.006542 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_1409 | init_b | 0.006454 | 0.006417 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_1409 | pass_1 | 0.010689 | 0.010542 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_1409 | pass_2 | 0.036680 | 0.035958 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769 | complete_protocol | 0.085466 | 0.084667 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769 | derive_a | 0.027337 | 0.026833 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769 | derive_b | 0.000032 | 0.000041 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769 | end_to_end | 0.085466 | 0.084667 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769 | init_a | 0.005715 | 0.005667 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769 | init_b | 0.005606 | 0.005583 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769 | pass_1 | 0.009356 | 0.009333 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769 | pass_2 | 0.033835 | 0.033500 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769_C | complete_protocol | 0.075357 | 0.074041 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769_C | derive_a | 0.023576 | 0.023395 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769_C | derive_b | 0.000030 | 0.000041 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769_C | end_to_end | 0.075357 | 0.074041 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769_C | init_a | 0.005774 | 0.005583 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769_C | init_b | 0.005531 | 0.005459 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769_C | pass_1 | 0.008062 | 0.007959 | 90 |
+| kex-07 | NEV-AKE | NEV_AKE_512_769_C | pass_2 | 0.029251 | 0.028729 | 90 |
 | kex-09 | TriQ-KEX | TriQ-KEX-128 | complete_protocol | 0.909219 | 0.912583 | 30 |
 | kex-09 | TriQ-KEX | TriQ-KEX-128 | derive_a | 0.322609 | 0.322584 | 30 |
 | kex-09 | TriQ-KEX | TriQ-KEX-128 | derive_b | 0.156249 | 0.154355 | 30 |
@@ -1575,10 +1575,62 @@
 | sign-04 | CEDRUSɑ | CEDRUSALPHA-512s | keygen | 225.565543 | 221.773479 | 90 |
 | sign-04 | CEDRUSɑ | CEDRUSALPHA-512s | sign | 3657.503580 | 3614.348479 | 90 |
 | sign-04 | CEDRUSɑ | CEDRUSALPHA-512s | verify | 10.666485 | 10.455042 | 90 |
-| sign-05 | Chinith | sm4th_em_d2_128f_loose | end_to_end | 923.593658 | 918.554458 | 90 |
-| sign-05 | Chinith | sm4th_em_d2_128f_loose | keygen | 0.021567 | 0.020395 | 90 |
-| sign-05 | Chinith | sm4th_em_d2_128f_loose | sign | 463.916138 | 461.629875 | 90 |
-| sign-05 | Chinith | sm4th_em_d2_128f_loose | verify | 459.655953 | 456.744062 | 90 |
+| sign-05 | Chinith | sm4th_d3_128f_loose | end_to_end | 1303.394172 | 1302.562292 | 9 |
+| sign-05 | Chinith | sm4th_d3_128f_loose | keygen | 0.021255 | 0.021291 | 9 |
+| sign-05 | Chinith | sm4th_d3_128f_loose | sign | 653.273755 | 652.950458 | 9 |
+| sign-05 | Chinith | sm4th_d3_128f_loose | verify | 650.099162 | 647.097625 | 9 |
+| sign-05 | Chinith | sm4th_d3_128f_tight | end_to_end | 15.260153 | 15.305875 | 9 |
+| sign-05 | Chinith | sm4th_d3_128f_tight | keygen | 0.020857 | 0.021000 | 9 |
+| sign-05 | Chinith | sm4th_d3_128f_tight | sign | 8.632194 | 8.637416 | 9 |
+| sign-05 | Chinith | sm4th_d3_128f_tight | verify | 6.607102 | 6.623250 | 9 |
+| sign-05 | Chinith | sm4th_d3_128s_loose | end_to_end | 9496.576238 | 9515.283375 | 90 |
+| sign-05 | Chinith | sm4th_d3_128s_loose | keygen | 0.020911 | 0.020479 | 90 |
+| sign-05 | Chinith | sm4th_d3_128s_loose | sign | 4753.874921 | 4759.650792 | 90 |
+| sign-05 | Chinith | sm4th_d3_128s_loose | verify | 4742.680406 | 4752.416521 | 90 |
+| sign-05 | Chinith | sm4th_d3_128s_tight | end_to_end | 88.102963 | 86.861042 | 9 |
+| sign-05 | Chinith | sm4th_d3_128s_tight | keygen | 0.023231 | 0.021292 | 9 |
+| sign-05 | Chinith | sm4th_d3_128s_tight | sign | 45.826056 | 44.691542 | 9 |
+| sign-05 | Chinith | sm4th_d3_128s_tight | verify | 42.253676 | 42.148875 | 9 |
+| sign-05 | Chinith | sm4th_em_d2_128f_loose | end_to_end | 910.897700 | 920.605542 | 90 |
+| sign-05 | Chinith | sm4th_em_d2_128f_loose | keygen | 0.020556 | 0.020417 | 90 |
+| sign-05 | Chinith | sm4th_em_d2_128f_loose | sign | 458.011804 | 462.156313 | 90 |
+| sign-05 | Chinith | sm4th_em_d2_128f_loose | verify | 452.865340 | 457.358687 | 90 |
+| sign-05 | Chinith | sm4th_em_d2_128f_tight | end_to_end | 8.997699 | 8.975709 | 9 |
+| sign-05 | Chinith | sm4th_em_d2_128f_tight | keygen | 0.020157 | 0.020083 | 9 |
+| sign-05 | Chinith | sm4th_em_d2_128f_tight | sign | 4.519051 | 4.478459 | 9 |
+| sign-05 | Chinith | sm4th_em_d2_128f_tight | verify | 4.458491 | 4.499625 | 9 |
+| sign-05 | Chinith | sm4th_em_d2_128s_loose | end_to_end | 6767.311514 | 6766.032250 | 9 |
+| sign-05 | Chinith | sm4th_em_d2_128s_loose | keygen | 0.021509 | 0.021834 | 9 |
+| sign-05 | Chinith | sm4th_em_d2_128s_loose | sign | 3390.209468 | 3388.175250 | 9 |
+| sign-05 | Chinith | sm4th_em_d2_128s_loose | verify | 3377.080537 | 3366.235833 | 9 |
+| sign-05 | Chinith | sm4th_em_d2_128s_tight | end_to_end | 74.735921 | 71.806792 | 9 |
+| sign-05 | Chinith | sm4th_em_d2_128s_tight | keygen | 0.021176 | 0.020667 | 9 |
+| sign-05 | Chinith | sm4th_em_d2_128s_tight | sign | 38.879583 | 36.231542 | 9 |
+| sign-05 | Chinith | sm4th_em_d2_128s_tight | verify | 35.835162 | 35.645208 | 9 |
+| sign-05 | Chinith | ublockith_d3_256f | end_to_end | 34.757241 | 34.590333 | 9 |
+| sign-05 | Chinith | ublockith_d3_256f | keygen | 0.004560 | 0.004625 | 9 |
+| sign-05 | Chinith | ublockith_d3_256f | sign | 17.701537 | 17.628459 | 9 |
+| sign-05 | Chinith | ublockith_d3_256f | verify | 17.051144 | 17.059667 | 9 |
+| sign-05 | Chinith | ublockith_d3_256s | end_to_end | 275.912963 | 275.721417 | 9 |
+| sign-05 | Chinith | ublockith_d3_256s | keygen | 0.005269 | 0.004958 | 9 |
+| sign-05 | Chinith | ublockith_d3_256s | sign | 138.107361 | 138.121791 | 9 |
+| sign-05 | Chinith | ublockith_d3_256s | verify | 137.800333 | 137.632250 | 9 |
+| sign-05 | Chinith | ublockith_em_d3_256f | end_to_end | 28.633806 | 28.650001 | 9 |
+| sign-05 | Chinith | ublockith_em_d3_256f | keygen | 0.004560 | 0.004542 | 9 |
+| sign-05 | Chinith | ublockith_em_d3_256f | sign | 14.526320 | 14.535167 | 9 |
+| sign-05 | Chinith | ublockith_em_d3_256f | verify | 14.102926 | 14.045084 | 9 |
+| sign-05 | Chinith | ublockith_em_d3_256s | end_to_end | 233.476218 | 232.914001 | 9 |
+| sign-05 | Chinith | ublockith_em_d3_256s | keygen | 0.004792 | 0.004750 | 9 |
+| sign-05 | Chinith | ublockith_em_d3_256s | sign | 117.887496 | 117.354292 | 9 |
+| sign-05 | Chinith | ublockith_em_d3_256s | verify | 115.583931 | 115.393084 | 9 |
+| sign-05 | Chinith | vistrutith_d3_512f | end_to_end | 10366.188195 | 10356.431666 | 9 |
+| sign-05 | Chinith | vistrutith_d3_512f | keygen | 0.021139 | 0.019709 | 9 |
+| sign-05 | Chinith | vistrutith_d3_512f | sign | 5201.718842 | 5195.695833 | 9 |
+| sign-05 | Chinith | vistrutith_d3_512f | verify | 5164.448213 | 5159.953667 | 9 |
+| sign-05 | Chinith | vistrutith_d3_512s | end_to_end | 93106.781445 | 93093.135625 | 9 |
+| sign-05 | Chinith | vistrutith_d3_512s | keygen | 0.020537 | 0.020333 | 9 |
+| sign-05 | Chinith | vistrutith_d3_512s | sign | 46592.735468 | 46560.773542 | 9 |
+| sign-05 | Chinith | vistrutith_d3_512s | verify | 46514.025440 | 46524.565000 | 9 |
 | sign-06 | COMPASS-SIG | COMPASS-SIG-128 | end_to_end | 0.201426 | 0.184625 | 90 |
 | sign-06 | COMPASS-SIG | COMPASS-SIG-128 | keygen | 0.052793 | 0.052750 | 90 |
 | sign-06 | COMPASS-SIG | COMPASS-SIG-128 | sign | 0.103506 | 0.093000 | 90 |
@@ -1719,38 +1771,38 @@
 | sign-12 | Galas Signature Scheme | Galas-512S | keygen | 1.202417 | 0.578500 | 5 |
 | sign-12 | Galas Signature Scheme | Galas-512S | sign | 2856.043567 | 2847.812917 | 5 |
 | sign-12 | Galas Signature Scheme | Galas-512S | verify | 2631.109825 | 2623.919625 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall128f | end_to_end | 12.066057 | 12.037062 | 90 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall128f | keygen | 0.883293 | 0.753395 | 90 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall128f | sign | 6.647040 | 6.620584 | 90 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall128f | verify | 4.535723 | 4.508854 | 90 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall128s | end_to_end | 98.946500 | 98.489625 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall128s | keygen | 0.660225 | 0.655417 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall128s | sign | 51.526100 | 51.118083 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall128s | verify | 46.760175 | 46.671625 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall192f | end_to_end | 54.954641 | 54.369249 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall192f | keygen | 2.157633 | 1.348583 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall192f | sign | 30.095117 | 30.149750 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall192f | verify | 22.701891 | 22.800166 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall192s | end_to_end | 326.830100 | 327.749751 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall192s | keygen | 2.162250 | 1.367583 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall192s | sign | 166.318817 | 167.115333 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall192s | verify | 158.349033 | 158.971958 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall256f | end_to_end | 124.678308 | 124.469543 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall256f | keygen | 2.480800 | 2.798042 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall256f | sign | 70.808567 | 70.686208 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall256f | verify | 51.388942 | 51.321292 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall256s | end_to_end | 596.885742 | 592.688374 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall256s | keygen | 2.501183 | 2.710709 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall256s | sign | 304.797825 | 303.730625 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall256s | verify | 289.586733 | 285.032958 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall512f | end_to_end | 1042.841058 | 1041.286333 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall512f | keygen | 10.731350 | 7.667958 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall512f | sign | 629.801825 | 626.718958 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall512f | verify | 402.307883 | 398.500292 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall512s | end_to_end | 3754.928442 | 3754.646293 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall512s | keygen | 11.200784 | 7.726417 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall512s | sign | 1963.967992 | 1962.797334 | 5 |
-| sign-13 | GreatWall Signature Algorithm | GreatWall512s | verify | 1779.759667 | 1772.412666 | 5 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall128f | end_to_end | 11.809956 | 11.790500 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall128f | keygen | 0.852151 | 0.733750 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall128f | sign | 6.501338 | 6.473562 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall128f | verify | 4.456468 | 4.458854 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall128s | end_to_end | 45.583673 | 44.813042 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall128s | keygen | 0.854166 | 0.734396 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall128s | sign | 26.023818 | 24.932500 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall128s | verify | 18.705690 | 18.665896 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall192f | end_to_end | 34.085453 | 33.342124 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall192f | keygen | 2.134073 | 1.511104 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall192f | sign | 19.771320 | 19.609771 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall192f | verify | 12.180061 | 12.050978 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall192s | end_to_end | 106.866850 | 106.441313 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall192s | keygen | 2.136022 | 1.506917 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall192s | sign | 56.397262 | 56.171020 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall192s | verify | 48.333565 | 48.037875 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall256f | end_to_end | 80.691462 | 80.318583 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall256f | keygen | 4.836246 | 4.391854 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall256f | sign | 48.054108 | 47.973855 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall256f | verify | 27.801108 | 27.717166 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall256s | end_to_end | 182.794639 | 181.846813 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall256s | keygen | 4.838617 | 4.365875 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall256s | sign | 98.804477 | 98.334063 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall256s | verify | 79.151545 | 78.440125 | 90 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall512f | end_to_end | 1107.072690 | 1105.756708 | 9 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall512f | keygen | 5.601690 | 4.258583 | 9 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall512f | sign | 670.160866 | 669.451209 | 9 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall512f | verify | 431.310134 | 430.082750 | 9 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall512s | end_to_end | 3987.932106 | 3997.727833 | 9 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall512s | keygen | 5.572865 | 4.259791 | 9 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall512s | sign | 2102.243120 | 2111.077625 | 9 |
+| sign-13 | GreatWall Signature Algorithm | GreatWall512s | verify | 1880.116120 | 1882.350625 | 9 |
 | sign-14 | Lynxer | Lynxer-160f | end_to_end | 102.910984 | 102.405228 | 90 |
 | sign-14 | Lynxer | Lynxer-160f | keygen | 1.546443 | 1.544167 | 90 |
 | sign-14 | Lynxer | Lynxer-160f | sign | 52.553996 | 52.289459 | 90 |
@@ -2139,22 +2191,30 @@
 | sign-29 | Tins | Tins512 | keygen | 2.265558 | 2.290541 | 5 |
 | sign-29 | Tins | Tins512 | sign | 2531.485225 | 2516.803792 | 5 |
 | sign-29 | Tins | Tins512 | verify | 2516.525150 | 2496.512084 | 5 |
-| sign-30 | TRINE | TRINE-128-Balanced | end_to_end | 7286.223175 | 7324.607250 | 5 |
-| sign-30 | TRINE | TRINE-128-Balanced | keygen | 0.993900 | 0.979458 | 5 |
-| sign-30 | TRINE | TRINE-128-Balanced | sign | 4440.799408 | 4485.110750 | 5 |
-| sign-30 | TRINE | TRINE-128-Balanced | verify | 2844.429867 | 2838.517042 | 5 |
-| sign-30 | TRINE | TRINE-128-ShortSig | end_to_end | 2912.918775 | 2982.410792 | 5 |
-| sign-30 | TRINE | TRINE-128-ShortSig | keygen | 2.749058 | 2.721208 | 5 |
-| sign-30 | TRINE | TRINE-128-ShortSig | sign | 2051.964150 | 2078.090125 | 5 |
-| sign-30 | TRINE | TRINE-128-ShortSig | verify | 858.205567 | 851.700792 | 5 |
-| sign-30 | TRINE | TRINE-256-Balanced | end_to_end | 66727.937375 | 65358.406167 | 5 |
-| sign-30 | TRINE | TRINE-256-Balanced | keygen | 5.227292 | 5.225750 | 5 |
-| sign-30 | TRINE | TRINE-256-Balanced | sign | 40663.316734 | 39538.256834 | 5 |
-| sign-30 | TRINE | TRINE-256-Balanced | verify | 26059.393350 | 24353.512083 | 5 |
-| sign-30 | TRINE | TRINE-256-ShortSig | end_to_end | 24332.597117 | 23765.527001 | 5 |
-| sign-30 | TRINE | TRINE-256-ShortSig | keygen | 17.992575 | 18.085167 | 5 |
-| sign-30 | TRINE | TRINE-256-ShortSig | sign | 17369.513667 | 16796.836208 | 5 |
-| sign-30 | TRINE | TRINE-256-ShortSig | verify | 6945.090875 | 7073.074667 | 5 |
+| sign-30 | TRINE | TRINE-128-Balanced | end_to_end | 6038.362435 | 5903.194500 | 9 |
+| sign-30 | TRINE | TRINE-128-Balanced | keygen | 0.910051 | 0.907250 | 9 |
+| sign-30 | TRINE | TRINE-128-Balanced | sign | 3641.196319 | 3623.379083 | 9 |
+| sign-30 | TRINE | TRINE-128-Balanced | verify | 2396.256065 | 2339.844917 | 9 |
+| sign-30 | TRINE | TRINE-128-ShortSig | end_to_end | 2217.219398 | 2141.043625 | 9 |
+| sign-30 | TRINE | TRINE-128-ShortSig | keygen | 2.367907 | 2.366042 | 9 |
+| sign-30 | TRINE | TRINE-128-ShortSig | sign | 1567.624704 | 1636.551292 | 9 |
+| sign-30 | TRINE | TRINE-128-ShortSig | verify | 647.226787 | 670.338667 | 9 |
+| sign-30 | TRINE | TRINE-256-Balanced | end_to_end | 36768.683509 | 34958.359917 | 9 |
+| sign-30 | TRINE | TRINE-256-Balanced | keygen | 3.689866 | 3.670750 | 9 |
+| sign-30 | TRINE | TRINE-256-Balanced | sign | 22067.494268 | 21416.357583 | 9 |
+| sign-30 | TRINE | TRINE-256-Balanced | verify | 14697.499375 | 13959.814709 | 9 |
+| sign-30 | TRINE | TRINE-256-ShortSig | end_to_end | 13393.060315 | 13146.249751 | 9 |
+| sign-30 | TRINE | TRINE-256-ShortSig | keygen | 11.642926 | 11.653125 | 9 |
+| sign-30 | TRINE | TRINE-256-ShortSig | sign | 9460.422972 | 8994.365625 | 9 |
+| sign-30 | TRINE | TRINE-256-ShortSig | verify | 3920.994417 | 4140.422709 | 9 |
+| sign-30 | TRINE | TRINE-512-Balanced | end_to_end | 720164.425604 | 724384.796375 | 6 |
+| sign-30 | TRINE | TRINE-512-Balanced | keygen | 41.448007 | 41.544979 | 6 |
+| sign-30 | TRINE | TRINE-512-Balanced | sign | 435773.753736 | 439662.391937 | 6 |
+| sign-30 | TRINE | TRINE-512-Balanced | verify | 284349.223861 | 284681.180459 | 6 |
+| sign-30 | TRINE | TRINE-512-ShortSig | end_to_end | 260973.510153 | 256951.689333 | 9 |
+| sign-30 | TRINE | TRINE-512-ShortSig | keygen | 122.061856 | 122.084791 | 9 |
+| sign-30 | TRINE | TRINE-512-ShortSig | sign | 181306.584630 | 177760.184292 | 9 |
+| sign-30 | TRINE | TRINE-512-ShortSig | verify | 79544.863667 | 79076.088792 | 9 |
 | sign-31 | TSUOV | TSUOV_128 | end_to_end | 4.911134 | 4.843791 | 90 |
 | sign-31 | TSUOV | TSUOV_128 | keygen | 1.413513 | 1.391792 | 90 |
 | sign-31 | TSUOV | TSUOV_128 | sign | 1.933294 | 1.909687 | 90 |

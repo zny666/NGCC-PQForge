@@ -20,8 +20,8 @@
     "POLARLAC-Light": {
       "replace": {
         "ntt.c": "glue/ntt.c",
-        "auxfunc.c": "glue/auxfunc.c",
-        "drng.c": "glue/drng.c"
+        "auxfunc.c": "glue/auxfunc_neon.c",
+        "drng.c": "glue/drng_neon.c"
       },
       "include_dirs": [
         "glue"
@@ -29,8 +29,8 @@
     },
     "POLARLAC-128": {
       "replace": {
-        "auxfunc.c": "glue/POLARLAC-128/auxfunc.c",
-        "drng.c": "glue/POLARLAC-128/drng.c",
+        "auxfunc.c": "glue/POLARLAC-128/auxfunc_neon.c",
+        "drng.c": "glue/POLARLAC-128/drng_neon.c",
         "ntt.c": "glue/POLARLAC-128/ntt.c"
       },
       "include_dirs": [
@@ -39,8 +39,8 @@
     },
     "POLARLAC-256": {
       "replace": {
-        "auxfunc.c": "glue/POLARLAC-256/auxfunc.c",
-        "drng.c": "glue/POLARLAC-256/drng.c",
+        "auxfunc.c": "glue/POLARLAC-256/auxfunc_neon.c",
+        "drng.c": "glue/POLARLAC-256/drng_neon.c",
         "ntt.c": "glue/POLARLAC-256/ntt.c"
       },
       "include_dirs": [
@@ -52,22 +52,34 @@
     },
     "POLARLAC-512": {
       "replace": {
-        "auxfunc.c": "glue/POLARLAC-512/auxfunc.c",
-        "drng.c": "glue/POLARLAC-512/drng.c",
-        "ntt.c": "glue/POLARLAC-512/ntt.c"
+        "auxfunc.c": "glue/POLARLAC-512/auxfunc_neon.c",
+        "drng.c": "glue/POLARLAC-512/drng_neon.c",
+        "ntt.c": "glue/POLARLAC-512/ntt.c",
+        "sample.c": "glue/POLARLAC-512/sample.c",
+        "poly.c": "glue/POLARLAC-512/poly_blocks.c",
+        "polar.c": "glue/POLARLAC-512/polar.c"
       },
       "include_dirs": [
         "glue/POLARLAC-512"
+      ],
+      "add": [
+        "asm/polarlac_ternary.S"
       ]
     },
     "POLARLAC-512-Star": {
       "replace": {
-        "auxfunc.c": "glue/POLARLAC-512-Star/auxfunc.c",
-        "drng.c": "glue/POLARLAC-512-Star/drng.c",
-        "ntt.c": "glue/POLARLAC-512-Star/ntt.c"
+        "auxfunc.c": "glue/POLARLAC-512-Star/auxfunc_neon.c",
+        "drng.c": "glue/POLARLAC-512-Star/drng_neon.c",
+        "ntt.c": "glue/POLARLAC-512-Star/ntt.c",
+        "sample.c": "glue/POLARLAC-512-Star/sample.c",
+        "polar.c": "glue/POLARLAC-512-Star/polar.c",
+        "poly.c": "glue/POLARLAC-512-Star/poly_crt_blocks.c"
       },
       "include_dirs": [
         "glue/POLARLAC-512-Star"
+      ],
+      "add": [
+        "asm/polarlac_star_ternary.S"
       ]
     }
   },

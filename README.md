@@ -38,7 +38,7 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 
 逐参数完整验证仍有待完成项：当前记录为 582 个 KAT PASS、四个官方 Phoenix-SM3 宽输出参数受限、三个 UVW 参数的完整验证待收齐。四个独立 Phoenix 实验实例使用独立名称和本地 KAT，安全等级待评估。最新逐参数证据见 [验证记录](tests/results/ngcc/verification.json)；这些状态与“可编译、可加载”的验收分别记录。
 
-**[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** 收录 114 个候选、552 个参数、2168 行实测操作统计。[AArch64 参考表](benchmarks/ngcc/aarch64/COMPARISON.md) 使用 `Reference_Implementation / reference`，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。优化结果与参考数据分别保存。Apple M4 Pro/macOS 的测量口径为单线程、未硬绑核，完整 KAT 覆盖按独立验证记录追踪。
+**[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** 收录 114 个候选、567 个参数、2228 行实测操作统计。[AArch64 参考表](benchmarks/ngcc/aarch64/COMPARISON.md) 使用 `Reference_Implementation / reference`，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。优化结果与参考数据分别保存。Apple M4 Pro/macOS 的测量口径为单线程、未硬绑核，完整 KAT 覆盖按独立验证记录追踪。
 
 Scloud+、PolarLAC、COMPASS-KEM 和 COMPASS-SIG 的最新优化已更新主表；
 COMPASS 四路摘要转置在独立复测中使 KEM 完整流程均值降低 2.26%–4.88%，
@@ -56,7 +56,7 @@ python3 tools/performance.py baseline --samples auto
 
 UVW 签名仅要求源码随仓库提供、统一接口可调用并保留现有正常流程验证；其 128/256/512 三参数已通过 native API 流程。UVW 不采集原始性能基线，也不开展性能优化，性能状态记为 `excluded`。完整 KAT 的待完成记录保持原有状态，不作为其他候选性能与优化的前置条件。
 
-TRINE-512 的 Balanced、ShortSig 两组参数暂不采集性能，保留源码与功能验证；其余 TRINE 参数已完成本轮测量。
+TRINE-512 的 Balanced、ShortSig 两组参数已完成优化性能采集，分别采用每侧 6、9 次正式样本。
 
 ## 仓库内容
 
@@ -67,3 +67,5 @@ TRINE-512 的 Balanced、ShortSig 两组参数暂不采集性能，保留源码�
 ## 许可证
 
 PQForge 自有代码采用 [Apache License 2.0](LICENSE)。随仓库提供的第三方源码保留各自作者声明；来源和授权状态见 [源码目录说明](vendor/README.md)、候选目录内的来源清单与授权说明。
+
+本次按用户要求停止额外 API、ABI、KAT 验证；Chinith Karatsuba 与 TRINE 的最终源码确认构建及模块加载成功，候选实现的完整流程性能采集已完成。既有验证记录保留，本次发布不声明完整功能验证通过。慢参数正式统计每侧 9 次；TRINE-512-Balanced 使用前两轮每侧 6 次，第三轮中止记录保留但不纳入统计。逐参数样本数见 CSV。 [本次优化结果](docs/priority-optimization.md)。

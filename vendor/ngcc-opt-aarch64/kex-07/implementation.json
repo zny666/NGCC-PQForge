@@ -24,7 +24,8 @@
       "replace": {
         "src/NEV_AKE_512_769_C/symmetrics/auxfunc.c": "glue/auxfunc.c",
         "src/NEV_AKE_512_769_C/kat_test/drng.c": "glue/drng.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-AKE-C1-c_poly.c"
       },
       "add": [],
       "include_dirs": [
@@ -38,7 +39,8 @@
       "replace": {
         "src/NEV_AKE_1024_769_C/symmetrics/auxfunc.c": "glue/auxfunc.c",
         "src/NEV_AKE_1024_769_C/kat_test/drng.c": "glue/drng.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-AKE-C2-c_poly.c"
       },
       "add": [],
       "include_dirs": [
@@ -52,7 +54,8 @@
       "replace": {
         "src/NEV_AKE_2048_769_C/symmetrics/auxfunc.c": "glue/auxfunc.c",
         "src/NEV_AKE_2048_769_C/kat_test/drng.c": "glue/drng.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-AKE-C3-c_poly.c"
       },
       "add": [],
       "include_dirs": [
@@ -66,7 +69,8 @@
       "replace": {
         "src/NEV_AKE_512_1409/symmetrics/auxfunc.c": "glue/auxfunc.c",
         "src/NEV_AKE_512_1409/kat_test/drng.c": "glue/drng.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-AKE-R1_poly.c"
       },
       "add": [],
       "include_dirs": [
@@ -80,7 +84,8 @@
       "replace": {
         "src/NEV_AKE_1024_1409/symmetrics/auxfunc.c": "glue/auxfunc.c",
         "src/NEV_AKE_1024_1409/kat_test/drng.c": "glue/drng.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-AKE-R2_poly.c"
       },
       "add": [],
       "include_dirs": [
@@ -94,7 +99,8 @@
       "replace": {
         "src/NEV_AKE_2048_1409/symmetrics/auxfunc.c": "glue/auxfunc.c",
         "src/NEV_AKE_2048_1409/kat_test/drng.c": "glue/drng.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-AKE-R3_poly.c"
       },
       "add": [],
       "include_dirs": [
@@ -108,7 +114,8 @@
       "replace": {
         "src/NEV_AKE_512_769/symmetrics/auxfunc.c": "glue/auxfunc.c",
         "src/NEV_AKE_512_769/kat_test/drng.c": "glue/drng.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-AKE-C1_poly.c"
       },
       "add": [],
       "include_dirs": [
@@ -122,7 +129,8 @@
       "replace": {
         "src/NEV_AKE_1024_769/symmetrics/auxfunc.c": "glue/auxfunc.c",
         "src/NEV_AKE_1024_769/kat_test/drng.c": "glue/drng.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-AKE-C2_poly.c"
       },
       "add": [],
       "include_dirs": [
@@ -136,7 +144,8 @@
       "replace": {
         "src/NEV_AKE_2048_769/symmetrics/auxfunc.c": "glue/auxfunc.c",
         "src/NEV_AKE_2048_769/kat_test/drng.c": "glue/drng.c",
-        "/ntt.c": "ntt_neon.c"
+        "/ntt.c": "ntt_neon.c",
+        "/poly.c": "NEV-AKE-C3_poly.c"
       },
       "add": [],
       "include_dirs": [

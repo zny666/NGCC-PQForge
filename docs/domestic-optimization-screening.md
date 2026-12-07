@@ -1,6 +1,6 @@
 # 国内团队候选的优化筛选
 
-当前按 **NEV-AKE → Chinith → PolarLAC** 推进。NEV、ZEN、BiT 已完成此前的算术优化；NEV-AKE 九组参数已采用八路 NEON 正逆 NTT，接下来检查其多项式乘法和求逆。Chinith 按实际域宽度推进 PMULL 乘法，PolarLAC 继续检查 XOF、采样、编码及打包。局部组件的稳定实测收益可独立作为采纳依据，完整流程变化分别记录。
+本次已发布 NEV-AKE、PolarLAC、CreTAKE、Chinith、GreatWall 和 TRINE 的已有优化成果；额外 API、ABI、KAT 验证按用户要求停止，Chinith Karatsuba 与 TRINE 仅做最终构建与加载检查。
 
 筛选以作者公开机构信息或提交源码的作者版权头为依据。机构归属只用于识别国内团队，不推断个人国籍；官网作者名单和源码版权头属于一手单来源证据，尚未逐人交叉核验。CreTAKE 目前仅核实了嵌入组件的国内作者信息，协议提交作者保留待核验状态。
 
@@ -52,3 +52,5 @@ Aigis-Enc+ 的正逆 NTT 组件分别降低约 64%–65% 和 57%–59%。同进�
 <a id="source-7"></a>[7] [Aigis-Enc+ 作者官网](https://aigis.team/algorithms/aigis-enc)。
 <a id="source-8"></a>[8] [PolarLAC poly.c 作者与机构头](../vendor/ngcc/kem-30/Implementations/Reference_Implementation/x86/POLARLAC-128/poly.c)。
 <a id="source-9"></a>[9] [CreTAKE 内嵌组件版权头](../vendor/ngcc/kex-03/Implementations/Reference_Implementation/Common/primitives/kem/POLARLAC-256/poly.c)；协议作者待核验。
+
+逐参数最终数据与实际验证范围见 [本次优化结果](priority-optimization.md)。
