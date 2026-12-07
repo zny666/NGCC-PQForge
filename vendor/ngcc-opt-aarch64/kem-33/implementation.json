@@ -37,7 +37,8 @@
     "qube-256": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "gf2x.c": "gf2x_neon.c"
       },
       "include_dirs": [
         "."
@@ -46,7 +47,8 @@
     "qube-384": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "gf2x.c": "gf2x_neon.c"
       },
       "include_dirs": [
         "."
@@ -55,7 +57,8 @@
     "qube-512": {
       "replace": {
         "auxfunc.c": "auxfunc_asm.c",
-        "drng.c": "drng_asm.c"
+        "drng.c": "drng_asm.c",
+        "gf2x.c": "gf2x_neon.c"
       },
       "include_dirs": [
         "."

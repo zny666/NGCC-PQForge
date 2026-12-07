@@ -30,7 +30,8 @@
       "replace": {
         "src/TRINE-256-Balanced/iccs/drng.c": "glue/TRINE-256-Balanced/drng.c",
         "src/TRINE-256-Balanced/iccs/auxfunc.c": "glue/TRINE-256-Balanced/auxfunc.c",
-        "src/TRINE-256-Balanced/matrixmod.c": "glue/TRINE-256-Balanced/matrixmod_expanded.c"
+        "src/TRINE-256-Balanced/matrixmod.c": "glue/TRINE-256-Balanced/matrixmod_expanded.c",
+        "src/TRINE-256-Balanced/matrixelim.c": "glue/TRINE-256-Balanced/matrixelim_neon.c"
       },
       "add": [],
       "include_dirs": [],
@@ -60,7 +61,8 @@
       "replace": {
         "src/TRINE-256-ShortSig/iccs/drng.c": "glue/TRINE-256-ShortSig/drng.c",
         "src/TRINE-256-ShortSig/iccs/auxfunc.c": "glue/TRINE-256-ShortSig/auxfunc.c",
-        "src/TRINE-256-ShortSig/matrixmod.c": "glue/TRINE-256-ShortSig/matrixmod_expanded.c"
+        "src/TRINE-256-ShortSig/matrixmod.c": "glue/TRINE-256-ShortSig/matrixmod_expanded.c",
+        "src/TRINE-256-ShortSig/matrixelim.c": "glue/TRINE-256-ShortSig/matrixelim_neon.c"
       },
       "add": [],
       "include_dirs": [],

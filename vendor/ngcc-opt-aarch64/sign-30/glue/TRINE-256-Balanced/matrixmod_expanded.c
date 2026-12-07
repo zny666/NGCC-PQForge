@@ -1,4 +1,9 @@
 #include "matrixmod.h"
+static int pqf_scalar_row(Fq *,int,int);
+static int pqf_scalar_back(Fq *,int,int);
+#define pmod_mat_row_echelon_ct pqf_scalar_row
+#define pmod_mat_back_substitution_ct pqf_scalar_back
+#define pmod_mat_syst_ct pqf_scalar_syst
 static void pqf_scalar_mul(Fq *, const Fq *, const Fq *, int);
 static void pqf_scalar_vec(Fq *, const Fq *, const Fq *, int);
 static void pqf_scalar_transpose_vec(Fq *, const Fq *, const Fq *, int);
@@ -342,6 +347,9 @@ int pmod_mat_back_substitution_ct(Fq *M, int M_r, int M_c)
   return 0;
 }
 
+#undef pmod_mat_row_echelon_ct
+#undef pmod_mat_back_substitution_ct
+#undef pmod_mat_syst_ct
 #undef pmod_mat_mul
 #undef pmod_mat_vec_mul
 #undef pmod_mat_transpose_vec_mul
@@ -373,17 +381,14 @@ static int pqf_overlap(const void *a, size_t an, const void *b, size_t bn)
     return x <= y ? y - x < an : x - y < bn;
 }
 
-/* Input <= 40*4092^2. Three folds give <=4098; one subtraction suffices. */
+/* Positive x<2^31: this reciprocal quotient underestimates x/q by at
+ * most one. SQDMULH handles four lanes; one subtraction is sufficient. */
 static uint32x4_t pqf_reduce4(uint32x4_t x)
 {
-    const uint32x4_t mask = vdupq_n_u32(4095);
-    const uint32x4_t q = vdupq_n_u32(4093);
-    for (unsigned i = 0; i < 3; ++i) {
-        uint32x4_t h = vshrq_n_u32(x, 12);
-        x = vaddq_u32(vandq_u32(x, mask),
-                      vaddq_u32(h, vaddq_u32(h, h)));
-    }
-    return vsubq_u32(x, vandq_u32(vcgeq_u32(x, q), q));
+    int32x4_t quotient=vqdmulhq_n_s32(vreinterpretq_s32_u32(x),2147483648ULL/4093);
+    uint32x4_t r=vmlsq_n_u32(x,vreinterpretq_u32_s32(quotient),4093);
+    uint32x4_t q=vdupq_n_u32(4093);
+    return vsubq_u32(r,vandq_u32(vcgeq_u32(r,q),q));
 }
 
 static void pqf_store8(Fq *out, uint32x4_t lo, uint32x4_t hi)
@@ -541,17 +546,14 @@ static int pqf_trine_overlap(const void *a, size_t an, const void *b, size_t bn)
     uintptr_t x = (uintptr_t)a, y = (uintptr_t)b;
     return x <= y ? y - x < an : x - y < bn;
 }
-/* At most 81 canonical products: 1,356,295,824 < UINT32_MAX.
- * Three folds using 4096 == 3 (mod 4093) leave at most 4098. */
+/* At most 81 canonical products: 1,356,295,824 < INT32_MAX.
+ * The reciprocal quotient underestimates by at most one. */
 static uint32x4_t pqf_trine_reduce(uint32x4_t x)
 {
-    uint32x4_t mask = vdupq_n_u32(4095), q = vdupq_n_u32(4093);
-    for (unsigned i = 0; i < 3; ++i) {
-        uint32x4_t h = vshrq_n_u32(x, 12);
-        x = vaddq_u32(vandq_u32(x, mask),
-                      vaddq_u32(h, vaddq_u32(h, h)));
-    }
-    return vsubq_u32(x, vandq_u32(vcgeq_u32(x, q), q));
+    int32x4_t quotient=vqdmulhq_n_s32(vreinterpretq_s32_u32(x),2147483648ULL/4093);
+    uint32x4_t r=vmlsq_n_u32(x,vreinterpretq_u32_s32(quotient),4093);
+    uint32x4_t q=vdupq_n_u32(4093);
+    return vsubq_u32(r,vandq_u32(vcgeq_u32(r,q),q));
 }
 static void pqf_trine_store(Fq *p, uint32x4_t lo, uint32x4_t hi)
 {
@@ -720,6 +722,94 @@ void pmod_mat_linear_combination(Fq *out, const Fq *a, const Fq *v,
 #endif
     pqf_scalar_combination(out, a, v, count, n);
 }
+/* Canonical 4093-field row operations; products are below INT32_MAX. */
+#if defined(__aarch64__) && TRINE_q == 4093
+static uint16x8_t pqf_row_product(uint16x8_t a, uint16x8_t b)
+{
+    uint32x4_t lo=pqf_trine_reduce(vmull_u16(vget_low_u16(a),vget_low_u16(b)));
+    uint32x4_t hi=pqf_trine_reduce(vmull_u16(vget_high_u16(a),vget_high_u16(b)));
+    return vcombine_u16(vmovn_u32(lo),vmovn_u32(hi));
+}
+static void pqf_row_scale(Fq *a, int n, Fq factor)
+{
+    int c=0; uint16x8_t f=vdupq_n_u16(factor);
+    for(;c+8<=n;c+=8)
+        vst1q_u16(a+c,pqf_row_product(vld1q_u16(a+c),f));
+    for(;c<n;++c)a[c]=(uint32_t)a[c]*factor%4093;
+}
+static void pqf_row_sub(Fq *a,const Fq *b,int n,Fq factor)
+{
+    int c=0; uint16x8_t f=vdupq_n_u16(factor),q=vdupq_n_u16(4093);
+    for(;c+8<=n;c+=8) {
+        uint16x8_t x=vld1q_u16(a+c),y=pqf_row_product(vld1q_u16(b+c),f);
+        uint16x8_t d=vsubq_u16(x,y);
+        vst1q_u16(a+c,vaddq_u16(d,vandq_u16(vcltq_u16(x,y),q)));
+    }
+    for(;c<n;++c) {
+        int d=a[c]-(uint32_t)b[c]*factor%4093;
+        a[c]=(Fq)(d+4093*(d<0));
+    }
+}
+static void pqf_row_add_mask(Fq *a,const Fq *b,int n,unsigned zero)
+{
+    int c=0; uint16x8_t m=vdupq_n_u16((uint16_t)-(int)zero),q=vdupq_n_u16(4093);
+    for(;c+8<=n;c+=8) {
+        uint16x8_t x=vaddq_u16(vld1q_u16(a+c),vandq_u16(vld1q_u16(b+c),m));
+        vst1q_u16(a+c,vsubq_u16(x,vandq_u16(vcgeq_u16(x,q),q)));
+    }
+    for(;c<n;++c) {
+        unsigned x=a[c]+b[c]*zero;
+        a[c]=x-4093*(x>=4093);
+    }
+}
+#endif
+
+int pmod_mat_row_echelon_ct(Fq *M,int rows,int cols)
+{
+#if defined(__aarch64__) && TRINE_q == 4093
+    if(rows>0 && rows<=81 && cols>=rows && cols<=6561 &&
+       pqf_trine_canonical(M,(size_t)rows*cols)) {
+        for(int r=0;r<rows;++r) {
+            Fq *pivot=M+r*cols;
+            for(int r2=r+1;r2<rows;++r2)
+                pqf_row_add_mask(pivot+r,M+r2*cols+r,cols-r,pivot[r]==0);
+            if(pivot[r]==0)return -1;
+            pqf_row_scale(pivot+r,cols-r,GF_inv(pivot[r]));
+            for(int r2=r+1;r2<rows;++r2) {
+                Fq *target=M+r2*cols;
+                pqf_row_sub(target+r,pivot+r,cols-r,target[r]);
+            }
+        }
+        return 0;
+    }
+#endif
+    return pqf_scalar_row(M,rows,cols);
+}
+int pmod_mat_back_substitution_ct(Fq *M,int rows,int cols)
+{
+#if defined(__aarch64__) && TRINE_q == 4093
+    if(rows>0 && rows<=81 && cols>=rows && cols<=6561 &&
+       pqf_trine_canonical(M,(size_t)rows*cols)) {
+        for(int r=rows-1;r>=0;--r) {
+            const Fq *pivot=M+r*cols;
+            for(int r2=0;r2<r;++r2) {
+                Fq *target=M+r2*cols; Fq factor=target[r];
+                int d=target[r]-(uint32_t)pivot[r]*factor%4093;
+                target[r]=(Fq)(d+4093*(d<0));
+                pqf_row_sub(target+rows,pivot+rows,cols-rows,factor);
+            }
+        }
+        return 0;
+    }
+#endif
+    return pqf_scalar_back(M,rows,cols);
+}
+int pmod_mat_syst_ct(Fq *M,int rows,int cols)
+{
+    if(pmod_mat_row_echelon_ct(M,rows,cols)<0)return -1;
+    return pmod_mat_back_substitution_ct(M,rows,cols);
+}
+
 void pmod_mat_diag_scale(Fq *out, const Fq *left, const Fq *a,
                          const Fq *right, int n)
 {
@@ -731,10 +821,8 @@ void pmod_mat_diag_scale(Fq *out, const Fq *left, const Fq *a,
             int c = 0; uint16x4_t l = vdup_n_u16(left[r]);
             for (; c + 8 <= n; c += 8) {
                 uint16x8_t x = vld1q_u16(a + r*n+c), y = vld1q_u16(right+c);
-                uint16x4_t lo = vmovn_u32(pqf_trine_reduce(vmull_u16(vget_low_u16(x), l)));
-                uint16x4_t hi = vmovn_u32(pqf_trine_reduce(vmull_u16(vget_high_u16(x), l)));
-                pqf_trine_store(tmp + r*n+c, vmull_u16(lo, vget_low_u16(y)),
-                                 vmull_u16(hi, vget_high_u16(y)));
+                uint16x8_t scaled=pqf_row_product(x,vcombine_u16(l,l));
+                vst1q_u16(tmp+r*n+c,pqf_row_product(scaled,y));
             }
             for (; c < n; ++c)
                 tmp[r*n+c] = GF_mul(GF_mul(left[r], a[r*n+c]), right[c]);
@@ -773,3 +861,6 @@ void pqf_trine_transpose_component(void *p){pqf_trine_component(p,2);}
 void pqf_trine_combination_component(void *p){pqf_trine_component(p,3);}
 void pqf_trine_rect_component(void *p){pqf_trine_component(p,4);}
 void pqf_trine_diag_component(void *p){pqf_trine_component(p,5);}
+
+void pqf_trine_row_scale(Fq *a,int n,Fq f){pqf_row_scale(a,n,f);}
+void pqf_trine_row_sub(Fq *a,const Fq *b,int n,Fq f){pqf_row_sub(a,b,n,f);}

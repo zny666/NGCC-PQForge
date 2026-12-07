@@ -52,6 +52,9 @@
       ],
       "defines": [
         "-DNGCC_PIKE_LEVEL=3"
+      ],
+      "add": [
+        "asm/mont3.S"
       ]
     }
   }

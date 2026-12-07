@@ -1,5 +1,7 @@
 # TRINE（sign-30）优化说明
 
+[English](README-en.md)
+
 本目录说明当前 AArch64 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-30/implementation.json) 定义；单线程性能在 Apple M4 Pro/macOS 上采集。
 
 ## 优化方法
@@ -27,7 +29,7 @@
 
 ## 性能数据
 
-[最终性能表](../../COMPARISON.md)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms；cycle 为按假定 4.5 GHz 估算的周期数。
+[最终性能表](../../comparison.csv)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms；cycle 为按假定 4.5 GHz 估算的周期数。
 
 ## 采用结果与验证范围
 
@@ -89,3 +91,23 @@
 - `/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/trine-deep-matrix-r272/full-publication-evidence-08803cc0fb7b353716165060e6c33463c1c3ae5eb1ab083394c903a05c2af53e.json`
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
+
+
+## 当前采用实现的进一步优化
+
+在既有 NEON 矩阵计算基础上，规范域乘积与至多 81 项点积采用 SQDMULH 倒数乘法和一次掩码减法约减，输入上界低于 2³¹，商最多少一。常数时间行操作使用 NEON 缩放、掩码加法与乘减；秩、逆矩阵和左右核向量实际使用的变时 RREF 接入同一行内核，保留原有主元搜索、交换次序与零因子分支。非规范输入沿用原标量语义。对角缩放同步减少约减步骤。
+
+| 参数 | 端到端均值提升 | 中位数提升 | 每侧样本数 |
+| --- | ---: | ---: | ---: |
+| TRINE-256-Balanced | 1.056× | 1.050× | 9 |
+| TRINE-256-ShortSig | 1.050× | 1.090× | 9 |
+
+源码：[glue/TRINE-256-Balanced/matrixmod_expanded.c](../../../../vendor/ngcc-opt-aarch64/sign-30/glue/TRINE-256-Balanced/matrixmod_expanded.c) · [glue/TRINE-256-Balanced/matrixelim_neon.c](../../../../vendor/ngcc-opt-aarch64/sign-30/glue/TRINE-256-Balanced/matrixelim_neon.c) · [glue/TRINE-256-ShortSig/matrixmod_expanded.c](../../../../vendor/ngcc-opt-aarch64/sign-30/glue/TRINE-256-ShortSig/matrixmod_expanded.c) · [glue/TRINE-256-ShortSig/matrixelim_neon.c](../../../../vendor/ngcc-opt-aarch64/sign-30/glue/TRINE-256-ShortSig/matrixelim_neon.c)。
+
+采用参数共通过 2,472 例算术对照及 3,576 例 ASan/UBSan 保护页检查，覆盖行长向量边界、零主元、奇异/秩亏矩阵、非规范输入及核向量/逆矩阵输出。倒数约减另通过全部规范域乘积与 2³¹ 以下全部商边界，共 18,863,620 个向量 lane 对照。
+
+倍数相对本轮开始时已发布的 AArch64 实现。Apple M4 Pro/macOS，单线程、未绑核；每侧三批交替顺序执行，正式测量串行，消息 56 字节。端到端为同一样本三项 API 耗时之和。µs 数据和按 4.5 GHz 估算的 cycle 已直接更新最终 CSV。
+
+完整 API 配对对照 24 例通过，比较输出字节、长度、状态与 DRNG；2 组完整 KAT 通过。
+
+完整证据位于 `/Users/bytedance/Library/Caches/pqforge-arm-optimization/qube-pike-trine`：`final/sign-30/<parameter>/receipt.json`、`optimized/sign-30/sign-30.build.json`、`baseline.json`、`api-diff.json`、`kat.json`。源码、模块、KAT 与原始样本均绑定 SHA-256。
