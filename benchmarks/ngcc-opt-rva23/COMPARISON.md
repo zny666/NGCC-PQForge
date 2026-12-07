@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 32 个候选、126 个参数、490 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 33 个候选、134 个参数、522 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -375,22 +375,22 @@
 | kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | encaps | 111.640962 | 110.982104 | 90 |
 | kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | end_to_end | 319.380499 | 317.400187 | 90 |
 | kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | keygen | 96.117209 | 95.579459 | 90 |
-| kem-36 | TRIKE | TRIKE-2 | decaps | 98.531980 | 98.461562 | 90 |
-| kem-36 | TRIKE | TRIKE-2 | encaps | 1.650452 | 1.645417 | 90 |
-| kem-36 | TRIKE | TRIKE-2 | end_to_end | 105.725435 | 105.663459 | 90 |
-| kem-36 | TRIKE | TRIKE-2 | keygen | 5.543003 | 5.501709 | 90 |
-| kem-36 | TRIKE | TRIKE-5 | decaps | 238.800800 | 238.985521 | 90 |
-| kem-36 | TRIKE | TRIKE-5 | encaps | 5.138485 | 5.181333 | 90 |
-| kem-36 | TRIKE | TRIKE-5 | end_to_end | 270.295887 | 270.414437 | 90 |
-| kem-36 | TRIKE | TRIKE-5 | keygen | 26.356602 | 26.703771 | 90 |
-| kem-36 | TRIKE | TRIKE-7 | decaps | 1179.379408 | 1179.626147 | 90 |
-| kem-36 | TRIKE | TRIKE-7 | encaps | 8.329030 | 8.348042 | 90 |
-| kem-36 | TRIKE | TRIKE-7 | end_to_end | 1222.387272 | 1222.641001 | 90 |
-| kem-36 | TRIKE | TRIKE-7 | keygen | 34.678835 | 34.676959 | 90 |
-| kem-36 | TRIKE | TRIKE-9 | decaps | 2046.809769 | 2047.154709 | 90 |
-| kem-36 | TRIKE | TRIKE-9 | encaps | 15.930870 | 15.869897 | 90 |
-| kem-36 | TRIKE | TRIKE-9 | end_to_end | 2147.114146 | 2147.551627 | 90 |
-| kem-36 | TRIKE | TRIKE-9 | keygen | 84.373507 | 84.391813 | 90 |
+| kem-36 | TRIKE | TRIKE-2 | decaps | 3.492948 | 3.487563 | 90 |
+| kem-36 | TRIKE | TRIKE-2 | encaps | 1.649585 | 1.648458 | 90 |
+| kem-36 | TRIKE | TRIKE-2 | end_to_end | 10.920268 | 10.855583 | 90 |
+| kem-36 | TRIKE | TRIKE-2 | keygen | 5.777734 | 5.729542 | 90 |
+| kem-36 | TRIKE | TRIKE-5 | decaps | 18.508091 | 17.627166 | 90 |
+| kem-36 | TRIKE | TRIKE-5 | encaps | 5.118754 | 5.127271 | 90 |
+| kem-36 | TRIKE | TRIKE-5 | end_to_end | 49.798667 | 49.400626 | 90 |
+| kem-36 | TRIKE | TRIKE-5 | keygen | 26.171822 | 26.530541 | 90 |
+| kem-36 | TRIKE | TRIKE-7 | decaps | 43.042511 | 43.101958 | 90 |
+| kem-36 | TRIKE | TRIKE-7 | encaps | 8.255704 | 8.277812 | 90 |
+| kem-36 | TRIKE | TRIKE-7 | end_to_end | 86.168536 | 86.644855 | 90 |
+| kem-36 | TRIKE | TRIKE-7 | keygen | 34.870321 | 35.256042 | 90 |
+| kem-36 | TRIKE | TRIKE-9 | decaps | 95.701325 | 95.806875 | 90 |
+| kem-36 | TRIKE | TRIKE-9 | encaps | 15.894500 | 15.968646 | 90 |
+| kem-36 | TRIKE | TRIKE-9 | end_to_end | 196.439798 | 197.871938 | 90 |
+| kem-36 | TRIKE | TRIKE-9 | keygen | 84.843973 | 86.065334 | 90 |
 | kem-37 | TriQ-KEM | TriQ-KEM-128 | decaps | 2.149231 | 2.148042 | 90 |
 | kem-37 | TriQ-KEM | TriQ-KEM-128 | encaps | 1.001128 | 1.001125 | 90 |
 | kem-37 | TriQ-KEM | TriQ-KEM-128 | end_to_end | 3.781905 | 3.779146 | 90 |
@@ -501,6 +501,38 @@
 | sign-06 | COMPASS-SIG | COMPASS-SIG-512 | keygen | 1.573143 | 1.596479 | 90 |
 | sign-06 | COMPASS-SIG | COMPASS-SIG-512 | sign | 3.507666 | 3.196000 | 90 |
 | sign-06 | COMPASS-SIG | COMPASS-SIG-512 | verify | 1.534770 | 1.560917 | 90 |
+| sign-12 | Galas | Galas-160F | end_to_end | 395.819797 | 396.044417 | 15 |
+| sign-12 | Galas | Galas-160F | keygen | 3.207656 | 3.198083 | 15 |
+| sign-12 | Galas | Galas-160F | sign | 229.385314 | 229.675167 | 15 |
+| sign-12 | Galas | Galas-160F | verify | 163.226828 | 163.166375 | 15 |
+| sign-12 | Galas | Galas-160S | end_to_end | 1228.126448 | 1208.416542 | 15 |
+| sign-12 | Galas | Galas-160S | keygen | 3.218142 | 3.208542 | 15 |
+| sign-12 | Galas | Galas-160S | sign | 681.007750 | 662.034750 | 15 |
+| sign-12 | Galas | Galas-160S | verify | 543.900556 | 543.663667 | 15 |
+| sign-12 | Galas | Galas-256F | end_to_end | 1255.681334 | 1216.402459 | 15 |
+| sign-12 | Galas | Galas-256F | keygen | 7.050392 | 7.036833 | 15 |
+| sign-12 | Galas | Galas-256F | sign | 771.338981 | 733.201625 | 15 |
+| sign-12 | Galas | Galas-256F | verify | 477.291961 | 477.686584 | 15 |
+| sign-12 | Galas | Galas-256S | end_to_end | 7446.231151 | 7426.519880 | 15 |
+| sign-12 | Galas | Galas-256S | keygen | 7.062622 | 7.058833 | 15 |
+| sign-12 | Galas | Galas-256S | sign | 3835.776771 | 3818.367461 | 15 |
+| sign-12 | Galas | Galas-256S | verify | 3603.391757 | 3602.503960 | 15 |
+| sign-12 | Galas | Galas-384F | end_to_end | 4002.592993 | 4004.203044 | 15 |
+| sign-12 | Galas | Galas-384F | keygen | 14.980058 | 14.974167 | 15 |
+| sign-12 | Galas | Galas-384F | sign | 2313.900932 | 2313.494042 | 15 |
+| sign-12 | Galas | Galas-384F | verify | 1673.712004 | 1673.739417 | 15 |
+| sign-12 | Galas | Galas-384S | end_to_end | 17045.436453 | 17044.707591 | 15 |
+| sign-12 | Galas | Galas-384S | keygen | 14.968853 | 14.974417 | 15 |
+| sign-12 | Galas | Galas-384S | sign | 8866.676993 | 8865.129712 | 15 |
+| sign-12 | Galas | Galas-384S | verify | 8163.790607 | 8162.240879 | 15 |
+| sign-12 | Galas | Galas-512F | end_to_end | 8646.186718 | 8643.745337 | 15 |
+| sign-12 | Galas | Galas-512F | keygen | 26.204447 | 26.198167 | 15 |
+| sign-12 | Galas | Galas-512F | sign | 5142.042869 | 5140.391377 | 15 |
+| sign-12 | Galas | Galas-512F | verify | 3477.939401 | 3477.802752 | 15 |
+| sign-12 | Galas | Galas-512S | end_to_end | 33787.511280 | 33781.426976 | 15 |
+| sign-12 | Galas | Galas-512S | keygen | 26.168664 | 26.149625 | 15 |
+| sign-12 | Galas | Galas-512S | sign | 17765.382400 | 17751.139675 | 15 |
+| sign-12 | Galas | Galas-512S | verify | 15995.960216 | 15989.022507 | 15 |
 | sign-31 | TSUOV | TSUOV_128 | end_to_end | 17.021769 | 16.831603 | 24 |
 | sign-31 | TSUOV | TSUOV_128 | keygen | 3.937990 | 3.881063 | 24 |
 | sign-31 | TSUOV | TSUOV_128 | sign | 7.595715 | 7.525000 | 24 |
