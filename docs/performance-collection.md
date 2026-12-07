@@ -45,6 +45,8 @@ macOS 采集使用临时 `caffeinate -i` 阻止空闲睡眠。强制睡眠通过
 
 ## 当前数据与统计
 
+[三平台 Overview](../benchmarks/overview.md) 和 [Overview CSV](../benchmarks/overview.csv) 按候选、参数、接口与操作对齐原始参考均值及当前采用优化均值，单位 µs。前 7 列标识后为 ARM、RVA23、x86_64 各 3 列：baseline_us、best_us、speedup。倍数为同平台参考均值除以采用优化均值；未测量值留空。正式算法采集的硬件 cycles 字段为 null。
+
 [参考表](../benchmarks/ngcc/aarch64/COMPARISON.md) 保留 589 个参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。成功操作统计为 1,698 行，CSV 加上未测量状态共 1,707 行。
 
 [AArch64 优化完整 CSV](../benchmarks/ngcc-opt-aarch64/comparison.csv) 收录 114 个候选、567 个参数、2228 行实测操作统计；部分长耗时档位采用 5 个样本 × 1 个批次，样本数按实测记录保留。
