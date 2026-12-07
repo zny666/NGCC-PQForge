@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "hash-13",
+  "parameters": [
+    "JuziHash-512",
+    "JuziHash-1024"
+  ],
+  "assembly": [
+    "asm/juzi.S"
+  ],
+  "required_features": [
+    "v"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "JuziHash-512": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "juzi512_rvv.c"
+      }
+    },
+    "JuziHash-1024": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "juzi1024_rvv.c"
+      }
+    }
+  }
+}

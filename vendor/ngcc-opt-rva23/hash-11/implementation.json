@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "hash-11",
+  "parameters": [
+    "Garnet_512_Cap1024"
+  ],
+  "assembly": [
+    "asm/garnet.S"
+  ],
+  "required_features": [
+    "v",
+    "zvkned"
+  ],
+  "default": {
+    "replace": {
+      "/Garnet_512.c": "garnet512cap1024_rvv.c"
+    }
+  }
+}

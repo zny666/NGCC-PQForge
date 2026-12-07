@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "sign-21",
+  "parameters": [
+    "ReSolveD-alpha-160f",
+    "ReSolveD-alpha-160s",
+    "ReSolveD-alpha-256f",
+    "ReSolveD-alpha-256s",
+    "ReSolveD-alpha-384f",
+    "ReSolveD-alpha-384s",
+    "ReSolveD-alpha-512f",
+    "ReSolveD-alpha-512s"
+  ],
+  "assembly": [
+    "asm/aes.S"
+  ],
+  "required_features": [
+    "v",
+    "zvkned"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "ReSolveD-alpha-160f": {
+      "replace": {
+        "/enc.c": "enc_ReSolveD-alpha-160f_rvv.c"
+      }
+    },
+    "ReSolveD-alpha-160s": {
+      "replace": {
+        "/enc.c": "enc_ReSolveD-alpha-160s_rvv.c"
+      }
+    },
+    "ReSolveD-alpha-256f": {
+      "replace": {
+        "/enc.c": "enc_ReSolveD-alpha-256f_rvv.c"
+      }
+    },
+    "ReSolveD-alpha-256s": {
+      "replace": {
+        "/enc.c": "enc_ReSolveD-alpha-256s_rvv.c"
+      }
+    },
+    "ReSolveD-alpha-384f": {
+      "replace": {
+        "/enc.c": "enc_ReSolveD-alpha-384f_rvv.c"
+      }
+    },
+    "ReSolveD-alpha-384s": {
+      "replace": {
+        "/enc.c": "enc_ReSolveD-alpha-384s_rvv.c"
+      }
+    },
+    "ReSolveD-alpha-512f": {
+      "replace": {
+        "/enc.c": "enc_ReSolveD-alpha-512f_rvv.c"
+      }
+    },
+    "ReSolveD-alpha-512s": {
+      "replace": {
+        "/enc.c": "enc_ReSolveD-alpha-512s_rvv.c"
+      }
+    }
+  }
+}

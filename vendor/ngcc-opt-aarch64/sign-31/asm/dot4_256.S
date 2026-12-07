@@ -9,8 +9,8 @@
 #if !defined(__APPLE__)
     .type DOT4, %function
 #endif
-// TSUOV256 uses 128-byte padded planes. x0..x3 inputs, x4 length,
-// x5 nonoverlapping four-word output. Unsigned sums retain uint32 wrap.
+// x0..x3: a0, a1, b0, b1; x4: byte length; x5: four uint32 sums.
+// Input planes may alias each other. Output must not overlap the inputs.
 DOT4:
     movi v16.4s, #0
     movi v17.4s, #0
@@ -23,22 +23,10 @@ DOT4:
     ld1 {v1.16b}, [x1], #16
     ld1 {v2.16b}, [x2], #16
     ld1 {v3.16b}, [x3], #16
-    umull v4.8h, v0.8b, v2.8b
-    umull v5.8h, v1.8b, v3.8b
-    umull v6.8h, v0.8b, v3.8b
-    umull v7.8h, v1.8b, v2.8b
-    uadalp v16.4s, v4.8h
-    uadalp v17.4s, v5.8h
-    uadalp v18.4s, v6.8h
-    uadalp v19.4s, v7.8h
-    umull2 v4.8h, v0.16b, v2.16b
-    umull2 v5.8h, v1.16b, v3.16b
-    umull2 v6.8h, v0.16b, v3.16b
-    umull2 v7.8h, v1.16b, v2.16b
-    uadalp v16.4s, v4.8h
-    uadalp v17.4s, v5.8h
-    uadalp v18.4s, v6.8h
-    uadalp v19.4s, v7.8h
+    udot v16.4s, v0.16b, v2.16b
+    udot v17.4s, v1.16b, v3.16b
+    udot v18.4s, v0.16b, v3.16b
+    udot v19.4s, v1.16b, v2.16b
     sub x4, x4, #16
     cmp x4, #16
     b.hs 1b

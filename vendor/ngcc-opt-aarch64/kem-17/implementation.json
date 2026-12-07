@@ -38,10 +38,12 @@
     },
     "hep-qc-5": {
       "replace": {
+        "../../common/gf2x.c": "gf2x_pmull.c",
         "../../common/symmetric.c": "glue/hep-qc-5/symmetric.c",
         "../api/drng.c": "glue/hep-qc-5/drng.c",
         "../api/auxfunc.c": "glue/hep-qc-5/auxfunc.c",
-        "../../common/code.c": "glue/hep-qc-5/code.c"
+        "../../common/code.c": "glue/hep-qc-5/code.c",
+        "../../common/vector.c": "vector_tiled.c"
       },
       "add": [],
       "include_dirs": [],
@@ -49,10 +51,12 @@
     },
     "hep-qc-7": {
       "replace": {
+        "../../common/gf2x.c": "gf2x_pmull.c",
         "../../common/symmetric.c": "glue/hep-qc-7/symmetric.c",
         "../api/drng.c": "glue/hep-qc-7/drng.c",
         "../api/auxfunc.c": "glue/hep-qc-7/auxfunc.c",
-        "../../common/code.c": "glue/hep-qc-7/code.c"
+        "../../common/code.c": "glue/hep-qc-7/code.c",
+        "../../common/vector.c": "vector_tiled.c"
       },
       "add": [],
       "include_dirs": [],

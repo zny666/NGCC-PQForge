@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "sign-10",
+  "parameters": [
+    "Facto-DSA-128",
+    "Facto-DSA-256",
+    "Facto-DSA-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "Facto-DSA-128": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Facto-DSA-128_rvv.c",
+        "/drng.c": "drng_Facto-DSA-128_rvv.c",
+        "/SIG_AlgorithmInstance.c": "SIG_Facto-DSA-128_rvv.c"
+      }
+    },
+    "Facto-DSA-256": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Facto-DSA-256_rvv.c",
+        "/drng.c": "drng_Facto-DSA-256_rvv.c",
+        "/SIG_AlgorithmInstance.c": "SIG_Facto-DSA-256_rvv.c"
+      }
+    },
+    "Facto-DSA-512": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Facto-DSA-512_rvv.c",
+        "/drng.c": "drng_Facto-DSA-512_rvv.c",
+        "/SIG_AlgorithmInstance.c": "SIG_Facto-DSA-512_rvv.c"
+      }
+    }
+  }
+}
