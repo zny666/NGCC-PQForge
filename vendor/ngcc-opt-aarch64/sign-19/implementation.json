@@ -40,12 +40,17 @@
         "../api/auxfunc.c": "glue/Phoenix-SHAKE-128f/auxfunc.c",
         "hash_shake.c": "glue/phoenix-shake/hash.c",
         "fips202.c": "glue/phoenix-shake/fips202.c",
-        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c"
       },
       "add": [
-        "asm/keccak.S"
+        "asm/keccak.S",
+        "glue/batch.c"
       ],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": [
         "-DPQF_PHOENIX_NO_CONTEXT_RESEED"
       ]
@@ -56,12 +61,17 @@
         "../api/auxfunc.c": "glue/Phoenix-SHAKE-128s/auxfunc.c",
         "hash_shake.c": "glue/phoenix-shake/hash.c",
         "fips202.c": "glue/phoenix-shake/fips202.c",
-        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c"
       },
       "add": [
-        "asm/keccak.S"
+        "asm/keccak.S",
+        "glue/batch.c"
       ],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SHAKE-192f": {
@@ -70,12 +80,17 @@
         "../api/auxfunc.c": "glue/Phoenix-SHAKE-192f/auxfunc.c",
         "hash_shake.c": "glue/phoenix-shake/hash.c",
         "fips202.c": "glue/phoenix-shake/fips202.c",
-        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c"
       },
       "add": [
-        "asm/keccak.S"
+        "asm/keccak.S",
+        "glue/batch.c"
       ],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SHAKE-192s": {
@@ -84,12 +99,17 @@
         "../api/auxfunc.c": "glue/Phoenix-SHAKE-192s/auxfunc.c",
         "hash_shake.c": "glue/phoenix-shake/hash.c",
         "fips202.c": "glue/phoenix-shake/fips202.c",
-        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c"
       },
       "add": [
-        "asm/keccak.S"
+        "asm/keccak.S",
+        "glue/batch.c"
       ],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SHAKE-256f": {
@@ -98,12 +118,17 @@
         "../api/auxfunc.c": "glue/Phoenix-SHAKE-256f/auxfunc.c",
         "hash_shake.c": "glue/phoenix-shake/hash.c",
         "fips202.c": "glue/phoenix-shake/fips202.c",
-        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c"
       },
       "add": [
-        "asm/keccak.S"
+        "asm/keccak.S",
+        "glue/batch.c"
       ],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SHAKE-256s": {
@@ -112,12 +137,17 @@
         "../api/auxfunc.c": "glue/Phoenix-SHAKE-256s/auxfunc.c",
         "hash_shake.c": "glue/phoenix-shake/hash.c",
         "fips202.c": "glue/phoenix-shake/fips202.c",
-        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c"
       },
       "add": [
-        "asm/keccak.S"
+        "asm/keccak.S",
+        "glue/batch.c"
       ],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SHAKE-384f": {
@@ -126,94 +156,162 @@
         "../api/auxfunc.c": "glue/Phoenix-SHAKE-384f/auxfunc.c",
         "hash_shake.c": "glue/phoenix-shake/hash.c",
         "fips202.c": "glue/phoenix-shake/fips202.c",
-        "thash_shake_simple.c": "glue/phoenix-shake/thash.c"
+        "thash_shake_simple.c": "glue/phoenix-shake/thash.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c"
       },
       "add": [
-        "asm/keccak.S"
+        "asm/keccak.S",
+        "glue/batch.c"
       ],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SHAKE-384s": {
       "replace": {
         "../api/drng.c": "glue/Phoenix-SHAKE-384s/drng.c",
-        "../api/auxfunc.c": "glue/Phoenix-SHAKE-384s/auxfunc.c"
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-384s/auxfunc.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c"
       },
-      "add": [],
-      "include_dirs": [],
+      "add": [
+        "glue/batch.c",
+        "asm/keccak.S"
+      ],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SHAKE-512f": {
       "replace": {
         "../api/drng.c": "glue/Phoenix-SHAKE-512f/drng.c",
-        "../api/auxfunc.c": "glue/Phoenix-SHAKE-512f/auxfunc.c"
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-512f/auxfunc.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c"
       },
-      "add": [],
-      "include_dirs": [],
+      "add": [
+        "glue/batch.c",
+        "asm/keccak.S"
+      ],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SHAKE-512s": {
       "replace": {
         "../api/drng.c": "glue/Phoenix-SHAKE-512s/drng.c",
-        "../api/auxfunc.c": "glue/Phoenix-SHAKE-512s/auxfunc.c"
+        "../api/auxfunc.c": "glue/Phoenix-SHAKE-512s/auxfunc.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c"
       },
-      "add": [],
-      "include_dirs": [],
+      "add": [
+        "glue/batch.c",
+        "asm/keccak.S"
+      ],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SM3-128f": {
       "replace": {
         "src/Phoenix-SM3-128f/drng.c": "glue/Phoenix-SM3-128f/drng.c",
         "src/Phoenix-SM3-128f/auxfunc.c": "glue/Phoenix-SM3-128f/auxfunc.c",
-        "src/Phoenix-SM3-128f/sm3_drng.c": "glue/Phoenix-SM3-128f/sm3_drng.c"
+        "src/Phoenix-SM3-128f/sm3_drng.c": "glue/Phoenix-SM3-128f/sm3_drng.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c",
+        "sm3_drng.c": "glue/Phoenix-SM3-128f/sm3_drng.c"
       },
-      "add": [],
-      "include_dirs": [],
+      "add": [
+        "glue/batch.c"
+      ],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SM3-128s": {
       "replace": {
         "src/Phoenix-SM3-128s/drng.c": "glue/Phoenix-SM3-128s/drng.c",
-        "src/Phoenix-SM3-128s/auxfunc.c": "glue/Phoenix-SM3-128s/auxfunc.c"
+        "src/Phoenix-SM3-128s/auxfunc.c": "glue/Phoenix-SM3-128s/auxfunc.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c",
+        "sm3_drng.c": "glue/Phoenix-SM3-128f/sm3_drng.c"
       },
-      "add": [],
-      "include_dirs": [],
+      "add": [
+        "glue/batch.c"
+      ],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SM3-192f": {
       "replace": {
         "src/Phoenix-SM3-192f/drng.c": "glue/Phoenix-SM3-192f/drng.c",
-        "src/Phoenix-SM3-192f/auxfunc.c": "glue/Phoenix-SM3-192f/auxfunc.c"
+        "src/Phoenix-SM3-192f/auxfunc.c": "glue/Phoenix-SM3-192f/auxfunc.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c",
+        "sm3_drng.c": "glue/Phoenix-SM3-128f/sm3_drng.c"
       },
-      "add": [],
-      "include_dirs": [],
+      "add": [
+        "glue/batch.c"
+      ],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SM3-192s": {
       "replace": {
         "src/Phoenix-SM3-192s/drng.c": "glue/Phoenix-SM3-192s/drng.c",
-        "src/Phoenix-SM3-192s/auxfunc.c": "glue/Phoenix-SM3-192s/auxfunc.c"
+        "src/Phoenix-SM3-192s/auxfunc.c": "glue/Phoenix-SM3-192s/auxfunc.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c",
+        "sm3_drng.c": "glue/Phoenix-SM3-128f/sm3_drng.c"
       },
-      "add": [],
-      "include_dirs": [],
+      "add": [
+        "glue/batch.c"
+      ],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SM3-256f": {
       "replace": {
         "src/Phoenix-SM3-256f/drng.c": "glue/Phoenix-SM3-256f/drng.c",
-        "src/Phoenix-SM3-256f/auxfunc.c": "glue/Phoenix-SM3-256f/auxfunc.c"
+        "src/Phoenix-SM3-256f/auxfunc.c": "glue/Phoenix-SM3-256f/auxfunc.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c",
+        "sm3_drng.c": "glue/Phoenix-SM3-128f/sm3_drng.c"
       },
-      "add": [],
-      "include_dirs": [],
+      "add": [
+        "glue/batch.c"
+      ],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SM3-256s": {
       "replace": {
         "src/Phoenix-SM3-256s/drng.c": "glue/Phoenix-SM3-256s/drng.c",
-        "src/Phoenix-SM3-256s/auxfunc.c": "glue/Phoenix-SM3-256s/auxfunc.c"
+        "src/Phoenix-SM3-256s/auxfunc.c": "glue/Phoenix-SM3-256s/auxfunc.c",
+        "octopus.c": "glue/octopus.c",
+        "gwotsx1.c": "glue/gwotsx1.c",
+        "sm3_drng.c": "glue/Phoenix-SM3-128f/sm3_drng.c"
       },
-      "add": [],
-      "include_dirs": [],
+      "add": [
+        "glue/batch.c"
+      ],
+      "include_dirs": [
+        "glue"
+      ],
       "defines": []
     },
     "Phoenix-SM3-384f": {

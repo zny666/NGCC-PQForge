@@ -1,52 +1,69 @@
-# Phoenix（sign-19）优化说明
+# Phoenix（sign-19）端到端优化证据
 
-本目录说明当前 AArch64 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-19/implementation.json) 定义；单线程性能在 Apple M4 Pro/macOS 上采集。
+[English](README-en.md)
 
-## 优化方法
+本轮基线为任务开始时已采用的 AArch64 优化实现，先冻结、构建，再修改候选。正式范围是 SHAKE-128/192/256/384/512 的 f/s 与 SM3-128/192/256 的 f/s，共 16 项。目标是每项 `keygen + sign + verify` 的端到端 WALL 均值和中位数均达到基线的 1.5 倍加速。
 
-SHAKE 路径为固定节点长度的 PRF 与 thash 提供专用 Keccak 入口，向量吸收完整块并精确读取尾部；不同参数通过桥接选择固定长度核心。
+## 实现
 
-辅助哈希与随机数生成接入 AArch64 SM3 压缩内核。共享内核提供标量压缩及四路独立 NEON lane 压缩，使用 SHA3 Boolean 指令合并适用的异或；各参数通过原有包装组织输入、域分离与输出。
+- [batch.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/batch.c) 在候选内部组织独立哈希。SHAKE 使用两个 64-bit SIMD lane；16/24/32 字节节点支持一、两节点直接吸收，48 字节支持单节点直接吸收，较长输入走双路多 rate-block 路径。
+- [keccak.S](../../../../vendor/ngcc-opt-aarch64/sign-19/asm/keccak.S) 的短双路入口直接读取 seed、两个地址和输入，避免拼装输入与完整状态回写；RAX1 生成列差分，XAR 合并 theta/rho，BCAX 实现 chi。保留既有标量入口及 AAPCS64 的 d8-d15。
+- SM3 的独立压缩状态使用本地四路 NEON 路径，保留大端状态、原始 32-byte 地址、padding 和长度计数。六项正式 SM3 参数复用既有 [sm3_drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-128f/sm3_drng.c) 标量汇编压缩桥接；共享内核保持只读。
+- [gwotsx1.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/gwotsx1.c) 将相同 radix 的独立链分组推进，在原始 hash step 之前捕获签名，保持链顺序、地址和最终公钥哈希。
+- [octopus.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/octopus.c) 批量生成四个独立叶节点，并以各高度递增 cursor 替代每节点全量扫描认证条目。签名槽位、父节点顺序和 tree 地址保持原样。
+- [implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-19/implementation.json) 仅为正式 16 项接入上述本地文件。SHAKE-384s/512f/s 获得批处理内核；标量 hash/thash 仍按各自 recipe 选择。配置要求 `FEAT_SHA3`。
 
-汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-aarch64/sign-19/asm/sm3.S)。
+首轮通用 pair 拼装在 SHAKE-128f 单样本下为 0.846x。短双路入口和 round 调整后为 1.327x，再加入 GWOTS 批处理后为 1.911x；SM3 四路路径进一步改善 SM3 参数。这些探索记录用于选择实现，正式结论仅使用冻结后的 3×3 记录。
 
-配置声明的 ISA 要求：`FEAT_SHA3`。
+## 测量与验证
 
-## 参数与接入源码
+Apple M4 Pro/macOS，冻结 runner，56-byte 消息，每项双方各 3 批 × 3 样本，共 9 对；批次间交替基线与优化侧的执行顺序。每个运行进程单线程，构建、定点差分和测量统一通过 `python3 tools/quiet_command.py --cores 4 --duty 1 -- ...` 串行执行，pair 显式绑定双方 build report。
 
-逐参数覆盖直接选择对应 recipe；下表列出实际替换和新增文件，相同文件组合合并展示。包含路径与编译宏见配置。
+每个样本的端到端 WALL 为三个操作耗时之和。mean 加速比为双方该总耗时的均值之比，median 加速比为双方该总耗时的中位数之比。达标口径为端到端总耗时，单独操作不要求均达到 1.5x。
 
-| 参数 | 接入源码 |
-| --- | --- |
-| Phoenix-SHAKE-128f | [asm/keccak.S](../../../../vendor/ngcc-opt-aarch64/sign-19/asm/keccak.S)<br>[glue/Phoenix-SHAKE-128f/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-128f/auxfunc.c)<br>[glue/Phoenix-SHAKE-128f/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-128f/drng.c)<br>[glue/phoenix-shake/fips202.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/fips202.c)<br>[glue/phoenix-shake/hash.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/hash.c)<br>[glue/phoenix-shake/thash.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/thash.c) |
-| Phoenix-SHAKE-128s | [asm/keccak.S](../../../../vendor/ngcc-opt-aarch64/sign-19/asm/keccak.S)<br>[glue/Phoenix-SHAKE-128s/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-128s/auxfunc.c)<br>[glue/Phoenix-SHAKE-128s/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-128s/drng.c)<br>[glue/phoenix-shake/fips202.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/fips202.c)<br>[glue/phoenix-shake/hash.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/hash.c)<br>[glue/phoenix-shake/thash.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/thash.c) |
-| Phoenix-SHAKE-192f | [asm/keccak.S](../../../../vendor/ngcc-opt-aarch64/sign-19/asm/keccak.S)<br>[glue/Phoenix-SHAKE-192f/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-192f/auxfunc.c)<br>[glue/Phoenix-SHAKE-192f/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-192f/drng.c)<br>[glue/phoenix-shake/fips202.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/fips202.c)<br>[glue/phoenix-shake/hash.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/hash.c)<br>[glue/phoenix-shake/thash.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/thash.c) |
-| Phoenix-SHAKE-192s | [asm/keccak.S](../../../../vendor/ngcc-opt-aarch64/sign-19/asm/keccak.S)<br>[glue/Phoenix-SHAKE-192s/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-192s/auxfunc.c)<br>[glue/Phoenix-SHAKE-192s/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-192s/drng.c)<br>[glue/phoenix-shake/fips202.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/fips202.c)<br>[glue/phoenix-shake/hash.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/hash.c)<br>[glue/phoenix-shake/thash.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/thash.c) |
-| Phoenix-SHAKE-256f | [asm/keccak.S](../../../../vendor/ngcc-opt-aarch64/sign-19/asm/keccak.S)<br>[glue/Phoenix-SHAKE-256f/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-256f/auxfunc.c)<br>[glue/Phoenix-SHAKE-256f/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-256f/drng.c)<br>[glue/phoenix-shake/fips202.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/fips202.c)<br>[glue/phoenix-shake/hash.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/hash.c)<br>[glue/phoenix-shake/thash.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/thash.c) |
-| Phoenix-SHAKE-256s | [asm/keccak.S](../../../../vendor/ngcc-opt-aarch64/sign-19/asm/keccak.S)<br>[glue/Phoenix-SHAKE-256s/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-256s/auxfunc.c)<br>[glue/Phoenix-SHAKE-256s/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-256s/drng.c)<br>[glue/phoenix-shake/fips202.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/fips202.c)<br>[glue/phoenix-shake/hash.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/hash.c)<br>[glue/phoenix-shake/thash.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/thash.c) |
-| Phoenix-SHAKE-384f | [asm/keccak.S](../../../../vendor/ngcc-opt-aarch64/sign-19/asm/keccak.S)<br>[glue/Phoenix-SHAKE-384f/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-384f/auxfunc.c)<br>[glue/Phoenix-SHAKE-384f/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-384f/drng.c)<br>[glue/phoenix-shake/fips202.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/fips202.c)<br>[glue/phoenix-shake/hash.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/hash.c)<br>[glue/phoenix-shake/thash.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/phoenix-shake/thash.c) |
-| Phoenix-SHAKE-384s | [glue/Phoenix-SHAKE-384s/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-384s/auxfunc.c)<br>[glue/Phoenix-SHAKE-384s/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-384s/drng.c) |
-| Phoenix-SHAKE-512f | [glue/Phoenix-SHAKE-512f/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-512f/auxfunc.c)<br>[glue/Phoenix-SHAKE-512f/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-512f/drng.c) |
-| Phoenix-SHAKE-512s | [glue/Phoenix-SHAKE-512s/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-512s/auxfunc.c)<br>[glue/Phoenix-SHAKE-512s/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SHAKE-512s/drng.c) |
-| Phoenix-SM3-128f | [glue/Phoenix-SM3-128f/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-128f/auxfunc.c)<br>[glue/Phoenix-SM3-128f/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-128f/drng.c)<br>[glue/Phoenix-SM3-128f/sm3_drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-128f/sm3_drng.c) |
-| Phoenix-SM3-128s | [glue/Phoenix-SM3-128s/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-128s/auxfunc.c)<br>[glue/Phoenix-SM3-128s/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-128s/drng.c) |
-| Phoenix-SM3-192f | [glue/Phoenix-SM3-192f/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-192f/auxfunc.c)<br>[glue/Phoenix-SM3-192f/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-192f/drng.c) |
-| Phoenix-SM3-192s | [glue/Phoenix-SM3-192s/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-192s/auxfunc.c)<br>[glue/Phoenix-SM3-192s/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-192s/drng.c) |
-| Phoenix-SM3-256f | [glue/Phoenix-SM3-256f/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-256f/auxfunc.c)<br>[glue/Phoenix-SM3-256f/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-256f/drng.c) |
-| Phoenix-SM3-256s | [glue/Phoenix-SM3-256s/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-256s/auxfunc.c)<br>[glue/Phoenix-SM3-256s/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-256s/drng.c) |
-| Phoenix-SM3-384f | [glue/Phoenix-SM3-384f/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384f/auxfunc.c)<br>[glue/Phoenix-SM3-384f/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384f/drng.c) |
-| Phoenix-SM3-384s | [glue/Phoenix-SM3-384s/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384s/auxfunc.c)<br>[glue/Phoenix-SM3-384s/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384s/drng.c) |
-| Phoenix-SM3-512f | [glue/Phoenix-SM3-512f/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512f/auxfunc.c)<br>[glue/Phoenix-SM3-512f/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512f/drng.c) |
-| Phoenix-SM3-512s | [glue/Phoenix-SM3-512s/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512s/auxfunc.c)<br>[glue/Phoenix-SM3-512s/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512s/drng.c) |
-| Phoenix-SM3-384f-PQForge-Wide-v1 | [glue/Phoenix-SM3-384f-PQForge-Wide-v1/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384f-PQForge-Wide-v1/auxfunc.c)<br>[glue/Phoenix-SM3-384f-PQForge-Wide-v1/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384f-PQForge-Wide-v1/drng.c) |
-| Phoenix-SM3-384s-PQForge-Wide-v1 | [glue/Phoenix-SM3-384s-PQForge-Wide-v1/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384s-PQForge-Wide-v1/auxfunc.c)<br>[glue/Phoenix-SM3-384s-PQForge-Wide-v1/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-384s-PQForge-Wide-v1/drng.c) |
-| Phoenix-SM3-512f-PQForge-Wide-v1 | [glue/Phoenix-SM3-512f-PQForge-Wide-v1/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512f-PQForge-Wide-v1/auxfunc.c)<br>[glue/Phoenix-SM3-512f-PQForge-Wide-v1/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512f-PQForge-Wide-v1/drng.c) |
-| Phoenix-SM3-512s-PQForge-Wide-v1 | [glue/Phoenix-SM3-512s-PQForge-Wide-v1/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512s-PQForge-Wide-v1/auxfunc.c)<br>[glue/Phoenix-SM3-512s-PQForge-Wide-v1/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-19/glue/Phoenix-SM3-512s-PQForge-Wide-v1/drng.c) |
+正式重建之前，整组 114 个输入 closure 文件已快照冻结，包含未激活源码和实际引用的共享依赖；4 个新增源码均已接入，无未采纳新增 trial 源码。重建后源码与 `implementation.json` 保持不变。
 
-## 性能数据
+定点逐字节差分覆盖：随机 Keccak 标量/双路状态、全部 7 个短双路入口及原地读写；全 16 项的 PRF/thash 双节点原地批处理、GWOTS 签名/非签名及地址、Octopus root/认证路径/地址。pair 内置检查双方 public output。按任务要求，验证范围限定为这些必要定点差分与内置输出检查。
 
-[最终性能表](../../COMPARISON.md)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms；cycle 为按假定 4.5 GHz 估算的周期数。
+## 缓存与审计
 
-验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
+缓存根目录：`/Users/bytedance/Library/Caches/pqforge-arm-optimization/relative-1p5-batch2-20261207/phoenix/`。
 
-本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
+- `source-freeze.json`、`final-source-snapshot/`：整组输入与快照。
+- `baseline-build/sign-19.build.json`、`final-build/sign-19.build.json`：显式构建记录与模块 SHA-256。
+- `final-diff.json`、`final-short-diff.json`：必要定点差分结果。
+- `final-<parameter>/receipt.json`：每项 6 份 raw batch 记录、指纹和均值/中位数。
+- [parent-confirmation.json](file:///Users/bytedance/Library/Caches/pqforge-arm-optimization/relative-1p5-batch2-20261207/phoenix/parent-confirmation.json)：全 16 项 receipt 索引、复算结果、完整 source closure 与模块哈希。
+
+审计从 raw records 复算，检查完整输入集合及字节哈希、双方模块/构建/runner 指纹、public output、批次数与样本数。
+
+## 受限配置
+
+另外 8 项为 SM3-384f/s、SM3-512f/s，以及四项对应的 `-PQForge-Wide-v1` 配置。它们没有冻结的已测 baseline，保持原 recipe 与既有受限状态，单列于父确认文件；本轮未构建、未测量，不纳入性能覆盖或达标结论。
+
+## 参考来源
+
+[SPHINCS+ AArch64 f1600x2](https://github.com/sphincs/sphincsplus/blob/master/shake-a64/f1600x2.s) 与 [接口说明](https://github.com/sphincs/sphincsplus/blob/master/shake-a64/f1600x2.h) 提供双路 Keccak 与 SHA3 指令组织的第一手参考；本轮短吸收入口和链调度在 Phoenix 候选内实现。SM3 编码、域分离与 Octopus/GWOTS 语义以只读 `vendor/ngcc/sign-19` 提交源码为准，并直接对冻结优化基线做精确差分。
+
+## 正式结果
+
+全 16 项通过双方各 9 样本的 3×3 正式测量及 raw/完整 closure 审计。mean 为 1.8590–2.6830x，median 为 1.7400–2.8192x；均满足逐参数 1.5x 门槛。每行对应缓存 `final-<parameter>/receipt.json`。
+
+| 参数 | E2E WALL mean 加速比 | E2E WALL median 加速比 |
+| --- | ---: | ---: |
+| Phoenix-SHAKE-128f | 2.2633x | 2.3056x |
+| Phoenix-SHAKE-128s | 2.6076x | 2.4999x |
+| Phoenix-SHAKE-192f | 2.3024x | 2.2979x |
+| Phoenix-SHAKE-192s | 2.3921x | 2.3422x |
+| Phoenix-SHAKE-256f | 2.6830x | 2.4121x |
+| Phoenix-SHAKE-256s | 2.2936x | 2.2102x |
+| Phoenix-SHAKE-384f | 2.2916x | 2.3957x |
+| Phoenix-SHAKE-384s | 2.6142x | 2.7213x |
+| Phoenix-SHAKE-512f | 2.5935x | 2.8192x |
+| Phoenix-SHAKE-512s | 2.5439x | 2.4882x |
+| Phoenix-SM3-128f | 1.8590x | 1.7400x |
+| Phoenix-SM3-128s | 2.2140x | 2.1819x |
+| Phoenix-SM3-192f | 2.1210x | 2.1447x |
+| Phoenix-SM3-192s | 2.3461x | 2.1077x |
+| Phoenix-SM3-256f | 2.1217x | 2.1326x |
+| Phoenix-SM3-256s | 2.6080x | 2.1175x |

@@ -13,7 +13,9 @@
   ],
   "required_features": [
     "FEAT_SHA3",
-    "FEAT_PMULL"
+    "FEAT_PMULL",
+    "FEAT_AES",
+    "FEAT_SHA256"
   ],
   "assembly": [
     "asm/sm3.S"
@@ -23,7 +25,9 @@
       "replace": {
         "src/Lynxer-160f/drng.c": "glue/Lynxer-160f/drng.c",
         "src/Lynxer-160f/auxfunc.c": "glue/Lynxer-160f/auxfunc.c",
-        "src/Lynxer-160f/fields.c": "glue/Lynxer-160f/fields.c"
+        "src/Lynxer-160f/fields.c": "glue/Lynxer-160f/fields.c",
+        "src/Lynxer-160f/enc.c": "glue/Lynxer-160f/enc.c",
+        "src/Lynxer-160f/lynx_matrices.c": "glue/Lynxer-160f/lynx_matrices.c"
       },
       "add": [],
       "include_dirs": [],
@@ -32,7 +36,10 @@
     "Lynxer-160s": {
       "replace": {
         "src/Lynxer-160s/drng.c": "glue/Lynxer-160s/drng.c",
-        "src/Lynxer-160s/auxfunc.c": "glue/Lynxer-160s/auxfunc.c"
+        "src/Lynxer-160s/auxfunc.c": "glue/Lynxer-160s/auxfunc.c",
+        "src/Lynxer-160s/fields.c": "glue/Lynxer-160s/fields.c",
+        "src/Lynxer-160s/enc.c": "glue/Lynxer-160s/enc.c",
+        "src/Lynxer-160s/lynx_matrices.c": "glue/Lynxer-160s/lynx_matrices.c"
       },
       "add": [],
       "include_dirs": [],
@@ -41,7 +48,10 @@
     "Lynxer-256f": {
       "replace": {
         "src/Lynxer-256f/drng.c": "glue/Lynxer-256f/drng.c",
-        "src/Lynxer-256f/auxfunc.c": "glue/Lynxer-256f/auxfunc.c"
+        "src/Lynxer-256f/auxfunc.c": "glue/Lynxer-256f/auxfunc.c",
+        "src/Lynxer-256f/fields.c": "glue/Lynxer-256f/fields.c",
+        "src/Lynxer-256f/enc.c": "glue/Lynxer-256f/enc.c",
+        "src/Lynxer-256f/lynx_matrices.c": "glue/Lynxer-256f/lynx_matrices.c"
       },
       "add": [],
       "include_dirs": [],
@@ -50,7 +60,10 @@
     "Lynxer-256s": {
       "replace": {
         "src/Lynxer-256s/drng.c": "glue/Lynxer-256s/drng.c",
-        "src/Lynxer-256s/auxfunc.c": "glue/Lynxer-256s/auxfunc.c"
+        "src/Lynxer-256s/auxfunc.c": "glue/Lynxer-256s/auxfunc.c",
+        "src/Lynxer-256s/fields.c": "glue/Lynxer-256s/fields.c",
+        "src/Lynxer-256s/enc.c": "glue/Lynxer-256s/enc.c",
+        "src/Lynxer-256s/lynx_matrices.c": "glue/Lynxer-256s/lynx_matrices.c"
       },
       "add": [],
       "include_dirs": [],
@@ -59,7 +72,10 @@
     "Lynxer-384f": {
       "replace": {
         "src/Lynxer-384f/drng.c": "glue/Lynxer-384f/drng.c",
-        "src/Lynxer-384f/auxfunc.c": "glue/Lynxer-384f/auxfunc.c"
+        "src/Lynxer-384f/auxfunc.c": "glue/Lynxer-384f/auxfunc.c",
+        "src/Lynxer-384f/fields.c": "glue/Lynxer-384f/fields.c",
+        "src/Lynxer-384f/enc.c": "glue/Lynxer-384f/enc.c",
+        "src/Lynxer-384f/lynx_matrices.c": "glue/Lynxer-384f/lynx_matrices.c"
       },
       "add": [],
       "include_dirs": [],
@@ -68,7 +84,10 @@
     "Lynxer-384s": {
       "replace": {
         "src/Lynxer-384s/drng.c": "glue/Lynxer-384s/drng.c",
-        "src/Lynxer-384s/auxfunc.c": "glue/Lynxer-384s/auxfunc.c"
+        "src/Lynxer-384s/auxfunc.c": "glue/Lynxer-384s/auxfunc.c",
+        "src/Lynxer-384s/fields.c": "glue/Lynxer-384s/fields.c",
+        "src/Lynxer-384s/enc.c": "glue/Lynxer-384s/enc.c",
+        "src/Lynxer-384s/lynx_matrices.c": "glue/Lynxer-384s/lynx_matrices.c"
       },
       "add": [],
       "include_dirs": [],
@@ -77,7 +96,10 @@
     "Lynxer-512f": {
       "replace": {
         "src/Lynxer-512f/drng.c": "glue/Lynxer-512f/drng.c",
-        "src/Lynxer-512f/auxfunc.c": "glue/Lynxer-512f/auxfunc.c"
+        "src/Lynxer-512f/auxfunc.c": "glue/Lynxer-512f/auxfunc.c",
+        "src/Lynxer-512f/fields.c": "glue/Lynxer-512f/fields.c",
+        "src/Lynxer-512f/enc.c": "glue/Lynxer-512f/enc.c",
+        "src/Lynxer-512f/lynx_matrices.c": "glue/Lynxer-512f/lynx_matrices.c"
       },
       "add": [],
       "include_dirs": [],
@@ -86,7 +108,10 @@
     "Lynxer-512s": {
       "replace": {
         "src/Lynxer-512s/drng.c": "glue/Lynxer-512s/drng.c",
-        "src/Lynxer-512s/auxfunc.c": "glue/Lynxer-512s/auxfunc.c"
+        "src/Lynxer-512s/auxfunc.c": "glue/Lynxer-512s/auxfunc.c",
+        "src/Lynxer-512s/fields.c": "glue/Lynxer-512s/fields.c",
+        "src/Lynxer-512s/enc.c": "glue/Lynxer-512s/enc.c",
+        "src/Lynxer-512s/lynx_matrices.c": "glue/Lynxer-512s/lynx_matrices.c"
       },
       "add": [],
       "include_dirs": [],

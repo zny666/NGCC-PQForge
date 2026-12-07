@@ -1,99 +1,56 @@
-# Chinith（sign-05）优化说明
+# Chinith（sign-05）优化证据
 
-本目录说明当前 AArch64 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-05/implementation.json) 定义；单线程性能在 Apple M4 Pro/macOS 上采集。
+[English](README-en.md)
 
-## 优化方法
+全部 14 个参数相对任务开始时冻结的已优化 AArch64 基线，端到端 WALL 均值和中位数加速比均达到 1.5x。
 
-二元域乘法通过 PMULL 计算无进位 limb 乘积并按原域多项式约减；ublockith/vistrutith 的宽域采用 Karatsuba，短乘数保留专用路径；SM4 家族另有 GF(2^8) 求逆汇编。
+## 集成优化
 
-汇编入口：[asm/inverse_sm4.S](../../../../vendor/ngcc-opt-aarch64/sign-05/asm/inverse_sm4.S)。
+- 保留 PMULL/Karatsuba 字段乘法与原始约简多项式。
+- SM4：寄存器内半字节表将原始 GF(256) 表示映射到 AES 字段，通过 AESE 实现求逆，保留原始仿射变换。
+- Vistrutith：以 AESE/AESMC 替换软件 AES 轮，保留密钥顺序、末轮语义和计数器构造。
+- uBlock：通过 NEON 寄存器半字节表实现原始代换与扩散。
+- tight SM4/uBlock：四个独立 Ballet 密钥使用两组 NEON 向量展开和加密；SHA3 XAR 融合异或与旋转，uBlock 承诺流和长输出流复用密钥调度。
+- H1 使用四个独立 SM3 状态，保持原始 HMAC、pseudohash512/1024 级联和域字节。H2_3 试探哈希共享相同前缀状态，保留小端试探计数器、域 11 和原始 XOF 第一块后缀。
+- tight SM4 d3 仅通过 once 初始化缓存公开线性映射系数的共轭；见证字节嵌入保持算术路径。
 
-配置声明的 ISA 要求：`FEAT_PMULL`。
+[配置](../../../../vendor/ngcc-opt-aarch64/sign-05/implementation.json)列出各参数的源码替换项。owned 汇编入口为 `asm/inverse_sm4.S` 和 `asm/sm3.S`。指令特性要求：`FEAT_PMULL`、`FEAT_AES`、`FEAT_SHA3`。
 
-## 参数与接入源码
+## 测量口径
 
-逐参数覆盖直接选择对应 recipe；下表列出实际替换和新增文件，相同文件组合合并展示。包含路径与编译宏见配置。
+Apple M4 Pro、arm64、macOS 26.5.1。单工作线程通过 `python3 tools/quiet_command.py --cores 4 --duty 1 -- ...` 串行运行，构建使用一个编译任务。13 个参数采用三批配对，每批两侧各三个样本；按用户要求，Vistrutith 512s 仅保留首个完整配对批次，两侧各三个样本。消息长度为 56 字节，批次交替基线与优化实现的运行顺序。
 
-| 参数 | 接入源码 |
-| --- | --- |
-| sm4th_em_d2_128f_loose | [glue/sm4th_em_d2_128f_loose/fields_pmull.c](../../../../vendor/ngcc-opt-aarch64/sign-05/glue/sm4th_em_d2_128f_loose/fields_pmull.c) |
-| sm4th_d3_128f_loose | [glue/sm4th_d3_128f_loose/fields_pmull.c](../../../../vendor/ngcc-opt-aarch64/sign-05/glue/sm4th_d3_128f_loose/fields_pmull.c) |
-| sm4th_d3_128f_tight | [glue/sm4th_d3_128f_tight/fields_pmull.c](../../../../vendor/ngcc-opt-aarch64/sign-05/glue/sm4th_d3_128f_tight/fields_pmull.c) |
-| sm4th_d3_128s_loose | [glue/sm4th_d3_128s_loose/fields_pmull.c](../../../../vendor/ngcc-opt-aarch64/sign-05/glue/sm4th_d3_128s_loose/fields_pmull.c) |
-| sm4th_d3_128s_tight | [glue/sm4th_d3_128s_tight/fields_pmull.c](../../../../vendor/ngcc-opt-aarch64/sign-05/glue/sm4th_d3_128s_tight/fields_pmull.c) |
-| sm4th_em_d2_128f_tight | [glue/sm4th_em_d2_128f_tight/fields_pmull.c](../../../../vendor/ngcc-opt-aarch64/sign-05/glue/sm4th_em_d2_128f_tight/fields_pmull.c) |
-| sm4th_em_d2_128s_loose | [glue/sm4th_em_d2_128s_loose/fields_pmull.c](../../../../vendor/ngcc-opt-aarch64/sign-05/glue/sm4th_em_d2_128s_loose/fields_pmull.c) |
-| sm4th_em_d2_128s_tight | [glue/sm4th_em_d2_128s_tight/fields_pmull.c](../../../../vendor/ngcc-opt-aarch64/sign-05/glue/sm4th_em_d2_128s_tight/fields_pmull.c) |
-| ublockith_d3_256f | [glue/ublockith_d3_256f/fields_karatsuba.c](../../../../vendor/ngcc-opt-aarch64/sign-05/glue/ublockith_d3_256f/fields_karatsuba.c) |
-| ublockith_d3_256s | [glue/ublockith_d3_256s/fields_karatsuba.c](../../../../vendor/ngcc-opt-aarch64/sign-05/glue/ublockith_d3_256s/fields_karatsuba.c) |
-| ublockith_em_d3_256f | [glue/ublockith_em_d3_256f/fields_karatsuba.c](../../../../vendor/ngcc-opt-aarch64/sign-05/glue/ublockith_em_d3_256f/fields_karatsuba.c) |
-| ublockith_em_d3_256s | [glue/ublockith_em_d3_256s/fields_karatsuba.c](../../../../vendor/ngcc-opt-aarch64/sign-05/glue/ublockith_em_d3_256s/fields_karatsuba.c) |
-| vistrutith_d3_512f | [glue/vistrutith_d3_512f/fields_karatsuba.c](../../../../vendor/ngcc-opt-aarch64/sign-05/glue/vistrutith_d3_512f/fields_karatsuba.c) |
-| vistrutith_d3_512s | [glue/vistrutith_d3_512s/fields_karatsuba.c](../../../../vendor/ngcc-opt-aarch64/sign-05/glue/vistrutith_d3_512s/fields_karatsuba.c) |
+端到端时间为密钥生成、签名与验证耗时之和。均值加速比为两侧端到端 WALL 均值之比，中位数加速比为两侧端到端 WALL 中位数之比；分母使用 `baseline.json` 冻结的任务开始时已优化模块。
 
-## 性能数据
+| 参数 | 每侧样本数 | WALL 均值加速比 | WALL 中位数加速比 |
+| --- | ---: | ---: | ---: |
+| `sm4th_em_d2_128f_loose` | 9 | 43.0403x | 49.2791x |
+| `sm4th_d3_128f_loose` | 9 | 35.6258x | 32.9241x |
+| `sm4th_d3_128f_tight` | 9 | 2.3605x | 2.4274x |
+| `sm4th_d3_128s_loose` | 9 | 38.9033x | 40.9506x |
+| `sm4th_d3_128s_tight` | 9 | 2.1689x | 2.1732x |
+| `sm4th_em_d2_128f_tight` | 9 | 2.2284x | 2.5134x |
+| `sm4th_em_d2_128s_loose` | 9 | 40.0902x | 40.4255x |
+| `sm4th_em_d2_128s_tight` | 9 | 2.1582x | 2.2535x |
+| `ublockith_d3_256f` | 9 | 2.5393x | 2.4527x |
+| `ublockith_d3_256s` | 9 | 2.3580x | 2.3597x |
+| `ublockith_em_d3_256f` | 9 | 2.2028x | 2.3447x |
+| `ublockith_em_d3_256s` | 9 | 2.6066x | 2.5002x |
+| `vistrutith_d3_512f` | 9 | 98.9193x | 111.3254x |
+| `vistrutith_d3_512s` | 3 | 96.4211x | 96.5467x |
 
-[最终性能表](../../COMPARISON.md)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms；cycle 为按假定 4.5 GHz 估算的周期数。
+## 验证与产物
 
-## 采用结果与验证范围
+最终全参数重建前冻结整个 owned 源码组。全部正式配对运行通过内置验证和基于公开输出字节的比对。定向哈希尾部、H1 与已修改 PRG 路径差分通过 9,310 项检查，记录绑定测试脚本、成功执行及日志、构建报告、模块与源码闭包。
 
-下表为采用评估时的同参数配对变化；正值表示耗时降低，负值表示回退。当前采用实现的绝对耗时以最终 CSV 为准，组件收益与完整流程变化分别记录。
+本组测量输出保存在外部 cache。
 
-| 参数 | 每侧样本数 | 完整流程均值降低 | 完整流程中位数降低 | 采用依据 |
-| --- | ---: | ---: | ---: | --- |
-| sm4th_d3_128f_loose | 9 | 2.308% | 2.286% | 配对测量 |
-| sm4th_d3_128f_tight | 9 | 75.090% | 75.030% | 配对测量 |
-| sm4th_d3_128s_loose | 90 | 0.408% | 0.338% | 组件收益 |
-| sm4th_d3_128s_tight | 9 | 34.355% | 34.901% | 配对测量 |
-| sm4th_em_d2_128f_loose | 90 | 0.333% | 0.032% | 组件收益 |
-| sm4th_em_d2_128f_tight | 9 | 18.123% | 18.198% | 配对测量 |
-| sm4th_em_d2_128s_loose | 9 | -0.275% | -0.283% | 组件收益 |
-| sm4th_em_d2_128s_tight | 9 | 2.416% | 3.145% | 配对测量 |
-| ublockith_d3_256f | 9 | 7.715% | 8.063% | 配对测量 |
-| ublockith_d3_256s | 9 | 1.388% | 1.086% | 配对测量 |
-| ublockith_em_d3_256f | 9 | 6.628% | 6.695% | 配对测量 |
-| ublockith_em_d3_256s | 9 | 1.172% | 1.168% | 配对测量 |
-| vistrutith_d3_512f | 9 | 0.227% | 0.115% | 组件收益 |
-| vistrutith_d3_512s | 9 | -0.035% | -0.029% | 组件收益 |
+Cache：`/Users/bytedance/Library/Caches/pqforge-arm-optimization/relative-1p5-batch2-20261207/chinith`
 
-| 参数 | 组件 | 组件均值耗时降低 |
-| --- | --- | ---: |
-| sm4th_d3_128f_loose | `bf128_mul` | 88.345% |
-| sm4th_d3_128f_loose | `bf128_mul_64` | 76.625% |
-| sm4th_d3_128f_loose | `bf64_mul` | 89.820% |
-| sm4th_d3_128f_tight | `bf160_mul` | 85.154% |
-| sm4th_d3_128f_tight | `bf160_mul_64` | 64.810% |
-| sm4th_d3_128f_tight | `bf64_mul` | 89.904% |
-| sm4th_d3_128s_loose | `bf128_mul` | 88.426% |
-| sm4th_d3_128s_loose | `bf128_mul_64` | 76.648% |
-| sm4th_d3_128s_loose | `bf64_mul` | 90.045% |
-| sm4th_d3_128s_tight | `bf160_mul` | 84.767% |
-| sm4th_d3_128s_tight | `bf160_mul_64` | 64.760% |
-| sm4th_d3_128s_tight | `bf64_mul` | 89.946% |
-| sm4th_em_d2_128f_loose | `bf128_mul` | 88.352% |
-| sm4th_em_d2_128f_loose | `bf128_mul_64` | 76.752% |
-| sm4th_em_d2_128f_loose | `bf64_mul` | 90.059% |
-| sm4th_em_d2_128f_tight | `bf160_mul` | 85.096% |
-| sm4th_em_d2_128f_tight | `bf160_mul_64` | 64.799% |
-| sm4th_em_d2_128f_tight | `bf64_mul` | 89.742% |
-| sm4th_em_d2_128s_loose | `bf128_mul` | 88.213% |
-| sm4th_em_d2_128s_loose | `bf128_mul_64` | 76.615% |
-| sm4th_em_d2_128s_loose | `bf64_mul` | 89.868% |
-| sm4th_em_d2_128s_tight | `bf160_mul` | 85.163% |
-| sm4th_em_d2_128s_tight | `bf160_mul_64` | 65.064% |
-| sm4th_em_d2_128s_tight | `bf64_mul` | 89.879% |
-| ublockith_d3_256f | `bf256_mul` | 60.610% |
-| ublockith_d3_256s | `bf256_mul` | 60.449% |
-| ublockith_em_d3_256f | `bf256_mul` | 60.700% |
-| ublockith_em_d3_256s | `bf256_mul` | 60.765% |
-| vistrutith_d3_512f | `bf512_mul` | 53.620% |
-| vistrutith_d3_512s | `bf512_mul` | 54.011% |
+- `parent-confirmation.json`：全部 14 项结果及证据哈希。
+- `final/group-freeze.json`：完整 owned 源码组文件哈希。
+- `baseline/build/sign-05.build.json`、`final/build/sign-05.build.json`：两侧构建记录。
+- `final/target-diff.json`、`final/target-diff-execution/`：定向差分及绑定执行产物。
+- `final/pairs/<parameter>/receipt.json`：配对记录、原始测量与公开输出证据。
 
-最终源码已完成构建与模块加载检查，候选完整流程性能采集已完成。按用户要求停止额外 API、ABI、KAT 与模型验证；既有记录按实际范围保留，本次采用不声明完整功能验证通过。 各参数每侧 9 或 90 次，具体数量见表；宽域 Karatsuba 的最终检查限于构建与加载。
-
-完整样本、源码摘要、模块摘要与验证材料保存在工作区外：
-
-- `/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chinith-deep-karatsuba-r267`
-- `/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/chinith-deep-karatsuba-r267/full-publication-evidence-c8ba8196355cb64f4f5861c4942ae85d10ddbbcc2e197769b70e02db86331272.json`
-
-本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
+冻结组 SHA-256：`4c93f5b545ff8508bdda4bd5f565301a7f6d8b6e7e1f4d7b45671dcf36550bb8`。

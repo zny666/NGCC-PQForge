@@ -1,36 +1,42 @@
-# Lynxer（sign-14）优化说明
+# Lynxer（sign-14）优化证据
 
-本目录说明当前 AArch64 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-14/implementation.json) 定义；单线程性能在 Apple M4 Pro/macOS 上采集。
+[English](README-en.md)
 
-## 优化方法
+全部八个参数相对任务起点冻结的优化版 AArch64 实现，**端到端 WALL 均值与中位数均达到 >=1.5x**。
 
-Lynxer-160f 的 GF(2^160) 乘法接入 PMULL limb 乘积与原约减；其他参数按配置采用辅助哈希桥接。
+## 最终结果
 
-辅助哈希与随机数生成接入 AArch64 SM3 压缩内核。共享内核提供标量压缩及四路独立 NEON lane 压缩，使用 SHA3 Boolean 指令合并适用的异或；各参数通过原有包装组织输入、域分离与输出。
+| 参数 | WALL 均值加速比 | WALL 中位数加速比 |
+| --- | ---: | ---: |
+| Lynxer-160f | 14.2231x | 13.1890x |
+| Lynxer-160s | 17.8768x | 17.1532x |
+| Lynxer-256f | 18.7366x | 18.5586x |
+| Lynxer-256s | 22.8920x | 22.4257x |
+| Lynxer-384f | 6.6767x | 6.7848x |
+| Lynxer-384s | 6.8649x | 7.2245x |
+| Lynxer-512f | 5.7475x | 5.3617x |
+| Lynxer-512s | 2.4926x | 2.5782x |
 
-汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-aarch64/sign-14/asm/sm3.S)。
+端到端按每个样本的 keygen、sign、verify 耗时之和统计。每个参数三批，每批三对，交替基线与候选执行顺序，每侧九次，消息长度 56 字节。分母始终为任务起点冻结的优化模块；结果对应下述优化组合。
 
-配置声明的 ISA 要求：`FEAT_SHA3`、`FEAT_PMULL`。
+## 实现方法
 
-## 参数与接入源码
+- **有限域：** 原 Karatsuba 与约减代码中的软件 `poly64_mul` 改为 PMULL。GF(2^64) 使用两次多项式折叠；GF(2^160) 完整乘法使用六个无进位乘积，64 位因子使用三个，覆盖已有 PMULL 的 160f。保留原域多项式、limb 顺序、顶部掩码与序列化字节。平方沿用经差分验证的乘法路径。
+- **承诺与 VOLE 密码：** 160f 调用栈采样显示 PRG、承诺及重建中的软件 AES MixColumns/`bf8_mul` 为主要成本。AES-192/256 使用 AESE/AESMC 与原轮密钥；宽块 Rijndael 保留原行移位规则，使用直接 `xtime` MixColumns；SHACAL-2 使用 SHA-256 轮指令并保留无 feed-forward 的语义。原密钥展开、缓存行为及包装保持一致。
+- **矩阵流：** 512f 采样主要落在矩阵 bitstream 与 SM3。原每次 256 字节 squeeze 重算全部历史输出；矩阵局部 range squeeze 仅计算所需摘要计数器，保持原输出流与矩阵采样顺序，同时加速 keygen。
+- 原 SM3 汇编与共享内核保持不变。ISA 要求：`FEAT_SHA3`、`FEAT_PMULL`、`FEAT_AES`、`FEAT_SHA256`。
 
-逐参数覆盖直接选择对应 recipe；下表列出实际替换和新增文件，相同文件组合合并展示。包含路径与编译宏见配置。
+八个 recipe 均覆盖参数局部 `fields.c`、`enc.c`、`lynx_matrices.c`、`auxfunc.c`、`drng.c`；四个组内 helper 头文件实现优化。接入配置：[implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-14/implementation.json)。
 
-| 参数 | 接入源码 |
-| --- | --- |
-| Lynxer-160f | [glue/Lynxer-160f/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-160f/auxfunc.c)<br>[glue/Lynxer-160f/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-160f/drng.c)<br>[glue/Lynxer-160f/fields.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-160f/fields.c) |
-| Lynxer-160s | [glue/Lynxer-160s/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-160s/auxfunc.c)<br>[glue/Lynxer-160s/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-160s/drng.c) |
-| Lynxer-256f | [glue/Lynxer-256f/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-256f/auxfunc.c)<br>[glue/Lynxer-256f/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-256f/drng.c) |
-| Lynxer-256s | [glue/Lynxer-256s/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-256s/auxfunc.c)<br>[glue/Lynxer-256s/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-256s/drng.c) |
-| Lynxer-384f | [glue/Lynxer-384f/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-384f/auxfunc.c)<br>[glue/Lynxer-384f/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-384f/drng.c) |
-| Lynxer-384s | [glue/Lynxer-384s/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-384s/auxfunc.c)<br>[glue/Lynxer-384s/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-384s/drng.c) |
-| Lynxer-512f | [glue/Lynxer-512f/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-512f/auxfunc.c)<br>[glue/Lynxer-512f/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-512f/drng.c) |
-| Lynxer-512s | [glue/Lynxer-512s/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-512s/auxfunc.c)<br>[glue/Lynxer-512s/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-14/glue/Lynxer-512s/drng.c) |
+## 验证与复现
 
-## 性能数据
+检查整组 62 个文件均为采用源码、无废弃试验文件后冻结，通过 `TASK/task_tools.py build` 重建，再完成最终差分与测量，期间整组源码保持冻结。
 
-[最终性能表](../../COMPARISON.md)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms；cycle 为按假定 4.5 GHz 估算的周期数。
+各模块最终定向差分通过：1,026 组域与密码测试，覆盖乘法、平方、64 位及混合宽度因子、原地密码输出；14,168 组 XOF range/边界；12 组完整矩阵与常量。成对内置验证核对模块、参数、操作集合与公开样本校验值。验证范围限定为这些定向差分与内置检查。
 
-验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
+平台 Apple M4 Pro、arm64、macOS；单线程串行，未硬绑核。编译包含 `-O2 -fPIC -fwrapv -fno-strict-aliasing -march=armv8.4-a+crypto+sha3`。构建、原生验证与测量统一经 `python3 tools/quiet_command.py --cores 4 --duty 1 -- CMD`。
 
-本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
+外部证据缓存：`/Users/bytedance/Library/Caches/pqforge-arm-optimization/relative-1p5-batch2-20261207/lynxer/`。
+记录：`freeze.json`、`baseline-build/sign-14.build.json`、`final-build/sign-14.build.json`、`final-build/mathdiff.json`、`final/<parameter>/receipt.json`、`parent-confirmation.json`、`STATUS.json`。
+
+整组 SHA-256：`f1509296fc14faaf4b7b17a5c91eae0718364065bce960c779e0f7797b5ddf5d`。父确认文件绑定源码、构建、模块及原始收据哈希，并独立复算两种 WALL 加速比。任务采集器保持原样，仅将 CSV 写入句柄重定向至内存。共享/参考源码保持不变。
