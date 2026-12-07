@@ -1,5 +1,7 @@
 # AArch64 算法内核优化性能
 
+CSV 中的 `mean_cycles_estimated`、`median_cycles_estimated` 及浏览表中的 cycle 列为估算值，使用对应均值／中位数 µs × 假定 4.5 GHz × 1000。频率依据见 [配置](../overview-frequencies.json)；该频率不是本机运行时实测，原测量未绑核且未记录有效频率。
+
 [完整性能表](COMPARISON.md) · [完整 CSV](comparison.csv) · [结果汇总](SUMMARY.md) · [采用源码](../../vendor/ngcc-opt-aarch64/)
 
 主表收录 114 个候选、567 个参数、2228 行操作统计，每个参数只展示当前采用实现的最终测量结果。CSV 保存均值、中位数、P95、标准差、最小值、最大值和样本数，单位 µs；展示表的耗时单位为 ms。
