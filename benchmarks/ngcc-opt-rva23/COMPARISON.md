@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 35 个候选、140 个参数、534 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 36 个候选、143 个参数、546 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -95,6 +95,18 @@
 | kem-04 | BAG-Piglet | bag_piglet_512 | encaps | 35.372262 | 35.384146 | 90 |
 | kem-04 | BAG-Piglet | bag_piglet_512 | end_to_end | 177.004234 | 177.010522 | 90 |
 | kem-04 | BAG-Piglet | bag_piglet_512 | keygen | 16.364906 | 16.345645 | 90 |
+| kem-05 | BIKE-MLThre | BIKE_v2_128 | decaps | 42.188980 | 42.100000 | 15 |
+| kem-05 | BIKE-MLThre | BIKE_v2_128 | encaps | 0.224575 | 0.221375 | 15 |
+| kem-05 | BIKE-MLThre | BIKE_v2_128 | end_to_end | 68.038969 | 67.803501 | 15 |
+| kem-05 | BIKE-MLThre | BIKE_v2_128 | keygen | 25.625414 | 25.477542 | 15 |
+| kem-05 | BIKE-MLThre | BIKE_v2_256 | decaps | 181.748828 | 181.347000 | 15 |
+| kem-05 | BIKE-MLThre | BIKE_v2_256 | encaps | 0.620156 | 0.621084 | 15 |
+| kem-05 | BIKE-MLThre | BIKE_v2_256 | end_to_end | 412.057750 | 412.616500 | 15 |
+| kem-05 | BIKE-MLThre | BIKE_v2_256 | keygen | 229.688767 | 230.545209 | 15 |
+| kem-05 | BIKE-MLThre | BIKE_v2_512 | decaps | 1570.026962 | 1569.650251 | 15 |
+| kem-05 | BIKE-MLThre | BIKE_v2_512 | encaps | 3.490925 | 3.499917 | 15 |
+| kem-05 | BIKE-MLThre | BIKE_v2_512 | end_to_end | 5127.363127 | 5128.995128 | 15 |
+| kem-05 | BIKE-MLThre | BIKE_v2_512 | keygen | 3553.845240 | 3554.714419 | 15 |
 | kem-06 | BRA | BRA-128 | decaps | 5.416410 | 5.408854 | 90 |
 | kem-06 | BRA | BRA-128 | encaps | 0.965258 | 0.962896 | 90 |
 | kem-06 | BRA | BRA-128 | end_to_end | 6.910611 | 6.905645 | 90 |
