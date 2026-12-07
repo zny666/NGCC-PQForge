@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "kex-03",
+  "parameters": [
+    "CreTAKE-K2K-PLAC128",
+    "CreTAKE-K2K-PLAC256",
+    "CreTAKE-K2K-PLAC512",
+    "CreTAKE-K2K-ZEN128",
+    "CreTAKE-K2K-ZEN256",
+    "CreTAKE-K2K-ZEN512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "CreTAKE-K2K-PLAC128": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CreTAKE-K2K-PLAC128_rvv.c",
+        "/drng.c": "drng_CreTAKE-K2K-PLAC128_rvv.c"
+      }
+    },
+    "CreTAKE-K2K-PLAC256": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CreTAKE-K2K-PLAC256_rvv.c",
+        "/drng.c": "drng_CreTAKE-K2K-PLAC256_rvv.c"
+      }
+    },
+    "CreTAKE-K2K-PLAC512": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CreTAKE-K2K-PLAC512_rvv.c",
+        "/drng.c": "drng_CreTAKE-K2K-PLAC512_rvv.c"
+      }
+    },
+    "CreTAKE-K2K-ZEN128": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CreTAKE-K2K-ZEN128_rvv.c",
+        "/drng.c": "drng_CreTAKE-K2K-ZEN128_rvv.c"
+      }
+    },
+    "CreTAKE-K2K-ZEN256": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CreTAKE-K2K-ZEN256_rvv.c",
+        "/drng.c": "drng_CreTAKE-K2K-ZEN256_rvv.c"
+      }
+    },
+    "CreTAKE-K2K-ZEN512": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CreTAKE-K2K-ZEN512_rvv.c",
+        "/drng.c": "drng_CreTAKE-K2K-ZEN512_rvv.c"
+      }
+    }
+  }
+}
