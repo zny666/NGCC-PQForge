@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 29 个候选、120 个参数、472 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 32 个候选、126 个参数、490 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -22,6 +22,12 @@
 | hash-05 | uHash | uHash-512 | hash | 0.012859 | 0.012875 | 90 |
 | hash-05 | uHash | uHash-768 | end_to_end | 0.019759 | 0.018750 | 90 |
 | hash-05 | uHash | uHash-768 | hash | 0.019759 | 0.018750 | 90 |
+| hash-11 | Garnet | Garnet_512_Cap1024 | end_to_end | 0.008257 | 0.008166 | 90 |
+| hash-11 | Garnet | Garnet_512_Cap1024 | hash | 0.008257 | 0.008166 | 90 |
+| hash-13 | JuziHash | JuziHash-1024 | end_to_end | 0.025430 | 0.025458 | 90 |
+| hash-13 | JuziHash | JuziHash-1024 | hash | 0.025430 | 0.025458 | 90 |
+| hash-13 | JuziHash | JuziHash-512 | end_to_end | 0.025186 | 0.025167 | 90 |
+| hash-13 | JuziHash | JuziHash-512 | hash | 0.025186 | 0.025167 | 90 |
 | hash-22 | Pavelor | Pavelor-1024 | end_to_end | 0.007924 | 0.007916 | 90 |
 | hash-22 | Pavelor | Pavelor-1024 | hash | 0.007924 | 0.007916 | 90 |
 | hash-22 | Pavelor | Pavelor-512 | end_to_end | 0.005046 | 0.005041 | 90 |
@@ -495,3 +501,15 @@
 | sign-06 | COMPASS-SIG | COMPASS-SIG-512 | keygen | 1.573143 | 1.596479 | 90 |
 | sign-06 | COMPASS-SIG | COMPASS-SIG-512 | sign | 3.507666 | 3.196000 | 90 |
 | sign-06 | COMPASS-SIG | COMPASS-SIG-512 | verify | 1.534770 | 1.560917 | 90 |
+| sign-31 | TSUOV | TSUOV_128 | end_to_end | 17.021769 | 16.831603 | 24 |
+| sign-31 | TSUOV | TSUOV_128 | keygen | 3.937990 | 3.881063 | 24 |
+| sign-31 | TSUOV | TSUOV_128 | sign | 7.595715 | 7.525000 | 24 |
+| sign-31 | TSUOV | TSUOV_128 | verify | 5.488064 | 5.430458 | 24 |
+| sign-31 | TSUOV | TSUOV_256 | end_to_end | 126.355837 | 125.774334 | 24 |
+| sign-31 | TSUOV | TSUOV_256 | keygen | 27.336038 | 27.296937 | 24 |
+| sign-31 | TSUOV | TSUOV_256 | sign | 55.637498 | 55.007708 | 24 |
+| sign-31 | TSUOV | TSUOV_256 | verify | 43.382300 | 43.428709 | 24 |
+| sign-31 | TSUOV | TSUOV_512 | end_to_end | 933.535509 | 931.219771 | 24 |
+| sign-31 | TSUOV | TSUOV_512 | keygen | 326.101504 | 326.065730 | 24 |
+| sign-31 | TSUOV | TSUOV_512 | sign | 305.711101 | 305.337250 | 24 |
+| sign-31 | TSUOV | TSUOV_512 | verify | 301.722905 | 300.879416 | 24 |

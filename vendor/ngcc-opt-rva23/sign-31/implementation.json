@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "sign-31",
+  "parameters": [
+    "TSUOV_128",
+    "TSUOV_256",
+    "TSUOV_512"
+  ],
+  "assembly": [
+    "asm/dot4.S",
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvbc"
+  ],
+  "default": {
+    "replace": {
+      "/tsuov_core.c": "tsuov_core_rvv.c",
+      "/auxfunc.c": "auxfunc_rvv.c"
+    }
+  }
+}
