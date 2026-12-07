@@ -15,79 +15,120 @@
     "FEAT_SHA3"
   ],
   "assembly": [
-    "asm/sm3.S"
+    "asm/sm3.S",
+    "asm/sm3x8.S"
   ],
   "overrides": {
     "Flextree-160s": {
       "replace": {
         "src/Flextree-160s/auxfunc.c": "glue/Flextree-160s/auxfunc.c",
-        "src/Flextree-160s/drng.c": "glue/Flextree-160s/drng.c"
+        "src/Flextree-160s/drng.c": "glue/Flextree-160s/drng.c",
+        "src/Flextree-160s/wotsx1.c": "glue/Flextree-160s/wotsx1.c",
+        "src/Flextree-160s/pors_fp.c": "glue/Flextree-160s/pors_fp.c",
+        "src/Flextree-160s/merkle.c": "glue/Flextree-160s/merkle.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue/Flextree-160s"
+      ],
       "defines": []
     },
     "Flextree-160f": {
       "replace": {
         "src/Flextree-160f/auxfunc.c": "glue/Flextree-160f/auxfunc.c",
-        "src/Flextree-160f/drng.c": "glue/Flextree-160f/drng.c"
+        "src/Flextree-160f/drng.c": "glue/Flextree-160f/drng.c",
+        "src/Flextree-160f/wotsx1.c": "glue/Flextree-160f/wotsx1.c",
+        "src/Flextree-160f/pors_fp.c": "glue/Flextree-160f/pors_fp.c",
+        "src/Flextree-160f/merkle.c": "glue/Flextree-160f/merkle.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue/Flextree-160f"
+      ],
       "defines": []
     },
     "Flextree-256s": {
       "replace": {
         "src/Flextree-256s/auxfunc.c": "glue/Flextree-256s/auxfunc.c",
-        "src/Flextree-256s/drng.c": "glue/Flextree-256s/drng.c"
+        "src/Flextree-256s/drng.c": "glue/Flextree-256s/drng.c",
+        "src/Flextree-256s/wotsx1.c": "glue/Flextree-256s/wotsx1.c",
+        "src/Flextree-256s/pors_fp.c": "glue/Flextree-256s/pors_fp.c",
+        "src/Flextree-256s/merkle.c": "glue/Flextree-256s/merkle.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue/Flextree-256s"
+      ],
       "defines": []
     },
     "Flextree-256f": {
       "replace": {
         "src/Flextree-256f/auxfunc.c": "glue/Flextree-256f/auxfunc.c",
-        "src/Flextree-256f/drng.c": "glue/Flextree-256f/drng.c"
+        "src/Flextree-256f/drng.c": "glue/Flextree-256f/drng.c",
+        "src/Flextree-256f/wotsx1.c": "glue/Flextree-256f/wotsx1.c",
+        "src/Flextree-256f/pors_fp.c": "glue/Flextree-256f/pors_fp.c",
+        "src/Flextree-256f/merkle.c": "glue/Flextree-256f/merkle.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue/Flextree-256f"
+      ],
       "defines": []
     },
     "Flextree-384s": {
       "replace": {
         "src/Flextree-384s/auxfunc.c": "glue/Flextree-384s/auxfunc.c",
-        "src/Flextree-384s/drng.c": "glue/Flextree-384s/drng.c"
+        "src/Flextree-384s/drng.c": "glue/Flextree-384s/drng.c",
+        "src/Flextree-384s/wotsx1.c": "glue/Flextree-384s/wotsx1.c",
+        "src/Flextree-384s/pors_fp.c": "glue/Flextree-384s/pors_fp.c",
+        "src/Flextree-384s/merkle.c": "glue/Flextree-384s/merkle.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue/Flextree-384s"
+      ],
       "defines": []
     },
     "Flextree-384f": {
       "replace": {
         "src/Flextree-384f/auxfunc.c": "glue/Flextree-384f/auxfunc.c",
-        "src/Flextree-384f/drng.c": "glue/Flextree-384f/drng.c"
+        "src/Flextree-384f/drng.c": "glue/Flextree-384f/drng.c",
+        "src/Flextree-384f/wotsx1.c": "glue/Flextree-384f/wotsx1.c",
+        "src/Flextree-384f/pors_fp.c": "glue/Flextree-384f/pors_fp.c",
+        "src/Flextree-384f/merkle.c": "glue/Flextree-384f/merkle.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue/Flextree-384f"
+      ],
       "defines": []
     },
     "Flextree-512s": {
       "replace": {
         "src/Flextree-512s/auxfunc.c": "glue/Flextree-512s/auxfunc.c",
-        "src/Flextree-512s/drng.c": "glue/Flextree-512s/drng.c"
+        "src/Flextree-512s/drng.c": "glue/Flextree-512s/drng.c",
+        "src/Flextree-512s/wotsx1.c": "glue/Flextree-512s/wotsx1.c",
+        "src/Flextree-512s/pors_fp.c": "glue/Flextree-512s/pors_fp.c",
+        "src/Flextree-512s/merkle.c": "glue/Flextree-512s/merkle.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue/Flextree-512s"
+      ],
       "defines": []
     },
     "Flextree-512f": {
       "replace": {
         "src/Flextree-512f/auxfunc.c": "glue/Flextree-512f/auxfunc.c",
-        "src/Flextree-512f/drng.c": "glue/Flextree-512f/drng.c"
+        "src/Flextree-512f/drng.c": "glue/Flextree-512f/drng.c",
+        "src/Flextree-512f/wotsx1.c": "glue/Flextree-512f/wotsx1.c",
+        "src/Flextree-512f/pors_fp.c": "glue/Flextree-512f/pors_fp.c",
+        "src/Flextree-512f/merkle.c": "glue/Flextree-512f/merkle.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": [
+        "glue/Flextree-512f"
+      ],
       "defines": []
     }
   }

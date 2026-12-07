@@ -29,30 +29,37 @@ SYM(pqf_tins_mul12):
 .globl SYM(pqf_tins_scale12)
 SYM(pqf_tins_scale12):
     uxth w2, w2
-    dup v1.8h, w2
-    movi v6.8h, #1
-    movi v7.8h, #9
+    dup v1.2d, x2
     mov w4, #0xfff
-    dup v16.8h, w4
+    dup v16.4s, w4
 1:
     cmp x3, #8
     b.lo 3f
     ldr q0, [x1], #16
-    mov v2.16b, v1.16b
-    movi v3.16b, #0
-    .rept 12
-        and v4.16b, v2.16b, v6.16b
-        neg v4.8h, v4.8h
-        and v4.16b, v4.16b, v0.16b
-        eor v3.16b, v3.16b, v4.16b
-        ushr v2.8h, v2.8h, #1
-        ushr v5.8h, v0.8h, #11
-        neg v5.8h, v5.8h
-        and v5.16b, v5.16b, v7.16b
-        shl v0.8h, v0.8h, #1
-        and v0.16b, v0.16b, v16.16b
-        eor v0.16b, v0.16b, v5.16b
+    /* Two 12-bit coefficients in each 64-bit operand, spaced by 32 bits:
+     * their 23-bit products never overlap. */
+    ushll v4.4s, v0.4h, #0
+    ushll2 v5.4s, v0.8h, #0
+    pmull v2.1q, v4.1d, v1.1d
+    pmull2 v3.1q, v4.2d, v1.2d
+    pmull v6.1q, v5.1d, v1.1d
+    pmull2 v7.1q, v5.2d, v1.2d
+    ins v2.d[1], v3.d[0]
+    ins v6.d[1], v7.d[0]
+    .rept 2
+        ushr v4.4s, v2.4s, #12
+        ushr v5.4s, v6.4s, #12
+        and v2.16b, v2.16b, v16.16b
+        and v6.16b, v6.16b, v16.16b
+        eor v2.16b, v2.16b, v4.16b
+        eor v6.16b, v6.16b, v5.16b
+        shl v4.4s, v4.4s, #3
+        shl v5.4s, v5.4s, #3
+        eor v2.16b, v2.16b, v4.16b
+        eor v6.16b, v6.16b, v5.16b
     .endr
+    xtn v3.4h, v2.4s
+    xtn2 v3.8h, v6.4s
     str q3, [x0], #16
     sub x3, x3, #8
     b 1b

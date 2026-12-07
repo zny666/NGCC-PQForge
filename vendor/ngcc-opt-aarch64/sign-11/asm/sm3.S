@@ -74,6 +74,13 @@ SYM(pqf_sm3_compress4):
     ldp q2, q3, [x0, #32]
     ldp q4, q5, [x0, #64]
     ldp q6, q7, [x0, #96]
+#ifdef __APPLE__
+    adrp x2, Lpqf_sm3_t4@PAGE
+    add x2, x2, Lpqf_sm3_t4@PAGEOFF
+#else
+    adrp x2, Lpqf_sm3_t4
+    add x2, x2, :lo12:Lpqf_sm3_t4
+#endif
     .macro ring_round a,b,c,d,e,f,g,h,w,w4,x9,x3,x13,x6
     .if rj >= 12
         rol v16, \x3, 15, v18
@@ -90,9 +97,7 @@ SYM(pqf_sm3_compress4):
         .set rt, 0x7a879d8a
     .endif
     .set rtj, ((rt << (rj%32)) | (rt >> ((32-(rj%32))%32))) & 0xffffffff
-    movz w4, #(rtj & 65535)
-    movk w4, #((rtj >> 16) & 65535), lsl #16
-    dup v16.4s, w4
+    ldr q16, [x2, #(rj*16)]
     rol v17, \a, 12, v18
     add v16.4s, v16.4s, v17.4s
     add v16.4s, v16.4s, \e\().4s
@@ -111,12 +116,12 @@ SYM(pqf_sm3_compress4):
         eor v21.16b, v21.16b, \g\().16b
     .endif
     eor v23.16b, \w\().16b, \w4\().16b
-    add v20.4s, v20.4s, \d\().4s
+    add v22.4s, \d\().4s, v23.4s
     add v20.4s, v20.4s, v17.4s
-    add \d\().4s, v20.4s, v23.4s
-    add v21.4s, v21.4s, \h\().4s
+    add \d\().4s, v20.4s, v22.4s
+    add v22.4s, \h\().4s, \w\().4s
     add v21.4s, v21.4s, v19.4s
-    add v21.4s, v21.4s, \w\().4s
+    add v21.4s, v21.4s, v22.4s
     rol v16, \b, 9, v18
     mov \b\().16b, v16.16b
     rol v16, \f, 19, v18
@@ -167,6 +172,20 @@ SYM(pqf_sm3_compress4):
     ldp d14, d15, [sp, #48]
     add sp, sp, #64
     ret
+
+.p2align 4
+Lpqf_sm3_t4:
+    .set tj4, 0
+    .rept 64
+        .if tj4 < 16
+            .set tv4, 0x79cc4519
+        .else
+            .set tv4, 0x7a879d8a
+        .endif
+        .set tr4, ((tv4 << (tj4%32)) | (tv4 >> ((32-(tj4%32))%32))) & 0xffffffff
+        .long tr4, tr4, tr4, tr4
+        .set tj4, tj4+1
+    .endr
 
 /* ------------------------------------------------------------------ */
 /* Single-stream kernel.                                              */

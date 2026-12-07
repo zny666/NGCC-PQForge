@@ -39,9 +39,16 @@
       "replace": {
         "src/SQISign2Dsquare-Level1-eff_compressed/auxfunc.c": "glue/SQISign2Dsquare-Level1-eff_compressed/auxfunc.c",
         "src/SQISign2Dsquare-Level1-eff_compressed/drng.c": "glue/SQISign2Dsquare-Level1-eff_compressed/drng.c",
-        "src/SQISign2Dsquare-Level1-eff_compressed/fp.c": "glue/SQISign2Dsquare-Level1-eff_compressed/fp.c"
+        "src/SQISign2Dsquare-Level1-eff_compressed/fp.c": "glue/SQISign2Dsquare-Level1-eff_compressed/fp.c",
+        "src/SQISign2Dsquare-Level1-eff_compressed/ec_arithmetic/fp_p255.c": "glue/SQISign2Dsquare-Level1-eff_compressed/fp_p255.c",
+        "src/SQISign2Dsquare-Level1-eff_compressed/lll.c": "glue/lll.c",
+        "src/SQISign2Dsquare-Level1-eff_compressed/fp2.c": "glue/SQISign2Dsquare-Level1-eff_compressed/fp2.c",
+        "src/SQISign2Dsquare-Level1-eff_compressed/biextension.c": "glue/SQISign2Dsquare-Level1-eff_compressed/biextension.c"
       },
-      "add": [],
+      "add": [
+        "asm/montgomery_p255.S",
+        "asm/native_addsub_p255.S"
+      ],
       "include_dirs": [],
       "defines": []
     },
@@ -58,7 +65,9 @@
       "replace": {
         "src/SQISign2Dsquare-Level1-sec_compressed/auxfunc.c": "glue/SQISign2Dsquare-Level1-sec_compressed/auxfunc.c",
         "src/SQISign2Dsquare-Level1-sec_compressed/drng.c": "glue/SQISign2Dsquare-Level1-sec_compressed/drng.c",
-        "src/SQISign2Dsquare-Level1-sec_compressed/fp.c": "glue/SQISign2Dsquare-Level1-sec_compressed/fp.c"
+        "src/SQISign2Dsquare-Level1-sec_compressed/fp.c": "glue/SQISign2Dsquare-Level1-sec_compressed/fp.c",
+        "src/SQISign2Dsquare-Level1-sec_compressed/ec_arithmetic/fp_p271.c": "glue/SQISign2Dsquare-Level1-sec_compressed/fp_p271.c",
+        "src/SQISign2Dsquare-Level1-sec_compressed/lll.c": "glue/lll.c"
       },
       "add": [],
       "include_dirs": [],
@@ -77,7 +86,10 @@
       "replace": {
         "src/SQISign2Dsquare-Level2-eff_compressed/auxfunc.c": "glue/SQISign2Dsquare-Level2-eff_compressed/auxfunc.c",
         "src/SQISign2Dsquare-Level2-eff_compressed/drng.c": "glue/SQISign2Dsquare-Level2-eff_compressed/drng.c",
-        "src/SQISign2Dsquare-Level2-eff_compressed/fp.c": "glue/SQISign2Dsquare-Level2-eff_compressed/fp.c"
+        "src/SQISign2Dsquare-Level2-eff_compressed/fp.c": "glue/SQISign2Dsquare-Level2-eff_compressed/fp.c",
+        "src/SQISign2Dsquare-Level2-eff_compressed/ec_arithmetic/fp_p320.c": "glue/SQISign2Dsquare-Level2-eff_compressed/fp_p320.c",
+        "src/SQISign2Dsquare-Level2-eff_compressed/lll.c": "glue/lll.c",
+        "src/SQISign2Dsquare-Level2-eff_compressed/fp2.c": "glue/SQISign2Dsquare-Level2-eff_compressed/fp2.c"
       },
       "add": [],
       "include_dirs": [],
@@ -116,7 +128,9 @@
       "replace": {
         "src/SQISign2Dsquare-Level3-eff_compressed/auxfunc.c": "glue/SQISign2Dsquare-Level3-eff_compressed/auxfunc.c",
         "src/SQISign2Dsquare-Level3-eff_compressed/drng.c": "glue/SQISign2Dsquare-Level3-eff_compressed/drng.c",
-        "src/SQISign2Dsquare-Level3-eff_compressed/fp.c": "glue/SQISign2Dsquare-Level3-eff_compressed/fp.c"
+        "src/SQISign2Dsquare-Level3-eff_compressed/fp.c": "glue/SQISign2Dsquare-Level3-eff_compressed/fp.c",
+        "src/SQISign2Dsquare-Level3-eff_compressed/ec_arithmetic/fp_p511.c": "glue/SQISign2Dsquare-Level3-eff_compressed/fp_p511.c",
+        "src/SQISign2Dsquare-Level3-eff_compressed/lll.c": "glue/lll.c"
       },
       "add": [],
       "include_dirs": [],
@@ -156,7 +170,9 @@
       "replace": {
         "src/SQISign2Dsquare-Level5-eff_compressed/auxfunc.c": "glue/SQISign2Dsquare-Level5-eff_compressed/auxfunc.c",
         "src/SQISign2Dsquare-Level5-eff_compressed/drng.c": "glue/SQISign2Dsquare-Level5-eff_compressed/drng.c",
-        "src/SQISign2Dsquare-Level5-eff_compressed/fp.c": "glue/SQISign2Dsquare-Level5-eff_compressed/fp.c"
+        "src/SQISign2Dsquare-Level5-eff_compressed/fp.c": "glue/SQISign2Dsquare-Level5-eff_compressed/fp.c",
+        "src/SQISign2Dsquare-Level5-eff_compressed/ec_arithmetic/fp_p1024.c": "glue/SQISign2Dsquare-Level5-eff_compressed/fp_p1024.c",
+        "src/SQISign2Dsquare-Level5-eff_compressed/lll.c": "glue/lll.c"
       },
       "add": [],
       "include_dirs": [],

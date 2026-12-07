@@ -1,5 +1,7 @@
 # SQIsignTriangle（sign-27）优化说明
 
+[English](README-en.md)
+
 本目录说明当前 AArch64 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-27/implementation.json) 定义；单线程性能在 Apple M4 Pro/macOS 上采集。
 
 ## 优化方法
@@ -23,8 +25,19 @@
 
 ## 性能数据
 
-[最终性能表](../../COMPARISON.md)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms；cycle 为按假定 4.5 GHz 估算的周期数。
+[性能 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。耗时单位为 µs；cycle 为按假定 4.5 GHz 估算的周期数。
 
-验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
+验证口径与测量条件见[性能入口说明](../../README.md)。
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
+
+## 当前采用结果
+
+四个参数均保留精确冻结的已采用基线及其原 CSV 性能。内联经典 fp2
+仅有单样本筛选证据，尚未证实稳健收益；字段汇编、融合 fp2 与谓词试验
+也未采用。四个最终当前源码模块均重新构建成功。本轮未追加完整
+API/KAT/模型套件。
+
+选择记录、最终模块哈希、构建报告与输入闭包见
+`/Users/bytedance/Library/Caches/pqforge-arm-optimization/relative-1p5-20261207/publication/sq26-27/selection.json`。
+未采用尝试带哈希归档在同一缓存的 `unused-trials/`。
