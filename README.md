@@ -69,9 +69,7 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 
 干净检出已完成 119 个候选、589 个模块的编译验收；框架回归 15/15、安装后的全部模块加载、六组选定流程及独立 C 消费程序通过。摘要见 [源码交付验收](tests/results/source-delivery.json)。
 
-逐参数完整验证仍有待完成项：当前记录为 582 个 KAT PASS、四个官方 Phoenix-SM3 宽输出参数受限、三个 UVW 参数的完整验证待收齐。四个独立 Phoenix 实验实例使用独立名称和本地 KAT，安全等级待评估。最新逐参数证据见 [验证记录](tests/results/ngcc/verification.json)；这些状态与“可编译、可加载”的验收分别记录。
-
-**[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** 收录 114 个候选、567 个参数、2228 行实测操作统计。[AArch64 参考表](benchmarks/ngcc/aarch64/COMPARISON.md) 使用 `Reference_Implementation / reference`，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。优化结果与参考数据分别保存。Apple M4 Pro/macOS 的测量口径为单线程、未硬绑核，完整 KAT 覆盖按独立验证记录追踪。
+**[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** 收录 114 个候选、567 个参数、2228 行实测操作统计。[AArch64 参考表](benchmarks/ngcc/aarch64/COMPARISON.md) 使用 `Reference_Implementation / reference`，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。优化结果与参考数据分别保存。
 
 完成快速开始中的构建后，用以下命令采集新结果，默认每参数 30 次，输出 JSON 原始样本、CSV 操作统计和状态表：
 
@@ -86,7 +84,7 @@ python3 tools/performance.py baseline --samples auto
 
 仓库保留可运行源码、必要构建与测试工具、使用文档、最新验证证据和正式性能结果。排查草稿、一次性修复试验、完整运行日志、本机环境记录和失效测量保存在工作区外的本地缓存。算法来源、冻结 KAT 及复现实验必需的输入随源码保留。
 
-`src/core/` 负责通用对象、调度和接口。Scloud+ 与 Frost 的算法及适配代码统一归入 `vendor/ngcc/kem-35/`、`vendor/ngcc/kem-20/`；优化目录按候选 ID 和后端继续细分，分别面向 x86_64、AArch64 和 RVA23。各后端所需指令扩展见 [源码目录说明](vendor/README.md)。
+`src/core/` 负责通用对象、调度和接口。优化目录按候选 ID 和后端继续细分，分别面向 x86_64、AArch64 和 RVA23。各后端所需指令扩展见 [源码目录说明](vendor/README.md)。
 
 ## 许可证
 
