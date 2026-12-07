@@ -75,4 +75,6 @@ AArch64 优化实测结果位于 `benchmarks/ngcc-opt-aarch64/`，参考样本�
 
 仓库内证据按 `benchmarks/ngcc-opt-<target>/evidence/<候选 ID>/` 组织，每算法目录的全部文件总大小最多 **100 KB（100,000 字节）**，包含全部参数与所有子目录。可保存采用实现的验证摘要、最终配对统计、源码／模块摘要及完整证据的缓存位置；完整归档和未采纳尝试继续留在工作区外。符号链接不用于绕过限制。发布前运行 `python3 tools/check_evidence_size.py`；展示表生成和 CI 同样执行检查，超限即失败。
 
-本次按用户要求停止额外 API、ABI、KAT 验证；Chinith Karatsuba 与 TRINE 的最终源码确认构建及模块加载成功，候选实现的完整流程性能采集已完成。既有验证记录保留，本次发布不声明完整功能验证通过。慢参数正式统计每侧 9 次；TRINE-512-Balanced 使用前两轮每侧 6 次，第三轮中止记录保留但不纳入统计。逐参数样本数见 CSV。 [本次优化结果](priority-optimization.md)。
+本次按用户要求停止额外 API、ABI、KAT 验证；Chinith Karatsuba、TRINE、QIMEN-PIKE 与 QingLuan 采用参数的最终源码确认构建及模块加载成功，候选实现的完整流程性能采集已完成。既有验证记录保留，本次发布不声明完整功能验证通过。慢参数正式统计每侧 9 次；TRINE-512-Balanced 使用前两轮每侧 6 次，第三轮中止记录保留但不纳入统计。逐参数样本数见 CSV。 [本次优化结果](priority-optimization.md)。
+
+QIMEN-PIKE 与 QingLuan 本轮各参数每侧采集 90 次，分为 3 批、每批 30 次，每批每侧预热 1 次。构建后仅通过 open/info/close 读取元数据；按用户要求停止额外 API、ABI、KAT 与模型验证。候选完整流程已经完成性能采集，本轮发布不声明完整功能验证通过。

@@ -12,6 +12,8 @@
 | Chinith | 14 | -0.27%–75.09% |
 | GreatWall | 8 | -0.16%–71.44% |
 | TRINE | 6 | -0.76%–34.93% |
+| QIMEN-PIKE | 2 | -0.003%–0.171% |
+| QingLuan | 4 | 0.00%–3.54% |
 
 ## NEV-AKE
 
@@ -121,4 +123,28 @@
 | TRINE-512-Balanced | 6 | 34.93% | 34.89% |
 | TRINE-512-ShortSig | 9 | 34.71% | 34.73% |
 
-QIMEN-PIKE、QingLuan 的后续采集未纳入本次提交。此前 RVA23、NEV、Chinith、PolarLAC 成果继续保留。
+QIMEN-PIKE、QingLuan 已完成后续构建、元数据加载及性能采集。此前 RVA23、NEV、Chinith、PolarLAC 成果继续保留。
+
+QIMEN-PIKE 与 QingLuan 本轮各参数每侧采集 90 次，分为 3 批、每批 30 次，每批每侧预热 1 次。构建后仅通过 open/info/close 读取元数据；按用户要求停止额外 API、ABI、KAT 与模型验证。候选完整流程已经完成性能采集，本轮发布不声明完整功能验证通过。
+
+## QIMEN-PIKE
+
+候选与当前实现配对测量；正值表示候选耗时降低，负值表示回退。组件收益与完整流程变化分别记录，采用结果按完整流程或稳定组件收益判断。采用后的最终数据直接覆盖主 CSV，[采用证据](../benchmarks/ngcc-opt-aarch64/evidence/kem-31/results.json)。
+
+| 参数 | 结果 | 每侧正式样本数 | 完整流程均值变化 | 完整流程中位数变化 | 采用组件均值降低 |
+| --- | --- | ---: | ---: | ---: | --- |
+| NGCC-2 | 采用 | 90 | 0.17% | 0.06% | pqf_pike_batch4: 2.31%；pqf_pike_batch16: 5.17%；pqf_pike_batch64: 12.24% |
+| NGCC-3 | 采用 | 90 | -0.003% | -0.05% | pqf_pike_batch16: 3.59%；pqf_pike_batch64: 7.00% |
+
+## QingLuan
+
+候选与当前实现配对测量；正值表示候选耗时降低，负值表示回退。组件收益与完整流程变化分别记录，采用结果按完整流程或稳定组件收益判断。采用后的最终数据直接覆盖主 CSV，[采用证据](../benchmarks/ngcc-opt-aarch64/evidence/sign-20/results.json)。
+
+128 参数保留现有源码，主 CSV 使用现有实现本次的 90 次测量结果；下表展示待采用候选相对现有实现的变化。
+
+| 参数 | 结果 | 每侧正式样本数 | 完整流程均值变化 | 完整流程中位数变化 | 采用组件均值降低 |
+| --- | --- | ---: | ---: | ---: | --- |
+| QingLuan-128 | 保留现有实现 | 90 | 0.26% | 0.57% | 无稳定提升 |
+| QingLuan-256 | 采用 | 90 | 2.79% | 2.53% | pqf_qing_component_hash: 2.71%；pqf_qing_component_xof: 1.67% |
+| QingLuan-384 | 采用 | 90 | 2.86% | 2.71% | pqf_qing_component_hash: 3.90%；pqf_qing_component_xof: 4.57% |
+| QingLuan-512 | 采用 | 90 | 3.54% | 3.61% | pqf_qing_component_hash: 6.83% |

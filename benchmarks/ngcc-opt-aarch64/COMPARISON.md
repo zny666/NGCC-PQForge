@@ -847,14 +847,14 @@
 | kem-31 | QIMEN-PIKE | NGCC-1 | encaps | 16.068243 | 16.025291 | 30 |
 | kem-31 | QIMEN-PIKE | NGCC-1 | end_to_end | 90.728750 | 91.610896 | 30 |
 | kem-31 | QIMEN-PIKE | NGCC-1 | keygen | 49.960192 | 50.431625 | 30 |
-| kem-31 | QIMEN-PIKE | NGCC-2 | decaps | 100.553889 | 100.364000 | 90 |
-| kem-31 | QIMEN-PIKE | NGCC-2 | encaps | 64.661181 | 64.390354 | 90 |
-| kem-31 | QIMEN-PIKE | NGCC-2 | end_to_end | 365.470583 | 358.829333 | 90 |
-| kem-31 | QIMEN-PIKE | NGCC-2 | keygen | 200.255512 | 194.373875 | 90 |
-| kem-31 | QIMEN-PIKE | NGCC-3 | decaps | 813.220295 | 812.342854 | 90 |
-| kem-31 | QIMEN-PIKE | NGCC-3 | encaps | 526.557810 | 525.049188 | 90 |
-| kem-31 | QIMEN-PIKE | NGCC-3 | end_to_end | 2908.496063 | 2891.211563 | 90 |
-| kem-31 | QIMEN-PIKE | NGCC-3 | keygen | 1568.717958 | 1551.527729 | 90 |
+| kem-31 | QIMEN-PIKE | NGCC-2 | decaps | 101.597633 | 101.506917 | 90 |
+| kem-31 | QIMEN-PIKE | NGCC-2 | encaps | 65.400602 | 65.349042 | 90 |
+| kem-31 | QIMEN-PIKE | NGCC-2 | end_to_end | 368.968740 | 361.869250 | 90 |
+| kem-31 | QIMEN-PIKE | NGCC-2 | keygen | 201.970504 | 195.079667 | 90 |
+| kem-31 | QIMEN-PIKE | NGCC-3 | decaps | 817.572219 | 815.916083 | 90 |
+| kem-31 | QIMEN-PIKE | NGCC-3 | encaps | 532.801083 | 532.137292 | 90 |
+| kem-31 | QIMEN-PIKE | NGCC-3 | end_to_end | 2929.306047 | 2935.237979 | 90 |
+| kem-31 | QIMEN-PIKE | NGCC-3 | keygen | 1578.932746 | 1573.661792 | 90 |
 | kem-33 | QUBE | qube-128 | decaps | 0.124998 | 0.122271 | 90 |
 | kem-33 | QUBE | qube-128 | encaps | 0.069028 | 0.067667 | 90 |
 | kem-33 | QUBE | qube-128 | end_to_end | 0.254909 | 0.251896 | 90 |
@@ -1955,22 +1955,22 @@
 | sign-19 | Phoenix | Phoenix-SM3-256s | keygen | 96.459417 | 96.134750 | 5 |
 | sign-19 | Phoenix | Phoenix-SM3-256s | sign | 1277.609800 | 1273.308625 | 5 |
 | sign-19 | Phoenix | Phoenix-SM3-256s | verify | 8.637133 | 8.431500 | 5 |
-| sign-20 | Qing Luan | QingLuan-128 | end_to_end | 2.158653 | 2.143104 | 30 |
-| sign-20 | Qing Luan | QingLuan-128 | keygen | 0.016681 | 0.015834 | 30 |
-| sign-20 | Qing Luan | QingLuan-128 | sign | 1.464385 | 1.459375 | 30 |
-| sign-20 | Qing Luan | QingLuan-128 | verify | 0.677587 | 0.677291 | 30 |
-| sign-20 | Qing Luan | QingLuan-256 | end_to_end | 10.669264 | 10.621708 | 30 |
-| sign-20 | Qing Luan | QingLuan-256 | keygen | 0.064426 | 0.062645 | 30 |
-| sign-20 | Qing Luan | QingLuan-256 | sign | 7.127960 | 7.115375 | 30 |
-| sign-20 | Qing Luan | QingLuan-256 | verify | 3.476878 | 3.451812 | 30 |
-| sign-20 | Qing Luan | QingLuan-384 | end_to_end | 22.353554 | 22.232166 | 30 |
-| sign-20 | Qing Luan | QingLuan-384 | keygen | 0.120319 | 0.117041 | 30 |
-| sign-20 | Qing Luan | QingLuan-384 | sign | 14.876071 | 14.792916 | 30 |
-| sign-20 | Qing Luan | QingLuan-384 | verify | 7.357164 | 7.342875 | 30 |
-| sign-20 | Qing Luan | QingLuan-512 | end_to_end | 40.270686 | 39.911104 | 30 |
-| sign-20 | Qing Luan | QingLuan-512 | keygen | 0.211247 | 0.199208 | 30 |
-| sign-20 | Qing Luan | QingLuan-512 | sign | 26.763771 | 26.533938 | 30 |
-| sign-20 | Qing Luan | QingLuan-512 | verify | 13.295668 | 13.144459 | 30 |
+| sign-20 | Qing Luan | QingLuan-128 | end_to_end | 2.374077 | 2.343500 | 90 |
+| sign-20 | Qing Luan | QingLuan-128 | keygen | 0.018798 | 0.018312 | 90 |
+| sign-20 | Qing Luan | QingLuan-128 | sign | 1.616690 | 1.593813 | 90 |
+| sign-20 | Qing Luan | QingLuan-128 | verify | 0.738589 | 0.731396 | 90 |
+| sign-20 | Qing Luan | QingLuan-256 | end_to_end | 10.740334 | 10.728333 | 90 |
+| sign-20 | Qing Luan | QingLuan-256 | keygen | 0.061940 | 0.061500 | 90 |
+| sign-20 | Qing Luan | QingLuan-256 | sign | 7.149338 | 7.139854 | 90 |
+| sign-20 | Qing Luan | QingLuan-256 | verify | 3.529055 | 3.542791 | 90 |
+| sign-20 | Qing Luan | QingLuan-384 | end_to_end | 22.999188 | 22.988063 | 90 |
+| sign-20 | Qing Luan | QingLuan-384 | keygen | 0.123442 | 0.122104 | 90 |
+| sign-20 | Qing Luan | QingLuan-384 | sign | 15.310873 | 15.311687 | 90 |
+| sign-20 | Qing Luan | QingLuan-384 | verify | 7.564873 | 7.554229 | 90 |
+| sign-20 | Qing Luan | QingLuan-512 | end_to_end | 40.472206 | 40.208624 | 90 |
+| sign-20 | Qing Luan | QingLuan-512 | keygen | 0.209773 | 0.202583 | 90 |
+| sign-20 | Qing Luan | QingLuan-512 | sign | 26.977986 | 26.830854 | 90 |
+| sign-20 | Qing Luan | QingLuan-512 | verify | 13.284447 | 13.221042 | 90 |
 | sign-21 | ReSolveD-ɑ | ReSolveD-alpha-160f | end_to_end | 12.278447 | 12.234250 | 90 |
 | sign-21 | ReSolveD-ɑ | ReSolveD-alpha-160f | keygen | 0.809119 | 0.800834 | 90 |
 | sign-21 | ReSolveD-ɑ | ReSolveD-alpha-160f | sign | 6.376792 | 6.346792 | 90 |

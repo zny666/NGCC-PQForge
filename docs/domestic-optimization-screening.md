@@ -1,6 +1,6 @@
 # 国内团队候选的优化筛选
 
-本次已发布 NEV-AKE、PolarLAC、CreTAKE、Chinith、GreatWall 和 TRINE 的已有优化成果；额外 API、ABI、KAT 验证按用户要求停止，Chinith Karatsuba 与 TRINE 仅做最终构建与加载检查。
+本次已发布 NEV-AKE、PolarLAC、CreTAKE、Chinith、GreatWall、TRINE、QIMEN-PIKE 和 QingLuan 的优化成果；额外 API、ABI、KAT 验证按用户要求停止，Chinith Karatsuba 与 TRINE 仅做最终构建与加载检查。
 
 筛选以作者公开机构信息或提交源码的作者版权头为依据。机构归属只用于识别国内团队，不推断个人国籍；官网作者名单和源码版权头属于一手单来源证据，尚未逐人交叉核验。CreTAKE 目前仅核实了嵌入组件的国内作者信息，协议提交作者保留待核验状态。
 
@@ -54,3 +54,5 @@ Aigis-Enc+ 的正逆 NTT 组件分别降低约 64%–65% 和 57%–59%。同进�
 <a id="source-9"></a>[9] [CreTAKE 内嵌组件版权头](../vendor/ngcc/kex-03/Implementations/Reference_Implementation/Common/primitives/kem/POLARLAC-256/poly.c)；协议作者待核验。
 
 逐参数最终数据与实际验证范围见 [本次优化结果](priority-optimization.md)。
+
+QIMEN-PIKE 与 QingLuan 本轮各参数每侧采集 90 次，分为 3 批、每批 30 次，每批每侧预热 1 次。构建后仅通过 open/info/close 读取元数据；按用户要求停止额外 API、ABI、KAT 与模型验证。候选完整流程已经完成性能采集，本轮发布不声明完整功能验证通过。
