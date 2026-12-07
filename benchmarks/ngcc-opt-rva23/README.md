@@ -2,7 +2,7 @@
 
 [完整性能表](COMPARISON.md) · [完整 CSV](comparison.csv) · [结果汇总](SUMMARY.md) · [算法优化说明](evidence/) · [采用源码](../../vendor/ngcc-opt-rva23/)
 
-性能表收录 36 个候选、143 个参数、546 行操作统计，每个参数展示当前采用实现的最终测量结果。CSV 保存均值、中位数、P95、标准差、最小值、最大值和样本数，耗时单位为 µs；展示表的耗时单位为 ms。
+性能表收录 37 个候选、148 个参数、581 行操作统计，每个参数展示当前采用实现的最终测量结果。CSV 保存均值、中位数、P95、标准差、最小值、最大值和样本数，耗时单位为 µs；展示表的耗时单位为 ms。
 
 实测平台为 SpacemiT K3（RVA23U64 子集，VLEN=256，无 Zacas/Zabha/Zicclsm），后端为 `RVA23_Assembly`，cpu2 严格绑核、测前核验 2.2GHz 定频，kernel 6.18.3，Bianbu gcc 15.2.0 板上原生构建，`CLOCK_MONOTONIC_RAW` 分辨率 1 ns。每参数 30 样本 × 3 批次（长耗时算法按组件约定缩减样本），AB/BA 交替、单进程，逐样本核对正确性和确定性公开输出，确认运行期间板上无其他计算负载；多任务并行数据标为探索结果。采集方法见[性能采集](../../docs/performance-collection.md)，RVA23 优化约定与 K3 实测 quirks 见 [rva23-optimization](../../docs/rva23-optimization.md)。
 

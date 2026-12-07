@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 36 个候选、143 个参数、546 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 37 个候选、148 个参数、581 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -460,6 +460,41 @@
 | kex-01 | ADKEX | ADKEX-512 | init_b | 0.481749 | 0.479333 | 90 |
 | kex-01 | ADKEX | ADKEX-512 | pass_1 | 1.003226 | 1.001416 | 90 |
 | kex-01 | ADKEX | ADKEX-512 | pass_2 | 1.186349 | 1.184001 | 90 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-128 | complete_protocol | 2.488561 | 0.886958 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-128 | derive_a | 0.002911 | 0.002875 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-128 | derive_b | 0.711533 | 0.174959 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-128 | end_to_end | 4.966511 | 1.763500 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-128 | init_a | 0.434683 | 0.166084 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-128 | init_b | 0.166042 | 0.163500 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-128 | pass_1 | 1.162780 | 0.351125 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-192 | complete_protocol | 2.244233 | 0.899542 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-192 | derive_a | 0.002859 | 0.002834 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-192 | derive_b | 0.445825 | 0.178125 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-192 | end_to_end | 4.478309 | 1.788834 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-192 | init_a | 0.713164 | 0.175875 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-192 | init_b | 0.174169 | 0.174041 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-192 | pass_1 | 0.898058 | 0.356000 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-256 | complete_protocol | 2.168664 | 1.011417 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-256 | derive_a | 0.002953 | 0.002834 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-256 | derive_b | 0.715400 | 0.178791 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-256 | end_to_end | 4.326539 | 2.012710 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-256 | init_a | 0.210172 | 0.210458 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-256 | init_b | 0.212269 | 0.207500 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-256 | pass_1 | 1.017081 | 0.391917 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-384 | complete_protocol | 5.523781 | 6.748167 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-384 | derive_a | 0.005578 | 0.005166 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-384 | derive_b | 1.461336 | 0.563458 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-384 | end_to_end | 11.035142 | 13.484624 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-384 | init_a | 1.070647 | 0.530042 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-384 | init_b | 0.797406 | 0.529333 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-384 | pass_1 | 2.176394 | 1.097666 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-512 | complete_protocol | 6.259797 | 6.972791 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-512 | derive_a | 0.005778 | 0.005333 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-512 | derive_b | 1.089306 | 0.553542 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-512 | end_to_end | 12.507455 | 13.934499 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-512 | init_a | 1.737036 | 0.614042 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-512 | init_b | 0.874678 | 0.604625 | 15 |
+| kex-06 | MAMBA-NIKE | MAMBA-NIKE-512 | pass_1 | 2.540861 | 1.174333 | 15 |
 | kex-09 | TriQ-KEX | TriQ-KEX-128 | complete_protocol | 10.591399 | 10.588833 | 90 |
 | kex-09 | TriQ-KEX | TriQ-KEX-128 | derive_a | 3.995512 | 3.988750 | 90 |
 | kex-09 | TriQ-KEX | TriQ-KEX-128 | derive_b | 0.828987 | 0.826250 | 90 |

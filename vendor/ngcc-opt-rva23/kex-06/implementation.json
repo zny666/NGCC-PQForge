@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "kex-06",
+  "parameters": [
+    "MAMBA-NIKE-128",
+    "MAMBA-NIKE-192",
+    "MAMBA-NIKE-256",
+    "MAMBA-NIKE-384",
+    "MAMBA-NIKE-512"
+  ],
+  "assembly": [
+    "asm/nike.S"
+  ],
+  "required_features": [
+    "v"
+  ],
+  "default": {
+    "replace": {
+      "/poly.c": "poly_rvv.c"
+    }
+  }
+}
