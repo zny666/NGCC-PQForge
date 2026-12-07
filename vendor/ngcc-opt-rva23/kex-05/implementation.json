@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "kex-05",
+  "parameters": [
+    "LoomKEX-128",
+    "LoomKEX-256",
+    "LoomKEX-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "LoomKEX-128": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_LoomKEX-128_rvv.c",
+        "/drng.c": "drng_LoomKEX-128_rvv.c"
+      }
+    },
+    "LoomKEX-256": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_LoomKEX-256_rvv.c",
+        "/drng.c": "drng_LoomKEX-256_rvv.c"
+      }
+    },
+    "LoomKEX-512": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_LoomKEX-512_rvv.c",
+        "/drng.c": "drng_LoomKEX-512_rvv.c"
+      }
+    }
+  }
+}
