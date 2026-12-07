@@ -106,10 +106,20 @@ fp_neg(fp_t *out, const fp_t *a)
 void
 fp_half(fp_t *out, const fp_t *a)
 {
-    fp_t inv_two;
-    fp_set_small(&inv_two, 2);
-    fp_inv(&inv_two);
-    fp_mul(out, a, &inv_two);
+    fp_t t;
+    uint64_t mask = UINT64_C(0) - ((*a)[0] & 1);
+    unsigned __int128 carry = 0;
+    for (unsigned int i = 0; i < NWORDS_FIELD; ++i) {
+        carry += (unsigned __int128)(*a)[i] + (p[i] & mask);
+        t[i] = (uint64_t)carry;
+        carry >>= 64;
+    }
+    /* Division by two is linear in the Montgomery representation. */
+    uint64_t high = (uint64_t)carry << 63;
+    for (int i = NWORDS_FIELD - 1; i >= 0; --i) {
+        (*out)[i] = (t[i] >> 1) | high;
+        high = t[i] << 63;
+    }
 }
 
 // Little-endian encoding of a 64-bit integer.

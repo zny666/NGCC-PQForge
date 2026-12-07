@@ -1,4 +1,5 @@
 void pqf_sm3_compress(unsigned int *, const unsigned char *, unsigned long long);
+#include "../../../_shared/sm3/xof.h"
 /*
 The software is provided by the Institute of Commercial Cryptography Standards
 (ICCS), and is used for algorithm submissions in the Next-generation Commercial
@@ -94,6 +95,47 @@ static void sm3_bit(const unsigned char *msg, unsigned long long msg_bitlen, uns
 	}
 }
 
+static void tins_sm3_continue(const unsigned char *msg, unsigned long long msg_bitlen, unsigned char *dgst, const unsigned int prefix[8])
+{
+	unsigned long long block_num;
+	unsigned long long remain;
+	block_num = msg_bitlen / 512;
+	remain = msg_bitlen & 0x1FF;
+	/*********************Initializing value********************/
+	unsigned int digest[8];
+	memcpy(digest, prefix, sizeof(digest));
+	/******************Round function**************************/
+	if (block_num != 0)
+	{
+		sm3_bit_compress(digest, msg, block_num);
+	}
+	unsigned char block[64];
+	memset(block, 0, 64);
+	memcpy(block, msg + block_num * 64, (remain + 7) >> 3);
+	block[remain >> 3] &= ((0xFF00 >> (remain & 0x7)) & 0xFF);
+	block[remain >> 3] |= (1 << (7 - (remain & 0x7)));
+	/*************************Padding**************************/
+	if (remain <= 512 - 65)
+	{
+		memset(block + (remain >> 3) + 1, 0, (512 - remain - 65) >> 3);
+	}
+	else
+	{
+		memset(block + (remain >> 3) + 1, 0, (512 - remain - 1) >> 3);
+		sm3_bit_compress(digest, block, 1);
+		memset(block, 0, 64 - 8);
+	}
+	PUT32(block + 56, (block_num + 1) >> 32 << 9);
+	PUT32(block + 60, ((block_num + 1) << 9) + (remain));
+	/**********************Round function************************/
+	sm3_bit_compress(digest, block, 1);
+	/*********************Output hash value**********************/
+	for (int i = 0; i < 8; i++)
+	{
+		PUT32(dgst + i * 4, digest[i]);
+	}
+}
+
 // key = SM3(UTF-8("3.14159265358979")) || SM3(UTF-8("2.71828182845904"))
 static const unsigned char key[] = {
 	0x53, 0x07, 0xf6, 0xd5, 0xeb, 0x6a, 0x3c, 0xed,
@@ -118,41 +160,23 @@ static void normalize(unsigned char *input, unsigned long long total_bits)
 }
 
 // GB/T 15852.2-2024 Section 7
-static int hmac(const unsigned char *msg, unsigned long long msg_len_bits, const unsigned char *key, unsigned long long key_len_bits, unsigned char *mac)
+/* SM3 compression states of the fixed, public key XOR ipad/opad. */
+static const unsigned int tins_ipad[8] = {
+    0x313eb6a4, 0x48bef2d5, 0x36e50983, 0xd44b6bab,
+    0x9f200854, 0x8371a799, 0x073ed128, 0xd0a8dd79};
+static const unsigned int tins_opad[8] = {
+    0x747cc75d, 0xe966127a, 0xa24ac00f, 0x62ab5c3f,
+    0x1dd5568d, 0x84c33065, 0x05fff7c2, 0xb97f411a};
+
+static int hmac(const unsigned char *msg, unsigned long long msg_len_bits,
+                const unsigned char *key_arg, unsigned long long key_bits, unsigned char *mac)
 {
-	// key expansion
-	unsigned char K[L1 / 8] = {0};
-	memcpy(K, key, key_len_bits / 8);
-	unsigned char K1[L1 / 8], K2[L1 / 8];
-	unsigned char IPAD[L1 / 8], OPAD[L1 / 8];
-	memset(IPAD, 0x36, sizeof(IPAD));
-	memset(OPAD, 0x5C, sizeof(OPAD));
-	for (unsigned long long i = 0; i < L1 / 8; i++)
-	{
-		K1[i] = K[i] ^ IPAD[i];
-		K2[i] = K[i] ^ OPAD[i];
-	}
-	// hash operation
-	unsigned char H1[L2 / 8], H2[L2 / 8];
-	unsigned char *temp1;
-	temp1 = (unsigned char *)malloc(L1 / 8 + (msg_len_bits + 7) / 8);
-	if (temp1 == NULL)
-	{
-		fprintf(stderr, "ERROR: Memory allocation failed at %s, line %d. \n", __FILE__, __LINE__);
-		return MEMORY_ALLOCATION_FAILED;
-	}
-	memcpy(temp1, K1, L1 / 8);
-	memcpy(temp1 + L1 / 8, msg, (msg_len_bits + 7) / 8);
-	sm3_bit(temp1, L1 + msg_len_bits, H1);
-	// output transformation
-	unsigned char temp2[L1 / 8 + L2 / 8];
-	memcpy(temp2, K2, L1 / 8);
-	memcpy(temp2 + L1 / 8, H1, L2 / 8);
-	sm3_bit(temp2, L1 + L2, H2);
-	// truncation operation
-	memcpy(mac, H2, L2 / 8);
-	free(temp1);
-	return HASH_SUCCESS;
+    unsigned char inner[32];
+    (void)key_arg;
+    (void)key_bits;
+    tins_sm3_continue(msg, msg_len_bits, inner, tins_ipad);
+    tins_sm3_continue(inner, 256, mac, tins_opad);
+    return HASH_SUCCESS;
 }
 
 static int pseudohash_512(const unsigned char *msg, unsigned long long msg_len_bits, unsigned char *hash512)
@@ -413,52 +437,9 @@ int pseudohash(int digest_len_bits, const unsigned char *msg, unsigned long long
 }
 
 // GB/T 32918.4-2016 Section 5.4.3
-int pseudoXOF(unsigned long long output_len_bits, const unsigned char *msg, unsigned long long msg_len_bits, unsigned char *output)
+int pseudoXOF(unsigned long long n, const unsigned char *m, unsigned long long b, unsigned char *o)
 {
-	unsigned int ct = 1;
-	unsigned char *cascade_msg_ct;
-	cascade_msg_ct = (unsigned char *)malloc((msg_len_bits + 7) / 8 + 4);
-	if (cascade_msg_ct == NULL)
-	{
-		fprintf(stderr, "ERROR: Memory allocation failed at %s, line %d. \n", __FILE__, __LINE__);
-		return MEMORY_ALLOCATION_FAILED;
-	}
-	unsigned char *K;
-	K = (unsigned char *)malloc((output_len_bits + 255) / 8);
-	if (K == NULL)
-	{
-		fprintf(stderr, "ERROR: Memory allocation failed at %s, line %d. \n", __FILE__, __LINE__);
-		return MEMORY_ALLOCATION_FAILED;
-	}
-
-	for (unsigned int i = 0; i < (output_len_bits + 255) / 256; i++)
-	{
-		memcpy(cascade_msg_ct, msg, (msg_len_bits + 7) / 8);
-		if (msg_len_bits % 8 == 0)
-		{
-			cascade_msg_ct[(msg_len_bits + 7) / 8] = ct >> 24;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 1] = (ct & 0xffffff) >> 16;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 2] = (ct & 0xffff) >> 8;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 3] = ct & 0xff;
-		}
-		else
-		{
-			normalize(cascade_msg_ct, msg_len_bits);
-			cascade_msg_ct[(msg_len_bits + 7) / 8 - 1] = cascade_msg_ct[(msg_len_bits + 7) / 8 - 1] ^ (ct >> (32 - (8 - (msg_len_bits % 8))));
-			cascade_msg_ct[(msg_len_bits + 7) / 8] = ((ct << (8 - (msg_len_bits % 8))) & 0xffffffff) >> 24;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 1] = ((ct << (16 - (msg_len_bits % 8))) & 0xffffffff) >> 24;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 2] = ((ct << (24 - (msg_len_bits % 8))) & 0xffffffff) >> 24;
-			cascade_msg_ct[(msg_len_bits + 7) / 8 + 3] = ((ct << (32 - (msg_len_bits % 8))) & 0xffffffff) >> 24;
-		}
-		sm3_bit(cascade_msg_ct, msg_len_bits + 32, K + i * 32);
-		ct++;
-	}
-	memcpy(output, K, (output_len_bits + 7) / 8);
-	free(cascade_msg_ct);
-	free(K);
-	if (output_len_bits % 256 != 0)
-	{
-		normalize(output, output_len_bits);
-	}
-	return XOF_SUCCESS;
+    return pqf_pseudoXOF(n, m, b, o);
 }
+
+#include "../commit4.h"

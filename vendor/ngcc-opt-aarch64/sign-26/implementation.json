@@ -16,37 +16,63 @@
   "overrides": {
     "SQIsign2D-lvl1": {
       "replace": {
+        "src/SQIsign2D-lvl1/src/quaternion/ref/generic/lll.c": "glue/lll.c",
+        "src/SQIsign2D-lvl1/src/gf/ref/gfx/fp.c": "glue/fp.c",
         "src/SQIsign2D-lvl1/src/iccs/drng.c": "glue/SQIsign2D-lvl1/drng.c",
-        "src/SQIsign2D-lvl1/src/iccs/auxfunc.c": "glue/SQIsign2D-lvl1/auxfunc.c"
+        "src/SQIsign2D-lvl1/src/iccs/auxfunc.c": "glue/SQIsign2D-lvl1/auxfunc.c",
+        "src/SQIsign2D-lvl1/src/gf/ref/lvl1/fp_13178.c": "glue/SQIsign2D-lvl1/fp_13178.c",
+        "src/SQIsign2D-lvl1/src/gf/ref/gfx/fp2.c": "glue/SQIsign2D-lvl1/fp2.c"
       },
-      "add": [],
+      "add": [
+        "glue/montgomery.c",
+        "asm/mont4.S",
+        "asm/native_addsub4.S"
+      ],
       "include_dirs": [],
       "defines": []
     },
     "SQIsign2D-lvl2": {
       "replace": {
+        "src/SQIsign2D-lvl2/src/quaternion/ref/generic/lll.c": "glue/lll.c",
+        "src/SQIsign2D-lvl2/src/gf/ref/gfx/fp.c": "glue/fp.c",
         "src/SQIsign2D-lvl2/src/iccs/drng.c": "glue/SQIsign2D-lvl2/drng.c",
-        "src/SQIsign2D-lvl2/src/iccs/auxfunc.c": "glue/SQIsign2D-lvl2/auxfunc.c"
+        "src/SQIsign2D-lvl2/src/iccs/auxfunc.c": "glue/SQIsign2D-lvl2/auxfunc.c",
+        "src/SQIsign2D-lvl2/src/gf/ref/lvl2/fp_191118.c": "glue/SQIsign2D-lvl2/fp_191118.c",
+        "src/SQIsign2D-lvl2/src/gf/ref/gfx/fp2.c": "glue/SQIsign2D-lvl2/fp2.c"
       },
-      "add": [],
+      "add": [
+        "glue/montgomery.c"
+      ],
       "include_dirs": [],
       "defines": []
     },
     "SQIsign2D-lvl3": {
       "replace": {
+        "src/SQIsign2D-lvl3/src/quaternion/ref/generic/lll.c": "glue/lll.c",
+        "src/SQIsign2D-lvl3/src/gf/ref/gfx/fp.c": "glue/fp.c",
         "src/SQIsign2D-lvl3/src/iccs/drng.c": "glue/SQIsign2D-lvl3/drng.c",
-        "src/SQIsign2D-lvl3/src/iccs/auxfunc.c": "glue/SQIsign2D-lvl3/auxfunc.c"
+        "src/SQIsign2D-lvl3/src/iccs/auxfunc.c": "glue/SQIsign2D-lvl3/auxfunc.c",
+        "src/SQIsign2D-lvl3/src/gf/ref/lvl3/fp_263156.c": "glue/SQIsign2D-lvl3/fp_263156.c",
+        "src/SQIsign2D-lvl3/src/gf/ref/gfx/fp2.c": "glue/SQIsign2D-lvl3/fp2.c"
       },
-      "add": [],
+      "add": [
+        "glue/montgomery.c"
+      ],
       "include_dirs": [],
       "defines": []
     },
     "SQIsign2D-lvl4": {
       "replace": {
+        "src/SQIsign2D-lvl4/src/quaternion/ref/generic/lll.c": "glue/lll.c",
+        "src/SQIsign2D-lvl4/src/gf/ref/gfx/fp.c": "glue/fp.c",
         "src/SQIsign2D-lvl4/src/iccs/drng.c": "glue/SQIsign2D-lvl4/drng.c",
-        "src/SQIsign2D-lvl4/src/iccs/auxfunc.c": "glue/SQIsign2D-lvl4/auxfunc.c"
+        "src/SQIsign2D-lvl4/src/iccs/auxfunc.c": "glue/SQIsign2D-lvl4/auxfunc.c",
+        "src/SQIsign2D-lvl4/src/gf/ref/lvl4/fp_527324.c": "glue/SQIsign2D-lvl4/fp_527324.c",
+        "src/SQIsign2D-lvl4/src/gf/ref/gfx/fp2.c": "glue/SQIsign2D-lvl4/fp2.c"
       },
-      "add": [],
+      "add": [
+        "glue/montgomery.c"
+      ],
       "include_dirs": [],
       "defines": []
     }

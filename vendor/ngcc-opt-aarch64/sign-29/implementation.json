@@ -19,7 +19,8 @@
       "replace": {
         "src/Tins128/ff_arith.c": "glue/Tins128/ff_arith.c",
         "src/Tins128/auxfunc.c": "glue/Tins128/auxfunc.c",
-        "src/Tins128/drng.c": "glue/Tins128/drng.c"
+        "src/Tins128/drng.c": "glue/Tins128/drng.c",
+        "src/Tins128/bavc_commit.c": "glue/Tins128/bavc_commit.c"
       },
       "add": [],
       "include_dirs": [],
@@ -29,7 +30,8 @@
       "replace": {
         "src/Tins256/ff_arith.c": "glue/Tins256/ff_arith.c",
         "src/Tins256/auxfunc.c": "glue/Tins256/auxfunc.c",
-        "src/Tins256/drng.c": "glue/Tins256/drng.c"
+        "src/Tins256/drng.c": "glue/Tins256/drng.c",
+        "src/Tins256/bavc_commit.c": "glue/Tins256/bavc_commit.c"
       },
       "add": [],
       "include_dirs": [],
@@ -39,7 +41,8 @@
       "replace": {
         "src/Tins512/ff_arith.c": "glue/Tins512/ff_arith.c",
         "src/Tins512/auxfunc.c": "glue/Tins512/auxfunc.c",
-        "src/Tins512/drng.c": "glue/Tins512/drng.c"
+        "src/Tins512/drng.c": "glue/Tins512/drng.c",
+        "src/Tins512/bavc_commit.c": "glue/Tins512/bavc_commit.c"
       },
       "add": [],
       "include_dirs": [],

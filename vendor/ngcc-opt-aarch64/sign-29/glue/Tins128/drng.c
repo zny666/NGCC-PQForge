@@ -1,4 +1,6 @@
 void pqf_sm3_compress(unsigned int *, const unsigned char *, unsigned long long);
+#include "../../../_shared/sm3/xof.h"
+#include "../../../_shared/sm3/drng_batch.h"
 /*
 The software is provided by the Institute of Commercial Cryptography Standards
 (ICCS), and is used for algorithm submissions in the Next-generation Commercial
@@ -203,39 +205,14 @@ static int SM3_DRNG_Generate(DRNG_ctx *drng, unsigned long long requested_no_of_
 {
     unsigned long long m;
     unsigned char data[SEEDLEN];
-    unsigned char w[OUTLEN];
     unsigned char padded_V[1 + sizeof(drng->V)];
     unsigned char H[SEEDLEN];
     unsigned long long requested_no_of_Byte;
-    unsigned long long remainder_Byte;
 
     DIVISION_ROUND_UP(requested_no_of_bits, OUTLEN * 8, m);
     memcpy(data, drng->V, SEEDLEN);
     DIVISION_ROUND_UP(requested_no_of_bits, 8, requested_no_of_Byte);
-    remainder_Byte = requested_no_of_Byte;
-    for (unsigned long long i = 0; i < m; i++)
-    {
-        sm3_bit(data, SEEDLEN * 8, w);
-        if (remainder_Byte >= sizeof(w))
-        {
-            memcpy(return_bits + OUTLEN * i, w, sizeof(w));
-            remainder_Byte -= sizeof(w);
-        }
-        else
-        {
-            for (unsigned long long j = 0; j < sizeof(w); j++)
-            {
-                return_bits[OUTLEN * i + j] = w[j];
-                remainder_Byte--;
-                if (!remainder_Byte)
-                {
-                    break;
-                }
-            }
-        }
-
-        inc_Big_Number(data, SEEDLEN);
-    }
+    pqf_drng_hashgen(data, m, requested_no_of_Byte, return_bits);
 
     if (requested_no_of_Byte >= 1)
     {
@@ -260,3 +237,4 @@ int get_random_number(DRNG_ctx *drng, unsigned char *random_number, unsigned lon
 {
     return SM3_DRNG_Generate(drng, random_number_len_bits, random_number);
 }
+#include "../drng4.h"
