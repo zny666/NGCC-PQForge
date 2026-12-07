@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "sign-08",
+  "parameters": [
+    "DARTS128",
+    "DARTS256",
+    "DARTS512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "DARTS128": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_DARTS128_rvv.c",
+        "/drng.c": "drng_DARTS128_rvv.c"
+      }
+    },
+    "DARTS256": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_DARTS256_rvv.c",
+        "/drng.c": "drng_DARTS256_rvv.c"
+      }
+    },
+    "DARTS512": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_DARTS512_rvv.c",
+        "/drng.c": "drng_DARTS512_rvv.c"
+      }
+    }
+  }
+}

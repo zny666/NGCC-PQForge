@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "sign-07",
+  "parameters": [
+    "CS-128",
+    "CS-256",
+    "CS-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "CS-128": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CS-128_rvv.c",
+        "/drng.c": "drng_CS-128_rvv.c"
+      }
+    },
+    "CS-256": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CS-256_rvv.c",
+        "/drng.c": "drng_CS-256_rvv.c"
+      }
+    },
+    "CS-512": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CS-512_rvv.c",
+        "/drng.c": "drng_CS-512_rvv.c"
+      }
+    }
+  }
+}
