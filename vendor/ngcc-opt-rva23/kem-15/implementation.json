@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "kem-15",
+  "parameters": [
+    "FLIT128_REF",
+    "FLIT256_REF",
+    "FLIT512_REF"
+  ],
+  "assembly": [
+    "asm/sm3.S",
+    "asm/gf2.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh",
+    "zvbc"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "FLIT128_REF": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_FLIT128_REF_rvv.c",
+        "/drng.c": "drng_FLIT128_REF_rvv.c",
+        "/ntt.c": "ntt_FLIT128_REF_rvv.c",
+        "/decode.c": "decode_FLIT128_REF_rvv.c"
+      }
+    },
+    "FLIT256_REF": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_FLIT256_REF_rvv.c",
+        "/drng.c": "drng_FLIT256_REF_rvv.c",
+        "/ntt.c": "ntt_FLIT256_REF_rvv.c",
+        "/decode.c": "decode_FLIT256_REF_rvv.c"
+      }
+    },
+    "FLIT512_REF": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_FLIT512_REF_rvv.c",
+        "/drng.c": "drng_FLIT512_REF_rvv.c",
+        "/ntt.c": "ntt_FLIT512_REF_rvv.c",
+        "/decode.c": "decode_FLIT512_REF_rvv.c"
+      }
+    }
+  }
+}
