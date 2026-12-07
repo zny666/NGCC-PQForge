@@ -42,7 +42,9 @@ python3 tools/benchmark_rva23_optimization.py \
   --samples 30 --batches 3 --workers 1 --cpu 2 --qualify
 ```
 
-`--skip-kat` 或未指定 `--qualify` 的测量均不能作为达标归档依据。零耗时、参数身份不符、确定性输出不符或 KAT 失败均保留为明确状态。原有 5 个排除项与 4 个官方受限项单独登记，不能记为优化达标。基线模块身份对照 `benchmarks/data/rva23/performance.json` 的已发布参考记录（K3 实测哈希）。
+`--skip-kat` 或未指定 `--qualify` 的测量均不能作为达标归档依据。零耗时、参数身份不符、确定性输出不符或 KAT 失败均保留为明确状态。原有 5 个排除项与 4 个官方受限项单独登记，不能记为优化达标。
+
+**基线身份锚定源码而非二进制**：参考基线由冻结源码定义——`modules.json` 的 `source_commit` 须等于 `metadata/ngcc/candidates.json` 的 `harness_commit`，且 `build_ngcc.py` 经 `source_snapshot.source_commit()` 逐文件校验 `vendor/ngcc/upstream.json` 的全部源码 sha。qualify 据此源码锚接受基线，**不要求本地基线二进制 sha 与 `performance.json` 的 `module_sha256` 逐字节相同**：开源仓库中外部用户用各自工具链/环境从同一冻结源码重建，必然得到字节不同的二进制，但功能等价、是合法参考。`performance.json` 的 `module_sha256` 保留为最初发布二进制的历史记录；证据中同时记录 `published_module_sha256`、实际 `baseline_sha256` 与 `baseline_source_rebuilt` 标记供审计。因此同源重建无需重冻 `performance.json`。`build_ngcc.py` 默认跳过 `module_output` 中已存在的完整基线（除非 `--rebuild`），全量参考构建只补缺失、不覆盖有效基线。
 
 亚微秒哈希可指定 `--hash-repetitions 512` 摊薄计时开销（K3 `CLOCK_MONOTONIC_RAW` 分辨率 1 ns）。基线和优化实现使用相同重复次数、消息和接口。KAT、消息篡改检查与确定性输出校验保持完整。
 
