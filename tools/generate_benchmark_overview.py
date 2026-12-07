@@ -147,7 +147,7 @@ def generate(root=ROOT):
             ratio = old / best if old is not None and best is not None and best > 0 else None
             row.update({f"{platform}_baseline_us": number(old),
                         f"{platform}_best_us": number(best),
-                        f"{platform}_speedup": number(ratio)})
+                        f"{platform}_speedup": "" if ratio is None else f"{number(ratio)}x"})
             for kind in ("baseline", "best"):
                 us = row[f"{platform}_{kind}_us"]
                 frequency = frequencies[platform]
@@ -177,7 +177,7 @@ def generate(root=ROOT):
         f"覆盖 {len({r['candidate_id'] for r in rows})} 个候选、"
         f"{len({(r['candidate_id'], r['parameter']) for r in rows})} 个参数、"
         f"{len(rows)} 行操作；共 22 列（7 列标识 + 三平台各 5 列）。", "",
-        "耗时采用均值，单位 µs。优化倍数 = 同平台 baseline_us / best_us。", "",
+        "耗时采用均值，单位 µs。优化倍数 = 同平台 baseline_us / best_us，speedup 数值以 x 为后缀表示倍数。", "",
         "`best_us` 使用当前优化主表中最终采用实现的均值，表示当前发布的优化结果；"
         "单次样本的最小耗时另见各平台 CSV 的 min_us。"
         "倍数小于 1 表示最终采用实现比该平台参考基线慢。", "",
