@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "kem-34",
+  "parameters": [
+    "lwekem128",
+    "lwekem256",
+    "lwekem512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "lwekem128": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_lwekem128_rvv.c",
+        "/drng.c": "drng_lwekem128_rvv.c"
+      }
+    },
+    "lwekem256": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_lwekem256_rvv.c",
+        "/drng.c": "drng_lwekem256_rvv.c"
+      }
+    },
+    "lwekem512": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_lwekem512_rvv.c",
+        "/drng.c": "drng_lwekem512_rvv.c"
+      }
+    }
+  }
+}
