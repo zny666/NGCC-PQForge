@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "id": "kex-07",
+  "parameters": [
+    "NEV_AKE_1024_1409",
+    "NEV_AKE_1024_769",
+    "NEV_AKE_1024_769_C",
+    "NEV_AKE_2048_1409",
+    "NEV_AKE_2048_769",
+    "NEV_AKE_2048_769_C",
+    "NEV_AKE_512_1409",
+    "NEV_AKE_512_769",
+    "NEV_AKE_512_769_C"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "NEV_AKE_1024_1409": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_AKE_1024_1409_rvv.c",
+        "/drng.c": "drng_NEV_AKE_1024_1409_rvv.c"
+      }
+    },
+    "NEV_AKE_1024_769": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_AKE_1024_769_rvv.c",
+        "/drng.c": "drng_NEV_AKE_1024_769_rvv.c"
+      }
+    },
+    "NEV_AKE_1024_769_C": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_AKE_1024_769_C_rvv.c",
+        "/drng.c": "drng_NEV_AKE_1024_769_C_rvv.c"
+      }
+    },
+    "NEV_AKE_2048_1409": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_AKE_2048_1409_rvv.c",
+        "/drng.c": "drng_NEV_AKE_2048_1409_rvv.c"
+      }
+    },
+    "NEV_AKE_2048_769": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_AKE_2048_769_rvv.c",
+        "/drng.c": "drng_NEV_AKE_2048_769_rvv.c"
+      }
+    },
+    "NEV_AKE_2048_769_C": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_AKE_2048_769_C_rvv.c",
+        "/drng.c": "drng_NEV_AKE_2048_769_C_rvv.c"
+      }
+    },
+    "NEV_AKE_512_1409": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_AKE_512_1409_rvv.c",
+        "/drng.c": "drng_NEV_AKE_512_1409_rvv.c"
+      }
+    },
+    "NEV_AKE_512_769": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_AKE_512_769_rvv.c",
+        "/drng.c": "drng_NEV_AKE_512_769_rvv.c"
+      }
+    },
+    "NEV_AKE_512_769_C": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_AKE_512_769_C_rvv.c",
+        "/drng.c": "drng_NEV_AKE_512_769_C_rvv.c"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "sign-24",
+  "parameters": [
+    "Sigurd-128",
+    "Sigurd-256",
+    "Sigurd-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "Sigurd-128": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Sigurd-128_rvv.c",
+        "/drng.c": "drng_Sigurd-128_rvv.c"
+      }
+    },
+    "Sigurd-256": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Sigurd-256_rvv.c",
+        "/drng.c": "drng_Sigurd-256_rvv.c"
+      }
+    },
+    "Sigurd-512": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Sigurd-512_rvv.c",
+        "/drng.c": "drng_Sigurd-512_rvv.c"
+      }
+    }
+  }
+}
