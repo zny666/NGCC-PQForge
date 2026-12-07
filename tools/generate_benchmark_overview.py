@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from generate_performance_comparison import display_label
 from estimated_cycles import estimated_cycles
+from documentation_languages import write_document_pair
 
 ROOT = Path(__file__).resolve().parents[1]
 IDENTITY = ("category", "candidate_id", "algorithm", "parameter", "backend", "api", "operation")
@@ -166,67 +167,77 @@ def generate(root=ROOT):
         "optimized": sum(bool(row[f"{platform}_best_us"]) for row in rows),
         "paired": sum(bool(row[f"{platform}_speedup"]) for row in rows)}
         for platform in PLATFORMS}
-    labels = {"aarch64": "ARM / AArch64", "rva23": "RVA23", "x86_64": "x86_64"}
-    environment = {"aarch64": "Apple M4 Pro / macOS",
-                   "rva23": "SpacemiT K3 / RVA23U64 子集 / VLEN=256",
-                   "x86_64": "待实测"}
     lines = [
-        "# 三平台性能 Overview", "",
+        "# 三平台性能 Overview CSV 说明", "",
         "[完整 CSV](overview.csv) · [各平台数据入口](README.md)", "",
-        f"覆盖 {len({r['candidate_id'] for r in rows})} 个候选、"
+        "`overview.csv` 将各平台的参考性能与当前采用优化性能按同一操作对齐，"
+        "用于查看平台内的优化倍数和跨平台测量结果。"
+        f"当前覆盖 {len({r['candidate_id'] for r in rows})} 个候选、"
         f"{len({(r['candidate_id'], r['parameter']) for r in rows})} 个参数、"
-        f"{len(rows)} 行操作；共 22 列（7 列标识 + 三平台各 5 列）。", "",
-        "耗时采用均值，单位 µs。优化倍数 = 同平台 baseline_us / best_us，speedup 数值以 x 为后缀表示倍数。", "",
-        "`best_us` 使用当前优化主表中最终采用实现的均值，表示当前发布的优化结果；"
-        "单次样本的最小耗时另见各平台 CSV 的 min_us。"
-        "倍数小于 1 表示最终采用实现比该平台参考基线慢。", "",
-        "前 7 列沿用参考表标识，backend 为 Reference_Implementation；"
-        "算法名称使用参考表名称。按 candidate_id、parameter、api、operation 对齐，"
-        "各平台优化后端分别是 AArch64_Assembly、RVA23_Assembly、X86_64_Assembly。", "",
-        "BIKE 与 WChain 的参数展示名沿用参考表；通过原始参考数据中的 instance 与均值核对"
-        "其版本标签省略关系，合并同一参数的优化结果。", "",
-        "缺少实测、被排除或受限的数值留空；baseline 或 best 缺失、best 为 0 时倍数留空。"
-        "x86_64 当前尚无已发布的参考及优化性能数据，各数值列均留空。"
-        "未发布优化的参数只展示已有 baseline，不填充推测的优化结果。", "",
-        "end_to_end 的参考均值：KEM 为 keygen + encaps + decaps，签名为 keygen + sign + verify，"
-        "密钥交换取 complete_protocol，哈希取 hash；任一必要操作缺失或未测量时留空。"
-        "优化主表存在 end_to_end 时直接使用原值，缺失时才按上述规则汇总。", "",
-        "cycles_estimated 列为频率估算值：cycles = mean_us × frequency_ghz × 1000，"
-        "按表中 µs 计算并四舍五入到整数。baseline 与优化结果使用相同的平台频率。"
-        "频率配置见 [overview-frequencies.json](overview-frequencies.json)。"
-        "正式算法采集未记录硬件 cycle 数（原始 cycles 为 null），本表的估算值不是硬件计数器实测。", "",
-        "ARM 按 M4 Pro 性能核 4.5 GHz 假定频率估算，"
-        "[频率参考](https://www.notebookcheck.net/Apple-M4-Pro-14-cores-Processor-Benchmarks-and-Specs.915303.0.html)。"
-        "原测量未绑核、未记录有效频率，可能调频或运行于不同核心，因而估算可能偏离实际周期数。"
-        "RVA23 按 [K3 测量记录](ngcc-opt-rva23/README.md) 的 2.2 GHz 估算；"
-        "x86_64 暂无频率依据，估算值留空。", "",
-        "各平台采用自己的参考基线；表内比值比较的是历史参考表与当前采用表，"
-        "采样轮次和条件可能不同，配对改动收益见各算法 evidence。", "",
-        "| 平台 | 实测环境 | baseline 数值行 | 优化数值行 | 可计算倍数行 |",
-        "|---|---|---:|---:|---:|",
+        f"{len(rows)} 行操作，共 22 列。", "",
+        "前 7 列为 `category`、`candidate_id`、`algorithm`、`parameter`、`backend`、"
+        "`api`、`operation`，沿用参考表标识。数据按候选编号、参数、接口和操作对齐，"
+        "`backend` 为 `Reference_Implementation`。", "",
+        "随后分别是 `aarch64`、`rva23`、`x86_64` 的 5 列：`baseline_us` 为参考均值，"
+        "`best_us` 为当前采用优化实现的均值，`speedup` 为两者之比；"
+        "`baseline_cycles_estimated` 和 `best_cycles_estimated` 为对应估算周期数。"
+        "耗时单位 µs，倍数以 x 为后缀，小于 1 表示采用实现比参考基线慢。"
+        "`best_us` 使用均值，单次最小耗时见各平台 CSV 的 `min_us`。", "",
+        "缺少实测、被排除或受限的数值留空；参考或优化均值缺失、优化均值为零时，"
+        "倍数留空。x86_64 当前尚未发布实测数据。", "",
+        "`end_to_end` 对 KEM 汇总 keygen、encaps、decaps，对签名汇总 keygen、sign、verify；"
+        "密钥交换取 complete_protocol，哈希取 hash。优化 CSV 已有 end_to_end 时直接使用，"
+        "缺失时按上述规则汇总；必要操作缺失时留空。", "",
+        "估算周期数 = 均值 µs × 频率 GHz × 1000，四舍五入到整数。"
+        "ARM 使用 M4 Pro 性能核的假定 4.5 GHz，RVA23 使用 K3 记录的 2.2 GHz；"
+        "频率与依据见[配置](overview-frequencies.json)。这些值是频率估算，"
+        "原测量未记录硬件周期数，ARM 也未绑核或记录有效频率。", "",
+        "数据来自各平台的参考 CSV 和采用优化 CSV，入口见[性能目录](README.md)。"
+        "各平台使用自己的参考基线，采样条件可能不同；"
+        "具体改动的配对收益与验证范围见对应算法的 evidence 说明。", "",
+        "生成命令：`python3 tools/generate_benchmark_overview.py`。"
+        "`python3 tools/generate_optimized_comparison.py` 也会同步更新 CSV 和本说明。", "",
     ]
-    for platform in PLATFORMS:
-        count = counts[platform]
-        lines.append(f"| {labels[platform]} | {environment[platform]} | "
-                     f"{count['baseline']} | {count['optimized']} | {count['paired']} |")
-    lines += ["", "数据源："]
-    for platform in PLATFORMS:
-        if (directory / "ngcc" / platform / "comparison.csv").exists():
-            lines.append(f"- {labels[platform]}：[参考 CSV](ngcc/{platform}/comparison.csv)")
-        if (directory / f"ngcc-opt-{platform}" / "comparison.csv").exists():
-            lines.append(f"- {labels[platform]}：[采用优化 CSV](ngcc-opt-{platform}/comparison.csv)")
-    lines += ["", "生成命令：`python3 tools/generate_benchmark_overview.py`。"
-              "`python3 tools/generate_optimized_comparison.py` 同步更新本表。", ""]
-    for category in sorted({r["category"] for r in rows}, key=ORDER.get):
-        lines += [f"## {category}", "", "| " + " | ".join(FIELDS) + " |",
-                  "| " + " | ".join(["---"] * len(IDENTITY) +
-                                    ["---:"] * (len(FIELDS) - len(IDENTITY))) + " |"]
-        for row in rows:
-            if row["category"] == category:
-                lines.append("| " + " | ".join(row[field].replace("|", "\\|")
-                                             for field in FIELDS) + " |")
-        lines.append("")
-    (directory / "overview.md").write_text("\n".join(lines), encoding="utf-8")
+    english = [
+        "# Three-platform performance Overview CSV guide", "",
+        "[Complete CSV](overview.csv) · [Platform data index](README.md)", "",
+        "`overview.csv` aligns each platform's reference and currently adopted optimized "
+        "performance by operation, showing optimization ratios within each platform and "
+        f"measurements across platforms. It covers {len({r['candidate_id'] for r in rows})} "
+        f"candidates, {len({(r['candidate_id'], r['parameter']) for r in rows})} parameters, "
+        f"and {len(rows)} operation rows, with 22 columns.", "",
+        "The first 7 columns are `category`, `candidate_id`, `algorithm`, `parameter`, "
+        "`backend`, `api`, and `operation`, using reference-table identities. Data are "
+        "aligned by candidate ID, parameter, API, and operation; `backend` is "
+        "`Reference_Implementation`.", "",
+        "The next 5 columns for each of `aarch64`, `rva23`, and `x86_64` are: "
+        "`baseline_us`, the reference mean; `best_us`, the mean of the currently adopted "
+        "optimized implementation; `speedup`, their ratio; and "
+        "`baseline_cycles_estimated` and `best_cycles_estimated`, the corresponding "
+        "estimated cycle counts. Times are in µs. Ratios have an x suffix; values below 1 "
+        "mean the adopted implementation is slower than the reference baseline. "
+        "`best_us` is a mean; the lowest individual time is `min_us` in each platform CSV.", "",
+        "Values without measurements, excluded values, and restricted values are blank. "
+        "Ratios are blank when either mean is missing or the optimized mean is zero. "
+        "Measured x86_64 data have not yet been published.", "",
+        "`end_to_end` sums keygen, encaps, and decaps for KEMs, and keygen, sign, and verify "
+        "for signatures; it uses complete_protocol for key exchange and hash for hashes. "
+        "Existing end_to_end rows in optimized CSVs are used directly; otherwise the "
+        "above rule applies. Missing required operations leave the result blank.", "",
+        "Estimated cycles = mean µs × frequency GHz × 1000, rounded to an integer. "
+        "ARM uses an assumed 4.5 GHz for M4 Pro performance cores, and RVA23 uses K3's "
+        "recorded 2.2 GHz. See the [configuration](overview-frequencies.json) for frequencies "
+        "and their basis. These are frequency estimates: the original measurements did "
+        "not record hardware cycle counts, and ARM measurements did not pin cores or "
+        "record effective frequency.", "",
+        "Inputs are each platform's reference and adopted optimized CSVs; see the "
+        "[performance index](README.md). Each platform uses its own reference baseline, "
+        "and sampling conditions may differ. The corresponding algorithm evidence "
+        "documents describe paired gains and validation scope for specific changes.", "",
+        "Generate with `python3 tools/generate_benchmark_overview.py`. "
+        "`python3 tools/generate_optimized_comparison.py` also updates this CSV and guide.", "",
+    ]
+    write_document_pair(directory / "overview.md", "\n".join(lines), "\n".join(english))
     print(f"Overview: {len(rows)} rows, {len(FIELDS)} columns; platform coverage {counts}")
     return rows
 
