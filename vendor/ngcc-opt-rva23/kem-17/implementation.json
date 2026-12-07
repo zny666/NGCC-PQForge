@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "kem-17",
+  "parameters": [
+    "hep-qc-1",
+    "hep-qc-3",
+    "hep-qc-5",
+    "hep-qc-7"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "hep-qc-1": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_hep-qc-1_rvv.c",
+        "/drng.c": "drng_hep-qc-1_rvv.c",
+        "/code.c": "code_rvv.c"
+      }
+    },
+    "hep-qc-3": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_hep-qc-3_rvv.c",
+        "/drng.c": "drng_hep-qc-3_rvv.c",
+        "/code.c": "code_rvv.c"
+      }
+    },
+    "hep-qc-5": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_hep-qc-5_rvv.c",
+        "/drng.c": "drng_hep-qc-5_rvv.c",
+        "/code.c": "code_rvv.c"
+      }
+    },
+    "hep-qc-7": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_hep-qc-7_rvv.c",
+        "/drng.c": "drng_hep-qc-7_rvv.c",
+        "/code.c": "code_rvv.c"
+      }
+    }
+  }
+}
