@@ -1,0 +1,17 @@
+{
+  "aarch64": {
+    "frequency_ghz": "4.5",
+    "basis": "Assumed M4 Pro performance-core frequency; the benchmark did not pin cores or record effective frequency.",
+    "source": "https://www.notebookcheck.net/Apple-M4-Pro-14-cores-Processor-Benchmarks-and-Specs.915303.0.html"
+  },
+  "rva23": {
+    "frequency_ghz": "2.2",
+    "basis": "Reported SpacemiT K3 benchmark CPU frequency; not an effective-frequency measurement for each sample.",
+    "source": "ngcc-opt-rva23/README.md"
+  },
+  "x86_64": {
+    "frequency_ghz": null,
+    "basis": "No published measurement platform or frequency.",
+    "source": "ngcc-opt-x86_64/README.md"
+  }
+}

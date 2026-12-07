@@ -1,13 +1,14 @@
 # 性能结果
 
-[三平台 Overview](overview.md) · [Overview CSV](overview.csv)：前 7 列标识，后 9 列为各平台参考均值 µs、当前采用优化均值 µs、优化倍数。x86_64 尚未实测，保留空列。
+[三平台 Overview](overview.md) · [Overview CSV](overview.csv)：前 7 列标识，随后各平台 5 列为参考均值 µs、当前采用优化均值 µs、优化倍数、参考估算 cycles、优化估算 cycles。估算公式为 µs × GHz × 1000，频率及依据见 [配置](overview-frequencies.json)；ARM 按假定 4.5 GHz、RVA23 按记录的 2.2 GHz 估算。x86_64 尚未实测，保留空列。
 
 按实现范围与实测目标组织结果，目录与 `vendor/` 的源码分类对应。参考源码可跨平台构建，参考性能按实际测量目标分别保存。
 
 ```text
 benchmarks/
   overview.md                 三平台完整总览
-  overview.csv                三平台总览 CSV（16 列）
+  overview.csv                三平台总览 CSV（22 列，含估算 cycles）
+  overview-frequencies.json   cycle 估算频率及依据
   ngcc/                       参考实现性能
     aarch64/                  本机参考表与 CSV
     rva23/                    SpacemiT K3 实测参考表与 CSV
