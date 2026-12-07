@@ -25,7 +25,7 @@ ARM 按 M4 Pro 性能核 4.5 GHz 假定频率估算，[频率参考](https://www
 | 平台 | 实测环境 | baseline 数值行 | 优化数值行 | 可计算倍数行 |
 |---|---|---:|---:|---:|
 | ARM / AArch64 | Apple M4 Pro / macOS | 2278 | 2252 | 2244 |
-| RVA23 | SpacemiT K3 / RVA23U64 子集 / VLEN=256 | 2278 | 528 | 528 |
+| RVA23 | SpacemiT K3 / RVA23U64 子集 / VLEN=256 | 2278 | 534 | 534 |
 | x86_64 | 待实测 | 0 | 0 | 0 |
 
 数据源：
@@ -2074,12 +2074,12 @@ ARM 按 M4 Pro 性能核 4.5 GHz 假定频率估算，[频率参考](https://www
 | hash | hash-01 | AFS-TrEDM | AFS-TrEDM-512 | Reference_Implementation | reference | end_to_end | 2.102767 | 0.969444 | 2.169044x | 9462 | 4362 | 31.447333 |  |  | 69184 |  |  |  |  |  |  |
 | hash | hash-01 | AFS-TrEDM | AFS-TrEDM-768 | Reference_Implementation | reference | hash | 3.101433 | 1.026400 | 3.021661x | 13956 | 4619 | 51.736167 |  |  | 113820 |  |  |  |  |  |  |
 | hash | hash-01 | AFS-TrEDM | AFS-TrEDM-768 | Reference_Implementation | reference | end_to_end | 3.101433 | 1.026400 | 3.021661x | 13956 | 4619 | 51.736167 |  |  | 113820 |  |  |  |  |  |  |
-| hash | hash-02 | AXIS: Advanced eXpandable Iterative Stream-based Hash | AXIS-1024 | Reference_Implementation | reference | hash | 19.790233 | 6.034189 | 3.279684x | 89056 | 27154 | 65.218067 |  |  | 143480 |  |  |  |  |  |  |
-| hash | hash-02 | AXIS: Advanced eXpandable Iterative Stream-based Hash | AXIS-1024 | Reference_Implementation | reference | end_to_end | 19.790233 | 6.034189 | 3.279684x | 89056 | 27154 | 65.218067 |  |  | 143480 |  |  |  |  |  |  |
-| hash | hash-02 | AXIS: Advanced eXpandable Iterative Stream-based Hash | AXIS-512 | Reference_Implementation | reference | hash | 10.575033 | 3.049522 | 3.467768x | 47588 | 13723 | 37.574967 |  |  | 82665 |  |  |  |  |  |  |
-| hash | hash-02 | AXIS: Advanced eXpandable Iterative Stream-based Hash | AXIS-512 | Reference_Implementation | reference | end_to_end | 10.575033 | 3.049522 | 3.467768x | 47588 | 13723 | 37.574967 |  |  | 82665 |  |  |  |  |  |  |
-| hash | hash-02 | AXIS: Advanced eXpandable Iterative Stream-based Hash | AXIS-768 | Reference_Implementation | reference | hash | 13.980567 | 4.296711 | 3.253783x | 62913 | 19335 | 49.898567 |  |  | 109777 |  |  |  |  |  |  |
-| hash | hash-02 | AXIS: Advanced eXpandable Iterative Stream-based Hash | AXIS-768 | Reference_Implementation | reference | end_to_end | 13.980567 | 4.296711 | 3.253783x | 62913 | 19335 | 49.898567 |  |  | 109777 |  |  |  |  |  |  |
+| hash | hash-02 | AXIS: Advanced eXpandable Iterative Stream-based Hash | AXIS-1024 | Reference_Implementation | reference | hash | 19.790233 | 6.034189 | 3.279684x | 89056 | 27154 | 65.218067 | 21.293989 | 3.062745x | 143480 | 46847 |  |  |  |  |  |
+| hash | hash-02 | AXIS: Advanced eXpandable Iterative Stream-based Hash | AXIS-1024 | Reference_Implementation | reference | end_to_end | 19.790233 | 6.034189 | 3.279684x | 89056 | 27154 | 65.218067 | 21.293989 | 3.062745x | 143480 | 46847 |  |  |  |  |  |
+| hash | hash-02 | AXIS: Advanced eXpandable Iterative Stream-based Hash | AXIS-512 | Reference_Implementation | reference | hash | 10.575033 | 3.049522 | 3.467768x | 47588 | 13723 | 37.574967 | 10.949078 | 3.431793x | 82665 | 24088 |  |  |  |  |  |
+| hash | hash-02 | AXIS: Advanced eXpandable Iterative Stream-based Hash | AXIS-512 | Reference_Implementation | reference | end_to_end | 10.575033 | 3.049522 | 3.467768x | 47588 | 13723 | 37.574967 | 10.949078 | 3.431793x | 82665 | 24088 |  |  |  |  |  |
+| hash | hash-02 | AXIS: Advanced eXpandable Iterative Stream-based Hash | AXIS-768 | Reference_Implementation | reference | hash | 13.980567 | 4.296711 | 3.253783x | 62913 | 19335 | 49.898567 | 18.095311 | 2.757541x | 109777 | 39810 |  |  |  |  |  |
+| hash | hash-02 | AXIS: Advanced eXpandable Iterative Stream-based Hash | AXIS-768 | Reference_Implementation | reference | end_to_end | 13.980567 | 4.296711 | 3.253783x | 62913 | 19335 | 49.898567 | 18.095311 | 2.757541x | 109777 | 39810 |  |  |  |  |  |
 | hash | hash-03 | C Hash | CHash_1024 | Reference_Implementation | reference | hash | 38.052833 | 1.186964 | 32.058962x | 171238 | 5341 | 208.198600 | 38.071300 | 5.468650x | 458037 | 83757 |  |  |  |  |  |
 | hash | hash-03 | C Hash | CHash_1024 | Reference_Implementation | reference | end_to_end | 38.052833 | 1.186964 | 32.058962x | 171238 | 5341 | 208.198600 | 38.071300 | 5.468650x | 458037 | 83757 |  |  |  |  |  |
 | hash | hash-03 | C Hash | CHash_512 | Reference_Implementation | reference | hash | 38.356833 | 1.204510 | 31.844346x | 172606 | 5420 | 208.873533 | 38.080178 | 5.485099x | 459522 | 83776 |  |  |  |  |  |
