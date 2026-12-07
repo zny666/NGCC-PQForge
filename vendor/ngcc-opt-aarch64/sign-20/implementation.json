@@ -23,41 +23,57 @@
         "src/QingLuan-128/src/fq_arith.c": "glue/fq_arith.c"
       },
       "add": [],
-      "include_dirs": ["glue"],
-      "defines": ["-include pqf_qing_hash.h"]
+      "include_dirs": [
+        "glue"
+      ],
+      "defines": [
+        "-include pqf_qing_hash.h"
+      ]
     },
     "QingLuan-256": {
       "replace": {
         "src/QingLuan-256/api_pkc/drng.c": "glue/QingLuan-256/drng.c",
         "src/QingLuan-256/api_pkc/auxfunc.c": "glue/QingLuan-256/auxfunc.c",
-        "src/QingLuan-256/api_pkc/hash_adapter.c": "glue/hash_adapter.c",
+        "src/QingLuan-256/api_pkc/hash_adapter.c": "glue/hash_transposed.c",
         "src/QingLuan-256/src/fq_arith.c": "glue/fq_arith.c"
       },
       "add": [],
-      "include_dirs": ["glue"],
-      "defines": ["-include pqf_qing_hash.h"]
+      "include_dirs": [
+        "glue"
+      ],
+      "defines": [
+        "-include pqf_qing_hash.h"
+      ]
     },
     "QingLuan-384": {
       "replace": {
         "src/QingLuan-384/api_pkc/drng.c": "glue/QingLuan-384/drng.c",
         "src/QingLuan-384/api_pkc/auxfunc.c": "glue/QingLuan-384/auxfunc.c",
-        "src/QingLuan-384/api_pkc/hash_adapter.c": "glue/hash_adapter.c",
+        "src/QingLuan-384/api_pkc/hash_adapter.c": "glue/hash_transposed.c",
         "src/QingLuan-384/src/fq_arith.c": "glue/fq_arith.c"
       },
       "add": [],
-      "include_dirs": ["glue"],
-      "defines": ["-include pqf_qing_hash.h"]
+      "include_dirs": [
+        "glue"
+      ],
+      "defines": [
+        "-include pqf_qing_hash.h"
+      ]
     },
     "QingLuan-512": {
       "replace": {
         "src/QingLuan-512/api_pkc/drng.c": "glue/QingLuan-512/drng.c",
         "src/QingLuan-512/api_pkc/auxfunc.c": "glue/QingLuan-512/auxfunc.c",
-        "src/QingLuan-512/api_pkc/hash_adapter.c": "glue/hash_adapter.c",
+        "src/QingLuan-512/api_pkc/hash_adapter.c": "glue/hash_transposed.c",
         "src/QingLuan-512/src/fq_arith.c": "glue/fq_arith.c"
       },
       "add": [],
-      "include_dirs": ["glue"],
-      "defines": ["-include pqf_qing_hash.h"]
+      "include_dirs": [
+        "glue"
+      ],
+      "defines": [
+        "-include pqf_qing_hash.h"
+      ]
     }
   }
 }

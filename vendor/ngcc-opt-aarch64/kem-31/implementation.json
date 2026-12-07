@@ -29,19 +29,29 @@
     "NGCC-2": {
       "replace": {
         "drng.c": "drng_asm.c",
-        "auxfunc.c": "auxfunc_asm.c"
+        "auxfunc.c": "auxfunc_asm.c",
+        "fp_p765.c": "field_expanded_2.c",
+        "fp2.c": "fp2_fused.c"
       },
       "include_dirs": [
         "."
+      ],
+      "defines": [
+        "-DNGCC_PIKE_LEVEL=2"
       ]
     },
     "NGCC-3": {
       "replace": {
         "drng.c": "drng_asm.c",
-        "auxfunc.c": "auxfunc_asm.c"
+        "auxfunc.c": "auxfunc_asm.c",
+        "fp_p1534.c": "field_expanded_3.c",
+        "fp2.c": "fp2_fused.c"
       },
       "include_dirs": [
         "."
+      ],
+      "defines": [
+        "-DNGCC_PIKE_LEVEL=3"
       ]
     }
   }
