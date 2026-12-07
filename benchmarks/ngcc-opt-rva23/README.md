@@ -46,6 +46,8 @@
 
 **Phase 10 探索与诚实记录（签名 + 哈希）**：本轮对签名/哈希候选先墙钟剖面（pcprof ITIMER_PROF）再决定优化点。已落地：Galas（zvbc clmul）、Juzi（SPN 整轮向量化）、TSUOV（硬件 SM3）、Garnet（zvkned AES，below_target）。剖面核实为**无收益**并移除 overlay 的：sign-30 TRINE（参考 0/640 采样落在模块内，运行时由 libc transcript 缓冲内存traffic主导，硬件 SM3 端到端仅 1.03×）、hash-21 Neulaser（GCC 已把常量 `% (2^32−5)` 强度削减为乘移，asm 归约反而增加调用开销，0.95×）。哈希普查：剩余 27 个哈希中仅 Juzi/Garnet/Neulaser 具 RVV 友好结构，其余 24 个为 ARX/比特切片/Keccak 族（K3 标量核 ~3.75 IPC 优于向量 1 op/cycle，RVV 无收益）。Garnet 对角混合向量化实测由 1.72× 降至 1.32×（6 次 vrgather 旋转 + 掩码 xtime 开销超过标量），已回退保留标量。
 
+**与 AArch64 实现交叉验证（同步 origin/main 后参考 ngcc-opt-aarch64）**：① Neulaser——移植 aarch64 的 `pqf_nl_fbatch`（4 路 F 批量 + 256 字节查表 S 盒 + eor3 旋转合并）为 RVV（vrgather S 盒 + zvbb vror，复用 aarch64 重组后的 C 胶水），完整 KAT 通过但 K3 端到端 **0.56–0.66×（更慢）**：4 路短 lane + m8 vrgather + 频繁 e32↔e8 vtype 切换开销远超 K3 强标量核，与 aarch64（M4 Pro NEON TBL 廉价）收益相反，已移除。② TRINE——aarch64 靠 NEON 四路矩阵约减（mul 组件降 54.9%、rect 降 82.3%，端到端 128 降 20%/512 降 35%）；但 K3 剖面 0/640 采样在模块内（按地址范围匹配可靠），矩阵+SM3 合计 <1.5%、libc transcript 缓冲主导，故矩阵向量化在 K3 无法转移（M4 Pro 内存相对计算更快，矩阵占比更高）。结论：两候选的 aarch64 收益源于平台瓶颈差异，K3 上标量/内存主导，RVV 无收益。
+
 发布前需在测量证据中明确 RVA23U64 配置，以及实际 CPU、系统、工具链、可选密码扩展和向量长度条件。通用 `riscv64` 平台名称不足以生成 RVA23 结果。实测平台为 RVA23U64 子集时（当前参考基线实测于 SpacemiT K3，VLEN=256，缺 Zacas/Zabha/Zicclsm），证据须记录 `isa_profile: RVA23U64-subset`、完整 `isa_actual` ISA 字符串与 `isa_deviations` 差异清单；优化内核不得依赖缺失扩展。
 
 本目录保存当前采用实现的 `COMPARISON.md` 和 `comparison.csv`。参考 API 结果放入 `../ngcc/rva23/`。完整原始样本、构建记录、源码与二进制快照及 KAT 生成向量保存在工作区外缓存；仓库保留采用源码、最终统计和必要说明。
