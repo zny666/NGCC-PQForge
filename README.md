@@ -2,7 +2,39 @@
 
 后量子密码算法库，提供算法源码、统一 C 接口、功能验证、性能采集及 OpenSSL 3 Provider。
 
-仓库包含 119 个 NGCC 候选的参考实现，以及 Scloud+、MAMBA-Frost 的集成后端。Scloud+ 支持 scalar / NEON / AVX2；Frost 当前提供 scalar。OpenSSL Provider 当前覆盖 Scloud+ 和 Frost，其余候选通过 `pqf_ngcc_*` 接口调用。
+仓库包含 119 个 NGCC 候选的参考实现，覆盖 x86、ARM、RISC-V 平台，各平台算法优化覆盖率如下：
+
+覆盖率按已接入优化源码的候选数除以该类别全部候选数统计。
+
+**x86（x86_64）**
+
+| 类别 | 候选总数 | 已有优化实现 | 覆盖率 |
+|---|---:|---:|---:|
+| Hash | 35 | 0 | 0.00% |
+| KEM | 41 | 1 | 2.44% |
+| KEX | 9 | 0 | 0.00% |
+| Sign | 34 | 0 | 0.00% |
+| 合计 | 119 | 1 | 0.84% |
+
+**ARM（AArch64）**
+
+| 类别 | 候选总数 | 已有优化实现 | 覆盖率 |
+|---|---:|---:|---:|
+| Hash | 35 | 33 | 94.29% |
+| KEM | 41 | 40 | 97.56% |
+| KEX | 9 | 8 | 88.89% |
+| Sign | 34 | 33 | 97.06% |
+| 合计 | 119 | 114 | 95.80% |
+
+**RISC-V（RVA23）**
+
+| 类别 | 候选总数 | 已有优化实现 | 覆盖率 |
+|---|---:|---:|---:|
+| Hash | 35 | 7 | 20.00% |
+| KEM | 41 | 18 | 43.90% |
+| KEX | 9 | 2 | 22.22% |
+| Sign | 34 | 2 | 5.88% |
+| 合计 | 119 | 29 | 24.37% |
 
 ## 快速开始
 
@@ -29,7 +61,7 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 | 算法优化方法与采用证据 | [AArch64 算法说明](benchmarks/ngcc-opt-aarch64/evidence/)，按候选 ID 分目录保存 |
 | C 接口及失败语义 | [API 契约](docs/api.md)、[NGCC 接口](docs/ngcc.md) |
 | 调用示例 | [C 示例](examples/kem.c)、[OpenSSL EVP 示例](examples/evp.c) |
-| OpenSSL Provider | [集成说明](docs/provider.md) |
+| OpenSSL Provider | [集成说明](docs/provider.md)，当前覆盖 Scloud+ 和 Frost |
 | 功能验证与 KAT | `tests/`、`tools/test_ngcc.py`、`tools/test_ngcc_kats.py`、[KAT 口径](docs/ngcc-kat-policy.md) |
 | 性能测试与数据 | **[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)**、[全部 119 个候选参考表](benchmarks/ngcc/aarch64/COMPARISON.md)、[性能目录入口](benchmarks/README.md)、[采集说明](docs/performance-collection.md) |
 | 实现与后端设计 | [架构说明](docs/architecture.md) |
@@ -54,7 +86,7 @@ python3 tools/performance.py baseline --samples auto
 
 仓库保留可运行源码、必要构建与测试工具、使用文档、最新验证证据和正式性能结果。排查草稿、一次性修复试验、完整运行日志、本机环境记录和失效测量保存在工作区外的本地缓存。算法来源、冻结 KAT 及复现实验必需的输入随源码保留。
 
-`src/core/` 负责通用对象、调度和接口。Scloud+ 与 Frost 的算法及适配代码统一归入 `vendor/ngcc/kem-35/`、`vendor/ngcc/kem-20/`；优化目录按候选 ID 和后端继续细分。本机目标为 AArch64，RISC-V 选定 RVA23，目前 RVA23 优化实现待开发。各后端所需指令扩展见 [源码目录说明](vendor/README.md)。
+`src/core/` 负责通用对象、调度和接口。Scloud+ 与 Frost 的算法及适配代码统一归入 `vendor/ngcc/kem-35/`、`vendor/ngcc/kem-20/`；优化目录按候选 ID 和后端继续细分，分别面向 x86_64、AArch64 和 RVA23。各后端所需指令扩展见 [源码目录说明](vendor/README.md)。
 
 ## 许可证
 
