@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "177b004a47ec7d17be243e19807a7b9e114295181c00c4077597cea853b90a96",
+ "bytes": 1454588,
+ "members": 178,
+ "manifest_sha256": "eadbe34602619801f6169a73235f211f50f386062008df162a760dfa8a56cf74",
+ "qualified": 4,
+ "results": [
+  {
+   "id": "sign-21",
+   "parameter": "ReSolveD-alpha-160f",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 6.856098256321746,
+   "cpu_speedup": 6.8600508207179205,
+   "run": 0
+  },
+  {
+   "id": "sign-21",
+   "parameter": "ReSolveD-alpha-160s",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 17.176264473081684,
+   "cpu_speedup": 17.19411731517114,
+   "run": 0
+  },
+  {
+   "id": "sign-21",
+   "parameter": "ReSolveD-alpha-256f",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 12.52458316085821,
+   "cpu_speedup": 12.51881690134457,
+   "run": 0
+  },
+  {
+   "id": "sign-21",
+   "parameter": "ReSolveD-alpha-256s",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 24.636499177727142,
+   "cpu_speedup": 24.623303538971975,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/resolve-1/",
+ "board": "k3-p212:~/pqf-rva23-archive/resolve-1/"
+}
