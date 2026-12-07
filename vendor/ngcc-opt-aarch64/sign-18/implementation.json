@@ -8,7 +8,8 @@
     "Origami-512"
   ],
   "required_features": [
-    "FEAT_SHA3"
+    "FEAT_SHA3",
+    "FEAT_AES"
   ],
   "assembly": [
     "asm/sm3.S"
@@ -17,37 +18,45 @@
     "Origami-128": {
       "replace": {
         "src/Origami-128/auxfunc.c": "glue/Origami-128/auxfunc.c",
-        "src/Origami-128/drng.c": "glue/Origami-128/drng.c"
+        "src/Origami-128/drng.c": "glue/Origami-128/drng.c",
+        "src/Origami-128/aes.c": "glue/aes_neon.c",
+        "src/Origami-128/origami_ref.c": "glue/gf_fast.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": ["glue/Origami-128"],
       "defines": []
     },
     "Origami-256": {
       "replace": {
         "src/Origami-256/auxfunc.c": "glue/Origami-256/auxfunc.c",
-        "src/Origami-256/drng.c": "glue/Origami-256/drng.c"
+        "src/Origami-256/drng.c": "glue/Origami-256/drng.c",
+        "src/Origami-256/aes.c": "glue/aes_neon.c",
+        "src/Origami-256/origami_ref.c": "glue/gf_fast.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": ["glue/Origami-256"],
       "defines": []
     },
     "Origami-384": {
       "replace": {
         "src/Origami-384/auxfunc.c": "glue/Origami-384/auxfunc.c",
-        "src/Origami-384/drng.c": "glue/Origami-384/drng.c"
+        "src/Origami-384/drng.c": "glue/Origami-384/drng.c",
+        "src/Origami-384/aes.c": "glue/aes_neon.c",
+        "src/Origami-384/origami_ref.c": "glue/gf_fast.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": ["glue/Origami-384"],
       "defines": []
     },
     "Origami-512": {
       "replace": {
         "src/Origami-512/auxfunc.c": "glue/Origami-512/auxfunc.c",
-        "src/Origami-512/drng.c": "glue/Origami-512/drng.c"
+        "src/Origami-512/drng.c": "glue/Origami-512/drng.c",
+        "src/Origami-512/aes.c": "glue/aes_neon.c",
+        "src/Origami-512/origami_ref.c": "glue/gf_fast.c"
       },
       "add": [],
-      "include_dirs": [],
+      "include_dirs": ["glue/Origami-512"],
       "defines": []
     }
   }

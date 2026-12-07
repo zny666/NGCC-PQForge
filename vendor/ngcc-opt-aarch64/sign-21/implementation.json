@@ -14,7 +14,8 @@
   "required_features": [
     "FEAT_SHA3",
     "FEAT_AES",
-    "FEAT_PMULL"
+    "FEAT_PMULL",
+    "FEAT_SHA256"
   ],
   "assembly": [
     "asm/sm3.S"
@@ -28,6 +29,7 @@
         "src/ReSolveD-alpha-160f/enc.c": "glue/enc.c",
         "src/ReSolveD-alpha-160f/prg.c": "glue/prg.c",
         "src/ReSolveD-alpha-160f/tccr.c": "glue/tccr.c"
+        ,"src/ReSolveD-alpha-160f/quicksilver.c": "glue/quicksilver.c"
       },
       "add": [],
       "include_dirs": [],
@@ -41,6 +43,7 @@
         "src/ReSolveD-alpha-160s/enc.c": "glue/enc.c",
         "src/ReSolveD-alpha-160s/prg.c": "glue/prg.c",
         "src/ReSolveD-alpha-160s/tccr.c": "glue/tccr.c"
+        ,"src/ReSolveD-alpha-160s/quicksilver.c": "glue/quicksilver.c"
       },
       "add": [],
       "include_dirs": [],
@@ -54,6 +57,7 @@
         "src/ReSolveD-alpha-256f/enc.c": "glue/enc.c",
         "src/ReSolveD-alpha-256f/prg.c": "glue/prg.c",
         "src/ReSolveD-alpha-256f/tccr.c": "glue/tccr.c"
+        ,"src/ReSolveD-alpha-256f/quicksilver.c": "glue/quicksilver.c"
       },
       "add": [],
       "include_dirs": [],
@@ -67,6 +71,7 @@
         "src/ReSolveD-alpha-256s/enc.c": "glue/enc.c",
         "src/ReSolveD-alpha-256s/prg.c": "glue/prg.c",
         "src/ReSolveD-alpha-256s/tccr.c": "glue/tccr.c"
+        ,"src/ReSolveD-alpha-256s/quicksilver.c": "glue/quicksilver.c"
       },
       "add": [],
       "include_dirs": [],
@@ -77,7 +82,11 @@
         "src/ReSolveD-alpha-384f/drng.c": "glue/ReSolveD-alpha-384f/drng.c",
         "src/ReSolveD-alpha-384f/auxfunc.c": "glue/ReSolveD-alpha-384f/auxfunc.c",
         "src/ReSolveD-alpha-384f/fields.c": "glue/gf384/fields.c",
-        "src/ReSolveD-alpha-384f/universal_hashing.c": "glue/ReSolveD-alpha-384f/universal_hashing.c"
+        "src/ReSolveD-alpha-384f/universal_hashing.c": "glue/ReSolveD-alpha-384f/universal_hashing.c",
+        "src/ReSolveD-alpha-384f/enc.c": "glue/enc.c",
+        "src/ReSolveD-alpha-384f/prg.c": "glue/prg.c",
+        "src/ReSolveD-alpha-384f/tccr.c": "glue/tccr.c"
+        ,"src/ReSolveD-alpha-384f/quicksilver.c": "glue/quicksilver.c"
       },
       "add": [
         "asm/gf384.S"
@@ -90,7 +99,11 @@
         "src/ReSolveD-alpha-384s/drng.c": "glue/ReSolveD-alpha-384s/drng.c",
         "src/ReSolveD-alpha-384s/auxfunc.c": "glue/ReSolveD-alpha-384s/auxfunc.c",
         "src/ReSolveD-alpha-384s/fields.c": "glue/gf384/fields.c",
-        "src/ReSolveD-alpha-384s/universal_hashing.c": "glue/ReSolveD-alpha-384s/universal_hashing.c"
+        "src/ReSolveD-alpha-384s/universal_hashing.c": "glue/ReSolveD-alpha-384s/universal_hashing.c",
+        "src/ReSolveD-alpha-384s/enc.c": "glue/enc.c",
+        "src/ReSolveD-alpha-384s/prg.c": "glue/prg.c",
+        "src/ReSolveD-alpha-384s/tccr.c": "glue/tccr.c"
+        ,"src/ReSolveD-alpha-384s/quicksilver.c": "glue/quicksilver.c"
       },
       "add": [
         "asm/gf384.S"
@@ -101,7 +114,12 @@
     "ReSolveD-alpha-512f": {
       "replace": {
         "src/ReSolveD-alpha-512f/drng.c": "glue/ReSolveD-alpha-512f/drng.c",
-        "src/ReSolveD-alpha-512f/auxfunc.c": "glue/ReSolveD-alpha-512f/auxfunc.c"
+        "src/ReSolveD-alpha-512f/auxfunc.c": "glue/ReSolveD-alpha-512f/auxfunc.c",
+        "src/ReSolveD-alpha-512f/fields.c": "glue/fields.c",
+        "src/ReSolveD-alpha-512f/enc.c": "glue/enc.c",
+        "src/ReSolveD-alpha-512f/prg.c": "glue/prg.c",
+        "src/ReSolveD-alpha-512f/tccr.c": "glue/tccr.c"
+        ,"src/ReSolveD-alpha-512f/quicksilver.c": "glue/quicksilver.c"
       },
       "add": [],
       "include_dirs": [],
@@ -110,7 +128,12 @@
     "ReSolveD-alpha-512s": {
       "replace": {
         "src/ReSolveD-alpha-512s/drng.c": "glue/ReSolveD-alpha-512s/drng.c",
-        "src/ReSolveD-alpha-512s/auxfunc.c": "glue/ReSolveD-alpha-512s/auxfunc.c"
+        "src/ReSolveD-alpha-512s/auxfunc.c": "glue/ReSolveD-alpha-512s/auxfunc.c",
+        "src/ReSolveD-alpha-512s/fields.c": "glue/fields.c",
+        "src/ReSolveD-alpha-512s/enc.c": "glue/enc.c",
+        "src/ReSolveD-alpha-512s/prg.c": "glue/prg.c",
+        "src/ReSolveD-alpha-512s/tccr.c": "glue/tccr.c"
+        ,"src/ReSolveD-alpha-512s/quicksilver.c": "glue/quicksilver.c"
       },
       "add": [],
       "include_dirs": [],

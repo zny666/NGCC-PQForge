@@ -19,7 +19,10 @@
     "dove_classic_128": {
       "replace": {
         "src/dove_classic_128/auxfunc.c": "glue/dove_classic_128/auxfunc.c",
-        "src/dove_classic_128/drng.c": "glue/dove_classic_128/drng.c"
+        "src/dove_classic_128/drng.c": "glue/dove_classic_128/drng.c",
+        "src/dove_classic_128/matrix.c": "glue/matrix_classic.c",
+        "src/dove_classic_128/uov/blas_matrix_ref.c": "glue/blas_classic.c",
+        "src/dove_classic_128/gf256.c": "glue/gf_neon.c"
       },
       "add": [],
       "include_dirs": [],
@@ -28,7 +31,10 @@
     "dove_classic_256": {
       "replace": {
         "src/dove_classic_256/auxfunc.c": "glue/dove_classic_256/auxfunc.c",
-        "src/dove_classic_256/drng.c": "glue/dove_classic_256/drng.c"
+        "src/dove_classic_256/drng.c": "glue/dove_classic_256/drng.c",
+        "src/dove_classic_256/matrix.c": "glue/matrix_classic.c",
+        "src/dove_classic_256/uov/blas_matrix_ref.c": "glue/blas_classic.c",
+        "src/dove_classic_256/gf256.c": "glue/gf_neon.c"
       },
       "add": [],
       "include_dirs": [],
@@ -37,7 +43,10 @@
     "dove_classic_512": {
       "replace": {
         "src/dove_classic_512/auxfunc.c": "glue/dove_classic_512/auxfunc.c",
-        "src/dove_classic_512/drng.c": "glue/dove_classic_512/drng.c"
+        "src/dove_classic_512/drng.c": "glue/dove_classic_512/drng.c",
+        "src/dove_classic_512/matrix.c": "glue/matrix_classic.c",
+        "src/dove_classic_512/uov/blas_matrix_ref.c": "glue/blas_classic.c",
+        "src/dove_classic_512/gf256.c": "glue/gf_neon.c"
       },
       "add": [],
       "include_dirs": [],
@@ -46,7 +55,10 @@
     "dove_pkc_skc_128": {
       "replace": {
         "src/dove_pkc_skc_128/auxfunc.c": "glue/dove_pkc_skc_128/auxfunc.c",
-        "src/dove_pkc_skc_128/drng.c": "glue/dove_pkc_skc_128/drng.c"
+        "src/dove_pkc_skc_128/drng.c": "glue/dove_pkc_skc_128/drng.c",
+        "src/dove_pkc_skc_128/matrix.c": "glue/matrix_skc.c",
+        "src/dove_pkc_skc_128/uov/blas_matrix_ref.c": "glue/blas_skc.c",
+        "src/dove_pkc_skc_128/gf256.c": "glue/gf_neon.c"
       },
       "add": [],
       "include_dirs": [],
@@ -55,7 +67,10 @@
     "dove_pkc_skc_256": {
       "replace": {
         "src/dove_pkc_skc_256/auxfunc.c": "glue/dove_pkc_skc_256/auxfunc.c",
-        "src/dove_pkc_skc_256/drng.c": "glue/dove_pkc_skc_256/drng.c"
+        "src/dove_pkc_skc_256/drng.c": "glue/dove_pkc_skc_256/drng.c",
+        "src/dove_pkc_skc_256/matrix.c": "glue/matrix_skc.c",
+        "src/dove_pkc_skc_256/uov/blas_matrix_ref.c": "glue/blas_skc.c",
+        "src/dove_pkc_skc_256/gf256.c": "glue/gf_neon.c"
       },
       "add": [],
       "include_dirs": [],
@@ -64,7 +79,10 @@
     "dove_pkc_skc_512": {
       "replace": {
         "src/dove_pkc_skc_512/auxfunc.c": "glue/dove_pkc_skc_512/auxfunc.c",
-        "src/dove_pkc_skc_512/drng.c": "glue/dove_pkc_skc_512/drng.c"
+        "src/dove_pkc_skc_512/drng.c": "glue/dove_pkc_skc_512/drng.c",
+        "src/dove_pkc_skc_512/matrix.c": "glue/matrix_skc.c",
+        "src/dove_pkc_skc_512/uov/blas_matrix_ref.c": "glue/blas_skc.c",
+        "src/dove_pkc_skc_512/gf256.c": "glue/gf_neon.c"
       },
       "add": [],
       "include_dirs": [],

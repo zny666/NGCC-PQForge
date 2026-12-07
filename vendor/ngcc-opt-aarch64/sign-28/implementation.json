@@ -11,7 +11,8 @@
   ],
   "required_features": [
     "FEAT_SHA3",
-    "FEAT_PMULL"
+    "FEAT_PMULL",
+    "FEAT_AES"
   ],
   "assembly": [
     "asm/sm3.S"
@@ -21,7 +22,12 @@
       "replace": {
         "src/sydo_160f/lib/auxfunc.c": "glue/sydo_160f/auxfunc.c",
         "src/sydo_160f/lib/drng.c": "glue/sydo_160f/drng.c",
-        "src/sydo_160f/src/field.c": "glue/sydo_160f/field.c"
+        "src/sydo_160f/src/field.c": "glue/field_pmull.c",
+        "src/sydo_160f/src/universal_hashing.c": "glue/uhash_pmull.c",
+        "src/sydo_160f/src/quicksilver.c": "glue/quicksilver_pmull.c",
+        "src/sydo_160f/src/aes.c": "glue/aes_neon.c",
+        "src/sydo_160f/src/fields.c": "glue/fields_pmull.c",
+        "src/sydo_160f/src/compat.c": "glue/compat_neon.c"
       },
       "add": [],
       "include_dirs": [],
@@ -30,7 +36,13 @@
     "sydo_160s": {
       "replace": {
         "src/sydo_160s/lib/auxfunc.c": "glue/sydo_160s/auxfunc.c",
-        "src/sydo_160s/lib/drng.c": "glue/sydo_160s/drng.c"
+        "src/sydo_160s/lib/drng.c": "glue/sydo_160s/drng.c",
+        "src/sydo_160s/src/field.c": "glue/field_pmull.c",
+        "src/sydo_160s/src/universal_hashing.c": "glue/uhash_pmull.c",
+        "src/sydo_160s/src/quicksilver.c": "glue/quicksilver_pmull.c",
+        "src/sydo_160s/src/aes.c": "glue/aes_neon.c",
+        "src/sydo_160s/src/fields.c": "glue/fields_pmull.c",
+        "src/sydo_160s/src/compat.c": "glue/compat_neon.c"
       },
       "add": [],
       "include_dirs": [],
@@ -39,7 +51,13 @@
     "sydo_256f": {
       "replace": {
         "src/sydo_256f/lib/auxfunc.c": "glue/sydo_256f/auxfunc.c",
-        "src/sydo_256f/lib/drng.c": "glue/sydo_256f/drng.c"
+        "src/sydo_256f/lib/drng.c": "glue/sydo_256f/drng.c",
+        "src/sydo_256f/src/field.c": "glue/field_pmull.c",
+        "src/sydo_256f/src/universal_hashing.c": "glue/uhash_pmull.c",
+        "src/sydo_256f/src/quicksilver.c": "glue/quicksilver_pmull.c",
+        "src/sydo_256f/src/aes.c": "glue/aes_neon.c",
+        "src/sydo_256f/src/fields.c": "glue/fields_pmull.c",
+        "src/sydo_256f/src/compat.c": "glue/compat_neon.c"
       },
       "add": [],
       "include_dirs": [],
@@ -48,7 +66,13 @@
     "sydo_256s": {
       "replace": {
         "src/sydo_256s/lib/auxfunc.c": "glue/sydo_256s/auxfunc.c",
-        "src/sydo_256s/lib/drng.c": "glue/sydo_256s/drng.c"
+        "src/sydo_256s/lib/drng.c": "glue/sydo_256s/drng.c",
+        "src/sydo_256s/src/field.c": "glue/field_pmull.c",
+        "src/sydo_256s/src/universal_hashing.c": "glue/uhash_pmull.c",
+        "src/sydo_256s/src/quicksilver.c": "glue/quicksilver_pmull.c",
+        "src/sydo_256s/src/aes.c": "glue/aes_neon.c",
+        "src/sydo_256s/src/fields.c": "glue/fields_pmull.c",
+        "src/sydo_256s/src/compat.c": "glue/compat_neon.c"
       },
       "add": [],
       "include_dirs": [],
@@ -57,7 +81,14 @@
     "sydo_512f": {
       "replace": {
         "src/sydo_512f/lib/auxfunc.c": "glue/sydo_512f/auxfunc.c",
-        "src/sydo_512f/lib/drng.c": "glue/sydo_512f/drng.c"
+        "src/sydo_512f/lib/drng.c": "glue/sydo_512f/drng.c",
+        "src/sydo_512f/src/field.c": "glue/field_pmull.c",
+        "src/sydo_512f/src/universal_hashing.c": "glue/uhash_pmull.c",
+        "src/sydo_512f/src/quicksilver.c": "glue/quicksilver_pmull.c",
+        "src/sydo_512f/src/aes.c": "glue/aes_neon.c",
+        "src/sydo_512f/src/fields.c": "glue/fields_pmull.c",
+        "src/sydo_512f/src/primitives.c": "glue/primitives_neon.c",
+        "src/sydo_512f/src/compat.c": "glue/compat_neon.c"
       },
       "add": [],
       "include_dirs": [],
@@ -66,7 +97,14 @@
     "sydo_512s": {
       "replace": {
         "src/sydo_512s/lib/auxfunc.c": "glue/sydo_512s/auxfunc.c",
-        "src/sydo_512s/lib/drng.c": "glue/sydo_512s/drng.c"
+        "src/sydo_512s/lib/drng.c": "glue/sydo_512s/drng.c",
+        "src/sydo_512s/src/field.c": "glue/field_pmull.c",
+        "src/sydo_512s/src/universal_hashing.c": "glue/uhash_pmull.c",
+        "src/sydo_512s/src/quicksilver.c": "glue/quicksilver_pmull.c",
+        "src/sydo_512s/src/aes.c": "glue/aes_neon.c",
+        "src/sydo_512s/src/fields.c": "glue/fields_pmull.c",
+        "src/sydo_512s/src/primitives.c": "glue/primitives_neon.c",
+        "src/sydo_512s/src/compat.c": "glue/compat_neon.c"
       },
       "add": [],
       "include_dirs": [],
