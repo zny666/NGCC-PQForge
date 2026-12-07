@@ -39,7 +39,8 @@
     "CreTAKE-K2K-PLAC128": {
       "replace": {
         "src/CreTAKE-K2K-PLAC128/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-K2K-PLAC128/drng.c": "glue/drng.c"
+        "src/CreTAKE-K2K-PLAC128/drng.c": "glue/drng.c",
+        "/kem/POLARLAC-128/ntt.c": "retained/POLARLAC-128/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
@@ -52,11 +53,13 @@
     "CreTAKE-K2K-ZEN128": {
       "replace": {
         "src/CreTAKE-K2K-ZEN128/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-K2K-ZEN128/drng.c": "glue/drng.c"
+        "src/CreTAKE-K2K-ZEN128/drng.c": "glue/drng.c",
+        "/kem/ZEN_128/ntt.c": "ZEN_128_ntt.c"
       },
       "add": [],
       "include_dirs": [
-        "contracts/CreTAKE-K2K-ZEN128"
+        "contracts/CreTAKE-K2K-ZEN128",
+        "retained/ZEN_128"
       ],
       "defines": [
         "-DPQF_COMPAT_ZERO_H"
@@ -65,7 +68,9 @@
     "CreTAKE-K2S-PLAC128-BiT128": {
       "replace": {
         "src/CreTAKE-K2S-PLAC128-BiT128/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-K2S-PLAC128-BiT128/drng.c": "glue/drng.c"
+        "src/CreTAKE-K2S-PLAC128-BiT128/drng.c": "glue/drng.c",
+        "/kem/POLARLAC-128/ntt.c": "retained/POLARLAC-128/ntt_neon.c",
+        "/sig/BiT-128/ntt.c": "retained/BiT-128/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
@@ -78,11 +83,14 @@
     "CreTAKE-K2S-ZEN128-BiT128": {
       "replace": {
         "src/CreTAKE-K2S-ZEN128-BiT128/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-K2S-ZEN128-BiT128/drng.c": "glue/drng.c"
+        "src/CreTAKE-K2S-ZEN128-BiT128/drng.c": "glue/drng.c",
+        "/kem/ZEN_128/ntt.c": "ZEN_128_ntt.c",
+        "/sig/BiT-128/ntt.c": "retained/BiT-128/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
-        "contracts/CreTAKE-K2S-ZEN128-BiT128"
+        "contracts/CreTAKE-K2S-ZEN128-BiT128",
+        "retained/ZEN_128"
       ],
       "defines": [
         "-DPQF_COMPAT_ZERO_H"
@@ -91,7 +99,9 @@
     "CreTAKE-S2K-BiT128-PLAC128": {
       "replace": {
         "src/CreTAKE-S2K-BiT128-PLAC128/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-S2K-BiT128-PLAC128/drng.c": "glue/drng.c"
+        "src/CreTAKE-S2K-BiT128-PLAC128/drng.c": "glue/drng.c",
+        "/kem/POLARLAC-128/ntt.c": "retained/POLARLAC-128/ntt_neon.c",
+        "/sig/BiT-128/ntt.c": "retained/BiT-128/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
@@ -104,11 +114,14 @@
     "CreTAKE-S2K-BiT128-ZEN128": {
       "replace": {
         "src/CreTAKE-S2K-BiT128-ZEN128/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-S2K-BiT128-ZEN128/drng.c": "glue/drng.c"
+        "src/CreTAKE-S2K-BiT128-ZEN128/drng.c": "glue/drng.c",
+        "/kem/ZEN_128/ntt.c": "ZEN_128_ntt.c",
+        "/sig/BiT-128/ntt.c": "retained/BiT-128/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
-        "contracts/CreTAKE-S2K-BiT128-ZEN128"
+        "contracts/CreTAKE-S2K-BiT128-ZEN128",
+        "retained/ZEN_128"
       ],
       "defines": [
         "-DPQF_COMPAT_ZERO_H"
@@ -117,7 +130,9 @@
     "CreTAKE-S2S-BiT128-ePLAC128": {
       "replace": {
         "src/CreTAKE-S2S-BiT128-ePLAC128/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-S2S-BiT128-ePLAC128/drng.c": "glue/drng.c"
+        "src/CreTAKE-S2S-BiT128-ePLAC128/drng.c": "glue/drng.c",
+        "/kem/POLARLAC-128/ntt.c": "retained/POLARLAC-128/ntt_neon.c",
+        "/sig/BiT-128/ntt.c": "retained/BiT-128/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
@@ -130,11 +145,14 @@
     "CreTAKE-S2S-BiT128-eZEN128": {
       "replace": {
         "src/CreTAKE-S2S-BiT128-eZEN128/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-S2S-BiT128-eZEN128/drng.c": "glue/drng.c"
+        "src/CreTAKE-S2S-BiT128-eZEN128/drng.c": "glue/drng.c",
+        "/kem/ZEN_128/ntt.c": "ZEN_128_ntt.c",
+        "/sig/BiT-128/ntt.c": "retained/BiT-128/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
-        "contracts/CreTAKE-S2S-BiT128-eZEN128"
+        "contracts/CreTAKE-S2S-BiT128-eZEN128",
+        "retained/ZEN_128"
       ],
       "defines": [
         "-DPQF_COMPAT_ZERO_H"
@@ -143,7 +161,8 @@
     "CreTAKE-K2K-PLAC256": {
       "replace": {
         "src/CreTAKE-K2K-PLAC256/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-K2K-PLAC256/drng.c": "glue/drng.c"
+        "src/CreTAKE-K2K-PLAC256/drng.c": "glue/drng.c",
+        "/kem/POLARLAC-256/ntt.c": "retained/POLARLAC-256/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
@@ -156,11 +175,13 @@
     "CreTAKE-K2K-ZEN256": {
       "replace": {
         "src/CreTAKE-K2K-ZEN256/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-K2K-ZEN256/drng.c": "glue/drng.c"
+        "src/CreTAKE-K2K-ZEN256/drng.c": "glue/drng.c",
+        "/kem/ZEN_256/ntt.c": "ZEN_256_ntt.c"
       },
       "add": [],
       "include_dirs": [
-        "contracts/CreTAKE-K2K-ZEN256"
+        "contracts/CreTAKE-K2K-ZEN256",
+        "retained/ZEN_256"
       ],
       "defines": [
         "-DPQF_COMPAT_ZERO_H"
@@ -169,7 +190,9 @@
     "CreTAKE-K2S-PLAC256-BiT256": {
       "replace": {
         "src/CreTAKE-K2S-PLAC256-BiT256/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-K2S-PLAC256-BiT256/drng.c": "glue/drng.c"
+        "src/CreTAKE-K2S-PLAC256-BiT256/drng.c": "glue/drng.c",
+        "/kem/POLARLAC-256/ntt.c": "retained/POLARLAC-256/ntt_neon.c",
+        "/sig/BiT-256/ntt.c": "retained/BiT-256/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
@@ -182,11 +205,14 @@
     "CreTAKE-K2S-ZEN256-BiT256": {
       "replace": {
         "src/CreTAKE-K2S-ZEN256-BiT256/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-K2S-ZEN256-BiT256/drng.c": "glue/drng.c"
+        "src/CreTAKE-K2S-ZEN256-BiT256/drng.c": "glue/drng.c",
+        "/kem/ZEN_256/ntt.c": "ZEN_256_ntt.c",
+        "/sig/BiT-256/ntt.c": "retained/BiT-256/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
-        "contracts/CreTAKE-K2S-ZEN256-BiT256"
+        "contracts/CreTAKE-K2S-ZEN256-BiT256",
+        "retained/ZEN_256"
       ],
       "defines": [
         "-DPQF_COMPAT_ZERO_H"
@@ -195,7 +221,9 @@
     "CreTAKE-S2K-BiT256-PLAC256": {
       "replace": {
         "src/CreTAKE-S2K-BiT256-PLAC256/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-S2K-BiT256-PLAC256/drng.c": "glue/drng.c"
+        "src/CreTAKE-S2K-BiT256-PLAC256/drng.c": "glue/drng.c",
+        "/kem/POLARLAC-256/ntt.c": "retained/POLARLAC-256/ntt_neon.c",
+        "/sig/BiT-256/ntt.c": "retained/BiT-256/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
@@ -208,11 +236,14 @@
     "CreTAKE-S2K-BiT256-ZEN256": {
       "replace": {
         "src/CreTAKE-S2K-BiT256-ZEN256/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-S2K-BiT256-ZEN256/drng.c": "glue/drng.c"
+        "src/CreTAKE-S2K-BiT256-ZEN256/drng.c": "glue/drng.c",
+        "/kem/ZEN_256/ntt.c": "ZEN_256_ntt.c",
+        "/sig/BiT-256/ntt.c": "retained/BiT-256/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
-        "contracts/CreTAKE-S2K-BiT256-ZEN256"
+        "contracts/CreTAKE-S2K-BiT256-ZEN256",
+        "retained/ZEN_256"
       ],
       "defines": [
         "-DPQF_COMPAT_ZERO_H"
@@ -221,7 +252,9 @@
     "CreTAKE-S2S-BiT256-ePLAC256": {
       "replace": {
         "src/CreTAKE-S2S-BiT256-ePLAC256/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-S2S-BiT256-ePLAC256/drng.c": "glue/drng.c"
+        "src/CreTAKE-S2S-BiT256-ePLAC256/drng.c": "glue/drng.c",
+        "/kem/POLARLAC-256/ntt.c": "retained/POLARLAC-256/ntt_neon.c",
+        "/sig/BiT-256/ntt.c": "retained/BiT-256/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
@@ -234,11 +267,14 @@
     "CreTAKE-S2S-BiT256-eZEN256": {
       "replace": {
         "src/CreTAKE-S2S-BiT256-eZEN256/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-S2S-BiT256-eZEN256/drng.c": "glue/drng.c"
+        "src/CreTAKE-S2S-BiT256-eZEN256/drng.c": "glue/drng.c",
+        "/kem/ZEN_256/ntt.c": "ZEN_256_ntt.c",
+        "/sig/BiT-256/ntt.c": "retained/BiT-256/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
-        "contracts/CreTAKE-S2S-BiT256-eZEN256"
+        "contracts/CreTAKE-S2S-BiT256-eZEN256",
+        "retained/ZEN_256"
       ],
       "defines": [
         "-DPQF_COMPAT_ZERO_H"
@@ -247,7 +283,8 @@
     "CreTAKE-K2K-PLAC512": {
       "replace": {
         "src/CreTAKE-K2K-PLAC512/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-K2K-PLAC512/drng.c": "glue/drng.c"
+        "src/CreTAKE-K2K-PLAC512/drng.c": "glue/drng.c",
+        "/kem/POLARLAC-512/ntt.c": "retained/POLARLAC-512/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
@@ -273,11 +310,13 @@
     "CreTAKE-K2K-ZEN512": {
       "replace": {
         "src/CreTAKE-K2K-ZEN512/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-K2K-ZEN512/drng.c": "glue/drng.c"
+        "src/CreTAKE-K2K-ZEN512/drng.c": "glue/drng.c",
+        "/kem/ZEN_512/ntt.c": "ZEN_512_ntt.c"
       },
       "add": [],
       "include_dirs": [
-        "contracts/CreTAKE-K2K-ZEN512"
+        "contracts/CreTAKE-K2K-ZEN512",
+        "retained/ZEN_512"
       ],
       "defines": [
         "-DPQF_COMPAT_ZERO_H"
@@ -286,7 +325,9 @@
     "CreTAKE-K2S-PLAC512-BiT512": {
       "replace": {
         "src/CreTAKE-K2S-PLAC512-BiT512/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-K2S-PLAC512-BiT512/drng.c": "glue/drng.c"
+        "src/CreTAKE-K2S-PLAC512-BiT512/drng.c": "glue/drng.c",
+        "/kem/POLARLAC-512/ntt.c": "retained/POLARLAC-512/ntt_neon.c",
+        "/sig/BiT-512/ntt.c": "retained/BiT-512/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
@@ -299,11 +340,14 @@
     "CreTAKE-K2S-ZEN512-BiT512": {
       "replace": {
         "src/CreTAKE-K2S-ZEN512-BiT512/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-K2S-ZEN512-BiT512/drng.c": "glue/drng.c"
+        "src/CreTAKE-K2S-ZEN512-BiT512/drng.c": "glue/drng.c",
+        "/kem/ZEN_512/ntt.c": "ZEN_512_ntt.c",
+        "/sig/BiT-512/ntt.c": "retained/BiT-512/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
-        "contracts/CreTAKE-K2S-ZEN512-BiT512"
+        "contracts/CreTAKE-K2S-ZEN512-BiT512",
+        "retained/ZEN_512"
       ],
       "defines": [
         "-DPQF_COMPAT_ZERO_H"
@@ -312,7 +356,9 @@
     "CreTAKE-S2K-BiT512-PLAC512": {
       "replace": {
         "src/CreTAKE-S2K-BiT512-PLAC512/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-S2K-BiT512-PLAC512/drng.c": "glue/drng.c"
+        "src/CreTAKE-S2K-BiT512-PLAC512/drng.c": "glue/drng.c",
+        "/kem/POLARLAC-512/ntt.c": "retained/POLARLAC-512/ntt_neon.c",
+        "/sig/BiT-512/ntt.c": "retained/BiT-512/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
@@ -325,11 +371,14 @@
     "CreTAKE-S2K-BiT512-ZEN512": {
       "replace": {
         "src/CreTAKE-S2K-BiT512-ZEN512/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-S2K-BiT512-ZEN512/drng.c": "glue/drng.c"
+        "src/CreTAKE-S2K-BiT512-ZEN512/drng.c": "glue/drng.c",
+        "/kem/ZEN_512/ntt.c": "ZEN_512_ntt.c",
+        "/sig/BiT-512/ntt.c": "retained/BiT-512/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
-        "contracts/CreTAKE-S2K-BiT512-ZEN512"
+        "contracts/CreTAKE-S2K-BiT512-ZEN512",
+        "retained/ZEN_512"
       ],
       "defines": [
         "-DPQF_COMPAT_ZERO_H"
@@ -338,7 +387,9 @@
     "CreTAKE-S2S-BiT512-ePLAC512": {
       "replace": {
         "src/CreTAKE-S2S-BiT512-ePLAC512/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-S2S-BiT512-ePLAC512/drng.c": "glue/drng.c"
+        "src/CreTAKE-S2S-BiT512-ePLAC512/drng.c": "glue/drng.c",
+        "/kem/POLARLAC-512/ntt.c": "retained/POLARLAC-512/ntt_neon.c",
+        "/sig/BiT-512/ntt.c": "retained/BiT-512/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
@@ -351,11 +402,14 @@
     "CreTAKE-S2S-BiT512-eZEN512": {
       "replace": {
         "src/CreTAKE-S2S-BiT512-eZEN512/auxfunc.c": "glue/auxfunc.c",
-        "src/CreTAKE-S2S-BiT512-eZEN512/drng.c": "glue/drng.c"
+        "src/CreTAKE-S2S-BiT512-eZEN512/drng.c": "glue/drng.c",
+        "/kem/ZEN_512/ntt.c": "ZEN_512_ntt.c",
+        "/sig/BiT-512/ntt.c": "retained/BiT-512/ntt_neon.c"
       },
       "add": [],
       "include_dirs": [
-        "contracts/CreTAKE-S2S-BiT512-eZEN512"
+        "contracts/CreTAKE-S2S-BiT512-eZEN512",
+        "retained/ZEN_512"
       ],
       "defines": [
         "-DPQF_COMPAT_ZERO_H"

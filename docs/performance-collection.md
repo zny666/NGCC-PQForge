@@ -47,9 +47,9 @@ macOS 采集使用临时 `caffeinate -i` 阻止空闲睡眠。强制睡眠通过
 
 [参考表](../benchmarks/ngcc/aarch64/COMPARISON.md) 保留 589 个参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。成功操作统计为 1,698 行，CSV 加上未测量状态共 1,707 行。
 
-[AArch64 优化完整 CSV](../benchmarks/ngcc-opt-aarch64/comparison.csv) 收录 114 个候选、552 个参数、2168 行实测操作统计；部分长耗时档位采用 5 个样本 × 1 个批次，样本数按实测记录保留。
+[AArch64 优化完整 CSV](../benchmarks/ngcc-opt-aarch64/comparison.csv) 收录 114 个候选、567 个参数、2228 行实测操作统计；部分长耗时档位采用 5 个样本 × 1 个批次，样本数按实测记录保留。
 
-候选默认纳入采集；`metadata/ngcc/performance-policy.json` 仅记录例外，通过 `performance_collection` 排除候选，通过 `performance_excluded_modules` 排除个别模块。UVW 签名三参数以及 TRINE-512 的 Balanced、ShortSig 两参数不采集性能，保留源码与功能验证。排除项样本数为 0；其他 TRINE 参数继续测量。
+候选默认纳入采集；`metadata/ngcc/performance-policy.json` 仅记录例外，通过 `performance_collection` 排除候选，通过 `performance_excluded_modules` 排除个别模块。UVW 签名三参数不采集性能。TRINE-512 两组参数在参考自动采集中仍按性能策略排除，优化采集已完成，Balanced 每侧 6 次、ShortSig 每侧 9 次。参考排除项样本数为 0。
 
 表格展示均值 / 中位数，单位 ms。CSV 保存全部操作的均值、中位数、P95、样本标准差、最大/最小值与样本数，单位 µs。未测量与受限项耗时为空。实验参数独立标识。
 
@@ -71,6 +71,8 @@ python3 tools/generate_performance_comparison.py
 
 AArch64 优化实测结果位于 `benchmarks/ngcc-opt-aarch64/`，参考样本和统计独立保存。重新生成参考表时保留已有优化 CSV 与 README。优化展示表使用 `python3 tools/generate_optimized_comparison.py` 生成。
 
-优化发布只提交当前采用源码、每参数一套最终性能数据和必要说明。未采纳尝试、前序整包证据、重复源码与系统／Clang 头文件副本、测试驱动、构建产物、逐命令日志和中间验证记录保存在工作区外缓存。样本正确性与完整 KAT 覆盖继续验证，验证材料的存放位置不影响采纳门槛。
+优化发布只提交当前采用源码、每参数一套最终性能数据和必要说明。未采纳尝试、前序整包证据、重复源码与系统／Clang 头文件副本、测试驱动、构建产物、逐命令日志和中间验证记录保存在工作区外缓存。验证范围按各次采用证据记录；本次按用户要求仅检查构建与加载。
 
 仓库内证据按 `benchmarks/ngcc-opt-<target>/evidence/<候选 ID>/` 组织，每算法目录的全部文件总大小最多 **100 KB（100,000 字节）**，包含全部参数与所有子目录。可保存采用实现的验证摘要、最终配对统计、源码／模块摘要及完整证据的缓存位置；完整归档和未采纳尝试继续留在工作区外。符号链接不用于绕过限制。发布前运行 `python3 tools/check_evidence_size.py`；展示表生成和 CI 同样执行检查，超限即失败。
+
+本次按用户要求停止额外 API、ABI、KAT 验证；Chinith Karatsuba 与 TRINE 的最终源码确认构建及模块加载成功，候选实现的完整流程性能采集已完成。既有验证记录保留，本次发布不声明完整功能验证通过。慢参数正式统计每侧 9 次；TRINE-512-Balanced 使用前两轮每侧 6 次，第三轮中止记录保留但不纳入统计。逐参数样本数见 CSV。 [本次优化结果](priority-optimization.md)。

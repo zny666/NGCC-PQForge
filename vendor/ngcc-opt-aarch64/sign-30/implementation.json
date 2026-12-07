@@ -19,7 +19,8 @@
     "TRINE-128-Balanced": {
       "replace": {
         "src/TRINE-128-Balanced/iccs/drng.c": "glue/TRINE-128-Balanced/drng.c",
-        "src/TRINE-128-Balanced/iccs/auxfunc.c": "glue/TRINE-128-Balanced/auxfunc.c"
+        "src/TRINE-128-Balanced/iccs/auxfunc.c": "glue/TRINE-128-Balanced/auxfunc.c",
+        "src/TRINE-128-Balanced/matrixmod.c": "glue/TRINE-128-Balanced/matrixmod_expanded.c"
       },
       "add": [],
       "include_dirs": [],
@@ -29,7 +30,7 @@
       "replace": {
         "src/TRINE-256-Balanced/iccs/drng.c": "glue/TRINE-256-Balanced/drng.c",
         "src/TRINE-256-Balanced/iccs/auxfunc.c": "glue/TRINE-256-Balanced/auxfunc.c",
-        "src/TRINE-256-Balanced/matrixmod.c": "glue/TRINE-256-Balanced/matrixmod.c"
+        "src/TRINE-256-Balanced/matrixmod.c": "glue/TRINE-256-Balanced/matrixmod_expanded.c"
       },
       "add": [],
       "include_dirs": [],
@@ -38,7 +39,8 @@
     "TRINE-512-Balanced": {
       "replace": {
         "src/TRINE-512-Balanced/iccs/drng.c": "glue/TRINE-512-Balanced/drng.c",
-        "src/TRINE-512-Balanced/iccs/auxfunc.c": "glue/TRINE-512-Balanced/auxfunc.c"
+        "src/TRINE-512-Balanced/iccs/auxfunc.c": "glue/TRINE-512-Balanced/auxfunc.c",
+        "src/TRINE-512-Balanced/matrixmod.c": "glue/TRINE-512-Balanced/matrixmod_expanded.c"
       },
       "add": [],
       "include_dirs": [],
@@ -47,7 +49,8 @@
     "TRINE-128-ShortSig": {
       "replace": {
         "src/TRINE-128-ShortSig/iccs/drng.c": "glue/TRINE-128-ShortSig/drng.c",
-        "src/TRINE-128-ShortSig/iccs/auxfunc.c": "glue/TRINE-128-ShortSig/auxfunc.c"
+        "src/TRINE-128-ShortSig/iccs/auxfunc.c": "glue/TRINE-128-ShortSig/auxfunc.c",
+        "src/TRINE-128-ShortSig/matrixmod.c": "glue/TRINE-128-ShortSig/matrixmod_expanded.c"
       },
       "add": [],
       "include_dirs": [],
@@ -57,7 +60,7 @@
       "replace": {
         "src/TRINE-256-ShortSig/iccs/drng.c": "glue/TRINE-256-ShortSig/drng.c",
         "src/TRINE-256-ShortSig/iccs/auxfunc.c": "glue/TRINE-256-ShortSig/auxfunc.c",
-        "src/TRINE-256-ShortSig/matrixmod.c": "glue/TRINE-256-ShortSig/matrixmod.c"
+        "src/TRINE-256-ShortSig/matrixmod.c": "glue/TRINE-256-ShortSig/matrixmod_expanded.c"
       },
       "add": [],
       "include_dirs": [],
@@ -66,7 +69,8 @@
     "TRINE-512-ShortSig": {
       "replace": {
         "src/TRINE-512-ShortSig/iccs/drng.c": "glue/TRINE-512-ShortSig/drng.c",
-        "src/TRINE-512-ShortSig/iccs/auxfunc.c": "glue/TRINE-512-ShortSig/auxfunc.c"
+        "src/TRINE-512-ShortSig/iccs/auxfunc.c": "glue/TRINE-512-ShortSig/auxfunc.c",
+        "src/TRINE-512-ShortSig/matrixmod.c": "glue/TRINE-512-ShortSig/matrixmod_expanded.c"
       },
       "add": [],
       "include_dirs": [],

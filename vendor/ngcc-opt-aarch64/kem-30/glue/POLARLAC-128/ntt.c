@@ -1,3 +1,8 @@
+#include <arm_neon.h>
+#include <stddef.h>
+static int pqf_polar_partial(const void *,const void *);
+static void pqf_quadratic8(int16_t *,const int16_t *,const int16_t *,int16x8_t);
+static void pqf_conquadratic8(int16_t *,const int16_t *,const int16_t *,int16x8_t);
 /*
 Copyright (c) 2026 Yu Zhang.
 Organization: State Key Laboratory of Cyberspace Security Defense,Institute of Information Engineering, CAS
@@ -113,8 +118,10 @@ void base_mul(int16_t *r, int16_t *a, int16_t *b, int16_t zeta)
  * @param[in]  b Second operand (length RL_KEM_N).
  */
 
-void mq_poly_pointwise_mul(int16_t *r,  int16_t *a,  int16_t *b)
+void mq_poly_pointwise_mul(int16_t *r,int16_t *a,int16_t *b)
 {
+    if (pqf_polar_partial(r,a)||pqf_polar_partial(r,b)) {
+
     int i;
     for(i = 0; i < RL_KEM_N / 4; i++) 
     {
@@ -122,6 +129,17 @@ void mq_poly_pointwise_mul(int16_t *r,  int16_t *a,  int16_t *b)
         base_mul(r + 4 * i + 2, a + 4 * i + 2, b + 4 * i + 2, -f[64 + i]);
     }
 
+
+        return;
+    }
+    for(size_t off=0;off<RL_KEM_N;off+=16) {
+        int16_t roots[8];
+        for(size_t j=0;j<8;j++) {
+            int16_t z=f[64+(off+2*j)/4];
+            roots[j]=(j&1)?(int16_t)-z:z;
+        }
+        pqf_quadratic8(r+off,a+off,b+off,vld1q_s16(roots));
+    }
 }
 
 static inline int16_t con_montgomery_reduce_769(int32_t a)
@@ -194,12 +212,25 @@ static void con_basemul_769(int16_t *r, const int16_t *a, const int16_t *b, int1
     r[1] += con_fqmul_769(a[0], b[1]);
 }
 
-void con_poly_mul_ntt(int16_t *r, const int16_t *a, const int16_t *b)
+void con_poly_mul_ntt(int16_t *r,const int16_t *a,const int16_t *b)
 {
+    if (pqf_polar_partial(r,a)||pqf_polar_partial(r,b)) {
+
     for (int i = 0; i < RL_KEM_N / 4; i++) {
         con_basemul_769(r + 4 * i, a + 4 * i, b + 4 * i, con_ntt_f_769[64 + i]);
         con_basemul_769(r + 4 * i + 2, a + 4 * i + 2, b + 4 * i + 2,
             (int16_t)-con_ntt_f_769[64 + i]);
+    }
+
+        return;
+    }
+    for(size_t off=0;off<RL_KEM_N;off+=16) {
+        int16_t roots[8];
+        for(size_t j=0;j<8;j++) {
+            int16_t z=con_ntt_f_769[64+(off+2*j)/4];
+            roots[j]=(j&1)?(int16_t)-z:z;
+        }
+        pqf_conquadratic8(r+off,a+off,b+off,vld1q_s16(roots));
     }
 }
 
@@ -251,4 +282,63 @@ int32_t con_poly_rejection_score(const int16_t *a)
 int con_poly_within_bound(const int16_t *a, int32_t bound)
 {
     return con_poly_rejection_score(a) <= bound;
+}
+
+#include <arm_neon.h>
+#include <stddef.h>
+/* Lanes are independent two-coefficient base blocks. Every arithmetic
+ * conversion retains the scalar int16_t wrap and Montgomery representative. */
+static inline int16x8_t pqf_polar_mulq(int16x8_t a, int16x8_t b, int16_t qi, int16_t q)
+{
+    int16x8_t u = vmulq_s16(vmulq_s16(a,b),vdupq_n_s16(qi));
+    int32x4_t lo = vmlsl_s16(vmull_s16(vget_low_s16(a),vget_low_s16(b)),vget_low_s16(u),vdup_n_s16(q));
+    int32x4_t hi = vmlsl_s16(vmull_high_s16(a,b),vget_high_s16(u),vdup_n_s16(q));
+    return vcombine_s16(vshrn_n_s32(lo,16),vshrn_n_s32(hi,16));
+}
+static inline int16x8_t pqf_polar_mul(int16x8_t a, int16x8_t b)
+{ return pqf_polar_mulq(a,b,QINV,RL_KEM_Q); }
+static inline int16x8_t pqf_polar_conmul(int16x8_t a, int16x8_t b)
+{ return pqf_polar_mulq(a,b,-767,CONJ_NTT_Q); }
+static int pqf_polar_partial(const void *r, const void *a)
+{
+    uintptr_t x=(uintptr_t)r,y=(uintptr_t)a;
+    return (x > y ? x-y : y-x) < RL_KEM_N*sizeof(int16_t);
+}
+static void pqf_quadratic8(int16_t *r,const int16_t *a,const int16_t *b,int16x8_t zeta)
+{
+    int16x8x2_t av=vld2q_s16(a);
+    int16x8_t a0=av.val[0];
+    int16x8_t a1=av.val[1];
+    int16x8x2_t bv=vld2q_s16(b);
+    int16x8_t b0=bv.val[0];
+    int16x8_t b1=bv.val[1];
+    int16x8_t c0=pqf_polar_mul(a0, b0);
+    int16x8_t c1=pqf_polar_mul(a1, b1);
+    int16x8_t r0=pqf_polar_mul(c1, zeta);
+    r0=vaddq_s16(r0, c0);
+    int16x8_t r1=pqf_polar_mul(a1, b0);
+    r1=vaddq_s16(r1, pqf_polar_mul(a0, b1));
+    int16x8x2_t out;
+    out.val[0]=r0;
+    out.val[1]=r1;
+    vst2q_s16(r,out);
+}
+static void pqf_conquadratic8(int16_t *r,const int16_t *a,const int16_t *b,int16x8_t zeta)
+{
+    int16x8x2_t av=vld2q_s16(a);
+    int16x8_t a0=av.val[0];
+    int16x8_t a1=av.val[1];
+    int16x8x2_t bv=vld2q_s16(b);
+    int16x8_t b0=bv.val[0];
+    int16x8_t b1=bv.val[1];
+    int16x8_t c0=pqf_polar_conmul(a0, b0);
+    int16x8_t c1=pqf_polar_conmul(a1, b1);
+    int16x8_t r0=pqf_polar_conmul(c1, zeta);
+    r0=vaddq_s16(r0, c0);
+    int16x8_t r1=pqf_polar_conmul(a1, b0);
+    r1=vaddq_s16(r1, pqf_polar_conmul(a0, b1));
+    int16x8x2_t out;
+    out.val[0]=r0;
+    out.val[1]=r1;
+    vst2q_s16(r,out);
 }
