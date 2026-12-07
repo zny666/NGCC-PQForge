@@ -65,6 +65,6 @@ python3 tools/archive_arm_optimization.py \
 
 局部优化可独立采纳。组件在相同输入和构建条件下取得稳定实测提升，并通过正确性、边界、ABI 和独立构建验证，即可保留；完整流程收益无需达到原有提升门槛。完整流程仍须实测，组件收益、完整流程变化和采纳依据分别记录。若完整流程出现退化，明确报告幅度并继续检查组合和调用成本。局部收益不写成算法整体加速，也不与不同轮次的收益相加。
 
-Aigis-Sig+ 的 Sig2、Sig3 通过完整作者 KAT 与实际主树验证，采用 NEON 四路 SM3 数据转置。参数覆盖完整复制 `default` 的替换和包含路径，再切换 `auxfunc.c`、`drng.c` 到对应桥接；构建器按参数选择覆盖项，不合并 `default`。Sig1 使用原有桥接。国内团队后续优化的优先级与依据见 [优化筛选](domestic-optimization-screening.md)。
+逐参数覆盖须完整指定替换文件和包含路径；构建器按参数选择覆盖项，不合并 `default`。
 
-NEV-AKE 的九组参数采用八路 NEON 正逆 NTT，沿用其原始变换表并保留逆变换差值截断。完整协议按 `complete_protocol` 直接计时，各阶段分别统计。作者 KAT、双方协议消息与内部状态、随机数状态、页边界、ABI 和实际主树依赖闭包验证通过，完整协议均值下降 8.69%–15.74%。
+算法的具体优化方法、采用收益与验证范围见[算法说明](../benchmarks/ngcc-opt-aarch64/evidence/)，国内团队候选的筛选依据见[优化筛选](domestic-optimization-screening.md)。

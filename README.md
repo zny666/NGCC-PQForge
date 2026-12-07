@@ -26,6 +26,7 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 | 算法名称与目录编号对照 | [全部 119 个候选索引](vendor/CANDIDATES.md)，按名称排序，可直接进入源码目录 |
 | 算法基线源码与参数 | `vendor/ngcc/`，候选适配代码在各候选的 `pqforge/` |
 | 目标架构优化源码 | `vendor/ngcc-opt-x86_64/`、`vendor/ngcc-opt-aarch64/`、`vendor/ngcc-opt-rva23/` |
+| 算法优化方法与采用证据 | [AArch64 算法说明](benchmarks/ngcc-opt-aarch64/evidence/)，按候选 ID 分目录保存 |
 | C 接口及失败语义 | [API 契约](docs/api.md)、[NGCC 接口](docs/ngcc.md) |
 | 调用示例 | [C 示例](examples/kem.c)、[OpenSSL EVP 示例](examples/evp.c) |
 | OpenSSL Provider | [集成说明](docs/provider.md) |
@@ -40,11 +41,6 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 
 **[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** 收录 114 个候选、567 个参数、2228 行实测操作统计。[AArch64 参考表](benchmarks/ngcc/aarch64/COMPARISON.md) 使用 `Reference_Implementation / reference`，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。优化结果与参考数据分别保存。Apple M4 Pro/macOS 的测量口径为单线程、未硬绑核，完整 KAT 覆盖按独立验证记录追踪。
 
-Scloud+、PolarLAC、COMPASS-KEM 和 COMPASS-SIG 的最新优化已更新主表；
-COMPASS 四路摘要转置在独立复测中使 KEM 完整流程均值降低 2.26%–4.88%，
-签名完整流程均值降低 2.44%–4.63%。
-逐参数收益、源码和验证证据见[优化结果入口](benchmarks/ngcc-opt-aarch64/README.md)。
-
 完成快速开始中的构建后，用以下命令采集新结果，默认每参数 30 次，输出 JSON 原始样本、CSV 操作统计和状态表：
 
 ```sh
@@ -53,10 +49,6 @@ python3 tools/performance.py baseline --samples auto
 ```
 
 `baseline` 不填 `--id` 即测全部参考候选。输出默认位于系统临时目录，完整参数与发布表生成见[采集说明](docs/performance-collection.md)。
-
-UVW 签名仅要求源码随仓库提供、统一接口可调用并保留现有正常流程验证；其 128/256/512 三参数已通过 native API 流程。UVW 不采集原始性能基线，也不开展性能优化，性能状态记为 `excluded`。完整 KAT 的待完成记录保持原有状态，不作为其他候选性能与优化的前置条件。
-
-TRINE-512 的 Balanced、ShortSig 两组参数已完成优化性能采集，分别采用每侧 6、9 次正式样本。
 
 ## 仓库内容
 
@@ -67,7 +59,3 @@ TRINE-512 的 Balanced、ShortSig 两组参数已完成优化性能采集，分�
 ## 许可证
 
 PQForge 自有代码采用 [Apache License 2.0](LICENSE)。随仓库提供的第三方源码保留各自作者声明；来源和授权状态见 [源码目录说明](vendor/README.md)、候选目录内的来源清单与授权说明。
-
-本次按用户要求停止额外 API、ABI、KAT 验证；Chinith Karatsuba、TRINE、QIMEN-PIKE 与 QingLuan 采用参数的最终源码确认构建及模块加载成功，候选实现的完整流程性能采集已完成。既有验证记录保留，本次发布不声明完整功能验证通过。慢参数正式统计每侧 9 次；TRINE-512-Balanced 使用前两轮每侧 6 次，第三轮中止记录保留但不纳入统计。逐参数样本数见 CSV。 [本次优化结果](docs/priority-optimization.md)。
-
-QIMEN-PIKE 与 QingLuan 本轮各参数每侧采集 90 次，分为 3 批、每批 30 次，每批每侧预热 1 次。构建后仅通过 open/info/close 读取元数据；按用户要求停止额外 API、ABI、KAT 与模型验证。候选完整流程已经完成性能采集，本轮发布不声明完整功能验证通过。
