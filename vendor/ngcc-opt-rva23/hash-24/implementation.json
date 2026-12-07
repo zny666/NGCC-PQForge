@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "hash-24",
+  "parameters": ["QSH-512", "QSH-768", "QSH-1024"],
+  "assembly": ["asm/qsh.S"],
+  "required_features": ["v", "zvbb"],
+  "default": {
+    "replace": {"/CryptHash_AlgorithmInstance.c": "qsh_rvv.c"}
+  }
+}

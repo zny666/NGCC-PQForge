@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "kem-07",
+  "parameters": ["BRQC-128", "BRQC-256", "BRQC-512"],
+  "assembly": ["asm/gf2.S"],
+  "required_features": ["v", "zvbc"],
+  "default": {
+    "replace": {"/rbc_elt.c": "rbc_elt_rvv.c"}
+  }
+}

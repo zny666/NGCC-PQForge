@@ -52,7 +52,10 @@ python3 tools/benchmark_rva23_optimization.py \
 
 ## K3 实测 quirks（2026-12-06，重要资产）
 
-1. **草案向量密码编码可用，ratified 编码 SIGILL**：K3 实现的是 ratification 前的草案编码（vs1 字段为真实寄存器）。板上 Bianbu OpenSSL 的指令字（vsm3me/vsm3rnds2/vaesem/vsha2 等）全部可执行；binutils 2.46 按 ratified 编码发射则 SIGILL。提取 OpenSSL 函数体（.byte 嵌入）或按草案字码 .insn 发射。SM3 硬件压缩已验证 5.6×（170ns/block vs 参考 947ns），500 轮×1-20 块差分逐位一致。
+1. **向量密码编码分扩展区别对待**：
+   - **zvkned（AES）：ratified 编码可用**。`vaesz.vs/vaesem.vs/vaesef.vs` 经 FIPS-197 单块探针 + 300 次随机 CTR 差分验证，Scloud+ AES×5 硬件 CTR 实测 8.26–13.12×。早期"SIGILL"实为 `vrgather.vv vd==vs2` 重叠（规范禁止）误诊，与 AES 指令无关。
+   - **zvksh（SM3）/zvknha（SHA2）：ratified 编码 SIGILL，草案编码可用**。K3 实现 ratification 前的草案字码（vs1 字段为真实寄存器）；板上 Bianbu OpenSSL 的指令字（vsm3me/vsm3rnds2/vsha2 等）全部可执行，binutils 2.46 按 ratified 发射则 SIGILL。提取 OpenSSL 函数体（.byte 嵌入）或按草案字码 .insn 发射。SM3 硬件压缩已验证 5.6×（170ns/block vs 参考 947ns），500 轮×1-20 块差分逐位一致。
+   - **vrgather.vv 禁止 vd==vs2 重叠**（K3 上 SIGILL）；gather 目的寄存器必须独立。
 2. **binutils vnsrl.wx 编码错误**：发射 funct6=101100（SIGILL）；ratified 101000 编码可执行但不窄化（行为错误）。**用 vnclip.wx（101111，正确）替代**；输出在 int16 范围内时裁剪≡截断。
 3. **vnclip 源寄存器必须偶数**（EMUL2 组对齐，奇数源 SIGILL）；窄化按当前 vtype SEW 的 2×SEW→SEW：32→16 窄化须先切 e16 vtype。
 4. **march 必须保留厂商默认**（gcc -### 探测，含 zvl256b）+ `-mtune=spacemit-x100`；手写精简 march 曾使 AES 慢 2×。工具已自动探测并追加密码扩展。
@@ -61,3 +64,7 @@ python3 tools/benchmark_rva23_optimization.py \
 7. **clock_gettime 无 vDSO 加速**（~µs 级），高频插桩会淹没被测函数；用批处理计时或 PC 采样。
 8. **深层 Karatsuba 的 int16 截断点**：参考 barrett_reduce(int16_t) 先截断再归约；SEW=32 内核必须在 barrett 前显式截断（vsll16+vsra16），否则大范围输入差分失败。
 9. 板卡 SSH 偶发瞬断（分钟级恢复）：板上长任务一律 nohup + 日志落盘 + 轮询。
+10. **向量吞吐 1 op/cycle，标量核很宽**：e64/e32 m1 独立 vxor 实测 1.0 cyc/op，依赖链 2.0 cyc/op（256-bit 数据通路）；而标量核跑 XKCP Keccak 达 ~3.75 IPC（523ns/置换 @2.2GHz）。**状态并行向量化密码置换收益有限**：4 路 Keccak-f1600 RVV 内核（寄存器重命名 ρ+π、3 临时 χ、交错调度）差分验证正确但实测 0.90×，理论上限 ~1.2×（指令数下界）。Keccak/类似宽标量友好负载优先优化存储/打包/矩阵路径，不要指望状态并行 SIMD。同理论证：PolarLAC FFT 的 ci16_mul_tw（3 个独立乘法，高 ILP）RVV combine 内核差分逐位一致、单独微基准 1.74×，但整体 FFT 仅 1.02–1.04×（参考在上下文中 gcc 代码生成优于独立标量模型；运行时递归变体 0.62×），不采用（内核存 `_shared/fft/`）。RVV 真正赢的是串行依赖链负载：NTT 蝶形/Montgomery、SM3 64 轮、矩阵点积。
+13. **索引 gather/scatter 在 K3 上慢**：hash-07 Dragon 的 5 路 ARX Update 用 vluxei64/vsuxei64 索引加载/存储做 gather/scatter，实测 0.95–1.02×（负优化，已回退）——索引访存逐元素执行，开销淹没 SIMD 收益，且 ARX 高 ILP 宽标量核已能高效处理。RVV 哈希收益来自**连续块**向量化（C Hash nibble SPN 5.5×、QSH axis0 连续块）或**寄存器内 vrgather**（QSH 平面），而非索引访存。
+12. **简单可自动向量化循环勿用外联 asm 助手**：kex-06 MAMBA-NIKE 的 int64 Toom-Cook 系数助手（i64_add/sub/shr/mul_scalar）与 schoolbook 基例，gcc -O2 全 march 已自动向量化且内联；替换为外联 RVV asm 函数反而因每次调用开销变慢（实测 0.77–0.92×，负优化，已回退）。此类负载的真正收益需算法级重构（如 ARM 的 uint16 模 Toom-Cook，4× lane + 更廉价运算），而非把已向量化的标量循环搬进 asm。RVV 外联内核只在「参考为位串行/查表等 gcc 无法向量化」的热点上获益（gf2 域乘、环乘法、RM 译码、AES 轮）。
+11. **zvbb 旋转立即数**：`vror.vi` 支持 SEW=64 的 6-bit 立即数（0–63，实测可用）；binutils 2.46 **不支持 `vrol.vi` 6-bit 形式**——左旋 n 用 `vror.vi (64-n)%64` 等价发射。

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "sign-01",
+  "parameters": [
+    "Aigis-sig1",
+    "Aigis-sig2",
+    "Aigis-sig3"
+  ],
+  "assembly": [
+    "asm/sm3.S",
+    "asm/ntt32.S"
+  ],
+  "required_features": [
+    "v"
+  ],
+  "default": {
+    "replace": {
+      "/auxfunc.c": "auxfunc_rvv.c",
+      "/drng.c": "drng_rvv.c",
+      "/ntt.c": "ntt_rvv.c"
+    }
+  }
+}

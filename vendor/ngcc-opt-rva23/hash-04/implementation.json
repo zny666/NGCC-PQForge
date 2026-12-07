@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "hash-04",
+  "parameters": [
+    "CHAMP-512",
+    "CHAMP-1024"
+  ],
+  "assembly": [
+    "asm/champ.S"
+  ],
+  "required_features": [],
+  "default": {
+    "replace": {
+      "/CryptHash_AlgorithmInstance.c": "champ_rvv.c"
+    }
+  },
+  "overrides": {
+    "CHAMP-512": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "champ512_rvv.c"
+      }
+    },
+    "CHAMP-1024": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "champ_rvv.c"
+      }
+    }
+  }
+}

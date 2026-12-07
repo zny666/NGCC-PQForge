@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "kem-20",
+  "parameters": ["MAMBA-Frost-128", "MAMBA-Frost-192", "MAMBA-Frost-256", "MAMBA-Frost-384", "MAMBA-Frost-512", "MAMBA-Frost-CC-128", "MAMBA-Frost-CC-192", "MAMBA-Frost-CC-256", "MAMBA-Frost-CC-384", "MAMBA-Frost-CC-512"],
+  "assembly": ["asm/aes_ecb.S"],
+  "required_features": ["v", "zvkned"],
+  "default": {
+    "replace": {"/aes_c.c": "aes_rvv.c"}
+  }
+}

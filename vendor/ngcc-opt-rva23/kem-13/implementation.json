@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "kem-13",
+  "parameters": [
+    "DKEM-128",
+    "DKEM-256",
+    "DKEM-512"
+  ],
+  "assembly": [
+    "asm/ntt.S",
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v"
+  ],
+  "default": {
+    "replace": {
+      "/ntt.c": "ntt_rvv.c",
+      "/auxfunc.c": "auxfunc_rvv.c",
+      "/drng.c": "drng_rvv.c"
+    }
+  }
+}

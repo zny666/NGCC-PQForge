@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "kem-26",
+  "parameters": [
+    "HQC-128",
+    "HQC-256",
+    "HQC-384",
+    "HQC-512"
+  ],
+  "assembly": [
+    "asm/ring.S",
+    "asm/fht.S"
+  ],
+  "required_features": [
+    "v"
+  ],
+  "default": {
+    "replace": {
+      "/nss_hqc_core.c": "nss_hqc_core_rvv.c",
+      "/code_layer.c": "code_layer_rvv.c"
+    }
+  }
+}
