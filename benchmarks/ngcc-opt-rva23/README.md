@@ -1,6 +1,6 @@
 # RVA23 算法内核优化性能
 
-[完整性能表](COMPARISON.md) · [完整 CSV](comparison.csv) · [结果汇总](SUMMARY.md) · [算法优化说明](evidence/) · [采用源码](../../vendor/ngcc-opt-rva23/)
+[完整 CSV](comparison.csv) · [算法优化说明](evidence/) · [采用源码](../../vendor/ngcc-opt-rva23/)
 
 性能表收录 44 个候选、195 个参数、769 行操作统计，每个参数保存当前采用实现的最终测量结果。当前采用结果以 [CSV](comparison.csv) 为准，保存均值、中位数、P95、标准差、最小值、最大值和样本数，耗时单位为 µs；逐参数收益与验证范围见各算法 [evidence](evidence/) 说明。
 
@@ -12,7 +12,7 @@
 
 发布前需在测量证据中明确 RVA23U64 配置，以及实际 CPU、系统、工具链、可选密码扩展和向量长度条件。通用 `riscv64` 平台名称不足以生成 RVA23 结果。实测平台为 RVA23U64 子集时（当前参考基线实测于 SpacemiT K3，VLEN=256，缺 Zacas/Zabha/Zicclsm），证据须记录 `isa_profile: RVA23U64-subset`、完整 `isa_actual` ISA 字符串与 `isa_deviations` 差异清单；优化内核不得依赖缺失扩展。
 
-本目录保存当前采用实现的 `COMPARISON.md` 和 `comparison.csv`。参考 API 结果放入 `../ngcc/rva23/`。完整原始样本、构建记录、源码与二进制快照及 KAT 生成向量保存在工作区外缓存；仓库保留采用源码、最终统计和必要说明。
+本目录保存当前采用实现的 `comparison.csv`。参考 API 结果放入 `../ngcc/rva23/`。完整原始样本、构建记录、源码与二进制快照及 KAT 生成向量保存在工作区外缓存；仓库保留采用源码、最终统计和必要说明。
 
 候选名称与编号见 [完整索引](../../vendor/CANDIDATES.md)，现有结果见 [性能入口](../README.md)。
 
