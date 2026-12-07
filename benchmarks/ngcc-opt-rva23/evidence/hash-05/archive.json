@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "501ec4721cc5a2f010920b5e93e36509431c4bb6e14b21f58e3c36ef8d2e6c76",
+ "bytes": 5345611,
+ "members": 147,
+ "manifest_sha256": "2829d899e8eb1b03861c8aa9a207e9647ff58b23e7a157c8fdc9928588d6754f",
+ "qualified": 3,
+ "results": [
+  {
+   "id": "hash-05",
+   "parameter": "uHash-512",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 4.687728155339806,
+   "cpu_speedup": 4.304813761531525,
+   "run": 0
+  },
+  {
+   "id": "hash-05",
+   "parameter": "uHash-768",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 4.786666666666667,
+   "cpu_speedup": 4.493926129936557,
+   "run": 0
+  },
+  {
+   "id": "hash-05",
+   "parameter": "uHash-1024",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 4.9379375,
+   "cpu_speedup": 4.811929471032745,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/uhash-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/uhash-1/"
+}

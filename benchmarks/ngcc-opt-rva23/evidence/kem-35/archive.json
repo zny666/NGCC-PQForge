@@ -1,0 +1,272 @@
+{
+ "schema": 1,
+ "archives": [
+  {
+   "schema": 1,
+   "archive": "evidence.tar.gz",
+   "sha256": "56f88a5057aa207abb1091a290ce93a06b9f74a97ba7e7c2358713f1cfdd3799",
+   "bytes": 13128533,
+   "members": 365,
+   "manifest_sha256": "9dbb4fbcfc44bf095beadb92c7f9d57ef5345a2cddcae389e64773d6ca900ed3",
+   "qualified": 9,
+   "results": [
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-128-AES-packed10",
+     "status": "target",
+     "qualified": true,
+     "wall_speedup": 4.30549553463951,
+     "cpu_speedup": 4.304232353782937,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-128-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 1.0022167110981128,
+     "cpu_speedup": 1.0021070968754444,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-128-SM3-packed10",
+     "status": "pass",
+     "qualified": true,
+     "wall_speedup": 3.0188851908255723,
+     "cpu_speedup": 3.017470361621854,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-192-AES-packed10",
+     "status": "target",
+     "qualified": true,
+     "wall_speedup": 3.899044460624575,
+     "cpu_speedup": 3.8983889079447835,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-192-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 0.9775696982302573,
+     "cpu_speedup": 0.9774171538665958,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-192-SM3-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 2.4942491974135943,
+     "cpu_speedup": 2.4944785352279055,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-256-AES-packed10",
+     "status": "target",
+     "qualified": true,
+     "wall_speedup": 3.8261406166096834,
+     "cpu_speedup": 3.827624212021236,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-256-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 0.9991771409306958,
+     "cpu_speedup": 0.9993838245103507,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-256-SM3-packed10",
+     "status": "pass",
+     "qualified": true,
+     "wall_speedup": 2.7833908293730683,
+     "cpu_speedup": 2.783416232150341,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-384-AES-packed10",
+     "status": "target",
+     "qualified": true,
+     "wall_speedup": 3.6150415727681824,
+     "cpu_speedup": 3.616176385817242,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-384-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 0.999840670689907,
+     "cpu_speedup": 0.9996387190082278,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-384-SM3-packed10",
+     "status": "pass",
+     "qualified": true,
+     "wall_speedup": 2.603512731767537,
+     "cpu_speedup": 2.604003614616059,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-512-AES-packed10",
+     "status": "target",
+     "qualified": true,
+     "wall_speedup": 3.5707071074532304,
+     "cpu_speedup": 3.5705690327992077,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-512-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 1.0013352780458555,
+     "cpu_speedup": 1.0013560122787695,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-512-SM3-packed10",
+     "status": "pass",
+     "qualified": true,
+     "wall_speedup": 2.6303723901082643,
+     "cpu_speedup": 2.630479852143602,
+     "run": 0
+    }
+   ],
+   "covers": "all 15 parameters; AES rows superseded by scloud-plus-aeshw1",
+   "cache": "~/pqforge-evidence-cache/rva23/scloud-plus/",
+   "board": "k3-p212:~/pqf-rva23-archive/scloud-plus-final/"
+  },
+  {
+   "schema": 1,
+   "archive": "evidence.tar.gz",
+   "sha256": "95d85c17422995609062ffcefe6efa52f3f377892f18ed87ba2ab312115cb600",
+   "bytes": 4507547,
+   "members": 187,
+   "manifest_sha256": "37adf2160b003ab450a36f93b88bdbd29a5de69fb90416ec5c2884c2aebebe76",
+   "qualified": 5,
+   "results": [
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-128-AES-packed10",
+     "status": "target",
+     "qualified": true,
+     "wall_speedup": 13.116517016075347,
+     "cpu_speedup": 13.096104490961494,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-192-AES-packed10",
+     "status": "target",
+     "qualified": true,
+     "wall_speedup": 9.904449700934942,
+     "cpu_speedup": 9.902770886978923,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-256-AES-packed10",
+     "status": "target",
+     "qualified": true,
+     "wall_speedup": 9.893202209113873,
+     "cpu_speedup": 9.891826710205386,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-384-AES-packed10",
+     "status": "target",
+     "qualified": true,
+     "wall_speedup": 8.465974726366424,
+     "cpu_speedup": 8.470556584713053,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-512-AES-packed10",
+     "status": "target",
+     "qualified": true,
+     "wall_speedup": 8.255309375808595,
+     "cpu_speedup": 8.257774271525994,
+     "run": 0
+    }
+   ],
+   "covers": "AES x5 (zvkned hardware CTR upgrade)",
+   "cache": "~/pqforge-evidence-cache/rva23/scloud-plus-aeshw1/",
+   "board": "k3-p212:~/pqf-rva23-archive/scloud-plus-aeshw1/"
+  },
+  {
+   "schema": 1,
+   "archive": "evidence.tar.gz",
+   "sha256": "ab000ec12c6a6e18024ac551097a428b9c7e3e6d023cad57bc183b08bbdfde2e",
+   "bytes": 4502677,
+   "members": 188,
+   "manifest_sha256": "68c72ac511e5f6cad45821b7bb3d111aa3a83953ab6202b65f6648efe375ff67",
+   "qualified": 0,
+   "results": [
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-128-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 1.3524478671131985,
+     "cpu_speedup": 1.3525323265595295,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-192-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 1.227723840180734,
+     "cpu_speedup": 1.2282770253339612,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-256-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 1.1478224025316741,
+     "cpu_speedup": 1.1480730233933023,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-384-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 1.0976902316818387,
+     "cpu_speedup": 1.0977925806342728,
+     "run": 0
+    },
+    {
+     "id": "kem-35",
+     "parameter": "Scloudplus-512-SHAKE-packed10",
+     "status": "below_target",
+     "qualified": false,
+     "wall_speedup": 1.0772280834073322,
+     "cpu_speedup": 1.0774208598694348,
+     "run": 0
+    }
+   ],
+   "covers": "SHAKE x5 (word-access squeeze/absorb + RVV matrix; below_target)",
+   "cache": "~/pqforge-evidence-cache/rva23/scloud-plus-shake1/",
+   "board": "k3-p212:~/pqf-rva23-archive/scloud-plus-shake1/"
+  }
+ ]
+}

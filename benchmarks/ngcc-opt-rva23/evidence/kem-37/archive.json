@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "eacda760b13373c3dc598a036413494bb38b20d19260212f09b4fb32ba7b66e2",
+ "bytes": 2137049,
+ "members": 162,
+ "manifest_sha256": "abab04600fef4afa76be6526f0e659b5f994041c09bdec2628bc78538803db7f",
+ "qualified": 4,
+ "results": [
+  {
+   "id": "kem-37",
+   "parameter": "TriQ-KEM-128",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 4.122260145247082,
+   "cpu_speedup": 4.11714429700377,
+   "run": 0
+  },
+  {
+   "id": "kem-37",
+   "parameter": "TriQ-KEM-256",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 5.837938845390085,
+   "cpu_speedup": 5.835711307220691,
+   "run": 0
+  },
+  {
+   "id": "kem-37",
+   "parameter": "TriQ-KEM-384",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 6.202681196147241,
+   "cpu_speedup": 6.203730100035984,
+   "run": 0
+  },
+  {
+   "id": "kem-37",
+   "parameter": "TriQ-KEM-512",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 6.37721213795235,
+   "cpu_speedup": 6.365258387360591,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/triq-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/triq-1/"
+}

@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "6f6453c1976f944e6742cfae9277709f7762ee336b16fe96e452c007a3294e41",
+ "bytes": 568596,
+ "members": 149,
+ "manifest_sha256": "af21fe04916baa832ef123af468df7fa62dfe96a11503b66e842fcb742e86957",
+ "qualified": 1,
+ "results": [
+  {
+   "id": "kem-13",
+   "parameter": "DKEM-128",
+   "status": "below_target",
+   "qualified": false,
+   "wall_speedup": 2.172435867039689,
+   "cpu_speedup": 2.1566379504528435,
+   "run": 0
+  },
+  {
+   "id": "kem-13",
+   "parameter": "DKEM-256",
+   "status": "below_target",
+   "qualified": false,
+   "wall_speedup": 2.267031257680698,
+   "cpu_speedup": 2.2596372708507966,
+   "run": 0
+  },
+  {
+   "id": "kem-13",
+   "parameter": "DKEM-512",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 3.0108755186669867,
+   "cpu_speedup": 3.0050763552114166,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/dkem-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/dkem-1/"
+}

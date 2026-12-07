@@ -1,0 +1,94 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "2ccff9ea7206447a29030a4e6c33c14ab4546d7d328ea7f2662ba9b7bb8a0536",
+ "bytes": 5466434,
+ "members": 252,
+ "manifest_sha256": "310c432937194216e9b2f607f77358a1b485517dd81ea805f3be19df1772fae2",
+ "qualified": 9,
+ "results": [
+  {
+   "id": "kem-23",
+   "parameter": "Mito-1-128",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 4.838050656931959,
+   "cpu_speedup": 4.831610526146575,
+   "run": 0
+  },
+  {
+   "id": "kem-23",
+   "parameter": "Mito-1-256",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 5.741500695069298,
+   "cpu_speedup": 5.7410118682701325,
+   "run": 0
+  },
+  {
+   "id": "kem-23",
+   "parameter": "Mito-1-512",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 8.091228019518956,
+   "cpu_speedup": 8.092106593302665,
+   "run": 0
+  },
+  {
+   "id": "kem-23",
+   "parameter": "Mito-1-E-128",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 4.737545918128794,
+   "cpu_speedup": 4.732679931853562,
+   "run": 0
+  },
+  {
+   "id": "kem-23",
+   "parameter": "Mito-1-E-256",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 6.390922020820466,
+   "cpu_speedup": 6.38978081686396,
+   "run": 0
+  },
+  {
+   "id": "kem-23",
+   "parameter": "Mito-1-E-512",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 7.438061495748889,
+   "cpu_speedup": 7.438710607108231,
+   "run": 0
+  },
+  {
+   "id": "kem-23",
+   "parameter": "Mito-2-E-128",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 5.26030571368221,
+   "cpu_speedup": 5.252982372155528,
+   "run": 0
+  },
+  {
+   "id": "kem-23",
+   "parameter": "Mito-2-E-256",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 6.669831877550464,
+   "cpu_speedup": 6.667641497036972,
+   "run": 0
+  },
+  {
+   "id": "kem-23",
+   "parameter": "Mito-2-E-512",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 8.404529546394706,
+   "cpu_speedup": 8.404758794201081,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/mito-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/mito-1/"
+}

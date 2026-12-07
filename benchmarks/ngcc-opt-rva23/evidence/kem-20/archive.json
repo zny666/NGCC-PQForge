@@ -1,0 +1,103 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "80d4d72a415f00ceeeea08468498b4d72a371c21a7686d0c39dc7fbdbaf6cd26",
+ "bytes": 8890963,
+ "members": 269,
+ "manifest_sha256": "99174cc95c87ba1a603025ce53ec6621ed8051aa9e16767a5b2b2a4e0b93c559",
+ "qualified": 9,
+ "results": [
+  {
+   "id": "kem-20",
+   "parameter": "MAMBA-Frost-128",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 3.4400724116259576,
+   "cpu_speedup": 3.393657455753113,
+   "run": 0
+  },
+  {
+   "id": "kem-20",
+   "parameter": "MAMBA-Frost-192",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 8.993050300034552,
+   "cpu_speedup": 9.18221942549363,
+   "run": 0
+  },
+  {
+   "id": "kem-20",
+   "parameter": "MAMBA-Frost-256",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 5.021614063557689,
+   "cpu_speedup": 5.0379457991966055,
+   "run": 0
+  },
+  {
+   "id": "kem-20",
+   "parameter": "MAMBA-Frost-384",
+   "status": "below_target",
+   "qualified": false,
+   "wall_speedup": 2.427057852598704,
+   "cpu_speedup": 2.4239777420844932,
+   "run": 0
+  },
+  {
+   "id": "kem-20",
+   "parameter": "MAMBA-Frost-512",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 14.65330188814906,
+   "cpu_speedup": 14.657039478097358,
+   "run": 0
+  },
+  {
+   "id": "kem-20",
+   "parameter": "MAMBA-Frost-CC-128",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 3.3442993127097442,
+   "cpu_speedup": 3.3454586160098407,
+   "run": 0
+  },
+  {
+   "id": "kem-20",
+   "parameter": "MAMBA-Frost-CC-192",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 9.08264506296589,
+   "cpu_speedup": 9.094810352196294,
+   "run": 0
+  },
+  {
+   "id": "kem-20",
+   "parameter": "MAMBA-Frost-CC-256",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 5.1222831303091745,
+   "cpu_speedup": 5.124130815154495,
+   "run": 0
+  },
+  {
+   "id": "kem-20",
+   "parameter": "MAMBA-Frost-CC-384",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 3.0914755541475016,
+   "cpu_speedup": 3.091681963778302,
+   "run": 0
+  },
+  {
+   "id": "kem-20",
+   "parameter": "MAMBA-Frost-CC-512",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 17.362331168920253,
+   "cpu_speedup": 17.38321386622865,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/frost-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/frost-1/"
+}

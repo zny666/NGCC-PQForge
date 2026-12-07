@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "edfa3582e3db0563b399c4b7977b0e982ba4fd4866802137a632031f5c404d97",
+ "bytes": 2125673,
+ "members": 163,
+ "manifest_sha256": "38b370ab8c84983097bbb2dd4f6e8b159634a64b8410560ff99e57b3743fcdf7",
+ "qualified": 4,
+ "results": [
+  {
+   "id": "kem-26",
+   "parameter": "HQC-128",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 22.02422798379277,
+   "cpu_speedup": 22.021252252034664,
+   "run": 0
+  },
+  {
+   "id": "kem-26",
+   "parameter": "HQC-256",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 30.1970292497458,
+   "cpu_speedup": 30.184281261990186,
+   "run": 0
+  },
+  {
+   "id": "kem-26",
+   "parameter": "HQC-384",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 44.165741169055295,
+   "cpu_speedup": 44.16605902978115,
+   "run": 0
+  },
+  {
+   "id": "kem-26",
+   "parameter": "HQC-512",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 58.797643032087116,
+   "cpu_speedup": 58.82179179690562,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/hqc-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/hqc-1/"
+}

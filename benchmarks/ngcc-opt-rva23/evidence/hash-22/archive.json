@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "0740b49a467d9bff5437bf7c310893c2c603459b3e8781a9f2c5bf086ce4acec",
+ "bytes": 5333508,
+ "members": 146,
+ "manifest_sha256": "4e2f984be2010d769d50edb9aa314b9c2e14e298dd1364ecb46a0a2398a458f5",
+ "qualified": 3,
+ "results": [
+  {
+   "id": "hash-22",
+   "parameter": "Pavelor-512",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 9.521920253917873,
+   "cpu_speedup": 7.503094339622642,
+   "run": 0
+  },
+  {
+   "id": "hash-22",
+   "parameter": "Pavelor-768",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 9.450575390970787,
+   "cpu_speedup": 7.316669120895303,
+   "run": 0
+  },
+  {
+   "id": "hash-22",
+   "parameter": "Pavelor-1024",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 11.848408287013644,
+   "cpu_speedup": 10.039473684210526,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/pavelor-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/pavelor-1/"
+}

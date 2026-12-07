@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "ed9cddde24c01cae47c35484729c6823ff3056bc9b1c015004c71d5710e3d0a6",
+ "bytes": 2237148,
+ "members": 145,
+ "manifest_sha256": "55bf156e832f45ee7cb87d9bd7e96a7e19cb79880604266b9a394d69c9547cdb",
+ "qualified": 3,
+ "results": [
+  {
+   "id": "kem-10",
+   "parameter": "CMultiURAG-128",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 38.5739201469603,
+   "cpu_speedup": 38.57048903155248,
+   "run": 0
+  },
+  {
+   "id": "kem-10",
+   "parameter": "CMultiURAG-256",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 55.69453067175033,
+   "cpu_speedup": 55.70538885570962,
+   "run": 0
+  },
+  {
+   "id": "kem-10",
+   "parameter": "CMultiURAG-512",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 21.140822455026942,
+   "cpu_speedup": 21.14151130042466,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/urag-1/",
+ "board": "k3-p212:~/pqf-rva23-archive/urag-1/"
+}

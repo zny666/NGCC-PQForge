@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "ff8ab98c6920ba8bc6106369b3f5c53ded8d4e3ced7b634eb9161e7e87cc1aeb",
+ "bytes": 3633111,
+ "members": 128,
+ "manifest_sha256": "31c1e34ab1a8603b2b3572ae06b0e3b5a6192e8472fb0b6c10f27ef45001e396",
+ "qualified": 2,
+ "results": [
+  {
+   "id": "hash-03",
+   "parameter": "CHash_512",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 5.474223684210527,
+   "cpu_speedup": 5.307493670886076,
+   "run": 0
+  },
+  {
+   "id": "hash-03",
+   "parameter": "CHash_1024",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 5.485419765926355,
+   "cpu_speedup": 5.317493670886076,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/chash-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/chash-1/"
+}

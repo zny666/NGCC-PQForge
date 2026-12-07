@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "0cde9fe1fa0d05777a7b5722eb743ad55adc9424103f8947323131636170f856",
+ "bytes": 510605,
+ "members": 146,
+ "manifest_sha256": "ca0a077a85189e75c9f55ec2f0764485527b6c7f0cab983581298d51861e348c",
+ "qualified": 3,
+ "results": [
+  {
+   "id": "kem-22",
+   "parameter": "Mithril-128",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 3.082130410958904,
+   "cpu_speedup": 3.0633566128012477,
+   "run": 0
+  },
+  {
+   "id": "kem-22",
+   "parameter": "Mithril-256",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 3.1122933523693916,
+   "cpu_speedup": 3.103905568107311,
+   "run": 0
+  },
+  {
+   "id": "kem-22",
+   "parameter": "Mithril-512",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 3.1635363551038544,
+   "cpu_speedup": 3.1607342699816368,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/mithril-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/mithril-1/"
+}

@@ -1,0 +1,14 @@
+# Aigis-Sig+（sign-01） RVA23 优化证据
+
+- **决定**：PROMOTE（3/3 参数达标（2.65–3.06×，完整 KAT））。
+- **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/sign-01/`）。
+- **实测平台**：SpacemiT K3，VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm）。
+- **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
+- **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，逐参数完整 KAT + 逐样本正确性 + 确定性公开输出校验。
+- **归档**：完整证据包 148 成员、892467 字节，sha256 `0201da556bd62e10f6862cad5fa321bb71075e4490a2fecea33d52c6192b9eb0`。按 ≤100KB/算法政策存工作区外缓存：宿主机 `~/pqforge-evidence-cache/rva23/sign-01/`，板卡 `~/pqf-rva23-archive/aigis-sig-1/`。
+
+## 说明
+
+3/3 参数达标（2.65–3.06×，完整 KAT）。组件：共享硬件 SM3（auxfunc+drng）+ 无 malloc 链式 pseudoXOF + RVV 32 位 NTT/invNTT（q=4171777，SEW=32 vmulh 借位 Montgomery，小层跨块向量化，200 轮差分含 2^25 范围逐位一致）。
+
+K3 quirks 与共享内核见 `docs/rva23-optimization.md`、`vendor/ngcc-opt-rva23/_shared/`。

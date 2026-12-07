@@ -1,15 +1,17 @@
-/* Word-table AES-128 CTR keystream generator for Scloud+ (K3-tuned).
+/* Word-table AES-128 CTR keystream generator — portable fallback for hosts
+ * WITHOUT usable zvkned (RVA23 does not mandate vector crypto). On K3 the
+ * primary path is hw_ctr.S (zvkned ratified encodings verified working;
+ * 8.3-13.1x end-to-end vs 3.6-4.3x for this file). Kept as the build-time
+ * fallback: point the /aes_reference.c override here instead of aes_hw.c
+ * and drop asm/aes_hw.S + zvkned from required_features.
+ *
  * Drop-in replacement for the reference CTR hot path; schedule layout and
  * counter semantics (little-endian counter in the first 4 bytes, zero pad,
  * raw keystream output) identical to ref/aes_reference.c.
- *
- * K3 quirk (measured 2026-12-06): the board advertises zvkned/zksed in
- * /proc/cpuinfo, but vaesem/vaesef/vaesdf/vaeskf1 and scalar aes32* all
- * SIGILL in user mode (vaesz executes). The fast portable path is the
- * classic Te0-3 word-table formulation, two blocks interleaved for ILP;
- * the same approach reaches ~2.8 GB/s in the board OpenSSL build.
+ * Te0-3 word-table formulation, two blocks interleaved for ILP;
  * Te tables generated from the reference sbox and verified against the
- * reference MixColumns semantics (2000 random columns). */
+ * reference MixColumns semantics (2000 random columns). Qualified on K3
+ * 2026-12-06 (3.571-4.305x end-to-end, full KAT, 30x3 paired samples). */
 
 #include "aes.h"
 #include <stdint.h>
