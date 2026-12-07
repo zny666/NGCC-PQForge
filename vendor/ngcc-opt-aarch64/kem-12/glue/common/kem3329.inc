@@ -183,6 +183,25 @@ poly_mul_negacyclic_mod3329(int32_t *d,
 	free(acc);
 }
 
+/* Canonical coefficients and bounded active spans; scratch belongs to caller. */
+static void
+pqf_ctl_mul_active(int32_t *d, const int32_t *a, size_t na,
+    const int32_t *b, size_t nb, size_t n, int64_t *acc)
+{
+    memset(acc, 0, n * sizeof *acc);
+    for (size_t i = 0; i < na; ++i) {
+        if (!a[i]) continue;
+        size_t first = nb < n-i ? nb : n-i;
+        pqf_ctl_row_i32(acc+i, b, a[i], first);
+        if (nb > first)
+            pqf_ctl_row_i32(acc, b+first, -a[i], nb-first);
+    }
+    size_t nd = na && nb ? na+nb-1 : 0;
+    if (nd > n) nd = n;
+    for (size_t i = 0; i < nd; ++i) d[i] = mod3329(acc[i]);
+    memset(d+nd, 0, (n-nd)*sizeof *d);
+}
+
 static void
 poly_divmod_mod3329(int32_t *q, int32_t *r,
 	const int32_t *a, int da, const int32_t *b, int db, size_t len)
@@ -224,6 +243,8 @@ poly_inv_xn1_mod3329(uint16_t *d, const int8_t *f, unsigned logn)
 	int32_t *s0, *s1, *s2;
 	int32_t *q, *qred, *prod;
 	int dr0, dr1;
+	size_t ns0 = 0, ns1 = 1;
+	int64_t *acc;
 	int ok;
 
 	n = (size_t)1 << logn;
@@ -236,7 +257,8 @@ poly_inv_xn1_mod3329(uint16_t *d, const int8_t *f, unsigned logn)
 	q = (int32_t *)calloc(n + 1, sizeof *q);
 	qred = (int32_t *)calloc(n, sizeof *qred);
 	prod = (int32_t *)calloc(n, sizeof *prod);
-	ok = (r0 != NULL && r1 != NULL && r2 != NULL
+	acc = calloc(n, sizeof *acc);
+	ok = (acc != NULL && r0 != NULL && r1 != NULL && r2 != NULL
 		&& s0 != NULL && s1 != NULL && s2 != NULL
 		&& q != NULL && qred != NULL && prod != NULL);
 	if (!ok) {
@@ -249,6 +271,7 @@ poly_inv_xn1_mod3329(uint16_t *d, const int8_t *f, unsigned logn)
 		free(q);
 		free(qred);
 		free(prod);
+		free(acc);
 		return 0;
 	}
 
@@ -265,11 +288,18 @@ poly_inv_xn1_mod3329(uint16_t *d, const int8_t *f, unsigned logn)
 		int dr2;
 
 		poly_divmod_mod3329(q, r2, r0, dr0, r1, dr1, n + 1);
-		poly_reduce_xn1_mod3329(qred, q, n + 1, n);
-		poly_mul_negacyclic_mod3329(prod, qred, s1, n);
-		for (u = 0; u < n; u ++) {
+		size_t nq = (size_t)(dr0-dr1+1);
+		poly_reduce_xn1_mod3329(qred, q, nq, n);
+		if (nq > n) nq = n;
+		pqf_ctl_mul_active(prod, qred, nq, s1, ns1, n, acc);
+		size_t ns2 = nq && ns1 ? nq+ns1-1 : 0;
+		if (ns2 < ns0) ns2 = ns0;
+		if (ns2 > n) ns2 = n;
+		for (u = 0; u < ns2; u ++) {
 			s2[u] = mod3329((int64_t)s0[u] - prod[u]);
 		}
+		memset(s2+ns2, 0, (n-ns2)*sizeof *s2);
+		ns0 = ns1; ns1 = ns2;
 		dr2 = poly_deg_i32(r2, n + 1);
 		tx = r0; r0 = r1; r1 = r2; r2 = tx;
 		tx = s0; s0 = s1; s1 = s2; s2 = tx;
@@ -299,6 +329,7 @@ poly_inv_xn1_mod3329(uint16_t *d, const int8_t *f, unsigned logn)
 	free(q);
 	free(qred);
 	free(prod);
+	free(acc);
 	return ok;
 }
 

@@ -1,30 +1,21 @@
 # BAG-Loong（kem-03）优化说明
 
-本目录说明当前 AArch64 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/kem-03/implementation.json) 定义；单线程性能在 Apple M4 Pro/macOS 上采集。
+[English](README-en.md) · [最终 CSV](../../comparison.csv)
 
-## 优化方法
+在既有 PMULL 有限域与 SM3 汇编基础上，83/97 位元素随机展开直接零填充并装入两字表示；逻辑向量按字节反转和拼接代替逐位访问。编码保留任意位偏移和边界位，截短缓冲区、长度溢出与重叠存储回退到原有逐位路径，保留部分写入和错误语义。公有对象的 XOF 保留原有最坏情况分配与采样上限，先生成首个 g 候选与 h 所需前缀，重试时按几何增量扩展；h 始终紧随成功的 g 候选读取。XOF 输出长度不进入哈希消息，因此前缀、游标和输出保持一致。
 
-辅助哈希与随机数生成接入 AArch64 SM3 压缩内核。共享内核提供标量压缩及四路独立 NEON lane 压缩，使用 SHA3 Boolean 指令合并适用的异或；各参数通过原有包装组织输入、域分离与输出。
+| 参数 | 端到端均值提升 | 中位数提升 | 每侧样本数 |
+| --- | ---: | ---: | ---: |
+| BAG-Loong-384 | 3.462× | 3.656× | 15 |
+| BAG-Loong-512 | 4.478× | 4.628× | 15 |
 
-汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-aarch64/kem-03/asm/sm3.S)。
+本次采用源码：[glue/BAG-Loong-384/loong_pke.c](../../../../vendor/ngcc-opt-aarch64/kem-03/glue/BAG-Loong-384/loong_pke.c) · [glue/BAG-Loong-512/loong_pke.c](../../../../vendor/ngcc-opt-aarch64/kem-03/glue/BAG-Loong-512/loong_pke.c) · [glue/field_pmull.inc](../../../../vendor/ngcc-opt-aarch64/kem-03/glue/field_pmull.inc)。
 
-配置声明的 ISA 要求：`FEAT_SHA3`。
+倍数相对上一轮已采用的 AArch64 实现。Apple M4 Pro/macOS，单线程、未绑核；每侧 3 批 × 5 样本交替执行，正式测量串行，消息 56 字节。端到端为同一样本三项 API 耗时之和。CSV 为 µs，cycle 按 4.5 GHz 估算。
 
-## 参数与接入源码
+新增 ASan/UBSan 对照共 18490 例，覆盖任意位偏移、截短、溢出、重叠、随机读取游标，以及强制 0/1/4/100 次重试和 1024 次耗尽。
 
-逐参数覆盖直接选择对应 recipe；下表列出实际替换和新增文件，相同文件组合合并展示。包含路径与编译宏见配置。
+完整 API 对照 24 例通过，比较输出字节、长度、状态码、DRNG 与篡改输入；2 个参数的完整 KAT 均通过，按提交清单规则核验规范化 SHA-256，并保存原始文件 SHA-256。
 
-| 参数 | 接入源码 |
-| --- | --- |
-| BAG-Loong-128 | [glue/BAG-Loong-128/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/kem-03/glue/BAG-Loong-128/auxfunc.c)<br>[glue/BAG-Loong-128/drng.c](../../../../vendor/ngcc-opt-aarch64/kem-03/glue/BAG-Loong-128/drng.c) |
-| BAG-Loong-256 | [glue/BAG-Loong-256/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/kem-03/glue/BAG-Loong-256/auxfunc.c)<br>[glue/BAG-Loong-256/drng.c](../../../../vendor/ngcc-opt-aarch64/kem-03/glue/BAG-Loong-256/drng.c) |
-| BAG-Loong-384 | [glue/BAG-Loong-384/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/kem-03/glue/BAG-Loong-384/auxfunc.c)<br>[glue/BAG-Loong-384/drng.c](../../../../vendor/ngcc-opt-aarch64/kem-03/glue/BAG-Loong-384/drng.c) |
-| BAG-Loong-512 | [glue/BAG-Loong-512/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/kem-03/glue/BAG-Loong-512/auxfunc.c)<br>[glue/BAG-Loong-512/drng.c](../../../../vendor/ngcc-opt-aarch64/kem-03/glue/BAG-Loong-512/drng.c) |
 
-## 性能数据
-
-[最终性能表](../../COMPARISON.md)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms；cycle 为按假定 4.5 GHz 估算的周期数。
-
-验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
-
-本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
+源码、模块与原始样本均绑定 SHA-256；详细证据保存在工作区外 `/Users/bytedance/Library/Caches/pqforge-arm-optimization/bag-dove-ctl-deep/`: `confirmation/kem-03/<parameter>/receipt.json`, `optimized/kem-03/kem-03.build.json`, `baseline.json`, `api-diff.json`, `kat.json`.

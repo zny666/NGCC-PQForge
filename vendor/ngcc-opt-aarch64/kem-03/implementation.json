@@ -8,7 +8,8 @@
     "BAG-Loong-512"
   ],
   "required_features": [
-    "FEAT_SHA3"
+    "FEAT_SHA3",
+    "FEAT_PMULL"
   ],
   "assembly": [
     "asm/sm3.S"
@@ -35,7 +36,9 @@
     "BAG-Loong-384": {
       "replace": {
         "src/BAG-Loong-384/lib/api_pkc/auxfunc.c": "glue/BAG-Loong-384/auxfunc.c",
-        "src/BAG-Loong-384/lib/api_pkc/drng.c": "glue/BAG-Loong-384/drng.c"
+        "src/BAG-Loong-384/lib/api_pkc/drng.c": "glue/BAG-Loong-384/drng.c",
+        "lib/rbc-83/rbc_elt.c": "glue/field_83.c",
+        "src/loong_pke.c": "glue/BAG-Loong-384/loong_pke.c"
       },
       "add": [],
       "include_dirs": [],
@@ -44,7 +47,9 @@
     "BAG-Loong-512": {
       "replace": {
         "src/BAG-Loong-512/lib/api_pkc/auxfunc.c": "glue/BAG-Loong-512/auxfunc.c",
-        "src/BAG-Loong-512/lib/api_pkc/drng.c": "glue/BAG-Loong-512/drng.c"
+        "src/BAG-Loong-512/lib/api_pkc/drng.c": "glue/BAG-Loong-512/drng.c",
+        "lib/rbc-97/rbc_elt.c": "glue/field_97.c",
+        "src/loong_pke.c": "glue/BAG-Loong-512/loong_pke.c"
       },
       "add": [],
       "include_dirs": [],

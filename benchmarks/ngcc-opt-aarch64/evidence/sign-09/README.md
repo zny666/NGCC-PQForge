@@ -1,51 +1,23 @@
 # DOVE（sign-09）优化说明
 
-[English](README-en.md)
+[English](README-en.md) · [最终 CSV](../../comparison.csv)
 
-本目录说明当前 AArch64 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-09/implementation.json) 定义；单线程性能在 Apple M4 Pro/macOS 上采集。
+在既有四行矩阵分块、classic Pi2 复用与 SM3 汇编基础上，GF(256) 半字节寄存器表改用 ASIMD PMULL 生成。半字节乘积及其 ×16 乘积的次数上界允许一次 0x1b 折叠；任意 GF(256) 乘法继续使用完整约简。256 参数采用八行 ×32 字节，512 参数采用四行 ×64 字节分块，共享半字节拆分；边界数据在进入乘加内循环之前补零，减少循环内复制与寄存器溢出。classic-256 的 Pi3 密钥生成跨全部 96 个 Pi3 缓存 Tᵗ 的乘法表，并按 k1 分组缓存 Bₖ 表，将两项矩阵乘积融合累加；表准备从 192 组降为 11 组，使用 960 KiB 缓存空间，分配失败沿用普通矩阵路径。表仅通过寄存器查表访问；重叠存储、分配失败和 DOVE128 保留既有路径。
 
-## 优化方法
-
-辅助哈希与随机数生成接入 AArch64 SM3 压缩内核。共享内核提供标量压缩及四路独立 NEON lane 压缩，使用 SHA3 Boolean 指令合并适用的异或；各参数通过原有包装组织输入、域分离与输出。
-
-GF(256) 向量乘加与缩放使用两张 16 项寄存器表，分别处理字节的低、高半字节。16 字节主体、8 字节余块和不足 8 字节的尾部均走 NEON 查表；尾部通过局部缓冲读取实际长度。向量点积使用 ASIMD 字节多项式乘法，按原实现的 `0x11b` 多项式折叠高次项。矩阵乘法、高斯消元、列向量乘法和二次型接入这些原语。
-
-公共源码为 [blas_neon.h](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/blas_neon.h)、[gf_neon.c](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/gf_neon.c) 和 [matrix_dot.h](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/matrix_dot.h)。classic 接入 `matrix_classic.c` / `blas_classic.c`，pkc_skc 接入 `matrix_skc.c` / `blas_skc.c`；完整替换清单见配置。
-
-汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-aarch64/sign-09/asm/sm3.S)。
-
-配置声明的 ISA 要求：`FEAT_SHA3`。
-
-## 参数与接入源码
-
-逐参数覆盖直接选择对应 recipe；下表列出参数专属的哈希与随机数包装。公共矩阵与向量源码按上述两种编码形态接入，包含路径与编译宏见配置。
-
-| 参数 | 接入源码 |
-| --- | --- |
-| dove_classic_128 | [glue/dove_classic_128/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/dove_classic_128/auxfunc.c)<br>[glue/dove_classic_128/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/dove_classic_128/drng.c) |
-| dove_classic_256 | [glue/dove_classic_256/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/dove_classic_256/auxfunc.c)<br>[glue/dove_classic_256/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/dove_classic_256/drng.c) |
-| dove_classic_512 | [glue/dove_classic_512/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/dove_classic_512/auxfunc.c)<br>[glue/dove_classic_512/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/dove_classic_512/drng.c) |
-| dove_pkc_skc_128 | [glue/dove_pkc_skc_128/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/dove_pkc_skc_128/auxfunc.c)<br>[glue/dove_pkc_skc_128/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/dove_pkc_skc_128/drng.c) |
-| dove_pkc_skc_256 | [glue/dove_pkc_skc_256/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/dove_pkc_skc_256/auxfunc.c)<br>[glue/dove_pkc_skc_256/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/dove_pkc_skc_256/drng.c) |
-| dove_pkc_skc_512 | [glue/dove_pkc_skc_512/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/dove_pkc_skc_512/auxfunc.c)<br>[glue/dove_pkc_skc_512/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/dove_pkc_skc_512/drng.c) |
-
-## 性能数据
-
-以本轮开始时已采用的 AArch64 实现为基线，三批次交替配对、每批每侧三个样本，消息长度 56 字节；每个 API 操作单线程，端到端耗时为 keygen、sign、verify 之和。六项端到端 WALL 均值和中位数均超过 1.5 倍。
-
-| 参数 | 每侧样本数 | 均值加速 | 中位数加速 |
+| 参数 | 端到端均值提升 | 中位数提升 | 每侧样本数 |
 | --- | ---: | ---: | ---: |
-| dove_classic_128 | 9 | 2.9812× | 3.0898× |
-| dove_classic_256 | 9 | 4.5743× | 4.4575× |
-| dove_classic_512 | 9 | 7.2976× | 7.7711× |
-| dove_pkc_skc_128 | 9 | 3.0299× | 3.0139× |
-| dove_pkc_skc_256 | 9 | 4.4249× | 4.3450× |
-| dove_pkc_skc_512 | 9 | 7.3450× | 7.3123× |
+| dove_classic_256 | 1.634× | 1.699× | 15 |
+| dove_classic_512 | 1.228× | 1.198× | 15 |
+| dove_pkc_skc_256 | 1.049× | 1.051× | 15 |
+| dove_pkc_skc_512 | 1.163× | 1.144× | 15 |
 
-每个参数通过 449 组原生定向差分，包含 GF(256) 全部 65,536 个乘法组合、点积与矩阵向量乘法的不同长度。配对公开输出检查一致；父核验重新读取原始样本，并核对构建记录、模块哈希与完整源码依赖集合。
+本次采用源码：[glue/blas_neon.h](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/blas_neon.h) · [glue/matrix_panel.h](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/matrix_panel.h) · [glue/matrix_panel_8x32.inc](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/matrix_panel_8x32.inc) · [glue/matrix_panel_4x64.inc](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/matrix_panel_4x64.inc) · [glue/keygen_classic256.c](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/keygen_classic256.c) · [glue/keygen_pi3.inc](../../../../vendor/ngcc-opt-aarch64/sign-09/glue/keygen_pi3.inc)。
 
-[最终性能表](../../comparison.csv)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms；cycle 为按假定 4.5 GHz 估算的周期数。
+倍数相对上一轮已采用的 AArch64 实现。Apple M4 Pro/macOS，单线程、未绑核；每侧 3 批 × 5 样本交替执行，正式测量串行，消息 56 字节。端到端为同一样本三项 API 耗时之和。CSV 为 µs，cycle 按 4.5 GHz 估算。
 
-验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
+新增 ASan/UBSan 与保护页对照共 263768 例，每个变体覆盖全部 65,536 个 GF(256) 乘法组合及矩阵边界、零维度和重叠；另有 32 例固定尺寸融合 Pi3 保护页对照，覆盖零、全一、稀疏与随机矩阵。
 
-本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
+完整 API 对照 48 例通过，比较输出字节、长度、状态码、DRNG 与篡改输入；4 个参数的完整 KAT 均通过，按提交清单规则核验规范化 SHA-256，并保存原始文件 SHA-256。
+
+
+源码、模块与原始样本均绑定 SHA-256；详细证据保存在工作区外 `/Users/bytedance/Library/Caches/pqforge-arm-optimization/bag-dove-ctl-deep/`: `confirmation/sign-09/<parameter>/receipt.json`, `optimized/sign-09/sign-09.build.json`, `baseline.json`, `api-diff.json`, `kat.json`.

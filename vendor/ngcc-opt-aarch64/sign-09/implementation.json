@@ -34,7 +34,8 @@
         "src/dove_classic_256/drng.c": "glue/dove_classic_256/drng.c",
         "src/dove_classic_256/matrix.c": "glue/matrix_classic.c",
         "src/dove_classic_256/uov/blas_matrix_ref.c": "glue/blas_classic.c",
-        "src/dove_classic_256/gf256.c": "glue/gf_neon.c"
+        "src/dove_classic_256/gf256.c": "glue/gf_neon.c",
+        "src/dove_classic_256/SIG_AlgorithmInstance.c": "glue/keygen_classic256.c"
       },
       "add": [],
       "include_dirs": [],
@@ -46,7 +47,8 @@
         "src/dove_classic_512/drng.c": "glue/dove_classic_512/drng.c",
         "src/dove_classic_512/matrix.c": "glue/matrix_classic.c",
         "src/dove_classic_512/uov/blas_matrix_ref.c": "glue/blas_classic.c",
-        "src/dove_classic_512/gf256.c": "glue/gf_neon.c"
+        "src/dove_classic_512/gf256.c": "glue/gf_neon.c",
+        "src/dove_classic_512/SIG_AlgorithmInstance.c": "glue/keygen_classic.c"
       },
       "add": [],
       "include_dirs": [],
