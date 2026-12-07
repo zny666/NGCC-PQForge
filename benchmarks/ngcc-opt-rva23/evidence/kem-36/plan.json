@@ -78,7 +78,7 @@
   {
    "id": "kem-36",
    "path": "kem-36/lib/libTRIKE-2.so",
-   "sha256": "d5e318918597081eedb6f1249eeef9fcbf5908ffa0886aa449ed75206e199c25",
+   "sha256": "9cacefbc068c4beb565489b44dedc5c9b1facf0ce4264755d210315c0c4f8783",
    "backend": "RVA23_Assembly",
    "parameter": "TRIKE-2",
    "label": "TRIKE-2",
@@ -89,7 +89,7 @@
   {
    "id": "kem-36",
    "path": "kem-36/lib/libTRIKE-5.so",
-   "sha256": "aec18c6ac5d46e0b408ea673a895265325fe02cdbd6a443c80140dc5971bc87a",
+   "sha256": "4763492b4b7889b301808e61ae16dc7a2f5309e4f6bbfa7b9b2058bd5afb7393",
    "backend": "RVA23_Assembly",
    "parameter": "TRIKE-5",
    "label": "TRIKE-5",
@@ -100,7 +100,7 @@
   {
    "id": "kem-36",
    "path": "kem-36/lib/libTRIKE-7.so",
-   "sha256": "05dc1dfd5ac2990c055fb7bb4e16344e6b2cbc80d50d8eeec7940cdbc356cf5c",
+   "sha256": "e84271465a36db633057515ff904145776b29772be8f9e5b9d6804aafc68a2e9",
    "backend": "RVA23_Assembly",
    "parameter": "TRIKE-7",
    "label": "TRIKE-7",
@@ -111,7 +111,7 @@
   {
    "id": "kem-36",
    "path": "kem-36/lib/libTRIKE-9.so",
-   "sha256": "b0d42222a148d75fe0059996c9f41e0a87c470c3c42d40e86ce3bde7031ee667",
+   "sha256": "ca23de0bc732139ab64627a58a7af2de28ebf634597e10cf74bbd5b081ec5e34",
    "backend": "RVA23_Assembly",
    "parameter": "TRIKE-9",
    "label": "TRIKE-9",
@@ -125,7 +125,7 @@
  "batches": 3,
  "message_bytes": 56,
  "hash_repetitions": 1,
- "cpu_id": 2,
+ "cpu_id": 6,
  "cpu_affinity": "single CPU, verified before exec",
  "threshold": 2.5,
  "target": 3.5,
@@ -137,8 +137,8 @@
  "runner": "/home/k3/zny-test/NGCC-PQForge/build/pqforge-ngcc",
  "harness": "/home/k3/zny-test/NGCC-PQForge/vendor/ngcc/bin/ngcc_kat",
  "baseline_manifest": "/home/k3/zny-test/NGCC-PQForge/build/modules/modules.json",
- "baseline_manifest_sha256": "1b7a04c42317b8b5817da59585c7dd42842b7ce646266b7c59e1ef5175d9c962",
+ "baseline_manifest_sha256": "5bb2b48e7746d82578bc2173ef501e729d51658250ac31df87a2d032889617fc",
  "build_reports_sha256": {
-  "/home/k3/pqf-rva23-build/kem-36.build.json": "1241b620dc53bb8983813832c717a50d27fc13f020ba8f9cdc79db0bdc9e4c0b"
+  "/home/k3/pqf-rva23-build/kem-36.build.json": "4a5d2d1838e5e1f1e979eced28f1959de720bf97d88b2069a9067dbdf2b982c3"
  }
 }
