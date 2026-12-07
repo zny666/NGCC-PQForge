@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "kem-08",
+  "parameters": [
+    "BW_KEM_C128",
+    "BW_KEM_C256",
+    "BW_KEM_C512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "BW_KEM_C128": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_BW_KEM_C128_rvv.c",
+        "/drng.c": "drng_BW_KEM_C128_rvv.c"
+      }
+    },
+    "BW_KEM_C256": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_BW_KEM_C256_rvv.c",
+        "/drng.c": "drng_BW_KEM_C256_rvv.c"
+      }
+    },
+    "BW_KEM_C512": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_BW_KEM_C512_rvv.c",
+        "/drng.c": "drng_BW_KEM_C512_rvv.c"
+      }
+    }
+  }
+}
