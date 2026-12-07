@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "hash-17",
+  "parameters": ["MasterCube-512", "MasterCube-768", "MasterCube-1024"],
+  "assembly": ["asm/mcube.S"],
+  "required_features": ["v", "zvbb"],
+  "default": { "replace": {} },
+  "overrides": {
+    "MasterCube-512": { "replace": { "/MasterCube-512.c": "mcube_512_rvv.c" } },
+    "MasterCube-768": { "replace": { "/MasterCube-768.c": "mcube_768_rvv.c" } },
+    "MasterCube-1024": { "replace": { "/MasterCube-1024.c": "mcube_1024_rvv.c" } }
+  }
+}
