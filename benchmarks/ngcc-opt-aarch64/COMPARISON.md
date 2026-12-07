@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 114 个候选、567 个参数、2228 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 116 个候选、572 个参数、2252 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 均值、中位数的估算 cycles = 对应 µs × 4.5 GHz × 1000；µs 按 6 位小数计算，结果四舍五入到整数。mean_cycles_estimated、median_cycles_estimated 均为频率估算值，不是硬件计数器实测。ARM 使用 M4 Pro 性能核的假定频率，原测量未绑核且未记录实际运行频率。频率及依据见 [配置](../overview-frequencies.json)。
 
@@ -224,6 +224,12 @@
 | hash-27 | Vedak | Vedak-512 | hash | 0.001324 | 0.001322 | 5960 | 5950 | 90 |
 | hash-27 | Vedak | Vedak-768 | end_to_end | 0.001270 | 0.001279 | 5715 | 5756 | 90 |
 | hash-27 | Vedak | Vedak-768 | hash | 0.001270 | 0.001279 | 5715 | 5756 | 90 |
+| hash-28 | The XRH-1 Hash Function | XRH-1-1024 | end_to_end | 0.001935 | 0.001932 | 8707 | 8696 | 90 |
+| hash-28 | The XRH-1 Hash Function | XRH-1-1024 | hash | 0.001935 | 0.001932 | 8707 | 8696 | 90 |
+| hash-28 | The XRH-1 Hash Function | XRH-1-512 | end_to_end | 0.000249 | 0.000249 | 1121 | 1119 | 90 |
+| hash-28 | The XRH-1 Hash Function | XRH-1-512 | hash | 0.000249 | 0.000249 | 1121 | 1119 | 90 |
+| hash-28 | The XRH-1 Hash Function | XRH-1-768 | end_to_end | 0.000729 | 0.000727 | 3281 | 3272 | 90 |
+| hash-28 | The XRH-1 Hash Function | XRH-1-768 | hash | 0.000729 | 0.000727 | 3281 | 3272 | 90 |
 | hash-30 | The ZC-DM Hash Function | ZC-DM-1280-1024 | end_to_end | 0.000599 | 0.000563 | 2696 | 2532 | 90 |
 | hash-30 | The ZC-DM Hash Function | ZC-DM-1280-1024 | hash | 0.000599 | 0.000563 | 2696 | 2532 | 90 |
 | hash-30 | ZC-DM | ZC-DM-1280-512 | end_to_end | 0.000160 | 0.000160 | 722 | 719 | 90 |
@@ -1452,6 +1458,24 @@
 | kex-07 | NEV-AKE | NEV_AKE_512_769_C | init_b | 0.005531 | 0.005459 | 24890 | 24566 | 90 |
 | kex-07 | NEV-AKE | NEV_AKE_512_769_C | pass_1 | 0.008062 | 0.007959 | 36277 | 35813 | 90 |
 | kex-07 | NEV-AKE | NEV_AKE_512_769_C | pass_2 | 0.029251 | 0.028729 | 131629 | 129281 | 90 |
+| kex-08 | NIIKE | NIIKE-lv128 | complete_protocol | 7175.569551 | 7194.551625 | 32290062979 | 32375482313 | 9 |
+| kex-08 | NIIKE | NIIKE-lv128 | derive_a | 1627.062685 | 1615.728583 | 7321782083 | 7270778624 | 9 |
+| kex-08 | NIIKE | NIIKE-lv128 | derive_b | 1621.975120 | 1628.840792 | 7298888042 | 7329783564 | 9 |
+| kex-08 | NIIKE | NIIKE-lv128 | end_to_end | 7175.569551 | 7194.551625 | 32290062979 | 32375482313 | 9 |
+| kex-08 | NIIKE | NIIKE-lv128 | init_a | 1964.456301 | 1970.636375 | 8840053354 | 8867863688 | 9 |
+| kex-08 | NIIKE | NIIKE-lv128 | init_b | 1962.061019 | 1968.689000 | 8829274584 | 8859100500 | 9 |
+| kex-08 | NIIKE | NIIKE-lv128 | pass_1 | 0.000301 | 0.000292 | 1354 | 1314 | 9 |
+| kex-08 | NIIKE | NIIKE-lv128 | pass_2 | 0.000060 | 0.000042 | 270 | 189 | 9 |
+| kex-08 | NIIKE | NIIKE-lv128 | pass_3 | 0.000042 | 0.000042 | 188 | 189 | 9 |
+| kex-08 | NIIKE | NIIKE-lv256 | complete_protocol | 136342.261333 | 136311.730166 | 613540176000 | 613402785747 | 9 |
+| kex-08 | NIIKE | NIIKE-lv256 | derive_a | 32464.373815 | 32486.376375 | 146089682168 | 146188693688 | 9 |
+| kex-08 | NIIKE | NIIKE-lv256 | derive_b | 32430.274662 | 32458.242375 | 145936235979 | 146062090688 | 9 |
+| kex-08 | NIIKE | NIIKE-lv256 | end_to_end | 136342.261333 | 136311.730166 | 613540176000 | 613402785747 | 9 |
+| kex-08 | NIIKE | NIIKE-lv256 | init_a | 35656.614667 | 35668.211250 | 160454766000 | 160506950625 | 9 |
+| kex-08 | NIIKE | NIIKE-lv256 | init_b | 35790.982370 | 35705.357750 | 161059420666 | 160674109875 | 9 |
+| kex-08 | NIIKE | NIIKE-lv256 | pass_1 | 0.000324 | 0.000333 | 1458 | 1499 | 9 |
+| kex-08 | NIIKE | NIIKE-lv256 | pass_2 | 0.000083 | 0.000083 | 374 | 374 | 9 |
+| kex-08 | NIIKE | NIIKE-lv256 | pass_3 | 0.000032 | 0.000042 | 146 | 189 | 9 |
 | kex-09 | TriQ-KEX | TriQ-KEX-128 | complete_protocol | 0.909219 | 0.912583 | 4091488 | 4106626 | 30 |
 | kex-09 | TriQ-KEX | TriQ-KEX-128 | derive_a | 0.322609 | 0.322584 | 1451738 | 1451626 | 30 |
 | kex-09 | TriQ-KEX | TriQ-KEX-128 | derive_b | 0.156249 | 0.154355 | 703119 | 694595 | 30 |

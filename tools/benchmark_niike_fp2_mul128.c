@@ -1,4 +1,4 @@
-/* Isolated NIIKE-lv128 component benchmark: always twelve paired batches.
+/* Isolated NIIKE-lv128 component benchmark: always nine paired batches.
  * SPDX-License-Identifier: Apache-2.0
  */
 #include <stdint.h>
@@ -10,7 +10,7 @@
 
 typedef struct { uint64_t re[5], im[5]; } fp2;
 typedef void (*mul_fn)(fp2 *, const fp2 *, const fp2 *);
-enum { CASES = 1024, SAMPLES = 12 };
+enum { CASES = 1024, SAMPLES = 9 };
 static fp2 a[CASES], b[CASES], out[2][CASES];
 static uint64_t state = UINT64_C(0x6e69696b653132);
 static volatile uint64_t checksum;
@@ -92,7 +92,7 @@ int main(int argc, char **argv)
     FILE *f = fopen(argv[3], "w");
     if (!f) return 4;
     fprintf(f, "{\"parameter\":\"NIIKE-lv128\",\"component\":\"fp2_mul\","
-        "\"validation\":\"pass\",\"cases\":1024,\"samples_per_side\":12,"
+        "\"validation\":\"pass\",\"cases\":1024,\"samples_per_side\":9,"
         "\"calls_per_sample\":1024,\"seed\":\"0x6e69696b653132\","
         "\"exact_alias_checks\":3072,\"wall_batch_ns\":[");
     for (unsigned s = 0; s < 2; s++) {

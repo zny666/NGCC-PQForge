@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "hash-28",
+  "parameters": [
+    "XRH-1-512",
+    "XRH-1-768",
+    "XRH-1-1024"
+  ],
+  "assembly": [
+    "asm/xrh.S"
+  ],
+  "required_features": [],
+  "overrides": {
+    "XRH-1-512": {
+      "replace": {
+        "XRH-1-512/CryptHash_AlgorithmInstance.c": "XRH-1-512.c"
+      }
+    },
+    "XRH-1-768": {
+      "replace": {
+        "XRH-1-768/CryptHash_AlgorithmInstance.c": "XRH-1-768.c"
+      }
+    },
+    "XRH-1-1024": {
+      "replace": {
+        "XRH-1-1024/CryptHash_AlgorithmInstance.c": "XRH-1-1024.c"
+      }
+    }
+  }
+}
