@@ -27,6 +27,27 @@
 
 [最终性能表](../../COMPARISON.md)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms。
 
+
+逐参数端到端均值收益（相对同平台参考基线，均值为分量均值之和的精确比值；逐操作中位数、P95 等统计见 [CSV](../../comparison.csv)）：
+
+| 参数 | 端到端均值提升 | N |
+| --- | ---: | ---: |
+| Scloudplus-128-AES-packed10 | 13.13× | 90 |
+| Scloudplus-128-SHAKE-packed10 | 1.35× | 90 |
+| Scloudplus-128-SM3-packed10 | 2.99× | 90 |
+| Scloudplus-192-AES-packed10 | 9.83× | 90 |
+| Scloudplus-192-SHAKE-packed10 | 1.22× | 90 |
+| Scloudplus-192-SM3-packed10 | 2.58× | 90 |
+| Scloudplus-256-AES-packed10 | 9.90× | 90 |
+| Scloudplus-256-SHAKE-packed10 | 1.14× | 90 |
+| Scloudplus-256-SM3-packed10 | 2.81× | 90 |
+| Scloudplus-384-AES-packed10 | 8.47× | 90 |
+| Scloudplus-384-SHAKE-packed10 | 1.09× | 90 |
+| Scloudplus-384-SM3-packed10 | 2.59× | 90 |
+| Scloudplus-512-AES-packed10 | 8.27× | 90 |
+| Scloudplus-512-SHAKE-packed10 | 1.07× | 90 |
+| Scloudplus-512-SM3-packed10 | 2.66× | 90 |
+
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
