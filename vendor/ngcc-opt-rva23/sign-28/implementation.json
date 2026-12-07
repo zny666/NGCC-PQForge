@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "sign-28",
+  "parameters": [
+    "sydo_160f",
+    "sydo_160s",
+    "sydo_256f",
+    "sydo_256s",
+    "sydo_512f",
+    "sydo_512s"
+  ],
+  "assembly": [
+    "asm/aes.S"
+  ],
+  "required_features": [
+    "v",
+    "zvkned"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "sydo_160f": {
+      "replace": {
+        "/aes.c": "aes_sydo_160f.c"
+      }
+    },
+    "sydo_160s": {
+      "replace": {
+        "/aes.c": "aes_sydo_160s.c"
+      }
+    },
+    "sydo_256f": {
+      "replace": {
+        "/aes.c": "aes_sydo_256f.c"
+      }
+    },
+    "sydo_256s": {
+      "replace": {
+        "/aes.c": "aes_sydo_256s.c"
+      }
+    },
+    "sydo_512f": {
+      "replace": {
+        "/aes.c": "aes_sydo_512f.c"
+      }
+    },
+    "sydo_512s": {
+      "replace": {
+        "/aes.c": "aes_sydo_512s.c"
+      }
+    }
+  }
+}
