@@ -109,7 +109,7 @@ def safe_input(path, base):
 def overlay_inputs(base):
     """Hash candidate inputs and only the shared files they actually include."""
     pending = [path for path in base.rglob("*") if path.is_file()
-               and path.suffix in (".c", ".h", ".S", ".inc", ".json")]
+               and path.suffix in (".c", ".cpp", ".h", ".S", ".inc", ".json")]
     result = {}
     while pending:
         path = pending.pop().resolve()

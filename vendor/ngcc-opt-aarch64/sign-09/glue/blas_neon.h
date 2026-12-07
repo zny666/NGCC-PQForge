@@ -9,6 +9,26 @@ static inline uint8x16_t dove_xtime(uint8x16_t x) {
       vandq_u8(vreinterpretq_u8_s8(vshrq_n_s8(vreinterpretq_s8_u8(x), 7)),
                 vdupq_n_u8(0x1b)));
 }
+/* Submission recipes define 1/2/3. Unspecified builds default to 128.
+ * Preserve the predecessor table path for parameter groups outside this task. */
+#if defined(DOVE_PARAM_SET) && (DOVE_PARAM_SET == 2 || DOVE_PARAM_SET == 3)
+/* Valid for products of degree <= 11: one high-byte fold is enough. */
+static inline uint8x8_t dove_tab_small8(uint8x8_t a,uint8x8_t b) {
+  uint16x8_t p=vreinterpretq_u16_p16(vmull_p8(vreinterpret_p8_u8(a),vreinterpret_p8_u8(b)));
+  uint16x8_t f=vreinterpretq_u16_p16(vmull_p8(vreinterpret_p8_u8(vshrn_n_u16(p,8)),vdup_n_p8(0x1b)));
+  return vmovn_u16(veorq_u16(p,f));
+}
+static inline void dove_tabs(uint8x16_t *lo,uint8x16_t *hi,uint8_t b) {
+  static const uint8_t indices[16]={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};
+  uint8x16_t ix=vld1q_u8(indices);
+  uint8x8_t value=vdup_n_u8(b);
+  uint8x8_t a=dove_tab_small8(vget_low_u8(ix),value);
+  uint8x8_t c=dove_tab_small8(vget_high_u8(ix),value);
+  *lo=vcombine_u8(a,c);
+  *hi=vcombine_u8(dove_tab_small8(a,vdup_n_u8(16)),dove_tab_small8(c,vdup_n_u8(16)));
+}
+
+#else
 static inline void dove_tabs(uint8x16_t *lo, uint8x16_t *hi, uint8_t b) {
   static const uint8_t indices[16] = {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};
   uint8x16_t ix = vld1q_u8(indices), t = vdupq_n_u8(b), r = vdupq_n_u8(0);
@@ -20,6 +40,7 @@ static inline void dove_tabs(uint8x16_t *lo, uint8x16_t *hi, uint8_t b) {
   *lo = r;
   *hi = dove_xtime(dove_xtime(dove_xtime(dove_xtime(r))));
 }
+#endif
 static inline uint8x16_t dove_lookup(uint8x16_t a, uint8x16_t lo, uint8x16_t hi) {
   return veorq_u8(vqtbl1q_u8(lo, vandq_u8(a, vdupq_n_u8(15))),
                   vqtbl1q_u8(hi, vshrq_n_u8(a, 4)));
