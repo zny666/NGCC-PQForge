@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "995ea4e6c32692ab53946aa113e042ab7eb54c9e9d9ca243ad2bb930af563fce",
+ "bytes": 936942,
+ "members": 165,
+ "manifest_sha256": "33cc9ab45921755fba875a41b7715a1709f1348f5f6d076bdf634bdf0c65117c",
+ "qualified": 3,
+ "results": [
+  {
+   "id": "kem-18",
+   "parameter": "Loong128",
+   "status": "below_target",
+   "qualified": false,
+   "wall_speedup": 2.401854860366611,
+   "cpu_speedup": 2.3995931839510156,
+   "run": 0
+  },
+  {
+   "id": "kem-18",
+   "parameter": "Loong256",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 2.6013991724447014,
+   "cpu_speedup": 2.5992688499164602,
+   "run": 0
+  },
+  {
+   "id": "kem-18",
+   "parameter": "Loong384",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 2.9263245431316487,
+   "cpu_speedup": 2.926475038817536,
+   "run": 0
+  },
+  {
+   "id": "kem-18",
+   "parameter": "Loong512",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 2.8799112204057056,
+   "cpu_speedup": 2.8804870901493476,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/loong-1/",
+ "board": "k3-p213:~/pqf-rva23-archive/loong-1/"
+}

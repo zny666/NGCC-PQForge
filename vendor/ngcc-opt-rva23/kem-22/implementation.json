@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "kem-22",
+  "parameters": [
+    "Mithril-128",
+    "Mithril-256",
+    "Mithril-512"
+  ],
+  "assembly": [
+    "asm/sm3.S",
+    "asm/poly32.S"
+  ],
+  "required_features": [
+    "v"
+  ],
+  "default": {
+    "replace": {
+      "/auxfunc.c": "auxfunc_rvv.c",
+      "/arith/poly.c": "poly_rvv.c"
+    }
+  }
+}

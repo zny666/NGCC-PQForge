@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "archive": "evidence.tar.gz",
+ "sha256": "3e7602bc20f938b6acbd7ec87d13480c3828fcb9f3cf4a44af621802a8cba465",
+ "bytes": 478336,
+ "members": 150,
+ "manifest_sha256": "5fbda3ffe200f97c8729ee24cbc025fb9a31c047d0d04c19f05be866eb87b57f",
+ "qualified": 3,
+ "results": [
+  {
+   "id": "kem-24",
+   "parameter": "scabbard128",
+   "status": "pass",
+   "qualified": true,
+   "wall_speedup": 3.3021207186241224,
+   "cpu_speedup": 3.2930563187916766,
+   "run": 0
+  },
+  {
+   "id": "kem-24",
+   "parameter": "scabbard256",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 5.024721184406781,
+   "cpu_speedup": 5.0115687045540005,
+   "run": 0
+  },
+  {
+   "id": "kem-24",
+   "parameter": "scabbard512",
+   "status": "target",
+   "qualified": true,
+   "wall_speedup": 8.447666873819397,
+   "cpu_speedup": 8.432505054276374,
+   "run": 0
+  }
+ ],
+ "cache": "~/pqforge-evidence-cache/rva23/scabbard-1/",
+ "board": "k3-p212:~/pqf-rva23-archive/scabbard-1/"
+}

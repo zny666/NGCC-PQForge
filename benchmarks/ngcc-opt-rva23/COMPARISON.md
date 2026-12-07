@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 26 个候选、110 个参数、432 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 29 个候选、120 个参数、472 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -157,6 +157,22 @@
 | kem-16 | HARE | HARE-512-kr | encaps | 35.891814 | 35.892542 | 90 |
 | kem-16 | HARE | HARE-512-kr | end_to_end | 135.217259 | 135.023104 | 90 |
 | kem-16 | HARE | HARE-512-kr | keygen | 14.533710 | 14.401938 | 90 |
+| kem-18 | Loong | Loong128 | decaps | 2.280510 | 2.298146 | 90 |
+| kem-18 | Loong | Loong128 | encaps | 2.105106 | 2.118688 | 90 |
+| kem-18 | Loong | Loong128 | end_to_end | 6.373350 | 6.417896 | 90 |
+| kem-18 | Loong | Loong128 | keygen | 1.987735 | 2.001959 | 90 |
+| kem-18 | Loong | Loong256 | decaps | 4.632781 | 4.669084 | 90 |
+| kem-18 | Loong | Loong256 | encaps | 4.298864 | 4.329354 | 90 |
+| kem-18 | Loong | Loong256 | end_to_end | 12.954174 | 13.066438 | 90 |
+| kem-18 | Loong | Loong256 | keygen | 4.022530 | 4.061667 | 90 |
+| kem-18 | Loong | Loong384 | decaps | 12.689556 | 12.689666 | 90 |
+| kem-18 | Loong | Loong384 | encaps | 12.028069 | 12.049021 | 90 |
+| kem-18 | Loong | Loong384 | end_to_end | 36.297854 | 36.328271 | 90 |
+| kem-18 | Loong | Loong384 | keygen | 11.580229 | 11.588666 | 90 |
+| kem-18 | Loong | Loong512 | decaps | 21.948151 | 21.721480 | 90 |
+| kem-18 | Loong | Loong512 | encaps | 20.792874 | 20.570042 | 90 |
+| kem-18 | Loong | Loong512 | end_to_end | 62.457773 | 61.759687 | 90 |
+| kem-18 | Loong | Loong512 | keygen | 19.716748 | 19.511688 | 90 |
 | kem-20 | MAMBA-Frost | MAMBA-Frost-128 | decaps | 27.656136 | 26.131291 | 90 |
 | kem-20 | MAMBA-Frost | MAMBA-Frost-128 | encaps | 28.143673 | 27.291313 | 90 |
 | kem-20 | MAMBA-Frost | MAMBA-Frost-128 | end_to_end | 58.949794 | 58.008917 | 90 |
@@ -197,6 +213,18 @@
 | kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | encaps | 28.199070 | 28.186063 | 90 |
 | kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | end_to_end | 106.290492 | 105.911853 | 90 |
 | kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | keygen | 48.564507 | 48.483833 | 90 |
+| kem-22 | Mithril | Mithril-128 | decaps | 0.130041 | 0.129542 | 90 |
+| kem-22 | Mithril | Mithril-128 | encaps | 0.109390 | 0.108917 | 90 |
+| kem-22 | Mithril | Mithril-128 | end_to_end | 0.343424 | 0.342187 | 90 |
+| kem-22 | Mithril | Mithril-128 | keygen | 0.103993 | 0.103750 | 90 |
+| kem-22 | Mithril | Mithril-256 | decaps | 0.377968 | 0.376416 | 90 |
+| kem-22 | Mithril | Mithril-256 | encaps | 0.309544 | 0.308583 | 90 |
+| kem-22 | Mithril | Mithril-256 | end_to_end | 0.956213 | 0.953979 | 90 |
+| kem-22 | Mithril | Mithril-256 | keygen | 0.268700 | 0.269041 | 90 |
+| kem-22 | Mithril | Mithril-512 | decaps | 1.215135 | 1.215625 | 90 |
+| kem-22 | Mithril | Mithril-512 | encaps | 1.034769 | 1.032416 | 90 |
+| kem-22 | Mithril | Mithril-512 | end_to_end | 3.094162 | 3.091918 | 90 |
+| kem-22 | Mithril | Mithril-512 | keygen | 0.844258 | 0.842292 | 90 |
 | kem-23 | Mito | Mito-1-128 | decaps | 4.006710 | 4.005270 | 90 |
 | kem-23 | Mito | Mito-1-128 | encaps | 2.328641 | 2.330667 | 90 |
 | kem-23 | Mito | Mito-1-128 | end_to_end | 7.769400 | 7.772875 | 90 |
@@ -233,6 +261,18 @@
 | kem-23 | Mito | Mito-2-E-512 | encaps | 31.000197 | 31.086709 | 90 |
 | kem-23 | Mito | Mito-2-E-512 | end_to_end | 102.722767 | 102.996229 | 90 |
 | kem-23 | Mito | Mito-2-E-512 | keygen | 20.393170 | 20.466167 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard128 | decaps | 0.275058 | 0.273480 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard128 | encaps | 0.260175 | 0.258896 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard128 | end_to_end | 0.782481 | 0.774313 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard128 | keygen | 0.247248 | 0.244375 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard256 | decaps | 0.534422 | 0.533083 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard256 | encaps | 0.504621 | 0.501771 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard256 | end_to_end | 1.511148 | 1.505834 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard256 | keygen | 0.472105 | 0.470667 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard512 | decaps | 0.982538 | 0.974417 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard512 | encaps | 0.930914 | 0.925771 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard512 | end_to_end | 2.773940 | 2.765270 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard512 | keygen | 0.860488 | 0.854542 | 90 |
 | kem-26 | NSS-HQC | HQC-128 | decaps | 3.077205 | 3.075042 | 90 |
 | kem-26 | NSS-HQC | HQC-128 | encaps | 1.743708 | 1.743646 | 90 |
 | kem-26 | NSS-HQC | HQC-128 | end_to_end | 5.507630 | 5.509146 | 90 |
