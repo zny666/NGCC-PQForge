@@ -5,7 +5,11 @@
     "sm4th_d3_128f_loose",
     "sm4th_d3_128f_tight",
     "sm4th_d3_128s_loose",
-    "sm4th_d3_128s_tight"
+    "sm4th_d3_128s_tight",
+    "sm4th_em_d2_128f_loose",
+    "sm4th_em_d2_128f_tight",
+    "sm4th_em_d2_128s_loose",
+    "sm4th_em_d2_128s_tight"
   ],
   "assembly": [
     "asm/sbox.S"
@@ -19,22 +23,42 @@
   "overrides": {
     "sm4th_d3_128f_loose": {
       "replace": {
-        "/sm4_witness.c": "witness_sm4th_d3_128f_loose.c"
+        "/fields.c": "fields_sm4th_d3_128f_loose.c"
       }
     },
     "sm4th_d3_128f_tight": {
       "replace": {
-        "/sm4_witness.c": "witness_sm4th_d3_128f_tight.c"
+        "/fields.c": "fields_sm4th_d3_128f_tight.c"
       }
     },
     "sm4th_d3_128s_loose": {
       "replace": {
-        "/sm4_witness.c": "witness_sm4th_d3_128s_loose.c"
+        "/fields.c": "fields_sm4th_d3_128s_loose.c"
       }
     },
     "sm4th_d3_128s_tight": {
       "replace": {
-        "/sm4_witness.c": "witness_sm4th_d3_128s_tight.c"
+        "/fields.c": "fields_sm4th_d3_128s_tight.c"
+      }
+    },
+    "sm4th_em_d2_128f_loose": {
+      "replace": {
+        "/fields.c": "fields_sm4th_em_d2_128f_loose.c"
+      }
+    },
+    "sm4th_em_d2_128f_tight": {
+      "replace": {
+        "/fields.c": "fields_sm4th_em_d2_128f_tight.c"
+      }
+    },
+    "sm4th_em_d2_128s_loose": {
+      "replace": {
+        "/fields.c": "fields_sm4th_em_d2_128s_loose.c"
+      }
+    },
+    "sm4th_em_d2_128s_tight": {
+      "replace": {
+        "/fields.c": "fields_sm4th_em_d2_128s_tight.c"
       }
     }
   }

@@ -25,4 +25,19 @@ pqf_sm4_invnorm_batch:
     bnez a3, 1b
     ret
 .size pqf_sm4_invnorm_batch, .-pqf_sm4_invnorm_batch
+
+/* single-byte constant-time GF8 inverse via vrgather over the 256-byte LUT.
+ * a0 = LUT base, a1 = input byte value; returns inverse in a0. */
+.balign 4
+.globl pqf_bf8_inv1
+.type pqf_bf8_inv1, @function
+pqf_bf8_inv1:
+    li t0, 256
+    vsetvli zero, t0, e8, m8, ta, ma
+    vle8.v v8, (a0)
+    vmv.s.x v16, a1
+    vrgather.vv v24, v8, v16
+    vmv.x.s a0, v24
+    ret
+.size pqf_bf8_inv1, .-pqf_bf8_inv1
 .section .note.GNU-stack,"",@progbits
