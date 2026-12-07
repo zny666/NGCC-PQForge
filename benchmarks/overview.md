@@ -25,7 +25,7 @@ ARM 按 M4 Pro 性能核 4.5 GHz 假定频率估算，[频率参考](https://www
 | 平台 | 实测环境 | baseline 数值行 | 优化数值行 | 可计算倍数行 |
 |---|---|---:|---:|---:|
 | ARM / AArch64 | Apple M4 Pro / macOS | 2278 | 2252 | 2244 |
-| RVA23 | SpacemiT K3 / RVA23U64 子集 / VLEN=256 | 2278 | 522 | 522 |
+| RVA23 | SpacemiT K3 / RVA23U64 子集 / VLEN=256 | 2278 | 528 | 528 |
 | x86_64 | 待实测 | 0 | 0 | 0 |
 
 数据源：
@@ -2184,12 +2184,12 @@ ARM 按 M4 Pro 性能核 4.5 GHz 假定频率估算，[频率参考](https://www
 | hash | hash-16 | LLH | LLH-512 | Reference_Implementation | reference | end_to_end | 0.527767 | 0.255049 | 2.069276x | 2375 | 1148 | 2.718133 |  |  | 5980 |  |  |  |  |  |  |
 | hash | hash-16 | LLH | LLH-768 | Reference_Implementation | reference | hash | 1.563867 | 0.988728 | 1.581696x | 7037 | 4449 | 13.229133 |  |  | 29104 |  |  |  |  |  |  |
 | hash | hash-16 | LLH | LLH-768 | Reference_Implementation | reference | end_to_end | 1.563867 | 0.988728 | 1.581696x | 7037 | 4449 | 13.229133 |  |  | 29104 |  |  |  |  |  |  |
-| hash | hash-17 | MasterCube | MasterCube-1024 | Reference_Implementation | reference | hash | 7.656900 | 1.568784 | 4.880787x | 34456 | 7060 | 160.848533 |  |  | 353867 |  |  |  |  |  |  |
-| hash | hash-17 | MasterCube | MasterCube-1024 | Reference_Implementation | reference | end_to_end | 7.656900 | 1.568784 | 4.880787x | 34456 | 7060 | 160.848533 |  |  | 353867 |  |  |  |  |  |  |
-| hash | hash-17 | MasterCube | MasterCube-512 | Reference_Implementation | reference | hash | 3.240167 | 0.432264 | 7.495805x | 14581 | 1945 | 65.297267 |  |  | 143654 |  |  |  |  |  |  |
-| hash | hash-17 | MasterCube | MasterCube-512 | Reference_Implementation | reference | end_to_end | 3.240167 | 0.432264 | 7.495805x | 14581 | 1945 | 65.297267 |  |  | 143654 |  |  |  |  |  |  |
-| hash | hash-17 | MasterCube | MasterCube-768 | Reference_Implementation | reference | hash | 4.700067 | 0.821409 | 5.721957x | 21150 | 3696 | 97.859767 |  |  | 215291 |  |  |  |  |  |  |
-| hash | hash-17 | MasterCube | MasterCube-768 | Reference_Implementation | reference | end_to_end | 4.700067 | 0.821409 | 5.721957x | 21150 | 3696 | 97.859767 |  |  | 215291 |  |  |  |  |  |  |
+| hash | hash-17 | MasterCube | MasterCube-1024 | Reference_Implementation | reference | hash | 7.656900 | 1.568784 | 4.880787x | 34456 | 7060 | 160.848533 | 62.290322 | 2.582240x | 353867 | 137039 |  |  |  |  |  |
+| hash | hash-17 | MasterCube | MasterCube-1024 | Reference_Implementation | reference | end_to_end | 7.656900 | 1.568784 | 4.880787x | 34456 | 7060 | 160.848533 | 62.290322 | 2.582240x | 353867 | 137039 |  |  |  |  |  |
+| hash | hash-17 | MasterCube | MasterCube-512 | Reference_Implementation | reference | hash | 3.240167 | 0.432264 | 7.495805x | 14581 | 1945 | 65.297267 | 25.628689 | 2.547819x | 143654 | 56383 |  |  |  |  |  |
+| hash | hash-17 | MasterCube | MasterCube-512 | Reference_Implementation | reference | end_to_end | 3.240167 | 0.432264 | 7.495805x | 14581 | 1945 | 65.297267 | 25.628689 | 2.547819x | 143654 | 56383 |  |  |  |  |  |
+| hash | hash-17 | MasterCube | MasterCube-768 | Reference_Implementation | reference | hash | 4.700067 | 0.821409 | 5.721957x | 21150 | 3696 | 97.859767 | 38.051444 | 2.571775x | 215291 | 83713 |  |  |  |  |  |
+| hash | hash-17 | MasterCube | MasterCube-768 | Reference_Implementation | reference | end_to_end | 4.700067 | 0.821409 | 5.721957x | 21150 | 3696 | 97.859767 | 38.051444 | 2.571775x | 215291 | 83713 |  |  |  |  |  |
 | hash | hash-18 | Megascon Hash Function | MEGASCON-1024 | Reference_Implementation | reference | hash | 0.822233 | 0.149629 | 5.495147x | 3700 | 673 | 6.026400 |  |  | 13258 |  |  |  |  |  |  |
 | hash | hash-18 | Megascon Hash Function | MEGASCON-1024 | Reference_Implementation | reference | end_to_end | 0.822233 | 0.149629 | 5.495147x | 3700 | 673 | 6.026400 |  |  | 13258 |  |  |  |  |  |  |
 | hash | hash-18 | Megascon Hash Function | MEGASCON-384 | Reference_Implementation | reference | hash | 1.145867 | 0.137697 | 8.321653x | 5156 | 620 | 5.450033 |  |  | 11990 |  |  |  |  |  |  |

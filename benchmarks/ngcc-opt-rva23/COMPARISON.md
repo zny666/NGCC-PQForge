@@ -2,7 +2,7 @@
 
 [完整 CSV](comparison.csv) · [环境与验证说明](README.md)
 
-当前采用实现共 33 个候选、134 个参数、522 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
+当前采用实现共 34 个候选、137 个参数、528 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
 ## hash
 
@@ -28,6 +28,12 @@
 | hash-13 | JuziHash | JuziHash-1024 | hash | 0.025430 | 0.025458 | 90 |
 | hash-13 | JuziHash | JuziHash-512 | end_to_end | 0.025186 | 0.025167 | 90 |
 | hash-13 | JuziHash | JuziHash-512 | hash | 0.025186 | 0.025167 | 90 |
+| hash-17 | MasterCube | MasterCube-1024 | end_to_end | 0.062290 | 0.062250 | 90 |
+| hash-17 | MasterCube | MasterCube-1024 | hash | 0.062290 | 0.062250 | 90 |
+| hash-17 | MasterCube | MasterCube-512 | end_to_end | 0.025629 | 0.025625 | 90 |
+| hash-17 | MasterCube | MasterCube-512 | hash | 0.025629 | 0.025625 | 90 |
+| hash-17 | MasterCube | MasterCube-768 | end_to_end | 0.038051 | 0.038083 | 90 |
+| hash-17 | MasterCube | MasterCube-768 | hash | 0.038051 | 0.038083 | 90 |
 | hash-22 | Pavelor | Pavelor-1024 | end_to_end | 0.007924 | 0.007916 | 90 |
 | hash-22 | Pavelor | Pavelor-1024 | hash | 0.007924 | 0.007916 | 90 |
 | hash-22 | Pavelor | Pavelor-512 | end_to_end | 0.005046 | 0.005041 | 90 |
