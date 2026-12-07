@@ -1,21 +1,8 @@
-# Vedak（hash-27）RVA23 优化证据（最终确认）
+# Vedak（hash-27）RVA23 优化说明
 
-- **决定**：PROMOTE（3/3 参数 pass：Vedak-512 = 2.91×、Vedak-768 = 2.95×、Vedak-1024 = 2.89×，完整 KAT 通过）。
-- **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/hash-27/`）。
-- **实测平台**：SpacemiT K3（k3-p213），VLEN=256，cpu2 绑核 @2.2GHz，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集。
-- **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
-- **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，完整 KAT + 逐样本正确性 + 确定性公开输出校验（clean 重跑，无并发争用）。
-- **归档**：147 成员、5.3MB，sha256 见 `archive.json`；宿主机 `~/pqforge-evidence-cache/rva23/vedak-1/`，板卡 k3-p213 `~/pqf-rva23-archive/vedak-1/`。
+本目录说明当前 RVA23 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-rva23/hash-27/implementation.json) 定义；单线程性能在 SpacemiT K3（RVA23U64 子集，VLEN=256）上采集。
 
-## 结果（端到端墙钟加速比，确认运行）
-
-| 参数 | KAT | e2e | 状态 |
-|---|---|---:|---|
-| Vedak-512 | pass | 2.91× | pass |
-| Vedak-768 | pass | 2.95× | pass |
-| Vedak-1024 | pass | 2.89× | pass |
-
-## 组件与结论
+## 优化方法
 
 - Vedak 为 40 字（u64，320 字节）状态的 SPN 置换海绵哈希，40 轮，每轮 apply_S/apply_L/apply_P/apply_AC。三参数共用同一置换，仅速率/容量不同。
 - **三层向量化**（`asm/gen_vedak.py → asm/vedak.S`）：
@@ -24,3 +11,23 @@
   - apply_P：行内字置换 PI（e64 vrgather）+ ALPHA 条件 swap32（掩码 vror64 by 32）+ RHO×4 的 rotr32 半字（e32 vror，zvbb）。
 - **消除定长标量开销**：逐比特 MSB-first 填充循环改 memcpy + 末字节掩码（位等价）；load64_be/store64_be 改 memcpy+bswap64。此项将加速由 ~2.5× 提升至 ~2.9×。
 - 差分：3 参数 × 300 次（含非字节对齐位长与随机消息）900 次逐位一致，并校验输出缓冲无越界。
+
+汇编入口：[asm/vedak.S](../../../../vendor/ngcc-opt-rva23/hash-27/asm/vedak.S)。
+
+配置声明的 ISA 要求：`v`、`zvbb`。
+
+## 参数与接入源码
+
+逐参数覆盖直接选择对应 recipe；下表列出实际替换文件，相同文件组合合并展示。包含路径与编译宏见配置。
+
+| 参数 | 接入源码 |
+| --- | --- |
+| Vedak-512<br>Vedak-768<br>Vedak-1024 | [vedak_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-27/vedak_rvv.c) |
+
+## 性能数据
+
+[最终性能表](../../COMPARISON.md)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms。
+
+验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
+
+本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。

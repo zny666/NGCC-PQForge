@@ -1,24 +1,30 @@
-# NSS-HQC（kem-26）RVA23 优化证据（最终确认）
+# NSS-HQC（kem-26）RVA23 优化说明
 
-- **决定**：PROMOTE（4/4 参数 target：HQC-128 = 22.0×、HQC-256 = 30.2×、HQC-384 = 44.2×、HQC-512 = 58.8×，完整 KAT 通过）。
-- **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/kem-26/`）。
-- **实测平台**：SpacemiT K3（k3-p213），VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm）。
-- **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
-- **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，逐参数完整 KAT + 逐样本正确性 + 确定性公开输出校验；板上无其他计算负载。
-- **归档**：完整证据包 163 成员、2.1MB，sha256 见 `archive.json`；宿主机 `~/pqforge-evidence-cache/rva23/hqc-1/`，板卡 k3-p213 `~/pqf-rva23-archive/hqc-1/`。
+本目录说明当前 RVA23 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-rva23/kem-26/implementation.json) 定义；单线程性能在 SpacemiT K3（RVA23U64 子集，VLEN=256）上采集。
 
-## 结果（端到端墙钟加速比，确认运行）
-
-| 参数 | KAT | e2e | 状态 |
-|---|---|---:|---|
-| HQC-128 | pass | 22.0× | target |
-| HQC-256 | pass | 30.2× | target |
-| HQC-384 | pass | 44.2× | target |
-| HQC-512 | pass | 58.8× | target |
-
-## 组件与结论
+## 优化方法
 
 - **环乘法**：参考 `ring_mul_by_sparse` 逐 (i,j) 位对 O(N²) 位运算 → 对 sparse 每个置位 XOR dense 的一次循环旋转（同一 GF(2)[x]/(x^N-1) 卷积，O(weight·N/64) 字运算）。`pqf_ring_rot_xor` RVV e64 漏斗移位-XOR；sh==0 单独路径（RVV 移位按 log2(SEW) 掩码，64 位左移会混叠为 0）。N=29443/54493/122579/217901。
 - **Reed-Muller 译码**：参考 `rm_decode_symbol` 对 256 符号 ×128 点 ×MULT 重复 → 折叠 MULT 重复为 128 点软向量 + 快速 Walsh-Hadamard 变换（O(128·7)）一次得到全部 256 个 RM(1,7) 符号相关。`pqf_fht128`：len=1,2,4 标量蝶形，len=8,16,32,64 RVV e32 vadd/vsub。符号=(i<<1)|(h[i]<0)，平局取最低符号与参考严格 > 一致；可靠度=max|h|。
 - **热点随参数变化**：HQC-128 以 RM 译码为主（FHT 前 ring_mul 优化仅 2×，加 FHT 后 22×）；HQC-512 以 O(N²) 环乘法为主（58.8×）。
 - 差分验证：环乘法 60 次（权重 66/100/全随机）+ RM 译码 2000 次随机码字（符号+可靠度）逐位一致。
+
+汇编入口：[asm/ring.S](../../../../vendor/ngcc-opt-rva23/kem-26/asm/ring.S)、[asm/fht.S](../../../../vendor/ngcc-opt-rva23/kem-26/asm/fht.S)。
+
+配置声明的 ISA 要求：`v`。
+
+## 参数与接入源码
+
+逐参数覆盖直接选择对应 recipe；下表列出实际替换文件，相同文件组合合并展示。包含路径与编译宏见配置。
+
+| 参数 | 接入源码 |
+| --- | --- |
+| HQC-128<br>HQC-256<br>HQC-384<br>HQC-512 | [code_layer_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-26/code_layer_rvv.c)<br>[nss_hqc_core_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-26/nss_hqc_core_rvv.c) |
+
+## 性能数据
+
+[最终性能表](../../COMPARISON.md)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms。
+
+验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
+
+本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。

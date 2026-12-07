@@ -1,14 +1,29 @@
-# Aigis-Sig+（sign-01） RVA23 优化证据
+# Aigis-Sig+（sign-01）RVA23 优化说明
 
-- **决定**：PROMOTE（3/3 参数达标（2.65–3.06×，完整 KAT））。
-- **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/sign-01/`）。
-- **实测平台**：SpacemiT K3，VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm）。
-- **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
-- **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，逐参数完整 KAT + 逐样本正确性 + 确定性公开输出校验。
-- **归档**：完整证据包 148 成员、892467 字节，sha256 `0201da556bd62e10f6862cad5fa321bb71075e4490a2fecea33d52c6192b9eb0`。按 ≤100KB/算法政策存工作区外缓存：宿主机 `~/pqforge-evidence-cache/rva23/sign-01/`，板卡 `~/pqf-rva23-archive/aigis-sig-1/`。
+本目录说明当前 RVA23 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-rva23/sign-01/implementation.json) 定义；单线程性能在 SpacemiT K3（RVA23U64 子集，VLEN=256）上采集。
 
-## 说明
+## 优化方法
 
 3/3 参数达标（2.65–3.06×，完整 KAT）。组件：共享硬件 SM3（auxfunc+drng）+ 无 malloc 链式 pseudoXOF + RVV 32 位 NTT/invNTT（q=4171777，SEW=32 vmulh 借位 Montgomery，小层跨块向量化，200 轮差分含 2^25 范围逐位一致）。
 
 K3 quirks 与共享内核见 `docs/rva23-optimization.md`、`vendor/ngcc-opt-rva23/_shared/`。
+
+汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-rva23/sign-01/asm/sm3.S)、[asm/ntt32.S](../../../../vendor/ngcc-opt-rva23/sign-01/asm/ntt32.S)。
+
+配置声明的 ISA 要求：`v`。
+
+## 参数与接入源码
+
+逐参数覆盖直接选择对应 recipe；下表列出实际替换文件，相同文件组合合并展示。包含路径与编译宏见配置。
+
+| 参数 | 接入源码 |
+| --- | --- |
+| Aigis-sig1<br>Aigis-sig2<br>Aigis-sig3 | [auxfunc_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-01/auxfunc_rvv.c)<br>[drng_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-01/drng_rvv.c)<br>[ntt_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-01/ntt_rvv.c) |
+
+## 性能数据
+
+[最终性能表](../../COMPARISON.md)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms。
+
+验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
+
+本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。

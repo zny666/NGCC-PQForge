@@ -1,22 +1,8 @@
-# TRIKE（kem-36）RVA23 优化证据（最终确认 · 位平面解码器）
+# TRIKE（kem-36）RVA23 优化说明
 
-- **决定**：PROMOTE（4/4 参数 target：TRIKE-2/5/7/9 端到端 14.9–21.6×，完整 KAT 通过）。较上一版（仅 gf2x clmul，1/4 达标 2.93×）大幅提升。
-- **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/kem-36/`）。
-- **实测平台**：SpacemiT K3（k3-p212），VLEN=256，cpu6 绑核，Bianbu gcc 15.2.0。RVA23U64 子集（含 zvbc）。
-- **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（sha256 核对）。
-- **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 6`，AB/BA 交替，完整 KAT。
-- **归档**：sha256 见 `archive.json`；宿主机 `~/pqforge-evidence-cache/rva23/trike-2/`，板卡 `~/pqf-rva23-archive/trike-2/`。
+本目录说明当前 RVA23 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-rva23/kem-36/implementation.json) 定义；单线程性能在 SpacemiT K3（RVA23U64 子集，VLEN=256）上采集。
 
-## 结果（端到端墙钟加速比，确认运行）
-
-| 参数 | KAT | e2e | 状态 |
-|---|---|---:|---|
-| TRIKE-2 | pass | 15.35× | target |
-| TRIKE-5 | pass | 16.01× | target |
-| TRIKE-7 | pass | 19.04× | target |
-| TRIKE-9 | pass | 21.04× | target |
-
-## 组件与结论（参考 AArch64 实现交叉移植）
+## 优化方法
 
 - TRIKE 为 GF(2)[x] 上 QC-MDPC 码 KEM。上一版仅把 gf2x 环乘 clmul 化（keygen ~9×），但 **decaps 比特翻转解码器**仍是参考的逐位 `calc_upc_block`：对 R 个位置各扫描 D 个稀疏列索引提取 1 比特（O(R·D) 位 gather），主导 decaps 耗时（此前 RESULT 已列为"剩余优化点未落地"）。
 - **参考 aarch64 `kem-36/glue/decoder_opt.c` 的位平面并行计数器算法**（平台中立 C 重构）：UPC 计数 = syndrome 的 D 个循环旋转之和。不再逐位求计数，而是把 D 个旋转累加为 **8 个位平面的 ripple-carry 计数器**（64 位字宽），再用**平面借位减法**直接产生翻转掩码（count≥threshold）。
@@ -26,3 +12,26 @@
   - C 侧（`decoder_planes_5.c`/`decoder_planes_2.c`）：整数定点 threshold（非 T2）/ double threshold（T2），sp2 构建，Hamming 权重 popcount。
 - 复杂度由 O(R·D) 位提取降为 O(D·n·8) 字宽位运算（n=R/64，约 64× 更少运算）且向量化。TRIKE-2/5/7/9 由 1.58/2.93/1.33/1.94× 提升至 14.9–21.6×（target），与 aarch64（7.4–21.1×）相当或更优。
 - 完整 KAT 通过（4 参数）；gf2x clmul 环乘保留。
+
+汇编入口：[asm/gf2.S](../../../../vendor/ngcc-opt-rva23/kem-36/asm/gf2.S)、[asm/decoder.S](../../../../vendor/ngcc-opt-rva23/kem-36/asm/decoder.S)。
+
+配置声明的 ISA 要求：`v`、`zvbc`。
+
+## 参数与接入源码
+
+逐参数覆盖直接选择对应 recipe；下表列出实际替换文件，相同文件组合合并展示。包含路径与编译宏见配置。
+
+| 参数 | 接入源码 |
+| --- | --- |
+| TRIKE-2 | [decoder_planes_2.c](../../../../vendor/ngcc-opt-rva23/kem-36/decoder_planes_2.c)<br>[gf2x_rvv_2.c](../../../../vendor/ngcc-opt-rva23/kem-36/gf2x_rvv_2.c) |
+| TRIKE-5 | [decoder_planes_5.c](../../../../vendor/ngcc-opt-rva23/kem-36/decoder_planes_5.c)<br>[gf2x_rvv_5.c](../../../../vendor/ngcc-opt-rva23/kem-36/gf2x_rvv_5.c) |
+| TRIKE-7 | [decoder_planes_5.c](../../../../vendor/ngcc-opt-rva23/kem-36/decoder_planes_5.c)<br>[gf2x_rvv_7.c](../../../../vendor/ngcc-opt-rva23/kem-36/gf2x_rvv_7.c) |
+| TRIKE-9 | [decoder_planes_5.c](../../../../vendor/ngcc-opt-rva23/kem-36/decoder_planes_5.c)<br>[gf2x_rvv_9.c](../../../../vendor/ngcc-opt-rva23/kem-36/gf2x_rvv_9.c) |
+
+## 性能数据
+
+[最终性能表](../../COMPARISON.md)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms。
+
+验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
+
+本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
