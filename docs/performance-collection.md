@@ -45,7 +45,7 @@ macOS 采集使用临时 `caffeinate -i` 阻止空闲睡眠。强制睡眠通过
 
 ## 当前数据与统计
 
-ARM 和 RVA23 的独立优化表同样提供 `mean_cycles_estimated`、`median_cycles_estimated` 两列，按共享频率配置估算。对应 µs 按 6 位小数计算后取整，浏览版明确标注“估算”；原始耗时和样本数保留。
+ARM 的 baseline 表和 opt 表均提供 `mean_cycles_estimated`、`median_cycles_estimated` 两列，按共享频率配置的假定 4.5 GHz 估算。对应 µs 按 6 位小数计算后取整，浏览版明确标注“估算”；原始耗时和样本数保留。RISC-V 独立表保留原有格式。
 
 [三平台 Overview](../benchmarks/overview.md) 和 [Overview CSV](../benchmarks/overview.csv) 按候选、参数、接口与操作对齐原始参考均值及当前采用优化均值，单位 µs。前 7 列标识后为 ARM、RVA23、x86_64 各 5 列：baseline_us、best_us、speedup、baseline_cycles_estimated、best_cycles_estimated。倍数为同平台参考均值除以采用优化均值；未测量值留空。估算 cycles = µs × GHz × 1000，四舍五入到整数，频率及依据见 [配置](../benchmarks/overview-frequencies.json)。ARM 采用假定的性能核 4.5 GHz，RVA23 采用记录的 2.2 GHz；x86_64 留空。正式算法采集的硬件 cycles 字段仍为 null，估算列与实测硬件周期明确区分。
 

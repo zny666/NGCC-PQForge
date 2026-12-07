@@ -4,496 +4,494 @@
 
 当前采用实现共 29 个候选、120 个参数、472 行操作统计。耗时单位 ms；N 为该操作的实测样本数。各行后端、接口及其余统计量见 CSV。
 
-均值、中位数的估算 cycles = 对应 µs × 2.2 GHz × 1000；µs 按 6 位小数计算，结果四舍五入到整数。mean_cycles_estimated、median_cycles_estimated 均为频率估算值，不是硬件计数器实测。RVA23 使用 K3 测量记录中的频率，并非每次样本的实际有效频率。频率及依据见 [配置](../overview-frequencies.json)。
-
 ## hash
 
-| 候选 | 算法 | 参数 | 操作 | 均值 ms | 中位数 ms | 均值 cycles（估算） | 中位数 cycles（估算） | N |
-|---|---|---|---|---:|---:|---:|---:|---:|
-| hash-03 | C Hash | CHash_1024 | end_to_end | 0.038071 | 0.037979 | 83757 | 83555 | 90 |
-| hash-03 | C Hash | CHash_1024 | hash | 0.038071 | 0.037979 | 83757 | 83555 | 90 |
-| hash-03 | C Hash | CHash_512 | end_to_end | 0.038080 | 0.038000 | 83776 | 83600 | 90 |
-| hash-03 | C Hash | CHash_512 | hash | 0.038080 | 0.038000 | 83776 | 83600 | 90 |
-| hash-04 | CHAMP | CHAMP-1024 | end_to_end | 0.087687 | 0.087625 | 192910 | 192775 | 90 |
-| hash-04 | CHAMP | CHAMP-1024 | hash | 0.087687 | 0.087625 | 192910 | 192775 | 90 |
-| hash-04 | CHAMP | CHAMP-512 | end_to_end | 0.021616 | 0.021625 | 47556 | 47575 | 90 |
-| hash-04 | CHAMP | CHAMP-512 | hash | 0.021616 | 0.021625 | 47556 | 47575 | 90 |
-| hash-05 | uHash | uHash-1024 | end_to_end | 0.048275 | 0.048000 | 106206 | 105600 | 90 |
-| hash-05 | uHash | uHash-1024 | hash | 0.048275 | 0.048000 | 106206 | 105600 | 90 |
-| hash-05 | uHash | uHash-512 | end_to_end | 0.012859 | 0.012875 | 28289 | 28325 | 90 |
-| hash-05 | uHash | uHash-512 | hash | 0.012859 | 0.012875 | 28289 | 28325 | 90 |
-| hash-05 | uHash | uHash-768 | end_to_end | 0.019759 | 0.018750 | 43470 | 41250 | 90 |
-| hash-05 | uHash | uHash-768 | hash | 0.019759 | 0.018750 | 43470 | 41250 | 90 |
-| hash-22 | Pavelor | Pavelor-1024 | end_to_end | 0.007924 | 0.007916 | 17432 | 17415 | 90 |
-| hash-22 | Pavelor | Pavelor-1024 | hash | 0.007924 | 0.007916 | 17432 | 17415 | 90 |
-| hash-22 | Pavelor | Pavelor-512 | end_to_end | 0.005046 | 0.005041 | 11102 | 11090 | 90 |
-| hash-22 | Pavelor | Pavelor-512 | hash | 0.005046 | 0.005041 | 11102 | 11090 | 90 |
-| hash-22 | Pavelor | Pavelor-768 | end_to_end | 0.005105 | 0.005083 | 11231 | 11184 | 90 |
-| hash-22 | Pavelor | Pavelor-768 | hash | 0.005105 | 0.005083 | 11231 | 11184 | 90 |
-| hash-24 | QuantaSylva | QSH-1024 | end_to_end | 0.044631 | 0.044395 | 98187 | 97670 | 90 |
-| hash-24 | QuantaSylva | QSH-1024 | hash | 0.044631 | 0.044395 | 98187 | 97670 | 90 |
-| hash-24 | QuantaSylva | QSH-512 | end_to_end | 0.028251 | 0.028250 | 62152 | 62150 | 90 |
-| hash-24 | QuantaSylva | QSH-512 | hash | 0.028251 | 0.028250 | 62152 | 62150 | 90 |
-| hash-24 | QuantaSylva | QSH-768 | end_to_end | 0.045475 | 0.044292 | 100045 | 97442 | 90 |
-| hash-24 | QuantaSylva | QSH-768 | hash | 0.045475 | 0.044292 | 100045 | 97442 | 90 |
-| hash-27 | Vedak | Vedak-1024 | end_to_end | 0.026427 | 0.026417 | 58139 | 58117 | 90 |
-| hash-27 | Vedak | Vedak-1024 | hash | 0.026427 | 0.026417 | 58139 | 58117 | 90 |
-| hash-27 | Vedak | Vedak-512 | end_to_end | 0.013667 | 0.013666 | 30067 | 30065 | 90 |
-| hash-27 | Vedak | Vedak-512 | hash | 0.013667 | 0.013666 | 30067 | 30065 | 90 |
-| hash-27 | Vedak | Vedak-768 | end_to_end | 0.013621 | 0.013625 | 29967 | 29975 | 90 |
-| hash-27 | Vedak | Vedak-768 | hash | 0.013621 | 0.013625 | 29967 | 29975 | 90 |
-| hash-35 | Wish Hash Function | Wish1024 | end_to_end | 0.003274 | 0.003291 | 7202 | 7240 | 90 |
-| hash-35 | Wish Hash Function | Wish1024 | hash | 0.003274 | 0.003291 | 7202 | 7240 | 90 |
-| hash-35 | Wish Hash Function | Wish512 | end_to_end | 0.002480 | 0.002459 | 5456 | 5410 | 90 |
-| hash-35 | Wish Hash Function | Wish512 | hash | 0.002480 | 0.002459 | 5456 | 5410 | 90 |
+| 候选 | 算法 | 参数 | 操作 | 均值 ms | 中位数 ms | N |
+|---|---|---|---|---:|---:|---:|
+| hash-03 | C Hash | CHash_1024 | end_to_end | 0.038071 | 0.037979 | 90 |
+| hash-03 | C Hash | CHash_1024 | hash | 0.038071 | 0.037979 | 90 |
+| hash-03 | C Hash | CHash_512 | end_to_end | 0.038080 | 0.038000 | 90 |
+| hash-03 | C Hash | CHash_512 | hash | 0.038080 | 0.038000 | 90 |
+| hash-04 | CHAMP | CHAMP-1024 | end_to_end | 0.087687 | 0.087625 | 90 |
+| hash-04 | CHAMP | CHAMP-1024 | hash | 0.087687 | 0.087625 | 90 |
+| hash-04 | CHAMP | CHAMP-512 | end_to_end | 0.021616 | 0.021625 | 90 |
+| hash-04 | CHAMP | CHAMP-512 | hash | 0.021616 | 0.021625 | 90 |
+| hash-05 | uHash | uHash-1024 | end_to_end | 0.048275 | 0.048000 | 90 |
+| hash-05 | uHash | uHash-1024 | hash | 0.048275 | 0.048000 | 90 |
+| hash-05 | uHash | uHash-512 | end_to_end | 0.012859 | 0.012875 | 90 |
+| hash-05 | uHash | uHash-512 | hash | 0.012859 | 0.012875 | 90 |
+| hash-05 | uHash | uHash-768 | end_to_end | 0.019759 | 0.018750 | 90 |
+| hash-05 | uHash | uHash-768 | hash | 0.019759 | 0.018750 | 90 |
+| hash-22 | Pavelor | Pavelor-1024 | end_to_end | 0.007924 | 0.007916 | 90 |
+| hash-22 | Pavelor | Pavelor-1024 | hash | 0.007924 | 0.007916 | 90 |
+| hash-22 | Pavelor | Pavelor-512 | end_to_end | 0.005046 | 0.005041 | 90 |
+| hash-22 | Pavelor | Pavelor-512 | hash | 0.005046 | 0.005041 | 90 |
+| hash-22 | Pavelor | Pavelor-768 | end_to_end | 0.005105 | 0.005083 | 90 |
+| hash-22 | Pavelor | Pavelor-768 | hash | 0.005105 | 0.005083 | 90 |
+| hash-24 | QuantaSylva | QSH-1024 | end_to_end | 0.044631 | 0.044395 | 90 |
+| hash-24 | QuantaSylva | QSH-1024 | hash | 0.044631 | 0.044395 | 90 |
+| hash-24 | QuantaSylva | QSH-512 | end_to_end | 0.028251 | 0.028250 | 90 |
+| hash-24 | QuantaSylva | QSH-512 | hash | 0.028251 | 0.028250 | 90 |
+| hash-24 | QuantaSylva | QSH-768 | end_to_end | 0.045475 | 0.044292 | 90 |
+| hash-24 | QuantaSylva | QSH-768 | hash | 0.045475 | 0.044292 | 90 |
+| hash-27 | Vedak | Vedak-1024 | end_to_end | 0.026427 | 0.026417 | 90 |
+| hash-27 | Vedak | Vedak-1024 | hash | 0.026427 | 0.026417 | 90 |
+| hash-27 | Vedak | Vedak-512 | end_to_end | 0.013667 | 0.013666 | 90 |
+| hash-27 | Vedak | Vedak-512 | hash | 0.013667 | 0.013666 | 90 |
+| hash-27 | Vedak | Vedak-768 | end_to_end | 0.013621 | 0.013625 | 90 |
+| hash-27 | Vedak | Vedak-768 | hash | 0.013621 | 0.013625 | 90 |
+| hash-35 | Wish Hash Function | Wish1024 | end_to_end | 0.003274 | 0.003291 | 90 |
+| hash-35 | Wish Hash Function | Wish1024 | hash | 0.003274 | 0.003291 | 90 |
+| hash-35 | Wish Hash Function | Wish512 | end_to_end | 0.002480 | 0.002459 | 90 |
+| hash-35 | Wish Hash Function | Wish512 | hash | 0.002480 | 0.002459 | 90 |
 
 ## kem
 
-| 候选 | 算法 | 参数 | 操作 | 均值 ms | 中位数 ms | 均值 cycles（估算） | 中位数 cycles（估算） | N |
-|---|---|---|---|---:|---:|---:|---:|---:|
-| kem-01 | Aigis-Enc+ | Aigis-enc1 | decaps | 0.108210 | 0.107230 | 238062 | 235905 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc1 | encaps | 0.086551 | 0.086125 | 190413 | 189475 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc1 | end_to_end | 0.260510 | 0.258793 | 573123 | 569344 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc1 | keygen | 0.065749 | 0.065667 | 144648 | 144467 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc2 | decaps | 0.229495 | 0.228584 | 504890 | 502884 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc2 | encaps | 0.178393 | 0.177125 | 392465 | 389675 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc2 | end_to_end | 0.526817 | 0.525646 | 1158998 | 1156421 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc2 | keygen | 0.118929 | 0.119167 | 261643 | 262167 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc3 | decaps | 0.520339 | 0.518667 | 1144746 | 1141066 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc3 | encaps | 0.392376 | 0.388917 | 863227 | 855617 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc3 | end_to_end | 1.175323 | 1.171563 | 2585710 | 2577438 | 90 |
-| kem-01 | Aigis-Enc+ | Aigis-enc3 | keygen | 0.262607 | 0.261625 | 577736 | 575575 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_128 | decaps | 3.435585 | 3.434376 | 7558286 | 7555626 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_128 | encaps | 0.984137 | 0.983021 | 2165100 | 2162646 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_128 | end_to_end | 4.842899 | 4.840416 | 10654378 | 10648916 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_128 | keygen | 0.423178 | 0.419563 | 930991 | 923039 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_256 | decaps | 18.889082 | 18.789459 | 41555980 | 41336809 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_256 | encaps | 5.545110 | 5.536979 | 12199242 | 12181354 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_256 | end_to_end | 26.310458 | 26.183979 | 57883007 | 57604754 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_256 | keygen | 1.876266 | 1.837333 | 4127785 | 4042134 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_384 | decaps | 43.686571 | 43.309792 | 96110456 | 95281541 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_384 | encaps | 12.462655 | 12.357563 | 27417841 | 27186638 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_384 | end_to_end | 60.808705 | 60.136375 | 133779150 | 132300025 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_384 | keygen | 4.659479 | 4.526541 | 10250853 | 9958391 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_512 | decaps | 125.267065 | 125.122896 | 275587544 | 275270371 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_512 | encaps | 35.372262 | 35.384146 | 77818976 | 77845121 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_512 | end_to_end | 177.004234 | 177.010522 | 389409314 | 389423147 | 90 |
-| kem-04 | BAG-Piglet | bag_piglet_512 | keygen | 16.364906 | 16.345645 | 36002794 | 35960420 | 90 |
-| kem-06 | BRA | BRA-128 | decaps | 5.416410 | 5.408854 | 11916101 | 11899479 | 90 |
-| kem-06 | BRA | BRA-128 | encaps | 0.965258 | 0.962896 | 2123568 | 2118370 | 90 |
-| kem-06 | BRA | BRA-128 | end_to_end | 6.910611 | 6.905645 | 15203343 | 15192419 | 90 |
-| kem-06 | BRA | BRA-128 | keygen | 0.528943 | 0.525396 | 1163674 | 1155871 | 90 |
-| kem-06 | BRA | BRA-256 | decaps | 9.183748 | 9.155603 | 20204245 | 20142328 | 90 |
-| kem-06 | BRA | BRA-256 | encaps | 1.673596 | 1.670583 | 3681911 | 3675284 | 90 |
-| kem-06 | BRA | BRA-256 | end_to_end | 11.774748 | 11.746604 | 25904446 | 25842529 | 90 |
-| kem-06 | BRA | BRA-256 | keygen | 0.917405 | 0.913542 | 2018290 | 2009791 | 90 |
-| kem-06 | BRA | BRA-512 | decaps | 17.975794 | 17.966583 | 39546748 | 39526483 | 90 |
-| kem-06 | BRA | BRA-512 | encaps | 2.725558 | 2.724875 | 5996227 | 5994725 | 90 |
-| kem-06 | BRA | BRA-512 | end_to_end | 22.174580 | 22.164520 | 48784076 | 48761945 | 90 |
-| kem-06 | BRA | BRA-512 | keygen | 1.473228 | 1.469459 | 3241101 | 3232809 | 90 |
-| kem-07 | BRQC | BRQC-128 | decaps | 4.916689 | 4.903666 | 10816716 | 10788066 | 90 |
-| kem-07 | BRQC | BRQC-128 | encaps | 1.099417 | 1.096708 | 2418717 | 2412758 | 90 |
-| kem-07 | BRQC | BRQC-128 | end_to_end | 6.591491 | 6.578979 | 14501281 | 14473754 | 90 |
-| kem-07 | BRQC | BRQC-128 | keygen | 0.575386 | 0.571729 | 1265848 | 1257804 | 90 |
-| kem-07 | BRQC | BRQC-256 | decaps | 15.433712 | 15.210354 | 33954167 | 33462779 | 90 |
-| kem-07 | BRQC | BRQC-256 | encaps | 3.267557 | 3.157501 | 7188626 | 6946501 | 90 |
-| kem-07 | BRQC | BRQC-256 | end_to_end | 20.646352 | 20.204730 | 45421975 | 44450405 | 90 |
-| kem-07 | BRQC | BRQC-256 | keygen | 1.945082 | 1.833542 | 4279181 | 4033792 | 90 |
-| kem-07 | BRQC | BRQC-512 | decaps | 43.449487 | 42.303584 | 95588872 | 93067884 | 90 |
-| kem-07 | BRQC | BRQC-512 | encaps | 7.496682 | 6.919354 | 16492701 | 15222579 | 90 |
-| kem-07 | BRQC | BRQC-512 | end_to_end | 55.603329 | 53.304188 | 122327324 | 117269214 | 90 |
-| kem-07 | BRQC | BRQC-512 | keygen | 4.657159 | 4.075208 | 10245750 | 8965458 | 90 |
-| kem-10 | C-Multi-UR-AG | CMultiURAG-128 | decaps | 12.419899 | 12.383584 | 27323777 | 27243884 | 90 |
-| kem-10 | C-Multi-UR-AG | CMultiURAG-128 | encaps | 3.322472 | 3.307605 | 7309438 | 7276730 | 90 |
-| kem-10 | C-Multi-UR-AG | CMultiURAG-128 | end_to_end | 17.635980 | 17.608021 | 38799156 | 38737646 | 90 |
-| kem-10 | C-Multi-UR-AG | CMultiURAG-128 | keygen | 1.893610 | 1.881938 | 4165941 | 4140263 | 90 |
-| kem-10 | C-Multi-UR-AG | CMultiURAG-256 | decaps | 25.298298 | 25.263437 | 55656256 | 55579563 | 90 |
-| kem-10 | C-Multi-UR-AG | CMultiURAG-256 | encaps | 6.587038 | 6.591895 | 14491485 | 14502170 | 90 |
-| kem-10 | C-Multi-UR-AG | CMultiURAG-256 | end_to_end | 36.265031 | 36.236105 | 79783067 | 79719430 | 90 |
-| kem-10 | C-Multi-UR-AG | CMultiURAG-256 | keygen | 4.379694 | 4.391625 | 9635327 | 9661576 | 90 |
-| kem-10 | C-Multi-UR-AG | CMultiURAG-512 | decaps | 107.927121 | 107.866270 | 237439667 | 237305795 | 90 |
-| kem-10 | C-Multi-UR-AG | CMultiURAG-512 | encaps | 28.423058 | 28.407271 | 62530728 | 62495996 | 90 |
-| kem-10 | C-Multi-UR-AG | CMultiURAG-512 | end_to_end | 156.540287 | 156.482270 | 344388631 | 344260995 | 90 |
-| kem-10 | C-Multi-UR-AG | CMultiURAG-512 | keygen | 20.190107 | 20.176792 | 44418235 | 44388941 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-128 | decaps | 0.403012 | 0.407896 | 886626 | 897371 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-128 | encaps | 0.379500 | 0.383917 | 834901 | 844616 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-128 | end_to_end | 1.137950 | 1.156937 | 2503490 | 2545263 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-128 | keygen | 0.355438 | 0.362104 | 781963 | 796629 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-256 | decaps | 1.431870 | 1.440438 | 3150115 | 3168963 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-256 | encaps | 1.391400 | 1.402000 | 3061081 | 3084400 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-256 | end_to_end | 4.175598 | 4.214000 | 9186315 | 9270800 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-256 | keygen | 1.352327 | 1.359624 | 2975119 | 2991174 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-384 | decaps | 1.187238 | 1.206500 | 2611925 | 2654300 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-384 | encaps | 1.060212 | 1.077937 | 2332466 | 2371463 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-384 | end_to_end | 3.191126 | 3.251042 | 7020476 | 7152292 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-384 | keygen | 0.943675 | 0.959417 | 2076085 | 2110717 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-512 | decaps | 1.887254 | 1.906688 | 4151959 | 4194714 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-512 | encaps | 1.720042 | 1.737729 | 3784092 | 3823004 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-512 | end_to_end | 5.177177 | 5.247917 | 11389789 | 11545417 | 90 |
-| kem-11 | COMPASS-KEM | COMPASS-KEM-512 | keygen | 1.569881 | 1.589771 | 3453738 | 3497496 | 90 |
-| kem-13 | DKEM | DKEM-128 | decaps | 0.094370 | 0.094125 | 207614 | 207075 | 90 |
-| kem-13 | DKEM | DKEM-128 | encaps | 0.076839 | 0.076229 | 169046 | 167704 | 90 |
-| kem-13 | DKEM | DKEM-128 | end_to_end | 0.233483 | 0.231979 | 513663 | 510354 | 90 |
-| kem-13 | DKEM | DKEM-128 | keygen | 0.062274 | 0.061687 | 137003 | 135713 | 90 |
-| kem-13 | DKEM | DKEM-256 | decaps | 0.227100 | 0.225729 | 499620 | 496604 | 90 |
-| kem-13 | DKEM | DKEM-256 | encaps | 0.196874 | 0.195875 | 433123 | 430925 | 90 |
-| kem-13 | DKEM | DKEM-256 | end_to_end | 0.602306 | 0.600125 | 1325072 | 1320274 | 90 |
-| kem-13 | DKEM | DKEM-256 | keygen | 0.178332 | 0.178500 | 392329 | 392700 | 90 |
-| kem-13 | DKEM | DKEM-512 | decaps | 0.595323 | 0.590042 | 1309711 | 1298092 | 90 |
-| kem-13 | DKEM | DKEM-512 | encaps | 0.520220 | 0.515646 | 1144484 | 1134421 | 90 |
-| kem-13 | DKEM | DKEM-512 | end_to_end | 1.600405 | 1.592062 | 3520890 | 3502536 | 90 |
-| kem-13 | DKEM | DKEM-512 | keygen | 0.484862 | 0.478292 | 1066696 | 1052241 | 90 |
-| kem-16 | HARE | HARE-128-kr | decaps | 4.098934 | 4.097500 | 9017655 | 9014500 | 90 |
-| kem-16 | HARE | HARE-128-kr | encaps | 1.925852 | 1.920896 | 4236875 | 4225970 | 90 |
-| kem-16 | HARE | HARE-128-kr | end_to_end | 6.588844 | 6.584292 | 14495457 | 14485442 | 90 |
-| kem-16 | HARE | HARE-128-kr | keygen | 0.564057 | 0.558791 | 1240926 | 1229341 | 90 |
-| kem-16 | HARE | HARE-256-kr | decaps | 20.020956 | 20.003000 | 44046103 | 44006600 | 90 |
-| kem-16 | HARE | HARE-256-kr | encaps | 6.698645 | 6.697750 | 14737018 | 14735050 | 90 |
-| kem-16 | HARE | HARE-256-kr | end_to_end | 28.922200 | 28.905729 | 63628839 | 63592605 | 90 |
-| kem-16 | HARE | HARE-256-kr | keygen | 2.202599 | 2.208083 | 4845718 | 4857784 | 90 |
-| kem-16 | HARE | HARE-384-kr | decaps | 34.586023 | 34.566563 | 76089250 | 76046438 | 90 |
-| kem-16 | HARE | HARE-384-kr | encaps | 17.110826 | 17.108521 | 37643817 | 37638746 | 90 |
-| kem-16 | HARE | HARE-384-kr | end_to_end | 58.169620 | 58.163187 | 127973163 | 127959013 | 90 |
-| kem-16 | HARE | HARE-384-kr | keygen | 6.472771 | 6.496208 | 14240096 | 14291659 | 90 |
-| kem-16 | HARE | HARE-512-kr | decaps | 84.791735 | 84.750209 | 186541818 | 186450459 | 90 |
-| kem-16 | HARE | HARE-512-kr | encaps | 35.891814 | 35.892542 | 78961991 | 78963591 | 90 |
-| kem-16 | HARE | HARE-512-kr | end_to_end | 135.217259 | 135.023104 | 297477971 | 297050830 | 90 |
-| kem-16 | HARE | HARE-512-kr | keygen | 14.533710 | 14.401938 | 31974162 | 31684263 | 90 |
-| kem-18 | Loong | Loong128 | decaps | 2.108519 | 2.123167 | 4638741 | 4670967 | 90 |
-| kem-18 | Loong | Loong128 | encaps | 1.941550 | 1.952729 | 4271411 | 4296004 | 90 |
-| kem-18 | Loong | Loong128 | end_to_end | 5.864521 | 5.899791 | 12901947 | 12979541 | 90 |
-| kem-18 | Loong | Loong128 | keygen | 1.814452 | 1.824458 | 3991795 | 4013809 | 90 |
-| kem-18 | Loong | Loong256 | decaps | 4.792009 | 4.823625 | 10542420 | 10611975 | 90 |
-| kem-18 | Loong | Loong256 | encaps | 4.441879 | 4.469084 | 9772133 | 9831984 | 90 |
-| kem-18 | Loong | Loong256 | end_to_end | 13.405655 | 13.512355 | 29492441 | 29727180 | 90 |
-| kem-18 | Loong | Loong256 | keygen | 4.171767 | 4.199896 | 9177888 | 9239770 | 90 |
-| kem-18 | Loong | Loong384 | decaps | 12.447325 | 12.468958 | 27384115 | 27431708 | 90 |
-| kem-18 | Loong | Loong384 | encaps | 11.793231 | 11.817292 | 25945107 | 25998042 | 90 |
-| kem-18 | Loong | Loong384 | end_to_end | 35.570017 | 35.626541 | 78254037 | 78378390 | 90 |
-| kem-18 | Loong | Loong384 | keygen | 11.329461 | 11.331062 | 24924814 | 24928336 | 90 |
-| kem-18 | Loong | Loong512 | decaps | 21.782000 | 22.028355 | 47920400 | 48462380 | 90 |
-| kem-18 | Loong | Loong512 | encaps | 20.641467 | 20.887625 | 45411226 | 45952775 | 90 |
-| kem-18 | Loong | Loong512 | end_to_end | 61.953639 | 62.665375 | 136298005 | 137863825 | 90 |
-| kem-18 | Loong | Loong512 | keygen | 19.530172 | 19.719104 | 42966379 | 43382029 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-128 | decaps | 2.095962 | 2.099292 | 4611116 | 4618441 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-128 | encaps | 1.794303 | 1.791063 | 3947466 | 3940338 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-128 | end_to_end | 5.367221 | 5.354355 | 11807886 | 11779581 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-128 | keygen | 1.476956 | 1.460730 | 3249303 | 3213605 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-192 | decaps | 4.384793 | 4.385500 | 9646545 | 9648100 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-192 | encaps | 3.987860 | 3.986792 | 8773292 | 8770941 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-192 | end_to_end | 12.513720 | 12.489916 | 27530185 | 27477815 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-192 | keygen | 4.141067 | 4.109729 | 9110348 | 9041404 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-256 | decaps | 9.138253 | 9.141083 | 20104156 | 20110383 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-256 | encaps | 8.690349 | 8.723229 | 19118769 | 19191104 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-256 | end_to_end | 25.398813 | 25.399333 | 55877389 | 55878533 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-256 | keygen | 7.570211 | 7.521396 | 16654465 | 16547071 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-384 | decaps | 24.367660 | 24.336229 | 53608851 | 53539704 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-384 | encaps | 22.922438 | 22.889833 | 50429363 | 50357633 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-384 | end_to_end | 62.578310 | 62.393126 | 137672282 | 137264876 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-384 | keygen | 15.288212 | 15.141604 | 33634067 | 33311530 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-512 | decaps | 44.106851 | 44.080937 | 97035073 | 96978063 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-512 | encaps | 41.264090 | 41.324687 | 90780999 | 90914311 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-512 | end_to_end | 112.836579 | 112.587061 | 248240473 | 247691535 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-512 | keygen | 27.465637 | 27.187396 | 60424401 | 59812271 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-128 | decaps | 2.135534 | 2.136604 | 4698175 | 4700529 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-128 | encaps | 1.819052 | 1.819375 | 4001914 | 4002625 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-128 | end_to_end | 5.680299 | 5.664187 | 12496657 | 12461213 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-128 | keygen | 1.725713 | 1.711396 | 3796568 | 3765070 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-192 | decaps | 4.461512 | 4.462084 | 9815327 | 9816584 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-192 | encaps | 4.030760 | 4.030833 | 8867671 | 8867833 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-192 | end_to_end | 13.347621 | 13.310938 | 29364766 | 29284064 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-192 | keygen | 4.855349 | 4.819854 | 10681767 | 10603680 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-256 | decaps | 9.161652 | 9.154437 | 20155634 | 20139761 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-256 | encaps | 8.736622 | 8.724980 | 19220569 | 19194955 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-256 | end_to_end | 27.035366 | 26.960958 | 59477805 | 59314108 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-256 | keygen | 9.137092 | 9.077854 | 20101602 | 19971279 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-384 | decaps | 19.428155 | 19.376250 | 42741941 | 42627750 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-384 | encaps | 18.512031 | 18.475125 | 40726469 | 40645275 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-384 | end_to_end | 60.267718 | 60.027334 | 132588980 | 132060135 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-384 | keygen | 22.327532 | 22.171625 | 49120569 | 48777575 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | decaps | 28.088438 | 28.070250 | 61794564 | 61754550 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | encaps | 27.167226 | 27.172147 | 59767898 | 59778722 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | end_to_end | 103.690121 | 103.318395 | 228118266 | 227300469 | 90 |
-| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | keygen | 48.434457 | 48.035041 | 106555804 | 105677091 | 90 |
-| kem-22 | Mithril | Mithril-128 | decaps | 0.130041 | 0.129542 | 286090 | 284992 | 90 |
-| kem-22 | Mithril | Mithril-128 | encaps | 0.109390 | 0.108917 | 240658 | 239617 | 90 |
-| kem-22 | Mithril | Mithril-128 | end_to_end | 0.343424 | 0.342187 | 755532 | 752813 | 90 |
-| kem-22 | Mithril | Mithril-128 | keygen | 0.103993 | 0.103750 | 228785 | 228250 | 90 |
-| kem-22 | Mithril | Mithril-256 | decaps | 0.377968 | 0.376416 | 831531 | 828116 | 90 |
-| kem-22 | Mithril | Mithril-256 | encaps | 0.309544 | 0.308583 | 680998 | 678883 | 90 |
-| kem-22 | Mithril | Mithril-256 | end_to_end | 0.956213 | 0.953979 | 2103670 | 2098754 | 90 |
-| kem-22 | Mithril | Mithril-256 | keygen | 0.268700 | 0.269041 | 591141 | 591890 | 90 |
-| kem-22 | Mithril | Mithril-512 | decaps | 1.215135 | 1.215625 | 2673296 | 2674375 | 90 |
-| kem-22 | Mithril | Mithril-512 | encaps | 1.034769 | 1.032416 | 2276491 | 2271316 | 90 |
-| kem-22 | Mithril | Mithril-512 | end_to_end | 3.094162 | 3.091918 | 6807155 | 6802220 | 90 |
-| kem-22 | Mithril | Mithril-512 | keygen | 0.844258 | 0.842292 | 1857368 | 1853041 | 90 |
-| kem-23 | Mito | Mito-1-128 | decaps | 4.006710 | 4.005270 | 8814762 | 8811595 | 90 |
-| kem-23 | Mito | Mito-1-128 | encaps | 2.328641 | 2.330667 | 5123010 | 5127467 | 90 |
-| kem-23 | Mito | Mito-1-128 | end_to_end | 7.769400 | 7.772875 | 17092680 | 17100325 | 90 |
-| kem-23 | Mito | Mito-1-128 | keygen | 1.434049 | 1.428583 | 3154908 | 3142883 | 90 |
-| kem-23 | Mito | Mito-1-256 | decaps | 11.629581 | 11.627979 | 25585077 | 25581554 | 90 |
-| kem-23 | Mito | Mito-1-256 | encaps | 6.092321 | 6.087917 | 13403107 | 13393416 | 90 |
-| kem-23 | Mito | Mito-1-256 | end_to_end | 21.241280 | 21.233854 | 46730815 | 46714479 | 90 |
-| kem-23 | Mito | Mito-1-256 | keygen | 3.519378 | 3.516062 | 7742631 | 7735338 | 90 |
-| kem-23 | Mito | Mito-1-512 | decaps | 47.978253 | 47.804271 | 105552157 | 105169396 | 90 |
-| kem-23 | Mito | Mito-1-512 | encaps | 27.523042 | 27.398438 | 60550693 | 60276563 | 90 |
-| kem-23 | Mito | Mito-1-512 | end_to_end | 91.318166 | 90.911625 | 200899965 | 200005575 | 90 |
-| kem-23 | Mito | Mito-1-512 | keygen | 15.816870 | 15.743895 | 34797115 | 34636570 | 90 |
-| kem-23 | Mito | Mito-1-E-128 | decaps | 3.779610 | 3.784583 | 8315141 | 8326083 | 90 |
-| kem-23 | Mito | Mito-1-E-128 | encaps | 2.235286 | 2.232479 | 4917628 | 4911454 | 90 |
-| kem-23 | Mito | Mito-1-E-128 | end_to_end | 7.384460 | 7.389374 | 16245812 | 16256624 | 90 |
-| kem-23 | Mito | Mito-1-E-128 | keygen | 1.369565 | 1.367333 | 3013043 | 3008133 | 90 |
-| kem-23 | Mito | Mito-1-E-256 | decaps | 10.671957 | 10.675416 | 23478304 | 23485916 | 90 |
-| kem-23 | Mito | Mito-1-E-256 | encaps | 5.703693 | 5.699396 | 12548126 | 12538670 | 90 |
-| kem-23 | Mito | Mito-1-E-256 | end_to_end | 19.651692 | 19.660895 | 43233722 | 43253970 | 90 |
-| kem-23 | Mito | Mito-1-E-256 | keygen | 3.276042 | 3.274812 | 7207292 | 7204588 | 90 |
-| kem-23 | Mito | Mito-1-E-512 | decaps | 45.511631 | 45.651792 | 100125587 | 100433942 | 90 |
-| kem-23 | Mito | Mito-1-E-512 | encaps | 26.389055 | 26.490896 | 58055920 | 58279971 | 90 |
-| kem-23 | Mito | Mito-1-E-512 | end_to_end | 87.109719 | 87.440500 | 191641382 | 192369099 | 90 |
-| kem-23 | Mito | Mito-1-E-512 | keygen | 15.209034 | 15.274833 | 33459874 | 33604633 | 90 |
-| kem-23 | Mito | Mito-2-E-128 | decaps | 4.212637 | 4.222084 | 9267802 | 9288584 | 90 |
-| kem-23 | Mito | Mito-2-E-128 | encaps | 2.525540 | 2.529229 | 5556189 | 5564304 | 90 |
-| kem-23 | Mito | Mito-2-E-128 | end_to_end | 8.500611 | 8.524021 | 18701345 | 18752847 | 90 |
-| kem-23 | Mito | Mito-2-E-128 | keygen | 1.762433 | 1.764938 | 3877353 | 3882863 | 90 |
-| kem-23 | Mito | Mito-2-E-256 | decaps | 11.680602 | 11.679521 | 25697324 | 25694946 | 90 |
-| kem-23 | Mito | Mito-2-E-256 | encaps | 6.624306 | 6.620208 | 14573474 | 14564458 | 90 |
-| kem-23 | Mito | Mito-2-E-256 | end_to_end | 22.704590 | 22.695749 | 49950098 | 49930649 | 90 |
-| kem-23 | Mito | Mito-2-E-256 | keygen | 4.399682 | 4.392479 | 9679300 | 9663454 | 90 |
-| kem-23 | Mito | Mito-2-E-512 | decaps | 51.329401 | 51.423104 | 112924681 | 113130829 | 90 |
-| kem-23 | Mito | Mito-2-E-512 | encaps | 31.000197 | 31.086709 | 68200433 | 68390759 | 90 |
-| kem-23 | Mito | Mito-2-E-512 | end_to_end | 102.722767 | 102.996229 | 225990088 | 226591705 | 90 |
-| kem-23 | Mito | Mito-2-E-512 | keygen | 20.393170 | 20.466167 | 44864974 | 45025567 | 90 |
-| kem-24 | MORNING-Scabbard | scabbard128 | decaps | 0.275058 | 0.273480 | 605128 | 601655 | 90 |
-| kem-24 | MORNING-Scabbard | scabbard128 | encaps | 0.260175 | 0.258896 | 572384 | 569570 | 90 |
-| kem-24 | MORNING-Scabbard | scabbard128 | end_to_end | 0.782481 | 0.774313 | 1721457 | 1703489 | 90 |
-| kem-24 | MORNING-Scabbard | scabbard128 | keygen | 0.247248 | 0.244375 | 543945 | 537626 | 90 |
-| kem-24 | MORNING-Scabbard | scabbard256 | decaps | 0.534422 | 0.533083 | 1175729 | 1172783 | 90 |
-| kem-24 | MORNING-Scabbard | scabbard256 | encaps | 0.504621 | 0.501771 | 1110167 | 1103896 | 90 |
-| kem-24 | MORNING-Scabbard | scabbard256 | end_to_end | 1.511148 | 1.505834 | 3324526 | 3312835 | 90 |
-| kem-24 | MORNING-Scabbard | scabbard256 | keygen | 0.472105 | 0.470667 | 1038630 | 1035466 | 90 |
-| kem-24 | MORNING-Scabbard | scabbard512 | decaps | 0.982538 | 0.974417 | 2161585 | 2143716 | 90 |
-| kem-24 | MORNING-Scabbard | scabbard512 | encaps | 0.930914 | 0.925771 | 2048011 | 2036695 | 90 |
-| kem-24 | MORNING-Scabbard | scabbard512 | end_to_end | 2.773940 | 2.765270 | 6102669 | 6083595 | 90 |
-| kem-24 | MORNING-Scabbard | scabbard512 | keygen | 0.860488 | 0.854542 | 1893074 | 1879991 | 90 |
-| kem-26 | NSS-HQC | HQC-128 | decaps | 3.077205 | 3.075042 | 6769850 | 6765091 | 90 |
-| kem-26 | NSS-HQC | HQC-128 | encaps | 1.743708 | 1.743646 | 3836157 | 3836021 | 90 |
-| kem-26 | NSS-HQC | HQC-128 | end_to_end | 5.507630 | 5.509146 | 12116785 | 12120121 | 90 |
-| kem-26 | NSS-HQC | HQC-128 | keygen | 0.686717 | 0.686688 | 1510778 | 1510713 | 90 |
-| kem-26 | NSS-HQC | HQC-256 | decaps | 5.239808 | 5.239312 | 11527578 | 11526486 | 90 |
-| kem-26 | NSS-HQC | HQC-256 | encaps | 3.040156 | 3.040167 | 6688343 | 6688367 | 90 |
-| kem-26 | NSS-HQC | HQC-256 | end_to_end | 9.280704 | 9.285500 | 20417549 | 20428099 | 90 |
-| kem-26 | NSS-HQC | HQC-256 | keygen | 1.000740 | 0.998667 | 2201628 | 2197067 | 90 |
-| kem-26 | NSS-HQC | HQC-384 | decaps | 10.456990 | 10.459334 | 23005379 | 23010535 | 90 |
-| kem-26 | NSS-HQC | HQC-384 | encaps | 6.293822 | 6.293374 | 13846408 | 13845424 | 90 |
-| kem-26 | NSS-HQC | HQC-384 | end_to_end | 18.726550 | 18.727583 | 41198409 | 41200683 | 90 |
-| kem-26 | NSS-HQC | HQC-384 | keygen | 1.975738 | 1.973292 | 4346623 | 4341242 | 90 |
-| kem-26 | NSS-HQC | HQC-512 | decaps | 18.268546 | 18.260355 | 40190802 | 40172780 | 90 |
-| kem-26 | NSS-HQC | HQC-512 | encaps | 11.167041 | 11.158666 | 24567490 | 24549066 | 90 |
-| kem-26 | NSS-HQC | HQC-512 | end_to_end | 33.069445 | 33.066042 | 72752779 | 72745292 | 90 |
-| kem-26 | NSS-HQC | HQC-512 | keygen | 3.633858 | 3.632020 | 7994487 | 7990445 | 90 |
-| kem-30 | PolarLAC | POLARLAC-128 | decaps | 0.092739 | 0.091938 | 204026 | 202264 | 90 |
-| kem-30 | PolarLAC | POLARLAC-128 | encaps | 0.067164 | 0.066417 | 147761 | 146117 | 90 |
-| kem-30 | PolarLAC | POLARLAC-128 | end_to_end | 0.217441 | 0.215562 | 478369 | 474238 | 90 |
-| kem-30 | PolarLAC | POLARLAC-128 | keygen | 0.057537 | 0.057250 | 126582 | 125950 | 90 |
-| kem-30 | PolarLAC | POLARLAC-256 | decaps | 0.186448 | 0.184958 | 410186 | 406908 | 90 |
-| kem-30 | PolarLAC | POLARLAC-256 | encaps | 0.136356 | 0.134437 | 299983 | 295763 | 90 |
-| kem-30 | PolarLAC | POLARLAC-256 | end_to_end | 0.436112 | 0.431166 | 959445 | 948565 | 90 |
-| kem-30 | PolarLAC | POLARLAC-256 | keygen | 0.113307 | 0.111584 | 249276 | 245485 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512 | decaps | 0.443604 | 0.433479 | 975928 | 953654 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512 | encaps | 0.334712 | 0.327021 | 736367 | 719446 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512 | end_to_end | 1.046056 | 1.029187 | 2301323 | 2264213 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512 | keygen | 0.267740 | 0.266270 | 589029 | 585795 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512-Star | decaps | 0.477826 | 0.475667 | 1051218 | 1046466 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512-Star | encaps | 0.375602 | 0.372146 | 826325 | 818721 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512-Star | end_to_end | 1.167078 | 1.159646 | 2567571 | 2551220 | 90 |
-| kem-30 | PolarLAC | POLARLAC-512-Star | keygen | 0.313649 | 0.311188 | 690028 | 684613 | 90 |
-| kem-30 | PolarLAC | POLARLAC-Light | decaps | 0.089928 | 0.089813 | 197842 | 197588 | 90 |
-| kem-30 | PolarLAC | POLARLAC-Light | encaps | 0.065110 | 0.064791 | 143241 | 142540 | 90 |
-| kem-30 | PolarLAC | POLARLAC-Light | end_to_end | 0.211387 | 0.210499 | 465052 | 463098 | 90 |
-| kem-30 | PolarLAC | POLARLAC-Light | keygen | 0.056349 | 0.055750 | 123968 | 122650 | 90 |
-| kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | decaps | 1.573957 | 1.579813 | 3462705 | 3475588 | 90 |
-| kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | encaps | 1.544035 | 1.544375 | 3396877 | 3397625 | 90 |
-| kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | end_to_end | 3.934238 | 3.944021 | 8655323 | 8676845 | 90 |
-| kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | keygen | 0.816246 | 0.811583 | 1795741 | 1785483 | 90 |
-| kem-35 | Scloud+ | Scloudplus-128-SHAKE-packed10 | decaps | 3.071952 | 3.070063 | 6758294 | 6754138 | 90 |
-| kem-35 | Scloud+ | Scloudplus-128-SHAKE-packed10 | encaps | 3.050005 | 3.045854 | 6710010 | 6700880 | 90 |
-| kem-35 | Scloud+ | Scloudplus-128-SHAKE-packed10 | end_to_end | 8.454540 | 8.449417 | 18599987 | 18588717 | 90 |
-| kem-35 | Scloud+ | Scloudplus-128-SHAKE-packed10 | keygen | 2.332583 | 2.330167 | 5131683 | 5126367 | 90 |
-| kem-35 | Scloud+ | Scloudplus-128-SM3-packed10 | decaps | 6.004715 | 5.954813 | 13210373 | 13100589 | 90 |
-| kem-35 | Scloud+ | Scloudplus-128-SM3-packed10 | encaps | 6.097044 | 6.052751 | 13413497 | 13316051 | 90 |
-| kem-35 | Scloud+ | Scloudplus-128-SM3-packed10 | end_to_end | 17.429588 | 17.286376 | 38345093 | 38030026 | 90 |
-| kem-35 | Scloud+ | Scloudplus-128-SM3-packed10 | keygen | 5.327829 | 5.281146 | 11721223 | 11618521 | 90 |
-| kem-35 | Scloud+ | Scloudplus-192-AES-packed10 | decaps | 4.242318 | 4.180084 | 9333099 | 9196184 | 90 |
-| kem-35 | Scloud+ | Scloudplus-192-AES-packed10 | encaps | 3.680456 | 3.674292 | 8097003 | 8083441 | 90 |
-| kem-35 | Scloud+ | Scloudplus-192-AES-packed10 | end_to_end | 9.749504 | 9.686438 | 21448908 | 21310163 | 90 |
-| kem-35 | Scloud+ | Scloudplus-192-AES-packed10 | keygen | 1.826730 | 1.820041 | 4018806 | 4004090 | 90 |
-| kem-35 | Scloud+ | Scloudplus-192-SHAKE-packed10 | decaps | 6.978048 | 6.960479 | 15351706 | 15313054 | 90 |
-| kem-35 | Scloud+ | Scloudplus-192-SHAKE-packed10 | encaps | 6.488544 | 6.471375 | 14274798 | 14237025 | 90 |
-| kem-35 | Scloud+ | Scloudplus-192-SHAKE-packed10 | end_to_end | 18.093296 | 18.037562 | 39805251 | 39682638 | 90 |
-| kem-35 | Scloud+ | Scloudplus-192-SHAKE-packed10 | keygen | 4.626703 | 4.610771 | 10178747 | 10143695 | 90 |
-| kem-35 | Scloud+ | Scloudplus-192-SM3-packed10 | decaps | 13.956023 | 13.956062 | 30703251 | 30703336 | 90 |
-| kem-35 | Scloud+ | Scloudplus-192-SM3-packed10 | encaps | 13.698281 | 13.694688 | 30136219 | 30128313 | 90 |
-| kem-35 | Scloud+ | Scloudplus-192-SM3-packed10 | end_to_end | 39.399408 | 39.394979 | 86678697 | 86668955 | 90 |
-| kem-35 | Scloud+ | Scloudplus-192-SM3-packed10 | keygen | 11.745103 | 11.739791 | 25839227 | 25827541 | 90 |
-| kem-35 | Scloud+ | Scloudplus-256-AES-packed10 | decaps | 7.986485 | 7.983209 | 17570267 | 17563059 | 90 |
-| kem-35 | Scloud+ | Scloudplus-256-AES-packed10 | encaps | 7.509215 | 7.507250 | 16520274 | 16515950 | 90 |
-| kem-35 | Scloud+ | Scloudplus-256-AES-packed10 | end_to_end | 19.265448 | 19.259397 | 42383986 | 42370672 | 90 |
-| kem-35 | Scloud+ | Scloudplus-256-AES-packed10 | keygen | 3.769748 | 3.763833 | 8293445 | 8280433 | 90 |
-| kem-35 | Scloud+ | Scloudplus-256-SHAKE-packed10 | decaps | 13.168460 | 13.111354 | 28970611 | 28844979 | 90 |
-| kem-35 | Scloud+ | Scloudplus-256-SHAKE-packed10 | encaps | 12.713357 | 12.668812 | 27969386 | 27871386 | 90 |
-| kem-35 | Scloud+ | Scloudplus-256-SHAKE-packed10 | end_to_end | 34.895490 | 34.747917 | 76770078 | 76445416 | 90 |
-| kem-35 | Scloud+ | Scloudplus-256-SHAKE-packed10 | keygen | 9.013673 | 8.968084 | 19830080 | 19729784 | 90 |
-| kem-35 | Scloud+ | Scloudplus-256-SM3-packed10 | decaps | 25.618678 | 25.799834 | 56361092 | 56759634 | 90 |
-| kem-35 | Scloud+ | Scloudplus-256-SM3-packed10 | encaps | 25.568502 | 25.674916 | 56250705 | 56484816 | 90 |
-| kem-35 | Scloud+ | Scloudplus-256-SM3-packed10 | end_to_end | 72.722017 | 73.208375 | 159988437 | 161058426 | 90 |
-| kem-35 | Scloud+ | Scloudplus-256-SM3-packed10 | keygen | 21.534836 | 21.694646 | 47376640 | 47728221 | 90 |
-| kem-35 | Scloud+ | Scloudplus-384-AES-packed10 | decaps | 19.229376 | 19.238458 | 42304628 | 42324608 | 90 |
-| kem-35 | Scloud+ | Scloudplus-384-AES-packed10 | encaps | 18.135554 | 18.103146 | 39898219 | 39826921 | 90 |
-| kem-35 | Scloud+ | Scloudplus-384-AES-packed10 | end_to_end | 44.954614 | 44.946604 | 98900151 | 98882529 | 90 |
-| kem-35 | Scloud+ | Scloudplus-384-AES-packed10 | keygen | 7.589683 | 7.585438 | 16697304 | 16687963 | 90 |
-| kem-35 | Scloud+ | Scloudplus-384-SHAKE-packed10 | decaps | 29.590395 | 29.618416 | 65098869 | 65160516 | 90 |
-| kem-35 | Scloud+ | Scloudplus-384-SHAKE-packed10 | encaps | 28.602140 | 28.593645 | 62924709 | 62906020 | 90 |
-| kem-35 | Scloud+ | Scloudplus-384-SHAKE-packed10 | end_to_end | 76.166800 | 75.956709 | 167566959 | 167104760 | 90 |
-| kem-35 | Scloud+ | Scloudplus-384-SHAKE-packed10 | keygen | 17.974264 | 17.900792 | 39543381 | 39381741 | 90 |
-| kem-35 | Scloud+ | Scloudplus-384-SM3-packed10 | decaps | 55.923128 | 55.661020 | 123030882 | 122454245 | 90 |
-| kem-35 | Scloud+ | Scloudplus-384-SM3-packed10 | encaps | 55.788549 | 55.475146 | 122734807 | 122045321 | 90 |
-| kem-35 | Scloud+ | Scloudplus-384-SM3-packed10 | end_to_end | 156.074203 | 155.056416 | 343363246 | 341124116 | 90 |
-| kem-35 | Scloud+ | Scloudplus-384-SM3-packed10 | keygen | 44.362526 | 44.052396 | 97597557 | 96915271 | 90 |
-| kem-35 | Scloud+ | Scloudplus-512-AES-packed10 | decaps | 38.022519 | 38.005458 | 83649542 | 83612008 | 90 |
-| kem-35 | Scloud+ | Scloudplus-512-AES-packed10 | encaps | 36.848712 | 36.768062 | 81067167 | 80889738 | 90 |
-| kem-35 | Scloud+ | Scloudplus-512-AES-packed10 | end_to_end | 96.664521 | 96.683917 | 212661947 | 212704617 | 90 |
-| kem-35 | Scloud+ | Scloudplus-512-AES-packed10 | keygen | 21.793290 | 21.899124 | 47945239 | 48178074 | 90 |
-| kem-35 | Scloud+ | Scloudplus-512-SHAKE-packed10 | decaps | 58.848782 | 58.846812 | 129467320 | 129462988 | 90 |
-| kem-35 | Scloud+ | Scloudplus-512-SHAKE-packed10 | encaps | 57.732644 | 57.727479 | 127011816 | 127000454 | 90 |
-| kem-35 | Scloud+ | Scloudplus-512-SHAKE-packed10 | end_to_end | 160.451967 | 160.519916 | 352994328 | 353143816 | 90 |
-| kem-35 | Scloud+ | Scloudplus-512-SHAKE-packed10 | keygen | 43.870542 | 43.869167 | 96515192 | 96512167 | 90 |
-| kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | decaps | 111.622328 | 110.988541 | 245569121 | 244174791 | 90 |
-| kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | encaps | 111.640962 | 110.982104 | 245610116 | 244160629 | 90 |
-| kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | end_to_end | 319.380499 | 317.400187 | 702637097 | 698280411 | 90 |
-| kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | keygen | 96.117209 | 95.579459 | 211457860 | 210274809 | 90 |
-| kem-36 | TRIKE | TRIKE-2 | decaps | 98.531980 | 98.461562 | 216770356 | 216615438 | 90 |
-| kem-36 | TRIKE | TRIKE-2 | encaps | 1.650452 | 1.645417 | 3630995 | 3619917 | 90 |
-| kem-36 | TRIKE | TRIKE-2 | end_to_end | 105.725435 | 105.663459 | 232595957 | 232459609 | 90 |
-| kem-36 | TRIKE | TRIKE-2 | keygen | 5.543003 | 5.501709 | 12194606 | 12103759 | 90 |
-| kem-36 | TRIKE | TRIKE-5 | decaps | 238.800800 | 238.985521 | 525361760 | 525768146 | 90 |
-| kem-36 | TRIKE | TRIKE-5 | encaps | 5.138485 | 5.181333 | 11304667 | 11398933 | 90 |
-| kem-36 | TRIKE | TRIKE-5 | end_to_end | 270.295887 | 270.414437 | 594650952 | 594911761 | 90 |
-| kem-36 | TRIKE | TRIKE-5 | keygen | 26.356602 | 26.703771 | 57984524 | 58748296 | 90 |
-| kem-36 | TRIKE | TRIKE-7 | decaps | 1179.379408 | 1179.626147 | 2594634697 | 2595177522 | 90 |
-| kem-36 | TRIKE | TRIKE-7 | encaps | 8.329030 | 8.348042 | 18323865 | 18365692 | 90 |
-| kem-36 | TRIKE | TRIKE-7 | end_to_end | 1222.387272 | 1222.641001 | 2689251999 | 2689810202 | 90 |
-| kem-36 | TRIKE | TRIKE-7 | keygen | 34.678835 | 34.676959 | 76293437 | 76289310 | 90 |
-| kem-36 | TRIKE | TRIKE-9 | decaps | 2046.809769 | 2047.154709 | 4502981492 | 4503740360 | 90 |
-| kem-36 | TRIKE | TRIKE-9 | encaps | 15.930870 | 15.869897 | 35047915 | 34913772 | 90 |
-| kem-36 | TRIKE | TRIKE-9 | end_to_end | 2147.114146 | 2147.551627 | 4723651121 | 4724613578 | 90 |
-| kem-36 | TRIKE | TRIKE-9 | keygen | 84.373507 | 84.391813 | 185621714 | 185661988 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-128 | decaps | 2.149231 | 2.148042 | 4728307 | 4725692 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-128 | encaps | 1.001128 | 1.001125 | 2202482 | 2202475 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-128 | end_to_end | 3.781905 | 3.779146 | 8320190 | 8314122 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-128 | keygen | 0.631546 | 0.629187 | 1389401 | 1384211 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-256 | decaps | 7.267649 | 7.265271 | 15988828 | 15983596 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-256 | encaps | 4.272759 | 4.271562 | 9400069 | 9397436 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-256 | end_to_end | 13.777818 | 13.765896 | 30311200 | 30284971 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-256 | keygen | 2.237410 | 2.226750 | 4922302 | 4898850 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-384 | decaps | 19.816081 | 19.805937 | 43595378 | 43573063 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-384 | encaps | 11.203214 | 11.195979 | 24647071 | 24631154 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-384 | end_to_end | 36.808592 | 36.794249 | 80978902 | 80947349 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-384 | keygen | 5.789297 | 5.785042 | 12736454 | 12727092 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-512 | decaps | 40.236223 | 40.354292 | 88519690 | 88779442 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-512 | encaps | 24.769620 | 24.858584 | 54493164 | 54688884 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-512 | end_to_end | 78.013227 | 78.337875 | 171629098 | 172343326 | 90 |
-| kem-37 | TriQ-KEM | TriQ-KEM-512 | keygen | 13.007384 | 13.102417 | 28616244 | 28825317 | 90 |
+| 候选 | 算法 | 参数 | 操作 | 均值 ms | 中位数 ms | N |
+|---|---|---|---|---:|---:|---:|
+| kem-01 | Aigis-Enc+ | Aigis-enc1 | decaps | 0.108210 | 0.107230 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc1 | encaps | 0.086551 | 0.086125 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc1 | end_to_end | 0.260510 | 0.258793 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc1 | keygen | 0.065749 | 0.065667 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc2 | decaps | 0.229495 | 0.228584 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc2 | encaps | 0.178393 | 0.177125 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc2 | end_to_end | 0.526817 | 0.525646 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc2 | keygen | 0.118929 | 0.119167 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc3 | decaps | 0.520339 | 0.518667 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc3 | encaps | 0.392376 | 0.388917 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc3 | end_to_end | 1.175323 | 1.171563 | 90 |
+| kem-01 | Aigis-Enc+ | Aigis-enc3 | keygen | 0.262607 | 0.261625 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_128 | decaps | 3.435585 | 3.434376 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_128 | encaps | 0.984137 | 0.983021 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_128 | end_to_end | 4.842899 | 4.840416 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_128 | keygen | 0.423178 | 0.419563 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_256 | decaps | 18.889082 | 18.789459 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_256 | encaps | 5.545110 | 5.536979 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_256 | end_to_end | 26.310458 | 26.183979 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_256 | keygen | 1.876266 | 1.837333 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_384 | decaps | 43.686571 | 43.309792 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_384 | encaps | 12.462655 | 12.357563 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_384 | end_to_end | 60.808705 | 60.136375 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_384 | keygen | 4.659479 | 4.526541 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_512 | decaps | 125.267065 | 125.122896 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_512 | encaps | 35.372262 | 35.384146 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_512 | end_to_end | 177.004234 | 177.010522 | 90 |
+| kem-04 | BAG-Piglet | bag_piglet_512 | keygen | 16.364906 | 16.345645 | 90 |
+| kem-06 | BRA | BRA-128 | decaps | 5.416410 | 5.408854 | 90 |
+| kem-06 | BRA | BRA-128 | encaps | 0.965258 | 0.962896 | 90 |
+| kem-06 | BRA | BRA-128 | end_to_end | 6.910611 | 6.905645 | 90 |
+| kem-06 | BRA | BRA-128 | keygen | 0.528943 | 0.525396 | 90 |
+| kem-06 | BRA | BRA-256 | decaps | 9.183748 | 9.155603 | 90 |
+| kem-06 | BRA | BRA-256 | encaps | 1.673596 | 1.670583 | 90 |
+| kem-06 | BRA | BRA-256 | end_to_end | 11.774748 | 11.746604 | 90 |
+| kem-06 | BRA | BRA-256 | keygen | 0.917405 | 0.913542 | 90 |
+| kem-06 | BRA | BRA-512 | decaps | 17.975794 | 17.966583 | 90 |
+| kem-06 | BRA | BRA-512 | encaps | 2.725558 | 2.724875 | 90 |
+| kem-06 | BRA | BRA-512 | end_to_end | 22.174580 | 22.164520 | 90 |
+| kem-06 | BRA | BRA-512 | keygen | 1.473228 | 1.469459 | 90 |
+| kem-07 | BRQC | BRQC-128 | decaps | 4.916689 | 4.903666 | 90 |
+| kem-07 | BRQC | BRQC-128 | encaps | 1.099417 | 1.096708 | 90 |
+| kem-07 | BRQC | BRQC-128 | end_to_end | 6.591491 | 6.578979 | 90 |
+| kem-07 | BRQC | BRQC-128 | keygen | 0.575386 | 0.571729 | 90 |
+| kem-07 | BRQC | BRQC-256 | decaps | 15.433712 | 15.210354 | 90 |
+| kem-07 | BRQC | BRQC-256 | encaps | 3.267557 | 3.157501 | 90 |
+| kem-07 | BRQC | BRQC-256 | end_to_end | 20.646352 | 20.204730 | 90 |
+| kem-07 | BRQC | BRQC-256 | keygen | 1.945082 | 1.833542 | 90 |
+| kem-07 | BRQC | BRQC-512 | decaps | 43.449487 | 42.303584 | 90 |
+| kem-07 | BRQC | BRQC-512 | encaps | 7.496682 | 6.919354 | 90 |
+| kem-07 | BRQC | BRQC-512 | end_to_end | 55.603329 | 53.304188 | 90 |
+| kem-07 | BRQC | BRQC-512 | keygen | 4.657159 | 4.075208 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-128 | decaps | 12.419899 | 12.383584 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-128 | encaps | 3.322472 | 3.307605 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-128 | end_to_end | 17.635980 | 17.608021 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-128 | keygen | 1.893610 | 1.881938 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-256 | decaps | 25.298298 | 25.263437 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-256 | encaps | 6.587038 | 6.591895 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-256 | end_to_end | 36.265031 | 36.236105 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-256 | keygen | 4.379694 | 4.391625 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-512 | decaps | 107.927121 | 107.866270 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-512 | encaps | 28.423058 | 28.407271 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-512 | end_to_end | 156.540287 | 156.482270 | 90 |
+| kem-10 | C-Multi-UR-AG | CMultiURAG-512 | keygen | 20.190107 | 20.176792 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-128 | decaps | 0.403012 | 0.407896 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-128 | encaps | 0.379500 | 0.383917 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-128 | end_to_end | 1.137950 | 1.156937 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-128 | keygen | 0.355438 | 0.362104 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-256 | decaps | 1.431870 | 1.440438 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-256 | encaps | 1.391400 | 1.402000 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-256 | end_to_end | 4.175598 | 4.214000 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-256 | keygen | 1.352327 | 1.359624 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-384 | decaps | 1.187238 | 1.206500 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-384 | encaps | 1.060212 | 1.077937 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-384 | end_to_end | 3.191126 | 3.251042 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-384 | keygen | 0.943675 | 0.959417 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-512 | decaps | 1.887254 | 1.906688 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-512 | encaps | 1.720042 | 1.737729 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-512 | end_to_end | 5.177177 | 5.247917 | 90 |
+| kem-11 | COMPASS-KEM | COMPASS-KEM-512 | keygen | 1.569881 | 1.589771 | 90 |
+| kem-13 | DKEM | DKEM-128 | decaps | 0.094370 | 0.094125 | 90 |
+| kem-13 | DKEM | DKEM-128 | encaps | 0.076839 | 0.076229 | 90 |
+| kem-13 | DKEM | DKEM-128 | end_to_end | 0.233483 | 0.231979 | 90 |
+| kem-13 | DKEM | DKEM-128 | keygen | 0.062274 | 0.061687 | 90 |
+| kem-13 | DKEM | DKEM-256 | decaps | 0.227100 | 0.225729 | 90 |
+| kem-13 | DKEM | DKEM-256 | encaps | 0.196874 | 0.195875 | 90 |
+| kem-13 | DKEM | DKEM-256 | end_to_end | 0.602306 | 0.600125 | 90 |
+| kem-13 | DKEM | DKEM-256 | keygen | 0.178332 | 0.178500 | 90 |
+| kem-13 | DKEM | DKEM-512 | decaps | 0.595323 | 0.590042 | 90 |
+| kem-13 | DKEM | DKEM-512 | encaps | 0.520220 | 0.515646 | 90 |
+| kem-13 | DKEM | DKEM-512 | end_to_end | 1.600405 | 1.592062 | 90 |
+| kem-13 | DKEM | DKEM-512 | keygen | 0.484862 | 0.478292 | 90 |
+| kem-16 | HARE | HARE-128-kr | decaps | 4.098934 | 4.097500 | 90 |
+| kem-16 | HARE | HARE-128-kr | encaps | 1.925852 | 1.920896 | 90 |
+| kem-16 | HARE | HARE-128-kr | end_to_end | 6.588844 | 6.584292 | 90 |
+| kem-16 | HARE | HARE-128-kr | keygen | 0.564057 | 0.558791 | 90 |
+| kem-16 | HARE | HARE-256-kr | decaps | 20.020956 | 20.003000 | 90 |
+| kem-16 | HARE | HARE-256-kr | encaps | 6.698645 | 6.697750 | 90 |
+| kem-16 | HARE | HARE-256-kr | end_to_end | 28.922200 | 28.905729 | 90 |
+| kem-16 | HARE | HARE-256-kr | keygen | 2.202599 | 2.208083 | 90 |
+| kem-16 | HARE | HARE-384-kr | decaps | 34.586023 | 34.566563 | 90 |
+| kem-16 | HARE | HARE-384-kr | encaps | 17.110826 | 17.108521 | 90 |
+| kem-16 | HARE | HARE-384-kr | end_to_end | 58.169620 | 58.163187 | 90 |
+| kem-16 | HARE | HARE-384-kr | keygen | 6.472771 | 6.496208 | 90 |
+| kem-16 | HARE | HARE-512-kr | decaps | 84.791735 | 84.750209 | 90 |
+| kem-16 | HARE | HARE-512-kr | encaps | 35.891814 | 35.892542 | 90 |
+| kem-16 | HARE | HARE-512-kr | end_to_end | 135.217259 | 135.023104 | 90 |
+| kem-16 | HARE | HARE-512-kr | keygen | 14.533710 | 14.401938 | 90 |
+| kem-18 | Loong | Loong128 | decaps | 2.108519 | 2.123167 | 90 |
+| kem-18 | Loong | Loong128 | encaps | 1.941550 | 1.952729 | 90 |
+| kem-18 | Loong | Loong128 | end_to_end | 5.864521 | 5.899791 | 90 |
+| kem-18 | Loong | Loong128 | keygen | 1.814452 | 1.824458 | 90 |
+| kem-18 | Loong | Loong256 | decaps | 4.792009 | 4.823625 | 90 |
+| kem-18 | Loong | Loong256 | encaps | 4.441879 | 4.469084 | 90 |
+| kem-18 | Loong | Loong256 | end_to_end | 13.405655 | 13.512355 | 90 |
+| kem-18 | Loong | Loong256 | keygen | 4.171767 | 4.199896 | 90 |
+| kem-18 | Loong | Loong384 | decaps | 12.447325 | 12.468958 | 90 |
+| kem-18 | Loong | Loong384 | encaps | 11.793231 | 11.817292 | 90 |
+| kem-18 | Loong | Loong384 | end_to_end | 35.570017 | 35.626541 | 90 |
+| kem-18 | Loong | Loong384 | keygen | 11.329461 | 11.331062 | 90 |
+| kem-18 | Loong | Loong512 | decaps | 21.782000 | 22.028355 | 90 |
+| kem-18 | Loong | Loong512 | encaps | 20.641467 | 20.887625 | 90 |
+| kem-18 | Loong | Loong512 | end_to_end | 61.953639 | 62.665375 | 90 |
+| kem-18 | Loong | Loong512 | keygen | 19.530172 | 19.719104 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-128 | decaps | 2.095962 | 2.099292 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-128 | encaps | 1.794303 | 1.791063 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-128 | end_to_end | 5.367221 | 5.354355 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-128 | keygen | 1.476956 | 1.460730 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-192 | decaps | 4.384793 | 4.385500 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-192 | encaps | 3.987860 | 3.986792 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-192 | end_to_end | 12.513720 | 12.489916 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-192 | keygen | 4.141067 | 4.109729 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-256 | decaps | 9.138253 | 9.141083 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-256 | encaps | 8.690349 | 8.723229 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-256 | end_to_end | 25.398813 | 25.399333 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-256 | keygen | 7.570211 | 7.521396 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-384 | decaps | 24.367660 | 24.336229 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-384 | encaps | 22.922438 | 22.889833 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-384 | end_to_end | 62.578310 | 62.393126 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-384 | keygen | 15.288212 | 15.141604 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-512 | decaps | 44.106851 | 44.080937 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-512 | encaps | 41.264090 | 41.324687 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-512 | end_to_end | 112.836579 | 112.587061 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-512 | keygen | 27.465637 | 27.187396 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-128 | decaps | 2.135534 | 2.136604 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-128 | encaps | 1.819052 | 1.819375 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-128 | end_to_end | 5.680299 | 5.664187 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-128 | keygen | 1.725713 | 1.711396 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-192 | decaps | 4.461512 | 4.462084 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-192 | encaps | 4.030760 | 4.030833 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-192 | end_to_end | 13.347621 | 13.310938 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-192 | keygen | 4.855349 | 4.819854 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-256 | decaps | 9.161652 | 9.154437 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-256 | encaps | 8.736622 | 8.724980 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-256 | end_to_end | 27.035366 | 26.960958 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-256 | keygen | 9.137092 | 9.077854 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-384 | decaps | 19.428155 | 19.376250 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-384 | encaps | 18.512031 | 18.475125 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-384 | end_to_end | 60.267718 | 60.027334 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-384 | keygen | 22.327532 | 22.171625 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | decaps | 28.088438 | 28.070250 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | encaps | 27.167226 | 27.172147 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | end_to_end | 103.690121 | 103.318395 | 90 |
+| kem-20 | MAMBA-Frost | MAMBA-Frost-CC-512 | keygen | 48.434457 | 48.035041 | 90 |
+| kem-22 | Mithril | Mithril-128 | decaps | 0.130041 | 0.129542 | 90 |
+| kem-22 | Mithril | Mithril-128 | encaps | 0.109390 | 0.108917 | 90 |
+| kem-22 | Mithril | Mithril-128 | end_to_end | 0.343424 | 0.342187 | 90 |
+| kem-22 | Mithril | Mithril-128 | keygen | 0.103993 | 0.103750 | 90 |
+| kem-22 | Mithril | Mithril-256 | decaps | 0.377968 | 0.376416 | 90 |
+| kem-22 | Mithril | Mithril-256 | encaps | 0.309544 | 0.308583 | 90 |
+| kem-22 | Mithril | Mithril-256 | end_to_end | 0.956213 | 0.953979 | 90 |
+| kem-22 | Mithril | Mithril-256 | keygen | 0.268700 | 0.269041 | 90 |
+| kem-22 | Mithril | Mithril-512 | decaps | 1.215135 | 1.215625 | 90 |
+| kem-22 | Mithril | Mithril-512 | encaps | 1.034769 | 1.032416 | 90 |
+| kem-22 | Mithril | Mithril-512 | end_to_end | 3.094162 | 3.091918 | 90 |
+| kem-22 | Mithril | Mithril-512 | keygen | 0.844258 | 0.842292 | 90 |
+| kem-23 | Mito | Mito-1-128 | decaps | 4.006710 | 4.005270 | 90 |
+| kem-23 | Mito | Mito-1-128 | encaps | 2.328641 | 2.330667 | 90 |
+| kem-23 | Mito | Mito-1-128 | end_to_end | 7.769400 | 7.772875 | 90 |
+| kem-23 | Mito | Mito-1-128 | keygen | 1.434049 | 1.428583 | 90 |
+| kem-23 | Mito | Mito-1-256 | decaps | 11.629581 | 11.627979 | 90 |
+| kem-23 | Mito | Mito-1-256 | encaps | 6.092321 | 6.087917 | 90 |
+| kem-23 | Mito | Mito-1-256 | end_to_end | 21.241280 | 21.233854 | 90 |
+| kem-23 | Mito | Mito-1-256 | keygen | 3.519378 | 3.516062 | 90 |
+| kem-23 | Mito | Mito-1-512 | decaps | 47.978253 | 47.804271 | 90 |
+| kem-23 | Mito | Mito-1-512 | encaps | 27.523042 | 27.398438 | 90 |
+| kem-23 | Mito | Mito-1-512 | end_to_end | 91.318166 | 90.911625 | 90 |
+| kem-23 | Mito | Mito-1-512 | keygen | 15.816870 | 15.743895 | 90 |
+| kem-23 | Mito | Mito-1-E-128 | decaps | 3.779610 | 3.784583 | 90 |
+| kem-23 | Mito | Mito-1-E-128 | encaps | 2.235286 | 2.232479 | 90 |
+| kem-23 | Mito | Mito-1-E-128 | end_to_end | 7.384460 | 7.389374 | 90 |
+| kem-23 | Mito | Mito-1-E-128 | keygen | 1.369565 | 1.367333 | 90 |
+| kem-23 | Mito | Mito-1-E-256 | decaps | 10.671957 | 10.675416 | 90 |
+| kem-23 | Mito | Mito-1-E-256 | encaps | 5.703693 | 5.699396 | 90 |
+| kem-23 | Mito | Mito-1-E-256 | end_to_end | 19.651692 | 19.660895 | 90 |
+| kem-23 | Mito | Mito-1-E-256 | keygen | 3.276042 | 3.274812 | 90 |
+| kem-23 | Mito | Mito-1-E-512 | decaps | 45.511631 | 45.651792 | 90 |
+| kem-23 | Mito | Mito-1-E-512 | encaps | 26.389055 | 26.490896 | 90 |
+| kem-23 | Mito | Mito-1-E-512 | end_to_end | 87.109719 | 87.440500 | 90 |
+| kem-23 | Mito | Mito-1-E-512 | keygen | 15.209034 | 15.274833 | 90 |
+| kem-23 | Mito | Mito-2-E-128 | decaps | 4.212637 | 4.222084 | 90 |
+| kem-23 | Mito | Mito-2-E-128 | encaps | 2.525540 | 2.529229 | 90 |
+| kem-23 | Mito | Mito-2-E-128 | end_to_end | 8.500611 | 8.524021 | 90 |
+| kem-23 | Mito | Mito-2-E-128 | keygen | 1.762433 | 1.764938 | 90 |
+| kem-23 | Mito | Mito-2-E-256 | decaps | 11.680602 | 11.679521 | 90 |
+| kem-23 | Mito | Mito-2-E-256 | encaps | 6.624306 | 6.620208 | 90 |
+| kem-23 | Mito | Mito-2-E-256 | end_to_end | 22.704590 | 22.695749 | 90 |
+| kem-23 | Mito | Mito-2-E-256 | keygen | 4.399682 | 4.392479 | 90 |
+| kem-23 | Mito | Mito-2-E-512 | decaps | 51.329401 | 51.423104 | 90 |
+| kem-23 | Mito | Mito-2-E-512 | encaps | 31.000197 | 31.086709 | 90 |
+| kem-23 | Mito | Mito-2-E-512 | end_to_end | 102.722767 | 102.996229 | 90 |
+| kem-23 | Mito | Mito-2-E-512 | keygen | 20.393170 | 20.466167 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard128 | decaps | 0.275058 | 0.273480 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard128 | encaps | 0.260175 | 0.258896 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard128 | end_to_end | 0.782481 | 0.774313 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard128 | keygen | 0.247248 | 0.244375 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard256 | decaps | 0.534422 | 0.533083 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard256 | encaps | 0.504621 | 0.501771 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard256 | end_to_end | 1.511148 | 1.505834 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard256 | keygen | 0.472105 | 0.470667 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard512 | decaps | 0.982538 | 0.974417 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard512 | encaps | 0.930914 | 0.925771 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard512 | end_to_end | 2.773940 | 2.765270 | 90 |
+| kem-24 | MORNING-Scabbard | scabbard512 | keygen | 0.860488 | 0.854542 | 90 |
+| kem-26 | NSS-HQC | HQC-128 | decaps | 3.077205 | 3.075042 | 90 |
+| kem-26 | NSS-HQC | HQC-128 | encaps | 1.743708 | 1.743646 | 90 |
+| kem-26 | NSS-HQC | HQC-128 | end_to_end | 5.507630 | 5.509146 | 90 |
+| kem-26 | NSS-HQC | HQC-128 | keygen | 0.686717 | 0.686688 | 90 |
+| kem-26 | NSS-HQC | HQC-256 | decaps | 5.239808 | 5.239312 | 90 |
+| kem-26 | NSS-HQC | HQC-256 | encaps | 3.040156 | 3.040167 | 90 |
+| kem-26 | NSS-HQC | HQC-256 | end_to_end | 9.280704 | 9.285500 | 90 |
+| kem-26 | NSS-HQC | HQC-256 | keygen | 1.000740 | 0.998667 | 90 |
+| kem-26 | NSS-HQC | HQC-384 | decaps | 10.456990 | 10.459334 | 90 |
+| kem-26 | NSS-HQC | HQC-384 | encaps | 6.293822 | 6.293374 | 90 |
+| kem-26 | NSS-HQC | HQC-384 | end_to_end | 18.726550 | 18.727583 | 90 |
+| kem-26 | NSS-HQC | HQC-384 | keygen | 1.975738 | 1.973292 | 90 |
+| kem-26 | NSS-HQC | HQC-512 | decaps | 18.268546 | 18.260355 | 90 |
+| kem-26 | NSS-HQC | HQC-512 | encaps | 11.167041 | 11.158666 | 90 |
+| kem-26 | NSS-HQC | HQC-512 | end_to_end | 33.069445 | 33.066042 | 90 |
+| kem-26 | NSS-HQC | HQC-512 | keygen | 3.633858 | 3.632020 | 90 |
+| kem-30 | PolarLAC | POLARLAC-128 | decaps | 0.092739 | 0.091938 | 90 |
+| kem-30 | PolarLAC | POLARLAC-128 | encaps | 0.067164 | 0.066417 | 90 |
+| kem-30 | PolarLAC | POLARLAC-128 | end_to_end | 0.217441 | 0.215562 | 90 |
+| kem-30 | PolarLAC | POLARLAC-128 | keygen | 0.057537 | 0.057250 | 90 |
+| kem-30 | PolarLAC | POLARLAC-256 | decaps | 0.186448 | 0.184958 | 90 |
+| kem-30 | PolarLAC | POLARLAC-256 | encaps | 0.136356 | 0.134437 | 90 |
+| kem-30 | PolarLAC | POLARLAC-256 | end_to_end | 0.436112 | 0.431166 | 90 |
+| kem-30 | PolarLAC | POLARLAC-256 | keygen | 0.113307 | 0.111584 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | decaps | 0.443604 | 0.433479 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | encaps | 0.334712 | 0.327021 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | end_to_end | 1.046056 | 1.029187 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512 | keygen | 0.267740 | 0.266270 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | decaps | 0.477826 | 0.475667 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | encaps | 0.375602 | 0.372146 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | end_to_end | 1.167078 | 1.159646 | 90 |
+| kem-30 | PolarLAC | POLARLAC-512-Star | keygen | 0.313649 | 0.311188 | 90 |
+| kem-30 | PolarLAC | POLARLAC-Light | decaps | 0.089928 | 0.089813 | 90 |
+| kem-30 | PolarLAC | POLARLAC-Light | encaps | 0.065110 | 0.064791 | 90 |
+| kem-30 | PolarLAC | POLARLAC-Light | end_to_end | 0.211387 | 0.210499 | 90 |
+| kem-30 | PolarLAC | POLARLAC-Light | keygen | 0.056349 | 0.055750 | 90 |
+| kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | decaps | 1.573957 | 1.579813 | 90 |
+| kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | encaps | 1.544035 | 1.544375 | 90 |
+| kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | end_to_end | 3.934238 | 3.944021 | 90 |
+| kem-35 | Scloud+ | Scloudplus-128-AES-packed10 | keygen | 0.816246 | 0.811583 | 90 |
+| kem-35 | Scloud+ | Scloudplus-128-SHAKE-packed10 | decaps | 3.071952 | 3.070063 | 90 |
+| kem-35 | Scloud+ | Scloudplus-128-SHAKE-packed10 | encaps | 3.050005 | 3.045854 | 90 |
+| kem-35 | Scloud+ | Scloudplus-128-SHAKE-packed10 | end_to_end | 8.454540 | 8.449417 | 90 |
+| kem-35 | Scloud+ | Scloudplus-128-SHAKE-packed10 | keygen | 2.332583 | 2.330167 | 90 |
+| kem-35 | Scloud+ | Scloudplus-128-SM3-packed10 | decaps | 6.004715 | 5.954813 | 90 |
+| kem-35 | Scloud+ | Scloudplus-128-SM3-packed10 | encaps | 6.097044 | 6.052751 | 90 |
+| kem-35 | Scloud+ | Scloudplus-128-SM3-packed10 | end_to_end | 17.429588 | 17.286376 | 90 |
+| kem-35 | Scloud+ | Scloudplus-128-SM3-packed10 | keygen | 5.327829 | 5.281146 | 90 |
+| kem-35 | Scloud+ | Scloudplus-192-AES-packed10 | decaps | 4.242318 | 4.180084 | 90 |
+| kem-35 | Scloud+ | Scloudplus-192-AES-packed10 | encaps | 3.680456 | 3.674292 | 90 |
+| kem-35 | Scloud+ | Scloudplus-192-AES-packed10 | end_to_end | 9.749504 | 9.686438 | 90 |
+| kem-35 | Scloud+ | Scloudplus-192-AES-packed10 | keygen | 1.826730 | 1.820041 | 90 |
+| kem-35 | Scloud+ | Scloudplus-192-SHAKE-packed10 | decaps | 6.978048 | 6.960479 | 90 |
+| kem-35 | Scloud+ | Scloudplus-192-SHAKE-packed10 | encaps | 6.488544 | 6.471375 | 90 |
+| kem-35 | Scloud+ | Scloudplus-192-SHAKE-packed10 | end_to_end | 18.093296 | 18.037562 | 90 |
+| kem-35 | Scloud+ | Scloudplus-192-SHAKE-packed10 | keygen | 4.626703 | 4.610771 | 90 |
+| kem-35 | Scloud+ | Scloudplus-192-SM3-packed10 | decaps | 13.956023 | 13.956062 | 90 |
+| kem-35 | Scloud+ | Scloudplus-192-SM3-packed10 | encaps | 13.698281 | 13.694688 | 90 |
+| kem-35 | Scloud+ | Scloudplus-192-SM3-packed10 | end_to_end | 39.399408 | 39.394979 | 90 |
+| kem-35 | Scloud+ | Scloudplus-192-SM3-packed10 | keygen | 11.745103 | 11.739791 | 90 |
+| kem-35 | Scloud+ | Scloudplus-256-AES-packed10 | decaps | 7.986485 | 7.983209 | 90 |
+| kem-35 | Scloud+ | Scloudplus-256-AES-packed10 | encaps | 7.509215 | 7.507250 | 90 |
+| kem-35 | Scloud+ | Scloudplus-256-AES-packed10 | end_to_end | 19.265448 | 19.259397 | 90 |
+| kem-35 | Scloud+ | Scloudplus-256-AES-packed10 | keygen | 3.769748 | 3.763833 | 90 |
+| kem-35 | Scloud+ | Scloudplus-256-SHAKE-packed10 | decaps | 13.168460 | 13.111354 | 90 |
+| kem-35 | Scloud+ | Scloudplus-256-SHAKE-packed10 | encaps | 12.713357 | 12.668812 | 90 |
+| kem-35 | Scloud+ | Scloudplus-256-SHAKE-packed10 | end_to_end | 34.895490 | 34.747917 | 90 |
+| kem-35 | Scloud+ | Scloudplus-256-SHAKE-packed10 | keygen | 9.013673 | 8.968084 | 90 |
+| kem-35 | Scloud+ | Scloudplus-256-SM3-packed10 | decaps | 25.618678 | 25.799834 | 90 |
+| kem-35 | Scloud+ | Scloudplus-256-SM3-packed10 | encaps | 25.568502 | 25.674916 | 90 |
+| kem-35 | Scloud+ | Scloudplus-256-SM3-packed10 | end_to_end | 72.722017 | 73.208375 | 90 |
+| kem-35 | Scloud+ | Scloudplus-256-SM3-packed10 | keygen | 21.534836 | 21.694646 | 90 |
+| kem-35 | Scloud+ | Scloudplus-384-AES-packed10 | decaps | 19.229376 | 19.238458 | 90 |
+| kem-35 | Scloud+ | Scloudplus-384-AES-packed10 | encaps | 18.135554 | 18.103146 | 90 |
+| kem-35 | Scloud+ | Scloudplus-384-AES-packed10 | end_to_end | 44.954614 | 44.946604 | 90 |
+| kem-35 | Scloud+ | Scloudplus-384-AES-packed10 | keygen | 7.589683 | 7.585438 | 90 |
+| kem-35 | Scloud+ | Scloudplus-384-SHAKE-packed10 | decaps | 29.590395 | 29.618416 | 90 |
+| kem-35 | Scloud+ | Scloudplus-384-SHAKE-packed10 | encaps | 28.602140 | 28.593645 | 90 |
+| kem-35 | Scloud+ | Scloudplus-384-SHAKE-packed10 | end_to_end | 76.166800 | 75.956709 | 90 |
+| kem-35 | Scloud+ | Scloudplus-384-SHAKE-packed10 | keygen | 17.974264 | 17.900792 | 90 |
+| kem-35 | Scloud+ | Scloudplus-384-SM3-packed10 | decaps | 55.923128 | 55.661020 | 90 |
+| kem-35 | Scloud+ | Scloudplus-384-SM3-packed10 | encaps | 55.788549 | 55.475146 | 90 |
+| kem-35 | Scloud+ | Scloudplus-384-SM3-packed10 | end_to_end | 156.074203 | 155.056416 | 90 |
+| kem-35 | Scloud+ | Scloudplus-384-SM3-packed10 | keygen | 44.362526 | 44.052396 | 90 |
+| kem-35 | Scloud+ | Scloudplus-512-AES-packed10 | decaps | 38.022519 | 38.005458 | 90 |
+| kem-35 | Scloud+ | Scloudplus-512-AES-packed10 | encaps | 36.848712 | 36.768062 | 90 |
+| kem-35 | Scloud+ | Scloudplus-512-AES-packed10 | end_to_end | 96.664521 | 96.683917 | 90 |
+| kem-35 | Scloud+ | Scloudplus-512-AES-packed10 | keygen | 21.793290 | 21.899124 | 90 |
+| kem-35 | Scloud+ | Scloudplus-512-SHAKE-packed10 | decaps | 58.848782 | 58.846812 | 90 |
+| kem-35 | Scloud+ | Scloudplus-512-SHAKE-packed10 | encaps | 57.732644 | 57.727479 | 90 |
+| kem-35 | Scloud+ | Scloudplus-512-SHAKE-packed10 | end_to_end | 160.451967 | 160.519916 | 90 |
+| kem-35 | Scloud+ | Scloudplus-512-SHAKE-packed10 | keygen | 43.870542 | 43.869167 | 90 |
+| kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | decaps | 111.622328 | 110.988541 | 90 |
+| kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | encaps | 111.640962 | 110.982104 | 90 |
+| kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | end_to_end | 319.380499 | 317.400187 | 90 |
+| kem-35 | Scloud+ | Scloudplus-512-SM3-packed10 | keygen | 96.117209 | 95.579459 | 90 |
+| kem-36 | TRIKE | TRIKE-2 | decaps | 98.531980 | 98.461562 | 90 |
+| kem-36 | TRIKE | TRIKE-2 | encaps | 1.650452 | 1.645417 | 90 |
+| kem-36 | TRIKE | TRIKE-2 | end_to_end | 105.725435 | 105.663459 | 90 |
+| kem-36 | TRIKE | TRIKE-2 | keygen | 5.543003 | 5.501709 | 90 |
+| kem-36 | TRIKE | TRIKE-5 | decaps | 238.800800 | 238.985521 | 90 |
+| kem-36 | TRIKE | TRIKE-5 | encaps | 5.138485 | 5.181333 | 90 |
+| kem-36 | TRIKE | TRIKE-5 | end_to_end | 270.295887 | 270.414437 | 90 |
+| kem-36 | TRIKE | TRIKE-5 | keygen | 26.356602 | 26.703771 | 90 |
+| kem-36 | TRIKE | TRIKE-7 | decaps | 1179.379408 | 1179.626147 | 90 |
+| kem-36 | TRIKE | TRIKE-7 | encaps | 8.329030 | 8.348042 | 90 |
+| kem-36 | TRIKE | TRIKE-7 | end_to_end | 1222.387272 | 1222.641001 | 90 |
+| kem-36 | TRIKE | TRIKE-7 | keygen | 34.678835 | 34.676959 | 90 |
+| kem-36 | TRIKE | TRIKE-9 | decaps | 2046.809769 | 2047.154709 | 90 |
+| kem-36 | TRIKE | TRIKE-9 | encaps | 15.930870 | 15.869897 | 90 |
+| kem-36 | TRIKE | TRIKE-9 | end_to_end | 2147.114146 | 2147.551627 | 90 |
+| kem-36 | TRIKE | TRIKE-9 | keygen | 84.373507 | 84.391813 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-128 | decaps | 2.149231 | 2.148042 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-128 | encaps | 1.001128 | 1.001125 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-128 | end_to_end | 3.781905 | 3.779146 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-128 | keygen | 0.631546 | 0.629187 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-256 | decaps | 7.267649 | 7.265271 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-256 | encaps | 4.272759 | 4.271562 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-256 | end_to_end | 13.777818 | 13.765896 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-256 | keygen | 2.237410 | 2.226750 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-384 | decaps | 19.816081 | 19.805937 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-384 | encaps | 11.203214 | 11.195979 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-384 | end_to_end | 36.808592 | 36.794249 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-384 | keygen | 5.789297 | 5.785042 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-512 | decaps | 40.236223 | 40.354292 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-512 | encaps | 24.769620 | 24.858584 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-512 | end_to_end | 78.013227 | 78.337875 | 90 |
+| kem-37 | TriQ-KEM | TriQ-KEM-512 | keygen | 13.007384 | 13.102417 | 90 |
 
 ## kex
 
-| 候选 | 算法 | 参数 | 操作 | 均值 ms | 中位数 ms | 均值 cycles（估算） | 中位数 cycles（估算） | N |
-|---|---|---|---|---:|---:|---:|---:|---:|
-| kex-01 | ADKEX | ADKEX-128 | complete_protocol | 0.498615 | 0.496501 | 1096953 | 1092301 | 90 |
-| kex-01 | ADKEX | ADKEX-128 | derive_a | 0.103504 | 0.103833 | 227709 | 228433 | 90 |
-| kex-01 | ADKEX | ADKEX-128 | derive_b | 0.000746 | 0.000750 | 1641 | 1650 | 90 |
-| kex-01 | ADKEX | ADKEX-128 | end_to_end | 0.986545 | 0.982354 | 2170399 | 2161179 | 90 |
-| kex-01 | ADKEX | ADKEX-128 | init_a | 0.000441 | 0.000417 | 970 | 917 | 90 |
-| kex-01 | ADKEX | ADKEX-128 | init_b | 0.063505 | 0.062583 | 139710 | 137683 | 90 |
-| kex-01 | ADKEX | ADKEX-128 | pass_1 | 0.138195 | 0.138125 | 304029 | 303875 | 90 |
-| kex-01 | ADKEX | ADKEX-128 | pass_2 | 0.181540 | 0.179875 | 399388 | 395725 | 90 |
-| kex-01 | ADKEX | ADKEX-256 | complete_protocol | 1.250262 | 1.244563 | 2750575 | 2738038 | 90 |
-| kex-01 | ADKEX | ADKEX-256 | derive_a | 0.244066 | 0.242521 | 536945 | 533546 | 90 |
-| kex-01 | ADKEX | ADKEX-256 | derive_b | 0.000759 | 0.000750 | 1670 | 1650 | 90 |
-| kex-01 | ADKEX | ADKEX-256 | end_to_end | 2.489116 | 2.477874 | 5476055 | 5451324 | 90 |
-| kex-01 | ADKEX | ADKEX-256 | init_a | 0.000425 | 0.000375 | 934 | 825 | 90 |
-| kex-01 | ADKEX | ADKEX-256 | init_b | 0.179536 | 0.177187 | 394979 | 389813 | 90 |
-| kex-01 | ADKEX | ADKEX-256 | pass_1 | 0.373682 | 0.371208 | 822099 | 816659 | 90 |
-| kex-01 | ADKEX | ADKEX-256 | pass_2 | 0.440387 | 0.437708 | 968852 | 962958 | 90 |
-| kex-01 | ADKEX | ADKEX-512 | complete_protocol | 3.352694 | 3.348645 | 7375927 | 7367020 | 90 |
-| kex-01 | ADKEX | ADKEX-512 | derive_a | 0.665616 | 0.663292 | 1464356 | 1459241 | 90 |
-| kex-01 | ADKEX | ADKEX-512 | derive_b | 0.002110 | 0.002084 | 4641 | 4585 | 90 |
-| kex-01 | ADKEX | ADKEX-512 | end_to_end | 6.692202 | 6.684063 | 14722844 | 14704939 | 90 |
-| kex-01 | ADKEX | ADKEX-512 | init_a | 0.000458 | 0.000417 | 1008 | 917 | 90 |
-| kex-01 | ADKEX | ADKEX-512 | init_b | 0.481749 | 0.479333 | 1059848 | 1054533 | 90 |
-| kex-01 | ADKEX | ADKEX-512 | pass_1 | 1.003226 | 1.001416 | 2207097 | 2203116 | 90 |
-| kex-01 | ADKEX | ADKEX-512 | pass_2 | 1.186349 | 1.184001 | 2609967 | 2604801 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-128 | complete_protocol | 10.591399 | 10.588833 | 23301078 | 23295433 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-128 | derive_a | 3.995512 | 3.988750 | 8790126 | 8775250 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-128 | derive_b | 0.828987 | 0.826250 | 1823772 | 1817751 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-128 | end_to_end | 21.168016 | 21.163751 | 46569636 | 46560251 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-128 | init_a | 0.409644 | 0.402625 | 901218 | 885775 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-128 | init_b | 0.406810 | 0.399417 | 894982 | 878716 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-128 | pass_1 | 1.234326 | 1.228813 | 2715517 | 2703388 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-128 | pass_2 | 3.701337 | 3.694604 | 8142942 | 8128129 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-256 | complete_protocol | 39.174236 | 39.118729 | 86183320 | 86061204 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-256 | derive_a | 12.424102 | 12.408146 | 27333024 | 27297921 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-256 | derive_b | 2.594047 | 2.601438 | 5706903 | 5723164 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-256 | end_to_end | 78.331711 | 78.218479 | 172329764 | 172080653 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-256 | init_a | 1.913882 | 1.913917 | 4210541 | 4210617 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-256 | init_b | 1.895904 | 1.892874 | 4170988 | 4164324 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-256 | pass_1 | 5.733821 | 5.720124 | 12614406 | 12584274 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-256 | pass_2 | 14.595719 | 14.550542 | 32110583 | 32011192 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-384 | complete_protocol | 114.594283 | 114.373937 | 252107423 | 251622663 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-384 | derive_a | 37.796178 | 37.659104 | 83151592 | 82850029 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-384 | derive_b | 10.112805 | 10.039250 | 22248170 | 22086350 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-384 | end_to_end | 229.170330 | 228.730229 | 504174727 | 503206504 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-384 | init_a | 5.233280 | 5.252645 | 11513215 | 11555820 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-384 | init_b | 5.172141 | 5.202979 | 11378710 | 11446554 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-384 | pass_1 | 15.783619 | 15.787562 | 34723962 | 34732636 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-384 | pass_2 | 40.478025 | 40.465834 | 89051655 | 89024834 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-512 | complete_protocol | 227.288919 | 227.862104 | 500035622 | 501296629 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-512 | derive_a | 69.596601 | 69.793437 | 153112522 | 153545563 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-512 | derive_b | 16.124886 | 16.116563 | 35474748 | 35456438 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-512 | end_to_end | 454.560065 | 455.707458 | 1000032142 | 1002556408 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-512 | init_a | 11.606700 | 11.559104 | 25534739 | 25430029 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-512 | init_b | 11.483223 | 11.490875 | 25263090 | 25279924 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-512 | pass_1 | 34.513804 | 34.407876 | 75930368 | 75697326 | 90 |
-| kex-09 | TriQ-KEX | TriQ-KEX-512 | pass_2 | 83.945933 | 84.321979 | 184681052 | 185508353 | 90 |
+| 候选 | 算法 | 参数 | 操作 | 均值 ms | 中位数 ms | N |
+|---|---|---|---|---:|---:|---:|
+| kex-01 | ADKEX | ADKEX-128 | complete_protocol | 0.498615 | 0.496501 | 90 |
+| kex-01 | ADKEX | ADKEX-128 | derive_a | 0.103504 | 0.103833 | 90 |
+| kex-01 | ADKEX | ADKEX-128 | derive_b | 0.000746 | 0.000750 | 90 |
+| kex-01 | ADKEX | ADKEX-128 | end_to_end | 0.986545 | 0.982354 | 90 |
+| kex-01 | ADKEX | ADKEX-128 | init_a | 0.000441 | 0.000417 | 90 |
+| kex-01 | ADKEX | ADKEX-128 | init_b | 0.063505 | 0.062583 | 90 |
+| kex-01 | ADKEX | ADKEX-128 | pass_1 | 0.138195 | 0.138125 | 90 |
+| kex-01 | ADKEX | ADKEX-128 | pass_2 | 0.181540 | 0.179875 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | complete_protocol | 1.250262 | 1.244563 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | derive_a | 0.244066 | 0.242521 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | derive_b | 0.000759 | 0.000750 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | end_to_end | 2.489116 | 2.477874 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | init_a | 0.000425 | 0.000375 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | init_b | 0.179536 | 0.177187 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | pass_1 | 0.373682 | 0.371208 | 90 |
+| kex-01 | ADKEX | ADKEX-256 | pass_2 | 0.440387 | 0.437708 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | complete_protocol | 3.352694 | 3.348645 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | derive_a | 0.665616 | 0.663292 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | derive_b | 0.002110 | 0.002084 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | end_to_end | 6.692202 | 6.684063 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | init_a | 0.000458 | 0.000417 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | init_b | 0.481749 | 0.479333 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | pass_1 | 1.003226 | 1.001416 | 90 |
+| kex-01 | ADKEX | ADKEX-512 | pass_2 | 1.186349 | 1.184001 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | complete_protocol | 10.591399 | 10.588833 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | derive_a | 3.995512 | 3.988750 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | derive_b | 0.828987 | 0.826250 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | end_to_end | 21.168016 | 21.163751 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | init_a | 0.409644 | 0.402625 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | init_b | 0.406810 | 0.399417 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | pass_1 | 1.234326 | 1.228813 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-128 | pass_2 | 3.701337 | 3.694604 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | complete_protocol | 39.174236 | 39.118729 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | derive_a | 12.424102 | 12.408146 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | derive_b | 2.594047 | 2.601438 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | end_to_end | 78.331711 | 78.218479 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | init_a | 1.913882 | 1.913917 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | init_b | 1.895904 | 1.892874 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | pass_1 | 5.733821 | 5.720124 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-256 | pass_2 | 14.595719 | 14.550542 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | complete_protocol | 114.594283 | 114.373937 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | derive_a | 37.796178 | 37.659104 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | derive_b | 10.112805 | 10.039250 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | end_to_end | 229.170330 | 228.730229 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | init_a | 5.233280 | 5.252645 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | init_b | 5.172141 | 5.202979 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | pass_1 | 15.783619 | 15.787562 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-384 | pass_2 | 40.478025 | 40.465834 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | complete_protocol | 227.288919 | 227.862104 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | derive_a | 69.596601 | 69.793437 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | derive_b | 16.124886 | 16.116563 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | end_to_end | 454.560065 | 455.707458 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | init_a | 11.606700 | 11.559104 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | init_b | 11.483223 | 11.490875 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | pass_1 | 34.513804 | 34.407876 | 90 |
+| kex-09 | TriQ-KEX | TriQ-KEX-512 | pass_2 | 83.945933 | 84.321979 | 90 |
 
 ## sign
 
-| 候选 | 算法 | 参数 | 操作 | 均值 ms | 中位数 ms | 均值 cycles（估算） | 中位数 cycles（估算） | N |
-|---|---|---|---|---:|---:|---:|---:|---:|
-| sign-01 | Aigis-Sig+ | Aigis-sig1 | end_to_end | 1.077193 | 0.891104 | 2369825 | 1960430 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig1 | keygen | 0.155921 | 0.156542 | 343027 | 344392 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig1 | sign | 0.775388 | 0.591188 | 1705853 | 1300614 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig1 | verify | 0.145884 | 0.146625 | 320946 | 322575 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig2 | end_to_end | 2.160982 | 2.076978 | 4754160 | 4569352 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig2 | keygen | 0.449467 | 0.447145 | 988826 | 983720 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig2 | sign | 1.258482 | 1.181021 | 2768660 | 2598245 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig2 | verify | 0.453033 | 0.451728 | 996673 | 993803 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig3 | end_to_end | 7.254622 | 6.386584 | 15960169 | 14050484 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig3 | keygen | 1.429816 | 1.415895 | 3145596 | 3114970 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig3 | sign | 4.289330 | 3.363187 | 9436526 | 7399013 | 90 |
-| sign-01 | Aigis-Sig+ | Aigis-sig3 | verify | 1.535476 | 1.526875 | 3378047 | 3359125 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-128 | end_to_end | 1.492701 | 1.402521 | 3283942 | 3085546 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-128 | keygen | 0.345721 | 0.347291 | 760587 | 764041 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-128 | sign | 0.797623 | 0.695063 | 1754771 | 1529138 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-128 | verify | 0.349357 | 0.349708 | 768584 | 769359 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-256 | end_to_end | 4.553596 | 4.318771 | 10017911 | 9501295 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-256 | keygen | 1.237887 | 1.252375 | 2723350 | 2755225 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-256 | sign | 2.086670 | 1.865646 | 4590675 | 4104421 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-256 | verify | 1.229039 | 1.243583 | 2703886 | 2735883 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-384 | end_to_end | 4.443696 | 4.236396 | 9776131 | 9320071 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-384 | keygen | 1.001007 | 0.982729 | 2202216 | 2162005 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-384 | sign | 2.472479 | 2.310771 | 5439454 | 5083695 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-384 | verify | 0.970209 | 0.955396 | 2134460 | 2101870 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-512 | end_to_end | 6.615580 | 6.258979 | 14554275 | 13769754 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-512 | keygen | 1.573143 | 1.596479 | 3460916 | 3512254 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-512 | sign | 3.507666 | 3.196000 | 7716866 | 7031200 | 90 |
-| sign-06 | COMPASS-SIG | COMPASS-SIG-512 | verify | 1.534770 | 1.560917 | 3376494 | 3434016 | 90 |
+| 候选 | 算法 | 参数 | 操作 | 均值 ms | 中位数 ms | N |
+|---|---|---|---|---:|---:|---:|
+| sign-01 | Aigis-Sig+ | Aigis-sig1 | end_to_end | 1.077193 | 0.891104 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig1 | keygen | 0.155921 | 0.156542 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig1 | sign | 0.775388 | 0.591188 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig1 | verify | 0.145884 | 0.146625 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig2 | end_to_end | 2.160982 | 2.076978 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig2 | keygen | 0.449467 | 0.447145 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig2 | sign | 1.258482 | 1.181021 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig2 | verify | 0.453033 | 0.451728 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig3 | end_to_end | 7.254622 | 6.386584 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig3 | keygen | 1.429816 | 1.415895 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig3 | sign | 4.289330 | 3.363187 | 90 |
+| sign-01 | Aigis-Sig+ | Aigis-sig3 | verify | 1.535476 | 1.526875 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-128 | end_to_end | 1.492701 | 1.402521 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-128 | keygen | 0.345721 | 0.347291 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-128 | sign | 0.797623 | 0.695063 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-128 | verify | 0.349357 | 0.349708 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-256 | end_to_end | 4.553596 | 4.318771 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-256 | keygen | 1.237887 | 1.252375 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-256 | sign | 2.086670 | 1.865646 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-256 | verify | 1.229039 | 1.243583 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-384 | end_to_end | 4.443696 | 4.236396 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-384 | keygen | 1.001007 | 0.982729 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-384 | sign | 2.472479 | 2.310771 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-384 | verify | 0.970209 | 0.955396 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-512 | end_to_end | 6.615580 | 6.258979 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-512 | keygen | 1.573143 | 1.596479 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-512 | sign | 3.507666 | 3.196000 | 90 |
+| sign-06 | COMPASS-SIG | COMPASS-SIG-512 | verify | 1.534770 | 1.560917 | 90 |
