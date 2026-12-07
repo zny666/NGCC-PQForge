@@ -13,6 +13,7 @@
 #include <stdint.h>
 
 extern void pqf_loong_mulacc(int32_t *t, const int16_t *a, const int16_t *b, int n);
+extern void pqf_loong_fold(int16_t *c, const int32_t *t, int n);
 #include <stddef.h>
 
 #include "params.h"
@@ -280,7 +281,7 @@ static void poly_mul(const int16_t *a, const int16_t *b, int16_t *c) {
     for (int i = 0; i < 2 * N; i++) t[i] = 0;
     /* RVV widening schoolbook accumulate (asm/poly.S). */
     pqf_loong_mulacc(t, a, b, N);
-    for (int i = 0; i < N; i++) c[i] = standard_mod(t[i] - t[i + N]);
+    pqf_loong_fold(c, t, N);
 }
 
 /**

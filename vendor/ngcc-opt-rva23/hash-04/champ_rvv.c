@@ -129,13 +129,22 @@ static void mulmod(u256 *r, const u256 *a, const u256 *b)
     pqf_champ_mulmod256(r->w, a->w, b->w);
 }
 
-/* r = a^(2^n) by n repeated squarings. */
-static void sqn(u256 *r, const u256 *a, int n)
-{
-    u256 t = *a;
-    int i;
-    for (i = 0; i < n; i++) mulmod(&t, &t, &t);
-    *r = t;
+/* Binary extended Euclid helpers (256-bit). Public hash inputs -> variable-time
+ * inversion is acceptable and far cheaper than constant-time Fermat. */
+static void shr1(u256 *x){
+    x->w[0] = (x->w[0] >> 1) | (x->w[1] << 63);
+    x->w[1] = (x->w[1] >> 1) | (x->w[2] << 63);
+    x->w[2] = (x->w[2] >> 1) | (x->w[3] << 63);
+    x->w[3] >>= 1;
+}
+static int is_one(const u256 *x){ return x->w[0] == 1 && (x->w[1] | x->w[2] | x->w[3]) == 0; }
+static void half_mod(u256 *x){
+    if (x->w[0] & 1){ uint64_t c = u256_add(x, x, &P); shr1(x); if (c) x->w[3] |= 1ULL << 63; }
+    else shr1(x);
+}
+static void sub_mod(u256 *r, const u256 *a, const u256 *b){
+    if (u256_gte(a, b)) u256_sub(r, a, b);
+    else { u256 pb; u256_sub(&pb, &P, b); u256_add(r, a, &pb); }
 }
 
 /* 2x2 matrix multiplication over F_p */
@@ -148,37 +157,20 @@ static void mat2x2_mul(u256 r[4], const u256 x[4], const u256 y[4])
     mulmod(&t0, &x[1], &y[2]); mulmod(&t1, &x[3], &y[3]); addmod(&r[3], &t0, &t1);
 }
 
-/* Modular inverse: r = a^(p-2) mod p, p-2 = (2^240-1)*2^16 + 0x72ED.
- * Addition chain: B = a^(2^240-1) from b16 = a^(2^16-1) plus 14 increments
- * of (B^2^16 * b16); then r = B^(2^16) * a^0x72ED. ~300 mulmod vs 458 for
- * LSB-first square-and-multiply over the 256-bit exponent. */
+/* Modular inverse via binary extended Euclid (variable-time; public hash
+ * inputs). ~512 shift/subtract iterations on 4 limbs vs ~300 full mulmods
+ * for Fermat — inversion dominates CHAMP-1024 (~82%), so this is the big win. */
 static void invmod(u256 *r, const u256 *a)
 {
-    u256 t, b2, b4, b8, b16, B, res, ap, acc;
-    uint64_t L = 0x72EDULL;
-    int i;
-
-    /* b16 = a^(2^16-1): chain 1->2->4->8->16 (15 squarings, 4 muls). */
-    mulmod(&t, a, a);            /* a^2 */
-    mulmod(&b2, &t, a);          /* a^3 */
-    sqn(&t, &b2, 2);  mulmod(&b4, &t, &b2);    /* a^15 */
-    sqn(&t, &b4, 4);  mulmod(&b8, &t, &b4);    /* a^255 */
-    sqn(&t, &b8, 8);  mulmod(&b16, &t, &b8);   /* a^65535 */
-
-    /* B = a^(2^240-1): 240 = 16*15, append 14 more 16-bit one-runs. */
-    B = b16;
-    for (i = 0; i < 14; i++) { sqn(&t, &B, 16); mulmod(&B, &t, &b16); }
-
-    /* res = B^(2^16) * a^L */
-    sqn(&res, &B, 16);
-    ap = *a;
-    acc = (u256){{1,0,0,0}};
-    for (i = 0; i < 16; i++) {
-        if (L & 1ULL) mulmod(&acc, &acc, &ap);
-        mulmod(&ap, &ap, &ap);
-        L >>= 1;
+    u256 u = *a, v = P, x1 = {{1,0,0,0}}, x2 = {{0,0,0,0}};
+    if (u256_is_zero(&u)) { *r = (u256){{0,0,0,0}}; return; }
+    while (!is_one(&u) && !is_one(&v)) {
+        while (!(u.w[0] & 1)) { shr1(&u); half_mod(&x1); }
+        while (!(v.w[0] & 1)) { shr1(&v); half_mod(&x2); }
+        if (u256_gte(&u, &v)) { u256_sub(&u, &u, &v); sub_mod(&x1, &x1, &x2); }
+        else { u256_sub(&v, &v, &u); sub_mod(&x2, &x2, &x1); }
     }
-    mulmod(r, &res, &acc);
+    *r = is_one(&u) ? x1 : x2;
 }
 
 /* -------------------------------------------------------------------------
