@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "kem-19",
+  "parameters": [
+    "Lore-SHAKE-L1",
+    "Lore-SHAKE-L2",
+    "Lore-SHAKE-L3",
+    "Lore-SHAKE-L4",
+    "Lore-SM3-L1",
+    "Lore-SM3-L2",
+    "Lore-SM3-L3",
+    "Lore-SM3-L4"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "Lore-SHAKE-L1": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Lore-SHAKE-L1_rvv.c",
+        "/drng.c": "drng_Lore-SHAKE-L1_rvv.c"
+      }
+    },
+    "Lore-SHAKE-L2": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Lore-SHAKE-L2_rvv.c",
+        "/drng.c": "drng_Lore-SHAKE-L2_rvv.c"
+      }
+    },
+    "Lore-SHAKE-L3": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Lore-SHAKE-L3_rvv.c",
+        "/drng.c": "drng_Lore-SHAKE-L3_rvv.c"
+      }
+    },
+    "Lore-SHAKE-L4": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Lore-SHAKE-L4_rvv.c",
+        "/drng.c": "drng_Lore-SHAKE-L4_rvv.c"
+      }
+    },
+    "Lore-SM3-L1": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Lore-SM3-L1_rvv.c",
+        "/drng.c": "drng_Lore-SM3-L1_rvv.c"
+      }
+    },
+    "Lore-SM3-L2": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Lore-SM3-L2_rvv.c",
+        "/drng.c": "drng_Lore-SM3-L2_rvv.c"
+      }
+    },
+    "Lore-SM3-L3": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Lore-SM3-L3_rvv.c",
+        "/drng.c": "drng_Lore-SM3-L3_rvv.c"
+      }
+    },
+    "Lore-SM3-L4": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Lore-SM3-L4_rvv.c",
+        "/drng.c": "drng_Lore-SM3-L4_rvv.c"
+      }
+    }
+  }
+}

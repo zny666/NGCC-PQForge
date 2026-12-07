@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "sign-03",
+  "parameters": [
+    "CEDRUSC-160f",
+    "CEDRUSC-160s",
+    "CEDRUSC-256f",
+    "CEDRUSC-256s",
+    "CEDRUSC-384f",
+    "CEDRUSC-384s",
+    "CEDRUSC-512f",
+    "CEDRUSC-512s"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "CEDRUSC-160f": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSC-160f_rvv.c",
+        "/drng.c": "drng_CEDRUSC-160f_rvv.c"
+      }
+    },
+    "CEDRUSC-160s": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSC-160s_rvv.c",
+        "/drng.c": "drng_CEDRUSC-160s_rvv.c"
+      }
+    },
+    "CEDRUSC-256f": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSC-256f_rvv.c",
+        "/drng.c": "drng_CEDRUSC-256f_rvv.c"
+      }
+    },
+    "CEDRUSC-256s": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSC-256s_rvv.c",
+        "/drng.c": "drng_CEDRUSC-256s_rvv.c"
+      }
+    },
+    "CEDRUSC-384f": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSC-384f_rvv.c",
+        "/drng.c": "drng_CEDRUSC-384f_rvv.c"
+      }
+    },
+    "CEDRUSC-384s": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSC-384s_rvv.c",
+        "/drng.c": "drng_CEDRUSC-384s_rvv.c"
+      }
+    },
+    "CEDRUSC-512f": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSC-512f_rvv.c",
+        "/drng.c": "drng_CEDRUSC-512f_rvv.c"
+      }
+    },
+    "CEDRUSC-512s": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_CEDRUSC-512s_rvv.c",
+        "/drng.c": "drng_CEDRUSC-512s_rvv.c"
+      }
+    }
+  }
+}

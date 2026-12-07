@@ -2,15 +2,15 @@
 
 [完整性能表](COMPARISON.md) · [完整 CSV](comparison.csv) · [参考性能表](../ngcc/rva23/COMPARISON.md)
 
-当前发布覆盖 38 个候选、152 个参数、597 行操作统计。每个参数保留当前采用实现的一套最终数据，均值、中位数与实际样本数均可在完整表中查看。
+当前发布覆盖 44 个候选、195 个参数、769 行操作统计。每个参数保留当前采用实现的一套最终数据，均值、中位数与实际样本数均可在完整表中查看。
 
 | 类别 | 已测候选 | 已测参数 |
 |---|---:|---:|
-| KEM | 19 | 91 |
-| 签名 | 5 | 22 |
+| KEM | 22 | 114 |
+| 签名 | 8 | 42 |
 | 哈希 | 11 | 27 |
 | 密钥交换 | 3 | 12 |
-| 合计 | 38 | 152 |
+| 合计 | 44 | 195 |
 
 各候选当前采用实现的达标情况与端到端加速范围如下（及格 2.5×、期望 3.5×；below_target 为诚实归档的实测正收益但未达 2.5×）。
 
@@ -56,4 +56,10 @@
 | kex-06 MAMBA-NIKE | 5/5 target | 6.16×/7.29×/6.13×/4.47×/4.91×（int64 Toom→uint16 模 2^16 单层 Toom，eval7/conv64/interp7 RVV，模逆元插值） |
 | sign-21 ReSolveD-ɑ | 4/8 达标 | 160f 6.86×/160s 17.19×/256f 12.52×/256s 24.62× target（AES PRG zvkned）；384/512 Rijndael-256/SHACAL2 非 AES 1.0× below_target |
 | kem-05 BIKE-MLThre | 3/3 target | 8.59×/17.60×/18.58×（gf2x 逐位→字级重构 + 双周期缓冲 RVV funnel 旋转内核 + 字级 Euclid 求逆，复杂度降 ~64×） |
+| sign-03 CEDRUS+C | 8/8 target | 3.99–4.51×（硬件 SM3 zvksh，WOTS 链/域分离/DRNG） |
+| kem-15 FLIT | 0/3 below_target | 1.43–1.84×（硬件 SM3 + RVV Montgomery NTT 蝶形 + zvbc clmul F₂ 解码；K3 短 lane 向量收益有限） |
+| sign-22 Rhyme | 0/8 below_target | 1.08–1.19×（硬件 SM3 + keygen 运行期素数 Barrett 去硬件除法；keygen 占 97.5%，剩余大整数 NTRU 求解固有昂贵） |
+| sign-20 QingLuan | 0/4 below_target | 1.58–2.36×（硬件 SM3；MPC 限制校验/域矩阵乘剩余，XOF 直接块压缩与 RVV 矩阵乘经测边际/不稳定已回退） |
+| kem-25 NEV | 0/12 below_target | 1.37–1.96×（硬件 SM3；Q=3329 最高，perf 核实剩余由平台 RNG 主导） |
+| kem-19 Lore | 0/8 below_target | SM3-L1 2.01×、L2–L4 1.35–1.44×；SHAKE 变体 ~1.0×（硬件 SM3 DRNG；perf 核实非 SM3 成本扁平无单一热点） |
 
