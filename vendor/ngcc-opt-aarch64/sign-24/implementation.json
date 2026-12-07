@@ -34,7 +34,9 @@
     "Sigurd-512": {
       "replace": {
         "src/Sigurd-512/auxfunc.c": "glue/Sigurd-512/auxfunc.c",
-        "src/Sigurd-512/drng.c": "glue/Sigurd-512/drng.c"
+        "src/Sigurd-512/drng.c": "glue/Sigurd-512/drng.c",
+        "src/Sigurd-512/sig_core.c": "glue/Sigurd-512/sig_core.c",
+        "src/Sigurd-512/rsencode.c": "glue/Sigurd-512/rsencode.c"
       },
       "add": [],
       "include_dirs": [],

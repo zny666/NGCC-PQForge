@@ -83,6 +83,19 @@ def main():
     def build(row):
         identity = row["id"]
         log = a.output / (identity + ".build.log")
+        # Skip candidates whose reference modules already exist in the module output
+        # (unless --rebuild forces a fresh compile). A full reference build must only
+        # fill missing baselines, never overwrite valid frozen ones with byte-different
+        # recompiles; baseline identity is anchored to the frozen source, not the binary.
+        if a.module_output and not a.rebuild:
+            existing = a.module_output / identity / "lib"
+            have = sorted(x.name for x in existing.glob("*.so")) if existing.is_dir() else []
+            want = [f"lib{p}.so" for p in selected[identity]] if a.selection else None
+            if have and (want is None or all(w in have for w in want)):
+                libs = [str(existing / n) for n in (want if want is not None else have)]
+                print(f"{identity}: skipped (existing modules={len(libs)})", flush=True)
+                return {"id": identity, "build_exit": 0, "libraries": libs,
+                        "log": str(log), "skipped": True}
         directory = candidate_workspace(a.source, a.work_dir, identity) if a.work_dir else a.source / identity
         targets = [f"lib/lib{parameter}.so" for parameter in selected[identity]] if a.selection else ["libs"]
         command = ["make", "-k", "-C", str(directory), *targets, f"-j{a.jobs}",

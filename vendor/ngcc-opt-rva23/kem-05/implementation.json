@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "kem-05",
+  "parameters": ["BIKE_v2_128", "BIKE_v2_256", "BIKE_v2_512"],
+  "assembly": ["asm/bike.S"],
+  "required_features": ["v"],
+  "default": { "replace": { "/ntl.c": "ntl_rvv.c" } }
+}

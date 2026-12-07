@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "id": "kem-25",
+  "parameters": [
+    "NEV_1024_1409_ICCS",
+    "NEV_1024_3329_ICCS",
+    "NEV_1024_769_C_ICCS",
+    "NEV_1024_769_ICCS",
+    "NEV_2048_1409_ICCS",
+    "NEV_2048_3329_ICCS",
+    "NEV_2048_769_C_ICCS",
+    "NEV_2048_769_ICCS",
+    "NEV_512_1409_ICCS",
+    "NEV_512_3329_ICCS",
+    "NEV_512_769_C_ICCS",
+    "NEV_512_769_ICCS"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "NEV_1024_1409_ICCS": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_1024_1409_ICCS_rvv.c",
+        "/drng.c": "drng_NEV_1024_1409_ICCS_rvv.c"
+      }
+    },
+    "NEV_1024_3329_ICCS": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_1024_3329_ICCS_rvv.c",
+        "/drng.c": "drng_NEV_1024_3329_ICCS_rvv.c"
+      }
+    },
+    "NEV_1024_769_C_ICCS": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_1024_769_C_ICCS_rvv.c",
+        "/drng.c": "drng_NEV_1024_769_C_ICCS_rvv.c"
+      }
+    },
+    "NEV_1024_769_ICCS": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_1024_769_ICCS_rvv.c",
+        "/drng.c": "drng_NEV_1024_769_ICCS_rvv.c"
+      }
+    },
+    "NEV_2048_1409_ICCS": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_2048_1409_ICCS_rvv.c",
+        "/drng.c": "drng_NEV_2048_1409_ICCS_rvv.c"
+      }
+    },
+    "NEV_2048_3329_ICCS": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_2048_3329_ICCS_rvv.c",
+        "/drng.c": "drng_NEV_2048_3329_ICCS_rvv.c"
+      }
+    },
+    "NEV_2048_769_C_ICCS": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_2048_769_C_ICCS_rvv.c",
+        "/drng.c": "drng_NEV_2048_769_C_ICCS_rvv.c"
+      }
+    },
+    "NEV_2048_769_ICCS": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_2048_769_ICCS_rvv.c",
+        "/drng.c": "drng_NEV_2048_769_ICCS_rvv.c"
+      }
+    },
+    "NEV_512_1409_ICCS": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_512_1409_ICCS_rvv.c",
+        "/drng.c": "drng_NEV_512_1409_ICCS_rvv.c"
+      }
+    },
+    "NEV_512_3329_ICCS": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_512_3329_ICCS_rvv.c",
+        "/drng.c": "drng_NEV_512_3329_ICCS_rvv.c"
+      }
+    },
+    "NEV_512_769_C_ICCS": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_512_769_C_ICCS_rvv.c",
+        "/drng.c": "drng_NEV_512_769_C_ICCS_rvv.c"
+      }
+    },
+    "NEV_512_769_ICCS": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_NEV_512_769_ICCS_rvv.c",
+        "/drng.c": "drng_NEV_512_769_ICCS_rvv.c"
+      }
+    }
+  }
+}

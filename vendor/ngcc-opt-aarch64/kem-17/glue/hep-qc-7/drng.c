@@ -6,6 +6,7 @@ _Static_assert(sizeof(DRNG_ctx) == 165, "DRNG state ABI");
 _Static_assert(offsetof(DRNG_ctx, V) == 0, "DRNG V ABI");
 _Static_assert(offsetof(DRNG_ctx, C) == 55, "DRNG C ABI");
 _Static_assert(offsetof(DRNG_ctx, reseed_counter) == 110, "DRNG counter ABI");
+#include "../../xof_prefix.h"
 #include "../../../_shared/sm3/xof.h"
 #include "../../../_shared/sm3/drng_batch.h"
 #include "../../../_shared/sm3/drng_helpers.inc"

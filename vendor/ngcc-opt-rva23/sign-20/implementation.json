@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "sign-20",
+  "parameters": [
+    "QingLuan-128",
+    "QingLuan-256",
+    "QingLuan-384",
+    "QingLuan-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "QingLuan-128": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_QingLuan-128_rvv.c",
+        "/drng.c": "drng_QingLuan-128_rvv.c"
+      }
+    },
+    "QingLuan-256": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_QingLuan-256_rvv.c",
+        "/drng.c": "drng_QingLuan-256_rvv.c"
+      }
+    },
+    "QingLuan-384": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_QingLuan-384_rvv.c",
+        "/drng.c": "drng_QingLuan-384_rvv.c"
+      }
+    },
+    "QingLuan-512": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_QingLuan-512_rvv.c",
+        "/drng.c": "drng_QingLuan-512_rvv.c"
+      }
+    }
+  }
+}

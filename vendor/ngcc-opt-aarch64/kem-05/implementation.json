@@ -25,6 +25,7 @@
     },
     "BIKE_v2_256": {
       "replace": {
+        "src/BIKE_v2_256/decode_ml.c": "poly/decode_ml.c",
         "src/BIKE_v2_256/auxfunc.c": "glue/BIKE_v2_256/auxfunc.c",
         "src/BIKE_v2_256/kat/drng.c": "glue/BIKE_v2_256/drng.c",
         "src/BIKE_v2_256/ntl.c": "glue/BIKE_v2_256/ntl.c"
@@ -35,6 +36,7 @@
     },
     "BIKE_v2_512": {
       "replace": {
+        "src/BIKE_v2_512/decode_ml.c": "poly/decode_ml.c",
         "src/BIKE_v2_512/auxfunc.c": "glue/BIKE_v2_512/auxfunc.c",
         "src/BIKE_v2_512/kat/drng.c": "glue/BIKE_v2_512/drng.c",
         "src/BIKE_v2_512/ntl.c": "glue/BIKE_v2_512/ntl.c"
