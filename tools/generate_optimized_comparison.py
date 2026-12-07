@@ -46,6 +46,9 @@ def render(directory):
             writer = csv.DictWriter(handle, fields, lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
+        print(f"{directory / 'comparison.csv'}: {len(candidates)} candidates, "
+              f"{len(parameters)} parameters, {len(rows)} rows")
+        return
     lines = [
         f"# {title} 优化完整性能表", "",
         "[完整 CSV](comparison.csv) · [环境与验证说明](README.md)", "",

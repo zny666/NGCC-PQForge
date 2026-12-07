@@ -9,7 +9,9 @@
   "assembly": [
     "asm/dot4.S",
     "asm/dot4_256.S",
-    "asm/dot4_512.S"
+    "asm/dot4_512.S",
+    "asm/sm3.S",
+    "asm/sm3_8.S"
   ],
   "overrides": {
     "TSUOV_128": {
@@ -19,13 +21,21 @@
     },
     "TSUOV_256": {
       "replace": {
-        "tsuov_core.c": "glue/TSUOV_256/tsuov_core.c"
+        "tsuov_core.c": "glue/TSUOV_256/tsuov_core.c",
+        "auxfunc.c": "glue/TSUOV_256/auxfunc.c",
+        "drng.c": "glue/TSUOV_256/drng.c"
       }
     },
     "TSUOV_512": {
       "replace": {
-        "tsuov_core.c": "glue/TSUOV_512/tsuov_core.c"
+        "tsuov_core.c": "glue/TSUOV_512/tsuov_core.c",
+        "auxfunc.c": "glue/TSUOV_512/auxfunc.c",
+        "drng.c": "glue/TSUOV_512/drng.c"
       }
     }
-  }
+  },
+  "required_features": [
+    "FEAT_SHA3",
+    "FEAT_DotProd"
+  ]
 }

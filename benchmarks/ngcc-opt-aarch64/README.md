@@ -2,7 +2,7 @@
 
 [English](README-en.md)
 
-[完整性能表](COMPARISON.md) · [完整 CSV](comparison.csv) · [结果汇总](SUMMARY.md) · [算法优化说明](evidence/) · [采用源码](../../vendor/ngcc-opt-aarch64/)
+[完整 CSV](comparison.csv) · [算法优化说明](evidence/) · [采用源码](../../vendor/ngcc-opt-aarch64/)
 
 性能表收录 116 个候选、572 个参数、2252 行操作统计，每个参数展示当前采用实现的最终测量结果。CSV 保存均值、中位数、P95、标准差、最小值、最大值和样本数，耗时单位为 µs。
 

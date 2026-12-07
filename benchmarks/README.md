@@ -24,7 +24,7 @@ benchmarks/
 |---|---|---|
 | 全部 119 个候选的 AArch64 参考结果 | [对比表](ngcc/aarch64/COMPARISON.md) · [CSV](ngcc/aarch64/comparison.csv) | [vendor/ngcc](../vendor/ngcc/) |
 | 全部 119 个候选的 RISC-V（K3）参考结果 | [对比表](ngcc/rva23/COMPARISON.md) · [CSV](ngcc/rva23/comparison.csv) | [vendor/ngcc](../vendor/ngcc/) |
-| AArch64 优化实测结果 | [完整表](ngcc-opt-aarch64/COMPARISON.md) · [CSV](ngcc-opt-aarch64/comparison.csv) · [说明](ngcc-opt-aarch64/README.md) | [vendor/ngcc-opt-aarch64](../vendor/ngcc-opt-aarch64/) |
+| AArch64 优化实测结果 | [CSV](ngcc-opt-aarch64/comparison.csv) · [说明](ngcc-opt-aarch64/README.md) | [vendor/ngcc-opt-aarch64](../vendor/ngcc-opt-aarch64/) |
 | x86_64 优化状态 | [说明](ngcc-opt-x86_64/README.md) | [vendor/ngcc-opt-x86_64](../vendor/ngcc-opt-x86_64/) |
 | RVA23 优化实测结果 | [完整表](ngcc-opt-rva23/COMPARISON.md) · [CSV](ngcc-opt-rva23/comparison.csv) · [说明](ngcc-opt-rva23/README.md) | [vendor/ngcc-opt-rva23](../vendor/ngcc-opt-rva23/) |
 | 原始样本与测量证据 | AArch64：[数据说明](data/aarch64/README.md) · [JSON](data/aarch64/performance.json) · [数据质量](data/aarch64/data-quality.md)；K3：[JSON](data/rva23/performance.json) · [数据质量](data/rva23/data-quality.md) | — |
