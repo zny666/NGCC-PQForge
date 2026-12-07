@@ -86,6 +86,35 @@ static void xor_packed_rotation(uint8_t res[R_SIZE],
 static void xor_ring_rotation(uint64_t res[R_WORDS],
                               const uint64_t p[R_WORDS], uint32_t shift)
 {
+#if defined(BIKE_SECURITY_256) || defined(BIKE_SECURITY_512)
+    shift %= R_BITS;
+    if (!shift) {
+        for (size_t i = 0; i < R_WORDS; ++i) res[i] ^= p[i];
+        return;
+    }
+    /* Two contiguous, public-size spans and one word crossing the ring seam.
+     * Interior windows need no zero-extension or range branches. */
+    const size_t seam = shift / 64;
+    size_t source = (R_BITS - shift) / 64;
+    unsigned offset = (R_BITS - shift) % 64;
+    if (offset)
+        for (size_t i = 0; i < seam; ++i, ++source)
+            res[i] ^= (p[source] >> offset) | (p[source + 1] << (64 - offset));
+    else
+        for (size_t i = 0; i < seam; ++i, ++source)
+            res[i] ^= p[source];
+    res[seam] ^= rotated_word(p, shift, seam);
+    source = (64 * (seam + 1) - shift) / 64;
+    offset = (64 - shift % 64) % 64;
+    if (offset) {
+        for (size_t i = seam + 1; i < R_WORDS; ++i, ++source)
+            res[i] ^= (p[source] >> offset) | (p[source + 1] << (64 - offset));
+    } else {
+        for (size_t i = seam + 1; i < R_WORDS; ++i, ++source)
+            res[i] ^= p[source];
+    }
+    res[R_WORDS - 1] &= (UINT64_C(1) << (R_BITS % 64U)) - 1;
+#else
     size_t word = 0;
     shift %= R_BITS;
     for (; word + 2 <= R_WORDS; word += 2)
@@ -100,6 +129,7 @@ static void xor_ring_rotation(uint64_t res[R_WORDS],
     if (word < R_WORDS)
         res[word] ^= rotated_word(p, shift, word);
     res[R_WORDS - 1] &= (UINT64_C(1) << (R_BITS % 64U)) - 1;
+#endif
 }
 
 static int ring_overlap(const void *a, const void *b)
@@ -206,6 +236,34 @@ static void poly_xor_shift(OUT uint64_t dest[POLY_WORDS],
     const uint32_t word_shift = shift / WORD_BITS;
     const uint32_t bit_shift = shift % WORD_BITS;
 
+#if defined(BIKE_SECURITY_256) || defined(BIKE_SECURITY_512)
+    /* src_degree + shift <= R_BITS in the Euclidean step. All interior
+     * destination words are therefore valid; only the final carry can
+     * leave the allocation. Combine adjacent shifted words before storing. */
+    const size_t last = (size_t)src_degree / WORD_BITS;
+    size_t i = 0;
+    if (!bit_shift) {
+        for (; i + 2 <= last + 1; i += 2)
+            vst1q_u64(dest + word_shift + i,
+                      veorq_u64(vld1q_u64(dest + word_shift + i), vld1q_u64(src + i)));
+        if (i <= last) dest[word_shift + i] ^= src[i];
+    } else {
+        dest[word_shift] ^= src[0] << bit_shift;
+        i = 1;
+        const int64x2_t left = vdupq_n_s64(bit_shift);
+        const int64x2_t right = vdupq_n_s64(-(int)(WORD_BITS - bit_shift));
+        for (; i + 2 <= last + 1; i += 2) {
+            uint64x2_t window = vorrq_u64(vshlq_u64(vld1q_u64(src + i), left),
+                                          vshlq_u64(vld1q_u64(src + i - 1), right));
+            vst1q_u64(dest + word_shift + i,
+                      veorq_u64(vld1q_u64(dest + word_shift + i), window));
+        }
+        if (i <= last)
+            dest[word_shift + i] ^= (src[i] << bit_shift) | (src[i-1] >> (WORD_BITS-bit_shift));
+        if (word_shift + last + 1 < POLY_WORDS)
+            dest[word_shift + last + 1] ^= src[last] >> (WORD_BITS-bit_shift);
+    }
+#else
     for (int32_t i = src_degree / (int32_t)WORD_BITS; i >= 0; i--)
     {
         const uint64_t word = src[i];
@@ -225,6 +283,7 @@ static void poly_xor_shift(OUT uint64_t dest[POLY_WORDS],
             dest[i + word_shift + 1U] ^= word >> (WORD_BITS - bit_shift);
         }
     }
+#endif
 
     poly_mask(dest);
 }
@@ -258,6 +317,9 @@ void ntl_mod_inv(OUT uint8_t res_bin[R_SIZE],
 
     int32_t deg_u = poly_degree(u, (int32_t)R_BITS);
     int32_t deg_v = (int32_t)R_BITS;
+#if defined(BIKE_SECURITY_256) || defined(BIKE_SECURITY_512)
+    int32_t bound_g1 = 0, bound_g2 = -1;
+#endif
     /* v is unchanged between swaps; subtraction cannot increase deg(u).
      * A nonzero degree-zero GF(2) polynomial is exactly one. */
     while (deg_u != 0)
@@ -279,11 +341,32 @@ void ntl_mod_inv(OUT uint8_t res_bin[R_SIZE],
             const int32_t degree = deg_u;
             deg_u = deg_v;
             deg_v = degree;
+#if defined(BIKE_SECURITY_256) || defined(BIKE_SECURITY_512)
+            const int32_t bound = bound_g1;
+            bound_g1 = bound_g2;
+            bound_g2 = bound;
+#endif
         }
 
         const uint32_t shift = (uint32_t)(deg_u - deg_v);
         poly_xor_shift(u, v, shift, deg_v);
+#if defined(BIKE_SECURITY_256) || defined(BIKE_SECURITY_512)
+        /* Euclidean coefficients start sparse in degree, not in support.
+         * Keep an upper bound and avoid scanning the untouched high words.
+         * General ring reduction remains available if the bound wraps. */
+        if (bound_g2 >= 0) {
+            int32_t next = bound_g2 + (int32_t)shift;
+            if (next < (int32_t)R_BITS)
+                poly_xor_shift(g1, g2, shift, bound_g2);
+            else {
+                xor_ring_rotation(g1, g2, shift);
+                next = (int32_t)R_BITS - 1;
+            }
+            if (next > bound_g1) bound_g1 = next;
+        }
+#else
         xor_ring_rotation(g1, g2, shift);
+#endif
         deg_u = poly_degree(u, deg_u);
     }
 
@@ -321,6 +404,9 @@ void ntl_mod_mul(OUT uint8_t res_bin[R_SIZE],
         return;
     }
     uint64_t packed[R_WORDS], support[R_WORDS];
+#if defined(BIKE_SECURITY_256) || defined(BIKE_SECURITY_512)
+    uint64_t accumulator[R_WORDS] = {0};
+#endif
     ring_from_bytes(packed, poly);
     ring_from_bytes(support, sparse);
     for (size_t word = 0; word < R_WORDS; ++word)
@@ -329,11 +415,18 @@ void ntl_mod_mul(OUT uint8_t res_bin[R_SIZE],
         while (bits)
         {
             const unsigned bit = (unsigned)__builtin_ctzll(bits);
+#if defined(BIKE_SECURITY_256) || defined(BIKE_SECURITY_512)
+            xor_ring_rotation(accumulator, packed, (uint32_t)(64 * word + bit));
+#else
             xor_packed_rotation(res_bin, packed, (uint32_t)(64 * word + bit));
+#endif
             bits &= bits - 1;
         }
     }
 
+#if defined(BIKE_SECURITY_256) || defined(BIKE_SECURITY_512)
+    memcpy(res_bin, accumulator, R_SIZE);
+#endif
     mask_unused_bits(res_bin);
 }
 

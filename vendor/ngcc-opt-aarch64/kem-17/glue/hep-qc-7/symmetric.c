@@ -128,7 +128,8 @@ static void xof_proc(uint64_t *ctx, uint8_t *h, size_t outlen) {
         memcpy(ctx, staged, state_bytes);
     } else {
         pseudoXOF((unsigned long long)outlen * 8ULL, aux, sizeof(aux) * 8ULL, (unsigned char *)h);
-        pseudoXOF(CTX_LEN * 8, aux, sizeof(aux) * 8, (unsigned char *)ctx);
+        /* The long output already contains the complete state prefix. */
+        memmove(ctx, h, CTX_LEN);
     }
 }
 

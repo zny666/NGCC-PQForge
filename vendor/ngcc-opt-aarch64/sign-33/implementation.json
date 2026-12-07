@@ -3,7 +3,7 @@
   "id": "sign-33",
   "parameters": ["vdoo_128", "vdoo_256", "vdoo_512"],
   "assembly": ["asm/binary_field.S", "asm/matrix.S"],
-  "required_features": ["AdvSIMD"],
+  "required_features": ["AdvSIMD", "FEAT_SHA3"],
   "default": {
     "replace": {
       "parallel_matrix_op.c": "parallel_matrix_asm.c",

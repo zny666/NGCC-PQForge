@@ -15,6 +15,10 @@ void pqf_vdoo_madd_unpacked16(uint8_t *, const uint8_t *, const uint8_t *, size_
 void pqf_vdoo_scale_unpacked16(uint8_t *, const uint8_t *, const uint8_t *, size_t);
 void pqf_vdoo_reduce(uint8_t *, const uint8_t *const *, const uint8_t *, size_t, size_t);
 void pqf_vdoo_reduce64(uint8_t *, const uint8_t *, size_t, const uint8_t *, size_t, size_t);
+/* Four disjoint outputs; tables[k][lane][32]. Processes complete 32-byte
+ * tiles. Caller handles the remaining bytes with the single-output leaf. */
+void pqf_vdoo_reduce4(uint8_t *const *, const uint8_t *const *,
+                      const uint8_t *, size_t, size_t);
 
 static inline void pqf_vdoo_madd16(uint8_t *d, const uint8_t *s, uint8_t b, unsigned n)
 {
