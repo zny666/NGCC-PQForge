@@ -4,13 +4,14 @@
 
 ## 优化方法
 
-- BAG-Loong 为格基 KEM（4 参数，与 kem-18 Loong 不同候选）。perf：BAG-Loong-128 sm3_bit_compress 占 72%。
-- **硬件 SM3**（`asm/sm3.S`，zvksh）：替换 auxfunc/drng 的 sm3_bit_compress。
-- 完整 KAT 通过（4 参数）。128 约 2.63×（pass），256/384/512 约 1.67–1.89×（below_target，大参数 SM3 占比降）。
+- BAG-Loong 为秩基码 KEM（4 参数，GF(2^47/67/83/97)，与 kem-18 Loong 不同）。perf：SM3 72%（128）+ rbc_elt_mul 34%（SM3 优化后剩余热点）。
+- **硬件 SM3**（`asm/sm3.S`，zvksh）：替换 auxfunc/drng sm3_bit_compress。
+- **rbc_elt_mul clmul**（`rbcelt_*.c`，`asm/gf2.S` zvbc）：GF(2^m) carry-less 乘积由比特串行（m 次 xor_shifted）改 clmul schoolbook（pqf_clmul_acc，RBC_ELT_WORDS² 次，product+1 防溢出），模约简保留参考。
+- 完整 KAT 通过（4 参数）。端到端 128 约 3.58×（target）、256/384/512 约 3.1–3.4×（pass），SM3 + rbc clmul 双重收益（剩余热点复查范例）。
 
-汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-rva23/kem-03/asm/sm3.S)。
+汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-rva23/kem-03/asm/sm3.S)、[asm/gf2.S](../../../../vendor/ngcc-opt-rva23/kem-03/asm/gf2.S)。
 
-配置声明的 ISA 要求：`v`、`zvksh`。
+配置声明的 ISA 要求：`v`、`zvksh`、`zvbc`。
 
 ## 参数与接入源码
 
@@ -32,10 +33,10 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| BAG-Loong-128 | 2.60× | 15 |
-| BAG-Loong-256 | 1.86× | 15 |
-| BAG-Loong-384 | 1.88× | 15 |
-| BAG-Loong-512 | 1.68× | 15 |
+| BAG-Loong-128 | 3.66× | 15 |
+| BAG-Loong-256 | 3.10× | 15 |
+| BAG-Loong-384 | 3.39× | 15 |
+| BAG-Loong-512 | 3.34× | 15 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
