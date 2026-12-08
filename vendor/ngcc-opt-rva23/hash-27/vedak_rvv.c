@@ -45,6 +45,7 @@ typedef uint8_t  u8;
 extern void pqf_vedak_sbox(u64 state[VEDAK_STATE_WORDS]);
 extern void pqf_vedak_linear(u64 state[VEDAK_STATE_WORDS]);
 extern void pqf_vedak_perm(u64 state[VEDAK_STATE_WORDS]);
+extern void pqf_vedak_p40(u64 state[VEDAK_STATE_WORDS], const u32 rc[VEDAKF_ROUNDS]);
 
 static const u32 RC[VEDAKF_ROUNDS] = {
     0x2c387d69U, 0x988cc9ddU, 0xf0e4a1b5U, 0x21357064U,
@@ -181,13 +182,7 @@ static void apply_AC(u64 state[VEDAK_STATE_WORDS], u32 rc)
 
 static void vedak_p40(u64 state[VEDAK_STATE_WORDS])
 {
-    size_t r;
-    for (r = 0; r < VEDAKF_ROUNDS; ++r) {
-        apply_S(state);
-        apply_L(state);
-        apply_P(state);
-        apply_AC(state, RC[r]);
-    }
+    pqf_vedak_p40(state, RC);
 }
 
 static int vedak_hash_bits(const u8* msg,

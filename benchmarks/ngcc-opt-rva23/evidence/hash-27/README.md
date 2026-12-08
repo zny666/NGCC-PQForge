@@ -10,7 +10,9 @@
   - apply_L：每列 10×10 GF(2) 异或矩阵，状态行恰为连续 4 字 e64 m1 向量，10 行 vxor 子集一次处理 4 列；
   - apply_P：行内字置换 PI（e64 vrgather）+ ALPHA 条件 swap32（掩码 vror64 by 32）+ RHO×4 的 rotr32 半字（e32 vror，zvbb）。
 - **消除定长标量开销**：逐比特 MSB-first 填充循环改 memcpy + 末字节掩码（位等价）；load64_be/store64_be 改 memcpy+bswap64。此项将加速由 ~2.5× 提升至 ~2.9×。
-- 差分：3 参数 × 300 次（含非字节对齐位长与随机消息）900 次逐位一致，并校验输出缓冲无越界。
+- **整轮寄存器常驻融合**（`asm/vedak.S` `pqf_vedak_p40`，perf 复查 S/L/P 三内核各占 ~30% 且每轮各自 load/store 320 字节状态）：把 40 字状态常驻 v1–v10（10 个 e64m1，各 4 字），**40 轮全程不落地**，S（e8 nibble LUT，每组 32 字节）/L（10 行 vxor 网络）/P（PI gather + ALPHA 掩码 vror + RHO e32 vror）/AC（v1 lane0 掩码 vxor）依次在寄存器内完成，仅首轮载入、末轮存储。消除每轮 3 次 320 字节 load/store 往返，加速由 ~2.9× 提升至 **~5.5×（3/3 target）**。
+- **K3 quirk**：`vsetvli zero, zero, e8, m1`（rs1=x0 设 vl=VLMAX 形式）在 K3 触发 SIGILL，须用 `li t0,32; vsetvli zero,t0,e8,m1` 显式寄存器设 vl。
+- 差分：3 参数 × 300 次（含非字节对齐位长与随机消息）900 次逐位一致；融合内核另经 100 组随机状态对比原 S/L/P 内核逐字一致，并校验输出缓冲无越界。
 
 汇编入口：[asm/vedak.S](../../../../vendor/ngcc-opt-rva23/hash-27/asm/vedak.S)。
 
@@ -33,9 +35,9 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| Vedak-1024 | 2.90× | 90 |
-| Vedak-512 | 2.89× | 90 |
-| Vedak-768 | 3.00× | 90 |
+| Vedak-1024 | 5.52× | 90 |
+| Vedak-512 | 5.51× | 90 |
+| Vedak-768 | 5.50× | 90 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
