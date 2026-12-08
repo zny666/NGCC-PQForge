@@ -5,6 +5,12 @@
 #include "mastercube.h"
 
 void pqf_mc_mandrxs(uint16_t *l, uint16_t *r, int alpha, int beta, int gamma);
+void pqf_mc_mandrxs6(uint16_t *l, uint16_t *r);
+void pqf_mc_mandrxs6_inv(uint16_t *l, uint16_t *r);
+void pqf_mc_shiftrows(uint16_t *l, uint16_t *r);
+void pqf_mc_crossmixs(uint16_t *s);
+void pqf_mc_mixcolumns(uint16_t *s);
+void pqf_mc_mixrows(uint16_t *s);
 #if (!defined (__AVX512F__) || !defined (__AVX512BW__) || !defined (__AVX512VL__)) && !defined(__AVX2__) && !defined(__SSE4_2__)
 
 static const int N_ROUNDS = 18;
@@ -46,62 +52,13 @@ static inline void MAndRXs(struct xy_slice *state_l, struct xy_slice *state_r, c
 
 static inline void ShiftRows(struct xy_slice *state_l, struct xy_slice *state_r)
 {
-    //#pragma GCC unroll 6
-    for (int i = 0; i < 6; ++i) {
-        uint16_t v[8];
-        memcpy(v, state_l->data.slice[i], 16);
-
-        state_l->data.slice[i][0] = v[(0 + i) % 8];
-        state_l->data.slice[i][1] = v[(1 + i) % 8];
-        state_l->data.slice[i][2] = v[(2 + i) % 8];
-        state_l->data.slice[i][3] = v[(3 + i) % 8];
-        state_l->data.slice[i][4] = v[(4 + i) % 8];
-        state_l->data.slice[i][5] = v[(5 + i) % 8];
-        state_l->data.slice[i][6] = v[(6 + i) % 8];
-        state_l->data.slice[i][7] = v[(7 + i) % 8];
-    }
-
-    //#pragma GCC unroll 6
-    for (int i = 0; i < 6; ++i) {
-        uint16_t v[8];
-        memcpy(v, state_r->data.slice[i], 16);
-
-        state_r->data.slice[i][0] = v[(0 - i + 8) % 8];
-        state_r->data.slice[i][1] = v[(1 - i + 8) % 8];
-        state_r->data.slice[i][2] = v[(2 - i + 8) % 8];
-        state_r->data.slice[i][3] = v[(3 - i + 8) % 8];
-        state_r->data.slice[i][4] = v[(4 - i + 8) % 8];
-        state_r->data.slice[i][5] = v[(5 - i + 8) % 8];
-        state_r->data.slice[i][6] = v[(6 - i + 8) % 8];
-        state_r->data.slice[i][7] = v[(7 - i + 8) % 8];
-    }
-
-    return;
+    pqf_mc_shiftrows(&state_l->data.slice[0][0], &state_r->data.slice[0][0]);
 }
 
-static inline void mix_row_32x4(uint16_t x[8])
-{
-    uint16_t tmp[8];
-    memcpy(tmp, x, 16);
-
-    for (int i = 0; i < 4; ++i) {
-        const int i0 = 2 * i;
-        const int i1 = 2 * i + 1;
-        x[i0] = tmp[(i0 - 2 + 8) % 8] ^ tmp[i0] ^ tmp[(i0 + 2) % 8];
-        x[i1] = tmp[(i1 - 2 + 8) % 8] ^ tmp[i1] ^ tmp[(i1 + 2) % 8];
-    }
-
-    return;
-}
 
 static inline void MixRows(struct mc_state *state)
 {
-    for (int i = 0; i < 6; ++i) {
-        mix_row_32x4(state->data.halves.left.data.slice[i]);
-        mix_row_32x4(state->data.halves.right.data.slice[i]);
-    }
-
-    return;
+    pqf_mc_mixrows(&state->data.raw_data[0]);
 }
 
 static inline void SwapRows(struct mc_state *state)
@@ -123,72 +80,12 @@ static inline void SwapRows(struct mc_state *state)
 
 static inline void CrossMixs(struct mc_state *state)
 {
-#if defined(__ARM_ARCH_7EM__) || defined(__ARM_ARCH_7M__)
-    for (int j = 0; j < 8; ++j) {
-        const uint32_t x0 = state->data.pair32[0][j];
-        const uint32_t x1 = state->data.pair32[1][j];
-        const uint32_t x2 = state->data.pair32[2][j];
-        const uint32_t x3 = state->data.pair32[3][j];
-        const uint32_t x4 = state->data.pair32[4][j];
-        const uint32_t x5 = state->data.pair32[5][j];
-
-        state->data.pair32[0][j] = x0 ^ x1 ^ x4;
-        state->data.pair32[1][j] = x1 ^ x2 ^ x5;
-        state->data.pair32[2][j] = x2 ^ x3 ^ x0;
-        state->data.pair32[3][j] = x3 ^ x4 ^ x1;
-        state->data.pair32[4][j] = x4 ^ x5 ^ x2;
-        state->data.pair32[5][j] = x5 ^ x0 ^ x3;
-    }
-#else
-    for (int j = 0; j < 4; ++j) {
-        const uint64_t x0 = state->data.pair64[0][j];
-        const uint64_t x1 = state->data.pair64[1][j];
-        const uint64_t x2 = state->data.pair64[2][j];
-        const uint64_t x3 = state->data.pair64[3][j];
-        const uint64_t x4 = state->data.pair64[4][j];
-        const uint64_t x5 = state->data.pair64[5][j];
-
-        state->data.pair64[0][j] = x0 ^ x1 ^ x4;
-        state->data.pair64[1][j] = x1 ^ x2 ^ x5;
-        state->data.pair64[2][j] = x2 ^ x3 ^ x0;
-        state->data.pair64[3][j] = x3 ^ x4 ^ x1;
-        state->data.pair64[4][j] = x4 ^ x5 ^ x2;
-        state->data.pair64[5][j] = x5 ^ x0 ^ x3;
-    }
-#endif
-
-
-    return;
+    pqf_mc_crossmixs(&state->data.raw_data[0]);
 }
 
 static inline void MixColumns(struct mc_state *state)
 {
-    struct mc_state tmp;
-    memcpy(tmp.data.raw_data, state->data.raw_data, sizeof(struct mc_state));
-
-    for (int i = 0; i < 2; ++i) {
-        for (int j = 0; j < 8; ++j) {
-            uint16_t tmp0 = tmp.data.row[2 + i][j] ^ tmp.data.row[4 + i][j];
-            uint16_t tmp1 = tmp.data.row[0 + i][j] ^ tmp.data.row[4 + i][j];
-            uint16_t tmp2 = tmp.data.row[0 + i][j] ^ tmp0;
-            state->data.row[0 + i][j] = tmp0;
-            state->data.row[2 + i][j] = tmp1;
-            state->data.row[4 + i][j] = tmp2;
-        }
-    }
-
-    for (int i = 0; i < 2; ++i) {
-        for (int j = 0; j < 8; ++j) {
-            uint16_t tmp0 = tmp.data.row[6 + i][j] ^ tmp.data.row[10 + i][j];
-            uint16_t tmp1 = tmp.data.row[8 + i][j] ^ tmp.data.row[10 + i][j];
-            uint16_t tmp2 = tmp.data.row[8 + i][j] ^ tmp0;
-            state->data.row[6 + i][j] = tmp0;
-            state->data.row[8 + i][j] = tmp1;
-            state->data.row[10 + i][j] = tmp2;
-        }
-    }
-
-    return;
+    pqf_mc_mixcolumns(&state->data.raw_data[0]);
 }
 
 static inline void AddConstant(struct mc_state *state, const int rn)
@@ -214,12 +111,7 @@ static inline void _core(struct mc_state *state, const int n_rounds)
         CrossMixs(state);
         SwapRows(state);
 
-        MAndRXs(&state->data.halves.left, &state->data.halves.right,  0, 1, 8);
-        MAndRXs(&state->data.halves.right, &state->data.halves.left, 14, 5, 0);
-        MAndRXs(&state->data.halves.left, &state->data.halves.right, 9, 12, 8);
-        MAndRXs(&state->data.halves.right, &state->data.halves.left, 14, 5, 0);
-        MAndRXs(&state->data.halves.left, &state->data.halves.right, 0, 1, 8);
-        MAndRXs(&state->data.halves.right, &state->data.halves.left, 8, 9, 0);
+        pqf_mc_mandrxs6(&state->data.halves.left.data.slice[0][0], &state->data.halves.right.data.slice[0][0]);
 
         CrossMixs(state);
         SwapRows(state);
@@ -260,12 +152,7 @@ static inline void _core_inverse(struct mc_state *state, const int n_rounds)
         SwapRows(state);
         CrossMixs(state);
 
-        MAndRXs(&state->data.halves.right, &state->data.halves.left, 8, 9, 0);
-        MAndRXs(&state->data.halves.left, &state->data.halves.right, 0, 1, 8);
-        MAndRXs(&state->data.halves.right, &state->data.halves.left, 14, 5, 0);
-        MAndRXs(&state->data.halves.left, &state->data.halves.right, 9, 12, 8);
-        MAndRXs(&state->data.halves.right, &state->data.halves.left, 14, 5, 0);
-        MAndRXs(&state->data.halves.left, &state->data.halves.right,  0, 1, 8);
+        pqf_mc_mandrxs6_inv(&state->data.halves.left.data.slice[0][0], &state->data.halves.right.data.slice[0][0]);
 
         SwapRows(state);
         CrossMixs(state);

@@ -4,12 +4,17 @@
 
 ## 优化方法
 
-- MasterCube 为 SIMON 型分组置换哈希，状态 mc_state = 96 个 uint16（左右半各 xy_slice[6][8] = 48 lane）。
-- **墙钟剖面（pcprof，193 个模块内采样）**：`MasterCube1024_plain`（内联 _core）占 **76.7%**、`_core_inverse` 17.1%、`ShiftRows` 5.2%。核心热点 MAndRXs：`state_r[i][j] = (ror16(x,alpha) & ror16(x,beta)) ^ ror16(x,gamma) ^ y`。
+- MasterCube 为 SIMON 型分组置换哈希，状态 mc_state = 96 个 uint16（左右半各 xy_slice[6][8] = 48 lane）。每轮含 CrossMixs、SwapRows、6×MAndRXs、MixColumns、ShiftRows、MixRows、AddConstant。
 - **关键区分**：MAndRXs 是 **48 个独立 uint16 lane 的逐元素运算**（无串行依赖链），不同于比特切片 SWAR（uint64 位平面已 64 路并行）或串行 ARX。故 RVV e16 宽向量化有收益。
-- **RVV 落地**（`asm/mcube.S` `pqf_mc_mandrxs`）：e16 m4（vl=48）+ zvbb `vror.vx` 三次 16 位旋转 + `vand`/`vxor` 组合，单内核覆盖全部 48 lane，替代 6×8 标量循环（每 lane 3 次 ror16 各需移位+或+掩码）。
-- 此前结构普查把 MasterCube 归为"SIMON 型标量 SWAR POOR"，逐个剖面核实纠正：其 uint16 lane 逐元素结构实为 RVV 友好，落地后 3/3 pass。
-- 完整 KAT 通过（3 参数）。
+- **第一阶段（MAndRXs 内核）**：`asm/mcube.S` `pqf_mc_mandrxs` e16 m4（vl=48）+ zvbb `vror.vx` 三次 16 位旋转 + `vand`/`vxor`，单内核覆盖 48 lane。落地 3/3 pass（~2.55×）。
+- **第二阶段（剩余热点复查，perf 确认仅 MAndRXs 占 14.65%，~83% 仍标量）**：把其余逐元素/移位子操作全部 RVV 化（`asm/mcube.S`）：
+  - `pqf_mc_shiftrows`：左右半各 48 lane，预计算 vrgather 索引一次完成逐行循环移位（左行 i 左旋 i、右行 i 右旋 i）。
+  - `pqf_mc_crossmixs`：pair64[6][4] 视为 6 个 e64m1（vl=4）块，`out[i]=x[i]^x[(i+1)%6]^x[(i+4)%6]`，12 vxor 替代标量逐列循环。
+  - `pqf_mc_mixcolumns`：4 组三行逐元素 XOR（e16 vl=8）；**注意第一/二循环公式不同**（首组 r0'=r2^r4，次组 r0'=r0^r4），用 MIXCOL/MIXCOLB 两宏分别处理（差分测试捕获此差异）。
+  - `pqf_mc_mixrows`：每行 `x[j]=tmp[(j-2)%8]^tmp[j]^tmp[(j+2)%8]`，预计算 ±2 vrgather 索引，48 lane 两半各 2 gather+2 vxor。
+- **第三阶段（融合 6×MAndRXs）**：`pqf_mc_mandrxs6`/`_inv` 把每轮 6 次 MAndRXs 融合为单内核，左右半常驻 e16m4 寄存器（v8/v12），消除 6 次调用间的冗余 load/store；正/逆序各一内核。
+- 逐步实测：2.55× → 子操作 RVV 化 4.7× → 融合 MAndRXs **5.2×（3/3 target）**。剩余 SwapRows（memcpy）/AddConstant 与跨子操作寄存器常驻为边际点。
+- 完整 KAT 通过（3 参数），各内核 200–300 组随机状态差分匹配参考。
 
 汇编入口：[asm/mcube.S](../../../../vendor/ngcc-opt-rva23/hash-17/asm/mcube.S)。
 
@@ -34,9 +39,9 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| MasterCube-1024 | 2.58× | 90 |
-| MasterCube-512 | 2.55× | 90 |
-| MasterCube-768 | 2.57× | 90 |
+| MasterCube-1024 | 5.25× | 90 |
+| MasterCube-512 | 5.22× | 90 |
+| MasterCube-768 | 5.24× | 90 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
