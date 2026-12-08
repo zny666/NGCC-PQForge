@@ -87,5 +87,7 @@ K3 确认测量使用 cpu2、2.2 GHz 定频、原生工具链和独立进程，�
 8. **外联助手成本**：GCC 已能内联并向量化的简单循环，改为外联 RVV 助手可能退化；应优先检查算法组织与真实调用成本。
 9. **旋转立即数**：已验证 `vror.vi` 支持 e64 的 0–63 立即数。当前工具链不支持相应六位 `vrol.vi`，左旋 n 可用右旋 `(64-n)%64` 表达。
 10. **远程执行**：板端长任务应持久化进程和日志，避免 SSH 断开造成样本丢失。恢复时核对完整样本与模块摘要。
+11. **CDF 表扫描 RVV 化**：高斯采样的常数时间 CDF 扫描 `r=count(CDT[i]<rand)`（128-bit HI:LO 表）可用 e64m8 vmsltu.vx（lt_hi）+vmseq.vx（eq_hi）+vmsltu.vx（lt_lo）+vmand/vmor 组合 128-bit 比较 + vcpop.m 计数，替代逐项借位减法循环。sign-08 DARTS 据此 1.83→3.06×。
+12. **CBD 采样无分支 popcount**：Kyber CBD（eta=6）逐比特 get_bit 累加可改 3 字节块（24-bit=2 系数）+ cpop（zbb）算 popcount(low6)-popcount(high6)，无分支；避免 bit-reservoir 循环的分支预测失败（曾致退化）。kem-08 BW_KEM 据此 1.73→2.45×。
 
 平台实际收益与验证范围见 [RVA23 结果](../../benchmarks/ngcc-opt-rva23/README.md)，单个算法方法见对应 evidence。平台探针记录指令可用性，组件测量记录局部耗时，完整流程收益通过对应 API 的端到端配对测量确认。
