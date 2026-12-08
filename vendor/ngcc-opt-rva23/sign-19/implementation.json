@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "sign-19",
+  "parameters": [
+    "Phoenix-SM3-128f",
+    "Phoenix-SM3-128s",
+    "Phoenix-SM3-192f",
+    "Phoenix-SM3-192s",
+    "Phoenix-SM3-256f",
+    "Phoenix-SM3-256s",
+    "Phoenix-SM3-384f",
+    "Phoenix-SM3-384s",
+    "Phoenix-SM3-512f",
+    "Phoenix-SM3-512s"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "Phoenix-SM3-128f": {
+      "replace": {
+        "/sm3_drng.c": "sm3drng_Phoenix-SM3-128f.c"
+      }
+    },
+    "Phoenix-SM3-128s": {
+      "replace": {
+        "/sm3_drng.c": "sm3drng_Phoenix-SM3-128s.c"
+      }
+    },
+    "Phoenix-SM3-192f": {
+      "replace": {
+        "/sm3_drng.c": "sm3drng_Phoenix-SM3-192f.c"
+      }
+    },
+    "Phoenix-SM3-192s": {
+      "replace": {
+        "/sm3_drng.c": "sm3drng_Phoenix-SM3-192s.c"
+      }
+    },
+    "Phoenix-SM3-256f": {
+      "replace": {
+        "/sm3_drng.c": "sm3drng_Phoenix-SM3-256f.c"
+      }
+    },
+    "Phoenix-SM3-256s": {
+      "replace": {
+        "/sm3_drng.c": "sm3drng_Phoenix-SM3-256s.c"
+      }
+    },
+    "Phoenix-SM3-384f": {
+      "replace": {
+        "/sm3_drng.c": "sm3drng_Phoenix-SM3-384f.c"
+      }
+    },
+    "Phoenix-SM3-384s": {
+      "replace": {
+        "/sm3_drng.c": "sm3drng_Phoenix-SM3-384s.c"
+      }
+    },
+    "Phoenix-SM3-512f": {
+      "replace": {
+        "/sm3_drng.c": "sm3drng_Phoenix-SM3-512f.c"
+      }
+    },
+    "Phoenix-SM3-512s": {
+      "replace": {
+        "/sm3_drng.c": "sm3drng_Phoenix-SM3-512s.c"
+      }
+    }
+  }
+}

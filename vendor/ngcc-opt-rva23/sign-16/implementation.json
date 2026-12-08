@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "sign-16",
+  "parameters": [
+    "Octarine-128",
+    "Octarine-256",
+    "Octarine-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "Octarine-128": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Octarine-128_rvv.c",
+        "/drng.c": "drng_Octarine-128_rvv.c"
+      }
+    },
+    "Octarine-256": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Octarine-256_rvv.c",
+        "/drng.c": "drng_Octarine-256_rvv.c"
+      }
+    },
+    "Octarine-512": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Octarine-512_rvv.c",
+        "/drng.c": "drng_Octarine-512_rvv.c"
+      }
+    }
+  }
+}
