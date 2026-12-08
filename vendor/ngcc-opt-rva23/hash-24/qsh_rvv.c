@@ -65,6 +65,8 @@ static inline uint64_t rotl(uint64_t x, int r, int w, uint64_t mask)
 extern void pqf_qsh_galong64(uint64_t *s, int axis);
 extern void pqf_qsh_galong32(uint64_t *s, int axis);
 extern void pqf_qsh_plane(uint64_t *s, int dir, int plane, const uint64_t *idx);
+void pqf_qsh_plane_0(uint64_t*); void pqf_qsh_plane_1(uint64_t*);
+void pqf_qsh_plane_2(uint64_t*); void pqf_qsh_plane_3(uint64_t*);
 static const uint64_t pqf_qsh_idx[2][2][64] = {
   {
     {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 16, 21, 22, 23, 20, 25, 26, 27, 24, 29, 30, 31, 28, 34, 35, 32, 33, 38, 39, 36, 37, 42, 43, 40, 41, 46, 47, 44, 45, 51, 48, 49, 50, 55, 52, 53, 54, 59, 56, 57, 58, 63, 60, 61, 62},
@@ -109,7 +111,13 @@ static void G_along(uint64_t *s, int axis, const qsh_params *P)
  * plane 0: rows=x0, cols=x1, per x2 ; plane 1: rows=x1, cols=x2, per x0 */
 static void apply_plane(uint64_t *s, int dir, int plane)
 {
-    pqf_qsh_plane(s, dir, plane, pqf_qsh_idx[dir == 1 ? 0 : 1][plane]);
+    int v = (dir == 1 ? 0 : 2) + plane;
+    switch (v) {
+    case 0: pqf_qsh_plane_0(s); break;
+    case 1: pqf_qsh_plane_1(s); break;
+    case 2: pqf_qsh_plane_2(s); break;
+    default: pqf_qsh_plane_3(s); break;
+    }
 }
 
 /* round function R_{3,w} (Algorithm 1, d=3) */

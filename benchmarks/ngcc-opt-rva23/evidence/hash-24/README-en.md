@@ -2,7 +2,7 @@
 
 [中文](<README.md>)
 
-- **Decision**: PROMOTE (3/3 parameter sets meet the threshold: QSH-512 = 2.67×, QSH-768 = 2.66×, QSH-1024 = 2.62× pass; complete KATs passed). The w=32 path now uses e32 + zvbb vror.vi, lifting QSH-512 from 2.12× to 2.67×.
+- **Decision**: PROMOTE (3/3 parameter sets at target: QSH-512 = 4.09×, QSH-768 = 4.21×, QSH-1024 = 4.17×; complete KATs passed). Two steps: w=32 path -> e32 + zvbb vror.vi (2.12->2.67×); apply_plane vrgather m8 -> 4 fully-unrolled literal-index variants (2.67->4.1×).
 - **Backend**: `RVA23_Assembly` (overlay: `vendor/ngcc-opt-rva23/hash-24/`).
 - **Measured platform**: SpacemiT K3 (k3-p213), VLEN=256, pinned to cpu2 @2.2GHz, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset.
 - **Baseline**: frozen K3 reference modules in `benchmarks/data/rva23/performance.json` (hashes checked individually).
@@ -13,9 +13,9 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| QSH-512 | pass | 2.67× | pass |
-| QSH-768 | pass | 2.66× | pass |
-| QSH-1024 | pass | 2.62× | pass |
+| QSH-512 | pass | 4.09× | target |
+| QSH-768 | pass | 4.21× | target |
+| QSH-1024 | pass | 4.17× | target |
 
 ## Components and Conclusions
 
@@ -23,4 +23,4 @@
 - **apply_plane (word permutation)**: `vrgather.vv`. With e64 m8 at VLEN=256, VLMAX=32; the permutation preserves the low/high 32-word halves, so gathers use two 32-word blocks (subtracting 32 from high-half indices).
 - E3/R3/F3 and sponge/padding retain the reference verbatim.
 - Differential tests: 3 parameter sets × 150 runs (including non-byte-aligned bit lengths), 450 bit-for-bit matches.
-- **QSH-512 improvement**: the w=32 shift-rotate (vsll/vsrl/vor, 3 instructions) was replaced by a single e32 vror.vi, reaching 2.67× pass.
+- **Cumulative gain**: w=32 e32 vror.vi (rotate 3->1 instruction) + apply_plane full unrolling (avoid large-vl vrgather) lift QSH-512 from 2.12× to 4.09× target.

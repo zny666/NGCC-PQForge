@@ -11,8 +11,8 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | QILIN-512<br>QILIN-768<br>QILIN-1024 | [qilin_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-23/qilin_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| QILIN-512 | 2.33× | 15 |
-| QILIN-768 | 2.28× | 15 |
-| QILIN-1024 | 2.31× | 15 |
+| QILIN-512 | 2.38× | 15 |
+| QILIN-768 | 2.49× | 15 |
+| QILIN-1024 | 2.50× | 15 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.
