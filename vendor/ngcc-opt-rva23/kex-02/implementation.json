@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "kex-02",
+  "parameters": [
+    "AFS_KEX_C128",
+    "AFS_KEX_C256",
+    "AFS_KEX_C512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {
+      "/auxfunc.c": "auxfunc_rvv.c",
+      "/drng.c": "drng_rvv.c"
+    }
+  },
+  "overrides": {}
+}
