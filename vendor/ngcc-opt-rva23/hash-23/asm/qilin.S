@@ -29,218 +29,211 @@ Lcopy:
     li      t0, 7
     vsetvli zero, t0, e64, m2, ta, ma
     addi    a2, a0, 280
-    addi    a3, a0, 112
     vle64.v v8, (a2)
+    addi    a3, a0, 112
     vle64.v v10, (a3)
     vxor.vv v8, v8, v10
+    vmv.v.v v20, v8
     addi    a4, a0, 392
     vse64.v v8, (a4)
     addi    a2, a0, 112
-    addi    a3, a0, 224
     vle64.v v8, (a2)
+    addi    a3, a0, 224
     vle64.v v10, (a3)
     vxor.vv v8, v8, v10
+    vmv.v.v v22, v8
     addi    a4, a0, 448
     vse64.v v8, (a4)
     addi    a2, a0, 224
-    addi    a3, a0, 56
     vle64.v v8, (a2)
+    addi    a3, a0, 56
     vle64.v v10, (a3)
     vxor.vv v8, v8, v10
+    vmv.v.v v24, v8
     addi    a4, a0, 504
     vse64.v v8, (a4)
     addi    a2, a0, 56
-    addi    a3, a0, 336
     vle64.v v8, (a2)
+    addi    a3, a0, 336
     vle64.v v10, (a3)
     vxor.vv v8, v8, v10
+    vmv.v.v v26, v8
     addi    a4, a0, 560
     vse64.v v8, (a4)
     addi    a2, a0, 336
-    addi    a3, a0, 168
     vle64.v v8, (a2)
+    addi    a3, a0, 168
     vle64.v v10, (a3)
     vxor.vv v8, v8, v10
+    vmv.v.v v28, v8
     addi    a4, a0, 616
     vse64.v v8, (a4)
     addi    a2, a0, 168
-    addi    a3, a0, 0
     vle64.v v8, (a2)
+    addi    a3, a0, 0
     vle64.v v10, (a3)
     vxor.vv v8, v8, v10
+    vmv.v.v v30, v8
     addi    a4, a0, 672
     vse64.v v8, (a4)
     addi    a2, a0, 0
-    addi    a3, a0, 392
     vle64.v v8, (a2)
-    vle64.v v10, (a3)
+    vmv.v.v v10, v20
     vror.vi v10, v10, 63
     vxor.vv v8, v8, v10
+    vmv.v.v v2, v8
     addi    a4, a0, 728
     vse64.v v8, (a4)
-    addi    a2, a0, 392
+    vmv.v.v v8, v20
     addi    a3, a0, 280
-    vle64.v v8, (a2)
     vle64.v v10, (a3)
     vror.vi v10, v10, 25
     vxor.vv v8, v8, v10
+    vmv.v.v v4, v8
     addi    a4, a0, 784
     vse64.v v8, (a4)
-    addi    a2, a0, 560
-    addi    a3, a0, 672
-    vle64.v v8, (a2)
-    vle64.v v10, (a3)
+    vmv.v.v v8, v26
+    vmv.v.v v10, v30
     vror.vi v10, v10, 41
     vxor.vv v8, v8, v10
+    vmv.v.v v6, v8
     addi    a4, a0, 840
     vse64.v v8, (a4)
-    addi    a2, a0, 616
-    addi    a3, a0, 504
-    vle64.v v8, (a2)
-    vle64.v v10, (a3)
+    vmv.v.v v8, v28
+    vmv.v.v v10, v24
     vror.vi v10, v10, 46
     vxor.vv v8, v8, v10
+    vmv.v.v v0, v8
     addi    a4, a0, 896
     vse64.v v8, (a4)
-    addi    a2, a0, 784
-    addi    a3, a0, 728
-    vle64.v v8, (a2)
-    vle64.v v10, (a3)
+    vmv.v.v v8, v4
+    vmv.v.v v10, v2
     vror.vi v10, v10, 18
     vxor.vv v8, v8, v10
     addi    a4, a0, 952
     vse64.v v8, (a4)
-    addi    a2, a0, 448
-    addi    a3, a0, 840
-    vle64.v v8, (a2)
-    vle64.v v10, (a3)
+    vmv.v.v v8, v22
+    vmv.v.v v10, v6
     vror.vi v10, v10, 10
     vxor.vv v8, v8, v10
     addi    a4, a0, 1008
     vse64.v v8, (a4)
-    addi    a2, a0, 896
+    vmv.v.v v8, v0
     addi    a3, a0, 952
-    vle64.v v8, (a2)
     vle64.v v10, (a3)
     vror.vi v10, v10, 59
     vxor.vv v8, v8, v10
     addi    a4, a0, 1064
     vse64.v v8, (a4)
-    addi    a2, a0, 672
+    vmv.v.v v8, v30
     addi    a3, a0, 1008
-    vle64.v v8, (a2)
     vle64.v v10, (a3)
     vror.vi v10, v10, 49
     vxor.vv v8, v8, v10
     addi    a4, a0, 1120
     vse64.v v8, (a4)
-    addi    a2, a0, 504
+    vmv.v.v v8, v24
     addi    a3, a0, 1064
-    vle64.v v8, (a2)
     vle64.v v10, (a3)
     vror.vi v10, v10, 38
     vxor.vv v8, v8, v10
     addi    a4, a0, 1176
     vse64.v v8, (a4)
-    addi    a2, a0, 728
+    vmv.v.v v8, v2
     addi    a3, a0, 1120
-    vle64.v v8, (a2)
     vle64.v v10, (a3)
     vror.vi v10, v10, 31
     vxor.vv v8, v8, v10
     addi    a4, a0, 1232
     vse64.v v8, (a4)
-    addi    a2, a0, 616
+    vmv.v.v v8, v28
     addi    a3, a0, 1176
-    vle64.v v8, (a2)
     vle64.v v10, (a3)
     vror.vi v10, v10, 18
     vxor.vv v8, v8, v10
     addi    a4, a0, 1288
     vse64.v v8, (a4)
-    addi    a2, a0, 448
+    vmv.v.v v8, v22
     addi    a3, a0, 1232
-    vle64.v v8, (a2)
     vle64.v v10, (a3)
     vror.vi v10, v10, 20
     vxor.vv v8, v8, v10
     addi    a4, a0, 1344
     vse64.v v8, (a4)
     addi    a2, a0, 1008
-    addi    a3, a0, 1288
     vle64.v v8, (a2)
+    addi    a3, a0, 1288
     vle64.v v10, (a3)
     vror.vi v10, v10, 55
     vxor.vv v8, v8, v10
     addi    a4, a0, 1400
     vse64.v v8, (a4)
     addi    a2, a0, 1064
-    addi    a3, a0, 1344
     vle64.v v8, (a2)
+    addi    a3, a0, 1344
     vle64.v v10, (a3)
     vror.vi v10, v10, 34
     vxor.vv v8, v8, v10
     addi    a4, a0, 1456
     vse64.v v8, (a4)
     addi    a2, a0, 1120
-    addi    a3, a0, 1344
     vle64.v v8, (a2)
+    addi    a3, a0, 1344
     vle64.v v10, (a3)
     vxor.vv v8, v8, v10
     addi    a4, a0, 1512
     vse64.v v8, (a4)
     addi    a2, a0, 1344
-    addi    a3, a0, 1232
     vle64.v v8, (a2)
+    addi    a3, a0, 1232
     vle64.v v10, (a3)
     vxor.vv v8, v8, v10
     addi    a4, a0, 1568
     vse64.v v8, (a4)
     addi    a2, a0, 1232
-    addi    a3, a0, 1400
     vle64.v v8, (a2)
+    addi    a3, a0, 1400
     vle64.v v10, (a3)
     vxor.vv v8, v8, v10
     addi    a4, a0, 1624
     vse64.v v8, (a4)
     addi    a2, a0, 1400
-    addi    a3, a0, 1288
     vle64.v v8, (a2)
+    addi    a3, a0, 1288
     vle64.v v10, (a3)
     vxor.vv v8, v8, v10
     addi    a4, a0, 1680
     vse64.v v8, (a4)
     addi    a2, a0, 1288
-    addi    a3, a0, 1176
     vle64.v v8, (a2)
+    addi    a3, a0, 1176
     vle64.v v10, (a3)
     vxor.vv v8, v8, v10
     addi    a4, a0, 1736
     vse64.v v8, (a4)
     addi    a2, a0, 1176
-    addi    a3, a0, 1456
     vle64.v v8, (a2)
+    addi    a3, a0, 1456
     vle64.v v10, (a3)
     vxor.vv v8, v8, v10
     addi    a4, a0, 1792
     vse64.v v8, (a4)
     addi    a2, a0, 1456
-    addi    a3, a0, 1512
     vle64.v v8, (a2)
+    addi    a3, a0, 1512
     vle64.v v10, (a3)
     vror.vi v10, v10, 63
     vxor.vv v8, v8, v10
     addi    a4, a0, 1848
     vse64.v v8, (a4)
     addi    a2, a0, 1512
-    addi    a3, a0, 1120
     vle64.v v8, (a2)
+    addi    a3, a0, 1120
     vle64.v v10, (a3)
     vror.vi v10, v10, 25
     vxor.vv v8, v8, v10
     addi    a4, a0, 1904
     vse64.v v8, (a4)
-
     /* gather unrolled: y[i][j] = y[i+28][(7-i+j)%7] */
     ld      t0, 1568(a0)
     sd      t0, 0(a0)
