@@ -8,7 +8,7 @@
 - VLEN=256（板上 `csrr vlenb` 实测 =32）；kernel 6.18.3；原生 Bianbu gcc 15.2.0；参考模块以 `-O2` 默认 `-march=rv64gc` 构建（无 RVV 自动向量化，纯标量基线）。
 - 实际 ISA 字符串与 RVA23U64 差异见 `performance.json` 的 `evidence.environment`（`isa_profile: RVA23U64-subset`，缺 Zacas/Zabha/Zicclsm；参考内核不依赖缺失扩展）。
 - 计时器 `CLOCK_MONOTONIC_RAW`，分辨率 1 ns。
-- k3-p214 因 Jenkins Spark 负载（load ~27）未使用；212/213 采集期间用户态空闲（load ~2 来自内核 virtio 队列 D 态线程，非计算负载）。
+- 两块测量板采集期间没有其他用户态计算负载。
 
 ## 采集方法
 
@@ -38,5 +38,5 @@
 - 重负载参数 N=3（auto 下限）：TRINE-256-Balanced K3 单次 sign ~843 s、verify ~530 s（aarch64 分别 44.8 s/29.6 s，K3 标量慢约 18 倍）；QCTM、NIIKE、Chinith、VDOO 等同理。小样本 P95 须结合 N 解读。
 - 部分参数的多次测量重复固定输入案例，不等同于独立随机输入。
 - 极短操作可能测得 0 ns，按实际记录保留并标记计时分辨率受限（K3 分辨率 1 ns，未观察到）。
-- 两板为同型号同配置，但非同一物理板；跨板候选间对比存在个体差异，算法内 scalar/优化对照后续将在同一板同一核上配对测量。
+- 两板为同型号同配置，但非同一物理板；跨板候选间对比存在个体差异。算法内 scalar/优化对照的测量条件见对应 evidence。
 - 构建收据（输入哈希、编译命令、host）：`receipts/k3-p21{2,3}-build.json`、模块清单 `receipts/k3-p21{2,3}-modules.json`；逐候选采集目录哈希见 `merge-report.json` 的 `collection_origins_sha256`。完整过程日志留在工作区外缓存（/tmp/k3-results）。

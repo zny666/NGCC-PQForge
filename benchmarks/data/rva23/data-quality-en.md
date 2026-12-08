@@ -8,7 +8,7 @@
 - VLEN=256 (on-board `csrr vlenb` measurement =32); kernel 6.18.3; native Bianbu gcc 15.2.0. Reference modules use `-O2` and default `-march=rv64gc` (no RVV auto-vectorization; purely scalar baseline).
 - See `evidence.environment` in `performance.json` for the actual ISA string and RVA23U64 deviations (`isa_profile: RVA23U64-subset`, missing Zacas/Zabha/Zicclsm; reference kernels do not depend on the missing extensions).
 - Timer: `CLOCK_MONOTONIC_RAW`, resolution 1 ns.
-- k3-p214 was unused because of Jenkins Spark load (load ~27). Boards 212/213 were idle in user space during collection (load ~2 came from kernel virtio queue threads in D state, rather than computation).
+- Neither measurement board had other user-space compute workloads during collection.
 
 ## Collection method
 
@@ -38,5 +38,5 @@
 - Heavy profiles use N=3 (the auto lower limit): on K3, TRINE-256-Balanced takes ~843 s per sign and ~530 s per verify (44.8 s/29.6 s on aarch64; the K3 scalar implementation is about 18 times slower). The same sampling consideration applies to QCTM, NIIKE, Chinith, VDOO, and others. Interpret small-sample P95 together with N.
 - Repeated measurements for some parameters reuse fixed input cases and are not independent random inputs.
 - Very short operations may measure 0 ns; such values are retained as recorded and marked as timer-resolution limited (K3 resolution is 1 ns; this was not observed).
-- Both boards have the same model and configuration but are physically distinct. Comparisons across candidates measured on different boards may reflect individual board differences. Subsequent scalar/optimized controls for an algorithm will be paired on the same board and core.
+- Both boards have the same model and configuration but are physically distinct. Comparisons across candidates measured on different boards may reflect individual board differences. See the corresponding algorithm evidence for the conditions of scalar/optimized controls.
 - Build receipts (input hashes, compilation commands, host): `receipts/k3-p21{2,3}-build.json`; module manifests: `receipts/k3-p21{2,3}-modules.json`. See `collection_origins_sha256` in `merge-report.json` for hashes of per-candidate collection directories. Complete process logs remain in caches outside the workspace (/tmp/k3-results).

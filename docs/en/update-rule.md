@@ -141,7 +141,9 @@ Keep the provenance of original KAT expectations and local repaired expectations
 | Cross-platform overview | `benchmarks/overview.csv`, with `overview.md` and `overview-en.md` field guides |
 | Functional validation receipts | `tests/results/` |
 
-AArch64's complete optimized results use the CSV entry; that directory no longer maintains former `COMPARISON.md` or `SUMMARY.md` files. The generator maintains RVA23 optimized comparison documents. x86_64 currently records pending measurements; add target-specific publication and generation support when introducing measured data, and populate fields from actual results.
+AArch64 and RVA23 both use CSVs as their complete optimization results. Directory notes provide navigation, measurement conditions, and validation scope. x86_64 currently records pending measurements; add target-specific publication and generation support when introducing measured data, and populate fields from actual results.
+
+Keep project summaries, aggregate coverage, and navigation in the homepage and directory indexes. Put individual algorithms' parameter details, optimization progress, performance gains, and validation records in their evidence documents. Check aggregate statistics against integrated manifests and final CSVs, and keep shared integration guides focused on reusable methods and platform constraints.
 
 Publish only the two README versions in each algorithm evidence directory. Its aggregate size, including all parameters and subdirectories, is capped at **100,000 bytes**. Explain the optimization target, method, adopted implementation, parameter coverage, validation, performance and limitations. Keep complete samples, build logs, snapshots, binaries and archives outside the repository and retain traceability.
 

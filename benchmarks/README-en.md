@@ -30,12 +30,12 @@ benchmarks/
 | RISC-V (K3) reference results for all 119 candidates | [Comparison table](ngcc/rva23/COMPARISON-en.md) · [CSV](ngcc/rva23/comparison.csv) | [vendor/ngcc](../vendor/ngcc) |
 | Measured AArch64 optimization results | [CSV](ngcc-opt-aarch64/comparison.csv) · [Notes](ngcc-opt-aarch64/README-en.md) | [vendor/ngcc-opt-aarch64](../vendor/ngcc-opt-aarch64) |
 | x86_64 optimization status | [Notes](ngcc-opt-x86_64/README-en.md) | [vendor/ngcc-opt-x86_64](../vendor/ngcc-opt-x86_64) |
-| Measured RVA23 optimization results | [Complete table](ngcc-opt-rva23/comparison.csv) · [CSV](ngcc-opt-rva23/comparison.csv) · [Notes](ngcc-opt-rva23/README-en.md) | [vendor/ngcc-opt-rva23](../vendor/ngcc-opt-rva23) |
+| Measured RVA23 optimization results | [CSV](ngcc-opt-rva23/comparison.csv) · [Notes](ngcc-opt-rva23/README-en.md) | [vendor/ngcc-opt-rva23](../vendor/ngcc-opt-rva23) |
 | Raw samples and measurement evidence | AArch64: [Data guide](data/aarch64/README-en.md) · [JSON](data/aarch64/performance.json) · [Data quality](data/aarch64/data-quality-en.md); K3: [JSON](data/rva23/performance.json) · [Data quality](data/rva23/data-quality-en.md) | — |
 
 See the [complete candidate index](../vendor/CANDIDATES-en.md) for algorithm names and IDs, and the [collection guide](../docs/en/performance-collection.md) for measurement and generation commands.
 
-Reference data uses `Reference_Implementation / reference`. AArch64 measurements ran on Apple M4 Pro/macOS with one thread and no fixed CPU affinity, yielding 15,472 successful samples. The RISC-V reference baseline was measured on 2× SpacemiT K3 (VLEN=256, pinned to cpu2 @2.2GHz, native gcc 15.2 builds, `CLOCK_MONOTONIC_RAW` at 1 ns), yielding 13,549 successful samples. Both datasets cover 589 reference parameter entries: 580 successful, 5 excluded, and 4 officially restricted. The separately stored [complete AArch64 optimized CSV](ngcc-opt-aarch64/comparison.csv) contains 117 candidates, 575 parameters, and 2258 measured operation rows. Some long-running profiles use reduced sampling under a time limit (5 samples × 1 batch).
+Reference data uses `Reference_Implementation / reference`. See each platform's reference tables and data quality notes for measurement environments, sample counts, and restricted entries. The separately stored [complete AArch64 optimized CSV](ngcc-opt-aarch64/comparison.csv) contains 118 candidates, 576 parameters, and 2262 measured operation rows. Sampling conditions and validation scope are recorded in the corresponding platform and algorithm notes.
 
 Table times are “mean / median” in ms. CSV files retain all operation statistics, sample counts, backends, APIs, and timing precision, with times in µs.
 

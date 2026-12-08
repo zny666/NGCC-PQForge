@@ -1,11 +1,11 @@
-# RVA23 优化目标
+# RVA23 优化源码
 
 [English](README-en.md)
 
-候选编号与算法名称见 [完整索引](../CANDIDATES.md)。未来接入使用与 `ngcc/` 相同的候选编号。
+本目录按 NGCC 候选 ID 保存 RISC-V 优化覆盖；编号、算法名称和源码入口见[完整索引](../CANDIDATES.md)。公共算法、参数与适配接口复用 `../ngcc/<候选 ID>/`。
 
-选定的 RISC-V 目标为已批准的 RVA23 应用配置，本用户态密码库采用 RVA23U64 用户态 ISA 要求。实现必须声明编译器的 ISA/ABI 设置和可选密码扩展。向量内核应支持该配置的可伸缩向量模型，并明确说明任何额外的向量长度假设。
+各候选的 `implementation.json` 定义参数覆盖、源码替换、汇编输入、编译器 ISA/ABI 设置与所需扩展。构建方法见[优化接入说明](../../docs/zh/optimization.md)。
 
-本目录预留该目标，目前不包含优化算法实现。PQForge 报告 RVV 不可用并使用标量实现。仅凭 `riscv64` 处理器名称无法确定符合 RVA23；优化构建必须在启用后端之前明确验证工具链和目标能力。
+实测平台 SpacemiT K3 属于 RVA23U64 子集，VLEN=256，缺少 Zacas、Zabha、Zicclsm。构建与发布须核对实际 ISA、工具链和内核要求；依赖固定向量长度的实现需明确声明。
 
-后续代码按 NGCC 候选编号和后端名称组织。每个后端必须提供同接口标量对比、KAT 和差分测试，以及在声明的 RVA23 目标上的测量结果。
+完整性能数据、实测条件与逐算法验证范围见[RVA23 优化性能](../../benchmarks/ngcc-opt-rva23/README.md)和对应 evidence。

@@ -6,7 +6,7 @@ Reference data covers 119 candidates and 589 parameter entries: 580 pass sample 
 
 Means, medians, P95, sample standard deviations, and sample counts are computed from the final samples. Measurements use ns; the main table displays ms and CSV files use µs. Excluded and restricted entries have empty timings.
 
-All published performance records use Reference_Implementation / reference. Architecture optimization target directories retain explanatory notes; measured algorithm kernel results remain to be added.
+This reference dataset uses `Reference_Implementation / reference`. See [AArch64 optimization performance](../../ngcc-opt-aarch64/README-en.md) for measured results of adopted optimized implementations.
 
 SQIsign2D-lvl2 signing, CTL-3329-2048 key generation, and Origami-256 signing have reproducible computation tails. CPU time increases along with slow samples; retaining these samples reflects the actual cost.
 

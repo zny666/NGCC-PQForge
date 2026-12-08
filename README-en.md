@@ -25,20 +25,20 @@ Coverage is the number of candidates with integrated optimized sources divided b
 | Category | Total candidates | Optimized implementations | Coverage |
 |---|---:|---:|---:|
 | Hash | 35 | 35 | 100.00% |
-| KEM | 41 | 40 | 97.56% |
+| KEM | 41 | 41 | 100.00% |
 | KEX | 9 | 9 | 100.00% |
 | Sign | 34 | 33 | 97.06% |
-| Total | 119 | 117 | 98.32% |
+| Total | 119 | 118 | 99.16% |
 
 **RISC-V (RVA23)**
 
 | Category | Total candidates | Optimized implementations | Coverage |
 |---|---:|---:|---:|
-| Hash | 35 | 7 | 20.00% |
-| KEM | 41 | 18 | 43.90% |
-| KEX | 9 | 2 | 22.22% |
-| Sign | 34 | 2 | 5.88% |
-| Total | 119 | 29 | 24.37% |
+| Hash | 35 | 12 | 34.29% |
+| KEM | 41 | 29 | 70.73% |
+| KEX | 9 | 8 | 88.89% |
+| Sign | 34 | 26 | 76.47% |
+| Total | 119 | 75 | 63.03% |
 
 ## Quick start
 
@@ -74,7 +74,7 @@ Algorithm sources are bundled with the repository. Their manifests retain source
 
 A clean checkout passed compilation acceptance for 119 candidates and 589 modules, framework regressions 15/15, loading of all installed modules, six selected workflows, and an independent C consumer. See the [source delivery acceptance summary](tests/results/source-delivery.json).
 
-The **[complete AArch64 optimized CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** contains 117 candidates, 575 parameters, and 2258 measured operation rows. The [AArch64 reference table](benchmarks/ngcc/aarch64/COMPARISON-en.md) uses `Reference_Implementation / reference` and covers all 119 candidates and 589 reference parameter entries: 580 successful, 5 excluded, and 4 officially restricted, with 15,472 successful samples. Optimized results and reference data are stored separately.
+The **[complete AArch64 optimized CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** contains 118 candidates, 576 parameters, and 2262 measured operation rows. The [AArch64 reference table](benchmarks/ngcc/aarch64/COMPARISON-en.md) uses `Reference_Implementation / reference` and covers all 119 candidates and 589 reference parameter entries: 580 successful, 5 excluded, and 4 officially restricted, with 15,472 successful samples. Optimized results and reference data are stored separately.
 
 The [three-platform Overview](benchmarks/overview.csv) aligns each platform's reference and adopted implementation means by candidate, parameter, and operation. Assess individual optimization gains using the paired runs in the algorithm notes; Overview's historical reference baseline and the paired measurements may have different sampling conditions.
 
