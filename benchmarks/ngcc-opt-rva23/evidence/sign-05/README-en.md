@@ -4,6 +4,8 @@
 
 The adopted parameter coverage and source recipes are defined by [implementation.json](../../../../vendor/ngcc-opt-rva23/sign-05/implementation.json). The [final performance CSV](../../comparison.csv) contains operation means, distributions, and measured sample counts. See the [platform notes](../../README-en.md) for measurement conditions and validation scope.
 
+The documented KATs and performance measurements cover correctness and elapsed time. These notes do not provide timing side-channel validation records for the target processor.
+
 ## Adopted parameters, source recipes and results
 
 | Parameter | Source recipe |

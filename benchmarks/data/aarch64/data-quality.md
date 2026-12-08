@@ -6,7 +6,7 @@
 
 均值、中位数、P95、样本标准差及样本数均由最终样本计算。计时单位为 ns；主表展示 ms，CSV 展示 µs。排除项和受限项的耗时为空。
 
-全部公开性能记录统一使用 Reference_Implementation / reference。架构优化目标目录保留说明，算法内核实测结果待补充。
+本参考数据集使用 `Reference_Implementation / reference`。采用优化实现的实测结果另见[AArch64 优化性能](../../ngcc-opt-aarch64/README.md)。
 
 SQIsign2D-lvl2 签名、CTL-3329-2048 密钥生成、Origami-256 签名都存在可重复的计算长尾，慢样本的 CPU 时间同步变长，保留这些样本才能反映实际成本。
 

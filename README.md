@@ -25,20 +25,20 @@
 | 类别 | 候选总数 | 已有优化实现 | 覆盖率 |
 |---|---:|---:|---:|
 | Hash | 35 | 35 | 100.00% |
-| KEM | 41 | 40 | 97.56% |
+| KEM | 41 | 41 | 100.00% |
 | KEX | 9 | 9 | 100.00% |
 | Sign | 34 | 33 | 97.06% |
-| 合计 | 119 | 117 | 98.32% |
+| 合计 | 119 | 118 | 99.16% |
 
 **RISC-V（RVA23）**
 
 | 类别 | 候选总数 | 已有优化实现 | 覆盖率 |
 |---|---:|---:|---:|
-| Hash | 35 | 7 | 20.00% |
-| KEM | 41 | 18 | 43.90% |
-| KEX | 9 | 2 | 22.22% |
-| Sign | 34 | 2 | 5.88% |
-| 合计 | 119 | 29 | 24.37% |
+| Hash | 35 | 12 | 34.29% |
+| KEM | 41 | 29 | 70.73% |
+| KEX | 9 | 8 | 88.89% |
+| Sign | 34 | 26 | 76.47% |
+| 合计 | 119 | 75 | 63.03% |
 
 ## 快速开始
 
@@ -74,7 +74,7 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 
 干净检出已完成 119 个候选、589 个模块的编译验收；框架回归 15/15、安装后的全部模块加载、六组选定流程及独立 C 消费程序通过。摘要见 [源码交付验收](tests/results/source-delivery.json)。
 
-**[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** 收录 117 个候选、575 个参数、2258 行实测操作统计。[AArch64 参考表](benchmarks/ngcc/aarch64/COMPARISON.md) 使用 `Reference_Implementation / reference`，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。优化结果与参考数据分别保存。
+**[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** 收录 118 个候选、576 个参数、2262 行实测操作统计。[AArch64 参考表](benchmarks/ngcc/aarch64/COMPARISON.md) 使用 `Reference_Implementation / reference`，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。优化结果与参考数据分别保存。
 
 [三平台 Overview](benchmarks/overview.csv)按候选、参数和操作对齐各平台的参考均值与采用实现均值。具体优化的收益以算法说明中的同轮配对结果为准；Overview 的历史参考基线与配对测量的采样条件可能不同。
 

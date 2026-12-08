@@ -2,19 +2,10 @@
 
 [中文](README.md)
 
-See the [complete index](../CANDIDATES-en.md) for candidate IDs and algorithm names. The `kem-35` directory contains **Scloud+**, whose baseline is in [ngcc/kem-35](../ngcc/kem-35).
+This directory stores AArch64 optimization sources by NGCC candidate ID. See the [complete index](../CANDIDATES-en.md) for IDs, algorithm names, and source locations.
 
-Target: AArch64, the 64-bit execution state used by this host (Apple M4 Pro).
-Each candidate holds an `implementation.json` with its overrides, assembly and
-glue sources. The legacy Scloud+ `neon/` kernels were retired when the
-candidate moved to this layout; until a unified overlay is added, Scloud+ is
-built from its scalar backend only.
+Each candidate's `implementation.json` defines parameter coverage, assembly inputs, source replacements, and required instruction extensions. Common algorithms, parameters, KATs, and adapters reuse reference implementations in `../ngcc/<candidate ID>/`. See [optimization integration](../../docs/en/optimization.md) for build methods and platform constraints.
 
-Common algorithm code, scalar controls, parameter sets, KAT inputs and the
-PQForge adapter are shared from `../ngcc/kem-35/`. `upstream.json` records the
-remaining imported inputs and their hashes.
+AArch64 is the target execution architecture. Each implementation declares its AdvSIMD, AES, SHA, and other extension requirements. SVE/SVE2 implementations must also specify vector-length requirements.
 
-New AArch64 implementations belong under their NGCC candidate ID, with
-distinct backend directories and explicit required extensions. SVE/SVE2
-implementations must declare their own ISA and vector-length requirements.
-Performance results retain their measured CPU and environment identity.
+See [AArch64 optimization performance](../../benchmarks/ngcc-opt-aarch64/README-en.md) and the corresponding algorithm evidence for measured environments, complete results, and validation scope.
