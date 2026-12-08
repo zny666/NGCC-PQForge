@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "hash-25",
+  "parameters": ["TaiChi-512", "TaiChi-768", "TaiChi-1024"],
+  "assembly": ["asm/taichi.S"],
+  "required_features": ["v", "zvbb"],
+  "default": { "replace": {} },
+  "overrides": {
+    "TaiChi-512": { "replace": { "/CryptHash_AlgorithmInstance.c": "taichi_512_rvv.c" } },
+    "TaiChi-768": { "replace": { "/CryptHash_AlgorithmInstance.c": "taichi_768_rvv.c" } },
+    "TaiChi-1024": { "replace": { "/CryptHash_AlgorithmInstance.c": "taichi_1024_rvv.c" } }
+  }
+}
