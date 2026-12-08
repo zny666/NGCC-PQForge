@@ -1,0 +1,33 @@
+# UVW-KEM（kem-38）RVA23 优化说明
+
+本目录说明当前 RVA23 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-rva23/kem-38/implementation.json) 定义；单线程性能在 SpacemiT K3（RVA23U64 子集，VLEN=256）上采集。
+
+## 优化方法
+
+- UVW-KEM 为 GF(p) 素域码基 KEM（Q=433/857/1709）。perf 剖面（UVW-KEM-128 参考）：**gf_mul 33.7% + gf_sub 29.8% + gf_add 7.6% ≈ 71% GF(p) 算术**，集中在 systematic_gaussian_elimination 与 uvw_rs_list_decode 的紧循环；这些是 extern 函数（gf_math.c 定义，跨文件调用），调用开销显著。
+- **GF(p) 算术宏内联**（`KEM_AlgorithmInstance_*.c`、`list_decoding_*.c`）：在调用方 include gf_math.h 后插入 `gf_mul/gf_add/gf_sub` 宏（statement-expression 复现参考的 16-bit 下溢掩码 mod-q 语义），把域算术内联进高斯消元/译码循环，消除跨文件调用开销；`% UVW_Q` 由编译器折叠为乘移。全 Q×Q 输入差分匹配参考函数。
+- **gf_vec_mat_mul 累加 RVV 化**（`asm/gf_accum.S` pqf_gf_accum32 + `gf_math_128.c`）：矩阵向量乘的 `accum[j] += scalar*row[j]` 内循环用 e16→e32 vzext + vmul.vx + vadd 向量化（m4 对齐寄存器）。500 组随机差分匹配。
+- 完整 KAT 通过（UVW-KEM-128）。UVW-KEM-256/512 基线单样本 ~170 s（qualify 不现实），本轮仅纳入 128；源码已接入 256/512（同宏内联）。
+- 剩余热点：优化版 perf 显示 systematic_gaussian_elimination 51% + uvw_rs_list_decode 32%（域算术已内联，剩余为循环结构/访存与 mod-q 本身）；进一步需 RVV 行运算 + Barrett mod-q（ widen 乘移），本轮未做。
+
+汇编入口：[asm/gf_accum.S](../../../../vendor/ngcc-opt-rva23/kem-38/asm/gf_accum.S)。配置声明的 ISA 要求：`v`。
+
+## 参数与接入源码
+
+| 参数 | 接入源码 |
+| --- | --- |
+| UVW-KEM-128 | [KEM_AlgorithmInstance_128.c](../../../../vendor/ngcc-opt-rva23/kem-38/KEM_AlgorithmInstance_128.c) · [list_decoding_128.c](../../../../vendor/ngcc-opt-rva23/kem-38/list_decoding_128.c) · [gf_math_128.c](../../../../vendor/ngcc-opt-rva23/kem-38/gf_math_128.c) |
+
+## 性能数据
+
+[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms。
+
+逐参数端到端均值收益（相对同平台参考基线，均值为分量均值之和的精确比值；逐操作中位数、P95 等统计见 [CSV](../../comparison.csv)）：
+
+| 参数 | 端到端均值提升 | N |
+| --- | ---: | ---: |
+| UVW-KEM-128 | 1.69× | 15 |
+
+below_target（GF(p) 调用开销消除收益有限，剩余高斯消元循环需 RVV 行运算）。验证口径与测量条件见[性能入口说明](../../README.md)。
+
+本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。

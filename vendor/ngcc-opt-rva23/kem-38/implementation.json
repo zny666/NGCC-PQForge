@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "kem-38",
+  "parameters": [
+    "UVW-KEM-128",
+    "UVW-KEM-256",
+    "UVW-KEM-512"
+  ],
+  "assembly": [
+    "asm/gf_accum.S"
+  ],
+  "required_features": [
+    "v"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "UVW-KEM-128": {
+      "replace": {
+        "/gf_math.c": "gf_math_128.c",
+        "/KEM_AlgorithmInstance.c": "KEM_AlgorithmInstance_128.c",
+        "/list_decoding.c": "list_decoding_128.c"
+      }
+    },
+    "UVW-KEM-256": {
+      "replace": {
+        "/gf_math.c": "gf_math_128.c",
+        "/KEM_AlgorithmInstance.c": "KEM_AlgorithmInstance_256.c",
+        "/list_decoding.c": "list_decoding_256.c"
+      }
+    },
+    "UVW-KEM-512": {
+      "replace": {
+        "/gf_math.c": "gf_math_512.c",
+        "/KEM_AlgorithmInstance.c": "KEM_AlgorithmInstance_512.c",
+        "/list_decoding.c": "list_decoding_512.c"
+      }
+    }
+  }
+}
