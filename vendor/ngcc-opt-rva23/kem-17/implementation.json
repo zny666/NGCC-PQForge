@@ -8,11 +8,13 @@
     "hep-qc-7"
   ],
   "assembly": [
-    "asm/sm3.S"
+    "asm/sm3.S",
+    "asm/gf2.S"
   ],
   "required_features": [
     "v",
-    "zvksh"
+    "zvksh",
+    "zvbc"
   ],
   "default": {
     "replace": {}
@@ -22,28 +24,32 @@
       "replace": {
         "/auxfunc.c": "auxfunc_hep-qc-1_rvv.c",
         "/drng.c": "drng_hep-qc-1_rvv.c",
-        "/code.c": "code_rvv.c"
+        "/code.c": "code_rvv.c",
+        "/gf2x.c": "gf2x_hep-qc-1.c"
       }
     },
     "hep-qc-3": {
       "replace": {
         "/auxfunc.c": "auxfunc_hep-qc-3_rvv.c",
         "/drng.c": "drng_hep-qc-3_rvv.c",
-        "/code.c": "code_rvv.c"
+        "/code.c": "code_rvv.c",
+        "/gf2x.c": "gf2x_hep-qc-3.c"
       }
     },
     "hep-qc-5": {
       "replace": {
         "/auxfunc.c": "auxfunc_hep-qc-5_rvv.c",
         "/drng.c": "drng_hep-qc-5_rvv.c",
-        "/code.c": "code_rvv.c"
+        "/code.c": "code_rvv.c",
+        "/gf2x.c": "gf2x_hep-qc-5.c"
       }
     },
     "hep-qc-7": {
       "replace": {
         "/auxfunc.c": "auxfunc_hep-qc-7_rvv.c",
         "/drng.c": "drng_hep-qc-7_rvv.c",
-        "/code.c": "code_rvv.c"
+        "/code.c": "code_rvv.c",
+        "/gf2x.c": "gf2x_hep-qc-7.c"
       }
     }
   }

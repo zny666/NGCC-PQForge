@@ -4,14 +4,15 @@
 
 ## 优化方法
 
-- HQPQ 为基于 HQC 的 KEM（4 参数 hep-qc-1/3/5/7）。perf 剖面：hep-qc-1 的 **sm3_bit_compress 占 79.7%**（软件 SM3），大参数 hep-qc-7 的 **vect_get_bit 53% + vect_set_bit 7%**（生成矩阵逐位列置换，且位助手为跨 TU 外联函数，每位 2 次调用）。
-- **硬件 SM3**（`asm/sm3.S`，zvksh）：替换共享 `api/auxfunc.c`/`api/drng.c` 的 `sm3_bit_compress` 体为 `pqf_sm3_hw_compress`。
-- **字级位访问重构**（`code_rvv.c`，移植 aarch64 平台中立 C）：`matrix_permute_columns`/`matrix_fill_random_tail` 内联位读写（消除外联 `vect_get_bit/set_bit` 调用），列索引 src_word/src_bit/dst_mask 提到行循环外，矩阵拷贝改 memcpy。位级结果不变。
-- 完整 KAT 通过（4 参数）。端到端 hep-qc-1/3/5 约 3.41/3.04/2.51×（3/4 pass），hep-qc-7 约 1.46× below_target（最大参数 FFT/Reed-Muller/位置换占比高，SM3 占比小）。gf2x 参考已高效（gf_carryless_mul），非热点。
+- HQPQ 为 HQC 码基 KEM（4 参数 hep-qc-1/3/5/7）。perf：SM3 79.7%（hep-qc-1）+ 生成矩阵位访问 + gf2x karatsuba_mul（SM3/位访问优化后剩余 13.6%）。
+- **硬件 SM3**（`asm/sm3.S`，zvksh）：替换 api/auxfunc/drng sm3_bit_compress。
+- **字级矩阵位访问**（`code_rvv.c`，移植 aarch64 平台中立 C）：matrix_permute_columns/fill_random_tail 内联位读写、列索引外提、memcpy。
+- **gf2x schoolbook clmul**（`gf2x_*.c`，`asm/gf2.S` zvbc）：karatsuba 基例 schoolbook_mul（n≤16 比特串行 n×64 shift-xor）改 clmul schoolbook（pqf_clmul_acc，n² 次），同 Mito/BRQC 模式。
+- 完整 KAT 通过（4 参数）。端到端 hep-qc-1/3 约 4.0/3.7×（target）、5 约 3.25×（pass）、7 约 1.66×（below，大参数 FFT/RM 主导）。SM3 + 位访问 + gf2x clmul 三重收益（剩余热点复查范例）。
 
-汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-rva23/kem-17/asm/sm3.S)。
+汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-rva23/kem-17/asm/sm3.S)、[asm/gf2.S](../../../../vendor/ngcc-opt-rva23/kem-17/asm/gf2.S)。
 
-配置声明的 ISA 要求：`v`、`zvksh`。
+配置声明的 ISA 要求：`v`、`zvksh`、`zvbc`。
 
 ## 参数与接入源码
 
@@ -33,10 +34,10 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| hep-qc-1 | 3.41× | 15 |
-| hep-qc-3 | 3.02× | 15 |
-| hep-qc-5 | 2.49× | 15 |
-| hep-qc-7 | 1.36× | 15 |
+| hep-qc-1 | 3.94× | 15 |
+| hep-qc-3 | 3.55× | 15 |
+| hep-qc-5 | 3.18× | 15 |
+| hep-qc-7 | 1.56× | 15 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
