@@ -1,28 +1,32 @@
-No: drawing the random values from the API generator, widening the HEP-QC-7 secret seeds and shared key to 64 bytes, and giving the wrapper XOF a state as wide as the level change no transmitted object and add no counted work.
+# 修复成本
 
-Impact: none
-Scope: Function (small), specification and code
-Assessed: 2026-11-24
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：从 API 生成器抽取随机值，将 HEP-QC-7 秘密种子及共享密钥加宽至 64 字节，并为封装 XOF 设置与安全级别同宽的状态，不改变传输对象，也不增加计量工作量。
 
-- kem-17-1: Publicly reproducible secret keys (Implementation, Confirmed)
-- kem-17-2: HEP-QC-7 has at most 256 bits of key-generation support (Design, Confirmed)
-- kem-17-3: First encapsulation in each process is publicly reproducible (Implementation, Confirmed)
-- kem-17-6: Every seed expansion passes through a 208-bit XOF state (Implementation, Confirmed)
+影响：无
+范围：函数（小），规范及代码
+评估日期：2026-11-24
 
-## Remediation
+## 已考虑的攻击
 
-- **kem-17-1, kem-17-3.** One change repairs both: `prng_get_bytes` (`common/symmetric.c:32–34`) draws from the API generator, the call that the comment at `ref/KEM_HEP_QC.c:33–34` shows, and no longer from the file-scope context that nothing seeds. `seed_KEM`, `m` and `salt` (`ref/KEM_HEP_QC.c:72,125,126`) then come from the seeded generator on every call. In both findings the report asks that the entropy come from the API generator. The change also takes the wrapper's generator, whose output and next state share a prefix, out of the path of `m` and `salt`, which is the consecutive-ciphertext route of kem-17-3. Scope: Function, code. Algorithm 4 line 1 and Algorithm 5 lines 1–2 (physical pp. 16–17) already require fresh random values. Impact: none. Three generator calls replace three generator calls, and no object changes. If the wrapper's generator is kept and seeded, its output call and its state update also need separate inputs; that variant was not costed.
-- **kem-17-2.** At HEP-QC-7, set the secret seeds (`seed_KEM`, `seed_PKE`, `seed_PKE.sk`, `θ`) and the shared key `K` to 64 bytes; §4.2 fixes 32 bytes for every set. The message is already 512 bits at HEP-QC-7 (`k` = 512, Table 4.1), so the plaintext can carry a 512-bit key and no parameter moves. `G` then outputs 1,024 bits and the seed-splitting hash 768 or 1,024, lengths that the hash of §3.1 supports (physical p. 10). `J` must output 512 bits; `hash_j` is built from three SM3-256 calls (`common/symmetric.c:86,93,98`). Scope: Function, specification and code (§4.2, `SEED_BYTES` and `CRYPTO_BYTES` for hep-qc-7, `hash_j`). Impact: none. The ciphertext carries no seed. The public key carries only the public seed, which can stay at 32 bytes; if the single `|seed|` is widened instead, the public key grows by 32 bytes (+0.00025%). The decapsulation key grows by 64 bytes. The added hash output is a few SM3 calls against 201,148 compressions per encapsulation. Not checked: whether the 256-bit `H(ek)` or the 16-byte salt limit the 512-bit set; the report records no finding on them.
-- **kem-17-6.** Give the wrapper XOF a state as wide as the level. `CTX_LEN * 8` is passed as a bit length at `common/symmetric.c:24,43,115`, so 26 bytes of the 208-byte context are written. The cheapest repair sets the state and the hashed buffer to the level, 32 bytes at HEP-QC-5 and 64 bytes at HEP-QC-7, with the lengths in one unit. The hashed buffer is declared with `CTX_LEN * 8` bytes (`:112`), so it follows `CTX_LEN`. Scope: Function, code (`CTX_LEN` and the three length arguments). The specification uses an abstract XOF and does not describe the wrapper's state. The XOF itself is not replaced: `pseudoXOF` keeps its role and only the wrapper's state constant and its length arguments change, which is the Function case of the usual repair for a generator or expander state; the Sub-algorithm case is for a hash or XOF that must be replaced. Impact: none. The submitted wrapper hashes the 208-byte buffer, 182 bytes of it zero, once for every 32 output bytes. With a level-wide buffer the count of SM3 compressions falls: to 0.25 and 0.29 of the submitted count in key generation and decapsulation at HEP-QC-5, and to 0.75 and 0.78 at HEP-QC-7. Alternative: the unit fix alone, which writes all 208 bytes, makes every state update 7 hash calls where it is 1. SM3 compressions then rise by a factor 3.99 and 3.82 in key generation and decapsulation at HEP-QC-5, and 3.98 and 3.65 at HEP-QC-7; encapsulation changes by under 1%. A 64-byte state inside the unchanged 208-byte buffer gives a factor 1.50 and 1.44 at HEP-QC-7. The share of SM3 work in each operation was not measured, so these are not timing predictions. The answer depends on the state width: it is No for a state and buffer at the level, and with the 208-byte state an operation is at least 10% slower as soon as SM3 work is more than about 4% of it. HEP-QC-1 and -3 need no change.
+- kem-17-1：可公开复现的私钥（实现，已确认）
+- kem-17-2：HEP-QC-7 的密钥生成支撑集至多为 256 位（设计，已确认）
+- kem-17-3：每进程首次封装可公开复现（实现，已确认）
+- kem-17-6：全部种子展开都经过 208 位 XOF 状态（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 4.1 and Table 4.2 (physical p. 18), with `|ek| = |seed| + ⌈n/8⌉ + 8k·⌈n/64⌉`, `|dk| = |ek| + |seed| + ⌈k/8⌉ + |seed|` and `|c| = ⌈n/8⌉ + ⌈n1·n2/8⌉ + |salt|`. The script reproduces all four rows; HEP-QC-7 is 12,644,449, 12,644,577 and 49,297 bytes.
-- Command: `python3 -B kem-17/fixing_cost_xof_work.py`. With 64-byte secret seeds HEP-QC-7 gives 12,644,449, 12,644,641 and 49,297 bytes; with every seed at 64 bytes, 12,644,481, 12,644,673 and 49,297.
-- Hash work: `pseudoXOF` makes one SM3 call over the input and a 4-byte counter for every 32 output bytes (`Lib/auxfunc/auxfunc.c:500–521`). SM3 pads `B` bytes to `⌈(8B + 65)/512⌉` blocks: 4 for the 208-byte buffer with its counter, 2 for 64 bytes, 1 for 32 bytes. `xof_proc` makes one output call and one state call (`common/symmetric.c:111–116`). A 4-byte request costs 4 + 4 compressions as submitted, 1 + 1 and 2 + 4 with a level-wide buffer, and 4 + 28 with the 208-byte state. In calls and bytes: every variant makes two `pseudoXOF` calls per request; the level-wide buffer lowers the bytes hashed per call from 208 to 32 or 64, and the 208-byte state raises the bytes produced per request by 182.
-- Call sites: 3 bytes per sampled index (`common/vector.c:69`), `k/8` bytes per matrix row (`:349`), 4 bytes per permutation index (`:421`), `4·ω_r` bytes per encryption vector (`:104`), `⌈n/8⌉` bytes for `h` (`:206`), the matrix tail (`common/code.c:138`). Decapsulation regenerates `y`, `x`, `T` and `P` (`common/parsing.c:27–31`); the permutation has 197,184 entries at HEP-QC-7.
-- Script output, submitted code: key generation, encapsulation and decapsulation take 471,695, 30,112 and 500,827 compressions at HEP-QC-5 and 1,606,558, 201,148 and 1,804,827 at HEP-QC-7. State updates are 50% of the compressions in key generation and 44% to 47% in decapsulation. `H(ek)` over the public key is 28,946 and 197,570 compressions.
-- Not counted: rejected samples, except the expected 1/0.2888 attempts of the matrix loop; the calls to `G` and the seed-splitting hash; all work that is not SM3. Table 5.1 (physical p. 19) gives timings and was not used.
-- Source paths: `common/` and `ref/` are under `Implementations/Implementations/`, and `Lib/` is under `Implementations/`. The x86_64 build uses the same `common/` files.
+- **kem-17-1、kem-17-3.** 一项修改修复两者：使 `prng_get_bytes`（`common/symmetric.c:32–34`）从 API 生成器抽取，即采用 `ref/KEM_HEP_QC.c:33–34` 注释展示的调用，而不再使用从未设种子的文件作用域上下文。随后每次调用的 `seed_KEM`、`m`、`salt`（`ref/KEM_HEP_QC.c:72,125,126`）均来自已设种子的生成器。两个问题的报告均要求熵来自 API 生成器。该修改还将输出与下一状态共用前缀的封装生成器移出 `m` 与 `salt` 路径，消除 kem-17-3 的连续密文攻击路线。范围：函数，代码。算法 4 第 1 行及算法 5 第 1–2 行（PDF 实际页码第 16–17 页）已经要求新的随机值。影响：无。三次生成器调用替换三次生成器调用，对象不变。若保留封装生成器并设种子，其输出调用与状态更新还需要不同输入；未计量该变体。
+- **kem-17-2.** HEP-QC-7 的秘密种子（`seed_KEM`、`seed_PKE`、`seed_PKE.sk`、`θ`）及共享密钥 `K` 设为 64 字节；§4.2 对全部参数集固定为 32 字节。HEP-QC-7 的消息已为 512 位（`k` = 512，表 4.1），因此明文可容纳 512 位密钥，无需改变参数。`G` 随后输出 1,024 位，种子分割散列输出 768 或 1,024 位，§3.1 的散列支持这些长度（PDF 实际页码第 10 页）。`J` 必须输出 512 位；`hash_j` 由三次 SM3-256 调用构成（`common/symmetric.c:86,93,98`）。范围：函数，规范及代码（§4.2、hep-qc-7 的 `SEED_BYTES` 和 `CRYPTO_BYTES`、`hash_j`）。影响：无。密文不携带种子。公钥只携带公开种子，可保持 32 字节；若改为加宽统一的 `|seed|`，公钥增加 32 字节（+0.00025%）。解封装密钥增加 64 字节。新增散列输出只是少量 SM3 调用，相比每次封装的 201,148 次压缩可忽略。未检查：256 位 `H(ek)` 或 16 字节盐是否限制 512 位参数集；报告未记录相关发现。
+- **kem-17-6.** 为封装 XOF 设置与安全级别同宽的状态。`common/symmetric.c:24,43,115` 将 `CTX_LEN * 8` 作为位长度传入，因此 208 字节上下文只写入 26 字节。最低成本修复是使状态及被散列缓冲区等于安全级别宽度：HEP-QC-5 为 32 字节、HEP-QC-7 为 64 字节，并统一长度单位。被散列缓冲区声明为 `CTX_LEN * 8` 字节（`:112`），因此随 `CTX_LEN` 改变。范围：函数，代码（`CTX_LEN` 及三个长度参数）。规范使用抽象 XOF，不描述封装状态。不替换 XOF 本身：`pseudoXOF` 保留原有角色，只改变封装层状态常量及长度参数；这是通常修复生成器/展开器状态的函数级情况；需替换散列或 XOF 才属于子算法级情况。影响：无。提交封装层每输出 32 字节就散列一次 208 字节缓冲区，其中 182 字节为零。改为安全级别同宽缓冲区后，SM3 压缩次数下降：HEP-QC-5 密钥生成及解封装分别为提交次数的 0.25、0.29，HEP-QC-7 为 0.75、0.78。替代方案：只修复单位而写满 208 字节，使每次状态更新从 1 次散列变为 7 次。随后 HEP-QC-5 密钥生成及解封装的 SM3 压缩次数分别增为 3.99、3.82 倍，HEP-QC-7 为 3.98、3.65 倍；封装变化低于 1%。在未改变的 208 字节缓冲区中使用 64 字节状态，HEP-QC-7 的倍数为 1.50、1.44。未测量各操作中 SM3 工作占比，因此这些不是耗时预测。答案依赖状态宽度：状态及缓冲区与级别同宽时为否；采用 208 字节状态时，只要 SM3 工作占比超过约 4%，操作就至少慢 10%。HEP-QC-1 与 -3 无需改变。
+
+## 证据
+
+- 基线：表 4.1 与表 4.2（PDF 实际页码第 18 页），`|ek| = |seed| + ⌈n/8⌉ + 8k·⌈n/64⌉`、`|dk| = |ek| + |seed| + ⌈k/8⌉ + |seed|`、`|c| = ⌈n/8⌉ + ⌈n1·n2/8⌉ + |salt|`。脚本复现全部四行；HEP-QC-7 为 12,644,449、12,644,577、49,297 字节。
+- 命令：`python3 -B kem-17/fixing_cost_xof_work.py`。使用 64 字节秘密种子时，HEP-QC-7 为 12,644,449、12,644,641、49,297 字节；全部种子均为 64 字节时，为 12,644,481、12,644,673、49,297。
+- 散列工作：`pseudoXOF` 每输出 32 字节就对输入及 4 字节计数器调用一次 SM3（`Lib/auxfunc/auxfunc.c:500–521`）。SM3 将 `B` 字节填充至 `⌈(8B + 65)/512⌉` 个块：208 字节缓冲区及计数器为 4 块，64 字节为 2 块，32 字节为 1 块。`xof_proc` 进行一次输出调用及一次状态调用（`common/symmetric.c:111–116`）。4 字节请求在提交实现中花费 4 + 4 次压缩，级别同宽缓冲区下为 1 + 1 及 2 + 4，208 字节状态下为 4 + 28。按调用及字节计：每个变体每请求均调用两次 `pseudoXOF`；级别同宽缓冲区将每次调用散列字节数从 208 减至 32 或 64，208 字节状态则使每请求产出字节数增加 182。
+- 调用位置：每采样索引 3 字节（`common/vector.c:69`）、每矩阵行 `k/8` 字节（`:349`）、每置换索引 4 字节（`:421`）、每加密向量 `4·ω_r` 字节（`:104`）、`h` 为 `⌈n/8⌉` 字节（`:206`）、矩阵尾部（`common/code.c:138`）。解封装重建 `y`、`x`、`T` 和 `P`（`common/parsing.c:27–31`）；HEP-QC-7 的置换有 197,184 个条目。
+- 脚本输出，提交代码：HEP-QC-5 密钥生成、封装、解封装分别为 471,695、30,112、500,827 次压缩，HEP-QC-7 为 1,606,558、201,148、1,804,827。状态更新占密钥生成压缩次数的 50%，占解封装的 44% 至 47%。对公钥计算 `H(ek)` 为 28,946 及 197,570 次压缩。
+- 未计入：拒绝的样本（矩阵循环期望 1/0.2888 次尝试除外）；`G` 及种子分割散列调用；全部非 SM3 工作。表 5.1（PDF 实际页码第 19 页）提供耗时，但未使用。
+- 源码路径：`common/` 与 `ref/` 位于 `Implementations/Implementations/` 下，`Lib/` 位于 `Implementations/` 下。x86_64 构建使用同样的 `common/` 文件。

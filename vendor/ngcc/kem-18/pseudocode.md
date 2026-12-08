@@ -1,47 +1,39 @@
-# kem-18 LoongKEM — algorithm summary
+# kem-18 LoongKEM：算法概述
 
-Lattice KEM over the **semi-structured LWE (SLWE)** problem: the public matrix
-`A = [[A1,A2],[A3,A4]]` is block **anti-circulant** in `A1,A2,A3` (i.e. elements of
-`Rq = Zq[X]/(X^N+1)`) but `A4` is a fully generic, unstructured `Zq` matrix — a
-deliberate half-way point between Kyber (fully module-structured) and FrodoKEM
-(unstructured). An IND-CPA PKE (Loong.PKE) is lifted to an IND-CCA2 KEM by a
-Fujisaki–Okamoto transform with implicit rejection. Messages are `N×N` bit
-*matrices*, and decryption recovers them NTRU-style by parity
-(`(2·(V−W) mod± q) mod 2`) instead of the usual `q/4` rounding.
+[English](pseudocode-en.md)
 
-Specification: `kem-18-spec.pdf` (33 pages), §2.2–§2.4 (Algorithms 19–24, Table 2).
+基于**半结构化 LWE（SLWE）**问题的格 KEM：公开矩阵 `A = [[A1,A2],[A3,A4]]` 的 `A1,A2,A3` 为分块**负循环**结构（即 `Rq = Zq[X]/(X^N+1)` 的元素），而 `A4` 是完全通用、非结构化的 `Zq` 矩阵，有意处于 Kyber（完全模结构）和 FrodoKEM（非结构化）之间。IND-CPA PKE（Loong.PKE）经带隐式拒绝的 Fujisaki–Okamoto 变换提升为 IND-CCA2 KEM。消息是 `N×N` 位*矩阵*，解密以 NTRU 式奇偶性（`(2·(V−W) mod± q) mod 2`）恢复消息，而非通常的 `q/4` 舍入。
 
-## Parameters
+规范：`kem-18-spec.pdf`（33 页），§2.2–§2.4（算法 19–24，表 2）。
 
-| parameter | Loong128 | Loong256 | Loong384 | Loong512 | meaning |
+## 参数
+
+| 参数 | Loong128 | Loong256 | Loong384 | Loong512 | 含义 |
 |---|---|---|---|---|---|
-| λ | 128 | 256 | 384 | 512 | claimed classical bit security; also \|ss\| = λ/8 |
-| q | 8191 | 8191 | 8191 | 8191 | Mersenne prime 2^13−1, `dq = 13` |
-| N | 12 | 16 | 20 | 24 | degree of `X^N+1`; plaintext is an `N×N` bit matrix |
-| (k1, k2) | (48, 4) | (64, 6) | (72, 8) | (80, 10) | structured / unstructured block counts |
-| η | 5 | 4 | 3 | 2 | centred binomial parameter ψ_η |
-| (db, du, dv) | (10,10,4) | (10,10,10) | (11,11,6) | (11,11,4) | pk / ct compression widths |
-| dη | 4 | 4 | 4 | 4 | bits per secret coefficient (Alg. 17/18) |
-| δ | 2^−141 | 2^−161 | 2^−190 | 2^−260 | claimed decapsulation-failure probability |
-| claimed security | 128 | 256 | 384 | 512 | bits (spec Table 2, §2.4) |
+| λ | 128 | 256 | 384 | 512 | 声明的经典安全位数；亦为 \|ss\| = λ/8 |
+| q | 8191 | 8191 | 8191 | 8191 | 梅森素数 2^13−1，`dq = 13` |
+| N | 12 | 16 | 20 | 24 | `X^N+1` 的次数；明文为 `N×N` 位矩阵 |
+| (k1, k2) | (48, 4) | (64, 6) | (72, 8) | (80, 10) | 结构化 / 非结构化块数 |
+| η | 5 | 4 | 3 | 2 | 中心二项分布参数 ψ_η |
+| (db, du, dv) | (10,10,4) | (10,10,10) | (11,11,6) | (11,11,4) | 公钥 / 密文压缩宽度 |
+| dη | 4 | 4 | 4 | 4 | 每秘密系数位数（算法 17/18） |
+| δ | 2^−141 | 2^−161 | 2^−190 | 2^−260 | 声明的解封装失败概率 |
+| 声称的安全性 | 128 | 256 | 384 | 512 | 位数（规范表 2，§2.4） |
 
-Sizes (bytes), specification vs the built reference library. The spec gives
-formulas, not a size table (§2.3): `pksize = (λ + k1·N·db + k2·N²·db)/8 + 16`,
-`ctxsize = (k1·N·du + k2·N²·du + N²·dv)/8`,
-`sksize = (k1+k2)N/2 + pksize + |H(pk)| + λ/8 + 16` (with `|H(pk)| = 32`).
+大小（字节），规范与实际构建参考库对比。规范给出公式而非大小表（§2.3）：`pksize = (λ + k1·N·db + k2·N²·db)/8 + 16`，`ctxsize = (k1·N·du + k2·N²·du + N²·dv)/8`，`sksize = (k1+k2)N/2 + pksize + |H(pk)| + λ/8 + 16`（其中 `|H(pk)| = 32`）。
 
-| instance | pk spec | pk impl | sk spec | sk impl | ct spec | ct impl | ss | match |
+| 实例 | pk 规范值 | pk 实现值 | sk 规范值 | sk 实现值 | ct 规范值 | ct 实现值 | ss | 是否一致 |
 |---|---|---|---|---|---|---|---|---|
-| Loong128 | 1472 | 1472 | 1848 | 1848 | 1512 | 1512 | 16 | yes |
-| Loong256 | 3248 | 3248 | 3888 | 3888 | 3520 | 3520 | 32 | yes |
-| Loong384 | 6444 | 6444 | 7340 | 7340 | 6680 | 6680 | 48 | yes |
-| Loong512 | 10640 | 10640 | 11832 | 11832 | 10848 | 10848 | 64 | yes |
+| Loong128 | 1472 | 1472 | 1848 | 1848 | 1512 | 1512 | 16 | 是 |
+| Loong256 | 3248 | 3248 | 3888 | 3888 | 3520 | 3520 | 32 | 是 |
+| Loong384 | 6444 | 6444 | 7340 | 7340 | 6680 | 6680 | 48 | 是 |
+| Loong512 | 10640 | 10640 | 11832 | 11832 | 10848 | 10848 | 64 | 是 |
 
-All four instances PASS KAT (RESULTS.md).
+全部四个实例通过 KAT（RESULTS.md）。
 
-## Pseudocode
+## 伪代码
 
-### PKE.KeyGen — spec Algorithm 19
+### PKE.KeyGen：规范算法 19
 ```
 seed          <- RNG()                              # λ/8+16 bytes
 (ρ, σ, γ)     <- XOF(seed)
@@ -57,7 +49,7 @@ pk <- ρ || EncodePolyVec(b,k1,db) || EncodeMat(B,k2N,N,db)
 sk <- EncodeNoisePolyVec(s1,k1,dη) || EncodeNoisePolyVec(s2,k2,dη)
 ```
 
-### PKE.Encrypt(pk, M, γ=(γ1,γ2,γ3)) — spec Algorithm 20
+### PKE.Encrypt(pk, M, γ=(γ1,γ2,γ3))：规范算法 20
 ```
 regenerate A1..A4 from ρ = pk[0:λ/8+16];  b1,B2 <- Decompress(decode(pk))
 (r1,r2) <- SampleNoisePolyVec(XOF(γ1));  R2 <- PolysToBlockMat(r2^T, 1, k2)
@@ -70,14 +62,14 @@ c  <- EncodePolyVec(Compress(u',2^(dq-du)),k1,du)
    || EncodeMat(Compress(V',2^(dq-dv)),N,N,dv)
 ```
 
-### PKE.Decrypt(sk, c) — spec Algorithm 21
+### PKE.Decrypt(sk, c)：规范算法 21
 ```
 u',U',V' <- Decompress(decode(c));   (s1,s2) <- DecodeNoisePolyVec(sk)
 W <- PolyToMat(u'^T s1) + U' S2
 M <- (2·(V' - W) mod± q) mod 2            # NTRU-style parity recovery
 ```
 
-### KEM.KeyGen / Encaps / Decaps — spec Algorithms 22, 23, 24
+### KEM.KeyGen / Encaps / Decaps：规范算法 22、23、24
 ```
 KeyGen:  salt <- RNG();  (pk,sk') <- PKE.KeyGen();  sk <- sk' || pk || H(pk) || salt
 
@@ -94,25 +86,13 @@ Decaps:  (sk', pk, h, salt) <- sk
          return K'
 ```
 
-Hash/XOF structure: the spec only declares that LoongKEM "requires a
-pseudorandom function RNG, hash functions H and G, and an extendable-output
-function XOF" (§2.1, p. 14) — **it never names a concrete primitive**. The
-implementation instantiates `H = sm3hash` (32-byte output), and both `G` and
-`XOF` as the ICCS `pseudoXOF()` from `auxfunc.c`.
+散列/XOF 结构：规范仅声明 LoongKEM“需要伪随机函数 RNG、散列函数 H 和 G、可扩展输出函数 XOF”（§2.1，第 14 页），**从未指定具体原语**。实现实例化 `H = sm3hash`（32 字节输出），`G` 与 `XOF` 均为 `auxfunc.c` 中 ICCS 的 `pseudoXOF()`。
 
-## Implementation vs specification
+## 实现与规范的对照
 
-Checked: `src/Loong128..512/params.h` (constants), `KEM_Loong.c` (FO wrapper +
-`indcpa_keypair/encrypt/decrypt`), `poly.c` (sampling, compression, encoding).
-Constants sampled for all four levels: `N, K1, K2, Q, ETA, DB, DU, DV, DELTA`
-and the derived length macros — every one matches Table 2
-(`src/Loong128/params.h:5-35` etc.; `DELTA 4096 = (Q+1)/2 = 2^-1 mod 8191`).
-All spec size formulas reproduce the OBSERVED byte lengths exactly (table above).
-Compress/Decompress (`poly.c:474-485`) are the spec's shift form including the
-`min(·, q−1)` clamp; `Encode/DecodeNoisePolyVec` use `dη = 4` as specified.
+已检查：`src/Loong128..512/params.h`（常量）、`KEM_Loong.c`（FO 封装层及 `indcpa_keypair/encrypt/decrypt`）、`poly.c`（采样、压缩、编码）。四个级别均抽查常量 `N, K1, K2, Q, ETA, DB, DU, DV, DELTA` 及派生长度宏，全部匹配表 2（`src/Loong128/params.h:5-35` 等；`DELTA 4096 = (Q+1)/2 = 2^-1 mod 8191`）。规范全部大小公式精确复现实测字节长度（上表）。Compress/Decompress（`poly.c:474-485`）采用规范的移位形式，包括 `min(·, q−1)` 截断；`Encode/DecodeNoisePolyVec` 按规定使用 `dη = 4`。
 
-**Discrepancy 1 (real deviation, security-relevant).** The implicit-rejection
-selector in `src/Loong*/KEM_Loong.c:297-305` is not a boolean mask:
+**差异 1（实质偏差，与安全相关）。** `src/Loong*/KEM_Loong.c:297-305` 的隐式拒绝选择器不是布尔掩码：
 
 ```c
 unsigned char fail = 0;
@@ -121,64 +101,22 @@ fail = (unsigned char)(-fail);                       /* line 302 */
 for (i = 0; i < SHARED_KEY_BYTES; i++) ss[i] ^= fail & (kbar[i]^ss[i]);
 ```
 
-`fail` is the OR of ciphertext-byte differences, so on mismatch it is an
-arbitrary non-zero byte and `-fail` is `256-fail`, which equals `0xFF` **only
-when `fail == 1`**. For every other value the mask has zero bits, and in those
-bit positions the returned shared secret keeps `K'` — the candidate key derived
-from the attacker-influenced decrypted `M'` — instead of `Kbar`. Spec Algorithm
-24 line 7 requires the *whole* of `K'` to be replaced by `K̄`. This matches the
-IND-CCA distinguisher already recorded in `kem-18/security_findings.md`
-("non-boolean rejection mask ... preserving known candidate-key bit positions").
-The idiomatic fix is `fail = -(unsigned char)(fail != 0)` or the usual
-`verify`/`cmov` pair. Present identically in all four instances.
+`fail` 是密文字节差异的 OR，因此不匹配时为任意非零字节，`-fail` 为 `256-fail`，**仅在 `fail == 1` 时**等于 `0xFF`。其他所有值的掩码均含零位，在这些位位置，返回的共享秘密保留 `K'`，即从受攻击者影响的解密 `M'` 派生的候选密钥，而非 `Kbar`。规范算法 24 第 7 行要求将*整个* `K'` 替换为 `K̄`。这与 `kem-18/security_findings.md` 中已记录的 IND-CCA 区分器一致（“非布尔拒绝掩码 ... 保留已知候选密钥位位置”）。惯用修复为 `fail = -(unsigned char)(fail != 0)` 或通常的 `verify`/`cmov` 组合。四个实例中完全相同。
 
-**Discrepancy 2 (real deviation, cryptographically neutral).** `sample_vector`
-(`poly.c:114-126`) assembles the rejection-sampling word big-endian,
-`x = buf[i+1] | (buf[i] << 8)`, whereas spec Algorithm 7 line 3 specifies
-`x = bytes[i] + 2^8·bytes[i+1]` (little-endian). Since the input is XOF output
-the distribution is unchanged, but the KATs are not those of the written spec.
+**差异 2（实质偏差，密码学中性）。** `sample_vector`（`poly.c:114-126`）以大端序组装拒绝采样字：`x = buf[i+1] | (buf[i] << 8)`；规范算法 7 第 3 行则规定 `x = bytes[i] + 2^8·bytes[i+1]`（小端序）。输入为 XOF 输出，因此分布不变，但 KAT 不再对应书面规范。
 
-**Discrepancy 3 (real deviation, latent memory bug).** The same loop bounds `i`
-by `4*len` while every caller passes a buffer of only `3*len` bytes
-(`KEM_Loong.c:70,121`), so a sufficiently rejection-heavy XOF block would read
-out of bounds. Spec Algorithm 7 bounds the loop by `3t`. Unreachable in
-practice (per-draw rejection probability 2^−13), but the guard is wrong.
+**差异 3（实质偏差，潜在内存缺陷）。** 同一循环将 `i` 界定为 `4*len`，所有调用者却只传入 `3*len` 字节缓冲区（`KEM_Loong.c:70,121`），因此拒绝足够多的 XOF 块会导致越界读取。规范算法 7 将循环限制为 `3t`。实际不可达（每次抽取拒绝概率为 2^−13），但保护条件错误。
 
-**Discrepancy 4 (deliberate equivalent optimisation).** Spec Algorithm 19
-draws one `seed` from `RNG()` and expands it to `(ρ,σ,γ)` with `XOF`; the
-implementation draws all `3·SEED_BYTES` directly from `drng_algorithm`
-(`KEM_Loong.c:64`) and skips the expansion. Distributionally equivalent.
+**差异 4（有意的等价优化）。** 规范算法 19 从 `RNG()` 抽取一个 `seed`，通过 `XOF` 展开为 `(ρ,σ,γ)`；实现从 `drng_algorithm` 直接抽取全部 `3·SEED_BYTES`（`KEM_Loong.c:64`），跳过展开。分布等价。
 
-**Discrepancy 5 (real deviation).** Spec Algorithm 24 line 4 computes
-`K̄ = H(salt‖c)` over the received ciphertext. `kem_dec` writes the
-re-encryption `c′` into `salt_ct+SEED_BYTES` (`KEM_Loong.c:289`) and derives
-`kbar` from that buffer (`:295`), so the rejection key is computed over
-`salt‖c′`; the received `ct` enters only the comparison at `:298-300`. Filed as
-`kem-18-4`.
+**差异 5（实质偏差）。** 规范算法 24 第 4 行对收到的密文计算 `K̄ = H(salt‖c)`。`kem_dec` 将重新加密的 `c′` 写入 `salt_ct+SEED_BYTES`（`KEM_Loong.c:289`），从该缓冲区派生 `kbar`（`:295`），因此拒绝密钥是对 `salt‖c′` 计算的；收到的 `ct` 仅进入 `:298-300` 的比较。归为 `kem-18-4`。
 
-**Spec ambiguity.** `H`, `G` and `XOF` are never instantiated in the document
-(§2.1 p. 14), so the choice of SM3 for `H(pk)` and `pseudoXOF` for `G` and for
-`K̄ = H(salt‖c)` cannot be checked against the spec. Note the implementation
-uses *different* primitives for the two roles both written `H` in Algorithm 24.
+**规范歧义。** 文档从未实例化 `H`、`G`、`XOF`（§2.1 第 14 页），因此无法按规范检查 `H(pk)` 使用 SM3、`G` 及 `K̄ = H(salt‖c)` 使用 `pseudoXOF` 的选择。注意算法 24 同写为 `H` 的两个角色，实现采用*不同*原语。
 
-## Reducible-ring security check
+## 可约环安全性检查
 
-The §5.3 estimate says it “temporarily ignore[s]” LoongKEM's algebraic
-structure. That is not conservative for three sets. Over the integers,
-`X^12+1`, `X^20+1`, and `X^24+1` split into factors of degrees `(4,8)`,
-`(4,16)`, and `(8,16)`. Their factor resultants are respectively 81, 625, and
-6561, hence units modulo 8191. Reducing the pure-ring public equation
-`b1=A1*s1+A2*s2+e1` modulo either factor gives a smaller public SLWE instance;
-the two quotient secrets uniquely determine the original secret by CRT.
+§5.3 的估计称“暂时忽略”LoongKEM 的代数结构，对三个参数集而言这并不保守。在整数上，`X^12+1`、`X^20+1`、`X^24+1` 分裂为次数分别为 `(4,8)`、`(4,16)`、`(8,16)` 的因子。因子结式分别为 81、625、6561，因此模 8191 下为单位。将纯环公开方程 `b1=A1*s1+A2*s2+e1` 模任一因子约减，得到更小的公开 SLWE 实例；两个商秘密通过 CRT 唯一确定原秘密。
 
-The weak quotient folds 3, 5, and 3 independent CBD coefficients. Current
-MATZOV BDD estimates are 73.06, 103.34, and 203.74 bits. In the complementary
-quotient every marginal folds two coefficients, but paired coordinates share
-one source coefficient and have correlation magnitude `1/2`. Ignoring those
-correlations gives 128.59, 365.51, and 399.31 bits. Thus the algebra and the
-large projected cost reduction are confirmed, while full recovery remains a
-Lead pending a covariance-aware attack check. See
-`reproduce_reducible_ring.py` and finding `kem-18-2`.
+弱商折叠 3、5、3 个独立 CBD 系数。当前 MATZOV BDD 估计为 73.06、103.34、203.74 位。互补商中每个边缘分布折叠两个系数，但成对坐标共享一个源系数，相关性幅度为 `1/2`。忽略相关性得到 128.59、365.51、399.31 位。因此代数关系及投影成本的大幅下降已确认，而完整恢复仍为线索，等待考虑协方差的攻击检查。参见 `reproduce_reducible_ring.py` 及发现 `kem-18-2`。
 
-**Not verified.** The decryption-failure-rate derivation (§2.2.3) was not
-re-computed.
+**未验证。** 未重新计算解密失败率推导（§2.2.3）。

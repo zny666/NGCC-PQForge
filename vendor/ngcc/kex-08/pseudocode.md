@@ -1,69 +1,50 @@
-# kex-08 NIIKE — algorithm summary
+# kex-08 NIIKE 算法概述
 
-A genuinely **non-interactive** key exchange (0 passes) from a free and
-transitive ideal-class-group action on **oriented** supersingular elliptic
-curves — a CSIDH-style scheme, but with the orientation given by an imaginary
-quadratic order `O = Z[sigma]` of large discriminant (`Nrd(sigma) = M^r`) on
-curves over `F_{p^2}`, rather than by Frobenius over `F_p`. The orientation is
-carried explicitly as a *full kernel representation*: a cycle of `r` curves
-joined by `M`-isogenies, `E = {(E_j, P_j, Q_j) | 1 <= j <= r}`. Both public key
-and secret key are static; the shared secret is `j([a] * E_other)`, the
-j-invariant of the acted-on curve. Security rests on the vectorisation /
-parallelisation problem for this class-group action.
+[English](<pseudocode-en.md>)
 
-Specification: `kex-08-spec.pdf` (63 pages), §3.3-3.6 (class-group action,
-Alg. 2-3, tail pruning), §4.1-4.4 (setup, Alg. 4 KeyGen, Alg. 5 KeyAgr, key
-sizes), §5.1-5.5 (parameters), §8 (implementation), §9.3 (side channels),
-§10 (failure analysis). English-language spec.
+这是真正的**非交互**密钥交换（0 轮），基于理想类群在**带定向**超奇异椭圆曲线上的自由且传递作用；风格类似 CSIDH，但定向来自大判别式虚二次整环 `O = Z[sigma]`（`Nrd(sigma) = M^r`），作用于 `F_{p^2}` 上的曲线，而非 `F_p` 上的 Frobenius。定向以*完整核表示*显式携带：由 `M`-同源连接的 `r` 条曲线构成环，`E = {(E_j, P_j, Q_j) | 1 <= j <= r}`。公钥和私钥均为静态；共享秘密为 `j([a] * E_other)`，即作用后曲线的 j-不变量。安全性依赖该类群作用的向量化/并行化问题。
 
-**I did not run this candidate**: the reference implementation is ~15-18
-gigacycles per operation at NGCC-I and ~68000 gigacycles (about a day per
-exchange) at NGCC-III, per spec Table 7.2 and the build's own notes. Everything
-below is from reading the specification and the source.
+规范：`kex-08-spec.pdf`（63 页），§3.3-3.6（类群作用、算法 2-3、尾部剪枝），§4.1-4.4（初始化、算法 4 KeyGen、算法 5 KeyAgr、密钥长度），§5.1-5.5（参数），§8（实现），§9.3（侧信道），§10（失败分析）。规范为英文。
 
-## Parameters
+**未运行本候选**：依据规范表 7.2 和构建自身说明，参考实现每次操作在 NGCC-I 约需 15-18 十亿周期，在 NGCC-III 约需 68000 十亿周期（每次交换约一天）。下文全部基于规范和源码阅读。
 
-| parameter | NIIKE-lv128 | NIIKE-lv256 | NIIKE-lv512 | meaning |
+## 参数
+
+| 参数 | NIIKE-lv128 | NIIKE-lv256 | NIIKE-lv512 | 含义 |
 |---|---|---|---|---|
-| `lambda` | 128 | 256 | 512 | target classical security |
-| `log2 p` (spec says) | 248 | 511 | 16392 | §5.5 |
-| `log2 p` (actual) | **255** | 511 | ~16393+ | measured from the printed `p` |
-| `p mod 4` | 3 | 3 | 3 | so `E0: y^2 = x^3 + x` is supersingular |
-| `r` = cycle length | 13 | 14 | 2 | number of curves in the kernel representation |
-| `B` = iterations | 35 | 70 | 1 | class-group action repetitions |
-| `n` = #primes (spec) | 49 (31 + 18) | **83** (53 + 30) | 758 (implied) | `M = M+ * M-` |
-| `n` = #primes (impl) | 49 (31 + 18) | **84** (54 + 30) | 759 (759 + 0) | `P_LEN + M_LEN` |
-| `M+` | divides `p+1` | divides `p+1` | `p+1` | `3^4*5*7*11^2*...*269` at lv128 |
-| `M-` | divides `p-1` | divides `p-1` | `1` | `13*17*...*241` at lv128 |
-| `e_i` | mostly 1 (`3^4`, `11^2`) | mostly 1 (`2^6,7^3,11^2`) | 1 or 2 | exponents |
-| secret key space | `prod (1 + B*e_i)` | same | same | Eq. (4.1), must be `>= 2^{2 lambda}` |
-| `log2` of that (impl) | 256.28 | 521.71 | 1202.4 | I recomputed these |
-| shared secret | `j(E) in F_{p^2}` | same | same | **no KDF, raw j-invariant** |
-| passes | 0 | 0 | 0 | true NIKE |
+| `lambda` | 128 | 256 | 512 | 目标经典安全性 |
+| `log2 p`（规范值） | 248 | 511 | 16392 | §5.5 |
+| `log2 p`（实际值） | **255** | 511 | ~16393+ | 由所列 `p` 测得 |
+| `p mod 4` | 3 | 3 | 3 | 因此 `E0: y^2 = x^3 + x` 为超奇异曲线 |
+| `r` = 环长度 | 13 | 14 | 2 | 核表示中的曲线数量 |
+| `B` = 迭代次数 | 35 | 70 | 1 | 类群作用重复次数 |
+| `n` = 素数数量（规范） | 49 (31 + 18) | **83** (53 + 30) | 758 (implied) | `M = M+ * M-` |
+| `n` = 素数数量（实现） | 49 (31 + 18) | **84** (54 + 30) | 759 (759 + 0) | `P_LEN + M_LEN` |
+| `M+` | 整除 `p+1` | 整除 `p+1` | `p+1` | lv128 时为 `3^4*5*7*11^2*...*269` |
+| `M-` | 整除 `p-1` | 整除 `p-1` | `1` | lv128 时为 `13*17*...*241` |
+| `e_i` | 大多为 1（`3^4`、`11^2`） | 大多为 1（`2^6,7^3,11^2`） | 1 or 2 | 指数 |
+| 私钥空间 | `prod (1 + B*e_i)` | 相同 | 相同 | 式 (4.1)，须 `>= 2^{2 lambda}` |
+| 该值的 `log2`（实现） | 256.28 | 521.71 | 1202.4 | 已重新计算这些值 |
+| 共享秘密 | `j(E) in F_{p^2}` | 相同 | 相同 | **无 KDF，直接使用 j-不变量** |
+| 轮数 | 0 | 0 | 0 | 真正的 NIKE |
 
-Sizes (bytes), specification Table 7.1 ("Current Impl." column) vs the built
-reference library (`OBSERVED/kex-08.txt`):
+长度（字节）：比较规范表 7.1（“当前实现”列）与已构建参考库（`OBSERVED/kex-08.txt`）：
 
-| instance | sk spec | sk impl | pk spec | pk impl | ss spec | ss impl | sta/stb/msgs | match |
+| 实例 | 规范 sk | 实现 sk | 规范 pk | 实现 pk | 规范 ss | 实现 ss | sta/stb/消息 | 一致 |
 |---|---|---|---|---|---|---|---|---|
-| NIIKE-lv128 | 196 | 196 | 4030 | **4160** | 62 | **64** | 0 / 0 / 0 | sk yes, pk/ss no |
-| NIIKE-lv256 | 332 | **336** | 8943 | **8960** | 128 | 128 | 0 / 0 / 0 | ss yes, sk/pk no |
-| NIIKE-lv512 | 3032 | **3036** | 40980 | **41000** | 2049 | **4100** | 0 / 0 / 0 | none |
+| NIIKE-lv128 | 196 | 196 | 4030 | **4160** | 62 | **64** | 0 / 0 / 0 | sk 一致，pk/ss 不一致 |
+| NIIKE-lv256 | 332 | **336** | 8943 | **8960** | 128 | 128 | 0 / 0 / 0 | ss 一致，sk/pk 不一致 |
+| NIIKE-lv512 | 3032 | **3036** | 40980 | **41000** | 2049 | **4100** | 0 / 0 / 0 | 无 |
 
-Every impl figure is consistent with
-`pk = r * 5 * FP2_ENCODED_BYTES`, `sk = 4*n`, `ss = FP2_ENCODED_BYTES`, with
-`FP_ENCODED_BYTES` = 32 / 64 / 2050. The mismatches are analysed below.
+实现的所有值均符合 `pk = r * 5 * FP2_ENCODED_BYTES`、`sk = 4*n`、`ss = FP2_ENCODED_BYTES`，其中 `FP_ENCODED_BYTES` = 32 / 64 / 2050。下文分析不一致之处。
 
-## Pseudocode (pass structure)
+## 伪代码（轮次结构）
 
-`kex_get_passes_num() = 0` — matching OBSERVED `passes=0`, `msgs=0`,
-`sta=0`, `stb=0`. There are **no protocol messages at all**: each party
-publishes a static public key and both derive the same secret from their own
-secret key and the peer's public key.
+`kex_get_passes_num() = 0`，符合 OBSERVED 的 `passes=0`、`msgs=0`、`sta=0`、`stb=0`。**完全没有协议消息**：各方发布静态公钥，均以自己的私钥和对端公钥派生同一秘密。
 
-### Init_A / Init_B — spec Alg. 4 `NIIKE.KeyGen()`
+### Init_A / Init_B：规范算法 4 `NIIKE.KeyGen()`
 
-Identical for both parties.
+双方完全相同。
 
 ```
 Init_X():
@@ -77,28 +58,17 @@ Init_X():
  8  st <- (empty, 0 bytes)
 ```
 
-Line 1 is what NIIKE-lv128 does. NIIKE-lv256 samples the same way and then
-sets `sk[0] = 0` (`NIIKE-lv256/protocols/bundleprotocols_internal.c:63`).
-NIIKE-lv512 does not sample: `make_SecretKey` alternates between two
-hard-coded vectors (`NIIKE-lv512/protocols/bundleprotocols_internal.c:53-79`,
-kex-08-2).
+第 1 行是 NIIKE-lv128 的做法。NIIKE-lv256 同样采样，随后设置 `sk[0] = 0`（`NIIKE-lv256/protocols/bundleprotocols_internal.c:63`）。NIIKE-lv512 不采样：`make_SecretKey` 在两个硬编码向量间交替（`NIIKE-lv512/protocols/bundleprotocols_internal.c:53-79`、kex-08-2）。
 
-The clamp `s'_k = max(min(s_k, e_k), 0)` turns the secret `sk_k in [0, B e_k]`
-into a radix-`e_k` "unary" schedule: at most `e_k` `l_k`-isogeny steps per
-iteration, greedily front-loaded, so over `B` iterations exactly `sk_k` steps
-are taken in the `+` direction and the remaining `B e_k - sk_k` in the `-`
-direction. That is what makes the walk deterministic, dummy-free and
-constant-time: the *same number* of isogenies is always computed; only the
-direction depends on the secret.
+截断 `s'_k = max(min(s_k, e_k), 0)` 将秘密 `sk_k in [0, B e_k]` 转为以 `e_k` 为基的“一元”调度：每次迭代最多执行 `e_k` 个 `l_k`-同源步骤，贪心地集中在前部，因此 `B` 次迭代中恰有 `sk_k` 步沿 `+` 方向，其余 `B e_k - sk_k` 步沿 `-` 方向。这使游走具有确定性、无虚拟操作且为常数时间：始终计算*相同数量*的同源，仅方向依赖秘密。
 
-### passes 1, 2, 3
+### 第 1、2、3 轮
 
-None. `kex_generate_pass1_msg_a`, `kex_generate_pass2_msg_b` and
-`kex_generate_pass3_msg_a` are stubs that return 0 and emit nothing.
+无。`kex_generate_pass1_msg_a`、`kex_generate_pass2_msg_b` 和 `kex_generate_pass3_msg_a` 均为返回 0 且不输出内容的桩函数。
 
-### DeriveSS_A / DeriveSS_B — spec Alg. 5 `NIIKE.KeyAgr(E_peer, sk)`
+### DeriveSS_A / DeriveSS_B：规范算法 5 `NIIKE.KeyAgr(E_peer, sk)`
 
-Identical for both parties (this is the non-interactive part).
+双方完全相同（这就是非交互部分）。
 
 ```
 DeriveSS(pk_peer, sk):
@@ -113,15 +83,11 @@ DeriveSS(pk_peer, sk):
  9  ss <- j(E)                                            # returned raw, unhashed
 ```
 
-**Tail pruning**: `{(E'_j, P'_j, Q'_j)}` depends only on tuples `j` and `j+1`
-of the input, so the last `r-1` iterations need not maintain the whole cycle;
-iteration `j > B-r+1` updates only the first `B-j+1` tuples, saving
-`r(r-1)/2` tuple updates. The pruning schedule depends only on public indices.
+**尾部剪枝**：`{(E'_j, P'_j, Q'_j)}` 仅依赖输入的第 `j` 和 `j+1` 个元组，所以最后 `r-1` 次迭代无需维护完整环；迭代 `j > B-r+1` 时只更新前 `B-j+1` 个元组，节省 `r(r-1)/2` 次元组更新。剪枝调度只依赖公开索引。
 
-### The class-group action — spec §3.5, Alg. 2
+### 类群作用：规范 §3.5、算法 2
 
-For a full kernel representation `E` and a vector `(s_i) in [0, e_i]^n`,
-`[prod l_i^{s_i}] * E` is computed tuple by tuple:
+对完整核表示 `E` 和向量 `(s_i) in [0, e_i]^n`，逐元组计算 `[prod l_i^{s_i}] * E`：
 
 ```
 for each cycle position j = 1..r:
@@ -136,190 +102,44 @@ for each cycle position j = 1..r:
     P'_j = phi-_j (P_{j+1}) ;  Q'_j = phi+_j (Q_j)
 ```
 
-Each `l_i`-step goes in the `+` or the `-` direction according to
-`t > s_i` (`t = 1..e_i`); the implementation realises this with a
-constant-time masked swap of the two working vertices rather than a branch, so
-all `sum_i e_i` isogenies are always computed. There is no dummy isogeny.
+每个 `l_i` 步骤按 `t > s_i`（`t = 1..e_i`）选择 `+` 或 `-` 方向；实现通过常数时间掩码交换两个工作顶点，而非分支，因此始终计算全部 `sum_i e_i` 个同源。没有虚拟同源。
 
-### Constant-time concerns (what the design does, and where it stops)
+### 常数时间考量（设计实现的保证及其边界）
 
-- **Deterministic and dummy-free by construction** (§3.5, §9.3). Every
-  `l_i`-isogeny of the schedule is always evaluated; only the *direction*
-  (which of the two vertices `R[0]`, `R[1]` is the "active" one) is secret, and
-  that is selected by `bundleswap_vertices(R[0], R[1], b, len)` with
-  `b = compare_gt(t, s[i])` — a full-word 0/-1 mask, not a branch.
-- **The isogeny-degree schedule is public**: loop bounds are `e_i` and `n`,
-  both public; the "strategy" arrays `strategy_s/strategy_t` are public
-  precomputed data; the one `if (stack_scalar[top] < degree_s_num - jj)` in the
-  strategy walk is on public counters and is annotated as such in the source.
-- **Tail pruning uses only public indices** (`tasklength = min(B-i, r)`), so it
-  leaks nothing.
-- **Where constant time is *not* achieved**: secret-key sampling.
-  `make_SecretKey()` is a rejection loop
-  (`do { draw; mask; } while (sk[i] > B*e_i);`) whose iteration count depends
-  on the drawn values. This is the standard, benign form of rejection sampling
-  (the rejected draws are independent of the accepted one), but it does
-  contradict §9.3's blanket claim that "the execution flow and instruction
-  sequence are independent of the secret input" and that the implementation
-  avoids "secret-dependent loop bounds".
-- **`fp2_inv` / `fp2_sqrt` / `ec_isomorphism`** are used in encoding and in the
-  cycle-closing correction; these are exponentiation-based (Fermat) in the
-  SQIsign-derived code, but I did not audit them for constant time.
-- **No public-key validation**: `decode_bundlevertex()` reads `5*r` field
-  elements, sets all `Z` coordinates to 1, and returns. There is **no check**
-  that the curves are supersingular, that the points have order `M`, that
-  `<P_j> cap <Q_j> = {0}`, or that the tuple is a genuine full kernel
-  representation of the orientation. For a scheme with *static* keys on both
-  sides this is the classic adaptive-attack surface (GPST-style); see below.
+- **构造本身具有确定性且无虚拟操作**（§3.5、§9.3）。始终计算调度中的每个 `l_i`-同源；只有*方向*（两个顶点 `R[0]`、`R[1]` 中哪一个为“活动”顶点）是秘密，由 `bundleswap_vertices(R[0], R[1], b, len)` 选择，其中 `b = compare_gt(t, s[i])` 是整字 0/-1 掩码，而非分支。
+- **同源度数调度是公开的**：循环边界为公开的 `e_i` 和 `n`；“策略”数组 `strategy_s/strategy_t` 为公开预计算数据；策略游走中的唯一条件 `if (stack_scalar[top] < degree_s_num - jj)` 依赖公开计数器，源码也如此标注。
+- **尾部剪枝仅使用公开索引**（`tasklength = min(B-i, r)`），因此不泄漏信息。
+- **未达到常数时间之处**：私钥采样。`make_SecretKey()` 为拒绝循环（`do { draw; mask; } while (sk[i] > B*e_i);`），迭代次数依赖抽样值。这是标准且无害的拒绝采样形式（拒绝值独立于接受值），但与 §9.3 笼统声称的“执行流程和指令序列独立于秘密输入”及实现避免“依赖秘密的循环边界”矛盾。
+- **`fp2_inv` / `fp2_sqrt` / `ec_isomorphism`** 用于编码和闭环修正；在派生自 SQIsign 的代码中基于幂运算（Fermat），但未审计其常数时间性质。
+- **没有公钥验证**：`decode_bundlevertex()` 读取 `5*r` 个域元素，将全部 `Z` 坐标设为 1 后返回。**不检查**曲线是否超奇异、点是否具有阶 `M`、`<P_j> cap <Q_j> = {0}` 是否成立，或元组是否真正构成定向的完整核表示。对双方均使用*静态*密钥的方案，这是经典自适应攻击面（GPST 风格）；见下文。
 
-## Implementation vs specification
+## 实现与规范对照
 
-Checked: `kex-08/src/NIIKE-lv128/{ngccapi/KEX_AlgorithmInstance.c,
-protocols/bundleprotocols.c, protocols/include/protocols_helper.h}`, plus the
-per-level `precomp/{torsion_constants.c, protocol_constants.c,
-include/{encode_sizes.h, ec_params.h, protocol_setup.h}}` and
-`NIIKE-lvN/protocols/bundleprotocols_internal.c` for all three levels.
-`ngccapi/KEX_AlgorithmInstance.c` and `protocols/bundleprotocols.c` are shared
-by all three instances; only the `precomp/` data and `CYCLE_LENGTH` /
-`ITERATIONS` / `P_LEN` / `M_LEN` differ. The code descends from SQIsign 1.0 and
-"Project OSIDH-LD" (SPDX headers), consistent with the spec's citation of
-[AAA+24] and [Hou25b].
+已检查：`kex-08/src/NIIKE-lv128/{ngccapi/KEX_AlgorithmInstance.c, protocols/bundleprotocols.c, protocols/include/protocols_helper.h}`，以及各等级的 `precomp/{torsion_constants.c, protocol_constants.c, include/{encode_sizes.h, ec_params.h, protocol_setup.h}}`，还有三个等级的 `NIIKE-lvN/protocols/bundleprotocols_internal.c`。三个实例共用 `ngccapi/KEX_AlgorithmInstance.c` 和 `protocols/bundleprotocols.c`；仅 `precomp/` 数据及 `CYCLE_LENGTH` / `ITERATIONS` / `P_LEN` / `M_LEN` 不同。代码源自 SQIsign 1.0 和“Project OSIDH-LD”（SPDX 头），符合规范对 [AAA+24] 和 [Hou25b] 的引用。
 
-Agreements (recomputed, not just read):
+一致之处（经过重新计算，而非仅阅读）：
 
-- **`CYCLE_LENGTH` = `r`** = 13 / 14 / 2 and **`ITERATIONS` = `B`** = 35 / 70 / 1,
-  matching §5.5 exactly for all three levels.
-- **NGCC-I parameters are fully consistent.** I parsed the printed `p`, `M+`
-  and `M-` and verified: `p` is a 255-bit **prime**, `p = 3 mod 4`, the printed
-  factorisation `3^4 * 5 * 7 * 11^2 * ... * 269` equals the printed `M+` hex
-  exactly, the `M-` factorisation equals its hex exactly, `M+ | p+1`,
-  `M- | p-1`, and hence `M+ * M- | p^2 - 1` as §4.1 requires. The
-  implementation's `TORSION_ODD_PRIMES[49]` and `TORSION_ODD_POWERS[49]` are
-  precisely the spec's `M+` list followed by the `M-` list, and
-  `p_plus_minus_bitlength[49]` matches those primes' bit lengths entry by entry.
-- **NGCC-II `p` is a 511-bit prime `= 3 mod 4`** with `M+ | p+1`, `M- | p-1`.
-- **`B` minimality (Eq. 4.1).** For NGCC-I, `sum_i log2(1 + 35 e_i) = 256.28 >=
-  2*128` while `B = 34` gives `254.28 < 256` — so `B = 35` is exactly the
-  smallest integer satisfying (4.1), as §4.1 demands. For NGCC-III, `B = 1`
-  gives 1202.4 >= 1024 and is trivially minimal.
-- **Tail pruning matches Alg. 5.** `niike_SecretAgreement()` uses
-  `tasklength = (ITERATIONS - i >= CYCLE_LENGTH) ? CYCLE_LENGTH : ITERATIONS - i`,
-  which for 0-based `i` is exactly "full cycle while `j <= B-r+1`, otherwise
-  parameter `B-j+1`".
-- **The clamp `max(min(s,e),0)` is implemented correctly** and in constant
-  time, via `digit_t b = compare_gt(t, s[i])` driving masked vertex swaps for
-  `t = 1..e_i`: `s_i >= e_i` gives all `+` steps, `s_i <= 0` gives all `-`
-  steps, and intermediate values split correctly.
-- **Public key contents**: `encode_bundlevertex()` writes, per cycle position,
-  the five `F_{p^2}` values `A24, Ps, Pt, Qs, Qt` (affine, after a batched
-  inversion), i.e. the Montgomery coefficient plus the `M+`- and `M-`-parts of
-  each of `P_j` and `Q_j` — the decomposition described in §4.4.
-- **Shared secret** is `ec_j_inv` of the first curve of the resulting cycle,
-  matching Alg. 5 lines 13-14.
+- **`CYCLE_LENGTH` = `r`** = 13 / 14 / 2，**`ITERATIONS` = `B`** = 35 / 70 / 1，三个等级均精确符合 §5.5。
+- **NGCC-I 参数完全一致。** 已解析所列 `p`、`M+` 和 `M-` 并验证：`p` 为 255 位**素数**，`p = 3 mod 4`，所列分解 `3^4 * 5 * 7 * 11^2 * ... * 269` 精确等于所列 `M+` 十六进制值，`M-` 分解也精确等于其十六进制值，`M+ | p+1`、`M- | p-1`，故符合 §4.1 要求的 `M+ * M- | p^2 - 1`。实现的 `TORSION_ODD_PRIMES[49]` 和 `TORSION_ODD_POWERS[49]` 正好为规范的 `M+` 列表接上 `M-` 列表，`p_plus_minus_bitlength[49]` 逐项符合这些素数的位长。
+- **NGCC-II 的 `p` 是 511 位素数 `= 3 mod 4`**，且 `M+ | p+1`、`M- | p-1`。
+- **`B` 的最小性（式 4.1）。** NGCC-I 的 `sum_i log2(1 + 35 e_i) = 256.28 >= 2*128`，而 `B = 34` 得到 `254.28 < 256`，因此 `B = 35` 恰为满足 (4.1) 的最小整数，符合 §4.1。NGCC-III 在 `B = 1` 时得到 1202.4 >= 1024，显然已最小。
+- **尾部剪枝符合算法 5。** `niike_SecretAgreement()` 使用 `tasklength = (ITERATIONS - i >= CYCLE_LENGTH) ? CYCLE_LENGTH : ITERATIONS - i`；对从 0 开始的 `i`，这恰为“`j <= B-r+1` 时维护完整环，否则参数为 `B-j+1`”。
+- **截断 `max(min(s,e),0)` 实现正确**且为常数时间：`digit_t b = compare_gt(t, s[i])` 在 `t = 1..e_i` 时驱动掩码顶点交换；`s_i >= e_i` 时全部沿 `+` 方向，`s_i <= 0` 时全部沿 `-` 方向，中间值正确分割步骤。
+- **公钥内容**：`encode_bundlevertex()` 在每个环位置写入五个 `F_{p^2}` 值 `A24, Ps, Pt, Qs, Qt`（批量求逆后的仿射坐标），即 Montgomery 系数和 `P_j`、`Q_j` 各自的 `M+`、`M-` 部分，为 §4.4 描述的分解。
+- **共享秘密**为结果环第一条曲线的 `ec_j_inv`，符合算法 5 第 13-14 行。
 
-Discrepancies:
+差异：
 
-- **(a) REAL DEFECT — the ICCS API's output length parameters are never
-  written.** `kex_init_a` and `kex_init_b` (`ngccapi/KEX_AlgorithmInstance.c`)
-  never assign `*pka_len_bytes`, `*ska_len_bytes` or `*sta_len_bytes`; likewise
-  `kex_derive_ss_a` / `kex_derive_ss_b` never assign `*ssa_len_bytes` /
-  `*ssb_len_bytes`. The header documents all of these as `[out]`. A caller that
-  reads them gets whatever was in the caller's buffer (uninitialised in the
-  general case). The NGCC harness happens to take the sizes from the
-  `kex_get_*_len_bytes()` queries, so the KATs pass, but kex-06 and kex-07 both
-  set these correctly and this instance does not. **Concrete API-conformance
-  defect.**
-- **(a) spec/impl parameter mismatch — the NGCC-II factorisation omits `2^6`.**
-  §5.5 lists `M+ = 3 * 7^3 * 11^2 * 13 * ... * 937` (53 primes), and the
-  printed `M+` hex equals exactly that product. The implementation's
-  `TORSION_ODD_PRIMES[84]` for `NIIKE-lv256` begins `{2, 3, 7, 11, 13, ...}`
-  with `TORSION_ODD_POWERS = {6, 1, 3, 2, 1, ...}`, i.e. it uses
-  `M+_impl = 2^6 * M+_spec` (`P_LEN = 54`, not 53). I verified `64 * M+ | p+1`,
-  so the implementation's choice is mathematically sound — the *specification's
-  listing is incomplete*. The consequences propagate: `n` is 84 not 83, the
-  secret key is 336 bytes not the 332 of Table 7.1. The extra coordinate does
-  not enlarge the sampled key space: `make_SecretKey` sets `sk[0] = 0` after
-  sampling (`NIIKE-lv256/protocols/bundleprotocols_internal.c:63`, both trees;
-  lv128 has no such line), so the `l = 2` exponent is always zero. Over the
-  remaining 83 coordinates `B = 70` gives `log2 |SK| = 512.99 >= 512` and *is*
-  exactly minimal (`B = 69` gives 511.29), which confirms the spec's tables
-  were computed without the `2^6`. The nominal 84-coordinate space would be
-  521.71 bits, and `B = 65` would already give 512.86 there. **Either the
-  spec's §5.5 listing or the implementation's prime table needs correcting.**
-- **(a) spec/impl parameter mismatch — NGCC-III private key.** Table 7.1 gives
-  3032 B (`n = 758`); the implementation has `P_LEN = 759`, `M_LEN = 0`, hence
-  3036 B. Same off-by-one pattern; §5.5 gives no explicit prime list for
-  NGCC-III (`M+ = p+1`), so I could not determine which side is right.
-- **(a) spec error — `log2 p` for NGCC-I.** §5.5 states `log2 p = 248`, but the
-  printed `p` is a **255-bit** number (64 hex digits, leading nibble 5). All of
-  Table 7.1's NGCC-I figures were computed from 248 (`ss = 62 = 2*248/8`,
-  `pk = 4030 = 13*5*62`), which is why they disagree with the implementation's
-  64 B and 4160 B. Also note §5.1 requires `log2 p >~ 2*lambda = 256`; the real
-  `p` is 255 bits, i.e. marginally *below* the stated requirement, and the
-  stated 248 is well below it. **This is the finding I would raise first for
-  this candidate's parameter section.**
-- **(a) spec internal inconsistency — the public-key size formula is wrong.**
-  §4.4 Eq. (4.3) computes `r * (2 log p + 4 log p) = 6 r log p` bits, i.e.
-  three `F_{p^2}` elements per cycle position. The implementation (and
-  Table 7.1's own "Current Impl." column) uses **five**: `A24, Ps, Pt, Qs, Qt`.
-  The actual public key is therefore `10 r log p` bits, 5/3 times Eq. (4.3)
-  (2418 B vs 4030 B at NGCC-I). Eq. (4.3)'s prose ("storing the information of
-  `P_i` and `Q_i` requires `2 * log(p^2) = 4 log p` bits") accounts for one
-  x-coordinate per point, but each point is split into its `M+` and `M-` parts
-  and both x-coordinates are stored.
-- **(a) spec internal inconsistency — NGCC-III shared secret size.** Table 7.1
-  says 2049 B, which is `log2(p)/8`, i.e. one `F_p` element. Eq. (4.6) says the
-  shared secret is `log(p^2) = 2 log p` bits, and the implementation emits
-  `FP2_ENCODED_BYTES = 4100`. The 2049 entry is off by a factor of two.
-- **(a) spec prose error — `min` where it must be `max`.** §4.2 says "set
-  `s'_k = e_k` if `s_k = sk_k - j*e_k >= e_k`, and `s'_k = min(s_k, 0)`
-  otherwise". `min(s_k, 0)` is `<= 0` and would drive every step backwards;
-  the correct clamp, given by Algorithm 4 line 6 and implemented in the code,
-  is `max(min(s_k, e_k), 0)`. The prose contradicts the algorithm box.
-- **(b) spec pseudocode off-by-one.** Algorithms 4 and 5 decrement
-  (`s_k <- s_k - e_k`) at the *top* of the loop body, so the first group action
-  uses `j = 1`. Then `sum_{j=1}^{B} clamp(sk_k - j e_k, 0, e_k) = sk_k - e_k`
-  when `sk_k = B e_k` — the schedule applies one step too few per prime. The
-  implementation applies the action with the **undecremented** key on the first
-  iteration and decrements afterwards (`niike_PublicKey` / `niike_SecretAgreement`
-  call `bundleeval_action_stra(R, copysk, ...)` *before* the
-  `copysk[j] -= TORSION_ODD_POWERS[j]` loop), i.e. `j = 0 .. B-1`, which is the
-  correct greedy decomposition. The pseudocode should start `j` at 0 or move
-  the decrement to the end of the body.
-- **(b) the shared secret is the raw `j`-invariant, not a hashed key.**
-  `kex_derive_ss_*` returns `fp2_encode(j(E))` verbatim (64 / 128 / 4100
-  bytes). The spec (Alg. 5 line 14, §4.4) specifies exactly this. The output is
-  therefore a non-uniform element of `F_{p^2}` — at NGCC-I roughly 255 of the
-  512 emitted bits per `F_p` half are structurally zero-padded (`p` is 255 bits
-  in a 256-bit encoding), and the j-invariant ranges over supersingular
-  j-invariants, not all of `F_{p^2}`. Any deployment must hash it; the
-  specification never says so.
-- **(b) no public-key validation for a static-key NIKE.**
-  `decode_bundlevertex()` performs no supersingularity, order or
-  linear-independence check on the received `5r` field elements, and the
-  spec's §9 contains no validation requirement. Because both keys are static
-  and the same secret is reused for every peer, this is precisely the setting
-  in which adaptive (GPST-style) attacks against oriented/class-group schemes
-  are launched. The spec's §9.3 side-channel discussion and §10 ("NIIKE
-  guarantees flawless execution... zero failure rate") do not address
-  malformed peer public keys at all. I did not construct an attack — the
-  orientation's full-kernel structure may make malformed inputs detectable —
-  but the absence of any validation and of any discussion of it is a gap worth
-  raising with the submitters.
-- **(b) `assert()` in the protocol hot path.** `bundleeval_action_stra()` uses
-  `assert(top <= stack_volume)` and `assert(top == 0)` to guard a stack-indexed
-  kernel buffer; compiled with `-DNDEBUG` these vanish and an out-of-range
-  `top` would silently overflow `stack_kernel[2][stack_volume]`. The buffer is
-  also a VLA sized by the extern `stack_volume`.
-- **(b) leftover debug scaffolding.** `bundleeval_action_stra()` contains a
-  `bool log = false;` plus a dozen `if (log) { time(...); printf(...); }`
-  blocks and commented-out `bundlexMULv2` calls. Dead, but it clutters the one
-  function that carries the whole secret-dependent computation and makes the
-  constant-time argument harder to audit.
-- **Not verified:** I did **not run** any instance (see above), did not verify
-  the NGCC-III prime or its factorisation, did not verify the precomputed
-  `bundle_base_cycle` is a valid full kernel representation of the stated
-  orientation, did not audit the SQIsign-derived field/curve arithmetic for
-  constant time, and did not assess the concrete security estimates of §9.
-  The build reports KAT PASS for lv128 and for 3 of 10 lv256 records;
-  lv512 is not built by default.
+- **(a) 实际缺陷：从不写入 ICCS API 的输出长度参数。** `kex_init_a` 和 `kex_init_b`（`ngccapi/KEX_AlgorithmInstance.c`）从不赋值 `*pka_len_bytes`、`*ska_len_bytes` 或 `*sta_len_bytes`；`kex_derive_ss_a` / `kex_derive_ss_b` 同样从不赋值 `*ssa_len_bytes` / `*ssb_len_bytes`。头文件将这些参数全部记为 `[out]`。调用者读取时得到调用者缓冲区原有值（一般情况下未初始化）。NGCC 测试框架恰好从 `kex_get_*_len_bytes()` 查询获得长度，因此 KAT 通过；但 kex-06 和 kex-07 均正确设置，而本实例没有。**这是明确的 API 合规缺陷。**
+- **(a) 规范/实现参数不一致：NGCC-II 分解遗漏 `2^6`。** §5.5 列出 `M+ = 3 * 7^3 * 11^2 * 13 * ... * 937`（53 个素数），所列 `M+` 十六进制值恰等于该乘积。`NIIKE-lv256` 实现的 `TORSION_ODD_PRIMES[84]` 以 `{2, 3, 7, 11, 13, ...}` 开头，`TORSION_ODD_POWERS = {6, 1, 3, 2, 1, ...}`，即使用 `M+_impl = 2^6 * M+_spec`（`P_LEN = 54`，而非 53）。已验证 `64 * M+ | p+1`，所以实现选择在数学上成立，是*规范列表不完整*。影响继续传播：`n` 为 84 而非 83，私钥为 336 字节而非表 7.1 的 332。新增坐标不扩大采样密钥空间：`make_SecretKey` 采样后设置 `sk[0] = 0`（`NIIKE-lv256/protocols/bundleprotocols_internal.c:63`，两个代码树均如此；lv128 无此行），所以 `l = 2` 的指数始终为零。剩余 83 个坐标上，`B = 70` 得到 `log2 |SK| = 512.99 >= 512`，且*恰为*最小值（`B = 69` 得到 511.29），证明规范表格未计入 `2^6`。名义上的 84 坐标空间为 521.71 位，该空间中 `B = 65` 已达 512.86。**规范 §5.5 列表或实现素数表需要修正。**
+- **(a) 规范/实现参数不一致：NGCC-III 私钥。** 表 7.1 给出 3032 B（`n = 758`）；实现为 `P_LEN = 759`、`M_LEN = 0`，因此为 3036 B。同样存在差一模式；§5.5 未给出 NGCC-III 显式素数列表（`M+ = p+1`），故无法判定哪方正确。
+- **(a) 规范错误：NGCC-I 的 `log2 p`。** §5.5 写 `log2 p = 248`，但所列 `p` 是 **255 位**数（64 个十六进制数字，最高半字节为 5）。表 7.1 的所有 NGCC-I 值均按 248 计算（`ss = 62 = 2*248/8`、`pk = 4030 = 13*5*62`），因此与实现的 64 B 和 4160 B 不一致。此外，§5.1 要求 `log2 p >~ 2*lambda = 256`；实际 `p` 为 255 位，略*低于*要求，所写 248 则明显低于要求。**这是本候选参数部分应优先提出的发现。**
+- **(a) 规范内部不一致：公钥长度公式错误。** §4.4 式 (4.3) 计算 `r * (2 log p + 4 log p) = 6 r log p` 位，即每个环位置三个 `F_{p^2}` 元素。实现（及表 7.1 自身的“当前实现”列）使用**五个**：`A24, Ps, Pt, Qs, Qt`。实际公钥因此为 `10 r log p` 位，是式 (4.3) 的 5/3 倍（NGCC-I 为 2418 B 对 4030 B）。式 (4.3) 的文字（“存储 `P_i` 和 `Q_i` 的信息需要 `2 * log(p^2) = 4 log p` 位”）只计每个点的一个 x 坐标，但每个点被拆为 `M+` 和 `M-` 部分，两个 x 坐标都需保存。
+- **(a) 规范内部不一致：NGCC-III 共享秘密长度。** 表 7.1 写 2049 B，即 `log2(p)/8`，为一个 `F_p` 元素。式 (4.6) 写共享秘密为 `log(p^2) = 2 log p` 位，而实现输出 `FP2_ENCODED_BYTES = 4100`。2049 条目差了两倍。
+- **(a) 规范文字错误：应为 `max` 却写 `min`。** §4.2 写“若 `s_k = sk_k - j*e_k >= e_k`，设置 `s'_k = e_k`，否则设置 `s'_k = min(s_k, 0)`”。`min(s_k, 0)` 为 `<= 0`，会使所有步骤向后；算法 4 第 6 行及代码中的正确截断为 `max(min(s_k, e_k), 0)`。文字与算法框矛盾。
+- **(b) 规范伪代码存在差一错误。** 算法 4 和 5 在循环体*顶部*递减（`s_k <- s_k - e_k`），因此首次群作用使用 `j = 1`。当 `sk_k = B e_k` 时，`sum_{j=1}^{B} clamp(sk_k - j e_k, 0, e_k) = sk_k - e_k`，调度对每个素数少执行一个步骤。实现首次迭代以**未递减**密钥执行作用，之后才递减（`niike_PublicKey` / `niike_SecretAgreement` 在 `copysk[j] -= TORSION_ODD_POWERS[j]` 循环*之前*调用 `bundleeval_action_stra(R, copysk, ...)`），即 `j = 0 .. B-1`，这是正确的贪心分解。伪代码应从 0 开始计 `j`，或将递减移到循环体末尾。
+- **(b) 共享秘密为原始 `j`-不变量，而非哈希密钥。** `kex_derive_ss_*` 原样返回 `fp2_encode(j(E))`（64 / 128 / 4100 字节）。规范（算法 5 第 14 行、§4.4）也明确如此。因此输出是 `F_{p^2}` 的非均匀元素：在 NGCC-I，每个 `F_p` 半部输出的 512 位中约 255 位为结构性零填充（`p` 为 255 位，编码为 256 位），且 j-不变量仅遍历超奇异 j-不变量，而非整个 `F_{p^2}`。实际部署必须对其哈希；规范未提及这一点。
+- **(b) 静态密钥 NIKE 没有公钥验证。** `decode_bundlevertex()` 不对收到的 `5r` 个域元素检查超奇异性、阶或线性独立性，规范 §9 也无验证要求。由于双方密钥均静态，同一私钥对每个对端复用，这正是针对带定向/类群方案发动自适应（GPST 风格）攻击的场景。规范 §9.3 的侧信道讨论和 §10（“NIIKE 保证无瑕执行……零失败率”）完全未讨论畸形对端公钥。未构造攻击：定向的完整核结构可能使畸形输入可检测；但缺少任何验证及相关讨论，是值得向提交者提出的空白。
+- **(b) 协议热路径使用 `assert()`。** `bundleeval_action_stra()` 以 `assert(top <= stack_volume)` 和 `assert(top == 0)` 保护按栈索引访问的核缓冲区；使用 `-DNDEBUG` 编译时断言消失，越界 `top` 会静默溢出 `stack_kernel[2][stack_volume]`。缓冲区还是由外部变量 `stack_volume` 决定大小的 VLA。
+- **(b) 遗留调试代码。** `bundleeval_action_stra()` 含 `bool log = false;`、十余个 `if (log) { time(...); printf(...); }` 块及已注释的 `bundlexMULv2` 调用。虽不执行，却使承载全部秘密相关计算的函数杂乱，增加常数时间论证的审计难度。
+- **未验证：** **未运行**任何实例（见上文）；未验证 NGCC-III 素数及其分解；未验证预计算 `bundle_base_cycle` 是所声明定向的有效完整核表示；未审计派生自 SQIsign 的域/曲线算术是否为常数时间；未评估 §9 的具体安全性估计。构建报告 lv128 的 KAT 通过，lv256 的 10 条记录中 3 条通过；lv512 默认不构建。

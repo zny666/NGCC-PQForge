@@ -1,52 +1,41 @@
-# hash-26 CHIME — algorithm summary
+# hash-26 CHIME — 算法概述
 
-CHIME is a permutation-based hash family over a 1536-bit state split into six
-256-bit arrays `A0, A1, B0, B1, C0, C1`. **CHIME-512** is a plain sponge
-(r = 512, c = 1024, 15 rounds); **CHIME-1024** is a *sponge with feed-forward*
-(r = 448, c = 1088, 20 rounds) in which the capacity part of the pre-permutation
-state is XORed back after each permutation call. The round function is
-`RP = τ · χ · AC · λ`: a shift/rotate/shuffle linear layer λ, a round-constant
-XOR into `A0`, a Keccak-style χ over 3-bit S-boxes formed from
-(A, B, C) triples, and a branch rotation τ. Only two instances exist — there is
-no CHIME-768.
+[English](pseudocode-en.md)
 
-Specification: `hash-26-spec.pdf` (23 pages), §1.5 (modes), §1.6 (round
-function), §3 (parameters), §4 (claims).
+CHIME 是基于置换的哈希族，1536 位状态分为六个 256 位数组 `A0, A1, B0, B1, C0, C1`。**CHIME-512** 是普通海绵（r = 512、c = 1024、15 轮）；**CHIME-1024** 是*带前馈的海绵*（r = 448、c = 1088、20 轮），每次置换后将置换前状态的容量部分异或回去。轮函数为 `RP = τ · χ · AC · λ`：移位/旋转/重排线性层 λ，向 `A0` 异或轮常量，在 (A, B, C) 三元组组成的 3 位 S 盒上施加 Keccak 风格 χ，以及分支旋转 τ。仅有两个实例，没有 CHIME-768。
 
-## Parameters
+规范：`hash-26-spec.pdf`（23 页），§1.5（模式）、§1.6（轮函数）、§3（参数）、§4（声明）。
 
-| parameter | CHIME-512 | CHIME-1024 | meaning |
+## 参数
+
+| 参数 | CHIME-512 | CHIME-1024 | 含义 |
 |---|---|---|---|
-| construction | sponge | sponge with feed-forward | §1.5.1 / §1.5.2 |
-| state b | 1536 | 1536 | bits = 6 × 256 |
-| rate r | 512 | 448 | bits |
-| capacity c | 1024 | 1088 | bits |
-| digest n | 512 | 1024 | bits |
-| rounds | 15 | 20 | of `RP`, §1.5.1 / §1.5.2 / §3.3 |
-| S-box | 3-bit, DDT max 2⁻² | idem | §1.6.3, Table 1/9 |
-| S-boxes per round | 512 | 512 | 2 triples × 256 bit-slices |
-| round constants | `RC_i` = 4 copies of `X_i` | idem | Table 7, §3.2 |
-| digest taken from | first 512 bits (= A0‖A1, the rate) | **last** 1024 bits (= B0‖B1‖C0‖C1) | §1.5 |
-| collision claim | 2²⁵⁶ | 2⁵¹² | Table 8 |
-| preimage claim | 2⁵¹² | 2¹⁰²⁴ | Table 8 |
-| 2nd-preimage claim | 2⁵¹² | 2¹⁰²⁴ | Table 8 |
+| 构造 | 海绵 | 带前馈的海绵 | §1.5.1 / §1.5.2 |
+| 状态 b | 1536 | 1536 | 位 = 6 × 256 |
+| 速率 r | 512 | 448 | 位 |
+| 容量 c | 1024 | 1088 | 位 |
+| 摘要 n | 512 | 1024 | 位 |
+| 轮数 | 15 | 20 | `RP` 的轮数，§1.5.1 / §1.5.2 / §3.3 |
+| S 盒 | 3 位，DDT 最大值 2⁻² | 同左 | §1.6.3，表 1/9 |
+| 每轮 S 盒数 | 512 | 512 | 2 个三元组 × 256 位切片 |
+| 轮常量 | `RC_i` = `X_i` 的 4 份副本 | 同左 | 表 7，§3.2 |
+| 摘要来源 | 前 512 位（= A0‖A1，速率部分） | **最后** 1024 位（= B0‖B1‖C0‖C1） | §1.5 |
+| 碰撞声明 | 2²⁵⁶ | 2⁵¹² | 表 8 |
+| 原像声明 | 2⁵¹² | 2¹⁰²⁴ | 表 8 |
+| 第二原像声明 | 2⁵¹² | 2¹⁰²⁴ | 表 8 |
 
-Claim consistency: CHIME-512 uses the sponge bounds (Property 1)
-`min{2^{n/2}, 2^{c/2}} = 2²⁵⁶`, `min{2^n, 2^{c/2}} = 2⁵¹²`, which is exactly met
-because `c/2 = 512 = n` — **no capacity margin above the digest size**.
-CHIME-1024 uses the feed-forward bounds (Property 2), with second-preimage
-`min{2^n, 2^{c-64}} = min{2¹⁰²⁴, 2¹⁰²⁴}` — again exactly met.
+声明一致性：CHIME-512 使用海绵界（性质 1）`min{2^{n/2}, 2^{c/2}} = 2²⁵⁶`、`min{2^n, 2^{c/2}} = 2⁵¹²`，因 `c/2 = 512 = n` 而恰好达到，**没有超过摘要大小的容量余量**。CHIME-1024 使用前馈界（性质 2），第二原像为 `min{2^n, 2^{c-64}} = min{2¹⁰²⁴, 2¹⁰²⁴}`，也恰好达到。
 
-Sizes (bytes), specification vs the built reference library:
+大小（字节）：规范与构建后的参考库对比：
 
-| instance | digest spec | digest impl (OBSERVED) | match |
+| 实例 | 规范摘要 | 实现摘要（OBSERVED） | 是否一致 |
 |---|---|---|---|
-| CHIME-512 | 64 | digest_bits=512, digest_bytes=64 | yes |
-| CHIME-1024 | 128 | digest_bits=1024, digest_bytes=128 | yes |
+| CHIME-512 | 64 | digest_bits=512, digest_bytes=64 | 是 |
+| CHIME-1024 | 128 | digest_bits=1024, digest_bytes=128 | 是 |
 
-## Pseudocode
+## 伪代码
 
-### Padding (§1.5.1, §1.5.2) — same `10*1` rule, different block size
+### 填充（§1.5.1、§1.5.2）— 相同 `10*1` 规则，不同块大小
 ```
 Pad(M, r):                                  # r = 512 (CHIME-512) or 448 (CHIME-1024)
     k = smallest k >= 0 with (|M| + 2 + k) == 0 (mod r)
@@ -54,16 +43,16 @@ Pad(M, r):                                  # r = 512 (CHIME-512) or 448 (CHIME-
     split M' into m blocks M'_0 .. M'_{m-1} of r bits
 ```
 
-### CHIME-512 — plain sponge (§1.5.1)
+### CHIME-512 — 普通海绵（§1.5.1）
 ```
 S_0 = 0^1536
 for i = 0 .. m-1:
     S_{i+1} = P( S_i XOR (M'_i || 0^c) )      # P = 15 rounds of RP
 H = Truncate_512(S_final)                     # the first 512 bits = the rate
 ```
-No squeeze loop: n = r, so one rate read suffices.
+没有挤出循环：n = r，因此读取一次速率部分即可。
 
-### CHIME-1024 — sponge with feed-forward (§1.5.2)
+### CHIME-1024 — 带前馈的海绵（§1.5.2）
 ```
 S_0 = 0^1536
 for i = 0 .. m-1:
@@ -71,20 +60,14 @@ for i = 0 .. m-1:
     S_{i+1} = P( S_i XOR (M'_i || 0^c) ) XOR ( 0^r || Truncate'_1088(S_i) )
 H = Truncate'_1024(S_final)                   # the LAST 1024 bits = B0||B1||C0||C1
 ```
-`P` = 20 rounds of `RP`. The feed-forward covers only the 1088-bit capacity, so
-the rate part of the output is the raw permutation output. The single `1` bit
-XORed into the capacity before the *last* block is the spec's stated
-length-extension countermeasure.
+`P` = 20 轮 `RP`。前馈仅覆盖 1088 位容量，因此输出的速率部分是原始置换输出。*最后*一块前异或至容量的单个 `1` 位是规范所述的长度扩展对策。
 
-### Variable digest length
-Only two lengths exist, and they differ in construction, rate, capacity, round
-count **and** which end of the state the digest is read from, so no explicit
-domain-separation constant is needed and none is present. There is no XOF mode
-and `digest_len_bits` is not used by the implementation (see below).
+### 可变摘要长度
+仅有两个长度，构造、速率、容量、轮数**以及**从状态哪一端读取摘要都不同，因此不需显式域分离常量，也没有此常量。没有 XOF 模式，实现不使用 `digest_len_bits`（见下文）。
 
-### Round function RP = τ · χ · AC · λ (§1.6)
+### 轮函数 RP = τ · χ · AC · λ（§1.6）
 
-**λ (§1.6.1)**, executed in this order:
+**λ（§1.6.1）**按以下顺序执行：
 ```
 B1 ^= Pi_perm32(C1)
 B0 ^= A1
@@ -100,7 +83,7 @@ A1 ^= Pi_perm32(B0)
 B1 ^= (A0 <<   7)           # plain LEFT SHIFT (see discrepancy 1)
 C1 ^= (A1 >>   5)           # plain RIGHT SHIFT
 ```
-with, on each 256-bit array,
+其中，对每个 256 位数组，
 ```
 Pi_perm32 : within each 128-bit half, (a,b,c,d) of 32-bit words -> (d,a,b,c)
 Pi_perm64 : (a,b,c,d) of 64-bit words -> (b,c,d,a)
@@ -108,127 +91,52 @@ Pi_swap64 : (a,b,c,d) of 64-bit words -> (b,a,d,c)
 Pi_swap128: (a,b) of 128-bit halves   -> (b,a)
 ```
 
-**AC (§1.6.2)**: `A0 ^= RC_r`, where `RC_r` is four copies of the 64-bit word
+**AC（§1.6.2）**：`A0 ^= RC_r`，`RC_r` 是以下 64 位字的四份副本
 ```
 X_i = 0xDEADBEEF00000000 XOR i XOR (0x9E3779B97F4A7C15 * (i+1))   # low 64 bits of the product
 ```
-(X_0 = 0x409AC7567F4A7C15, … , X_19 = 0x82F83C92F1D1B1B7; spec Table 7).
+（X_0 = 0x409AC7567F4A7C15，…，X_19 = 0x82F83C92F1D1B1B7；规范表 7）。
 
-**χ (§1.6.3)**: 3-bit S-box `S = [0,5,3,2,6,1,4,7]`, bitsliced as
-`A' = A ^ (~B & C)`, `B' = B ^ (~C & A)`, `C' = C ^ (~A & B)` applied to
+**χ（§1.6.3）**：3 位 S 盒 `S = [0,5,3,2,6,1,4,7]`，以位切片形式 `A' = A ^ (~B & C)`、`B' = B ^ (~C & A)`、`C' = C ^ (~A & B)` 施加到
 ```
 even round r:  (A0,B0,C0)  and  (A1,B1,C1)
 odd  round r:  (A0,B1,C1)  and  (A1,B0,C0)
 ```
 
-**τ (§1.6.4)**: branch rotation whose direction depends on `k = floor(r/3)`
+**τ（§1.6.4）**：分支旋转，其方向依赖 `k = floor(r/3)`
 ```
 k even:  A0'=C1, C1'=C0, C0'=B1, B1'=B0, B0'=A1, A1'=A0
 k odd :  A0'=A1, A1'=B0, B0'=B1, B1'=C0, C0'=C1, C1'=A0
 ```
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: `src/CHIME-{512,1024}/CryptHash_AlgorithmInstance.c` (905 / 949 lines;
-the permutation half is common, the mode half differs). **The reference tree is
-self-contained** — the only includes are `<string.h>`, `<stdint.h>`,
-`<stddef.h>`, `<stdio.h>`, `<stdlib.h>`; OpenSSL (`sha_openssl.h`, `-lcrypto`)
-appears only in the Optimized_Implementation tree, which is not built.
-`drng.c` is the unmodified official DRNG. Both instances PASS KAT.
+已检查：`src/CHIME-{512,1024}/CryptHash_AlgorithmInstance.c`（905 / 949 行；置换部分相同，模式部分不同）。**参考目录独立完整**，仅包含 `<string.h>`、`<stdint.h>`、`<stddef.h>`、`<stdio.h>`、`<stdlib.h>`；OpenSSL（`sha_openssl.h`、`-lcrypto`）仅出现在未构建的 Optimized_Implementation 目录。`drng.c` 是未修改的官方 DRNG。两个实例均通过 KAT。
 
-Verified:
+已验证：
 
-- **Round counts.** `p_pn(&s, 15)` per block in
-  `chime_512_p_512_1024_blocks_ref()` and `p_pn(&s, 20)` in
-  `chime_1024_p_448_1088_blocks_ref()` ✓ §1.5.1 / §1.5.2. No shortfall.
-- **Round constants.** `ARC[20]` reproduces spec Table 7 verbatim; I re-derived
-  `X_0` from the §3.2 formula (0x9E3779B97F4A7C15 ⊕ 0xDEADBEEF00000000 ⊕ 0 =
-  0x409AC7567F4A7C15) and it matches ✓. Applied to all four lanes of `A0` only
-  ✓ §1.6.2. CHIME-512 consumes `ARC[0..14]`, CHIME-1024 `ARC[0..19]`.
-- **χ.** `chi3()` computes `A ^= ~B & C`, `B ^= ~C & A_old`, `C ^= ~A_old &
-  B_old` using saved copies, exactly the §1.6.3 equations ✓; `chi_e` pairs
-  (A0,B0,C0)/(A1,B1,C1) and `chi_o` pairs (A0,B1,C1)/(A1,B0,C0) ✓, selected by
-  `r & 1` ✓.
-- **τ.** `rp_fwd()` is literally the k-even rule and `rp_rev()` the k-odd rule,
-  selected by `((r/3) & 1) == 0` ✓ §1.6.4.
-- **Round order.** `rp()` = λ, then AC, then χ; τ is applied by `p_pn()` after
-  `rp()` ✓ `RP = τ·χ·AC·λ`.
-- **λ shuffles.** `pq_0x93`, `p128_0x01`, `sh_0x39`, `sh_0x4e` implement
-  Π_perm64, Π_swap128, Π_perm32, Π_swap64 respectively; I checked each against
-  its §1.6.1 definition word by word (see discrepancy 2 for the index
-  convention).
-- **λ statement order.** The code hoists `T = Pi_swap64(C0)` two statements
-  earlier than §1.6.1 places it. This is a **(c) equivalent reordering**: the
-  intervening statements touch only `C1` and `A1`, never `C0`, so `T` has the
-  same value. Every other statement is in spec order.
-- **Padding.** `chime_{512,1024}_build_padded_blocks_bit_level()` implements
-  `M‖1‖0^k‖1` with three cases (`rem ≤ r−2` → one final block; `rem = r−1` →
-  the first `1` closes the block and a whole extra `0^{r−1}‖1` block follows;
-  `rem = 0`) ✓ §1.5.1/§1.5.2, with trailing partial-byte bits masked off.
-- **CHIME-512 rate/digest.** Message XORed into `A0‖A1` = the first 512 bits ✓;
-  digest read from `A0‖A1` ✓ `Truncate_512`.
-- **CHIME-1024 rate/capacity split.** `load_rate448_to_A0_A1()` fills `A0`
-  (256 bits) and three lanes of `A1` (192 bits) = 448, setting the fourth `A1`
-  lane to zero, so exactly 1088 bits (that lane + B0,B1,C0,C1) stay in the
-  capacity ✓ §1.5.2.
-- **Feed-forward.** `feedforward_inner_1088()` XORs the *pre-permutation*
-  state's `A1[0], B0, B1, C0, C1` into the post-permutation state, i.e.
-  `⊕ (0^r ‖ Truncate'_1088(S_i))` ✓.
-- **Digest extraction (1024).** `B0‖B1‖C0‖C1` = bits 512..1535 = the last 1024
-  bits ✓ `Truncate'_1024`.
+- **轮数。** `chime_512_p_512_1024_blocks_ref()` 每块调用 `p_pn(&s, 15)`，`chime_1024_p_448_1088_blocks_ref()` 调用 `p_pn(&s, 20)`，符合 §1.5.1 / §1.5.2，没有不足。
+- **轮常量。** `ARC[20]` 逐字复现规范表 7；我按 §3.2 公式重新推导 `X_0`（0x9E3779B97F4A7C15 ⊕ 0xDEADBEEF00000000 ⊕ 0 = 0x409AC7567F4A7C15），结果一致。仅施加到 `A0` 的全部四个通道，符合 §1.6.2。CHIME-512 使用 `ARC[0..14]`，CHIME-1024 使用 `ARC[0..19]`。
+- **χ。** `chi3()` 使用保存的副本计算 `A ^= ~B & C`、`B ^= ~C & A_old`、`C ^= ~A_old &
+  B_old`，完全对应 §1.6.3 方程；`chi_e` 配对 (A0,B0,C0)/(A1,B1,C1)，`chi_o` 配对 (A0,B1,C1)/(A1,B0,C0)，由 `r & 1` 选择，均核对通过。
+- **τ。** `rp_fwd()` 正是 k 为偶数的规则，`rp_rev()` 是 k 为奇数的规则，通过 `((r/3) & 1) == 0` 选择，符合 §1.6.4。
+- **轮顺序。** `rp()` = λ，再 AC，再 χ；`p_pn()` 在 `rp()` 后应用 τ，符合 `RP = τ·χ·AC·λ`。
+- **λ 重排。** `pq_0x93`、`p128_0x01`、`sh_0x39`、`sh_0x4e` 分别实现 Π_perm64、Π_swap128、Π_perm32、Π_swap64；我将每个与 §1.6.1 定义逐字核对（索引约定见差异 2）。
+- **λ 语句顺序。** 代码将 `T = Pi_swap64(C0)` 比 §1.6.1 的位置提前两条语句。这是 **(c) 等价重排**：中间语句仅修改 `C1` 与 `A1`，从不修改 `C0`，所以 `T` 值相同。其余所有语句均按规范顺序。
+- **填充。** `chime_{512,1024}_build_padded_blocks_bit_level()` 以三种情况实现 `M‖1‖0^k‖1`（`rem ≤ r−2` → 一个末块；`rem = r−1` → 第一个 `1` 封闭块，再跟一个完整的额外 `0^{r−1}‖1` 块；`rem = 0`），符合 §1.5.1/§1.5.2，末尾不完整字节未使用位经过屏蔽。
+- **CHIME-512 速率/摘要。** 消息异或至 `A0‖A1` = 前 512 位；摘要从 `A0‖A1` 读取，符合 `Truncate_512`。
+- **CHIME-1024 速率/容量划分。** `load_rate448_to_A0_A1()` 填充 `A0`（256 位）与 `A1` 三个通道（192 位）= 448，将第四个 `A1` 通道置零，因此恰有 1088 位（该通道 + B0,B1,C0,C1）保留在容量中，符合 §1.5.2。
+- **前馈。** `feedforward_inner_1088()` 将*置换前*状态的 `A1[0], B0, B1, C0, C1` 异或至置换后状态，即 `⊕ (0^r ‖ Truncate'_1088(S_i))`。
+- **摘要提取（1024）。** `B0‖B1‖C0‖C1` = 位 512..1535 = 最后 1024 位，符合 `Truncate'_1024`。
 
-Discrepancies:
+差异：
 
-1. **(a)/(b) The specification cannot be implemented as written: shift and
-   rotation use the same symbol.** §1.3 defines two operations with the
-   *identical* Unicode character U+226A (`≪`) — "left-shift by n bits" and
-   "left-rotation (circular shift) by n bits" — and §1.6.1 then uses U+226A for
-   all four left operations (29, 31, 13, 7). The reference implementation
-   resolves this as **29, 31, 13 = rotations (`rol64`), 7 = plain left shift
-   (`<< 7`)**, and the single `≫ 5` (U+226B, which §1.3 never defines at all)
-   as a **plain right shift (`>> 5`)**. Nothing in §1.6.1, §3.1 or elsewhere
-   distinguishes them; §3.1's title ("Choice of the Shift and rotation
-   offsets") confirms both kinds are intended but gives no assignment. An
-   independent implementer has no way to reproduce CHIME from the document.
-   This is the highest-value finding for this candidate.
-2. **(b) Direction ambiguity of Π_perm64 / Π_perm32.** §1.6.1 writes these with
-   a leftward arrow (`b‖c‖d‖a ←− a‖b‖c‖d`). Read literally as "output ← input",
-   `Π_perm64` is the left rotation `(a,b,c,d) → (b,c,d,a)`; the code's
-   `pq_0x93` performs `(a,b,c,d) → (d,a,b,c)`, the **inverse**, and `sh_0x39`
-   is likewise the inverse of the literal `Π_perm32`. Both are inverted in the
-   same direction, so the code is self-consistent under the opposite reading of
-   the arrow (or, equivalently, under a reversed word-index convention); the
-   involutions `Π_swap64`/`Π_swap128` cannot discriminate. Combined with §1.1's
-   stated "big-endian" convention against the code's `load64_le`/`store64_le`,
-   the byte/word ordering of the whole permutation is under-specified and only
-   the KAT files pin it down.
-3. **(b) §1.5.2 contradicts itself about when the anti-length-extension bit is
-   injected.** The prose says "**After** absorbing the (m−1)-th message block,
-   execute `S_{m−1} ← S_{m−1} ⊕ (0^{c−1}‖1)`", but `S_{m−1}` is by definition
-   the state *before* block m−1 is absorbed (`S_{i+1} = P(S_i ⊕ …)`), so the
-   formula and the prose describe different points in the loop. The
-   implementation follows the **formula**: `if (i == num_blocks-1) s.C1[0] ^= 1;`
-   runs immediately *before* the last block's message XOR.
-4. **(a) `digest_len_bits` is ignored, with a buffer-overflow hazard.**
-   `CryptHash()` in both instances is `#if DIGEST_BIT_LENGTH == 512 → return
-   CryptHash512(...)` and never inspects `digest_len_bits`. The CHIME-1024
-   library therefore writes **128 bytes** into `digest` even when the caller
-   asks for `digest_len_bits = 512`, which would overflow a 64-byte caller
-   buffer. The NGCC KAT driver always passes `DIGEST_BIT_LENGTH`, so this does
-   not affect conformance, but it is a live memory-safety issue for any other
-   caller. (Pavelor and Qilin also ignore the argument, but they at least derive
-   the output length from it.)
-5. **No round-count, padding, rate/capacity or digest-separation deviation was
-   found.** 15 and 20 rounds, the `10*1` pads at 512 and 448 bits, the
-   (512,1024) and (448,1088) splits, the feed-forward and the final-block bit
-   are all implemented as specified.
-6. **Weak round-count justification (spec-side).** §3.3 is a single sentence
-   ("This selection relies on the round margins established in the security
-   analysis") with no number; the supporting evidence in §3.1 is a 3–6 round
-   avalanche table and in §5.2 a SAT active-S-box count. Given a 3-bit S-box
-   with DDT maximum 2⁻², 15 rounds is a modest budget and deserves a concrete
-   active-S-box figure, which the document does not give in §3.3.
+1. **(a)/(b) 无法按书面规范实现：移位与旋转采用同一符号。** §1.3 以*相同*的 Unicode 字符 U+226A（`≪`）定义“左移 n 位”和“向左旋转（循环移位）n 位”，§1.6.1 随后对全部四个向左操作（29、31、13、7）均使用 U+226A。参考实现将其解释为 **29、31、13 = 旋转（`rol64`），7 = 普通左移（`<< 7`）**，唯一的 `≫ 5`（U+226B，§1.3 完全未定义）解释为**普通右移（`>> 5`）**。§1.6.1、§3.1 或其他地方都不区分它们；§3.1 标题（“移位与旋转偏移的选择”）确认两者均为有意设计，却未给出分配。独立实现者无法根据文档复现 CHIME。这是该候选最有价值的发现。
+2. **(b) Π_perm64 / Π_perm32 的方向歧义。** §1.6.1 用向左箭头表示（`b‖c‖d‖a ←− a‖b‖c‖d`）。按“输出 ← 输入”直译，`Π_perm64` 为左旋 `(a,b,c,d) → (b,c,d,a)`；代码 `pq_0x93` 执行 `(a,b,c,d) → (d,a,b,c)`，是其**逆**；`sh_0x39` 同样是字面 `Π_perm32` 的逆。两者方向都反转，因此按相反箭头解释（或等价地采用反向字索引约定），代码自洽；对合 `Π_swap64`/`Π_swap128` 无法区分。再结合 §1.1 声明“大端”而代码使用 `load64_le`/`store64_le`，整个置换的字节/字顺序规定不足，仅 KAT 文件确定其行为。
+3. **(b) §1.5.2 对抗长度扩展位的注入时间自相矛盾。** 正文称“吸收第 (m−1) 个消息块**之后**，执行 `S_{m−1} ← S_{m−1} ⊕ (0^{c−1}‖1)`”，但按定义 `S_{m−1}` 是吸收块 m−1 *之前*的状态（`S_{i+1} = P(S_i ⊕ …)`），因此公式与正文描述循环中的不同时间点。实现遵循**公式**：`if (i == num_blocks-1) s.C1[0] ^= 1;` 紧接在末块消息异或*之前*执行。
+4. **(a) 忽略 `digest_len_bits`，存在缓冲区溢出风险。** 两实例的 `CryptHash()` 均采用 `#if DIGEST_BIT_LENGTH == 512 → return
+   CryptHash512(...)`，从不检查 `digest_len_bits`。因此，即使调用方请求 `digest_len_bits = 512`，CHIME-1024 库仍向 `digest` 写入 **128 字节**，会使调用方 64 字节缓冲区溢出。NGCC KAT 驱动始终传入 `DIGEST_BIT_LENGTH`，不影响一致性，但对其他调用方是实际内存安全问题。（Pavelor 与 Qilin 也忽略该参数，但至少由其推导输出长度。）
+5. **未发现轮数、填充、速率/容量或摘要分离偏差。** 15 和 20 轮、以 512 和 448 位为块大小的 `10*1` 填充、(512,1024) 和 (448,1088) 划分、前馈与末块位均按规范实现。
+6. **轮数论证薄弱（规范侧）。** §3.3 仅一句话（“该选择依赖安全分析确立的轮数余量”），未给数字；§3.1 的支持证据为 3–6 轮雪崩表，§5.2 为 SAT 活跃 S 盒计数。对于 DDT 最大值为 2⁻² 的 3 位 S 盒，15 轮预算较为有限，应提供具体活跃 S 盒数字，而 §3.3 未给出。
 
-Coverage: no independent differential, linear or algebraic analysis was
-attempted; §5's SAT results were read but not re-derived. The Optimized_
-Implementation tree (the one that links OpenSSL) was not examined.
+覆盖范围：未尝试独立差分、线性或代数分析；已阅读 §5 的 SAT 结果，但未重新推导。未检查链接 OpenSSL 的 Optimized_Implementation 目录。

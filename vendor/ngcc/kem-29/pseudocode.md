@@ -1,61 +1,43 @@
-# kem-29 Polar-KEM — algorithm summary
+# kem-29 Polar-KEM：算法概述
 
-As specified: a KEM whose claimed hardness assumption is the **Lattice Isomorphism
-Problem (LIP)** over a *polar lattice* — a Construction-D lattice built from a
-nested chain of polar codes C0 ⊇ C1 ⊇ … ⊇ C_{L−1}. KeyGen publishes a secretly
-rotated basis B_pk = O·B_red; Encaps encodes a message to a lattice point and adds
-a short error; Decaps un-rotates with the secret isometry O and runs a multistage
-polar successive-cancellation decoder. IND-CCA2 is claimed via an FO transform
-with implicit rejection (§3.3).
+[English](pseudocode-en.md)
 
-**As implemented, it is a different and entirely broken scheme** — see
-"Implementation vs specification". There is no lattice, no basis, no isometry and
-no secret used in decapsulation.
+按规范：KEM 声称的困难性假设是*极化格*上的**格同构问题（LIP）**，该格是从极化码嵌套链 C0 ⊇ C1 ⊇ … ⊇ C_{L−1} 构建的 Construction-D 格。KeyGen 公布秘密旋转的基 B_pk = O·B_red；Encaps 将消息编码为格点并加短误差；Decaps 用秘密等距映射 O 逆旋转，再运行多阶段极化连续消除解码器。声称通过带隐式拒绝的 FO 变换获得 IND-CCA2（§3.3）。
 
-Specification: `kem-29-spec.pdf` (35 pages, English), §4.2–§4.6 (Algorithms 1–4),
-parameters §4.1 Table 1, API sizes §7.2.1 Table 9. Two further Markdown documents
-ship beside it: `polar_kem_specification.md` (the polar-lattice construction and
-SC / SC-List / BP decoder designs in more detail) and
-`polar_kem_security_analysis.md`. Where the two disagree I cite which is which.
+**实际实现是另一种完全被攻破的方案**，见“实现与规范对比”。解封装没有格、没有基、没有等距映射，也不使用任何秘密。
 
-## Parameters
+规范：`kem-29-spec.pdf`（35 页，英文），§4.2–§4.6（算法 1–4），参数见 §4.1 表 1，API 大小见 §7.2.1 表 9。旁边还附有两份 Markdown 文档：`polar_kem_specification.md`（更详细的极化格构造与 SC / SC-List / BP 解码器设计）、`polar_kem_security_analysis.md`。两者不一致时会注明所引来源。
 
-| parameter | PolarKEM-128 | PolarKEM-256 | PolarKEM-512 | meaning |
+## 参数
+
+| 参数 | PolarKEM-128 | PolarKEM-256 | PolarKEM-512 | 含义 |
 |---|---|---|---|---|
-| N (dimension) — spec Table 1 | 512 | 1024 | 2048 | polar transform length, N = 2^m |
-| N — impl `POLARKEM_N` | 512 | 1024 | 2048 | agrees |
-| q — spec / impl | 12289 | 12289 | 18433 | modulus (impl agrees) |
-| L (Construction-D levels) | 5 | 5 | 6 | **spec only — absent from impl** |
-| error bound B | 1 | 1 | 1 | spec |
-| decoding radius ρ | 15.0 | 31.0 | 63.0 | spec |
-| δ (failure prob.) | < 2^−128 | < 2^−256 | < 2^−512 | spec's claim |
-| shared secret | 128 bits | 256 bits | 512 bits | = impl `SS_BYTES` 16/32/64 |
-| impl: message / info bits K | 128 | 256 | 512 | `MESSAGE_BYTES`·8; rate K/N = 1/4 |
-| impl: `QUANT_BITS` | 11 | 9 | 8 | ciphertext coefficient compression |
-| impl: amplitude | q/4 = 3072 | 3072 | 4608 | codeword bit → ±q/4 |
-| claimed security | ~150 cl / ~134 qu | ~296 / ~269 | ~618 / ~561 | bits (spec's own claim) |
+| N（维度）— 规范表 1 | 512 | 1024 | 2048 | 极化变换长度，N = 2^m |
+| N — 实现 `POLARKEM_N` | 512 | 1024 | 2048 | 一致 |
+| q — 规范 / 实现 | 12289 | 12289 | 18433 | 模数（实现一致） |
+| L（Construction-D 层数） | 5 | 5 | 6 | **仅规范有，实现中缺失** |
+| 误差界 B | 1 | 1 | 1 | 规范 |
+| 译码半径 ρ | 15.0 | 31.0 | 63.0 | 规范 |
+| δ（失败概率） | < 2^−128 | < 2^−256 | < 2^−512 | 规范声明 |
+| 共享秘密 | 128 位 | 256 比特 | 512 比特 | = 实现 `SS_BYTES` 16/32/64 |
+| 实现：消息 / 信息位数 K | 128 | 256 | 512 | `MESSAGE_BYTES`·8；码率 K/N = 1/4 |
+| 实现：`QUANT_BITS` | 11 | 9 | 8 | 密文系数压缩 |
+| 实现：幅度 | q/4 = 3072 | 3072 | 4608 | 码字位 → ±q/4 |
+| 声称的安全性 | ~150 经典 / ~134 量子 | ~296 / ~269 | ~618 / ~561 | 比特数（规范自身声明） |
 
-Sizes (bytes), specification (Table 8/9) vs the built reference library:
+大小（字节），规范（表 8/9）与构建后的参考库对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | ct spec | ct impl | ss spec | ss impl | match |
+| 实例 | pk 规范值 | pk 实现值 | sk 规范值 | sk 实现值 | ct 规范值 | ct 实现值 | ss 规范值 | ss 实现值 | 是否一致 |
 |---|---|---|---|---|---|---|---|---|---|
-| PolarKEM-128 | 1024 | 1024 | 2048 | 2048 | 768 | 768 | 16 | 16 | yes |
-| PolarKEM-256 | 2048 | 2048 | 4096 | 4096 | 1280 | 1280 | 32 | 32 | yes |
-| PolarKEM-512 | 4096 | 4096 | 8192 | 8192 | 2304 | 2304 | 64 | 64 | yes |
+| PolarKEM-128 | 1024 | 1024 | 2048 | 2048 | 768 | 768 | 16 | 16 | 是 |
+| PolarKEM-256 | 2048 | 2048 | 4096 | 4096 | 1280 | 1280 | 32 | 32 | 是 |
+| PolarKEM-512 | 4096 | 4096 | 8192 | 8192 | 2304 | 2304 | 64 | 64 | 是 |
 
-The numeric agreement is exact but **meaningless**: the sizes are powers of two
-reached by padding. The implementation's actual key material is 32 bytes.
-`pk = header(16) ‖ seed(32) ‖ XOF-pad(976)`,
-`sk = header(16) ‖ z(32) ‖ pk(1024) ‖ XOF-pad(976)`,
-`ct = header(16) ‖ payload(N·QUANT_BITS/8 = 704) ‖ tag(32) ‖ XOF-pad(16)`
-(`polarkem_params.h`, `polarkem_ct.c:223-243`). The pad bytes are XOF output from
-the seed, i.e. carry no information. The spec's own §4.2 says pk = B_pk ∈ Z^{N×N},
-which for N = 512 could not be 1024 bytes under any encoding — Table 9 and §4.2
-are already irreconcilable within the spec.
+数值完全一致但**毫无意义**：这些二幂大小通过填充达到。实现实际密钥材料只有 32 字节。`pk = header(16) ‖ seed(32) ‖ XOF-pad(976)`，`sk = header(16) ‖ z(32) ‖ pk(1024) ‖ XOF-pad(976)`，`ct = header(16) ‖ payload(N·QUANT_BITS/8 = 704) ‖ tag(32) ‖ XOF-pad(16)`（`polarkem_params.h`、`polarkem_ct.c:223-243`）。填充字节为种子的 XOF 输出，不携带信息。规范自身 §4.2 要求 pk = B_pk ∈ Z^{N×N}，N = 512 时任何编码下都不可能只有 1024 字节；表 9 与 §4.2 在规范内部已不可调和。
 
-## Pseudocode (from the specification)
+## 伪代码（来自规范）
 
-### Core.KEM.KeyGen — Algorithm 1 (§4.2)
+### Core.KEM.KeyGen — 算法 1（§4.2）
 ```
 m <- log2 N
 Construct polar code chain C0 ⊇ C1 ⊇ ... ⊇ C_{L-1}, frozen sets F0 ⊆ F1 ⊆ ... ⊆ F_{L-1}
@@ -66,7 +48,7 @@ B_pk  <- O · B_red
 return pk = B_pk, sk = O
 ```
 
-### Core.KEM.Encaps — Algorithm 2 (§4.3)
+### Core.KEM.Encaps — 算法 2（§4.3）
 ```
 m <-$ {0,1}^K
 v <- Embed(m, B_pk)        // m as the information bits of the code chain, then the polar transform
@@ -76,7 +58,7 @@ K <- Extract(m)
 return (c, K)
 ```
 
-### Core.KEM.Decaps — Algorithm 3 (§4.4)
+### Core.KEM.Decaps — 算法 3（§4.4）
 ```
 c'  <- O^{-1} · c  (mod q)          // rotate back to the secret (non-rotated) lattice
 c'' <- c' mod 2^L                   // reduce to the fundamental region
@@ -84,7 +66,7 @@ m̂   <- PolarSCDecode(c'', {F_ℓ})
 return Extract(m̂)
 ```
 
-### The polar-code decoding step — Algorithm 4 (§4.6)
+### 极化码解码步骤 — 算法 4（§4.6）
 ```
 PolarSCDecode(y ∈ R^N, {F_ℓ}_{ℓ=0}^{L-1}):
   û <- 0 ∈ Z^N ;  m <- log2 N
@@ -98,36 +80,15 @@ PolarSCDecode(y ∈ R^N, {F_ℓ}_{ℓ=0}^{L-1}):
   return m̂
 ```
 
-Frozen-set design (§4.5.1): per level ℓ compute the Bhattacharyya parameters
-{Z_i^{(ℓ)}} for the BMS channel matching the error distribution and freeze the
-N − K_ℓ indices with the largest Z; rate progression R_ℓ = 2^{−ℓ},
-K_ℓ = N/2^ℓ, with the top level a repetition code (K_L = 1). The Markdown spec
-(`polar_kem_specification.md` §3.1–§3.5) additionally describes a *multistage*
-decoder that decodes level 0 first and passes hard decisions to level 1, and
-offers SC, SC-List (L_list = 8) and BP (I_max = 50) variants, recommending SC as
-"constant-time friendly"; the PDF specifies only the SC variant.
+冻结集设计（§4.5.1）：每层 ℓ 为匹配误差分布的 BMS 信道计算 Bhattacharyya 参数 {Z_i^{(ℓ)}}，冻结 Z 最大的 N − K_ℓ 个索引；码率递进 R_ℓ = 2^{−ℓ}、K_ℓ = N/2^ℓ，顶层为重复码（K_L = 1）。Markdown 规范（`polar_kem_specification.md` §3.1–§3.5）还描述*多阶段*解码器，先解第 0 层，将硬判决传给第 1 层，并提供 SC、SC-List（L_list = 8）、BP（I_max = 50）变体，推荐“适合常量时间”的 SC；PDF 仅指定 SC 变体。
 
-**Algorithm 4 is not successive cancellation.** Each û_i is decided from y_i
-alone; there is no recursive f/g (min-sum or tanh) butterfly, no use of the
-previously decided bits û_0..û_{i−1}, and no level-to-level information flow
-even though the loop is nominally over an L-level chain. What Algorithm 4
-describes is a coordinate-wise hard-decision slicer followed by one application
-of G_N. The spec nevertheless claims O(N log N) "successive cancellation"
-complexity for it (§6.2, Table 7). This is a defect of the specification, not
-only of the implementation.
+**算法 4 不是连续消除。** 每个 û_i 仅由 y_i 判定；没有递归 f/g（最小和或 tanh）蝶形，不使用先前判定位 û_0..û_{i−1}，即使循环名义上遍历 L 层链也没有层间信息流。算法 4 描述的是逐坐标硬判决切片器，随后执行一次 G_N。但规范仍声称其“连续消除”复杂度为 O(N log N)（§6.2，表 7）。这是规范缺陷，不仅是实现问题。
 
-## Implementation vs specification
+## 实现与规范的对照
 
-Checked (built sources per `kem-29/Makefile`:
-`Submission_Package/Implementations/Reference_Implementation/<inst>/` —
-`polarkem_core.c`, `polarkem_polar.c`, `polarkem_pack.c`, `polarkem_ct.c`,
-`KEM_AlgorithmInstance.c`, `auxfunc.c`, `drng.c`). I read all of
-`polarkem_core.c` (120 lines), `polarkem_polar.c` (189) and `polarkem_pack.c`
-(76), and the relevant parts of `polarkem_ct.c` (516). `polarkem_core.c`,
-`polarkem_ct.c` are byte-identical between PolarKEM-128 and PolarKEM-512; only
-`polarkem_polar.c` differs (the hard-coded information-position table).
+已检查（按 `kem-29/Makefile` 构建的源码：`Submission_Package/Implementations/Reference_Implementation/<inst>/` 中的 `polarkem_core.c`、`polarkem_polar.c`、`polarkem_pack.c`、`polarkem_ct.c`、`KEM_AlgorithmInstance.c`、`auxfunc.c`、`drng.c`）。完整阅读 `polarkem_core.c`（120 行）、`polarkem_polar.c`（189）、`polarkem_pack.c`（76），以及 `polarkem_ct.c`（516）的相关部分。PolarKEM-128 与 PolarKEM-512 的 `polarkem_core.c`、`polarkem_ct.c` 逐字节一致；仅 `polarkem_polar.c` 不同（硬编码信息位置表）。
 
-What the implementation actually computes:
+实现实际计算的内容：
 
 ```
 KeyGen:  seed, z <-$ DRNG (32 bytes each)
@@ -144,57 +105,12 @@ Decaps:  mu       = RecoverMessage(pk, ct)                 // <-- pk only
          re-encapsulate, constant-time compare, implicit rejection with z
 ```
 
-- **CRITICAL (a) — decapsulation uses no secret; the KEM is trivially broken.**
-  `polarkem_dec` recovers the message with
-  `polarkem_recover_message(pk, ct, mu)` (`polarkem_core.c:95`), and that
-  function's only inputs are the **public key** and the ciphertext
-  (`polarkem_ct.c:401-439`). It derives the signed permutation from
-  `pk + POLARKEM_PK_SEED_OFFSET` — the public seed — then takes the sign of each
-  centred coefficient and applies the polar transform. The secret key's 32-byte
-  `z` is used *only* to derive the implicit-rejection secret
-  (`polarkem_derive_reject_secret`). Consequently **any party holding the public
-  key can recover mu from any ciphertext and compute the shared secret**
-  ss = XOF("PolarKEM-SS-v1" ‖ mu ‖ H(ct)). This destroys IND-CPA and IND-CCA
-  completely; no cryptanalysis is required, only the public key. I did not find
-  this recorded in `kem-29/security_findings.md` (which lists
-  `KEM-LOW-EFFORT-KEY-RECOVERY` as `not_tested`) or in `RESULTS.md`, so it
-  appears to be new. It also explains why every functional test passes: the
-  scheme round-trips correctly, it simply has no secret.
-- **(a) none of the specified construction is present.** There is no basis matrix,
-  no Construction D, no LLL, no orthogonal matrix O, no level chain, no
-  Bhattacharyya computation, no LLR and no mod-2^L reduction anywhere in the
-  built sources. The spec's L parameter (5/5/6) has no counterpart in
-  `polarkem_params.h`. The "isometry" is replaced by a signed permutation
-  (`polarkem_signed_permutation`, `polarkem_polar.c:135-188`) generated by
-  Fisher–Yates from the public seed.
-- **(a) the code is a single polar code, not a chain.** `polarkem_info_positions`
-  is one hard-coded table of K = 128/256/512 indices (`polarkem_polar.c:11-19`),
-  selected by index Hamming weight rather than by any documented Bhattacharyya
-  rule, giving a single rate-1/4 code — not the R_ℓ = 2^{−ℓ} progression of
-  §4.5.1.
-- **(a) the decoder is a hard-decision slicer.** `polarkem_polar_decode`
-  (`polarkem_polar.c:119-132`) applies the in-place XOR butterfly
-  `polarkem_polar_transform` to a bit vector and reads off the information
-  positions. No LLRs, no list, no frozen-bit-aware cancellation. This is
-  consistent with the spec's Algorithm 4 as written, and inconsistent with
-  everything the spec and the Markdown document say *about* Algorithm 4.
-- **(a) the advertised sizes are padding.** 976 of pk's 1024 bytes, 976 of sk's
-  2048 (beyond the embedded pk), and 16/80/208 of ct are XOF-derived filler
-  (`polarkem_ct.c:223-243` and the `*_PAD_*` macros in `polarkem_params.h`).
-- **(a) encapsulation is deterministic given mu.** The error vector is
-  XOF("PolarKEM-ERR-v1" ‖ mu ‖ H(pk)) (`polarkem_ct.c:89-125`), not sampled from
-  D_err as Algorithm 2 line 3 requires. This is what makes the FO re-encryption
-  check work, but it means the "short error" carries no entropy.
-- Agreements worth stating, such as they are: N, q and the shared-secret lengths
-  in `polarkem_params.h` match Table 1 exactly for all three instances; the
-  implicit-rejection FO wrapper in `polarkem_dec` (`polarkem_core.c:109-114`) is
-  correctly constant-time (`valid` → mask → select between valid_ss and
-  reject_ss); ciphertext compression is a standard Kyber-style
-  round(2^b·x/q) (`polarkem_pack.c:7-26`).
+- **严重级 (a) — 解封装不使用秘密，KEM 可被轻易攻破。** `polarkem_dec` 用 `polarkem_recover_message(pk, ct, mu)` 恢复消息（`polarkem_core.c:95`），该函数唯一输入为**公钥**与密文（`polarkem_ct.c:401-439`）。它从 `pk + POLARKEM_PK_SEED_OFFSET`，即公开种子，派生带符号置换，取每个中心化系数的符号并应用极化变换。私钥 32 字节 `z` *仅*用于派生隐式拒绝秘密（`polarkem_derive_reject_secret`）。因此**任何持有公钥的参与方都能从任意密文恢复 mu 并计算共享秘密** ss = XOF("PolarKEM-SS-v1" ‖ mu ‖ H(ct))。这彻底破坏 IND-CPA 与 IND-CCA；无需密码分析，只需公钥。未在 `kem-29/security_findings.md`（其中 `KEM-LOW-EFFORT-KEY-RECOVERY` 为 `not_tested`）或 `RESULTS.md` 发现记录，因此似乎是新问题。这也解释了所有功能测试为何通过：方案正确往返，只是没有秘密。
+- **(a) 规范构造完全缺失。** 构建源码任何位置都没有基矩阵、Construction D、LLL、正交矩阵 O、层链、Bhattacharyya 计算、LLR 或模 2^L 约简。规范 L 参数（5/5/6）在 `polarkem_params.h` 无对应项。“等距映射”被替换为从公开种子通过 Fisher–Yates 生成的带符号置换（`polarkem_signed_permutation`、`polarkem_polar.c:135-188`）。
+- **(a) 代码是单个极化码，而非链。** `polarkem_info_positions` 是 K = 128/256/512 个索引的一张硬编码表（`polarkem_polar.c:11-19`），按索引汉明重量而非任何文档化 Bhattacharyya 规则选择，给出单一码率 1/4 的码，而非 §4.5.1 的 R_ℓ = 2^{−ℓ} 递进。
+- **(a) 解码器是硬判决切片器。** `polarkem_polar_decode`（`polarkem_polar.c:119-132`）对位向量应用原地异或蝶形 `polarkem_polar_transform`，再读出信息位置。没有 LLR，没有列表，没有考虑冻结位的消除。这与规范算法 4 字面内容一致，却与规范及 Markdown 文档*对*算法 4 的全部描述不一致。
+- **(a) 宣称大小来自填充。** pk 的 1024 字节中 976 字节、sk 的 2048 中 976（除嵌入 pk 外）、ct 的 16/80/208 字节，均为 XOF 派生填料（`polarkem_ct.c:223-243` 与 `polarkem_params.h` 中的 `*_PAD_*` 宏）。
+- **(a) 给定 mu，封装是确定性的。** 误差向量为 XOF("PolarKEM-ERR-v1" ‖ mu ‖ H(pk))（`polarkem_ct.c:89-125`），而非算法 2 第 3 行要求的从 D_err 采样。这让 FO 重加密检查可用，但意味着“短误差”不携带熵。
+- 仍值得列出的有限一致项：三个实例的 `polarkem_params.h` 中 N、q、共享秘密长度与表 1 完全一致；`polarkem_dec` 的隐式拒绝 FO 包装层（`polarkem_core.c:109-114`）正确采用常量时间（`valid` → 掩码 → 在 valid_ss 与 reject_ss 间选择）；密文压缩是标准 Kyber 风格 round(2^b·x/q)（`polarkem_pack.c:7-26`）。
 
-Not verified: the security analysis of §5 and `polar_kem_security_analysis.md`
-(not re-derived); the `Optimized_Implementation` tree (not built, not read); the
-exact provenance of the `polarkem_info_positions` tables. The library was not
-executed — the critical finding above is from source reading and would be
-straightforward to confirm by calling `polarkem_recover_message` with only a
-public key.
+未验证：§5 与 `polar_kem_security_analysis.md` 的安全分析（未重新推导）；`Optimized_Implementation` 目录（未构建、未读）；`polarkem_info_positions` 表的精确来源。未执行库；上述严重问题来自源码阅读，仅以公钥调用 `polarkem_recover_message` 即可直接确认。

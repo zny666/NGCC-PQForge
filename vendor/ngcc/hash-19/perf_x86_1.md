@@ -1,32 +1,34 @@
-# hash-19 MoFang Hash Function — performance on x86-64 (system x86_1)
+# hash-19 MoFang Hash Function：x86-64 性能（系统 x86_1）
 
-[Performance x86_1](../performance/summary_x86_1.md) › `hash-19` · [method](../performance/method_x86_1.md) · [NICCS page](https://www.niccs.org.cn/niccs/Round1Submissions4/pc/content/content_2101537228439769088.html)
+[English](perf_x86_1-en.md)
 
-Independent measurement following the structure of the NICCS x86 self-assessment guide, §3.5 (1)–(7). Not a submitter self-assessment.
+性能 x86_1 (`../performance/summary_x86_1.md`) › `hash-19` · 方法 (`../performance/method_x86_1.md`) · [NICCS 页面](https://www.niccs.org.cn/niccs/Round1Submissions4/pc/content/content_2101537228439769088.html)
 
-## 1. Basic information
+按照 NICCS x86 自评指南 §3.5 (1)–(7) 的结构进行独立测量。本报告并非提交者自评。
 
-- Category: cryptographic hash algorithm; function: hash
-- Algorithm: MoFang Hash Function
-- Implementation versions measured: reference
-- Parameter sets: `MoFang-256`, `MoFang-256-XOF`, `MoFang-512`, `MoFang-768`, `MoFang-768-XOF`, `MoFang-1024`
+## 1. 基本信息
 
-## 2. Assessment environment
+- 类别：密码杂凑算法；功能：杂凑
+- 算法：MoFang Hash Function
+- 测量的实现版本：参考实现
+- 参数集：`MoFang-256`, `MoFang-256-XOF`, `MoFang-512`, `MoFang-768`, `MoFang-768-XOF`, `MoFang-1024`
 
-| item | value |
+## 2. 评测环境
+
+| 项目 | 值 |
 |---|---|
-| processor | 12th Gen Intel(R) Core(TM) i7-12700 (CPU 2, one core) |
-| clock | max 2.10 GHz, governor performance, turbo off, SMT off |
-| memory | 31788 MiB |
-| OS / kernel | Debian GNU/Linux 13 (trixie) / 6.12.107+deb13-amd64 |
-| compiler / build tool | gcc (Debian 14.2.0-19) 14.2.0 / cmake version 3.31.6 |
-| campaign start / end (UTC) | 2026-09-25T10:02:21 / 2026-09-28T10:51:21 |
+| 处理器 | 12th Gen Intel(R) Core(TM) i7-12700（CPU 2，单核） |
+| 频率 | 最高 2.10 GHz，调速器为 performance，关闭 turbo，关闭 SMT |
+| 内存 | 31788 MiB |
+| 操作系统 / 内核 | Debian GNU/Linux 13 (trixie) / 6.12.107+deb13-amd64 |
+| 编译器 / 构建工具 | gcc (Debian 14.2.0-19) 14.2.0 / cmake version 3.31.6 |
+| 测量活动开始 / 结束（UTC） | 2026-09-25T10:02:21 / 2026-09-28T10:51:21 |
 
-## 3. Functional testing (KAT)
+## 3. 功能测试（KAT）
 
-Each library was checked against the submitted KAT vectors (SHA-256 manifest `hash-19/kat.sha256` in the harness) before timing.
+计时前，每个库均与提交的 KAT 向量进行核对（测试框架中的 SHA-256 清单为 `hash-19/kat.sha256`）。
 
-| instance | build flags | KAT |
+| 实例 | 构建标志 | KAT |
 |---|---|---|
 | `MoFang-256` | guide | PASS |
 | `MoFang-256-XOF` | guide | PASS |
@@ -35,9 +37,9 @@ Each library was checked against the submitted KAT vectors (SHA-256 manifest `ha
 | `MoFang-768-XOF` | guide | PASS |
 | `MoFang-1024` | guide | PASS |
 
-## 4. Performance
+## 4. 性能
 
-| instance | message | mean cycles | cycles/byte | mean time | MB/s | n |
+| 实例 | 消息 | 平均周期 | 周期/字节 | 平均耗时 | MB/s | n |
 |---|---|---|---|---|---|---|
 | `MoFang-256` | 32 B | 2439 | 76.2 | 1.17 µs | 27.4 | 100000 (5 × 20000) |
 | `MoFang-256` | 128 B | 2434 | 19.0 | 1.16 µs | 109.9 | 100000 (5 × 20000) |
@@ -88,11 +90,11 @@ Each library was checked against the submitted KAT vectors (SHA-256 manifest `ha
 | `MoFang-1024` | 16384 B | 464.2 k | 28.3 | 222 µs | 73.9 | 21090 (5 × 4218) |
 | `MoFang-1024` | 65536 B | 1.85 M | 28.2 | 884 µs | 74.1 | 5100 (5 × 1020) |
 
-## 5. Resource consumption
+## 5. 资源消耗
 
-Static memory is approximated by the library's loadable ELF segments; peak memory is the process high-water mark (VmHWM) including the benchmark driver and libc, so both are upper-bound proxies rather than isolated algorithm memory.
+静态内存以库的可加载 ELF 段近似估计；峰值内存取进程内存使用的高水位（VmHWM），其中包含基准驱动程序和 libc。因此，两者都是内存上界的近似指标，并非算法独占内存。
 
-| instance | operation | static: ELF image (bytes) | baseline RSS | peak RSS |
+| 实例 | 操作 | 静态：ELF 映像（字节） | 基线 RSS | 峰值 RSS |
 |---|---|---|---|---|
 | `MoFang-256` | hash_32 | 12721 | 1680 KiB | 1744 KiB |
 | `MoFang-256` | hash_128 | 12721 | 1692 KiB | 1756 KiB |
@@ -143,66 +145,65 @@ Static memory is approximated by the library's loadable ELF segments; peak memor
 | `MoFang-1024` | hash_16384 | 13649 | 1712 KiB | 1816 KiB |
 | `MoFang-1024` | hash_65536 | 13649 | 1736 KiB | 1908 KiB |
 
-## 7. Raw evidence index
+## 7. 原始证据索引
 
-Paths are relative to `performance/data/x86_1/` in the [harness](https://github.com/ngcc-dev/ngcc-harness); each JSON file records its commands, environment and trials.
+路径相对于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/data/x86_1/`；每个 JSON 文件记录对应的命令、环境和试次。
 
-| instance | item | file |
+| 实例 | 项目 | 文件 |
 |---|---|---|
-| `MoFang-256` | KAT log (sha256 `30b813c8e99c46bd…`) | `kat/hash-19/MoFang-256.log` |
-| `MoFang-256` | timing hash_1024 | `records/hash-19/MoFang-256__hash_1024.json` |
-| `MoFang-256` | timing hash_128 | `records/hash-19/MoFang-256__hash_128.json` |
-| `MoFang-256` | timing hash_16384 | `records/hash-19/MoFang-256__hash_16384.json` |
-| `MoFang-256` | timing hash_32 | `records/hash-19/MoFang-256__hash_32.json` |
-| `MoFang-256` | timing hash_4096 | `records/hash-19/MoFang-256__hash_4096.json` |
-| `MoFang-256` | timing hash_512 | `records/hash-19/MoFang-256__hash_512.json` |
-| `MoFang-256` | timing hash_65536 | `records/hash-19/MoFang-256__hash_65536.json` |
-| `MoFang-256` | timing hash_8192 | `records/hash-19/MoFang-256__hash_8192.json` |
-| `MoFang-256-XOF` | KAT log (sha256 `9937aacba8d96bf3…`) | `kat/hash-19/MoFang-256-XOF.log` |
-| `MoFang-256-XOF` | timing hash_1024 | `records/hash-19/MoFang-256-XOF__hash_1024.json` |
-| `MoFang-256-XOF` | timing hash_128 | `records/hash-19/MoFang-256-XOF__hash_128.json` |
-| `MoFang-256-XOF` | timing hash_16384 | `records/hash-19/MoFang-256-XOF__hash_16384.json` |
-| `MoFang-256-XOF` | timing hash_32 | `records/hash-19/MoFang-256-XOF__hash_32.json` |
-| `MoFang-256-XOF` | timing hash_4096 | `records/hash-19/MoFang-256-XOF__hash_4096.json` |
-| `MoFang-256-XOF` | timing hash_512 | `records/hash-19/MoFang-256-XOF__hash_512.json` |
-| `MoFang-256-XOF` | timing hash_65536 | `records/hash-19/MoFang-256-XOF__hash_65536.json` |
-| `MoFang-256-XOF` | timing hash_8192 | `records/hash-19/MoFang-256-XOF__hash_8192.json` |
-| `MoFang-512` | KAT log (sha256 `9c97fcd8cbe3437b…`) | `kat/hash-19/MoFang-512.log` |
-| `MoFang-512` | timing hash_1024 | `records/hash-19/MoFang-512__hash_1024.json` |
-| `MoFang-512` | timing hash_128 | `records/hash-19/MoFang-512__hash_128.json` |
-| `MoFang-512` | timing hash_16384 | `records/hash-19/MoFang-512__hash_16384.json` |
-| `MoFang-512` | timing hash_32 | `records/hash-19/MoFang-512__hash_32.json` |
-| `MoFang-512` | timing hash_4096 | `records/hash-19/MoFang-512__hash_4096.json` |
-| `MoFang-512` | timing hash_512 | `records/hash-19/MoFang-512__hash_512.json` |
-| `MoFang-512` | timing hash_65536 | `records/hash-19/MoFang-512__hash_65536.json` |
-| `MoFang-512` | timing hash_8192 | `records/hash-19/MoFang-512__hash_8192.json` |
-| `MoFang-768` | KAT log (sha256 `43c4126512149d80…`) | `kat/hash-19/MoFang-768.log` |
-| `MoFang-768` | timing hash_1024 | `records/hash-19/MoFang-768__hash_1024.json` |
-| `MoFang-768` | timing hash_128 | `records/hash-19/MoFang-768__hash_128.json` |
-| `MoFang-768` | timing hash_16384 | `records/hash-19/MoFang-768__hash_16384.json` |
-| `MoFang-768` | timing hash_32 | `records/hash-19/MoFang-768__hash_32.json` |
-| `MoFang-768` | timing hash_4096 | `records/hash-19/MoFang-768__hash_4096.json` |
-| `MoFang-768` | timing hash_512 | `records/hash-19/MoFang-768__hash_512.json` |
-| `MoFang-768` | timing hash_65536 | `records/hash-19/MoFang-768__hash_65536.json` |
-| `MoFang-768` | timing hash_8192 | `records/hash-19/MoFang-768__hash_8192.json` |
-| `MoFang-768-XOF` | KAT log (sha256 `446ca6f22b7d83a2…`) | `kat/hash-19/MoFang-768-XOF.log` |
-| `MoFang-768-XOF` | timing hash_1024 | `records/hash-19/MoFang-768-XOF__hash_1024.json` |
-| `MoFang-768-XOF` | timing hash_128 | `records/hash-19/MoFang-768-XOF__hash_128.json` |
-| `MoFang-768-XOF` | timing hash_16384 | `records/hash-19/MoFang-768-XOF__hash_16384.json` |
-| `MoFang-768-XOF` | timing hash_32 | `records/hash-19/MoFang-768-XOF__hash_32.json` |
-| `MoFang-768-XOF` | timing hash_4096 | `records/hash-19/MoFang-768-XOF__hash_4096.json` |
-| `MoFang-768-XOF` | timing hash_512 | `records/hash-19/MoFang-768-XOF__hash_512.json` |
-| `MoFang-768-XOF` | timing hash_65536 | `records/hash-19/MoFang-768-XOF__hash_65536.json` |
-| `MoFang-768-XOF` | timing hash_8192 | `records/hash-19/MoFang-768-XOF__hash_8192.json` |
-| `MoFang-1024` | KAT log (sha256 `539ba564a13ca2c2…`) | `kat/hash-19/MoFang-1024.log` |
-| `MoFang-1024` | timing hash_1024 | `records/hash-19/MoFang-1024__hash_1024.json` |
-| `MoFang-1024` | timing hash_128 | `records/hash-19/MoFang-1024__hash_128.json` |
-| `MoFang-1024` | timing hash_16384 | `records/hash-19/MoFang-1024__hash_16384.json` |
-| `MoFang-1024` | timing hash_32 | `records/hash-19/MoFang-1024__hash_32.json` |
-| `MoFang-1024` | timing hash_4096 | `records/hash-19/MoFang-1024__hash_4096.json` |
-| `MoFang-1024` | timing hash_512 | `records/hash-19/MoFang-1024__hash_512.json` |
-| `MoFang-1024` | timing hash_65536 | `records/hash-19/MoFang-1024__hash_65536.json` |
-| `MoFang-1024` | timing hash_8192 | `records/hash-19/MoFang-1024__hash_8192.json` |
+| `MoFang-256` | KAT 日志（sha256 `30b813c8e99c46bd…`） | `kat/hash-19/MoFang-256.log` |
+| `MoFang-256` | 计时 hash_1024 | `records/hash-19/MoFang-256__hash_1024.json` |
+| `MoFang-256` | 计时 hash_128 | `records/hash-19/MoFang-256__hash_128.json` |
+| `MoFang-256` | 计时 hash_16384 | `records/hash-19/MoFang-256__hash_16384.json` |
+| `MoFang-256` | 计时 hash_32 | `records/hash-19/MoFang-256__hash_32.json` |
+| `MoFang-256` | 计时 hash_4096 | `records/hash-19/MoFang-256__hash_4096.json` |
+| `MoFang-256` | 计时 hash_512 | `records/hash-19/MoFang-256__hash_512.json` |
+| `MoFang-256` | 计时 hash_65536 | `records/hash-19/MoFang-256__hash_65536.json` |
+| `MoFang-256` | 计时 hash_8192 | `records/hash-19/MoFang-256__hash_8192.json` |
+| `MoFang-256-XOF` | KAT 日志（sha256 `9937aacba8d96bf3…`） | `kat/hash-19/MoFang-256-XOF.log` |
+| `MoFang-256-XOF` | 计时 hash_1024 | `records/hash-19/MoFang-256-XOF__hash_1024.json` |
+| `MoFang-256-XOF` | 计时 hash_128 | `records/hash-19/MoFang-256-XOF__hash_128.json` |
+| `MoFang-256-XOF` | 计时 hash_16384 | `records/hash-19/MoFang-256-XOF__hash_16384.json` |
+| `MoFang-256-XOF` | 计时 hash_32 | `records/hash-19/MoFang-256-XOF__hash_32.json` |
+| `MoFang-256-XOF` | 计时 hash_4096 | `records/hash-19/MoFang-256-XOF__hash_4096.json` |
+| `MoFang-256-XOF` | 计时 hash_512 | `records/hash-19/MoFang-256-XOF__hash_512.json` |
+| `MoFang-256-XOF` | 计时 hash_65536 | `records/hash-19/MoFang-256-XOF__hash_65536.json` |
+| `MoFang-256-XOF` | 计时 hash_8192 | `records/hash-19/MoFang-256-XOF__hash_8192.json` |
+| `MoFang-512` | KAT 日志（sha256 `9c97fcd8cbe3437b…`） | `kat/hash-19/MoFang-512.log` |
+| `MoFang-512` | 计时 hash_1024 | `records/hash-19/MoFang-512__hash_1024.json` |
+| `MoFang-512` | 计时 hash_128 | `records/hash-19/MoFang-512__hash_128.json` |
+| `MoFang-512` | 计时 hash_16384 | `records/hash-19/MoFang-512__hash_16384.json` |
+| `MoFang-512` | 计时 hash_32 | `records/hash-19/MoFang-512__hash_32.json` |
+| `MoFang-512` | 计时 hash_4096 | `records/hash-19/MoFang-512__hash_4096.json` |
+| `MoFang-512` | 计时 hash_512 | `records/hash-19/MoFang-512__hash_512.json` |
+| `MoFang-512` | 计时 hash_65536 | `records/hash-19/MoFang-512__hash_65536.json` |
+| `MoFang-512` | 计时 hash_8192 | `records/hash-19/MoFang-512__hash_8192.json` |
+| `MoFang-768` | KAT 日志（sha256 `43c4126512149d80…`） | `kat/hash-19/MoFang-768.log` |
+| `MoFang-768` | 计时 hash_1024 | `records/hash-19/MoFang-768__hash_1024.json` |
+| `MoFang-768` | 计时 hash_128 | `records/hash-19/MoFang-768__hash_128.json` |
+| `MoFang-768` | 计时 hash_16384 | `records/hash-19/MoFang-768__hash_16384.json` |
+| `MoFang-768` | 计时 hash_32 | `records/hash-19/MoFang-768__hash_32.json` |
+| `MoFang-768` | 计时 hash_4096 | `records/hash-19/MoFang-768__hash_4096.json` |
+| `MoFang-768` | 计时 hash_512 | `records/hash-19/MoFang-768__hash_512.json` |
+| `MoFang-768` | 计时 hash_65536 | `records/hash-19/MoFang-768__hash_65536.json` |
+| `MoFang-768` | 计时 hash_8192 | `records/hash-19/MoFang-768__hash_8192.json` |
+| `MoFang-768-XOF` | KAT 日志（sha256 `446ca6f22b7d83a2…`） | `kat/hash-19/MoFang-768-XOF.log` |
+| `MoFang-768-XOF` | 计时 hash_1024 | `records/hash-19/MoFang-768-XOF__hash_1024.json` |
+| `MoFang-768-XOF` | 计时 hash_128 | `records/hash-19/MoFang-768-XOF__hash_128.json` |
+| `MoFang-768-XOF` | 计时 hash_16384 | `records/hash-19/MoFang-768-XOF__hash_16384.json` |
+| `MoFang-768-XOF` | 计时 hash_32 | `records/hash-19/MoFang-768-XOF__hash_32.json` |
+| `MoFang-768-XOF` | 计时 hash_4096 | `records/hash-19/MoFang-768-XOF__hash_4096.json` |
+| `MoFang-768-XOF` | 计时 hash_512 | `records/hash-19/MoFang-768-XOF__hash_512.json` |
+| `MoFang-768-XOF` | 计时 hash_65536 | `records/hash-19/MoFang-768-XOF__hash_65536.json` |
+| `MoFang-768-XOF` | 计时 hash_8192 | `records/hash-19/MoFang-768-XOF__hash_8192.json` |
+| `MoFang-1024` | KAT 日志（sha256 `539ba564a13ca2c2…`） | `kat/hash-19/MoFang-1024.log` |
+| `MoFang-1024` | 计时 hash_1024 | `records/hash-19/MoFang-1024__hash_1024.json` |
+| `MoFang-1024` | 计时 hash_128 | `records/hash-19/MoFang-1024__hash_128.json` |
+| `MoFang-1024` | 计时 hash_16384 | `records/hash-19/MoFang-1024__hash_16384.json` |
+| `MoFang-1024` | 计时 hash_32 | `records/hash-19/MoFang-1024__hash_32.json` |
+| `MoFang-1024` | 计时 hash_4096 | `records/hash-19/MoFang-1024__hash_4096.json` |
+| `MoFang-1024` | 计时 hash_512 | `records/hash-19/MoFang-1024__hash_512.json` |
+| `MoFang-1024` | 计时 hash_65536 | `records/hash-19/MoFang-1024__hash_65536.json` |
+| `MoFang-1024` | 计时 hash_8192 | `records/hash-19/MoFang-1024__hash_8192.json` |
 
-Scripts: `performance/campaign.py`, `performance/ngcc_perf.c`, `performance/hashprof/` in the [harness](https://github.com/ngcc-dev/ngcc-harness).
-
+脚本：位于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/campaign.py`、`performance/ngcc_perf.c`、`performance/hashprof/`。

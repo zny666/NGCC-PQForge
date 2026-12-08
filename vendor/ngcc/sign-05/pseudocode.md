@@ -1,74 +1,60 @@
-# sign-05 Chinith (SM4th / uBlockith / Vistrutith) — algorithm summary
+# sign-05 Chinith (SM4th / uBlockith / Vistrutith)：算法概要
 
-VOLE-in-the-Head (FAEST-style) signature: a QuickSilver-variant zero-knowledge
-proof of knowledge of a block-cipher OWF preimage, made non-interactive by a
-3-challenge Fiat–Shamir transform with grinding. No number-theoretic assumption:
-security rests on the PRP/one-wayness of SM4, uBlock and Vistrutah, and on SM3 as
-a random oracle (spec §3.1). Three OWF backends (SM4th 128-bit, uBlockith 256-bit,
-Vistrutith 512-bit), each in a standard form `y = E_k(x)` and — for SM4/uBlock — an
-Even–Mansour form `y = E_x(k) ⊕ k`; `k` is always the secret component.
+[English](pseudocode-en.md)
 
-Specification: `sign-05-spec.pdf` (125 pages), §2 (overview), §3.2 (parameters),
-§5.1 (BAVC/VOLE), §6.6 / §7.6 / §8.5 (KeyGen/Sign/Verify).
+VOLE-in-the-Head（FAEST 风格）签名：使用 QuickSilver 变体对分组密码 OWF 原像给出零知识知识证明，经带研磨的 3 挑战 Fiat–Shamir 变换实现非交互化。无需数论假设，安全性依赖 SM4、uBlock、Vistrutah 的 PRP/单向性及作为随机预言机的 SM3（规范 §3.1）。三个 OWF 后端（SM4th 128 位、uBlockith 256 位、Vistrutith 512 位）均有标准形式 `y = E_k(x)`，SM4/uBlock 另有 Even–Mansour 形式 `y = E_x(k) ⊕ k`；`k` 始终为秘密分量。
 
-## Parameters
+规范：`sign-05-spec.pdf`（125 页），§2（概览）、§3.2（参数）、§5.1（BAVC/VOLE）、§6.6 / §7.6 / §8.5（KeyGen/Sign/Verify）。
 
-`param = (λ, λ_Q, λ_F, τ, w_grind, T_open, d, B, OWF, ℓ, λ_iv, N_block)` (spec §3.2).
-Sampling: 5 of 14 instances shown (one per OWF/EM/loose-tight family); the other 9
-differ only in the f/s split of (τ, w_grind, T_open).
+## 参数
 
-| parameter | SM4th-d3-128s-lo | SM4th-EM-d2-128f-lo | SM4th-d3-128s-ti | uBlockith-EM-d3-256s | Vistrutith-d3-512f | meaning |
+`param = (λ, λ_Q, λ_F, τ, w_grind, T_open, d, B, OWF, ℓ, λ_iv, N_block)`（规范 §3.2）。抽样：展示 14 个实例中的 5 个（每个 OWF/EM/宽松-紧凑家族各一个）；其余 9 个仅在 (τ, w_grind, T_open) 的 f/s 划分上不同。
+
+| 参数 | SM4th-d3-128s-lo | SM4th-EM-d2-128f-lo | SM4th-d3-128s-ti | uBlockith-EM-d3-256s | Vistrutith-d3-512f | 含义 |
 |---|---|---|---|---|---|---|
-| OWF | SM4_k(x) | SM4_x(k)⊕k | SM4_k(x) | uBlock_x(k)⊕k | Vistrutah_k(x) | one-way function (Tab. 1) |
-| λ / λ_Q | 128 / 80 | 128 / 80 | 128 / 80 | 256 / 128 | 512 / 256 | classical / quantum sec. param. |
-| λ_F | 128 | 128 | 160 | 256 | 512 | VOLE/QuickSilver field GF(2^λ_F) |
-| ℓ | 1808 | 1024 | 1808 | 3072 | 6912 | extended-witness bits (Tab. 2) |
-| ℓ̂ = ℓ+dλ_F+B | 2208 | 1296 | 2304 | 3856 | 8464 | padded witness (Tab. 3) |
-| τ (=τ₁+τ₀) | 11 (0+11) | 16 (8+8) | 14 (13+1) | 22 (8+14) | 64 (56+8) | GGM sub-trees |
-| k | 12 | 8 | 11 | 12 | 8 | depth of the τ₁ larger trees |
-| w_grind | 7 | 8 | 7 | 6 | 8 | grinding (PoW) bits |
-| T_open | 102 | 112 | 131 | 218 | 481 | max seeds in a BAVC opening |
-| d | 3 | 2 | 3 | 3 | 3 | max constraint degree |
-| B | 16 | 16 | 16 | 16 | 16 | VOLE-check padding (fixed) |
-| C | 453 | 257 | 453 | 3073 | 2881 | # OWF constraints (Tab. 2) |
-| λ_iv / N_block | 128 / 128 | 128 / 128 | 256 / 256 | 256 / 256 | 256 / 512 | IV len / PRG block len |
-| claimed security | 128 | 128 | 128 | 256 | 512 | bits, classical (spec Tab. 1, 15) |
+| OWF | SM4_k(x) | SM4_x(k)⊕k | SM4_k(x) | uBlock_x(k)⊕k | Vistrutah_k(x) | 单向函数（表 1） |
+| λ / λ_Q | 128 / 80 | 128 / 80 | 128 / 80 | 256 / 128 | 512 / 256 | 经典 / 量子安全参数 |
+| λ_F | 128 | 128 | 160 | 256 | 512 | VOLE/QuickSilver 域 GF(2^λ_F) |
+| ℓ | 1808 | 1024 | 1808 | 3072 | 6912 | 扩展见证位数（表 2） |
+| ℓ̂ = ℓ+dλ_F+B | 2208 | 1296 | 2304 | 3856 | 8464 | 填充后见证（表 3） |
+| τ (=τ₁+τ₀) | 11 (0+11) | 16 (8+8) | 14 (13+1) | 22 (8+14) | 64 (56+8) | GGM 子树数 |
+| k | 12 | 8 | 11 | 12 | 8 | τ₁ 棵较大树的深度 |
+| w_grind | 7 | 8 | 7 | 6 | 8 | 研磨（PoW）位数 |
+| T_open | 102 | 112 | 131 | 218 | 481 | BAVC 打开中的种子上限 |
+| d | 3 | 2 | 3 | 3 | 3 | 最大约束次数 |
+| B | 16 | 16 | 16 | 16 | 16 | VOLE 检查填充（固定） |
+| C | 453 | 257 | 453 | 3073 | 2881 | OWF 约束数量（表 2） |
+| λ_iv / N_block | 128 / 128 | 128 / 128 | 256 / 256 | 256 / 256 | 256 / 512 | IV 长度 / PRG 块长 |
+| 声称的安全性 | 128 | 128 | 128 | 256 | 512 | 经典安全位数（规范表 1、15） |
 
-"lo"/"ti" = loose/tight: loose keeps the native SM4 PRG (λ_iv = 128) and claims the
-ICCS Q_sig = 2^80 budget only in a *multi-key* reading (2^16 keys × 2^64 sigs); tight
-uses Ballet-256 as PRG with λ_iv = 256 and λ_F = 160 so a *single* key supports 2^80
-queries with a tight QROM bound (spec §3.2, pp. 10–11).
+“lo”/“ti” = 宽松/紧凑：宽松变体保留原生 SM4 PRG（λ_iv = 128），仅在*多密钥*解读下声称支持 ICCS Q_sig = 2^80 预算（2^16 个密钥 × 2^64 次签名）；紧凑变体使用 Ballet-256 作为 PRG，λ_iv = 256、λ_F = 160，使*单个*密钥在紧致 QROM 界下支持 2^80 次查询（规范 §3.2，第 10–11 页）。
 
-Sizes (bytes), specification (Tab. 16) vs the built reference library (OBSERVED):
+大小（字节）：规范（表 16）与已构建参考库（实测）的对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | sig spec | sig impl | match |
+| 实例 | pk 规范 | pk 实现 | sk 规范 | sk 实现 | 签名规范 | 签名实现 | 一致 |
 |---|---|---|---|---|---|---|---|
-| sm4th_d3_128s_loose | 32 | 32 | 32 | 32 | 5056 | 5056 | yes |
-| sm4th_d3_128f_loose | 32 | 32 | 32 | 32 | 6724 | 6724 | yes |
-| sm4th_em_d2_128s_loose | 32 | 32 | 32 | 32 | 3818 | 3818 | yes |
-| sm4th_em_d2_128f_loose | 32 | 32 | 32 | 32 | 4932 | 4932 | yes |
-| sm4th_d3_128s_tight | 32 | 32 | 32 | 32 | 9176 | 9176 | yes |
-| sm4th_d3_128f_tight | 32 | 32 | 32 | 32 | 11864 | 11864 | yes |
-| sm4th_em_d2_128s_tight | 32 | 32 | 32 | 32 | 7556 | 7556 | yes |
-| sm4th_em_d2_128f_tight | 32 | 32 | 32 | 32 | 9450 | 9450 | yes |
-| ublockith_d3_256s | 64 | 64 | 64 | 64 | 24144 | 24144 | yes |
-| ublockith_d3_256f | 64 | 64 | 64 | 64 | 31556 | 31556 | yes |
-| ublockith_em_d3_256s | 64 | 64 | 64 | 64 | 19056 | 19056 | yes |
-| ublockith_em_d3_256f | 64 | 64 | 64 | 64 | 25028 | 25028 | yes |
-| vistrutith_d3_512s | 128 | 128 | 128 | 128 | 83004 | 83004 | yes |
-| vistrutith_d3_512f | 128 | 128 | 128 | 128 | 106788 | 106788 | yes |
+| sm4th_d3_128s_loose | 32 | 32 | 32 | 32 | 5056 | 5056 | 是 |
+| sm4th_d3_128f_loose | 32 | 32 | 32 | 32 | 6724 | 6724 | 是 |
+| sm4th_em_d2_128s_loose | 32 | 32 | 32 | 32 | 3818 | 3818 | 是 |
+| sm4th_em_d2_128f_loose | 32 | 32 | 32 | 32 | 4932 | 4932 | 是 |
+| sm4th_d3_128s_tight | 32 | 32 | 32 | 32 | 9176 | 9176 | 是 |
+| sm4th_d3_128f_tight | 32 | 32 | 32 | 32 | 11864 | 11864 | 是 |
+| sm4th_em_d2_128s_tight | 32 | 32 | 32 | 32 | 7556 | 7556 | 是 |
+| sm4th_em_d2_128f_tight | 32 | 32 | 32 | 32 | 9450 | 9450 | 是 |
+| ublockith_d3_256s | 64 | 64 | 64 | 64 | 24144 | 24144 | 是 |
+| ublockith_d3_256f | 64 | 64 | 64 | 64 | 31556 | 31556 | 是 |
+| ublockith_em_d3_256s | 64 | 64 | 64 | 64 | 19056 | 19056 | 是 |
+| ublockith_em_d3_256f | 64 | 64 | 64 | 64 | 25028 | 25028 | 是 |
+| vistrutith_d3_512s | 128 | 128 | 128 | 128 | 83004 | 83004 | 是 |
+| vistrutith_d3_512f | 128 | 128 | 128 | 128 | 106788 | 106788 | 是 |
 
-All 14 match. Signature size (spec §10.1):
-`τ·(ℓ + dλ_F + B) + (2τ + T_open)·N_block + λ_F + λ_iv + 32` bits.
+全部 14 个实例一致。签名大小（规范 §10.1）：`τ·(ℓ + dλ_F + B) + (2τ + T_open)·N_block + λ_F + λ_iv + 32` 位。
 
-## Pseudocode
+## 伪代码
 
-Hashes (spec §3.2, "Hash functions"), all SM3-based XOFs with distinct domain tags:
-`H1 → 2N_block` (vector commitments); `H2^0 → 2λ` (µ), `H2^1 → 5λ_F+64`,
-`H2^2 → 3λ_F+64`, `H2^3 → λ_F` (Fiat–Shamir); `H3: {0,1}^{4λ+ξ} → N_block+λ_iv`
-(root seed + pre-IV, PRF-modelled, ξ = λ+128); `H4: λ_iv → λ_iv`.
+哈希（规范 §3.2，“哈希函数”），均为带不同域标签的 SM3 基 XOF：`H1 → 2N_block`（向量承诺）；`H2^0 → 2λ`（µ）、`H2^1 → 5λ_F+64`、`H2^2 → 3λ_F+64`、`H2^3 → λ_F`（Fiat–Shamir）；`H3: {0,1}^{4λ+ξ} → N_block+λ_iv`（根种子 + 预 IV，按 PRF 建模，ξ = λ+128）；`H4: λ_iv → λ_iv`。
 
-### KeyGen  (spec §6.6.1, `SM4th.KeyGen`; §7.6.1, §8.5.1 analogous)
+### KeyGen（规范 §6.6.1，`SM4th.KeyGen`；§7.6.1、§8.5.1 类似）
 ```
 if EM:   x ← {0,1}^128                       // public cipher key
          repeat k ← {0,1}^128 until k[0]∧k[1] = 0
@@ -77,10 +63,9 @@ else:    repeat k ← {0,1}^128 until k[0]∧k[1] = 0   // secret cipher key
          x ← {0,1}^128 ; y ← SM4_k(x)
 sk ← (x, k) ;  pk ← (x, y) ;  return (sk, pk)
 ```
-(The `k[0]∧k[1] = 0` rejection makes the witness-extension S-box path well-defined.
-Widths are 256 bits for uBlockith, 512 for Vistrutith.)
+（`k[0]∧k[1] = 0` 拒绝条件使见证扩展的 S 盒路径定义良好。uBlockith 宽度为 256 位，Vistrutith 为 512 位。）
 
-### BAVC / VOLE commitment  (spec §5.1.1–§5.1.3)
+### BAVC / VOLE 承诺（规范 §5.1.1–§5.1.3）
 ```
 BAVC.LeafCommit(r,iv,twk):  com ← PRG(r,iv,twk; 2N_block) ;  sd ← r      // Alg. p.32
 BAVC.Commit(sd_tree,iv):                                                  // Alg. p.33
@@ -102,7 +87,7 @@ VOLECommit(sd_tree,iv,ℓ̂):                                                 //
   V ← [V_0 ‖…‖ V_{τ-1} ‖ 0^{ℓ̂×w_grind}] ;  u ← u_0 ;  c_i ← u ⊕ u_i  (i ≥ 1)
 ```
 
-### Sign  (spec §6.6.2, `SM4th.Sign`; uBlockith §7.6.2, Vistrutith §8.5.2 identical in shape)
+### Sign（规范 §6.6.2，`SM4th.Sign`；uBlockith §7.6.2、Vistrutith §8.5.2 结构相同）
 ```
  1: ctr ← 0 (32-bit);  ρ ← {0,1}^ξ
  2: µ ← H2^0(pk ‖ msg; 2λ)                       // pk = (x,y)
@@ -122,9 +107,9 @@ VOLECommit(sd_tree,iv,ℓ̂):                                                 //
 16: until decom_I ≠ ⊥
 17: return σ ← ({c_i}_{i∈[1,τ)}, ũ, d, ã_1,…,ã_{d-1}, decom_I, chall_3, iv_pre, ctr)
 ```
-Note ã_0 is *not* transmitted: the verifier recomputes it and checks it via chall_3.
+注意 ã_0 *不*传输：验证者重新计算并通过 chall_3 检查它。
 
-### Verify  (spec §6.6.3, `SM4th.Verify`)
+### Verify（规范 §6.6.3，`SM4th.Verify`）
 ```
  1: parse σ ;  µ ← H2^0(pk ‖ msg; 2λ) ;  iv ← H4(iv_pre; λ_iv)
  2: if chall_3[λ_F-w_grind .. λ_F) ≠ 0^{w_grind}: reject      // grinding check
@@ -142,78 +127,26 @@ Note ã_0 is *not* transmitted: the verifier recomputes it and checks it via cha
 11: accept iff chall_3' = chall_3
 ```
 
-## Implementation vs specification
+## 实现与规范对照
 
-Checked: `src/<label>/params.{h,c}` (all constants), `sig_impl.c` +
-`sig_impl_internal.h` (Sign/Verify flow, Fiat–Shamir absorption order, signature
-layout), `bavc.c` (Commit/Open/Reconstruct), `vole.c`, `universal_hashing.c`,
-`random_oracle.c` (domain separators). The uBlockith-EM witness layout and
-Vistrutith aggregation paths were subsequently checked against §7.2–§7.5 and
-§8.3–§8.4; the remaining OWF constraint code has not been reviewed line by line.
+已检查：`src/<label>/params.{h,c}`（全部常量）、`sig_impl.c` + `sig_impl_internal.h`（Sign/Verify 流程、Fiat–Shamir 吸收顺序、签名布局）、`bavc.c`（Commit/Open/Reconstruct）、`vole.c`、`universal_hashing.c`、`random_oracle.c`（域分离符）。随后对照 §7.2–§7.5 及 §8.3–§8.4 检查了 uBlockith-EM 见证布局与 Vistrutith 聚合路径；其余 OWF 约束代码尚未逐行审阅。
 
-Agreements:
+一致项：
 
-- Parameter constants sampled for 5 of 14 instances (`sm4th_d3_128s_loose`,
-  `sm4th_d3_128s_tight`, `sm4th_em_d2_128f_loose`, `ublockith_em_d3_256s`,
-  `vistrutith_d3_512f`): every one of λ, λ_Q, λ_F, λ_iv, ℓ, S_ke, S_enc, R, ℓ_ke,
-  ℓ_enc, τ, w_grind, T_open, d matches Tables 1–2 exactly, and
-  `ell_hat_bits = ℓ + d·λ_F + 16` reproduces Table 3's ℓ̂.
-- `params.c` `sig_size()` implements the §10.1 formula term-for-term
-  (A=(τ−1)ℓ̂, B=ũ, C=d, D=(d−1)λ_F, E=(2τ+T_open)·N_block, F=λ_F, G=λ_iv, H=4).
-  Recomputed by hand for `sm4th_d3_128s_loose` (5056) and `vistrutith_d3_512f`
-  (106788): matches both the spec table and OBSERVED.
-- The tight variants correctly separate λ (=128) from N_block (=256): `params.h`
-  adds `lambda_prg`/`prg_block_bits` = 256 and `sig_size()` uses
-  `prg_lambda_bytes` for the BAVC term, which is what makes 9176/11864/7556/9450
-  come out right. Using λ there would have given 6632 for `sm4th_d3_128s_tight`.
-- Fiat–Shamir absorption order matches §6.6.2 byte-for-byte:
-  `hash_mu` absorbs `x ‖ y ‖ msg` (= pk ‖ msg), `hash_challenge_1` absorbs
-  `µ ‖ com ‖ c ‖ iv`, `..._2` absorbs `chall_1 ‖ ũ ‖ Ṽ ‖ d`, `..._3` absorbs
-  `chall_2 ‖ ã_0..ã_{d-1} ‖ ctr` with `ctr` as little-endian `uint32`
-  (`sig_impl.c:511`, `H2_3_final_u32_le`). Distinct `H2` domain separators are
-  appended (e.g. `H2_DOMAIN_SEP_3 = 11`, `sig_impl.c:213`).
-- Signature layout in `sig_impl_internal.h:27-65` is exactly the spec's σ tuple in
-  order: `c_1..c_{τ-1} ‖ ũ ‖ d ‖ ã_1..ã_{d-1} ‖ decom_I ‖ chall_3 ‖ iv_pre ‖ ctr`,
-  all fields fixed-length. `ã_0` is absent, as the spec requires.
-- Grinding is enforced on *both* sides: `check_challenge_3(...)` at `sig_impl.c:482`
-  (signer) and `sig_impl.c:543` (verifier, before any reconstruction).
-- `bavc_open` enforces `n_h − 2τ + 1 > T_open ⇒ ⊥` at `bavc.c:487`, matching
-  BAVC.Open steps 16–17, and `bavc_reconstruct` bounds its seed reads to
-  `T_open·λ_bytes` (`bavc.c:546`).
+- 抽查 14 个实例中的 5 个参数常量（`sm4th_d3_128s_loose`、`sm4th_d3_128s_tight`、`sm4th_em_d2_128f_loose`、`ublockith_em_d3_256s`、`vistrutith_d3_512f`）：λ、λ_Q、λ_F、λ_iv、ℓ、S_ke、S_enc、R、ℓ_ke、ℓ_enc、τ、w_grind、T_open、d 均与表 1–2 完全一致，`ell_hat_bits = ℓ + d·λ_F + 16` 复现表 3 的 ℓ̂。
+- `params.c` 的 `sig_size()` 逐项实现 §10.1 公式（A=(τ−1)ℓ̂、B=ũ、C=d、D=(d−1)λ_F、E=(2τ+T_open)·N_block、F=λ_F、G=λ_iv、H=4）。手工重算 `sm4th_d3_128s_loose`（5056）与 `vistrutith_d3_512f`（106788），均符合规范表与实测值。
+- 紧凑变体正确区分 λ（=128）与 N_block（=256）：`params.h` 新增 `lambda_prg`/`prg_block_bits` = 256，`sig_size()` 的 BAVC 项使用 `prg_lambda_bytes`，因此得到正确的 9176/11864/7556/9450。若在那里使用 λ，`sm4th_d3_128s_tight` 将得到 6632。
+- Fiat–Shamir 吸收顺序逐字节符合 §6.6.2：`hash_mu` 吸收 `x ‖ y ‖ msg`（= pk ‖ msg），`hash_challenge_1` 吸收 `µ ‖ com ‖ c ‖ iv`，`..._2` 吸收 `chall_1 ‖ ũ ‖ Ṽ ‖ d`，`..._3` 吸收 `chall_2 ‖ ã_0..ã_{d-1} ‖ ctr`，其中 `ctr` 为小端 `uint32`（`sig_impl.c:511`、`H2_3_final_u32_le`）。末尾添加不同 `H2` 域分离符（例如 `H2_DOMAIN_SEP_3 = 11`，`sig_impl.c:213`）。
+- `sig_impl_internal.h:27-65` 的签名布局按顺序精确对应规范 σ 元组：`c_1..c_{τ-1} ‖ ũ ‖ d ‖ ã_1..ã_{d-1} ‖ decom_I ‖ chall_3 ‖ iv_pre ‖ ctr`，全部字段定长。按规范要求不含 `ã_0`。
+- *双方*均强制研磨检查：`check_challenge_3(...)` 位于 `sig_impl.c:482`（签名者）和 `sig_impl.c:543`（验证者，在任何重构之前）。
+- `bavc_open` 在 `bavc.c:487` 强制 `n_h − 2τ + 1 > T_open ⇒ ⊥`，符合 BAVC.Open 步骤 16–17；`bavc_reconstruct` 将种子读取范围限制为 `T_open·λ_bytes`（`bavc.c:546`）。
 
-Discrepancies / notes:
+差异 / 说明：
 
-- **(a) uBlockith-EM constraint misalignment.** The EM witness already begins
-  with `S0=in`, but `OWFConstraints` selects from `l_ke=0` before
-  `EncCstrnts` prepends `in` again. The specified final transition therefore
-  reads `S22`, not `out`; the code has the same duplicated start but reads
-  `out` directly in its final-round branch. See `sign-05-4`.
-- **(a) Vistrutith aggregation mismatch.** The prover passes tags of three
-  different constraint families as the three coefficients of one polynomial,
-  while the verifier evaluates that artificial polynomial at `delta`. Once the
-  final challenge binds the reconstructed constant term, honest proofs fail.
-  See `sign-05-5`.
-- **(b) spec ambiguity, not verified.** `decom_I` is zero-padded to the fixed length
-  `2N_block·τ + T_open·N_block` (BAVC.Open step 27). Neither the spec's
-  `SM4th.Verify` nor `VOLEReconstruct` requires the verifier to check that the
-  unused tail is zero, and `decom_I` influences `chall_3'` only indirectly (via
-  `com → chall_1 → chall_2 → ã_0`), so unconsumed padding bytes plausibly do not
-  affect acceptance. I did not confirm whether `bavc_reconstruct_em` rejects a
-  non-zero tail; this is a canonical-encoding question left open, consistent with
-  `security_findings.md` recording `signature-encoding-malleability: not_found`
-  (sampled-bit testing only, not exhaustive). Worth a targeted test.
-- **(b) naming, harmless.** `params.h:60` defines `is_em(params) ((params)->ske == 0)`.
-  Vistrutith has `S_ke = 0` (Table 2) because Vistrutah's key schedule is *linear*,
-  not because it is an EM construction — the spec explicitly says no EM variant of
-  Vistrutith exists (§3.2, p. 12). The Vistrutith instance uses its own
-  `utils_vistrutah/sig_impl_vistrutith.c` path, so the macro does not appear to
-  mis-route, but the predicate is a misnomer.
-- **(c) deliberate.** `use_em_bavc` is set (`true` everywhere except
-  `vistrutith_*`, `params.c:26`) but is read nowhere in the Vistrutith instance;
-  it is a dead configuration field. The spec gives only one `BAVC.LeafCommit`
-  (the PRG-based, FAEST-EM-style one, §5.1.1), so there is nothing to select.
-- **Build fragility (already recorded in `security_findings.md`, not rediscovered):**
-  `vole.c` has an `assert()` on an undeclared variable; the build only succeeds
-  with `-DNDEBUG`.
-- No discrepancy found between spec Table 16 and OBSERVED for any of the 14 built
-  instances; all 14 KATs pass per `RESULTS.md:194` ff.
+- **(a) uBlockith-EM 约束错位。** EM 见证已以 `S0=in` 开头，但 `OWFConstraints` 从 `l_ke=0` 开始选择，随后 `EncCstrnts` 再次前置 `in`。因此规范最终转换读取 `S22` 而非 `out`；代码同样重复起始状态，但在最终轮分支直接读取 `out`。见 `sign-05-4`。
+- **(a) Vistrutith 聚合不匹配。** 证明者将三个不同约束族的标签作为同一个多项式的三个系数，验证者则在 `delta` 处计算该人为多项式。一旦最终挑战绑定重构的常数项，诚实证明也会失败。见 `sign-05-5`。
+- **(b) 规范歧义，未验证。** `decom_I` 以零填充到固定长度 `2N_block·τ + T_open·N_block`（BAVC.Open 步骤 27）。规范的 `SM4th.Verify` 与 `VOLEReconstruct` 均未要求验证者检查未使用尾部是否为零，而 `decom_I` 仅间接影响 `chall_3'`（通过 `com → chall_1 → chall_2 → ã_0`），因此未读取的填充字节可能不影响接受。尚未确认 `bavc_reconstruct_em` 是否拒绝非零尾部；这是尚待解决的规范唯一编码问题，与 `security_findings.md` 记录的 `signature-encoding-malleability: not_found` 一致（仅为抽样位测试，并非穷尽）。值得针对性测试。
+- **(b) 命名问题，无害。** `params.h:60` 定义 `is_em(params) ((params)->ske == 0)`。Vistrutith 的 `S_ke = 0`（表 2）是因为 Vistrutah 密钥扩展*线性*，而非 EM 构造；规范明确指出不存在 Vistrutith 的 EM 变体（§3.2，第 12 页）。Vistrutith 实例使用自己的 `utils_vistrutah/sig_impl_vistrutith.c` 路径，故此宏似乎不会错误分派，但谓词命名不准确。
+- **(c) 有意设计。** `use_em_bavc` 被赋值（除 `vistrutith_*` 外均为 `true`，`params.c:26`），但 Vistrutith 实例中从未读取，是无用配置字段。规范仅给出一种 `BAVC.LeafCommit`（基于 PRG、FAEST-EM 风格，§5.1.1），故无需选择。
+- **构建脆弱性（已在 `security_findings.md` 记录，并非新发现）：** `vole.c` 对未声明变量执行 `assert()`；构建仅在 `-DNDEBUG` 下成功。
+- 14 个已构建实例的规范表 16 与实测值均无差异；据 `RESULTS.md:194` 及后续内容，全部 14 个 KAT 通过。

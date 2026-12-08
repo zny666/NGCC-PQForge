@@ -1,24 +1,28 @@
-No: widening the two secret sampler seeds of Viper-384 and Viper-512 from 32 bytes to 48 and 64 bytes changes no public key or ciphertext size and adds at most 0.2% to the XOF work of any operation when the contest XOF is costed by calls and bytes.
+# 修复成本
 
-Impact: none
-Scope: Function (small), specification and code
-Assessed: 2026-11-24
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：将 Viper-384 与 Viper-512 的两个秘密采样器种子由 32 字节扩大为 48 和 64 字节，不改变公钥或密文大小；按调用次数和字节数核算竞赛 XOF 时，任一操作的 XOF 工作量增幅至多为 0.2%。
 
-- kem-21-1: Viper-384 and -512 restrict the secret to a 256-bit seed (Implementation, Confirmed)
-- kem-21-2: Viper-384 and -512 derive the encapsulation secret from a 256-bit seed (Design, Confirmed)
+影响：无
+范围：函数（小），规范及代码
+评估日期：2026-11-24
 
-## Remediation
+## 已考虑的攻击
 
-- **kem-21-1.** Root cause: key generation draws a 32-byte `sseed` (`kem.c:21,23`) and expands it into the whole secret vector s (`viper.c:501`). Algorithm 3 (physical p. 8) samples s from the full distribution, and §8.6 (physical p. 25) says only that a seed is expanded, without a length. The costed repair draws a seed of the profile length, 48 or 64 bytes, and has the sampler absorb all of it. It is the cheapest credible repair: widening a secret seed is the standard repair, and nothing transmitted depends on its length. Scope: Function, specification and code: the `sseed` buffer, the sampler's seed parameter and its two absorb lengths (`viper.c:421,425,437`), and the seed length, which §8.6 leaves out. Impact: none. The seed is not stored. The secret key holds s in expanded form (§3.2, physical p. 11), so no object changes size. Key generation makes the same XOF calls with the same output bytes, and the sampler call absorbs 16 or 32 more bytes.
-- **kem-21-2.** Root cause: Algorithm 4 (physical p. 8) fixes the coins at 512 bits and σ at 256 bits for every profile, and r is derived from σ alone. The code already derives a σ of 48 or 64 bytes (`kem.c:32,39–41`), but the shared sampler reads 32 of them (`viper.c:517,569`). The costed repair makes σ as long as the profile target in Algorithm 4 and has the sampler absorb all of it, which is the same sampler change as for kem-21-1. The plaintext is already wide enough: m and K are 384 and 512 bits (Table 4, physical p. 11; `viper_params.h:73–75,87–89`), so only the coin width limits the session. Scope: Function, specification and code: the coin widths in Algorithm 4 and the sampler's absorb length. Impact: none. σ is never transmitted. The ciphertext carries µ, which is public and stays at 32 bytes, so the ciphertext does not grow. G already returns 2|K| bytes in the code, so no hash output grows. Encapsulation and decapsulation make the same XOF calls with the same output bytes. For both findings the XOF is the contest's `pseudoXOF` behind the names `shake128` and `shake256` (`viper_api_hash.c:6–21`), which the ruleset costs as an ideal replacement by calls and bytes. Counted that way, each operation makes one sampler call: key generation for s, and encapsulation and decapsulation, which re-encrypts, for r. That call absorbs 16 or 32 more bytes, and nothing else changes. With the input absorbed once and output in blocks of b bytes, the sampler call takes 36 blocks at b = 64 as submitted, 36 at Viper-384 and 37 at Viper-512 repaired, against 612 blocks of XOF work in key generation at Viper-512 and more in encapsulation and decapsulation, which add the dithers: at most +0.2% of the XOF work of any operation, and +0.0% at b = 136. The XOF work is only part of each operation, so the whole-operation change is smaller still. Alternative, not costed: in the helper as built, the longer seed takes two SM3 compressions per 32-byte output block where the submitted one takes one. That affects the sampler call only, which produces 7.9% of the XOF output bytes of key generation at Viper-384 and 6.3% at Viper-512 (7.7% and 6.2% in encapsulation), so even counted that way each operation grows by less than 8%. The same bound holds if the sampler ran on a sponge of capacity 2λ instead, where the rate ratio is at most 136/72 = 1.9. Not checked: the optimized trees beyond the lines that the report cites, and the native backends of Appendix D.
+- kem-21-1：Viper-384 与 -512 将秘密限制为 256 位种子（实现问题，已确认）
+- kem-21-2：Viper-384 与 -512 从 256 位种子派生封装秘密（设计问题，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline sizes: Table 4 and the formulas of §3.2 (physical p. 11). |pk| = 32 + k·n·t_pk/8: 32 + 7·256·11/8 = 2,496 and 32 + 9·256·11/8 = 3,200. |ct| = 32 + (k·n·t_u + n·t_v)/8: 32 + (7·256·11 + 256·5)/8 = 2,656 and 32 + (9·256·11 + 256·8)/8 = 3,456. Both match Table 4. The two 32-byte terms are the public seeds ρ and µ. Neither formula contains a secret seed.
-- XOF output bytes per key generation (`viper.c:318–355,437`): public matrix and dither k²·416 + k·64, sampler k·256. Viper-384: 20,832 and 1,792, sampler share 1,792 / 22,624 = 7.9%. Viper-512: 34,272 and 2,304, sampler share 2,304 / 36,576 = 6.3%.
-- XOF output bytes per encapsulation add the ciphertext dithers (`viper.c:303–308`), 704 bytes at Viper-384 and 736 at Viper-512. Sampler share: 1,792 / 23,328 = 7.7% and 2,304 / 37,312 = 6.2%.
-- Helper as built: SM3 compressions per output block = ceil((L + 9) / 64), where L is the 14-byte label, the seed and a 4-byte counter: 1 at L = 50, 2 at L = 66 and at L = 82.
-- Calls and bytes, Viper-512 key generation (`viper.c:318–355,437`): 81 matrix calls absorbing 14 + 34 = 48 bytes and returning 416, 9 dither calls returning 64, and the sampler absorbing 14 + 32 = 46 bytes (78 repaired) and returning 2,304. Blocks per call = ceil((in + 1)/b) + ceil(out/b) − 1. At b = 64: 81·7 + 9·1 + 36 = 612, repaired 613 (+0.16%). Viper-384 (k = 7): the repaired sampler absorbs 62 bytes, still one block, so +0. At b = 136 the sampler absorbs one block in every case. In bytes: +32 of 36,576 output bytes at Viper-512 (+0.09%).
-- The report records no proposed fix for either finding.
+- **kem-21-1。** 根因：密钥生成抽取 32 字节的 `sseed`（`kem.c:21,23`），将其展开为整个秘密向量 s（`viper.c:501`）。算法 3（物理第 8 页）从完整分布采样 s，§8.6（物理第 25 页）仅提到展开种子，未指定长度。所核算修复抽取对应参数档长度的种子，即 48 或 64 字节，并让采样器吸收全部种子。这是成本最低的可信修复：扩大秘密种子是标准修复方法，且任何传输内容均不依赖其长度。范围：函数、规范和代码：`sseed` 缓冲区、采样器的种子参数及其两处吸收长度（`viper.c:421,425,437`），以及 §8.6 遗漏的种子长度。影响：无。种子不存储。私钥以展开形式存储 s（§3.2，物理第 11 页），因此没有对象改变大小。密钥生成的 XOF 调用次数和输出字节数不变，采样器调用多吸收 16 或 32 字节。
+- **kem-21-2。** 根因：算法 4（物理第 8 页）对所有参数档将随机币固定为 512 位、σ 固定为 256 位，r 仅由 σ 派生。代码已派生 48 或 64 字节的 σ（`kem.c:32,39–41`），但共用采样器只读取其中 32 字节（`viper.c:517,569`）。所核算修复将算法 4 中 σ 的长度设为参数档的目标长度，并让采样器吸收全部 σ，与 kem-21-1 的采样器修改相同。明文已足够宽：m 和 K 为 384 和 512 位（表 4，物理第 11 页；`viper_params.h:73–75,87–89`），因此只有随机币宽度限制会话安全性。范围：函数、规范和代码：算法 4 的随机币宽度与采样器吸收长度。影响：无。σ 从不传输。密文携带公开的 µ，其长度仍为 32 字节，因此密文不增长。代码中 G 已返回 2|K| 字节，因此没有哈希输出增长。封装与解封装的 XOF 调用次数和输出字节数不变。两个问题的 XOF 均为以 `shake128` 和 `shake256` 命名封装的竞赛 `pseudoXOF`（`viper_api_hash.c:6–21`），规则按调用次数和字节数核算其理想替代成本。按此计算，每个操作调用采样器一次：密钥生成采样 s，封装及需重加密的解封装采样 r。该调用多吸收 16 或 32 字节，其他内容不变。输入吸收一次、输出以 b 字节块产生时，提交版在 b = 64 下的采样器调用需 36 块，修复后 Viper-384 需 36 块、Viper-512 需 37 块；相比 Viper-512 密钥生成的 612 块 XOF 工作量，以及因增加抖动而工作量更大的封装和解封装，任一操作的 XOF 工作量增幅至多 +0.2%，在 b = 136 下为 +0.0%。XOF 仅占操作的一部分，因此整体操作增幅更小。未核算替代方案：按实际构建的辅助函数，更长种子使每 32 字节输出块由一次 SM3 压缩变为两次。这仅影响采样器调用，其输出字节数在 Viper-384 密钥生成中占 7.9%，Viper-512 中占 6.3%（封装中分别为 7.7% 和 6.2%），因此即使按此计算，每个操作增幅仍小于 8%。若采样器改用容量为 2λ 的海绵结构，相同上界也成立，因为速率比至多为 136/72 = 1.9。未检查：报告所引行之外的优化目录，以及附录 D 的原生后端。
+
+## 证据
+
+- 基准大小：表 4 和 §3.2 的公式（物理第 11 页）。|pk| = 32 + k·n·t_pk/8：32 + 7·256·11/8 = 2,496，32 + 9·256·11/8 = 3,200。|ct| = 32 + (k·n·t_u + n·t_v)/8：32 + (7·256·11 + 256·5)/8 = 2,656，32 + (9·256·11 + 256·8)/8 = 3,456。两者均与表 4 一致。两个 32 字节项是公开种子 ρ 和 µ。两个公式都不含秘密种子。
+- 每次密钥生成的 XOF 输出字节数（`viper.c:318–355,437`）：公开矩阵与抖动为 k²·416 + k·64，采样器为 k·256。Viper-384：20,832 和 1,792，采样器占比 1,792 / 22,624 = 7.9%。Viper-512：34,272 和 2,304，采样器占比 2,304 / 36,576 = 6.3%。
+- 每次封装的 XOF 输出还增加密文抖动（`viper.c:303–308`），Viper-384 增加 704 字节，Viper-512 增加 736 字节。采样器占比：1,792 / 23,328 = 7.7%，2,304 / 37,312 = 6.2%。
+- 实际构建的辅助函数：每个输出块的 SM3 压缩次数 = ceil((L + 9) / 64)，其中 L 包括 14 字节标签、种子与 4 字节计数器：L = 50 时为 1，L = 66 和 L = 82 时为 2。
+- 调用次数和字节数，Viper-512 密钥生成（`viper.c:318–355,437`）：81 次矩阵调用，每次吸收 14 + 34 = 48 字节、返回 416 字节；9 次抖动调用，每次返回 64 字节；采样器吸收 14 + 32 = 46 字节（修复后为 78），返回 2,304 字节。每次调用块数 = ceil((in + 1)/b) + ceil(out/b) − 1。b = 64 时：81·7 + 9·1 + 36 = 612，修复后为 613（+0.16%）。Viper-384（k = 7）：修复后采样器吸收 62 字节，仍为一块，因此增幅 +0。b = 136 时所有情况中采样器均吸收一块。按字节数：Viper-512 的 36,576 输出字节对应增加 +32（+0.09%）。
+- 报告未记录对任一问题的建议修复。

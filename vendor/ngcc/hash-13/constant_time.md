@@ -1,9 +1,11 @@
-# Constant-time audit — hash-13
+# 常数时间审计：hash-13
 
-Scope: archived reference implementation, fixed digest parameters and fixed message length. Message contents and intermediate state are secret; length-dependent block count is documented but not treated as a candidate-specific vulnerability. Alternate optimized implementations and microarchitectural measurements remain outside this pass.
+[English](constant_time-en.md)
 
-Reference entry: `Juzi/Implementations/Implementation/Reference_Implementation/JuziHash-1024/CryptHash_AlgorithmInstance.c:312`.
+范围：已归档的参考实现，固定摘要参数和固定消息长度。消息内容与中间状态视为秘密；依赖长度的分组数量已记录，但不作为候选特有漏洞。本轮不包含其他优化实现及微架构测量。
 
-A fixed-length source pass finds `JUZI_S4[r0]`, `JUZI_S4[r1]`, and `JUZI_S4[r2]` in `juzi_sbox8` (`CryptHash_AlgorithmInstance.c:86,95-97`): all indices derive from secret state. This is the same small-table class as hash-03. A one-cache-line table is not automatically safe against sub-line observation, but no candidate-specific observation or message-recovery channel was established. Public-parameter and message-length dispatch is separate; this is a static review, not a proof of constant time across compilers or architectures.
+参考入口：`Juzi/Implementations/Implementation/Reference_Implementation/JuziHash-1024/CryptHash_AlgorithmInstance.c:312`。
 
-Status: small secret-indexed table lead, not a demonstrated attack. See the cited source lines; do not infer a full preimage attack from this result alone.
+固定长度源码检查在 `juzi_sbox8` 中发现 `JUZI_S4[r0]`、`JUZI_S4[r1]` 和 `JUZI_S4[r2]`（`CryptHash_AlgorithmInstance.c:86,95-97`）：所有索引均由秘密状态导出。这与 hash-03 属于同类小表问题。占一条缓存行的表并不会自动免受行内观测，但未建立候选特有的观测或消息恢复信道。基于公开参数和消息长度的分派属于另一类路径；此为静态审查，不能证明跨编译器或架构的常数时间性质。
+
+状态：以秘密索引访问小表的线索，尚无已展示的攻击。参见所引源码行；仅凭这一结果不能推断完整的原像攻击。

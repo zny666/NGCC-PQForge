@@ -1,32 +1,34 @@
-# hash-20 Mozi Hash Function — performance on x86-64 (system x86_1)
+# hash-20 Mozi Hash Function：x86-64 性能（系统 x86_1）
 
-[Performance x86_1](../performance/summary_x86_1.md) › `hash-20` · [method](../performance/method_x86_1.md) · [NICCS page](https://www.niccs.org.cn/niccs/Round1Submissions4/pc/content/content_2101537013422968832.html)
+[English](perf_x86_1-en.md)
 
-Independent measurement following the structure of the NICCS x86 self-assessment guide, §3.5 (1)–(7). Not a submitter self-assessment.
+性能 x86_1 (`../performance/summary_x86_1.md`) › `hash-20` · 方法 (`../performance/method_x86_1.md`) · [NICCS 页面](https://www.niccs.org.cn/niccs/Round1Submissions4/pc/content/content_2101537013422968832.html)
 
-## 1. Basic information
+按照 NICCS x86 自评指南 §3.5 (1)–(7) 的结构进行独立测量。本报告并非提交者自评。
 
-- Category: cryptographic hash algorithm; function: hash
-- Algorithm: Mozi Hash Function
-- Implementation versions measured: reference
-- Parameter sets: `MOZI-384`, `MOZI-384-XOF-256`, `MOZI-384-XOF-1024`, `MOZI-384-XOF-2048`, `MOZI-512`, `MOZI-512-XOF-256`, `MOZI-512-XOF-1024`, `MOZI-512-XOF-2048`, `MOZI-768`, `MOZI-1024`
+## 1. 基本信息
 
-## 2. Assessment environment
+- 类别：密码杂凑算法；功能：杂凑
+- 算法：Mozi Hash Function
+- 测量的实现版本：参考实现
+- 参数集：`MOZI-384`, `MOZI-384-XOF-256`, `MOZI-384-XOF-1024`, `MOZI-384-XOF-2048`, `MOZI-512`, `MOZI-512-XOF-256`, `MOZI-512-XOF-1024`, `MOZI-512-XOF-2048`, `MOZI-768`, `MOZI-1024`
 
-| item | value |
+## 2. 评测环境
+
+| 项目 | 值 |
 |---|---|
-| processor | 12th Gen Intel(R) Core(TM) i7-12700 (CPU 2, one core) |
-| clock | max 2.10 GHz, governor performance, turbo off, SMT off |
-| memory | 31788 MiB |
-| OS / kernel | Debian GNU/Linux 13 (trixie) / 6.12.107+deb13-amd64 |
-| compiler / build tool | gcc (Debian 14.2.0-19) 14.2.0 / cmake version 3.31.6 |
-| campaign start / end (UTC) | 2026-09-25T10:02:21 / 2026-09-28T10:51:21 |
+| 处理器 | 12th Gen Intel(R) Core(TM) i7-12700（CPU 2，单核） |
+| 频率 | 最高 2.10 GHz，调速器为 performance，关闭 turbo，关闭 SMT |
+| 内存 | 31788 MiB |
+| 操作系统 / 内核 | Debian GNU/Linux 13 (trixie) / 6.12.107+deb13-amd64 |
+| 编译器 / 构建工具 | gcc (Debian 14.2.0-19) 14.2.0 / cmake version 3.31.6 |
+| 测量活动开始 / 结束（UTC） | 2026-09-25T10:02:21 / 2026-09-28T10:51:21 |
 
-## 3. Functional testing (KAT)
+## 3. 功能测试（KAT）
 
-Each library was checked against the submitted KAT vectors (SHA-256 manifest `hash-20/kat.sha256` in the harness) before timing.
+计时前，每个库均与提交的 KAT 向量进行核对（测试框架中的 SHA-256 清单为 `hash-20/kat.sha256`）。
 
-| instance | build flags | KAT |
+| 实例 | 构建标志 | KAT |
 |---|---|---|
 | `MOZI-384` | guide | PASS |
 | `MOZI-384-XOF-256` | guide | PASS |
@@ -39,9 +41,9 @@ Each library was checked against the submitted KAT vectors (SHA-256 manifest `ha
 | `MOZI-768` | guide | PASS |
 | `MOZI-1024` | guide | PASS |
 
-## 4. Performance
+## 4. 性能
 
-| instance | message | mean cycles | cycles/byte | mean time | MB/s | n |
+| 实例 | 消息 | 平均周期 | 周期/字节 | 平均耗时 | MB/s | n |
 |---|---|---|---|---|---|---|
 | `MOZI-384` | 32 B | 3139 | 98.1 | 1.56 µs | 20.6 | 100000 (5 × 20000) |
 | `MOZI-384` | 128 B | 3146 | 24.6 | 1.56 µs | 82.1 | 100000 (5 × 20000) |
@@ -124,11 +126,11 @@ Each library was checked against the submitted KAT vectors (SHA-256 manifest `ha
 | `MOZI-1024` | 16384 B | 472.9 k | 28.9 | 232 µs | 70.7 | 20965 (5 × 4193) |
 | `MOZI-1024` | 65536 B | 1.89 M | 28.8 | 926 µs | 70.8 | 5250 (5 × 1050) |
 
-## 5. Resource consumption
+## 5. 资源消耗
 
-Static memory is approximated by the library's loadable ELF segments; peak memory is the process high-water mark (VmHWM) including the benchmark driver and libc, so both are upper-bound proxies rather than isolated algorithm memory.
+静态内存以库的可加载 ELF 段近似估计；峰值内存取进程内存使用的高水位（VmHWM），其中包含基准驱动程序和 libc。因此，两者都是内存上界的近似指标，并非算法独占内存。
 
-| instance | operation | static: ELF image (bytes) | baseline RSS | peak RSS |
+| 实例 | 操作 | 静态：ELF 映像（字节） | 基线 RSS | 峰值 RSS |
 |---|---|---|---|---|
 | `MOZI-384` | hash_32 | 12577 | 1692 KiB | 5208 KiB |
 | `MOZI-384` | hash_128 | 12577 | 1688 KiB | 5192 KiB |
@@ -211,102 +213,101 @@ Static memory is approximated by the library's loadable ELF segments; peak memor
 | `MOZI-1024` | hash_16384 | 12937 | 1708 KiB | 69172 KiB |
 | `MOZI-1024` | hash_65536 | 12937 | 1736 KiB | 69348 KiB |
 
-## 7. Raw evidence index
+## 7. 原始证据索引
 
-Paths are relative to `performance/data/x86_1/` in the [harness](https://github.com/ngcc-dev/ngcc-harness); each JSON file records its commands, environment and trials.
+路径相对于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/data/x86_1/`；每个 JSON 文件记录对应的命令、环境和试次。
 
-| instance | item | file |
+| 实例 | 项目 | 文件 |
 |---|---|---|
-| `MOZI-384` | KAT log (sha256 `5a4a521af8b4a0d5…`) | `kat/hash-20/MOZI-384.log` |
-| `MOZI-384` | timing hash_1024 | `records/hash-20/MOZI-384__hash_1024.json` |
-| `MOZI-384` | timing hash_128 | `records/hash-20/MOZI-384__hash_128.json` |
-| `MOZI-384` | timing hash_16384 | `records/hash-20/MOZI-384__hash_16384.json` |
-| `MOZI-384` | timing hash_32 | `records/hash-20/MOZI-384__hash_32.json` |
-| `MOZI-384` | timing hash_4096 | `records/hash-20/MOZI-384__hash_4096.json` |
-| `MOZI-384` | timing hash_512 | `records/hash-20/MOZI-384__hash_512.json` |
-| `MOZI-384` | timing hash_65536 | `records/hash-20/MOZI-384__hash_65536.json` |
-| `MOZI-384` | timing hash_8192 | `records/hash-20/MOZI-384__hash_8192.json` |
-| `MOZI-384-XOF-256` | KAT log (sha256 `c52c30857954f6c3…`) | `kat/hash-20/MOZI-384-XOF-256.log` |
-| `MOZI-384-XOF-256` | timing hash_1024 | `records/hash-20/MOZI-384-XOF-256__hash_1024.json` |
-| `MOZI-384-XOF-256` | timing hash_128 | `records/hash-20/MOZI-384-XOF-256__hash_128.json` |
-| `MOZI-384-XOF-256` | timing hash_16384 | `records/hash-20/MOZI-384-XOF-256__hash_16384.json` |
-| `MOZI-384-XOF-256` | timing hash_32 | `records/hash-20/MOZI-384-XOF-256__hash_32.json` |
-| `MOZI-384-XOF-256` | timing hash_4096 | `records/hash-20/MOZI-384-XOF-256__hash_4096.json` |
-| `MOZI-384-XOF-256` | timing hash_512 | `records/hash-20/MOZI-384-XOF-256__hash_512.json` |
-| `MOZI-384-XOF-256` | timing hash_65536 | `records/hash-20/MOZI-384-XOF-256__hash_65536.json` |
-| `MOZI-384-XOF-256` | timing hash_8192 | `records/hash-20/MOZI-384-XOF-256__hash_8192.json` |
-| `MOZI-384-XOF-1024` | KAT log (sha256 `5457f4b70ed5bdfd…`) | `kat/hash-20/MOZI-384-XOF-1024.log` |
-| `MOZI-384-XOF-1024` | timing hash_1024 | `records/hash-20/MOZI-384-XOF-1024__hash_1024.json` |
-| `MOZI-384-XOF-1024` | timing hash_128 | `records/hash-20/MOZI-384-XOF-1024__hash_128.json` |
-| `MOZI-384-XOF-1024` | timing hash_16384 | `records/hash-20/MOZI-384-XOF-1024__hash_16384.json` |
-| `MOZI-384-XOF-1024` | timing hash_32 | `records/hash-20/MOZI-384-XOF-1024__hash_32.json` |
-| `MOZI-384-XOF-1024` | timing hash_4096 | `records/hash-20/MOZI-384-XOF-1024__hash_4096.json` |
-| `MOZI-384-XOF-1024` | timing hash_512 | `records/hash-20/MOZI-384-XOF-1024__hash_512.json` |
-| `MOZI-384-XOF-1024` | timing hash_65536 | `records/hash-20/MOZI-384-XOF-1024__hash_65536.json` |
-| `MOZI-384-XOF-1024` | timing hash_8192 | `records/hash-20/MOZI-384-XOF-1024__hash_8192.json` |
-| `MOZI-384-XOF-2048` | KAT log (sha256 `45d335c7cca55490…`) | `kat/hash-20/MOZI-384-XOF-2048.log` |
-| `MOZI-384-XOF-2048` | timing hash_1024 | `records/hash-20/MOZI-384-XOF-2048__hash_1024.json` |
-| `MOZI-384-XOF-2048` | timing hash_128 | `records/hash-20/MOZI-384-XOF-2048__hash_128.json` |
-| `MOZI-384-XOF-2048` | timing hash_16384 | `records/hash-20/MOZI-384-XOF-2048__hash_16384.json` |
-| `MOZI-384-XOF-2048` | timing hash_32 | `records/hash-20/MOZI-384-XOF-2048__hash_32.json` |
-| `MOZI-384-XOF-2048` | timing hash_4096 | `records/hash-20/MOZI-384-XOF-2048__hash_4096.json` |
-| `MOZI-384-XOF-2048` | timing hash_512 | `records/hash-20/MOZI-384-XOF-2048__hash_512.json` |
-| `MOZI-384-XOF-2048` | timing hash_65536 | `records/hash-20/MOZI-384-XOF-2048__hash_65536.json` |
-| `MOZI-384-XOF-2048` | timing hash_8192 | `records/hash-20/MOZI-384-XOF-2048__hash_8192.json` |
-| `MOZI-512` | KAT log (sha256 `d61ee97537d1ce96…`) | `kat/hash-20/MOZI-512.log` |
-| `MOZI-512` | timing hash_1024 | `records/hash-20/MOZI-512__hash_1024.json` |
-| `MOZI-512` | timing hash_128 | `records/hash-20/MOZI-512__hash_128.json` |
-| `MOZI-512` | timing hash_16384 | `records/hash-20/MOZI-512__hash_16384.json` |
-| `MOZI-512` | timing hash_32 | `records/hash-20/MOZI-512__hash_32.json` |
-| `MOZI-512` | timing hash_4096 | `records/hash-20/MOZI-512__hash_4096.json` |
-| `MOZI-512` | timing hash_512 | `records/hash-20/MOZI-512__hash_512.json` |
-| `MOZI-512` | timing hash_65536 | `records/hash-20/MOZI-512__hash_65536.json` |
-| `MOZI-512` | timing hash_8192 | `records/hash-20/MOZI-512__hash_8192.json` |
-| `MOZI-512-XOF-256` | KAT log (sha256 `be0d7624b536189c…`) | `kat/hash-20/MOZI-512-XOF-256.log` |
-| `MOZI-512-XOF-256` | timing hash_1024 | `records/hash-20/MOZI-512-XOF-256__hash_1024.json` |
-| `MOZI-512-XOF-256` | timing hash_128 | `records/hash-20/MOZI-512-XOF-256__hash_128.json` |
-| `MOZI-512-XOF-256` | timing hash_16384 | `records/hash-20/MOZI-512-XOF-256__hash_16384.json` |
-| `MOZI-512-XOF-256` | timing hash_32 | `records/hash-20/MOZI-512-XOF-256__hash_32.json` |
-| `MOZI-512-XOF-256` | timing hash_4096 | `records/hash-20/MOZI-512-XOF-256__hash_4096.json` |
-| `MOZI-512-XOF-256` | timing hash_512 | `records/hash-20/MOZI-512-XOF-256__hash_512.json` |
-| `MOZI-512-XOF-256` | timing hash_65536 | `records/hash-20/MOZI-512-XOF-256__hash_65536.json` |
-| `MOZI-512-XOF-256` | timing hash_8192 | `records/hash-20/MOZI-512-XOF-256__hash_8192.json` |
-| `MOZI-512-XOF-1024` | KAT log (sha256 `2e3a7c7edd4ff058…`) | `kat/hash-20/MOZI-512-XOF-1024.log` |
-| `MOZI-512-XOF-1024` | timing hash_1024 | `records/hash-20/MOZI-512-XOF-1024__hash_1024.json` |
-| `MOZI-512-XOF-1024` | timing hash_128 | `records/hash-20/MOZI-512-XOF-1024__hash_128.json` |
-| `MOZI-512-XOF-1024` | timing hash_16384 | `records/hash-20/MOZI-512-XOF-1024__hash_16384.json` |
-| `MOZI-512-XOF-1024` | timing hash_32 | `records/hash-20/MOZI-512-XOF-1024__hash_32.json` |
-| `MOZI-512-XOF-1024` | timing hash_4096 | `records/hash-20/MOZI-512-XOF-1024__hash_4096.json` |
-| `MOZI-512-XOF-1024` | timing hash_512 | `records/hash-20/MOZI-512-XOF-1024__hash_512.json` |
-| `MOZI-512-XOF-1024` | timing hash_65536 | `records/hash-20/MOZI-512-XOF-1024__hash_65536.json` |
-| `MOZI-512-XOF-1024` | timing hash_8192 | `records/hash-20/MOZI-512-XOF-1024__hash_8192.json` |
-| `MOZI-512-XOF-2048` | KAT log (sha256 `69769b54a0628a1c…`) | `kat/hash-20/MOZI-512-XOF-2048.log` |
-| `MOZI-512-XOF-2048` | timing hash_1024 | `records/hash-20/MOZI-512-XOF-2048__hash_1024.json` |
-| `MOZI-512-XOF-2048` | timing hash_128 | `records/hash-20/MOZI-512-XOF-2048__hash_128.json` |
-| `MOZI-512-XOF-2048` | timing hash_16384 | `records/hash-20/MOZI-512-XOF-2048__hash_16384.json` |
-| `MOZI-512-XOF-2048` | timing hash_32 | `records/hash-20/MOZI-512-XOF-2048__hash_32.json` |
-| `MOZI-512-XOF-2048` | timing hash_4096 | `records/hash-20/MOZI-512-XOF-2048__hash_4096.json` |
-| `MOZI-512-XOF-2048` | timing hash_512 | `records/hash-20/MOZI-512-XOF-2048__hash_512.json` |
-| `MOZI-512-XOF-2048` | timing hash_65536 | `records/hash-20/MOZI-512-XOF-2048__hash_65536.json` |
-| `MOZI-512-XOF-2048` | timing hash_8192 | `records/hash-20/MOZI-512-XOF-2048__hash_8192.json` |
-| `MOZI-768` | KAT log (sha256 `fffdf6ea0dfc33dc…`) | `kat/hash-20/MOZI-768.log` |
-| `MOZI-768` | timing hash_1024 | `records/hash-20/MOZI-768__hash_1024.json` |
-| `MOZI-768` | timing hash_128 | `records/hash-20/MOZI-768__hash_128.json` |
-| `MOZI-768` | timing hash_16384 | `records/hash-20/MOZI-768__hash_16384.json` |
-| `MOZI-768` | timing hash_32 | `records/hash-20/MOZI-768__hash_32.json` |
-| `MOZI-768` | timing hash_4096 | `records/hash-20/MOZI-768__hash_4096.json` |
-| `MOZI-768` | timing hash_512 | `records/hash-20/MOZI-768__hash_512.json` |
-| `MOZI-768` | timing hash_65536 | `records/hash-20/MOZI-768__hash_65536.json` |
-| `MOZI-768` | timing hash_8192 | `records/hash-20/MOZI-768__hash_8192.json` |
-| `MOZI-1024` | KAT log (sha256 `8ee90ea4756694fe…`) | `kat/hash-20/MOZI-1024.log` |
-| `MOZI-1024` | timing hash_1024 | `records/hash-20/MOZI-1024__hash_1024.json` |
-| `MOZI-1024` | timing hash_128 | `records/hash-20/MOZI-1024__hash_128.json` |
-| `MOZI-1024` | timing hash_16384 | `records/hash-20/MOZI-1024__hash_16384.json` |
-| `MOZI-1024` | timing hash_32 | `records/hash-20/MOZI-1024__hash_32.json` |
-| `MOZI-1024` | timing hash_4096 | `records/hash-20/MOZI-1024__hash_4096.json` |
-| `MOZI-1024` | timing hash_512 | `records/hash-20/MOZI-1024__hash_512.json` |
-| `MOZI-1024` | timing hash_65536 | `records/hash-20/MOZI-1024__hash_65536.json` |
-| `MOZI-1024` | timing hash_8192 | `records/hash-20/MOZI-1024__hash_8192.json` |
+| `MOZI-384` | KAT 日志（sha256 `5a4a521af8b4a0d5…`） | `kat/hash-20/MOZI-384.log` |
+| `MOZI-384` | 计时 hash_1024 | `records/hash-20/MOZI-384__hash_1024.json` |
+| `MOZI-384` | 计时 hash_128 | `records/hash-20/MOZI-384__hash_128.json` |
+| `MOZI-384` | 计时 hash_16384 | `records/hash-20/MOZI-384__hash_16384.json` |
+| `MOZI-384` | 计时 hash_32 | `records/hash-20/MOZI-384__hash_32.json` |
+| `MOZI-384` | 计时 hash_4096 | `records/hash-20/MOZI-384__hash_4096.json` |
+| `MOZI-384` | 计时 hash_512 | `records/hash-20/MOZI-384__hash_512.json` |
+| `MOZI-384` | 计时 hash_65536 | `records/hash-20/MOZI-384__hash_65536.json` |
+| `MOZI-384` | 计时 hash_8192 | `records/hash-20/MOZI-384__hash_8192.json` |
+| `MOZI-384-XOF-256` | KAT 日志（sha256 `c52c30857954f6c3…`） | `kat/hash-20/MOZI-384-XOF-256.log` |
+| `MOZI-384-XOF-256` | 计时 hash_1024 | `records/hash-20/MOZI-384-XOF-256__hash_1024.json` |
+| `MOZI-384-XOF-256` | 计时 hash_128 | `records/hash-20/MOZI-384-XOF-256__hash_128.json` |
+| `MOZI-384-XOF-256` | 计时 hash_16384 | `records/hash-20/MOZI-384-XOF-256__hash_16384.json` |
+| `MOZI-384-XOF-256` | 计时 hash_32 | `records/hash-20/MOZI-384-XOF-256__hash_32.json` |
+| `MOZI-384-XOF-256` | 计时 hash_4096 | `records/hash-20/MOZI-384-XOF-256__hash_4096.json` |
+| `MOZI-384-XOF-256` | 计时 hash_512 | `records/hash-20/MOZI-384-XOF-256__hash_512.json` |
+| `MOZI-384-XOF-256` | 计时 hash_65536 | `records/hash-20/MOZI-384-XOF-256__hash_65536.json` |
+| `MOZI-384-XOF-256` | 计时 hash_8192 | `records/hash-20/MOZI-384-XOF-256__hash_8192.json` |
+| `MOZI-384-XOF-1024` | KAT 日志（sha256 `5457f4b70ed5bdfd…`） | `kat/hash-20/MOZI-384-XOF-1024.log` |
+| `MOZI-384-XOF-1024` | 计时 hash_1024 | `records/hash-20/MOZI-384-XOF-1024__hash_1024.json` |
+| `MOZI-384-XOF-1024` | 计时 hash_128 | `records/hash-20/MOZI-384-XOF-1024__hash_128.json` |
+| `MOZI-384-XOF-1024` | 计时 hash_16384 | `records/hash-20/MOZI-384-XOF-1024__hash_16384.json` |
+| `MOZI-384-XOF-1024` | 计时 hash_32 | `records/hash-20/MOZI-384-XOF-1024__hash_32.json` |
+| `MOZI-384-XOF-1024` | 计时 hash_4096 | `records/hash-20/MOZI-384-XOF-1024__hash_4096.json` |
+| `MOZI-384-XOF-1024` | 计时 hash_512 | `records/hash-20/MOZI-384-XOF-1024__hash_512.json` |
+| `MOZI-384-XOF-1024` | 计时 hash_65536 | `records/hash-20/MOZI-384-XOF-1024__hash_65536.json` |
+| `MOZI-384-XOF-1024` | 计时 hash_8192 | `records/hash-20/MOZI-384-XOF-1024__hash_8192.json` |
+| `MOZI-384-XOF-2048` | KAT 日志（sha256 `45d335c7cca55490…`） | `kat/hash-20/MOZI-384-XOF-2048.log` |
+| `MOZI-384-XOF-2048` | 计时 hash_1024 | `records/hash-20/MOZI-384-XOF-2048__hash_1024.json` |
+| `MOZI-384-XOF-2048` | 计时 hash_128 | `records/hash-20/MOZI-384-XOF-2048__hash_128.json` |
+| `MOZI-384-XOF-2048` | 计时 hash_16384 | `records/hash-20/MOZI-384-XOF-2048__hash_16384.json` |
+| `MOZI-384-XOF-2048` | 计时 hash_32 | `records/hash-20/MOZI-384-XOF-2048__hash_32.json` |
+| `MOZI-384-XOF-2048` | 计时 hash_4096 | `records/hash-20/MOZI-384-XOF-2048__hash_4096.json` |
+| `MOZI-384-XOF-2048` | 计时 hash_512 | `records/hash-20/MOZI-384-XOF-2048__hash_512.json` |
+| `MOZI-384-XOF-2048` | 计时 hash_65536 | `records/hash-20/MOZI-384-XOF-2048__hash_65536.json` |
+| `MOZI-384-XOF-2048` | 计时 hash_8192 | `records/hash-20/MOZI-384-XOF-2048__hash_8192.json` |
+| `MOZI-512` | KAT 日志（sha256 `d61ee97537d1ce96…`） | `kat/hash-20/MOZI-512.log` |
+| `MOZI-512` | 计时 hash_1024 | `records/hash-20/MOZI-512__hash_1024.json` |
+| `MOZI-512` | 计时 hash_128 | `records/hash-20/MOZI-512__hash_128.json` |
+| `MOZI-512` | 计时 hash_16384 | `records/hash-20/MOZI-512__hash_16384.json` |
+| `MOZI-512` | 计时 hash_32 | `records/hash-20/MOZI-512__hash_32.json` |
+| `MOZI-512` | 计时 hash_4096 | `records/hash-20/MOZI-512__hash_4096.json` |
+| `MOZI-512` | 计时 hash_512 | `records/hash-20/MOZI-512__hash_512.json` |
+| `MOZI-512` | 计时 hash_65536 | `records/hash-20/MOZI-512__hash_65536.json` |
+| `MOZI-512` | 计时 hash_8192 | `records/hash-20/MOZI-512__hash_8192.json` |
+| `MOZI-512-XOF-256` | KAT 日志（sha256 `be0d7624b536189c…`） | `kat/hash-20/MOZI-512-XOF-256.log` |
+| `MOZI-512-XOF-256` | 计时 hash_1024 | `records/hash-20/MOZI-512-XOF-256__hash_1024.json` |
+| `MOZI-512-XOF-256` | 计时 hash_128 | `records/hash-20/MOZI-512-XOF-256__hash_128.json` |
+| `MOZI-512-XOF-256` | 计时 hash_16384 | `records/hash-20/MOZI-512-XOF-256__hash_16384.json` |
+| `MOZI-512-XOF-256` | 计时 hash_32 | `records/hash-20/MOZI-512-XOF-256__hash_32.json` |
+| `MOZI-512-XOF-256` | 计时 hash_4096 | `records/hash-20/MOZI-512-XOF-256__hash_4096.json` |
+| `MOZI-512-XOF-256` | 计时 hash_512 | `records/hash-20/MOZI-512-XOF-256__hash_512.json` |
+| `MOZI-512-XOF-256` | 计时 hash_65536 | `records/hash-20/MOZI-512-XOF-256__hash_65536.json` |
+| `MOZI-512-XOF-256` | 计时 hash_8192 | `records/hash-20/MOZI-512-XOF-256__hash_8192.json` |
+| `MOZI-512-XOF-1024` | KAT 日志（sha256 `2e3a7c7edd4ff058…`） | `kat/hash-20/MOZI-512-XOF-1024.log` |
+| `MOZI-512-XOF-1024` | 计时 hash_1024 | `records/hash-20/MOZI-512-XOF-1024__hash_1024.json` |
+| `MOZI-512-XOF-1024` | 计时 hash_128 | `records/hash-20/MOZI-512-XOF-1024__hash_128.json` |
+| `MOZI-512-XOF-1024` | 计时 hash_16384 | `records/hash-20/MOZI-512-XOF-1024__hash_16384.json` |
+| `MOZI-512-XOF-1024` | 计时 hash_32 | `records/hash-20/MOZI-512-XOF-1024__hash_32.json` |
+| `MOZI-512-XOF-1024` | 计时 hash_4096 | `records/hash-20/MOZI-512-XOF-1024__hash_4096.json` |
+| `MOZI-512-XOF-1024` | 计时 hash_512 | `records/hash-20/MOZI-512-XOF-1024__hash_512.json` |
+| `MOZI-512-XOF-1024` | 计时 hash_65536 | `records/hash-20/MOZI-512-XOF-1024__hash_65536.json` |
+| `MOZI-512-XOF-1024` | 计时 hash_8192 | `records/hash-20/MOZI-512-XOF-1024__hash_8192.json` |
+| `MOZI-512-XOF-2048` | KAT 日志（sha256 `69769b54a0628a1c…`） | `kat/hash-20/MOZI-512-XOF-2048.log` |
+| `MOZI-512-XOF-2048` | 计时 hash_1024 | `records/hash-20/MOZI-512-XOF-2048__hash_1024.json` |
+| `MOZI-512-XOF-2048` | 计时 hash_128 | `records/hash-20/MOZI-512-XOF-2048__hash_128.json` |
+| `MOZI-512-XOF-2048` | 计时 hash_16384 | `records/hash-20/MOZI-512-XOF-2048__hash_16384.json` |
+| `MOZI-512-XOF-2048` | 计时 hash_32 | `records/hash-20/MOZI-512-XOF-2048__hash_32.json` |
+| `MOZI-512-XOF-2048` | 计时 hash_4096 | `records/hash-20/MOZI-512-XOF-2048__hash_4096.json` |
+| `MOZI-512-XOF-2048` | 计时 hash_512 | `records/hash-20/MOZI-512-XOF-2048__hash_512.json` |
+| `MOZI-512-XOF-2048` | 计时 hash_65536 | `records/hash-20/MOZI-512-XOF-2048__hash_65536.json` |
+| `MOZI-512-XOF-2048` | 计时 hash_8192 | `records/hash-20/MOZI-512-XOF-2048__hash_8192.json` |
+| `MOZI-768` | KAT 日志（sha256 `fffdf6ea0dfc33dc…`） | `kat/hash-20/MOZI-768.log` |
+| `MOZI-768` | 计时 hash_1024 | `records/hash-20/MOZI-768__hash_1024.json` |
+| `MOZI-768` | 计时 hash_128 | `records/hash-20/MOZI-768__hash_128.json` |
+| `MOZI-768` | 计时 hash_16384 | `records/hash-20/MOZI-768__hash_16384.json` |
+| `MOZI-768` | 计时 hash_32 | `records/hash-20/MOZI-768__hash_32.json` |
+| `MOZI-768` | 计时 hash_4096 | `records/hash-20/MOZI-768__hash_4096.json` |
+| `MOZI-768` | 计时 hash_512 | `records/hash-20/MOZI-768__hash_512.json` |
+| `MOZI-768` | 计时 hash_65536 | `records/hash-20/MOZI-768__hash_65536.json` |
+| `MOZI-768` | 计时 hash_8192 | `records/hash-20/MOZI-768__hash_8192.json` |
+| `MOZI-1024` | KAT 日志（sha256 `8ee90ea4756694fe…`） | `kat/hash-20/MOZI-1024.log` |
+| `MOZI-1024` | 计时 hash_1024 | `records/hash-20/MOZI-1024__hash_1024.json` |
+| `MOZI-1024` | 计时 hash_128 | `records/hash-20/MOZI-1024__hash_128.json` |
+| `MOZI-1024` | 计时 hash_16384 | `records/hash-20/MOZI-1024__hash_16384.json` |
+| `MOZI-1024` | 计时 hash_32 | `records/hash-20/MOZI-1024__hash_32.json` |
+| `MOZI-1024` | 计时 hash_4096 | `records/hash-20/MOZI-1024__hash_4096.json` |
+| `MOZI-1024` | 计时 hash_512 | `records/hash-20/MOZI-1024__hash_512.json` |
+| `MOZI-1024` | 计时 hash_65536 | `records/hash-20/MOZI-1024__hash_65536.json` |
+| `MOZI-1024` | 计时 hash_8192 | `records/hash-20/MOZI-1024__hash_8192.json` |
 
-Scripts: `performance/campaign.py`, `performance/ngcc_perf.c`, `performance/hashprof/` in the [harness](https://github.com/ngcc-dev/ngcc-harness).
-
+脚本：位于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/campaign.py`、`performance/ngcc_perf.c`、`performance/hashprof/`。

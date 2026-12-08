@@ -1,40 +1,42 @@
-# hash-22 Pavelor: A Highly Secure Hash Algorithm for Software Implementation — performance on x86-64 (system x86_1)
+# hash-22 Pavelor: A Highly Secure Hash Algorithm for Software Implementation：x86-64 性能（系统 x86_1）
 
-[Performance x86_1](../performance/summary_x86_1.md) › `hash-22` · [method](../performance/method_x86_1.md) · [NICCS page](https://www.niccs.org.cn/niccs/Round1Submissions4/pc/content/content_2101536571221692416.html)
+[English](perf_x86_1-en.md)
 
-Independent measurement following the structure of the NICCS x86 self-assessment guide, §3.5 (1)–(7). Not a submitter self-assessment.
+性能 x86_1 (`../performance/summary_x86_1.md`) › `hash-22` · 方法 (`../performance/method_x86_1.md`) · [NICCS 页面](https://www.niccs.org.cn/niccs/Round1Submissions4/pc/content/content_2101536571221692416.html)
 
-## 1. Basic information
+按照 NICCS x86 自评指南 §3.5 (1)–(7) 的结构进行独立测量。本报告并非提交者自评。
 
-- Category: cryptographic hash algorithm; function: hash
-- Algorithm: Pavelor: A Highly Secure Hash Algorithm for Software Implementation
-- Implementation versions measured: reference
-- Parameter sets: `Pavelor-512`, `Pavelor-768`, `Pavelor-1024`
+## 1. 基本信息
 
-## 2. Assessment environment
+- 类别：密码杂凑算法；功能：杂凑
+- 算法：Pavelor: A Highly Secure Hash Algorithm for Software Implementation
+- 测量的实现版本：参考实现
+- 参数集：`Pavelor-512`, `Pavelor-768`, `Pavelor-1024`
 
-| item | value |
+## 2. 评测环境
+
+| 项目 | 值 |
 |---|---|
-| processor | 12th Gen Intel(R) Core(TM) i7-12700 (CPU 2, one core) |
-| clock | max 2.10 GHz, governor performance, turbo off, SMT off |
-| memory | 31788 MiB |
-| OS / kernel | Debian GNU/Linux 13 (trixie) / 6.12.107+deb13-amd64 |
-| compiler / build tool | gcc (Debian 14.2.0-19) 14.2.0 / cmake version 3.31.6 |
-| campaign start / end (UTC) | 2026-09-25T10:02:21 / 2026-09-28T10:51:21 |
+| 处理器 | 12th Gen Intel(R) Core(TM) i7-12700（CPU 2，单核） |
+| 频率 | 最高 2.10 GHz，调速器为 performance，关闭 turbo，关闭 SMT |
+| 内存 | 31788 MiB |
+| 操作系统 / 内核 | Debian GNU/Linux 13 (trixie) / 6.12.107+deb13-amd64 |
+| 编译器 / 构建工具 | gcc (Debian 14.2.0-19) 14.2.0 / cmake version 3.31.6 |
+| 测量活动开始 / 结束（UTC） | 2026-09-25T10:02:21 / 2026-09-28T10:51:21 |
 
-## 3. Functional testing (KAT)
+## 3. 功能测试（KAT）
 
-Each library was checked against the submitted KAT vectors (SHA-256 manifest `hash-22/kat.sha256` in the harness) before timing.
+计时前，每个库均与提交的 KAT 向量进行核对（测试框架中的 SHA-256 清单为 `hash-22/kat.sha256`）。
 
-| instance | build flags | KAT |
+| 实例 | 构建标志 | KAT |
 |---|---|---|
 | `Pavelor-512` | guide | PASS |
 | `Pavelor-768` | guide | PASS |
 | `Pavelor-1024` | guide | PASS |
 
-## 4. Performance
+## 4. 性能
 
-| instance | message | mean cycles | cycles/byte | mean time | MB/s | n |
+| 实例 | 消息 | 平均周期 | 周期/字节 | 平均耗时 | MB/s | n |
 |---|---|---|---|---|---|---|
 | `Pavelor-512` | 32 B | 37.8 k | 1180.9 | 18.1 µs | 1.8 | 100000 (5 × 20000) |
 | `Pavelor-512` | 128 B | 40.6 k | 317.0 | 19.4 µs | 6.6 | 100000 (5 × 20000) |
@@ -61,11 +63,11 @@ Each library was checked against the submitted KAT vectors (SHA-256 manifest `ha
 | `Pavelor-1024` | 16384 B | 9.50 M | 579.8 | 4.54 ms | 3.6 | 1090 (5 × 218) |
 | `Pavelor-1024` | 65536 B | 37.78 M | 576.5 | 18 ms | 3.6 | 280 (5 × 56) |
 
-## 5. Resource consumption
+## 5. 资源消耗
 
-Static memory is approximated by the library's loadable ELF segments; peak memory is the process high-water mark (VmHWM) including the benchmark driver and libc, so both are upper-bound proxies rather than isolated algorithm memory.
+静态内存以库的可加载 ELF 段近似估计；峰值内存取进程内存使用的高水位（VmHWM），其中包含基准驱动程序和 libc。因此，两者都是内存上界的近似指标，并非算法独占内存。
 
-| instance | operation | static: ELF image (bytes) | baseline RSS | peak RSS |
+| 实例 | 操作 | 静态：ELF 映像（字节） | 基线 RSS | 峰值 RSS |
 |---|---|---|---|---|
 | `Pavelor-512` | hash_32 | 15905 | 1664 KiB | 1772 KiB |
 | `Pavelor-512` | hash_128 | 15905 | 1676 KiB | 1772 KiB |
@@ -92,39 +94,38 @@ Static memory is approximated by the library's loadable ELF segments; peak memor
 | `Pavelor-1024` | hash_16384 | 15913 | 1704 KiB | 1796 KiB |
 | `Pavelor-1024` | hash_65536 | 15913 | 1760 KiB | 1824 KiB |
 
-## 7. Raw evidence index
+## 7. 原始证据索引
 
-Paths are relative to `performance/data/x86_1/` in the [harness](https://github.com/ngcc-dev/ngcc-harness); each JSON file records its commands, environment and trials.
+路径相对于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/data/x86_1/`；每个 JSON 文件记录对应的命令、环境和试次。
 
-| instance | item | file |
+| 实例 | 项目 | 文件 |
 |---|---|---|
-| `Pavelor-512` | KAT log (sha256 `f46ede9cb33dfcdf…`) | `kat/hash-22/Pavelor-512.log` |
-| `Pavelor-512` | timing hash_1024 | `records/hash-22/Pavelor-512__hash_1024.json` |
-| `Pavelor-512` | timing hash_128 | `records/hash-22/Pavelor-512__hash_128.json` |
-| `Pavelor-512` | timing hash_16384 | `records/hash-22/Pavelor-512__hash_16384.json` |
-| `Pavelor-512` | timing hash_32 | `records/hash-22/Pavelor-512__hash_32.json` |
-| `Pavelor-512` | timing hash_4096 | `records/hash-22/Pavelor-512__hash_4096.json` |
-| `Pavelor-512` | timing hash_512 | `records/hash-22/Pavelor-512__hash_512.json` |
-| `Pavelor-512` | timing hash_65536 | `records/hash-22/Pavelor-512__hash_65536.json` |
-| `Pavelor-512` | timing hash_8192 | `records/hash-22/Pavelor-512__hash_8192.json` |
-| `Pavelor-768` | KAT log (sha256 `d559880c10a414aa…`) | `kat/hash-22/Pavelor-768.log` |
-| `Pavelor-768` | timing hash_1024 | `records/hash-22/Pavelor-768__hash_1024.json` |
-| `Pavelor-768` | timing hash_128 | `records/hash-22/Pavelor-768__hash_128.json` |
-| `Pavelor-768` | timing hash_16384 | `records/hash-22/Pavelor-768__hash_16384.json` |
-| `Pavelor-768` | timing hash_32 | `records/hash-22/Pavelor-768__hash_32.json` |
-| `Pavelor-768` | timing hash_4096 | `records/hash-22/Pavelor-768__hash_4096.json` |
-| `Pavelor-768` | timing hash_512 | `records/hash-22/Pavelor-768__hash_512.json` |
-| `Pavelor-768` | timing hash_65536 | `records/hash-22/Pavelor-768__hash_65536.json` |
-| `Pavelor-768` | timing hash_8192 | `records/hash-22/Pavelor-768__hash_8192.json` |
-| `Pavelor-1024` | KAT log (sha256 `46333481da8603e0…`) | `kat/hash-22/Pavelor-1024.log` |
-| `Pavelor-1024` | timing hash_1024 | `records/hash-22/Pavelor-1024__hash_1024.json` |
-| `Pavelor-1024` | timing hash_128 | `records/hash-22/Pavelor-1024__hash_128.json` |
-| `Pavelor-1024` | timing hash_16384 | `records/hash-22/Pavelor-1024__hash_16384.json` |
-| `Pavelor-1024` | timing hash_32 | `records/hash-22/Pavelor-1024__hash_32.json` |
-| `Pavelor-1024` | timing hash_4096 | `records/hash-22/Pavelor-1024__hash_4096.json` |
-| `Pavelor-1024` | timing hash_512 | `records/hash-22/Pavelor-1024__hash_512.json` |
-| `Pavelor-1024` | timing hash_65536 | `records/hash-22/Pavelor-1024__hash_65536.json` |
-| `Pavelor-1024` | timing hash_8192 | `records/hash-22/Pavelor-1024__hash_8192.json` |
+| `Pavelor-512` | KAT 日志（sha256 `f46ede9cb33dfcdf…`） | `kat/hash-22/Pavelor-512.log` |
+| `Pavelor-512` | 计时 hash_1024 | `records/hash-22/Pavelor-512__hash_1024.json` |
+| `Pavelor-512` | 计时 hash_128 | `records/hash-22/Pavelor-512__hash_128.json` |
+| `Pavelor-512` | 计时 hash_16384 | `records/hash-22/Pavelor-512__hash_16384.json` |
+| `Pavelor-512` | 计时 hash_32 | `records/hash-22/Pavelor-512__hash_32.json` |
+| `Pavelor-512` | 计时 hash_4096 | `records/hash-22/Pavelor-512__hash_4096.json` |
+| `Pavelor-512` | 计时 hash_512 | `records/hash-22/Pavelor-512__hash_512.json` |
+| `Pavelor-512` | 计时 hash_65536 | `records/hash-22/Pavelor-512__hash_65536.json` |
+| `Pavelor-512` | 计时 hash_8192 | `records/hash-22/Pavelor-512__hash_8192.json` |
+| `Pavelor-768` | KAT 日志（sha256 `d559880c10a414aa…`） | `kat/hash-22/Pavelor-768.log` |
+| `Pavelor-768` | 计时 hash_1024 | `records/hash-22/Pavelor-768__hash_1024.json` |
+| `Pavelor-768` | 计时 hash_128 | `records/hash-22/Pavelor-768__hash_128.json` |
+| `Pavelor-768` | 计时 hash_16384 | `records/hash-22/Pavelor-768__hash_16384.json` |
+| `Pavelor-768` | 计时 hash_32 | `records/hash-22/Pavelor-768__hash_32.json` |
+| `Pavelor-768` | 计时 hash_4096 | `records/hash-22/Pavelor-768__hash_4096.json` |
+| `Pavelor-768` | 计时 hash_512 | `records/hash-22/Pavelor-768__hash_512.json` |
+| `Pavelor-768` | 计时 hash_65536 | `records/hash-22/Pavelor-768__hash_65536.json` |
+| `Pavelor-768` | 计时 hash_8192 | `records/hash-22/Pavelor-768__hash_8192.json` |
+| `Pavelor-1024` | KAT 日志（sha256 `46333481da8603e0…`） | `kat/hash-22/Pavelor-1024.log` |
+| `Pavelor-1024` | 计时 hash_1024 | `records/hash-22/Pavelor-1024__hash_1024.json` |
+| `Pavelor-1024` | 计时 hash_128 | `records/hash-22/Pavelor-1024__hash_128.json` |
+| `Pavelor-1024` | 计时 hash_16384 | `records/hash-22/Pavelor-1024__hash_16384.json` |
+| `Pavelor-1024` | 计时 hash_32 | `records/hash-22/Pavelor-1024__hash_32.json` |
+| `Pavelor-1024` | 计时 hash_4096 | `records/hash-22/Pavelor-1024__hash_4096.json` |
+| `Pavelor-1024` | 计时 hash_512 | `records/hash-22/Pavelor-1024__hash_512.json` |
+| `Pavelor-1024` | 计时 hash_65536 | `records/hash-22/Pavelor-1024__hash_65536.json` |
+| `Pavelor-1024` | 计时 hash_8192 | `records/hash-22/Pavelor-1024__hash_8192.json` |
 
-Scripts: `performance/campaign.py`, `performance/ngcc_perf.c`, `performance/hashprof/` in the [harness](https://github.com/ngcc-dev/ngcc-harness).
-
+脚本：位于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/campaign.py`、`performance/ngcc_perf.c`、`performance/hashprof/`。

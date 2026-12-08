@@ -1,13 +1,15 @@
-# Constant-time audit — hash-33
+# 常数时间审计：hash-33
 
-Scope: archived reference implementation, fixed digest parameters and fixed message length. Message contents and intermediate state are secret; length-dependent block count is documented but not treated as a candidate-specific vulnerability. Microarchitectural measurements remain outside this pass. The optimized and additional implementations were added on 2026-11-17: they are straight-line 64-bit word operations with no tables.
+[English](constant_time-en.md)
 
-Reference entry: `Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-1024/CryptHash_AlgorithmInstance.c:175`.
+范围：已归档的参考实现，固定摘要参数和固定消息长度。消息内容与中间状态视为秘密；依赖长度的分组数量已记录，但不作为候选特有漏洞。本轮不包含微架构测量。2026-11-17 纳入了优化实现和附加实现：它们采用无查找表的直线式 64 位字运算。
 
-The XOF output-bit copy has `if (src_bit)` (`Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-256/CryptHash_AlgorithmInstance.c:187`). GCC `-O2` compiles this to a `cmovne` with fixed-address accesses, so that source branch is not a compiled branch in the GCC build. Clang 21 at `-O2` keeps `bt`/`jae` on x86-64 and `tbz` on AArch64, and the GitHub issue reports the same for Apple Clang 17. Filed as `hash-33-1` (Side-channel).
+参考入口：`Thunder/Implementations and Test_vector/Thunder-ARM/Implementations/Reference_Implementation/Thunder-1024/CryptHash_AlgorithmInstance.c:175`。
 
-A taint run on 2026-11-17 marked the message as undefined under Valgrind memcheck and hashed 17 lengths from 0 to 3,000 bits. The fixed-output reference and optimized builds reported no secret-dependent branch or address with GCC 15 and Clang 21 at `-O0` and `-O2`. The XOF builds reported exactly one, in `copy_bits_msb`, with Clang at both levels and with GCC at `-O0`; GCC `-O2` was clean.
+XOF 的输出比特复制包含 `if (src_bit)`（`Thunder-X86/Implementations/Reference_Implementation/Thunder-XOF-256/CryptHash_AlgorithmInstance.c:187`）。GCC `-O2` 将其编译为具有固定地址访问的 `cmovne`，因此该源码分支在 GCC 构建中并非机器码分支。Clang 21 的 `-O2` 在 x86-64 上保留 `bt`/`jae`，在 AArch64 上保留 `tbz`；GitHub 问题也报告 Apple Clang 17 有相同行为。登记为 `hash-33-1`（侧信道）。
 
-The channel was then measured on the 256-bit XOF: with GCC `-O0` the instruction count of a call is exactly a constant minus twice the output's Hamming weight, and the running time correlates with that weight for GCC `-O0` and Clang `-O2` but not for GCC `-O2`. With a measured channel `hash-33-1` is rated Medium.
+2026-11-17 的污点检查在 Valgrind memcheck 下将消息标记为未定义，并杂凑从 0 到 3,000 位的 17 种长度。固定输出的参考和优化构建在 GCC 15、Clang 21 的 `-O0` 和 `-O2` 下均未报告秘密相关分支或地址。XOF 构建在 Clang 的两种优化等级和 GCC `-O0` 下均只报告一处，即 `copy_bits_msb`；GCC `-O2` 无相关告警。
 
-Status: `hash-33-1` (Medium) for Clang builds and unoptimized GCC builds; no other issue. See the cited source lines; do not infer a full preimage attack from this result alone.
+随后在 256 位 XOF 上测量该信道：GCC `-O0` 下，一次调用的指令数严格等于一个常数减去输出汉明重量的两倍；GCC `-O0` 和 Clang `-O2` 下，耗时与该重量相关，而 GCC `-O2` 下无此相关性。由于已测得泄漏信道，`hash-33-1` 评级为中等。
+
+状态：Clang 构建和未优化 GCC 构建存在 `hash-33-1`（中等）；无其他问题。参见所引源码行；仅凭这一结果不能推断完整的原像攻击。

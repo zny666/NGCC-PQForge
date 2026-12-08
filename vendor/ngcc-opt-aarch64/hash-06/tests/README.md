@@ -1,5 +1,7 @@
 # Cuishen 验证
 
+[English](README-en.md)
+
 双路 OCTARX 保留全部 64 轮、八轮消息寄存器重命名和原输出存储顺序。
 链状态与计数器驻留 SIMD 寄存器，XAR 融合旋转与 XOR，EOR3 合并轮密钥。
 d8/d9 使用原 96 B 栈帧的空闲区保存。实现要求 AdvSIMD 和 FEAT_SHA3，

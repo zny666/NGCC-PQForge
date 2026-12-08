@@ -1,12 +1,15 @@
-# Constant-time review — kem-30 PolarLAC
+# 常数时间审查：kem-30 PolarLAC
 
-Scope: representative reference instance `Implementations/Reference_Implementation/x86/POLARLAC-128/KEM_AlgorithmInstance.c`; other levels, optimized copies and compiled machine code are not certified by this source review.
+[English](constant_time-en.md)
 
-Secret-bearing values: private decapsulation key, recovered message/error state, rejection secret and shared secret. Public values: public key, ciphertext and encoded lengths. A decoder result is not automatically public merely because its ciphertext input is public.
+范围：代表性参考实例 `Implementations/Reference_Implementation/x86/POLARLAC-128/KEM_AlgorithmInstance.c`；本次源码审查未认证其他级别、优化副本或编译后的机器码。
 
-- Source trace: `Implementations/Reference_Implementation/x86/POLARLAC-128/KEM_AlgorithmInstance.c:217` — The decrypted message is re-encrypted and compared; `ct_cmov` at line 220 selects the shared secret without a validity branch in this wrapper.
-- Branches, indexed accesses and division/remainder: this first pass classifies only the traced operand above. Public-seed rejection and fixed-divisor arithmetic are not treated as leaks; absence of other leaks has not been proved.
+秘密相关值：解封装私钥、恢复的消息/错误状态、拒绝秘密和共享秘密。公开值：公钥、密文和编码长度。解码器结果是否公开，需要独立判断；密文输入公开并不意味着解码结果也公开。
 
-Assessment: The lower-level audit found two reportable channels. Re-encryption rejection sampling has since yielded complete timing key recovery (`kem-30-1`), and decoder LLR tables use secret-dependent cache addresses (`kem-30-2`).
+- 源码追踪：`Implementations/Reference_Implementation/x86/POLARLAC-128/KEM_AlgorithmInstance.c:217`： 解密所得消息被重新加密并比较；第 220 行的 `ct_cmov` 在此包装层中选择共享秘密，没有按有效性分支。
 
-Reproduction is source/dataflow inspection at the cited location. A remote timing claim needs repeated same-public-input tests with changed secret state and an independent public-value control.
+- 分支、索引访问及除法/取余：此次初查仅对上文追踪的操作数分类。公开种子的拒绝采样和固定除数运算不列为泄漏；其他泄漏是否不存在尚未得到证明。
+
+评估：底层审查发现两个可报告的通道。重新加密中的拒绝采样此后已实现完整的计时密钥恢复（`kem-30-1`）；解码器 LLR 表使用依赖秘密的缓存地址（`kem-30-2`）。
+
+复现方式是在引用位置检查源码及数据流。远程计时结论需要重复测试：保持公开输入相同，改变秘密状态，并设置独立的公开值对照组。

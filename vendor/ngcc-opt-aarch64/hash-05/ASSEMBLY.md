@@ -1,23 +1,22 @@
-# uHash AArch64 Assembly
+# uHash AArch64 汇编
 
-Covers `uHash-512`, `uHash-768`, and `uHash-1024`.
+[English](ASSEMBLY-en.md)
 
-`asm/cipher.S` implements the complete 52-round cipher in registers with two
-nibble S-box `TBL` operations per byte vector, byte/nibble permutations, and
-vector XOR/shift operations. It also implements the arbitrary F/G nibble
-permutations used by the key schedule. Only caller-saved registers are used.
+覆盖 `uHash-512`、`uHash-768` 和 `uHash-1024`。
 
-`hash_asm.c` builds round keys in a fixed stack buffer instead of allocating
-53 individual buffers, and implements the existing branching hash workflow.
-The original IVs, padding's partial-byte addition, counters, branch feedback,
-and final-key deltas are preserved, including reference behavior for unsupported
-digest lengths. No cryptographic algorithm fixes are claimed.
+`asm/cipher.S` 在寄存器中实现完整 52 轮密码，每个字节向量使用两次半字节 S 盒
+`TBL` 操作，并执行字节/半字节置换及向量 XOR/移位操作。
+它还实现密钥调度使用的任意 F/G 半字节置换。仅使用调用者保存寄存器。
 
-The parameter's original file is included to retain reference constants and
-helpers; the assembly cipher is on the new `CryptHash` execution path.
+`hash_asm.c` 在固定栈缓冲中构造轮密钥，替代 53 个独立缓冲分配，
+并实现既有的分支哈希流程。保留原始 IV、填充的部分字节加法、
+计数器、分支反馈和末轮密钥差值，包括不支持摘要长度时的参考行为。
+本实现未声明对密码算法进行修复。
 
-Use the build command in `../hash-03/ASSEMBLY.md` with `--id hash-05`, then
-run this directory's `test_assembly.py` with the same baseline, optimized module
-root, and an external `--output` JSON path. The test entry point uses the suite
-in the other owned directory `../hash-03`; neither uses global test writers.
-See that document for full-KAT, paired measurement, and qualification rules.
+包含参数对应的原始文件，以保留参考常量和辅助函数；
+汇编密码位于新的 `CryptHash` 执行路径上。
+
+使用 `../hash-03/ASSEMBLY.md` 中的构建命令并指定 `--id hash-05`，
+随后以相同基线、优化模块根目录和仓库外 `--output` JSON 路径运行本目录的
+`test_assembly.py`。测试入口使用另一个负责目录 `../hash-03` 中的测试套件；
+两者均不使用全局测试写入器。完整 KAT、配对测量及验收规则见该文档。

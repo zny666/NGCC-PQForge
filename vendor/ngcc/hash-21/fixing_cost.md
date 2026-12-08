@@ -1,24 +1,28 @@
-Yes: hash-21-1 and hash-21-2 with hash-21-4 are two separate mergers in a state update that is not injective, and removing them means replacing the round function of the PRNG primitive of Neulaser-512, -768 and -1024; that is a Construction change, no fix is proposed, and its impact on hashing is not bounded.
+# hash-21 修复成本
 
-Impact: not bounded
-Scope: Construction (large), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+是：hash-21-1 与 hash-21-2 联同 hash-21-4 是非单射状态更新中的两种独立合并；消除它们需要替换 Neulaser-512、-768、-1024 的 PRNG 原语轮函数，属于构造修改。目前无修复提案，对杂凑的影响无法界定。
 
-- hash-21-1: A local feedback collision merges complete Neulaser states (Design, Confirmed)
-- hash-21-2: Reduction modulo 2^32-5 creates reachable state mergers (Design, Confirmed)
-- hash-21-4: Long random messages admit second preimages in one scan (Design, Confirmed)
+影响：无法界定
+范围：构造（大），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **hash-21-1.** Root cause: the word that a module shifts out, `s0`, reaches the next state only through the local feedback `Φ`, and it enters `Φ` twice: with coefficient 8193 in the linear core modulo `p`, and as input `R3` of the nonlinear word `F`. The two contributions cancel for some pairs, so the round update `U_r` maps distinct states to one state. A repair must make the new word a bijection of `s0` when the other words are fixed. That changes how `Φ` is formed (§3.1.2) and how it is inserted (§3.2), and it needs one word domain for the register, because `s0` is loaded as a 32-bit word while `Φ` is reduced modulo `p`. `report.md` records no proposed fix. A change of constants, schedule or round count does not remove the cause: the states are equal after one round, whatever follows. Scope: Construction, specification and code; the state update of the PRNG primitive is the compression function of the hash. Impact: not bounded.
-- **hash-21-2, hash-21-4.** Root cause: `red_p` is applied to a 32-bit XOR result when `t3`, `t7`, `t11` and `t15` are formed, so `y` and `y + p` merge for `y` in 0..4, while `V || K` is loaded as unrestricted 32-bit words and the old stages 8 and 12, which feed `t7` and `t11`, are read by nothing else in the round. hash-21-4 is the same merger met by chance in a long message. Loading canonical words alone would not remove it, since the XOR of a word below `p` with the mask can still reach `p` or more. A repair must combine each tap with its mask by an operation that is a bijection on the word domain, and must load the block injectively into that domain. The 16µ words of F_p cannot hold `v + k = 512µ` bits, so either the block length `k` of Table 1 or the field arithmetic of the register changes as well. This is the same rewrite of `U_r` as for hash-21-1 and is counted once. Scope: Construction, specification and code. Impact: not bounded. Not checked: whether an injective `U_r` exists with the same 2µ calls of `F` per round and the same 32 blank rounds; none is proposed and none is constructed here. The findings concern how words are combined and not the amount of work per round, so the answer follows from the rule that an unbounded impact counts as 10% or more, and not from a count of added work.
+- hash-21-1：局部反馈碰撞合并完整 Neulaser 状态（设计，已确认）
+- hash-21-2：模 2^32-5 约简产生可达状态合并（设计，已确认）
+- hash-21-4：长随机消息可在一次扫描中找到第二原像（设计，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 1 (physical p. 5) gives `(n, k, v, µ)` = (512, 960, 576, 3), (768, 1216, 832, 4), (1024, 1472, 1088, 5). A non-final block costs 32 blank rounds plus `⌈v/32µ⌉` = 6, 7, 7 output rounds (§3.3, physical p. 9), each with 2µ calls of `F` (§3.1.2 and §3.2, physical pp. 6–8): 38·6 = 228, 39·8 = 312 and 39·10 = 390 calls of `F` per block of 120, 152 and 184 bytes. Control: for a 65,536-byte message these rules give 20,792, 16,854 and 13,930 update calls, the values of Table 7 (physical p. 26). Table 8 (physical p. 26) puts over 98% of the profiled time in the update.
-- Specification steps that the root causes touch: the linear core with `(2^13 + 1)·s0`, and `R3 = s0` (§3.1.1–3.1.2, physical pp. 5–6); `Φ = red_p(ℓ_lin + F)` (physical p. 7); `Γ` reads stages 14, 9, 6 and 1 only (§3.2, physical p. 7); `t3`, `t7`, `t11` and `t15` are each `red_p` of an XOR (physical p. 8); the state is initialized "from (V, K)" with no word map given (§3.3, physical p. 9), and `v + k = 512µ` so that the block and chaining value fill the whole state with no conversion layer (§4.2, physical p. 12).
-- Source: `Neulaser/Implementations and Test_Vectors/API_CryptHash/Implementations/Reference_Implementation/Neulaser-512/CryptHash_AlgorithmInstance.c:140–149` (feedback), `:166–174` (taps, with `nl_redp32`), `:237–250` (words loaded without reduction). The three reference instance files are byte-identical (`cmp`).
-- `python3 -B hash-21/reproduce_long_second_preimage.py` prints 4, 5 and 6 message-loaded merge positions per block and success rates 60.60%, 60.11% and 59.79% for the 12 GB target of hash-21-4.
-- Proposed fixes: `report.md` has no "Proposed fixes" subsection. The analysis it cites for hash-21-1, ePrint 2026/2152 Section 4, names the non-injective state update and gives no fix.
+- **hash-21-1.** 根因：模块移出的字 `s0` 仅通过局部反馈 `Φ` 进入下一状态，并两次进入 `Φ`：在线性核心模 `p` 运算中系数为 8193，且作为非线性字 `F` 的输入 `R3`。对某些配对，两项贡献抵消，因此轮更新 `U_r` 将不同状态映射到同一状态。修复必须使其他字固定时，新字是 `s0` 的双射。这需要改变 `Φ` 的构成（§3.1.2）及其注入方式（§3.2），并统一寄存器的字域，因为 `s0` 以 32 位字载入，而 `Φ` 按模 `p` 约简。`report.md` 未记录建议修复。修改常量、调度或轮数无法消除根因：状态在一轮后已相同，与后续无关。范围：构造、规范和代码；PRNG 原语的状态更新就是杂凑压缩函数。影响：无法界定。
+- **hash-21-2, hash-21-4.** 根因：形成 `t3`、`t7`、`t11`、`t15` 时，对 32 位 XOR 结果应用 `red_p`，因此当 `y` 在 0..4 中时，`y` 与 `y + p` 合并；同时 `V || K` 作为无限制 32 位字载入，给 `t7`、`t11` 提供输入的旧级 8 和 12 在该轮中不被其他操作读取。hash-21-4 是长消息中偶然遇到的同一合并。仅载入规范字不能消除问题，因为小于 `p` 的字与掩码异或仍可达到 `p` 或以上。修复必须以字域上的双射操作组合各抽头与掩码，并将块单射载入该域。F_p 的 16µ 个字无法容纳 `v + k = 512µ` 位，因此还须改变表 1 的块长度 `k` 或寄存器的域运算。这与 hash-21-1 同属 `U_r` 重写，仅计一次。范围：构造、规范和代码。影响：无法界定。未核查：是否存在单射 `U_r`，保留每轮 2µ 次 `F` 调用和 32 个空白轮；目前没有提案，此处也未构造。这些问题涉及字的组合方式，而非每轮工作量，因此答案来自“无法界定的影响按 10% 或以上计”的规则，而非新增工作计数。
+
+## 证据
+
+- 基线：表 1（文件第 5 页）给出 `(n, k, v, µ)` = (512, 960, 576, 3)、(768, 1216, 832, 4)、(1024, 1472, 1088, 5)。非终结块需 32 个空白轮及 `⌈v/32µ⌉` = 6、7、7 个输出轮（§3.3，文件第 9 页），每轮调用 `F` 共 2µ 次（§3.1.2、§3.2，文件第 6–8 页）：每个 120、152、184 字节块分别为 38·6 = 228、39·8 = 312、39·10 = 390 次 `F` 调用。对照：65,536 字节消息按规则得到 20,792、16,854、13,930 次更新调用，与表 7（文件第 26 页）一致。表 8（文件第 26 页）显示更新占剖析时间超过 98%。
+- 根因涉及的规范步骤：线性核心包含 `(2^13 + 1)·s0`，且 `R3 = s0`（§3.1.1–3.1.2，文件第 5–6 页）；`Φ = red_p(ℓ_lin + F)`（文件第 7 页）；`Γ` 仅读取级 14、9、6、1（§3.2，文件第 7 页）；`t3`、`t7`、`t11`、`t15` 均是 XOR 结果的 `red_p`（文件第 8 页）；状态“由 (V, K)”初始化，未给出字映射（§3.3，文件第 9 页），且 `v + k = 512µ`，使块和链接值不经转换层占满整个状态（§4.2，文件第 12 页）。
+- 源码：`Neulaser/Implementations and Test_Vectors/API_CryptHash/Implementations/Reference_Implementation/Neulaser-512/CryptHash_AlgorithmInstance.c:140–149`（反馈）、`:166–174`（抽头，使用 `nl_redp32`）、`:237–250`（载入字而不约简）。三个参考实例文件字节相同（`cmp`）。
+- `python3 -B hash-21/reproduce_long_second_preimage.py` 输出每块 4、5、6 个消息载入的合并位置；对 hash-21-4 的 12 GB 目标，成功率为 60.60%、60.11%、59.79%。
+- 建议修复：`report.md` 没有“Proposed fixes”子节。其引用的 hash-21-1 分析 ePrint 2026/2152 第 4 节指出非单射状态更新，未给出修复。

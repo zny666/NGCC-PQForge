@@ -1,19 +1,22 @@
-# RVA23 算法内核优化性能
+# RVA23 优化性能
 
-[完整 CSV](comparison.csv) · [算法优化说明](evidence/) · [采用源码](../../vendor/ngcc-opt-rva23/)
+[English](README-en.md)
 
-性能表收录 75 个候选、316 个参数、1360 行操作统计，每个参数保存当前采用实现的最终测量结果。当前采用结果以 [CSV](comparison.csv) 为准，保存均值、中位数、P95、标准差、最小值、最大值和样本数，耗时单位为 µs；逐参数收益与验证范围见各算法 [evidence](evidence/) 说明。
+[完整 CSV](comparison.csv) · [三平台 Overview](../overview.md) · [候选索引](../../vendor/CANDIDATES.md)
 
-实测平台为 SpacemiT K3（RVA23U64 子集，VLEN=256，无 Zacas/Zabha/Zicclsm），后端为 `RVA23_Assembly`，cpu2 严格绑核、测前核验 2.2GHz 定频，kernel 6.18.3，Bianbu gcc 15.2.0 板上原生构建，`CLOCK_MONOTONIC_RAW` 分辨率 1 ns。每参数 30 样本 × 3 批次（长耗时算法按组件约定缩减样本），AB/BA 交替、单进程，逐样本核对正确性和确定性公开输出，确认运行期间板上无其他计算负载；多任务并行数据标为探索结果。采集方法见[性能采集](../../docs/performance-collection.md)，RVA23 优化约定与 K3 实测 quirks 见 [rva23-optimization](../../docs/rva23-optimization.md)。
+当前采用实现覆盖 75 个候选、316 个参数、1360 行操作统计。
+CSV 为当前采用性能的唯一完整数据表，保留各操作和完整流程的均值、中位数、P95、标准差、范围及样本数。
+同一候选、参数和接口存在多次采用测量时，选择有效完整流程均值较低的整组结果，并同步对应源码与证据。
+各操作保留同一采用实现的统计；具体收益以 CSV 和 Overview 为准。
 
-每个算法的优化方法、逐参数接入源码与验证范围保存在 `evidence/<候选 ID>/README.md`。每算法证据目录仅保留 README，总大小最多 100 KB（100,000 字节）。完整样本、源码／模块摘要、构建和验证记录保存在工作区外缓存。发布检查命令为 `python3 tools/check_evidence_size.py`。
+实测平台为 SpacemiT K3，RVA23U64 子集、VLEN=256，cpu2 绑核、记录频率 2.2 GHz，
+kernel 6.18.3，Bianbu GCC 15.2.0，单线程使用 CLOCK_MONOTONIC_RAW。
+各参数的实际采样数量见 CSV；配对测量、API/KAT 验证和具体优化方法见 [evidence](evidence/) 中对应候选说明。
+本目录的性能统计本身不扩大各候选已记录的正确性验证范围。
 
-同平台参考结果见[参考性能表](../ngcc/rva23/COMPARISON.md)，算法名称与编号见[候选索引](../../vendor/CANDIDATES.md)。
+源码接入见 [RVA23 优化目录](../../vendor/ngcc-opt-rva23/)，参考 API 数据见 [同平台参考目录](../ngcc/rva23/)。
+ISA 证据须记录 RVA23U64 子集、实际 ISA 字符串及缺失扩展，优化内核不得依赖缺失扩展。
+当前 K3 参考条件缺 Zacas/Zabha/Zicclsm。
 
-发布前需在测量证据中明确 RVA23U64 配置，以及实际 CPU、系统、工具链、可选密码扩展和向量长度条件。通用 `riscv64` 平台名称不足以生成 RVA23 结果。实测平台为 RVA23U64 子集时（当前参考基线实测于 SpacemiT K3，VLEN=256，缺 Zacas/Zabha/Zicclsm），证据须记录 `isa_profile: RVA23U64-subset`、完整 `isa_actual` ISA 字符串与 `isa_deviations` 差异清单；优化内核不得依赖缺失扩展。
-
-本目录保存当前采用实现的 `comparison.csv`。参考 API 结果放入 `../ngcc/rva23/`。完整原始样本、构建记录、源码与二进制快照及 KAT 生成向量保存在工作区外缓存；仓库保留采用源码、最终统计和必要说明。
-
-候选名称与编号见 [完整索引](../../vendor/CANDIDATES.md)，现有结果见 [性能入口](../README.md)。
-
-采用实现的精简证据按 `evidence/<候选 ID>/` 保存，每算法目录最多 100 KB（100,000 字节，所有参数与子目录合计）。发布检查命令为 `python3 tools/check_evidence_size.py`。
+原始样本、构建和运行记录、源码与二进制快照保存在工作区外缓存。
+每候选 evidence 目录最多 100,000 字节；检查命令为 `python3 tools/check_evidence_size.py`。

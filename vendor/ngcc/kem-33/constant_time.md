@@ -1,14 +1,17 @@
-# Constant-time review — kem-33 QUBE
+# 常数时间审查：kem-33 QUBE
 
-Scope: representative reference instance `Implementations/Reference_Implementation/qube-256/src/ref/vector.c`; other levels, optimized copies and compiled machine code are not certified by this source review.
+[English](constant_time-en.md)
 
-Secret-bearing values: private decapsulation key, recovered message/error state, rejection secret and shared secret. Public values: public key, ciphertext and encoded lengths. A decoder result is not automatically public merely because its ciphertext input is public.
+范围：代表性参考实例 `Implementations/Reference_Implementation/qube-256/src/ref/vector.c`；本次源码审查未认证其他级别、优化副本或编译后的机器码。
 
-- Source trace: `Implementations/Reference_Implementation/qube-256/src/ref/vector.c:96` — The fixed-weight sampler called from `qube_pke_decrypt` repeats until enough distinct positions are drawn; its reject/duplicate branch at line 102 depends on the persistent secret seed.
-- Branches, indexed accesses and division/remainder: this first pass classifies only the traced operand above. Public-seed rejection and fixed-divisor arithmetic are not treated as leaks; absence of other leaks has not been proved.
+秘密相关值：解封装私钥、恢复的消息/错误状态、拒绝秘密和共享秘密。公开值：公钥、密文和编码长度。解码器结果是否公开，需要独立判断；密文输入公开并不意味着解码结果也公开。
 
-Assessment: Confirmed secret-seed-dependent loop: `reproduce_ct_sampler.c` observes 254 versus 231 XOF draws for two seeds in the unmodified reference sampler. This does not prove full-key recovery.
+- 源码追踪：`Implementations/Reference_Implementation/qube-256/src/ref/vector.c:96`： `qube_pke_decrypt` 调用的固定重量采样器反复抽取，直至取得足够多的不同位置；第 102 行的拒绝/重复分支依赖持久秘密种子。
 
-Reproduction is source/dataflow inspection at the cited location. A remote timing claim needs repeated same-public-input tests with changed secret state and an independent public-value control.
+- 分支、索引访问及除法/取余：此次初查仅对上文追踪的操作数分类。公开种子的拒绝采样和固定除数运算不列为泄漏；其他泄漏是否不存在尚未得到证明。
 
-Two further decapsulation paths were missed in the first pass. `src/common/kem.c:155-160` re-encrypts secret-key-recovered `m_prime`; `src/ref/qube.c:124-136` then rejection-samples encryption supports from coins derived from that message. The [Guo et al. rejection-sampling attack](https://eprint.iacr.org/2021/1485.pdf) motivates testing this path, but its HQC/BIKE key-recovery equations have not been transferred to QUBE. Separately, `src/ref/qube.c:182-192` expands the private seed into `y_support` and multiplies by public ciphertext `u` through `src/ref/gf2x.c:14-25,44-63`; branch outcomes and output addresses depend directly on each private support position. This direct support trace is distinct from the seed-sampler draw count. A concrete observation channel and full support recovery remain to be demonstrated before calling it shared-secret extraction.
+评估：已确认循环依赖秘密种子：`reproduce_ct_sampler.c` 在未修改的参考采样器中观察到两个种子分别需要 254 和 231 次 XOF 抽取。这未证明完整密钥恢复。
+
+复现方式是在引用位置检查源码及数据流。远程计时结论需要重复测试：保持公开输入相同，改变秘密状态，并设置独立的公开值对照组。
+
+初查遗漏了另两条解封装路径。`src/common/kem.c:155-160` 重新加密由私钥恢复的 `m_prime`；随后 `src/ref/qube.c:124-136` 从该消息派生的随机币中，通过拒绝采样生成加密支撑。[Guo 等人的拒绝采样攻击](https://eprint.iacr.org/2021/1485.pdf) 提供了测试该路径的动机，但其 HQC/BIKE 密钥恢复方程尚未迁移到 QUBE。另一路中，`src/ref/qube.c:182-192` 将私有种子扩展为 `y_support`，再经 `src/ref/gf2x.c:14-25,44-63` 与公开密文 `u` 相乘；分支结果和输出地址直接依赖每个私有支撑位置。这种直接支撑轨迹与种子采样器的抽取次数不同。在将其称为共享秘密提取之前，仍需展示具体观测通道和完整支撑恢复。

@@ -1,48 +1,40 @@
-# hash-18 Megascon — algorithm summary
+# hash-18 Megascon — 算法概述
 
-Sponge hash family over a 2048-bit bitsliced permutation (8 rows x 256 bits;
-ChiLow-style 8-bit `chichi` S-box applied columnwise, a row permutation, an
-Ascon-like rotation-XOR diffusion per row, and a 64-bit round constant).
-Two modes: **Megascon-384/512 (+ both XOFs)** use a plain sponge with 15
-rounds; **Megascon-768/1024** use a *feed-forward sponge* (F-Sponge) with 16
-rounds, a capacity domain-separation bit on the last block, and an output taken
-from the capacity end.
+[English](pseudocode-en.md)
 
-Specification: `hash-18-spec.pdf` (31 pages, English), Sect. 2.2–2.4,
-Algorithms 1–2, Tables 1–3.
+该海绵哈希族基于 2048 位的位切片置换（8 行 x 256 位；逐列应用 ChiLow 风格的 8 位 `chichi` S 盒、行置换、每行类似 Ascon 的旋转异或扩散，以及 64 位轮常量）。两种模式：**Megascon-384/512（以及两个 XOF）**采用 15 轮普通海绵；**Megascon-768/1024** 采用 16 轮*前馈海绵*（F-Sponge），在最后一块设置容量域分离位，并从容量末端取输出。
 
-## Parameters
+规范：`hash-18-spec.pdf`（31 页，英文），第 2.2–2.4 节、算法 1–2、表 1–3。
 
-| parameter | -384 | -512 | -768 | -1024 | -384-XOF | -512-XOF | meaning |
+## 参数
+
+| 参数 | -384 | -512 | -768 | -1024 | -384-XOF | -512-XOF | 含义 |
 |---|---|---|---|---|---|---|---|
-| mode | SPONGE | SPONGE | F-SPONGE | F-SPONGE | SPONGE | SPONGE | Table 1 |
-| state | 2048 | 2048 | 2048 | 2048 | 2048 | 2048 | bits |
-| rate r | 1280 | 1024 | 1216 | 960 | 1280 | 1024 | bits |
-| capacity c | 768 | 1024 | 832 | 1088 | 768 | 1024 | bits |
-| rounds | 15 | 15 | 16 | 16 | 15 | 15 | Table 1 |
-| digest h | 384 | 512 | 768 | 1024 | 0 (arbitrary ℓ) | 0 (arbitrary ℓ) | Table 1 |
-| output taken from | MSB (rate) | MSB (rate) | LSB (capacity) | LSB (capacity) | MSB (rate) | MSB (rate) | Alg. 1 / Alg. 2 |
-| claimed collision | 192 | 256 | 384 | 512 | min(384, ℓ/2) | min(512, ℓ/2) | Table 2 |
-| claimed preimage | 384 | 512 | 768 | 1024 | min(384, ℓ) | min(512, ℓ) | Table 2 |
-| claimed 2nd preimage | 384 | 512 | 768 | 1024 | min(384, ℓ) | min(512, ℓ) | Table 2 |
+| 模式 | SPONGE | SPONGE | F-SPONGE | F-SPONGE | SPONGE | SPONGE | 表 1 |
+| 状态 | 2048 | 2048 | 2048 | 2048 | 2048 | 2048 | 位 |
+| 速率 r | 1280 | 1024 | 1216 | 960 | 1280 | 1024 | 位 |
+| 容量 c | 768 | 1024 | 832 | 1088 | 768 | 1024 | 位 |
+| 轮数 | 15 | 15 | 16 | 16 | 15 | 15 | 表 1 |
+| 摘要 h | 384 | 512 | 768 | 1024 | 0（任意 ℓ） | 0（任意 ℓ） | 表 1 |
+| 输出来源 | MSB（速率部分） | MSB（速率部分） | LSB（容量部分） | LSB（容量部分） | MSB（速率部分） | MSB（速率部分） | 算法 1 / 算法 2 |
+| 声称的碰撞强度 | 192 | 256 | 384 | 512 | min(384, ℓ/2) | min(512, ℓ/2) | 表 2 |
+| 声称的原像强度 | 384 | 512 | 768 | 1024 | min(384, ℓ) | min(512, ℓ) | 表 2 |
+| 声称的第二原像强度 | 384 | 512 | 768 | 1024 | min(384, ℓ) | min(512, ℓ) | 表 2 |
 
-Digest length, specification vs the built reference libraries
-(`OBSERVED/hash-18.txt`). The six XOF libraries are the *same two source
-directories* built three times each, with the output length supplied through
-`-DNGCC_DIGEST_BITS` (the shipped header names only the 2048-bit variant):
+摘要长度：规范与构建后的参考库对比（`OBSERVED/hash-18.txt`）。六个 XOF 库来自*同样的两个源代码目录*，每个构建三次，通过 `-DNGCC_DIGEST_BITS` 提供输出长度（随附头文件仅命名了 2048 位变体）：
 
-| instance | source dir | h/ℓ spec | digest_bits impl | digest_bytes impl | match |
+| 实例 | 源代码目录 | 规范 h/ℓ | 实现 digest_bits | 实现 digest_bytes | 是否一致 |
 |---|---|---|---|---|---|
-| MEGASCON-384 | MEGASCON-384 | 384 | 384 | 48 | yes |
-| MEGASCON-512 | MEGASCON-512 | 512 | 512 | 64 | yes |
-| MEGASCON-768 | MEGASCON-768 | 768 | 768 | 96 | yes |
-| MEGASCON-1024 | MEGASCON-1024 | 1024 | 1024 | 128 | yes |
-| MEGASCON-384-XOF-256/1024/2048 | MEGASCON-384-XOF | arbitrary ℓ | 256 / 1024 / 2048 | 32 / 128 / 256 | yes |
-| MEGASCON-512-XOF-256/1024/2048 | MEGASCON-512-XOF | arbitrary ℓ | 256 / 1024 / 2048 | 32 / 128 / 256 | yes |
+| MEGASCON-384 | MEGASCON-384 | 384 | 384 | 48 | 是 |
+| MEGASCON-512 | MEGASCON-512 | 512 | 512 | 64 | 是 |
+| MEGASCON-768 | MEGASCON-768 | 768 | 768 | 96 | 是 |
+| MEGASCON-1024 | MEGASCON-1024 | 1024 | 1024 | 128 | 是 |
+| MEGASCON-384-XOF-256/1024/2048 | MEGASCON-384-XOF | 任意 ℓ | 256 / 1024 / 2048 | 32 / 128 / 256 | 是 |
+| MEGASCON-512-XOF-256/1024/2048 | MEGASCON-512-XOF | 任意 ℓ | 256 / 1024 / 2048 | 32 / 128 / 256 | 是 |
 
-## Pseudocode
+## 伪代码
 
-### Permutation `p = pC ∘ pL ∘ pπ ∘ pS` (Sect. 2.4), state `x[0..7][0..3]` of 64-bit words
+### 置换 `p = pC ∘ pL ∘ pπ ∘ pS`（第 2.4 节），状态 `x[0..7][0..3]` 由 64 位字组成
 ```
 repeat `rounds` times (r = 0, 1, ...):
   pS (substitution, 256 parallel 8-bit chi-chi S-boxes down the columns):
@@ -60,7 +52,7 @@ repeat `rounds` times (r = 0, 1, ...):
        c_r = splitmix64 finalizer of (0x9e3779b97f4a7c15 ^ r)   # spec Listing 5
 ```
 
-### `SPONGE_{h,r,a}(M, ℓ)`  — Megascon-384 / -512 / both XOFs (spec Algorithm 1)
+### `SPONGE_{h,r,a}(M, ℓ)` — Megascon-384 / -512 / 两个 XOF（规范算法 1）
 ```
 I <- 0^2048                                  # all-zero IV, no h- or r-dependent constant
 M_1..M_s <- M ‖ 1 ‖ 0*                       # pad to a multiple of r; ALWAYS adds >= 1 bit
@@ -69,10 +61,9 @@ Z <- MSB_r(I)
 for i = 1..floor(ℓ/r):  I <- p_a(I) ;  Z <- Z ‖ MSB_r(I)
 return MSB_ℓ(Z)                              # ℓ = h for the fixed-length variants
 ```
-Variable digest length is handled *only* by the squeeze-block count and the
-final truncation. **`h` never enters the computation** — it only constrains `ℓ`.
+可变摘要长度*仅*通过挤出块数与最终截断处理。**`h` 从不参与计算**，只约束 `ℓ`。
 
-### `F-SPONGE_{h,r,b}(M)` — Megascon-768 / -1024 (spec Algorithm 2)
+### `F-SPONGE_{h,r,b}(M)` — Megascon-768 / -1024（规范算法 2）
 ```
 I <- 0^2048
 M_1..M_s <- M ‖ 1 ‖ 0*
@@ -83,44 +74,24 @@ for i = 1..s:
 return LSB_h(I)
 ```
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: all ten `src/*/CryptHash_AlgorithmInstance.c` files (each is
-self-contained; the permutation source is duplicated verbatim in every one).
+已检查：全部十个 `src/*/CryptHash_AlgorithmInstance.c` 文件（各自独立完整；每个文件中的置换源代码均逐字相同）。
 
-Verified agreements:
+已验证的一致项：
 
-- **Permutation:** `chichi_scalar` reproduces the eight S-box equations of
-  Sect. 2.4.1 exactly (including the double-negated `v3`); `BIT_PERM =
-  {1,7,5,2,4,6,0,3}` with `t[BIT_PERM[i]] = x[i]` is `x_{π(i)} <- x_i`;
-  `row_mix_one_scalar` is the Sect. 2.4.3 formula and the 32 rotation constants
-  `A/B/C/D` match the spec's table row for row; `add_constant_scalar` XORs into
-  `x[0][0]` only (Sect. 2.4.4); `round_constant()` is byte-identical to spec
-  Listing 5. Layer order `chichi, bitperm, row_mix, add_constant` = `pC ∘ pL ∘
-  pπ ∘ pS`. (b) Sect. 7.1.2 (p. 15) describes the row mix with source-row
-  constants followed by π, the opposite order; that reading reproduces none of
-  the KATs.
-- **Rounds:** 15 for the sponge instances, 16 for the F-sponge instances —
-  matches Table 1 (see discrepancy 3 about Sect. 2.1).
-- **Rates:** 160 / 128 / 152 / 120 bytes = 1280 / 1024 / 1216 / 960 bits, and
-  160 / 128 bytes for the two XOFs. All match Table 1.
-- **Padding:** `0x80` after the last message bit, then zeros, with the length
-  rounded up by `((L + r) / r) * r` so a padding block is always added even when
-  `L` is a multiple of `r` — exactly `M ‖ 1 ‖ 0*` of Algorithms 1 and 2.
-- **F-Sponge:** `state[rate] ^= 0x80` on the last block, `forward` snapshot of
-  `state[rate..255]` XORed back after the permutation, output
-  `state[256-hash .. 255]` = `LSB_h(I)`. Exactly Algorithm 2.
-- **Squeeze:** the XOF loop emits `ceil(ℓ/r)` rate blocks with a permutation
-  between them, which produces the same `MSB_ℓ` as Algorithm 1's
-  `1 + floor(ℓ/r)` blocks (the spec simply generates one unused trailing block).
-  The final partial byte is masked, so sub-byte `ℓ` is handled.
+- **置换：** `chichi_scalar` 精确复现第 2.4.1 节的八个 S 盒方程（包括双重取反的 `v3`）；`BIT_PERM =
+  {1,7,5,2,4,6,0,3}` 与 `t[BIT_PERM[i]] = x[i]` 对应 `x_{π(i)} <- x_i`；`row_mix_one_scalar` 对应第 2.4.3 节公式，32 个旋转常量 `A/B/C/D` 与规范表逐行一致；`add_constant_scalar` 仅异或至 `x[0][0]`（第 2.4.4 节）；`round_constant()` 与规范代码清单 5 逐字节一致。层顺序 `chichi, bitperm, row_mix, add_constant` = `pC ∘ pL ∘
+  pπ ∘ pS`。(b) 第 7.1.2 节（第 15 页）将行混合描述为使用源行常量后执行 π，顺序相反；按此解释无法复现任何 KAT。
+- **轮数：** 海绵实例为 15 轮，F-sponge 实例为 16 轮，与表 1 一致（第 2.1 节的问题见差异 3）。
+- **速率：** 160 / 128 / 152 / 120 字节 = 1280 / 1024 / 1216 / 960 位，两个 XOF 为 160 / 128 字节。均符合表 1。
+- **填充：** 最后一个消息位后放置 `0x80`，然后补零，长度通过 `((L + r) / r) * r` 向上取整，因此即使 `L` 是 `r` 的倍数也始终添加填充块；这正是算法 1 和 2 的 `M ‖ 1 ‖ 0*`。
+- **F-Sponge：** 最后一块执行 `state[rate] ^= 0x80`，置换后将 `state[rate..255]` 的 `forward` 快照异或回去，输出 `state[256-hash .. 255]` = `LSB_h(I)`。与算法 2 完全一致。
+- **挤出：** XOF 循环输出 `ceil(ℓ/r)` 个速率块，块间执行置换，与算法 1 的 `1 + floor(ℓ/r)` 块生成相同的 `MSB_ℓ`（规范只是额外生成一个不使用的尾块）。最后一个不完整字节经过掩码处理，因此支持不足一个字节的 `ℓ`。
 
-### Discrepancy 1 — **(a) real weakness: NO domain separation between the fixed-length hash and the XOF at the same rate**
+### 差异 1 — **(a) 实际弱点：相同速率下定长哈希与 XOF 没有域分离**
 
-`SPONGE_{384,1280,15}(M, 384)` and `SPONGE_{0,1280,15}(M, ℓ)` are, by the spec's
-own Algorithm 1, *the identical computation*: same zero IV, same padding, same
-rate, same round count; `h` is never absorbed anywhere. Confirmed
-experimentally (scratch build of the unmodified reference sources, M = "abc"):
+按照规范自身的算法 1，`SPONGE_{384,1280,15}(M, 384)` 与 `SPONGE_{0,1280,15}(M, ℓ)` 是*完全相同的计算*：相同的零 IV、填充、速率和轮数；`h` 从未在任何位置被吸收。已通过实验确认（未修改参考源代码的临时构建，M = "abc"）：
 
 ```
 Megascon-384          12A06F59D0C531C2 … B76ACCC9966D7CF4        (48 bytes)
@@ -128,67 +99,31 @@ Megascon-384-XOF(2048)[0:48]  identical
 Megascon-512          12A06F59 … 966D7CF4 907761161784FCCE7082995B14EE6036
 Megascon-512-XOF(2048)[0:64]  identical
 ```
-So `Megascon-384(M) = MSB_384(Megascon-384-XOF(M, ℓ))` for every `M` and every
-`ℓ >= 384`, and likewise for the 512 pair. A party that releases an XOF output
-also releases the corresponding fixed-length digest. SHA-3/SHAKE avoid exactly
-this with the `01` vs `1111` domain suffix; Megascon has no such mechanism.
+因此，对任意 `M` 和任意 `ℓ >= 384`，都有 `Megascon-384(M) = MSB_384(Megascon-384-XOF(M, ℓ))`，512 对也一样。发布 XOF 输出的一方同时发布了对应的定长摘要。SHA-3/SHAKE 正是通过 `01` 与 `1111` 域后缀避免这一点；Megascon 没有这种机制。
 
-### Discrepancy 2 — **(a) real weakness: Megascon-384 is a truncation of Megascon-512 for all single-block messages**
+### 差异 2 — **(a) 实际弱点：对所有单块消息，Megascon-384 都是 Megascon-512 的截断**
 
-Because the IV is all-zero and the padding is `10*` with no rate encoding,
-absorbing a message that fits in one block produces the *same 2048-bit state*
-whichever rate is used — the extra rate bytes are simply XORed with zeros.
-Measured on the unmodified reference code:
+由于 IV 全零，填充为 `10*` 且不编码速率，无论使用何种速率，吸收能放入一块的消息都会生成*同一个 2048 位状态*，多余的速率字节只是与零异或。未修改参考代码上的测量结果：
 
 | `|M|` | `Megascon-384(M) == MSB_384(Megascon-512(M))` |
 |---|---|
-| 24 bits | **YES** |
-| 1000 bits | **YES** |
-| 1100 bits | no (512 now needs 2 blocks) |
-| 3000 bits | no |
+| 24 位 | **是** |
+| 1000 位 | **是** |
+| 1100 位 | 否（512 此时需要 2 块） |
+| 3000 位 | 否 |
 
-i.e. for every message of at most 1023 bits — which covers essentially all
-signature/KDF/commitment inputs — the four sponge instances
-`Megascon-384`, `Megascon-512`, `Megascon-384-XOF`, `Megascon-512-XOF`
-produce **one and the same output stream**, differing only in where it is
-truncated. Table 2's separate per-instance claims cannot all hold
-simultaneously in any multi-instance setting, and a collision or preimage on
-one instance immediately transfers to the others. This is a *specification*
-flaw (Algorithm 1 as written), faithfully implemented — the fix is an
-instance-dependent IV or a domain-separation suffix.
+即对每条不超过 1023 位的消息（基本涵盖所有签名/KDF/承诺输入），四个海绵实例 `Megascon-384`、`Megascon-512`、`Megascon-384-XOF`、`Megascon-512-XOF` 都生成**完全相同的输出流**，仅截断位置不同。在任何多实例场景中，表 2 按实例分别给出的声明无法同时成立，一个实例的碰撞或原像可立即转移至其他实例。这是*规范*缺陷（算法 1 的书面定义），实现忠实遵循了它；修复方式为采用依赖实例的 IV 或域分离后缀。
 
-The F-sponge pair is **not** affected: `Megascon-768` and `Megascon-1024` place
-their domain-separation bit at different offsets (bit 1216 vs bit 960) and read
-different LSB windows, and I verified `Megascon-768(M) != LSB_768(Megascon-1024(M))`.
+F-sponge 对**不**受影响：`Megascon-768` 与 `Megascon-1024` 在不同偏移（第 1216 位与第 960 位）放置域分离位，并读取不同的 LSB 窗口；我验证了 `Megascon-768(M) != LSB_768(Megascon-1024(M))`。
 
-### Discrepancy 3 — **(b) spec internal inconsistencies** (implementation follows the right one)
+### 差异 3 — **(b) 规范内部不一致**（实现遵循正确的一处）
 
-- Sect. 2.1 defines "`a/b` number of rounds of the permutation, **a = 20 and
-  b = 24**", but Table 1 says **15** and **16**, Sect. 5.2.2 computes the
-  security margins as `15-7=8` and `16-13=3`, and Table 3 lists exactly **16**
-  round constants. The code uses 15 / 16, i.e. Table 1. Sect. 2.1 is stale and
-  should be corrected — as printed it would suggest a 25%/50% larger round count
-  than anything actually built or analysed.
-- Sect. 5.5 item 2 says the F-sponge domain constant is `1 = 0^(c-1) ‖ 1`,
-  i.e. the **last** bit of the capacity, while Algorithm 2 line 7 puts it at the
-  **first** capacity bit (`M_i ‖ 1 ‖ 0^(2048-r-1)`). The code follows
-  Algorithm 2. The other placement gives a different function (no KAT is
-  reproduced with it) but leaves the length-extension argument intact, which
-  only needs the bit in the capacity.
+- 第 2.1 节定义“`a/b` 为置换轮数，**a = 20 和 b = 24**”，但表 1 写为 **15** 和 **16**，第 5.2.2 节以 `15-7=8` 和 `16-13=3` 计算安全余量，表 3 恰好列出 **16** 个轮常量。代码采用 15 / 16，即表 1 的数值。第 2.1 节内容过时，应予修正；按印刷文本理解，其轮数比实际构建或分析的版本多 25%/50%。
+- 第 5.5 节第 2 项称 F-sponge 域常量为 `1 = 0^(c-1) ‖ 1`，即容量的**最后**一位，而算法 2 第 7 行将其放在**第一**个容量位（`M_i ‖ 1 ‖ 0^(2048-r-1)`）。代码遵循算法 2。另一位置会产生不同函数（无法复现任何 KAT），但不影响长度扩展论证，因为该论证只要求此位位于容量中。
 
-### Other observations
+### 其他观察
 
-- **Memory leak in every instance.** `hash_sponge`/`hash_Fsponge` `malloc()`s
-  `padded_input` and never `free()`s it (0 occurrences of `free` in all ten
-  files), and the `malloc` return value is not NULL-checked. Every hash call
-  leaks `ceil((L+1)/r)*r/8` bytes — unbounded for a long-running caller.
-- `hash_sponge` for the fixed-length instances validates `rate` and `hash`
-  and prints to `stdout` on failure (`printf` in a library routine).
-- The state is filled by `memcpy` into an array of `uint64_t`, so the external
-  bit-index mapping of Sect. 2.4 is realised with little-endian word loads; the
-  spec does not state a byte order for that mapping and ships no test vectors,
-  so this convention could not be checked against the specification. The KATs
-  are self-consistent (all 10 instances PASS).
-- Not verified: the differential/linear bounds of Sect. 5.2.1 (the spec itself
-  reports no tight bound even for three rounds) and the MitM margins of
-  Sect. 5.2.2.
+- **每个实例都存在内存泄漏。** `hash_sponge`/`hash_Fsponge` 对 `padded_input` 调用 `malloc()`，却从不调用 `free()`（全部十个文件中 `free` 出现 0 次），也不检查 `malloc` 返回值是否为 NULL。每次哈希调用泄漏 `ceil((L+1)/r)*r/8` 字节，对长期运行的调用方没有上限。
+- 定长实例的 `hash_sponge` 检查 `rate` 和 `hash`，失败时打印到 `stdout`（库函数中使用 `printf`）。
+- 状态通过 `memcpy` 填入 `uint64_t` 数组，因此第 2.4 节的外部位索引映射通过小端字加载实现；规范未说明该映射的字节序，也未附带测试向量，故无法与规范核对这一约定。KAT 自洽（全部 10 个实例通过）。
+- 未验证：第 5.2.1 节的差分/线性界（规范自身称即使三轮也没有紧界），以及第 5.2.2 节的 MitM 余量。

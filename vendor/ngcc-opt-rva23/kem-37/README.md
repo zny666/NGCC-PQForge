@@ -1,5 +1,7 @@
 # kem-37 TriQ-KEM — RVA23（K3 实测）RVV 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。TriQ 热点为 GF(2)[x] 多项式乘法（mod X^n-1），参考用递归 Karatsuba + 位串行 schoolbook 基例。
 
 ## 内核

@@ -1,56 +1,43 @@
-# hash-04 CHAMP (Cayley HAshing with Matrix Products) — algorithm summary
+# hash-04 CHAMP（Cayley HAshing with Matrix Products）算法概述
 
-Cayley hash: a message bit string is mapped to a *word* in the free semigroup on
-two fixed 2x2 matrices `A`, `B` over `F_p`, the product is accumulated
-left-to-right, and the digest is the (entrywise inverted) product matrix. There
-is **no sponge, no compression function, no padding and no length encoding** —
-the whole design is one monoid homomorphism `H_M : {0,1}* -> GL(2, F_p)`
-followed by an invertible encoding. Security rests on the girth / relation
-problem of the Cayley graph of `<A,B> <= GL(2,F_p)` (i.e. "no short relation
-u(A,B) = v(A,B)"), not on any standard-model assumption.
+[English](pseudocode-en.md)
 
-Specification: `hash-04-spec.pdf` (10 pages), Section 5 ("Algorithm
-description"), Section 5.1 (parameters), Section 6 (Julia reference listing),
-Section 7.1 (security statements). English-language spec.
+Cayley 哈希：将消息位串映射为 `F_p` 上两个固定 2x2 矩阵 `A`, `B` 生成的自由半群中的一个*词*，从左到右累积乘积，摘要为乘积矩阵（对各元素分别取逆）。**没有海绵结构、压缩函数、填充或长度编码**；整个设计就是一个幺半群同态 `H_M : {0,1}* -> GL(2, F_p)`，随后进行可逆编码。安全性依赖于 `<A,B> <= GL(2,F_p)` 的 Cayley 图围长/关系问题（即“不存在短关系 u(A,B) = v(A,B)”），而非任何标准模型假设。
 
-## Parameters
+规范：`hash-04-spec.pdf`（10 页），第 5 节（“算法描述”）、第 5.1 节（参数）、第 6 节（Julia 参考程序）、第 7.1 节（安全性声明）。规范为英文。
 
-| parameter | CHAMP-512 | CHAMP-1024 | meaning |
+## 参数
+
+| 参数 | CHAMP-512 | CHAMP-1024 | 含义 |
 |---|---|---|---|
-| group | `<A,B> <= GL(2,F_p)` | same | 2x2 matrices mod a prime (spec §3.1) |
-| `p` | `2^128 - 15449` | `2^256 - 36113` | safe prime `p = 2q+1` (§5.1) |
-| `p` bit length | 128 | 256 | |
-| generator for bit 0 | `A = [[-2,1],[4,-3]]` | same | `det A = 2` (§5.1) |
-| generator for bit 1 | `B = [[-5,2],[-6,2]]` | same | `det B = 2` (§5.1) |
-| alternative pair (not implemented) | `A=[[-2,1],[4,-3]], B=[[6,4],[-2,-1]]` | same | §5.1; §6 says the C code uses the **first** pair |
-| state | 4 field elements (2x2 matrix) | 4 field elements | 512 / 1024 bits |
-| "rate" | 1 bit per matrix multiply | 1 bit | no block structure at all |
-| "capacity" | n/a | n/a | not a sponge |
-| "rounds" | n/a | n/a | one 2x2 modular matrix product per message bit |
-| absorption order | MSB-first within each byte | same | §5 step 1 / ICCS README note 5 |
-| padding | **none** | **none** | §5 has no padding rule |
-| digest length | 512 | 1024 | `4 * ceil(log2 p)` bits |
-| claimed collision security | qualitative only | qualitative only | see below |
-| claimed preimage security | qualitative only | qualitative only | §7.1 |
+| 群 | `<A,B> <= GL(2,F_p)` | 相同 | 模素数的 2x2 矩阵（规范 §3.1） |
+| `p` | `2^128 - 15449` | `2^256 - 36113` | 安全素数 `p = 2q+1`（§5.1） |
+| `p` 的位长 | 128 | 256 | |
+| 位 0 的生成元 | `A = [[-2,1],[4,-3]]` | 相同 | `det A = 2`（§5.1） |
+| 位 1 的生成元 | `B = [[-5,2],[-6,2]]` | 相同 | `det B = 2`（§5.1） |
+| 备选矩阵对（未实现） | `A=[[-2,1],[4,-3]], B=[[6,4],[-2,-1]]` | 相同 | §5.1；§6 称 C 代码使用**第一**对 |
+| 状态 | 4 个域元素（2x2 矩阵） | 4 个域元素 | 512 / 1024 位 |
+| “速率” | 每次矩阵乘法 1 位 | 1 位 | 完全没有分块结构 |
+| “容量” | 不适用 | 不适用 | 不是海绵结构 |
+| “轮数” | 不适用 | 不适用 | 每个消息位执行一次 2x2 模矩阵乘积 |
+| 吸收顺序 | 字节内最高有效位优先 | 相同 | §5 步骤 1 / ICCS README 注释 5 |
+| 填充 | **无** | **无** | §5 没有填充规则 |
+| 摘要长度 | 512 | 1024 | `4 * ceil(log2 p)` 位 |
+| 声称的碰撞安全性 | 仅定性描述 | 仅定性描述 | 见下文 |
+| 声称的原像安全性 | 仅定性描述 | 仅定性描述 | §7.1 |
 
-The spec gives **no numeric collision/preimage bit-strength claim**. §7.1 states
-only: (1) provably no collisions between inputs of *different* lengths when the
-length difference is below `q ~ 2^127` (CHAMP-512) resp. `~ 2^255`
-(CHAMP-1024) — this follows from `det A = det B = 2` and `p` being a safe
-prime; (2) same-length collision resistance is *not* proved, only argued from
-"the actual girth is huge in most cases"; (3) first/last input bit is claimed
-unrecoverable with advantage over 1/2 for inputs of >= 1000 bits.
+规范**没有给出碰撞/原像安全强度的数值位数声明**。§7.1 仅声明：(1) 当长度差小于 `q ~ 2^127`（CHAMP-512）或 `~ 2^255`（CHAMP-1024）时，可证明*不同*长度输入之间没有碰撞，这来自 `det A = det B = 2` 和 `p` 为安全素数；(2) 同长度抗碰撞性*未*得到证明，仅以“多数情况下实际围长很大”作论证；(3) 对 >= 1000 位输入，声称恢复首/末输入位的成功率不能优于 1/2。
 
-Sizes, specification vs the built reference library (`OBSERVED/hash-04.txt`):
+大小，规范与已构建参考库的对比（`OBSERVED/hash-04.txt`）：
 
-| instance | digest spec (bits) | digest impl (bits) | digest impl (bytes) | match |
+| 实例 | 规范摘要（位） | 实现摘要（位） | 实现摘要（字节） | 是否一致 |
 |---|---|---|---|---|
-| CHAMP-512 | 512 | 512 | 64 | yes |
-| CHAMP-1024 | 1024 | 1024 | 128 | yes |
+| CHAMP-512 | 512 | 512 | 64 | 是 |
+| CHAMP-1024 | 1024 | 1024 | 128 | 是 |
 
-## Pseudocode
+## 伪代码
 
-### Hash(X, nbits)  — spec §5, Julia listing §6
+### Hash(X, nbits)：规范 §5，Julia 程序 §6
 
 ```
 Input : bit string X = x_0 x_1 ... x_{nbits-1}  (MSB-first within each byte)
@@ -68,19 +55,13 @@ Output: digest of 4*len(p) bits
 10  H(X) <- BE(h11) || BE(h21) || BE(h12) || BE(h22)
 ```
 
-No padding, no domain separation, no length field, no finalisation
-permutation: `H_M` is exactly the semigroup homomorphism, and step 7-10 is a
-public bijection (entrywise inversion is an involution on `F_p^*`, fixing 0).
-Consequences the spec states as *features* (§4): `H_M(X||Y) = H_M(X)·H_M(Y)`,
-so the digest of `X||Y` is computable from the digests of `X` and `Y` alone.
+没有填充、域分离、长度字段或终结置换：`H_M` 恰为半群同态，步骤 7-10 为公开双射（逐元素求逆是 `F_p^*` 上的对合，保持 0 不变）。规范将其后果称为*特性*（§4）：`H_M(X||Y) = H_M(X)·H_M(Y)`，因此仅从 `X` 和 `Y` 的摘要便可计算 `X||Y` 的摘要。
 
-### Variable digest length
+### 可变摘要长度
 
-Not supported. Each instance is a separate parameter set with a hard-wired
-prime; the digest length is `4·|p|` bits and cannot be varied. The ICCS API
-passes `digest_len_bits`, and both reference instances discard it (see below).
+不支持。每个实例都是采用固定素数的独立参数集；摘要长度为 `4·|p|` 位，不能改变。ICCS API 传入 `digest_len_bits`，两个参考实例均忽略它（见下文）。
 
-### Absorb / squeeze loop (implementation form)
+### 吸收/挤出循环（实现形式）
 
 ```
 build_byte_table():                            # 256 entries, product of 8 gens
@@ -93,76 +74,27 @@ CryptHash(dlen, msg, nbits, out):
     out <- encode( inv0(S11), inv0(S21), inv0(S12), inv0(S22) )
 ```
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: `hash-04/src/CHAMP-512/CryptHash_AlgorithmInstance.c` (324 lines) and
-`hash-04/src/CHAMP-1024/CryptHash_AlgorithmInstance.c` (353 lines). These two
-files are the entire hash (plus the ICCS `drng.c`, which is not used by
-`CryptHash`). No other source implements any part of the algorithm.
+已检查：`hash-04/src/CHAMP-512/CryptHash_AlgorithmInstance.c`（324 行）和 `hash-04/src/CHAMP-1024/CryptHash_AlgorithmInstance.c`（353 行）。这两个文件包含完整哈希实现（另有 ICCS `drng.c`，但 `CryptHash` 不使用它）。没有其他源文件实现算法的任何部分。
 
-Agreements:
+一致项：
 
-- `p` constants match the spec exactly. CHAMP-512 `P = {0xFFFFFFFFFFFFC3A7,
-  0xFFFF...FFFF}` = `2^128 - 15449`; CHAMP-1024 `P[0] = 0xFFFFFFFFFFFF72EF`
-  = `2^256 - 36113`. I independently verified with a Miller-Rabin check that
-  both are prime, both are safe primes (`(p-1)/2` prime), and both are the
-  *largest* safe prime of their bit length, as §5.1 claims. Both are `= 7 mod 8`.
-- Generators match the **first** suggested pair (§5.1/§6): `GEN_A` column-major
-  `(p-2, 4, 1, p-3)` = `[[-2,1],[4,-3]]`, `GEN_B` `(p-5, p-6, 2, 2)` =
-  `[[-5,2],[-6,2]]`. The alternative pair is not present, consistent with §6.
-- Bit order is MSB-first within a byte, and multiplication is on the **right**
-  (`mat2x2_mul(tmp, state, M)` computes `state * M`), i.e. left-to-right over
-  the input as §5 step 1 requires. The 256-entry byte table is built the same
-  way (`b = 7 down to 0`), so it is the deliberate optimisation described in §8.
-- Entry order in the digest is `h11, h21, h12, h22` (`state[0], state[1],
-  state[2], state[3]` in the column-major layout), matching §5 step 3.
-- Zero entries are emitted as all-zero, not inverted (`u128_is_zero` /
-  `u256_is_zero` guard), matching §5 step 2.
-- Partial trailing bits are absorbed bit-by-bit, MSB-first, exactly `nbits mod
-  8` of them; bits below the message length in the last byte are ignored.
+- `p` 常量与规范完全一致。CHAMP-512 的 `P = {0xFFFFFFFFFFFFC3A7,
+  0xFFFF...FFFF}` = `2^128 - 15449`；CHAMP-1024 的 `P[0] = 0xFFFFFFFFFFFF72EF` = `2^256 - 36113`。我通过 Miller-Rabin 检查独立验证了两者均为素数、均为安全素数（`(p-1)/2` 为素数），且均为其位长下的*最大*安全素数，与 §5.1 声明一致。两者均满足 `= 7 mod 8`。
+- 生成元与建议的**第一**对（§5.1/§6）一致：列优先的 `GEN_A` 为 `(p-2, 4, 1, p-3)` = `[[-2,1],[4,-3]]`，`GEN_B` 为 `(p-5, p-6, 2, 2)` = `[[-5,2],[-6,2]]`。未出现备选矩阵对，与 §6 一致。
+- 字节内按最高有效位优先处理，乘法在**右侧**进行（`mat2x2_mul(tmp, state, M)` 计算 `state * M`），即按 §5 步骤 1 要求从左到右处理输入。含 256 项的字节表也以相同方式构造（`b = 7 down to 0`），因此这是 §8 描述的有意优化。
+- 摘要中的元素顺序为 `h11, h21, h12, h22`（列优先布局中的 `state[0], state[1],
+  state[2], state[3]`），与 §5 步骤 3 一致。
+- 零元素输出为全零，不求逆（由 `u128_is_zero` / `u256_is_zero` 判断保护），与 §5 步骤 2 一致。
+- 末尾不完整位逐位吸收，最高有效位优先，恰好处理 `nbits mod
+  8` 位；最后一个字节中消息长度以外的低位被忽略。
 
-Discrepancies:
+差异：
 
-- **(a) real deviation — digest byte order.** The spec's §5 step 2/3 and the
-  Julia listing in §6 serialise each field entry **big-endian**
-  (`digest[32*(k-1)+j+1] = (vals[k] >> (8*(31-j))) & 0xff`). Both C instances
-  serialise each entry **little-endian**, limb 0 first and least-significant
-  byte first inside each limb: CHAMP-512
-  `CryptHash_AlgorithmInstance.c:309-321`, CHAMP-1024 `:335-348`. So the C
-  digest is the byte-reversal of each 128/256-bit field entry relative to the
-  spec's reference code. The KATs were generated from the C code, so the KATs
-  are self-consistent, but any independent implementation written from the
-  specification will not interoperate. Security-neutral (a public fixed byte
-  permutation), interoperability-breaking. Already recorded in
-  `hash-04/security_findings.md` as `digest byte-order conformance`.
-- **(a) real deviation / API defect — `digest_len_bits` is ignored.**
-  `CryptHash()` does `(void)digest_len_bits;` (CHAMP-512 line 270, CHAMP-1024
-  line 299) and unconditionally writes 64 resp. 128 bytes. A caller asking for
-  a shorter digest gets a buffer overrun rather than a truncated digest, and a
-  caller asking for a longer one gets a silent short write. The ICCS API
-  documents `digest_len_bits` as an input; the spec defines no variable-length
-  mode, so this is a spec-gap the code resolves by ignoring the argument.
-- **(b) spec gap — no padding / no length binding.** The specification
-  deliberately defines no padding rule, so `H_M` is a homomorphism and
-  `H(X||Y)` is computable from `H(X)` and `H(Y)` (§4, stated as a feature).
-  The implementation faithfully reproduces this. Practical consequence: CHAMP
-  is trivially length-extendable and is unusable as a secret-prefix MAC or as
-  a random-oracle substitute. This is spec-intended, not an implementation bug,
-  but it is the sharpest deviation from what "cryptographic hash function"
-  normally implies, and the spec's §7.1 security statements do not mention it.
-- **(c) note, not a deviation — algebraic structure of the image.** At a fixed
-  input length `n`, `det H_M(X) = 2^n` is constant, so all digests of
-  length-`n` messages lie in a single determinant coset of `SL(2,F_p)`, of size
-  `p(p^2-1) ~ p^3`. The invertible encoding cannot enlarge it. The effective
-  image entropy is therefore ~`3|p|` bits (384 for CHAMP-512, 768 for
-  CHAMP-1024), not the nominal 512/1024, so same-length birthday collision
-  search is at most `2^192` / `2^384` — still above the nominal 128/256-bit
-  levels, but the spec never states a numeric level to compare against.
-  Independently noted in `hash-04/security_findings.md`.
-- **Not verified:** I did not check the primality/girth-related claims beyond
-  the safe-prime arithmetic above, did not run any collision search, and did
-  not verify the KAT files byte-for-byte against the spec (the build's KAT
-  check passes, but that only shows the C code is self-consistent).
-- **Thread-safety (minor, not a spec issue):** `byte_table` /
-  `byte_table_ready` are non-atomic file-scope globals lazily initialised
-  inside `CryptHash`; concurrent first calls race.
+- **(a) 真实偏离：摘要字节序。** 规范 §5 步骤 2/3 和 §6 的 Julia 程序将每个域元素以**大端**序列化（`digest[32*(k-1)+j+1] = (vals[k] >> (8*(31-j))) & 0xff`）。两个 C 实例均以**小端**序列化每个元素，先输出分肢 0，分肢内也先输出最低有效字节：CHAMP-512 位于 `CryptHash_AlgorithmInstance.c:309-321`，CHAMP-1024 位于 `:335-348`。因此，相对规范参考代码，C 摘要的每个 128/256 位域元素均发生字节反转。KAT 来自 C 代码，因此自洽，但根据规范编写的独立实现将无法互操作。这不影响安全性（公开固定字节置换），却破坏互操作性。已在 `hash-04/security_findings.md` 中以 `digest byte-order conformance` 记录。
+- **(a) 真实偏离/API 缺陷：忽略 `digest_len_bits`。** `CryptHash()` 执行 `(void)digest_len_bits;`（CHAMP-512 第 270 行，CHAMP-1024 第 299 行），并无条件写入 64 或 128 字节。调用者请求较短摘要时会发生缓冲区越界，而非摘要截断；请求较长摘要时则发生无声的短写。ICCS API 将 `digest_len_bits` 定义为输入；规范没有可变长度模式，因此代码通过忽略参数处理了这个规范空缺。
+- **(b) 规范空缺：无填充/无长度绑定。** 规范有意不定义填充规则，因此 `H_M` 是同态，可从 `H(X)` 和 `H(Y)` 计算 `H(X||Y)`（§4，将其称为特性）。实现忠实复现了这一点。实际后果是 CHAMP 很容易进行长度扩展，不能用作秘密前缀 MAC 或随机预言机替代。这是规范有意设计，并非实现缺陷，但与通常意义上的“密码哈希函数”相差最显著，且规范 §7.1 的安全性声明未提及此事。
+- **(c) 说明而非偏离：像集的代数结构。** 固定输入长度 `n` 时，`det H_M(X) = 2^n` 为常量，因此全部长度为 `n` 的消息摘要都位于 `SL(2,F_p)` 的单个行列式陪集中，其大小为 `p(p^2-1) ~ p^3`。可逆编码无法扩大该集合。因此有效像集熵约为 ~`3|p|` 位（CHAMP-512 为 384，CHAMP-1024 为 768），而非标称 512/1024；同长度生日碰撞搜索最多需要 `2^192` / `2^384`，仍高于标称 128/256 位级别，但规范从未声明可供比较的数值级别。已独立记录于 `hash-04/security_findings.md`。
+- **未验证：** 除上述安全素数算术外，我未检查与素性/围长相关的声明，未进行碰撞搜索，也未将 KAT 文件与规范逐字节对照（构建的 KAT 检查通过，但仅说明 C 代码自洽）。
+- **线程安全（轻微，非规范问题）：** `byte_table` / `byte_table_ready` 是非原子的文件作用域全局变量，在 `CryptHash` 内惰性初始化；并发首次调用会产生竞争。

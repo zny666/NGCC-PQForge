@@ -1,22 +1,24 @@
-No: the only Critical finding is confined to the written Algorithm 6, and correcting its coefficient update to the one the submitted code already uses changes no size and no operation count.
+# sign-17 修复成本
 
-Impact: none
-Scope: Function (small), specification
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：唯一严重问题仅限于书面算法 6，将其系数更新修正为提交代码已经使用的方式，不改变大小和操作次数。
 
-- sign-17-1: The specified fixed-support challenge permits public-key forgeries in 2^39, 2^45, and 2^90 (Design, Confirmed)
+影响：无 范围：函数（小）、规范 评估日期：2026-11-23
 
-## Remediation
+## 纳入评估的攻击
 
-- **sign-17-1.** Replace lines 16 and 17 of Algorithm 6 (physical p. 9), which swap `idx[i]` and `idx[j]` and then write the sign at `idx[j]`, with the update `c[i] = c[j]; c[j] = sign` of the submitted `poly_challenge`. Both recorded proposals contain this update: the original post proposes the submitted implementation's procedure, and the team says that specification v2.0 replaces this step and that the "lattice parameters and the byte sizes of keys and signatures are unchanged" (as reported, not evaluated). The submitted reference and AVX2 code already contains the repair, so it is a specification change only: the stated sizes are those of the code, and the sampler's work is already in the baseline. With every position reachable, the challenge count of the finding's model is binomial(n, τ)·2^τ = 2^234.02, 2^260.84 and 2^525.19 for the three sets, against 2^39, 2^45 and 2^90 as written. Scope: Function, specification (one step of one specified algorithm). Impact: none. The recorded proposals go further and restate the whole of Algorithm 6 after the code, with its parsing, rejection and refill rules, which the written algorithm also describes differently (a 16-bit multiply-and-shift index against the code's masked 9- or 10-bit index); that is a rewrite of one sub-algorithm of the specification with the same impact. Specification v2.0 itself was not read.
+- sign-17-1：规范中的固定支撑挑战允许以 2^39、2^45 和 2^90 的代价仅凭公钥伪造（设计，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline, Table 1 (physical p. 3): (|pk|, |sig|) = (2560, 4349), (3392, 5540), (6720, 12021) bytes, with n = 512, 512, 1024 and τ = 39, 45, 90.
-- Size control from the submitted constants (`params.h:24–43` in each reference tree): public key 64 + k·n·13/8 = 64 + 3·832 = 2560, 64 + 4·832 = 3392, 64 + 4·1664 = 6720; signature c̃ + ℓ·z + hint = 32 + 3·1408 + 93 = 4349, 64 + 4·1344 + 100 = 5540, 128 + 4·2944 + 117 = 12021. The stated sizes are the sizes of the submitted code, and none depends on the sampler.
-- Source: `c->coeffs[i] = c->coeffs[b]; c->coeffs[b] = 1 - 2*(signs & 1); signs >>= 1` at `OPSsig-128/poly.c:264–266`, `OPSsig-256/poly.c:265–267` and `OPSsig-512/poly.c:266–268,283–285`; the AVX2 trees have the same update (`OPSsig-128-avx2/poly.c:602–604`).
-- Challenge count: log2 binomial(512, 39) = 195.02, log2 binomial(512, 45) = 215.84, log2 binomial(1024, 90) = 435.19; adding τ sign bits gives 234.02, 260.84 and 525.19.
-- Speed: Table 3 (physical p. 27) times the Level-1 reference code, which runs the corrected sampler; `poly_challenge` is about 0.03 ms of a 2.6 ms signature there. Nothing was measured.
-- Proposed fixes: the two entries under sign-17-1 in `report.md`, and the team's 2026-10-09 response linked there.
+- **sign-17-1。** 将算法 6 第 16 和 17 行（PDF 实际第 9 页）中交换 `idx[i]` 和 `idx[j]` 后在 `idx[j]` 写入符号的操作，替换为提交版 `poly_challenge` 的更新 `c[i] = c[j]; c[j] = sign`。两份记录中的提议均包含该更新：原帖提出使用提交实现的流程，团队称规范 v2.0 替换此步骤且“格参数和密钥与签名的字节大小不变”（转述，未经评估）。提交的参考与 AVX2 代码已包含修复，因此仅是规范修改：声明大小就是代码大小，采样器工作已在基线中。每个位置都可达后，问题模型的挑战数为 binomial(n, τ)·2^τ = 2^234.02、2^260.84 和 2^525.19，分别对应三个参数集，而原书面算法为 2^39、2^45 和 2^90。范围：函数、规范（一个指定算法的一个步骤）。影响：无。记录中的提议还进一步依照代码重述整个算法 6，包括解析、拒绝和缓冲区补充规则；书面算法对这些也有不同描述（16 位乘法移位索引，对比代码中掩码后的 9 或 10 位索引）；这是规范内一个子算法的重写，影响仍相同。未阅读规范 v2.0 本身。
+
+## 证据
+
+- 基线，表 1（PDF 实际第 3 页）：(|pk|, |sig|) = (2560, 4349)、(3392, 5540)、(6720, 12021) 字节，n = 512、512、1024，τ = 39、45、90。
+- 以提交常量核对大小（每个参考目录中的 `params.h:24–43`）：公钥 64 + k·n·13/8 = 64 + 3·832 = 2560，64 + 4·832 = 3392，64 + 4·1664 = 6720；签名 c̃ + ℓ·z + hint = 32 + 3·1408 + 93 = 4349，64 + 4·1344 + 100 = 5540，128 + 4·2944 + 117 = 12021。声明大小就是提交代码的大小，均不依赖采样器。
+- 源码：`c->coeffs[i] = c->coeffs[b]; c->coeffs[b] = 1 - 2*(signs & 1); signs >>= 1` 位于 `OPSsig-128/poly.c:264–266`、`OPSsig-256/poly.c:265–267` 和 `OPSsig-512/poly.c:266–268,283–285`；AVX2 目录采用相同更新（`OPSsig-128-avx2/poly.c:602–604`）。
+- 挑战数：log2 binomial(512, 39) = 195.02，log2 binomial(512, 45) = 215.84，log2 binomial(1024, 90) = 435.19；加上 τ 个符号位后得到 234.02、260.84 和 525.19。
+- 速度：表 3（PDF 实际第 27 页）计时的是运行已修正采样器的 Level-1 参考代码；其中 `poly_challenge` 约占 2.6 ms 签名中的 0.03 ms。未进行测量。
+- 修复提议：`report.md` 中 sign-17-1 下的两个条目，以及其中链接的团队 2026-10-09 回复。

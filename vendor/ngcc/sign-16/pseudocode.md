@@ -1,62 +1,49 @@
-# sign-16 ARCANE-Octarine — algorithm summary
+# sign-16 ARCANE-Octarine：算法概要
 
-Fiat–Shamir with aborts over a *single* radical ring `S_{q,n,k} =
-(Z_q[y]/(y^n+1))[x]/(x^k − y − 2)`, with security from Radical Ring-LWR (RR-LWR)
-plus a Module-SIS-type assumption over the same ring. The public key is a *rounded*
-value `b = round(p/q · A·s1)` (learning with rounding, no explicit error); the
-rounding residue `s2 = A·s1 − (q/p)b` is computed once in KeyGen and stored in the
-secret key. `q = 2^24` and all of `p, γ1, γ2, 2η, 2^d` are powers of two, so
-HighBits/LowBits/Power2Round are plain bit shifts with no Dilithium-style boundary
-anomaly, and no rejection sampling is needed anywhere in the samplers.
+[English](pseudocode-en.md)
 
-Specification: `sign-16-spec.pdf` (53 pages, English; a Chinese translation exists at
-`中文资料/Octarine_中文.pdf`, not needed). Section 4 "Algorithm Description" (pp. 14–24):
-Table 2 (parameters, p. 15), Algorithm 1 (supporting routines, p. 19), Algorithm 2
-(SampleInBall, p. 22), Algorithm 3 (KeyGen/Sign/Verify, p. 24).
+在*单个*根式环 `S_{q,n,k} =
+(Z_q[y]/(y^n+1))[x]/(x^k − y − 2)` 上的带中止 Fiat–Shamir 签名，安全性依赖根式环 LWR（RR-LWR）和同一环上的 Module-SIS 类假设。公钥为*舍入值* `b = round(p/q · A·s1)`（舍入学习，无显式误差）；舍入残差 `s2 = A·s1 − (q/p)b` 在 KeyGen 中计算一次并存入私钥。`q = 2^24`，且 `p, γ1, γ2, 2η, 2^d` 均为二的幂，因此 HighBits/LowBits/Power2Round 仅需位移，没有 Dilithium 式的边界异常，各采样器均无需拒绝采样。
 
-## Parameters
+规范：`sign-16-spec.pdf`（53 页，英文；中文译本位于 `中文资料/Octarine_中文.pdf`，无需使用）。第 4 节“算法描述”（第 14–24 页）：表 2（参数，第 15 页）、算法 1（辅助例程，第 19 页）、算法 2（SampleInBall，第 22 页）、算法 3（KeyGen/Sign/Verify，第 24 页）。
 
-Table 2, p. 15. `q = 2^{εq}`, `p = 2^{εp}`, `η = q/(2p)`, `β = τ·η`.
+## 参数
 
-| parameter | Octarine-128 | Octarine-256 | Octarine-512 | meaning |
+表 2，第 15 页。`q = 2^{εq}`、`p = 2^{εp}`、`η = q/(2p)`、`β = τ·η`。
+
+| 参数 | Octarine-128 | Octarine-256 | Octarine-512 | 含义 |
 |---|---|---|---|---|
-| n | 1024 | 1024 | 1024 | base cyclotomic ring degree |
-| k | 1 | 2 | 5 | radical extension degree (lattice dim nk) |
-| εq = log2 q | 24 | 24 | 24 | main modulus (power of two) |
-| εp = log2 p | 21 | 22 | 22 | LWR rounding modulus |
-| η | 4 | 2 | 2 | s1, s2 coefficients in [−η, η−1] |
-| d | 11 | 13 | 14 | Power2Round bits dropped from b |
-| τ | 16 | 36 | 87 | challenge Hamming weight |
-| λ | 128 | 256 | 512 | security level; \|c̃\| = λ/4 bytes |
-| γ1 | 2^18 | 2^19 | 2^21 | masking range |
-| γ2 | 2^17 | 2^18 | 2^20 | HighBits granularity |
-| β = τη | 64 | 72 | 174 | rejection bound |
-| ω | 79 | 210 | 399 | max hint weight (ω+k ≡ 0 mod 4) |
-| challenge entropy | 131 | 257 | 512 | bits = log2 C(n,τ) + τ |
-| expected repetitions | 2.1 | 2.3 | 3.6 | signing loop |
-| claimed security | 128 | 256 | 512 | classical bits (quantum ≥ 80/128/256) |
+| n | 1024 | 1024 | 1024 | 基础分圆环次数 |
+| k | 1 | 2 | 5 | 根式扩张次数（格维度 nk） |
+| εq = log2 q | 24 | 24 | 24 | 主模数（二的幂） |
+| εp = log2 p | 21 | 22 | 22 | LWR 舍入模数 |
+| η | 4 | 2 | 2 | s1、s2 的系数位于 [−η, η−1] |
+| d | 11 | 13 | 14 | Power2Round 从 b 丢弃的位数 |
+| τ | 16 | 36 | 87 | 挑战汉明重量 |
+| λ | 128 | 256 | 512 | 安全等级；\|c̃\| = λ/4 字节 |
+| γ1 | 2^18 | 2^19 | 2^21 | 掩码范围 |
+| γ2 | 2^17 | 2^18 | 2^20 | HighBits 粒度 |
+| β = τη | 64 | 72 | 174 | 拒绝界 |
+| ω | 79 | 210 | 399 | 最大提示重量（ω+k ≡ 0 mod 4） |
+| 挑战熵 | 131 | 257 | 512 | 位 = log2 C(n,τ) + τ |
+| 预期重复次数 | 2.1 | 2.3 | 3.6 | 签名循环 |
+| 声称的安全性 | 128 | 256 | 512 | 经典位数（量子 ≥ 80/128/256） |
 
-Sizes (bytes). Spec formulae, p. 20: `pk = 64 + (log2 p − d)kn/8`;
-`sk = 64+64+128 + (2 log2(2η) + d)kn/8`; `sig = λ/4 + log2(2γ1)kn/8 + 10(ω+k)/8`.
-"spec" = formula evaluated here (identical to Table 2's own printed sizes).
+大小（字节）。规范公式，第 20 页：`pk = 64 + (log2 p − d)kn/8`；`sk = 64+64+128 + (2 log2(2η) + d)kn/8`；`sig = λ/4 + log2(2γ1)kn/8 + 10(ω+k)/8`。“规范”列为此处计算的公式值（与表 2 自身印出的大小一致）。
 
-| instance | pk spec | pk impl | sk spec | sk impl | sig spec | sig impl | match |
+| 实例 | pk 规范 | pk 实现 | sk 规范 | sk 实现 | 签名规范 | 签名实现 | 一致 |
 |---|---|---|---|---|---|---|---|
-| Octarine-128 | 1344 | 1344 | 2432 | 2432 | 2564 | 2564 | yes |
-| Octarine-256 | 2368 | 2368 | 4608 | 4608 | 5449 | 5449 | yes |
-| Octarine-512 | 5184 | 5184 | 11776 | 11776 | 14713 | 14713 | yes |
+| Octarine-128 | 1344 | 1344 | 2432 | 2432 | 2564 | 2564 | 是 |
+| Octarine-256 | 2368 | 2368 | 4608 | 4608 | 5449 | 5449 | 是 |
+| Octarine-512 | 5184 | 5184 | 11776 | 11776 | 14713 | 14713 | 是 |
 
-## Pseudocode
+## 伪代码
 
-Hashing (Sect. 4 "Hashing", p. 16): prefix `P = "ARCANE-Octarine-v1"`;
-`Head(L,o,t) = P ‖ |L| ‖ L ‖ λ(2B) ‖ k(1B) ‖ o(4B) ‖ t(1B)`, `Field(X) = |X|(8B LE) ‖ X`,
-`H_L(X1..Xt; o) = H(Head(L,o,t) ‖ Field(X1)‖…‖Field(Xt), o)`; labels `H_KDF, H_TR, H_MU,
-H_RHOPP, H_CH`. Seed-expansion XOFs use the compact header `"AOX1" ‖ id ‖ λ ‖ k ‖ o ‖ |s| ‖
-s ‖ i ‖ ℓ`, id=1 `XOF_A`, id=2 `XOF_S`, label `XOF_C` for challenge expansion. H is the
-SM3-based pseudoXOF in the reference family. `|ξ|=|ρ|=|K|=|rnd|=64`,
-`|ρ'|=|ρ''|=|tr|=|µ|=128` bytes, `|c̃| = λ/4`.
+哈希（第 4 节“哈希”，第 16 页）：前缀 `P = "ARCANE-Octarine-v1"`；`Head(L,o,t) = P ‖ |L| ‖ L ‖ λ(2B) ‖ k(1B) ‖ o(4B) ‖ t(1B)`、`Field(X) = |X|(8B LE) ‖ X`、`H_L(X1..Xt; o) = H(Head(L,o,t) ‖ Field(X1)‖…‖Field(Xt), o)`；标签 `H_KDF, H_TR, H_MU,
+H_RHOPP, H_CH`。种子扩展 XOF 使用紧凑头部 `"AOX1" ‖ id ‖ λ ‖ k ‖ o ‖ |s| ‖
+s ‖ i ‖ ℓ`，id=1 对应 `XOF_A`，id=2 对应 `XOF_S`，挑战扩展使用标签 `XOF_C`。H 是参考实现族中基于 SM3 的 pseudoXOF。`|ξ|=|ρ|=|K|=|rnd|=64`、`|ρ'|=|ρ''|=|tr|=|µ|=128` 字节，`|c̃| = λ/4`。
 
-### KeyGen — Algorithm 3, p. 24
+### KeyGen：算法 3，第 24 页
 ```
  1: ξ ← U(B^64)
  2: (ρ, ρ', K) ∈ B^64 × B^128 × B^64 ← H_kdf(ξ; 256)
@@ -72,7 +59,7 @@ SM3-based pseudoXOF in the reference family. `|ξ|=|ρ|=|K|=|rnd|=64`,
 12: return (pk, sk)
 ```
 
-### Sign — Algorithm 3, p. 24 (hedged: `rnd` random ⇒ randomized, constant ⇒ deterministic)
+### Sign：算法 3，第 24 页（对冲模式：`rnd` 随机 ⇒ 随机化，常量 ⇒ 确定性）
 ```
  1: (ρ, K, tr, s1, s2, b0) ← skDecode(sk);  A ← D_A(S; ρ)
  3: µ ← H_mu(tr, M; 128);  ρ'' ← H_rhopp(K, rnd, µ; 128);  κ ← 0;  (z,h) ← ⊥
@@ -89,7 +76,7 @@ SM3-based pseudoXOF in the reference family. `|ξ|=|ρ|=|K|=|rnd|=64`,
 23: return σ = c̃ ‖ Pack(z, log2 2γ1) ‖ hintEncode(h)
 ```
 
-### Verify — Algorithm 3, p. 24
+### Verify：算法 3，第 24 页
 ```
  1: (ρ, b1) ← pkDecode(pk);  (c̃, z, h) ← sigDecode(σ)   # rejects non-canonical hints
  3: A ← D_A(S; ρ);  tr ← H_tr(pk; 128);  µ ← H_mu(tr, M; 128);  c ← SampleInBall(c̃)
@@ -98,7 +85,7 @@ SM3-based pseudoXOF in the reference family. `|ξ|=|ρ|=|K|=|rnd|=64`,
 10: return [||z||∞ < γ1 − β] and [c̃ = c̃'] and [HW(h) ≤ ω]
 ```
 
-### Supporting routines — Algorithm 1 (p. 19), Algorithm 2 (p. 22), encoding (p. 19-20)
+### 辅助例程：算法 1（第 19 页）、算法 2（第 22 页）、编码（第 19-20 页）
 ```
 HighBits_Q(r,m)    : r0 ← r mod m ; return ((r−r0)/m) mod Q/m
 LowBits_Q(r,m)     : return r mod m                    # centered in [−m/2, m/2−1]
@@ -114,56 +101,22 @@ hintEncode(h)      : ω 10-bit indices + k 10-bit per-poly delimiters; strictly 
                      within a polynomial, unused slots zero (canonical, checked on decode)
 ```
 
-## Implementation vs specification
+## 实现与规范对照
 
-Checked against what the Makefile builds (`src/Octarine-{128,256,512}` →
-`Implementations/Reference_Implementation/…`, one shared tree selected by
-`-DRRLWR_SECURITY_LEVEL`): `sign.c` (`sig_keygen` L49–115, `sig_sign` L136–298,
-`sig_verify` L300–396), `parameters.h`, `hash_domain.h`, `arith/packing.c`, and
-`sign_ring.c` (`power2round`, `poly_sampleInBall`).
+已对照 Makefile 构建的内容检查（`src/Octarine-{128,256,512}` → `Implementations/Reference_Implementation/…`，通过 `-DRRLWR_SECURITY_LEVEL` 选择共用源码树）：`sign.c`（`sig_keygen` 第 49–115 行、`sig_sign` 第 136–298 行、`sig_verify` 第 300–396 行）、`parameters.h`、`hash_domain.h`、`arith/packing.c` 和 `sign_ring.c`（`power2round`、`poly_sampleInBall`）。
 
-Agreements:
+一致项：
 
-- **Parameters** — full sampling of all three `#if` blocks in
-  `sign-16/src/Octarine-128/parameters.h:24-58`: `RRLWR_N`=1024, `RRLWR_K`=1/2/5,
-  `LOGQ`=24, `LOGP`=21/22/22, `D`=11/13/14, `TAU`=16/36/87, `LOG_GAMMA1`=18/19/21,
-  `LOG_GAMMA2`=17/18/20, `OMEGA`=79/210/399, `LAMBDA`=128/256/512 — all match Table 2.
-  `LOG_ETA`=2/1/1 gives `ETA = 1<<LOG_ETA` = 4/2/2 (= η) and `BETA = TAU*ETA` = 64/72/174.
-- **Sizes** — `parameters.h:109-116` encode the spec formulae literally
-  (`PK_LEN = 64 + K*N*(LOGP−D)/8`, `SK_LEN = 64+64+128 + 2*S_LEN + B0_LEN`,
-  `SIG_LEN = LAMBDA/4 + K*N*(LOG_GAMMA1+1)/8 + 10*(OMEGA+K)/8`) and evaluate to exactly
-  the OBSERVED sizes. **No size discrepancy at any level.**
-- **Domains** — `hash_domain.h:21-36` matches the spec verbatim: `"ARCANE-Octarine-v1"`,
-  `"AOX1"`, labels `H_KDF/H_TR/H_MU/H_RHOPP/H_CH/XOF_C/XOF_A/XOF_S`, XOF ids 1/2,
-  8-byte field-length prefixes.
-- **Encoding** — the unusual flip `Enc_b(a) = 2^{b−1}−1−a mod 2^b` is implemented at
-  `arith/packing.c:7,11,55-62`; sk field order ρ‖K‖tr‖s1‖s2‖b0 matches `skDecode`.
-  Signing increments `kappa += RRLWR_K` (`sign.c:200`), matching `κ = κ + k`.
-  Verify does the spec's three checks; `HW(h) ≤ ω` is enforced by the canonical
-  decoder `ring_unpack_hint`, which the spec (p. 23) itself calls redundant with Verify.
+- **参数**：完整抽查 `sign-16/src/Octarine-128/parameters.h:24-58` 中全部三个 `#if` 块：`RRLWR_N`=1024、`RRLWR_K`=1/2/5、`LOGQ`=24、`LOGP`=21/22/22、`D`=11/13/14、`TAU`=16/36/87、`LOG_GAMMA1`=18/19/21、`LOG_GAMMA2`=17/18/20、`OMEGA`=79/210/399、`LAMBDA`=128/256/512，均与表 2 一致。`LOG_ETA`=2/1/1 得到 `ETA = 1<<LOG_ETA` = 4/2/2（= η）和 `BETA = TAU*ETA` = 64/72/174。
+- **大小**：`parameters.h:109-116` 直接编码规范公式（`PK_LEN = 64 + K*N*(LOGP−D)/8`、`SK_LEN = 64+64+128 + 2*S_LEN + B0_LEN`、`SIG_LEN = LAMBDA/4 + K*N*(LOG_GAMMA1+1)/8 + 10*(OMEGA+K)/8`），计算结果与实测大小完全相同。**任何等级均无大小偏差。**
+- **域分隔**：`hash_domain.h:21-36` 与规范逐项一致：`"ARCANE-Octarine-v1"`、`"AOX1"`、标签 `H_KDF/H_TR/H_MU/H_RHOPP/H_CH/XOF_C/XOF_A/XOF_S`、XOF id 1/2、8 字节字段长度前缀。
+- **编码**：特殊翻转 `Enc_b(a) = 2^{b−1}−1−a mod 2^b` 实现在 `arith/packing.c:7,11,55-62`；sk 字段顺序 ρ‖K‖tr‖s1‖s2‖b0 与 `skDecode` 一致。签名时递增 `kappa += RRLWR_K`（`sign.c:200`），对应 `κ = κ + k`。Verify 执行规范的三项检查；`HW(h) ≤ ω` 由规范解码器 `ring_unpack_hint` 强制执行，规范自身（第 23 页）称其与 Verify 的检查冗余。
 
-Deviations:
+偏差：
 
-- **(c) equivalent optimisation — rejection order.** `||r0||∞` is tested before
-  `||z||∞` (`sign.c:230` then `:245`), the reverse of Algorithm 3 line 15; spec p. 21
-  explicitly recommends this. The accept set is a conjunction, so no behaviour change.
-- **(c) equivalent optimisation — hint.** The signer keeps `w` reduced to
-  `r0 = LowBits_q(w+c·s2, 2γ2)` and calls `poly_make_hint(r0, r0 + c(q/p)b0)`
-  (`sign.c:271-273`) rather than on full-precision arguments; equivalent because
-  `2γ2 | q` and the carry is exactly the escape from `[−γ2, γ2−1]`.
-- **(b) spec gap — bounded SampleInBall.** Algorithm 2 refills its 80-byte index
-  buffer with an unbounded `idx_ctr`; the implementation caps `hash_counter` at 255 and
-  returns −1 (`sign_ring.c:113-114`), which the signer turns into an extra abort
-  (`sign.c:215-216`) and the verifier into a reject (`sign.c:352-354`). Negligible
-  probability and signer/verifier agree, but the spec does not describe this bound.
-- **KAT provenance** (already in `security_findings.md`, `kat-metadata-provenance`,
-  `confirmed`): all three KAT payloads reproduce (PASS=3), but the submitted
-  `Test_Vectors` were generated with `OUTPUT_BLANK_TEST_VECTORS 1` (still set at
-  `src/Octarine-128/sign.h:25`), leaving `PK_Len/SK_Len/Sn_Len` blank. Metadata only —
-  the advertised sizes agree with the spec formulae and with the hex lengths.
+- **(c) 等价优化：拒绝顺序。** 先检查 `||r0||∞` 再检查 `||z||∞`（`sign.c:230` 然后 `:245`），与算法 3 第 15 行顺序相反；规范第 21 页明确建议这样做。接受集合是合取条件，因此行为不变。
+- **(c) 等价优化：提示。** 签名端将 `w` 约减为 `r0 = LowBits_q(w+c·s2, 2γ2)`，调用 `poly_make_hint(r0, r0 + c(q/p)b0)`（`sign.c:271-273`），而不使用全精度参数；由于 `2γ2 | q`，进位恰好对应超出 `[−γ2, γ2−1]`，因此等价。
+- **(b) 规范缺口：有界 SampleInBall。** 算法 2 用无界 `idx_ctr` 重新填充 80 字节索引缓冲区；实现将 `hash_counter` 限制为 255，随后返回 −1（`sign_ring.c:113-114`），签名端将其作为额外中止（`sign.c:215-216`），验证端则拒绝（`sign.c:352-354`）。概率可忽略，且签名/验证端一致，但规范未描述该边界。
+- **KAT 来源**（已记录于 `security_findings.md`、`kat-metadata-provenance`、`confirmed`）：全部三个 KAT 载荷均复现（PASS=3），但提交的 `Test_Vectors` 在 `OUTPUT_BLANK_TEST_VECTORS 1` 下生成（`src/Octarine-128/sign.h:25` 仍设置此值），导致 `PK_Len/SK_Len/Sn_Len` 为空。仅影响元数据；声明的大小与规范公式及十六进制长度一致。
 
-Not verified in the time box: the arithmetic layer (`crt.c`, two-prime NTT in
-`poly.c`/`ring.c`, the `(y+2)` radical-ring multiplication of Eq. (6)) was read only at
-interface level, and bit-exact agreement of `D_A`/`D_y`/`D_s` lane indexing with the
-spec's byte-stream definitions was not traced coefficient by coefficient (reproducing
-KATs are indirect evidence). Table 2's security estimates were not recomputed.
+时间限制内未验证：算术层（`crt.c`、`poly.c`/`ring.c` 中的双素数 NTT、式 (6) 的 `(y+2)` 根式环乘法）仅在接口层阅读，未逐系数跟踪 `D_A`/`D_y`/`D_s` 通道索引与规范字节流定义的逐位一致性（KAT 复现提供间接证据）。未重新计算表 2 的安全估计。

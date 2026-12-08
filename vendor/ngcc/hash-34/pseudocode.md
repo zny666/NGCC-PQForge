@@ -1,48 +1,41 @@
-# hash-34 WChain — algorithm summary
+# hash-34 WChain — 算法概述
 
-WChain is an **iterated compression-function (Merkle–Damgård-style) hash** with
-three hardening features that the designers call **FChain**: (i) a wide hidden
-chaining state `b = h + λ` truncated to `h` bits at the end, (ii) a two-step
-feedback `H_i = CF(H_{i-1}, M_i) ⊕ H_{i-2}`, and (iii) a finalization call on a
-**checksum block** `Σ = M_1 ⊕ … ⊕ M_l` over all padded message blocks. The
-compression function is a Davies–Meyer-style feed-forward
-`CF(V,B) = X_R ⊕ B̂_R ⊕ V` around an `R`-round keyed-by-message-expansion
-permutation with round `L5w ∘ π ∘ S ∘ Iota_j` (9-bit NAND2/chi S-box, fixed
-9-bit wiring `π`, 5-term rotate-XOR lane mixer `L5w`).
+[English](pseudocode-en.md)
 
-Specification: `hash-34-spec.pdf` (36 pages), §2 (Table 1) and §3
-(Algorithms 1–2, Tables 2–5, Eqs. 1–37). English.
+WChain 是**迭代压缩函数（Merkle–Damgård 风格）哈希**，具有设计者称为 **FChain** 的三个强化特性：(i) 宽隐藏链状态 `b = h + λ`，最终截断为 `h` 位；(ii) 两步反馈 `H_i = CF(H_{i-1}, M_i) ⊕ H_{i-2}`；(iii) 对全部填充消息块的**校验和块** `Σ = M_1 ⊕ … ⊕ M_l` 执行终结调用。压缩函数是在由消息扩展设定密钥的 `R` 轮置换外加 Davies–Meyer 风格前馈 `CF(V,B) = X_R ⊕ B̂_R ⊕ V`，轮函数为 `L5w ∘ π ∘ S ∘ Iota_j`（9 位 NAND2/chi S 盒、固定 9 位布线 `π`、5 项旋转异或通道混合器 `L5w`）。
 
-## Parameters
+规范：`hash-34-spec.pdf`（36 页），§2（表 1）和 §3（算法 1–2、表 2–5、式 1–37），英文。
 
-| parameter | WChain-V1-512 | WChain-V2-1024 | meaning |
+## 参数
+
+| 参数 | WChain-V1-512 | WChain-V2-1024 | 含义 |
 |---|---|---|---|
-| h | 512 | 1024 | digest bits |
-| b (chaining state) | 576 | 1152 | bits = 9 / 18 lanes of 64 |
-| λ = b − h | 64 | 128 | hidden state bits |
-| µ (message block) | 1152 | 2304 | bits = 2·b = 144 / 288 bytes |
-| R (rounds of CF) | 18 | 24 | |
-| state shape | 9 × 64 | 2 × (9 × 64) | one / two halves |
-| S-box | 9-bit NAND2/chi | same | deg 2 fwd, deg 5 inv, DDTmax 128, LATmax 128 |
-| π | [0,7,5,3,1,8,6,4,2] | same | intra-column wiring |
-| linear layer | `L5w` (Table 4) | `L^II_5w` = cross-swap + (Table 4, Table 5) | support {0,1,2,3,7} mod 9 |
-| round constants | `π^(16)_j ≪ i`, i=0..8 | `≪ i` (left), `≪ i+9` (right) | 16-bit words of frac(π) |
-| IV | **all-zero** | **all-zero** | `H_{-1} = H_0 = 0` (§6.1) |
-| padding | 10* (no length field) | 10* | |
-| digest-collision bound (§5.1) | 2^256 | 2^512 | = 2^{h/2} |
-| internal-state collision (§5.1) | 2^288 | 2^576 | = 2^{b/2} |
-| preimage | — | — | **no explicit numeric claim in the spec** |
+| h | 512 | 1024 | 摘要位数 |
+| b（链状态） | 576 | 1152 | 位 = 9 / 18 个 64 位通道 |
+| λ = b − h | 64 | 128 | 隐藏状态位数 |
+| µ（消息块） | 1152 | 2304 | 位 = 2·b = 144 / 288 字节 |
+| R（CF 轮数） | 18 | 24 | |
+| 状态形状 | 9 × 64 | 2 × (9 × 64) | 一个 / 两个半部 |
+| S 盒 | 9 位 NAND2/chi | 相同 | 正向次数 2，逆向次数 5，DDTmax 128，LATmax 128 |
+| π | [0,7,5,3,1,8,6,4,2] | 相同 | 列内布线 |
+| 线性层 | `L5w`（表 4） | `L^II_5w` = 交叉交换 +（表 4、表 5） | 支持集 {0,1,2,3,7} mod 9 |
+| 轮常量 | `π^(16)_j ≪ i`，i=0..8 | `≪ i`（左），`≪ i+9`（右） | frac(π) 的 16 位字 |
+| IV | **全零** | **全零** | `H_{-1} = H_0 = 0`（§6.1） |
+| 填充 | 10*（无长度字段） | 10* | |
+| 摘要碰撞界（§5.1） | 2^256 | 2^512 | = 2^{h/2} |
+| 内部状态碰撞（§5.1） | 2^288 | 2^576 | = 2^{b/2} |
+| 原像 | — | — | **规范没有显式数值声明** |
 
-Sizes (bytes), specification vs the built reference library (OBSERVED):
+大小（字节）：规范与构建后的参考库（OBSERVED）对比：
 
-| instance | digest spec | digest impl | match |
+| 实例 | 规范摘要 | 实现摘要 | 是否一致 |
 |---|---|---|---|
-| WChain-V1-512 | 64 | 64 | yes |
-| WChain-V2-1024 | 128 | 128 | yes |
+| WChain-V1-512 | 64 | 64 | 是 |
+| WChain-V2-1024 | 128 | 128 | 是 |
 
-## Pseudocode
+## 伪代码
 
-### Round function (spec §3.4, Eqs. 12–32)
+### 轮函数（规范 §3.4，式 12–32）
 ```
 Version I state: A[0..8], 64-bit lanes (i = 3x + y).
 Round_j(A):
@@ -62,7 +55,7 @@ Version II: two halves A_L, A_R (9 lanes each).
             the right, delta = (11,21,19,21,43,5,3,10,5)
 ```
 
-### Message expansion (spec §3.5, Eqs. 34–37)
+### 消息扩展（规范 §3.5，式 34–37）
 ```
 B is parsed as big-endian 64-bit lanes.
 B0 <- first b bits of B ;  B1 <- second b bits of B
@@ -72,7 +65,7 @@ Bj      = MEF(B_{j-1}) XOR B_{j-2},      j = 2 .. R
 (for Version II, MEF is applied to each 9-lane half independently)
 ```
 
-### Compression function CF(V, B) (spec Algorithm 2, Eqs. 10–11)
+### 压缩函数 CF(V, B)（规范算法 2，式 10–11）
 ```
 (B0,...,BR) <- ME(B)
 X_0 <- V
@@ -80,7 +73,7 @@ for j = 1 .. R:  X_j <- Round_j( X_{j-1} XOR B_{j-1} )
 return X_R XOR B_R XOR V                 # Davies-Meyer feed-forward
 ```
 
-### Hash(M, h) — WChain (spec Algorithm 1, Eqs. 2–9)
+### Hash(M, h) — WChain（规范算法 1，式 2–9）
 ```
 WChain(M):
   M* <- M || 1 || 0^k ,  k minimal with |M| + 1 + k == 0 (mod mu)   # 10*, always
@@ -93,112 +86,47 @@ WChain(M):
   return Trunc_h(H_{l+1})                       # leftmost h bits, lanes BE
 ```
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: `src/WChain-V1-512/wchain_c.c` (1083 lines; **byte-identical** in both
-instance directories) plus the 8-line `CryptHash_AlgorithmInstance.c` wrapper
-and the per-instance header. Built with `-DWCHAIN_NO_MAIN -DWCHAIN_DISABLE_SIMD`
-(the latter removes the AVX2/AVX-512 batch compressors, which the scalar hash
-path never calls anyway). Both instances KAT-PASS (`results/summary.tsv`).
+已检查：`src/WChain-V1-512/wchain_c.c`（1083 行，两个实例目录中**逐字节相同**）、8 行的 `CryptHash_AlgorithmInstance.c` 包装与各实例头文件。使用 `-DWCHAIN_NO_MAIN -DWCHAIN_DISABLE_SIMD` 构建（后者移除 AVX2/AVX-512 批量压缩器，标量哈希路径本来也不调用它们）。两实例均通过 KAT（`results/summary.tsv`）。
 
-Agreements (constants checked exhaustively, not sampled):
+一致之处（常量穷尽检查，而非抽样）：
 
-- `WCHAIN_V1_ROUNDS 18`, `WCHAIN_V2_ROUNDS 24`, 144/288-byte blocks, 9/18-lane
-  states, 64/128-byte digests — Table 1 exactly.
+- `WCHAIN_V1_ROUNDS 18`、`WCHAIN_V2_ROUNDS 24`、144/288 字节块、9/18 通道状态、64/128 字节摘要，完全符合表 1。
 - `PI16[24] = {0x243f, 0x6a88, 0x85a3, 0x08d3, 0x1319, 0x8a2e, 0x0370, 0x7344,
   0xa409, 0x3822, 0x299f, 0x31d0, 0x082e, 0xfa98, 0xec4e, 0x6c89, 0x4528,
-  0x21e6, 0x38d0, 0x1377, 0xbe54, 0x66cf, 0x34e9, 0x0c6c}` is exactly the
-  16-bit word split of frac(π) = `243F6A8885A308D313198A2E03707344…`, matching
-  Eq. 18; 24 words cover V2's 24 rounds.
-- `L_ROT[9][5]` = Table 4 row for row; `R_ROT[9][5]` = Table 5 row for row;
-  `L_IDX[9][5]` = the support `{i,i+1,i+2,i+3,i+7} mod 9` of Eq. 28.
-- `ME_ROT = {0,1,10,20,25,32,41,46,50}` = `d` of Eq. 35.
-- `P9 = {0,7,5,3,1,8,6,4,2}` = Eq. 24; `P9_INV = {0,4,8,3,7,2,6,1,5}`.
-- S-box: `x[i] = a_i ^ (a_{i+1} | ~a_{i+2})`. Spec Eq. 22 (read from the
-  rendered page; the overlines are lost in text extraction) is
-  `b_i = a_i ⊕ ¬(¬a_{i+1} ∧ a_{i+2})`, which De Morgan turns into exactly the
-  code's form. **Match.**
-- `pi_mix_v1_u64()` is π and `L5w` **fused**: I expanded the fusion by hand for
-  output lanes 0 and 1 using `C[j] = U[π^{-1}(j)]` and both reproduce Table 4
-  exactly (e.g. lane 0 = `U0≪5 ⊕ U4≪22 ⊕ U8≪3 ⊕ U3≪28 ⊕ U1≪27`, which is
-  `C0≪5 ⊕ C1≪22 ⊕ C2≪3 ⊕ C3≪28 ⊕ C7≪27`). A deliberate equivalent optimisation.
-- `pi_cross_mix_v2_u64()` fuses π, the 5-pair cross-swap and the split `L5w`.
-  I derived all 18 swapped inputs from `C_L[j] / C_R[j]` and every one of the
-  18 `cl*/cr*` assignments in the code agrees with Eq. 29 applied to the
-  post-π halves (e.g. `CL[1] = P_R[3] = U_R[3]` ↔ code `cl1 = r3`;
-  `CR[3] = P_L[1] = U_L[4]` ↔ code `cr3 = l4`).
-- Message expansion: round `j` injects `b_prev2` (=B̂_0) for j=1, `b_prev1`
-  (=B̂_1) for j=2, and `MEF(B̂_{j-1}) ⊕ B̂_{j-2}` for j≥3; after the loop
-  `b_final = MEF(B̂_{R-1}) ⊕ B̂_{R-2} = B̂_R` is XORed into the output together
-  with `V` — exactly Eqs. 10, 11 and 37.
-- Chaining: `h_prev1 ← c ⊕ h_prev2; h_prev2 ← old h_prev1` = Eq. 7.
-  Finalization `wchain_vX_compress_loaded(h, h_prev1, Σ)` with **no** `⊕H_{l-1}`
-  = Eq. 8. Digest = first `h/64` lanes, big-endian = Eq. 9 / §3.2 truncation.
-- Σ accumulates every **padded** block, including the final padded one, and
-  does **not** include Σ itself — Eq. 5.
-- Padding: `last[]` is zeroed, `0x80 >> partial_bits` (or `0x80`) places the
-  single `1` bit MSB-first, and exactly one final block is absorbed. Since the
-  remainder after full blocks is at most `µ − 1` bits, the `1` always fits, so
-  10* never needs two blocks. A message that is a multiple of `µ` gets a full
-  extra `10^{µ-1}` block, as §3.1 requires.
-- `IV = 0`: `h_prev2[] = {0}, h_prev1[] = {0}` in both hash functions, matching
-  §6.1 "all-zero initial values" and Eq. 6.
+  0x21e6, 0x38d0, 0x1377, 0xbe54, 0x66cf, 0x34e9, 0x0c6c}` 正是 frac(π) = `243F6A8885A308D313198A2E03707344…` 的 16 位字拆分，符合式 18；24 个字覆盖 V2 的 24 轮。
+- `L_ROT[9][5]` 与表 4 逐行一致；`R_ROT[9][5]` 与表 5 逐行一致；`L_IDX[9][5]` 为式 28 的支持集 `{i,i+1,i+2,i+3,i+7} mod 9`。
+- `ME_ROT = {0,1,10,20,25,32,41,46,50}` = 式 35 的 `d`。
+- `P9 = {0,7,5,3,1,8,6,4,2}` = 式 24；`P9_INV = {0,4,8,3,7,2,6,1,5}`。
+- S 盒：`x[i] = a_i ^ (a_{i+1} | ~a_{i+2})`。规范式 22（从渲染页读取，文本提取会丢失上划线）为 `b_i = a_i ⊕ ¬(¬a_{i+1} ∧ a_{i+2})`，经德摩根律恰变为代码形式。**一致。**
+- `pi_mix_v1_u64()` **融合** π 与 `L5w`：我通过 `C[j] = U[π^{-1}(j)]` 手工展开输出通道 0 和 1 的融合，均精确复现表 4（如通道 0 = `U0≪5 ⊕ U4≪22 ⊕ U8≪3 ⊕ U3≪28 ⊕ U1≪27`，即 `C0≪5 ⊕ C1≪22 ⊕ C2≪3 ⊕ C3≪28 ⊕ C7≪27`）。有意的等价优化。
+- `pi_cross_mix_v2_u64()` 融合 π、5 对交叉交换与分开的 `L5w`。我从 `C_L[j] / C_R[j]` 推导全部 18 个交换输入，代码 18 个 `cl*/cr*` 赋值均符合对 π 后半部应用式 29 的结果（如 `CL[1] = P_R[3] = U_R[3]` ↔ 代码 `cl1 = r3`；`CR[3] = P_L[1] = U_L[4]` ↔ 代码 `cr3 = l4`）。
+- 消息扩展：轮 `j` 在 j=1 注入 `b_prev2`（=B̂_0），j=2 注入 `b_prev1`（=B̂_1），j≥3 注入 `MEF(B̂_{j-1}) ⊕ B̂_{j-2}`；循环后 `b_final = MEF(B̂_{R-1}) ⊕ B̂_{R-2} = B̂_R` 与 `V` 一起异或至输出，完全符合式 10、11、37。
+- 链接：`h_prev1 ← c ⊕ h_prev2; h_prev2 ← old h_prev1` = 式 7。终结 `wchain_vX_compress_loaded(h, h_prev1, Σ)` **没有** `⊕H_{l-1}`，对应式 8。摘要 = 前 `h/64` 个通道，大端序，符合式 9 / §3.2 截断。
+- Σ 累加每个**填充后**的块，包括最后填充块，**不**包含 Σ 自身，符合式 5。
+- 填充：`last[]` 置零，`0x80 >> partial_bits`（或 `0x80`）以 MSB 优先放置单个 `1` 位，恰吸收一个末块。完整块之后余部最多 `µ − 1` 位，`1` 始终能放入，所以 10* 从不需要两块。消息为 `µ` 倍数时获得完整额外 `10^{µ-1}` 块，符合 §3.1。
+- `IV = 0`：两个哈希函数中均有 `h_prev2[] = {0}, h_prev1[] = {0}`，符合 §6.1“全零初始值”与式 6。
 
-Discrepancies / notes:
+差异/说明：
 
-- No parameter or constant mismatch found between spec and implementation.
-- (c) Σ is accumulated with `load64_raw` (no byte swap) and byte-swapped once at
-  the end; XOR commutes with byte reversal, so this equals the spec's
-  big-endian accumulation. Equivalent optimisation.
-- (c) `PI16_ROT[j][i] = (uint64_t)PI16[j] << i` is a left **shift**, while
-  Eq. 20/21 says `rotl64`. Because the constant is a zero-extended 16-bit value
-  and `i ≤ 17`, the top bits never wrap (16 + 17 = 33 < 64), so shift = rotate
-  here. Equivalent, but it would silently diverge if the constant source or the
-  lane count ever changed.
-- (b) The spec gives **no explicit preimage or second-preimage security claim**
-  for the hash — §5.1 only derives generic collision figures (2^{h/2} digest,
-  2^{b/2} internal) and structural-attack cost estimates (§5.1.1–5.1.4). Table 1
-  has no security columns at all. A submission-level claim table is missing.
-- (b) `λ = b − h` is only 64 bits (V1) / 128 bits (V2). The spec's own
-  §5.1.1 notes that enumerating the hidden bits of `H_{l+1}` costs just 2^64 for
-  Version I; it argues (correctly) that this alone is not an extension attack,
-  but the margin between the digest and the full chaining state is thin.
-- Not verified: the diffusion / differential-trail claims of §5.2–5.3, and
-  whether `L5w` (Table 4) is invertible as claimed (Eq. 33 asserts an inverse).
+- 未发现规范与实现间参数或常量不一致。
+- (c) Σ 使用 `load64_raw` 累加（无字节交换），最后一次性交换字节；异或与字节反转可交换，因此等于规范的大端累加。等价优化。
+- (c) `PI16_ROT[j][i] = (uint64_t)PI16[j] << i` 为左**移**，式 20/21 却称 `rotl64`。由于常量是零扩展 16 位值，且 `i ≤ 17`，高位不会回绕（16 + 17 = 33 < 64），因此此处移位 = 旋转。等价，但常量来源或通道数变化时会悄然偏离。
+- (b) 规范**没有显式原像或第二原像安全声明**；§5.1 仅推导通用碰撞数值（摘要 2^{h/2}、内部 2^{b/2}）和结构攻击成本估计（§5.1.1–5.1.4）。表 1 完全没有安全性列。缺少提交级别的声明表。
+- (b) `λ = b − h` 仅 64 位（V1）/128 位（V2）。规范自身 §5.1.1 指出，Version I 枚举 `H_{l+1}` 隐藏位仅需 2^64；其正确论证这本身不是扩展攻击，但摘要与完整链状态之间余量较薄。
+- 未验证：§5.2–5.3 的扩散/差分轨迹声明，以及 `L5w`（表 4）是否如声明可逆（式 33 断言存在逆）。
 
-### Domain separation between digest lengths — the key check
+### 摘要长度之间的域分离 — 关键检查
 
-**WChain's two output lengths are separated structurally, not by a domain
-constant or a distinct IV.** Concretely:
+**WChain 的两个输出长度通过结构分离，而非域常量或不同 IV。** 具体如下：
 
-- Both versions use `IV = 0` (§6.1, confirmed in the code), the same 9-bit
-  S-box, the same `π`, the same round-constant source and the same Table 4
-  rotation rows. There is **no** version tag, output-length encoding or
-  instance-dependent IV anywhere in the input.
-- What separates them is that they are genuinely different primitives:
-  `b = 576` vs `1152`, `µ = 1152` vs `2304` bits, `R = 18` vs `24`, and a
-  single `L5w` vs the cross-swap + asymmetric split `L^II_5w`. The digests are
-  512 vs 1024 bits, so no cross-version output can coincide and there is no
-  shared permutation whose outputs are truncated differently.
-- `wchain_crypt_hash_c()` dispatches strictly on `digest_len_bits ∈ {512,1024}`
-  and rejects anything else; `CryptHash()` additionally rejects any length other
-  than the instance's compile-time `DIGEST_BIT_LENGTH`. So the one shared source
-  file cannot be coaxed into producing a third, undefined variant.
+- 两版本均使用 `IV = 0`（§6.1，代码已确认）、相同 9 位 S 盒、相同 `π`、相同轮常量来源与相同表 4 旋转行。输入任何位置都**没有**版本标签、输出长度编码或依赖实例的 IV。
+- 分离来自真正不同的原语：`b = 576` 与 `1152`、`µ = 1152` 与 `2304` 位、`R = 18` 与 `24`，以及单个 `L5w` 与交叉交换 + 非对称分开的 `L^II_5w`。摘要为 512 与 1024 位，因此跨版本输出不能相等，也没有输出被不同截断的共享置换。
+- `wchain_crypt_hash_c()` 严格按 `digest_len_bits ∈ {512,1024}` 分派，拒绝其他值；`CryptHash()` 还拒绝与实例编译时 `DIGEST_BIT_LENGTH` 不同的任何长度。因此不能诱使共享源文件生成第三个未定义变体。
 
-This is acceptable — the concern "one permutation shared across output lengths
-without domain separation" does not apply, because the two versions do not share
-a permutation. It is nevertheless worth recording that if the family were ever
-extended with a third digest length **at the same state width**, the all-zero IV
-would leave nothing to separate it.
+这是可接受的：“没有域分离却跨输出长度共享一个置换”的担忧不适用，因为两版本不共用置换。不过值得记录，若未来该族在**相同状态宽度**下扩展第三种摘要长度，全零 IV 将无法提供分离。
 
-### Length extension
+### 长度扩展
 
-Not directly extendable, and the spec argues this explicitly in §5.1.1: the
-digest is `Trunc_h` of the **post-finalization** value `H_{l+1} = CF(H_l, Σ)`,
-so continuing a message requires the pre-finalization state `H_l` (and `H_{l-1}`
-for the two-step feedback) plus the running checksum `Σ`, none of which is
-published. `Z` also omits `λ` state bits. The spec is careful not to overclaim
-("this is a generic structural argument … it does not replace dedicated analysis
-of the compression function"), which is an accurate framing. Note that the 10*
-padding carries **no message-length field** (§3.1), so the usual MD
-length-strengthening is absent; the checksum block is what replaces it.
+不能直接扩展，规范在 §5.1.1 显式论证：摘要为**终结后**值 `H_{l+1} = CF(H_l, Σ)` 的 `Trunc_h`，因此继续消息需要终结前状态 `H_l`（两步反馈还需 `H_{l-1}`）与运行中校验和 `Σ`，这些均未发布。`Z` 还省略 `λ` 个状态位。规范谨慎避免过度声明（“这是通用结构论证……不能替代专门的压缩函数分析”），表述准确。注意 10* 填充**没有消息长度字段**（§3.1），因此缺少通常的 MD 长度强化，由校验和块替代。

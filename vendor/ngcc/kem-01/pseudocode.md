@@ -1,47 +1,40 @@
-# kem-01 Aigis-Enc+ — algorithm summary
+# kem-01 Aigis-Enc+：算法概述
 
-Structured-lattice KEM over power-of-two cyclotomic rings, hard problem: *asymmetric*
-RLWE (ARLWE) with semi-uniform (rounded) seeds — secret and error are drawn from
-*different* centred binomial distributions B_{η_s}, B_{η_e}. An IND-CPA PKE
-(Aigis-PKE+) with a 4-dimensional lattice plaintext encoding and modulus-switching
-compression is lifted to an IND-CCA KEM by the Fujisaki–Okamoto transform with
-implicit rejection.
+[English](pseudocode-en.md)
 
-Specification: `kem-01-spec.pdf` (61 physical pages, English), §3.1–3.3 (mathematical
-description) and §5.3–5.6 (Algorithms 3–20, the implementation-level pseudocode).
-The three built instances correspond to the spec's Aigis-Enc+-512/-1024/-2048.
+这是定义在二次幂分圆环上的结构化格 KEM，其困难问题是采用半均匀（舍入）种子的*非对称* RLWE（ARLWE）；秘密与误差分别从*不同*的中心二项分布 B_{η_s}、B_{η_e} 采样。IND-CPA 公钥加密方案 Aigis-PKE+ 使用 4 维格明文编码和模数切换压缩，再通过带隐式拒绝的 Fujisaki–Okamoto 变换提升为 IND-CCA KEM。
 
-## Parameters
+规范：`kem-01-spec.pdf`（61 个物理页面，英文），§3.1–3.3 为数学描述，§5.3–5.6 为算法 3–20，即实现层面的伪代码。三个构建实例对应规范中的 Aigis-Enc+-512/-1024/-2048。
 
-| parameter | Aigis-enc1 | Aigis-enc2 | Aigis-enc3 | meaning |
+## 参数
+
+| 参数 | Aigis-enc1 | Aigis-enc2 | Aigis-enc3 | 含义 |
 |---|---|---|---|---|
-| n | 512 | 1024 | 2048 | degree of R_q = Z_q[x]/(x^n+1) |
-| q | 3329 | 3329 | 3329 | modulus (shared, dimension-128 NTT) |
-| χ_α (secret) | B_5 | B_2 | B_2 | CBD for s, r |
-| χ_β (error) | B_6 | B_6 | B_3 | CBD for e, e1, e2 |
-| d_t | 10 | 10 | 10 | public-key compression bits |
-| d_u | 10 | 10 | 10 | ciphertext u compression bits |
-| d_v | 4 | 3 | 4 | ciphertext v compression bits |
-| κ' = κ/8 | 16 | 32 | 64 | message / shared-secret bytes |
-| k = n/ℓ | 4 | 4 | 4 | coefficients per plaintext bit (Pt2poly) |
-| dec. failure | 2^-145 | 2^-145 | 2^-157 | spec Table 1 |
-| claimed security | 130 C / 114 Q | 273 C / 240 Q | 572 C / 503 Q | bits, primal, Core-SVP (spec Table 2) |
+| n | 512 | 1024 | 2048 | R_q = Z_q[x]/(x^n+1) 的次数 |
+| q | 3329 | 3329 | 3329 | 模数（共用，128 维 NTT） |
+| χ_α（秘密） | B_5 | B_2 | B_2 | s、r 的 CBD |
+| χ_β（误差） | B_6 | B_6 | B_3 | e、e1、e2 的 CBD |
+| d_t | 10 | 10 | 10 | 公钥压缩位数 |
+| d_u | 10 | 10 | 10 | 密文 u 的压缩位数 |
+| d_v | 4 | 3 | 4 | 密文 v 的压缩位数 |
+| κ' = κ/8 | 16 | 32 | 64 | 消息 / 共享秘密字节数 |
+| k = n/ℓ | 4 | 4 | 4 | 每个明文比特对应的系数数（Pt2poly） |
+| 解密失败率 | 2^-145 | 2^-145 | 2^-157 | 规范表 1 |
+| 声称的安全性 | 130 C / 114 Q | 273 C / 240 Q | 572 C / 503 Q | 比特，原始攻击，Core-SVP（规范表 2） |
 
-Sizes (bytes), specification vs the built reference library:
+尺寸（字节）：规范与构建出的参考库对照：
 
-| instance | pk spec | pk impl | sk spec | sk impl | ct spec | ct impl | ss spec | ss impl | match |
+| 实例 | pk 规范值 | pk 实现值 | sk 规范值 | sk 实现值 | ct 规范值 | ct 实现值 | ss 规范值 | ss 实现值 | 是否一致 |
 |---|---|---|---|---|---|---|---|---|---|
-| Aigis-enc1 | 656 | 656 | **16** (Table 1) / 1456 (Alg. 18) | 1456 | 896 | 896 | 16 | 16 | pk/ct/ss yes; sk see below |
-| Aigis-enc2 | 1312 | 1312 | **32** (Table 1) / 2912 (Alg. 18) | 2912 | 1664 | 1664 | 32 | 32 | " |
-| Aigis-enc3 | 2624 | 2624 | **64** (Table 1) / 5824 (Alg. 18) | 5824 | 3584 | 3584 | 64 | 64 | " |
+| Aigis-enc1 | 656 | 656 | **16**（表 1）/ 1456（算法 18） | 1456 | 896 | 896 | 16 | 16 | pk/ct/ss 一致；sk 见下文 |
+| Aigis-enc2 | 1312 | 1312 | **32**（表 1）/ 2912（算法 18） | 2912 | 1664 | 1664 | 32 | 32 | " |
+| Aigis-enc3 | 2624 | 2624 | **64**（表 1）/ 5824（算法 18） | 5824 | 3584 | 3584 | 64 | 64 | " |
 
-The spec's own Table 1 `|sk|` column (16/32/64) is internally inconsistent with the
-spec's Algorithm 18, whose secret key is `sk ∈ B^{3n/2 + 3κ' + n·d_t/8}` = 1456/2912/5824.
-The implementation follows Algorithm 18. See "Implementation vs specification" below.
+规范自身表 1 的 `|sk|` 列（16/32/64）与规范算法 18 内部不一致；后者的私钥为 `sk ∈ B^{3n/2 + 3κ' + n·d_t/8}` = 1456/2912/5824。实现遵循算法 18。见下文“实现与规范的对照”。
 
-## Pseudocode
+## 伪代码
 
-### Plaintext encoding (spec §3.1)
+### 明文编码（规范 §3.1）
 
 ```
 Pt2poly(M):                  # M in {0,1}^ℓ, ℓ = κ
@@ -57,7 +50,7 @@ Poly2Pt(w):                  # w in R_q
 # Lemma 1: correct whenever the accumulated error per residue class is < k(q-1)/4.
 ```
 
-### KeyGen (spec Algorithm 18, over Algorithm 14)
+### 密钥生成 KeyGen（规范算法 18，基于算法 14）
 
 ```
 Aigis-PKE+.KeyGen():                                     # Algorithm 14
@@ -79,7 +72,7 @@ Aigis-Enc+.KeyGen():                                     # Algorithm 18
   return (pk, sk)
 ```
 
-### Encaps (spec Algorithm 19, over Algorithm 15)
+### 封装 Encaps（规范算法 19，基于算法 15）
 
 ```
 Aigis-Enc+.Encap(pk):                                    # Algorithm 19
@@ -100,7 +93,7 @@ Aigis-PKE+.Enc_internal(pk, M, ρ'):                      # Algorithm 15
   return C := Encode_{d_u}(ū) || Encode_{d_v}(v̄)
 ```
 
-### Decaps (spec Algorithm 20, over Algorithm 17) — **the FO reject path**
+### 解封装 Decaps（规范算法 20，基于算法 17）：**FO 拒绝路径**
 
 ```
 Aigis-PKE+.Dec(sk', C):                                  # Algorithm 17
@@ -119,10 +112,9 @@ Aigis-Enc+.Decap(sk, c):                                 # Algorithm 20
   return K                                               # line 12
 ```
 
-§3.3 states the same rule in prose: *"If c′ = c, return K = K′, otherwise, return
-K = H3(s, c)."* Both K′ and H3(s,c) are κ′ bytes; H3 is XOF-128/256/512 per Table 3.
+§3.3 用文字表述了同一规则：*“若 c′ = c，则返回 K = K′；否则返回 K = H3(s, c)。”* K′ 和 H3(s,c) 均为 κ′ 字节；根据表 3，H3 为 XOF-128/256/512。
 
-### Hashes (spec §5.2, Table 3)
+### 哈希（规范 §5.2，表 3）
 
 ```
 Hash-d(M)   = Keccak[2d](M || 01,   d)      # d = 128, 256, 512
@@ -135,43 +127,21 @@ XOF-d(M, r) = Keccak[2d](M || 1111, r)      # d = 128, 256, 512
   -2048    XOF-128       XOF-512      Hash-512   Hash-1024   XOF-512(·,512)
 ```
 
-## Implementation vs specification
+## 实现与规范的对照
 
-Checked: `Implementations/Reference_Implementation/Aigis-Enc+-{I,II,III}` as wired by
-`kem-01/Makefile` (`-DPARAMS={1,2,3} -DUSE_NICCS_API`). `kem.c` = Algorithms 18–20;
-`owcpa.c` = Algorithms 14/15/17; `pack.c` = Encode/Decode/Compress/Decompress;
-`cbd.c` + `poly.c` = Algorithms 12–13; `gen_a.c` = Algorithm 11; `poly_frommsg` /
-`poly_tomsg` in `poly.c` = Pt2poly / Poly2Pt; `verify.c` = constant-time compare + cmov;
-`hashkdf.c` + `api.h` = the Table 3 instantiation. `kat_test/KEM_AlgorithmInstance.c`
-is a pass-through wrapper (lines 48/58/67).
+已检查：由 `kem-01/Makefile`（`-DPARAMS={1,2,3} -DUSE_NICCS_API`）接入的 `Implementations/Reference_Implementation/Aigis-Enc+-{I,II,III}`。`kem.c` 对应算法 18–20；`owcpa.c` 对应算法 14/15/17；`pack.c` 对应 Encode/Decode/Compress/Decompress；`cbd.c` + `poly.c` 对应算法 12–13；`gen_a.c` 对应算法 11；`poly.c` 中的 `poly_frommsg` / `poly_tomsg` 对应 Pt2poly / Poly2Pt；`verify.c` 对应常数时间比较 + cmov；`hashkdf.c` + `api.h` 对应表 3 的实例化。`kat_test/KEM_AlgorithmInstance.c` 是透传包装器（第 48/58/67 行）。
 
-Agreements:
-- All three `params.h` files are identical and hold all three parameter sets behind
-  `PARAMS`. Sampled constants agree with the table above: `PARAM_Q 3329`,
-  `PARAM_N 512/1024/2048`, `(ETA_S, ETA_E) = (5,6)/(2,6)/(2,3)`, `BITS_PK 10`,
-  `BITS_C1 10`, `BITS_C2 4/3/4`, `SEED_BYTES = MSG_BYTES = 16/32/64`. (6 constants
-  spot-checked per instance; NTT tables in `precomp.c` not verified.)
-- `SK_BYTES = POLYVEC_BYTES + PK_BYTES + SEED_BYTES + SEED_BYTES` (`params.h:70`)
-  is exactly Algorithm 18's `3n/2 + 3κ' + n·d_t/8`, and all pk/sk/ct/ss byte counts
-  match OBSERVED exactly.
-- `mkem_keygen` (`kem.c:11-21`) reproduces Algorithm 18 line by line, including the
-  fresh `randombytes` draw of the implicit-rejection seed z into
-  `sk[SK_BYTES-SEED_BYTES ..]` (`kem.c:18`).
-- `mkem_enc` (`kem.c:23-37`) reproduces Algorithm 19: `buf = M || H1(pk)`,
-  `Hash2(kr, buf, 2·SEED_BYTES)` = H2, `kr[0:κ']` = K, `kr[κ':2κ']` = coins.
-- `owcpa_keypair` derives `(noiseseed, publicseed) = H2(ξ)` from a single κ'-byte
-  draw, matching Algorithm 14 lines 1–2 (the two halves are used in the opposite
-  order to the spec's `(ρ, σ)` naming — cosmetic, type (c)).
-- Two byte-layout differences, type (c): `pack_pk`/`unpack_pk` (`pack.c:8-10,15-17`)
-  store the public key as `Encode_{d_t}(t̄) || ρ`, not `ρ || Encode_{d_t}(t̄)` as in
-  Algorithm 14 line 9; and for η = 3 `cbd3` (`cbd.c:49-57`) takes CBD_1 from the
-  first n/4 bytes of z and CBD_2 from the next n/2, whereas Algorithm 12 lines 11–12
-  take CBD_2 first.
+一致之处：
+- 三个 `params.h` 文件完全相同，均通过 `PARAMS` 选择三组参数。抽查常量与上表一致：`PARAM_Q 3329`、`PARAM_N 512/1024/2048`、`(ETA_S, ETA_E) = (5,6)/(2,6)/(2,3)`、`BITS_PK 10`、`BITS_C1 10`、`BITS_C2 4/3/4`、`SEED_BYTES = MSG_BYTES = 16/32/64`。（每个实例抽查 6 个常量；未验证 `precomp.c` 中的 NTT 表。）
+- `SK_BYTES = POLYVEC_BYTES + PK_BYTES + SEED_BYTES + SEED_BYTES`（`params.h:70`）恰好等于算法 18 的 `3n/2 + 3κ' + n·d_t/8`，所有 pk/sk/ct/ss 字节数均与 OBSERVED 完全一致。
+- `mkem_keygen`（`kem.c:11-21`）逐行实现算法 18，包括通过新的 `randombytes` 调用将隐式拒绝种子 z 采样到 `sk[SK_BYTES-SEED_BYTES ..]`（`kem.c:18`）。
+- `mkem_enc`（`kem.c:23-37`）实现算法 19：`buf = M || H1(pk)`、`Hash2(kr, buf, 2·SEED_BYTES)` = H2、`kr[0:κ']` = K、`kr[κ':2κ']` = 随机币。
+- `owcpa_keypair` 从一次 κ' 字节采样中派生 `(noiseseed, publicseed) = H2(ξ)`，对应算法 14 第 1–2 行（两半的使用顺序与规范的 `(ρ, σ)` 命名相反，属于表面差异，类型 (c)）。
+- 两处字节布局差异，类型 (c)：`pack_pk`/`unpack_pk`（`pack.c:8-10,15-17`）将公钥存为 `Encode_{d_t}(t̄) || ρ`，而非算法 14 第 9 行的 `ρ || Encode_{d_t}(t̄)`；对于 η = 3，`cbd3`（`cbd.c:49-57`）从 z 的前 n/4 字节取得 CBD_1，从其后 n/2 字节取得 CBD_2，而算法 12 第 11–12 行先取 CBD_2。
 
-### Discrepancy 1 — **the implicit-rejection branch of Decaps is dead code** (real deviation, critical)
+### 差异 1：**解封装的隐式拒绝分支是死代码**（实质偏差，严重）
 
-`Implementations/Reference_Implementation/Aigis-Enc+-I/kem.c:55-83` (identical in
-`-II` and `-III`):
+`Implementations/Reference_Implementation/Aigis-Enc+-I/kem.c:55-83`（`-II` 和 `-III` 中相同）：
 
 ```c
 70   Hash2(kr, buf, 2*SEED_BYTES);                  /* (K',rho'') = H2(M' || h)   -- Alg.20 line 6 */
@@ -186,73 +156,35 @@ Agreements:
 82   return 0;
 ```
 
-Mapping this against Algorithm 20:
+与算法 20 的对应关系：
 
-| Alg. 20 step | implementation | status |
+| 算法 20 步骤 | 实现 | 状态 |
 |---|---|---|
-| 5 `M' := PKE.Dec(sk',c)` | `owcpa_dec(buf, ct, sk)` (`kem.c:65`) | present |
-| 6 `(K',ρ'') := H2(M'‖h)` | `kem.c:67-70` | present |
-| 7 `c' := Enc(pk,M';ρ'')` | `kem.c:72` | present |
-| 8 `K := H3(s, c)` | `kem.c:76-78`, into `buf2` | present but never reaches the output |
-| 9-11 `if c'=c then K := K'` | `kem.c:74,80` — `cmov` target is `buf`, not `ss` | **omitted / mis-targeted** |
-| 12 `return K` | `ss` was already fixed to `K'` at `kem.c:71` | **wrong on failure** |
+| 5 `M' := PKE.Dec(sk',c)` | `owcpa_dec(buf, ct, sk)` (`kem.c:65`) | 已实现 |
+| 6 `(K',ρ'') := H2(M'‖h)` | `kem.c:67-70` | 已实现 |
+| 7 `c' := Enc(pk,M';ρ'')` | `kem.c:72` | 已实现 |
+| 8 `K := H3(s, c)` | `kem.c:76-78`，写入 `buf2` | 已实现，但从未到达输出 |
+| 9-11 `if c'=c then K := K'` | `kem.c:74,80`：`cmov` 的目标是 `buf`，而非 `ss` | **遗漏 / 目标错误** |
+| 12 `return K` | `ss` 在 `kem.c:71` 已固定为 `K'` | **失败时结果错误** |
 
-The re-encryption comparison at line 74 is computed correctly and in constant time,
-but its result is never applied to the output. `ss` is committed to `K'` at line 71,
-*before* the check; the conditional move at line 80 overwrites `buf` (the recovered
-message, dead after line 72) instead of `ss`; `fail` is then zeroed at line 81 and the
-function unconditionally returns 0. Decapsulation therefore always returns
-`K' = H2(M'‖H1(pk))[0:κ']` and never `H3(s,c)`. The FO transform degenerates to a
-plain "decrypt-then-hash", i.e. the scheme is reduced to IND-CPA and admits the
-standard chosen-ciphertext key-recovery attacks the FO transform exists to prevent.
-This is the confirmed finding `KEM-FO-REENC-FAILPATH` / LH-KEM-01-001..003 in
-`security_findings.md`: an exhaustive sweep of Aigis-enc1 found 5632 of 7168
-single-bit ciphertext flips returning the *identical* shared secret, and it is
-reproduced at levels 2 and 3. All three submitted parameter sets are affected.
+第 74 行的重新加密比较计算正确且为常数时间，但其结果从未用于输出。第 71 行在检查*之前*就将 `ss` 固定为 `K'`；第 80 行的条件移动覆盖的是 `buf`（恢复出的消息，在第 72 行之后已不再使用），而非 `ss`；随后第 81 行将 `fail` 清零，函数无条件返回 0。因此，解封装始终返回 `K' = H2(M'‖H1(pk))[0:κ']`，从不返回 `H3(s,c)`。FO 变换退化为简单的“先解密再哈希”，方案降为 IND-CPA，并允许 FO 变换本应防止的标准选择密文密钥恢复攻击。这对应 `security_findings.md` 中已确认的问题 `KEM-FO-REENC-FAILPATH` / LH-KEM-01-001..003：对 Aigis-enc1 的穷举扫描发现，7168 次密文单比特翻转中有 5632 次返回*相同*共享秘密；等级 2 和 3 也复现了这一现象。提交的全部三组参数均受影响。
 
-The minimal spec-conforming fix is to delete line 71 and make line 80 read
-`cmov(ss, buf2, SEED_BYTES, fail)` after `memcpy(ss, kr, SEED_BYTES)` — i.e. select
-into the output, not into a scratch buffer.
+符合规范的最小修复是删除第 71 行，在 `memcpy(ss, kr, SEED_BYTES)` 之后令第 80 行执行 `cmov(ss, buf2, SEED_BYTES, fail)`，即将选择结果写入输出，而非临时缓冲区。
 
-### Discrepancy 2 — out-of-bounds read of the rejection seed (real deviation, independent of 1)
+### 差异 2：拒绝种子的越界读取（实质偏差，独立于差异 1）
 
-`kem.c:76` reads the implicit-rejection seed z from `sk - SEED_BYTES`, i.e. SEED_BYTES
-*before* the start of the caller's secret-key buffer. `mkem_keygen` stores z at
-`sk + SK_BYTES - SEED_BYTES` (`kem.c:18`), so the correct source is
-`sk + SK_BYTES - SEED_BYTES`. As written the "fallback" key is derived from
-uninitialised/foreign heap memory. Because of Discrepancy 1 this value is discarded,
-so the defect is currently unobservable — but any fix to Discrepancy 1 alone would
-leave a key derived from out-of-bounds memory, and the read itself is undefined
-behaviour today. Filed as kem-01-2 in `report.md`.
+`kem.c:76` 从 `sk - SEED_BYTES` 读取隐式拒绝种子 z，即从调用方私钥缓冲区起点*之前* SEED_BYTES 字节的位置读取。`mkem_keygen` 将 z 存于 `sk + SK_BYTES - SEED_BYTES`（`kem.c:18`），所以正确源地址是 `sk + SK_BYTES - SEED_BYTES`。当前代码的“回退”密钥派生自未初始化或其他对象的堆内存。由于差异 1，该值被丢弃，所以此缺陷目前不可观测；但仅修复差异 1 仍会留下从越界内存派生的密钥，而读取本身当前就是未定义行为。已在 `report.md` 中登记为 kem-01-2。
 
-### Discrepancy 3 — spec-internal size inconsistency (spec ambiguity / typo)
+### 差异 3：规范内部的尺寸不一致（规范歧义 / 笔误）
 
-Spec Table 1 (§4) lists `|sk|` = 16/32/64 bytes, which is a duplicate of the `|ss|`
-column and cannot hold `Encode_12(ŝ)` (3n/2 bytes) let alone `pk‖H1(pk)‖s`.
-Algorithm 18 gives `sk ∈ B^{3n/2+3κ'+n·d_t/8}` = 1456/2912/5824, which is what
-`params.h:70` implements and what OBSERVED reports. Table 1 is a documentation error,
-not an implementation deviation. (Two further cosmetic spec slips: Algorithms 19/20
-declare `K ∈ B^32` in the header while line 8 and Table 3 give `K ∈ B^{κ'}`; and
-Algorithm 19 line 4 / Algorithm 20 line 7 write `Aigis-Enc+.Enc_internal` where
-`Aigis-PKE+.Enc_internal` is meant.)
+规范表 1（§4）列出 `|sk|` = 16/32/64 字节，重复了 `|ss|` 列，无法容纳 `Encode_12(ŝ)`（3n/2 字节），更无法容纳 `pk‖H1(pk)‖s`。算法 18 给出 `sk ∈ B^{3n/2+3κ'+n·d_t/8}` = 1456/2912/5824，与 `params.h:70` 的实现和 OBSERVED 的记录一致。表 1 是文档错误，并非实现偏差。（另有两处表面性规范笔误：算法 19/20 在头部声明 `K ∈ B^32`，而第 8 行和表 3 给出 `K ∈ B^{κ'}`；算法 19 第 4 行 / 算法 20 第 7 行写作 `Aigis-Enc+.Enc_internal`，实际应为 `Aigis-PKE+.Enc_internal`。）
 
-### Discrepancy 4 — symmetric primitives are not the Table 3 Keccak ones (deliberate substitution)
+### 差异 4：对称原语并非表 3 的 Keccak 原语（有意替换）
 
-`kem-01/Makefile` builds with `-DUSE_NICCS_API`, which routes `hashkdf.c` away from
-SHA-3/SHAKE onto the competition-harness primitives: `hash128 -> pseudoXOF`, `hash256 -> sm3hash`,
-`hash512/1024 -> pseudohash`, `kdf128/256/512 -> pseudoXOF`
-(`hashkdf.c:7-88`). This is a build-harness substitution of the whole symmetric layer
-rather than a scheme bug, but it means the built library does not realise the H1/H2/H3
-instantiation of spec Table 3, and the shipped `fips202.c` is unused on this path.
-Type (c), flagged for completeness.
+`kem-01/Makefile` 使用 `-DUSE_NICCS_API` 构建，使 `hashkdf.c` 从 SHA-3/SHAKE 转向竞赛测试框架原语：`hash128 -> pseudoXOF`、`hash256 -> sm3hash`、`hash512/1024 -> pseudohash`、`kdf128/256/512 -> pseudoXOF`（`hashkdf.c:7-88`）。这是构建测试框架对整个对称层的替换，而非方案缺陷；但构建库因此未实现规范表 3 的 H1/H2/H3 实例化，随附的 `fips202.c` 在该路径上未使用。属于类型 (c)，为完整性予以标记。
 
-### Not verified
+### 未验证的内容
 
-- The `poly_frommsg`/`poly_tomsg` sign convention: `owcpa_enc` computes
-  `v := t̂r + e2 - k` and `owcpa_dec` computes `mp := ŝ·u - v` (i.e. `-z` relative to
-  Algorithm 17). The two are internally consistent and KATs pass (3/3 per
-  `security_findings.md`), but the equivalence to Lemma 1's decoding rule was not
-  re-derived.
-- `precomp.c` NTT/zeta tables and the partial (dimension-128) NTT of Algorithms 1–2.
-- The decryption-failure bound of §3.2 and the Table 2 Core-SVP/MATZOV estimates were
-  not independently recomputed.
+- `poly_frommsg`/`poly_tomsg` 的符号约定：`owcpa_enc` 计算 `v := t̂r + e2 - k`，`owcpa_dec` 计算 `mp := ŝ·u - v`（即相对于算法 17 的 `-z`）。二者内部一致，且 KAT 通过（根据 `security_findings.md` 为 3/3），但未重新推导其与引理 1 解码规则的等价性。
+- `precomp.c` 的 NTT/zeta 表，以及算法 1–2 的部分 NTT（128 维）。
+- 未独立重算 §3.2 的解密失败界和表 2 的 Core-SVP/MATZOV 估计。

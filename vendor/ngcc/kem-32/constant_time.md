@@ -1,13 +1,15 @@
-# Constant-time review — kem-32 QCTM
+# 常数时间审查：kem-32 QCTM
 
-Scope: representative reference instance `Implementations/Reference_Implementation/QCTM128/kem.c`; other levels, optimized copies and compiled machine code are not certified by this source review.
+[English](constant_time-en.md)
 
-Secret-bearing values: private decapsulation key, recovered message/error state, rejection secret and shared secret. Public values: public key, ciphertext and encoded lengths. A decoder result is not automatically public merely because its ciphertext input is public.
+范围：代表性参考实例 `Implementations/Reference_Implementation/QCTM128/kem.c`；本次源码审查未认证其他级别、优化副本或编译后的机器码。
 
-- Source trace: `Implementations/Reference_Implementation/QCTM128/kem.c:673` — The secret-key Goppa decoder returns a success bit that selects either decoded error or fallback vector through a branch at lines 673–679; the two paths execute different work.
-- Branches, indexed accesses and division/remainder: this first pass classifies only the traced operand above, with one addition in encapsulation. `encrypt_nied` (same file, lines 426–440) branches on whether each secret error position is below `SYSTEMATIC_QC_ROWS`, doing one XOR in that case and a loop over all `CODIMENSION` rows otherwise, and the duplicate check in `m2e.c:39-45` indexes `seen[]` by error position. Public-seed rejection and fixed-divisor arithmetic are not treated as leaks; absence of other leaks has not been proved.
+秘密相关值：解封装私钥、恢复的消息/错误状态、拒绝秘密和共享秘密。公开值：公钥、密文和编码长度。解码器结果是否公开，需要独立判断；密文输入公开并不意味着解码结果也公开。
 
-Assessment: Source-confirmed secret-dependent validity branch; candidate side-channel report requires a controlled differential decapsulation witness.
+- 源码追踪：`Implementations/Reference_Implementation/QCTM128/kem.c:673`： 使用秘密密钥的 Goppa 解码器返回成功位；第 673–679 行的分支据此选择解码错误向量或回退向量，两条路径执行不同的工作。
 
-Reproduction is source/dataflow inspection at the cited location. A remote timing claim needs repeated same-public-input tests with changed secret state and an independent public-value control.
+- 分支、索引访问及除法/取余：此次初查对上文追踪的操作数分类，并补充一项封装路径。`encrypt_nied`（同文件，第 426–440 行）根据每个秘密错误位置是否小于 `SYSTEMATIC_QC_ROWS` 分支；满足时执行一次异或，否则遍历全部 `CODIMENSION` 行；`m2e.c:39-45` 的重复检查还使用错误位置索引 `seen[]`。公开种子的拒绝采样和固定除数运算不列为泄漏；其他泄漏是否不存在尚未得到证明。
 
+评估：源码证实存在依赖秘密的有效性分支；形成候选侧信道报告仍需要受控的差分解封装证据程序。
+
+复现方式是在引用位置检查源码及数据流。远程计时结论需要重复测试：保持公开输入相同，改变秘密状态，并设置独立的公开值对照组。

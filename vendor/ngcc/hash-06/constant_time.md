@@ -1,10 +1,11 @@
-# Constant-time audit — hash-06
+# 常数时间审计：hash-06
 
-Scope: archived reference implementation, fixed digest parameters and fixed message length. Message contents and intermediate state are secret; length-dependent block count is documented but not treated as a candidate-specific vulnerability. All trees were checked on 2026-11-17. The reference (GCC and Clang 21 at `-O0` to `-O3` and `-Os`), the x86 assembly and the ARM builds are clean under Valgrind with the message marked undefined. The AVX-512 code, which Valgrind cannot run, was read: every conditional depends on lengths only. There are no lookup tables. Microarchitectural measurements remain outside this pass.
+[English](constant_time-en.md)
 
-Reference entry: `Cuishen/Implementations/Reference_Implementation/Cuishen-1024/CryptHash_Cuishen-1024.c:358`.
+范围：已归档的参考实现，固定摘要参数和固定消息长度。消息内容与中间状态视为秘密；依赖长度的分组数量已记录，但不作为候选特有漏洞。2026-11-17 检查了所有实现目录。将消息标记为未定义后，参考实现（GCC 和 Clang 21，`-O0` 至 `-O3` 及 `-Os`）、x86 汇编和 ARM 构建在 Valgrind 下均无相关告警。Valgrind 无法运行的 AVX-512 代码经过阅读：每个条件仅依赖长度。不存在查找表。本轮不包含微架构测量。
 
-A fixed-length source pass found no direct secret-dependent branch, table index, or variable-latency divide/remainder in the representative core. Public-parameter and message-length dispatch remains; this is a static review, not a proof of constant time across compilers or architectures.
+参考入口：`Cuishen/Implementations/Reference_Implementation/Cuishen-1024/CryptHash_Cuishen-1024.c:358`。
 
-Status: no issue confirmed in static pass. See the cited source lines; do not infer a full key-recovery or forgery attack from this result alone.
+在固定长度的源码检查中，所选代表性核心未发现直接依赖秘密的分支、表索引或可变延迟的除法/取余。仍有基于公开参数和消息长度的分派；此为静态审查，不能证明跨编译器或架构的常数时间性质。
 
+状态：静态检查未确认问题。参见所引源码行；仅凭这一结果不能推断完整的密钥恢复或伪造攻击。

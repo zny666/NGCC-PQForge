@@ -1,48 +1,41 @@
-# hash-05 uHash — algorithm summary
+# hash-05 uHash 算法概述
 
-Block-cipher-based wide-pipe hash: a *Counter-bDM* (b-fold Davies–Meyer with
-branch counters) compression function built on **uBlock-1024** (256-bit block,
-1024-bit key, 52 rounds), iterated Merkle–Damgård-style with a tweaked final
-call for domain separation. The chaining value is the full digest width
-(bn = h bits), so the design is "wide pipe with no truncation": the digest is
-the whole final state. Security is proved in the ideal-cipher model.
+[English](pseudocode-en.md)
 
-Specification: `hash-05-spec.pdf` (39 pages), §1.2 "Algorithm Specification"
-(Algorithm 1, Tables 2–7), §2.2 padding rationale, §3.1 security claims.
-English-language spec.
+基于分组密码的宽管道哈希：采用以 **uBlock-1024**（256 位分组、1024 位密钥、52 轮）构造的 *Counter-bDM*（带分支计数器的 b 重 Davies–Meyer）压缩函数，按 Merkle–Damgård 风格迭代，并通过对最后一次调用进行微调实现域分离。链接值宽度等于完整摘要宽度（bn = h 位），因此该设计是“不截断的宽管道”：摘要就是整个最终状态。安全性在理想密码模型中得到证明。
 
-## Parameters
+规范：`hash-05-spec.pdf`（39 页），§1.2“算法规范”（算法 1，表 2–7）、§2.2 填充设计理由、§3.1 安全性声明。规范为英文。
 
-| parameter | uHash-512 | uHash-768 | uHash-1024 | meaning |
+## 参数
+
+| 参数 | uHash-512 | uHash-768 | uHash-1024 | 含义 |
 |---|---|---|---|---|
-| h = bn | 512 | 768 | 1024 | digest length = chaining-value width (spec Table 2) |
-| n | 256 | 256 | 256 | uBlock-1024 block size |
-| b | 2 | 3 | 4 | parallel branches (E-calls) per chunk |
-| a = 5 − b | 3 | 2 | 1 | n-bit blocks per message chunk |
-| rate (an) | 768 bits | 512 bits | 256 bits | message bits absorbed per iteration |
-| "capacity" | n/a (wide pipe, bn-bit chaining, no truncation) | | | |
-| key length of E | 1024 | 1024 | 1024 | (b−1)·n chaining bits ‖ a·n message bits |
-| rounds of E | 52 | 52 | 52 | uBlock-1024 (spec §1.2.7) |
-| throughput a/b | 3/2 | 2/3 | 1/4 | spec Table 8 |
-| claimed collision | 256 | 384 | 512 | h/2 bits (spec Table 9) |
-| claimed (2nd-)preimage | 512 | 768 | 1024 | h bits (spec Table 9) |
-| claimed indistinguishability | 256 | 384 | 512 | spec Table 9 |
+| h = bn | 512 | 768 | 1024 | 摘要长度 = 链接值宽度（规范表 2） |
+| n | 256 | 256 | 256 | uBlock-1024 分组大小 |
+| b | 2 | 3 | 4 | 每个消息块的并行分支数（E 调用数） |
+| a = 5 − b | 3 | 2 | 1 | 每个消息块包含的 n 位分组数 |
+| 速率（an） | 768 位 | 512 位 | 256 位 | 每次迭代吸收的消息位数 |
+| “容量” | 不适用（宽管道，bn 位链接值，不截断） | | | |
+| E 的密钥长度 | 1024 | 1024 | 1024 | (b−1)·n 位链接值 ‖ a·n 位消息 |
+| E 的轮数 | 52 | 52 | 52 | uBlock-1024（规范 §1.2.7） |
+| 吞吐率 a/b | 3/2 | 2/3 | 1/4 | 规范表 8 |
+| 声称的碰撞安全性 | 256 | 384 | 512 | h/2 位（规范表 9） |
+| 声称的（第二）原像安全性 | 512 | 768 | 1024 | h 位（规范表 9） |
+| 声称的不可区分性 | 256 | 384 | 512 | 规范表 9 |
 
-Digest sizes, specification vs the built reference library:
+摘要大小，规范与已构建参考库的对比：
 
-| instance | digest spec (bits) | digest impl (bits/bytes) | match |
+| 实例 | 规范摘要（位） | 实现摘要（位/字节） | 是否一致 |
 |---|---|---|---|
-| uHash-512 | 512 | 512 / 64 | yes |
-| uHash-768 | 768 | 768 / 96 | yes |
-| uHash-1024 | 1024 | 1024 / 128 | yes |
+| uHash-512 | 512 | 512 / 64 | 是 |
+| uHash-768 | 768 | 768 / 96 | 是 |
+| uHash-1024 | 1024 | 1024 / 128 | 是 |
 
-Digest length is **fixed per instance**; there is no XOF/variable-length mode.
-`CryptHash()` dispatches on `digest_len_bits ∈ {512,768,1024}` and every
-instance contains all three code paths.
+摘要长度**在每个实例中固定**；没有 XOF/可变长度模式。`CryptHash()` 根据 `digest_len_bits ∈ {512,768,1024}` 分派，每个实例均包含全部三条代码路径。
 
-## Pseudocode
+## 伪代码
 
-### Padding and splitting (spec §1.2.1–§1.2.2)
+### 填充与划分（规范 §1.2.1–§1.2.2）
 
 ```
 padding(M, an):                       # bit-level, no length encoding
@@ -52,11 +45,9 @@ padding(M, an):                       # bit-level, no length encoding
     return M1 || M2 || ... || Ml      # each Mi is an bits
 ```
 
-Domain separation comes **only** from the tweaked final iteration (below);
-the padding carries no length field and no digest-length/variant byte (the
-IV encodes bn instead).
+域分离**仅**来自经微调的最后一次迭代（见下文）；填充不携带长度字段，也不含摘要长度/变体字节（改由 IV 编码 bn）。
 
-### Hash (spec Algorithm 1)
+### Hash（规范算法 1）
 
 ```
 uHash-h(M):
@@ -81,11 +72,9 @@ uHash-h(M):
     return H = u_{l+1}^1 || ... || u_{l+1}^b              # h bits, no truncation
 ```
 
-`(j-1)` and `(j+15)` are XORed into the least-significant end (last byte) of
-the 256-bit plaintext and the 1024-bit key respectively. If l = 1, only the
-final iteration runs.
+`(j-1)` 和 `(j+15)` 分别异或到 256 位明文和 1024 位密钥的最低有效端（最后一个字节）。若 l = 1，则只运行最后一次迭代。
 
-### Underlying permutation: uBlock-1024 (spec §1.2.7)
+### 底层置换：uBlock-1024（规范 §1.2.7）
 
 ```
 uBlock-1024(X, RK^0..RK^51):
@@ -108,53 +97,35 @@ KeySchedule: K (1024 b) -> K0..K7 (128 b each); RK^0..RK^3 = K0||K1, K2||K3,
   each producing the next four round keys  -> 4 + 12*4 = 52 round keys.
 ```
 
-## Implementation vs specification
+## 实现与规范对比
 
-Source reviewed: `hash-05/src/uHash-{512,768,1024}/CryptHash_AlgorithmInstance.c`
-(identical 1112-line file in all three directories; only
-`CryptHash_AlgorithmInstance.h`'s `ALGORITHM_INSTANCE` / `DIGEST_BIT_LENGTH`
-differ). Line numbers below refer to that file. The file is ISO-8859/GBK
-encoded with CRLF.
+已审查源代码：`hash-05/src/uHash-{512,768,1024}/CryptHash_AlgorithmInstance.c`（三个目录中的 1112 行文件完全相同；仅 `CryptHash_AlgorithmInstance.h` 的 `ALGORITHM_INSTANCE` / `DIGEST_BIT_LENGTH` 不同）。下文行号指该文件。文件采用 ISO-8859/GBK 编码和 CRLF 换行。
 
-Agreements:
+一致项：
 
-- `#define ROUNDS 52`, `BlockSize 32` (256 bits), key buffer `4*BlockSize`
-  (1024 bits) — match spec §1.2.7.
-- S-box table (line 38) is exactly spec Table 4; three further tables at
-  lines 37/40/49 are the same S-box pre-OR'ed with 0x10/0x20/0x30 nibble tags.
-- Key schedule: `RK[0..3]` from the master key, then 12 update rounds → 52
-  round keys, matching §1.2.7.
-- IV constants `IV512_1/2`, `IV768_1/2/3`, `IV1024_1/2/3/4` (lines 75–85)
-  encode bn = 0x0200 / 0x0300 / 0x0400 in exactly the 64-bit positions the
-  spec's IV_1..IV_4 require.
-- Branch plaintext counters `u^1 XOR (j-1)`: implemented as
-  `P_j[BlockSize-1] ^= (j-1)` (lines 528, 723–725, 925–928) — matches.
-- Chunk sizes: a = 3 / 2 / 1 blocks of 32 bytes for the 512/768/1024
-  instances (lines 490, 650, and the 1024 analogue) — matches Table 2.
-- Feedback `XOR u_i^1` is implemented via the saved `FB` buffer — matches.
+- `#define ROUNDS 52`、`BlockSize 32`（256 位）、密钥缓冲区 `4*BlockSize`（1024 位），与规范 §1.2.7 一致。
+- S 盒表（第 38 行）与规范表 4 完全一致；第 37/40/49 行的另外三个表为相同 S 盒预先与 0x10/0x20/0x30 半字节标签进行或运算的结果。
+- 密钥调度：从主密钥得到 `RK[0..3]`，随后执行 12 轮更新 → 52 个轮密钥，与 §1.2.7 一致。
+- IV 常量 `IV512_1/2`, `IV768_1/2/3`, `IV1024_1/2/3/4`（第 75–85 行）在规范 IV_1..IV_4 要求的准确 64 位位置编码 bn = 0x0200 / 0x0300 / 0x0400。
+- 分支明文计数器 `u^1 XOR (j-1)` 实现为 `P_j[BlockSize-1] ^= (j-1)`（第 528、723–725、925–928 行），一致。
+- 消息块大小：512/768/1024 实例分别取 a = 3 / 2 / 1 个 32 字节分组（第 490、650 行及 1024 对应位置），与表 2 一致。
+- 反馈 `XOR u_i^1` 通过保存的 `FB` 缓冲区实现，一致。
 
-### Discrepancy 1 (real deviation, all instances): final-iteration key tweak is `j+14`, not `j+15`
+### 差异 1（真实偏离，全部实例）：最后一次迭代的密钥微调为 `j+14`，而非 `j+15`
 
-Spec §1.2.5 / Algorithm 1 line 14: `u_{l+1}^j = E_{K_l XOR (j+15)}(...)`, i.e.
-the branch keys are `K_l XOR 16, 17, ..., 15+b`.
+规范 §1.2.5 / 算法 1 第 14 行：`u_{l+1}^j = E_{K_l XOR (j+15)}(...)`，即分支密钥为 `K_l XOR 16, 17, ..., 15+b`。
 
-The implementation applies, cumulatively on the last key byte:
+实现在最后一个密钥字节上累积施加：
 
-- uHash-512 (lines 578, 586): `^0x0f` then `^0x1f` → keys `K XOR 15`, `K XOR 16`.
-- uHash-768 (lines 749, 761, 763): `^0xf`, `^0x1f`, `^0x1` → `K XOR 15, 16, 17`.
-- uHash-1024 (lines 962–969): `K^0x0f`, `K0^0x10`, `K1^0x11`, `K2^0x12` →
-  `K XOR 15, 16, 17, 18`.
+- uHash-512（第 578、586 行）：先 `^0x0f`，再 `^0x1f` → 密钥为 `K XOR 15`、`K XOR 16`。
+- uHash-768（第 749、761、763 行）：`^0xf`、`^0x1f`、`^0x1` → `K XOR 15, 16, 17`。
+- uHash-1024（第 962–969 行）：`K^0x0f`、`K0^0x10`、`K1^0x11`、`K2^0x12` → `K XOR 15, 16, 17, 18`。
 
-So every instance uses `K_l XOR (j+14)`. A spec-faithful implementation would
-produce different digests, and the shipped KATs encode the off-by-one. Impact
-is cosmetic for security (the tweaks are still non-zero and distinct, so
-CF' ≠ CF separation survives), but it is a plain spec/implementation
-mismatch and the specification, not the code, is what a second implementer
-will follow.
+因此，每个实例均使用 `K_l XOR (j+14)`。忠实于规范的实现会产生不同摘要，附带 KAT 则编码了这个差一错误。对安全性仅有表面影响（微调值仍然非零且互异，因而 CF' ≠ CF 的分离仍成立），但这是明确的规范/实现不一致；第二位实现者遵循的将是规范，而非代码。
 
-### Discrepancy 2 (real deviation): padding does not mask the partial final byte, and uses `+` instead of `|`
+### 差异 2（真实偏离）：填充未对末尾不完整字节施加掩码，且使用 `+` 而非 `|`
 
-`Padding()` lines 442–474:
+`Padding()` 第 442–474 行：
 
 ```c
 msg_len_bytes_col = msg_len_bits % 8;
@@ -162,57 +133,33 @@ if (msg_len_bytes_col == 0)  M[msg_len_bytes] = 0x80;
 else  M[msg_len_bytes] = msg[msg_len_bytes] + (1 << (7 - msg_len_bytes_col));
 ```
 
-Two faults in the `else` branch:
+`else` 分支存在两个问题：
 
-1. The whole caller byte `msg[msg_len_bytes]` is copied, so the
-   `8 - (msg_len_bits mod 8)` bits **after** the declared end of the message
-   are absorbed into the hash. The spec is unambiguous here — §1.2.1 and
-   §2.2 define padding on the *bitstring* M as `M || 1 || 0*`, and the
-   injectivity argument in §2.2 assumes exactly that — so this is an
-   **implementation** defect, not a spec ambiguity. This is the source of
-   the already-recorded `hash-unused-bits` finding for all three instances
-   (see `hash-05/security_findings.md`).
-2. `+` rather than `|`: if the stale bit at position `7 - col` is already 1,
-   the addition carries **into the declared message bits** (e.g. declared
-   length 1 bit, buffer byte `0xFF` → `0xFF + 0x40 = 0x3F` mod 256, flipping
-   the one declared bit). The digest is therefore not even a function of the
-   declared bits plus the tail; the tail can corrupt the message.
+1. 整个调用者字节 `msg[msg_len_bytes]` 被复制，因此声明消息末尾**之后**的 `8 - (msg_len_bits mod 8)` 位也被吸收进哈希。规范对此没有歧义：§1.2.1 和 §2.2 将*位串* M 的填充定义为 `M || 1 || 0*`，§2.2 的单射性论证也严格依赖这一点。因此这是**实现**缺陷，而非规范歧义。这是三个实例已记录的 `hash-unused-bits` 问题的来源（见 `hash-05/security_findings.md`）。
+2. 使用 `+` 而非 `|`：若位置 `7 - col` 上的残留位已经为 1，加法将向**声明的消息位内**进位（例如声明长度为 1 位、缓冲区字节为 `0xFF` → `0xFF + 0x40 = 0x3F` mod 256，会翻转唯一声明的位）。因此摘要甚至不是声明位与尾部的简单函数；尾部能够破坏消息。
 
-The source carries the authors' own comment at line 445–446:
+源代码在第 445–446 行含有作者自己的注释：
 `//***NOTE*** The correctness details of padding should be verified.`
 
-A conforming fix is
-`M[k] = (msg[k] & (0xFF << (8-col))) | (1 << (7-col));`.
+符合规范的修复为 `M[k] = (msg[k] & (0xFF << (8-col))) | (1 << (7-col));`。
 
-### Discrepancy 3 (real deviation): maximum message length far below the spec requirement
+### 差异 3（真实偏离）：最大消息长度远低于规范要求
 
-The spec's introduction states the algorithm "shall support a maximum message
-length of at least 2^64 − 1 bits" and the API takes
-`unsigned long long msg_len_bits`. But lines 450–453 / 492–494 truncate the
-chunk count through `int`:
+规范引言称算法“应支持至少 2^64 − 1 位的最大消息长度”，API 接收 `unsigned long long msg_len_bits`。但第 450–453 / 492–494 行通过 `int` 截断消息块计数：
 
 ```c
 row = (int)(msg_len_bits / AN_bits) + 1;
 actual_len_bytes = (int)(row / 8);
 ```
 
-For uHash-512 (`AN_bits = 6144`) this overflows around 2^31·6144 ≈ 2^43.6
-bits; `actual_len_bytes` is then a truncated/negative value passed to
-`malloc`. Messages beyond roughly 2^40 bits are mis-hashed or crash. Not
-reachable in the KAT battery, but it is a hard limit the spec does not have.
+对 uHash-512（`AN_bits = 6144`），约在 2^31·6144 ≈ 2^43.6 位时溢出；`actual_len_bytes` 随后以被截断/负数值传给 `malloc`。超过约 2^40 位的消息会被错误哈希或导致崩溃。KAT 测试集无法达到此范围，但这是规范中没有的硬性限制。
 
-### Minor observations
+### 次要观察
 
-- `CryptHash()` returns 0 ("success") when `digest_len_bits` is none of
-  512/768/1024 and leaves `digest` untouched — a silent-failure API path.
-- The three instance directories ship byte-identical `.c` files; the only
-  per-instance configuration is in the header. No `params.h`/`config.h`
-  exists, so the parameter spot-check above was done against the `#define`s
-  and initialised arrays in the single source file.
+- 当 `digest_len_bits` 不属于 512/768/1024 时，`CryptHash()` 返回 0（“成功”），且不修改 `digest`，形成无声失败的 API 路径。
+- 三个实例目录附带逐字节相同的 `.c` 文件；每实例配置仅位于头文件。不存在 `params.h`/`config.h`，因此上述参数抽查针对单个源文件中的 `#define` 和初始化数组进行。
 
-### Not verified
+### 未验证
 
-- Nibble permutation tables `PL`, `PR`, `f`, `g` and the 12 round constants
-  `RC_i` were not compared entry-by-entry against spec Tables 5–7.
-- The security proof of §3.2 was not reviewed; the claims in the parameter
-  table are the spec's own.
+- 未将半字节置换表 `PL`, `PR`, `f`, `g` 和 12 个轮常量 `RC_i` 与规范表 5–7 逐项比较。
+- 未审查 §3.2 的安全性证明；参数表中的声明来自规范本身。

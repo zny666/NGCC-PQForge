@@ -1,49 +1,43 @@
-# hash-06 Cuishen — algorithm summary
+# hash-06 Cuishen 算法概述
 
-Double-Block-Length (DBL) Merkle–Damgård hash in the style of Naito's scheme,
-built on a dedicated ARX block cipher **Octarx** (Octarx-256 / Octarx-512,
-both 64 rounds). MD strengthening is replaced by pure zero padding plus a
-128-bit *position counter* injected into every compression call; the
-finalization function encrypts the two constants `[2]_n`, `[3]_n` under a key
-made of the final state, the residual message block and the counter, which
-also kills length extension. Not a sponge.
+[English](pseudocode-en.md)
 
-Specification: `hash-06-spec.pdf` (28 pages), §3 (Algorithm 1, §3.1–§3.5) and
-§4 (Algorithms 2–5, Table 1), claims in §5.1 / Table 2. English-language spec.
+Naito 方案风格的双分组长度（DBL）Merkle–Damgård 哈希，基于专用 ARX 分组密码 **Octarx**（Octarx-256 / Octarx-512，均为 64 轮）。MD 强化被纯零填充及注入每次压缩调用的 128 位*位置计数器*替代；终结函数用最终状态、剩余消息块和计数器组成的密钥加密两个常量 `[2]_n`, `[3]_n`，这也消除了长度扩展。不是海绵结构。
 
-## Parameters
+规范：`hash-06-spec.pdf`（28 页），§3（算法 1，§3.1–§3.5）和 §4（算法 2–5，表 1），安全性声明位于 §5.1 / 表 2。规范为英文。
 
-| parameter | Cuishen-512 | Cuishen-768 | Cuishen-1024 | meaning |
+## 参数
+
+| 参数 | Cuishen-512 | Cuishen-768 | Cuishen-1024 | 含义 |
 |---|---|---|---|---|
-| t (digest) | 512 | 768 | 1024 | spec §3, Alg. 1 |
-| n (cipher block) | 256 | 512 | 512 | Octarx version |
-| internal state 2n | 512 | 1024 | 1024 | chaining `H = t‖b`, no capacity split |
-| B (rate) | 1024 | 1024 | 1024 | message bits per iteration (uniform) |
-| residual block m_final | 768 | 512 | 512 | absorbed by the finalization function |
-| k (cipher key) | 1408 | 1664 | 1664 | = 1024 msg + n chain + 128 counter |
-| rounds | 64 | 64 | 64 | Octarx, spec Table 1 |
-| w | 64 | 64 | 64 | word size |
-| Cnt | 128 bits | 128 | 128 | processed-message-bit counter |
-| truncation | none | 1024→768 (leftmost) | none | spec Alg. 1 line 21–23 |
-| claimed collision | 2^256 | 2^384 | 2^512 | spec Table 2 |
-| claimed preimage | 2^512 | 2^768 | 2^1024 | spec Table 2 |
-| claimed 2nd-preimage | 2^512 | 2^768 | 2^1024 | spec Table 2 |
-| claimed quantum coll. | 2^170 | 2^256 | 2^341 | §5.1.2 (BHT, t/3) |
+| t（摘要） | 512 | 768 | 1024 | 规范 §3，算法 1 |
+| n（密码分组） | 256 | 512 | 512 | Octarx 版本 |
+| 内部状态 2n | 512 | 1024 | 1024 | 链接值 `H = t‖b`，无容量划分 |
+| B（速率） | 1024 | 1024 | 1024 | 每次迭代的消息位数（统一） |
+| 剩余块 m_final | 768 | 512 | 512 | 由终结函数吸收 |
+| k（密码密钥） | 1408 | 1664 | 1664 | = 1024 位消息 + n 位链接值 + 128 位计数器 |
+| 轮数 | 64 | 64 | 64 | Octarx，规范表 1 |
+| w | 64 | 64 | 64 | 字大小 |
+| Cnt | 128 位 | 128 | 128 | 已处理消息位数计数器 |
+| 截断 | 无 | 1024→768（最左侧） | 无 | 规范算法 1 第 21–23 行 |
+| 声称的碰撞安全性 | 2^256 | 2^384 | 2^512 | 规范表 2 |
+| 声称的原像安全性 | 2^512 | 2^768 | 2^1024 | 规范表 2 |
+| 声称的第二原像安全性 | 2^512 | 2^768 | 2^1024 | 规范表 2 |
+| 声称的量子碰撞安全性 | 2^170 | 2^256 | 2^341 | §5.1.2（BHT，t/3） |
 
-Digest sizes, specification vs the built reference library:
+摘要大小，规范与已构建参考库的对比：
 
-| instance | digest spec (bits) | digest impl (bits/bytes) | match |
+| 实例 | 规范摘要（位） | 实现摘要（位/字节） | 是否一致 |
 |---|---|---|---|
-| Cuishen-512 | 512 | 512 / 64 | yes |
-| Cuishen-768 | 768 | 768 / 96 | yes |
-| Cuishen-1024 | 1024 | 1024 / 128 | yes |
+| Cuishen-512 | 512 | 512 / 64 | 是 |
+| Cuishen-768 | 768 | 768 / 96 | 是 |
+| Cuishen-1024 | 1024 | 1024 / 128 | 是 |
 
-Digest length is fixed per instance. An XOF mode is *mentioned* in §1 and
-§8.3 but is not specified and not implemented.
+摘要长度在每个实例中固定。§1 和 §8.3 *提及* XOF 模式，但未给出规范，也未实现。
 
-## Pseudocode
+## 伪代码
 
-### Padding (spec §3.1)
+### 填充（规范 §3.1）
 
 ```
 ZeroPadding(M, n):                     # pure zero padding, no 10*, no length field
@@ -54,12 +48,9 @@ ZeroPadding(M, n):                     # pure zero padding, no 10*, no length fi
     #      |m_final| = 768 (n=256) or 512 (n=512)
 ```
 
-Domain separation is provided by (i) the counter `Cnt` in every key, and
-(ii) the distinct constants `[2]_n`, `[3]_n` encrypted in finalization, which
-are plaintexts of an iteration call only if `t_{i-1}` is `[2]_n` or `[3]_n` (probability about 2^-n per block), so the separation is probabilistic, not structural; they are otherwise not plaintexts of an iteration call (those are `t_{i-1}` and
-`t_{i-1} XOR 1`).
+域分离来自 (i) 每个密钥中的计数器 `Cnt`，以及 (ii) 终结时加密的不同常量 `[2]_n`, `[3]_n`。仅当 `t_{i-1}` 为 `[2]_n` 或 `[3]_n` 时，它们才会成为迭代调用的明文（每个分组的概率约为 2^-n），因此这种分离是概率性的，而非结构性的；其他情况下它们不会成为迭代调用的明文（迭代明文为 `t_{i-1}` 和 `t_{i-1} XOR 1`）。
 
-### Hash (spec Algorithm 1)
+### Hash（规范算法 1）
 
 ```
 Cuishen-t(M):
@@ -78,7 +69,7 @@ Cuishen-t(M):
     return h
 ```
 
-### Compression function CF_DBL (spec §3.4)
+### 压缩函数 CF_DBL（规范 §3.4）
 
 ```
 CF_DBL(t_{i-1}, b_{i-1}, m_i, Cnt_i):
@@ -90,7 +81,7 @@ CF_DBL(t_{i-1}, b_{i-1}, m_i, Cnt_i):
     return t_i || b_i
 ```
 
-### Finalization g_DBL (spec §3.5)
+### 终结 g_DBL（规范 §3.5）
 
 ```
 g_DBL(H_N, m_final, Cnt_final):
@@ -100,7 +91,7 @@ g_DBL(H_N, m_final, Cnt_final):
     return Out1 || Out2
 ```
 
-### Octarx round function (spec Algorithms 2 and 3)
+### Octarx 轮函数（规范算法 2 和 3）
 
 ```
 Octarx-256, state (A,B,C,D), rk (w^a..w^d), 64 rounds:
@@ -131,98 +122,48 @@ Key schedule (Algs 4/5), K = M(16 w) || B(n/64 w) || Cnt(2 w), per round:
          injected only into the A-branch.
 ```
 
-## Implementation vs specification
+## 实现与规范对比
 
-Source reviewed: `hash-06/src/Cuishen-{512,768,1024}/CryptHash_Cuishen-<inst>.c`
-(400/410/410 lines; three separate, self-contained C99 files — the -768 and
--1024 files differ only in the IV constants and the final store width).
+已审查源代码：`hash-06/src/Cuishen-{512,768,1024}/CryptHash_Cuishen-<inst>.c`（400/410/410 行；三个独立、自包含的 C99 文件，-768 和 -1024 文件仅 IV 常量和最终存储宽度不同）。
 
-Verified agreements (line numbers from `CryptHash_Cuishen-512.c` unless noted):
+已验证的一致项（除另行注明外，行号来自 `CryptHash_Cuishen-512.c`）：
 
-- `ROUNDS = 64` (l.16) for both Octarx versions — matches Table 1.
-- Round function `round_function()` (ll. 215–228) is a literal transcription
-  of Algorithm 2, with rotations A/B/C/D = 7/31/56/20 (ll. 25–28). The
-  Octarx-512 version (`Cuishen-768` ll. 25–32, 224–248) uses 18/33/47/60 and
-  49/20/16/21 exactly as Algorithm 3.
-- Key schedule `key_schedule()` (ll. 160–212) reproduces Algorithm 4
-  word-for-word, including all message rotations
-  (MA..MH = 14,43,28,19,29,63,12,6), `BA = 27` (Octarx-512: 47) and the
-  counter update `c0'=c1, c1'=c0<<<2`. (b) Figure 9 (p. 13) rotates the other
-  word (`c0'=c1<<<2, c1'=c0`); that rule reproduces only the empty-message KAT.
-- Round-key derivation `m[0]^b[0]^cnt[0]`, `m[1]^b[1]^cnt[1]`, `m[8]^b[2]`,
-  `m[9]^b[3]` (ll. 178–181) matches Alg. 4 lines 19–20 including the fact
-  that the counter is *not* mixed into `w^c`, `w^d`.
-- Round constants `PI[64]` (ll. 51–73) are exactly the spec's π table; the
-  -768/-1024 files use the e-derived table.
-- Effective cipher key width: 20 words key + 2 words counter = 1408 bits for
-  Octarx-256, 24 + 2 = 1664 for Octarx-512 — matches Table 1. (The source
-  comment "1280 bits" at l. 22 counts only the part passed in the `key[]`
-  array; the counter is a separate argument.)
-- `CF_DBL`: `lsb_separate()` (ll. 252–256) gives `P1 = t`, `P2 = t XOR 1`
-  with the XOR landing on the big-endian least significant word — matches
-  `P2 = t_{i-1} XOR [1]_n`. Feed-forward `XOR P1 / XOR P2` present
-  (ll. 280–287).
-- `finalization()` (ll. 296–330) encrypts `make_const256(2)` and
-  `make_const256(3)` under key `t‖b‖m_final` + counter, with **no**
-  feed-forward — matches §3.5 eqs (4)–(5).
-- Cuishen-768 truncation is `store768_be()` over the first 12 of 16 output
-  words, i.e. the leftmost 768 bits — matches Alg. 1 line 22.
-- Counter semantics match §3.2: `(block+1)*1024` per iteration (l. 378),
-  `final_counter_bits = msg_len_bits` (l. 373), and 0 for the empty message.
-- **Partial-byte input is handled correctly.** `copy_partial_bits()`
-  (ll. 120–134) masks the final byte with `0xFF << (8 - tail_bits)` before
-  copying, so bits beyond `msg_len_bits` cannot influence the digest. This is
-  the correct behaviour that hash-05 and hash-10 lack, and it matches the
-  MSB-first partial-byte convention stated in the shipped ICCS `README`.
-- `CryptHash()` rejects `digest_len_bits != DIGEST_BIT_LENGTH` with `-1`
-  (l. 359) and rejects a NULL message with a non-zero length.
+- 两个 Octarx 版本均为 `ROUNDS = 64`（第 16 行），与表 1 一致。
+- 轮函数 `round_function()`（第 215–228 行）逐项转录算法 2，旋转量 A/B/C/D = 7/31/56/20（第 25–28 行）。Octarx-512 版本（`Cuishen-768` 第 25–32、224–248 行）采用 18/33/47/60 和 49/20/16/21，与算法 3 完全一致。
+- 密钥调度 `key_schedule()`（第 160–212 行）逐项复现算法 4，包括全部消息旋转量（MA..MH = 14,43,28,19,29,63,12,6）、`BA = 27`（Octarx-512：47）和计数器更新 `c0'=c1, c1'=c0<<<2`。(b) 图 9（第 13 页）旋转的是另一个字（`c0'=c1<<<2, c1'=c0`）；该规则只能复现空消息 KAT。
+- 轮密钥派生 `m[0]^b[0]^cnt[0]`, `m[1]^b[1]^cnt[1]`, `m[8]^b[2]`, `m[9]^b[3]`（第 178–181 行）与算法 4 第 19–20 行一致，包括计数器*不*混入 `w^c`, `w^d` 这一点。
+- 轮常量 `PI[64]`（第 51–73 行）与规范的 π 表完全一致；-768/-1024 文件使用由 e 派生的表。
+- 有效密码密钥宽度：Octarx-256 为 20 个密钥字 + 2 个计数器字 = 1408 位，Octarx-512 为 24 + 2 = 1664，与表 1 一致。（第 22 行源代码注释“1280 位”仅计算通过 `key[]` 数组传入的部分；计数器是单独的参数。）
+- `CF_DBL`：`lsb_separate()`（第 252–256 行）得到 `P1 = t`, `P2 = t XOR 1`，异或作用于大端最低有效字，与 `P2 = t_{i-1} XOR [1]_n` 一致。存在前馈 `XOR P1 / XOR P2`（第 280–287 行）。
+- `finalization()`（第 296–330 行）以 `t‖b‖m_final` + 计数器为密钥加密 `make_const256(2)` 和 `make_const256(3)`，**没有**前馈，与 §3.5 式 (4)–(5) 一致。
+- Cuishen-768 通过 `store768_be()` 存储 16 个输出字中的前 12 个，即最左侧 768 位，与算法 1 第 22 行一致。
+- 计数器语义与 §3.2 一致：每次迭代使用 `(block+1)*1024`（第 378 行），`final_counter_bits = msg_len_bits`（第 373 行），空消息使用 0。
+- **正确处理不完整字节输入。** `copy_partial_bits()`（第 120–134 行）在复制前用 `0xFF << (8 - tail_bits)` 对最后一个字节施加掩码，因此 `msg_len_bits` 以外的位无法影响摘要。这是 hash-05 和 hash-10 所缺少的正确行为，也与附带 ICCS `README` 规定的最高有效位优先的不完整字节约定一致。
+- `CryptHash()` 对 `digest_len_bits != DIGEST_BIT_LENGTH` 返回 `-1`（第 359 行），也拒绝非零长度的 NULL 消息。
 
-### Discrepancy 1 (spec error / ambiguity, implementation is the sane reading): `N = floor(l/1024)`
+### 差异 1（规范错误/歧义，实现采用合理解读）：`N = floor(l/1024)`
 
-Spec §3.1 and Alg. 1 line 6 say the number of full iteration blocks is
-`N = floor(l/1024)`. That is inconsistent with the padding rule whenever
-`l mod 1024 > 768` (n = 256) or `> 512` (n = 512): e.g. for `l = 1000` and
-n = 256 the rule gives `x = 792`, so `|M'| = 1792 = 1*1024 + 768` and one
-full block *must* be absorbed, yet `floor(1000/1024) = 0`. The correct count
-is `N = (l + x - |m_final|)/1024`.
+规范 §3.1 和算法 1 第 6 行称完整迭代块数为 `N = floor(l/1024)`。当 `l mod 1024 > 768`（n = 256）或 `> 512`（n = 512）时，这与填充规则不一致：例如 `l = 1000`、n = 256 时，规则得到 `x = 792`，故 `|M'| = 1792 = 1*1024 + 768`，*必须*吸收一个完整块，但 `floor(1000/1024) = 0`。正确计数为 `N = (l + x - |m_final|)/1024`。
 
-The implementation does the right thing: after absorbing
-`floor(l/1024)` complete blocks it compresses one extra zero-padded block when
-`rem_bits > 768` (l. 386; `> 512` in the -768/-1024 files at l. 399) and then
-uses an all-zero `m_final`. So this is a **specification defect**, not an
-implementation one: Alg. 1 cannot parse M′ at those lengths, so it defines no
-digest there.
+实现处理正确：吸收 `floor(l/1024)` 个完整块后，当 `rem_bits > 768`（第 386 行；-768/-1024 文件第 399 行为 `> 512`）时，压缩一个额外的零填充块，然后使用全零 `m_final`。因此这是**规范缺陷**，而非实现缺陷：算法 1 无法解析这些长度的 M′，因而没有在这些长度上定义摘要。
 
-### Discrepancy 2 (real deviation, all instances): the 128-bit counter is only 64 bits
+### 差异 2（真实偏离，全部实例）：128 位计数器实际只有 64 位
 
-`compress_one_block()` l. 271–272 and `finalization()` l. 310–311:
+`compress_one_block()` 第 271–272 行和 `finalization()` 第 310–311 行：
 
 ```c
 counter[0] = 0;
 counter[1] = (uint64_t)msg_bits_processed;
 ```
 
-The high half of the 128-bit `Cnt` is hard-wired to zero. §1 of the spec
-claims support for messages "up to 2^128 − 1 bits" and §2 defines `Cnt` as a
-128-bit counter; the implementation therefore caps the distinguishable
-message length at 2^64 − 1 bits. In practice the ICCS API only passes an
-`unsigned long long msg_len_bits`, so the defect is unreachable through the
-tested interface, but the stated 2^128-bit capability is not implemented and
-the counter word `c0` starts at a constant instead of a message-dependent
-value.
+128 位 `Cnt` 的高半部固定为零。规范 §1 声称支持“最多 2^128 − 1 位”的消息，§2 将 `Cnt` 定义为 128 位计数器；因此实现将可区分消息长度限制为 2^64 − 1 位。实际中 ICCS API 仅传入 `unsigned long long msg_len_bits`，故通过受测接口无法触发此缺陷，但声明的 2^128 位能力没有实现，且计数器字 `c0` 从常量开始，而非依赖消息的值。
 
-### Minor observations
+### 次要观察
 
-- No `params.h`/`config.h`; all constants are `enum`s and `static const`
-  arrays in the single instance `.c` file. The parameter spot-check above
-  covers rounds, all 13 rotation constants of each Octarx version, the 64
-  round constants, the key/word layout and the truncation width.
-- The IV words were verified only as plausible `frac(sqrt(p))·2^64` values
-  for the first Chen prime of each range (101 → `0x0cc4a61194f81760`,
-  149 → `0x34e0d42e61a33f99`); the remaining 36 words were not recomputed.
-- The indifferentiability, differential and MitM analyses of §5 were not
-  reviewed; the security numbers in the table above are the spec's own.
+- 无 `params.h`/`config.h`；所有常量均为单个实例 `.c` 文件中的 `enum` 和 `static const` 数组。上述参数抽查涵盖轮数、每个 Octarx 版本全部 13 个旋转常量、64 个轮常量、密钥/字布局和截断宽度。
+- 对 IV 字仅验证了它们可合理视为各范围首个陈氏素数的 `frac(sqrt(p))·2^64` 值（101 → `0x0cc4a61194f81760`，149 → `0x34e0d42e61a33f99`）；其余 36 个字未重新计算。
+- 未审查 §5 的不可区分性、差分和 MitM 分析；上表中的安全性数值来自规范本身。
 
-## Review of 2026-11-17
+## 2026-11-17 审查
 
-All 40 IV words and all round constants were regenerated from the stated rules and match. The §5.2.2 diffusion figures were confirmed structurally. The §5.2.1 differential figures for Cases 1, 2 and 4 are contradicted by probability-1 trails through 6 rounds of Octarx-256 and 5 rounds of Octarx-512; filed as `hash-06-1`. Algorithm 1's block count `N = ⌊ℓ/1024⌋` is wrong for the longest residues, where the code processes the extra block the padding needs. All implementation trees agree with the reference for every bit length from 0 to 4,400.
+根据给定规则重新生成了全部 40 个 IV 字和全部轮常量，均一致。结构性确认了 §5.2.2 的扩散数值。Octarx-256 的 6 轮和 Octarx-512 的 5 轮概率为 1 的路径，与 §5.2.1 中情形 1、2、4 的差分数值矛盾；已以 `hash-06-1` 提交。算法 1 的块数 `N = ⌊ℓ/1024⌋` 对最长剩余部分有误，而代码会处理填充所需的额外块。对于从 0 到 4,400 的每个位长，全部实现树均与参考实现一致。

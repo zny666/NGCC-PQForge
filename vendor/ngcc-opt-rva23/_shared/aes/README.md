@@ -1,5 +1,7 @@
 # _shared/aes — AES-128 CTR 内核（Scloud+ 及后续候选共用）
 
+[English](README-en.md)
+
 | 文件 | 路径 | 适用 |
 |---|---|---|
 | `hw_ctr.S` | `pqf_aes128_ctr_zero(counter_start, block_count, schedule, out)`：zvkned `vaesz.vs/vaesem.vs/vaesef.vs`，8 块/迭代（e32 m4），VLEN 无关 | 有可用 zvkned 的主机（K3 已验证批准编码可执行） |

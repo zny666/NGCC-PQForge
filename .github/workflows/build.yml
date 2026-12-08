@@ -5,8 +5,17 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Check documentation links and source fingerprints
+        run: |
+          python3 tools/check_documentation.py
+          python3 tools/update_documentation_hashes.py
+          python3 -m unittest discover -s tests -p 'test_documentation.py'
       - name: Check per-algorithm evidence size
         run: python3 tools/check_evidence_size.py
+      - name: Check overview matches adopted platform data
+        run: |
+          python3 tools/generate_benchmark_overview.py --check
+          python3 -m unittest discover -s tests -p 'test_benchmark_overview.py'
   native:
     strategy:
       matrix:

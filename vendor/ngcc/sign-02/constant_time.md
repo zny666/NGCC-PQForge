@@ -1,13 +1,15 @@
-# Constant-time review — 02 BiT
+# 常数时间审查：02 BiT
 
-Scope: reference implementation, representative instance only: `Implementations/Reference_Implementation/BiT-128/sign.c`. Other instances and optimized implementations have not been proven source-equivalent. This is a source-level triage, not a constant-time certification.
+[English](constant_time-en.md)
 
-Secret: signing-key polynomials/basis, per-signature masks and sampler state. Public: verification key, algorithm parameters, message and serialized signature.
+范围：参考实现，仅检查代表性实例 `Implementations/Reference_Implementation/BiT-128/sign.c`。其他实例和优化实现尚未证明源码等价。这是源码层面的初查，并非常数时间认证。
 
-- Branch/loop trace: `Implementations/Reference_Implementation/BiT-128/sign.c:154` — `check_reject_sample_z0z1` controls retry on a masked response derived from secret polynomials.
-- Branch/loop trace: `sample.c:141-171` and `197-227` — `reject_sample_coeffs` and `reject_sample_coeffs_sparse` branch per coefficient on `|z_j|` and on a comparison involving `|v_j|` (a coefficient of `s_0·c`, `e·c` or `c`), and squeeze the XOF only for coefficients outside the fast-accept range; `sample.c:246,271` stop at the first rejecting polynomial. `poly.c:26-29` (`rej_S1`, key generation) branches on and indexes `map_S1` with the 2-bit values that become secret coefficients.
-- Table lookups and division/remainder: this source triage does not certify their absence or constant-time compilation. Only the explicitly traced operands above are classified. Public lengths, fixed parameters and verifier checks are not findings.
+秘密数据：签名密钥多项式/基、每次签名的掩码及采样器状态。公开数据：验证密钥、算法参数、消息和序列化签名。
 
-Assessment: No new vulnerability report is promoted from this representative source triage. A compiler/architecture-specific timing and cache test is still needed before claiming constant-time behavior or exploitable leakage.
+- 分支/循环追踪：`Implementations/Reference_Implementation/BiT-128/sign.c:154`；`check_reject_sample_z0z1` 根据由秘密多项式派生的掩码响应控制重试。
+- 分支/循环追踪：`sample.c:141-171` 和 `197-227`；`reject_sample_coeffs` 与 `reject_sample_coeffs_sparse` 对每个系数按 `|z_j|` 及涉及 `|v_j|`（`s_0·c`、`e·c` 或 `c` 的系数）的比较进行分支，仅对快速接受范围之外的系数挤出 XOF 输出；`sample.c:246,271` 在首个被拒绝的多项式处停止。`poly.c:26-29` 的 `rej_S1`（密钥生成）根据将成为秘密系数的 2 位值进行分支，并以其索引 `map_S1`。
+- 查表与除法/取余：此次源码初查不能证明这些操作不存在，也不能证明编译结果为常数时间。这里只对上述明确追踪的操作数分类。公开长度、固定参数和验证器检查不列为问题。
 
-Recheck the cited source line and its caller before reusing this result. A timing claim requires controlled same-public-input tests with changed secret state and a public-value control.
+评估：此次代表性源码初查未形成新的漏洞报告。要确认常数时间行为或可利用的泄漏，仍需针对具体编译器和架构开展计时及缓存测试。
+
+复用此结果前，请重新检查引用的源码行及其调用者。计时结论需要受控测试：保持公开输入相同，改变秘密状态，并设置公开值对照组。

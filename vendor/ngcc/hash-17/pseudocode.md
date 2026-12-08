@@ -1,50 +1,41 @@
-# hash-17 MasterCube — algorithm summary
+# hash-17 MasterCube — 算法概述
 
-Sponge hash family whose inner function is a **transformation** (not a
-permutation): `Cube-f` is a ZIP construction — 9 rounds of the `Cube-p` round
-function XORed with 9 rounds of the *inverse* `Cube-p` round function applied to
-the same input. `Cube-p` is an **AndRX** design: the only nonlinearity is a
-6-round Feistel network (`MAndRX`) over 16-bit cells using AND + rotation + XOR;
-everything else (ShiftRows, MixRows, SwapRows, CrossMixs, MixColumns) is linear
-over GF(2). AndRX designs are the natural target for rotational-XOR and
-differential-linear cryptanalysis, so the round function is given in full below.
+[English](pseudocode-en.md)
 
-Specification: `hash-17-spec.pdf` (32 pages, English), Sect. 2.1–2.3,
-Algorithms 1–4, Appendix A (test vectors).
+该海绵哈希族的内部函数是**变换**（而非置换）：`Cube-f` 采用 ZIP 构造，将同一输入经过 `Cube-p` 轮函数的 9 轮运算与经过*逆* `Cube-p` 轮函数的 9 轮运算异或。`Cube-p` 是 **AndRX** 设计：唯一的非线性来自在 16 位单元上使用 AND + 旋转 + XOR 的 6 轮 Feistel 网络（`MAndRX`）；其余步骤（ShiftRows、MixRows、SwapRows、CrossMixs、MixColumns）均为 GF(2) 上的线性运算。AndRX 设计天然适合旋转异或和差分线性密码分析，因此下文完整给出轮函数。
 
-## Parameters
+规范：`hash-17-spec.pdf`（32 页，英文），第 2.1–2.3 节、算法 1–4、附录 A（测试向量）。
 
-| parameter | MasterCube-512 | MasterCube-768 | MasterCube-1024 | meaning |
+## 参数
+
+| 参数 | MasterCube-512 | MasterCube-768 | MasterCube-1024 | 含义 |
 |---|---|---|---|---|
-| state b | 1536 | 1536 | 1536 | 6 x 8 lanes x 32 bits = 12 rows x 8 cells x 16 bits |
-| rate r | 960 | 704 | 448 | Table 1 |
-| capacity c | 576 | 832 | 1088 | `c = d + 64`, Sect. 3.1 |
-| digest d | 512 | 768 | 1024 | Table 1 |
-| Cube-p rounds | 18 | 18 | 18 | Algorithm 3 (`for i = 0..17`) |
-| Cube-f branch rounds | 9 + 9 | 9 + 9 | 9 + 9 | Algorithm 4 |
-| squeeze blocks | 1 | 2 | 3 | `ceil(d/r)` |
-| max message | 2^64 - 1 bits | " | " | Sect. 2.3 |
-| claimed (2nd-)preimage | 512 | 768 | 1024 | Table 2 (uses `2^(c-1)`, the transformation bound) |
-| claimed collision | 256 | 384 | 512 | Table 2 |
+| 状态 b | 1536 | 1536 | 1536 | 6 x 8 通道 x 32 位 = 12 行 x 8 单元 x 16 位 |
+| 速率 r | 960 | 704 | 448 | 表 1 |
+| 容量 c | 576 | 832 | 1088 | `c = d + 64`，第 3.1 节 |
+| 摘要 d | 512 | 768 | 1024 | 表 1 |
+| Cube-p 轮数 | 18 | 18 | 18 | 算法 3（`for i = 0..17`） |
+| Cube-f 分支轮数 | 9 + 9 | 9 + 9 | 9 + 9 | 算法 4 |
+| 挤出块数 | 1 | 2 | 3 | `ceil(d/r)` |
+| 最大消息 | 2^64 - 1 位 | " | " | 第 2.3 节 |
+| 声称的（第二）原像强度 | 512 | 768 | 1024 | 表 2（采用变换界 `2^(c-1)`） |
+| 声称的碰撞强度 | 256 | 384 | 512 | 表 2 |
 
-Digest length, specification vs the built reference library
-(`OBSERVED/hash-17.txt`):
+摘要长度：规范与构建后的参考库对比（`OBSERVED/hash-17.txt`）：
 
-| instance | d spec | digest_bits impl | digest_bytes impl | match |
+| 实例 | 规范 d | 实现 digest_bits | 实现 digest_bytes | 是否一致 |
 |---|---|---|---|---|
-| MasterCube-512 | 512 | 512 | 64 | yes |
-| MasterCube-768 | 768 | 768 | 96 | yes |
-| MasterCube-1024 | 1024 | 1024 | 128 | yes |
+| MasterCube-512 | 512 | 512 | 64 | 是 |
+| MasterCube-768 | 768 | 768 | 96 | 是 |
+| MasterCube-1024 | 1024 | 1024 | 128 | 是 |
 
-No XOF instance; `CryptHash()` rejects a `digest_len_bits` other than its own.
+没有 XOF 实例；`CryptHash()` 拒绝与自身长度不同的 `digest_len_bits`。
 
-## Pseudocode
+## 伪代码
 
-State: 12 rows x 8 cells of 16 bits. Rows 0–5 are the slice `A0xy`, rows 6–11
-the slice `A1xy`; lane `(x,y)` is the 32-bit pair `(row[y][x], row[6+y][x])`.
-In the "sheet" view a column `x` is the 12 cells `v_0 .. v_11 = row[0..11][x]`.
+状态：12 行 x 8 个 16 位单元。第 0–5 行为切片 `A0xy`，第 6–11 行为切片 `A1xy`；通道 `(x,y)` 是 32 位二元组 `(row[y][x], row[6+y][x])`。在“片”视图中，列 `x` 为 12 个单元 `v_0 .. v_11 = row[0..11][x]`。
 
-### `MAndRX` — the AndRX layer (spec Sect. 2.1.1) — the only nonlinear step
+### `MAndRX` — AndRX 层（规范第 2.1.1 节）— 唯一的非线性步骤
 ```
 # one AndRX round on a 32-bit lane X = L ‖ R (L,R are 16-bit cells):
 #    L' = ((L >>> a) AND (L >>> b)) XOR (L >>> g) XOR R
@@ -56,7 +47,7 @@ In the "sheet" view a column `x` is the 12 cells `v_0 .. v_11 = row[0..11][x]`.
 #   round 1,3,5: L = A0 cell, R = A1 cell ;  round 2,4,6: swapped.
 ```
 
-### `Cube-p-r(A, RC)` — one Cube-p round (spec Algorithm 1)
+### `Cube-p-r(A, RC)` — 一轮 Cube-p（规范算法 1）
 ```
 A <- CrossMixs(A)    # per column x, to (v0,v2,v4,v6,v8,v10) and (v1,v3,..,v11):
                      #   M = circulant involution
@@ -78,24 +69,18 @@ A <- A XOR RC        # RC[i] = [0x243F^i, 0x6A88^i, 0x85A3^i, 0x08D3^i,
                      # XORed into the first row of A0xy only (frac(pi))
 return A
 ```
-`Cube-p-ir` (Algorithm 2) is intended to be the exact inverse, with the steps
-in reverse order. The published algorithm and the submitted implementation
-both fail that identity: `MixColumns` is not itself an involution across both
-slices, and the implementation retains an extra slice exchange after already
-reversing the nonlinear calls. See `hash-17-2`.
+`Cube-p-ir`（算法 2）旨在通过逆序执行步骤实现精确的逆函数。但公布的算法和提交的实现都不满足这一恒等关系：`MixColumns` 在两个切片上整体并非对合，而且实现在已经逆转非线性调用后仍保留额外的切片交换。参见 `hash-17-2`。
 
-### `Cube-f(A)` — the ZIP transformation (spec Algorithm 4)
+### `Cube-f(A)` — ZIP 变换（规范算法 4）
 ```
 A' <- A
 for i = 0..8:   A  <- Cube-p-r (A , RC[i])       # forward branch, RC[0..8]
 for i = 8..0:   A' <- Cube-p-ir(A', RC[i+9])     # inverse branch, RC[17..9]
 return A XOR A'
 ```
-(The spec's Algorithm 4 writes `RC[i]`, i = 0..8 ascending, for the inverse
-branch — see the discrepancy section; the line above is what the reference code
-and the spec's own test vectors do.)
+（规范算法 4 为逆分支写的是 `RC[i]`，i = 0..8 按升序排列，参见差异章节；上面的代码行对应参考代码与规范自身测试向量的行为。）
 
-### Hash(M, |M|)  (spec Sect. 2.3, Figure 1)
+### Hash(M, |M|)（规范第 2.3 节，图 1）
 ```
 S <- 0^1536
 Mpad = pad10*1(M, r)                # Definition 1, Keccak multi-rate padding
@@ -106,114 +91,52 @@ repeat ceil(d/r) times:
     Z <- Z ‖ S[0..r-1] ;  S <- Cube-f(S)
 return first d bits of Z
 ```
-Variable digest lengths are handled purely by `ceil(d/r)` sponge squeeze
-iterations and a truncation; there is **no** output-length domain separation and
-no IV difference between instances — the three instances are separated only by
-their different rates (960 / 704 / 448), which do differ, so no digest is a
-truncation of another.
+可变摘要长度完全通过 `ceil(d/r)` 次海绵挤出迭代及截断处理；**没有**输出长度域分离，各实例的 IV 也相同。三个实例仅通过不同的速率（960 / 704 / 448）分离；这些速率确实不同，因此一个摘要并非另一个摘要的截断。
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: `src/MasterCube-{512,768,1024}/MasterCube-*.c` (they differ *only* in
-`digest_bits` and `block_bits`), `mastercube.h` (padding + dispatch), and
-`CryptHash_AlgorithmInstance.c`.
+已检查：`src/MasterCube-{512,768,1024}/MasterCube-*.c`（它们*仅*在 `digest_bits` 和 `block_bits` 上不同）、`mastercube.h`（填充与分派）以及 `CryptHash_AlgorithmInstance.c`。
 
-Verified agreements (all checked against the spec text, layer by layer):
+已验证的一致之处（均逐层与规范正文核对）：
 
-- **Rounds:** `N_ROUNDS = 18` = Algorithm 3; `zip_prf` runs
-  `_core(state, 9)` and `_core_inverse(copy, 9)` = Algorithm 4's 9 + 9.
-- **MAndRX:** `MAndRXs(l, r, a, b, g)` computes
-  `r = (ror16(x,a) & ror16(x,b)) ^ ror16(x,g) ^ y` and the six calls use
-  `(0,1,8) (14,5,0) (9,12,8) (14,5,0) (0,1,8) (8,9,0)` — identical to
-  Sect. 2.1.1, including the rotate-**right** direction.
-- **CrossMixs / MixColumns / MixRows / ShiftRows / SwapRows:** I expanded each
-  and matched it to the spec's matrices; `M_CrossMixs`, `M1`, `M2` and
-  `M_MixRows` all reproduce exactly, and ShiftRows rotates `A0xy` left and
-  `A1xy` right by the row index.
-- **Rate/capacity:** `block_bits` = 960 / 704 / 448 and the implied capacities
-  576 / 832 / 1088 match Table 1 exactly.
-- **Round constants:** the 16 bytes in `AddConstant` are frac(pi)
-  (`243F6A8885A308D3 13198A2E03707344`) and `c_16[j] ^ rn` implements
-  `RC[i] = base_j ^ i`; only row 0 of `A0xy` is touched, per Sect. 2.1.4. (The
-  byte array is read through a `uint16_t*` cast, so the eight cells land in the
-  reverse of the spec's written order; since the spec's own test vectors
-  reproduce, this is the spec's cell-indexing convention rather than an error.)
-- **End-to-end:** I compiled the three reference files standalone in a scratch
-  directory (nothing in the submission tree was built or run) and reproduced
-  **all six Appendix A test vectors byte for byte** (512/768/1024 x 16-bit and
-  256-bit messages). So the implementation matches the designers' intent.
+- **轮数：** `N_ROUNDS = 18` 对应算法 3；`zip_prf` 执行 `_core(state, 9)` 和 `_core_inverse(copy, 9)`，对应算法 4 的 9 + 9。
+- **MAndRX：** `MAndRXs(l, r, a, b, g)` 计算 `r = (ror16(x,a) & ror16(x,b)) ^ ror16(x,g) ^ y`，六次调用采用 `(0,1,8) (14,5,0) (9,12,8) (14,5,0) (0,1,8) (8,9,0)`，与第 2.1.1 节完全一致，包括向**右**旋转的方向。
+- **CrossMixs / MixColumns / MixRows / ShiftRows / SwapRows：** 我展开了各步骤并与规范矩阵比对；`M_CrossMixs`、`M1`、`M2` 和 `M_MixRows` 均精确复现，ShiftRows 按行索引将 `A0xy` 向左旋转、`A1xy` 向右旋转。
+- **速率与容量：** `block_bits` = 960 / 704 / 448，隐含容量为 576 / 832 / 1088，与表 1 完全一致。
+- **轮常量：** `AddConstant` 中的 16 字节是 frac(pi)（`243F6A8885A308D3 13198A2E03707344`），`c_16[j] ^ rn` 实现 `RC[i] = base_j ^ i`；依照第 2.1.4 节，仅修改 `A0xy` 的第 0 行。（字节数组通过 `uint16_t*` 强制转换读取，因此八个单元的顺序与规范书写顺序相反；由于规范自身的测试向量可以复现，这是规范的单元索引约定，而非错误。）
+- **端到端：** 我在临时目录中独立编译了三个参考文件（没有构建或运行提交目录中的内容），并**逐字节复现附录 A 的全部六个测试向量**（512/768/1024 x 16 位和 256 位消息）。因此，实现符合设计者意图。
 
-### Discrepancy 1 — **(a) real defect: broken `pad10*1` gives trivial collisions**
+### 差异 1 — **(a) 实际缺陷：错误的 `pad10*1` 导致平凡碰撞**
 
-`pad10star1()` in `mastercube.h` writes the opening `1` bit at offset
-`|M| mod r` and then unconditionally ORs `0x01` into the **last byte of the same
-block**. When `|M| mod r == r-1` there is only one free bit, so the two padding
-`1` bits land on the *same* bit position and no second block is produced. The
-spec's Definition 1 (Keccak multi-rate padding) requires `1 ‖ 0* ‖ 1`, i.e. at
-least two padding bits, which for `|M| mod r == r-1` forces an **extra block**.
+`mastercube.h` 中的 `pad10star1()` 在偏移 `|M| mod r` 写入起始 `1` 位，随后无条件将 `0x01` 或入**同一块的最后一个字节**。当 `|M| mod r == r-1` 时只剩一个空闲位，两个填充 `1` 位因此落在*同一*位置，且不会生成第二块。规范定义 1（Keccak 多速率填充）要求 `1 ‖ 0* ‖ 1`，即至少两个填充位；当 `|M| mod r == r-1` 时，这必然要求**额外一块**。
 
-Consequence: a message of bit length `L` with `L mod r == r-1` whose last bit is
-`1` hashes **identically** to the same message with that last bit removed
-(`L-1`, with `L-1 mod r == r-2`). Verified experimentally on all three
-instances (scratch build, reference sources unmodified):
+结果：长度为 `L`、满足 `L mod r == r-1` 且最后一位为 `1` 的消息，与删除最后一位后的消息（`L-1`，满足 `L-1 mod r == r-2`）具有**完全相同**的哈希。已在全部三个实例上通过实验验证（临时构建，参考源代码未修改）：
 
-| instance | r | colliding lengths | result |
+| 实例 | r | 碰撞长度 | 结果 |
 |---|---|---|---|
-| MasterCube-512 | 960 | 959 vs 958 | identical 512-bit digest |
-| MasterCube-768 | 704 | 703 vs 702 | identical 768-bit digest |
-| MasterCube-1024 | 448 | 447 vs 446 | identical 1024-bit digest |
+| MasterCube-512 | 960 | 959 与 958 | 相同的 512 位摘要 |
+| MasterCube-768 | 704 | 703 与 702 | 相同的 768 位摘要 |
+| MasterCube-1024 | 448 | 447 与 446 | 相同的 1024 位摘要 |
 
-For MasterCube-512 both lengths give
-`A5A7639CC666A9DE…9DF3FF85`. This is a genuine collision for the bit-oriented
-function the spec defines (messages are bit strings, and the two inputs are
-distinct bit strings), found with **zero** work. It also applies at every
-block boundary, i.e. for any `L ≡ r-1 (mod r)`. This directly contradicts the
-claimed 256/384/512-bit collision resistance of Table 2 for that (sparse but
-easily hit) input class. Fixing it requires the spec's own rule: when fewer
-than 2 bits remain, emit one more full padding block.
+对于 MasterCube-512，两种长度都得到 `A5A7639CC666A9DE…9DF3FF85`。这是规范定义的面向位函数的真实碰撞（消息为位串，两输入是不同位串），发现它的工作量为**零**。该问题还存在于每个块边界，即任意 `L ≡ r-1 (mod r)`。对于这一稀疏但易于触发的输入类别，它直接违背表 2 声称的 256/384/512 位抗碰撞强度。修复需采用规范自身的规则：剩余不足 2 位时，再输出一个完整填充块。
 
-### Discrepancy 2 — **(b) spec text error: Algorithm 4's inverse-branch constants**
+### 差异 2 — **(b) 规范正文错误：算法 4 的逆分支常量**
 
-Spec Algorithm 4 line 7 reads `A' <- Cube-p-ir(A', RC[i])` for `i = 0..8`
-ascending. The reference implementation (`_core_inverse`) iterates `i = 8..0`
-**descending** and uses `AddConstant(state, i + 9)`, i.e. `RC[17] … RC[9]` — the
-constants of the *second* half of the 18-round `Cube-p`, which is what the ZIP
-construction `Cube-p_{0..8}(A) XOR Cube-p_{9..17}^{-1}(A)` actually needs. The
-code even carries the comment `// for 18 rounds mcube`.
+规范算法 4 第 7 行写为 `A' <- Cube-p-ir(A', RC[i])`，`i = 0..8` 按升序迭代。参考实现（`_core_inverse`）按**降序**迭代 `i = 8..0`，使用 `AddConstant(state, i + 9)`，即 `RC[17] … RC[9]`，这是 18 轮 `Cube-p` 的*后*半部分常量，也是 ZIP 构造 `Cube-p_{0..8}(A) XOR Cube-p_{9..17}^{-1}(A)` 实际所需的常量。代码甚至带有注释 `// for 18 rounds mcube`。
 
-I built both variants and hashed the spec's own test input:
+我构建了两种变体，并对规范自身的测试输入计算哈希：
 
-| variant | MasterCube-512("5D9B", 16 bits) |
+| 变体 | MasterCube-512("5D9B", 16 位) |
 |---|---|
-| reference code (RC[17..9], descending) | `C6ADAAFA…336B3FF7` — **matches Appendix A** |
-| spec Algorithm 4 as literally written (RC[0..8], ascending) | `A0EE2439…22F59A5E` |
-| descending order but `RC[0..8]` | `7AFEA540…B304EDD6` |
+| 参考代码（RC[17..9]，降序） | `C6ADAAFA…336B3FF7` — **符合附录 A** |
+| 严格按文字实现规范算法 4（RC[0..8]，升序） | `A0EE2439…22F59A5E` |
+| 降序但使用 `RC[0..8]` | `7AFEA540…B304EDD6` |
 
-So Algorithm 4 as printed does not generate the specification's own test
-vectors. The implementation is right and the pseudocode is wrong; the spec needs
-to state the inverse branch's constant schedule explicitly. Note also that the
-hard-wired `+ 9` is only correct for `N_ROUNDS = 18` — changing the round count
-would silently break the constant schedule.
+因此，印刷版本的算法 4 无法生成规范自身的测试向量。实现正确而伪代码错误；规范需要明确说明逆分支的常量调度。此外，硬编码的 `+ 9` 仅在 `N_ROUNDS = 18` 时正确，修改轮数会悄然破坏常量调度。
 
-### Other observations (not spec deviations)
+### 其他观察（并非偏离规范）
 
-- **Portability / build fragility.** The whole reference file is inside
-  `#if (!defined __AVX512F__ …) && !defined(__AVX2__) && !defined(__SSE4_2__)`;
-  compiled with `-msse4.2`, `-mavx2` or `-march=native`, `MasterCube*_plain`
-  degenerates to `return 1` while `mastercube.h` redirects the public name to
-  `MasterCube512_sse` / `_avx2` / `_avx512_256`, which do not exist in the
-  Reference_Implementation directory — the build breaks. The NGCC build uses
-  plain flags, so the KATs pass.
-- **Endianness and alignment.** Message blocks are absorbed through
-  `((uint16_t *)(message + …))[k]` (unaligned, and little-endian-dependent) and
-  the round constant through `(uint16_t *)c`. The algorithm as implemented
-  therefore only produces the specified digests on a little-endian machine, and
-  the unaligned 16-bit loads are formally undefined behaviour in C.
-- `_sponge_squeeze_helper` copies `n_m128_per_iter` 16-byte units into
-  `buffer[i][96]`; for the 768 instance that is 96 bytes (exactly the buffer
-  size) of which only 88 (the true rate) are used. No overflow, but the extra
-  16 bytes read beyond the rate are capacity bits — they are discarded, so no
-  leak, but the code is one constant away from leaking capacity.
-- Not verified: any rotational-XOR, differential-linear or algebraic analysis of
-  `MAndRX`/`Cube-p`, and the transformation-based sponge bound `2^(c-1)` of
-  Sect. 3.1 that Table 2's preimage claims rest on.
+- **可移植性与构建脆弱性。** 整个参考文件位于 `#if (!defined __AVX512F__ …) && !defined(__AVX2__) && !defined(__SSE4_2__)` 内；使用 `-msse4.2`、`-mavx2` 或 `-march=native` 编译时，`MasterCube*_plain` 退化为 `return 1`，而 `mastercube.h` 将公开名称重定向至 Reference_Implementation 目录中不存在的 `MasterCube512_sse` / `_avx2` / `_avx512_256`，从而构建失败。NGCC 构建使用普通编译选项，因此 KAT 通过。
+- **字节序与对齐。** 消息块通过 `((uint16_t *)(message + …))[k]` 吸收（未对齐且依赖小端序），轮常量通过 `(uint16_t *)c` 读取。因此，该实现仅在小端机器上生成规范摘要，未对齐的 16 位加载在 C 中形式上属于未定义行为。
+- `_sponge_squeeze_helper` 将 `n_m128_per_iter` 个 16 字节单元复制到 `buffer[i][96]`；对于 768 实例，复制 96 字节（恰好等于缓冲区大小），其中仅使用 88 字节（实际速率）。没有溢出，但越过速率额外读取的 16 字节属于容量位；这些位被丢弃，因而未泄漏，不过只需一个常量发生变化就可能泄漏容量。
+- 未验证：针对 `MAndRX`/`Cube-p` 的旋转异或、差分线性或代数分析，以及第 3.1 节基于变换的海绵界 `2^(c-1)`；表 2 的原像强度声明依赖该界。

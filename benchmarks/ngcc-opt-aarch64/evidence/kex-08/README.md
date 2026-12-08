@@ -1,5 +1,7 @@
 # NIIKE（kex-08）完整协议与算术优化
 
+[English](README-en.md)
+
 采用实现覆盖 `NIIKE-lv128`、`NIIKE-lv256`。参数接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/kex-08/implementation.json) 定义。
 
 ## 采用方法
@@ -11,7 +13,7 @@
 - `bundlefp2_inv`：将每个扩域元素的范数映射到 Fp，通过前缀积共享一次 Fp 求逆，再以各自范数的逆重建实部和负虚部。范数批量求逆需要一次求逆和 `3n-3` 次乘法；另有计算范数及重建结果的运算。零范数以掩码暂时置一，最后独立恢复零；长度一保留原求逆路径。
 - 曲线运算：融合每个 bundle lane 的 `bundlexDBLv2`、`bundlexADD`、`bundlexDBLADD`，保留各 lane 内提交的操作数顺序，删除双加倍加法中的重复加法。移位重叠调用转入 `curve_reference.c` 中的原提交入口。
 
-源码位于 [采用实现目录](../../../../vendor/ngcc-opt-aarch64/kex-08/)。
+源码位于 [采用实现目录](../../../../vendor/ngcc-opt-aarch64/kex-08)。
 
 ## 完整协议性能
 

@@ -1,13 +1,15 @@
-# Constant-time review — 29 Tins
+# 常数时间审查：29 Tins
 
-Scope: reference implementation, representative instance only: `Implementations/Reference_Implementation/Tins512/ff_arith.c` (called from `SIG_TINS512.c:212`). Other instances and optimized implementations have not been proven source-equivalent. This is a source-level triage, not a constant-time certification.
+[English](constant_time-en.md)
 
-Secret: signing witness `alpha,beta` expanded from the secret seed, its derived field elements and unrevealed MPC tapes. Public: verification key, message, challenge and opened transcript.
+范围：参考实现，仅检查代表性实例 `Implementations/Reference_Implementation/Tins512/ff_arith.c`（由 `SIG_TINS512.c:212` 调用）。其他实例和优化实现尚未证明源码等价。这是源码层面的初查，并非常数时间认证。
 
-- Branch/loop trace: `Implementations/Reference_Implementation/Tins512/ff_arith.c:552` — `fe_inv` loops until a secret-derived polynomial remainder reaches degree zero and indexes `z_inv` by a secret-derived field coefficient at line 583.
-- Witness-bit branches: `fe_f2_inner` (`ff_arith.c:653`) branches on every bit of the witness vectors `alpha` and `beta`; it is called in the signing-time secret expansion (`SIG_TINS512.c:192,202,206,210`), in key generation (`SIG_TINS512.c:88,98,102,106`) and in `ComputePoly` (`bavc_commit.c:452,456,460,464`). `ff12b_cond_add` (`ff_arith.c:292`) branches on the per-leaf share bits `alpha_rnd`/`beta_rnd` in `CommitPoly` (`bavc_commit.c:395–396`).
-- Table lookups and division/remainder: this source triage does not certify their absence or constant-time compilation. Only the explicitly traced operands above are classified. Public lengths, fixed parameters and verifier checks are not findings.
+秘密数据：从秘密种子扩展的签名见证 `alpha,beta`、其派生域元素及未公开的 MPC 随机带。公开数据：验证密钥、消息、挑战和打开的转录。
 
-Assessment: Source-confirmed secret-dependent loop and lookup. Existing sign-29-1 already exposes the complete witness without side-channel access; no separate report is justified absent a distinct demonstrated impact.
+- 分支/循环追踪：`Implementations/Reference_Implementation/Tins512/ff_arith.c:552`；`fe_inv` 循环至秘密派生的多项式余式次数为零，并在第 583 行用秘密派生域系数索引 `z_inv`。
+- 见证位分支：`fe_f2_inner`（`ff_arith.c:653`）按见证向量 `alpha` 和 `beta` 的各位分支；它在签名时秘密扩展（`SIG_TINS512.c:192,202,206,210`）、密钥生成（`SIG_TINS512.c:88,98,102,106`）及 `ComputePoly`（`bavc_commit.c:452,456,460,464`）中调用。`ff12b_cond_add`（`ff_arith.c:292`）在 `CommitPoly`（`bavc_commit.c:395–396`）中按各叶份额位 `alpha_rnd`/`beta_rnd` 分支。
+- 查表与除法/取余：此次源码初查不能证明这些操作不存在，也不能证明编译结果为常数时间。这里只对上述明确追踪的操作数分类。公开长度、固定参数和验证器检查不列为问题。
 
-Recheck the cited source line and its caller before reusing this result. A timing claim requires controlled same-public-input tests with changed secret state and a public-value control.
+评估：源码已确认秘密依赖循环与查表。已有 sign-29-1 无需侧信道访问就能暴露完整见证；未证明独立影响时，不宜另行形成报告。
+
+复用此结果前，请重新检查引用的源码行及其调用者。计时结论需要受控测试：保持公开输入相同，改变秘密状态，并设置公开值对照组。

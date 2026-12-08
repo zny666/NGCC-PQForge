@@ -1,16 +1,11 @@
-# x86_64 optimization sources
+# x86_64 优化源码
 
-候选编号与算法名称见 [完整索引](../CANDIDATES.md)。本目录的 `kem-35/avx2/` 对应 **Scloud+**，其基线在 [ngcc/kem-35](../ngcc/kem-35/)。
+[English](README-en.md)
 
-Target: the 64-bit x86 architecture. `kem-35/avx2/` contains the existing
-Scloud+ AVX2 kernels. The AES backend requires AVX2, AES-NI, BMI2 and POPCNT,
-plus OSXSAVE/XCR0 support for the vector register state. CMake uses
-`-mavx2 -mbmi2 -mpopcnt -maes`; runtime dispatch checks these capabilities.
+候选编号与算法名称见 [完整索引](../CANDIDATES.md)。本目录的 `kem-35/avx2/` 对应 **Scloud+**，其基线在 [ngcc/kem-35](../ngcc/kem-35)。
 
-Common algorithm code, scalar controls, parameter sets, KAT inputs and the
-PQForge adapter are shared from `../ngcc/kem-35/`. Kernel inputs retain their
-original bytes and notices; `upstream.json` records their source and hashes.
+目标为 64 位 x86 架构。`kem-35/avx2/` 包含现有 Scloud+ AVX2 内核。AES 后端要求 AVX2、AES-NI、BMI2 和 POPCNT，以及向量寄存器状态所需的 OSXSAVE/XCR0 支持。CMake 使用 `-mavx2 -mbmi2 -mpopcnt -maes`；运行时分派会检查这些能力。
 
-New x86_64 implementations belong under their NGCC candidate ID, with distinct
-backend directories and explicit required extensions. The directory name
-identifies the architecture; each backend defines its instruction requirements.
+通用算法代码、标量对照、参数集、KAT 输入和 PQForge 适配器共享自 `../ngcc/kem-35/`。内核输入保留原始字节和声明；`upstream.json` 记录其来源和哈希。
+
+新增 x86_64 实现应放在相应 NGCC 候选编号下，使用独立后端目录并明确所需扩展。目录名标识架构；每个后端定义其指令要求。

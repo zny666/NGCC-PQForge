@@ -1,22 +1,26 @@
-No: the costed repair of hash-34-1, the only Critical finding and a Probable one, puts the block index into each compression call, which changes the work per block by less than 1% at WChain-V1-512 and WChain-V2-1024.
+# hash-34 修复成本
 
-Impact: none
-Scope: Function (small), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：hash-34-1 是唯一的严重问题且很可能成立；计入成本的修复将块索引放入每次压缩调用，使 WChain-V1-512 和 WChain-V2-1024 的每块工作量变化小于 1%。
 
-- hash-34-1: A four-block reset prefix gives second preimages below the required levels (Design, Probable)
+影响：无
+范围：函数（小），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **hash-34-1.** Root cause: every compression call is the same function of chaining value and block, the padding is 10* with no length field, the checksum is an XOR, and both initial values are zero. The palindrome `X‖Y‖Y‖X` with `P_X(0) = P_Y^{-1}(0)` therefore returns both feedback registers and the checksum to their initial values, and it can stand before any message. The costed repair is a block counter: the index of the block enters each compression call, including the final call on Σ. This is a standard technique (the block counter of HAIFA, Biham and Dunkelman, ePrint 2007/278) and the usual repair for a missing block counter; `report.md` records no proposed fix. The finding relies on the two calls on `Y`, and the two on `X`, being the same function, and on the blocks of `M` being compressed alike with and without the prefix; with an index in the call, the calls differ by position. Scope: Function, specification and code: lines 5 and 7 of Algorithm 1 and the input of Algorithm 2; in the code, the two absorb routines and the final call. Impact: none. An index XORed into one lane costs one XOR and one increment per call, against about 3,051 (Version I) and 8,154 (Version II) 64-bit operations in the call: +0.07% and +0.02% (count). A one-block message makes two calls, so the ratio for a short message is the same. The block length µ, the state length b, the round counts and the number of calls per message are unchanged. If the index were instead carried in 64 bits of each message block, the work per byte would rise by 1152/1088 = +5.9% at Version I and 2304/2240 = +2.9% at Version II (count), still under 10%. A length field in the padding (Merkle–Damgård strengthening) costs the same or less, since it adds a compression call only at particular lengths; it leaves the state reset in place and only stops the prefix from giving an equal digest, so it is not the repair relied on. The 2^(b/2) search of the finding yields second preimages only through the reset identity, so the costed repair changes the mode and not the state length; widening `b` until 2^(b/2) reaches 2^h would need a wider permutation and is not costed. Not checked: whether either change meets the required second-preimage levels; the reporter's posts and draft were not re-read; no repaired mode was written or run.
+- hash-34-1：四块复位前缀产生低于要求安全级别的第二原像（设计，很可能成立）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 1 (physical p. 6) gives Version I `h = 512`, `b = 576`, `µ = 1152`, `R = 18` and Version II `h = 1024`, `b = 1152`, `µ = 2304`, `R = 24`. A message costs one compression call per padded block and one for Σ (Algorithm 1, physical p. 9). Padding is 10* with no length field (§3.1, physical p. 7). `H_{-1} = 0`, `H_0 = IV` (Eq. 6, physical p. 8), and the reference uses all-zero initial values (§6.1, physical p. 29).
-- Work per call, counted in 64-bit word operations from the specification and checked against the reference (`wchain_c.c:127–139`, `:217–230`, `:244–263`). Per lane and round: one constant XOR (Eq. 20), one injection XOR (Eq. 10), three Boolean operations for the S-box (Eq. 22), and five rotations and four XORs for `L5w` (Eq. 27), 14 in all. Per lane and MEF call: one rotation, three Boolean operations and one XOR (Eqs. 34–37), 5 in all. Feed-forward: two XORs per lane (Eq. 11). Version I: 14·9·18 + 5·9·17 + 18 = 2,268 + 765 + 18 = 3,051. Version II: 14·18·24 + 5·18·23 + 36 = 6,048 + 2,070 + 36 = 8,154. Two added operations are 2/3,051 = 0.07% and 2/8,154 = 0.02%.
-- Counter carried in the block instead: 1152/(1152 − 64) = 1.059 and 2304/(2304 − 64) = 1.029.
-- Source: `WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512/wchain_c.c:297–324` (Version I compression: `R` rounds, `R − 1` MEF calls, feed-forward), `:371–388` and `:390–407` (absorb: checksum, one compression, two-step feedback), `:409–439` and `:445–475` (zero initial registers, 10* padding, final call on Σ). The code does the specified work. The file in `WChain-V2-1024` is byte-identical (`cmp`).
-- Stated timings, as context only: Version I scalar compression takes 366.95 ns against 311.27 ns for the bare 18-round permutation (Table 16, physical p. 31). The specification gives no Version II timings (§6.5, physical p. 32).
-- Finding's cost: about 2^(b/2), that is 2^288 and 2^576 (reporter's estimates 2^292 and 2^580), against the required 2^512 and 2^1024 (`report.md`, hash-34-1).
+- **hash-34-1.** 根因：每次压缩调用均为链接值和块的同一函数，填充为没有长度字段的 10*，校验和为 XOR，且两个初始值均为零。因此，满足 `P_X(0) = P_Y^{-1}(0)` 的回文 `X‖Y‖Y‖X` 将两个反馈寄存器及校验和复位至初值，可放在任何消息之前。计入成本的修复采用块计数器：块索引进入每次压缩调用，包括最后对 Σ 的调用。这是标准技术（HAIFA 的块计数器，Biham 和 Dunkelman，ePrint 2007/278），也是缺失块计数器的通常修复；`report.md` 未记录建议修复。该问题依赖对 `Y` 的两次调用、对 `X` 的两次调用分别是同一函数，且带前缀与不带前缀时 `M` 的块以相同方式压缩；加入索引后，调用随位置而异。范围：函数、规范和代码：算法 1 第 5、7 行及算法 2 的输入；代码中的两个吸收例程及最终调用。影响：无。索引异或入一个通道，每次调用需要一次 XOR 和一次递增，而调用约有 3,051（版本 I）和 8,154（版本 II）次 64 位操作：+0.07%、+0.02%（计数）。单块消息调用两次，因此短消息比例相同。块长度 µ、状态长度 b、轮数及每消息调用数不变。若索引改为占用每消息块 64 位，每字节工作量在版本 I 为 1152/1088 = +5.9%，版本 II 为 2304/2240 = +2.9%（计数），仍低于 10%。填充长度字段（Merkle–Damgård 强化）成本相同或更低，因为仅在特定长度增加压缩调用；它保留状态复位，只阻止前缀产生相同摘要，因此不是所依赖的修复。问题的 2^(b/2) 搜索仅通过复位恒等式产生第二原像，因此计入成本的修复改变模式而非状态长度；将 `b` 扩展至 2^(b/2) 达到 2^h，需要更宽置换，未估算成本。未核查：任一改动是否达到要求的第二原像级别；未重新阅读报告者帖子及草稿；未编写或运行修复模式。
+
+## 证据
+
+- 基线：表 1（文件第 6 页）给出版本 I 的 `h = 512`、`b = 576`、`µ = 1152`、`R = 18`，版本 II 的 `h = 1024`、`b = 1152`、`µ = 2304`、`R = 24`。每个填充块调用一次压缩，Σ 再调用一次（算法 1，文件第 9 页）。填充为无长度字段的 10*（§3.1，文件第 7 页）。`H_{-1} = 0`、`H_0 = IV`（式 6，文件第 8 页），参考实现使用全零初值（§6.1，文件第 29 页）。
+- 每次调用工作量，按规范统计 64 位字操作，并对照参考代码（`wchain_c.c:127–139`、`:217–230`、`:244–263`）。每通道每轮：一次常量 XOR（式 20）、一次注入 XOR（式 10）、S 盒三次布尔操作（式 22），以及 `L5w` 的五次循环移位和四次 XOR（式 27），共 14 次。每通道每次 MEF 调用：一次循环移位、三次布尔操作、一次 XOR（式 34–37），共 5 次。前馈：每通道两次 XOR（式 11）。版本 I：14·9·18 + 5·9·17 + 18 = 2,268 + 765 + 18 = 3,051。版本 II：14·18·24 + 5·18·23 + 36 = 6,048 + 2,070 + 36 = 8,154。增加两次操作为 2/3,051 = 0.07% 和 2/8,154 = 0.02%。
+- 改为在块中承载计数器：1152/(1152 − 64) = 1.059，2304/(2304 − 64) = 1.029。
+- 源码：`WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512/wchain_c.c:297–324`（版本 I 压缩：`R` 轮、`R − 1` 次 MEF 调用、前馈）、`:371–388` 和 `:390–407`（吸收：校验和、一次压缩、两步反馈）、`:409–439` 和 `:445–475`（全零初始寄存器、10* 填充、最终对 Σ 的调用）。代码执行规范工作。`WChain-V2-1024` 中的文件字节相同（`cmp`）。
+- 报告计时，仅作背景：版本 I 标量压缩为 366.95 ns，裸 18 轮置换为 311.27 ns（表 16，文件第 31 页）。规范没有版本 II 计时（§6.5，文件第 32 页）。
+- 问题成本：约 2^(b/2)，即 2^288 和 2^576（报告者估计为 2^292 和 2^580），要求为 2^512 和 2^1024（`report.md`，hash-34-1）。

@@ -1,5 +1,7 @@
 # 全部候选参考实现性能对比
 
+[English](COMPARISON-en.md)
+
 **全部 119 个候选、589 个参考参数条目的最终结果。** 580 项有成功采样，5 项按范围排除，4 项官方受限。
 
 主表统一使用 Reference_Implementation / reference，见 [性能入口](../../README.md)。

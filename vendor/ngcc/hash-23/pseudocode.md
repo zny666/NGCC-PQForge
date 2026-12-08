@@ -1,49 +1,42 @@
-# hash-23 Qilin (QILIN) — algorithm summary
+# hash-23 Qilin (QILIN) — 算法概述
 
-Qilin is a sponge hash family over a 3136-bit (7 × 7 × 64) permutation
-**Qilin-f**. The round is `p = C ∘ ρL ∘ Q ∘ ρQ ∘ L`: a 7-word shifted-XOR linear
-layer applied column-wise, a row rotation, 448 parallel 7-bit χ-like S-boxes
-applied row-wise in bitsliced form, a column rotation, and a 64-bit LFSR-derived
-round constant on one word. Security is the standard sponge
-indifferentiability argument with capacity `c = 2h`.
+[English](pseudocode-en.md)
 
-Specification: `hash-23-spec.pdf` (37 pages), §1.2 (construction), §1.3
-(permutation), §3.4 (round numbers), §4.1 (claims).
+Qilin 是基于 3136 位（7 × 7 × 64）置换 **Qilin-f** 的海绵哈希族。轮函数为 `p = C ∘ ρL ∘ Q ∘ ρQ ∘ L`：逐列施加 7 字的移位异或线性层，执行行旋转，以位切片形式逐行施加 448 个并行的 7 位类 χ S 盒，执行列旋转，再向一个字加入由 LFSR 推导的 64 位轮常量。安全性采用容量 `c = 2h` 下的标准海绵不可区分性论证。
 
-## Parameters
+规范：`hash-23-spec.pdf`（37 页），§1.2（构造）、§1.3（置换）、§3.4（轮数）、§4.1（声明）。
 
-| parameter | Qilin-512 | Qilin-768 | Qilin-1024 | meaning |
+## 参数
+
+| 参数 | Qilin-512 | Qilin-768 | Qilin-1024 | 含义 |
 |---|---|---|---|---|
-| state width b | 3136 | 3136 | 3136 | bits, 7 × 7 × 64 |
-| rate r | 2112 | 1600 | 1088 | bits |
-| capacity c | 1024 | 1536 | 2048 | b − r, always c = 2h |
-| digest l | 512 | 768 | 1024 | bits |
-| rounds Nr | 12 | 14 | 16 | §1.3 |
-| S-box | 7-bit, DU = 8, linearity 40 | idem | idem | §4.3.1 |
-| S-boxes / round | 448 | 448 | 448 | 7 rows × 64 bit-slices |
-| shifted XORs per L | 28 | 28 | 28 | §1.3.1, Table 1.2 |
-| IV | 0^{c/2} = 0⁵¹² | 0⁷⁶⁸ | 0¹⁰²⁴ | §1.2 (all-zero initial state) |
-| squeeze blocks ⌈l/r⌉ | 1 | 1 | 1 | l < r for all three |
-| collision | 2²⁵⁶ | 2³⁸⁴ | 2⁵¹² | spec Table 4.1 |
-| 2nd-preimage | 2⁵¹² | 2⁷⁶⁸ | 2¹⁰²⁴ | spec Table 4.1 |
-| preimage | 2⁵¹² | 2⁷⁶⁸ | 2¹⁰²⁴ | spec Table 4.1 |
+| 状态宽度 b | 3136 | 3136 | 3136 | 位，7 × 7 × 64 |
+| 速率 r | 2112 | 1600 | 1088 | 位 |
+| 容量 c | 1024 | 1536 | 2048 | b − r，始终 c = 2h |
+| 摘要 l | 512 | 768 | 1024 | 位 |
+| 轮数 Nr | 12 | 14 | 16 | §1.3 |
+| S 盒 | 7 位，DU = 8，线性度 40 | 同左 | 同左 | §4.3.1 |
+| 每轮 S 盒数 | 448 | 448 | 448 | 7 行 × 64 个位切片 |
+| 每次 L 的移位异或数 | 28 | 28 | 28 | §1.3.1，表 1.2 |
+| IV | 0^{c/2} = 0⁵¹² | 0⁷⁶⁸ | 0¹⁰²⁴ | §1.2（全零初始状态） |
+| 挤出块数 ⌈l/r⌉ | 1 | 1 | 1 | 三者均满足 l < r |
+| 碰撞 | 2²⁵⁶ | 2³⁸⁴ | 2⁵¹² | 规范表 4.1 |
+| 第二原像 | 2⁵¹² | 2⁷⁶⁸ | 2¹⁰²⁴ | 规范表 4.1 |
+| 原像 | 2⁵¹² | 2⁷⁶⁸ | 2¹⁰²⁴ | 规范表 4.1 |
 
-Sizes (bytes), specification vs the built reference library:
+大小（字节）：规范与构建后的参考库对比：
 
-| instance | digest spec | digest impl (OBSERVED) | match |
+| 实例 | 规范摘要 | 实现摘要（OBSERVED） | 是否一致 |
 |---|---|---|---|
-| QILIN-512 | 64 | digest_bits=512, digest_bytes=64 | yes |
-| QILIN-768 | 96 | digest_bits=768, digest_bytes=96 | yes |
-| QILIN-1024 | 128 | digest_bits=1024, digest_bytes=128 | yes |
+| QILIN-512 | 64 | digest_bits=512, digest_bytes=64 | 是 |
+| QILIN-768 | 96 | digest_bits=768, digest_bytes=96 | 是 |
+| QILIN-1024 | 128 | digest_bits=1024, digest_bytes=128 | 是 |
 
-Round-count margin: §3.4 states that "6 rounds of the permutation offer
-sufficient protection against collision attacks and preimage attacks" and that
-"we adopt 12 or more rounds for high security margins" — i.e. a claimed 2×–2.7×
-margin.
+轮数余量：§3.4 称“6 轮置换足以防护碰撞攻击与原像攻击”，并称“我们采用 12 轮或更多轮以提供高安全余量”，即声称 2×–2.7× 余量。
 
-## Pseudocode
+## 伪代码
 
-### Hash(M, l) — sponge with IV (Algorithm 1, §1.2)
+### Hash(M, l) — 带 IV 的海绵（算法 1，§1.2）
 ```
 # absorbing
 M^1 .. M^n  <-  M || 1 || 0* || 1            # split into r-bit blocks
@@ -56,17 +49,11 @@ for i = 2 .. t = ceil(l/r):
     S <- f(S);  H_i <- S_r
 return floor(H_1 || .. || H_t)_l
 ```
-The padding `10*1` is injective and the last 1 always lands on the final bit of
-a rate block; a new all-zero-but-last block is appended when the message ends
-exactly one bit short of a block boundary.
+填充 `10*1` 为单射，最后的 1 始终落在速率块的最后一位；当消息恰好结束于距块边界一位处时，会追加一个除末位外全零的新块。
 
-**Variable digest lengths:** only l ∈ {512, 768, 1024} are defined, each with its
-own (r, c, Nr). `t = ⌈l/r⌉ = 1` for all three, so the digest is always the first
-l bits of the rate after the last absorb — no squeeze permutation is ever
-executed. There is **no digest-length domain-separation suffix**; the IV is
-all-zero for every variant and separation comes only from r, c and Nr differing.
+**可变摘要长度：** 仅定义 l ∈ {512, 768, 1024}，每个都有自己的 (r, c, Nr)。三者均满足 `t = ⌈l/r⌉ = 1`，因此摘要始终是最后一次吸收后速率部分的前 l 位，永远不执行挤出置换。**没有摘要长度域分离后缀**；各变体 IV 均全零，分离仅来自不同的 r、c 和 Nr。
 
-### Qilin-f (Algorithm 2, §1.3) — Nr rounds of p = C ∘ ρL ∘ Q ∘ ρQ ∘ L
+### Qilin-f（算法 2，§1.3）— Nr 轮 p = C ∘ ρL ∘ Q ∘ ρQ ∘ L
 ```
 state x[0..6][0..6] of 64-bit words;  S = x_{0,0} || x_{1,0} || .. || x_{6,6}
 
@@ -87,7 +74,7 @@ for t = 0 .. Nr-1:
     x_{0,0} <- x_{0,0} XOR C_t
 ```
 
-### L — linear layer (Algorithm 3, §1.3.1)
+### L — 线性层（算法 3，§1.3.1）
 ```
 L(y_0..y_6):
     for i = 7 .. 34:
@@ -99,7 +86,7 @@ n2 = 2,4,1,6,3,0,7,5,12, 9,13,15,17,18,19,20,21,22,23,24,24,22,25,23,21,26,27,20
 m  = 0,0,0,0,0,0,1,39,23,18,46,54, 5,15,26,33,46,44, 9,30, 0, 0, 0, 0, 0, 0, 1,39
 ```
 
-### Q — 7-bit S-box, bitsliced (Algorithm 4 + Figure 1.3, §1.3.2)
+### Q — 7 位 S 盒，位切片（算法 4 + 图 1.3，§1.3.2）
 ```
 Q(a0..a6):
     t0 = (a1 AND a2) XOR a0
@@ -118,101 +105,37 @@ Q(a0..a6):
     b6 = (t2 OR  t0) XOR t4
     return (b0..b6)
 ```
-This is two cascaded χ₇-like S-boxes in lane-complemented form (§3.2.1, §3.2.2).
+这是两个采用通道取反形式的级联类 χ₇ S 盒（§3.2.1、§3.2.2）。
 
-### C — round constants (§1.3.4)
-15-bit LFSR over `P(x) = x^15 + x^14 + x^2 + x + 1`, initialised to all-ones,
-`s_{t+1} = s_t ⊕ s_{t-1} ⊕ s_{t-13} ⊕ s_{t-14}`; the 15 state bits are scattered
-into bit positions 0,1,2,4,6,7,8,9,10,11,12,13,14,17,24 of the 64-bit `C_t`.
-Table 1.3 lists C_0 = 0x0000000001027fd7 … C_15 = 0x0000000000025b52.
+### C — 轮常量（§1.3.4）
+在 `P(x) = x^15 + x^14 + x^2 + x + 1` 上的 15 位 LFSR，初始化为全一，`s_{t+1} = s_t ⊕ s_{t-1} ⊕ s_{t-13} ⊕ s_{t-14}`；15 个状态位分散到 64 位 `C_t` 的位位置 0,1,2,4,6,7,8,9,10,11,12,13,14,17,24。表 1.3 列出 C_0 = 0x0000000001027fd7 … C_15 = 0x0000000000025b52。
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: `src/QILIN-{512,768,1024}/CryptHash_AlgorithmInstance.c` (512 and 768
-are byte-identical; 1024 differs only in the type of two locals — `int` vs
-`unsigned long long` for `remaining_bits`/`remaining_bytes`, no behavioural
-difference since `remaining_bits < rate_bits ≤ 2112`). All 3 instances PASS KAT.
+已检查：`src/QILIN-{512,768,1024}/CryptHash_AlgorithmInstance.c`（512 与 768 逐字节相同；1024 仅在两个局部变量 `remaining_bits`/`remaining_bytes` 的类型上不同，分别为 `int` 与 `unsigned long long`，因 `remaining_bits < rate_bits ≤ 2112`，行为无差异）。全部 3 个实例通过 KAT。
 
-Verified:
+已验证：
 
-- **Rate/capacity**: `rate_bits = 3136 - 2*digest_len_bits` gives 2112 / 1600 /
-  1088, matching spec Table 4.1 exactly, with c = 2h ✓.
-- **Round counts**: `R = 12`, `14` for 768, `16` for 1024 — matches §1.3 ✓.
-  No reduced-round shortcut.
-- **Round constants**: the 16-entry `rc[]` table reproduces spec Table 1.3
-  verbatim, and rounds consume `rc[0..R-1]` ✓.
-- **Linear layer**: `n1[28]`, `n2[28]`, `m[28]` reproduce spec Table 1.2
-  entry for entry (all 84 values checked) ✓, applied per column ✓.
-- **ρQ**: `y[i][j] = y_L[i][(7-i+j)%7]` = `y_{i,j-i}` ✓.
-- **ρL**: output component k of row i is written to `x[(i+k)%7][k]`, i.e.
-  `x_{i,j} → x_{i+j,j}`, the inverse-indexed form of `x_{i,j} ← x_{i-j,j}` ✓.
-- **Constant addition**: `x[0][0] ^= rc[r]` ✓ §1.3.4.
-- **Padding**: `10*1`, with the first 1 placed MSB-first at bit
-  `remaining_bits`, the extra all-zero block inserted exactly when
-  `remaining_bits + 1 == rate_bits`, and the trailing 1 set as the last bit of
-  the rate (`last_block[rate_bytes-1] |= 0x01`) ✓ Algorithm 1.
-- **State/byte order**: word index j ↔ `x[j%7][j/7]`, i.e. column-major, which
-  matches the spec's `S = x_{0,0}‖x_{1,0}‖…‖x_{6,6}` ✓.
-- **IV**: `uint64_t x[7][7] = {0}` = all-zero state = `0^{c/2} ‖ IV` with
-  `IV = 0^{c/2}` ✓ §1.2.
-- **Squeeze**: `digest_len_bits/64` words read straight from the rate, no extra
-  permutation — correct because `⌈l/r⌉ = 1` for all three instances ✓.
+- **速率与容量：** `rate_bits = 3136 - 2*digest_len_bits` 得到 2112 / 1600 / 1088，与规范表 4.1 完全一致，c = 2h，核对通过。
+- **轮数：** `R = 12`，768 为 `14`，1024 为 `16`，符合 §1.3；没有减轮捷径。
+- **轮常量：** 16 项 `rc[]` 表逐字复现规范表 1.3，各轮使用 `rc[0..R-1]`，核对通过。
+- **线性层：** `n1[28]`、`n2[28]`、`m[28]` 与规范表 1.2 逐项一致（全部 84 个值均已检查），逐列应用，核对通过。
+- **ρQ：** `y[i][j] = y_L[i][(7-i+j)%7]` = `y_{i,j-i}`，核对通过。
+- **ρL：** 行 i 的输出分量 k 写入 `x[(i+k)%7][k]`，即 `x_{i,j} → x_{i+j,j}`，是 `x_{i,j} ← x_{i-j,j}` 的逆索引形式，核对通过。
+- **常量加法：** `x[0][0] ^= rc[r]` 符合 §1.3.4。
+- **填充：** `10*1`，第一位 1 以 MSB 优先方式放在位 `remaining_bits`；恰在 `remaining_bits + 1 == rate_bits` 时插入额外全零块，尾部 1 设为速率的最后一位（`last_block[rate_bytes-1] |= 0x01`），符合算法 1。
+- **状态/字节顺序：** 字索引 j ↔ `x[j%7][j/7]`，即列优先，符合规范 `S = x_{0,0}‖x_{1,0}‖…‖x_{6,6}`。
+- **IV：** `uint64_t x[7][7] = {0}` = 全零状态 = `0^{c/2} ‖ IV`，其中 `IV = 0^{c/2}`，符合 §1.2。
+- **挤出：** 从速率部分直接读取 `digest_len_bits/64` 个字，不执行额外置换；三实例均满足 `⌈l/r⌉ = 1`，因此正确。
 
-Discrepancies:
+差异：
 
-1. **(a)/(b) The specification's Algorithm 4 does not match the specification's
-   own Figure 1.3, and the implementation follows the figure.** Algorithm 4
-   writes `t5 = (a6 ∧ a0) ⊕ a5` and `b5 = (t4 ∧ t2) ⊕ t6`, with **no
-   complement anywhere in the S-box**. Figure 1.3 draws the wrap-around gate of
-   each half with an extra constant-`1` input (the standard notation for a
-   complemented input), and the reference code implements exactly that:
-   `t[i][5] = ((~y[i][6]) & y[i][0]) ^ y[i][5];` and
-   `x[(i+5)%7][5] = ((~t[i][4]) & t[i][2]) ^ t[i][6];`
-   (`CryptHash_AlgorithmInstance.c:53` and `:60`).
-   Corroborating evidence that the figure/code are right and Algorithm 4 is the
-   typo: §2 ("Features") and §3.2.2 both discuss *lane-complementing transforms
-   to reduce the number of NOT operations in the S-box*, which presupposes NOTs
-   that Algorithm 4 does not contain; and the mixed AND/OR pattern of Algorithm
-   4 is precisely the lane-complemented form of χ₇ ∘ χ₇, whose odd 7-cycle
-   forces exactly one `¬x ∧ y` gate per half. **An implementer working from
-   Algorithm 4 alone would build a different hash function that fails the KATs.**
-   This is the highest-value finding for this candidate.
-2. **(a) Undefined behaviour: 64-bit rotate by zero.**
-   `CryptHash_AlgorithmInstance.h:30` defines
-   `#define ROL64(a, offset) ((((uint64_t)a) << (offset)) | (((uint64_t)a) >> (64-(offset))))`
-   and `m[]` contains **twelve zero offsets** (indices 0–5 and 20–25). Every one
-   of those evaluates `a >> 64`, which is undefined in C. It happens to yield
-   `a` on x86-64 (the shift count is taken mod 64) so the KATs pass, but a
-   compiler that constant-folds the shift is free to produce 0, which would
-   silently change the hash. The spec explicitly *chose* zero offsets
-   ("for x86_64 architectures, we have optimized the number of rotate
-   operations by setting several offsets to zero", §2), so this is not a rare
-   path — it is 12 of 28 shifted XORs in every round.
-3. **(a) No validation of `digest_len_bits`.** `CryptHash()` never compares the
-   argument against `DIGEST_BIT_LENGTH` and never range-checks it. Any value is
-   accepted: `rate_bits = 3136 - 2*digest_len_bits` goes to 0 at 1568 (the
-   absorb loop then never terminates / divides state indices by zero-length
-   blocks) and negative beyond that; non-multiples of 64 silently truncate
-   `rate_words` and desynchronise `rate_bytes` from `rate_words*8`. Robustness
-   defect only — the KAT driver always passes `DIGEST_BIT_LENGTH`.
-4. **(a) Endianness.** The state words are loaded and stored with
-   `memcpy(&val, ptr, 8)`, i.e. host byte order. The reference implementation is
-   therefore little-endian-only, and the spec does not define the byte encoding
-   of `x_{i,j}`, so the KAT files are only reproducible on LE hosts.
-5. **(a) Header/portability defects** (already captured in `hash-23/Makefile`):
-   `CryptHash_AlgorithmInstance.h:28-29` contains
-   `typedef unsigned long long uint64_t; typedef unsigned char uint8_t;`
-   which collides with `<stdint.h>` on LP64 (where `uint64_t` is `unsigned
-   long`) as soon as both headers are visible in one translation unit; and the
-   shipped `KAT_CryptHash.c` includes the Windows-only `<direct.h>` and
-   `<io.h>`. Neither affects the algorithm; the uniform build works around both.
-6. **No digest-length domain separation.** All three variants start from the
-   all-zero state with the same `10*1` pad and no suffix bits. This follows the
-   spec (IV = 0^{c/2}), and the variants are still structurally distinct because
-   r, c and Nr all differ, so no cross-variant relation follows — but it is
-   worth recording that Qilin, unlike SHA-3, has no domain-separation bits at
-   all, which constrains any future extension of the family to AEAD/MAC/PRNG
-   modes (which §2 advertises) sharing the same permutation.
+1. **(a)/(b) 规范算法 4 与规范自身的图 1.3 不一致，实现遵循图。** 算法 4 写为 `t5 = (a6 ∧ a0) ⊕ a5` 和 `b5 = (t4 ∧ t2) ⊕ t6`，**S 盒任何位置都没有取反**。图 1.3 为每半部分的回绕门画出额外常量 `1` 输入（取反输入的标准符号），参考代码正是如此实现：`t[i][5] = ((~y[i][6]) & y[i][0]) ^ y[i][5];` 和 `x[(i+5)%7][5] = ((~t[i][4]) & t[i][2]) ^ t[i][6];`（`CryptHash_AlgorithmInstance.c:53` 和 `:60`）。图/代码正确而算法 4 为笔误的佐证：§2（“特性”）与 §3.2.2 均讨论*通过通道取反变换减少 S 盒中的 NOT 操作*，这预设存在算法 4 没有的 NOT；且算法 4 混合 AND/OR 的模式正是 χ₇ ∘ χ₇ 的通道取反形式，其奇数 7 周期迫使每半部分恰有一个 `¬x ∧ y` 门。**仅按算法 4 编写实现会得到无法通过 KAT 的不同哈希函数。** 这是该候选最有价值的发现。
+2. **(a) 未定义行为：64 位字旋转零位。** `CryptHash_AlgorithmInstance.h:30` 定义 `#define ROL64(a, offset) ((((uint64_t)a) << (offset)) | (((uint64_t)a) >> (64-(offset))))`，`m[]` 中有**十二个零偏移**（索引 0–5 和 20–25）。每个都会计算 `a >> 64`，在 C 中未定义。在 x86-64 上恰好得到 `a`（移位数对 64 取模），所以 KAT 通过；但对移位做常量折叠的编译器可以生成 0，悄然改变哈希。规范显式*选择*零偏移（§2：“针对 x86_64 架构，通过将若干偏移置零优化旋转操作数”），因此并非罕见路径：每轮 28 个移位异或中有 12 个触发。
+3. **(a) 不验证 `digest_len_bits`。** `CryptHash()` 从不将参数与 `DIGEST_BIT_LENGTH` 比较，也不检查范围。任何值都会被接受：`rate_bits = 3136 - 2*digest_len_bits` 在 1568 时变为 0（吸收循环无法终止/按零长度块划分状态索引），更大时为负；非 64 倍数会悄然截断 `rate_words`，并使 `rate_bytes` 与 `rate_words*8` 不一致。仅为健壮性缺陷；KAT 驱动始终传入 `DIGEST_BIT_LENGTH`。
+4. **(a) 字节序。** 状态字通过 `memcpy(&val, ptr, 8)` 加载与存储，即使用主机字节序。因此参考实现仅适用于小端序，规范未定义 `x_{i,j}` 的字节编码，KAT 文件仅可在 LE 主机上复现。
+5. **(a) 头文件/可移植性缺陷**（已记录在 `hash-23/Makefile`）：`CryptHash_AlgorithmInstance.h:28-29` 包含 `typedef unsigned long long uint64_t; typedef unsigned char uint8_t;`，当两个头文件同时出现在一个编译单元时，会在 LP64 上与 `<stdint.h>` 冲突（其中 `uint64_t` 为 `unsigned
+   long`）；随附 `KAT_CryptHash.c` 还包含 Windows 专用的 `<direct.h>` 与 `<io.h>`。两者均不影响算法，统一构建绕过了它们。
+6. **没有摘要长度域分离。** 三个变体均从全零状态开始，使用相同 `10*1` 填充，无后缀位。这符合规范（IV = 0^{c/2}），r、c、Nr 均不同，变体仍在结构上不同，因此无法推出跨变体关系；但值得记录：Qilin 不同于 SHA-3，完全没有域分离位，这约束该族未来扩展至共用同一置换的 AEAD/MAC/PRNG 模式（§2 宣传这些模式）。
 
-Coverage: no independent differential/linear or algebraic analysis of Qilin-f
-was attempted; §3.3.3/§4.3 bounds were read but not re-derived.
+覆盖范围：未尝试独立对 Qilin-f 执行差分/线性或代数分析；已阅读 §3.3.3/§4.3 的界，但未重新推导。

@@ -1,61 +1,59 @@
-# ReSolveD-alpha AArch64 Overlay
+# ReSolveD-alpha AArch64 覆盖层
 
-160f/256f additionally use PMULL field multiplication and AES instructions.
-384f/384s now include the GF384 component candidate described in
-[GF384.md](GF384.md): full/narrow PMULL multiplication and VOLE/ZK Horner updates.
-The four other parameters retain the existing SM3 aux/DRNG overlay. Parameter
-identities, field headers, key/signature packing and protocol source are unchanged.
+[English](README-en.md)
 
-The GF384 candidate has passed all-eight full KAT and component arithmetic,
-transcript, page/alias and ABI checks. Component measurements and complete
-raw samples are retained outside the repository.
-Full algorithm acceptance and end-to-end measurements remain pending; the
-384f/384s rows in the main performance table still describe the preceding code.
+160f/256f 额外使用 PMULL 域乘法和 AES 指令。
+384f/384s 现包含 [GF384.md](GF384.md) 所述 GF384 组件候选：
+完整/窄 PMULL 乘法和 VOLE/ZK Horner 更新。
+其他四个参数保留既有 SM3 aux/DRNG 覆盖层。
+参数身份、域头文件、密钥/签名打包和协议源码保持不变。
+
+GF384 候选已通过全部八个参数的完整 KAT，以及组件算术、记录、页/别名和 ABI 检查。
+组件测量和完整原始样本保留在仓库外。
+完整算法验收和端到端测量仍待完成；
+主性能表的 384f/384s 行仍描述之前的代码。
 
 - GF64: `X^64 + X^4 + X^3 + X + 1`.
-- GF160: `X^160 + X^5 + X^3 + X^2 + 1`, canonical 20-byte packing.
-- GF256: original Karatsuba and reduction with PMULL replacing `poly64_mul`.
-- 160f encryption: AES-192, 24-byte key, 12 rounds; PRG zero-pads its 20-byte seed.
-- 256f encryption: AES-256, 32-byte key, 14 rounds.
-- PRG: four independent blocks share the expanded key; the original 15-byte IV,
-  single-byte tweak/counter wrap and tail truncation are preserved.
-- TCCR: key/input construction and two-block feed-forward are unchanged.
-- AES cache is thread-local; no process-global key races are introduced.
+- GF160：`X^160 + X^5 + X^3 + X^2 + 1`，规范 20 字节打包。
+- GF256：原始 Karatsuba 和归约，PMULL 替代 `poly64_mul`。
+- 160f 加密：AES-192，24 字节密钥，12 轮；PRG 对其 20 字节种子补零。
+- 256f 加密：AES-256，32 字节密钥，14 轮。
+- PRG：四个独立块共享扩展密钥；保留原始 15 字节 IV、
+  单字节 tweak/计数器回绕和尾截断。
+- TCCR：密钥/输入构造和双块前馈保持不变。
+- AES 缓存为线程局部；未引入进程全局密钥竞争。
 
-`glue/fields.c`, `enc.c`, `prg.c`, and `tccr.c` originate from byte-identical
-160f/256f reference files and compile against each parameter's own headers.
-No replacement of `fields.h`, namespace, ABI, alignment or type definitions occurs.
+`glue/fields.c`、`enc.c`、`prg.c` 和 `tccr.c` 来自字节完全一致的
+160f/256f 参考文件，并使用每参数自身头文件编译。
+未替换 `fields.h`、命名空间、ABI、对齐或类型定义。
 
-## Published 160f/256f verification
+## 已发布 160f/256f 验证
 
-The parent built with `-j14` and completed:
+父任务使用 `-j14` 构建并完成：
 
-1. `tests/math_oracle.py` with `field_bridge.c` compiled against each parameter's
-   exact headers. Covers all nine exported binary fields; exhaustive monomial
-   products for GF64/160/256, randomized values, narrow operands, aliases and
-   canaries. Retained wide-field exports are checked even though only 160f/256f
-   enable the new source replacement.
-2. `tests/protocol_oracle.py` in isolated module processes. Checks independent
-   integer AES/PRG/TCCR, deterministic full key/signature bytes, DRNG state,
-   length/message/signature rejection; `--full-rejection` flips every signature
-   byte for the 56-byte message.
-3. `tests/page_abi.c` plus `abi_probe.S`: guard pages, exact packed field loads and
-   stores, valid alias cases and AAPCS64 integer-argument API preservation.
-   Aggregate-return field ABI is exercised by the header-typed C bridge; it is
-   not passed through the generic integer-register assembly probe.
-4. All eight frozen KAT manifests, including the unchanged slow parameters.
-5. Serial paired end-to-end timing and independent confirmation: 30 samples
-   per batch, three batches, 56-byte messages, one operation per sample.
-   Every batch's raw measurements and public-byte digests were checked.
+1. `tests/math_oracle.py`，其中 `field_bridge.c` 使用各参数精确头文件编译。
+   覆盖全部九个导出二元域；GF64/160/256 穷举单项式乘积、
+   随机值、窄操作数、别名和哨兵。
+   即使只有 160f/256f 启用新源码替换，也检查保留的宽域导出。
+2. 在隔离模块进程中运行 `tests/protocol_oracle.py`。
+   检查独立整数 AES/PRG/TCCR、确定性完整密钥/签名字节、
+   DRNG 状态和长度/消息/签名拒绝；
+   `--full-rejection` 对 56 字节消息的每个签名字节逐一翻转。
+3. `tests/page_abi.c` 加 `abi_probe.S`：
+   保护页、精确打包域载入和存储、有效别名及 AAPCS64 整数参数 API 保持。
+   聚合返回域 ABI 由按头文件类型声明的 C 桥接测试，
+   不通过通用整数寄存器汇编探针。
+4. 全部八个冻结 KAT 清单，包括未改变的慢参数。
+5. 串行配对端到端计时和独立确认：每批 30 样本、
+   三个批次、56 字节消息，每样本一次操作。
+   每批原始测量和公开字节摘要均检查。
 
-Confirmed KeyGen+Sign+Verify wall-time speedups are 10.529x for 160f and
-10.440x for 256f against the frozen reference, and 10.259x/10.307x against
-the independently rebuilt published predecessor. The performance table uses
-the confirmation samples. The six unchanged profiles retain their published
-measurements and raw evidence.
+确认的 KeyGen+Sign+Verify 墙钟加速比相对冻结参考为
+160f 10.529x、256f 10.440x，
+相对独立重建的已发布前驱为 10.259x/10.307x。
+性能表采用确认样本。六个未改变配置保留已发布测量和原始证据。
 
-Source pins, full KAT outputs, exhaustive signature-byte rejection results,
-ABI/page logs and raw timing batches are retained outside the repository in
-the parent-owned `round2-resume/resolved-parent` cache. Its release ledger
-binds the source and eight-profile correctness evidence to the measured modules.
-The original static handoff and pins remain in `round2-resume/sign-21`.
+源码固定记录、完整 KAT 输出、穷举签名字节拒绝结果、ABI/页日志和原始计时批次
+保留在仓库外父任务负责的 `round2-resume/resolved-parent` 缓存。
+其发布账本将源码和八配置正确性证据绑定到被测模块。
+原始静态交接和固定记录仍位于 `round2-resume/sign-21`。

@@ -1,30 +1,34 @@
-No: the only Critical findings are the Leads hash-30-1, hash-30-2 and hash-30-3, which do not decide the answer; if they held, the costed change of the ZC-1536 plane-2 shift for hash-30-2 would add about 10% to the operations of every ZC-1536 round.
+# hash-30 修复成本
 
-Impact: none
-Scope: none
-With leads: Yes; hashing per byte +5% to +12% at ZC-DM-1536-512, -768 and -1024 (estimate); Function (small), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：仅有的严重问题为线索 hash-30-1、hash-30-2、hash-30-3，不决定答案；若它们成立，针对 hash-30-2 计入成本的 ZC-1536 平面 2 移位修改会使每个 ZC-1536 轮的操作增加约 10%。
 
-- hash-30-1: Message modification gives a conditional 2^288 collision estimate (Design, Lead)
-- hash-30-2: An 8-column iterative trail gives an estimated 2^125 collision (Design, Lead)
-- hash-30-3: Sparse ZC-1280 trail gives a conditional 2^144 collision estimate (Design, Lead)
+影响：无
+范围：无
+计入线索：是；ZC-DM-1536-512、-768、-1024 每字节杂凑开销 +5% 至 +12%（估计）；函数（小），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **hash-30-1.** Root cause: the ZC-1536 linear layer fixes the difference 0x1111111111111111 in A0[0]. ρ leaves plane 0 in place, and the two θ parity shifts, 20 and 56 (physical p. 9), differ by 36, so the two rotated copies cancel on a lane pattern of period 4. The costed repair is the submitters' proposal as report.md records it: the ZC-DM team's v1.1 notice revises the first θ parity shift. θ still rotates each parity lane twice, so no operation is added. Scope: Single line, specification and code. Impact: none. report.md marks the revision as not evaluated. The notice itself was not read, and whether the revised shift leaves other sparse fixed differences was not checked.
-- **hash-30-2.** Root cause: the plane-2 offset (5, 0) (physical p. 9) has no z-rotation. ρ applied twice moves plane 2 by (10, 0) ≡ (2, 0) on the 8 × 64 lane grid, so a difference on four plane-2 lanes at one z returns to itself and shares columns with four bits of the unmoved plane 0 in between. The costed repair is the submitters' proposal as report.md records it: v1.1 changes the plane-2 offset to (5, 1) in both shift layers. The eight plane-2 lanes, which ρ only moves in the submitted code, are then also rotated in both ρ steps: +16 lane rotations per round, in all three ZC-1536 instances because they share Algorithm 2. Scope: Function, specification and code. Impact: hashing per byte +10% (estimate: 16 rotations added to 153 logic operations per round is +10.5%, and +10.2% per block with the mode's XORs), with a range of +5% to +12% by counting convention; a one-block message has the same ratio because every permutation call changes. The estimate passes 10% by a small margin. It falls to +9.4% if the reference code's byte-wise feed-forward loop is counted byte by byte, and to +4.7% if every lane read and write of the reference code is counted as work; either would change the answer with leads to No. Not costed: a rotation in one ρ layer only (+8 per round), which no source proposes.
-- **hash-30-3.** Root cause: the ZC-1280 linear layer fixes a difference on eight χ columns. A difference of that shape follows from the plane-2 offset: ρ applied twice moves plane 2 by 2 × (3, 24) ≡ (2, 48) on the 4 × 64 lane grid, a shift of order 4, so four plane-2 bits return to themselves and share columns with four bits of the unmoved plane 0 in between. The costed repair is the submitters' proposal as report.md records it: v1.1 changes the second plane shift on planes 1, 2 and 4. Every lane of planes 1 to 4 is already rotated in each ρ step, so new offsets add no operation; the code needs a second ρ routine or an offset argument. Scope: Function, specification and code. Impact: none. report.md does not give the revised offsets and they were not checked. The attachment of issue #37 was not read, so the match between the shape above and the reported difference rests on the report's description.
+- hash-30-1：消息修改给出有条件的 2^288 碰撞估计（设计，线索）
+- hash-30-2：8 列迭代轨迹给出估计 2^125 的碰撞（设计，线索）
+- hash-30-3：稀疏 ZC-1280 轨迹给出有条件的 2^144 碰撞估计（设计，线索）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 1.2 (physical p. 13) gives c = n + 64 and r = m − c, that is 704, 448 and 192 bits for ZC-1280 and 960, 704 and 448 bits for ZC-1536; control 1536 − (512 + 64) = 960. Absorption makes one 12-round ZC-m call per r-bit block (Algorithm 3, physical p. 14; `ZC-DM/Implementations/Implementations/Reference_Implementation/ZC-DM-1536-512/CryptHash_AlgorithmInstance.c:26,86,116,120`). No repair changes the rate, the rounds or the calls. A hash has no bandwidth.
-- The specification gives batch run times and cycles per byte (Tables 4.1 and 4.2, physical pp. 29–30) but no breakdown by step, so the operation counts are the whole evidence. §4.1.1 (physical p. 27) names XOR, rotations and AND as the operations that set the speed. Nothing was measured.
-- ZC-1536 round, Algorithm 2 (physical p. 11) and `ZC-DM/Implementations/lib/low/ZuD-1536/plain/ZuD1536-plain.c`: ι 1 XOR (:214); χ 8 sheets × (3 NOT, 3 AND, 3 XOR) = 72 (:227–229); ρ 8 ROTL64 on plane 1 and 8 unrotated moves on plane 2 (:192–207), called twice (:267, :269); θ 48 XOR and 16 ROTL64 (:155–179). Total 73 XOR + 24 AND + 24 NOT + 32 ROTL64 = 153 logic operations. Lane reads and writes as written: θ 72, ρ 64, χ 48, ι 2 = 186.
-- hash-30-2: lines 200–207 gain a rotation in both ρ calls, +16 ROTL64 per round. 16/153 = +10.5%. With AND-NOT as one operation, 16/129 = +12.4%. With lane reads and writes, 16/(153 + 186) = +4.7%.
-- Per block the mode adds the absorption XOR on r/64 lanes and the feed-forward XOR on 24 lanes (`CryptHash_AlgorithmInstance.c:81,89`): 12 × 16 = 192 rotations added to 12 × 153 + 15 + 24 = 1875 operations at -512, +10.2% (192/1867 = +10.3% at -1024). The feed-forward is written as a loop over 192 bytes (:31); with one operation per byte, 192/(1836 + 15 + 192) = +9.4%.
-- Other submitted code, not used for the header figure: the Embedded 32-bit code builds a rotation from 4 shifts and 2 ORs on two words (`ZC-DM/Implementations/lib/low/ZuD-1536/32bit/ZuD1536-32bit.c:32–36`), so 2 × 73 + 4 × 24 + 6 × 32 = 434 logic operations per round and 6 × 16 = 96 added (+22%). The AVX2 code vectorizes χ only (`ZC-DM/Implementations/lib/low/ZuD-1536/AVX2/ZuD1536-AVX2.c:144–166,179–181`) and was not counted.
-- ZC-1280 round, `ZC-DM/Implementations/lib/low/ZuD-1280/plain/ZuD1280-plain.c`: 61 XOR + 20 AND + 20 NOT + 40 ROTL64 = 141 logic operations (:155–221). ρ rotates all 16 lanes of planes 1 to 4 (:180–195) by 5, 24, 1 and 3 bits (physical p. 7).
-- Not costed as a repair: more rounds, which leave the fixed differences in place. At each finding's own per-round rate the collision target needs 32(nr − 3) ≥ 384, so nr ≥ 15 (hash-30-1 at -768); 12(nr − 2) + 9 ≥ 384, so nr ≥ 34 (hash-30-2 at -768); and 16(nr − 3) ≥ 256, so nr ≥ 19 (hash-30-3). That is +25% to +183% per byte against nr = 12.
-- Proposed fix: the ZC-DM team's v1.1 notice of 2026-11-20, as report.md records it under each finding. The notice was not read.
+- **hash-30-1.** 根因：ZC-1536 线性层固定 A0[0] 中的差分 0x1111111111111111。ρ 保持平面 0 不动，θ 的两个奇偶校验移位 20 和 56（文件第 9 页）相差 36，因此在周期为 4 的通道模式上，两份循环移位副本抵消。计入成本的修复采用 report.md 记录的提交者提案：ZC-DM 团队 v1.1 通知修改 θ 的第一个奇偶校验移位。θ 仍对每个奇偶校验通道循环移位两次，不增加操作。范围：单行、规范和代码。影响：无。report.md 将该修订标为未评估。未阅读通知本身，也未核查修改后移位是否留下其他稀疏固定差分。
+- **hash-30-2.** 根因：平面 2 偏移 (5, 0)（文件第 9 页）没有 z 方向循环移位。在 8 × 64 通道网格上，两次应用 ρ 使平面 2 移动 (10, 0) ≡ (2, 0)，因此同一 z 上四个平面 2 通道的差分回到自身，并在中间与不动的平面 0 的四个位共享列。计入成本的修复采用 report.md 记录的提交者提案：v1.1 将两层移位中的平面 2 偏移改为 (5, 1)。提交代码中 ρ 仅搬移的八个平面 2 通道，此后在两个 ρ 步骤中还要循环移位：每轮 +16 次通道循环移位，适用于共享算法 2 的全部三个 ZC-1536 实例。范围：函数、规范和代码。影响：每字节杂凑开销 +10%（估计：每轮 153 次逻辑操作增加 16 次循环移位为 +10.5%，计入模式 XOR 后每块为 +10.2%），按计数约定范围为 +5% 至 +12%；每次置换调用均变化，因此单块消息比例相同。估计略高于 10%。若逐字节统计参考代码的字节前馈循环，则降为 +9.4%；若将参考代码的每次通道读写均计为工作，则降为 +4.7%；任一方式都会使计入线索后的答案变为“否”。未计入成本：仅在一层 ρ 中循环移位（每轮 +8），没有来源提出此方案。
+- **hash-30-3.** 根因：ZC-1280 线性层固定八个 χ 列上的差分。平面 2 偏移产生这种形状：在 4 × 64 通道网格上，两次应用 ρ 使平面 2 移动 2 × (3, 24) ≡ (2, 48)，该移位阶为 4，因此四个平面 2 位回到自身，并在中间与不动的平面 0 的四个位共享列。计入成本的修复采用 report.md 记录的提交者提案：v1.1 修改平面 1、2、4 的第二次平面移位。平面 1 至 4 的每个通道在每个 ρ 步骤中已循环移位，因此新偏移不增加操作；代码需要第二个 ρ 例程或偏移参数。范围：函数、规范和代码。影响：无。report.md 未给出修订偏移，未核查这些偏移。未阅读 issue #37 的附件，因此上述形状与报告差分的对应依赖报告描述。
+
+## 证据
+
+- 基线：表 1.2（文件第 13 页）给出 c = n + 64、r = m − c，即 ZC-1280 为 704、448、192 位，ZC-1536 为 960、704、448 位；对照 1536 − (512 + 64) = 960。吸收阶段每个 r 位块调用一次 12 轮 ZC-m（算法 3，文件第 14 页；`ZC-DM/Implementations/Implementations/Reference_Implementation/ZC-DM-1536-512/CryptHash_AlgorithmInstance.c:26,86,116,120`）。任何修复均不改变速率、轮数或调用数。杂凑没有带宽项。
+- 规范给出批量运行时间和周期/字节（表 4.1、4.2，文件第 29–30 页），但没有步骤分解，因此操作计数是全部证据。§4.1.1（文件第 27 页）将 XOR、循环移位和 AND 列为决定速度的操作。没有进行测量。
+- ZC-1536 轮，算法 2（文件第 11 页）及 `ZC-DM/Implementations/lib/low/ZuD-1536/plain/ZuD1536-plain.c`：ι 为 1 次 XOR（:214）；χ 为 8 个片 × (3 NOT, 3 AND, 3 XOR) = 72（:227–229）；ρ 在平面 1 上有 8 次 ROTL64，在平面 2 上有 8 次不循环移位的搬移（:192–207），调用两次（:267, :269）；θ 为 48 XOR 和 16 ROTL64（:155–179）。合计 73 XOR + 24 AND + 24 NOT + 32 ROTL64 = 153 次逻辑操作。按代码写法统计通道读写：θ 72、ρ 64、χ 48、ι 2 = 186。
+- hash-30-2：第 200–207 行在两次 ρ 调用中增加循环移位，每轮 +16 ROTL64。16/153 = +10.5%。若 AND-NOT 算一次操作，16/129 = +12.4%。计入通道读写则为 16/(153 + 186) = +4.7%。
+- 每块模式增加 r/64 个通道上的吸收 XOR 和 24 个通道上的前馈 XOR（`CryptHash_AlgorithmInstance.c:81,89`）：-512 中，12 × 153 + 15 + 24 = 1875 次操作增加 12 × 16 = 192 次循环移位，+10.2%（-1024 为 192/1867 = +10.3%）。前馈写为遍历 192 字节的循环（:31）；若每字节计一次操作，192/(1836 + 15 + 192) = +9.4%。
+- 其他提交代码，未用于开头数字：Embedded 32 位代码在两个字上用 4 次移位和 2 次 OR 构成循环移位（`ZC-DM/Implementations/lib/low/ZuD-1536/32bit/ZuD1536-32bit.c:32–36`），因此每轮为 2 × 73 + 4 × 24 + 6 × 32 = 434 次逻辑操作，增加 6 × 16 = 96 次（+22%）。AVX2 代码仅向量化 χ（`ZC-DM/Implementations/lib/low/ZuD-1536/AVX2/ZuD1536-AVX2.c:144–166,179–181`），未作计数。
+- ZC-1280 轮，`ZC-DM/Implementations/lib/low/ZuD-1280/plain/ZuD1280-plain.c`：61 XOR + 20 AND + 20 NOT + 40 ROTL64 = 141 次逻辑操作（:155–221）。ρ 将平面 1 至 4 的全部 16 个通道（:180–195）分别循环移位 5、24、1、3 位（文件第 7 页）。
+- 未计为修复：增加轮数，因为固定差分仍然存在。按各问题自身的每轮速率，碰撞目标要求 32(nr − 3) ≥ 384，因此 nr ≥ 15（-768 的 hash-30-1）；12(nr − 2) + 9 ≥ 384，因此 nr ≥ 34（-768 的 hash-30-2）；16(nr − 3) ≥ 256，因此 nr ≥ 19（hash-30-3）。相对于 nr = 12，每字节成本为 +25% 至 +183%。
+- 建议修复：ZC-DM 团队 2026-11-20 的 v1.1 通知，按 report.md 各问题中的记录引用。未阅读通知。

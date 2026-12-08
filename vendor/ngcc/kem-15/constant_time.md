@@ -1,9 +1,11 @@
-# Constant-time review: FLIT
+# 常数时间审查：FLIT
 
-The CPA secret polynomial/vector, decrypted prekey, fallback secret, and final shared secret are secret. The ciphertext, public key, and fixed lengths are public. This follows FLIT128 reference C; 256/512 and compiler output are not independently certified.
+[English](constant_time-en.md)
 
-`kem.c:95-128` decrypts with `indcpa_dec`, re-encrypts, calls fixed-length `verify`, applies `cmov` to the prekey, and derives the final key. `indcpa.c:117-132` multiplies the secret polynomial by the ciphertext and calls `poly_decode_to_msg`. That decoder packs its bit vectors with `f1_pack` (`decode.c:135-143`, called at `:259-260`), which branches on each decoded bit of `f·m` and on each bit of the secret `f1`; gcc 15.2.0 with the Makefile's `-O3 -march=native -fomit-frame-pointer -std=c11` keeps the branch as `testb $0x1; je`. Early `if (r1 == 0)`/`if (r2 != 0)` decisions in `indcpa.c:39-45` are in key generation, not this decapsulation path; their effect on key-generation entropy/timing would require separate measurement. Key generation also calls `fqinv` (`ntt.c:256-260`), which for FLIT128/256 is a table lookup indexed by a value derived from the secret `f`, and `f1u64_mul_trunc` (`decode.c:93`), which skips on bits derived from `f` (`bt; jae` in the same build). No secret-indexed lookup or variable-divisor operation was established in the traced decapsulation chain.
+CPA 秘密多项式/向量、解密得到的预密钥、回退秘密及最终共享秘密属于秘密。密文、公钥及固定长度属于公开信息。此处依据 FLIT128 参考 C 实现；未独立认证 256/512 及编译器输出。
 
-Status: representative source-level screen only; no new report from this review.
+`kem.c:95-128` 使用 `indcpa_dec` 解密，重新加密，调用固定长度 `verify`，对预密钥应用 `cmov`，再导出最终密钥。`indcpa.c:117-132` 将秘密多项式与密文相乘，并调用 `poly_decode_to_msg`。解码器用 `f1_pack` 打包位向量（`decode.c:135-143`，调用处为 `:259-260`），按 `f·m` 的每个解码位及秘密 `f1` 的每一位分支；gcc 15.2.0 使用 Makefile 的 `-O3 -march=native -fomit-frame-pointer -std=c11` 时保留该分支为 `testb $0x1; je`。`indcpa.c:39-45` 的早期 `if (r1 == 0)`/`if (r2 != 0)` 判断位于密钥生成，而非此解封装路径；对密钥生成熵/计时的影响需另行测量。密钥生成还调用 `fqinv`（`ntt.c:256-260`），对 FLIT128/256 而言这是以秘密 `f` 派生值为索引的查表；以及 `f1u64_mul_trunc`（`decode.c:93`），它按 `f` 派生的位跳过运算（同一构建中为 `bt; jae`）。所跟踪解封装链中未确认秘密索引查表或可变除数运算。
 
-Size-build correction: `poly_compress_and_pack` (`poly.c:215,220-227`) runs on FO re-encryption of the secret-derived message, and GCC `-Os` emits hardware division there (including FLIT512). The source modulus is public, but the numerator is not necessarily public; a timing oracle and attack transfer remain untested. Thus the earlier absence statement applies only to the narrow default-build trace, not to size-optimized builds.
+状态：仅对代表性路径进行源码筛查；本次审查未新增报告。
+
+体积优化构建的更正：`poly_compress_and_pack`（`poly.c:215,220-227`）在秘密派生消息的 FO 重新加密过程中运行，GCC `-Os` 在此生成硬件除法（包括 FLIT512）。源码模数公开，但分子未必公开；尚未测试计时预言机及攻击迁移。因此之前的不存在声明仅适用于狭窄的默认构建路径，而非体积优化构建。

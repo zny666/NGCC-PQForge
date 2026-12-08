@@ -1,5 +1,7 @@
 # kem-35 Scloud+ — RVA23（K3 实测）RVV 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。实测平台 SpacemiT K3（VLEN=256，RVA23U64 子集）。
 基线为 `benchmarks/data/rva23/performance.json` 冻结的 K3 参考模块。
 
@@ -34,4 +36,4 @@ K3 实测 VLEN=256：dot8/sa 用 16 lane，SM3 用 8 lane。
 ## 验证与测量
 
 - 每参数：完整 KAT（ngcc_kat，冻结清单）+ 配对测量（30 样本×3 批次，AB/BA 交替，--cpu 2 绑核 2.2GHz）。
-- 最终性能见 [完整表](../../../benchmarks/ngcc-opt-rva23/COMPARISON.md)。完整确认与中间验证材料保存在工作区外缓存，采用前以 `--qualify` 串行确认。
+- 最终性能见 [完整表](../../../benchmarks/ngcc-opt-rva23/comparison.csv)。完整确认与中间验证材料保存在工作区外缓存，采用前以 `--qualify` 串行确认。

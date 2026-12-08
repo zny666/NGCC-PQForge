@@ -1,53 +1,55 @@
-# kem-35 Scloud+ — performance on x86-64 (system x86_1)
+# kem-35 Scloud+：x86-64 性能（系统 x86_1）
 
-[Performance x86_1](../performance/summary_x86_1.md) › `kem-35` · [method](../performance/method_x86_1.md) · [NICCS page](https://www.niccs.org.cn/niccs/Round1Additional/pc/content/content_2101560881269264384.html)
+[English](perf_x86_1-en.md)
 
-Independent measurement following the structure of the NICCS x86 self-assessment guide, §3.5 (1)–(7). Not a submitter self-assessment.
+性能 x86_1 (`../performance/summary_x86_1.md`) › `kem-35` · 方法 (`../performance/method_x86_1.md`) · [NICCS 页面](https://www.niccs.org.cn/niccs/Round1Additional/pc/content/content_2101560881269264384.html)
 
-## 1. Basic information
+按照 NICCS x86 自评指南 §3.5 (1)–(7) 的结构进行独立测量。本报告并非提交者自评。
 
-- Category: public-key algorithm; function: key encapsulation
-- Algorithm: Scloud+
-- Implementation versions measured: optimized (AVX2), reference
-- Parameter sets: `Scloudplus-128-AES-packed10`, `Scloudplus-128-SHAKE-avx2`, `Scloudplus-128-SHAKE-packed10`, `Scloudplus-128-SM3-packed10`, `Scloudplus-192-AES-packed10`, `Scloudplus-192-SHAKE-packed10`, `Scloudplus-192-SM3-packed10`, `Scloudplus-256-AES-packed10`, `Scloudplus-256-SHAKE-packed10`, `Scloudplus-256-SM3-packed10`, `Scloudplus-384-AES-packed10`, `Scloudplus-384-SHAKE-packed10`, `Scloudplus-384-SM3-packed10`, `Scloudplus-512-AES-packed10`, `Scloudplus-512-SHAKE-packed10`, `Scloudplus-512-SM3-packed10`
+## 1. 基本信息
 
-## 2. Assessment environment
+- 类别：公钥算法；功能：密钥封装
+- 算法：Scloud+
+- 测量的实现版本：优化实现（AVX2）、参考实现
+- 参数集：`Scloudplus-128-AES-packed10`, `Scloudplus-128-SHAKE-avx2`, `Scloudplus-128-SHAKE-packed10`, `Scloudplus-128-SM3-packed10`, `Scloudplus-192-AES-packed10`, `Scloudplus-192-SHAKE-packed10`, `Scloudplus-192-SM3-packed10`, `Scloudplus-256-AES-packed10`, `Scloudplus-256-SHAKE-packed10`, `Scloudplus-256-SM3-packed10`, `Scloudplus-384-AES-packed10`, `Scloudplus-384-SHAKE-packed10`, `Scloudplus-384-SM3-packed10`, `Scloudplus-512-AES-packed10`, `Scloudplus-512-SHAKE-packed10`, `Scloudplus-512-SM3-packed10`
 
-| item | value |
+## 2. 评测环境
+
+| 项目 | 值 |
 |---|---|
-| processor | 12th Gen Intel(R) Core(TM) i7-12700 (CPU 2, one core) |
-| clock | max 2.10 GHz, governor performance, turbo off, SMT off |
-| memory | 31788 MiB |
-| OS / kernel | Debian GNU/Linux 13 (trixie) / 6.12.107+deb13-amd64 |
-| compiler / build tool | gcc (Debian 14.2.0-19) 14.2.0 / cmake version 3.31.6 |
-| campaign start / end (UTC) | 2026-09-25T10:02:21 / 2026-09-28T10:51:21 |
+| 处理器 | 12th Gen Intel(R) Core(TM) i7-12700（CPU 2，单核） |
+| 频率 | 最高 2.10 GHz，调速器为 performance，关闭 turbo，关闭 SMT |
+| 内存 | 31788 MiB |
+| 操作系统 / 内核 | Debian GNU/Linux 13 (trixie) / 6.12.107+deb13-amd64 |
+| 编译器 / 构建工具 | gcc (Debian 14.2.0-19) 14.2.0 / cmake 版本 3.31.6 |
+| 测量活动开始 / 结束（UTC） | 2026-09-25T10:02:21 / 2026-09-28T10:51:21 |
 
-## 3. Functional testing (KAT)
+## 3. 功能测试（KAT）
 
-Each library was checked against the submitted KAT vectors (SHA-256 manifest `kem-35/kat.sha256` in the harness) before timing.
+计时前，每个库均与提交的 KAT 向量进行核对（测试框架中的 SHA-256 清单为 `kem-35/kat.sha256`）。
 
-| instance | build flags | KAT |
+| 实例 | 构建标志 | KAT |
 |---|---|---|
-| `Scloudplus-128-AES-packed10` | guide | PASS |
+| `Scloudplus-128-AES-packed10` | 指南 | PASS |
 | `Scloudplus-128-SHAKE-avx2` | guide-performance | PASS |
-| `Scloudplus-128-SHAKE-packed10` | guide | PASS |
-| `Scloudplus-128-SM3-packed10` | guide | PASS |
-| `Scloudplus-192-AES-packed10` | guide | PASS |
-| `Scloudplus-192-SHAKE-packed10` | guide | PASS |
-| `Scloudplus-192-SM3-packed10` | guide | PASS |
-| `Scloudplus-256-AES-packed10` | guide | PASS |
-| `Scloudplus-256-SHAKE-packed10` | guide | PASS |
-| `Scloudplus-256-SM3-packed10` | guide | PASS |
-| `Scloudplus-384-AES-packed10` | guide | PASS |
-| `Scloudplus-384-SHAKE-packed10` | guide | PASS |
-| `Scloudplus-384-SM3-packed10` | guide | PASS |
-| `Scloudplus-512-AES-packed10` | guide | PASS |
-| `Scloudplus-512-SHAKE-packed10` | guide | PASS |
-| `Scloudplus-512-SM3-packed10` | guide | PASS |
+| `Scloudplus-128-SHAKE-packed10` | 指南 | PASS |
+| `Scloudplus-128-SM3-packed10` | 指南 | PASS |
+| `Scloudplus-192-AES-packed10` | 指南 | PASS |
+| `Scloudplus-192-SHAKE-packed10` | 指南 | PASS |
+| `Scloudplus-192-SM3-packed10` | 指南 | PASS |
+| `Scloudplus-256-AES-packed10` | 指南 | PASS |
+| `Scloudplus-256-SHAKE-packed10` | 指南 | PASS |
+| `Scloudplus-256-SM3-packed10` | 指南 | PASS |
+| `Scloudplus-384-AES-packed10` | 指南 | PASS |
+| `Scloudplus-384-SHAKE-packed10` | 指南 | PASS |
+| `Scloudplus-384-SM3-packed10` | 指南 | PASS |
+| `Scloudplus-512-AES-packed10` | 指南 | PASS |
+| `Scloudplus-512-SHAKE-packed10` | 指南 | PASS |
+| `Scloudplus-512-SM3-packed10` | 指南 | PASS |
 
-## 4. Performance
+## 4. 性能
 
-| instance | operation | mean cycles | mean time | ops/s | median trial | n (trials × iters) |
+| 实例 | 操作 | 平均周期 | 平均耗时 | 每秒操作数 | 试次中位数 | n（试次数 × 迭代数） |
 |---|---|---|---|---|---|---|
 | `Scloudplus-128-AES-packed10` | keygen | 41.90 M | 20 ms | 50 | 20 ms | 250 (5 × 50) |
 | `Scloudplus-128-AES-packed10` | enc | 42.02 M | 20.1 ms | 49.8 | 20.1 ms | 250 (5 × 50) |
@@ -98,11 +100,11 @@ Each library was checked against the submitted KAT vectors (SHA-256 manifest `ke
 | `Scloudplus-512-SM3-packed10` | enc | 379.05 M | 181 ms | 5.52 | 181 ms | 100 (5 × 20) |
 | `Scloudplus-512-SM3-packed10` | dec | 377.95 M | 181 ms | 5.54 | 181 ms | 100 (5 × 20) |
 
-## 5. Resource consumption
+## 5. 资源消耗
 
-Static memory is approximated by the library's loadable ELF segments; peak memory is the process high-water mark (VmHWM) including the benchmark driver and libc, so both are upper-bound proxies rather than isolated algorithm memory.
+静态内存以库的可加载 ELF 段近似估计；峰值内存取进程内存使用的高水位（VmHWM），其中包含基准驱动程序和 libc。因此，两者都是内存上界的近似指标，并非算法独占内存。
 
-| instance | operation | static: ELF image (bytes) | baseline RSS | peak RSS |
+| 实例 | 操作 | 静态：ELF 映像（字节） | 基线 RSS | 峰值 RSS |
 |---|---|---|---|---|
 | `Scloudplus-128-AES-packed10` | keygen | 28569 | 1728 KiB | 1812 KiB |
 | `Scloudplus-128-AES-packed10` | enc | 28569 | 1748 KiB | 1816 KiB |
@@ -153,11 +155,11 @@ Static memory is approximated by the library's loadable ELF segments; peak memor
 | `Scloudplus-512-SM3-packed10` | enc | 32281 | 2248 KiB | 2324 KiB |
 | `Scloudplus-512-SM3-packed10` | dec | 32281 | 2232 KiB | 2328 KiB |
 
-## 6. Transmission and storage overhead
+## 6. 传输与存储开销
 
-External public-key, ciphertext and signature sizes follow the curated `performance/external_sizes.csv` catalog; secret-key and shared-secret lengths remain API figures. See [the size audit](../performance/EXTERNAL_SIZE_AUDIT.md) for disagreements.
+对外公钥、密文和签名尺寸采用整理后的 `performance/external_sizes.csv` 目录；私钥与共享秘密长度仍采用 API 数值。存在差异时，参见尺寸审计 (`../performance/EXTERNAL_SIZE_AUDIT.md`)。
 
-| instance | public key | secret key | ciphertext | shared secret |
+| 实例 | 公钥 | 私钥 | 密文 | 共享秘密 |
 |---|---|---|---|---|
 | `Scloudplus-128-AES-packed10` | 6096 | 7440 | 6160 | 16 |
 | `Scloudplus-128-SHAKE-avx2` | 6096 | 7440 | 6160 | 16 |
@@ -176,13 +178,13 @@ External public-key, ciphertext and signature sizes follow the curated `performa
 | `Scloudplus-512-SHAKE-packed10` | 48016 | 57872 | 48320 | 64 |
 | `Scloudplus-512-SM3-packed10` | 48016 | 57872 | 48320 | 64 |
 
-## Symmetric primitives
+## 对称密码原语
 
-[Survey](../performance/symmetric-survey.md) verdict: **instance-dependent** — SM3 sets: private modified copy of auxfunc (official not linked); AES/SHAKE sets: own AES/Keccak (bypass); benchmark pilot uses SHAKE
+调查 (`../performance/symmetric-survey.md`)结论：**instance-dependent** — SM3 参数集：私有修改版 auxfunc（未链接官方版本）；AES/SHAKE 参数集：自带 AES/Keccak（绕过 ICCS）；基准先导测量使用 SHAKE
 
-Share of each operation spent in the ICCS placeholder hash functions and in the ICCS DRNG (reference build, measured in the same run with link-time wrappers):
+各操作中 ICCS 占位哈希函数和 ICCS DRNG 所占的耗时比例（参考构建，通过链接时包装器在同一轮运行中测量）：
 
-| instance | operation | pseudohash/XOF/sm3 | DRNG | calls per operation |
+| 实例 | 操作 | pseudohash/XOF/sm3 | DRNG | 每次操作调用次数 |
 |---|---|---|---|---|
 | `Scloudplus-128-AES-packed10` | keygen | 0.0% | 0.0% | drng 2 |
 | `Scloudplus-128-AES-packed10` | enc | 0.0% | 0.0% | drng 1 |
@@ -230,121 +232,120 @@ Share of each operation spent in the ICCS placeholder hash functions and in the 
 | `Scloudplus-512-SM3-packed10` | enc | 89% | 0.0% | drng 1, pseudoXOF 2.4e+03, pseudohash 1 |
 | `Scloudplus-512-SM3-packed10` | dec | 89% | 0.0% | pseudoXOF 2.4e+03 |
 
-## 7. Raw evidence index
+## 7. 原始证据索引
 
-Paths are relative to `performance/data/x86_1/` in the [harness](https://github.com/ngcc-dev/ngcc-harness); each JSON file records its commands, environment and trials.
+路径相对于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/data/x86_1/`；每个 JSON 文件记录对应的命令、环境和试次。
 
-| instance | item | file |
+| 实例 | 项目 | 文件 |
 |---|---|---|
-| `Scloudplus-128-AES-packed10` | KAT log (sha256 `c672e793e6304494…`) | `kat/kem-35/Scloudplus-128-AES-packed10.log` |
-| `Scloudplus-128-AES-packed10` | timing dec | `records/kem-35/Scloudplus-128-AES-packed10__dec.json` |
-| `Scloudplus-128-AES-packed10` | timing enc | `records/kem-35/Scloudplus-128-AES-packed10__enc.json` |
-| `Scloudplus-128-AES-packed10` | timing keygen | `records/kem-35/Scloudplus-128-AES-packed10__keygen.json` |
-| `Scloudplus-128-AES-packed10` | hash profile dec | `profile/kem-35/Scloudplus-128-AES-packed10__dec.json` |
-| `Scloudplus-128-AES-packed10` | hash profile enc | `profile/kem-35/Scloudplus-128-AES-packed10__enc.json` |
-| `Scloudplus-128-AES-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-128-AES-packed10__keygen.json` |
-| `Scloudplus-128-SHAKE-avx2` | KAT log (sha256 `2a192259d13d6f43…`) | `kat/kem-35/Scloudplus-128-SHAKE-avx2.log` |
-| `Scloudplus-128-SHAKE-avx2` | timing dec | `records/kem-35/Scloudplus-128-SHAKE-avx2__dec.json` |
-| `Scloudplus-128-SHAKE-avx2` | timing enc | `records/kem-35/Scloudplus-128-SHAKE-avx2__enc.json` |
-| `Scloudplus-128-SHAKE-avx2` | timing keygen | `records/kem-35/Scloudplus-128-SHAKE-avx2__keygen.json` |
-| `Scloudplus-128-SHAKE-packed10` | KAT log (sha256 `271091ceb6e314e6…`) | `kat/kem-35/Scloudplus-128-SHAKE-packed10.log` |
-| `Scloudplus-128-SHAKE-packed10` | timing dec | `records/kem-35/Scloudplus-128-SHAKE-packed10__dec.json` |
-| `Scloudplus-128-SHAKE-packed10` | timing enc | `records/kem-35/Scloudplus-128-SHAKE-packed10__enc.json` |
-| `Scloudplus-128-SHAKE-packed10` | timing keygen | `records/kem-35/Scloudplus-128-SHAKE-packed10__keygen.json` |
-| `Scloudplus-128-SHAKE-packed10` | hash profile dec | `profile/kem-35/Scloudplus-128-SHAKE-packed10__dec.json` |
-| `Scloudplus-128-SHAKE-packed10` | hash profile enc | `profile/kem-35/Scloudplus-128-SHAKE-packed10__enc.json` |
-| `Scloudplus-128-SHAKE-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-128-SHAKE-packed10__keygen.json` |
-| `Scloudplus-128-SM3-packed10` | KAT log (sha256 `f4c6078f9a047790…`) | `kat/kem-35/Scloudplus-128-SM3-packed10.log` |
-| `Scloudplus-128-SM3-packed10` | timing dec | `records/kem-35/Scloudplus-128-SM3-packed10__dec.json` |
-| `Scloudplus-128-SM3-packed10` | timing enc | `records/kem-35/Scloudplus-128-SM3-packed10__enc.json` |
-| `Scloudplus-128-SM3-packed10` | timing keygen | `records/kem-35/Scloudplus-128-SM3-packed10__keygen.json` |
-| `Scloudplus-128-SM3-packed10` | hash profile dec | `profile/kem-35/Scloudplus-128-SM3-packed10__dec.json` |
-| `Scloudplus-128-SM3-packed10` | hash profile enc | `profile/kem-35/Scloudplus-128-SM3-packed10__enc.json` |
-| `Scloudplus-128-SM3-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-128-SM3-packed10__keygen.json` |
-| `Scloudplus-192-AES-packed10` | KAT log (sha256 `891ea624590a8526…`) | `kat/kem-35/Scloudplus-192-AES-packed10.log` |
-| `Scloudplus-192-AES-packed10` | timing dec | `records/kem-35/Scloudplus-192-AES-packed10__dec.json` |
-| `Scloudplus-192-AES-packed10` | timing enc | `records/kem-35/Scloudplus-192-AES-packed10__enc.json` |
-| `Scloudplus-192-AES-packed10` | timing keygen | `records/kem-35/Scloudplus-192-AES-packed10__keygen.json` |
-| `Scloudplus-192-AES-packed10` | hash profile dec | `profile/kem-35/Scloudplus-192-AES-packed10__dec.json` |
-| `Scloudplus-192-AES-packed10` | hash profile enc | `profile/kem-35/Scloudplus-192-AES-packed10__enc.json` |
-| `Scloudplus-192-AES-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-192-AES-packed10__keygen.json` |
-| `Scloudplus-192-SHAKE-packed10` | KAT log (sha256 `8d30f5452fd61110…`) | `kat/kem-35/Scloudplus-192-SHAKE-packed10.log` |
-| `Scloudplus-192-SHAKE-packed10` | timing dec | `records/kem-35/Scloudplus-192-SHAKE-packed10__dec.json` |
-| `Scloudplus-192-SHAKE-packed10` | timing enc | `records/kem-35/Scloudplus-192-SHAKE-packed10__enc.json` |
-| `Scloudplus-192-SHAKE-packed10` | timing keygen | `records/kem-35/Scloudplus-192-SHAKE-packed10__keygen.json` |
-| `Scloudplus-192-SHAKE-packed10` | hash profile dec | `profile/kem-35/Scloudplus-192-SHAKE-packed10__dec.json` |
-| `Scloudplus-192-SHAKE-packed10` | hash profile enc | `profile/kem-35/Scloudplus-192-SHAKE-packed10__enc.json` |
-| `Scloudplus-192-SHAKE-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-192-SHAKE-packed10__keygen.json` |
-| `Scloudplus-192-SM3-packed10` | KAT log (sha256 `0bbc1ca140f5fbf2…`) | `kat/kem-35/Scloudplus-192-SM3-packed10.log` |
-| `Scloudplus-192-SM3-packed10` | timing dec | `records/kem-35/Scloudplus-192-SM3-packed10__dec.json` |
-| `Scloudplus-192-SM3-packed10` | timing enc | `records/kem-35/Scloudplus-192-SM3-packed10__enc.json` |
-| `Scloudplus-192-SM3-packed10` | timing keygen | `records/kem-35/Scloudplus-192-SM3-packed10__keygen.json` |
-| `Scloudplus-192-SM3-packed10` | hash profile dec | `profile/kem-35/Scloudplus-192-SM3-packed10__dec.json` |
-| `Scloudplus-192-SM3-packed10` | hash profile enc | `profile/kem-35/Scloudplus-192-SM3-packed10__enc.json` |
-| `Scloudplus-192-SM3-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-192-SM3-packed10__keygen.json` |
-| `Scloudplus-256-AES-packed10` | KAT log (sha256 `01d9fc265d46ecf3…`) | `kat/kem-35/Scloudplus-256-AES-packed10.log` |
-| `Scloudplus-256-AES-packed10` | timing dec | `records/kem-35/Scloudplus-256-AES-packed10__dec.json` |
-| `Scloudplus-256-AES-packed10` | timing enc | `records/kem-35/Scloudplus-256-AES-packed10__enc.json` |
-| `Scloudplus-256-AES-packed10` | timing keygen | `records/kem-35/Scloudplus-256-AES-packed10__keygen.json` |
-| `Scloudplus-256-AES-packed10` | hash profile dec | `profile/kem-35/Scloudplus-256-AES-packed10__dec.json` |
-| `Scloudplus-256-AES-packed10` | hash profile enc | `profile/kem-35/Scloudplus-256-AES-packed10__enc.json` |
-| `Scloudplus-256-AES-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-256-AES-packed10__keygen.json` |
-| `Scloudplus-256-SHAKE-packed10` | KAT log (sha256 `95d3c6850fcaa633…`) | `kat/kem-35/Scloudplus-256-SHAKE-packed10.log` |
-| `Scloudplus-256-SHAKE-packed10` | timing dec | `records/kem-35/Scloudplus-256-SHAKE-packed10__dec.json` |
-| `Scloudplus-256-SHAKE-packed10` | timing enc | `records/kem-35/Scloudplus-256-SHAKE-packed10__enc.json` |
-| `Scloudplus-256-SHAKE-packed10` | timing keygen | `records/kem-35/Scloudplus-256-SHAKE-packed10__keygen.json` |
-| `Scloudplus-256-SHAKE-packed10` | hash profile dec | `profile/kem-35/Scloudplus-256-SHAKE-packed10__dec.json` |
-| `Scloudplus-256-SHAKE-packed10` | hash profile enc | `profile/kem-35/Scloudplus-256-SHAKE-packed10__enc.json` |
-| `Scloudplus-256-SHAKE-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-256-SHAKE-packed10__keygen.json` |
-| `Scloudplus-256-SM3-packed10` | KAT log (sha256 `9f5ce88c00b2e829…`) | `kat/kem-35/Scloudplus-256-SM3-packed10.log` |
-| `Scloudplus-256-SM3-packed10` | timing dec | `records/kem-35/Scloudplus-256-SM3-packed10__dec.json` |
-| `Scloudplus-256-SM3-packed10` | timing enc | `records/kem-35/Scloudplus-256-SM3-packed10__enc.json` |
-| `Scloudplus-256-SM3-packed10` | timing keygen | `records/kem-35/Scloudplus-256-SM3-packed10__keygen.json` |
-| `Scloudplus-256-SM3-packed10` | hash profile dec | `profile/kem-35/Scloudplus-256-SM3-packed10__dec.json` |
-| `Scloudplus-256-SM3-packed10` | hash profile enc | `profile/kem-35/Scloudplus-256-SM3-packed10__enc.json` |
-| `Scloudplus-256-SM3-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-256-SM3-packed10__keygen.json` |
-| `Scloudplus-384-AES-packed10` | KAT log (sha256 `59e72d0f0c025811…`) | `kat/kem-35/Scloudplus-384-AES-packed10.log` |
-| `Scloudplus-384-AES-packed10` | timing dec | `records/kem-35/Scloudplus-384-AES-packed10__dec.json` |
-| `Scloudplus-384-AES-packed10` | timing enc | `records/kem-35/Scloudplus-384-AES-packed10__enc.json` |
-| `Scloudplus-384-AES-packed10` | timing keygen | `records/kem-35/Scloudplus-384-AES-packed10__keygen.json` |
-| `Scloudplus-384-AES-packed10` | hash profile dec | `profile/kem-35/Scloudplus-384-AES-packed10__dec.json` |
-| `Scloudplus-384-AES-packed10` | hash profile enc | `profile/kem-35/Scloudplus-384-AES-packed10__enc.json` |
-| `Scloudplus-384-AES-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-384-AES-packed10__keygen.json` |
-| `Scloudplus-384-SHAKE-packed10` | KAT log (sha256 `7d5251c696676bd8…`) | `kat/kem-35/Scloudplus-384-SHAKE-packed10.log` |
-| `Scloudplus-384-SHAKE-packed10` | timing dec | `records/kem-35/Scloudplus-384-SHAKE-packed10__dec.json` |
-| `Scloudplus-384-SHAKE-packed10` | timing enc | `records/kem-35/Scloudplus-384-SHAKE-packed10__enc.json` |
-| `Scloudplus-384-SHAKE-packed10` | timing keygen | `records/kem-35/Scloudplus-384-SHAKE-packed10__keygen.json` |
-| `Scloudplus-384-SHAKE-packed10` | hash profile dec | `profile/kem-35/Scloudplus-384-SHAKE-packed10__dec.json` |
-| `Scloudplus-384-SHAKE-packed10` | hash profile enc | `profile/kem-35/Scloudplus-384-SHAKE-packed10__enc.json` |
-| `Scloudplus-384-SHAKE-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-384-SHAKE-packed10__keygen.json` |
-| `Scloudplus-384-SM3-packed10` | KAT log (sha256 `d944b6f3f6f6f404…`) | `kat/kem-35/Scloudplus-384-SM3-packed10.log` |
-| `Scloudplus-384-SM3-packed10` | timing dec | `records/kem-35/Scloudplus-384-SM3-packed10__dec.json` |
-| `Scloudplus-384-SM3-packed10` | timing enc | `records/kem-35/Scloudplus-384-SM3-packed10__enc.json` |
-| `Scloudplus-384-SM3-packed10` | timing keygen | `records/kem-35/Scloudplus-384-SM3-packed10__keygen.json` |
-| `Scloudplus-384-SM3-packed10` | hash profile dec | `profile/kem-35/Scloudplus-384-SM3-packed10__dec.json` |
-| `Scloudplus-384-SM3-packed10` | hash profile enc | `profile/kem-35/Scloudplus-384-SM3-packed10__enc.json` |
-| `Scloudplus-384-SM3-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-384-SM3-packed10__keygen.json` |
-| `Scloudplus-512-AES-packed10` | KAT log (sha256 `0f0aeee32d69d6ec…`) | `kat/kem-35/Scloudplus-512-AES-packed10.log` |
-| `Scloudplus-512-AES-packed10` | timing dec | `records/kem-35/Scloudplus-512-AES-packed10__dec.json` |
-| `Scloudplus-512-AES-packed10` | timing enc | `records/kem-35/Scloudplus-512-AES-packed10__enc.json` |
-| `Scloudplus-512-AES-packed10` | timing keygen | `records/kem-35/Scloudplus-512-AES-packed10__keygen.json` |
-| `Scloudplus-512-AES-packed10` | hash profile dec | `profile/kem-35/Scloudplus-512-AES-packed10__dec.json` |
-| `Scloudplus-512-AES-packed10` | hash profile enc | `profile/kem-35/Scloudplus-512-AES-packed10__enc.json` |
-| `Scloudplus-512-AES-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-512-AES-packed10__keygen.json` |
-| `Scloudplus-512-SHAKE-packed10` | KAT log (sha256 `8864cfbb83401c4b…`) | `kat/kem-35/Scloudplus-512-SHAKE-packed10.log` |
-| `Scloudplus-512-SHAKE-packed10` | timing dec | `records/kem-35/Scloudplus-512-SHAKE-packed10__dec.json` |
-| `Scloudplus-512-SHAKE-packed10` | timing enc | `records/kem-35/Scloudplus-512-SHAKE-packed10__enc.json` |
-| `Scloudplus-512-SHAKE-packed10` | timing keygen | `records/kem-35/Scloudplus-512-SHAKE-packed10__keygen.json` |
-| `Scloudplus-512-SHAKE-packed10` | hash profile dec | `profile/kem-35/Scloudplus-512-SHAKE-packed10__dec.json` |
-| `Scloudplus-512-SHAKE-packed10` | hash profile enc | `profile/kem-35/Scloudplus-512-SHAKE-packed10__enc.json` |
-| `Scloudplus-512-SHAKE-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-512-SHAKE-packed10__keygen.json` |
-| `Scloudplus-512-SM3-packed10` | KAT log (sha256 `e3a7622501060e31…`) | `kat/kem-35/Scloudplus-512-SM3-packed10.log` |
-| `Scloudplus-512-SM3-packed10` | timing dec | `records/kem-35/Scloudplus-512-SM3-packed10__dec.json` |
-| `Scloudplus-512-SM3-packed10` | timing enc | `records/kem-35/Scloudplus-512-SM3-packed10__enc.json` |
-| `Scloudplus-512-SM3-packed10` | timing keygen | `records/kem-35/Scloudplus-512-SM3-packed10__keygen.json` |
-| `Scloudplus-512-SM3-packed10` | hash profile dec | `profile/kem-35/Scloudplus-512-SM3-packed10__dec.json` |
-| `Scloudplus-512-SM3-packed10` | hash profile enc | `profile/kem-35/Scloudplus-512-SM3-packed10__enc.json` |
-| `Scloudplus-512-SM3-packed10` | hash profile keygen | `profile/kem-35/Scloudplus-512-SM3-packed10__keygen.json` |
+| `Scloudplus-128-AES-packed10` | KAT 日志（sha256 `c672e793e6304494…`） | `kat/kem-35/Scloudplus-128-AES-packed10.log` |
+| `Scloudplus-128-AES-packed10` | 解封装计时 | `records/kem-35/Scloudplus-128-AES-packed10__dec.json` |
+| `Scloudplus-128-AES-packed10` | 封装计时 | `records/kem-35/Scloudplus-128-AES-packed10__enc.json` |
+| `Scloudplus-128-AES-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-128-AES-packed10__keygen.json` |
+| `Scloudplus-128-AES-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-128-AES-packed10__dec.json` |
+| `Scloudplus-128-AES-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-128-AES-packed10__enc.json` |
+| `Scloudplus-128-AES-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-128-AES-packed10__keygen.json` |
+| `Scloudplus-128-SHAKE-avx2` | KAT 日志（sha256 `2a192259d13d6f43…`） | `kat/kem-35/Scloudplus-128-SHAKE-avx2.log` |
+| `Scloudplus-128-SHAKE-avx2` | 解封装计时 | `records/kem-35/Scloudplus-128-SHAKE-avx2__dec.json` |
+| `Scloudplus-128-SHAKE-avx2` | 封装计时 | `records/kem-35/Scloudplus-128-SHAKE-avx2__enc.json` |
+| `Scloudplus-128-SHAKE-avx2` | 密钥生成计时 | `records/kem-35/Scloudplus-128-SHAKE-avx2__keygen.json` |
+| `Scloudplus-128-SHAKE-packed10` | KAT 日志（sha256 `271091ceb6e314e6…`） | `kat/kem-35/Scloudplus-128-SHAKE-packed10.log` |
+| `Scloudplus-128-SHAKE-packed10` | 解封装计时 | `records/kem-35/Scloudplus-128-SHAKE-packed10__dec.json` |
+| `Scloudplus-128-SHAKE-packed10` | 封装计时 | `records/kem-35/Scloudplus-128-SHAKE-packed10__enc.json` |
+| `Scloudplus-128-SHAKE-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-128-SHAKE-packed10__keygen.json` |
+| `Scloudplus-128-SHAKE-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-128-SHAKE-packed10__dec.json` |
+| `Scloudplus-128-SHAKE-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-128-SHAKE-packed10__enc.json` |
+| `Scloudplus-128-SHAKE-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-128-SHAKE-packed10__keygen.json` |
+| `Scloudplus-128-SM3-packed10` | KAT 日志（sha256 `f4c6078f9a047790…`） | `kat/kem-35/Scloudplus-128-SM3-packed10.log` |
+| `Scloudplus-128-SM3-packed10` | 解封装计时 | `records/kem-35/Scloudplus-128-SM3-packed10__dec.json` |
+| `Scloudplus-128-SM3-packed10` | 封装计时 | `records/kem-35/Scloudplus-128-SM3-packed10__enc.json` |
+| `Scloudplus-128-SM3-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-128-SM3-packed10__keygen.json` |
+| `Scloudplus-128-SM3-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-128-SM3-packed10__dec.json` |
+| `Scloudplus-128-SM3-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-128-SM3-packed10__enc.json` |
+| `Scloudplus-128-SM3-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-128-SM3-packed10__keygen.json` |
+| `Scloudplus-192-AES-packed10` | KAT 日志（sha256 `891ea624590a8526…`） | `kat/kem-35/Scloudplus-192-AES-packed10.log` |
+| `Scloudplus-192-AES-packed10` | 解封装计时 | `records/kem-35/Scloudplus-192-AES-packed10__dec.json` |
+| `Scloudplus-192-AES-packed10` | 封装计时 | `records/kem-35/Scloudplus-192-AES-packed10__enc.json` |
+| `Scloudplus-192-AES-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-192-AES-packed10__keygen.json` |
+| `Scloudplus-192-AES-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-192-AES-packed10__dec.json` |
+| `Scloudplus-192-AES-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-192-AES-packed10__enc.json` |
+| `Scloudplus-192-AES-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-192-AES-packed10__keygen.json` |
+| `Scloudplus-192-SHAKE-packed10` | KAT 日志（sha256 `8d30f5452fd61110…`） | `kat/kem-35/Scloudplus-192-SHAKE-packed10.log` |
+| `Scloudplus-192-SHAKE-packed10` | 解封装计时 | `records/kem-35/Scloudplus-192-SHAKE-packed10__dec.json` |
+| `Scloudplus-192-SHAKE-packed10` | 封装计时 | `records/kem-35/Scloudplus-192-SHAKE-packed10__enc.json` |
+| `Scloudplus-192-SHAKE-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-192-SHAKE-packed10__keygen.json` |
+| `Scloudplus-192-SHAKE-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-192-SHAKE-packed10__dec.json` |
+| `Scloudplus-192-SHAKE-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-192-SHAKE-packed10__enc.json` |
+| `Scloudplus-192-SHAKE-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-192-SHAKE-packed10__keygen.json` |
+| `Scloudplus-192-SM3-packed10` | KAT 日志（sha256 `0bbc1ca140f5fbf2…`） | `kat/kem-35/Scloudplus-192-SM3-packed10.log` |
+| `Scloudplus-192-SM3-packed10` | 解封装计时 | `records/kem-35/Scloudplus-192-SM3-packed10__dec.json` |
+| `Scloudplus-192-SM3-packed10` | 封装计时 | `records/kem-35/Scloudplus-192-SM3-packed10__enc.json` |
+| `Scloudplus-192-SM3-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-192-SM3-packed10__keygen.json` |
+| `Scloudplus-192-SM3-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-192-SM3-packed10__dec.json` |
+| `Scloudplus-192-SM3-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-192-SM3-packed10__enc.json` |
+| `Scloudplus-192-SM3-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-192-SM3-packed10__keygen.json` |
+| `Scloudplus-256-AES-packed10` | KAT 日志（sha256 `01d9fc265d46ecf3…`） | `kat/kem-35/Scloudplus-256-AES-packed10.log` |
+| `Scloudplus-256-AES-packed10` | 解封装计时 | `records/kem-35/Scloudplus-256-AES-packed10__dec.json` |
+| `Scloudplus-256-AES-packed10` | 封装计时 | `records/kem-35/Scloudplus-256-AES-packed10__enc.json` |
+| `Scloudplus-256-AES-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-256-AES-packed10__keygen.json` |
+| `Scloudplus-256-AES-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-256-AES-packed10__dec.json` |
+| `Scloudplus-256-AES-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-256-AES-packed10__enc.json` |
+| `Scloudplus-256-AES-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-256-AES-packed10__keygen.json` |
+| `Scloudplus-256-SHAKE-packed10` | KAT 日志（sha256 `95d3c6850fcaa633…`） | `kat/kem-35/Scloudplus-256-SHAKE-packed10.log` |
+| `Scloudplus-256-SHAKE-packed10` | 解封装计时 | `records/kem-35/Scloudplus-256-SHAKE-packed10__dec.json` |
+| `Scloudplus-256-SHAKE-packed10` | 封装计时 | `records/kem-35/Scloudplus-256-SHAKE-packed10__enc.json` |
+| `Scloudplus-256-SHAKE-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-256-SHAKE-packed10__keygen.json` |
+| `Scloudplus-256-SHAKE-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-256-SHAKE-packed10__dec.json` |
+| `Scloudplus-256-SHAKE-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-256-SHAKE-packed10__enc.json` |
+| `Scloudplus-256-SHAKE-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-256-SHAKE-packed10__keygen.json` |
+| `Scloudplus-256-SM3-packed10` | KAT 日志（sha256 `9f5ce88c00b2e829…`） | `kat/kem-35/Scloudplus-256-SM3-packed10.log` |
+| `Scloudplus-256-SM3-packed10` | 解封装计时 | `records/kem-35/Scloudplus-256-SM3-packed10__dec.json` |
+| `Scloudplus-256-SM3-packed10` | 封装计时 | `records/kem-35/Scloudplus-256-SM3-packed10__enc.json` |
+| `Scloudplus-256-SM3-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-256-SM3-packed10__keygen.json` |
+| `Scloudplus-256-SM3-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-256-SM3-packed10__dec.json` |
+| `Scloudplus-256-SM3-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-256-SM3-packed10__enc.json` |
+| `Scloudplus-256-SM3-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-256-SM3-packed10__keygen.json` |
+| `Scloudplus-384-AES-packed10` | KAT 日志（sha256 `59e72d0f0c025811…`） | `kat/kem-35/Scloudplus-384-AES-packed10.log` |
+| `Scloudplus-384-AES-packed10` | 解封装计时 | `records/kem-35/Scloudplus-384-AES-packed10__dec.json` |
+| `Scloudplus-384-AES-packed10` | 封装计时 | `records/kem-35/Scloudplus-384-AES-packed10__enc.json` |
+| `Scloudplus-384-AES-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-384-AES-packed10__keygen.json` |
+| `Scloudplus-384-AES-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-384-AES-packed10__dec.json` |
+| `Scloudplus-384-AES-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-384-AES-packed10__enc.json` |
+| `Scloudplus-384-AES-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-384-AES-packed10__keygen.json` |
+| `Scloudplus-384-SHAKE-packed10` | KAT 日志（sha256 `7d5251c696676bd8…`） | `kat/kem-35/Scloudplus-384-SHAKE-packed10.log` |
+| `Scloudplus-384-SHAKE-packed10` | 解封装计时 | `records/kem-35/Scloudplus-384-SHAKE-packed10__dec.json` |
+| `Scloudplus-384-SHAKE-packed10` | 封装计时 | `records/kem-35/Scloudplus-384-SHAKE-packed10__enc.json` |
+| `Scloudplus-384-SHAKE-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-384-SHAKE-packed10__keygen.json` |
+| `Scloudplus-384-SHAKE-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-384-SHAKE-packed10__dec.json` |
+| `Scloudplus-384-SHAKE-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-384-SHAKE-packed10__enc.json` |
+| `Scloudplus-384-SHAKE-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-384-SHAKE-packed10__keygen.json` |
+| `Scloudplus-384-SM3-packed10` | KAT 日志（sha256 `d944b6f3f6f6f404…`） | `kat/kem-35/Scloudplus-384-SM3-packed10.log` |
+| `Scloudplus-384-SM3-packed10` | 解封装计时 | `records/kem-35/Scloudplus-384-SM3-packed10__dec.json` |
+| `Scloudplus-384-SM3-packed10` | 封装计时 | `records/kem-35/Scloudplus-384-SM3-packed10__enc.json` |
+| `Scloudplus-384-SM3-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-384-SM3-packed10__keygen.json` |
+| `Scloudplus-384-SM3-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-384-SM3-packed10__dec.json` |
+| `Scloudplus-384-SM3-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-384-SM3-packed10__enc.json` |
+| `Scloudplus-384-SM3-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-384-SM3-packed10__keygen.json` |
+| `Scloudplus-512-AES-packed10` | KAT 日志（sha256 `0f0aeee32d69d6ec…`） | `kat/kem-35/Scloudplus-512-AES-packed10.log` |
+| `Scloudplus-512-AES-packed10` | 解封装计时 | `records/kem-35/Scloudplus-512-AES-packed10__dec.json` |
+| `Scloudplus-512-AES-packed10` | 封装计时 | `records/kem-35/Scloudplus-512-AES-packed10__enc.json` |
+| `Scloudplus-512-AES-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-512-AES-packed10__keygen.json` |
+| `Scloudplus-512-AES-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-512-AES-packed10__dec.json` |
+| `Scloudplus-512-AES-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-512-AES-packed10__enc.json` |
+| `Scloudplus-512-AES-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-512-AES-packed10__keygen.json` |
+| `Scloudplus-512-SHAKE-packed10` | KAT 日志（sha256 `8864cfbb83401c4b…`） | `kat/kem-35/Scloudplus-512-SHAKE-packed10.log` |
+| `Scloudplus-512-SHAKE-packed10` | 解封装计时 | `records/kem-35/Scloudplus-512-SHAKE-packed10__dec.json` |
+| `Scloudplus-512-SHAKE-packed10` | 封装计时 | `records/kem-35/Scloudplus-512-SHAKE-packed10__enc.json` |
+| `Scloudplus-512-SHAKE-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-512-SHAKE-packed10__keygen.json` |
+| `Scloudplus-512-SHAKE-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-512-SHAKE-packed10__dec.json` |
+| `Scloudplus-512-SHAKE-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-512-SHAKE-packed10__enc.json` |
+| `Scloudplus-512-SHAKE-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-512-SHAKE-packed10__keygen.json` |
+| `Scloudplus-512-SM3-packed10` | KAT 日志（sha256 `e3a7622501060e31…`） | `kat/kem-35/Scloudplus-512-SM3-packed10.log` |
+| `Scloudplus-512-SM3-packed10` | 解封装计时 | `records/kem-35/Scloudplus-512-SM3-packed10__dec.json` |
+| `Scloudplus-512-SM3-packed10` | 封装计时 | `records/kem-35/Scloudplus-512-SM3-packed10__enc.json` |
+| `Scloudplus-512-SM3-packed10` | 密钥生成计时 | `records/kem-35/Scloudplus-512-SM3-packed10__keygen.json` |
+| `Scloudplus-512-SM3-packed10` | 解封装哈希剖析 | `profile/kem-35/Scloudplus-512-SM3-packed10__dec.json` |
+| `Scloudplus-512-SM3-packed10` | 封装哈希剖析 | `profile/kem-35/Scloudplus-512-SM3-packed10__enc.json` |
+| `Scloudplus-512-SM3-packed10` | 密钥生成哈希剖析 | `profile/kem-35/Scloudplus-512-SM3-packed10__keygen.json` |
 
-Scripts: `performance/campaign.py`, `performance/ngcc_perf.c`, `performance/hashprof/` in the [harness](https://github.com/ngcc-dev/ngcc-harness).
-
+脚本：位于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/campaign.py`、`performance/ngcc_perf.c`、`performance/hashprof/`。

@@ -1,70 +1,46 @@
-# kex-02 AFS-KEX — algorithm summary
+# kex-02 AFS-KEX：算法概要
 
-Four-pass **mutually authenticated** key exchange (the submitted variant is **pMAKE-BW**)
-built entirely from KEMs — no signatures. Each party's session public key is a
-*composite* key `cpk_U = pk_U + pk_U^e`: the sum of its certified long-term MLWE public
-key and a freshly generated ephemeral one derived from a seed. Each side encapsulates to
-the peer's composite key; the two KEM secrets are run through a PRF to give the session
-key plus two *seed-protection* keys, which XOR-mask each party's ephemeral seed. The peer
-then regenerates pk^e from the recovered seed, subtracts it from cpk to recover the
-long-term key, and checks the identity binding — so authentication is achieved without
-ever transmitting a signature, and (in the full protocol) without transmitting the
-long-term key in the clear. The KEM is **BW-KEM**: an MLWE PKE whose message is carried
-by a nested **Barnes–Wall lattice code** (E8/BW8 at level 1, BW32 above), FO-transformed
-in the style of [DHK+21] with implicit rejection.
+[English](<pseudocode-en.md>)
 
-Specification: `kex-02-spec.pdf` (104 pages). §2.1 BW-PKE/BW-KEM (Figs. 1–2), §2.2
-pMAKE-BW (Fig. 3), §2.3 pUAKE-BW (Fig. 4, not implemented), Remark 2.1 (public-key
-identifiers), §2.6 Tables 1–2 (parameters), §4 Table 6 (implementation sizes). English.
+完全由 KEM 构建、无需签名的四轮**双向认证**密钥交换（提交的变体为 **pMAKE-BW**）。每方的会话公钥是*组合*密钥 `cpk_U = pk_U + pk_U^e`：经认证的长期 MLWE 公钥与由种子新生成的临时公钥之和。双方分别向对方的组合密钥封装；两个 KEM 秘密经 PRF 生成会话密钥及两个*种子保护*密钥，后者通过 XOR 掩蔽各方的临时种子。对方再由恢复的种子重新生成 pk^e，从 cpk 中减去它以恢复长期密钥，并检查身份绑定。因此，认证过程中无需传输签名，完整协议也无需明文传输长期密钥。KEM 为 **BW-KEM**：MLWE PKE 的消息由嵌套 **Barnes–Wall 格码**承载（等级 1 使用 E8/BW8，更高等级使用 BW32），再按 [DHK+21] 风格施加带隐式拒绝的 FO 变换。
 
-## Parameters
+规范：`kex-02-spec.pdf`（104 页）。§2.1 BW-PKE/BW-KEM（图 1–2）、§2.2 pMAKE-BW（图 3）、§2.3 pUAKE-BW（图 4，未实现）、注 2.1（公钥标识符）、§2.6 表 1–2（参数）、§4 表 6（实现长度）。英文。
 
-| parameter | AFS_KEX_C128 | AFS_KEX_C256 | AFS_KEX_C512 | meaning |
+## 参数
+
+| 参数 | AFS_KEX_C128 | AFS_KEX_C256 | AFS_KEX_C512 | 含义 |
 |---|---|---|---|---|
-| coding lattice | BW8 (E8) | BW32 | BW32 | Table 2 |
-| (n, τ, µ0) | (8, 2, 4) | (32, 2, 32) | (32, 2, 32) | codec block, scaling, bits/block |
-| N | 256 | 256 | 512 | ring degree, R_q = Z_q[x]/(x^N+1) |
-| q | 3329 | 3329 | 3329 | modulus (q̂ = 4096 decoding modulus) |
-| k | 2 | 4 | 4 | module rank |
-| λ | 128 | 256 | 512 | seed / KEM-key bits |
-| (η_s, η_e, η_ct) | (6, 6, 5) | (3, 3, 3) | (2, 2, 2) | CBD widths |
-| d_u | 10 | 10 | 10 | u compression bits |
-| d_v | 4 | 5 | 6 | v compression bits |
-| (sec.c, sec.q) | (131, 119) | (267, 242) | (556, 504) | Table 1 |
-| δ / δ_AFS | 2^-138.14 / 2^-67.98 | 2^-209.94 / 2^-122.24 | 2^-232.71 / 2^-124.13 | Table 1 |
-| \|M\| = (N/n)·µ0 | 128 bits | 256 bits | 512 bits | message space |
+| 编码格 | BW8 (E8) | BW32 | BW32 | 表 2 |
+| (n, τ, µ0) | (8, 2, 4) | (32, 2, 32) | (32, 2, 32) | 编解码块、缩放、每块位数 |
+| N | 256 | 256 | 512 | 环次数，R_q = Z_q[x]/(x^N+1) |
+| q | 3329 | 3329 | 3329 | 模数（q̂ = 4096 为解码模数） |
+| k | 2 | 4 | 4 | 模秩 |
+| λ | 128 | 256 | 512 | 种子/KEM 密钥位数 |
+| (η_s, η_e, η_ct) | (6, 6, 5) | (3, 3, 3) | (2, 2, 2) | CBD 宽度 |
+| d_u | 10 | 10 | 10 | u 压缩位数 |
+| d_v | 4 | 5 | 6 | v 压缩位数 |
+| (sec.c, sec.q) | (131, 119) | (267, 242) | (556, 504) | 表 1 |
+| δ / δ_AFS | 2^-138.14 / 2^-67.98 | 2^-209.94 / 2^-122.24 | 2^-232.71 / 2^-124.13 | 表 1 |
+| \|M\| = (N/n)·µ0 | 128 bits | 256 bits | 512 bits | 消息空间 |
 
-Only the three **base** BW-KEM parameter sets are shipped. Table 1 also lists
-AFS-KEM-BW-C384 and four "strengthened" rows (larger d_u, d_v), and Table 3 lists a whole
-alternative AFS-KEM-ML family — none of these are implemented.
+仅随附三组**基础** BW-KEM 参数。表 1 还列出 AFS-KEM-BW-C384 和四组“增强”参数（更大的 d_u、d_v），表 3 列出另一整套 AFS-KEM-ML 系列；这些均未实现。
 
-Sizes (bytes), specification vs the built reference library. The relevant spec table is
-**Table 6** (§4), which reports the sizes *of this NGCC-interface implementation*;
-Table 1 reports the underlying BW-KEM |pk| and |ct|, and Table 4 Panel A reports the
-*protocol* communication cost of pMAKE-BW as drawn in Fig. 3.
+长度（字节）：规范与构建出的参考库对比。相关规范表为 **表 6**（§4），报告的是*本 NGCC 接口实现*的长度；表 1 报告底层 BW-KEM 的 |pk| 和 |ct|，表 4 的 A 部分报告图 3 中 pMAKE-BW 的*协议*通信开销。
 
-| instance | pk T6 | pk impl | sk T6 | sk impl | st_A | st_B | total msg T6 | total msg impl | ss | passes |
+| 实例 | 表 6 的 pk | 实现 pk | 表 6 的 sk | 实现 sk | st_A | st_B | 表 6 的消息总长 | 实现消息总长 | ss | 轮数 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | AFS_KEX_C128 | 1568 | 1568 | 3170 | 3170 | 64 | 64 | 1568 | 1568 | 16 / 16 | 4 / 4 |
 | AFS_KEX_C256 | 3136 | 3136 | 6338 | 6338 | 128 | 128 | 2944 | 2944 | 32 / 32 | 4 / 4 |
 | AFS_KEX_C512 | 6272 | 6272 | 12674 | 12674 | 256 | 256 | 6016 | 6016 | 64 / 64 | 4 / 4 |
 
-Every value matches Table 6, and the per-pass split matches too (C128: pass-1 768,
-pass-2 784, pass-3 16, pass-4 **0**). Note the structure: the ICCS "long-term public key"
-is **2 × |pk_BW-KEM|** because it carries `cpk_U ‖ pk_U` and the ICCS "long-term secret
-key" is **2 × |sk_BW-KEM|** carrying `csk_U ‖ sk_U`; st = 4·λ/8 holds
-`seed_U ‖ K_SESSION ‖ K_ENC^B ‖ K_ENC^A`. Underlying BW-KEM sizes (Table 1) are
-784/768, 1568/1440, 3136/2944 for |pk|/|ct| ✓, and BW-KEM |sk| = |sk_cpa| + |pk| +
-|ID(pk)| + λ/8 = 1585 / 3169 / 6337.
+所有数值均符合表 6，各轮拆分也一致（C128：第 1 轮 768、第 2 轮 784、第 3 轮 16、第 4 轮 **0**）。注意其结构：ICCS 的“长期公钥”为 **2 × |pk_BW-KEM|**，包含 `cpk_U ‖ pk_U`；ICCS 的“长期私钥”为 **2 × |sk_BW-KEM|**，包含 `csk_U ‖ sk_U`；st = 4·λ/8 保存 `seed_U ‖ K_SESSION ‖ K_ENC^B ‖ K_ENC^A`。底层 BW-KEM 长度（表 1）为 |pk|/|ct| = 784/768、1568/1440、3136/2944，均一致；BW-KEM |sk| = |sk_cpa| + |pk| +
+| ID(pk) | + λ/8 = 1585 / 3169 / 6337.
 
-**Table 4 Panel A gives pMAKE-BW's communication as 3136 / 6080 / 12288 bytes**, i.e.
-2·|pk| + 2·|ct| + 2·λ/8 — twice what the library transmits, because in Fig. 3 cpk_A and
-cpk_B are *messages* (rounds 1 and 2) whereas the NGCC mapping makes them part of the
-long-term public key. §4 states this explicitly. See discrepancy 1.
+**表 4 的 A 部分给出 pMAKE-BW 通信量为 3136 / 6080 / 12288 字节**，即 2·|pk| + 2·|ct| + 2·λ/8，是库传输量的两倍，因为图 3 中 cpk_A 和 cpk_B 是*消息*（第 1、2 轮），而 NGCC 映射将其纳入长期公钥。§4 明确说明了这一点。参见差异 1。
 
-## Pseudocode
+## 伪代码
 
-### BW-PKE (Fig. 1)
+### BW-PKE（图 1）
 ```
 KeyGen():  ρ, σ ←$ {0,1}^λ;  A := SampleA(ρ);  (s,e) := SampleSE_{η1}(σ)
            t := As + e;      pk := (t, ρ);  sk := s
@@ -81,12 +57,9 @@ Dec(sk = s, c = (u,v)):
     w  := ⌈(q̂/q)(v' − s^T u')⌋                            # lift to the decoding modulus q̂
     return PolyDecode(w mod± q̂)
 ```
-`PolyEncode` splits m into N/n blocks of µ0 bits, maps each through `Encode_{C_{n,τ}(q/2^τ)}`
-into the complex Barnes–Wall lattice C^{n/2}, and interleaves the real/imaginary parts
-back into the polynomial with stride d. `PolyDecode` de-interleaves and runs the
-bounded-distance decoder `Decode_{C_{n,τ}(q̂/2^τ)}`.
+`PolyEncode` 将 m 分为 N/n 个 µ0 位块，通过 `Encode_{C_{n,τ}(q/2^τ)}` 将各块映射到复 Barnes–Wall 格 C^{n/2}，再以步长 d 将实部/虚部交错放回多项式。`PolyDecode` 去交错后运行有界距离解码器 `Decode_{C_{n,τ}(q̂/2^τ)}`。
 
-### BW-KEM (Fig. 2)
+### BW-KEM（图 2）
 ```
 KeyGen():   (pk,sk) ← BW-PKE.KeyGen();  z ←$ {0,1}^λ;  return (pk, (sk,z))
 EKeyGen(pk = (t,ρ), seed):                                # deterministic, AFS-specific
@@ -98,16 +71,13 @@ Decaps((sk,z), c):
     m' := BW-PKE.Dec(sk, c);  (K', r') := H(ID(pk), m');  K̃ := H1(ID(pk), z, c)
     return  (m' = ⊥ or BW-PKE.Enc(pk, m'; r') ≠ c) ? K̃ : K'
 ```
-`ID(pk)` is "a deterministic public-key identifier" (Remark 2.1) used only for
-random-oracle domain separation; the spec leaves its definition open and only requires a
-min-entropy assumption on ID(cpk) (Theorem 6.9).
+`ID(pk)` 是“确定性公钥标识符”（注 2.1），仅用于随机预言机的域分离；规范未固定其定义，只要求 ID(cpk) 满足最小熵假设（定理 6.9）。
 
-### pMAKE-BW — pass structure (Fig. 3)
+### pMAKE-BW：轮次结构（图 3）
 
-The specification defines **4 passes**; OBSERVED reports `passes=4`. Agreement on the
-count. The message *contents* differ — see discrepancy 1.
+规范定义 **4 轮**；OBSERVED 报告 `passes=4`。轮数一致，消息*内容*有差异，参见差异 1。
 
-Spec (Fig. 3):
+规范（图 3）：
 ```
 Init_A / Init_B:  (pk_U, sk_U) ← BW-KEM.KeyGen(); CA binds id_U to pk_U;  st_U = ε
 
@@ -137,7 +107,7 @@ DeriveSS_A:     seed'_B := c_seed^B ⊕ K_ENC^B
 DeriveSS_B:     K_SESSION (already accepted in pass 4)
 ```
 
-As implemented (`KEX_AlgorithmInstance.c`), with cpk pre-distributed per §4:
+实际实现（`KEX_AlgorithmInstance.c`），按 §4 预分发 cpk：
 ```
 Init_A / Init_B (kex_init_self):
     coins ←DRNG 2λ/8 ;  (pk_U, sk_U) ← BW-KEM.KeyGen(coins)
@@ -166,134 +136,31 @@ pass 4  B → A:  seed_A := K_ENC^A ⊕ c_seed^A
 DeriveSS_A / DeriveSS_B:  ss := st[λ/8 : 2λ/8]                  # K_SESSION
 ```
 
-## Implementation vs specification
+## 实现与规范对照
 
-Checked: `params.h` (all three), `kem.c` (FO), `indcpa.c` (BW-PKE + `indcpa_keypair_ekeygen`),
-`BWcoding.c` (PolyEncode/PolyDecode), `symmetric-iccs.c` + `symmetric.h` (H/H1/XOF/PRF),
-`KEX_AlgorithmInstance.c` (the whole protocol layer), `randombytes_api.c`, and the shipped
-`KAT_KEX.c` driver.
+已检查：`params.h`（三个实例）、`kem.c`（FO）、`indcpa.c`（BW-PKE + `indcpa_keypair_ekeygen`）、`BWcoding.c`（PolyEncode/PolyDecode）、`symmetric-iccs.c` + `symmetric.h`（H/H1/XOF/PRF）、`KEX_AlgorithmInstance.c`（整个协议层）、`randombytes_api.c` 及随附的 `KAT_KEX.c` 驱动。
 
-Agreements:
-- Every Table-1 constant for the three base rows is in `params.h`: k = 2/4/4,
-  N = 256/256/512, q = 3329, λ/8 = `SYMBYTES` = 16/32/64, η = (6,6,5)/(3,3,3)/(2,2,2)
-  (`ETA_S/ETA_E/ETA_CT` at C128, `ETA1/ETA2` above), d_u = 10 throughout
-  (`POLYVECCOMPRESSEDBYTES` = k·N·10/8), d_v = 4/5/6 (`POLYCOMPRESSEDBYTES` =
-  128/160/384). Derived |pk| = 784/1568/3136 and |ct| = 768/1440/2944 reproduce Table 1.
-- Table 2's codec choice is honoured: C128's `BWcoding.c` uses
-  `CODEC_BLOCK_COEFFS 8` / `CODEC_MESSAGE_BITS_PER_BLOCK 4` (BW8, µ0 = 4) with the
-  RM(1,3) generator masks {0x55, 0x0f, 0x3c, 0xf0}; C256/C512 ship `encode_bw32` /
-  `decode_bw32` with the recursive `BDD_8`/`BDD_16`/`BDD` decoder (BW32, µ0 = 32). The
-  message sizes (N/n)·µ0 = 128/256/512 bits equal `INDCPA_MSGBYTES`·8 ✓.
-- The FO transform of Fig. 2 is present and complete in `kem.c`: derandomised encaps,
-  re-encryption comparison over the full ciphertext (`verify`), constant-time `cmov`
-  between K' and the rejection key `rkprf(z, c)` — implicit rejection, no early return.
-- `indcpa_keypair_ekeygen` is exactly `EKeyGen`: it reads ρ out of the *peer's* packed
-  public key (`memcpy(publicseed, pkprime+POLYVECBYTES, SYMBYTES)`), regenerates A from
-  it, and samples (s_e, e_e) from the explicit seed — so the composite key stays in the
-  same MLWE instance, as Fig. 2 requires.
-- The composite construction is the plain polynomial-vector sum on both the public and
-  the secret side (`polyvec_add` of `pk_s`+`pk_e` and of `sk_s`+`sk_e`), and
-  `extract_pk` is the matching subtraction, with ρ copied across unchanged ✓.
-- **Both identity checks are present and not inverted**: pass 3 (A verifies B) and pass 4
-  (B verifies A) each recompute pk' from the recovered seed and return
-  `KEX_VERIFY_FAILURE` (−1) when `memcmp` against the peer's static key differs.
-- All protocol randomness comes from the seeded DRNG through `get_drng_bytes` →
-  `get_random_number(&drng_algorithm, …)`. `randombytes_api.c` (getrandom(2) /
-  CryptGenRandom) is linked only because the unused non-derandomised
-  `crypto_kem_keypair`/`crypto_kem_enc` reference it; no reachable path uses OS entropy.
-- H, H1 and the PRF/XOF are the NGCC SM3 auxiliary functions as §4 states
-  (`sm3hash(256)` at C128, `pseudohash(512)`/`pseudohash(1024)` for the 2λ-byte G output
-  at C256/C512, `pseudoXOF` for the matrix/noise XOF and for the 3λ/8-byte PRF output).
+一致项：
+- 三组基础参数在表 1 中的全部常量均见于 `params.h`：k = 2/4/4，N = 256/256/512，q = 3329，λ/8 = `SYMBYTES` = 16/32/64，η = (6,6,5)/(3,3,3)/(2,2,2)（C128 使用 `ETA_S/ETA_E/ETA_CT`，更高等级使用 `ETA1/ETA2`），d_u 始终为 10（`POLYVECCOMPRESSEDBYTES` = k·N·10/8），d_v = 4/5/6（`POLYCOMPRESSEDBYTES` = 128/160/384）。推导的 |pk| = 784/1568/3136 和 |ct| = 768/1440/2944 复现表 1。
+- 编解码器选择符合表 2：C128 的 `BWcoding.c` 使用 `CODEC_BLOCK_COEFFS 8` / `CODEC_MESSAGE_BITS_PER_BLOCK 4`（BW8，µ0 = 4），RM(1,3) 生成器掩码为 {0x55, 0x0f, 0x3c, 0xf0}；C256/C512 提供 `encode_bw32` / `decode_bw32`，使用递归 `BDD_8`/`BDD_16`/`BDD` 解码器（BW32，µ0 = 32）。消息长度 (N/n)·µ0 = 128/256/512 位，与 `INDCPA_MSGBYTES`·8 一致。
+- `kem.c` 完整实现图 2 的 FO 变换：去随机化封装、完整密文的重加密比较（`verify`）、通过常数时间 `cmov` 在 K' 与拒绝密钥 `rkprf(z, c)` 之间选择；使用隐式拒绝，无提前返回。
+- `indcpa_keypair_ekeygen` 就是 `EKeyGen`：从*对方*打包公钥中读取 ρ（`memcpy(publicseed, pkprime+POLYVECBYTES, SYMBYTES)`），据此重新生成 A，并从显式种子采样 (s_e, e_e)，从而让组合密钥保持在同一 MLWE 实例内，符合图 2。
+- 公钥与私钥两侧的组合构造均为普通多项式向量相加（对 `pk_s`+`pk_e` 和 `sk_s`+`sk_e` 执行 `polyvec_add`）；`extract_pk` 执行对应减法，ρ 原样复制。一致。
+- **两侧身份检查均存在，判断方向也正确**：第 3 轮（A 验证 B）和第 4 轮（B 验证 A）均由恢复的种子重新计算 pk'，与对方静态密钥 `memcmp` 不同则返回 `KEX_VERIFY_FAILURE`（−1）。
+- 所有协议随机性均经 `get_drng_bytes` → `get_random_number(&drng_algorithm, …)` 来自已播种 DRNG。`randombytes_api.c`（getrandom(2) / CryptGenRandom）被链接，仅因未使用的非去随机化 `crypto_kem_keypair`/`crypto_kem_enc` 引用它；任何可达路径均不使用操作系统熵。
+- H、H1 及 PRF/XOF 使用 §4 指定的 NGCC SM3 辅助函数（C128 使用 `sm3hash(256)`；C256/C512 的 2λ 字节 G 输出使用 `pseudohash(512)`/`pseudohash(1024)`；矩阵/噪声 XOF 及 3λ/8 字节 PRF 输出使用 `pseudoXOF`）。
 
-Discrepancies:
-1. **(a)/(c) documented restructuring of the message schedule — but only partly
-   documented.** §4 does say that under the NGCC interface "each party is assumed to have
-   obtained both the peer's static public key and the peer's combined public key cpk
-   before the handshake", which accounts for cpk_A and cpk_B disappearing from passes 1
-   and 2 (and for Table 6's total of 1568 vs Table 4's 3136). What §4 does **not** say is
-   that the remaining messages are also re-ordered:
-   * Fig. 3 has **B** encapsulate first (to cpk_A, round 2) and **A** second (to cpk_B,
-     round 3). The implementation has **A** encapsulate first (pass 1, `m1 = ct_B`) and
-     B second (pass 2, `m2 = ct_A ‖ c_seed^B`).
-   * Fig. 3 sends `c_seed^B` in round **4**, *after* B has run `CAVerf(id_A, pk'_A)`.
-     The implementation sends it in pass **2**, before B has any evidence about A at all.
-     Confidentiality of seed_B survives (the mask K_ENC^B is derived from K_A, which
-     needs csk_A), but the "reveal only after authenticating" ordering of Fig. 3 is gone.
-   * Fig. 3's round-4 message is `(id_B, c_seed^B)`; the implementation's pass 4 sends
-     **nothing** — identities are never transmitted at all, they are implicit in the
-     ICCS pk arguments.
-2. **(a) real deviation — `kex_generate_pass4_msg_b` never writes its output lengths.**
-   `KEX_AlgorithmInstance.c:248-251` casts `stb_len_bytes`, `m4` and `m4_len_bytes` to
-   `(void)` and returns 1 without assigning `*m4_len_bytes` or `*stb_len_bytes`. The
-   shipped `KAT_KEX.c` happens to initialise `m4_len_bytes = 0` once before the record
-   loop (line 100), so the KATs record `M4_Len = 0`; any other caller that passes an
-   uninitialised length variable reads garbage and then hex-dumps that many bytes out of
-   the `m4` buffer. This is an outright ICCS-API contract violation, not a style issue.
-3. **(a) weak instantiation of `ID(pk)` — a raw public-key prefix, not a hash.**
-   `kem.c:31` and `kem.c:88` both carry a commented-out `hash_h(…)` immediately above a
-   `memcpy(…, pk, PREFIXHASHBYTES)`, so the "public-key identifier" fed to the random
-   oracles is literally the **first λ/8 + 1 bytes of the packed public key** (17 / 33 / 65
-   bytes). Remark 2.1 permits a deterministic identifier and only assumes min-entropy of
-   ID(cpk) — which a 136/264/520-bit prefix of an honest t satisfies — so this is
-   defensible *within* the stated proof. But three things follow that the spec does not
-   discuss: (i) ID is trivially non-injective and non-collision-resistant for
-   adversarially chosen keys, so the FO's multi-target countermeasure and any key-binding
-   (MAL-BIND / LEAK-BIND-K-PK) property are lost; (ii) the prefix lies entirely inside the
-   packed t vector, so **ρ — the matrix seed, i.e. the whole MLWE instance — is not
-   covered by ID at all**; (iii) `PREFIXHASHBYTES` is stored verbatim in the secret key
-   where an FO implementation normally stores H(pk), so the secret key leaks a 17/33/65-
-   byte plaintext prefix of the public key. A one-line change to the shipped, already
-   present `hash_h` would remove all three.
-4. **(a) conceptual deviation with a security consequence — the "ephemeral" key is
-   generated at init, not per session.** Fig. 3 round 1 reads "the initiator A **samples
-   seedA**" inside the pass, making (seed_A, sk_e^A) per-session ephemeral; that is what
-   gives the protocol its forward secrecy (§3, "against a passive adversary with secret-
-   state exposure"). In the implementation `seed_U`, `pk_e`, `sk_e` and hence `cpk_U`,
-   `csk_U` are all produced inside `kex_init_a`/`kex_init_b` (`kex_init_self`) and stored
-   in the ICCS **long-term** pk/sk. Under the ICCS API, `kex_init_*` is the long-term
-   key-generation call and the passes are run many times against it, so a deployment that
-   follows the API semantics reuses one seed_U — and one sk_e^U — for every session, and
-   forward secrecy is gone. More directly, the first half of each returned long-term
-   `sk` is `csk_U`: after recording `ct_B = m1` and `ct_A = m2[0..|ct|-1]`, later
-   compromise of both API long-term keys lets an attacker compute
-   `K_B = Decaps(csk_B, ct_B)`, `K_A = Decaps(csk_A, ct_A)`, and the exact old
-   `K_SESSION = XOF(K_B || K_A)[0..lambda/8-1]`. `reproduce_pfs_break.c` demonstrates
-   this after zeroing both session states; using only the true static-key halves is a
-   negative control. The KAT driver re-runs `kex_init_*` per record, so the KATs pass
-   and the defect is invisible to testing. §4's "cpk obtained before the handshake"
-   sentence arguably endorses the static cpk, but it does not address the loss of
-   per-session ephemerality, and it is irreconcilable with Fig. 3 as drawn.
-5. **(a) deviation — B can output a session key without pass 4 having succeeded.**
-   Fig. 3 has B accept K_SESSION only after `CAVerf(id_A, pk'_A)` passes. In the
-   implementation K_SESSION is already written into `st_B` by pass 2, and
-   `kex_derive_ss_b` (`:296-313`) copies it out unconditionally — it ignores `ma`,
-   `pka` and `skb` entirely and performs no check. The authentication of A lives solely
-   in `kex_generate_pass4_msg_b`'s return value. A caller that ignores that return value,
-   or that calls `kex_derive_ss_b` without pass 4, accepts an unauthenticated session.
-   (Symmetrically `kex_derive_ss_a` ignores everything, but A's check at least happens in
-   pass 3, whose failure the ICCS driver does abort on.)
-6. **(b)/(c) "abort on decapsulation failure" is silently replaced by implicit
-   rejection.** Fig. 3 rounds 3 and 4 say "if decapsulation fails, it aborts".
-   `crypto_kem_dec` always returns 0 (implicit rejection), so the
-   `if (crypto_kem_dec(...) != 0) return KEX_API_CORE_FAILURE` guards in passes 2 and 3
-   are dead code; a tampered ciphertext yields a pseudorandom K and the run fails later
-   at the pk-binding `memcmp` (or, for a tampered ct_B, silently produces mismatched
-   session keys). Defensible as implicit rejection, but it is not what Fig. 3 says.
-7. **(informational) unbounded VLA in the XOF wrapper.**
-   `symmetric-iccs.c` `kyber_iccs_xof_squeezeblocks` allocates
-   `uint8_t stream[state->squeezed_bytes + outblocks*XOF_BLOCKBYTES]` on the stack and
-   re-derives the whole prefix on every squeeze, so matrix generation is O(len²) and the
-   stack usage grows with the number of rejection-sampling retries. Correct (pseudoXOF is
-   SM3 in counter mode and therefore prefix-stable) but unbounded.
-8. **(informational)** Of the eight parameter rows in Table 1 and the eight in Table 3,
-   only the three base BW rows are implemented; pUAKE-BW (Fig. 4), the strengthened rows,
-   C384, and the whole AFS-KEM-ML family are absent.
+差异：
+1. **(a)/(c) 消息调度重构有文档说明，但说明并不完整。** §4 确实说明在 NGCC 接口下，“假定双方在握手前已获得对方的静态公钥和组合公钥 cpk”，这解释了 cpk_A 和 cpk_B 从第 1、2 轮消失的原因（以及表 6 总长 1568 而表 4 为 3136 的原因）。但 §4 **未说明**其余消息也被重新排序：
+   * 图 3 中 **B** 先封装（向 cpk_A，第 2 轮），**A** 后封装（向 cpk_B，第 3 轮）。实现则由 **A** 先封装（第 1 轮，`m1 = ct_B`），B 后封装（第 2 轮，`m2 = ct_A ‖ c_seed^B`）。
+   * 图 3 在第 **4** 轮、B 执行 `CAVerf(id_A, pk'_A)` *之后*发送 `c_seed^B`。实现却在第 **2** 轮发送，此时 B 尚无任何关于 A 的认证证据。seed_B 的机密性仍成立（掩码 K_ENC^B 由 K_A 派生，而求 K_A 需要 csk_A），但图 3“认证后才披露”的顺序已消失。
+   * 图 3 的第 4 轮消息为 `(id_B, c_seed^B)`；实现的第 4 轮**不发送任何内容**。身份从不传输，而是隐含在 ICCS 的 pk 参数中。
+2. **(a) 实际偏离：`kex_generate_pass4_msg_b` 从不写入输出长度。** `KEX_AlgorithmInstance.c:248-251` 将 `stb_len_bytes`、`m4` 和 `m4_len_bytes` 转为 `(void)`，未赋值 `*m4_len_bytes` 或 `*stb_len_bytes` 就返回 1。随附的 `KAT_KEX.c` 恰好在记录循环前将 `m4_len_bytes = 0` 初始化一次（第 100 行），所以 KAT 记录 `M4_Len = 0`；其他调用方若传入未初始化的长度变量，会读取垃圾值，并从 `m4` 缓冲区按该长度输出十六进制。这直接违反 ICCS API 契约，并非风格问题。
+3. **(a) `ID(pk)` 的实例化较弱：使用原始公钥前缀而非哈希。** `kem.c:31` 和 `kem.c:88` 中，`memcpy(…, pk, PREFIXHASHBYTES)` 正上方均有被注释的 `hash_h(…)`，所以送入随机预言机的“公钥标识符”就是**打包公钥的前 λ/8 + 1 字节**（17 / 33 / 65 字节）。注 2.1 允许确定性标识符，仅假设 ID(cpk) 的最小熵；诚实 t 的 136/264/520 位前缀满足此条件，因此在声明的证明*范围内*可以成立。但有三个规范未讨论的后果：(i) 对攻击者选择的密钥，ID 显然非单射且不抗碰撞，因此失去 FO 的多目标防护和任何密钥绑定（MAL-BIND / LEAK-BIND-K-PK）性质；(ii) 前缀完全落在打包 t 向量内，因此 **ID 完全不覆盖 ρ，即矩阵种子及整个 MLWE 实例**；(iii) `PREFIXHASHBYTES` 原样存于私钥中，而 FO 实现通常在此保存 H(pk)，因此私钥泄漏公钥的 17/33/65 字节明文前缀。改用已经随附的 `hash_h`，只需一行即可消除这三点。
+4. **(a) 带有安全后果的概念偏离：“临时”密钥在初始化时生成，而非每个会话生成。** 图 3 第 1 轮在轮内写明“发起方 A **采样 seedA**”，使 (seed_A, sk_e^A) 成为会话级临时数据；协议的前向安全性正源于此（§3，“抵御秘密状态暴露下的被动攻击者”）。实现却在 `kex_init_a`/`kex_init_b`（`kex_init_self`）中生成全部 `seed_U`、`pk_e`、`sk_e`，以及由此得到的 `cpk_U`、`csk_U`，并存于 ICCS **长期** pk/sk 中。按 ICCS API，`kex_init_*` 是长期密钥生成调用，随后可多次执行各轮；遵循 API 语义的部署会在每个会话中复用同一 seed_U 和 sk_e^U，因而失去前向安全性。更直接地，返回的每个长期 `sk` 的前半部分为 `csk_U`：记录 `ct_B = m1` 和 `ct_A = m2[0..|ct|-1]` 后，若两方 API 长期密钥日后泄露，攻击者可计算 `K_B = Decaps(csk_B, ct_B)`、`K_A = Decaps(csk_A, ct_A)`，以及精确的历史 `K_SESSION = XOF(K_B || K_A)[0..lambda/8-1]`。`reproduce_pfs_break.c` 在清零双方会话状态后演示了这一点；仅使用真正静态密钥部分作为阴性对照。KAT 驱动每条记录重新执行 `kex_init_*`，因此 KAT 通过，测试无法发现缺陷。§4“握手前获得 cpk”的表述或许认可静态 cpk，但未讨论丧失会话级临时性的后果，且与图 3 所画流程无法一致。
+5. **(a) 偏离：第 4 轮未成功时，B 也能输出会话密钥。** 图 3 要求 B 仅在 `CAVerf(id_A, pk'_A)` 通过后接受 K_SESSION。实现却在第 2 轮就将 K_SESSION 写入 `st_B`，`kex_derive_ss_b`（`:296-313`）无条件复制输出，完全忽略 `ma`、`pka` 和 `skb`，不执行检查。对 A 的认证仅体现在 `kex_generate_pass4_msg_b` 的返回值中。调用方若忽略该返回值，或跳过第 4 轮调用 `kex_derive_ss_b`，就会接受未经认证的会话。（对称地，`kex_derive_ss_a` 也忽略全部输入，但 A 至少在第 3 轮检查，ICCS 驱动会在该轮失败时终止。）
+6. **(b)/(c) “解封装失败即终止”被静默替换为隐式拒绝。** 图 3 第 3、4 轮写明“若解封装失败，则终止”。`crypto_kem_dec` 总返回 0（隐式拒绝），因此第 2、3 轮的 `if (crypto_kem_dec(...) != 0) return KEX_API_CORE_FAILURE` 防护为死代码；篡改密文产生伪随机 K，之后在公钥绑定的 `memcmp` 处失败（若篡改 ct_B，则静默产生不一致的会话密钥）。隐式拒绝可以解释这一行为，但它并非图 3 的表述。
+7. **（信息项）XOF 包装层中的无界 VLA。** `symmetric-iccs.c` 的 `kyber_iccs_xof_squeezeblocks` 在栈上分配 `uint8_t stream[state->squeezed_bytes + outblocks*XOF_BLOCKBYTES]`，每次挤出均重新派生整个前缀，因此矩阵生成复杂度为 O(len²)，栈用量随拒绝采样重试次数增长。结果正确（pseudoXOF 是计数器模式 SM3，具有前缀稳定性），但大小无界。
+8. **（信息项）** 表 1 和表 3 各有八组参数，仅实现三组基础 BW 参数；pUAKE-BW（图 4）、增强参数、C384 及整个 AFS-KEM-ML 系列均缺失。
 
-Not verified: the Barnes–Wall encoder/decoder (`BWcoding.c`, 676 lines of recursive BDD
-for BW32) was read only for its block/µ0 constants and entry points, not validated as a
-correct BW lattice decoder; the NTT/`basemul` layer and the compression constants were
-not checked coefficient-by-coefficient; the δ/δ_AFS figures of Table 1 were not
-recomputed; the security proofs of §§5–6 were not reviewed. The line-level reading is of
-the AFS_KEX_C128 tree, with `params.h`, `symmetric-iccs.c` and `BWcoding.c` spot-checked
-in the C256 and C512 trees (these three differ between instances; the protocol layer
-`KEX_AlgorithmInstance.c` is structurally identical).
+未验证：Barnes–Wall 编解码器（`BWcoding.c`，BW32 的递归 BDD 共 676 行）仅检查了块/µ0 常量及入口，未验证其是否为正确的 BW 格解码器；未逐系数检查 NTT/`basemul` 层和压缩常量；未重算表 1 的 δ/δ_AFS；未审查 §§5–6 的安全证明。逐行阅读针对 AFS_KEX_C128 树，并抽查 C256、C512 树中的 `params.h`、`symmetric-iccs.c` 和 `BWcoding.c`（这三个文件随实例变化；协议层 `KEX_AlgorithmInstance.c` 的结构相同）。

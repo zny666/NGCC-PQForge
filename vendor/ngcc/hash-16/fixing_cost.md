@@ -1,22 +1,26 @@
-No: the repair of hash-16-1 corrects how the RTL padder `msg_padder` places a short final block, and it leaves the round datapath and the clock cycles per block of the hardware implementation unchanged.
+# hash-16 修复成本
 
-Impact: none
-Scope: Function (small), code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：hash-16-1 的修复纠正 RTL 填充器 `msg_padder` 对短末块的放置方式，保留硬件实现的轮数据通路和每分组时钟周期数。
 
-- hash-16-1: The hardware (RTL) implementation discards a short final block, giving immediate collisions in that implementation (Implementation, Confirmed)
+影响：无
+范围：函数（小），代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **hash-16-1.** The root cause is in the RTL padder. Each 128-bit bus word is shifted into a fixed slot of the buffer (`llh_padding.v:196-199,210-213`), so the buffer is left-aligned only when all r/128 words of a block have arrived. For a short final block the padder accepts ⌈(L mod r)/128⌉ words and then keeps the top L mod r bits of the buffer (`:234-239`), which are still zero. The repair aligns the received words before that mask, so that the final block is the last L mod r message bits followed by r − (L mod r) one bits, as §2.2.1 specifies and as the C code computes. It makes the code follow a sound specification. Scope: Function, code; the final-block path of one module, `llh_padding.v`, 241 lines and identical in the Basic, HighPerformance and LowSize trees. The finding records two further defects, the bit order of a partial last byte and the missing completion for the empty message, and the costed repair includes them. The first is in the same path. The second also needs one transition in the state machine of `llh_core.v`: the core leaves its absorb state only on the padder's last-block flag and XORs a block at the end of every pass (`Basic_Implementation/llh_core.v:407-413,428-430,464-470`), while §2.2.2 absorbs no block for the empty message. The specification and the C implementations stay as they are. Impact: none. The finding exists only in the RTL, so it is costed in clock cycles per block. Full blocks do not pass through the changed path, and the round logic of the core is not changed: it runs one round per clock, N_r clocks per block. The corrected final block is the block that the specification already requires, and the padder takes in the same bus words for it. The report records no proposed fix for this finding. Not checked: no repair was written or simulated; whether the alignment fits in the existing combinational shifter (`:234-239`) or needs extra clocks on the final block, which would not change the cycles per block of a long message and is bounded under Evidence; the clock period; the host interface `llh_axi.v`. The design document and test vectors named in the package `README.txt` are not in the archive, as the report says.
+- hash-16-1：硬件（RTL）实现丢弃短末块，使该实现立即出现碰撞（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: a hash candidate has no bandwidth. Table 1-3 (physical p. 5) gives r = 256, 512, 768 and 1024 bits and N_r = 16, 24, 32 and 40 rounds for LLH-256, -512, -768 and -1024. The specification states no hardware timings, so the cycle count from the RTL is the whole evidence.
-- Specification: §2.2.1 (physical p. 6). If L mod r ≠ 0, the message is padded with n = r − (L mod r) one bits; otherwise it is not padded. In a partial last byte the valid bits take the lower positions and the higher positions are filled with ones.
-- Cycles per block: `llh_core.v` raises `core_ready` at `round_cnt == nr-1`, sets `nr` to 16, 24, 32 or 40, and advances `round_cnt` by one per clock (`Basic_Implementation/llh_core.v:221,231-236,422-423`; `LowSize_Implementation/llh_core.v:230,242-245,1083-1084`). The Basic and HighPerformance cores are the same file. The repair leaves the round logic and the round counter of these files as they are; the empty-message case adds one state transition to them.
-- Bus words per block: `recv_times` is 2, 4, 6 or 8 words of 128 bits (`llh_padding.v:50-53`), which is r/128. Full blocks are assembled in the SEND state (`:193-206`); the final-block mask is applied in the DONE state (`:218-222,234-239`).
-- Final block: the existing shifter is combinational, and an alignment inside it adds no clock. If the alignment were done by shifting instead, it would take at most r/128 − 1 = 1, 3, 5 or 7 clocks, one per missing bus word, and only when the final block is short. A one-block message takes 2·N_r = 32, 48, 64 or 80 core clocks, N_r to absorb and N_r to squeeze (`Basic_Implementation/llh_core.v:432-449,464-478`), so this is at most 1/32, 3/48, 5/64 or 7/80, which is 3.1% to 8.8% (judgment).
-- Source: `llh_padding.v` has the same `md5sum` in the three trees.
+- **hash-16-1。** 根因位于 RTL 填充器。每个 128 位总线字移入缓冲区固定槽位（`llh_padding.v:196-199,210-213`），所以只有一个分组的全部 r/128 个字到齐后，缓冲区才左对齐。对于短末块，填充器接收 ⌈(L mod r)/128⌉ 个字，随后保留缓冲区最高的 L mod r 位（`:234-239`），而这些位仍为零。修复在该掩码前对齐已接收的字，使末块由最后 L mod r 个消息比特和其后的 r − (L mod r) 个一比特组成，符合 §2.2.1 规定及 C 代码计算。这使代码符合正确的规范。范围：函数，代码；一个模块 `llh_padding.v` 的末块路径，该文件共 241 行，在 Basic、HighPerformance 和 LowSize 目录中完全相同。问题记录了另外两个缺陷：不完整末字节的比特序，以及空消息缺少完成信号；本成本分析也包含其修复。前者位于相同路径；后者还需在 `llh_core.v` 状态机中增加一次转移：核心仅在填充器发出末块标志时退出吸收状态，每次循环末尾均异或一个分组（`Basic_Implementation/llh_core.v:407-413,428-430,464-470`），而 §2.2.2 对空消息不吸收分组。规范和 C 实现保持不变。影响：无。问题仅存在于 RTL，因此成本按每分组时钟周期计。完整分组不经过修改路径，核心轮逻辑不变：每时钟一轮，每分组 N_r 个时钟。修正的末块本就是规范要求的分组，填充器仍接收相同总线字。报告未记录该问题的修复提案。未检查：未编写或仿真修复；对齐能否放入已有组合移位器（`:234-239`），还是末块需要额外时钟，这不改变长消息每分组周期数，且其上界见证据；时钟周期；主机接口 `llh_axi.v`。如报告所述，包内 `README.txt` 提到的设计文档和测试向量不在归档中。
+
+## 证据
+
+- 基线：杂凑候选没有通信带宽开销。表 1-3（物理页 5）给出 LLH-256、-512、-768 和 -1024 的 r 分别为 256、512、768 和 1024 位，N_r 分别为 16、24、32 和 40 轮。规范未给出硬件计时，因此 RTL 的周期计数是全部证据。
+- 规范：§2.2.1（物理页 6）。若 L mod r ≠ 0，则填充 n = r − (L mod r) 个一比特；否则不填充。不完整的末字节中，有效比特占低位，高位填一。
+- 每分组周期：`llh_core.v` 在 `round_cnt == nr-1` 时置起 `core_ready`，将 `nr` 设为 16、24、32 或 40，并每时钟将 `round_cnt` 加一（`Basic_Implementation/llh_core.v:221,231-236,422-423`；`LowSize_Implementation/llh_core.v:230,242-245,1083-1084`）。Basic 和 HighPerformance 核是同一文件。修复保持这些文件的轮逻辑和轮计数器不变；空消息情形增加一次状态转移。
+- 每分组总线字数：`recv_times` 为 2、4、6 或 8 个 128 位字（`llh_padding.v:50-53`），即 r/128。完整分组在 SEND 状态组装（`:193-206`）；末块掩码在 DONE 状态施加（`:218-222,234-239`）。
+- 末块：现有移位器为组合逻辑，在其中对齐不增加时钟。若改为通过逐次移位对齐，最多需要 r/128 − 1 = 1、3、5 或 7 个时钟，每缺少一个总线字用一个时钟，且仅在末块较短时发生。单分组消息需要 2·N_r = 32、48、64 或 80 个核心时钟，吸收和挤出各 N_r 个（`Basic_Implementation/llh_core.v:432-449,464-478`），因此最多为 1/32、3/48、5/64 或 7/80，即 3.1% 至 8.8%（判断）。
+- 源码：三个目录中的 `llh_padding.v` 具有相同 `md5sum`。

@@ -80,6 +80,12 @@ class SourceLayoutTest(unittest.TestCase):
             target = ROOT / row["to"]
             self.assertTrue(target.is_file(), row)
             self.assertEqual(hashlib.sha256(target.read_bytes()).hexdigest(), row["sha256"], row)
+            if target.suffix == ".md":
+                english = ROOT / row["english"]
+                self.assertEqual(english, target.with_name(target.stem + "-en.md"))
+                self.assertEqual(hashlib.sha256(english.read_bytes()).hexdigest(),
+                                 row["english_sha256"], row)
+                self.assertEqual(len(row["original_sha256"]), 64, row)
             self.assertFalse((ROOT / row["from"]).exists(), row)
 
     def test_collectors_cover_moved_inputs(self):

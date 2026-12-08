@@ -1,24 +1,26 @@
-No: encoding the full 20-byte WOTS message in the two 160-bit sets and writing the full FORC chain address in all eight sets are code changes that leave every size and every hash count as submitted.
+# sign-04 修复成本
 
-Impact: none
-Scope: Function (small), code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：在两个 160 位参数集中编码完整 20 字节 WOTS 消息，并在全部八个参数集中写入完整 FORC 链地址，均为代码修改，所有大小和哈希次数保持提交版本不变。
 
-- sign-04-1: The 160-bit WOTS implementation authenticates only 128 bits (Implementation, Confirmed)
-- sign-04-2: FORC chain addresses are truncated to eight bits (Implementation, Probable)
+影响：无。范围：函数（小），代码。评估日期：2026-11-23。
 
-## Remediation
+## 纳入评估的攻击
 
-- **sign-04-1.** The repair makes the code follow the specification: the encoder integer gets three 64-bit words where `WOTS_UINT_WORDS` is `SPX_N / 8 = 2`, and `chain_lengths` loads all 20 message bytes. The specification is sound on the point: it encodes Int of the whole n-byte message (Algorithm 6, line 5; Algorithm 7, line 5; physical pp. 23–24), and the specified `len` and `w` of both sets admit more than 2^160 constant-sum encodings, so no parameter changes. Scope: Function, code (`wots.c`, one constant and the load loop, in the four 160-bit trees). Impact: none (count for bytes and hash calls, judgment for the integer work). The signature stays `len` values of n bytes per layer. The hash counts are fixed by `len`, `w` and the constant sum: signing walks every chain to its end, and verification makes Σ(w_i − 1) − cs chain steps for any message. The code skipped no specified hashing. The encoder itself does more integer work, one more word in at most 12,155 (160f) or 12,978 (160s) compare-and-subtract steps per signature or verification, against 6,120 and 6,710 hash calls per verification; that is under 1% (judgment). The encoder's static table grows by half, to 332,592 bytes (160f) and 526,008 bytes (160s). The table is filled once per process, with 235,635 (160f) and 985,558 (160s) additions that each gain a word; this one-time work is not counted per operation. The report records no proposed fix. Not checked: nothing was built or run, and the optimized trees were checked only for the same lines.
-- **sign-04-2.** The repair writes the whole chain index into the 4-byte `chainAddr` word where `set_chain_addr` stores one byte. The specification is sound on the point: the address words are 4 bytes and the FORC `chainAddr` ranges over 0 to k·2^a − 1, where k·2^a is between 3,584 (160f) and 385,024 (512s). Scope: Single line, code (`address.c:81`, in the sixteen trees). Impact: none (count). The 32-byte address is already hashed whole, so no hash input grows; each FORC leaf still costs one PRF call and `w'` chain hashes; nothing in the address is transmitted. The finding is Probable and is costed as reported; the answer does not rest on it alone. The report records no proposed fix. Not checked: nothing was built or run; other differences between the specified and the implemented hash inputs are outside the two findings and are not costed.
+- sign-04-1：160 位 WOTS 实现仅认证 128 位（实现，已确认）
+- sign-04-2：FORC 链地址截断为八位（实现，很可能）
 
-## Evidence
+## 修复措施
 
-- Baseline sizes: Table 1.1 (physical p. 37). Equation (4.1) (physical p. 47), `n + k(a+1)n + d·len·n + h·n`, reproduces the stated sizes: 20 + 3,520 + 5,400 + 1,360 = 10,300 bytes (160s) and 20 + 4,480 + 13,600 + 1,320 = 19,420 bytes (160f). No term changes. Stated verification counts: Table 4.1 (physical p. 49).
-- sign-04-1, specification: the encoding maps Int(x) of an 8n-bit string into the constant-sum set and is injective when that set has at least 2^(8n) elements (physical p. 13); cs = ⌊Σ(w_i − 1)/2⌋ (Algorithm 6, line 4, physical p. 23).
-- sign-04-1, count: `python3 -B sign-04/fixing_cost_encoding_count.py` prints cs = 706 and log2 |C_cs| = 160.028 for 160s, cs = 337 and log2 |C_cs| = 160.027 for 160f; the widest table entry the encoder compares has 155 and 156 bits, so three words hold it; Σw_i = 1,442 and 715 steps per encoding, times d = 9 and 17.
-- sign-04-1, source (`Implementations/Reference_Implementation/CEDRUSALPHA-160f`): `wots.c:27` (`WOTS_UINT_WORDS`), `wots.c:159–162` (loads `SPX_N/8` words), `wots.c:111` (static table of (len+1)·(cs+1) entries: 41·338·16 = 221,728 bytes now, 41·338·24 = 332,592 with three words; 31·707·24 = 526,008 for 160s), `wots.c:115–129` (the table is filled once, behind the `done` flag, with min(w_i, j+1) additions for each chain i and each j from 0 to cs: 35·5,931 + 5·5,610 = 235,635 for 160f and 2·33,467 + 28·32,808 = 985,558 for 160s), `wots.c:182–187` (verification chain steps), `wotsx1.c:55–69` (signing walks each chain to `w − 1`).
-- sign-04-2, specification: 4-byte address words (physical p. 18); `chainAddr` range for the FORC secret-key and chain addresses (Figures 1.8 and 1.9, physical p. 20); Algorithm 13, line 4, and Algorithm 15, line 6 (physical pp. 29 and 31). k·2^a from Table 1.1: 28·2^7 = 3,584 (160f), 47·2^13 = 385,024 (512s).
-- sign-04-2, source: `address.c:79–82` writes byte `SPX_OFFSET_CHAIN_ADDR` = 27 (`sm3_offsets.h:14`); `fors.c:52,122,182` pass indices up to k·2^a − 1; `fors.c:55–57` makes one PRF call and `SPX_FORS_W` chain hashes per leaf; `thash_sm3_simple.c:15–21` and `hash_sm3.c:25–30` hash all 32 address bytes.
+- **sign-04-1。** 修复使代码遵循规范：编码器整数从 `WOTS_UINT_WORDS` 为 `SPX_N / 8 = 2` 改为三个 64 位字，`chain_lengths` 加载全部 20 个消息字节。规范在此处正确：对整个 n 字节消息的 Int 编码（算法 6 第 5 行、算法 7 第 5 行，PDF 第 23–24 页），两个参数集规定的 `len` 和 `w` 可容纳超过 2^160 种常和编码，因此参数不变。范围：函数，代码（四个 160 位目录的 `wots.c` 中一个常量及加载循环）。影响：无（字节数和哈希调用按计数，整数运算按判断）。签名每层仍为 `len` 个 n 字节值。哈希次数由 `len`、`w` 和常和固定：签名沿每条链走到末端，验证对任何消息均执行 Σ(w_i − 1) − cs 个链步骤。代码未遗漏规范哈希工作。编码器本身增加整数运算，每个签名或验证最多 12,155（160f）或 12,978（160s）个比较减法步骤各多处理一个字，相较每次验证 6,120 和 6,710 次哈希调用，判断增幅不足 1%。编码器静态表增加一半，达到 332,592 字节（160f）和 526,008 字节（160s）。该表每个进程仅填充一次，包含 235,635（160f）和 985,558（160s）次各增加一个字的加法；此一次性工作不计入每次操作。报告未记录修复提议。未检查：未构建或运行，优化目录仅检查相同行。
+- **sign-04-2。** 修复将完整链索引写入 4 字节 `chainAddr` 字，而 `set_chain_addr` 原来仅存储一个字节。规范在此处正确：地址字为 4 字节，FORC 的 `chainAddr` 范围是 0 至 k·2^a − 1，k·2^a 从 3,584（160f）至 385,024（512s）。范围：单行代码（十六个目录中的 `address.c:81`）。影响：无（计数）。32 字节地址已经整体参与哈希，因此哈希输入不增加；每个 FORC 叶节点仍消耗一次 PRF 调用和 `w'` 次链哈希；地址内容均不传输。此问题为很可能，按报告内容评估成本；结论不单独依赖该问题。报告未记录修复提议。未检查：未构建或运行；规范与实现的哈希输入之间其他差异不属于这两项问题，未计成本。
+
+## 证据
+
+- 基准大小：表 1.1（PDF 第 37 页）。公式 (4.1)（PDF 第 47 页），`n + k(a+1)n + d·len·n + h·n`，可复现声明的大小：160s 为 20 + 3,520 + 5,400 + 1,360 = 10,300 字节，160f 为 20 + 4,480 + 13,600 + 1,320 = 19,420 字节。各项均不变。声明的验证次数：表 4.1（PDF 第 49 页）。
+- sign-04-1，规范：编码将 8n 位字符串的 Int(x) 映射至常和集合，集合至少有 2^(8n) 个元素时为单射（PDF 第 13 页）；cs = ⌊Σ(w_i − 1)/2⌋（算法 6 第 4 行，PDF 第 23 页）。
+- sign-04-1，计数：`python3 -B sign-04/fixing_cost_encoding_count.py` 对 160s 输出 cs = 706 和 log2 |C_cs| = 160.028，对 160f 输出 cs = 337 和 log2 |C_cs| = 160.027；编码器比较的最大表项分别为 155 和 156 位，三个字足够容纳；每次编码 Σw_i = 1,442 和 715 步，再乘 d = 9 和 17。
+- sign-04-1，源码（`Implementations/Reference_Implementation/CEDRUSALPHA-160f`）：`wots.c:27`（`WOTS_UINT_WORDS`），`wots.c:159–162`（加载 `SPX_N/8` 个字），`wots.c:111`（静态表有 (len+1)·(cs+1) 项：当前 41·338·16 = 221,728 字节，三个字时为 41·338·24 = 332,592；160s 为 31·707·24 = 526,008），`wots.c:115–129`（由 `done` 标志控制仅填充一次，对每条链 i 和从 0 至 cs 的每个 j 执行 min(w_i, j+1) 次加法：160f 为 35·5,931 + 5·5,610 = 235,635，160s 为 2·33,467 + 28·32,808 = 985,558），`wots.c:182–187`（验证链步骤），`wotsx1.c:55–69`（签名将每条链走到 `w − 1`）。
+- sign-04-2，规范：4 字节地址字（PDF 第 18 页）；FORC 私钥和链地址的 `chainAddr` 范围（图 1.8、1.9，PDF 第 20 页）；算法 13 第 4 行和算法 15 第 6 行（PDF 第 29、31 页）。表 1.1 的 k·2^a：160f 为 28·2^7 = 3,584，512s 为 47·2^13 = 385,024。
+- sign-04-2，源码：`address.c:79–82` 写入字节 `SPX_OFFSET_CHAIN_ADDR` = 27（`sm3_offsets.h:14`）；`fors.c:52,122,182` 传入最高达 k·2^a − 1 的索引；`fors.c:55–57` 每个叶节点执行一次 PRF 调用和 `SPX_FORS_W` 次链哈希；`thash_sm3_simple.c:15–21` 与 `hash_sm3.c:25–30` 哈希全部 32 个地址字节。

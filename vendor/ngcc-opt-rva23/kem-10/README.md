@@ -1,5 +1,7 @@
 # kem-10 C-Multi-UR-AG — RVA23（K3 实测）RVV 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。热点为 GF(2^m) 域乘法（m=79/127/181），q-多项式与矩阵运算皆基于此。
 
 ## 内核

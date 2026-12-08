@@ -1,30 +1,32 @@
-No: the four findings are repaired by code corrections in the 256-, 384- and 512-bit sets and one stated hash length (a wider `mu`, wider secret seeds, a hash wrapper that keeps its whole input, and the challenge sampler of Figure 1), which change no transmitted object and add less than 1% of work to signing or verification.
+# sign-06 修复成本
 
-Impact: none
-Scope: Function (small), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：四项问题可通过 256、384、512 位参数集中的代码修正及一个明确的哈希长度修复（加宽 `mu`、加宽秘密种子、保留全部输入的哈希包装函数，以及图 1 的挑战采样器），不改变传输对象，签名或验证工作量增加不足 1%。
 
-- sign-06-1: The implemented message representative caps forgery security at 256 bits (Implementation, Confirmed)
-- sign-06-2: The implementation expands the entire key pair from a 256-bit root (Implementation, Confirmed)
-- sign-06-5: A byte-wide position index and 64 sign bits shrink the 384- and 512-bit challenge spaces below their levels (Implementation, Confirmed)
-- sign-06-6: The SHAKE wrapper compresses the message-representative input to 256 bits (Implementation, Confirmed)
+影响：无。范围：函数（小），规范与代码。评估日期：2026-11-23。
 
-## Remediation
+## 纳入评估的攻击
 
-- **sign-06-1.** Widen `mu` from 64 bytes to twice the level, 96 bytes at 384 and 128 bytes at 512, and state the output length of `H` in the specification, which leaves it open (physical pp. 10–12). This is cheaper than a salt, which would add signature bytes. `mu` is only hashed, into the mask seed and the challenge (`sign.c:122–128,159–163,404–408`), and is not sent. Scope: Single line, specification and code (`CRHBYTES`, `params.h:7`, set per level). Impact: none; the calls that produce and absorb `mu` handle 32 or 64 more bytes.
-- **sign-06-2.** Draw the key-generation seed at the `n` = 512 bits that Algorithm 1 specifies (physical pp. 9–10), and widen the signing key `K` from 32 bytes to 48 or 64, or draw the `n`-bit per-signature seed of Algorithm 2 (physical p. 12). The specification is sound on both points and stays. Both values are secret. The private seed `rhoprime` is already 64 bytes (`sign.c:28,40–41`), and the public seed `rho` stays at the 32 bytes that the Table 2 sizes assume. Scope: Function, code (`sign.c:27–41,122–128` and the secret-key layout, `packing.c:101–117,134–149`; `SEEDBYTES` is shared with `rho` and has to be split). Impact: none on transmitted objects; the private key grows by the 16 or 32 bytes of `K` (3136 and 4608 bytes in Table 2).
-- **sign-06-5.** Make `poly_challenge` follow Figure 1 (physical p. 8): positions drawn from {0,…,i} for `i` up to 511, and a fresh sign bit for each of the `tau` coefficients (`poly.c:870–902`). The specification stays. `tau`, the bounds and the signature format do not change, and the rejection formula of §3.4 (physical p. 16) has no term for the positions or signs of the challenge. Scope: Function, code. Impact: none; the sampler needs about 179 or 288 XOF bytes instead of one 136-byte block, which is +0.5% and +0.6% of the XOF output of signing and +0.2% and +0.3% of that of verification at 384 and 512. The corrected sampler reads past the first block and needs a squeeze that continues the stream; the submitted `fill_squeeze` restarts it (`symmetric-shake.c:26–29`; sign-06-4, High, not costed). Not checked: the rejection rate of the corrected sampler by experiment.
-- **sign-06-6.** Make `shake128_absorb` and `shake256_absorb` keep the whole input, so that `mu = H(pk || m)` is one hash of its input as the specification writes it (`symmetric-shake.c:57–74,151–167`). The same routine also serves `tr = H(pk)` and the challenge hash. Scope: Function, code. Impact: none. A message of up to 446 bytes never reaches the compression step, and for longer input the submitted wrapper already hashes 512 bytes for every 480 new bytes, which is more than a single pass. With the contest's one-shot `pseudoXOF` the wrapper then holds the whole input in memory, against 512 bytes as submitted; an incremental XOF does not need this. Keeping the chained wrapper with a carry of twice the level would instead cost 7%, 15% and 25% more hash calls per message byte at 256, 384 and 512; that affects long messages only and is not the costed repair. Not checked: the top-level source copies, which the per-set builds do not use.
+- sign-06-1：实现的消息代表值将伪造安全性限制在 256 位（实现，已确认）
+- sign-06-2：实现从 256 位根种子展开整个密钥对（实现，已确认）
+- sign-06-5：单字节位置索引和 64 个符号比特将 384、512 位挑战空间缩小到其安全等级以下（实现，已确认）
+- sign-06-6：SHAKE 包装函数将消息代表值输入压缩为 256 位（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 2 (physical p. 15) gives public keys of 5792 and 7648 bytes and signatures of 7344 and 9024 bytes at 384 and 512. Control with Table 1 and `params.h:160,170`: 32 + 5·512·18/8 = 5792, 48 + 6·512·19/8 = 7344, 32 + 7·512·17/8 = 7648, 64 + 7·512·20/8 = 9024.
-- The transmitted objects are `rho`, `t1`, the challenge hash and `z`. `mu`, the seed and `K` are in none of them, and no repair changes the challenge hash (48 and 64 bytes) or `z`. §2.3.1 (physical p. 9) calls `rho` an `n`/8-byte seed, which would be 64 bytes at `n` = 512 and +0.6% on the 384 public key; sign-06-2 does not need it.
-- Hash: the per-set trees send all hashing to the contest's `pseudoXOF` (`symmetric-shake.c:26,69,104,162,191,262,284`), so calls and bytes are counted and an ideal XOF of the needed width is assumed.
-- XOF output, from `symmetric-shake.c:258–264,280–286` and `poly.c:684–708,847–858`: 2048 bytes for each of the `K`·`L` matrix polynomials (61,440 and 100,352 bytes) and 1248 or 1376 bytes for each of the `L` mask polynomials in an iteration (7488 and 9632 bytes). With 3.25 and 2.99 iterations (physical p. 16), signing squeezes about 86,500 and 129,800 bytes and verification about 61,600 and 100,600.
-- Challenge sampler: the submitted code squeezes one block, 160 bytes after rounding (`symmetric-shake.c:17–19`). With 2-byte position tries accepted with probability (i+1)/512, the expected tries are the sum of 512/(i+1): 84.5 for i = 434…511 and 136.6 for i = 392…511. With `tau` sign bits that is 179 and 288 bytes, so 2 and 3 blocks, +128 and +256 bytes per challenge. Signing: 3.25·128/86,500 = +0.5% and 2.99·256/129,800 = +0.6%. Verification: 128/61,600 = +0.2% and 256/100,600 = +0.3%.
-- Rejection: 1 − exp(−n·l·tau·eta_s/gamma1 − n·k·tau·eta_e/gamma2) (physical p. 16) gives 0.669 and 0.641 with Table 1's values at 384 and 512, for the submitted and the corrected sampler alike.
-- Challenge space with Figure 1, as the report computes it: 2^388.9 and 2^517.6, capped at 2^384 and 2^512 by the challenge hash (`python3 -B sign-06/reproduce_challenge_image.py`).
-- Wrapper: a 512-byte buffer with a 32-byte carry takes 480 new bytes per call (`symmetric.h:9`, `symmetric-shake.c:160–165`). A carry of 64, 96 or 128 bytes would leave 448, 416 or 384: +7.1%, +15.4% and +25.0% calls.
+- **sign-06-1。** 将 `mu` 从 64 字节加宽至安全等级的两倍，即 384 级为 96 字节、512 级为 128 字节，并在未规定输出长度的规范（PDF 第 10–12 页）中明确 `H` 的输出长度。这比增加签名字节的盐更便宜。`mu` 仅用于哈希到掩码种子和挑战（`sign.c:122–128,159–163,404–408`），不传输。范围：单行，规范与代码（按安全等级设置 `params.h:7` 的 `CRHBYTES`）。影响：无；产生和吸收 `mu` 的调用多处理 32 或 64 字节。
+- **sign-06-2。** 按算法 1（PDF 第 9–10 页）提取 `n` = 512 位密钥生成种子，并将签名密钥 `K` 从 32 字节加宽至 48 或 64，或提取算法 2（PDF 第 12 页）的每签名 `n` 位种子。规范在两点上均正确，保持不变。两值均保密。私有种子 `rhoprime` 已为 64 字节（`sign.c:28,40–41`），公开种子 `rho` 保持表 2 大小假定的 32 字节。范围：函数，代码（`sign.c:27–41,122–128` 及私钥布局 `packing.c:101–117,134–149`；`SEEDBYTES` 与 `rho` 共用，必须拆分）。影响：传输对象无变化；私钥按 `K` 增加 16 或 32 字节（表 2 为 3136 和 4608 字节）。
+- **sign-06-5。** 使 `poly_challenge` 遵循图 1（PDF 第 8 页）：对最大至 511 的 `i`，从 {0,…,i} 提取位置，并为 `tau` 个系数各提取新符号比特（`poly.c:870–902`）。规范不变。`tau`、界及签名格式不变，§3.4 的拒绝公式（PDF 第 16 页）不包含挑战位置或符号项。范围：函数，代码。影响：无；采样器需要约 179 或 288 个 XOF 字节，原为一个 136 字节分组，相当于 384 和 512 级签名 XOF 输出增加 0.5% 和 0.6%，验证增加 0.2% 和 0.3%。修正采样器读取越过第一组，需要继续同一输出流的挤出操作；提交的 `fill_squeeze` 会重新开始输出流（`symmetric-shake.c:26–29`；sign-06-4，高，未计成本）。未检查：未实验测定修正采样器的拒绝率。
+- **sign-06-6。** 使 `shake128_absorb` 和 `shake256_absorb` 保留全部输入，使 `mu = H(pk || m)` 按规范对其输入执行一次哈希（`symmetric-shake.c:57–74,151–167`）。同一例程也服务于 `tr = H(pk)` 和挑战哈希。范围：函数，代码。影响：无。最多 446 字节的消息从不进入压缩步骤，更长输入时提交包装函数每新增 480 字节就哈希 512 字节，比单次扫描更多。使用竞赛一次性 `pseudoXOF` 时，包装函数需在内存中保存全部输入，而提交版仅保存 512 字节；增量 XOF 不需要如此。保留链式包装、将携带状态加宽至等级两倍的替代方案，在 256、384、512 级每消息字节会增加 7%、15%、25% 哈希调用；仅影响长消息，未按该方案计成本。未检查：各参数集构建未使用的顶层源码副本。
+
+## 证据
+
+- 基准：表 2（PDF 第 15 页）给出 384 和 512 级公钥 5792、7648 字节，签名 7344、9024 字节。使用表 1 及 `params.h:160,170` 核算：32 + 5·512·18/8 = 5792，48 + 6·512·19/8 = 7344，32 + 7·512·17/8 = 7648，64 + 7·512·20/8 = 9024。
+- 传输对象为 `rho`、`t1`、挑战哈希和 `z`。均不包含 `mu`、种子和 `K`，任何修复均不改变挑战哈希（48 和 64 字节）或 `z`。§2.3.1（PDF 第 9 页）称 `rho` 为 `n`/8 字节种子，在 `n` = 512 时为 64 字节，会使 384 级公钥增加 0.6%；sign-06-2 不需要此改动。
+- 哈希：各参数集目录将全部哈希交给竞赛 `pseudoXOF`（`symmetric-shake.c:26,69,104,162,191,262,284`），因此统计调用与字节，并假定使用所需宽度的理想 XOF。
+- XOF 输出，来自 `symmetric-shake.c:258–264,280–286` 和 `poly.c:684–708,847–858`：`K`·`L` 个矩阵多项式每个 2048 字节（合计 61,440 和 100,352 字节），每轮 `L` 个掩码多项式每个 1248 或 1376 字节（合计 7488 和 9632 字节）。按 3.25 和 2.99 轮（PDF 第 16 页），签名约挤出 86,500 和 129,800 字节，验证约 61,600 和 100,600 字节。
+- 挑战采样器：提交代码挤出一个分组，取整后 160 字节（`symmetric-shake.c:17–19`）。位置尝试为 2 字节，接受概率为 (i+1)/512，预期尝试次数为 512/(i+1) 之和：i = 434…511 时为 84.5，i = 392…511 时为 136.6。加上 `tau` 个符号比特为 179 和 288 字节，即 2 和 3 个分组，每个挑战增加 128 和 256 字节。签名：3.25·128/86,500 = +0.5%，2.99·256/129,800 = +0.6%。验证：128/61,600 = +0.2%，256/100,600 = +0.3%。
+- 拒绝率：1 − exp(−n·l·tau·eta_s/gamma1 − n·k·tau·eta_e/gamma2)（PDF 第 16 页），使用表 1 的 384、512 级数值分别得到 0.669 和 0.641，提交与修正采样器相同。
+- 图 1 的挑战空间，按报告计算：2^388.9 和 2^517.6，由挑战哈希限制为 2^384 和 2^512（`python3 -B sign-06/reproduce_challenge_image.py`）。
+- 包装函数：512 字节缓冲区携带 32 字节状态，每次调用接收 480 个新字节（`symmetric.h:9`、`symmetric-shake.c:160–165`）。若携带状态为 64、96、128 字节，新字节容量分别为 448、416、384，调用增加 7.1%、15.4%、25.0%。

@@ -1,12 +1,13 @@
-# Constant-time audit — hash-01
+# 常数时间审计：hash-01
 
-Scope: archived reference implementation, fixed digest parameters and fixed message length. Message contents and intermediate state are secret; length-dependent block count is documented but not treated as a candidate-specific vulnerability. Alternate optimized implementations and microarchitectural measurements remain outside this pass.
+[English](constant_time-en.md)
 
-Reference entry: `AFS-TrEDM/Implementations/Reference_Implementation/AFS-TrEDM-1024/CryptHash_AlgorithmInstance.c:13`.
+范围：已归档的参考实现，固定摘要参数和固定消息长度。消息内容与中间状态视为秘密；依赖长度的分组数量已记录，但不作为候选特有漏洞。本轮不包含其他优化实现及微架构测量。
 
-The partial-bit framing path calls `set_frame_bit` with each remaining message bit (`afs_tredm.c:215`); `set_lane_bit_msb` branches on that bit (`afs_tredm.c:99`). GCC `-O2` retains a `bt`/`jae` branch. Byte-aligned messages use the separate byte-copy path (`afs_tredm.c:245`). Finding: hash-01-1.
+参考入口：`AFS-TrEDM/Implementations/Reference_Implementation/AFS-TrEDM-1024/CryptHash_AlgorithmInstance.c:13`。
 
-Measured on 2026-11-17 with the reference AFS-TrEDM-512 and the submission's flags: for 501-bit messages the instruction count is exactly a constant plus 11 per message 1-bit, the running time rises by about 2.3 cycles per message 1-bit, and an all-zero message runs about 880 cycles faster than random ones. A 504-bit control shows no dependence. The optimized tree has the same branch. With a measured channel hash-01-1 is rated Medium.
+部分比特的帧编码路径对每个剩余消息比特调用 `set_frame_bit`（`afs_tredm.c:215`）；`set_lane_bit_msb` 根据该比特分支（`afs_tredm.c:99`）。GCC `-O2` 保留了 `bt`/`jae` 分支。字节对齐消息使用独立的字节复制路径（`afs_tredm.c:245`）。问题：hash-01-1。
 
-Status: measured issue. See the cited source lines; do not infer a full key-recovery or forgery attack from this result alone.
+2026-11-17 使用参考 AFS-TrEDM-512 和提交包的编译标志进行测量：对于 501 位消息，指令数严格等于一个常数加上消息中每个值为 1 的比特所对应的 11 条指令；消息中每增加一个值为 1 的比特，耗时增加约 2.3 个周期；全零消息比随机消息快约 880 个周期。504 位对照未显示这种依赖。优化目录中存在相同分支。由于已测得泄漏信道，hash-01-1 评级为中等。
 
+状态：已实测的问题。参见所引源码行；仅凭这一结果不能推断完整的密钥恢复或伪造攻击。

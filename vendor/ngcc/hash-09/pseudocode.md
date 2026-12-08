@@ -1,51 +1,44 @@
-# hash-09 Eijen — algorithm summary
+# hash-09 Eijen 算法概述
 
-Sponge with **capacity feed-forward** ("Sponge-F"): after each permutation call
-the pre-permutation capacity is XORed back into the capacity, and the digest is
-truncated from the **capacity** of the final state. This raises preimage
-security from the classical c/2 to ≈ min{h, c − log2 l}, so the design can use
-c = h + 64 instead of c ≥ 2h. The primitive is a 16-round ChaCha-style ARX
-permutation on 2048 bits arranged as a 4 × 8 array of 64-bit words.
+[English](pseudocode-en.md)
 
-Specification: `hash-09-spec.pdf` (29 pages), §2 (Table 1, §2.3 mode,
-§2.4 permutation), claims in §3 / Table 2. English-language spec.
+带**容量前馈**的海绵结构（"Sponge-F"）：每次置换调用后，将置换前容量异或回容量，并从最终状态的**容量**截取摘要。这将原像安全性从经典的 c/2 提升至 ≈ min{h, c − log2 l}，因此设计可使用 c = h + 64 而非 c ≥ 2h。底层原语为 16 轮 ChaCha 风格 ARX 置换，作用于排列为 4 × 8 个 64 位字数组的 2048 位状态。
 
-## Parameters
+规范：`hash-09-spec.pdf`（29 页），§2（表 1、§2.3 模式、§2.4 置换），声明位于 §3 / 表 2。规范为英文。
 
-All five instances share b = 2048 bits and the same 16-round permutation Π.
+## 参数
 
-| parameter | Eijen-256 | Eijen-384 | Eijen-512 | Eijen-768 | Eijen-1024 |
+五个实例均采用 b = 2048 位和相同的 16 轮置换 Π。
+
+| 参数 | Eijen-256 | Eijen-384 | Eijen-512 | Eijen-768 | Eijen-1024 |
 |---|---|---|---|---|---|
-| state width b | 2048 | 2048 | 2048 | 2048 | 2048 |
-| rate r | 1728 | 1600 | 1472 | 1216 | 960 |
-| capacity c = h + 64 | 320 | 448 | 576 | 832 | 1088 |
-| rate words / bytes | 27 / 216 | 25 / 200 | 23 / 184 | 19 / 152 | 15 / 120 |
-| capacity words | 5 | 7 | 9 | 13 | 17 |
-| rounds | 16 | 16 | 16 | 16 | 16 |
-| squeeze width r' | 256 | 384 | 512 | 768 | 1024 |
-| digest h, spec | 256 | 384 | 512 | 768 | 1024 |
-| digest_bits / _bytes in OBSERVED | 256 / 32 | 384 / 48 | 512 / 64 | 768 / 96 | 1024 / 128 |
-| claimed collision | 128 | 192 | 256 | 384 | 512 |
-| claimed preimage | 256 | 384 | 512 | 768 | 1024 |
-| claimed 2nd-preimage | 256 | 384 | 512 | 768 | 1024 |
+| 状态宽度 b | 2048 | 2048 | 2048 | 2048 | 2048 |
+| 速率 r | 1728 | 1600 | 1472 | 1216 | 960 |
+| 容量 c = h + 64 | 320 | 448 | 576 | 832 | 1088 |
+| 速率字数/字节数 | 27 / 216 | 25 / 200 | 23 / 184 | 19 / 152 | 15 / 120 |
+| 容量字数 | 5 | 7 | 9 | 13 | 17 |
+| 轮数 | 16 | 16 | 16 | 16 | 16 |
+| 挤出宽度 r' | 256 | 384 | 512 | 768 | 1024 |
+| 规范摘要 h | 256 | 384 | 512 | 768 | 1024 |
+| OBSERVED 中的 digest_bits / _bytes | 256 / 32 | 384 / 48 | 512 / 64 | 768 / 96 | 1024 / 128 |
+| 声称的碰撞安全性 | 128 | 192 | 256 | 384 | 512 |
+| 声称的原像安全性 | 256 | 384 | 512 | 768 | 1024 |
+| 声称的第二原像安全性 | 256 | 384 | 512 | 768 | 1024 |
 
-All OBSERVED sizes match the spec. The `c = h + 64` rule is what buys full
-h-bit second-preimage security at the maximum message length `l_max = 2^64 - 1`
-(spec §2.2), since second-preimage security is `min{h, c - log2 l}`.
+OBSERVED 中全部大小均与规范一致。由于第二原像安全性为 `min{h, c - log2 l}`，`c = h + 64` 规则使最大消息长度 `l_max = 2^64 - 1`（规范 §2.2）下获得完整 h 位第二原像安全性。
 
-## Pseudocode
+## 伪代码
 
-### Padding (spec §2.3)
+### 填充（规范 §2.3）
 
 ```
 pad10*_r(M) = M || 1 || 0^k,   k smallest >= 0 with (|M| + 1 + k) mod r == 0
             = M[0] || M[1] || ... || M[l-1],   |M[i]| = r
 ```
 
-No length field. Domain separation for the last block is the constant
-`1_c = 0^(c-1) || 1` XORed into the capacity.
+没有长度字段。末块域分离通过将常量 `1_c = 0^(c-1) || 1` 异或到容量实现。
 
-### Sponge-F mode (spec §2.3)
+### Sponge-F 模式（规范 §2.3）
 
 ```
 Eijen_h(M):
@@ -59,11 +52,9 @@ Eijen_h(M):
     return right_h(X_l)                                   # digest from the CAPACITY
 ```
 
-Note the feed-forward operand is `right_c(S)` — the capacity *after* the
-message block and, on the last block, *after* `1_c` has been XORed in. (See
-Discrepancy 2.)
+注意，前馈操作数为 `right_c(S)`，即消息块作用*之后*的容量；对末块而言，也是异或 `1_c` *之后*的容量。（见差异 2。）
 
-### Permutation PI (spec §2.4)
+### 置换 PI（规范 §2.4）
 
 ```
 state: A[0..31] of 64-bit words; column j = (A[4j], A[4j+1], A[4j+2], A[4j+3])
@@ -88,51 +79,30 @@ AMix4, per column j (L = all-ones minus identity over F2):
     W[4j+t] = XOR of the other three words of column j
 ```
 
-## Implementation vs specification
+## 实现与规范对比
 
-Source reviewed: `hash-09/src/Eijen-*/eijen_ref.c` (238 lines),
-`eijen_internal.h`, `eijen.h`, `CryptHash_AlgorithmInstance.c`. All five
-instance directories ship byte-identical Eijen sources; only
-`CryptHash_AlgorithmInstance.h` differs. Line numbers refer to `eijen_ref.c`.
+已审查源代码：`hash-09/src/Eijen-*/eijen_ref.c`（238 行）、`eijen_internal.h`、`eijen.h`、`CryptHash_AlgorithmInstance.c`。五个实例目录附带逐字节相同的 Eijen 源代码；仅 `CryptHash_AlgorithmInstance.h` 不同。行号指 `eijen_ref.c`。
 
-Verified agreements:
+已验证的一致项：
 
-- `EIJEN_CONFIGS` (`eijen_internal.h`) lists `{h, rate_words, capacity_words,
-  digest_words, rate_bytes, digest_bytes}` =
-  `{256,27,5,4,216,32} {384,25,7,6,200,48} {512,23,9,8,184,64}
-  {768,19,13,12,152,96} {1024,15,17,16,120,128}` — every value matches
-  spec Table 1 (rate_words*64 = r, capacity_words*64 = c = h + 64).
-- `EIJEN_ROUNDS 16` matches §2.4.
-- `eijen_mixquad()` (ll. 28–45) is a statement-for-statement transcription of
-  the spec's `MQ_{pi,ci}`, including the two added operations
-  `a = ROTL(a, p4) ^ ci` and `c = ROTL(c, p5)`.
-- Rotation sets `36,54,45,44,18,9` for columns 0–3 and
-  `56,46,54,34,19,51` for columns 4–7 (ll. 51–58) match `p0` and `p1`.
-- `EIJEN_RC0`/`EIJEN_RC1` reproduce the spec's round constants; I checked
-  rounds 0, 1 and 15 against the values printed in §2.4.1
-  (`0x243F6A8885A308D3`/`0x13198A2E03707344`, `0xA4093822299F31D0`/
-  `0x082EFA98EC4E6C89`, `0xB4CC5C341141E8CE`/`0xA15486AF7C72E993`).
-- `eijen_sigma()` (ll. 62–72) implements PosPerm as a cycle decomposition.
-  I expanded all eight cycles and verified `new s[l] = old s[sigma(l)]` for
-  **all 32 indices** against the spec's sigma — exact match.
-- `eijen_linear_layer()` (ll. 75–85) computes `x = XOR of the column` then
-  `s[b+t] ^= x`, which is exactly `W[4j+t] = XOR of the other three` — matches
-  AMix4.
-- Round order `MixQuad, PosPerm, AMix4, PosPerm` (ll. 90–95) matches §2.4.
-- Initial state all zero (`memset` in `eijen_init`) — matches `X_0 = 0^r || 0^c`.
-- Digest extraction (ll. 190–193): the last `digest_words` state words,
-  i.e. `right_h(X_l)` — matches eq. (1).
-- Streaming buffer logic: a message whose length is an exact multiple of the
-  rate correctly triggers a separate all-padding final block (ll. 175–178),
-  which is what `pad10*` with `k = r-1` requires.
-- The partial-byte path masks the caller's final byte
-  (`partial_byte & (0xff << (8 - partial_bits))`, l. 182–184), so bits past
-  `msg_len_bits` cannot reach the state — the automated battery's
-  `hash-unused-bits` check passes for all five instances.
+- `EIJEN_CONFIGS`（`eijen_internal.h`）列出 `{h, rate_words, capacity_words,
+  digest_words, rate_bytes, digest_bytes}` = `{256,27,5,4,216,32} {384,25,7,6,200,48} {512,23,9,8,184,64}
+  {768,19,13,12,152,96} {1024,15,17,16,120,128}`，每个值均与规范表 1 一致（rate_words*64 = r，capacity_words*64 = c = h + 64）。
+- `EIJEN_ROUNDS 16` 与 §2.4 一致。
+- `eijen_mixquad()`（第 28–45 行）逐语句转录规范的 `MQ_{pi,ci}`，包括两个新增操作 `a = ROTL(a, p4) ^ ci` 和 `c = ROTL(c, p5)`。
+- 第 0–3 列采用旋转量集合 `36,54,45,44,18,9`，第 4–7 列采用 `56,46,54,34,19,51`（第 51–58 行），与 `p0` 和 `p1` 一致。
+- `EIJEN_RC0`/`EIJEN_RC1` 复现规范轮常量；我将第 0、1、15 轮与 §2.4.1 给出的值比较（`0x243F6A8885A308D3`/`0x13198A2E03707344`、`0xA4093822299F31D0`/`0x082EFA98EC4E6C89`、`0xB4CC5C341141E8CE`/`0xA15486AF7C72E993`）。
+- `eijen_sigma()`（第 62–72 行）通过循环分解实现 PosPerm。我展开全部八个循环，将**全部 32 个索引**的 `new s[l] = old s[sigma(l)]` 与规范 sigma 核对，完全一致。
+- `eijen_linear_layer()`（第 75–85 行）计算 `x = XOR of the column`，随后 `s[b+t] ^= x`，恰好等于 `W[4j+t] = XOR of the other three`，与 AMix4 一致。
+- 轮内顺序 `MixQuad, PosPerm, AMix4, PosPerm`（第 90–95 行）与 §2.4 一致。
+- 初始状态全零（`eijen_init` 中的 `memset`），与 `X_0 = 0^r || 0^c` 一致。
+- 摘要提取（第 190–193 行）：取状态最后 `digest_words` 个字，即 `right_h(X_l)`，与式 (1) 一致。
+- 流式缓冲区逻辑：长度恰为速率整数倍的消息会正确触发独立的全填充末块（第 175–178 行），符合 `pad10*` 在 `k = r-1` 时的要求。
+- 不完整字节路径对调用者最后一个字节施加掩码（`partial_byte & (0xff << (8 - partial_bits))`，第 182–184 行），因此 `msg_len_bits` 以外的位无法进入状态；自动化测试集的 `hash-unused-bits` 检查在五个实例上均通过。
 
-### Discrepancy 1 (real deviation, **collision-producing**, all instances): the byte-aligned padding bit is placed at the wrong end of the byte
+### 差异 1（真实偏离，**产生碰撞**，全部实例）：字节对齐时的填充位置于字节错误的一端
 
-`eijen_final_partial()` ll. 179–185:
+`eijen_final_partial()` 第 179–185 行：
 
 ```c
 if (partial_bits == 0U) {
@@ -144,45 +114,28 @@ if (partial_bits == 0U) {
 }
 ```
 
-The partial-byte branch uses the MSB-first bit order that the shipped ICCS
-`README` mandates (`0x80 >> partial_bits`), but the byte-aligned branch writes
-`0x01`, i.e. the *least* significant bit. The two branches disagree, and the
-value `0x80 >> 0` that the general formula would give is `0x80`, not `0x01`.
+不完整字节分支采用附带 ICCS `README` 要求的最高有效位优先位序（`0x80 >> partial_bits`），但字节对齐分支写入 `0x01`，即*最低*有效位。两个分支不一致；通用公式给出的 `0x80 >> 0` 为 `0x80`，而非 `0x01`。
 
-**Consequence: a trivial collision.** Let `M` be any message whose length `L`
-is a multiple of 8, and let `M' = M || 0000000` (seven appended zero bits).
-Then
+**后果：平凡碰撞。** 令 `M` 为任意长度 `L` 是 8 的倍数的消息，令 `M' = M || 0000000`（附加七个零位）。则
 
-- for `M`: `full_bytes = L/8`, `partial_bits = 0` → pad byte = `0x01`;
-- for `M'`: `full_bytes = L/8` (integer division), `partial_bits = 7`,
-  `keep = 0xFE`, `pad = 0x01`, and the seven message bits are zero →
-  pad byte = `(0x00 & 0xFE) | 0x01` = `0x01`.
+- 对 `M`：`full_bytes = L/8`、`partial_bits = 0` → 填充字节 = `0x01`；
+- 对 `M'`：`full_bytes = L/8`（整数除法）、`partial_bits = 7`、`keep = 0xFE`、`pad = 0x01`，且七个消息位均为零 → 填充字节 = `(0x00 & 0xFE) | 0x01` = `0x01`。
 
-`eijen_hash_bits()` uses `msg_len_bits` for nothing else, so the byte fed to
-the sponge, the buffer length and the `is_last` flag are all identical. Hence
+`eijen_hash_bits()` 不将 `msg_len_bits` 用于其他任何用途，因此送入海绵的字节、缓冲区长度和 `is_last` 标志完全相同。故
 
 ```
 Eijen-h(M, L bits)  ==  Eijen-h(M || 0^7, L+7 bits)   for every byte-aligned M
 ```
 
-for all five instances. Two distinct bit strings, one digest — a directly
-constructible collision that defeats the h/2-bit collision claim of §3 and
-violates the injectivity of `pad10*` that §2.3 specifies. The automated
-`hash-zero-padding` check did not catch it because it extends by whole zero
-*bytes*, not by seven bits.
+五个实例均如此。两个不同位串得到一个摘要，这是可直接构造的碰撞，推翻 §3 的 h/2 位碰撞安全性声明，并违反 §2.3 规定的 `pad10*` 单射性。自动化 `hash-zero-padding` 检查未捕获它，因为该检查按整个零*字节*扩展，而非七个位。
 
-Fix: `ctx->buf[ctx->buf_len] = 0x80U;` in the byte-aligned branch (or drop the
-special case and use `0x80U >> partial_bits` uniformly).
+修复：在字节对齐分支中使用 `ctx->buf[ctx->buf_len] = 0x80U;`（或删除特殊分支，统一使用 `0x80U >> partial_bits`）。
 
-### Discrepancy 2 (real deviation, all instances): the final-block feed-forward uses the capacity from *before* the domain constant
+### 差异 2（真实偏离，全部实例）：末块前馈使用域常量作用*之前*的容量
 
-Spec §2.3 defines, for the last block,
-`S_{l-1} = X_{l-1} XOR (M[l-1] || 1_c)` and then
-`X_l = PI(S_{l-1}) XOR (0^r || right_c(S_{l-1}))`. The fed-forward value is
-therefore the capacity **including** `1_c`.
+规范 §2.3 对末块定义 `S_{l-1} = X_{l-1} XOR (M[l-1] || 1_c)`，随后 `X_l = PI(S_{l-1}) XOR (0^r || right_c(S_{l-1}))`。因此前馈值为**包含** `1_c` 的容量。
 
-`eijen_absorb_block()` (ll. 99–120) saves the capacity *first* (ll. 105–107),
-then XORs the message and, when `is_last`, the constant (ll. 111–113):
+`eijen_absorb_block()`（第 99–120 行）*先*保存容量（第 105–107 行），再异或消息，且当 `is_last` 时异或常量（第 111–113 行）：
 
 ```c
 for (i = 0; i < cap_words; i++) saved_cap[i] = ctx->state[cap_start + i];
@@ -192,39 +145,20 @@ eijen_permutation(ctx->state);
 for (i = 0; i < cap_words; i++) ctx->state[cap_start + i] ^= saved_cap[i];
 ```
 
-For interior blocks this is equivalent (the message touches only the rate), but
-for the final block the implementation feeds forward `right_c(X_{l-1})` instead
-of `right_c(X_{l-1}) XOR 1_c`. The computed digest is therefore the spec's
-digest **XOR the single bit of `1_c`** — and since `1_c`'s set bit lies in the
-last state word, which is always inside `right_h`, *every* Eijen digest differs
-from the specification in exactly one bit. Security impact is nil (an
-unconditional constant XOR on the output), but the shipped KATs will not match
-a spec-faithful implementation.
+对中间块这等价（消息只作用于速率部分），但对末块，实现前馈 `right_c(X_{l-1})`，而非 `right_c(X_{l-1}) XOR 1_c`。因此计算的摘要等于规范摘要**异或 `1_c` 的单个位**；由于 `1_c` 的置位位于最后一个状态字，而该字始终属于 `right_h`，*每个* Eijen 摘要都恰好与规范相差一位。对安全性没有影响（输出上无条件异或常量），但附带 KAT 不会与忠实于规范的实现一致。
 
-### Spec ambiguity (class b): the bit position of `1_c`
+### 规范歧义（b 类）：`1_c` 的位位置
 
-§2.3 says "Under little-endian byte ordering, the final 64-bit word of `1_c` is
-represented as `(10000000, 00000000, ..., 00000000)`", which reads as byte 0 of
-that word being `0x80`, i.e. the word value `0x0000000000000080`. The
-implementation uses `1 << 63` = `0x8000000000000000`, which little-endian
-serialises to `0x80` in the *last* byte. Both are a single bit in the last
-capacity word, so domain separation works either way, but the spec's sentence
-does not pin the position down; a second implementer could reasonably pick the
-other one.
+§2.3 称“在小端字节序下，`1_c` 的最后一个 64 位字表示为 `(10000000, 00000000, ..., 00000000)`”，这可解读为该字的第 0 字节为 `0x80`，即字值 `0x0000000000000080`。实现使用 `1 << 63` = `0x8000000000000000`，小端序列化后 `0x80` 位于*最后*一个字节。两者都是最后一个容量字中的单个位，域分离均有效，但规范句子没有确定位置；第二位实现者合理地可能选择另一个位置。
 
-### Minor observations
+### 次要观察
 
-- `CryptHash()` correctly rejects `digest_len_bits != DIGEST_BIT_LENGTH` and a
-  NULL message with non-zero length.
-- `eijen_rotl64(x, n)` is undefined behaviour for `n == 0`; no rotation
-  constant used is 0, so it is unreachable in the reference path.
-- The package also contains an AVX2 4-way variant (`eijen_avx2.c`) guarded by
-  `__AVX2__`; the NGCC build compiles `eijen_ref.c` only (per the shipped
-  `CMakeLists.txt` and `hash-09/Makefile`), and the AVX2 path was not reviewed.
+- `CryptHash()` 正确拒绝 `digest_len_bits != DIGEST_BIT_LENGTH` 和非零长度的 NULL 消息。
+- `eijen_rotl64(x, n)` 在 `n == 0` 时存在未定义行为；使用的旋转常量均不为 0，因此参考路径无法触发。
+- 包中还含有由 `__AVX2__` 保护的 AVX2 4 路变体（`eijen_avx2.c`）；NGCC 构建仅编译 `eijen_ref.c`（根据附带 `CMakeLists.txt` 和 `hash-09/Makefile`），未审查 AVX2 路径。
 
-### Not verified
+### 未验证
 
-- The remaining 26 round constants against the π expansion.
-- The differential/differential-linear/integral analyses of §4; the numbers in
-  the parameter table are the spec's own claims.
-- The Sponge-F security bound of §3 was taken at face value.
+- 剩余 26 个轮常量与 π 展开值的对比。
+- §4 的差分/差分线性/积分分析；参数表中的数值来自规范自身声明。
+- §3 的 Sponge-F 安全性界按其声明接受，未另行验证。

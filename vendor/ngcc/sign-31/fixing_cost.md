@@ -1,20 +1,22 @@
-No: the repair costed for the one Critical finding widens the TSUOV-512 message digest µ from 512 to 1024 bits, and µ is only hashed, so no size changes and the added work is far below 1% of signing or verification.
+# sign-31 修复成本
 
-Impact: none
-Scope: Function (small), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：唯一严重问题的成本评估修复将 TSUOV-512 消息摘要 µ 从 512 加宽至 1024 位，µ 仅被哈希，因此大小不变，新增工作远低于签名或验签的 1%。
 
-- sign-31-1: A 512-bit prehash caps forgery security at 256 bits (Design, Confirmed)
+影响：无。范围：函数（小），规范与代码。评估日期：2026-11-23。
 
-## Remediation
+## 纳入评估的攻击
 
-- **sign-31-1.** Root cause: Expand_µ(seed_pk || M) is defined as a 512-bit `pseudohash` at every level (physical p. 19), and Sign and Verify hash only µ || salt to the target (Algorithm 2 lines 1 and 27, Algorithm 3 lines 3–4, physical pp. 20–21), so a collision in µ costs about 2^256 at TSUOV-512. The costed repair is the usual one for a narrow prehash: at TSUOV-512, Expand_µ outputs 1024 bits. The contest `pseudohash` that the code calls has a 1024-bit form (`auxfunc.c:470`), and the specification's proof already carries the digest length as a parameter, `digest_bytes` (physical pp. 27–29). Scope: Function, specification and code: the definition of Expand_µ, and in the code the call and the length constant (`tsuov_core.c:423` and `tsuov.c:143`, `tsuov_params.h:81`), which size the buffers of `Hash`, `TSUOV_Sign` and `TSUOV_Verify`. TSUOV-128 and TSUOV-256 keep 512 bits, which is at least twice their level. Impact: none. µ is not transmitted: the public key is seed_pk and the P_i,3, and the signature is the salt and s (physical p. 18), so no object grows. The target space F_31^240 has about 1189 bits and the salt is 512 bits, so neither has to grow for this finding. The message is absorbed by one hash call as before; `Hash` absorbs 192 bytes where it absorbed 128, once per salt trial in signing and once in verification, against about 7.7×10^6 bytes of PRG output that each verification expands from seed_pk. The specification attributes over 80% of the cycles of the optimized implementation to that expansion (physical pp. 23–24). The report records no proposed fix. Not checked: nothing was built or run. A 1024-bit hash may cost more per message byte than a 512-bit one; this is not counted, because the contest hash is a placeholder and the stated timings use a 64-byte message (physical p. 22).
+- sign-31-1：512 位预哈希将伪造安全性限制为 256 位（设计，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline, Table 1 (physical p. 22): TSUOV-512 has (q, ℓ) = (31, 2), n = 230, o = 12, m1 = 218, k = 10, m2 = 240; secret key 128, public key 21,319 and signature 2,939 bytes. Control with the formulas of physical p. 18, public key ⌈log2 q⌉·m1·ℓ·o(o+1)/2 + λ bits and signature ⌈log2 q⌉·nℓk + λ bits: 5·218·2·78 = 170,040 bits = 21,255 bytes, plus 64 = 21,319; 5·230·2·10 = 23,000 bits = 2,875 bytes, plus 64 = 2,939. TSUOV-256: 5·114·2·15 = 17,100 bits → 2,138 + 32 = 2,170; 5·119·2·16 = 19,040 bits = 2,380 + 32 = 2,412. TSUOV-128: 5·64·2·11 = 7,040 bits = 880 + 16 = 896 for the signature; the public-key formula gives 5·61·2·10 = 6,100 bits → 763 + 16 = 779 bytes, where Table 1 states 778 (the code's `CRYPTO_PUBLICKEYBYTES` gives 779). The repair touches none of these.
-- Target space: 240·log2(31) = 1189.0 bits.
-- Hashed bytes: `Hash` absorbs `TSUOV_MU_LEN + TSUOV_SALT_LEN` bytes (`tsuov_core.c:427-434`), 64 + 64 = 128 as submitted and 128 + 64 = 192 with the wider µ. Verification expands P_i,1 and P_i,2 for every i < m1 (`tsuov_core.c:1011-1012`, `544-548`), each by one `pseudoXOF` call of `TSUOV_Pi1_RS_LEN` = 31,536 and `TSUOV_Pi2_RS_LEN` = 3,665 bytes (`tsuov_core.c:403-412`, `tsuov_params.h:52-53`): 218·(31,536 + 3,665) = 7,673,818 bytes.
-- Source paths are under `Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/`: `Reference_Implementation/TSUOV_512/tsuov_core.c` and `tsuov_params.h`, `Optimized_Implementation/TSUOV_512/tsuov.c`. The same call and constant are in the trees of the performance-optimized package.
+- **sign-31-1。** 根因：所有级别的 Expand_µ(seed_pk || M) 均定义为 512 位 `pseudohash`（PDF 实际第 19 页），Sign 和 Verify 仅哈希 µ || salt 得到目标（算法 2 第 1、27 行，算法 3 第 3–4 行，PDF 实际第 20–21 页），因此 TSUOV-512 中 µ 碰撞成本约 2^256。计入成本的修复是窄预哈希的常规修复：TSUOV-512 的 Expand_µ 输出 1024 位。代码调用的竞赛 `pseudohash` 有 1024 位形式（`auxfunc.c:470`），规范证明已将摘要长度作为参数 `digest_bytes`（PDF 实际第 27–29 页）。范围：函数、规范与代码；Expand_µ 定义、代码中的调用与长度常量（`tsuov_core.c:423`、`tsuov.c:143`、`tsuov_params.h:81`），这些决定 `Hash`、`TSUOV_Sign`、`TSUOV_Verify` 缓冲区大小。TSUOV-128 和 TSUOV-256 保持 512 位，至少为级别两倍。影响：无。µ 不传输：公钥是 seed_pk 和 P_i,3，签名是盐和 s（PDF 实际第 18 页），对象不增长。目标空间 F_31^240 约为 1189 位，盐为 512 位，均无须因本问题增长。消息仍由一次哈希调用吸收；`Hash` 从吸收 128 变为 192 字节，签名每次盐试验一次，验签一次，对比每次验签从 seed_pk 展开的约 7.7×10^6 个 PRG 输出字节。规范将优化实现超过 80% 的周期归于该展开（PDF 实际第 23–24 页）。报告未记录修复提议。未检查：未构建或运行。1024 位哈希每消息字节可能比 512 位成本高；未计入，因为竞赛哈希是占位原语，声明计时采用 64 字节消息（PDF 实际第 22 页）。
+
+## 证据
+
+- 基线，表 1（PDF 实际第 22 页）：TSUOV-512 的 (q, ℓ) = (31, 2)，n = 230、o = 12、m1 = 218、k = 10、m2 = 240；私钥 128、公钥 21,319、签名 2,939 字节。用第 18 页公式核对，公钥 ⌈log2 q⌉·m1·ℓ·o(o+1)/2 + λ 位，签名 ⌈log2 q⌉·nℓk + λ 位：5·218·2·78 = 170,040 位 = 21,255 字节，加 64 = 21,319；5·230·2·10 = 23,000 位 = 2,875 字节，加 64 = 2,939。TSUOV-256：5·114·2·15 = 17,100 位 → 2,138 + 32 = 2,170；5·119·2·16 = 19,040 位 = 2,380 + 32 = 2,412。TSUOV-128：5·64·2·11 = 7,040 位 = 880 + 16 = 896 为签名；公钥公式给 5·61·2·10 = 6,100 位 → 763 + 16 = 779 字节，而表 1 声明 778（代码 `CRYPTO_PUBLICKEYBYTES` 为 779）。修复不改变这些项。
+- 目标空间：240·log2(31) = 1189.0 位。
+- 哈希字节：`Hash` 吸收 `TSUOV_MU_LEN + TSUOV_SALT_LEN` 字节（`tsuov_core.c:427-434`），提交版 64 + 64 = 128，加宽 µ 后 128 + 64 = 192。验签对每个 i < m1 展开 P_i,1 和 P_i,2（`tsuov_core.c:1011-1012`、`544-548`），分别一次 `pseudoXOF` 调用，输出 `TSUOV_Pi1_RS_LEN` = 31,536、`TSUOV_Pi2_RS_LEN` = 3,665 字节（`tsuov_core.c:403-412`、`tsuov_params.h:52-53`）：218·(31,536 + 3,665) = 7,673,818 字节。
+- 源码路径位于 `Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/` 下：`Reference_Implementation/TSUOV_512/tsuov_core.c` 和 `tsuov_params.h`、`Optimized_Implementation/TSUOV_512/tsuov.c`。性能优化包目录也有同样调用与常量。

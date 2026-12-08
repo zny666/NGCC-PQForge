@@ -1,52 +1,38 @@
-# sign-32 UVW signature — algorithm summary
+# sign-32 UVW signature：算法概要
 
-UVW is a code-based hash-and-sign signature over F3 in the Wave family: the
-trapdoor is a generalized (U+V, U+W) code, and a signature is a *large-weight*
-syndrome-decoding solution (weight exactly w) for the public parity-check
-matrix in systematic form. Hardness is the (large-weight) syndrome decoding
-problem over F3 plus indistinguishability of the permuted generalized
-(U+V,U+W) parity-check matrix from a random one. Signing uses a Prange
-information-set step in the Z domain and a rejection loop in the XY domain so
-that the output weight is exactly w and its distribution is independent of the
-trapdoor.
+[English](pseudocode-en.md)
 
-Specification: `sign-32-spec.pdf` (38 pages), §1.3 (Algorithms 1–5: InfSet,
-PrangeStep, Prange, Dec_Z, Dec_XY), §1.4 (overview, Figure 1), §1.5
-(Algorithms 6–8: KeyGen/Sign/Verify), §1.6 Table 1 (parameters).
-Document is in Chinese/English mixed typesetting; the algorithm boxes and
-Table 1 are in English.
+UVW 是 Wave 族中定义在 F3 上的基于编码的哈希后签名方案：陷门为广义 (U+V, U+W) 码，签名是公开系统形校验矩阵的*大重量*综合译码解（重量恰为 w）。困难性依赖 F3 上的（大重量）综合译码问题，以及置换后的广义 (U+V,U+W) 校验矩阵与随机矩阵的不可区分性。签名在 Z 域采用 Prange 信息集步骤，在 XY 域采用拒绝循环，使输出重量恰为 w，且分布独立于陷门。
 
-## Parameters
+规范：`sign-32-spec.pdf`（38 页），§1.3（算法 1–5：InfSet、PrangeStep、Prange、Dec_Z、Dec_XY）、§1.4（概述，图 1）、§1.5（算法 6–8：KeyGen/Sign/Verify）、§1.6 表 1（参数）。文档采用中英文混合排版；算法框和表 1 为英文。
 
-| parameter | UVW128 (L1) | UVW256 (L2) | UVW512 (L3) | meaning |
+## 参数
+
+| 参数 | UVW128 (L1) | UVW256 (L2) | UVW512 (L3) | 含义 |
 |---|---|---|---|---|
-| q | 3 | 3 | 3 | field (everything over F3) |
-| n | 9700 | 19200 | 39000 | code length |
-| k | 4850 | 9600 | 19500 | dimension, k = k1 + k2 |
-| k1 | 3250 | 6433 | 13066 | XY-domain dimension |
-| k2 | 1600 | 3167 | 6434 | Z-domain dimension |
-| w | 8633 | 17088 | 34710 | target signature weight (large weight) |
-| λ | 128 | 256 | 512 | salt length r ∈ {0,1}^λ |
-| l (seed) | 256 | 256 | 512 | master-seed bits (§1.5) |
-| claimed security | 160 cl. / 80 q. | 256 / 128 | 512 / 256 | bits (spec §1.6) |
+| q | 3 | 3 | 3 | 域（全部定义在 F3 上） |
+| n | 9700 | 19200 | 39000 | 码长 |
+| k | 4850 | 9600 | 19500 | 维度，k = k1 + k2 |
+| k1 | 3250 | 6433 | 13066 | XY 域维度 |
+| k2 | 1600 | 3167 | 6434 | Z 域维度 |
+| w | 8633 | 17088 | 34710 | 目标签名重量（大重量） |
+| λ | 128 | 256 | 512 | 盐长度，r ∈ {0,1}^λ |
+| l（种子） | 256 | 256 | 512 | 主种子位数（§1.5） |
+| 声称的安全性 | 160 经典 / 80 量子 | 256 / 128 | 512 / 256 | 位（规范 §1.6） |
 
-Sizes (bytes), specification Table 1 vs the built reference library. Table 1's
-public-key and signature columns are declared to be *information-entropy lower
-bounds*, not the submitted encoding:
+大小（字节），规范表 1 与已构建参考库对比。表 1 声明公钥和签名列为*信息熵下界*，而非提交编码：
 
-| instance | pk spec | pk impl | sk spec | sk impl | sig spec | sig impl | match |
+| 实例 | pk 规范 | pk 实现 | sk 规范 | sk 实现 | 签名规范 | 签名实现 | 一致 |
 |---|---|---|---|---|---|---|---|
-| UVW-128 | 4.44 MiB ≈ 4 660 278 | 5 897 612 | (40) | 40 | 977 | 1244 | **no** (+26.5 % / +267 B) |
-| UVW-256 | 17.41 MiB ≈ 18 258 700 | 23 040 012 | (40) | 40 | 1934 | 2444 | **no** |
-| UVW-512 | 71.85 MiB ≈ 75 336 000 | 95 160 012 | (72) | 72 | 3928 | 4956 | **no** |
+| UVW-128 | 4.44 MiB ≈ 4 660 278 | 5 897 612 | (40) | 40 | 977 | 1244 | **不一致**（+26.5 % / +267 B） |
+| UVW-256 | 17.41 MiB ≈ 18 258 700 | 23 040 012 | (40) | 40 | 1934 | 2444 | **不一致** |
+| UVW-512 | 71.85 MiB ≈ 75 336 000 | 95 160 012 | (72) | 72 | 3928 | 4956 | **不一致** |
 
-The secret key is not tabulated in the spec, but §1.5 defines it as
-(seed, nonce_x, nonce_y, nonce_z, nonce_d) = l/8 + 4·2 bytes = 40 / 40 / 72,
-which the library matches exactly.
+规范未列表给出私钥大小，但 §1.5 定义为 (seed, nonce_x, nonce_y, nonce_z, nonce_d) = l/8 + 4·2 字节 = 40 / 40 / 72，与库完全一致。
 
-## Pseudocode
+## 伪代码
 
-### Auxiliary (spec Algorithms 1–5)
+### 辅助算法（规范算法 1–5）
 ```
 InfSet(H):            return an information set I, |I| = k, whose complement
                       indexes n−k linearly independent columns of H
@@ -76,7 +62,7 @@ Dec_XY(H_XY, s1', e2):                                    # Alg. 5
    return e1
 ```
 
-### KeyGen (spec Algorithm 6)
+### KeyGen（规范算法 6）
 ```
  1  params = (n,k,k1,k2,w,l);  k = k1 + k2
  2  seed <-$ {0,1}^l
@@ -92,7 +78,7 @@ Dec_XY(H_XY, s1', e2):                                    # Alg. 5
 10  pk = R ;  sk = (seed, nonce_x, nonce_y, nonce_z, nonce_d)
 ```
 
-### Sign (spec Algorithm 7)
+### Sign（规范算法 7）
 ```
 1  r <-$ {0,1}^λ
 2  s <- H(m, r) ∈ F_3^{n−k}
@@ -105,15 +91,14 @@ Dec_XY(H_XY, s1', e2):                                    # Alg. 5
 8  σ = (e, r)
 ```
 
-### Verify (spec Algorithm 8)
+### Verify（规范算法 8）
 ```
 1  b <- [ |e| + |H(m,r) − e Rᵀ| == w ]      # single equation, exact weight w
 2  return b
 ```
-Correctness (spec eq. (1)–(4)): (I_{n−k}||R)(e'||e)ᵀ = H_1^{-1}H_sk D D^{-1}(e1||e1+e2)ᵀ
-= H_1^{-1}(s1ᵀ,s2ᵀ)ᵀ = sᵀ, hence e' = H(m,r) − e Rᵀ and |e'|+|e| = w.
+正确性（规范式 (1)–(4)）：(I_{n−k}||R)(e'||e)ᵀ = H_1^{-1}H_sk D D^{-1}(e1||e1+e2)ᵀ = H_1^{-1}(s1ᵀ,s2ᵀ)ᵀ = sᵀ，因此 e' = H(m,r) − e Rᵀ 且 |e'|+|e| = w。
 
-### Hash / PRNG (spec §1.5, §1.6)
+### 哈希 / PRNG（规范 §1.5、§1.6）
 ```
 H and PRNG are both instantiated with SM3. PRNG = SM3-DRNG(seed || nonce16);
 64-bit output words are reduced mod 3^32 and expanded to 32 F3 elements
@@ -121,91 +106,24 @@ H and PRNG are both instantiated with SM3. PRNG = SM3-DRNG(seed || nonce16);
 D: diagonal entries uniform in {1,2}, permutation by deterministic Fisher–Yates.
 ```
 
-## Implementation vs specification
+## 实现与规范对照
 
-Checked, in `Implementations/Reference_Implementation/UVW-{128,256,512}`
-(built with `-DUSE_API_PKC`): `SIG_AlgorithmInstance.c` (ICCS API, key/signature
-serialization, key generation retry loops), `uvw.c` (`uvw_sign`, `uvw_verify`,
-`dec_z`, `dec_xy`, `hash_to_vf3`, the `USE_API_PKC` hash/RNG shims),
-`fq_arithmetic/{vf3,mf3,dp}.c`, `gauss.c`. Not executed (UVW-512 keygen alone
-exceeds 30 minutes).
+已检查，位于 `Implementations/Reference_Implementation/UVW-{128,256,512}`（使用 `-DUSE_API_PKC` 构建）：`SIG_AlgorithmInstance.c`（ICCS API、密钥/签名序列化、密钥生成重试循环）、`uvw.c`（`uvw_sign`、`uvw_verify`、`dec_z`、`dec_xy`、`hash_to_vf3`、`USE_API_PKC` 哈希/RNG 适配）、`fq_arithmetic/{vf3,mf3,dp}.c`、`gauss.c`。未执行（仅 UVW-512 密钥生成就超过 30 分钟）。
 
-Agreements:
-- `uvw_param_from_level` (uvw.c) holds exactly the spec's Table 1 tuples:
-  L1 (128, 9700, 4850, 3250, 1600, 8633), L2 (256, 19200, 9600, 6433, 3167,
-  17088), L3 (512, 39000, 19500, 13066, 6434, 34710). Each instance directory
-  calls its own level (1/2/3) — no hard-wired level.
-- Seed length follows the spec: `SEED_LEN_BYTES 32` for UVW-128/256 and `64`
-  for UVW-512 (`SIG_AlgorithmInstance.h:20`), so sk = 40/40/72 bytes as §1.5.
-- KeyGen implements Algorithm 6 faithfully: per-matrix nonce retry loops with a
-  full-rank test (`mf3_is_row_full_rank`), the D retry loop keyed on
-  invertibility of H_1 (`try_build_keypair` → `row_reduce_to_identity`), and
-  the systematic-form correction R ← T·R.
-- Sign implements Algorithm 7: s H_1ᵀ via the stored transpose `sk.sti`, then
-  `dec_z`, then `dec_xy` with the exact-weight rejection loop against
-  `param.w`, then the monomial product and split into (e', e). The retry
-  loops in `dec_z` and `dec_xy` are `while (true)` (`uvw.c:152,251,291`);
-  `counter` (`uvw.c:150,245`) is incremented but never tested, so the hard
-  truncation threshold N of spec §2.3.2 (N = 6000 for Level 1, 12000 for
-  Level 2) is not implemented.
-- With `-DUSE_API_PKC` all randomness is drawn from the shared seeded DRNG
-  (`uvw_drng = &drng_algorithm`, SIG_AlgorithmInstance.c:19; `vf3.c:37`,
-  `dp.c:13`, `uvw.c:10` route `csprng_read` to `get_random_number`). Without
-  that define the same code calls `getrandom()` (csprng.h) — the KAT build does
-  set it.
+一致项：
+- `uvw_param_from_level`（uvw.c）准确包含规范表 1 元组：L1 (128, 9700, 4850, 3250, 1600, 8633)、L2 (256, 19200, 9600, 6433, 3167, 17088)、L3 (512, 39000, 19500, 13066, 6434, 34710)。各实例目录调用自身等级（1/2/3），未写死等级。
+- 种子长度遵循规范：UVW-128/256 的 `SEED_LEN_BYTES 32`，UVW-512 为 `64`（`SIG_AlgorithmInstance.h:20`），因此 sk = 40/40/72 字节，与 §1.5 一致。
+- KeyGen 忠实实现算法 6：各矩阵 nonce 重试循环与满秩测试（`mf3_is_row_full_rank`）、以 H_1 可逆性为条件的 D 重试循环（`try_build_keypair` → `row_reduce_to_identity`），以及系统形修正 R ← T·R。
+- Sign 实现算法 7：通过存储的转置 `sk.sti` 计算 s H_1ᵀ，再执行 `dec_z`，然后执行 `dec_xy`，按 `param.w` 进行精确重量拒绝循环，最后执行单项式矩阵乘积并划分为 (e', e)。`dec_z` 和 `dec_xy` 重试循环为 `while (true)`（`uvw.c:152,251,291`）；`counter`（`uvw.c:150,245`）递增但从不检查，因此未实现规范 §2.3.2 的硬截断阈值 N（Level 1 为 N = 6000，Level 2 为 12000）。
+- 在 `-DUSE_API_PKC` 下，全部随机性来自共用有种子 DRNG（`uvw_drng = &drng_algorithm`，SIG_AlgorithmInstance.c:19；`vf3.c:37`、`dp.c:13`、`uvw.c:10` 将 `csprng_read` 路由至 `get_random_number`）。没有该宏时同一代码调用 `getrandom()`（csprng.h）；KAT 构建设置了该宏。
 
-Discrepancies:
-- **(a) CRITICAL — verification result is discarded; every signature is
-  accepted.** `sig_verify` computes
-  `int result = uvw_verify(pk_obj, &ctx, sn_obj) ? 0 : -1;` and then
-  `return 0;` unconditionally:
-  `UVW-128/SIG_AlgorithmInstance.c:619,623`, `UVW-256/…:577,581`,
-  `UVW-512/…:554,558`. `result` is never read (it does not even produce a
-  warning at the project's flags). The spec's Algorithm 8 is the one-line test
-  `|e| + |H(m,r) − e Rᵀ| = w`; `uvw_verify` in `uvw.c` *does* compute exactly
-  that (`bool result = param.w == ew + ertw;`) and returns it correctly — the
-  defect is purely the discarded return in the ICCS API wrapper. Effect through
-  the submitted API: EUF-CMA is void (a flipped message bit verifies). The
-  harness reports CRYPTOFAIL; with `return result;` the KAT text matches.
-- **(a) Public key and signature carry a 12-byte self-describing parameter
-  header that the spec does not define.** `serialize_param` writes
-  (λ, n, k, k1, k2, w) as six little-endian `uint16` at the head of both pk and
-  σ (`SIG_AlgorithmInstance.c:21-41`), and `deserialize_pk`/`deserialize_sn`
-  take the working parameters — including the verification weight w — from the
-  supplied buffers rather than from compile-time constants. `uvw_verify` does
-  `memcmp(&pk.param, &sign.param, …)` first, so a σ-only attack fails, but the
-  encoding is non-canonical versus §1.4/§1.5 (pk : R, σ = (e, r)) and it is the
-  reason the sizes below do not match the spec's.
-- **(a/size) Every pk and σ is ~26.5 % larger than the spec's Table 1.** The
-  code stores F3 vectors bit-sliced as two 64-bit-word planes (r0, r1), i.e.
-  2 bits per trit with per-row 64-bit padding:
-  `pk = 12 + (n−k)·(1+⌈(k−1)/64⌉)·8·2`, `σ = 12 + λ/8 + (1+⌈(k−1)/64⌉)·8·2`
-  (`pk_serialized_size`, `sn_serialized_size`, SIG_AlgorithmInstance.c:43-53).
-  Table 1 quotes the entropy bound k·(n−k)·log₂3 bits. Both statements can be
-  true, but the submitted artifact is 5.90 MB / 23.04 MB / 95.16 MB, not
-  4.44 / 17.41 / 71.85 MiB, and σ is 1244 / 2444 / 4956 B, not 977 / 1934 /
-  3928 B. No 5-trits-per-byte packing (as used inside `hash_to_vf3`) is applied
-  to the key or signature.
-- **(a, minor) `sig_verify` ignores `pk_len_bytes` and `sn_len_bytes`** and
-  `deserialize_*` reads a fixed amount based on the header it just parsed, so a
-  short buffer is over-read. `sig_sign` does check `sk_len_bytes`.
-- **(a, performance/hygiene) Debug instrumentation left in the signing path.**
-  `uvw_sign` (uvw.c) prints `DBG_SIGN:` lines to stderr on every signature and
-  `uvw_verify` prints `DBG_VFY:` on every verification, leaking internal
-  Hamming weights. Worse, the diagnostic block runs an O(n²) duplicate scan
-  over the monomial permutation (`for i … for j>i … if (sk.d->p[i] == sk.d->p[j])`),
-  i.e. ≈4.7·10⁷ iterations per signature at L1 and ≈7.6·10⁸ at L3, purely to
-  print `p_dups`.
-- **(c, equivalent) transcript buffering:** with `-DUSE_API_PKC`,
-  `uvw_hash_update` accumulates the whole message in a `realloc`'d buffer and
-  `uvw_hash_read` materialises at least 64 KiB of `pseudoXOF` output before the
-  first byte is consumed (uvw.c:58-79). Output-equivalent to a streaming XOF,
-  but memory-hungry.
+差异：
+- **(a) 严重：验证结果被丢弃，接受所有签名。** `sig_verify` 计算 `int result = uvw_verify(pk_obj, &ctx, sn_obj) ? 0 : -1;`，然后无条件 `return 0;`：`UVW-128/SIG_AlgorithmInstance.c:619,623`、`UVW-256/…:577,581`、`UVW-512/…:554,558`。`result` 从未读取（项目编译标志下甚至不产生警告）。规范算法 8 为单行检查 `|e| + |H(m,r) − e Rᵀ| = w`；`uvw.c` 的 `uvw_verify` *确实*准确计算该式（`bool result = param.w == ew + ertw;`）并正确返回，缺陷纯粹是 ICCS API 包装层丢弃返回值。通过提交 API 的效果：EUF-CMA 失效（翻转消息位仍验证通过）。测试框架报告密码学失败；改为 `return result;` 后 KAT 文本匹配。
+- **(a) 公钥和签名包含规范未定义的 12 字节自描述参数头。** `serialize_param` 将 (λ, n, k, k1, k2, w) 编码为六个小端 `uint16`，放在 pk 和 σ 头部（`SIG_AlgorithmInstance.c:21-41`）；`deserialize_pk`/`deserialize_sn` 从传入缓冲区而非编译期常量获取工作参数，包括验证重量 w。`uvw_verify` 先执行 `memcmp(&pk.param, &sign.param, …)`，所以仅修改 σ 的攻击失败，但编码相较 §1.4/§1.5（pk : R、σ = (e, r)）不规范，也是下述大小与规范不一致的原因。
+- **(a/大小) 全部 pk 和 σ 比规范表 1 大约 26.5 %。** 代码将 F3 向量按两个 64 位字平面（r0、r1）位切片存储，即每个三元符号 2 位，逐行填充到 64 位：`pk = 12 + (n−k)·(1+⌈(k−1)/64⌉)·8·2`、`σ = 12 + λ/8 + (1+⌈(k−1)/64⌉)·8·2`（`pk_serialized_size`、`sn_serialized_size`，SIG_AlgorithmInstance.c:43-53）。表 1 引用熵界 k·(n−k)·log₂3 位。两者可以同时成立，但提交产物为 5.90 MB / 23.04 MB / 95.16 MB，而非 4.44 / 17.41 / 71.85 MiB，σ 为 1244 / 2444 / 4956 B，而非 977 / 1934 / 3928 B。密钥和签名未采用每字节 5 个三元符号打包（`hash_to_vf3` 内部采用该方法）。
+- **(a，轻微) `sig_verify` 忽略 `pk_len_bytes` 和 `sn_len_bytes`**，`deserialize_*` 根据刚解析的头部读取固定数据量，因此短缓冲区会被越界读取。`sig_sign` 检查 `sk_len_bytes`。
+- **(a，性能/代码整洁性) 签名路径遗留调试插桩。** `uvw_sign`（uvw.c）每次签名向 stderr 打印 `DBG_SIGN:` 行，`uvw_verify` 每次验证打印 `DBG_VFY:`，泄露内部汉明重量。更严重的是，诊断块对单项式置换执行 O(n²) 重复扫描（`for i … for j>i … if (sk.d->p[i] == sk.d->p[j])`），即 L1 每次签名约 4.7·10⁷ 次迭代，L3 约 7.6·10⁸ 次，仅用于打印 `p_dups`。
+- **(c，等价) 记录缓存：** 在 `-DUSE_API_PKC` 下，`uvw_hash_update` 将整个消息累积到 `realloc` 缓冲区，`uvw_hash_read` 在消耗首字节前至少生成 64 KiB 的 `pseudoXOF` 输出（uvw.c:58-79）。输出与流式 XOF 等价，但内存消耗大。
 
-Not verified: the D2 distribution of Algorithm 4 (the spec does not pin it
-down; `dec_z` in uvw.c draws `t = csprng_get_size_t() % (h_z->n_col −
-h_z->n_row + 1)`, i.e. uniform on [0, k2] — this appears to match the spec's
-"distribution D2 over [0,k2]" but §2.3's distribution-matching analysis was not
-re-derived, and it is the step on which the "signature indistinguishable from a
-random weight-w vector" claim rests). The (Dᵀ)^{-1} versus D convention in step
-7 was not re-derived. §3 security analysis not audited.
+未验证：算法 4 的 D2 分布（规范未固定；uvw.c 的 `dec_z` 获取 `t = csprng_get_size_t() % (h_z->n_col −
+h_z->n_row + 1)`，即 [0, k2] 上均匀分布，似乎符合规范“[0,k2] 上的分布 D2”，但未重新推导 §2.3 的分布匹配分析，而此步骤是“签名与随机重量 w 向量不可区分”声明的基础）。未重新推导步骤 7 中 (Dᵀ)^{-1} 与 D 的约定。未审计 §3 安全分析。

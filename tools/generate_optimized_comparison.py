@@ -7,7 +7,6 @@ from pathlib import Path
 from check_evidence_size import check as check_evidence_size
 from generate_benchmark_overview import generate as generate_overview
 from estimated_cycles import estimated_cycles
-from documentation_languages import write_document_pair
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,7 +25,6 @@ def render(directory):
     candidates = {r["candidate_id"] for r in rows}
     parameters = {(r["candidate_id"], r["parameter"]) for r in rows}
     platform = "aarch64" if directory.name.endswith("aarch64") else "rva23"
-    title = "AArch64" if platform == "aarch64" else "RVA23"
     cycles_enabled = platform == "aarch64"
     if cycles_enabled:
         config = json.loads((directory.parent / "overview-frequencies.json").read_text())
@@ -48,31 +46,10 @@ def render(directory):
         print(f"{directory / 'comparison.csv'}: {len(candidates)} candidates, "
               f"{len(parameters)} parameters, {len(rows)} rows")
         return
-    lines = [
-        f"# {title} 优化性能 CSV 说明", "",
-        "[完整 CSV](comparison.csv) · [环境与验证说明](README.md)", "",
-        f"当前采用实现共 {len(candidates)} 个候选、{len(parameters)} 个参数、"
-        f"{len(rows)} 行操作统计。完整数据见 CSV。", "",
-        "CSV 耗时单位为 µs，包含均值、中位数、P95、标准差、最小值、最大值"
-        "与实测样本数；后端和接口由各行的 backend、api 字段标识。", "",
-        "测量环境与验证口径见[环境与验证说明](README.md)。", "",
-    ]
-    english = [
-        f"# {title} optimized performance CSV guide", "",
-        "[Complete CSV](comparison.csv) · [Environment and validation notes](README.md)", "",
-        f"The currently adopted implementations cover {len(candidates)} candidates, "
-        f"{len(parameters)} parameters, and {len(rows)} operation statistics rows. "
-        "See the CSV for the complete data.", "",
-        "CSV times are in µs and include mean, median, P95, standard deviation, "
-        "minimum, maximum, and measured sample count. Each row's backend and API "
-        "are identified by the backend and api fields.", "",
-        "See the [environment and validation notes](README.md) for measurement "
-        "conditions and validation scope.", "",
-    ]
-    path = directory / "COMPARISON.md"
-    content = "\n".join(lines)
-    write_document_pair(path, content, "\n".join(english))
-    print(f"{path}: {len(candidates)} candidates, {len(parameters)} parameters, {len(rows)} rows")
+    # Optimized results use one CSV; the platform README retains environment
+    # and validation notes. Do not recreate obsolete Markdown table wrappers.
+    print(f"{directory / 'comparison.csv'}: {len(candidates)} candidates, "
+          f"{len(parameters)} parameters, {len(rows)} rows")
 
 
 if __name__ == "__main__":

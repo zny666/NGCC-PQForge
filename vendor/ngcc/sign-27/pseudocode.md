@@ -1,49 +1,41 @@
-# sign-27 SQIsignTriangle — algorithm summary
+# sign-27 SQIsignTriangle：算法概要
 
-Isogeny-based signature on supersingular curves over Fp², p = c·2^f − 1. A
-Σ-protocol made non-interactive by Fiat–Shamir, in which the response isogeny
-φrsp is never computed in dimension 1: it is represented by a 2-dimensional
-(2^ersp)-isogeny Φ : Epk × Eaux → E1 × E2 via Kani's lemma, and the verifier
-recovers the commitment curve Ecom as a component of the split codomain. The
-"triangle" is the (E0, Epk, Ecom) diagram of Figure 4 (§4.1). Hardness: the
-supersingular endomorphism-ring / Deuring problem; security is argued in the
-hint-assisted weak-HVZK + FSwA framework (§6).
+[English](pseudocode-en.md)
 
-Specification: `sign-27-spec.pdf` (63 pages), §4 (Algorithms 4.1–4.3),
-§7.2 (parameter sets, Table 8), §7.3 (sizes, Table 9).
+定义在 Fp² 上超奇异曲线的同源签名，p = c·2^f − 1。通过 Fiat–Shamir 实现非交互性的 Σ 协议，响应同源 φrsp 从不在 1 维计算，而是利用 Kani 引理表示为 2 维 (2^ersp) 同源 Φ : Epk × Eaux → E1 × E2，验证端从分裂的余域中恢复承诺曲线 Ecom。“三角形”指图 4（§4.1）的 (E0, Epk, Ecom) 图。困难性：超奇异自同态环 / Deuring 问题；安全性在提示辅助的弱 HVZK + FSwA 框架中论证（§6）。
 
-## Parameters
+规范：`sign-27-spec.pdf`（63 页），§4（算法 4.1–4.3）、§7.2（参数组，表 8）、§7.3（大小，表 9）。
 
-| parameter | lvl1 | lvl2 | lvl5 | lvl6 | meaning |
+## 参数
+
+| 参数 | lvl1 | lvl2 | lvl5 | lvl6 | 含义 |
 |---|---|---|---|---|---|
-| λ | 128 | 160 | 256 | 512 | security level (Table 8) |
-| p | 5·2^248 − 1 | 9·2^309 − 1 | 27·2^500 − 1 | 113·2^1016 − 1 | base-field prime, p = c·2^f − 1 |
-| f | 248 | 309 | 500 | 1016 | 2-adic valuation of p+1; full 2^f-torsion |
+| λ | 128 | 160 | 256 | 512 | 安全等级（表 8） |
+| p | 5·2^248 − 1 | 9·2^309 − 1 | 27·2^500 − 1 | 113·2^1016 − 1 | 基础域素数，p = c·2^f − 1 |
+| f | 248 | 309 | 500 | 1016 | p+1 的 2 进赋值；完整 2^f 扭结构 |
 | ⌈log2 p⌉ | 251 | 313 | 505 | 1023 | |
-| Fp bytes | 32 | 40 | 64 | 128 | |
-| Dmix | prime, ≈ 2^{4λ} | ← | ← | ← | secret-ideal norm (§4.1) |
-| challenge bytes | 8 | 10 | 16 | 32 | λ/2 bits per candidate (§7.2) |
-| aux. basis coeff / q bytes | 28 | 35 | 56 | 112 | Table 9 |
-| claimed security | 128 | 160 | 256 | 512 | bits (spec's own claim) |
+| Fp 字节数 | 32 | 40 | 64 | 128 | |
+| Dmix | 素数，≈ 2^{4λ} | ← | ← | ← | 秘密理想范数（§4.1） |
+| 挑战字节数 | 8 | 10 | 16 | 32 | 每个候选 λ/2 位（§7.2） |
+| 辅助基系数 / q 字节数 | 28 | 35 | 56 | 112 | 表 9 |
+| 声称的安全性 | 128 | 160 | 256 | 512 | 位（规范自身声明） |
 
-Build labels lvl1/lvl2/lvl5/lvl6 map to λ = 128/160/256/512 respectively
-(confirmed via `SQISIGNTRIANGLE_Q_BYTES` = 28/35/56/112 matching Table 9).
+构建标签 lvl1/lvl2/lvl5/lvl6 分别映射至 λ = 128/160/256/512（通过 `SQISIGNTRIANGLE_Q_BYTES` = 28/35/56/112 与表 9 一致确认）。
 
-Sizes (bytes), specification (§7.3 Table 9) vs the built reference library:
+大小（字节），规范（§7.3 表 9）与已构建参考库对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | sig spec | sig impl | match |
+| 实例 | pk 规范 | pk 实现 | sk 规范 | sk 实现 | 签名规范 | 签名实现 | 一致 |
 |---|---|---|---|---|---|---|---|
-| SQIsignTriangle_lvl1 (λ=128) | 65 | 65 | 353 | 353 | 204 | 204 | yes |
-| SQIsignTriangle_lvl2 (λ=160) | 81 | 81 | 437 | 437 | 255 | 255 | yes |
-| SQIsignTriangle_lvl5 (λ=256) | 129 | 129 | 701 | 701 | 408 | 408 | yes |
-| SQIsignTriangle_lvl6 (λ=512) | 257 | 257 | 1409 | 1409 | 816 | 816 | yes |
+| SQIsignTriangle_lvl1 (λ=128) | 65 | 65 | 353 | 353 | 204 | 204 | 是 |
+| SQIsignTriangle_lvl2 (λ=160) | 81 | 81 | 437 | 437 | 255 | 255 | 是 |
+| SQIsignTriangle_lvl5 (λ=256) | 129 | 129 | 701 | 701 | 408 | 408 | 是 |
+| SQIsignTriangle_lvl6 (λ=512) | 257 | 257 | 1409 | 1409 | 816 | 816 | 是 |
 
-All twelve numbers agree. pk = ⌈2·Fp bytes⌉ + 1 hint byte; sig = A_Eaux (2·Fp)
-+ 4 basis coefficients + q.
+全部十二个数值一致。pk = ⌈2·Fp 字节数⌉ + 1 字节提示；sig = A_Eaux（2·Fp）+ 4 个基系数 + q。
 
-## Pseudocode
+## 伪代码
 
-### KeyGen — Algorithm 4.1 (§4.2)
+### KeyGen：算法 4.1（§4.2）
 ```
 loop:
   Isk <- RandomIdealGivenNorm(Dmix, True)         // random left O0-ideal, prime norm Dmix
@@ -59,7 +51,7 @@ loop:
   return (sk, pk)
 ```
 
-### Sign — Algorithm 4.2 (§4.3)
+### Sign：算法 4.2（§4.3）
 ```
 parse sk = (Isk, Msk);  parse pk = (Epk, hint_pk, Ppk, Qpk)
 // commitment (described in §4.3 prose; the numbered box omits these lines):
@@ -79,7 +71,7 @@ I_aux <- (Isk · I_rsp) ∩ I_aux^(1)
 return σ <- (Eaux, Paux, Qaux, q)
 ```
 
-### Verify — Algorithm 4.3 (§4.4)
+### Verify：算法 4.3（§4.4）
 ```
 parse pk = (Epk, hint_pk);  parse σ = (Eaux, Paux, Qaux, q)
 check Epk supersingular, else return False
@@ -94,7 +86,7 @@ check q ≡ c2 (mod c1), else return False
 return (F1 = Ecom) or (F2 = Ecom)
 ```
 
-### Hash / challenge derivation (§7.2)
+### 哈希 / 挑战推导（§7.2）
 ```
 hash_to_challenge_prime_with_pk_j(j(Epk), j(Ecom), msg):
   absorb enc(j(Epk)) || enc(j(Ecom)) || msg into incremental SHAKE256
@@ -102,91 +94,27 @@ hash_to_challenge_prime_with_pk_j(j(Epk), j(Ecom), msg):
   c1 <- the first candidate that is ≡ 3 (mod 4) and passes 40 Miller-Rabin rounds
   c2 <- the other half of the same SHAKE256 block
 ```
-Note: the built library does **not** use Keccak. Per the Makefile, the bundled
-`common/generic/fips202.c` is replaced by the candidate's SM3/pseudo-XOF adapter
-over `auxfunc.c`, so "SHAKE256" in §7.2 is not what is compiled here. That is an
-ICCS-harness substitution, not a defect of the submission's own code.
+注意：已构建库**不**使用 Keccak。根据 Makefile，随附 `common/generic/fips202.c` 被候选基于 `auxfunc.c` 的 SM3/伪 XOF 适配器替换，因此此处编译的并非 §7.2 的“SHAKE256”。这是 ICCS 测试框架替换，而非提交自身代码的缺陷。
 
-## Implementation vs specification
+## 实现与规范对照
 
-What was checked. The Makefile builds
-`Implementations/Reference_Implementation/SQIsignTriangle_lvlN/sqisigntriangle/src`
-with `SVARIANT_S=lvlN`. I read `verification/ref/lvlx/verify.c` (the whole of
-`new_protocols_verify`), `verification/ref/lvlx/encode_verification.c` (the
-key/signature codecs), `sqisign.c` (the API layer), and the per-level
-`precomp/ref/lvlN/include/encoded_sizes.h`.
+已检查内容。Makefile 构建 `Implementations/Reference_Implementation/SQIsignTriangle_lvlN/sqisigntriangle/src`，使用 `SVARIANT_S=lvlN`。已阅读 `verification/ref/lvlx/verify.c`（完整 `new_protocols_verify`）、`verification/ref/lvlx/encode_verification.c`（密钥/签名编解码器）、`sqisign.c`（API 层）及各等级 `precomp/ref/lvlN/include/encoded_sizes.h`。
 
-Agreements.
-- `new_protocols_verify` implements Alg. 4.3 faithfully, including the two
-  supersingularity/curve-validity checks (`ec_curve_verify_A`,
-  `ec_curve_init_from_A`), the `[cff]` cofactor scaling, the
-  `theta_chain_compute_and_eval_verify` (2^ersp,2^ersp)-chain, and the
-  `q ≡ c2 (mod c1)` congruence.
-- It is in fact *stricter* than the spec box: it also rejects q ≤ 0, even q,
-  and ersp outside [3, TORSION_EVEN_POWER], and it tests the exact order of
-  both 2^ersp-bases (`test_basis_order_twof`) before building the kernel —
-  checks the spec does not mention.
-- Parameter sampling (5 constants, per level): `SQISIGNTRIANGLE_Q_BYTES` and
-  `SQISIGNTRIANGLE_BASIS_COEFF_BYTES` = 28/35/56/112 match Table 9's "Aux.
-  basis coeff." and "q bytes" columns; `PUBLICKEY_BYTES` 65/81/129/257 =
-  2·(Fp bytes) + 1 hint byte for Fp bytes 32/40/64/128 of Table 8;
-  `NEW_SIGNATURE_BYTES` 204/255/408/816 = 2·Fp + 4·coeff + q_bytes.
-  `SECRETKEY_BYTES` 353/437/701/1409 matches Table 9 exactly.
+一致项。
+- `new_protocols_verify` 忠实实现算法 4.3，包括两个超奇异性/曲线有效性检查（`ec_curve_verify_A`、`ec_curve_init_from_A`）、`[cff]` 余因子缩放、`theta_chain_compute_and_eval_verify` 的 (2^ersp,2^ersp) 链，以及 `q ≡ c2 (mod c1)` 同余。
+- 实际比规范算法框*更严格*：还拒绝 q ≤ 0、偶数 q，以及 [3, TORSION_EVEN_POWER] 外的 ersp，并在构建核前测试两个 2^ersp 基的精确阶（`test_basis_order_twof`）；这些检查规范未提及。
+- 参数抽查（各等级 5 个常量）：`SQISIGNTRIANGLE_Q_BYTES` 和 `SQISIGNTRIANGLE_BASIS_COEFF_BYTES` = 28/35/56/112，与表 9“辅助基系数”和“q 字节数”列一致；`PUBLICKEY_BYTES` 65/81/129/257 = 2·(Fp 字节数) + 1 字节提示，Fp 字节数为表 8 的 32/40/64/128；`NEW_SIGNATURE_BYTES` 204/255/408/816 = 2·Fp + 4·coeff + q_bytes。`SECRETKEY_BYTES` 353/437/701/1409 与表 9 完全一致。
 
-**Discrepancy 1 (real deviation, all four levels; already known) — the verifier
-aborts on a malformed signature instead of rejecting it.**
-`new_signature_from_bytes()` is called *before* `new_protocols_verify()`
-(`.../sqisigntriangle/src/sqisign.c:76` and `:108`), and its helper
-`compressed_aux_basis_from_bytes()` computes `e_rsp = ibz_bitsize(q)` from the
-attacker-supplied q and then executes
-`.../verification/ref/lvlx/encode_verification.c:216`:
+**偏差 1（实际偏差，全部四个等级；已知）：验证端对畸形签名中止进程，而非拒绝。** `new_signature_from_bytes()` 在 `new_protocols_verify()` *之前*调用（`.../sqisigntriangle/src/sqisign.c:76` 和 `:108`），其辅助函数 `compressed_aux_basis_from_bytes()` 根据攻击者提供的 q 计算 `e_rsp = ibz_bitsize(q)`，然后执行 `.../verification/ref/lvlx/encode_verification.c:216`：
 ```
 assert(e_rsp >= 3 && e_rsp <= TORSION_EVEN_POWER);
 ```
-For an all-zero signature q = 0, so e_rsp = 0 and the assertion fires, aborting
-the process with SIGABRT (exit −6) — reproduced on lvl1/lvl2/lvl5/lvl6 in
-`security_findings.md`. The same function has three further unguarded
-`assert(ok)` on `ec_biscalar_mul` (:226, :228, :235) and `assert(valid_curve)`
-(:220). `sign-27/Makefile` line 63 does **not** define `NDEBUG`, so these
-assertions are live in the built library; with `-DNDEBUG` they would instead
-silently fall through into `ec_dbl_iter_basis` with `TORSION_EVEN_POWER - 0`,
-which is not obviously safe either.
-The specification gives no explicit decoding/validation contract: Alg. 4.3 lines
-3–4 mandate only the two supersingularity checks and line 7 the congruence, and
-§7.3 describes the serialization purely as an encoder ("serializes the auxiliary
-basis by four scalar coefficients and serializes q in the same short length").
-Nothing in §4.4 or §7.3 states what the verifier must do on an out-of-range q.
-Classification: (a) a real implementation defect (the correct rejection logic
-exists in `verify.c:19-24` but is unreachable because the decoder aborts first),
-compounded by (b) a spec gap — no canonical-decoding requirement is stated.
+全零签名的 q = 0，因此 e_rsp = 0，触发断言，以 SIGABRT（退出 −6）中止进程，已在 `security_findings.md` 对 lvl1/lvl2/lvl5/lvl6 复现。同一函数还有三个未保护的 `ec_biscalar_mul` 断言 `assert(ok)`（:226、:228、:235）和 `assert(valid_curve)`（:220）。`sign-27/Makefile` 第 63 行**未**定义 `NDEBUG`，因此这些断言在已构建库中有效；使用 `-DNDEBUG` 则会直接以 `TORSION_EVEN_POWER - 0` 进入 `ec_dbl_iter_basis`，同样不能确认安全。规范未给出显式解码/验证契约：算法 4.3 第 3–4 行仅要求两个超奇异性检查，第 7 行要求同余；§7.3 纯粹从编码器角度描述序列化（“用四个标量系数序列化辅助基，并用同样短的长度序列化 q”）。§4.4 和 §7.3 均未规定验证端对超范围 q 的行为。分类：(a) 实际实现缺陷（`verify.c:19-24` 有正确拒绝逻辑，但解码器先中止，无法到达），叠加 (b) 规范缺口：未规定规范解码要求。
 
-**Discrepancy 2 (spec defect, presentational) — Algorithm 4.3 is circular as
-written.** Line 6 computes `c1, c2 <- hash(Epk || msg || Ecom)` but Ecom is not
-part of σ and is only produced at line 12 as F1 or F2; likewise line 7 checks
-the congruence before Ecom exists. §7.2 states the intended order ("verification
-recomputes the same challenge from the recovered commitment curve and checks
-this congruence"), and `verify.c:65-75` implements that order — it runs the
-2-dimensional chain first, then hashes against `codomain.E1`, and if the
-congruence fails retries against `codomain.E2`. Classification: (b) spec
-presentation error; the implementation is the correct reading.
+**偏差 2（规范缺陷，表述问题）：算法 4.3 存在循环依赖。** 第 6 行计算 `c1, c2 <- hash(Epk || msg || Ecom)`，但 Ecom 不属于 σ，直到第 12 行才作为 F1 或 F2 产生；同样第 7 行在 Ecom 存在前检查同余。§7.2 说明正确顺序（“验证从恢复的承诺曲线重新计算相同挑战，并检查此同余”），`verify.c:65-75` 实现该顺序：先运行 2 维链，再对 `codomain.E1` 哈希，同余失败则改用 `codomain.E2` 重试。分类：(b) 规范表述错误；实现采用正确解读。
 
-**Discrepancy 3 (spec defect, minor).** Alg. 4.3 line 4 checks that "Esig" is
-supersingular; no Esig is defined anywhere in the spec. From the code this is
-Eaux. Alg. 4.2's numbered box likewise omits the commitment lines (Icom, φcom,
-Ecom) that its own §4.3 prose specifies, so `Ecom` in line 3 is undefined in the
-box. Alg. 4.2 also has a duplicated `return` (lines 12 and 13). Classification:
-(b) spec sloppiness, no implementation impact.
+**偏差 3（规范缺陷，轻微）。** 算法 4.3 第 4 行检查“Esig”是否超奇异；规范任何位置都未定义 Esig。从代码看它是 Eaux。算法 4.2 的编号框同样遗漏自身 §4.3 正文规定的承诺步骤（Icom、φcom、Ecom），因此框内第 3 行的 `Ecom` 未定义。算法 4.2 还重复 `return`（第 12 和 13 行）。分类：(b) 规范疏漏，不影响实现。
 
-**Discrepancy 4 (minor, sk contents).** §4.2 concludes "the secret key
-sk = (Isk, Msk)" but the same paragraph states that (φsk(P0), φsk(Q0)) "is
-stored in the secret key sk". The 353-byte encoding necessarily holds more than
-an ideal and a matrix. Classification: (b) spec ambiguity; the size column
-nonetheless matches, so the shipped encoding is the one Table 9 was measured
-from.
+**偏差 4（轻微，sk 内容）。** §4.2 结尾为“私钥 sk = (Isk, Msk)”，但同段又说明 (φsk(P0), φsk(Q0))“存储在私钥 sk 中”。353 字节编码必然包含理想和矩阵以外的内容。分类：(b) 规范歧义；大小列仍一致，因此表 9 测量的就是提交编码。
 
-Not verified. I did not check `EquivalentSpecialIdeal`, `Qlapoti`, or the theta
-(2,2)-chain arithmetic against the spec — these are several thousand lines and
-out of the time budget. I did not run any code; the crash above is quoted from
-`security_findings.md` and confirmed by reading the assertion site. The
-`ec_dlog_2_tate`-based basis compression of §7.3 was read but not
-cross-validated for injectivity, so canonical-encoding/SUF questions stay open.
+未验证。未对照规范检查 `EquivalentSpecialIdeal`、`Qlapoti` 或 theta (2,2) 链算术，涉及数千行，超出时间预算。未运行代码；上述崩溃引用自 `security_findings.md`，并通过阅读断言位置确认。已阅读 §7.3 基于 `ec_dlog_2_tate` 的基压缩，但未交叉验证单射性，因此规范编码/SUF 问题仍待解决。

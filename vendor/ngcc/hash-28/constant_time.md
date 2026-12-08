@@ -1,10 +1,11 @@
-# Constant-time audit — hash-28
+# 常数时间审计：hash-28
 
-Scope: archived reference implementation, fixed digest parameters and fixed message length. Message contents and intermediate state are secret; length-dependent block count is documented but not treated as a candidate-specific vulnerability. The optimized trees (bitsliced C `XRH1280` plus compiler-generated AVX2 assembly) were reviewed on 2026-11-17, and the reference was compiled with GCC and Clang 21 at `-O0` to `-O3` and `-Os`: there are no table lookups, and conditional jumps depend only on the round index and the message length. No microarchitectural measurement was made.
+[English](constant_time-en.md)
 
-Reference entry: `XRH-1/Implementations/Reference_Implementation/XRH-1-1024/CryptHash_AlgorithmInstance.c:257`.
+范围：已归档的参考实现，固定摘要参数和固定消息长度。消息内容与中间状态视为秘密；依赖长度的分组数量已记录，但不作为候选特有漏洞。2026-11-17 审查了优化目录（比特切片 C 实现 `XRH1280` 及编译器生成的 AVX2 汇编），并使用 GCC、Clang 21 的 `-O0` 至 `-O3` 及 `-Os` 编译参考实现：没有查表，条件跳转仅依赖轮索引和消息长度。未进行微架构测量。
 
-A fixed-length source pass found no direct secret-dependent branch, table index, or variable-latency divide/remainder in the representative core. Public-parameter and message-length dispatch remains; this is a static review, not a proof of constant time across compilers or architectures.
+参考入口：`XRH-1/Implementations/Reference_Implementation/XRH-1-1024/CryptHash_AlgorithmInstance.c:257`。
 
-Status: no issue confirmed in static pass. See the cited source lines; do not infer a full key-recovery or forgery attack from this result alone.
+在固定长度的源码检查中，所选代表性核心未发现直接依赖秘密的分支、表索引或可变延迟的除法/取余。仍有基于公开参数和消息长度的分派；此为静态审查，不能证明跨编译器或架构的常数时间性质。
 
+状态：静态检查未确认问题。参见所引源码行；仅凭这一结果不能推断完整的密钥恢复或伪造攻击。

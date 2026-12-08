@@ -1,9 +1,11 @@
-# Native AArch64 Overlay
+# 原生 AArch64 覆盖层
 
-Arithmetic is implemented in asm/permutation.S. Glue retains reference API and padding semantics.
-Reproduce assembly with this candidate's tests/generate.py, not the shared historical generator.
-The nonlinear layer factors common products and carries outputs through logical register renaming.
-Theta batches independent rotations before state updates. The pqf_f1600 ABI is unchanged.
-See tests/README.md for parent-only native differential, full KAT and qualification commands.
-Independent native models, API/overlap/ABI differential and all frozen KAT families passed.
-Serial 256-repetition 30x3 measurements show 1.804–1.860x end-to-end across four parameters.
+[English](design-en.md)
+
+算术在 asm/permutation.S 中实现。胶水保留参考 API 和填充语义。
+使用本候选的 tests/generate.py 复现汇编，不使用共享的历史生成器。
+非线性层提取公共乘积，通过逻辑寄存器重命名传递输出。
+Theta 在状态更新前批量执行独立旋转。pqf_f1600 ABI 保持不变。
+仅由父进程执行的原生差分、完整 KAT 和验收命令见 tests/README.md。
+独立原生模型、API/重叠/ABI 差分及全部冻结 KAT 族均通过。
+串行 256 次重复、30x3 测量在四个参数上显示 1.804–1.860x 端到端收益。

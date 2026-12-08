@@ -1,71 +1,61 @@
-# hash-25 TaiChi — algorithm summary
+# hash-25 TaiChi — 算法概述
 
-TaiChi is a permutation-based hash family in an **Interleaved Feistel Sponge
-(IFS)** mode: the state is a triple `(S, L, R)` with one r-bit rate branch and
-**two** c-bit capacity branches, and each Step makes **two** calls to the same
-1920-bit permutation `P1920`, domain-separated by a parameter `b ∈ {1,2}` that
-only changes the round-constant stream. The permutation is a 12-round
-Keccak-like SPN on a 6 × 5 array of 64-bit lanes: a 6-word MRM shifted-XOR
-diffusion layer per column, 384 parallel 5-bit S-boxes per row, a static lane
-permutation Π₁₀, and row-0 round constants.
+[English](pseudocode-en.md)
 
-Specification: `hash-25-spec.pdf` (51 pages), §1.3–1.7 (mode and permutation),
-§2.1 (claims), §4.3 (round-number rationale).
+TaiChi 是采用**交错 Feistel 海绵（IFS）**模式的基于置换的哈希族：状态为三元组 `(S, L, R)`，含一个 r 位速率分支与**两个** c 位容量分支；每个 Step 对同一 1920 位置换 `P1920` 调用**两次**，通过仅改变轮常量流的参数 `b ∈ {1,2}` 进行域分离。置换是 6 × 5 个 64 位通道上的 12 轮类 Keccak SPN：每列施加 6 字 MRM 移位异或扩散层，每行施加 384 个并行 5 位 S 盒，再执行静态通道置换 Π₁₀，并在第 0 行加入轮常量。
 
-## Parameters
+规范：`hash-25-spec.pdf`（51 页），§1.3–1.7（模式与置换）、§2.1（声明）、§4.3（轮数依据）。
 
-| parameter | TaiChi-512 | TaiChi-768 | TaiChi-1024 | meaning |
+## 参数
+
+| 参数 | TaiChi-512 | TaiChi-768 | TaiChi-1024 | 含义 |
 |---|---|---|---|---|
-| digest d | 512 | 768 | 1024 | bits |
-| rate r | 1408 | 1152 | 896 | bits = 1920 − d |
-| capacity branch c | 512 | 768 | 1024 | bits, c = d for all three |
-| primitive width n = r+c | 1920 | 1920 | 1920 | P1920 input size |
-| IFS state r + 2c | 2432 | 2688 | 2944 | bits |
-| hidden capacity 2c | 1024 | 1536 | 2048 | bits (L and R, never output) |
-| rate words / capacity words | 22 / 8 | 18 / 12 | 14 / 16 | 64-bit lanes, 30 total |
-| permutation rounds | 12 | 12 | 12 | §1.6.2 |
-| permutation calls per Step | 2 (P1, P2) | 2 | 2 | §1.4 |
-| S-boxes per round | 384 | 384 | 384 | 6 rows × 64 bit-slices, 5-bit S-box |
-| shifted XORs per MRM core | 16 (+6 output rotations) | idem | idem | §1.6.5, Table 1.3 |
-| round constants | 120 total (q = 0..59 for P1, 60..119 for P2) | idem | idem | 7-bit LFSR, §1.6.6 |
-| squeeze Steps | 0 | 0 | 1 | d < r for 512/768; d = r+128 for 1024 |
-| collision claim | 2²⁵⁶ | 2³⁸⁴ | 2⁵¹² | `min{2^{d/2}, 2^c}`, Table 2.1 |
-| preimage claim | 2⁵¹² | 2⁷⁶⁸ | 2¹⁰²⁴ | `min{2^d, 2^c}`, Table 2.1 |
-| 2nd-preimage claim | ≤ 2⁵¹² | ≤ 2⁷⁶⁸ | ≤ 2¹⁰²⁴ | upper bound only, §2.1 |
+| 摘要 d | 512 | 768 | 1024 | 位 |
+| 速率 r | 1408 | 1152 | 896 | 位 = 1920 − d |
+| 容量分支 c | 512 | 768 | 1024 | 位，三者均 c = d |
+| 原语宽度 n = r+c | 1920 | 1920 | 1920 | P1920 输入大小 |
+| IFS 状态 r + 2c | 2432 | 2688 | 2944 | 位 |
+| 隐藏容量 2c | 1024 | 1536 | 2048 | 位（L 与 R，永不输出） |
+| 速率字数 / 容量字数 | 22 / 8 | 18 / 12 | 14 / 16 | 64 位通道，共 30 个 |
+| 置换轮数 | 12 | 12 | 12 | §1.6.2 |
+| 每 Step 的置换调用数 | 2 (P1, P2) | 2 | 2 | §1.4 |
+| 每轮 S 盒数 | 384 | 384 | 384 | 6 行 × 64 位切片，5 位 S 盒 |
+| 每个 MRM 核的移位异或数 | 16（+6 次输出旋转） | 同左 | 同左 | §1.6.5，表 1.3 |
+| 轮常量 | 共 120 个（P1 为 q = 0..59，P2 为 60..119） | 同左 | 同左 | 7 位 LFSR，§1.6.6 |
+| 挤出 Step 数 | 0 | 0 | 1 | 512/768 满足 d < r；1024 满足 d = r+128 |
+| 碰撞声明 | 2²⁵⁶ | 2³⁸⁴ | 2⁵¹² | `min{2^{d/2}, 2^c}`，表 2.1 |
+| 原像声明 | 2⁵¹² | 2⁷⁶⁸ | 2¹⁰²⁴ | `min{2^d, 2^c}`，表 2.1 |
+| 第二原像声明 | ≤ 2⁵¹² | ≤ 2⁷⁶⁸ | ≤ 2¹⁰²⁴ | 仅上界，§2.1 |
 
-Sizes (bytes), specification vs the built reference library:
+大小（字节）：规范与构建后的参考库对比：
 
-| instance | digest spec | digest impl (OBSERVED) | match |
+| 实例 | 规范摘要 | 实现摘要（OBSERVED） | 是否一致 |
 |---|---|---|---|
-| TaiChi-512 | 64 | digest_bits=512, digest_bytes=64 | yes |
-| TaiChi-768 | 96 | digest_bits=768, digest_bytes=96 | yes |
-| TaiChi-1024 | 128 | digest_bits=1024, digest_bytes=128 | yes |
+| TaiChi-512 | 64 | digest_bits=512, digest_bytes=64 | 是 |
+| TaiChi-768 | 96 | digest_bits=768, digest_bytes=96 | 是 |
+| TaiChi-1024 | 128 | digest_bits=1024, digest_bytes=128 | 是 |
 
-Round budget: 12 rounds per permutation × 2 permutations per Step, so one
-absorbed r-bit block costs 24 rounds. §4.3 justifies 12 rounds with a MILP bound
-of ≥80 active S-boxes over 12 rounds (weight ≥ 320, since DP_max = 2⁻⁴) and
-avalanche saturating from round 3.
+轮预算：每个置换 12 轮 × 每 Step 2 个置换，因此吸收一个 r 位块耗费 24 轮。§4.3 以 12 轮至少 ≥80 个活跃 S 盒的 MILP 界（权重 ≥ 320，因 DP_max = 2⁻⁴）及第 3 轮开始饱和的雪崩效果论证 12 轮选择。
 
-## Pseudocode
+## 伪代码
 
-### Padding (§1.3)
+### 填充（§1.3）
 ```
 pad_r(M) = M || 1 || 0^j || 1,   j >= 0 smallest with |M| + 2 + j == 0 (mod r)
 pad_r(M) = M_0 || M_1 || ... || M_{alpha-1},   |M_i| = r
 ```
-Injective and prefix-free; the last block always carries padding.
+单射且前缀无关；最后一块始终包含填充。
 
-### Domain separation (§1.4)
+### 域分离（§1.4）
 ```
 enc(Ab)  = 0^{c-2} || 01
 enc(Fin) = 0^{c-2} || 10
 enc(Sq)  = 0^{c-2} || 11
 # 0^{c-2}||00 is reserved and never used
 ```
-Only two bits per Step, XORed into the capacity input of the **first**
-permutation call.
+每 Step 仅两个位，异或至**第一次**置换调用的容量输入。
 
-### TaiChi Step T_{r,c} (Algorithm 1, §1.4)
+### TaiChi Step T_{r,c}（算法 1，§1.4）
 ```
 T(S, L, R; M, D):
     X          = S XOR M
@@ -75,10 +65,9 @@ T(S, L, R; M, D):
     R'         = B XOR C
     return (S', L', R')
 ```
-The two capacity branches interleave: `B` feeds P2 *and* is carried into `R'`,
-while P2's capacity output `C` becomes `L'`.
+两个容量分支交错：`B` 既输入 P2，*也*带入 `R'`，P2 的容量输出 `C` 成为 `L'`。
 
-### Hash (Algorithm 2, §1.5) — absorb / finalize / squeeze
+### Hash（算法 2，§1.5）— 吸收 / 终结 / 挤出
 ```
 M_0..M_{alpha-1} = pad_r(M)
 S = 0^r ; L = 0^c ; R = 0^c                     # all-zero initial state
@@ -90,13 +79,9 @@ while |Z| < d:
     Z = Z || S
 return floor(Z)_d
 ```
-**Variable digest length:** only d ∈ {512, 768, 1024}. TaiChi-512 and -768 have
-d < r, so the digest is `⌊S0⌋_d` with no squeeze Step. TaiChi-1024 has
-d = r + 128 > r, so exactly one squeeze Step runs and
-`H = S0 || ⌊S1⌋_128` (§1.7.3). There is no XOF mode; each instance fixes
-(d, r, c) so there is no shared-prefix relation between the three.
+**可变摘要长度：** 仅 d ∈ {512, 768, 1024}。TaiChi-512 与 -768 满足 d < r，摘要为 `⌊S0⌋_d`，没有挤出 Step。TaiChi-1024 满足 d = r + 128 > r，恰执行一次挤出 Step，`H = S0 || ⌊S1⌋_128`（§1.7.3）。没有 XOF 模式；每个实例固定 (d, r, c)，因此三者没有共享前缀关系。
 
-### P1920 (Algorithm 3, §1.6.2) — 12 rounds
+### P1920（算法 3，§1.6.2）— 12 轮
 ```
 state X = (x_{i,j}),  0<=i<6, 0<=j<5, lanes of 64 bits, lane index n = 5i+j
 for t = 0 .. 11:
@@ -106,7 +91,7 @@ for t = 0 .. 11:
     X = A_{b,t}(X)  # round constants into row 0
 ```
 
-### L — MRM core, applied to each column (Algorithm 6, §1.6.5)
+### L — MRM 核，施加到每列（算法 6，§1.6.5）
 ```
 L(y0..y5):
     for i = 6 .. 21:  y_i = y_{n1[i]} XOR ( y_{n2[i]} <<< m_i )
@@ -117,7 +102,7 @@ n2 = 1, 2, 4, 3, 5, 6, 0,11, 8, 9,10,12,17,14,19,13
 m  = 8, 0, 0, 0, 0, 0,23,62,35,14,48, 1,57,63,58,22
 ```
 
-### Q — 5-bit S-box, bitsliced, applied to each row (Algorithm 4, §1.6.4)
+### Q — 5 位 S 盒，位切片，施加到每行（算法 4，§1.6.4）
 ```
 b0 = a1 ^ (a0&a1) ^ a2 ^ (a1&a2) ^ a3 ^ (a3&a4)
 b1 = ~0 ^ a1 ^ (a0&a3) ^ (a1&a3) ^ a4 ^ (a2&a4)
@@ -126,7 +111,7 @@ b3 = (a0&a2) ^ (a1&a3) ^ (a2&a3) ^ a4
 b4 = a0 ^ (a2&a3) ^ (a1&a4)
 ```
 
-### Π10 (Algorithm 9, §1.6.7) and A_{b,t} (Algorithm 8, §1.6.6)
+### Π10（算法 9，§1.6.7）与 A_{b,t}（算法 8，§1.6.6）
 ```
 Pi10:  n = 5i+j  ->  n' = (10*(n+1) mod 31) - 1,  i' = n'/5, j' = n' mod 5
        (10 has order 15 mod the prime 31, so this is a bijection of 30 lanes)
@@ -139,87 +124,33 @@ C_q from a 7-bit LFSR, p(z) = z^7 + z + 1, s_0 = (1,0,0,0,0,0,0):
 P1 uses q = 0..59, P2 uses q = 60..119 — the ONLY difference between P1 and P2.
 ```
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: `src/TaiChi-{512,768,1024}/CryptHash_AlgorithmInstance.c`. The three
-files are identical apart from `#define TAICHI_INSTANCE` and the output stage
-(512 and 768 differ only in that `#define` and a comment; 1024 adds the squeeze
-Step). `drng.c` is the unmodified official DRNG. All 3 instances PASS KAT.
+已检查：`src/TaiChi-{512,768,1024}/CryptHash_AlgorithmInstance.c`。三个文件除 `#define TAICHI_INSTANCE` 和输出阶段外相同（512 与 768 仅该 `#define` 与一条注释不同；1024 增加挤出 Step）。`drng.c` 是未修改的官方 DRNG。全部 3 个实例通过 KAT。
 
-Verified:
+已验证：
 
-- **Rate/capacity split.** `RATE_BITS` = 1408 / 1152 / 896 and
-  `CAPACITY_WORDS = (1920 - RATE_BITS)/64` = 8 / 12 / 16, so
-  (r, c) = (1408,512), (1152,768), (896,1024) and r + c = 1920 with 30 lanes in
-  every case ✓ Table 1.2. c = d holds ✓.
-- **Round count is 12** (`for(t = 0; t < 12; t++)`) for both P1 and P2 ✓ §1.6.2.
-  No reduced-round shortcut.
-- **Round order** inside the loop is MRM → S-box → Π10 → constants ✓ Algorithm 3.
-- **MRM parameters.** `n1[16]`, `n2[16]`, `m[16]` reproduce spec Table 1.3
-  entry for entry (all 48 values checked), and the six output rotations
-  (0, 15, 48, 63, 6, 33) match Algorithm 6 ✓.
-- **S-box.** All five equations match Algorithm 4 verbatim, including the
-  `~0ULL ^ a1` complement in `b1` ✓.
-- **Π10.** `np = (10*(n+1) % 31) - 1; ip = np/5; jp = np%5` ✓ Algorithm 9.
-- **Round constants.** `precompute_RC()` reproduces the §1.6.6 LFSR exactly
-  (taps `s'_0 = s_6`, `s'_1 = s_0 ⊕ s_6`, shift for the rest; bit positions
-  {0,2,3,6,13,28,59}). I computed q = 0..9 by hand from the code and they match
-  spec Table 1.4 exactly (1, 4, 8, 0x40, 0x2000, 0x10000000,
-  0x0800000000000000, 5, 0xc, 0x48) ✓. `q = (b-1)*60 + 5t + j` and the XOR into
-  lanes 0..4 (row 0) after Π10 ✓ Algorithm 8. **The P1/P2 domain separation via
-  the constant offset 60 is present** (`TaiChi_P1` → b=1, `TaiChi_P2` → b=2).
-- **Step function.** `TaiChi_Step()` matches Algorithm 1 line for line,
-  including `L' = C` and `R' = B ⊕ C` ✓.
-- **Domain tags.** `enc(Ab)=1, enc(Fin)=2, enc(Sq)=3` XORed into `state[29]`,
-  the last capacity lane, before P1 ✓ §1.4; the reserved value 0 is never used.
-- **Padding.** `TaiChi_Padding()` appends `1`, advances to the smallest
-  `total_bits ≡ r−1 (mod r)`, then appends the second `1`, giving a total
-  length ≡ 0 (mod r). I checked the boundary case `|M| ≡ r−1 (mod r)`: it
-  correctly produces `j = r−1` and one extra block, matching
-  `|M| + 2 + j ≡ 0 (mod r)` ✓ §1.3. Trailing partial-byte message bits are
-  masked off before the `1` is written.
-- **Initial state** `S = L = R = 0` ✓ §1.5; absorb tag `Ab` on all blocks but
-  the last, `Fin` on `M_{α−1}` ✓ Algorithm 2.
-- **Output.** 512 and 768 take `⌊S0⌋_d` with no squeeze ✓ §1.7.1/§1.7.2.
-  **1024 performs exactly one squeeze Step** with an all-zero block and tag
-  `Sq`, writing 112 bytes of S0 then 16 bytes of S1 — precisely
-  `H = S0 || ⌊S1⌋_128` of §1.7.3 ✓.
-- **`ROTL64(x, 0)`** is `(x << 0) | (x >> ((64-0)&63))` = `x`, i.e. the `&63`
-  mask makes the six zero rotation amounts in `m[]` well-defined (contrast
-  hash-23, which has the same situation without the mask) ✓.
-- **Digest-length check.** `CryptHash()` returns −1 unless
-  `digest_len_bits == TAICHI_INSTANCE` ✓.
+- **速率/容量划分。** `RATE_BITS` = 1408 / 1152 / 896，`CAPACITY_WORDS = (1920 - RATE_BITS)/64` = 8 / 12 / 16，因此 (r, c) = (1408,512)、(1152,768)、(896,1024)，每种情形均 r + c = 1920，含 30 个通道，符合表 1.2；c = d 成立。
+- P1 与 P2 的**轮数均为 12**（`for(t = 0; t < 12; t++)`），符合 §1.6.2，没有减轮捷径。
+- 循环内**轮顺序**为 MRM → S 盒 → Π10 → 常量，符合算法 3。
+- **MRM 参数。** `n1[16]`、`n2[16]`、`m[16]` 与规范表 1.3 逐项一致（全部 48 个值已检查），六个输出旋转 (0, 15, 48, 63, 6, 33) 符合算法 6。
+- **S 盒。** 全部五个方程与算法 4 逐字一致，包括 `b1` 中的 `~0ULL ^ a1` 取反。
+- **Π10。** `np = (10*(n+1) % 31) - 1; ip = np/5; jp = np%5` 符合算法 9。
+- **轮常量。** `precompute_RC()` 精确复现 §1.6.6 的 LFSR（抽头 `s'_0 = s_6`、`s'_1 = s_0 ⊕ s_6`，其余移位；位位置 {0,2,3,6,13,28,59}）。我根据代码手算 q = 0..9，与规范表 1.4 完全一致（1、4、8、0x40、0x2000、0x10000000、0x0800000000000000、5、0xc、0x48）。`q = (b-1)*60 + 5t + j` 与 Π10 后异或至通道 0..4（第 0 行）符合算法 8。**通过常量偏移 60 进行的 P1/P2 域分离确实存在**（`TaiChi_P1` → b=1，`TaiChi_P2` → b=2）。
+- **Step 函数。** `TaiChi_Step()` 与算法 1 逐行一致，包括 `L' = C` 和 `R' = B ⊕ C`。
+- **域标签。** P1 前将 `enc(Ab)=1, enc(Fin)=2, enc(Sq)=3` 异或至最后一个容量通道 `state[29]`，符合 §1.4；保留值 0 从未使用。
+- **填充。** `TaiChi_Padding()` 追加 `1`，前进至最小的 `total_bits ≡ r−1 (mod r)`，再追加第二个 `1`，使总长度 ≡ 0 (mod r)。我检查边界 `|M| ≡ r−1 (mod r)`，正确得到 `j = r−1` 和额外一块，符合 `|M| + 2 + j ≡ 0 (mod r)`（§1.3）。写入 `1` 前屏蔽末尾不完整字节的消息未使用位。
+- **初始状态** `S = L = R = 0` 符合 §1.5；除末块外全部块使用吸收标签 `Ab`，`M_{α−1}` 使用 `Fin`，符合算法 2。
+- **输出。** 512 与 768 取 `⌊S0⌋_d`，没有挤出，符合 §1.7.1/§1.7.2。**1024 恰执行一个挤出 Step**，使用全零块与标签 `Sq`，写入 S0 的 112 字节，再写 S1 的 16 字节，正是 §1.7.3 的 `H = S0 || ⌊S1⌋_128`。
+- **`ROTL64(x, 0)`** 为 `(x << 0) | (x >> ((64-0)&63))` = `x`，即 `&63` 掩码使 `m[]` 中六个零旋转量具有明确定义（对比 hash-23，相同情形却没有掩码）。
+- **摘要长度检查。** 除非 `digest_len_bits == TAICHI_INSTANCE`，否则 `CryptHash()` 返回 −1。
 
-Discrepancies and notes:
+差异与备注：
 
-- **No round-count, padding, rate/capacity or domain-separation deviation was
-  found.** All three instances implement 12 rounds, the `10*1` pad, the Table
-  1.2 splits, the three-way phase tag and the P1/P2 constant-offset separation
-  as specified, and the per-instance squeeze schedule (0/0/1) is correct.
-- **(b) Spec ambiguity — bit order of `enc(D)` inside the c-bit capacity
-  string.** §1.4 says `enc(D)` is "zero except in its two least-significant
-  bits" but never fixes how the c-bit string maps onto the capacity lanes. The
-  implementation XORs into bit 0 of `state[29]` (the last lane). This is the
-  natural reading given §1.6.1's "each lane a 64-bit little-endian word", and
-  the KATs make it normative, but the spec does not state it.
-- **(a) Non-reentrancy / redundant work:** `precompute_RC()` is called at the
-  top of **every** `P1920()` invocation and writes a file-scope mutable
-  `static uint64_t RC[120]`. This recomputes the 120-constant table twice per
-  Step (pure waste) and makes the library **not thread-safe**: two threads
-  hashing concurrently race on `RC[]`. The values written are always identical,
-  so the race is benign on any real platform, but it is a data race by the C
-  memory model and the array should be `const`/computed once.
-- **(a) Minor error handling:** on `malloc` failure `TaiChi_Hash()` returns
-  without writing `digest`, yet `CryptHash()` still returns 0 — a silent
-  success with an uninitialised digest buffer.
-- **Spec-acknowledged claim ceiling (not an implementation defect):** §2.1 caps
-  preimage security at `2^c` because of the "projected inverse-rate route", and
-  since `c = d` for all three instances the spec explicitly states that TaiChi
-  has **no capacity margin beyond the digest size**. §2.1 also says second-
-  preimage resistance is only an upper bound (`λ_sec ≤ min{d, c}`) and that no
-  proof is given. Worth carrying forward: the 2c-bit hidden state does *not*
-  buy security above 2^c under the spec's own analysis.
+- **未发现轮数、填充、速率/容量或域分离偏差。** 三实例均按规范实现 12 轮、`10*1` 填充、表 1.2 的划分、三种阶段标签与 P1/P2 常量偏移分离，按实例的挤出调度（0/0/1）也正确。
+- **(b) 规范歧义：c 位容量串中 `enc(D)` 的位序。** §1.4 称 `enc(D)`“除最低有效两位外全零”，却未固定 c 位串如何映射到容量通道。实现异或至 `state[29]`（最后通道）的第 0 位。鉴于 §1.6.1 称“每个通道为 64 位小端字”，这是自然解释，KAT 也使其成为标准行为，但规范未说明。
+- **(a) 不可重入/冗余工作：** **每次**调用 `P1920()` 开头都会调用 `precompute_RC()`，写入文件作用域的可变 `static uint64_t RC[120]`。每个 Step 两次重算 120 个常量的表（纯浪费），还使库**非线程安全**：两个线程并发哈希会在 `RC[]` 上竞争。写入值始终相同，因此在真实平台上竞争通常无害，但按 C 内存模型仍为数据竞争；数组应为 `const`/仅计算一次。
+- **(a) 轻微错误处理问题：** `malloc` 失败时 `TaiChi_Hash()` 不写 `digest` 就返回，`CryptHash()` 却仍返回 0，即未初始化摘要缓冲区却悄然报告成功。
+- **规范承认的安全上限（非实现缺陷）：** §2.1 因“投影逆速率路径”将原像安全性限制为 `2^c`，而三实例均 `c = d`，规范因此明确说明 TaiChi **没有超过摘要大小的容量余量**。§2.1 还称第二原像抗性仅为上界（`λ_sec ≤ min{d, c}`），且未给证明。值得保留：按规范自身分析，2c 位隐藏状态*不能*提供超过 2^c 的安全性。
 
-Coverage: no independent differential/linear/algebraic analysis of P1920 was
-attempted; §2.4–§2.5's MILP and statistical screening results were read but not
-re-derived. The IFS-mode proof of §2.2 was not audited.
+覆盖范围：未尝试独立对 P1920 做差分/线性/代数分析；已阅读 §2.4–§2.5 的 MILP 与统计筛选结果，但未重新推导。未审计 §2.2 的 IFS 模式证明。

@@ -61,6 +61,11 @@ class PublicationTests(unittest.TestCase):
             self.assertNotIn("result_file_mtime_utc", data["statuses"][0])
             self.assertIn("data_sha256", data["records"][0])
             self.assertEqual(data["records"][0]["data"]["measurements"][0]["derive_a"], 0)
+            chinese = (output / "README.md").read_text()
+            english = (output / "README-en.md").read_text()
+            self.assertIn("[English](README-en.md)", chinese)
+            self.assertIn("[中文](README.md)", english)
+            self.assertIn("performance.json", english)
 
     def test_integrated_api_records_are_not_published(self):
         with tempfile.TemporaryDirectory() as folder:

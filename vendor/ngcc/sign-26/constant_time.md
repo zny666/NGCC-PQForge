@@ -1,12 +1,14 @@
-# Constant-time review — 26 SQIsign2d-push1/2
+# 常数时间审查：26 SQIsign2d-push1/2
 
-Scope: reference implementation, representative instance only: `Implementations/sqisign2d_lvl1/src/sqisigndim2/ref/sqisigndim2x/sign.c`. Other instances and optimized implementations have not been proven source-equivalent. This is a source-level triage, not a constant-time certification.
+[English](constant_time-en.md)
 
-Secret: ideal/isogeny trapdoor, signing randomness and intermediate quaternion/curve values. Public: verification key, challenge and final signature.
+范围：参考实现，仅检查代表性实例 `Implementations/sqisign2d_lvl1/src/sqisigndim2/ref/sqisigndim2x/sign.c`。其他实例和优化实现尚未证明源码等价。这是源码层面的初查，并非常数时间认证。
 
-- Branch/loop trace: `Implementations/sqisign2d_lvl1/src/sqisigndim2/ref/sqisigndim2x/sign.c:690` — The sampling search `while (!found && count < 50)` processes a secret response candidate; no concrete timing/key-recovery witness has been established.
-- Table lookups and division/remainder: this source triage does not certify their absence or constant-time compilation. Only the explicitly traced operands above are classified. Public lengths, fixed parameters and verifier checks are not findings.
+秘密数据：理想/同源陷门、签名随机数及中间四元数/曲线值。公开数据：验证密钥、挑战和最终签名。
 
-Assessment: No new vulnerability report is promoted from this representative source triage. A compiler/architecture-specific timing and cache test is still needed before claiming constant-time behavior or exploitable leakage.
+- 分支/循环追踪：`Implementations/sqisign2d_lvl1/src/sqisigndim2/ref/sqisigndim2x/sign.c:690`；采样搜索 `while (!found && count < 50)` 处理秘密响应候选；尚未建立具体的计时/密钥恢复证据。
+- 查表与除法/取余：此次源码初查不能证明这些操作不存在，也不能证明编译结果为常数时间。这里只对上述明确追踪的操作数分类。公开长度、固定参数和验证器检查不列为问题。
 
-Recheck the cited source line and its caller before reusing this result. A timing claim requires controlled same-public-input tests with changed secret state and a public-value control.
+评估：此次代表性源码初查未形成新的漏洞报告。要确认常数时间行为或可利用的泄漏，仍需针对具体编译器和架构开展计时及缓存测试。
+
+复用此结果前，请重新检查引用的源码行及其调用者。计时结论需要受控测试：保持公开输入相同，改变秘密状态，并设置公开值对照组。

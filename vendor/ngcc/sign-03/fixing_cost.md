@@ -1,20 +1,22 @@
-No: decoding the hypertree index from the message digest, as Algorithm 17 specifies, is a code change that leaves every size and every hash count of the eight CEDRUS+C parameter sets as submitted.
+# sign-03 修复成本
 
-Impact: none
-Scope: Function (small), code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：按算法 17 从消息摘要解码超树索引属于代码修改，八个 CEDRUS+C 参数集的所有大小和哈希次数均保持提交版本不变。
 
-- sign-03-1: Hypertree index collapse causes repeated few-time keys (Implementation, Confirmed)
+影响：无。范围：函数（小），代码。评估日期：2026-11-23。
 
-## Remediation
+## 纳入评估的攻击
 
-- **sign-03-1.** The costed repair is the one the finding states: decode `idxTree` from the digest where the code assigns `*tree = 0`, and correct the height macros that size and mask the two indices. The specification is sound on the point (Algorithm 17, lines 11–14, and Algorithm 18, lines 13–16), so this is the usual repair for code that departs from its specification, and nothing cheaper removes the root cause. The change is confined to the digest-parsing step of `hash_message` and the two height macros it relies on, repeated in the sixteen submitted trees. Scope: Function, code. Impact: none (count). The signature does not carry the index and its length does not depend on it, so no transmitted byte changes. The code skipped no specified work: with the tree address forced to zero, signing still builds one full XMSS subtree and one WOTS+C signature at each of the `d` layers, and the corrected code builds the same subtrees at other addresses. The counter search on `H_msg` and all of verification are unchanged. The report records no proposed fix. Not checked: nothing was built or run; the optimized trees were checked only for the same assignment and macros, not for their tree-building code.
+- sign-03-1：超树索引坍缩导致少次使用密钥重复（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline sizes: Table 1.1 (physical p. 38). Equation (4.1) (physical p. 47), `n + (4 + k(a+1)n) + d(4 + len·n) + h·n`, reproduces all eight stated signature sizes from the stated parameters, for example 20 + 4,804 + 17·804 + 1,320 = 19,812 bytes for CEDRUS+C-160f. No term depends on `idxTree` or `idxLeaf`.
-- Specification: Algorithm 17 (physical p. 35) takes `idxTree` and `idxLeaf` from the digest and reduces them mod 2^(h−h0) and 2^h0; `signHT` (Algorithm 10, physical p. 29) signs at all `d` layers for any index. The specification gives timings and hash-call counts (Tables 4.1 and 4.2, physical p. 49); the count of Section 4.1 has no index-dependent term.
-- Source, `Implementations/Reference_Implementation/CEDRUSC-160f`: `hash_sm3.c:172` is `*tree = 0;` (the same line in all eight reference and all eight optimized trees). `params/params-cedrusc-sm3-160f.h:37` defines `SPX_BOTTOM_TREE_HEIGHT` as `SPX_TREE_HEIGHT + 1` without parentheses, used by the leaf mask at `hash_sm3.c:78,176`. `hash_sm3.c:76` defines `SPX_TREE_BITS` as `SPX_FULL_HEIGHT - SPX_TREE_HEIGHT + 1`, two bits more than h − h0 in every set, since h0 = ⌈h/d⌉ (physical p. 44) and `d` divides `h` in none of them (Table 1.1); a decoded index needs the corrected width.
-- Work: `sign.c:154–171` calls `merkle_sign` for every layer whatever the index, and `merkle.c:85` builds the whole subtree. The `H_msg` counter loop is `hash_sm3.c:143–159`; signer and verifier parse the digest in the same routine (`sign.c:132,217`).
+- **sign-03-1。** 评估的修复即问题所述方案：在代码赋值 `*tree = 0` 的位置从摘要解码 `idxTree`，并修正决定两个索引大小与掩码的高度宏。规范在此处正确（算法 17 第 11–14 行、算法 18 第 13–16 行），因此这是使代码遵循规范的常规修复，没有更便宜的方案能消除根因。改动限于 `hash_message` 的摘要解析步骤及其依赖的两个高度宏，在十六个提交目录中重复修改。范围：函数，代码。影响：无（计数）。签名不携带索引，长度也不依赖索引，因此传输字节不变。代码未跳过规范工作：树地址强制为零时，签名仍在 `d` 层中的每层构建完整 XMSS 子树和一个 WOTS+C 签名，修正代码在其他地址构建相同子树。`H_msg` 的计数器搜索及全部验证过程不变。报告未记录修复提议。未检查：未构建或运行；优化目录仅检查相同赋值和宏，未检查其树构建代码。
+
+## 证据
+
+- 基准大小：表 1.1（PDF 第 38 页）。公式 (4.1)（PDF 第 47 页），`n + (4 + k(a+1)n) + d(4 + len·n) + h·n`，使用所述参数可复现全部八个声明的签名大小，例如 CEDRUS+C-160f 为 20 + 4,804 + 17·804 + 1,320 = 19,812 字节。各项均不依赖 `idxTree` 或 `idxLeaf`。
+- 规范：算法 17（PDF 第 35 页）从摘要提取 `idxTree` 和 `idxLeaf`，分别模 2^(h−h0) 和 2^h0 约减；`signHT`（算法 10，PDF 第 29 页）对任何索引均在全部 `d` 层签名。规范给出耗时和哈希调用次数（表 4.1、4.2，PDF 第 49 页）；第 4.1 节的计数不含依赖索引的项。
+- 源码，`Implementations/Reference_Implementation/CEDRUSC-160f`：`hash_sm3.c:172` 为 `*tree = 0;`（八个参考和八个优化目录中均为相同行）。`params/params-cedrusc-sm3-160f.h:37` 将 `SPX_BOTTOM_TREE_HEIGHT` 定义为不带括号的 `SPX_TREE_HEIGHT + 1`，供 `hash_sm3.c:78,176` 的叶索引掩码使用。`hash_sm3.c:76` 将 `SPX_TREE_BITS` 定义为 `SPX_FULL_HEIGHT - SPX_TREE_HEIGHT + 1`，在每个参数集中均比 h − h0 多两位，因为 h0 = ⌈h/d⌉（PDF 第 44 页）且所有参数集的 `d` 均不能整除 `h`（表 1.1）；解码索引需要修正后的位宽。
+- 工作量：`sign.c:154–171` 无论索引为何均对每层调用 `merkle_sign`，`merkle.c:85` 构建完整子树。`H_msg` 计数器循环位于 `hash_sm3.c:143–159`；签名方和验证方使用同一例程解析摘要（`sign.c:132,217`）。

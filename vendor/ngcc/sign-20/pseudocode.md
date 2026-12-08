@@ -1,49 +1,41 @@
-# sign-20 Qingluan (青鸾 / Qing Luan) — algorithm summary
+# sign-20 Qingluan (青鸾 / Qing Luan)：算法概要
 
-Code-based signature from the Restricted Syndrome Decoding Problem (R-SDP) over the
-order-7 multiplicative subgroup E = ⟨2⟩ ⊂ F*_127: given H ∈ F_p^{(n−k)×n} and s, find
-e ∈ E^n with eH^T = s. The scheme is an explicit re-instantiation of **CROSS-RSDP**'s
-5-pass MPC-in-the-Head Σ-protocol made non-interactive by Fiat–Shamir over t fixed-weight
-parallel rounds, with every hash/XOF/DRBG built from SM3 (GB/T 32905-2016) instead of
-SHAKE. There is **no party count N and no GGM seed tree**: per-round soundness is ≈ 1/2
-and the t revealed seeds / commitments are sent directly ("fast-style"), which is why
-signatures are large. All commitments and the message digest are salted (eTCR).
+[English](pseudocode-en.md)
 
-Specification: `sign-20-spec.pdf` (25 pp., English; a Chinese `中文资料/Basic information.pdf`
-also ships). Algorithm text is §1.7 (KeyGen), §1.8 (Sign), §1.9 (Verify), §1.10 (seeds),
-§1.11 (parameters), §1.12 (sizes); §2.2 is the parameter rationale.
+基于编码的签名，源自阶为 7 的乘法子群 E = ⟨2⟩ ⊂ F*_127 上的受限综合译码问题（R-SDP）：给定 H ∈ F_p^{(n−k)×n} 和 s，寻找满足 eH^T = s 的 e ∈ E^n。该方案明确重新实例化 **CROSS-RSDP** 的 5 轮 MPC-in-the-Head Σ 协议，通过 t 个固定重量并行轮次上的 Fiat–Shamir 变换实现非交互性，所有哈希/XOF/DRBG 均采用 SM3（GB/T 32905-2016）而非 SHAKE。**没有参与方数量 N，也没有 GGM 种子树**：每轮可靠性约为 1/2，t 个公开种子/承诺直接发送（“快速风格”），因此签名较大。全部承诺和消息摘要均加盐（eTCR）。
 
-## Parameters
+规范：`sign-20-spec.pdf`（25 页，英文；另附中文 `中文资料/Basic information.pdf`）。算法文本位于 §1.7（KeyGen）、§1.8（Sign）、§1.9（Verify）、§1.10（种子）、§1.11（参数）、§1.12（大小）；§2.2 给出参数依据。
 
-Spec §1.11 table (p, z, g are fixed at all levels, as in CROSS-RSDP).
+## 参数
 
-| parameter | QingLuan-128 | -256 | -384 | -512 | meaning |
+规范 §1.11 表（各等级 p、z、g 均固定，与 CROSS-RSDP 相同）。
+
+| 参数 | QingLuan-128 | -256 | -384 | -512 | 含义 |
 |---|---|---|---|---|---|
-| p | 127 | 127 | 127 | 127 | base field F_p (7-bit) |
-| z = \|E\| | 7 | 7 | 7 | 7 | order of restricted subgroup |
-| g | 2 | 2 | 2 | 2 | generator, E = {1,2,4,8,16,32,64} |
-| n | 127 | 251 | 370 | 491 | code length |
-| k | 76 | 150 | 221 | 293 | code dimension (rate ≈ 0.596) |
-| r = n−k | 51 | 101 | 149 | 198 | rows of H = [V \| I_r] |
-| t | 256 | 512 | 763 | 1018 | parallel FS rounds (tau) |
-| w | 212 | 424 | 631 | 842 | weight of chall2 ∈ B(t,w) |
-| λ | 128 | 256 | 384 | 512 | security parameter |
+| p | 127 | 127 | 127 | 127 | 基础域 F_p（7 位） |
+| z = \|E\| | 7 | 7 | 7 | 7 | 受限子群的阶 |
+| g | 2 | 2 | 2 | 2 | 生成元，E = {1,2,4,8,16,32,64} |
+| n | 127 | 251 | 370 | 491 | 码长 |
+| k | 76 | 150 | 221 | 293 | 码维度（码率 ≈ 0.596） |
+| r = n−k | 51 | 101 | 149 | 198 | H = [V \ 的行数| I_r] |
+| t | 256 | 512 | 763 | 1018 | 并行 FS 轮数（tau） |
+| w | 212 | 424 | 631 | 842 | chall2 ∈ B(t,w) 的重量 |
+| λ | 128 | 256 | 384 | 512 | 安全参数 |
 | SEED_BYTES | 16 | 32 | 48 | 64 | λ/8 |
 | SALT/HASH_BYTES | 32 | 64 | 96 | 128 | 2λ/8 |
-| HASH_PIPES | 1 | 2 | 3 | 4 | ⌈2λ/256⌉ SM3 pipes |
-| claimed security | 128 | 256 | 384 | 512 | classical bits (§2.2.6: raw forgery 128.8 / 257.2 / 384.3 / 512.1; quantum claimed = classical/2) |
+| HASH_PIPES | 1 | 2 | 3 | 4 | ⌈2λ/256⌉ 条 SM3 管线 |
+| 声称的安全性 | 128 | 256 | 384 | 512 | 经典位数（§2.2.6：原始伪造强度 128.8 / 257.2 / 384.3 / 512.1；声称量子 = 经典/2） |
 
-Sizes (bytes), spec §1.12 vs the built reference library:
+大小（字节），规范 §1.12 与已构建参考库对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | sig spec | sig impl | match |
+| 实例 | pk 规范 | pk 实现 | sk 规范 | sk 实现 | 签名规范 | 签名实现 | 一致 |
 |---|---|---|---|---|---|---|---|
-| QingLuan-128 | 77 | 77 | 32 | 32 | 18,720 | 18,720 | yes |
-| QingLuan-256 | 153 | 153 | 64 | 64 | 74,248 | 74,248 | yes |
-| QingLuan-384 | 227 | 227 | 96 | 96 | 164,940 | 164,940 | yes |
-| QingLuan-512 | 302 | 302 | 128 | 128 | 292,816 | 292,816 | yes |
+| QingLuan-128 | 77 | 77 | 32 | 32 | 18,720 | 18,720 | 是 |
+| QingLuan-256 | 153 | 153 | 64 | 64 | 74,248 | 74,248 | 是 |
+| QingLuan-384 | 227 | 227 | 96 | 96 | 164,940 | 164,940 | 是 |
+| QingLuan-512 | 302 | 302 | 128 | 128 | 292,816 | 292,816 | 是 |
 
-Spec size formulas (§1.12), which I evaluated independently for all four levels and which
-reproduce the observed values exactly:
+规范大小公式（§1.12），已独立计算全部四个等级并精确复现实测值：
 
 ```
 |pk|  = 2λ/8 + ceil(r*7/8)
@@ -51,9 +43,9 @@ reproduce the observed values exactly:
 |sig| = Salt + 2*Hash + w*Seed + w*Hash + (t-w)*( ceil(n*7/8) + ceil(n*3/8) + Hash )
 ```
 
-## Pseudocode
+## 伪代码
 
-### KeyGen (spec §1.7)
+### KeyGen（规范 §1.7）
 ```
  1  Seed_sk  <- DRBG(2λ/8)                                   # sk = Seed_sk, nothing else
  2  (Seed_e, Seed_pk) <- XOF(DOMAIN_EXPAND_SK=0x00 || Seed_sk)   # 2λ/8 bytes each
@@ -65,7 +57,7 @@ reproduce the observed values exactly:
  8  erase eta, e, V, s
 ```
 
-### Sign (spec §1.8, phases 1–5)
+### Sign（规范 §1.8，阶段 1–5）
 ```
  1  (eta,H) <- ExpandSK(Seed_sk); e = g^eta; s = eH^T; pk = Seed_pk||pack(s)
  2  pk_hash = Hash(pk)                                      # BUFF-style key binding
@@ -91,7 +83,7 @@ reproduce the observed values exactly:
 22          || { pack_7(y[i]) || pack_3(v[i]) || cmt1[i] : chall2[i]=0 }   # t-w responses
 ```
 
-### Verify (spec §1.9)
+### Verify（规范 §1.9）
 ```
  1  parse pk -> Seed_pk, s = unpack(.); expand V, H = [V|I_r]
  2  reject unless |sigma| is exactly the fixed length; parse the five fields
@@ -108,58 +100,24 @@ reproduce the observed values exactly:
 13  accept iff digest_cmt == digest_cmt' AND digest_chall2 == digest_chall2'  (constant time)
 ```
 
-### Hashing (spec §1.5)
+### 哈希（规范 §1.5）
 ```
 Hash(msg) = SM3(0x00||msg) || SM3(0x01||msg) || ... || SM3(byte(P-1)||msg), P = ceil(2λ/256)
             truncated to 2λ/8 bytes;  P = 1 (λ=128) uses plain SM3 with NO prefix byte.
 XOF: absorb with the multi-pipe hash -> key; squeeze O_i = SM3(key || BE32(i)).
 DRBG: SM3 Hash-DRBG (GM/T 0005), 32-byte seed, auto-reseed every 1024 outputs.
 ```
-Honest caveat stated by the spec itself: multi-pipe widens preimage/2nd-preimage/TCR to
-2λ bits but **not** collision resistance beyond ≈ 2^128 (Joux multicollision), hence the
-universal salting.
+规范自身明确说明的限制：多管线将原像/第 2 原像/TCR 强度扩展至 2λ 位，但**不能**将抗碰撞性提升至约 2^128 以上（Joux 多重碰撞），因此普遍使用盐。
 
-## Implementation vs specification
+## 实现与规范对照
 
-Checked against the reference sources in the original submission archive under
-`Implementations and Test_Vectors/Implementations/Reference_Implementation/QingLuan-<lvl>/`
-(`include/params.h`, `include/api.h`, `src/keygen.c`, `src/sign.c`, `src/verify.c`,
-`src/mpc.c`, `src/rsdp.c`, `src/restr.c`, `api_pkc/SIG_AlgorithmInstance.c`).
+已对照原始提交归档中的参考源码检查，路径为 `Implementations and Test_Vectors/Implementations/Reference_Implementation/QingLuan-<lvl>/`（`include/params.h`、`include/api.h`、`src/keygen.c`、`src/sign.c`、`src/verify.c`、`src/mpc.c`、`src/rsdp.c`、`src/restr.c`、`api_pkc/SIG_AlgorithmInstance.c`）。
 
-- **Parameter sampling.** I checked (p, z, g), (n, k, r), (t, w) and the byte lengths for
-  all four levels in `include/params.h` lines 64–151: every value matches the §1.11 table
-  (e.g. -512: `PARAM_N 491`, `PARAM_K 293`, `PARAM_R 198`, `PARAM_TAU 1018`, `PARAM_W 842`).
-  `PARAM_C = 2*PARAM_TAU - 1` matches c = 2t−1.
-- **Sizes.** `QINGLUAN_SIG_BYTES` (params.h:177) is literally the §1.12 formula; the
-  `sig_get_{pk,sk,sn}_len_bytes()` exports return these macros, and all 12 spec/impl size
-  cells above agree. No size mismatch at any level.
-- **Domain separation.** All 16 tags `DOMAIN_EXPAND_SK`..`DOMAIN_COMMIT` (params.h:204–219)
-  match the §1.6 table byte-for-byte (0x00..0x0F), and `src/mpc.c` absorbs the tag plus a
-  16-bit little-endian instance constant (i+c, t+c, t+c+1) exactly where §1.8 says.
-- **Verifier range checks.** `rsdp_unpack_fz` (src/rsdp.c:~227) enforces v[i] < z, the §1.9
-  restricted-ness check; `rsdp_unpack_fp` enforces y[i] < p. Both additionally reject
-  non-zero padding bits (`pad_bits_zero`), i.e. the implementation enforces canonical
-  encoding more strictly than the spec requires — consistent with the "no trivial
-  malleability found" result in `security_findings.md`. Fixed signature length is checked
-  first (`verify.c:47`).
-- **Discrepancy (c), cosmetic/equivalent — seed-leaf derivation.** §1.10 writes
-  `Seed[i] = CSPRNG(DOMAIN_SEEDLEAVES || Seed || Salt || i)`, one expansion per index;
-  `src/sign.c:74–81` instead absorbs `DOMAIN_SEEDLEAVES || Seed || Salt` once and squeezes
-  one contiguous `t * SEED_BYTES` stream, slicing it into the t leaves. Same independence
-  property, but the literal formula in §1.10 does not include the index the way the code
-  derives leaves. §1.8 Phase 1 describes it the looser (matching) way, so this is an
-  internal spec inconsistency rather than a code bug.
-- **Observation (not a discrepancy).** `include/params.h:29–47` carries a `QL_TOY`
-  parameter set (`QingLuan-TOY`, n=12, k=6, t=8, w=5, `QINGLUAN_SECURITY 8`) for TDD. It is
-  guarded by `#ifdef QL_TOY`, which the NGCC Makefile never defines, so it cannot be
-  selected in our build; each instance folder also self-defines its own level at
-  params.h:4–6, making the Makefile's `-DQINGLUAN_<lvl>` redundant but consistent.
-- **Observation.** The spec's own §2.2.2 (and the header comment at params.h:53–55) admit
-  that (n,k) for 384/512 are *linear extrapolations* of the CROSS R-SDP cat-1/cat-5 codes,
-  not independently analysed parameters; §2.2.3 declines the CROSS "+5" credit, leaving
-  ≈5 bits of forgery margin. Not verified here — estimator work is listed as `not_tested`
-  in `security_findings.md`.
-- **Not verified (time-box).** SM3 multi-pipe/XOF/DRBG byte-level behaviour in
-  `api_pkc/hash_adapter.c` and `api_pkc/drng.c`, the constant-time claims of §2.4.2, and a
-  full signer/verifier transcript-absorption diff. KAT conformance is PASS for all four
-  instances per `RESULTS.md` / `security_findings.md`.
+- **参数抽查。** 已检查 `include/params.h` 第 64–151 行全部四个等级的 (p, z, g)、(n, k, r)、(t, w) 和字节长度：各值均与 §1.11 表一致（例如 -512：`PARAM_N 491`、`PARAM_K 293`、`PARAM_R 198`、`PARAM_TAU 1018`、`PARAM_W 842`）。`PARAM_C = 2*PARAM_TAU - 1` 对应 c = 2t−1。
+- **大小。** `QINGLUAN_SIG_BYTES`（params.h:177）直接对应 §1.12 公式；导出的 `sig_get_{pk,sk,sn}_len_bytes()` 返回这些宏，上表全部 12 个规范/实现大小单元格一致。任何等级均无大小偏差。
+- **域分隔。** 全部 16 个标签 `DOMAIN_EXPAND_SK`..`DOMAIN_COMMIT`（params.h:204–219）与 §1.6 表逐字节一致（0x00..0x0F），`src/mpc.c` 在 §1.8 指定的位置准确吸收标签和 16 位小端实例常量（i+c、t+c、t+c+1）。
+- **验证端范围检查。** `rsdp_unpack_fz`（src/rsdp.c:~227）强制 v[i] < z，对应 §1.9 的受限性检查；`rsdp_unpack_fp` 强制 y[i] < p。两者还拒绝非零填充位（`pad_bits_zero`），即实现比规范更严格地强制规范编码，与 `security_findings.md` 中“未发现平凡可塑性”结论一致。首先检查固定签名长度（`verify.c:47`）。
+- **偏差 (c)，形式/等价差异：种子叶推导。** §1.10 写作 `Seed[i] = CSPRNG(DOMAIN_SEEDLEAVES || Seed || Salt || i)`，每个索引单独扩展；`src/sign.c:74–81` 却一次吸收 `DOMAIN_SEEDLEAVES || Seed || Salt`，提取连续的 `t * SEED_BYTES` 流，再切分为 t 个叶子。独立性性质相同，但 §1.10 字面公式包含的索引与代码推导叶子的方式不同。§1.8 阶段 1 的描述较宽松且与实现一致，因此这是规范内部不一致，而非代码缺陷。
+- **观察（并非偏差）。** `include/params.h:29–47` 包含用于 TDD 的 `QL_TOY` 参数组（`QingLuan-TOY`，n=12, k=6, t=8, w=5，`QINGLUAN_SECURITY 8`）。它受 `#ifdef QL_TOY` 保护，而 NGCC Makefile 从不定义该宏，因此我们的构建无法选中它；各实例目录还在 params.h:4–6 自行定义对应等级，使 Makefile 的 `-DQINGLUAN_<lvl>` 冗余但一致。
+- **观察。** 规范自身 §2.2.2（以及 params.h:53–55 头部注释）承认 384/512 的 (n,k) 是 CROSS R-SDP cat-1/cat-5 码的*线性外推*，并非独立分析的参数；§2.2.3 未采用 CROSS 的“+5”加成，留下约 5 位伪造裕量。此处未验证，估计工作在 `security_findings.md` 中列为 `not_tested`。
+- **未验证（受时间限制）。** `api_pkc/hash_adapter.c` 和 `api_pkc/drng.c` 中 SM3 多管线/XOF/DRBG 的字节级行为、§2.4.2 的常数时间声明，以及完整签名/验证记录吸收差异。据 `RESULTS.md` / `security_findings.md`，全部四个实例 KAT 一致性通过。

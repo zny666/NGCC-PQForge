@@ -1,12 +1,14 @@
-# Constant-time review — 33 VDOO
+# 常数时间审查：33 VDOO
 
-Scope: reference implementation, representative instance only: `Implementation/Reference_Implementation/vdoo_256/vdoo_sign.c`. Other instances and optimized implementations have not been proven source-equivalent. This is a source-level triage, not a constant-time certification.
+[English](constant_time-en.md)
 
-Secret: trapdoor/master seed, hidden central map and signing vinegar/solver state. Public: verification key, message and final signature.
+范围：参考实现，仅检查代表性实例 `Implementation/Reference_Implementation/vdoo_256/vdoo_sign.c`。其他实例和优化实现尚未证明源码等价。这是源码层面的初查，并非常数时间认证。
 
-- Branch/loop trace: `Implementation/Reference_Implementation/vdoo_256/vdoo_sign.c:22` — `if (coeff != 0)` branches directly on `gfv_get_ele(sk->F, …)`; repeated at lines 34, 86 and 102, with additional secret pivots/retries.
-- Table lookups and division/remainder: this source triage does not certify their absence or constant-time compilation. Only the explicitly traced operands above are classified. Public lengths, fixed parameters and verifier checks are not findings.
+秘密数据：陷门/主种子、隐藏的中央映射，以及签名时的醋变量/求解器状态。公开数据：验证密钥、消息和最终签名。
 
-Assessment: Source-confirmed direct key-coefficient branch. This is a side-channel lead; no full-key extraction from timing has yet been demonstrated.
+- 分支/循环追踪：`Implementation/Reference_Implementation/vdoo_256/vdoo_sign.c:22`；`if (coeff != 0)` 直接按 `gfv_get_ele(sk->F, …)` 分支；第 34、86、102 行重复此行为，另有秘密主元选择/重试。
+- 查表与除法/取余：此次源码初查不能证明这些操作不存在，也不能证明编译结果为常数时间。这里只对上述明确追踪的操作数分类。公开长度、固定参数和验证器检查不列为问题。
 
-Recheck the cited source line and its caller before reusing this result. A timing claim requires controlled same-public-input tests with changed secret state and a public-value control.
+评估：源码已确认直接依赖密钥系数的分支。这是侧信道线索；尚未展示通过计时提取完整密钥。
+
+复用此结果前，请重新检查引用的源码行及其调用者。计时结论需要受控测试：保持公开输入相同，改变秘密状态，并设置公开值对照组。

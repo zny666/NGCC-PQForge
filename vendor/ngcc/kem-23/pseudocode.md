@@ -1,57 +1,51 @@
-# kem-23 Mito — algorithm summary
+# kem-23 Mito：算法概述
 
-Code-based KEM in the HQC lineage: an IND-CPA PKE whose security rests on the
-**Quasi-Dyadic Syndrome Decoding (QDSD)** problem over a 2^ℓ-adic algebra
-(`Adic(h)` is the 2^ℓ-adic matrix of a vector sequence; products are polynomial
-products in the base ring `R_0 = F_2[x]/(x^n − 1)` computed by recursive Karatsuba).
-The message is protected by a concatenated **Reed–Solomon ∘ duplicated Reed–Muller
-RM(1,7)** code; the KEM is an FO transform with **implicit rejection** and a salt.
+[English](pseudocode-en.md)
 
-Specification: `kem-23-spec.pdf` (56 pages), §3 "Algorithm Specification"
-(Algorithms 5–10, pp. 26–31); parameters Tables 3.5–3.8 (pp. 32–33);
-DFR analysis §4.2; IND-CCA §4.3.2.
+HQC 系列的基于编码的 KEM：IND-CPA PKE 的安全性依赖 2^ℓ-adic 代数上的**准二进制综合译码（QDSD）**问题（`Adic(h)` 是向量序列的 2^ℓ-adic 矩阵；乘积是基环 `R_0 = F_2[x]/(x^n − 1)` 上以递归 Karatsuba 计算的多项式乘积）。消息通过级联的 **Reed–Solomon ∘ 重复 Reed–Muller RM(1,7)** 码保护；KEM 是带盐并使用**隐式拒绝**的 FO 变换。
 
-## Parameters
+规范：`kem-23-spec.pdf`（56 页），§3“算法规范”（算法 5–10，第 26–31 页）；参数表 3.5–3.8（第 32–33 页）；DFR 分析 §4.2；IND-CCA §4.3.2。
 
-`PARAM_L` in the code is `2^ℓ`, not ℓ. Constants below are `parameters.h`, verified
-against the spec tables for all three families at λ = 128 and spot-checked at 256/512.
+## 参数
 
-| parameter | Mito1-128 | Mito1-256 | Mito1-512 | Mito1-E-128 | Mito1-E-256 | Mito1-E-512 | Mito2-E-128 | Mito2-E-256 | Mito2-E-512 | meaning |
+代码中的 `PARAM_L` 为 `2^ℓ`，不是 ℓ。下列常量来自 `parameters.h`，已对全部三个系列的 λ = 128 与规范表格核对，并抽查 256/512。
+
+| 参数 | Mito1-128 | Mito1-256 | Mito1-512 | Mito1-E-128 | Mito1-E-256 | Mito1-E-512 | Mito2-E-128 | Mito2-E-256 | Mito2-E-512 | 含义 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| ℓ (2^ℓ = PARAM_L) | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 2 | 2 | adic number |
-| n | 15373 | 33827 | 106261 | 14621 | 32261 | 102437 | 10253 | 21523 | 65293 | base-ring dimension |
-| n′ = N_out·n_in | 15360 | 33792 | 106240 | 14592 | 32256 | 102400 | 10240 | 21504 | 65280 | concatenated code length |
-| n_in | 384 | 384 | 640 | 384 | 384 | 640 | 256 | 256 | 384 | duplicated RM(1,7) length |
-| N_out | 40 | 88 | 166 | 38 | 84 | 160 | 40 | 84 | 170 | RS length |
-| k = K_out (bytes) | 16 | 32 | 64 | 16 | 32 | 64 | 16 | 32 | 64 | message length = λ/8 |
-| (w_x, w_y) | 44,41,47,40 | 65,63,72,69 | 127,126,143,131 | 44,41,47,40 | 69,64,72,64 | 128,123,140,136 | (w1) 25,25,22,21 | 38,38,33,33 | 72,72,66,62 | key weights |
-| (w_r, w_t) | 42,45,44,45 | 63,66,71,74 | 123,134,137,138 | 42,45,44,45 | 63,73,66,72 | 126,129,136,141 | (w2) 22,23,25,25 | 34,34,38,38 | 65,66,70,73 | enc. weights |
-| w_e | 85 | 133 | 262 | 86 | 132 | 261 | 39 | 68 | 135 | error weight |
-| E (erasure switch) | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | spec parm |
-| claimed DFR (log2) | −173.34 | −272.79 | −516.22 | −167.99 | −265.48 | −517.00 | −181.39 | −269.97 | −547.37 | spec Tables 3.5–3.7 |
-| claimed security λ / λ_Q | 128/80 | 256/128 | 512/256 | 128/80 | 256/128 | 512/256 | 128/80 | 256/128 | 512/256 | bits |
+| ℓ（2^ℓ = PARAM_L） | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 2 | 2 | adic 数 |
+| n | 15373 | 33827 | 106261 | 14621 | 32261 | 102437 | 10253 | 21523 | 65293 | 基环维度 |
+| n′ = N_out·n_in | 15360 | 33792 | 106240 | 14592 | 32256 | 102400 | 10240 | 21504 | 65280 | 级联码长度 |
+| n_in | 384 | 384 | 640 | 384 | 384 | 640 | 256 | 256 | 384 | 重复 RM(1,7) 长度 |
+| N_out | 40 | 88 | 166 | 38 | 84 | 160 | 40 | 84 | 170 | RS 长度 |
+| k = K_out（字节） | 16 | 32 | 64 | 16 | 32 | 64 | 16 | 32 | 64 | 消息长度 = λ/8 |
+| (w_x, w_y) | 44,41,47,40 | 65,63,72,69 | 127,126,143,131 | 44,41,47,40 | 69,64,72,64 | 128,123,140,136 | (w1) 25,25,22,21 | 38,38,33,33 | 72,72,66,62 | 密钥重量 |
+| (w_r, w_t) | 42,45,44,45 | 63,66,71,74 | 123,134,137,138 | 42,45,44,45 | 63,73,66,72 | 126,129,136,141 | (w2) 22,23,25,25 | 34,34,38,38 | 65,66,70,73 | 加密重量 |
+| w_e | 85 | 133 | 262 | 86 | 132 | 261 | 39 | 68 | 135 | 错误重量 |
+| E（擦除开关） | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 规范参数 |
+| 声称的 DFR（log2） | −173.34 | −272.79 | −516.22 | −167.99 | −265.48 | −517.00 | −181.39 | −269.97 | −547.37 | 规范表 3.5–3.7 |
+| 声称的安全性 λ / λ_Q | 128/80 | 256/128 | 512/256 | 128/80 | 256/128 | 512/256 | 128/80 | 256/128 | 512/256 | 比特 |
 
-λ_seed = 64 B, λ_salt = 32 B, shared secret = 64 B for every instance.
+所有实例均为 λ_seed = 64 字节、λ_salt = 32 字节、共享秘密 = 64 字节。
 
-Sizes (bytes), specification Table 3.8 vs the built reference library (OBSERVED):
+大小（字节），规范表 3.8 与构建后的参考库（实测）对比：
 
-| instance | ek spec | pk impl | dk spec | sk impl | ct spec | ct impl | ss impl | match |
+| 实例 | ek 规范值 | pk 实现值 | dk 规范值 | sk 实现值 | ct 规范值 | ct 实现值 | ss 实现值 | 是否一致 |
 |---|---|---|---|---|---|---|---|---|
-| Mito1-128 | 3908 | 3908 | 4052 | 4052 | 5796 | 5796 | 64 | yes |
-| Mito1-256 | 8522 | 8522 | 8682 | 8682 | 12714 | 12714 | 64 | yes |
-| Mito1-512 | 26630 | 26630 | 26822 | 26822 | 39878 | 39878 | 64 | yes |
-| Mito1-E-128 | 3720 | 3720 | 3864 | 3864 | 5512 | 5512 | 64 | yes |
-| Mito1-E-256 | 8130 | 8130 | 8290 | 8290 | 12130 | 12130 | 64 | yes |
-| Mito1-E-512 | 25674 | 25674 | 25866 | 25866 | 38442 | 38442 | 64 | yes |
-| Mito2-E-128 | 5192 | 5192 | 5336 | 5336 | 6440 | 6440 | 64 | yes |
-| Mito2-E-256 | 10828 | 10828 | 10988 | 10988 | 13484 | 13484 | 64 | yes |
-| Mito2-E-512 | 32712 | 32712 | 32904 | 32904 | 40840 | 40840 | 64 | yes |
+| Mito1-128 | 3908 | 3908 | 4052 | 4052 | 5796 | 5796 | 64 | 是 |
+| Mito1-256 | 8522 | 8522 | 8682 | 8682 | 12714 | 12714 | 64 | 是 |
+| Mito1-512 | 26630 | 26630 | 26822 | 26822 | 39878 | 39878 | 64 | 是 |
+| Mito1-E-128 | 3720 | 3720 | 3864 | 3864 | 5512 | 5512 | 64 | 是 |
+| Mito1-E-256 | 8130 | 8130 | 8290 | 8290 | 12130 | 12130 | 64 | 是 |
+| Mito1-E-512 | 25674 | 25674 | 25866 | 25866 | 38442 | 38442 | 64 | 是 |
+| Mito2-E-128 | 5192 | 5192 | 5336 | 5336 | 6440 | 6440 | 64 | 是 |
+| Mito2-E-256 | 10828 | 10828 | 10988 | 10988 | 13484 | 13484 | 64 | 是 |
+| Mito2-E-512 | 32712 | 32712 | 32904 | 32904 | 40840 | 40840 | 64 | 是 |
 
-All nine KATs reproduce (PASS ×9).
+全部九个 KAT 均重现（通过 ×9）。
 
-## Pseudocode
+## 伪代码
 
-### PKE.KeyGen (spec Algorithm 5) / KEM.KeyGen (Algorithm 8)
+### PKE.KeyGen（规范算法 5）/ KEM.KeyGen（算法 8）
 ```
 PKE.KeyGen(seed_PKE):
  1  (seed_sk, seed_pk) <- H_seed(seed_PKE)                 # 2*lambda_seed bytes
@@ -70,7 +64,7 @@ KEM.KeyGen():
  7-8 ek <- pk ;  dk <- (ek, sk, sigma)
 ```
 
-### PKE.Encrypt (Algorithm 6) / KEM.Encaps (Algorithm 9)
+### PKE.Encrypt（算法 6）/ KEM.Encaps（算法 9）
 ```
 PKE.Encrypt(pk=(seed_pk,s), m, theta):
  2-5  h_i <- SampleUnif(XOFInit(seed_pk))          # regenerate h
@@ -89,7 +83,7 @@ KEM.Encaps(ek):
  5   ct <- (c, salt);  return (K, ct)
 ```
 
-### PKE.Decrypt (Algorithm 7) / KEM.Decaps (Algorithm 10)
+### PKE.Decrypt（算法 7）/ KEM.Decaps（算法 10）
 ```
 PKE.Decrypt(sk=seed_sk, c=(u,v)):
  3-8  regenerate y from XOFInit(seed_sk) with weights w_y
@@ -104,7 +98,7 @@ KEM.Decaps(dk=(ek,sk,sigma), ct=(c,salt)):
  9  return K'
 ```
 
-### Decoding step (the correctness / DFR boundary)
+### 解码步骤（正确性 / DFR 边界）
 ```
 Decode(E, w):                       # w = noisy concatenated codeword, n' bits
   for each of the N_out inner blocks:
@@ -117,104 +111,29 @@ Decode(E, w):                       # w = noisy concatenated codeword, n' bits
   E = 0 : succeeds while  sigma <= delta = floor((N_out - K_out)/2)
   E = 1 : spec Thm 4.2.2 -- succeeds while  2*sigma + t <= N_out - K_out
 ```
-Hashes are the official ICCS `pseudohash` (SM3-based): H_seed = `hash_i`
-(1024-bit), H_comp = `hash_h` (512-bit), H_gen = `hash_g` (1024-bit),
-H_mask = `hash_j` (512-bit). The XOF is the official DRNG in "expand a seed" mode
-(`init_random_number` / `get_random_number`).
+哈希采用官方 ICCS `pseudohash`（基于 SM3）：H_seed = `hash_i`（1024 位）、H_comp = `hash_h`（512 位）、H_gen = `hash_g`（1024 位）、H_mask = `hash_j`（512 位）。XOF 为官方 DRNG 的“展开种子”模式（`init_random_number` / `get_random_number`）。
 
-## Implementation vs specification
+## 实现与规范的对照
 
-Built tree: `Implementations/Reference_Implementation/Mito-*`, all nine directories.
-`parameters.h` differs in every instance. Of the other `.c`/`.h` files, all are
-byte-identical across the nine instances except three, in which Mito-1-128 alone
-differs from the other eight: `KAT_KEM.c` and `KEM_AlgorithmInstance.c` by a
-trailing newline, and `symmetric.h` by one extra `#include "parameters.h"`
-(verified by `md5sum`). None of the three differences changes code, so one code
-review covers all nine.
-`Optimized_Implementation/` is byte-identical to `Reference_Implementation/` for all
-nine instances (`diff -rq`).
+构建目录：`Implementations/Reference_Implementation/Mito-*`，全部九个目录。每个实例的 `parameters.h` 不同。其他 `.c`/`.h` 文件在九个实例中逐字节一致，仅三个文件中 Mito-1-128 与其他八个不同：`KAT_KEM.c` 和 `KEM_AlgorithmInstance.c` 末尾多一个换行，`symmetric.h` 多一条 `#include "parameters.h"`（通过 `md5sum` 验证）。这三处差异均不改变代码，因此一次代码审查覆盖全部九个。`Optimized_Implementation/` 在全部九个实例中与 `Reference_Implementation/` 逐字节一致（`diff -rq`）。
 
-Agreements:
+一致之处：
 
-- All sampled parameter constants match the spec tables exactly: `PARAM_N`,
-  `PARAM_N1` (= N_out), `PARAM_N2` (= n_in), `PARAM_OMEGA`, `PARAM_OMEGA_R`,
-  `PARAM_OMEGA_E`, `PARAM_L = 2^ℓ`, for Mito1-128/256/512, Mito1-E-128 and
-  Mito2-E-128/256. `PARAM_K_BYTES = lambda/8` matches k ∈ {16,32,64}.
-- Sizes are derived from the parameters, not hard-wired
-  (`parameters.h:199-201`), and evaluate to exactly Table 3.8.
-- FO structure is present and correctly oriented (`mito_kem.c:111-157`):
-  `mito_pke_decrypt` → `hash_g` → re-encrypt → `vect_compare` over `u`, `v`, `salt`
-  → `result -= 1` yields the mask 0xFF (equal) / 0x00 (differ), and
-  `ss[i] = (ss[i] & result) ^ (Kbar[i] & ~result)`. `vect_compare`
-  (`vector.c:185-193`) returns strictly 0 or 1, so the OR-accumulated `result` is
-  always 0 or 1 and the `-1` mask trick is safe. Condition sense is correct
-  (not inverted).
-- `Kbar = hash_j(H_comp(ek), sigma, ct)` binds the whole ciphertext including the
-  salt (`symmetric.c:117-130`), as Algorithm 10 line 6 requires.
-- Randomness for `seed_kem`, `m` and `salt` comes only from the official DRNG via
-  `prng_get_bytes` → `get_random_number(&drng_algorithm, …)` (`symmetric.c:39-41`).
-- Encrypt/Decrypt arithmetic follows Algorithms 6/7 literally, including adding `e`
-  *before* `Trun` (`mito_pke.c:110-112`) and the weight-array split
-  `&PARAM_OMEGA[0]` for x / `&PARAM_OMEGA[4-PARAM_L]` for y (and the same for
-  r/t), which reproduces the spec's `(w_x, w_y)` and `(w_r, w_t)` ordering, and
-  degenerates correctly to `w_x = w_y = w1` when 2^ℓ = 4.
+- 所有抽查参数常量均与规范表完全一致：Mito1-128/256/512、Mito1-E-128 和 Mito2-E-128/256 的 `PARAM_N`、`PARAM_N1`（= N_out）、`PARAM_N2`（= n_in）、`PARAM_OMEGA`、`PARAM_OMEGA_R`、`PARAM_OMEGA_E`、`PARAM_L = 2^ℓ`。`PARAM_K_BYTES = lambda/8` 与 k ∈ {16,32,64} 一致。
+- 大小由参数推导，而非硬编码（`parameters.h:199-201`），求值与表 3.8 完全一致。
+- FO 结构存在且条件方向正确（`mito_kem.c:111-157`）：`mito_pke_decrypt` → `hash_g` → 重加密 → 对 `u`、`v`、`salt` 执行 `vect_compare` → `result -= 1` 产生 0xFF（相等）/ 0x00（不同）掩码，再执行 `ss[i] = (ss[i] & result) ^ (Kbar[i] & ~result)`。`vect_compare`（`vector.c:185-193`）严格返回 0 或 1，因此按位或累积的 `result` 始终为 0 或 1，`-1` 掩码技巧安全。条件方向正确，未反转。
+- `Kbar = hash_j(H_comp(ek), sigma, ct)` 绑定包括盐在内的整个密文（`symmetric.c:117-130`），符合算法 10 第 6 行。
+- `seed_kem`、`m` 和 `salt` 的随机性仅来自官方 DRNG，经 `prng_get_bytes` → `get_random_number(&drng_algorithm, …)` 获取（`symmetric.c:39-41`）。
+- 加密/解密算术直接遵循算法 6/7，包括在 `Trun` *之前*加 `e`（`mito_pke.c:110-112`），以及重量数组的分割：x 使用 `&PARAM_OMEGA[0]`，y 使用 `&PARAM_OMEGA[4-PARAM_L]`（r/t 同理），重现规范的 `(w_x, w_y)` 与 `(w_r, w_t)` 顺序，并在 2^ℓ = 4 时正确退化为 `w_x = w_y = w1`。
 
-Discrepancies:
+差异：
 
-- **(a) Deviation — the distance-informed erasure decoder (E = 1) is not
-  implemented.** `code.c:34-41` is:
-  `t = reed_muller_decode(tmp, pos, em); reed_solomon_decode(m, tmp);`
-  The erasure count `t` and the erasure positions `pos` are computed
-  (`reed_muller.c:242-248`, the `#else` branch that uses `PARAM_ALPHA`) and then
-  **discarded**. `reed_solomon_decode` (`reed_solomon.c`) is the plain HQC
-  errors-only Berlekamp–Massey decoder with the two-argument signature
-  `void reed_solomon_decode(uint64_t *msg, uint64_t *cdw)` — it has no erasure
-  input at all. Consequently the six instances whose spec parameter `E = 1`
-  (Mito1-E-128/256/512, Mito2-E-128/256/512) run errors-only decoding
-  (`2σ ≤ N_out − K_out`) while their parameters and their claimed DFRs
-  (2^−167.99 … 2^−547.37) are derived in spec §4.2.2 / Theorem 4.2.2 from the
-  erasure bound `2σ + t ≤ N_out − K_out`. The claimed DFR of all six E-instances is
-  therefore not the DFR of the shipped code, and the DFR is the assumption the
-  IND-CCA proof of the FO transform is conditioned on (spec §4.3.2). The same
-  holds in `Optimized_Implementation/`. The spec's `Decode(E, ·)` interface and the
-  parameter `E` have no counterpart anywhere in the source.
-- **(a) Deviation — σ is k bytes, not λ_seed bytes.** Spec Algorithm 8 line 5 and
-  Table 3.3 both say `σ ∈ B^{λ_seed}` = 64 bytes; `mito_kem.c:31,43` samples
-  `sigma[PARAM_K_BYTES]` = 16 bytes at λ = 128 (32 at 256, 64 at 512). The spec's
-  own size formula `|dk| = |ek| + 2λ_seed + k` (§3.4.2) implies the k-byte version,
-  so the specification is internally inconsistent and the code follows the size
-  formula. Effect: the implicit-rejection secret carries only λ bits of entropy —
-  adequate at the claimed level, but not what Algorithm 8 states.
-- **(b/c) The `m' = ⊥` branch of Algorithm 10 line 7 is unreachable.**
-  `mito_pke_decrypt` (`mito_pke.c:128-151`) unconditionally `return 0;` — the RS
-  decoder never reports failure. `crypto_kem_dec` seeds `result` from that return
-  value (`mito_kem.c:134`), so the term is always 0 and only the re-encryption
-  comparison drives rejection. This is behaviourally equivalent (a decoding failure
-  yields a wrong `m'` and hence `c' ≠ c`), but it means decoder-failure detection is
-  absent as an independent check.
-- **(c) Latent offset bug, currently harmless.** `crypto_kem_enc` takes
-  `theta = K_theta + SEED_BYTES` (`mito_kem.c:90`) whereas `crypto_kem_dec` takes
-  `theta_prime = K_theta_prime + SHARED_SECRET_BYTES` (`mito_kem.c:140`). The two
-  agree only because `SEED_BYTES == SHARED_SECRET_BYTES == 64` for every instance.
-- **(c) `prng_init()` is dead code.** `symmetric.c:23-30` would reseed the shared
-  `drng_algorithm` via `init_random_number()`, and the doc comments on
-  `crypto_kem_keypair`/`crypto_kem_enc` declare it a precondition
-  (`mito_kem.c:22,69`), but nothing in the submission calls it — the only
-  references are those comments and the prototype in `symmetric.h:15`. The KEM
-  therefore relies entirely on the harness/caller having seeded `drng_algorithm`.
-  Benign under the NGCC KAT harness (which seeds it), but a caller following the
-  doxygen would have to reach into an unused function, and the `main_mito.c`
-  it points at (`syscall(SYS_getrandom, …)`) is not in the submitted tree.
-- **(c) Domain separation is length-based only.** §3.1.2 claims the four hash roles
-  are "rigorously instantiated via domain separation". In `symmetric.c` there is no
-  domain tag: H_seed and H_gen are both `pseudohash(1024, …)` and H_comp and H_mask
-  are both `pseudohash(512, …)`; they are distinguished only by their fixed,
-  differing input lengths. (The 512/1024 split *is* separated inside `pseudohash`
-  itself, which prefixes `0x0200` vs `0x0400`.) No practical collision follows from
-  the fixed lengths, but the claim is stronger than the code.
-- **(c)** The re-encryption check compares `salt` against a copy of itself
-  (`mito_kem.c:143,150`), so that one term of the comparison is a no-op. Harmless:
-  the salt is already bound through `hash_g` and `hash_j`.
+- **(a) 偏差 — 未实现利用距离信息的擦除解码器（E = 1）。** `code.c:34-41` 为：`t = reed_muller_decode(tmp, pos, em); reed_solomon_decode(m, tmp);`。擦除数量 `t` 与擦除位置 `pos` 已被计算（`reed_muller.c:242-248`，使用 `PARAM_ALPHA` 的 `#else` 分支），然后被**丢弃**。`reed_solomon_decode`（`reed_solomon.c`）是普通 HQC 仅错误 Berlekamp–Massey 解码器，只有两个参数，签名为 `void reed_solomon_decode(uint64_t *msg, uint64_t *cdw)`，完全没有擦除输入。因此规范参数 `E = 1` 的六个实例（Mito1-E-128/256/512、Mito2-E-128/256/512）执行仅错误解码（`2σ ≤ N_out − K_out`），而其参数与声称的 DFR（2^−167.99 … 2^−547.37）在规范 §4.2.2 / 定理 4.2.2 中依据擦除界 `2σ + t ≤ N_out − K_out` 推导。因此全部六个 E 实例声称的 DFR 均不是随附代码的 DFR，而 DFR 正是 FO 变换 IND-CCA 证明所依赖的假设（规范 §4.3.2）。`Optimized_Implementation/` 同样如此。规范的 `Decode(E, ·)` 接口和参数 `E` 在源码任何位置均无对应实现。
+- **(a) 偏差 — σ 为 k 字节，而非 λ_seed 字节。** 规范算法 8 第 5 行和表 3.3 均要求 `σ ∈ B^{λ_seed}` = 64 字节；`mito_kem.c:31,43` 采样 `sigma[PARAM_K_BYTES]`，在 λ = 128 时为 16 字节（256 时为 32，512 时为 64）。规范自己的大小公式 `|dk| = |ek| + 2λ_seed + k`（§3.4.2）隐含 k 字节版本，因此规范内部不一致，代码遵循大小公式。影响：隐式拒绝秘密仅有 λ 位熵，足够达到声称级别，但与算法 8 描述不符。
+- **(b/c) 算法 10 第 7 行的 `m' = ⊥` 分支不可达。** `mito_pke_decrypt`（`mito_pke.c:128-151`）无条件 `return 0;`，RS 解码器从不报告失败。`crypto_kem_dec` 用该返回值初始化 `result`（`mito_kem.c:134`），因此这一项始终为 0，仅由重加密比较驱动拒绝。行为等价（解码失败产生错误的 `m'`，故 `c' ≠ c`），但没有独立的解码失败检测。
+- **(c) 潜在偏移错误，目前无害。** `crypto_kem_enc` 取 `theta = K_theta + SEED_BYTES`（`mito_kem.c:90`），而 `crypto_kem_dec` 取 `theta_prime = K_theta_prime + SHARED_SECRET_BYTES`（`mito_kem.c:140`）。两者一致仅因每个实例均满足 `SEED_BYTES == SHARED_SECRET_BYTES == 64`。
+- **(c) `prng_init()` 是未使用代码。** `symmetric.c:23-30` 本会通过 `init_random_number()` 重新为共用 `drng_algorithm` 设种子，`crypto_kem_keypair`/`crypto_kem_enc` 的文档注释将其声明为前置条件（`mito_kem.c:22,69`），但提交内容没有任何代码调用它；仅上述注释与 `symmetric.h:15` 的原型引用它。因此 KEM 完全依赖测试框架/调用者已为 `drng_algorithm` 设种子。在 NGCC KAT 框架下无害（框架会设种子），但遵循 doxygen 的调用者需调用未使用函数，且其指向的 `main_mito.c`（`syscall(SYS_getrandom, …)`）不在提交目录内。
+- **(c) 域分离仅基于长度。** §3.1.2 声称四种哈希角色“通过域分离严格实例化”。`symmetric.c` 没有域标签：H_seed 和 H_gen 均为 `pseudohash(1024, …)`，H_comp 和 H_mask 均为 `pseudohash(512, …)`；仅通过固定而不同的输入长度区分。（512/1024 的分离*确实*在 `pseudohash` 内部实现，分别添加 `0x0200` 和 `0x0400` 前缀。）固定长度不导致实际碰撞，但声明强于代码。
+- **(c)** 重加密检查将 `salt` 与其自身副本比较（`mito_kem.c:143,150`），因此该比较项不做有效检查。无害：盐已通过 `hash_g` 和 `hash_j` 绑定。
 
-Not verified: the ISD work factors, the DFR numbers themselves, and the Karatsuba
-`vect_mul` adic-product identities beyond the fact that they reproduce the KATs.
+未验证：ISD 工作因子、DFR 数值本身，以及 Karatsuba `vect_mul` adic 乘积恒等式除可重现 KAT 外的正确性。

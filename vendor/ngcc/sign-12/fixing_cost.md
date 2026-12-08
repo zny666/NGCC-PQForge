@@ -1,22 +1,24 @@
-No: both Critical findings are departures of the reference code from a sound specification, repaired by seeding key generation from the API generator and by passing the full 64-bit message length to the message hash, and neither changes a size or an operation count in any parameter set.
+# sign-12 修复成本
 
-Impact: none
-Scope: Function (small), code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：两项严重问题均为参考代码偏离正确规范，可通过 API 生成器为密钥生成播种，以及向消息哈希传入完整 64 位消息长度修复；任何参数集的大小和操作次数均不变。
 
-- sign-12-1: Publicly reproducible signing keys (Implementation, Confirmed)
-- sign-12-2: 32-bit message-length truncation enables long-message forgeries (Implementation, Confirmed)
+影响：无。范围：函数（小），代码。评估日期：2026-11-23。
 
-## Remediation
+## 纳入评估的攻击
 
-- **sign-12-1.** Root cause: `sig_keygen` builds a private generator and seeds it with 32 zero bytes unless a KAT helper has set a seed; it never reads the API generator. The costed repair is to take the key-generation seed from the initialized API generator and to drop the zero default, as the finding states. Scope: Single line, code. The specification samples k and x uniformly (Algorithm 19, physical p. 29) and names the NGCC drng as the randomness source of the reference code (Appendix A.2, physical p. 44); it stays as it is. Impact: none. The code skips no specified work: each key-generation attempt draws the same 2λ bits as before, and no key or signature changes. The report records no proposed fix. Not checked: the optimized tree, which is a separate code base.
-- **sign-12-2.** Root cause: signing and verification cast `m_len_bytes` to `unsigned` before the message hash, and `galas_hash_mu` takes an `unsigned` length. The costed repair is the reporter's first proposal: hash the whole message with its full length, by widening that one parameter and removing the two casts. The hash layer below already takes `size_t` lengths. Scope: Function, code. The specification absorbs pk and then the whole message M in Hmsg (Table 5, physical p. 13; Algorithm 21 line 3, physical p. 30) and stays as it is. Impact: none. For a message under 2^32 bytes the same bytes are hashed as before; above that the code hashes the bytes that the specification already requires. The reporter's alternative, rejecting lengths that the code cannot process, is not costed, because it would not keep the required message range of 2^63 bits. Not checked: the reference hash layer copies the whole message into one buffer before hashing, and its behaviour on very long messages was not examined; the optimized implementation was not assessed.
+- sign-12-1：可公开复现的签名密钥（实现，已确认）
+- sign-12-2：32 位消息长度截断允许长消息伪造（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 9 (physical p. 32) gives public keys of 40 to 128 bytes and signatures of 4,812 to 59,416 bytes. The formula of Section 3.1.3 (physical p. 8), (τ − 1)ℓ̂ + (λ + B) + ℓ + 2λ + (2τ + Topen)λ + λ + 160 + 32 bits with ℓ = 5λ/2, ℓ̂ = ℓ + 3λ + 16 and B = 16, reproduces all eight signature sizes; for Galas-160S, 13·896 + 176 + 400 + 320 + 160·160 + 160 + 160 + 32 = 38,496 bits = 4,812 bytes. Neither repair changes a term.
-- Table 9 gives secret keys of λ/8 bytes (sk = k). The reference library stores x ∥ k, 2λ/8 bytes (`ngcc/SIG_AlgorithmInstance.c:95-97`). The secret key is not transmitted and neither repair touches it.
-- sign-12-1, source under `sign-12/Implementations/Reference_Implementation/Galas-160F/`: `ngcc/SIG_AlgorithmInstance.c:69-73` (zero default seed and private generator), `:81-82` (the two draws per attempt), `ngcc/KAT_SIG.c:116` (the test harness seeds `drng_algorithm`, which key generation does not use).
-- sign-12-2, same tree: `ngcc/SIG_AlgorithmInstance.c:291,413` (the casts), `galas/sign_helpers.c:8-15` (`unsigned msg_len`), `galas/random_oracle.h:42` and `galas/xof.h:59` (`size_t` lengths below), `galas/xof.c:33-38` (the message is buffered whole). `SIG_AlgorithmInstance.c` and `sign_helpers.c` are byte-identical in the eight reference trees.
+- **sign-12-1。** 根因：`sig_keygen` 构建私有生成器，除非 KAT 辅助函数设置种子，否则用 32 个零字节播种，从不读取 API 生成器。评估修复按问题描述，从已初始化 API 生成器获取密钥生成种子并取消默认零值。范围：单行代码。规范均匀采样 k 和 x（算法 19，PDF 第 29 页），并规定参考代码的随机源为 NGCC drng（附录 A.2，PDF 第 44 页），规范不变。影响：无。代码未遗漏规范工作：每次密钥生成尝试仍提取相同 2λ 位，密钥或签名大小不变。报告未记录修复提议。未检查：独立代码库的优化目录。
+- **sign-12-2。** 根因：签名和验证在消息哈希前将 `m_len_bytes` 转为 `unsigned`，`galas_hash_mu` 接受 `unsigned` 长度。评估修复为报告方第一项提议：加宽这一个参数并移除两处转换，以完整长度哈希全部消息。底层哈希已经接受 `size_t` 长度。范围：函数，代码。规范在 Hmsg 中先吸收 pk 再吸收完整消息 M（表 5，PDF 第 13 页；算法 21 第 3 行，PDF 第 30 页），保持不变。影响：无。消息不足 2^32 字节时，与原来哈希相同字节；超过时，代码哈希规范已经要求的字节。报告方另一方案为拒绝代码无法处理的长度，因无法保留要求的 2^63 位消息范围而不计成本。未检查：参考哈希层在哈希前将全部消息复制至一个缓冲区，未检查超长消息行为；未评估优化实现。
+
+## 证据
+
+- 基准：表 9（PDF 第 32 页）给出公钥 40 至 128 字节，签名 4,812 至 59,416 字节。第 3.1.3 节公式（PDF 第 8 页），(τ − 1)ℓ̂ + (λ + B) + ℓ + 2λ + (2τ + Topen)λ + λ + 160 + 32 位，其中 ℓ = 5λ/2、ℓ̂ = ℓ + 3λ + 16、B = 16，复现全部八个签名大小；Galas-160S 为 13·896 + 176 + 400 + 320 + 160·160 + 160 + 160 + 32 = 38,496 位 = 4,812 字节。两项修复均不改变公式项。
+- 表 9 给出私钥 λ/8 字节（sk = k）。参考库存储 x ∥ k，为 2λ/8 字节（`ngcc/SIG_AlgorithmInstance.c:95-97`）。私钥不传输，两项修复均不改动私钥。
+- sign-12-1，来源，位于 `sign-12/Implementations/Reference_Implementation/Galas-160F/`：`ngcc/SIG_AlgorithmInstance.c:69-73`（默认零种子及私有生成器）、`:81-82`（每次尝试两次提取）、`ngcc/KAT_SIG.c:116`（测试框架为 `drng_algorithm` 播种，密钥生成却不使用它）。
+- sign-12-2，同目录：`ngcc/SIG_AlgorithmInstance.c:291,413`（转换）、`galas/sign_helpers.c:8-15`（`unsigned msg_len`）、`galas/random_oracle.h:42` 和 `galas/xof.h:59`（底层 `size_t` 长度）、`galas/xof.c:33-38`（整体缓冲消息）。八个参考目录中的 `SIG_AlgorithmInstance.c` 和 `sign_helpers.c` 字节完全一致。

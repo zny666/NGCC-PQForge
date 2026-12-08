@@ -1,23 +1,27 @@
-No: the one Critical finding (kem-31-2) is repaired by comparing and hashing the received ciphertext bytes in decapsulation, as Algorithm 15 specifies, which changes no size and adds no work in NGCC-1, NGCC-2 or NGCC-3.
+# 修复成本
 
-Impact: none
-Scope: Function (small), code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：唯一严重级问题（kem-31-2）可按算法 15 在解封装中比较并哈希收到的密文字节修复，不改变 NGCC-1、NGCC-2 或 NGCC-3 的大小，也不增加工作量。
 
-- kem-31-2: Non-canonical field encodings make ciphertexts malleable without changing the key (Implementation, Confirmed)
+影响：无
+范围：函数（小），代码
+评估日期：2026-11-23
 
-## Remediation
+## 已考虑的攻击
 
-- **kem-31-2.** Decapsulation decodes the ciphertext and then compares and hashes a fresh encoding of the decoded object (`KEM_AlgorithmInstance.c:245,252`, through `compare_ct_for_kdf` at `:612–633` and `derive_ss_from_m_and_ct` at `:588–605`). Byte strings that decode to the same object, such as `x + p` for a field element `x` or a changed unread byte of an NGCC-1 slot, are therefore treated alike. The costed repair makes the code follow Algorithm 15 (physical p. 39): compare the received byte string with the encoding of the re-encryption (line 7), and hash the received bytes in the valid and the rejection key (lines 4, 8 and 10). A non-canonical string then differs from the re-encryption and takes the rejection path. Rejecting field elements of `p` or more and nonzero unread bytes in the parser is an alternative of the same scope. Scope: Function, code. The specification stays as it is, because Algorithm 15 already compares and hashes the received `ct`; the report notes that it defines no parser for malformed encodings, and this repair needs none. Impact: none. The ciphertext keeps its length. The received string and its re-encoding have the same length (`KEM_AlgorithmInstance.c:39–40`), so the same number of bytes is compared and hashed, and two of the three encoding calls are no longer needed. The code skipped no specified work in this step.
+- kem-31-2：非规范域编码使密文可塑而不改变密钥（实现问题，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline sizes, Table 7.1 (physical p. 57), compressed variant: public key 405 / 595 / 1201 bytes and ciphertext 602 / 882 / 1746 bytes for NGCC-1 / -2 / -3. Only the compressed variant is built.
-- Control: the source's ciphertext length is 4 field elements of F_p^2, 2 scalars of ⌈a/8⌉ bytes, 4 hints of 4 bytes and the masked message (`pike_compressed.h:26–31`). With slot lengths 64 / 96 / 192 (physical p. 53), a = 162 / 260 / 514 (physical p. 68; `precomp/ref/NGCC_*/include/ec_params.h:6`) and message lengths 32 / 32 / 64 (`pike_compressed.h:19–21`; `pikex_compressed/NGCC_3/CMakeLists.txt:15`): 512 + 42 + 16 + 32 = 602, 768 + 66 + 16 + 32 = 882 and 1536 + 130 + 16 + 64 = 1746. These match Table 7.1.
-- The built public key is shorter than stated, 389 / 592 / 1198 bytes, and the built secret key is 472 / 734 / 1497 against the stated 488 / 737 / 1500 (headers of the locally generated `kem-31/kat/KAT_KEM_NGCC-*.txt`; also recorded in `pseudocode.md`). The repair touches neither.
-- Work: Table 7.2 (physical p. 58) gives compressed decapsulation as 98.02 / 360.88 / 2845.02 million cycles. The changed step compares and hashes one ciphertext of at most 1,746 bytes.
-- Specification steps: Algorithm 15 (physical p. 39); the description of `Hct` as binding the full ciphertext (§3.3.1, physical p. 38); reduced field-element serialization (Appendix B.1, physical p. 81); the 64-byte slot for a 60-byte element at NGCC-1 (physical p. 53).
-- Source paths are under `Implementations/Implementations/src/`: `ngcc/common/KEM_AlgorithmInstance.c` and `pike/ref/pikex_compressed/include/pike_compressed.h`. The optimized tree has the same two routines (`Implementations/Optimized_Implementation/src/ngcc/common/KEM_AlgorithmInstance.c:588–635`).
-- Not checked: nothing was built or run. The KEM wrapper also departs from Algorithms 13 to 15 in other ways that `pseudocode.md` records (no `Hpk`, one XOF call in place of `Hct` and `KDF`). They are not part of this finding and were not costed; the specified calls would hash a public key and a ciphertext of at most a few kilobytes, beside operations of 61 million cycles and more (Table 7.2).
+- **kem-31-2。** 解封装解码密文后，比较并哈希解码对象的新编码（`KEM_AlgorithmInstance.c:245,252`，经 `:612–633` 的 `compare_ct_for_kdf` 和 `:588–605` 的 `derive_ss_from_m_and_ct`）。因此解码到同一对象的字节串，如域元素 `x` 的 `x + p` 或改变 NGCC-1 槽中未读字节，会被同等对待。所核算修复使代码遵循算法 15（物理第 39 页）：将收到字节串与重加密编码比较（第 7 行），并在有效与拒绝密钥中哈希收到字节（第 4、8、10 行）。非规范串随后与重加密不同，走拒绝路径。解析器拒绝不小于 `p` 的域元素与非零未读字节，是相同范围的替代方案。范围：函数，代码。规范保持不变，因为算法 15 已比较并哈希收到的 `ct`；报告指出其未定义畸形编码解析器，此修复不需要。影响：无。密文长度不变。收到字符串与重新编码长度相同（`KEM_AlgorithmInstance.c:39–40`），因此比较与哈希字节数相同，三个编码调用中两次不再需要。代码在此步骤没有省略规范工作。
+
+## 证据
+
+- 基准大小，表 7.1（物理第 57 页），压缩变体：NGCC-1 / -2 / -3 公钥 405 / 595 / 1201 字节，密文 602 / 882 / 1746 字节。仅构建压缩变体。
+- 对照：源码密文长度为 F_p^2 的 4 个域元素、2 个 ⌈a/8⌉ 字节标量、4 个 4 字节提示和掩蔽消息（`pike_compressed.h:26–31`）。槽长为 64 / 96 / 192（物理第 53 页），a = 162 / 260 / 514（物理第 68 页；`precomp/ref/NGCC_*/include/ec_params.h:6`），消息长 32 / 32 / 64（`pike_compressed.h:19–21`；`pikex_compressed/NGCC_3/CMakeLists.txt:15`），因此 512 + 42 + 16 + 32 = 602，768 + 66 + 16 + 32 = 882，1536 + 130 + 16 + 64 = 1746，与表 7.1 一致。
+- 构建公钥比声称更短，为 389 / 592 / 1198 字节；构建私钥为 472 / 734 / 1497，而声称 488 / 737 / 1500（本地生成的 `kem-31/kat/KAT_KEM_NGCC-*.txt` 头部，亦记录于 `pseudocode.md`）。修复不涉及两者。
+- 工作量：表 7.2（物理第 58 页）给出压缩解封装 98.02 / 360.88 / 2845.02 百万周期。改变的步骤比较并哈希一个至多 1,746 字节的密文。
+- 规范步骤：算法 15（物理第 39 页）；将 `Hct` 描述为绑定完整密文（§3.3.1，物理第 38 页）；约简域元素序列化（附录 B.1，物理第 81 页）；NGCC-1 的 60 字节元素使用 64 字节槽（物理第 53 页）。
+- 源码路径位于 `Implementations/Implementations/src/`：`ngcc/common/KEM_AlgorithmInstance.c`、`pike/ref/pikex_compressed/include/pike_compressed.h`。优化目录有相同两个例程（`Implementations/Optimized_Implementation/src/ngcc/common/KEM_AlgorithmInstance.c:588–635`）。
+- 未检查：未构建或运行。KEM 包装层还有其他偏离算法 13 至 15 的方式，已记录于 `pseudocode.md`（没有 `Hpk`，用一次 XOF 调用替代 `Hct` 与 `KDF`）。它们不是此问题的一部分，未核算；规范调用仅哈希至多几 KB 的公钥与密文，相比至少 61 百万周期的操作较小（表 7.2）。

@@ -1,7 +1,9 @@
-# Constant-time review: MAMBA-Frost
+# 常数时间审查：MAMBA-Frost
 
-The packed private matrix/vector `S`, recovered message, rejection key material, and shared secret are secret. The public key, ciphertext, salt, and dimensions are public. This traces the MAMBA-Frost-128 reference source. The Reference and Optimized trees ship the same `kem.c` for all ten parameter sets, apart from the banner comment in four Frost-CC copies; optimized builds remain unreviewed.
+[English](constant_time-en.md)
 
-`Frost/src/kem.c:444-503` loads the private `S` and sign-extends every coefficient. At line 493 a C `if` tests the sign bit of each private coefficient before the main matrix multiplication; if compiled as a branch, its trace directly reveals the sign pattern of `S`. The subsequent error returns at lines 503-505, 545-547, 552-554 and 562-564 fire only when `malloc` fails in the dither helpers (`kem.c:157-161,188-192`; `frost_expand_dither_local` always returns 0), so they do not depend on secret data. The rounding helpers (`kem.c:126-138`) use only shifts, masks and additions; `kem.c` has no runtime `/` or `%`.
+打包的私有矩阵/向量 `S`、恢复的消息、拒绝密钥材料及共享秘密属于秘密。公钥、密文、盐及维度属于公开信息。此处跟踪 MAMBA-Frost-128 参考源码。十个参数集的 Reference 和 Optimized 源码树均附带相同的 `kem.c`，仅四个 Frost-CC 副本的横幅注释不同；优化构建仍未审查。
 
-Status: the secret-bit branch survives compilation in the reference build. gcc 15.2.0 with the reference Makefile's `-std=c99 -O2` compiles the line-493 test to `test $0x4,%dl; je` in `crypto_kem_dec_Frost128`. No timing or trace measurement has been made.
+`Frost/src/kem.c:444-503` 加载私有 `S`，对每个系数进行符号扩展。第 493 行在主要矩阵乘法前用 C `if` 测试每个私有系数的符号位；若编译为分支，其轨迹直接揭示 `S` 的符号模式。随后第 503-505、545-547、552-554、562-564 行的错误返回仅在抖动辅助函数的 `malloc` 失败时触发（`kem.c:157-161,188-192`；`frost_expand_dither_local` 总返回 0），因此不依赖秘密数据。舍入辅助函数（`kem.c:126-138`）仅使用移位、掩码及加法；`kem.c` 没有运行时 `/` 或 `%`。
+
+状态：参考构建编译后保留秘密位分支。gcc 15.2.0 使用参考 Makefile 的 `-std=c99 -O2`，将第 493 行测试编译为 `crypto_kem_dec_Frost128` 中的 `test $0x4,%dl; je`。未做计时或轨迹测量。

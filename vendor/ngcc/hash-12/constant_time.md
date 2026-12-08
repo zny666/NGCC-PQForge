@@ -1,10 +1,11 @@
-# Constant-time audit — hash-12
+# 常数时间审计：hash-12
 
-Scope: archived reference implementation, fixed digest parameters and fixed message length. Message contents and intermediate state are secret; length-dependent block count is documented but not treated as a candidate-specific vulnerability. Alternate optimized implementations and microarchitectural measurements remain outside this pass.
+[English](constant_time-en.md)
 
-Reference entry: `Iphe/Implementations/Reference_Implementation/Iphe-1024/CryptHash_AlgorithmInstance.c:136`.
+范围：已归档的参考实现，固定摘要参数和固定消息长度。消息内容与中间状态视为秘密；依赖长度的分组数量已记录，但不作为候选特有漏洞。本轮不包含其他优化实现及微架构测量。
 
-An earlier fixed-length source pass of the permutation found no direct secret-dependent branch, table index, or variable-latency divide/remainder. It missed the final-block loader: `load_final_word` (`CryptHash_AlgorithmInstance.c:110-126`) branches on each message bit of the final block in all three trees, and the effect is measurable (instruction count exactly a constant plus 3 per message 1-bit at GCC `-O2`; timing differences of up to 64 standard deviations). Finding: hash-12-2 (Medium). Public-parameter and message-length dispatch remains; this is a static review, not a proof of constant time across compilers or architectures.
+参考入口：`Iphe/Implementations/Reference_Implementation/Iphe-1024/CryptHash_AlgorithmInstance.c:136`。
 
-Status: measured issue (hash-12-2). See the cited source lines; do not infer a full key-recovery or forgery attack from this result alone.
+此前对置换的固定长度源码检查未发现直接依赖秘密的分支、表索引或可变延迟的除法/取余，但漏掉了末块加载器：所有三个实现目录中的 `load_final_word`（`CryptHash_AlgorithmInstance.c:110-126`）都根据末块的每个消息比特分支，且影响可实测（GCC `-O2` 下，指令数严格等于一个常数加上消息中每个值为 1 的比特所对应的 3 条指令；计时差异最高达 64 个标准差）。问题：hash-12-2（中等）。仍有基于公开参数和消息长度的分派；此为静态审查，不能证明跨编译器或架构的常数时间性质。
 
+状态：已实测的问题（hash-12-2）。参见所引源码行；仅凭这一结果不能推断完整的密钥恢复或伪造攻击。

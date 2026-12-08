@@ -1,5 +1,7 @@
 # hash-22 Pavelor — RVA23（K3 实测）硬件 AES 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。Pavelor 哈希核心 paff 置换：20 块状态 × 24 轮，每轮 19 次 AES 单轮（`aesenc`）+ 块 7 注入轮常数。
 
 ## 内核（asm/pavelor.S）

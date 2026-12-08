@@ -1,29 +1,33 @@
-No: a stated limit of 2^64 encapsulations per public key repairs kem-32-2 and drawing QCTM512's randomness from the platform generator repairs kem-32-3, with no change to a transmitted object or an operation count; the Lead kem-32-5 is not counted, and if it held the repair would be a change of construction with no bounded cost.
+# 修复成本
 
-Impact: none
-Scope: Function (small), specification and code
-With leads: Yes; not bounded; Construction (large), specification and code
-Assessed: 2026-11-24
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：声明每个公钥最多封装 2^64 次即可修复 kem-32-2，改用平台生成器提供 QCTM512 的随机性即可修复 kem-32-3；传输对象和操作次数均不变。线索 kem-32-5 不计入结论；若其成立，则需要改变构造，且成本没有界限。
 
-- kem-32-2: Same-key multi-instance decoding misses QCTM-128 and -256 targets (Design, Confirmed)
-- kem-32-3: The bundled RNG limits QCTM-512 key-generation and encapsulation randomness to 384 bits (Implementation, Confirmed)
-- kem-32-5: Reported structural key recovery for QCTM256 and QCTM512 (Design, Lead)
+影响：无
+范围：函数（小），规范和代码
+计入线索：是；无界；构造（大），规范和代码
+评估日期：2026-11-24
 
-## Remediation
+## 已考虑的攻击
 
-- **kem-32-2.** Root cause: every encapsulation under one public key adds 19 rotated decoding targets to one same-code search. The costed repair is a stated limit of 2^64 encapsulations per public key. At that limit the finding's estimator gives 2^133.452 for QCTM128, 2^260.726 for QCTM256 and 2^531.965 for QCTM512, all above target. Reuse of one key across calls (§7.4, physical p. 21) and the security notion are kept. Scope: Single line, specification. Impact: none. Proposed fix (QCTM team, 2026-10-08, read on 2026-11-24, not evaluated): code lengths 10,545 for QCTM128 and 19,551 for QCTM256, with m = 18, ℓ = 19, t0, the error weights and the field polynomials unchanged and QCTM512 unchanged. Since t = ℓ·t0 (physical p. 5), t is unchanged, and the specification's size formula gives public keys of 184,077 bytes (+9.6%) and 629,204 bytes (+5.6%) (count); the ciphertexts do not change. The limit is the cheaper repair, so the answer is taken from it; the proposal's public keys also stay under 10%. Alternative without a limit: the smallest lengths that reach the targets at 2^80 ciphertexts with t unchanged are n = 10,108 and n = 19,133, which is public key +0.8% and +1.4% (estimate). These values are costing aids, not proposed parameters. Not checked: speed at the longer lengths, where key generation and decoding work on n columns; the structural estimates of the report at other lengths. The post says that both implementations were updated, but links no package or code, and gives no timings.
-- **kem-32-3.** Root cause: QCTM512 takes its 512-bit key-generation seed and its sampler bits from a bundled AES-256 CTR generator whose whole state is 384 bits and which the API adapter seeds with 48 bytes. The costed repair makes `randombytes` return bytes of the platform generator `get_random_number`, which the adapter already calls, and drops the 48-byte bridge. Scope: Function, code. The specification already asks for a uniform λ = 512-bit seed and uniform sampler bits (physical pp. 5, 12, 13) and stays as it is. Impact: none. The same number of bytes is drawn in the same calls: 64 bytes per key-generation attempt and 9,054 bytes per sampler attempt. Generator state is in no transmitted object. No object has to widen: the seed is already 64 bytes, the encapsulated error of weight 503 in 38,000 positions has about 3,853 bits (log2 C(38000, 503)), and the shared key is 64 bytes. The cost per byte of the platform generator was not measured; calls and bytes are counted as for an ideal generator. Keeping a self-contained generator means replacing `rng.c` by one with at least 512 bits of state, a Sub-algorithm change in code with the same byte counts. The report records no proposed fix, and the team's 2026-10-08 post covers only kem-32-1 and kem-32-2. Not checked: the optimized tree line by line.
-- **kem-32-5.** Lead; it does not decide the answer. Root cause as reported: folding the public code over its order-19 orbits leaves an ordinary Goppa code of degree t/19 (27 and 53), for which the reporter estimates key recovery at 2^141.3 and 2^142.0 bit operations. The two estimates differ by 0.7 bits while the degree doubles, so no parameter model is available that would bring this attack to 256 or 512 bits within the submitted shape. The orbits that give the quotient are also what compresses the public key (physical p. 6), so a repair has to change the key mechanism or the twist. Scope: Construction, specification and code. Impact: not bounded. The report records no proposed fix. The Lead's open steps were not assessed.
+- kem-32-2：同密钥多实例译码未达到 QCTM-128 和 -256 的目标（设计，已确认）
+- kem-32-3：随附 RNG 将 QCTM-512 密钥生成和封装的随机性限制为 384 位（实现，已确认）
+- kem-32-5：报告称 QCTM256 和 QCTM512 存在结构性密钥恢复攻击（设计，线索）
 
-## Evidence
+## 修复措施
 
-- Baseline: §8.2 (physical p. 22) gives public keys of 167,987 / 595,662 / 2,374,727 bytes and ciphertexts of 640 / 1,153 / 2,264 bytes. Parameters (physical p. 6): m = 18, ℓ = 19; (n, t, w) = (10070, 285, 142), (19000, 513, 256), (38000, 1007, 503).
-- Control, formula of §3.3 (physical p. 6): u = m(t − 1) + 1, r0 = u mod ℓ, pkbits = ((u − r0)/ℓ + r0)(n − u + r0), ct = ⌈u/8⌉. QCTM128: u = 5113, r0 = 2, 271 × 4959 = 1,343,889 bits = 167,987 bytes. QCTM256: u = 9217, r0 = 2, 487 × 9785 = 4,765,295 bits = 595,662 bytes. QCTM512: u = 18109, r0 = 2, 955 × 19893 = 18,997,815 bits = 2,374,727 bytes. Ciphertexts ⌈5113/8⌉ = 640, ⌈9217/8⌉ = 1,153, ⌈18109/8⌉ = 2,264. All match §8.2 and the public-key assertions of the reference code (`QCTM128/sizes.h:70`, `QCTM256/sizes.h:82`, `QCTM512/sizes.h:82`). §3.2 (physical p. 6) states other public-key sizes, 167,919 / 595,541 / 2,374,489 bytes, which are the same row counts times n − u columns; §8.2 is used.
-- kem-32-2, estimator: the pinned `dsDOOM` loaded by `kem-32/reproduce_multi_instance.py`, with the witness's inputs (length n, dimension n − u + 1, weight w, 19·2^s targets). It needs numpy and scipy; the default `python3` here lacks scipy, so an interpreter that has both was used. Command, for the first figure: `python3 -B -c "import sys; sys.path.insert(0,'kem-32'); import reproduce_multi_instance as w; print(w.load_estimator()(10070, 4958, 142, 19 << 64)[:2])"`.
+- **kem-32-2。** 根因：同一公钥下每次封装都会向同一码的搜索增加 19 个旋转译码目标。成本评估采用的修复是声明每个公钥最多封装 2^64 次。在此上限下，发现报告的估算器给出 QCTM128 为 2^133.452、QCTM256 为 2^260.726、QCTM512 为 2^531.965，均高于目标。保留跨调用复用密钥（§7.4，物理页码 21）和安全定义。范围：单行，规范。影响：无。拟议修复（QCTM 团队，2026-10-08，读取于 2026-11-24，未评估）：QCTM128 码长为 10,545，QCTM256 码长为 19,551；m = 18、ℓ = 19、t0、错误重量和域多项式不变，QCTM512 不变。由于 t = ℓ·t0（物理页码 5），t 不变；按规范的大小公式，公钥为 184,077 字节（+9.6%）和 629,204 字节（+5.6%）（计数）；密文不变。封装次数上限的修复更便宜，因此结论采用它；提案的公钥增长也低于 10%。无次数上限的替代方案：在 2^80 个密文、t 不变时达到目标的最小码长为 n = 10,108 和 n = 19,133，公钥增长 +0.8% 和 +1.4%（估算）。这些数值用于成本分析，不是拟议参数。未检查：更长码长下的速度，此时密钥生成和译码处理 n 列；报告在其他码长下的结构性估算。帖子称两种实现都已更新，但没有链接软件包或代码，也未给出耗时。
+- **kem-32-3。** 根因：QCTM512 的 512 位密钥生成种子和采样位来自随附的 AES-256 CTR 生成器，其完整状态为 384 位，API 适配器用 48 字节为它播种。成本评估采用的修复使 `randombytes` 返回平台生成器 `get_random_number` 的字节；适配器已经调用该生成器，并移除 48 字节桥接。范围：函数，代码。规范已经要求均匀的 λ = 512 位种子和均匀采样位（物理页码 5、12、13），保持不变。影响：无。同样的调用读取同样数量的字节：每次密钥生成尝试 64 字节，每次采样尝试 9,054 字节。生成器状态不进入任何传输对象。无需扩大对象：种子已有 64 字节，在 38,000 个位置上重量为 503 的封装错误约有 3,853 位（log2 C(38000, 503)），共享密钥为 64 字节。未测量平台生成器的每字节成本；调用和字节数按理想生成器计数。若保留自包含生成器，则需将 `rng.c` 替换为状态至少 512 位的生成器，这是代码中的子算法变更，字节数相同。报告未记录拟议修复，团队 2026-10-08 的帖子只覆盖 kem-32-1 和 kem-32-2。未检查：逐行核对优化实现目录。
+- **kem-32-5。** 线索，不决定结论。报告所述根因：沿公开码的 19 阶轨道折叠后，得到次数为 t/19（27 和 53）的普通 Goppa 码；报告者估计密钥恢复需 2^141.3 和 2^142.0 次位操作。次数翻倍时两项估计只差 0.7 位，因此目前没有参数模型能够在提交的结构内将该攻击提高到 256 或 512 位。形成商码的轨道也用于压缩公钥（物理页码 6），因此修复必须改变密钥机制或扭曲方式。范围：构造，规范和代码。影响：无界。报告未记录拟议修复。未评估此线索尚待完成的步骤。
 
-  | inputs (n, dimension, w) | ciphertexts | time | memory |
+## 证据
+
+- 基线：§8.2（物理页码 22）给出的公钥为 167,987 / 595,662 / 2,374,727 字节，密文为 640 / 1,153 / 2,264 字节。参数（物理页码 6）：m = 18，ℓ = 19；(n, t, w) = (10070, 285, 142)、(19000, 513, 256)、(38000, 1007, 503)。
+- 核对，§3.3 的公式（物理页码 6）：u = m(t − 1) + 1，r0 = u mod ℓ，pkbits = ((u − r0)/ℓ + r0)(n − u + r0)，ct = ⌈u/8⌉。QCTM128：u = 5113，r0 = 2，271 × 4959 = 1,343,889 位 = 167,987 字节。QCTM256：u = 9217，r0 = 2，487 × 9785 = 4,765,295 位 = 595,662 字节。QCTM512：u = 18109，r0 = 2，955 × 19893 = 18,997,815 位 = 2,374,727 字节。密文 ⌈5113/8⌉ = 640、⌈9217/8⌉ = 1,153、⌈18109/8⌉ = 2,264。均符合 §8.2 和参考代码的公钥断言（`QCTM128/sizes.h:70`、`QCTM256/sizes.h:82`、`QCTM512/sizes.h:82`）。§3.2（物理页码 6）给出另一组公钥大小 167,919 / 595,541 / 2,374,489 字节，使用相同行数乘以 n − u 列；这里采用 §8.2。
+- kem-32-2，估算器：`kem-32/reproduce_multi_instance.py` 加载的固定版本 `dsDOOM`，使用见证程序的输入（码长 n、维数 n − u + 1、重量 w、19·2^s 个目标）。它需要 numpy 和 scipy；这里默认的 `python3` 缺少 scipy，因此使用同时装有二者的解释器。第一个数值的命令：`python3 -B -c "import sys; sys.path.insert(0,'kem-32'); import reproduce_multi_instance as w; print(w.load_estimator()(10070, 4958, 142, 19 << 64)[:2])"`。
+
+  | 输入 (n, 维数, w) | 密文数 | 时间 | 内存 |
   |---|---|---|---|
   | 10070, 4958, 142 | 2^64 | 2^133.452 | 2^80.994 |
   | 19000, 9784, 256 | 2^64 | 2^260.726 | 2^85.007 |
@@ -37,6 +41,6 @@ Assessed: 2026-11-24
   | 10545, 5433, 142 | 2^80 | 2^136.294 | 2^96.593 |
   | 19551, 10335, 256 | 2^80 | 2^264.170 | 2^98.196 |
 
-- Proposal: the [team's 2026-10-08 post](https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/S4LPBREM3EYTVIOGUDFFMHIM2UCD2VXG/), read on 2026-11-24 through the forum API, gives n = 10,545 and 19,551 (both multiples of ℓ = 19), keeps m, ℓ, t0, the error weights and the field polynomials, and states 2^136.294, 2^264.170 and, for the unchanged QCTM512, 2^524.342 bit operations under the report's estimator at 2^80 sessions. The last two rows use the submitted t and reproduce the first two. The thread holds no later team post. Sizes: 271 × (10545 − 5113 + 2) = 1,472,614 bits = 184,077 bytes, +16,090 bytes = +9.58%; 487 × (19551 − 9217 + 2) = 5,033,632 bits = 629,204 bytes, +33,542 bytes = +5.63%. The ciphertext ⌈u/8⌉ does not depend on n.
-- Alternative: n moves in steps of ℓ = 19 with n ≤ 2^18 (physical p. 5). 10108 = 19 × 532 and 19133 = 19 × 1007 are the first lengths at or above target in the table. Sizes: 271 × 4997 = 1,354,187 bits = 169,274 bytes, +0.77%; 487 × 9918 = 4,830,066 bits = 603,759 bytes, +1.36%.
-- kem-32-3, source under `kem-32/Implementations/Reference_Implementation/QCTM512/`: `rng.h:19–23` (32-byte Key and 16-byte V); `rng.c:113–130` (48 bytes of seed material); `rng.c:132–163` (`randombytes`); `KEM_AlgorithmInstance.c:18–29` (48 bytes from `get_random_number`); `seeded_keygen.h:8` and `kem.c:580` (64-byte seed); `m2e.c:61` with `sizes.h:38–45` (18 × 8 × 503 = 72,432 bits = 9,054 bytes per attempt). Specification: λ = 512 for QCTM512 (physical p. 5); Algorithm 8 step 1 (physical p. 13); Algorithm 5 step 3 (physical p. 12); 64-byte shared key (§8.2, physical p. 22).
+- 提案：[团队 2026-10-08 的帖子](https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/S4LPBREM3EYTVIOGUDFFMHIM2UCD2VXG/)，于 2026-11-24 通过论坛 API 读取，给出 n = 10,545 和 19,551（均为 ℓ = 19 的倍数），保留 m、ℓ、t0、错误重量和域多项式，并在报告估算器的 2^80 会话条件下给出 2^136.294、2^264.170，以及未变更的 QCTM512 的 2^524.342 次位操作。最后两行使用提交的 t，复现前两项结果。帖子中没有后续团队回复。大小：271 × (10545 − 5113 + 2) = 1,472,614 位 = 184,077 字节，+16,090 字节 = +9.58%；487 × (19551 − 9217 + 2) = 5,033,632 位 = 629,204 字节，+33,542 字节 = +5.63%。密文 ⌈u/8⌉ 不依赖 n。
+- 替代方案：n 以 ℓ = 19 为步长变化，且 n ≤ 2^18（物理页码 5）。10108 = 19 × 532 和 19133 = 19 × 1007 是表中首次达到或超过目标的码长。大小：271 × 4997 = 1,354,187 位 = 169,274 字节，+0.77%；487 × 9918 = 4,830,066 位 = 603,759 字节，+1.36%。
+- kem-32-3，`kem-32/Implementations/Reference_Implementation/QCTM512/` 下的源码：`rng.h:19–23`（32 字节 Key 和 16 字节 V）；`rng.c:113–130`（48 字节种子材料）；`rng.c:132–163`（`randombytes`）；`KEM_AlgorithmInstance.c:18–29`（从 `get_random_number` 取得 48 字节）；`seeded_keygen.h:8` 和 `kem.c:580`（64 字节种子）；`m2e.c:61` 及 `sizes.h:38–45`（每次尝试 18 × 8 × 503 = 72,432 位 = 9,054 字节）。规范：QCTM512 的 λ = 512（物理页码 5）；算法 8 第 1 步（物理页码 13）；算法 5 第 3 步（物理页码 12）；64 字节共享密钥（§8.2，物理页码 22）。

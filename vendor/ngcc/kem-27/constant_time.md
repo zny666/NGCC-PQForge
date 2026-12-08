@@ -1,16 +1,18 @@
-# Constant-time review — kem-27 NTRE
+# 常量时间审查 — kem-27 NTRE
 
-Scope: representative reference instance `Implementations/Reference_Implementation/NTRE-256/KEM_AlgorithmInstance.c`; other levels, optimized copies and compiled machine code are not certified by this source review.
+[English](constant_time-en.md)
 
-Secret-bearing values: private decapsulation key, recovered message/error state, rejection secret and shared secret. Public values: public key, ciphertext and encoded lengths. A decoder result is not automatically public merely because its ciphertext input is public.
+范围：代表性参考实例 `Implementations/Reference_Implementation/NTRE-256/KEM_AlgorithmInstance.c`；本次源码审查不为其他安全级别、优化副本或编译后的机器码提供认证。
 
-- Source trace: `Implementations/Reference_Implementation/NTRE-256/KEM_AlgorithmInstance.c:189` — `cpapke_dec` produces secret-dependent message material. A comparison later forms `fail` and the API returns it at line 211, so the validity bit is already explicit.
-- Branches, indexed accesses and division/remainder: this first pass classifies only the traced operand above. Public-seed rejection and fixed-divisor arithmetic are not treated as leaks; absence of other leaks has not been proved.
+含秘密的值：私有解封装密钥、恢复的消息/错误状态、拒绝秘密与共享秘密。公开值：公钥、密文与编码长度。解码器的结果不会仅因其密文输入公开就自动成为公开值。
 
-Assessment: No new side-channel report is promoted from this representative path. Lower-level decoding, sampling and compiler output remain open audit work.
+- 源码追踪：`Implementations/Reference_Implementation/NTRE-256/KEM_AlgorithmInstance.c:189` — `cpapke_dec` 产生依赖秘密的消息材料。随后比较形成 `fail`，API 在第 211 行返回它，因此有效位已显式公开。
+- 分支、索引访问与除法/取余：本轮初查仅分类上述已追踪操作数。公开种子的拒绝采样与固定除数算术不视为泄漏；尚未证明不存在其他泄漏。
 
-Reproduction is source/dataflow inspection at the cited location. A remote timing claim needs repeated same-public-input tests with changed secret state and an independent public-value control.
+评估：本代表性路径没有新增提升为正式报告的侧信道问题。底层解码、采样与编译器输出仍待审计。
 
-Size-build follow-up: `center_mod_q` (`src/poly.c:7`, inlined into `poly_msg_mod2_to_bytes` at `:79`) is reached by secret-key decryption, while `freeze_u12` (`src/poly.c:17`, inlined into `poly_tobytes` at `:25`) can process FO re-encryption values. GCC `-Os` emits hardware division at these sites; the reviewed `-O2` build does not. The dataflow is relevant to decapsulation, but no timing distinguisher or shared-secret recovery is established.
+复现方式是在所引位置进行源码/数据流检查。远程计时结论需要保持公开输入相同、改变秘密状态的重复测试，以及独立的公开值对照。
 
-Message-dependent sampler: `poly_cbd1_prime` (`src/poly.c:61-77`) selects each coefficient with `beta0 ? … : 0`, where `beta0` is a message bit. `cpapke_enc` calls it (`KEM_AlgorithmInstance.c:69`) from `kem_enc` on the fresh message (line 151) and from `kem_dec` on the decrypted message during re-encryption (line 203). GCC 15.2.0 at the reference Makefile's `-O2 -std=c99` compiles the select to `test $0x1,%dl; je`, a conditional branch on the message bit. This is filed as kem-27-2.
+体积优化构建跟进：私钥解密会执行 `center_mod_q`（`src/poly.c:7`，内联到 `:79` 的 `poly_msg_mod2_to_bytes`），`freeze_u12`（`src/poly.c:17`，内联到 `:25` 的 `poly_tobytes`）可能处理 FO 重加密值。GCC `-Os` 在这些位置生成硬件除法；所审查的 `-O2` 构建没有。数据流与解封装相关，但尚未建立计时区分器或共享秘密恢复。
+
+消息相关采样器：`poly_cbd1_prime`（`src/poly.c:61-77`）用 `beta0 ? … : 0` 选择每个系数，其中 `beta0` 是消息位。`cpapke_enc` 调用它（`KEM_AlgorithmInstance.c:69`），来自 `kem_enc` 对新消息的调用（第 151 行），以及 `kem_dec` 重加密时对解密消息的调用（第 203 行）。GCC 15.2.0 在参考 Makefile 的 `-O2 -std=c99` 下将选择编译为 `test $0x1,%dl; je`，即依据消息位的条件分支。已登记为 kem-27-2。

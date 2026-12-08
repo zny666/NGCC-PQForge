@@ -1,32 +1,32 @@
-# HARE-512 / KR / Reference implementation
+# HARE-512 / KR / 参考实现
 
-Active HARE v1.5 KR `[51,41]_2` covering-code backend.
+[English](README-en.md)
 
-## Role
+当前使用的 HARE v1.5 KR `[51,41]_2` 覆盖码后端。
 
-Portable ISO C99 implementation using the shared Reference core and API_PKC helper interface.
+## 作用
 
-API algorithm name: `HARE-512-kr`.
+使用共享 Reference 核心及 API_PKC 辅助接口的可移植 ISO C99 实现。
 
-## Public API sizes
+API 算法名称：`HARE-512-kr`。
 
-| Field | Bytes |
+## 公共 API 大小
+
+| 字段 | 字节 |
 |---|---:|
-| Public key | 21812 |
-| Expanded secret key | 22004 |
-| Ciphertext | 39294 |
-| Shared secret | 64 |
+| 公钥 | 21812 |
+| 展开私钥 | 22004 |
+| 密文 | 39294 |
+| 共享秘密 | 64 |
 
-The expanded secret key layout is `ekKEM || dkPKE || sigma || seedKEM`.  The
-seed-only reconstruction size is `64` bytes, but this implementation
-uses the expanded API layout above.
+展开私钥布局为 `ekKEM || dkPKE || sigma || seedKEM`。仅种子重建大小为 `64` 字节，但此实现采用上述展开 API 布局。
 
-## Main parameters
+## 主要参数
 
-| Parameter | Value |
+| 参数 | 值 |
 |---|---:|
 | `PARAM_N` | 173981 |
-| `PARAM_K` (bytes) | 64 |
+| `PARAM_K`（字节） | 64 |
 | `PARAM_OMEGA = PARAM_OMEGA_R` | 259 |
 | `PARAM_OMEGA_E` | 449 |
 | `PARAM_N1` | 151 |
@@ -35,9 +35,9 @@ uses the expanded API layout above.
 | `PARAM_ALPHA` | 13 |
 | `PARAM_COMP_N` | 51 |
 | `PARAM_COMP_K` | 41 |
-| covering radius | 2 |
+| 覆盖半径 | 2 |
 
-## Files
+## 文件
 
 ```text
 api.h                         public KEM byte sizes and instance name

@@ -1,48 +1,50 @@
-# kem-10 C-Multi-UR-AG — algorithm summary
+# kem-10 C-Multi-UR-AG：算法概述
 
-Code-based KEM in the **rank metric**. An IND-CPA PKE is built from an augmented
-Gabidulin (AG) code masked by two random F_{q^m}-linear codes; security reduces
-(tightly, per the spec) to the **RSL** (Rank Support Learning) problem, a
-multi-instance variant of RSD. The IND-CCA2 KEM is obtained by the **salted
-Fujisaki–Okamoto transform** with implicit rejection.
+[English](pseudocode-en.md)
 
-Specification: `kem-10-spec.pdf` (33 pages), §3 "Specifications" (Algorithms
-2–5 = PKE, Algorithms 6–9 = KEM), §4 "Parameters" (Tables 2 and 3).
+**秩度量**下基于编码的 KEM。IND-CPA PKE 由增广
+Gabidulin（AG）码构成，并用两个随机 F_{q^m} 线性码掩盖；安全性归约
+（按规范为紧归约）至 **RSL**（秩支撑学习）问题，即
+RSD 的多实例变体。通过带隐式拒绝的**加盐
+Fujisaki–Okamoto 变换**得到 IND-CCA2 KEM。
 
-## Parameters
+规范：`kem-10-spec.pdf`（33 页），§3“规范”（算法
+2–5 = PKE，算法 6–9 = KEM），§4“参数”（表 2 和 3）。
 
-Spec Table 2 (p. 13). q = 2 for all instances.
+## 参数
 
-| parameter | Level-128 | Level-256 | Level-512 | meaning |
+规范表 2（p. 13）。全部实例 q = 2。
+
+| 参数 | Level-128 | Level-256 | Level-512 | 含义 |
 |---|---|---|---|---|
-| m | 79 | 127 | 181 | extension degree of F_{q^m} |
-| n | 35 | 45 | 67 | dimension of the random [2n,n] code / H is n×n |
-| t | 79 | 127 | 181 | rank weight of the AG support vector g |
-| k | 3 | 3 | 4 | AG code dimension = plaintext length over F_{q^m} |
-| N1 | 11 | 15 | 19 | rows of the folded matrix |
-| N2 | 16 | 16 | 21 | columns of the folded matrix |
-| w1 | 8 | 10 | 12 | rank weight of the secret (X,Y) |
-| w2 | 9 | 11 | 14 | rank weight of the encryption randomness |
-| r = w1·w2 | 72 | 110 | 168 | error weight the AG decoder must correct |
-| DFR (spec Table 3) | 2^-148 | 2^-268 | 2^-598 | decapsulation failure rate |
-| classical security | 2^170 | 2^276 | 2^530 | bits (spec's own claim, MM attack) |
-| quantum security | 2^85 | 2^138 | 2^265 | sqrt of classical (spec's model) |
-| claimed level | 128 | 256 | 512 | bits |
+| m | 79 | 127 | 181 | F_{q^m} 的扩张次数 |
+| n | 35 | 45 | 67 | 随机 [2n,n] 码的维数／H 为 n×n |
+| t | 79 | 127 | 181 | AG 支撑向量 g 的秩权重 |
+| k | 3 | 3 | 4 | AG 码维数 = F_{q^m} 上的明文长度 |
+| N1 | 11 | 15 | 19 | 折叠矩阵的行数 |
+| N2 | 16 | 16 | 21 | 折叠矩阵的列数 |
+| w1 | 8 | 10 | 12 | 秘密 (X,Y) 的秩权重 |
+| w2 | 9 | 11 | 14 | 加密随机量的秩权重 |
+| r = w1·w2 | 72 | 110 | 168 | AG 解码器必须纠正的错误权重 |
+| DFR（规范表 3） | 2^-148 | 2^-268 | 2^-598 | 解封装失败率 |
+| 经典安全性 | 2^170 | 2^276 | 2^530 | 比特数（规范自身声明，MM 攻击） |
+| 量子安全性 | 2^85 | 2^138 | 2^265 | 经典成本的平方根（规范模型） |
+| 声明级别 | 128 | 256 | 512 | 比特 |
 
-Sizes (bytes), specification (Tables 1/3) vs the built reference library:
+尺寸（字节），规范（表 1/3）与构建的参考库对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | ct spec | ct impl | ss | match |
+| 实例 | pk 规范值 | pk 实现值 | sk 规范值 | sk 实现值 | ct 规范值 | ct 实现值 | ss | 是否一致 |
 |---|---|---|---|---|---|---|---|---|
-| CMultiURAG-128 | 3866 | 3866 | 94 | 3960 | 7332 | 7332 | 64 | sk differs |
-| CMultiURAG-256 | 10780 | 10780 | 112 | 10892 | 15304 | 15304 | 64 | sk differs |
-| CMultiURAG-512 | 28866 | 28866 | 155 | 29021 | 40926 | 40926 | 64 | sk differs |
+| CMultiURAG-128 | 3866 | 3866 | 94 | 3960 | 7332 | 7332 | 64 | sk 不同 |
+| CMultiURAG-256 | 10780 | 10780 | 112 | 10892 | 15304 | 15304 | 64 | sk 不同 |
+| CMultiURAG-512 | 28866 | 28866 | 155 | 29021 | 40926 | 40926 | 64 | sk 不同 |
 
-The sk gap is exactly the public key: impl sk = 64 (seed) + ceil(mk/8) (sigma) +
-pk, spec sks = ceil(mk/8) + 64. Classified below.
+sk 差值恰好为公钥：实现 sk = 64（种子）+ ceil(mk/8)（sigma）+
+pk，规范 sks = ceil(mk/8) + 64。分类见下文。
 
-## Pseudocode
+## 伪代码
 
-### PKE.KGen (spec Algorithm 3)
+### PKE.KGen（规范算法 3）
 ```
 1. g  <- S_t^{N1 N2}            (rank-t support vector) from seed theta1
 2. H  <- F_{q^m}^{n x n}                                 from seed theta1
@@ -50,7 +52,7 @@ pk, spec sks = ceil(mk/8) + 64. Classified below.
 4. S = X + H·Y  in F_{q^m}^{n x N1}
    pk = (g, H, S)  [in practice: theta1 || S], sk = (X, Y) [in practice: theta2]
 ```
-### PKE.Enc(pk, m; theta) (spec Algorithm 4)
+### PKE.Enc(pk, m; theta)（规范算法 4）
 ```
 1. G <- k x (N1 N2) generator matrix of the AG code defined by g
 2. (R1; E; R2) <- S_{w2}^{(2n+N1) x N2}   sampled from seed theta
@@ -58,32 +60,32 @@ pk, spec sks = ceil(mk/8) + 64. Classified below.
    V = Fold(m·G) + E + S^T R2          in F_{q^m}^{N1 x N2}
    ct' = (U, V)
 ```
-### PKE.Dec(sk, ct') (spec Algorithm 5)
+### PKE.Dec(sk, ct')（规范算法 5）
 ```
 1. W = V - Y^T U = Fold(m·G) + (X^T R2 - Y^T R1 + E)     // error rank <= w1 w2 = r
 2. m = AG.Decode(UnFold(W))                              // Algorithm 1, WBL decoder
 ```
-### AG.Decode (spec Algorithm 1, WBL reconstruction)
+### AG.Decode（规范算法 1，WBL 重构）
 ```
 1. run the WBL linearized-polynomial reconstruction [7, Alg. 5] -> (N1, W1)
 2. u(x) = N1, v(x) = W1;  f(x) = v(x) \ u(x)              // left division
 3. if deg_q f <= k-1 and ||y - f(g)||_R <= r:  return f, e = y - f(g)
    else: return  _|_                                      // failure symbol
 ```
-### KEM.KGen (spec Algorithm 7)
+### KEM.KGen（规范算法 7）
 ```
 1. (pk', sk') <- PKE.KGen(par)
 2. sigma <-$ F_{q^m}^k
 3. pk = pk';  sk = (sk', sigma)
 ```
-### KEM.Encaps (spec Algorithm 8)
+### KEM.Encaps（规范算法 8）
 ```
 1. m <-$ F_{q^m}^k ;  salt <-$ {0,1}^512
 2. theta = G(pk, m, salt)
 3. ct' <- PKE.Enc(pk, m; theta);  ct = (ct', salt)
 4. K = H(pk, m, ct', salt)
 ```
-### KEM.Decaps (spec Algorithm 9)
+### KEM.Decaps（规范算法 9）
 ```
 1. parse sk = (sk', sigma), ct = (ct', salt)
 2. m <- PKE.Dec(sk', ct');  theta = G(pk, m, salt)
@@ -91,64 +93,63 @@ pk, spec sks = ceil(mk/8) + 64. Classified below.
 4. if ct'' != ct':  K = H(pk, sigma, ct', salt)   // implicit rejection
    else:            K = H(pk, m,     ct', salt)
 ```
-Hashes (spec §3.1): G and H are the NGCC `pseudohash` construction (SM3 +
-HMAC-SM3), 64-byte output; the seed expander is the NGCC one, 64-byte seed;
-salt is 512 bits.
+哈希（规范 §3.1）：G 和 H 是 NGCC `pseudohash` 构造（SM3 +
+HMAC-SM3），输出 64 字节；种子扩展器采用 NGCC 版本，种子为 64 字节；
+盐为 512 比特。
 
-## Implementation vs specification
+## 实现与规范的对照
 
-Checked: `src/CMultiURAG-<n>/src/{kem.c, cmultiurag.c, augmented_gabidulin.c,
-qpoly.c, parameters.h}` and `lib/random_source/random_source.c`, all three
-instances for constants, level-128 in depth for the algorithm flow.
+已检查：`src/CMultiURAG-<n>/src/{kem.c, cmultiurag.c, augmented_gabidulin.c,
+qpoly.c, parameters.h}` 和 `lib/random_source/random_source.c`；全部三个
+实例检查常数，128 级别深入检查算法流程。
 
-Agreements:
-- All of m, n, k, t, N1, N2, w1, w2, r match Table 2 exactly in
-  `src/parameters.h` of all three instances (spot-checked all 9 constants per
-  instance, not just 3–6).
-- `CMULTIURAG_SALT_BYTES 64` = the spec's 512-bit salt; G and H are both
-  `pseudohash(512, ...)` with 64-byte output, as §3.1 requires.
-- The FO transform is present and complete: `cmultiurag_decaps`
-  (`src/kem.c`) re-encrypts and compares, and selects sigma vs m in
-  constant time (OR-accumulator + XOR-select, no branch on the comparison).
-- Hash inputs match Algorithms 8/9 byte for byte: `G_in = pk || m || salt`,
-  `H_in = pk || m || U || V || salt`, with the same buffer used on the reject
-  path (only `m` replaced by sigma), so pk and ct are bound as the proof needs.
+一致之处：
+- 全部三个实例 `src/parameters.h` 的 m、n、k、t、N1、N2、w1、w2、r
+  均与表 2 精确一致（每个实例抽查全部 9 个常数，
+  而不只是 3–6 个）。
+- `CMULTIURAG_SALT_BYTES 64` = 规范的 512 比特盐；G 和 H 均为
+  输出 64 字节的 `pseudohash(512, ...)`，符合 §3.1。
+- FO 变换存在且完整：`cmultiurag_decaps`
+  （`src/kem.c`）执行重加密和比较，并在常数时间内选择 sigma 或 m
+  （OR 累加器 + XOR 选择，不根据比较结果分支）。
+- 哈希输入逐字节符合算法 8/9：`G_in = pk || m || salt`、
+  `H_in = pk || m || U || V || salt`，拒绝路径使用相同缓冲区
+  （仅将 `m` 替换为 sigma），因此按证明要求绑定公钥和密文。
 
-Discrepancies:
-- **(b) spec-table understatement, sk size.** Impl sk = `sk_seed(64) || pk ||
-  sigma(ceil(mk/8))` (`src/kem.c` keygen, layout comment; `parameters.h:9`),
-  i.e. 3960 / 10892 / 29021 bytes. The spec's Table 1/3 formula
-  `ceil(mk/8) + 64` gives 94 / 112 / 155 and omits the public-key copy that
-  its own Algorithm 9 needs (Decaps computes G(pk,...) and re-runs PKE.Enc
-  with pk). The difference is exactly the pk size for every instance, so this
-  is an incomplete size formula in the spec rather than a code bug — but the
-  published sk numbers are wrong by a factor of 40–190x.
-- **(a) the decoder has no failure path.** Spec Algorithm 1 lines 5–8 verify
-  `deg_q f <= k-1` and `||y - f(g)||_R <= r` and return `_|_` otherwise.
+差异：
+- **(b) 规范表低报 sk 尺寸。** 实现 sk = `sk_seed(64) || pk ||
+  sigma(ceil(mk/8))`（`src/kem.c` 密钥生成、布局注释；`parameters.h:9`），
+  即 3960 / 10892 / 29021 字节。规范表 1/3 的公式
+  `ceil(mk/8) + 64` 给出 94 / 112 / 155，省略了规范自身
+  算法 9 需要的公钥副本（Decaps 计算 G(pk,...) 并用公钥重新运行 PKE.Enc）。
+  每个实例的差值都恰好为公钥尺寸，因此这是
+  规范尺寸公式不完整，而非代码缺陷，但
+  公布的 sk 数值低估了 40–190x。
+- **(a) 解码器没有失败路径。** 规范算法 1 第 5–8 行验证
+  `deg_q f <= k-1` 和 `||y - f(g)||_R <= r`，否则返回 `_|_`。
   `rbc_augmented_gabidulin_decode()`
-  (`src/CMultiURAG-128/src/augmented_gabidulin.c:94`) returns `void` and
-  unconditionally writes the first k coefficients of the reconstructed f into
-  m (line ~283, `rbc_vec_set(m, qtmp1->values, gc.k)`); neither the degree
-  test nor the weight test is performed, and the `INVALID_PARAMETERS` codes
-  that `qpoly.c` returns on degree overflow (e.g. `qpoly.c:81, 111, 409, 450`)
-  are discarded by every caller. Correctness still holds for honest
-  ciphertexts and CCA security still rests on the FO re-encryption check, but
-  this is the most plausible source of the already-recorded malformed-
-  ciphertext crashes (`security_findings.md`: stack smash on CMultiURAG-128
-  zero ciphertext, SIGSEGV on CMultiURAG-256/512) — an out-of-weight error
-  vector drives q-polynomial degrees past the `max_degree_N` allocation
-  instead of being rejected. Not re-tested here (crafted input out of scope).
-- **(a) Decaps consumes randomness.** Spec Algorithm 9 is deterministic. The
-  implementation's decoder draws `n` random F_{q^m} elements per call
-  (`augmented_gabidulin.c:120–126`, used as a constant-time mask at lines
-  196–201) from `RANDOM_SOURCE_PRNG`, which is the global `drng_algorithm`
-  (`lib/random_source/random_source.c:50`). Decapsulation therefore advances
-  the shared DRNG stream. The masking use looks output-neutral, and KATs pass,
-  but "Decaps draws from the KAT DRNG" is a deviation from the spec text and
-  makes decapsulation order-dependent in any shared-DRNG deployment.
-- **(c) equivalent optimisation.** The ciphertext comparison is done on the
-  serialized byte strings rather than on matrices; sk stores the keygen seed
-  rather than (X,Y) and re-expands it. Both are standard and output-neutral.
+  （`src/CMultiURAG-128/src/augmented_gabidulin.c:94`）返回 `void`，
+  无条件将重构 f 的前 k 个系数写入
+  m（约第 ~283 行，`rbc_vec_set(m, qtmp1->values, gc.k)`）；次数
+  检查和权重检查均未执行，且 `qpoly.c` 在次数溢出时返回的 `INVALID_PARAMETERS`
+  代码（例如 `qpoly.c:81, 111, 409, 450`）
+  被所有调用方丢弃。诚实密文的正确性仍成立，
+  CCA 安全性仍依赖 FO 重加密检查，但这最可能解释已经记录的畸形
+  密文崩溃（`security_findings.md`：CMultiURAG-128
+  零密文触发栈破坏，CMultiURAG-256/512 触发 SIGSEGV）：超出权重的错误
+  向量使 q 多项式次数超过 `max_degree_N` 分配范围，
+  而不是被拒绝。此处未重新测试（构造输入不在范围内）。
+- **(a) Decaps 消耗随机性。** 规范算法 9 是确定性的。
+  实现的解码器每次调用从 `RANDOM_SOURCE_PRNG` 抽取 `n` 个随机 F_{q^m} 元素
+  （`augmented_gabidulin.c:120–126`，在第
+  196–201 行用作常数时间掩码），该来源就是全局 `drng_algorithm`
+  （`lib/random_source/random_source.c:50`）。因此解封装推进
+  共享 DRNG 流。掩码使用看起来不改变输出，KAT 也通过，
+  但“Decaps 从 KAT DRNG 抽取随机数”偏离规范文本，
+  并使任何共享 DRNG 部署中的解封装依赖调用顺序。
+- **(c) 等价优化。** 密文比较在序列化
+  字节串上完成，而不是矩阵；sk 存储密钥生成种子
+  而非 (X,Y)，并重新展开它。两者均为标准做法，不改变输出。
 
-Not verified: the WBL reconstruction loop itself was not checked line-by-line
-against [7, Algorithm 5], and the claimed DFR values were not recomputed.
+未验证：未逐行对照 [7, Algorithm 5] 检查 WBL 重构循环本身，
+也未重新计算声明的 DFR 数值。

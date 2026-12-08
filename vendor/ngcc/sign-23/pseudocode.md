@@ -1,52 +1,46 @@
-# sign-23 Shuttle — algorithm summary
+# sign-23 Shuttle：算法概要
 
-Module-lattice signature in the Fiat–Shamir-with-aborts paradigm over `R_q = Z_q[X]/(X^n+1)`;
-security reduced to MLWE (key indistinguishability, zero knowledge) and MSIS / Self-Target-MSIS
-(unforgeability), §3.1. Distinguishing features: a *rejection-free* iterative rejection sampler
-(IRS, after Gärtner) replacing the data-dependent abort loop, asymmetric public-key rounding
-(`RoundB`), MakeHint/UseHint commitment compression, and a static rANS-coded signature.
+[English](pseudocode-en.md)
 
-Specification: `sign-23-spec.pdf` (109 pages), §2.3–2.7; parameters §2.7 Table 10.
+定义在 `R_q = Z_q[X]/(X^n+1)` 上、采用带中止 Fiat–Shamir 范式的模格签名；安全性归约至 MLWE（密钥不可区分性、零知识）和 MSIS / Self-Target-MSIS（不可伪造性），见 §3.1。特点：采用 Gärtner 方法的*无拒绝*迭代拒绝采样器（IRS）替代数据相关的中止循环，非对称公钥舍入（`RoundB`），MakeHint/UseHint 承诺压缩，以及静态 rANS 编码签名。
 
-**Language note.** The brief flagged this candidate as Chinese-language; it is not.
-`sign-23-spec.pdf` and `Algorithm specifications/Shuttle 算法设计文档（V4）.pdf` are the same
-*English* document (identical title page, 2026-06-30). Only the `中文资料/` supplements
-(基本信息表, 知识产权声明, 算法文本) are Chinese. Every "spec" column and all pseudocode below is
-read from the English algorithm boxes, not inferred from code.
+规范：`sign-23-spec.pdf`（109 页），§2.3–2.7；参数见 §2.7 表 10。
 
-## Parameters
+**语言说明。** 任务说明将此候选标为中文，但实际并非如此。`sign-23-spec.pdf` 与 `Algorithm specifications/Shuttle 算法设计文档（V4）.pdf` 是同一份*英文*文档（标题页相同，2026-06-30）。只有 `中文资料/` 补充材料（基本信息表、知识产权声明、算法文本）为中文。以下各“规范”列和全部伪代码均读取自英文算法框，而非从代码推断。
 
-Spec column = §2.7 Table 10 verbatim; implementation spot-checks are listed in the last section.
+## 参数
 
-| parameter | SHUTTLE-128 | SHUTTLE-256 | SHUTTLE-512 | meaning |
+规范列逐项对应 §2.7 表 10；实现抽查列于末节。
+
+| 参数 | SHUTTLE-128 | SHUTTLE-256 | SHUTTLE-512 | 含义 |
 |---|---|---|---|---|
-| λ | 128 | 256 | 512 | design level; fixes seed/digest lengths |
-| n / q | 256 / 15361 | 512 / 61441 | 1024 / 59393 | ring dimension, modulus |
-| ℓ / m | 3 / 3 | 3 / 2 | 3 / 2 | components of `s1` / `s2` |
-| σ1, σ2 | 0.85, 0.85 | 0.9, 1.0 | 0.9, 0.9 | Gaussian widths for `s1`, `s2` |
-| r | 825 | 825 | 825 | masking-vector Gaussian rate |
-| τ | 42 | 58 | 115 | Hamming weight of binary challenge `c` |
-| α_h / α_b | 1024 / 2 | 1024 / 2 | 2048 / 4 | commitment / public-key compression |
-| α1, α_s, α_e | 90, 10, 5 | 135, 5, 5 | 144, 3, 3 | CompressY / StretchS divisors |
-| d_s, d_e | 5, 5 | 5, 5 | 5, 5 | packed coeff widths of `s1`, `s'2` |
-| B_s^enc, B_e^enc | 9, 10 | 10, 12 | 10, 12 | encoding offsets |
-| B_k / B_k' | 295.06 / 290 | 296.19 / 290 | 292.76 / 290 | KeyGen norm window |
-| B_v | 7356.68 | 10385.53 | 25194.90 | verification ℓ2 bound |
-| N, B_bdry | 29, 15 | 29, 15 | 29, 15 | IRS series truncation, boundary pairs |
-| κ_a, κ_b | 80, 57 | 80, 57 | 80, 57 | SamplerU exponent / mantissa bits |
-| claimed security | 128 | 256 | 512 | bits; MLWE 138.0/279.7/625.0 classical Core-SVP |
+| λ | 128 | 256 | 512 | 设计等级；决定种子/摘要长度 |
+| n / q | 256 / 15361 | 512 / 61441 | 1024 / 59393 | 环维度、模数 |
+| ℓ / m | 3 / 3 | 3 / 2 | 3 / 2 | `s1` / `s2` 的分量 |
+| σ1, σ2 | 0.85, 0.85 | 0.9, 1.0 | 0.9, 0.9 | `s1`、`s2` 的高斯宽度 |
+| r | 825 | 825 | 825 | 掩码向量高斯参数 |
+| τ | 42 | 58 | 115 | 二元挑战 `c` 的汉明重量 |
+| α_h / α_b | 1024 / 2 | 1024 / 2 | 2048 / 4 | 承诺 / 公钥压缩 |
+| α1, α_s, α_e | 90, 10, 5 | 135, 5, 5 | 144, 3, 3 | CompressY / StretchS 除数 |
+| d_s, d_e | 5, 5 | 5, 5 | 5, 5 | `s1`、`s'2` 的打包系数位宽 |
+| B_s^enc, B_e^enc | 9, 10 | 10, 12 | 10, 12 | 编码偏移 |
+| B_k / B_k' | 295.06 / 290 | 296.19 / 290 | 292.76 / 290 | KeyGen 范数窗口 |
+| B_v | 7356.68 | 10385.53 | 25194.90 | 验证 ℓ2 界 |
+| N, B_bdry | 29, 15 | 29, 15 | 29, 15 | IRS 级数截断、边界对 |
+| κ_a, κ_b | 80, 57 | 80, 57 | 80, 57 | SamplerU 指数 / 尾数位数 |
+| 声称的安全性 | 128 | 256 | 512 | 位；MLWE 经典 Core-SVP 为 138.0/279.7/625.0 |
 
-Sizes (bytes), specification (Table 10 / Table 8) vs the built reference library (OBSERVED):
+大小（字节），规范（表 10 / 表 8）与已构建参考库（实测）对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | sig spec | sig impl | match |
+| 实例 | pk 规范 | pk 实现 | sk 规范 | sk 实现 | 签名规范 | 签名实现 | 一致 |
 |---|---|---|---|---|---|---|---|
-| SHUTTLE-128 | 1264 | 1264 | 2288 | 2288 | 1183 | 1183 | yes |
-| SHUTTLE-256 | 1952 | 1952 | 3680 | 3680 | 2417 | 2417 | yes |
-| SHUTTLE-512 | 3648 | 3648 | 7104 | 7104 | 5001 | 5001 | yes |
+| SHUTTLE-128 | 1264 | 1264 | 2288 | 2288 | 1183 | 1183 | 是 |
+| SHUTTLE-256 | 1952 | 1952 | 3680 | 3680 | 2417 | 2417 | 是 |
+| SHUTTLE-512 | 3648 | 3648 | 7104 | 7104 | 5001 | 5001 | 是 |
 
-## Pseudocode
+## 伪代码
 
-### KeyGen — spec Algorithm 1 (§2.4.1)
+### KeyGen：规范算法 1（§2.4.1）
 ```
 KeyGen(xi in B_lambda):
   kappa <- 0
@@ -65,10 +59,9 @@ KeyGen(xi in B_lambda):
   sk <- skEncode(seedA, b, K, tr, s1, s2')                  # Alg 12
   return (pk, sk)
 ```
-Derived public matrix used by Sign/Verify: `A = [ 2(a_gen - b) + q·j | 2A_gen | 2I_m ]`, giving
-`A·[1,s1,s2']^T ≡ q·j (mod 2q)`; Lemma 1 gives `LSB(A·u) = LSB(u_0)·j`.
+Sign/Verify 使用的派生公开矩阵：`A = [ 2(a_gen - b) + q·j | 2A_gen | 2I_m ]`，满足 `A·[1,s1,s2']^T ≡ q·j (mod 2q)`；引理 1 给出 `LSB(A·u) = LSB(u_0)·j`。
 
-### Sign — spec Algorithm 2 (§2.4.2)
+### Sign：规范算法 2（§2.4.2）
 ```
 Sign(sk, M, rnd):
   (seedA, b, K, tr, s1, s2') <- skDecode(sk);   s <- [1, s1, s2']^T
@@ -97,14 +90,9 @@ Sign(sk, M, rnd):
     sigma <- sigEncode(seedc, z1, h)              # Alg 32, static rANS (§2.5.10)
     if sigma != FAIL: return sigma
 ```
-IRS core, Algorithms 22–23 (§2.5.6): `RejectSample` walks `j = 0..n-1` in fixed ascending order
-and, for every `c_j = 1`, applies one transition `R(ctx, z, s~·X^j, V)` with `V = <s~,s~>`.
-`R` draws `ℓ ≈ log2 U` via `SamplerU(ctx, κ_a, κ_b)`, sets `u = 2r²ln2·ℓ` and `t = <y,v>`
-(sign-normalised so `t>0`), and sets `flg = +1` iff some `i ∈ [0, ceil(N/2))` satisfies
-`-2(2i+1)t - (2i+1)²V < u <= -4i·t - 4i²V`; it returns `y + flg·v`. There is no abort branch:
-control flow is data-independent, the scheme's headline claim (§4.4.1).
+IRS 核心，算法 22–23（§2.5.6）：`RejectSample` 按固定升序遍历 `j = 0..n-1`，对每个 `c_j = 1` 应用一次转移 `R(ctx, z, s~·X^j, V)`，其中 `V = <s~,s~>`。`R` 通过 `SamplerU(ctx, κ_a, κ_b)` 获取 `ℓ ≈ log2 U`，设置 `u = 2r²ln2·ℓ` 和 `t = <y,v>`（符号归一化使 `t>0`），当且仅当存在 `i ∈ [0, ceil(N/2))` 满足 `-2(2i+1)t - (2i+1)²V < u <= -4i·t - 4i²V` 时设置 `flg = +1`；返回 `y + flg·v`。没有中止分支，控制流与数据无关，这是方案的核心声明（§4.4.1）。
 
-### Verify — spec Algorithm 3 (§2.4.3)
+### Verify：规范算法 3（§2.4.3）
 ```
 Verify(pk, M, sigma):
   (seedA, b) <- pkDecode(pk);  tr <- H_pk(pk);  mu <- H_msg(tr || M)
@@ -116,52 +104,21 @@ Verify(pk, M, sigma):
   seedc' <- H_ch(EncodeCom(w_h, w0') || mu)
   accept iff seedc' = seedc  and  ||(z1, z2')||_2 <= B_v
 ```
-`UseHint` (Alg 21): `w~ <- LiftToModTwoQ(NTT^-1(Ahat_1·NTT(z1)) - q·c·j, w0')`;
-`w_h <- h + round(w~/alpha_h) mod H_h`; `z2' <- (alpha_h·w_h + w0' - w~)/2 mod^± q`.
+`UseHint`（算法 21）：`w~ <- LiftToModTwoQ(NTT^-1(Ahat_1·NTT(z1)) - q·c·j, w0')`；`w_h <- h + round(w~/alpha_h) mod H_h`；`z2' <- (alpha_h·w_h + w0' - w~)/2 mod^± q`。
 
-### Hashing
-One XOF with disjoint one-byte domain tags (§2.3.2–2.3.3): `0x00 ExpandSeeds,
+### 哈希
+单个 XOF 使用互不重叠的单字节域标签（§2.3.2–2.3.3）：`0x00 ExpandSeeds,
 0x01 ExpandSigningSeeds, 0x02 ExpandA, 0x03 ExpandS, 0x04 H_ch, 0x05 H_pk, 0x06 H_msg,
-0x07 SampleC, 0x08 SampleY, 0x09 IRS`. All three digests are `H_x(S) := XOF(tag || S, λ/4)`,
-i.e. 2λ bits. Two instantiations: SHA-3 mode (SHAKE128 for tag 0x02, SHAKE256 elsewhere) and
-the default NGCC mode, an SM3 Hash-DRBG in which both strength classes collapse to one
-primitive and each `XOF.Squeeze` is one DRBG generate, so the fixed squeeze-block sizes
-(392 B per ExpandS mini-batch, etc.) become part of the byte schedule.
+0x07 SampleC, 0x08 SampleY, 0x09 IRS`。三个摘要均为 `H_x(S) := XOF(tag || S, λ/4)`，即 2λ 位。有两种实例化：SHA-3 模式（标签 0x02 使用 SHAKE128，其余使用 SHAKE256）和默认 NGCC 模式，即 SM3 Hash-DRBG，后者将两个强度类别合并为同一原语，每次 `XOF.Squeeze` 对应一次 DRBG 生成，因此固定提取分组大小（每个 ExpandS 小批次 392 B 等）成为字节调度的一部分。
 
-## Implementation vs specification
+## 实现与规范对照
 
-Built sources (`sign-23/Makefile`): `Reference_Implementation/SHUTTLE-{128,256,512}`, scheme
-sources plus `ntt/<qset>/ntt_ref.c`. Source read only — no build or binary was run here.
+构建源码（`sign-23/Makefile`）：`Reference_Implementation/SHUTTLE-{128,256,512}`，方案源码加 `ntt/<qset>/ntt_ref.c`。仅阅读源码，此处未构建或运行二进制。
 
-- **Step map.** `sign.c:222 keygen_from_xi` = Alg 1 (norm window at the `stretch_s` call,
-  `sign.c:294`); `sign.c:362 sign_internal` = Alg 2 line for line, including the deliberate
-  "reconstruct z2' the verifier's way" via `use_hint` (`sign.c:575`) rather than an independent
-  `+2·z2` formula, with a comment explaining why; `sign.c:640 crypto_sign_verify` = Alg 3,
-  re-checking `BV_SQ` at `sign.c:774`. Alg 22/23 → `irs.c` (`reject_sample`, `sign.c:526`);
-  Alg 17 → `sampler.c`; Alg 10–13 → `packing.c`; Alg 32/33 → `rans.c`.
-- **Parameter spot-check (sampled 6+ of Table 10, mode 128 unless noted); all agree.**
-  `params.h` carries each primary constant with an explicit `tab:suf-parameters` provenance
-  comment: `N 256` / `Q 15361`, `TAU 42` (`115` for mode 512), `ALPHA_H 1024` (`2048` for 512),
-  `ALPHA_B 2` (`4` for 512), `(ALPHA_1, ALPHA_S, ALPHA_E) = (90,10,5)`, `RY 825`,
-  `IRS_N 29`/`IRS_BDRY 15`, `KAPPA_A 80`/`KAPPA_B 57`. σ1,σ2 are RCDT table selectors, not
-  `#define`s: `sampler.h:142-158` maps (0.85,0.85)/(0.90,1.00)/(0.90,0.90) for 128/256/512,
-  exactly Table 10.
-- **Norm bounds (c: equivalent encoding).** Real-valued `B_k`, `B_k'`, `B_v` appear as exact
-  integer squares `BK_SQ 87060`, `BK_LOW_SQ 84100`, `BV_SQ 54120740` (`@@AUTOGEN:bounds@@`),
-  a compare-of-squares with no `sqrt`. 84100 = 290²; 295.06² = 87060.4, so the upper gate is
-  the floor of the square — conservative, not a deviation.
-- **Sizes agree end to end, no mismatch.** `CRYPTO_PUBLICKEYBYTES = SEEDBYTES + m·416 = 1264`
-  and `CRYPTO_SECRETKEYBYTES = 16+32+32+480+480+1248 = 2288` reproduce the Alg 10/12 layouts;
-  `CRYPTO_BYTES` is pinned to 1183/2417/5001, matching Table 8's `|σ|` column and OBSERVED.
-- **Domain tags agree.** `xof.h:45-52` lists exactly the 0x00–0x09 assignment of §2.3.2 and
-  notes that IRS (0x09) opens a *fresh* context on `0x09 || seed_y` instead of continuing
-  SampleY's (0x08) — which is what Alg 2 line 21 specifies.
-- **Documented spec drift (not deviations).** `params.h:88-90`: τ for mode 512 moved 114 → 115
-  in the 2026-06-25 update so `binom(1024,τ) ≥ 2^512`; shipped Table 10 already says 115.
-  `params.h:346-352`: the older signature targets 1005/2155/4552 lay below the source-law
-  entropy (Shannon floor ≈ 1115/2316/4866 B) and were replaced in the spec by 1183/2417/5001.
-  Both are self-consistent in the version reviewed.
-- **Not verified (time box).** The rANS frequency-table construction (§2.5.10, Alg 27–33) vs
-  `rans.c`; the ApproxLog/ApproxExp coefficients (§2.5.8, Table 1, `(g,d,Q) = (2,13,62)`) vs
-  `approx_*_poly.h`; the NTT twiddle tables vs Alg 4/5 — only the derived scalars
-  `ZETA`/`NINV`/`HH`/`DH_BITS` were read. KAT status (PASS ×3) is taken from RESULTS.md.
+- **步骤对应。** `sign.c:222 keygen_from_xi` = 算法 1（范数窗口位于 `stretch_s` 调用，`sign.c:294`）；`sign.c:362 sign_internal` 逐行对应算法 2，包括通过 `use_hint`（`sign.c:575`）有意“按验证端方式重建 z2'”，而非独立使用 `+2·z2` 公式，注释说明了原因；`sign.c:640 crypto_sign_verify` = 算法 3，在 `sign.c:774` 重新检查 `BV_SQ`。算法 22/23 → `irs.c`（`reject_sample`、`sign.c:526`）；算法 17 → `sampler.c`；算法 10–13 → `packing.c`；算法 32/33 → `rans.c`。
+- **参数抽查（表 10 中抽查 6+ 项，除注明外为模式 128）；全部一致。** `params.h` 对每个主要常量附有明确的 `tab:suf-parameters` 来源注释：`N 256` / `Q 15361`、`TAU 42`（模式 512 为 `115`）、`ALPHA_H 1024`（512 为 `2048`）、`ALPHA_B 2`（512 为 `4`）、`(ALPHA_1, ALPHA_S, ALPHA_E) = (90,10,5)`、`RY 825`、`IRS_N 29`/`IRS_BDRY 15`、`KAPPA_A 80`/`KAPPA_B 57`。σ1,σ2 是 RCDT 表选择器而非 `#define`：`sampler.h:142-158` 对 128/256/512 映射为 (0.85,0.85)/(0.90,1.00)/(0.90,0.90)，与表 10 完全一致。
+- **范数界（c：等价编码）。** 实数 `B_k`、`B_k'`、`B_v` 表示为精确整数平方 `BK_SQ 87060`、`BK_LOW_SQ 84100`、`BV_SQ 54120740`（`@@AUTOGEN:bounds@@`），直接比较平方而不使用 `sqrt`。84100 = 290²；295.06² = 87060.4，因此上界取平方的向下取整，属于保守处理，并非偏差。
+- **大小端到端一致，无偏差。** `CRYPTO_PUBLICKEYBYTES = SEEDBYTES + m·416 = 1264` 和 `CRYPTO_SECRETKEYBYTES = 16+32+32+480+480+1248 = 2288` 复现算法 10/12 布局；`CRYPTO_BYTES` 固定为 1183/2417/5001，与表 8 的 `|σ|` 列及实测一致。
+- **域标签一致。** `xof.h:45-52` 准确列出 §2.3.2 的 0x00–0x09 分配，并说明 IRS（0x09）对 `0x09 || seed_y` 开启*新*上下文，而非继续 SampleY（0x08）的上下文，与算法 2 第 21 行一致。
+- **已记录的规范变动（并非偏差）。** `params.h:88-90`：模式 512 的 τ 在 2026-06-25 更新中从 114 → 115，以满足 `binom(1024,τ) ≥ 2^512`；随附表 10 已写作 115。`params.h:346-352`：旧签名目标 1005/2155/4552 低于源分布熵（Shannon 下界约 1115/2316/4866 B），规范已替换为 1183/2417/5001。审查版本中两项均自洽。
+- **未验证（受时间限制）。** rANS 频率表构造（§2.5.10，算法 27–33）与 `rans.c` 的对应；ApproxLog/ApproxExp 系数（§2.5.8，表 1，`(g,d,Q) = (2,13,62)`）与 `approx_*_poly.h` 的对应；NTT 旋转因子表与算法 4/5 的对应，仅阅读派生标量 `ZETA`/`NINV`/`HH`/`DH_BITS`。KAT 状态（通过 ×3）来自 RESULTS.md。

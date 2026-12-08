@@ -1,5 +1,7 @@
 # hash-05 uHash — RVA23（K3 实测）整轮 nibble SPN 向量化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。uHash 为 32 字节状态（X[16]‖Y[16]）52 轮 nibble SPN 分组密码构成的海绵哈希；三参数（512/768/1024）共用同一 RoundFunction/KeySchedule，仅分支数 A 与 IV 不同，故单一胶水覆盖全部参数。
 
 ## 内核（asm/gen_uhash.py → asm/uhash.S，e8 m1）

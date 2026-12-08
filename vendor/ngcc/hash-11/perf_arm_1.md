@@ -1,33 +1,35 @@
-# hash-11 Garnet — performance on AArch64 (system arm_1)
+# hash-11 Garnet：AArch64 性能（系统 arm_1）
 
-[Performance arm_1](../performance/summary_arm_1.md) › `hash-11` · [method](../performance/method_arm_1.md) · [NICCS page](https://www.niccs.org.cn/niccs/Round1Submissions4/pc/content/content_2101538925484527616.html)
+[English](perf_arm_1-en.md)
 
-Independent measurement following the structure of the NICCS ARM self-assessment guide, §3.5 (1)–(7). Not a submitter self-assessment.
+性能 arm_1 (`../performance/summary_arm_1.md`) › `hash-11` · 方法 (`../performance/method_arm_1.md`) · [NICCS 页面](https://www.niccs.org.cn/niccs/Round1Submissions4/pc/content/content_2101538925484527616.html)
 
-## 1. Basic information
+按照 NICCS ARM 自评指南 §3.5 (1)–(7) 的结构进行独立测量。本报告并非提交者自评。
 
-- Category: cryptographic hash algorithm; function: hash
-- Algorithm: Garnet
-- Implementation versions measured: reference
-- Parameter sets: `Garnet_512_Cap512`, `Garnet_512_Cap640`, `Garnet_512_Cap768`, `Garnet_512_Cap896`, `Garnet_512_Cap1024`, `Garnet_768`, `Garnet_1024`, `Garnet_1024_DM4x4`
+## 1. 基本信息
 
-## 2. Assessment environment
+- 类别：密码杂凑算法；功能：杂凑
+- 算法：Garnet
+- 测量的实现版本：参考实现
+- 参数集：`Garnet_512_Cap512`, `Garnet_512_Cap640`, `Garnet_512_Cap768`, `Garnet_512_Cap896`, `Garnet_512_Cap1024`, `Garnet_768`, `Garnet_1024`, `Garnet_1024_DM4x4`
 
-| item | value |
+## 2. 评测环境
+
+| 项目 | 值 |
 |---|---|
-| processor | Qualcomm Oryon (CPU 2, one core) |
-| machine | ASUS Vivobook S 15 |
-| clock | fixed 2.71 GHz (governor performance, minimum = maximum), boost off, SMT none |
-| memory | 30562 MiB |
-| OS / kernel | Ubuntu 26.04.1 LTS / 7.0.0-34-generic |
-| compiler / build tool | gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 / cmake version 4.2.3 |
-| campaign start / end (UTC) | 2026-09-28T15:05:46 / 2026-09-29T08:43:52 |
+| 处理器 | Qualcomm Oryon（CPU 2，单核） |
+| 机器 | ASUS Vivobook S 15 |
+| 频率 | 固定 2.71 GHz（调速器为 performance，最低 = 最高），关闭 boost，无 SMT |
+| 内存 | 30562 MiB |
+| 操作系统 / 内核 | Ubuntu 26.04.1 LTS / 7.0.0-34-generic |
+| 编译器 / 构建工具 | gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 / cmake version 4.2.3 |
+| 测量活动开始 / 结束（UTC） | 2026-09-28T15:05:46 / 2026-09-29T08:43:52 |
 
-## 3. Functional testing (KAT)
+## 3. 功能测试（KAT）
 
-Each library was checked against the submitted KAT vectors (SHA-256 manifest `hash-11/kat.sha256` in the harness) before timing.
+计时前，每个库均与提交的 KAT 向量进行核对（测试框架中的 SHA-256 清单为 `hash-11/kat.sha256`）。
 
-| instance | build flags | KAT |
+| 实例 | 构建标志 | KAT |
 |---|---|---|
 | `Garnet_512_Cap512` | guide | PASS |
 | `Garnet_512_Cap640` | guide | PASS |
@@ -36,13 +38,13 @@ Each library was checked against the submitted KAT vectors (SHA-256 manifest `ha
 | `Garnet_512_Cap1024` | guide | PASS |
 | `Garnet_768` | guide | PASS |
 | `Garnet_1024` | guide | PASS |
-| `Garnet_1024_DM4x4` | harness-default | MISMATCH [1] (not timed) |
+| `Garnet_1024_DM4x4` | harness-default | MISMATCH [1]（未计时） |
 
-[1] No reference source: the submission ships a second 1024-bit KAT set (DM4x4, apparently a 512-bit-rate variant) whose only code is x86-64 assembly in the optimized tree; the harness label reuses the Garnet_1024 C sources, so its timing would duplicate Garnet_1024 (hash-11/pseudocode.md, discrepancy 3).
+[1] 缺少参考源码：提交包附带第二组 1024 位 KAT（DM4x4，看起来是速率为 512 位的变体），其唯一代码是优化目录中的 x86-64 汇编；测试框架的该标签复用 Garnet_1024 的 C 源码，因此其计时会与 Garnet_1024 重复（hash-11/pseudocode.md，差异 3）。
 
-## 4. Performance
+## 4. 性能
 
-| instance | message | mean cycles | cycles/byte | mean time | MB/s | n |
+| 实例 | 消息 | 平均周期 | 周期/字节 | 平均耗时 | MB/s | n |
 |---|---|---|---|---|---|---|
 | `Garnet_512_Cap512` | 32 B | 8870 | 277.2 | 3.29 µs | 9.7 | 100000 (5 × 20000) |
 | `Garnet_512_Cap512` | 128 B | 14.1 k | 109.9 | 5.22 µs | 24.5 | 100000 (5 × 20000) |
@@ -101,11 +103,11 @@ Each library was checked against the submitted KAT vectors (SHA-256 manifest `ha
 | `Garnet_1024` | 16384 B | 1.93 M | 118.0 | 717 µs | 22.8 | 4025 (5 × 805) |
 | `Garnet_1024` | 65536 B | 7.62 M | 116.2 | 2.83 ms | 23.2 | 1110 (5 × 222) |
 
-## 5. Resource consumption
+## 5. 资源消耗
 
-Static memory is approximated by the library's loadable ELF segments; peak memory is the process high-water mark (VmHWM) including the benchmark driver and libc, so both are upper-bound proxies rather than isolated algorithm memory.
+静态内存以库的可加载 ELF 段近似估计；峰值内存取进程内存使用的高水位（VmHWM），其中包含基准驱动程序和 libc。因此，两者都是内存上界的近似指标，并非算法独占内存。
 
-| instance | operation | static: ELF image (bytes) | baseline RSS | peak RSS |
+| 实例 | 操作 | 静态：ELF 映像（字节） | 基线 RSS | 峰值 RSS |
 |---|---|---|---|---|
 | `Garnet_512_Cap512` | hash_32 | 36516 | 1424 KiB | 1488 KiB |
 | `Garnet_512_Cap512` | hash_128 | 36516 | 1424 KiB | 1488 KiB |
@@ -164,75 +166,74 @@ Static memory is approximated by the library's loadable ELF segments; peak memor
 | `Garnet_1024` | hash_16384 | 35972 | 1440 KiB | 1520 KiB |
 | `Garnet_1024` | hash_65536 | 35972 | 1488 KiB | 1616 KiB |
 
-## 7. Raw evidence index
+## 7. 原始证据索引
 
-Paths are relative to `performance/data/arm_1/` in the [harness](https://github.com/ngcc-dev/ngcc-harness); each JSON file records its commands, environment and trials.
+路径相对于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/data/arm_1/`；每个 JSON 文件记录对应的命令、环境和试次。
 
-| instance | item | file |
+| 实例 | 项目 | 文件 |
 |---|---|---|
-| `Garnet_512_Cap512` | KAT log (sha256 `1f9dfe5152e3e240…`) | `kat/hash-11/Garnet_512_Cap512.log` |
-| `Garnet_512_Cap512` | timing hash_1024 | `records/hash-11/Garnet_512_Cap512__hash_1024.json` |
-| `Garnet_512_Cap512` | timing hash_128 | `records/hash-11/Garnet_512_Cap512__hash_128.json` |
-| `Garnet_512_Cap512` | timing hash_16384 | `records/hash-11/Garnet_512_Cap512__hash_16384.json` |
-| `Garnet_512_Cap512` | timing hash_32 | `records/hash-11/Garnet_512_Cap512__hash_32.json` |
-| `Garnet_512_Cap512` | timing hash_4096 | `records/hash-11/Garnet_512_Cap512__hash_4096.json` |
-| `Garnet_512_Cap512` | timing hash_512 | `records/hash-11/Garnet_512_Cap512__hash_512.json` |
-| `Garnet_512_Cap512` | timing hash_65536 | `records/hash-11/Garnet_512_Cap512__hash_65536.json` |
-| `Garnet_512_Cap512` | timing hash_8192 | `records/hash-11/Garnet_512_Cap512__hash_8192.json` |
-| `Garnet_512_Cap640` | KAT log (sha256 `836f2ea099ed527f…`) | `kat/hash-11/Garnet_512_Cap640.log` |
-| `Garnet_512_Cap640` | timing hash_1024 | `records/hash-11/Garnet_512_Cap640__hash_1024.json` |
-| `Garnet_512_Cap640` | timing hash_128 | `records/hash-11/Garnet_512_Cap640__hash_128.json` |
-| `Garnet_512_Cap640` | timing hash_16384 | `records/hash-11/Garnet_512_Cap640__hash_16384.json` |
-| `Garnet_512_Cap640` | timing hash_32 | `records/hash-11/Garnet_512_Cap640__hash_32.json` |
-| `Garnet_512_Cap640` | timing hash_4096 | `records/hash-11/Garnet_512_Cap640__hash_4096.json` |
-| `Garnet_512_Cap640` | timing hash_512 | `records/hash-11/Garnet_512_Cap640__hash_512.json` |
-| `Garnet_512_Cap640` | timing hash_65536 | `records/hash-11/Garnet_512_Cap640__hash_65536.json` |
-| `Garnet_512_Cap640` | timing hash_8192 | `records/hash-11/Garnet_512_Cap640__hash_8192.json` |
-| `Garnet_512_Cap768` | KAT log (sha256 `9f0bb370112cc687…`) | `kat/hash-11/Garnet_512_Cap768.log` |
-| `Garnet_512_Cap768` | timing hash_1024 | `records/hash-11/Garnet_512_Cap768__hash_1024.json` |
-| `Garnet_512_Cap768` | timing hash_128 | `records/hash-11/Garnet_512_Cap768__hash_128.json` |
-| `Garnet_512_Cap768` | timing hash_16384 | `records/hash-11/Garnet_512_Cap768__hash_16384.json` |
-| `Garnet_512_Cap768` | timing hash_32 | `records/hash-11/Garnet_512_Cap768__hash_32.json` |
-| `Garnet_512_Cap768` | timing hash_4096 | `records/hash-11/Garnet_512_Cap768__hash_4096.json` |
-| `Garnet_512_Cap768` | timing hash_512 | `records/hash-11/Garnet_512_Cap768__hash_512.json` |
-| `Garnet_512_Cap768` | timing hash_65536 | `records/hash-11/Garnet_512_Cap768__hash_65536.json` |
-| `Garnet_512_Cap768` | timing hash_8192 | `records/hash-11/Garnet_512_Cap768__hash_8192.json` |
-| `Garnet_512_Cap896` | KAT log (sha256 `ad262571d2926a39…`) | `kat/hash-11/Garnet_512_Cap896.log` |
-| `Garnet_512_Cap896` | timing hash_1024 | `records/hash-11/Garnet_512_Cap896__hash_1024.json` |
-| `Garnet_512_Cap896` | timing hash_128 | `records/hash-11/Garnet_512_Cap896__hash_128.json` |
-| `Garnet_512_Cap896` | timing hash_16384 | `records/hash-11/Garnet_512_Cap896__hash_16384.json` |
-| `Garnet_512_Cap896` | timing hash_32 | `records/hash-11/Garnet_512_Cap896__hash_32.json` |
-| `Garnet_512_Cap896` | timing hash_4096 | `records/hash-11/Garnet_512_Cap896__hash_4096.json` |
-| `Garnet_512_Cap896` | timing hash_512 | `records/hash-11/Garnet_512_Cap896__hash_512.json` |
-| `Garnet_512_Cap896` | timing hash_65536 | `records/hash-11/Garnet_512_Cap896__hash_65536.json` |
-| `Garnet_512_Cap896` | timing hash_8192 | `records/hash-11/Garnet_512_Cap896__hash_8192.json` |
-| `Garnet_512_Cap1024` | KAT log (sha256 `0638c27897f390bc…`) | `kat/hash-11/Garnet_512_Cap1024.log` |
-| `Garnet_512_Cap1024` | timing hash_1024 | `records/hash-11/Garnet_512_Cap1024__hash_1024.json` |
-| `Garnet_512_Cap1024` | timing hash_128 | `records/hash-11/Garnet_512_Cap1024__hash_128.json` |
-| `Garnet_512_Cap1024` | timing hash_16384 | `records/hash-11/Garnet_512_Cap1024__hash_16384.json` |
-| `Garnet_512_Cap1024` | timing hash_32 | `records/hash-11/Garnet_512_Cap1024__hash_32.json` |
-| `Garnet_512_Cap1024` | timing hash_4096 | `records/hash-11/Garnet_512_Cap1024__hash_4096.json` |
-| `Garnet_512_Cap1024` | timing hash_512 | `records/hash-11/Garnet_512_Cap1024__hash_512.json` |
-| `Garnet_512_Cap1024` | timing hash_65536 | `records/hash-11/Garnet_512_Cap1024__hash_65536.json` |
-| `Garnet_512_Cap1024` | timing hash_8192 | `records/hash-11/Garnet_512_Cap1024__hash_8192.json` |
-| `Garnet_768` | KAT log (sha256 `8e1382ae0a2a9f7a…`) | `kat/hash-11/Garnet_768.log` |
-| `Garnet_768` | timing hash_1024 | `records/hash-11/Garnet_768__hash_1024.json` |
-| `Garnet_768` | timing hash_128 | `records/hash-11/Garnet_768__hash_128.json` |
-| `Garnet_768` | timing hash_16384 | `records/hash-11/Garnet_768__hash_16384.json` |
-| `Garnet_768` | timing hash_32 | `records/hash-11/Garnet_768__hash_32.json` |
-| `Garnet_768` | timing hash_4096 | `records/hash-11/Garnet_768__hash_4096.json` |
-| `Garnet_768` | timing hash_512 | `records/hash-11/Garnet_768__hash_512.json` |
-| `Garnet_768` | timing hash_65536 | `records/hash-11/Garnet_768__hash_65536.json` |
-| `Garnet_768` | timing hash_8192 | `records/hash-11/Garnet_768__hash_8192.json` |
-| `Garnet_1024` | KAT log (sha256 `33e8b15504a5dda1…`) | `kat/hash-11/Garnet_1024.log` |
-| `Garnet_1024` | timing hash_1024 | `records/hash-11/Garnet_1024__hash_1024.json` |
-| `Garnet_1024` | timing hash_128 | `records/hash-11/Garnet_1024__hash_128.json` |
-| `Garnet_1024` | timing hash_16384 | `records/hash-11/Garnet_1024__hash_16384.json` |
-| `Garnet_1024` | timing hash_32 | `records/hash-11/Garnet_1024__hash_32.json` |
-| `Garnet_1024` | timing hash_4096 | `records/hash-11/Garnet_1024__hash_4096.json` |
-| `Garnet_1024` | timing hash_512 | `records/hash-11/Garnet_1024__hash_512.json` |
-| `Garnet_1024` | timing hash_65536 | `records/hash-11/Garnet_1024__hash_65536.json` |
-| `Garnet_1024` | timing hash_8192 | `records/hash-11/Garnet_1024__hash_8192.json` |
+| `Garnet_512_Cap512` | KAT 日志（sha256 `1f9dfe5152e3e240…`） | `kat/hash-11/Garnet_512_Cap512.log` |
+| `Garnet_512_Cap512` | 计时 hash_1024 | `records/hash-11/Garnet_512_Cap512__hash_1024.json` |
+| `Garnet_512_Cap512` | 计时 hash_128 | `records/hash-11/Garnet_512_Cap512__hash_128.json` |
+| `Garnet_512_Cap512` | 计时 hash_16384 | `records/hash-11/Garnet_512_Cap512__hash_16384.json` |
+| `Garnet_512_Cap512` | 计时 hash_32 | `records/hash-11/Garnet_512_Cap512__hash_32.json` |
+| `Garnet_512_Cap512` | 计时 hash_4096 | `records/hash-11/Garnet_512_Cap512__hash_4096.json` |
+| `Garnet_512_Cap512` | 计时 hash_512 | `records/hash-11/Garnet_512_Cap512__hash_512.json` |
+| `Garnet_512_Cap512` | 计时 hash_65536 | `records/hash-11/Garnet_512_Cap512__hash_65536.json` |
+| `Garnet_512_Cap512` | 计时 hash_8192 | `records/hash-11/Garnet_512_Cap512__hash_8192.json` |
+| `Garnet_512_Cap640` | KAT 日志（sha256 `836f2ea099ed527f…`） | `kat/hash-11/Garnet_512_Cap640.log` |
+| `Garnet_512_Cap640` | 计时 hash_1024 | `records/hash-11/Garnet_512_Cap640__hash_1024.json` |
+| `Garnet_512_Cap640` | 计时 hash_128 | `records/hash-11/Garnet_512_Cap640__hash_128.json` |
+| `Garnet_512_Cap640` | 计时 hash_16384 | `records/hash-11/Garnet_512_Cap640__hash_16384.json` |
+| `Garnet_512_Cap640` | 计时 hash_32 | `records/hash-11/Garnet_512_Cap640__hash_32.json` |
+| `Garnet_512_Cap640` | 计时 hash_4096 | `records/hash-11/Garnet_512_Cap640__hash_4096.json` |
+| `Garnet_512_Cap640` | 计时 hash_512 | `records/hash-11/Garnet_512_Cap640__hash_512.json` |
+| `Garnet_512_Cap640` | 计时 hash_65536 | `records/hash-11/Garnet_512_Cap640__hash_65536.json` |
+| `Garnet_512_Cap640` | 计时 hash_8192 | `records/hash-11/Garnet_512_Cap640__hash_8192.json` |
+| `Garnet_512_Cap768` | KAT 日志（sha256 `9f0bb370112cc687…`） | `kat/hash-11/Garnet_512_Cap768.log` |
+| `Garnet_512_Cap768` | 计时 hash_1024 | `records/hash-11/Garnet_512_Cap768__hash_1024.json` |
+| `Garnet_512_Cap768` | 计时 hash_128 | `records/hash-11/Garnet_512_Cap768__hash_128.json` |
+| `Garnet_512_Cap768` | 计时 hash_16384 | `records/hash-11/Garnet_512_Cap768__hash_16384.json` |
+| `Garnet_512_Cap768` | 计时 hash_32 | `records/hash-11/Garnet_512_Cap768__hash_32.json` |
+| `Garnet_512_Cap768` | 计时 hash_4096 | `records/hash-11/Garnet_512_Cap768__hash_4096.json` |
+| `Garnet_512_Cap768` | 计时 hash_512 | `records/hash-11/Garnet_512_Cap768__hash_512.json` |
+| `Garnet_512_Cap768` | 计时 hash_65536 | `records/hash-11/Garnet_512_Cap768__hash_65536.json` |
+| `Garnet_512_Cap768` | 计时 hash_8192 | `records/hash-11/Garnet_512_Cap768__hash_8192.json` |
+| `Garnet_512_Cap896` | KAT 日志（sha256 `ad262571d2926a39…`） | `kat/hash-11/Garnet_512_Cap896.log` |
+| `Garnet_512_Cap896` | 计时 hash_1024 | `records/hash-11/Garnet_512_Cap896__hash_1024.json` |
+| `Garnet_512_Cap896` | 计时 hash_128 | `records/hash-11/Garnet_512_Cap896__hash_128.json` |
+| `Garnet_512_Cap896` | 计时 hash_16384 | `records/hash-11/Garnet_512_Cap896__hash_16384.json` |
+| `Garnet_512_Cap896` | 计时 hash_32 | `records/hash-11/Garnet_512_Cap896__hash_32.json` |
+| `Garnet_512_Cap896` | 计时 hash_4096 | `records/hash-11/Garnet_512_Cap896__hash_4096.json` |
+| `Garnet_512_Cap896` | 计时 hash_512 | `records/hash-11/Garnet_512_Cap896__hash_512.json` |
+| `Garnet_512_Cap896` | 计时 hash_65536 | `records/hash-11/Garnet_512_Cap896__hash_65536.json` |
+| `Garnet_512_Cap896` | 计时 hash_8192 | `records/hash-11/Garnet_512_Cap896__hash_8192.json` |
+| `Garnet_512_Cap1024` | KAT 日志（sha256 `0638c27897f390bc…`） | `kat/hash-11/Garnet_512_Cap1024.log` |
+| `Garnet_512_Cap1024` | 计时 hash_1024 | `records/hash-11/Garnet_512_Cap1024__hash_1024.json` |
+| `Garnet_512_Cap1024` | 计时 hash_128 | `records/hash-11/Garnet_512_Cap1024__hash_128.json` |
+| `Garnet_512_Cap1024` | 计时 hash_16384 | `records/hash-11/Garnet_512_Cap1024__hash_16384.json` |
+| `Garnet_512_Cap1024` | 计时 hash_32 | `records/hash-11/Garnet_512_Cap1024__hash_32.json` |
+| `Garnet_512_Cap1024` | 计时 hash_4096 | `records/hash-11/Garnet_512_Cap1024__hash_4096.json` |
+| `Garnet_512_Cap1024` | 计时 hash_512 | `records/hash-11/Garnet_512_Cap1024__hash_512.json` |
+| `Garnet_512_Cap1024` | 计时 hash_65536 | `records/hash-11/Garnet_512_Cap1024__hash_65536.json` |
+| `Garnet_512_Cap1024` | 计时 hash_8192 | `records/hash-11/Garnet_512_Cap1024__hash_8192.json` |
+| `Garnet_768` | KAT 日志（sha256 `8e1382ae0a2a9f7a…`） | `kat/hash-11/Garnet_768.log` |
+| `Garnet_768` | 计时 hash_1024 | `records/hash-11/Garnet_768__hash_1024.json` |
+| `Garnet_768` | 计时 hash_128 | `records/hash-11/Garnet_768__hash_128.json` |
+| `Garnet_768` | 计时 hash_16384 | `records/hash-11/Garnet_768__hash_16384.json` |
+| `Garnet_768` | 计时 hash_32 | `records/hash-11/Garnet_768__hash_32.json` |
+| `Garnet_768` | 计时 hash_4096 | `records/hash-11/Garnet_768__hash_4096.json` |
+| `Garnet_768` | 计时 hash_512 | `records/hash-11/Garnet_768__hash_512.json` |
+| `Garnet_768` | 计时 hash_65536 | `records/hash-11/Garnet_768__hash_65536.json` |
+| `Garnet_768` | 计时 hash_8192 | `records/hash-11/Garnet_768__hash_8192.json` |
+| `Garnet_1024` | KAT 日志（sha256 `33e8b15504a5dda1…`） | `kat/hash-11/Garnet_1024.log` |
+| `Garnet_1024` | 计时 hash_1024 | `records/hash-11/Garnet_1024__hash_1024.json` |
+| `Garnet_1024` | 计时 hash_128 | `records/hash-11/Garnet_1024__hash_128.json` |
+| `Garnet_1024` | 计时 hash_16384 | `records/hash-11/Garnet_1024__hash_16384.json` |
+| `Garnet_1024` | 计时 hash_32 | `records/hash-11/Garnet_1024__hash_32.json` |
+| `Garnet_1024` | 计时 hash_4096 | `records/hash-11/Garnet_1024__hash_4096.json` |
+| `Garnet_1024` | 计时 hash_512 | `records/hash-11/Garnet_1024__hash_512.json` |
+| `Garnet_1024` | 计时 hash_65536 | `records/hash-11/Garnet_1024__hash_65536.json` |
+| `Garnet_1024` | 计时 hash_8192 | `records/hash-11/Garnet_1024__hash_8192.json` |
 
-Scripts: `performance/campaign.py`, `performance/ngcc_perf.c`, `performance/hashprof/` in the [harness](https://github.com/ngcc-dev/ngcc-harness).
-
+脚本：位于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/campaign.py`、`performance/ngcc_perf.c`、`performance/hashprof/`。

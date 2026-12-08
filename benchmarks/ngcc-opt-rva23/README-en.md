@@ -1,0 +1,24 @@
+# RVA23 optimized performance
+
+[中文](README.md)
+
+[Complete CSV](comparison.csv) · [Three-platform Overview](../overview-en.md) · [Candidate index](../../vendor/CANDIDATES-en.md)
+
+The adopted implementations cover 75 candidates, 316 parameters, and 1360 operation rows.
+The CSV is the complete adopted performance table, retaining operation and end-to-end means, medians, P95,
+standard deviations, ranges, and sample counts. When multiple adopted measurements exist for the same
+candidate, parameter, and API, the complete group with the lower valid end-to-end mean is selected together
+with its corresponding source and evidence. Operation statistics remain paired with that implementation.
+See the CSV and Overview for current gains.
+
+Measurements use SpacemiT K3, an RVA23U64 subset with VLEN=256, pinned to cpu2 at a recorded 2.2 GHz,
+kernel 6.18.3, Bianbu GCC 15.2.0, and single-thread CLOCK_MONOTONIC_RAW timing.
+The CSV records actual sample counts. Candidate notes in [evidence](evidence/) describe paired measurements,
+API/KAT validation, and implementation methods. Performance statistics do not extend the recorded validation scope.
+
+See the [RVA23 source overlays](../../vendor/ngcc-opt-rva23/) and [same-platform reference data](../ngcc/rva23/).
+ISA evidence must record the RVA23U64 subset, actual ISA string, and missing extensions; kernels must not
+depend on absent extensions. The current K3 reference conditions lack Zacas/Zabha/Zicclsm.
+
+Raw samples, build/run records, and source/binary snapshots remain in the external cache.
+Each candidate evidence directory is limited to 100,000 bytes. Check with `python3 tools/check_evidence_size.py`.

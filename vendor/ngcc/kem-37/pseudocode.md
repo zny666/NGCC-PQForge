@@ -1,60 +1,48 @@
-# kem-37 TriQ-KEM — algorithm summary
+# kem-37 TriQ-KEM：算法概述
 
-TriQ-KEM is an HQC-style code-based IND-CCA2 KEM over `R = F2[X]/(X^n - 1)` with
-`n` a primitive prime. Messages are protected by a concatenated Reed–Solomon /
-repeated Reed–Muller (RSRM) code; confidentiality comes from quasi-cyclic
-syndrome decoding with *per-block* weight constraints (the spec's CW-QCSD
-generalisation): 2-CW-QCSD for public-key recovery on `(x,y)`, and
-bounded-density-conditioned 3-CW-QCSD for `(r1,r2,e)`. Its three departures from
-HQC are unbalanced encryption weights (`wr < we`), a public bounded-density
-rejection rule on `r1,r2`, and parameter selection against an attack-aware
-*cumulative* DFR rather than the natural DFR. The FO transform with implicit
-rejection and a per-ciphertext public salt gives the KEM.
+[English](pseudocode-en.md)
 
-Specification: `kem-37-spec.pdf` (42 pages), section III (Fig. 1, §III-A/B/C),
-parameters in section IV (Tables 2–5).
+TriQ-KEM 是 HQC 风格的基于编码 IND-CCA2 KEM，在 `R = F2[X]/(X^n - 1)` 上工作，`n` 为本原素数。消息由级联 Reed–Solomon / 重复 Reed–Muller（RSRM）码保护；机密性来自带*逐块*重量约束的准循环伴随式译码（规范推广为 CW-QCSD）：对 `(x,y)` 的公钥恢复为 2-CW-QCSD，对 `(r1,r2,e)` 为以有界密度为条件的 3-CW-QCSD。相对 HQC 的三项区别是：不平衡的加密重量（`wr < we`）、对 `r1,r2` 的公开有界密度拒绝规则，以及根据考虑攻击的*累积* DFR 而非自然 DFR 选择参数。带隐式拒绝和每密文公开盐的 FO 变换得到 KEM。
 
-## Parameters
+规范：`kem-37-spec.pdf`（42 页），第 III 节（图 1、§III-A/B/C），参数见第 IV 节（表 2–5）。
 
-| parameter | TriQ-KEM-128 | -256 | -384 | -512 | meaning |
+## 参数
+
+| 参数 | TriQ-KEM-128 | -256 | -384 | -512 | 含义 |
 |---|---|---|---|---|---|
-| n | 16301 | 50363 | 97651 | 157627 | ring length (smallest primitive prime > n1n2) |
-| n1 | 42 | 64 | 108 | 136 | outer RS length over F256 |
-| n2 | 384 | 768 | 896 | 1152 | inner repeated RM length |
-| n1·n2 | 16128 | 49152 | 96768 | 156672 | RSRM codeword length |
-| k | 128 | 256 | 384 | 512 | RSRM dimension = plaintext bits |
-| wx = wy = wr | 67 | 132 | 196 | 260 | secret and encryption-randomness weight |
-| we | 106 | 234 | 350 | 475 | encryption error weight |
-| δ (RS) | 13 | 16 | 30 | 36 | RS correction capability |
-| L_bd | 384 | 768 | 896 | 1152 | bounded-density window length |
-| γ | 7 | 9 | 9 | 9 | max support points per window |
-| N_max | 256 | 256 | 256 | 256 | bounded-density resampling bound |
-| \|salt\| | 32 | 32 | 32 | 32 | bytes |
-| \|seed\| | 16 | 32 | 48 | 64 | bytes (= k/8) |
-| claimed security | 128 | 256 | 384 | 512 | classical bits (classical ISD 146.7/277.0/404.1/532.1) |
-| post-rejection CDFR | 2^-34.3 | 2^-85.6 | 2^-124.9 | 2^-146.6 | spec Table 6 |
-| natural DFR | 2^-121.9 | 2^-173.4 | 2^-209.6 | 2^-230.0 | spec Table 6 |
+| n | 16301 | 50363 | 97651 | 157627 | 环长度（大于 n1n2 的最小本原素数） |
+| n1 | 42 | 64 | 108 | 136 | F256 上的外层 RS 长度 |
+| n2 | 384 | 768 | 896 | 1152 | 内层重复 RM 长度 |
+| n1·n2 | 16128 | 49152 | 96768 | 156672 | RSRM 码字长度 |
+| k | 128 | 256 | 384 | 512 | RSRM 维数 = 明文位数 |
+| wx = wy = wr | 67 | 132 | 196 | 260 | 秘密和加密随机性的重量 |
+| we | 106 | 234 | 350 | 475 | 加密错误重量 |
+| δ（RS） | 13 | 16 | 30 | 36 | RS 纠错能力 |
+| L_bd | 384 | 768 | 896 | 1152 | 有界密度窗口长度 |
+| γ | 7 | 9 | 9 | 9 | 每窗口最大支撑点数 |
+| N_max | 256 | 256 | 256 | 256 | 有界密度重采样上限 |
+| \|salt\| | 32 | 32 | 32 | 32 | 字节 |
+| \|seed\| | 16 | 32 | 48 | 64 | 字节（= k/8） |
+| 声称的安全性 | 128 | 256 | 384 | 512 | 经典位数（经典 ISD 146.7/277.0/404.1/532.1） |
+| 拒绝后的 CDFR | 2^-34.3 | 2^-85.6 | 2^-124.9 | 2^-146.6 | 规范表 6 |
+| 自然 DFR | 2^-121.9 | 2^-173.4 | 2^-209.6 | 2^-230.0 | 规范表 6 |
 
-Outer/inner codes (Table 3): `[42,16,27]_256`+`[384,8,192]_2`,
-`[64,32,33]_256`+`[768,8,384]_2`, `[108,48,61]_256`+`[896,8,448]_2`,
-`[136,64,73]_256`+`[1152,8,576]_2`. F256 uses `x^8+x^4+x^3+x^2+1`.
+外层/内层码（表 3）：`[42,16,27]_256`+`[384,8,192]_2`、`[64,32,33]_256`+`[768,8,384]_2`、`[108,48,61]_256`+`[896,8,448]_2`、`[136,64,73]_256`+`[1152,8,576]_2`。F256 使用 `x^8+x^4+x^3+x^2+1`。
 
-Sizes (bytes), spec Table 5 vs the built reference library:
+大小（字节），规范表 5 与构建的参考库比较：
 
-| instance | ek spec | ek impl | dk spec | dk impl | ct spec | ct impl | ss | match |
+| 实例 | ek 规范值 | 封装密钥实现 | dk 规范值 | 解封装密钥实现 | ct 规范值 | ct 实现值 | ss | 是否一致 |
 |---|---|---|---|---|---|---|---|---|
-| TriQ-KEM-128 | 2054 | 2054 | 2102 | 2102 | 4086 | 4086 | 16 | yes |
-| TriQ-KEM-256 | 6328 | 6328 | 6424 | 6424 | 12472 | 12472 | 32 | yes |
-| TriQ-KEM-384 | 12255 | 12255 | 12399 | 12399 | 24335 | 24335 | 48 | yes |
-| TriQ-KEM-512 | 19768 | 19768 | 19960 | 19960 | 39320 | 39320 | 64 | yes |
+| TriQ-KEM-128 | 2054 | 2054 | 2102 | 2102 | 4086 | 4086 | 16 | 是 |
+| TriQ-KEM-256 | 6328 | 6328 | 6424 | 6424 | 12472 | 12472 | 32 | 是 |
+| TriQ-KEM-384 | 12255 | 12255 | 12399 | 12399 | 24335 | 24335 | 48 | 是 |
+| TriQ-KEM-512 | 19768 | 19768 | 19960 | 19960 | 39320 | 39320 | 64 | 是 |
 
-All four match exactly (`|ek| = |seed| + ⌈n/8⌉`, `|dk| = |ek| + 3|seed|`,
-`|ct| = ⌈n/8⌉ + ⌈n1n2/8⌉ + |salt|`).
+四组均精确一致（`|ek| = |seed| + ⌈n/8⌉`、`|dk| = |ek| + 3|seed|`、`|ct| = ⌈n/8⌉ + ⌈n1n2/8⌉ + |salt|`）。
 
-## Pseudocode
+## 伪代码
 
-From spec Fig. 1 and §III-A / §III-C. `Truncate(·, ℓ)` keeps the low `n1n2` bits
-(`ℓ = n - n1n2`). `H, G, J` are domain-separated; `I` splits the PKE seed.
+来自规范图 1 和 §III-A / §III-C。`Truncate(·, ℓ)` 保留低 `n1n2` 位（`ℓ = n - n1n2`）。`H, G, J` 具有域分离；`I` 拆分 PKE 种子。
 
 ### PKE.KeyGen(seed_PKE) → (ek_PKE, dk_PKE)
 ```
@@ -81,14 +69,14 @@ From spec Fig. 1 and §III-A / §III-C. `Truncate(·, ℓ)` keeps the low `n1n2`
    # = C.Decode( C.Encode(m) + Truncate(x*r2 + r1*y + e, l) ), noise e' = x*r2 + r1*y + e
 ```
 
-### Bounded-density sampler (§III-B)
+### 有界密度采样器（§III-B）
 ```
 A^{(w)}_{L,g} = { v in R_w : max_{a in Z_n} wt( v restricted to I_L(a) ) <= g }
 repeat up to N_max:  v <-$ R_w ;  accept if v in A^{(w)}_{L,g}
 # rejection probability bounded by U_clump(n,w,L,g) of Lemma III.1 (Table 4)
 ```
 
-### KEM.KeyGen / Encaps / Decaps (§III-C)
+### KEM.KeyGen / Encaps / Decaps（§III-C）
 ```
 KeyGen:  seed_KEM <-$ {0,1}^k ;  (seed_PKE, sigma) <- XOF(seed_KEM)
          (ek_PKE, dk_PKE) <- PKE.KeyGen(seed_PKE)
@@ -106,103 +94,37 @@ Decaps:  m' <- PKE.Decrypt(dk_PKE, c_PKE)
          return K' if c_KEM' == c_KEM else Kbar       # implicit rejection
 ```
 
-### Concatenated code
+### 级联码
 ```
 C.Encode(m) = RM_encode( RS_encode(m) )     # RS over F256, then repeated RM
 C.Decode(y) = RS_decode( RM_decode(y) )     # RM by fast Hadamard transform,
                                             # RS by Berlekamp-Massey
 ```
 
-## Implementation vs specification
+## 实现与规范的对照
 
-Checked: `src/TriQ-KEM-*/src/common/{kem.c, code.c, symmetric.c}`,
-`src/ref/{triq_pke.c, vector.c, parsing.c, reed_muller.c, reed_solomon.c}`,
-`src/ref/triq-*/parameters.h` (all four instances), and
-`KEM_AlgorithmInstance.c` for the RNG plumbing.
+已检查：`src/TriQ-KEM-*/src/common/{kem.c, code.c, symmetric.c}`、`src/ref/{triq_pke.c, vector.c, parsing.c, reed_muller.c, reed_solomon.c}`、`src/ref/triq-*/parameters.h`（全部四种实例），以及 RNG 接线对应的 `KEM_AlgorithmInstance.c`。
 
-**Agreements.** Every parameter in the table above was read out of
-`parameters.h` for all four instances and matches spec Tables 2–4 exactly,
-including `PARAM_BD_L/GAMMA/N_MAX` and the RS generator coefficients. All
-randomness originates from the official `drng_algorithm`:
-`KEM_AlgorithmInstance.c:26-31` draws entropy and a personalisation string from
-it and seeds the internal PRNG, so `prng_get_bytes` in `kem.c:52,117,118` is
-DRNG-derived. The FO transform matches Fig. 1 term for term, including the salt
-in `G`'s input and in the re-encryption comparison, and `J` binding
-`H(ek_KEM) || sigma || c_KEM`. Domain separation is real: `symmetric.h:28-33`
-gives `G/H/I/J` distinct domain bytes 0/1/2/3 and the PRNG/XOF domains 0/1.
-`triq_pke.c:113-115` applies bounded-density sampling to `r2` and `r1` only and
-plain fixed-weight sampling to `e`, as §III-A specifies, and in the sampling
-order the spec's §III-A display gives (`r2, e, r1`). `UTILS_REJECTION_THRESHOLD
-= 16773729 = ⌊2^24/16301⌋·16301` is the correct unbiased-rejection bound.
-`code.c:27-53` is exactly RS-then-RM encode / RM-then-RS decode.
+**一致之处。** 从全部四种实例的 `parameters.h` 读取上表每个参数，均精确符合规范表 2–4，包括 `PARAM_BD_L/GAMMA/N_MAX` 和 RS 生成多项式系数。所有随机性源于官方 `drng_algorithm`：`KEM_AlgorithmInstance.c:26-31` 从中抽取熵和个性化字符串，为内部 PRNG 播种，因此 `kem.c:52,117,118` 的 `prng_get_bytes` 派生自 DRNG。FO 变换逐项符合图 1，包括将盐加入 `G` 的输入和重加密比较，以及 `J` 绑定 `H(ek_KEM) || sigma || c_KEM`。确实实现域分离：`symmetric.h:28-33` 给出 `G/H/I/J` 的不同域字节 0/1/2/3，PRNG/XOF 的域为 0/1。`triq_pke.c:113-115` 仅对 `r2` 和 `r1` 进行有界密度采样，对 `e` 进行普通固定重量采样，符合 §III-A，顺序也符合规范 §III-A 的展示（`r2, e, r1`）。`UTILS_REJECTION_THRESHOLD
+= 16773729 = ⌊2^24/16301⌋·16301` 是正确的无偏拒绝上限。`code.c:27-53` 恰为先 RS 后 RM 编码 / 先 RM 后 RS 译码。
 
-The decapsulation mask logic (`kem.c:205-211`) is correct: `vect_compare`
-(`vector.c:294-302`) is branch-free and returns strictly 0 or 1, and
-`triq_pke_decrypt` returns a constant 0, so `result` is always in {0,1} and
-`result -= 1` yields exactly `0x00` or `0xFF`. (Had any of them been able to
-return ≥ 2, the final loop would have blended `K'` and `K̄` byte-wise — worth
-recording as a fragile idiom that happens to be safe here.)
+解封装掩码逻辑（`kem.c:205-211`）正确：`vect_compare`（`vector.c:294-302`）无分支且严格返回 0 或 1，`triq_pke_decrypt` 恒返回 0，因此 `result` 总属于 {0,1}，`result -= 1` 恰得到 `0x00` 或 `0xFF`。（若其中任一函数能返回 ≥ 2，最后循环就会逐字节混合 `K'` 和 `K̄`；值得记录为一种脆弱但在此恰好安全的写法。）
 
-Ciphertext parsing (`parsing.c:63-67`) does not mask the 3 unused high bits of
-`u`'s last byte, but the FO check compares the full `⌈n/8⌉` bytes against a
-recomputed `u'` whose padding is zero, so non-canonical ciphertexts are
-*rejected* rather than accepted — no malleability.
+密文解析（`parsing.c:63-67`）不掩蔽 `u` 末字节未使用的 3 个高位，但 FO 检查比较完整 `⌈n/8⌉` 字节与重新计算且填充为零的 `u'`，因此非规范密文被*拒绝*而非接受，没有可塑性。
 
-**(a) Real deviation — the encryption vectors are not sampled uniformly, though
-the spec says they are.** Two different fixed-weight samplers ship:
-- `vect_generate_random_support1` (`vector.c:61-92`) uses 24-bit rejection
-  sampling against `UTILS_REJECTION_THRESHOLD` followed by true rejection of
-  duplicates. This is unbiased, and it is used for `x` and `y`
-  (`triq_pke.c:47-48`) and to regenerate `y` at decryption (`parsing.c:22`).
-- `vect_generate_random_support2` (`vector.c:103-123`) uses the HQC
-  multiply-shift construction `support[i] = i + ((rand32 * (n-i)) >> 32)` with
-  the constant-time "replace collision by `i`" fix-up. It is used for `r1`, `r2`
-  and `e` (`triq_pke.c:113-115`). This is *not* uniform over `R_w`: it carries a
-  multiply-shift modulo bias of order `n/2^32` per draw, and the
-  collision-replacement step skews the support distribution. §III-B states
-  "The sampler first draws a fixed-weight candidate **uniformly from R_w** …
-  Conditioned on acceptance before the attempt limit, its output is **uniform
-  over A^{(w)}_{Lbd,γ}**" — the accepted set is therefore not uniformly sampled
-  as claimed. This is inherited from HQC's reference code and the bias is small,
-  but it is a concrete mismatch with an explicit spec sentence, and it matters
-  more here than in HQC because the bounded-density argument and the
-  entropy-loss correction `λ_bd` in the §V-C ISD estimate are both stated for
-  the uniform distribution. Using the unbiased sampler for the long-term secret
-  and the biased one for the encryption randomness is a deliberate speed choice
-  that the specification does not mention at all.
+**(a) 实际偏差：加密向量并非均匀采样，尽管规范声称均匀。** 随附两种不同的固定重量采样器：
+- `vect_generate_random_support1`（`vector.c:61-92`）使用针对 `UTILS_REJECTION_THRESHOLD` 的 24 位拒绝采样，然后真正拒绝重复值。这是无偏的，用于 `x` 和 `y`（`triq_pke.c:47-48`），以及解密时重新生成 `y`（`parsing.c:22`）。
+- `vect_generate_random_support2`（`vector.c:103-123`）使用 HQC 乘法移位构造 `support[i] = i + ((rand32 * (n-i)) >> 32)`，配合常数时间的“碰撞时替换为 `i`”修正。它用于 `r1`、`r2` 和 `e`（`triq_pke.c:113-115`）。这在 `R_w` 上*不均匀*：每次抽样含数量级为 `n/2^32` 的乘法移位模偏差，碰撞替换步骤也使支撑集分布倾斜。§III-B 称“采样器首先**从 R_w 均匀**抽取固定重量候选……在尝试上限前接受的条件下，其输出**在 A^{(w)}_{Lbd,γ} 上均匀**”，因此接受集合并非如主张那样均匀采样。这继承自 HQC 参考代码，偏差很小，但与明确规范句子实质不符；在此比在 HQC 更重要，因为有界密度论证和 §V-C ISD 估算中的熵损失修正 `λ_bd` 均针对均匀分布。长期秘密采用无偏采样器、加密随机性采用有偏采样器，是规范完全未提及的有意速度选择。
 
-**(a) Minor deviation — the bounded-density check is not branch-free as claimed.**
-§III-B asserts "The bounded-density check itself is constant-time: it computes
-the maximum window count across all support positions using branch-free
-arithmetic … This property is preserved in both the reference and the optimized
-implementations." In `vector.c:216-218` the cyclic distance is computed with a
-data-dependent ternary
+**(a) 轻微偏差：有界密度检查并非所声称的无分支。** §III-B 声称“有界密度检查本身是常数时间：它使用无分支算术计算所有支撑位置上的最大窗口计数……参考实现和优化实现均保留此性质”。`vector.c:216-218` 通过依赖数据的三元表达式计算循环距离：
 ```c
 uint32_t dist = (support[j] >= start) ? (support[j] - start)
                                       : (PARAM_N - start + support[j]);
 ```
-Only the max-tracking at lines 221-223 is written branch-free. The loop *bounds*
-are fixed at `weight × weight`, so total cost does depend only on `w` as the spec
-requires; whether the ternary becomes a `cmov` is left to the compiler. Low
-severity, but the source does not match the stated property.
+只有第 221-223 行的最大值跟踪写为无分支。循环*边界*固定为 `weight × weight`，因此总成本确实只依赖 `w`，符合规范；三元表达式是否变成 `cmov` 则由编译器决定。严重性低，但源码不符合所述性质。
 
-**(c) Deliberate equivalent — exhausting `N_max` keeps the last candidate.**
-`vect_sample_fixed_weight_bd` (`vector.c:244-256`) breaks on acceptance and
-otherwise falls through after `N_max` attempts, writing the final (rejected)
-support. The spec only says the loop "repeats … until an upper bound on attempts
-is reached" without prescribing the fallback. The event is unreachable in
-practice: §IV-B bounds it by `U_clump^256 ≤ 0.0416^256 ≈ 2^-1175`. The code
-comment states the intent (deterministic behaviour given the XOF context).
+**(c) 有意采用的等价实现：耗尽 `N_max` 时保留最后一个候选。** `vect_sample_fixed_weight_bd`（`vector.c:244-256`）接受时跳出，否则在 `N_max` 次尝试后继续执行，写入最后一个（已拒绝的）支撑集。规范只称循环“重复……直到达到尝试次数上限”，未规定后备行为。该事件实际不可达：§IV-B 将其界定为 `U_clump^256 ≤ 0.0416^256 ≈ 2^-1175`。代码注释说明意图是在给定 XOF 上下文时保持确定性行为。
 
-**(c) Note — `s` is not masked on public-key parse.** `parsing.c:41` copies
-`⌈n/8⌉` bytes of `s` without clearing the unused high bits. Only a malformed
-encapsulation key (the key owner's own) is affected; it is not reachable by a
-CCA adversary.
+**(c) 备注：公钥解析时未掩蔽 `s`。** `parsing.c:41` 复制 `s` 的 `⌈n/8⌉` 字节，不清除未使用高位。仅影响畸形封装密钥（密钥持有者自身的密钥）；CCA 对手无法到达该情形。
 
-**Not verified.** The CDFR / natural-DFR figures of Table 6 and the ISD and
-quantum-Prange estimates of §V-C were not re-derived. `reed_muller.c` (FHT) and
-`reed_solomon.c` (Berlekamp–Massey) were confirmed to be the standard HQC-derived
-routines with the spec's `PARAM_DELTA` correction capability, but their decoding
-radius was not independently checked. Only TriQ-KEM-128 was read line by line;
-the other three were checked at the parameter-header level and share the same
-source files.
+**未验证。** 未重新推导表 6 的 CDFR / 自然 DFR 和 §V-C 的 ISD、量子 Prange 估算。已确认 `reed_muller.c`（FHT）和 `reed_solomon.c`（Berlekamp–Massey）是源自 HQC 的标准例程，具有规范的 `PARAM_DELTA` 纠错能力，但未独立核对译码半径。仅逐行阅读 TriQ-KEM-128；其他三种在参数头文件层面核对，且共享相同源码文件。

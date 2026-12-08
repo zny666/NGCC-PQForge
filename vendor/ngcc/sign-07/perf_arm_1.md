@@ -1,123 +1,124 @@
-# sign-07 CS — performance on AArch64 (system arm_1)
+# sign-07 CS：AArch64 性能（系统 arm_1）
 
-[Performance arm_1](../performance/summary_arm_1.md) › `sign-07` · [method](../performance/method_arm_1.md) · [NICCS page](https://www.niccs.org.cn/niccs/Round1Additional/pc/content/content_2101561077046792192.html)
+[English](perf_arm_1-en.md)
 
-Independent measurement following the structure of the NICCS ARM self-assessment guide, §3.5 (1)–(7). Not a submitter self-assessment.
+性能 arm_1 (`../performance/summary_arm_1.md`) › `sign-07` · 方法 (`../performance/method_arm_1.md`) · [NICCS 页面](https://www.niccs.org.cn/niccs/Round1Additional/pc/content/content_2101561077046792192.html)
 
-## 1. Basic information
+独立测量，按 NICCS ARM 自评指南 §3.5 (1)–(7) 的结构组织。此处并非提交方自评。
 
-- Category: public-key algorithm; function: digital signature
-- Algorithm: CS
-- Implementation versions measured: reference
-- Parameter sets: `CS-128`, `CS-256`, `CS-512`
+## 1. 基本信息
 
-## 2. Assessment environment
+- 类别：公钥算法；功能：数字签名
+- 算法：CS
+- 测量的实现版本：参考实现
+- 参数集：`CS-128`, `CS-256`, `CS-512`
 
-| item | value |
+## 2. 测评环境
+
+| 项目 | 值 |
 |---|---|
-| processor | Qualcomm Oryon (CPU 2, one core) |
-| machine | ASUS Vivobook S 15 |
-| clock | fixed 2.71 GHz (governor performance, minimum = maximum), boost off, SMT none |
-| memory | 30562 MiB |
-| OS / kernel | Ubuntu 26.04.1 LTS / 7.0.0-34-generic |
-| compiler / build tool | gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 / cmake version 4.2.3 |
-| campaign start / end (UTC) | 2026-09-28T15:05:46 / 2026-09-29T08:43:52 |
+| 处理器 | Qualcomm Oryon（CPU 2，单核） |
+| 机器 | ASUS Vivobook S 15 |
+| 时钟 | 固定 2.71 GHz（调频策略为 performance，最低频率 = 最高频率），关闭加速，无 SMT |
+| 内存 | 30562 MiB |
+| 操作系统 / 内核 | Ubuntu 26.04.1 LTS / 7.0.0-34-generic |
+| 编译器 / 构建工具 | gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 / cmake 版本 4.2.3 |
+| 测量开始 / 结束时间（UTC） | 2026-09-28T15:05:46 / 2026-09-29T08:43:52 |
 
-## 3. Functional testing (KAT)
+## 3. 功能测试（KAT）
 
-Each library was checked against the submitted KAT vectors (SHA-256 manifest `sign-07/kat.sha256` in the harness) before timing.
+计时前，逐库对照提交的 KAT 向量进行检查（测试框架中的 SHA-256 清单 `sign-07/kat.sha256`）。
 
-| instance | build flags | KAT |
+| 实例 | 构建选项 | KAT |
 |---|---|---|
-| `CS-128` | guide | PASS |
-| `CS-256` | guide | PASS |
-| `CS-512` | guide | PASS |
+| `CS-128` | 指南配置 | 通过 |
+| `CS-256` | 指南配置 | 通过 |
+| `CS-512` | 指南配置 | 通过 |
 
-## 4. Performance
+## 4. 性能
 
-| instance | operation | mean cycles | mean time | ops/s | median trial | n (trials × iters) |
+| 实例 | 操作 | 平均周期数 | 平均耗时 | 操作数/秒 | 试次中位数 | n（试次数 × 迭代次数） |
 |---|---|---|---|---|---|---|
-| `CS-128` | keygen | 487.3 k | 181 µs | 5.53e+03 | 181 µs | 15580 (5 × 3116) |
-| `CS-128` | sign | 3.72 M | 1.38 ms | 724 | 1.37 ms | 3135 (5 × 627) |
-| `CS-128` | verify | 522.9 k | 194 µs | 5.15e+03 | 194 µs | 15660 (5 × 3132) |
-| `CS-256` | keygen | 797.0 k | 296 µs | 3.38e+03 | 296 µs | 9985 (5 × 1997) |
-| `CS-256` | sign | 10.86 M | 4.03 ms | 248 | 4.03 ms | 570 (5 × 114) |
-| `CS-256` | verify | 997.6 k | 370 µs | 2.7e+03 | 368 µs | 8320 (5 × 1664) |
-| `CS-512` | keygen | 2.60 M | 964 µs | 1.04e+03 | 964 µs | 3135 (5 × 627) |
-| `CS-512` | sign | 41.58 M | 15.4 ms | 64.8 | 15.4 ms | 210 (5 × 42) |
-| `CS-512` | verify | 3.29 M | 1.22 ms | 819 | 1.22 ms | 2595 (5 × 519) |
+| `CS-128` | 密钥生成 | 487.3 k | 181 µs | 5.53e+03 | 181 µs | 15580 (5 × 3116) |
+| `CS-128` | 签名 | 3.72 M | 1.38 ms | 724 | 1.37 ms | 3135 (5 × 627) |
+| `CS-128` | 验签 | 522.9 k | 194 µs | 5.15e+03 | 194 µs | 15660 (5 × 3132) |
+| `CS-256` | 密钥生成 | 797.0 k | 296 µs | 3.38e+03 | 296 µs | 9985 (5 × 1997) |
+| `CS-256` | 签名 | 10.86 M | 4.03 ms | 248 | 4.03 ms | 570 (5 × 114) |
+| `CS-256` | 验签 | 997.6 k | 370 µs | 2.7e+03 | 368 µs | 8320 (5 × 1664) |
+| `CS-512` | 密钥生成 | 2.60 M | 964 µs | 1.04e+03 | 964 µs | 3135 (5 × 627) |
+| `CS-512` | 签名 | 41.58 M | 15.4 ms | 64.8 | 15.4 ms | 210 (5 × 42) |
+| `CS-512` | 验签 | 3.29 M | 1.22 ms | 819 | 1.22 ms | 2595 (5 × 519) |
 
-## 5. Resource consumption
+## 5. 资源消耗
 
-Static memory is approximated by the library's loadable ELF segments; peak memory is the process high-water mark (VmHWM) including the benchmark driver and libc, so both are upper-bound proxies rather than isolated algorithm memory.
+静态内存以库的可加载 ELF 段近似；峰值内存为进程历史最高值（VmHWM），包含基准测试驱动和 libc。因此两者都是上界近似值，而非单独的算法内存占用。
 
-| instance | operation | static: ELF image (bytes) | baseline RSS | peak RSS |
+| 实例 | 操作 | 静态：ELF 映像（字节） | 基线 RSS | 峰值 RSS |
 |---|---|---|---|---|
-| `CS-128` | keygen | 93472 | 1460 KiB | 1552 KiB |
-| `CS-128` | sign | 93472 | 1488 KiB | 1608 KiB |
-| `CS-128` | verify | 93472 | 1540 KiB | 1604 KiB |
-| `CS-256` | keygen | 125496 | 1464 KiB | 1580 KiB |
-| `CS-256` | sign | 125496 | 1516 KiB | 1704 KiB |
-| `CS-256` | verify | 125496 | 1632 KiB | 1696 KiB |
-| `CS-512` | keygen | 255668 | 1472 KiB | 1660 KiB |
-| `CS-512` | sign | 255668 | 1592 KiB | 1952 KiB |
-| `CS-512` | verify | 255668 | 1888 KiB | 1952 KiB |
+| `CS-128` | 密钥生成 | 93472 | 1460 KiB | 1552 KiB |
+| `CS-128` | 签名 | 93472 | 1488 KiB | 1608 KiB |
+| `CS-128` | 验签 | 93472 | 1540 KiB | 1604 KiB |
+| `CS-256` | 密钥生成 | 125496 | 1464 KiB | 1580 KiB |
+| `CS-256` | 签名 | 125496 | 1516 KiB | 1704 KiB |
+| `CS-256` | 验签 | 125496 | 1632 KiB | 1696 KiB |
+| `CS-512` | 密钥生成 | 255668 | 1472 KiB | 1660 KiB |
+| `CS-512` | 签名 | 255668 | 1592 KiB | 1952 KiB |
+| `CS-512` | 验签 | 255668 | 1888 KiB | 1952 KiB |
 
-## 6. Transmission and storage overhead
+## 6. 传输与存储开销
 
-External public-key, ciphertext and signature sizes follow the curated `performance/external_sizes.csv` catalog; secret-key and shared-secret lengths remain API figures. See [the size audit](../performance/EXTERNAL_SIZE_AUDIT.md) for disagreements.
+对外公钥、密文和签名尺寸采用整理后的 `performance/external_sizes.csv` 目录；私钥和共享秘密长度仍采用 API 数值。差异见尺寸审计 (`../performance/EXTERNAL_SIZE_AUDIT.md`)。
 
-| instance | public key | secret key | signature |
+| 实例 | 公钥 | 私钥 | 签名 |
 |---|---|---|---|
 | `CS-128` | 976 | 1888 | 1548 |
 | `CS-256` | 1760 | 3968 | 3164 |
 | `CS-512` | 4288 | 7808 | 5975 |
 
-## Symmetric primitives
+## 对称原语
 
-[Survey](../performance/symmetric-survey.md) verdict: **ICCS-only**
+调研 (`../performance/symmetric-survey.md`)结论：**仅 ICCS**
 
-Share of each operation spent in the ICCS placeholder hash functions and in the ICCS DRNG (reference build, measured in the same run with link-time wrappers):
+每项操作在 ICCS 占位哈希函数及 ICCS DRNG 中消耗的时间占比（参考构建，使用链接时包装函数在同一次运行中测量）：
 
-| instance | operation | pseudohash/XOF/sm3 | DRNG | calls per operation |
+| 实例 | 操作 | pseudohash/XOF/sm3 | DRNG | 每项操作的调用次数 |
 |---|---|---|---|---|
-| `CS-128` | keygen | 4.7% | 61% | drng 16, pseudoXOF 2 |
-| `CS-128` | sign | 62% | 14% | drng 75.6, pseudoXOF 16.5 |
-| `CS-128` | verify | 6.9% | 62% | drng 33, pseudoXOF 3 |
-| `CS-256` | keygen | 10% | 63% | drng 16, pseudoXOF 2 |
-| `CS-256` | sign | 57% | 10% | drng 155, pseudoXOF 18 |
-| `CS-256` | verify | 12% | 63% | drng 54, pseudoXOF 3 |
-| `CS-512` | keygen | 15% | 60% | drng 42.1, pseudoXOF 2 |
-| `CS-512` | sign | 69% | 7.0% | drng 410, pseudoXOF 31.2 |
-| `CS-512` | verify | 16% | 62% | drng 171, pseudoXOF 3 |
+| `CS-128` | 密钥生成 | 4.7% | 61% | drng 16, pseudoXOF 2 |
+| `CS-128` | 签名 | 62% | 14% | drng 75.6, pseudoXOF 16.5 |
+| `CS-128` | 验签 | 6.9% | 62% | drng 33, pseudoXOF 3 |
+| `CS-256` | 密钥生成 | 10% | 63% | drng 16, pseudoXOF 2 |
+| `CS-256` | 签名 | 57% | 10% | drng 155, pseudoXOF 18 |
+| `CS-256` | 验签 | 12% | 63% | drng 54, pseudoXOF 3 |
+| `CS-512` | 密钥生成 | 15% | 60% | drng 42.1, pseudoXOF 2 |
+| `CS-512` | 签名 | 69% | 7.0% | drng 410, pseudoXOF 31.2 |
+| `CS-512` | 验签 | 16% | 62% | drng 171, pseudoXOF 3 |
 
-## 7. Raw evidence index
+## 7. 原始证据索引
 
-Paths are relative to `performance/data/arm_1/` in the [harness](https://github.com/ngcc-dev/ngcc-harness); each JSON file records its commands, environment and trials.
+路径相对于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/data/arm_1/`；每个 JSON 文件记录相应命令、环境与试次。
 
-| instance | item | file |
+| 实例 | 项目 | 文件 |
 |---|---|---|
-| `CS-128` | KAT log (sha256 `9934c932cc4177eb…`) | `kat/sign-07/CS-128.log` |
-| `CS-128` | timing keygen | `records/sign-07/CS-128__keygen.json` |
-| `CS-128` | timing sign | `records/sign-07/CS-128__sign.json` |
-| `CS-128` | timing verify | `records/sign-07/CS-128__verify.json` |
-| `CS-128` | hash profile keygen | `profile/sign-07/CS-128__keygen.json` |
-| `CS-128` | hash profile sign | `profile/sign-07/CS-128__sign.json` |
-| `CS-128` | hash profile verify | `profile/sign-07/CS-128__verify.json` |
-| `CS-256` | KAT log (sha256 `b3e4e6d6b9227c58…`) | `kat/sign-07/CS-256.log` |
-| `CS-256` | timing keygen | `records/sign-07/CS-256__keygen.json` |
-| `CS-256` | timing sign | `records/sign-07/CS-256__sign.json` |
-| `CS-256` | timing verify | `records/sign-07/CS-256__verify.json` |
-| `CS-256` | hash profile keygen | `profile/sign-07/CS-256__keygen.json` |
-| `CS-256` | hash profile sign | `profile/sign-07/CS-256__sign.json` |
-| `CS-256` | hash profile verify | `profile/sign-07/CS-256__verify.json` |
-| `CS-512` | KAT log (sha256 `1f4ecd9cebbd2cc4…`) | `kat/sign-07/CS-512.log` |
-| `CS-512` | timing keygen | `records/sign-07/CS-512__keygen.json` |
-| `CS-512` | timing sign | `records/sign-07/CS-512__sign.json` |
-| `CS-512` | timing verify | `records/sign-07/CS-512__verify.json` |
-| `CS-512` | hash profile keygen | `profile/sign-07/CS-512__keygen.json` |
-| `CS-512` | hash profile sign | `profile/sign-07/CS-512__sign.json` |
-| `CS-512` | hash profile verify | `profile/sign-07/CS-512__verify.json` |
+| `CS-128` | KAT 日志（sha256 `9934c932cc4177eb…`） | `kat/sign-07/CS-128.log` |
+| `CS-128` | 密钥生成计时 | `records/sign-07/CS-128__keygen.json` |
+| `CS-128` | 签名计时 | `records/sign-07/CS-128__sign.json` |
+| `CS-128` | 验签计时 | `records/sign-07/CS-128__verify.json` |
+| `CS-128` | 密钥生成哈希剖析 | `profile/sign-07/CS-128__keygen.json` |
+| `CS-128` | 签名哈希剖析 | `profile/sign-07/CS-128__sign.json` |
+| `CS-128` | 验签哈希剖析 | `profile/sign-07/CS-128__verify.json` |
+| `CS-256` | KAT 日志（sha256 `b3e4e6d6b9227c58…`） | `kat/sign-07/CS-256.log` |
+| `CS-256` | 密钥生成计时 | `records/sign-07/CS-256__keygen.json` |
+| `CS-256` | 签名计时 | `records/sign-07/CS-256__sign.json` |
+| `CS-256` | 验签计时 | `records/sign-07/CS-256__verify.json` |
+| `CS-256` | 密钥生成哈希剖析 | `profile/sign-07/CS-256__keygen.json` |
+| `CS-256` | 签名哈希剖析 | `profile/sign-07/CS-256__sign.json` |
+| `CS-256` | 验签哈希剖析 | `profile/sign-07/CS-256__verify.json` |
+| `CS-512` | KAT 日志（sha256 `1f4ecd9cebbd2cc4…`） | `kat/sign-07/CS-512.log` |
+| `CS-512` | 密钥生成计时 | `records/sign-07/CS-512__keygen.json` |
+| `CS-512` | 签名计时 | `records/sign-07/CS-512__sign.json` |
+| `CS-512` | 验签计时 | `records/sign-07/CS-512__verify.json` |
+| `CS-512` | 密钥生成哈希剖析 | `profile/sign-07/CS-512__keygen.json` |
+| `CS-512` | 签名哈希剖析 | `profile/sign-07/CS-512__sign.json` |
+| `CS-512` | 验签哈希剖析 | `profile/sign-07/CS-512__verify.json` |
 
-Scripts: `performance/campaign.py`, `performance/ngcc_perf.c`, `performance/hashprof/` in the [harness](https://github.com/ngcc-dev/ngcc-harness).
-
+脚本位于[测试框架](https://github.com/ngcc-dev/ngcc-harness)：`performance/campaign.py`、`performance/ngcc_perf.c`、`performance/hashprof/`。

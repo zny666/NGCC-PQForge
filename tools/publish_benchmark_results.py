@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from benchmark_all import sha, summarize, write
+from documentation_languages import write_document_pair
 
 
 def publish(source, output):
@@ -102,7 +103,7 @@ def publish(source, output):
             writer.writeheader()
             writer.writerows(data)
     counts = evidence["status_counts"]
-    (output / "README.md").write_text(
+    english = (
         "# Reference performance results\n\n"
         f"Processed {len(rows)} profiles: " + ", ".join(f"{n} {status}" for status, n in sorted(counts.items())) +
         ".\n\n`performance.json` retains verified raw operation samples and source/binary fingerprints. "
@@ -113,8 +114,22 @@ def publish(source, output):
         "Warmup, validation and result I/O are excluded from operation timings; "
         "the complete KEX protocol includes both peers and protocol bookkeeping.\n\n"
         "Full execution logs, process identities and invalidated samples remain in the local collection cache. "
-        "API sample validation and full KAT coverage are recorded separately.\n",
-        encoding="utf-8")
+        "API sample validation and full KAT coverage are recorded separately.\n")
+    status_labels = {"pass": "成功", "excluded": "排除", "restricted": "受限",
+                     "fail": "失败", "failed": "失败", "error": "错误"}
+    chinese = (
+        "# 参考性能结果\n\n"
+        f"已处理 {len(rows)} 个参数条目：" +
+        "、".join(f"{n} 项{status_labels.get(status, status)}" for status, n in sorted(counts.items())) +
+        "。\n\n`performance.json` 保留经过校验的原始操作样本和源码／二进制指纹。"
+        "`performance.csv` 提供逐操作统计；`statuses.csv` 包含排除和失败状态。\n\n"
+        "本次 macOS 采集使用单个工作线程，未硬绑核，也未声明核心隔离。"
+        "UVW 签名和两个 TRINE-512 参数条目仍按策略排除。"
+        "零耗时明确标记为时钟分辨率受限的观测。"
+        "操作计时不包含预热、验证和结果 I/O；完整 KEX 协议包含双方和协议管理步骤。\n\n"
+        "完整执行日志、进程标识和失效样本保存在本地采集缓存。"
+        "API 样本验证与完整 KAT 覆盖分别记录。\n")
+    write_document_pair(output / "README.md", chinese, english)
     return {"profiles": len(rows), "status_counts": counts, "output": str(output)}
 
 

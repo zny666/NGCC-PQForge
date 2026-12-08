@@ -1,12 +1,14 @@
-# Constant-time review — 10 Facto-DSA
+# 常数时间审查：10 Facto-DSA
 
-Scope: reference implementation, representative instance only: `Implementations and Test_Vectors/Implementations/Reference_Implementation/Facto-DSA-512/SIG_AlgorithmInstance.c`. Other instances and optimized implementations have not been proven source-equivalent. This is a source-level triage, not a constant-time certification.
+[English](constant_time-en.md)
 
-Secret: trapdoor/master seed, hidden central map and signing vinegar/solver state. Public: verification key, message and final signature.
+范围：参考实现，仅检查代表性实例 `Implementations and Test_Vectors/Implementations/Reference_Implementation/Facto-DSA-512/SIG_AlgorithmInstance.c`。其他实例和优化实现尚未证明源码等价。这是源码层面的初查，并非常数时间认证。
 
-- Branch/loop trace: `Implementations and Test_Vectors/Implementations/Reference_Implementation/Facto-DSA-512/SIG_AlgorithmInstance.c:1447` — recursive quadratic inversion branches on whether a secret-derived discriminant is a square and may explore a second root at line 1457. By contrast, `f_pow` at line 142 uses fixed public exponents at its call sites. The rest of `sig_sign` is also data-dependent: each of up to `FACTO_RMAX` trials (lines 2000-2031) builds a completion polynomial from the secret `U` and `K` (`sample_completion`, line 1797), factors it with `equal_degree_factor_power` (lines 730-812, data-dependent stack and up to 1024 random splits) using `poly_divmod`/`poly_gcd` (lines 465-537, loop bounds on polynomial degrees), selects a split by subset-sum over the factor degrees (`split_factorisation`, lines 1003-1092), and tries up to `FACTO_MAX_SCALES` rescalings (line 2022); `f_add`/`f_sub`/`f_neg` (lines 110-130) branch on field values. Built from `Facto-DSA-128` with gcc 15.2.0 `-std=c99 -O2 -DFACTODSA_SO_BUILD`, 300 signatures of one message under one key took between 0.17 ms and 5.0 ms each. Specification §3.3 states that the implementations "are not claimed to be constant time" and lists these signing steps as variable-time.
-- Table lookups and division/remainder: this source triage does not certify their absence or constant-time compilation. Only the explicitly traced operands above are classified. Public lengths, fixed parameters and verifier checks are not findings.
+秘密数据：陷门/主种子、隐藏的中央映射，以及签名时的醋变量/求解器状态。公开数据：验证密钥、消息和最终签名。
 
-Assessment: No new vulnerability report is promoted from this representative source triage. A compiler/architecture-specific timing and cache test is still needed before claiming constant-time behavior or exploitable leakage.
+- 分支/循环追踪：`Implementations and Test_Vectors/Implementations/Reference_Implementation/Facto-DSA-512/SIG_AlgorithmInstance.c:1447`；递归二次求逆按秘密派生判别式是否为平方分支，且可能在第 1457 行探索第二个根。相比之下，第 142 行的 `f_pow` 在调用点使用固定公开指数。`sig_sign` 的其余部分也依赖数据：最多 `FACTO_RMAX` 次尝试（第 2000-2031 行）各自从秘密 `U` 和 `K` 构造补全多项式（`sample_completion`，第 1797 行），通过 `equal_degree_factor_power`（第 730-812 行，数据依赖栈及最多 1024 次随机分裂）分解，并使用 `poly_divmod`/`poly_gcd`（第 465-537 行，循环界限依赖多项式次数），再按因子次数进行子集和选择分裂（`split_factorisation`，第 1003-1092 行），并尝试最多 `FACTO_MAX_SCALES` 次缩放（第 2022 行）；`f_add`/`f_sub`/`f_neg`（第 110-130 行）按域元素值分支。用 gcc 15.2.0 和 `-std=c99 -O2 -DFACTODSA_SO_BUILD` 构建 `Facto-DSA-128` 后，同一密钥对同一消息的 300 次签名每次耗时在 0.17 ms 至 5.0 ms 之间。规范 §3.3 声明实现“未声称具有常数时间行为”，并将这些签名步骤列为可变时间。
+- 查表与除法/取余：此次源码初查不能证明这些操作不存在，也不能证明编译结果为常数时间。这里只对上述明确追踪的操作数分类。公开长度、固定参数和验证器检查不列为问题。
 
-Recheck the cited source line and its caller before reusing this result. A timing claim requires controlled same-public-input tests with changed secret state and a public-value control.
+评估：此次代表性源码初查未形成新的漏洞报告。要确认常数时间行为或可利用的泄漏，仍需针对具体编译器和架构开展计时及缓存测试。
+
+复用此结果前，请重新检查引用的源码行及其调用者。计时结论需要受控测试：保持公开输入相同，改变秘密状态，并设置公开值对照组。

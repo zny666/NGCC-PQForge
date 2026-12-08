@@ -1,5 +1,7 @@
 # hash-24 QuantaSylva — RVA23（K3 实测）RVV 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。ChaCha 风格 ARX 哈希。
 
 ## 内核（asm/gen_qsh.py → asm/qsh.S）

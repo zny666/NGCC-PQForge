@@ -1,45 +1,40 @@
-# kem-22 Mithril (ARCANE suite) — algorithm summary
+# kem-22 Mithril (ARCANE suite)：算法概述
 
-Lattice KEM from *radical-ring* Learning-With-Rounding (RR-LWR, a transported-basis
-Ring-LWR instance over `S_{q,n,k} = (Z_q[y]/(y^n+1))[x]/(x^k - y - 2)`). An IND-CPA
-Saber-style rounding PKE is turned into an IND-CCA KEM by the Hofheinz–Hövelmanns–Kiltz
-modular FO transform with **implicit rejection**, variant `U^{≠⊥}_m` (the ciphertext is
-*not* an input to the encapsulation-time key derivation).
+[English](pseudocode-en.md)
 
-Specification: `kem-22-spec.pdf` (49 pages), §4 "Algorithm Description", Algorithm 1;
-parameters in Table 2 (p. 17); security in §5.1.
+基于*根式环*舍入学习（RR-LWR）的格 KEM，后者是在 `S_{q,n,k} = (Z_q[y]/(y^n+1))[x]/(x^k - y - 2)` 上采用迁移基的 Ring-LWR 实例。Saber 风格的 IND-CPA 舍入 PKE 经 Hofheinz–Hövelmanns–Kiltz 模块化 FO 变换转为 IND-CCA KEM，使用**隐式拒绝**变体 `U^{≠⊥}_m`（封装时的密钥派生*不以*密文为输入）。
 
-## Parameters
+规范：`kem-22-spec.pdf`（49 页），§4“算法描述”、算法 1；参数见表 2（第 17 页）；安全性见 §5.1。
 
-| parameter | Mithril-128 | Mithril-256 | Mithril-512 | meaning |
+## 参数
+
+| 参数 | Mithril-128 | Mithril-256 | Mithril-512 | 含义 |
 |---|---|---|---|---|
-| n | 128 | 128 | 128 | base-ring degree (`y^n+1`) |
-| k | 5 | 9 | 17 | radical extension degree (module rank analogue) |
-| ℓ | 1 | 2 | 4 | number of top x-coefficients carrying the message (ℓn = λ) |
-| ε_q (log q) | 13 | 13 | 13 | ring modulus q = 2^13 |
-| ε_p (log p) | 11 | 11 | 11 | rounding modulus p = 2^11 |
-| ε_t (log t) | 3 | 3 | 8 | ciphertext compression modulus t |
-| D_A | U_{ε_q} | U_{ε_q} | U_{ε_q} | distribution of A (uniform 13-bit) |
-| D_s | U_2 | U_2 | U_2 | secret uniform on [−η, η−1], η = q/2p = 2 (2 bits/coeff) |
-| failure prob. (log2) | −603 | −280 | −230 | spec Table 2 |
-| Core-SVP classical / quantum | 129 / 117 | 257 / 233 | 526 / 478 | bits |
-| claimed security | 128 | 256 | 512 | bits (spec's own claim) |
+| n | 128 | 128 | 128 | 基环次数（`y^n+1`） |
+| k | 5 | 9 | 17 | 根式扩张次数（类似模秩） |
+| ℓ | 1 | 2 | 4 | 携带消息的最高次 x 系数数量（ℓn = λ） |
+| ε_q（log q） | 13 | 13 | 13 | 环模数 q = 2^13 |
+| ε_p（log p） | 11 | 11 | 11 | 舍入模数 p = 2^11 |
+| ε_t（log t） | 3 | 3 | 8 | 密文压缩模数 t |
+| D_A | U_{ε_q} | U_{ε_q} | U_{ε_q} | A 的分布（均匀 13 位） |
+| D_s | U_2 | U_2 | U_2 | 秘密在 [−η, η−1] 上均匀分布，η = q/2p = 2（每系数 2 位） |
+| 失败概率（log2） | −603 | −280 | −230 | 规范表 2 |
+| Core-SVP 经典 / 量子 | 129 / 117 | 257 / 233 | 526 / 478 | 比特 |
+| 声称的安全性 | 128 | 256 | 512 | 比特数（规范自身声明） |
 
-Sizes (bytes), specification (Table 2) vs the built reference library (OBSERVED):
+大小（字节），规范（表 2）与构建后的参考库（实测）对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | ct spec | ct impl | ss spec | ss impl | match |
+| 实例 | pk 规范值 | pk 实现值 | sk 规范值 | sk 实现值 | ct 规范值 | ct 实现值 | ss 规范值 | ss 实现值 | 是否一致 |
 |---|---|---|---|---|---|---|---|---|---|
-| Mithril-128 | 944 | 944 | 1136 | 1136 | 928 | 928 | 16 | 16 | yes |
-| Mithril-256 | 1648 | 1648 | 2000 | 2000 | 1680 | 1680 | 32 | 32 | yes |
-| Mithril-512 | 3056 | 3056 | 3728 | 3728 | 3504 | 3504 | 64 | 64 | yes |
+| Mithril-128 | 944 | 944 | 1136 | 1136 | 928 | 928 | 16 | 16 | 是 |
+| Mithril-256 | 1648 | 1648 | 2000 | 2000 | 1680 | 1680 | 32 | 32 | 是 |
+| Mithril-512 | 3056 | 3056 | 3728 | 3728 | 3504 | 3504 | 64 | 64 | 是 |
 
-The submitted `Test_Vectors/KAT_KEM_Mithril-*.txt` carry the same lengths
-(`PK_Len = 944`, `SK_Len = 1136`, …) and the build reproduces them (PASS ×3).
+提交的 `Test_Vectors/KAT_KEM_Mithril-*.txt` 具有相同长度（`PK_Len = 944`、`SK_Len = 1136`、…），构建重现了这些长度（通过 ×3）。
 
-## Pseudocode
+## 伪代码
 
-Spec Algorithm 1 (p. 18). `[k−ℓ:k−1]` selects the ℓ most significant x-coefficients of
-a ring element, read in descending x-degree order.
+规范算法 1（第 18 页）。`[k−ℓ:k−1]` 选取环元素最高的 ℓ 个 x 系数，按 x 次数降序读取。
 
 ### PKE.KeyGen / KEM.KeyGen
 ```
@@ -90,7 +85,7 @@ KEM.Decaps(sk, c):
  5  ss = (c == c') ? ss' : ss_bar                # constant time
 ```
 
-### Hashing / domain separation (spec §4, "Hashing", p. 19-20)
+### 哈希 / 域分离（规范 §4，“哈希”，第 19-20 页）
 ```
 encode(label, outlen, X_1..X_nf) =
       "ARCANE-Mithril-v1"          (17 bytes)
@@ -101,58 +96,18 @@ F = XOF(encode("H_F", ...)),  G = XOF(encode("H_G", ...)),  H = XOF(encode("H_H"
 XOF = pseudoXOF (the official ICCS SM3-based extendable output function)
 ```
 
-## Implementation vs specification
+## 实现与规范的对照
 
-Built tree: `Implementations/Reference_Implementation/Mithril-{128,256,512}`,
-sources `kem.c pke.c arith/{poly,ring,packing,uniform}.c utils/{auxfunc,drng}.c`
-(api header is `kem.h`; there is no `KEM_AlgorithmInstance.h`). The three instance
-directories are byte-identical except for `parameters.h`.
+构建目录：`Implementations/Reference_Implementation/Mithril-{128,256,512}`，源码 `kem.c pke.c arith/{poly,ring,packing,uniform}.c utils/{auxfunc,drng}.c`（API 头文件为 `kem.h`；没有 `KEM_AlgorithmInstance.h`）。三个实例目录除 `parameters.h` 外逐字节一致。
 
-- **Parameter constants agree.** `parameters.h` defines, for 128/256/512:
-  `RRLWR_N=128`, `RRLWR_K=5/9/17`, `RRLWR_PKE_ELL=1/2/4`, `LOGQ=13`, `LOGP=11`,
-  `LOGT=3/3/8`, `LOG_ETA=1` — all six sampled values match spec Table 2, including
-  the ε_t = 8 jump at level 512.
-- **Sizes agree** and are derived, not hard-wired:
-  `PK = 64 + k·(11n/8)`, `CT = ℓ·(ε_t·n/8) + k·(11n/8)`,
-  `SK = k·(2n/8) + PK + λ/8 + λ/8`. Evaluating gives exactly the Table 2 column.
-- **FO transform present and correct** (`kem.c:73-159`). `kem_enc` derives
-  `(ss ‖ seed_s') = G(hpk, m)` with `outlen = λ/8 + 64` and never hashes `ct` into
-  `ss` — this is the `U^{≠⊥}_m` variant the spec claims. `kem_dec` re-encrypts and
-  selects with a constant-time mask: `ct_cmp` (`pke.c:24-31`) ORs the byte
-  differences and returns `0xFF`/`0x00`; `ss[i] = K[i] ^ ((K[i]^Kb[i]) & compare)`
-  (`kem.c:150-153`) — not an early return. No inverted condition.
-- **Rounding offsets match Algorithm 1.** `poly_add_msg`
-  (`pke.c:11-22`) adds `q/(2p)` then `p/2·m` and reduces mod p (Enc line 4-5);
-  `poly_subp` (`pke.c:3-9`) adds exactly `h2 = p/(2t) − q/(2p)` (Dec line 2). Both
-  reductions are `& (p−1)`, valid since p = 2^11. These two functions are not
-  called in the reference tree (the Optimized and Additional trees call them at
-  `pke.c:106,147`). The reference path is in `arith/packing.c`:
-  `poly_pack_ciphertext_t_from_acc_msg` (`:146`) adds `q/(2p) = 2` to the
-  accumulator before truncating, and `poly_pack_message_from_acc_cm`
-  (`:200-255`) adds the same `h2`, `+126` for ε_t = 3 and `+2` for ε_t = 8.
-- **Randomness** comes only from the official DRNG: `seedA`, `seed_s`, `z` in
-  `kem_keygen` and `m` in `kem_enc` are all `get_random_number(&drng_algorithm, …)`
-  (`kem.c:53,54,64,91`). No `/dev/urandom`, no `rand()`.
-- **Sampling.** `A` is 13-bit uniform with no rejection (`arith/uniform.c:9-42`);
-  legitimate because q = 2^13 exactly, matching `D_A = U_{ε_q}`. `s`/`s'` are 2-bit
-  uniform, matching `D_s = U_2`, η = q/2p = 2.
-- **Observation (c) — second domain encoding.** The implementation uses a
-  *different*, shorter encoding than F/G/H for the expansion of `A` and `s`
-  (`hash_domain.h:rrlwr_domain_encode_xof`): prefix `"AMX1"` (4 bytes), a numeric
-  label id (1 = public/A, 2 = secret/s) instead of the string labels `XOF_A`/`XOF_S`
-  that the header defines but never uses, `λ` (u16 LE), `k`, `outlen` (u16 LE),
-  1-byte seed length, seed, then a coefficient index and a lane byte. The spec
-  gives this compact `AMX1` encoding on p. 20 with the same fields in the same
-  order (id 1 for XOF_A, id 2 for XOF_S). It is domain-separated from F/G/H by the
-  different prefix, and it is the encoding the shipped KATs were generated with.
-- **Observation (c) — instance naming.** `kem.h:27` defaults
-  `ALGORITHM_INSTANCE "KEM_RRLWR"` and the candidate Makefile passes
-  `KEM_RRLWR<level>`, while the submitted KAT files are named
-  `KAT_KEM_Mithril-<level>.txt`. The candidate's own build therefore writes files
-  under a name that does not match its own submitted vectors. Cosmetic.
-- **Not verified:** the claimed failure probabilities and Core-SVP estimates (spec
-  §5.1.4 ships the lattice-estimator script; not rerun), and the correctness of the
-  `ring_mul_Awin_*` lazy-accumulator arithmetic beyond the fact that it reproduces
-  the KATs.
+- **参数常量一致。** `parameters.h` 为 128/256/512 定义 `RRLWR_N=128`、`RRLWR_K=5/9/17`、`RRLWR_PKE_ELL=1/2/4`、`LOGQ=13`、`LOGP=11`、`LOGT=3/3/8`、`LOG_ETA=1`；抽查的全部六项均与规范表 2 相符，包括 512 级别 ε_t 跃升为 8。
+- **大小一致**，由公式推导而非硬编码：`PK = 64 + k·(11n/8)`、`CT = ℓ·(ε_t·n/8) + k·(11n/8)`、`SK = k·(2n/8) + PK + λ/8 + λ/8`。求值与表 2 对应列完全一致。
+- **FO 变换存在且正确**（`kem.c:73-159`）。`kem_enc` 派生 `(ss ‖ seed_s') = G(hpk, m)`，`outlen = λ/8 + 64`，从不将 `ct` 哈希进 `ss`；这正是规范声称的 `U^{≠⊥}_m` 变体。`kem_dec` 重加密后以常量时间掩码选择：`ct_cmp`（`pke.c:24-31`）对字节差异按位或，返回 `0xFF`/`0x00`；`ss[i] = K[i] ^ ((K[i]^Kb[i]) & compare)`（`kem.c:150-153`），没有提前返回。条件未反转。
+- **舍入偏移与算法 1 一致。** `poly_add_msg`（`pke.c:11-22`）先加 `q/(2p)`，再加 `p/2·m`，模 p 约简（Enc 第 4-5 行）；`poly_subp`（`pke.c:3-9`）恰加 `h2 = p/(2t) − q/(2p)`（Dec 第 2 行）。两处约简均为 `& (p−1)`，因 p = 2^11 而有效。参考目录不调用这两个函数（优化与附加目录在 `pke.c:106,147` 调用）。参考路径在 `arith/packing.c`：`poly_pack_ciphertext_t_from_acc_msg`（`:146`）先向累加器加 `q/(2p) = 2` 再截断；`poly_pack_message_from_acc_cm`（`:200-255`）加相同的 `h2`，ε_t = 3 时为 `+126`，ε_t = 8 时为 `+2`。
+- **随机性**仅来自官方 DRNG：`kem_keygen` 中的 `seedA`、`seed_s`、`z` 和 `kem_enc` 中的 `m` 都通过 `get_random_number(&drng_algorithm, …)` 获取（`kem.c:53,54,64,91`）。没有 `/dev/urandom`，没有 `rand()`。
+- **采样。** `A` 为无拒绝的 13 位均匀采样（`arith/uniform.c:9-42`）；因 q 恰为 2^13 而合法，与 `D_A = U_{ε_q}` 一致。`s`/`s'` 为 2 位均匀采样，与 `D_s = U_2`、η = q/2p = 2 一致。
+- **观察 (c) — 第二种域编码。** 对 `A` 和 `s` 的展开，实现使用比 F/G/H *更短且不同*的编码（`hash_domain.h:rrlwr_domain_encode_xof`）：前缀 `"AMX1"`（4 字节）、数值标签 id（1 = 公开/A，2 = 秘密/s），而非头文件定义但从未使用的字符串标签 `XOF_A`/`XOF_S`，然后依次为 `λ`（u16 小端）、`k`、`outlen`（u16 小端）、1 字节种子长度、种子、系数索引和通道字节。规范第 20 页给出这一紧凑 `AMX1` 编码，字段及顺序相同（id 1 对应 XOF_A，id 2 对应 XOF_S）。其不同前缀与 F/G/H 实现域分离，随附 KAT 也是使用此编码生成的。
+- **观察 (c) — 实例命名。** `kem.h:27` 默认 `ALGORITHM_INSTANCE "KEM_RRLWR"`，候选 Makefile 传入 `KEM_RRLWR<level>`，而提交的 KAT 文件名为 `KAT_KEM_Mithril-<level>.txt`。因此候选自己的构建输出文件名与自己提交的向量不匹配。仅属外观问题。
+- **未验证：** 声称的失败概率和 Core-SVP 估计（规范 §5.1.4 附带 lattice-estimator 脚本，未重新运行），以及 `ring_mul_Awin_*` 延迟累加器算术除可重现 KAT 外的正确性。
 
-No deviation found between spec Algorithm 1 and the reference code.
+未发现规范算法 1 与参考代码之间的偏差。

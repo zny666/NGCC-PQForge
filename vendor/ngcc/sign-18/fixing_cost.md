@@ -1,23 +1,25 @@
-Yes: the public-key-only forgery of sign-18-5 uses the public variable permutation and zone order that every verifier uses, so its repair is a change of construction with no costed proposal, in all four parameter sets.
+# sign-18 修复成本
 
-Impact: not bounded
-Scope: Construction (large), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+是：sign-18-5 的仅凭公钥伪造利用每个验签器都使用的公开变量置换和分区顺序，因此四个参数集的修复都需要改变构造，且没有可评估成本的提议。
 
-- sign-18-1: A fixed 512-bit message prehash caps forgery security at 256 bits (Design, Confirmed)
-- sign-18-5: Public variable permutation permits signature forgery (Design, Confirmed)
+影响：未界定。范围：构造（大），规范与代码。评估日期：2026-11-23。
 
-## Remediation
+## 纳入评估的攻击
 
-- **sign-18-1.** Root cause: the message is first compressed to h_µ = H_msg(µ) of 64 bytes at every level (eq. 27–28, physical p. 17; `origami.h:27`, `SIG_AlgorithmInstance.c:51,80`), and only h_µ enters the salted target (eq. 29). The costed repair is the usual one for a narrow prehash: H_msg outputs twice the level, 96 bytes at Origami-384 and 128 bytes at Origami-512. The contest `pseudohash` that the code calls has 768- and 1024-bit forms (`auxfunc.c:281,353,460-472`). Scope: Function, specification and code. In the code the change is the constant `BYTES_DIGEST` and the adapter's absorb limit: `shake_absorb` stops at 208 bytes (`symmetric_iccs.c:9-11,42-51`), and the `sign-known` stream would grow from 186 to 218 bytes at Origami-384 and from 218 to 282 bytes at Origami-512, so the limit has to rise with the digest (the limit is the defect of sign-18-7, Low, not costed). Impact: none. h_µ is only hashed. It is not in the public key (param_id, seed_pk, R_pk) or in the signature (σ, salt), and the target space F_16^M has 3616 and 4640 bits and the salt 48 and 64 bytes, so no transmitted object grows. The message is absorbed by one hash call as before, and the target derivation and the signing streams absorb 32 or 64 more bytes each, against about 1.09×10^8 and 2.07×10^8 seed-derived coefficients per verification. The report records no proposed fix. Not checked: the contest hash is taken as an ideal replacement of the needed width; §2.4.1 names SHAKE256 as a possible instantiation, and whether its capacity carries a 384- or 512-bit level is outside this finding.
-- **sign-18-5.** Root cause: the specification derives the variable permutation Π_pub from the public seed and defines P_pub = G ∘ Π_pub^-1 (§2.5.6, physical pp. 20–21), and the public key expansion gives every zone's affine coefficients, so anyone can undo the permutation and solve zone by zone as the signer does. This is a structural break of the trapdoor and not a property of one parameter set: the verifier itself undoes the permutation and evaluates the map zone by zone (`origami_ref.c:469-514`), and the report records the result that the submission's MT-MQ Assumption 7 fails in its independent-coefficient model for every submitted set. A repair has to hide the zone structure from the holder of the public key, which changes the public map, the compressed public-key format that is built on public zone positions (physical pp. 14–16), and the hardness assumption. Scope: Construction, specification and code. Impact: not bounded; the report records no proposed fix, so there are no figures to quote, and no repaired construction is specified from which sizes or work could be counted. Not checked: the forgery was not rerun, and ePrint 2026/2390 was not read.
+- sign-18-1：固定 512 位消息预哈希将伪造安全性限制为 256 位（设计，已确认）
+- sign-18-5：公开变量置换允许签名伪造（设计，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline, Tables 2–4 (physical pp. 32–33): (N, M) = (200, 104), (968, 488), (1800, 904), (2312, 1160); seed and salt 16, 32, 48, 64 bytes; public key 2,996, 14,968, 27,940 and 35,924 bytes; signature 116, 516, 948 and 1,220 bytes. Control with |sig| = N/2 + λ_salt/8 and |pk| = 4 + κ_pk/8 + |I_res|/2 (physical p. 32): 100 + 16 = 116, 484 + 32 = 516, 900 + 48 = 948, 1156 + 64 = 1220; 4 + 16 + 2,976 = 2,996, 4 + 32 + 14,932 = 14,968, 4 + 48 + 27,888 = 27,940, 4 + 64 + 35,856 = 35,924. Neither formula contains the digest length.
-- sign-18-1, hashed bytes: the target hash absorbs "target" (6), the digest and the salt (`origami_ref.c:515-528`), 118 → 150 bytes at Origami-384 and 134 → 198 bytes at Origami-512. The `sign-known` stream absorbs the seed, a 10-byte label, three 4-byte integers, a 4-byte block counter, the digest and the salt (`origami_ref.c:115-132,235-266,530-545`): 48 + 10 + 12 + 4 + 64 + 48 = 186 and 64 + 10 + 12 + 4 + 64 + 64 = 218 bytes as submitted, 218 and 282 bytes with the wider digest; the adapter keeps 26·8 = 208 bytes.
-- sign-18-1, verification work: `evaluate_public_map` draws one coefficient for every pair of a known coordinate and a current-zone oil coordinate in every equation (`origami_ref.c:483-511`), Σ_z flat_m·(n_offset_z + flat_v)·flat_o plus the tail zone. With (zones, flat_v, flat_o, flat_m) = (8, 84, 140, 112) and (9, 96, 160, 128) from `origami_params.h` and `origami.h:37-52`, this is 108,996,608 coefficients at Origami-384 and 206,585,856 at Origami-512. Table 7 (physical p. 36) states 7,494.42 and 14,036.05 million cycles for reference verification; it is context only.
-- Target space: 4·904 = 3616 and 4·1160 = 4640 bits (q = 16, Table 2).
-- Source paths are under `Implementations and Test_Vectors/Implementations/Reference_Implementation/Origami-512/`; `BYTES_DIGEST` is 64 in all eight reference and optimized trees.
+- **sign-18-1。** 根因：消息在每个级别先压缩为 64 字节 h_µ = H_msg(µ)（式 27–28，PDF 实际第 17 页；`origami.h:27`、`SIG_AlgorithmInstance.c:51,80`），只有 h_µ 进入加盐目标（式 29）。计入成本的修复是窄预哈希的常规修复：H_msg 输出长度为级别的两倍，Origami-384 为 96 字节，Origami-512 为 128 字节。代码调用的竞赛 `pseudohash` 有 768 和 1024 位形式（`auxfunc.c:281,353,460-472`）。范围：函数、规范与代码。代码中需修改常量 `BYTES_DIGEST` 和适配器吸收上限：`shake_absorb` 在 208 字节停止（`symmetric_iccs.c:9-11,42-51`），而 Origami-384 的 `sign-known` 流将从 186 增至 218 字节，Origami-512 从 218 增至 282 字节，所以上限必须随摘要增长（该限制是低危问题 sign-18-7，未计入成本）。影响：无。h_µ 仅被哈希，不在公钥 (param_id, seed_pk, R_pk) 或签名 (σ, salt) 中；目标空间 F_16^M 为 3616 和 4640 位，盐为 48 和 64 字节，因此传输对象不增长。消息仍由一次哈希调用吸收，目标派生与签名流各多吸收 32 或 64 字节，而每次验签约需 1.09×10^8 和 2.07×10^8 个种子派生系数。报告未记录修复提议。未检查：将竞赛哈希视为所需宽度的理想替代；§2.4.1 将 SHAKE256 列为可能实例，其容量是否支持 384 或 512 位级别超出本问题范围。
+- **sign-18-5。** 根因：规范从公开种子派生变量置换 Π_pub，并定义 P_pub = G ∘ Π_pub^-1（§2.5.6，PDF 实际第 20–21 页），公钥展开给出各分区的仿射系数，因此任何人都能撤销置换并像签名者一样逐区求解。这是陷门的结构性失效，不是单个参数集的性质：验签器自身撤销置换并逐区求值映射（`origami_ref.c:469-514`），报告记录的结果是提交版 MT-MQ 假设 7 在独立系数模型下对所有提交参数集均不成立。修复必须向公钥持有者隐藏分区结构，从而改变公开映射、基于公开分区位置的压缩公钥格式（PDF 实际第 14–16 页），以及困难性假设。范围：构造、规范与代码。影响：无法界定；报告未记录修复提议，无可引用数值，也未指定可据以计算大小或工作量的修复构造。未检查：未重新运行伪造，未阅读 ePrint 2026/2390。
+
+## 证据
+
+- 基线，表 2–4（PDF 实际第 32–33 页）：(N, M) = (200, 104)、(968, 488)、(1800, 904)、(2312, 1160)；种子与盐为 16、32、48、64 字节；公钥为 2,996、14,968、27,940 和 35,924 字节；签名为 116、516、948 和 1,220 字节。以 |sig| = N/2 + λ_salt/8 和 |pk| = 4 + κ_pk/8 + |I_res|/2（PDF 实际第 32 页）核对：100 + 16 = 116，484 + 32 = 516，900 + 48 = 948，1156 + 64 = 1220；4 + 16 + 2,976 = 2,996，4 + 32 + 14,932 = 14,968，4 + 48 + 27,888 = 27,940，4 + 64 + 35,856 = 35,924。两个公式均不含摘要长度。
+- sign-18-1，哈希字节：目标哈希吸收 "target"（6）、摘要与盐（`origami_ref.c:515-528`），Origami-384 为 118 → 150 字节，Origami-512 为 134 → 198 字节。`sign-known` 流吸收种子、10 字节标签、三个 4 字节整数、4 字节分组计数器、摘要与盐（`origami_ref.c:115-132,235-266,530-545`）：提交版为 48 + 10 + 12 + 4 + 64 + 48 = 186 和 64 + 10 + 12 + 4 + 64 + 64 = 218 字节，加宽摘要后为 218 和 282 字节；适配器仅保留 26·8 = 208 字节。
+- sign-18-1，验签工作量：`evaluate_public_map` 为各方程中每对已知坐标和当前分区油变量坐标抽取一个系数（`origami_ref.c:483-511`），数量为 Σ_z flat_m·(n_offset_z + flat_v)·flat_o 加尾部分区。采用 `origami_params.h` 与 `origami.h:37-52` 的 (zones, flat_v, flat_o, flat_m) = (8, 84, 140, 112) 和 (9, 96, 160, 128)，Origami-384 为 108,996,608 个系数，Origami-512 为 206,585,856。表 7（PDF 实际第 36 页）声明参考验签为 7,494.42 和 14,036.05 百万周期；仅作背景。
+- 目标空间：4·904 = 3616 和 4·1160 = 4640 位（q = 16，表 2）。
+- 源码路径位于 `Implementations and Test_Vectors/Implementations/Reference_Implementation/Origami-512/` 下；全部八个参考与优化目录的 `BYTES_DIGEST` 均为 64。

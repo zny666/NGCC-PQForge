@@ -1,5 +1,7 @@
 # kem-18 Loong — RVA23（K3 实测）向量化竖式环乘 + 硬件 SM3
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。Loong 为模 Q=8191（2^13−1）格 KEM（N=12/16/20/24），环乘 negacyclic 矩阵 + 竖式 poly_mul，哈希 NGCC SM3。4 参数，poly.c/auxfunc.c 共用。
 
 ## 内核

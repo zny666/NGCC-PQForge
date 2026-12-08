@@ -1,5 +1,7 @@
 # kem-13 DKEM — RVA23（K3 实测）RVV 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。Ding/Kyber 风格 NTT（Montgomery fqmul + Barrett）。
 
 ## 内核（asm/gen_ntt.py → asm/ntt.S）

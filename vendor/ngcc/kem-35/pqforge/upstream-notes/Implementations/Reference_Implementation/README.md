@@ -1,10 +1,9 @@
-# Scloud+ Reference Tier
+# Scloud+ 参考实现层
 
-This tier contains five security-level entries: `Scloudplus-128`,
-`Scloudplus-192`, `Scloudplus-256`, `Scloudplus-384`, and `Scloudplus-512`.
+[English](README-en.md)
 
-Each level has a single `kem/` build entry and a level-specific
-`kem/parameters.h`.  The public-matrix byte format is fixed and is
-intentionally not exposed as a build option.
+此层包含五个安全级别入口：`Scloudplus-128`、`Scloudplus-192`、`Scloudplus-256`、`Scloudplus-384` 和 `Scloudplus-512`。
 
-The Reference tier uses the portable REF backend.
+每个级别有一个 `kem/` 构建入口，以及该级别专用的 `kem/parameters.h`。公开矩阵的字节格式固定，不作为构建选项。
+
+参考实现层使用可移植的 REF 后端。

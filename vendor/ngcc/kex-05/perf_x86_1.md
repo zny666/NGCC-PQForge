@@ -1,40 +1,42 @@
-# kex-05 Loom — performance on x86-64 (system x86_1)
+# kex-05 Loom：x86-64 性能（系统 x86_1）
 
-[Performance x86_1](../performance/summary_x86_1.md) › `kex-05` · [method](../performance/method_x86_1.md) · [NICCS page](https://www.niccs.org.cn/niccs/Round1Additional/pc/content/content_2101560625773236224.html)
+[English](<perf_x86_1-en.md>)
 
-Independent measurement following the structure of the NICCS x86 self-assessment guide, §3.5 (1)–(7). Not a submitter self-assessment.
+x86_1 性能 (`../performance/summary_x86_1.md`) › `kex-05` · 方法 (`../performance/method_x86_1.md`) · [NICCS 页面](https://www.niccs.org.cn/niccs/Round1Additional/pc/content/content_2101560625773236224.html)
 
-## 1. Basic information
+按照 NICCS x86 自评指南 §3.5 (1)–(7) 的结构进行的独立测量，由测量方完成，而非提交方自评。
 
-- Category: public-key algorithm; function: key exchange
-- Algorithm: Loom
-- Implementation versions measured: reference
-- Parameter sets: `LoomKEX-128`, `LoomKEX-256`, `LoomKEX-512`
+## 1. 基本信息
 
-## 2. Assessment environment
+- 类别：公钥算法；功能：密钥交换
+- 算法：Loom
+- 测量的实现版本：参考实现
+- 参数集：`LoomKEX-128`, `LoomKEX-256`, `LoomKEX-512`
 
-| item | value |
+## 2. 评估环境
+
+| 项目 | 值 |
 |---|---|
-| processor | 12th Gen Intel(R) Core(TM) i7-12700 (CPU 2, one core) |
-| clock | max 2.10 GHz, governor performance, turbo off, SMT off |
-| memory | 31788 MiB |
-| OS / kernel | Debian GNU/Linux 13 (trixie) / 6.12.107+deb13-amd64 |
-| compiler / build tool | gcc (Debian 14.2.0-19) 14.2.0 / cmake version 3.31.6 |
-| campaign start / end (UTC) | 2026-09-25T10:02:21 / 2026-09-28T10:51:21 |
+| 处理器 | 第 12 代 Intel(R) Core(TM) i7-12700（CPU 2，单核） |
+| 时钟频率 | 最高 2.10 GHz，调频策略为 performance，关闭睿频，关闭 SMT |
+| 内存 | 31788 MiB |
+| 操作系统 / 内核 | Debian GNU/Linux 13 (trixie) / 6.12.107+deb13-amd64 |
+| 编译器 / 构建工具 | gcc (Debian 14.2.0-19) 14.2.0 / cmake 版本 3.31.6 |
+| 测量开始 / 结束时间（UTC） | 2026-09-25T10:02:21 / 2026-09-28T10:51:21 |
 
-## 3. Functional testing (KAT)
+## 3. 功能测试（KAT）
 
-Each library was checked against the submitted KAT vectors (SHA-256 manifest `kex-05/kat.sha256` in the harness) before timing.
+计时前，每个库均使用提交的 KAT 向量完成核验（SHA-256 清单位于测试框架的 `kex-05/kat.sha256`）。
 
-| instance | build flags | KAT |
+| 实例 | 构建标志 | KAT |
 |---|---|---|
-| `LoomKEX-128` | guide | PASS |
-| `LoomKEX-256` | guide | PASS |
-| `LoomKEX-512` | guide | PASS |
+| `LoomKEX-128` | 按指南 | 通过 |
+| `LoomKEX-256` | 按指南 | 通过 |
+| `LoomKEX-512` | 按指南 | 通过 |
 
-## 4. Performance
+## 4. 性能
 
-| instance | operation | mean cycles | mean time | ops/s | median trial | n (trials × iters) |
+| 实例 | 操作 | 平均周期数 | 平均耗时 | 操作次数/秒 | 试次中位耗时 | n（试次数 × 迭代数） |
 |---|---|---|---|---|---|---|
 | `LoomKEX-128` | exchange | 30.90 M | 14.8 ms | 67.8 | 14.8 ms | 230 (5 × 46) |
 | `LoomKEX-128` | init_a | 8.60 M | 4.11 ms | 243 | 4.11 ms | 230 (5 × 46) |
@@ -64,11 +66,11 @@ Each library was checked against the submitted KAT vectors (SHA-256 manifest `ke
 | `LoomKEX-512` | derive_a | 3.15 M | 1.5 ms | 665 | 1.5 ms | 125 (5 × 25) |
 | `LoomKEX-512` | derive_b | 11.6 k | 5.43 µs | 1.84e+05 | 5.43 µs | 125 (5 × 25) |
 
-## 5. Resource consumption
+## 5. 资源消耗
 
-Static memory is approximated by the library's loadable ELF segments; peak memory is the process high-water mark (VmHWM) including the benchmark driver and libc, so both are upper-bound proxies rather than isolated algorithm memory.
+静态内存以库的可加载 ELF 段近似估计；峰值内存采用进程内存高水位（VmHWM），其中包含基准测试驱动和 libc。因此，两者均为内存用量的上界估计，未单独隔离算法内存。
 
-| instance | operation | static: ELF image (bytes) | baseline RSS | peak RSS |
+| 实例 | 操作 | 静态内存：ELF 映像（字节） | 基线 RSS | 峰值 RSS |
 |---|---|---|---|---|
 | `LoomKEX-128` | exchange | 108105 | 1944 KiB | 2044 KiB |
 | `LoomKEX-128` | init_a | 108105 | 1936 KiB | 2052 KiB |
@@ -98,67 +100,66 @@ Static memory is approximated by the library's loadable ELF segments; peak memor
 | `LoomKEX-512` | derive_a | 119277 | 2416 KiB | 2532 KiB |
 | `LoomKEX-512` | derive_b | 119277 | 2404 KiB | 2528 KiB |
 
-## 6. Transmission and storage overhead
+## 6. 传输与存储开销
 
-Bandwidth counts all specified protocol messages and each required public key once. Public keys are transmitted bytes too. Certificates and transport framing are excluded. The published raw timing records are unchanged.
+带宽开销统计规范中的全部协议消息，并将每个必需公钥计入一次。公钥也属于传输字节；证书和传输层封装不计入。已发布的原始计时记录保持不变。
 
-| instance | passes | messages (bytes; raw API) | protocol-message bytes | public key A / B | bandwidth (bytes) | long-term sk (API cap) | shared secret |
+| 实例 | 交互轮数 | 消息（字节；原始 API） | 协议消息字节数 | 公钥 A / B | 带宽开销（字节） | 长期 sk（API 容量） | 共享秘密 |
 |---|---|---|---|---|---|---|---|
 | `LoomKEX-128` | 4 | 792 / 776 / 1235 / 1235 | 4038 | 1264 / 1264 | 6566 | 2288 | 16 |
 | `LoomKEX-256` | 4 | 1352 / 1384 / 2485 / 2485 | 7706 | 1952 / 1952 | 11610 | 3680 | 32 |
 | `LoomKEX-512` | 4 | 2952 / 3016 / 5101 / 5101 | 16170 | 3648 / 3648 | 23466 | 7104 | 64 |
 
-## Symmetric primitives
+## 对称密码原语
 
-[Survey](../performance/symmetric-survey.md) verdict: **ICCS-only** — grep hits for AES/Keccak/OpenSSL are not reachable in the built library
+调查 (`../performance/symmetric-survey.md`)结论：**仅使用 ICCS**：grep 搜索到的 AES/Keccak/OpenSSL 代码在构建后的库中不可达
 
-Share of each operation spent in the ICCS placeholder hash functions and in the ICCS DRNG (reference build, measured in the same run with link-time wrappers):
+每次操作中用于 ICCS 占位哈希函数和 ICCS DRNG 的时间占比（参考构建，在同一次测量中使用链接期包装函数采集）：
 
-| instance | operation | pseudohash/XOF/sm3 | DRNG | calls per operation |
+| 实例 | 操作 | pseudohash/XOF/sm3 | DRNG | 每次操作的调用次数 |
 |---|---|---|---|---|
 | `LoomKEX-128` | exchange | 3.1% | 71% | drng 833, pseudoXOF 84 |
 | `LoomKEX-256` | exchange | 3.4% | 69% | drng 939, pseudoXOF 63 |
 | `LoomKEX-512` | exchange | 6.2% | 67% | drng 1.75e+03, pseudoXOF 67 |
 
-## 7. Raw evidence index
+## 7. 原始证据索引
 
-Paths are relative to `performance/data/x86_1/` in the [harness](https://github.com/ngcc-dev/ngcc-harness); each JSON file records its commands, environment and trials.
+路径相对于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/data/x86_1/`；每个 JSON 文件记录命令、环境和试次。
 
-| instance | item | file |
+| 实例 | 项目 | 文件 |
 |---|---|---|
-| `LoomKEX-128` | KAT log (sha256 `5ee8305db770e4cb…`) | `kat/kex-05/LoomKEX-128.log` |
-| `LoomKEX-128` | timing derive_a | `records/kex-05/LoomKEX-128__derive_a.json` |
-| `LoomKEX-128` | timing derive_b | `records/kex-05/LoomKEX-128__derive_b.json` |
-| `LoomKEX-128` | timing exchange | `records/kex-05/LoomKEX-128__exchange.json` |
-| `LoomKEX-128` | timing init_a | `records/kex-05/LoomKEX-128__init_a.json` |
-| `LoomKEX-128` | timing init_b | `records/kex-05/LoomKEX-128__init_b.json` |
-| `LoomKEX-128` | timing pass1 | `records/kex-05/LoomKEX-128__pass1.json` |
-| `LoomKEX-128` | timing pass2 | `records/kex-05/LoomKEX-128__pass2.json` |
-| `LoomKEX-128` | timing pass3 | `records/kex-05/LoomKEX-128__pass3.json` |
-| `LoomKEX-128` | timing pass4 | `records/kex-05/LoomKEX-128__pass4.json` |
-| `LoomKEX-128` | hash profile exchange | `profile/kex-05/LoomKEX-128__exchange.json` |
-| `LoomKEX-256` | KAT log (sha256 `1246b71c4a1f2b2d…`) | `kat/kex-05/LoomKEX-256.log` |
-| `LoomKEX-256` | timing derive_a | `records/kex-05/LoomKEX-256__derive_a.json` |
-| `LoomKEX-256` | timing derive_b | `records/kex-05/LoomKEX-256__derive_b.json` |
-| `LoomKEX-256` | timing exchange | `records/kex-05/LoomKEX-256__exchange.json` |
-| `LoomKEX-256` | timing init_a | `records/kex-05/LoomKEX-256__init_a.json` |
-| `LoomKEX-256` | timing init_b | `records/kex-05/LoomKEX-256__init_b.json` |
-| `LoomKEX-256` | timing pass1 | `records/kex-05/LoomKEX-256__pass1.json` |
-| `LoomKEX-256` | timing pass2 | `records/kex-05/LoomKEX-256__pass2.json` |
-| `LoomKEX-256` | timing pass3 | `records/kex-05/LoomKEX-256__pass3.json` |
-| `LoomKEX-256` | timing pass4 | `records/kex-05/LoomKEX-256__pass4.json` |
-| `LoomKEX-256` | hash profile exchange | `profile/kex-05/LoomKEX-256__exchange.json` |
-| `LoomKEX-512` | KAT log (sha256 `43b12c64434096a8…`) | `kat/kex-05/LoomKEX-512.log` |
-| `LoomKEX-512` | timing derive_a | `records/kex-05/LoomKEX-512__derive_a.json` |
-| `LoomKEX-512` | timing derive_b | `records/kex-05/LoomKEX-512__derive_b.json` |
-| `LoomKEX-512` | timing exchange | `records/kex-05/LoomKEX-512__exchange.json` |
-| `LoomKEX-512` | timing init_a | `records/kex-05/LoomKEX-512__init_a.json` |
-| `LoomKEX-512` | timing init_b | `records/kex-05/LoomKEX-512__init_b.json` |
-| `LoomKEX-512` | timing pass1 | `records/kex-05/LoomKEX-512__pass1.json` |
-| `LoomKEX-512` | timing pass2 | `records/kex-05/LoomKEX-512__pass2.json` |
-| `LoomKEX-512` | timing pass3 | `records/kex-05/LoomKEX-512__pass3.json` |
-| `LoomKEX-512` | timing pass4 | `records/kex-05/LoomKEX-512__pass4.json` |
-| `LoomKEX-512` | hash profile exchange | `profile/kex-05/LoomKEX-512__exchange.json` |
+| `LoomKEX-128` | KAT 日志 (sha256 `5ee8305db770e4cb…`) | `kat/kex-05/LoomKEX-128.log` |
+| `LoomKEX-128` | derive_a 计时 | `records/kex-05/LoomKEX-128__derive_a.json` |
+| `LoomKEX-128` | derive_b 计时 | `records/kex-05/LoomKEX-128__derive_b.json` |
+| `LoomKEX-128` | exchange 计时 | `records/kex-05/LoomKEX-128__exchange.json` |
+| `LoomKEX-128` | init_a 计时 | `records/kex-05/LoomKEX-128__init_a.json` |
+| `LoomKEX-128` | init_b 计时 | `records/kex-05/LoomKEX-128__init_b.json` |
+| `LoomKEX-128` | pass1 计时 | `records/kex-05/LoomKEX-128__pass1.json` |
+| `LoomKEX-128` | pass2 计时 | `records/kex-05/LoomKEX-128__pass2.json` |
+| `LoomKEX-128` | pass3 计时 | `records/kex-05/LoomKEX-128__pass3.json` |
+| `LoomKEX-128` | pass4 计时 | `records/kex-05/LoomKEX-128__pass4.json` |
+| `LoomKEX-128` | exchange 哈希性能剖析 | `profile/kex-05/LoomKEX-128__exchange.json` |
+| `LoomKEX-256` | KAT 日志 (sha256 `1246b71c4a1f2b2d…`) | `kat/kex-05/LoomKEX-256.log` |
+| `LoomKEX-256` | derive_a 计时 | `records/kex-05/LoomKEX-256__derive_a.json` |
+| `LoomKEX-256` | derive_b 计时 | `records/kex-05/LoomKEX-256__derive_b.json` |
+| `LoomKEX-256` | exchange 计时 | `records/kex-05/LoomKEX-256__exchange.json` |
+| `LoomKEX-256` | init_a 计时 | `records/kex-05/LoomKEX-256__init_a.json` |
+| `LoomKEX-256` | init_b 计时 | `records/kex-05/LoomKEX-256__init_b.json` |
+| `LoomKEX-256` | pass1 计时 | `records/kex-05/LoomKEX-256__pass1.json` |
+| `LoomKEX-256` | pass2 计时 | `records/kex-05/LoomKEX-256__pass2.json` |
+| `LoomKEX-256` | pass3 计时 | `records/kex-05/LoomKEX-256__pass3.json` |
+| `LoomKEX-256` | pass4 计时 | `records/kex-05/LoomKEX-256__pass4.json` |
+| `LoomKEX-256` | exchange 哈希性能剖析 | `profile/kex-05/LoomKEX-256__exchange.json` |
+| `LoomKEX-512` | KAT 日志 (sha256 `43b12c64434096a8…`) | `kat/kex-05/LoomKEX-512.log` |
+| `LoomKEX-512` | derive_a 计时 | `records/kex-05/LoomKEX-512__derive_a.json` |
+| `LoomKEX-512` | derive_b 计时 | `records/kex-05/LoomKEX-512__derive_b.json` |
+| `LoomKEX-512` | exchange 计时 | `records/kex-05/LoomKEX-512__exchange.json` |
+| `LoomKEX-512` | init_a 计时 | `records/kex-05/LoomKEX-512__init_a.json` |
+| `LoomKEX-512` | init_b 计时 | `records/kex-05/LoomKEX-512__init_b.json` |
+| `LoomKEX-512` | pass1 计时 | `records/kex-05/LoomKEX-512__pass1.json` |
+| `LoomKEX-512` | pass2 计时 | `records/kex-05/LoomKEX-512__pass2.json` |
+| `LoomKEX-512` | pass3 计时 | `records/kex-05/LoomKEX-512__pass3.json` |
+| `LoomKEX-512` | pass4 计时 | `records/kex-05/LoomKEX-512__pass4.json` |
+| `LoomKEX-512` | exchange 哈希性能剖析 | `profile/kex-05/LoomKEX-512__exchange.json` |
 
-Scripts: `performance/campaign.py`, `performance/ngcc_perf.c`, `performance/hashprof/` in the [harness](https://github.com/ngcc-dev/ngcc-harness).
-
+脚本位于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中：`performance/campaign.py`、`performance/ngcc_perf.c`、`performance/hashprof/`。

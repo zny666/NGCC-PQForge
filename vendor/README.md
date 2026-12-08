@@ -1,5 +1,9 @@
 # 随仓库提供的算法源码
 
+[English](README-en.md)
+
+代码、优化实现与来源清单的更新流程见 [仓库贡献与维护规则](../docs/zh/update-rule.md)。
+
 算法名称与编号的完整对照见 [全部 119 个候选索引](CANDIDATES.md)，包含名称、编号、基线源码和已接入的架构优化源码链接。`kem`、`sign`、`kex`、`hash` 分别表示密钥封装、数字签名、密钥交换和哈希。数字部分沿用 NGCC harness 的候选标识。
 
 常用对应为 **Scloud+ = `kem-35`**、**MAMBA-Frost = `kem-20`**。同一候选在基线与优化目录中使用同一编号，例如 `ngcc/kem-35/` 与 `ngcc-opt-aarch64/kem-35/neon/` 都对应 Scloud+。
@@ -18,7 +22,7 @@ vendor/
 
 各目标架构的优化目录按候选 ID 和后端组织，共享标量代码和参数复用 `ngcc/` 中的实现。指令扩展要求见各优化目录的说明与配置。`src/core/` 包含通用框架；候选适配代码与对应算法源码一起保存。
 
-克隆 PQForge，安装[构建说明](../docs/build.md)中的系统依赖后，即可直接构建：
+克隆 PQForge，安装[构建说明](../docs/zh/build.md)中的系统依赖后，即可直接构建：
 
 ```sh
 python3 tools/build_ngcc.py --source vendor/ngcc --output /tmp/pqforge-ngcc-build
@@ -30,6 +34,8 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 ```
 
 源码快照的 `upstream.json` 记录原始仓库、固定提交和随仓库提供的各输入文件的 SHA-256；构建时核对这些摘要。作者声明与必需的预计算源码表随源码保留，生成的目标文件、库、本地源码符号链接和构建日志不纳入版本库。
+
+Markdown 文档采用默认中文版与 `*-en.md` 英文版。清单记录两版的当前摘要，并在 `documentation_localization.original_documents` 中保留上游原文摘要；算法源码与原始提交标识保持不变。
 
 `vendor/source-layout.json` 记录字节完全一致的文件去重、输入文件迁移和原始快照标识。Scloud+ 的 KAT 文本输入位于 `ngcc/kem-35/Implementations and Test_Vectors/Test_Vectors/`。上游特有的辅助构建文件和作者说明保留在 `ngcc/kem-35/pqforge/upstream-notes/`，用于追溯来源；PQForge 通过根目录 CMake 和各候选的 NGCC Makefile 构建。
 

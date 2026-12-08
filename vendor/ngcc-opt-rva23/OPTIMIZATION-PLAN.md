@@ -1,7 +1,9 @@
 # NGCC-PQForge RISC-V 优化与测试计划（目标平台：SpacemiT K3）
 
+[English](OPTIMIZATION-PLAN-en.md)
+
 日期：2026-12-06。代码落点 `vendor/ngcc-opt-rva23/<id>/`，证据落点 `benchmarks/ngcc-opt-rva23/`。
-方法论沿用本仓库 aarch64 优化约定（`docs/arm-optimization.md`）与 jdk-pqc RISC-V 优化经验
+方法论沿用本仓库优化约定（`docs/zh/optimization.md`）与 jdk-pqc RISC-V 优化经验
 （`~/jdk-pqc/results/deep-opt-20261204/优化方法与修复问题报告.md`）。
 
 ## 0. 目标与硬性约束
@@ -86,7 +88,7 @@
    - ctest `assembly_<id>` 用例；
    - `test_ngcc_kats.py` 全参数 KAT 回放，candidate/installed 双侧生成向量一致（`--kat-sha kat.sha256` 冻结清单）；
    - api-parity 差分：dlopen 基线/候选两 .so，同种子逐调用比对**全部导出 API** 输出字节 + DRNG 状态 + 0xA5 guard 哨兵；整数/算术 oracle；
-   - 签名类加改消息拒绝、KEM 加共享秘密比较（docs/ngcc-kat-policy.md）；
+   - 签名类加改消息拒绝、KEM 加共享秘密比较（docs/zh/ngcc.md）；
    - 可选交叉验证：本地玄铁 QEMU zhijiang VLEN 128/256/512/1024 矩阵（`-r 6.8.5`）。
 6. **性能**：配对测量 `--qualify`，30 样本×3 批次，每变体独立进程、AB/BA 交替、`taskset -c 2` 绑核、测前核验 2.2GHz；
    端到端（KEM keygen+encaps+decaps / 签名 keygen+sign+verify / 哈希 API）+ 分 API 报告；短/中/长输入分开；

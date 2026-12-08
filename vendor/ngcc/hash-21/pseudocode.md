@@ -1,53 +1,44 @@
-# hash-21 Neulaser — algorithm summary
+# hash-21 Neulaser — 算法概述
 
-Neulaser is a PRNG-based iterated hash family (not a sponge and not a classical
-Merkle–Damgård compression function). Each padded message block `M_i` is the
-*seed/key* input of one invocation of a coupled-NLSR stream generator, and the
-chaining value `V_i` is its *IV* input; the first `v` output bits become the next
-chaining value, and the last block additionally emits `n` bits that are the
-digest. Security is reduced to an ideal-PRNG assumption (indifferentiability
-proof in §5.2).
+[English](pseudocode-en.md)
 
-Specification: `hash-21-spec.pdf` (28 pages), §2 (mode), §3 (PRNG primitive),
-§4.2 (constant derivation), §5 (security claims).
+Neulaser 是基于 PRNG 的迭代哈希族（不是海绵，也不是经典 Merkle–Damgård 压缩函数）。每个填充消息块 `M_i` 是一次耦合 NLSR 流生成器调用的*种子/密钥*输入，链值 `V_i` 是其 *IV* 输入；前 `v` 个输出位成为下一个链值，最后一块额外输出 `n` 位作为摘要。安全性归约至理想 PRNG 假设（不可区分性证明见 §5.2）。
 
-## Parameters
+规范：`hash-21-spec.pdf`（28 页），§2（模式）、§3（PRNG 原语）、§4.2（常量推导）、§5（安全声明）。
 
-| parameter | Neulaser-512 | Neulaser-768 | Neulaser-1024 | meaning |
+## 参数
+
+| 参数 | Neulaser-512 | Neulaser-768 | Neulaser-1024 | 含义 |
 |---|---|---|---|---|
-| n | 512 | 768 | 1024 | digest length (bits) |
-| k | 960 | 1216 | 1472 | message-block = PRNG seed/key length (bits) |
-| v | 576 | 832 | 1088 | chaining-value = PRNG IV length (bits) |
-| k+v | 1536 | 2048 | 2560 | coupled-NLSR state = 512·µ bits |
-| µ | 3 | 4 | 5 | number of 16-stage NLSR modules |
-| stage field | F_p, p = 4294967291 | idem | idem | largest prime < 2^32 |
-| module state | 16 × 32 bits | idem | idem | 512 bits/module |
-| blank rounds | 32 | 32 | 32 | `N_blank`, §3.3 |
-| output rounds | ⌈λ/32µ⌉ | idem | idem | λ = v (non-final) or v+n (final) |
+| n | 512 | 768 | 1024 | 摘要长度（位） |
+| k | 960 | 1216 | 1472 | 消息块 = PRNG 种子/密钥长度（位） |
+| v | 576 | 832 | 1088 | 链值 = PRNG IV 长度（位） |
+| k+v | 1536 | 2048 | 2560 | 耦合 NLSR 状态 = 512·µ 位 |
+| µ | 3 | 4 | 5 | 16 级 NLSR 模块数 |
+| 级所处域 | F_p, p = 4294967291 | 同左 | 同左 | 小于 2^32 的最大素数 |
+| 模块状态 | 16 × 32 位 | 同左 | 同左 | 每模块 512 位 |
+| 空转轮数 | 32 | 32 | 32 | `N_blank`，§3.3 |
+| 输出轮数 | ⌈λ/32µ⌉ | 同左 | 同左 | λ = v（非末块）或 v+n（末块） |
 | IV | first₁₈(IV⋆) | first₂₆(IV⋆) | first₃₄(IV⋆) | §2.3 / §4.2 |
-| collision (classical) | 256 | 384 | 512 | bits, spec Table 1 |
-| preimage (classical) | 512 | 768 | 1024 | bits |
-| 2nd-preimage (classical) | min{512, 576−λ} | min{768, 832−λ} | min{1024, 1088−λ} | λ = log₂(#blocks) |
-| collision (quantum) | 128 | 192 | 256 | bits |
-| preimage (quantum) | 256 | 384 | 512 | bits |
+| 碰撞（经典） | 256 | 384 | 512 | 位，规范表 1 |
+| 原像（经典） | 512 | 768 | 1024 | 位 |
+| 第二原像（经典） | min{512, 576−λ} | min{768, 832−λ} | min{1024, 1088−λ} | λ = log₂(块数) |
+| 碰撞（量子） | 128 | 192 | 256 | 位 |
+| 原像（量子） | 256 | 384 | 512 | 位 |
 
-Note: Neulaser has **no fixed permutation with a "round count"** in the usual
-sense. The round budget per PRNG call is `N_blank = 32` blank rounds plus one
-state update per 32µ output bits — i.e. 32 + ⌈v/32µ⌉ rounds for a non-final
-block and 32 + ⌈(v+n)/32µ⌉ for the final one (512: 32+6 / 32+12; 768: 32+7 /
-32+13; 1024: 32+7 / 32+14).
+注意：Neulaser **没有通常意义上具有“轮数”的固定置换**。每次 PRNG 调用的轮预算为 `N_blank = 32` 个空转轮，加上每输出 32µ 位执行一次状态更新；即非末块为 32 + ⌈v/32µ⌉ 轮，末块为 32 + ⌈(v+n)/32µ⌉ 轮（512：32+6 / 32+12；768：32+7 / 32+13；1024：32+7 / 32+14）。
 
-Sizes (bytes), specification vs the built reference library:
+大小（字节）：规范与构建后的参考库对比：
 
-| instance | digest spec | digest impl (OBSERVED) | match |
+| 实例 | 规范摘要 | 实现摘要（OBSERVED） | 是否一致 |
 |---|---|---|---|
-| Neulaser-512 | 64 | digest_bits=512, digest_bytes=64 | yes |
-| Neulaser-768 | 96 | digest_bits=768, digest_bytes=96 | yes |
-| Neulaser-1024 | 128 | digest_bits=1024, digest_bytes=128 | yes |
+| Neulaser-512 | 64 | digest_bits=512, digest_bytes=64 | 是 |
+| Neulaser-768 | 96 | digest_bits=768, digest_bytes=96 | 是 |
+| Neulaser-1024 | 128 | digest_bits=1024, digest_bytes=128 | 是 |
 
-## Pseudocode
+## 伪代码
 
-### Padding and block constants (§2.1, §2.2)
+### 填充与块常量（§2.1、§2.2）
 ```
 Pad(M):                                   # spec §2.1
     z = smallest z>=0 with |M| + 1 + z + 64 == 0 (mod k)
@@ -57,10 +48,9 @@ Pad(M):                                   # spec §2.1
 C_i = (0^{v-64} || i_high || i_low),  i_high = floor(i/2^32), i_low = i mod 2^32
                                           # v-bit block constant, §2.2
 ```
-The terminal length field makes the encoding prefix-free (spec's own length-
-extension argument, §6.3).
+末尾长度字段使编码具有前缀无关性（规范自身的长度扩展论证，§6.3）。
 
-### Hash(M, n) — mode (§2.3)
+### Hash(M, n) — 模式（§2.3）
 ```
 IV_n  = first_{n_words}(IV*)              # 18/26/34 32-bit words, §2.3
 V_0   = IV_n XOR C_0
@@ -69,13 +59,12 @@ for i = 0 .. l-2:
 Z     = PRNG_{v+n}(V_{l-1}, M_{l-1})
 return HashOut(Z) = last n bits of Z      # = Z^R
 ```
-`IV*` is derived (§4.2) as, for 0 <= j < 34, with γ = 0x9e3779b9 and
-η* = 0x6a09e667 XOR 1024:
+`IV*` 按 §4.2 推导：对 0 <= j < 34，取 γ = 0x9e3779b9，η* = 0x6a09e667 XOR 1024：
 ```
 IV*_j = rotl32(γ·(j+1) mod 2^32, j mod 32) XOR rotl32(η*, 7j mod 32)
 ```
 
-### PRNG(V, K) — coupled NLSR generator (§3)
+### PRNG(V, K) — 耦合 NLSR 生成器（§3）
 ```
 S = (L^0..L^{µ-1}) <- (V || K) parsed as 16µ big-endian 32-bit words   # §3.3
 for r = 0 .. 31: S = U_r(S)               # N_blank = 32 blank rounds
@@ -86,7 +75,7 @@ for tau = 0,1,2,...:
 emit first λ bits of O_0 || O_1 || ...
 ```
 
-### Round function U_r (§3.1, §3.2)
+### 轮函数 U_r（§3.1、§3.2）
 ```
 # nonlinear word function F, reused locally and globally
 F(R0,R1,R2,R3):
@@ -116,69 +105,29 @@ t_11 = red_p( s12 XOR rotl(Gamma^{[i+e3]}, 21) )
 t_15 = red_p( Phi^i XOR Gamma^i )
 ```
 
-### Variable digest length
-Only the three fixed lengths 512/768/1024 exist as instances; the abstract
-mentions "extensible output length" but the submitted API is one-shot fixed. The
-three variants differ in (n, k, v, µ) and in the IV *prefix length* only — the IV
-words themselves are a common prefix sequence and there is **no explicit
-domain-separation byte** between digest lengths (spec §4.2 states this
-deliberately: "only the public parameter set and the IV prefix length change").
-Since µ differs per variant, the three functions are structurally distinct, so
-this is a design choice rather than a defect.
+### 可变摘要长度
+仅有 512/768/1024 三种定长实例；摘要提到“可扩展输出长度”，但提交 API 是一次性定长接口。三个变体仅在 (n, k, v, µ) 和 IV *前缀长度*上不同，IV 字本身来自共同的前缀序列，摘要长度之间**没有显式域分离字节**（规范 §4.2 有意说明：“仅公开参数集与 IV 前缀长度变化”）。由于各变体 µ 不同，三个函数结构不同，因此这是设计选择而非缺陷。
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: `src/Neulaser-{512,768,1024}/CryptHash_AlgorithmInstance.c` (the three
-files are **byte-identical**; only the `DIGEST_BIT_LENGTH` in the `.h` differs)
-against spec §§2–4. `drng.c` is the unmodified official DRNG and plays no part
-in the hash. All 3 instances PASS KAT (RESULTS.md).
+已将 `src/Neulaser-{512,768,1024}/CryptHash_AlgorithmInstance.c` 与规范 §§2–4 核对（三个文件**逐字节相同**，仅 `.h` 中的 `DIGEST_BIT_LENGTH` 不同）。`drng.c` 是未修改的官方 DRNG，不参与哈希。全部 3 个实例通过 KAT（RESULTS.md）。
 
-Agreements verified line by line:
+逐行验证的一致项：
 
-- Parameters `nl_params_from_digest()`: (n,k,v,µ) = (512,960,576,3),
-  (768,1216,832,4), (1024,1472,1088,5) — matches Table 1 exactly.
-- `NL_P 4294967291`, `NL_BLANK_ROUNDS 32`, `NL_LENGTH_FIELD_BITS 64` match §3/§3.3.
-- Padding `nl_padding_zero_bits()` / `nl_build_padded_block()` implements
-  `M || 1 || 0^z || len64` with MSB-first length exactly as §2.1; trailing
-  partial-byte message bits are masked, so unused bits cannot leak in.
-- `nl_make_iv()` *computes* IV* from the §4.2 nothing-up-my-sleeve rule instead
-  of tabulating the 34 constants. I verified the derivation reproduces the
-  spec's table: j=0 gives rotl32(0x9e3779b9,0) XOR rotl32(0x6a09e667^0x400,0)
-  = 0xF43E9BDE = IV*_0 of §2.3. The hard-wired `1024U` in that expression is
-  **spec-mandated** (η* = η ⊕ 1024 for all three variants), not an instance
-  parameter that was forgotten. Word count = v/32 = 18/26/34 ✓.
-- `nl_F()`: `u = (a<<16)|(b>>16)`, `v = (b<<16)|(a>>16)` is exactly
-  `rotl64(A||B,16)` ✓; L1/L2 rotation constants (2,10,18,24) and (8,14,22,30) ✓.
-- `nl_linear_core()`: coefficients 8193, 16777217, 4194304, 9, 524288 at taps
-  0,4,9,13,15 ✓ (§3.1.1), accumulated in 64 bits then reduced mod p ✓.
-- `nl_offsets()` tables tab3/tab4/tab5 reproduce the §3.2 offset table ✓.
-- Tap-injection offsets: `(mu==3 ? 1 : 1)`, `2`, `(mu==3 ? 1 : 3)` = (e1,e2,e3)
-  = (1,2,1) for µ=3 and (1,2,3) for µ=4,5 ✓ (written oddly, but correct).
-- `kappa` and the output-extraction taps (13, 8, 4, 2 with offsets +1,+2,+3) ✓.
-- Block constant: `nl_xor_block_constant()` XORs the 64-bit index into the last
-  8 bytes of V, i.e. `C_i = 0^{v-64} || i`, ✓ §2.2; `C_0 = 0` so `V_0 = IV_n` ✓.
-- Mode loop in `CryptHash()`: `v` bytes squeezed for non-final blocks,
-  `v+n` for the final one with the digest taken from offset `v` ✓ §2.3.
+- 参数 `nl_params_from_digest()`：(n,k,v,µ) = (512,960,576,3)、(768,1216,832,4)、(1024,1472,1088,5)，与表 1 完全一致。
+- `NL_P 4294967291`、`NL_BLANK_ROUNDS 32`、`NL_LENGTH_FIELD_BITS 64` 符合 §3/§3.3。
+- 填充 `nl_padding_zero_bits()` / `nl_build_padded_block()` 实现 `M || 1 || 0^z || len64`，长度以 MSB 优先表示，完全符合 §2.1；末尾不完整消息字节经过位掩码处理，未使用位不会混入。
+- `nl_make_iv()` 按 §4.2 的无隐藏参数规则*计算* IV*，而非查表读取 34 个常量。我验证推导复现规范表：j=0 时 rotl32(0x9e3779b9,0) XOR rotl32(0x6a09e667^0x400,0) = 0xF43E9BDE = §2.3 的 IV*_0。表达式中硬编码的 `1024U` 是**规范要求**（三个变体均采用 η* = η ⊕ 1024），并非遗漏的实例参数。字数 = v/32 = 18/26/34，核对通过。
+- `nl_F()`：`u = (a<<16)|(b>>16)`、`v = (b<<16)|(a>>16)` 正是 `rotl64(A||B,16)`，核对通过；L1/L2 旋转常量 (2,10,18,24) 和 (8,14,22,30) 也符合规范。
+- `nl_linear_core()`：抽头 0,4,9,13,15 上的系数 8193、16777217、4194304、9、524288 符合 §3.1.1；在 64 位中累加后对 p 取模，核对通过。
+- `nl_offsets()` 中 tab3/tab4/tab5 表复现 §3.2 偏移表，核对通过。
+- 抽头注入偏移：`(mu==3 ? 1 : 1)`、`2`、`(mu==3 ? 1 : 3)` = (e1,e2,e3)，µ=3 时为 (1,2,1)，µ=4,5 时为 (1,2,3)，核对通过（写法奇怪但正确）。
+- `kappa` 与输出提取抽头（13、8、4、2，偏移 +1,+2,+3）核对通过。
+- 块常量：`nl_xor_block_constant()` 将 64 位索引异或至 V 最后 8 字节，即 `C_i = 0^{v-64} || i`，符合 §2.2；`C_0 = 0`，因此 `V_0 = IV_n`，核对通过。
+- `CryptHash()` 模式循环：非末块挤出 `v` 字节，末块挤出 `v+n`，并从偏移 `v` 取摘要，符合 §2.3。
 
-Discrepancies / notes:
+差异/说明：
 
-- **(b) spec gap → (a) minor implementation deviation: non-canonical F_p state
-  words.** §3 declares every stage `s_j` to be an element of F_p, but §3.3 only
-  says the state is "initialized from (V,K)" without giving the map.
-  `nl_init_state()` loads V||K verbatim as 16µ big-endian words with **no
-  reduction mod p**, so the 5 values {p,…,2^32−1} enter the register as
-  non-canonical/out-of-field elements. `nl_redp32()`/`nl_redp64()` keep all
-  *subsequent* words in [0,p), so this affects the initial state only. No
-  practical consequence was established (probability ≈ 5·16µ/2^32 per call for
-  random input, and the map V||K → S is still injective), but the spec should
-  pin the encoding. This matches the `noncanonical field inputs` lead already
-  recorded in `security_findings.md`.
-- **(c) equivalent optimisation:** the round-index arithmetic uses
-  `rmu = round mod µ` before the module lookup, which is identical to the
-  spec's `[i + r + a]_µ`.
-- **Coverage:** the abstract's "extensible output length" claim is not
-  exercisable through the submitted API — `CryptHash()` returns −2 for any
-  `digest_len_bits != DIGEST_BIT_LENGTH`, so there is no XOF mode to check. No
-  reduced-round cryptanalysis of the coupled NLSR was attempted here; the
-  primitive's resistance to guess-and-determine / correlation attacks on 32
-  blank rounds is open (see `security_findings.md`).
+- **(b) 规范空缺 → (a) 轻微实现偏差：非规范 F_p 状态字。** §3 声明每一级 `s_j` 是 F_p 元素，但 §3.3 仅称状态“由 (V,K) 初始化”，未给出映射。`nl_init_state()` 将 V||K 原样加载为 16µ 个大端字，**不对 p 取模**，因此 5 个值 {p,…,2^32−1} 作为非规范/域外元素进入寄存器。`nl_redp32()`/`nl_redp64()` 将所有*后续*字保持在 [0,p)，所以只影响初始状态。未证实实际后果（随机输入每次调用概率约为 5·16µ/2^32，V||K → S 映射仍为单射），但规范应明确编码。这符合 `security_findings.md` 中已记录的 `noncanonical field inputs` 线索。
+- **(c) 等价优化：** 轮索引计算在模块查找前使用 `rmu = round mod µ`，与规范的 `[i + r + a]_µ` 相同。
+- **覆盖范围：** 无法通过提交 API 验证摘要中“可扩展输出长度”的声明；任何 `digest_len_bits != DIGEST_BIT_LENGTH` 都使 `CryptHash()` 返回 −2，因此没有可检查的 XOF 模式。此处未尝试耦合 NLSR 的减轮密码分析；原语在 32 个空转轮下对猜测确定/相关攻击的抵抗能力仍待研究（见 `security_findings.md`）。

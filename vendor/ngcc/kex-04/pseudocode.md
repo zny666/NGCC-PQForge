@@ -1,90 +1,64 @@
-# kex-04 DKEX — algorithm summary
+# kex-04 DKEX：算法概要
 
-Three-pass **mutually authenticated** key exchange in the signature-authenticated
-(SIGMA / Canetti–Krawczyk) style: an *unauthenticated, CPA-secure* Ding-type
-reconciliation key exchange (DKE) over module lattices supplies the ephemeral secret,
-and both parties hold a long-term **ML-DSA** signature key pair with which they sign a
-single transcript binder T. Hardness: MLWE for confidentiality plus the signature's
-EUF-CMA for authentication. The DKE core is byte-identical to the one in kex-01
-(ADKEX) — the difference is that ADKEX authenticates the responder with a CCA KEM
-(KEMTLS-PDK) whereas DKEX authenticates both parties with signatures.
+[English](<pseudocode-en.md>)
 
-Specification: `kex-04-spec.pdf` (45 pages). §2.2.1 Sig/Rec (Algorithms 2–3),
-§2.3 DKE (Algorithms 8–12), §2.4 DKEX (Algorithms 13–19, Figure 1), §2.5 Tables 1–2.
-English.
+签名认证（SIGMA / Canetti–Krawczyk）风格的三轮**双向认证**密钥交换：模格上的*未经认证、CPA 安全* Ding 类型协调密钥交换（DKE）提供临时秘密，双方均持有长期 **ML-DSA** 签名密钥对，对同一个转录绑定值 T 签名。困难性：机密性依赖 MLWE，认证依赖签名的 EUF-CMA。DKE 核心与 kex-01（ADKEX）逐字节相同；区别在于 ADKEX 通过 CCA KEM（KEMTLS-PDK）认证响应方，而 DKEX 通过签名认证双方。
 
-## Parameters
+规范：`kex-04-spec.pdf`（45 页）。§2.2.1 Sig/Rec（算法 2–3）、§2.3 DKE（算法 8–12）、§2.4 DKEX（算法 13–19、图 1）、§2.5 表 1–2。英文。
 
-| parameter | DKEX-128 | DKEX-256 | DKEX-512 | meaning |
+## 参数
+
+| 参数 | DKEX-128 | DKEX-256 | DKEX-512 | 含义 |
 |---|---|---|---|---|
-| n | 256 | 256 | 512 | ring degree, R_q = Z_q[X]/(X^n+1) |
-| q | 3329 | 3329 | 7681 | modulus |
-| k | 2 | 4 | 4 | module rank |
-| η | 3 | 2 | 3 | CBD width for s, e |
-| ℓ | 4 | 5 | 4 | signal bits per coefficient (2^ℓ subdomains) |
-| d (= d_B) | 10 | 11 | 11 | ciphertext compression bits |
-| d_A | 12 | 12 | 13 | pk coefficient width (uncompressed ⌈log2 q⌉) |
-| N = λ = λ_K | 256 | 256 | 512 | seed / shared-key bits |
-| SIG | ML-DSA-44 | ML-DSA-87 | ML-DSA-87 ⋆ | spec Table 1; ⋆ is the spec's own caveat |
-| H, KDF | SM3-256 | SM3-256 | pseudoXOF-512 | spec Table 1 |
-| failure prob. | 2^-132.7 | 2^-181.2 | 2^-167.0 | spec Table 2 |
-| NGCC level | 1 | 2 | 3 | |
+| n | 256 | 256 | 512 | 环次数，R_q = Z_q[X]/(X^n+1) |
+| q | 3329 | 3329 | 7681 | 模数 |
+| k | 2 | 4 | 4 | 模秩 |
+| η | 3 | 2 | 3 | s、e 的 CBD 宽度 |
+| ℓ | 4 | 5 | 4 | 每个系数的信号位数（2^ℓ 个子区间） |
+| d (= d_B) | 10 | 11 | 11 | 密文压缩位数 |
+| d_A | 12 | 12 | 13 | pk 系数宽度（未压缩，⌈log2 q⌉） |
+| N = λ = λ_K | 256 | 256 | 512 | 种子/共享密钥位数 |
+| SIG | ML-DSA-44 | ML-DSA-87 | ML-DSA-87 ⋆ | 规范表 1；⋆ 为规范自身的保留说明 |
+| H、KDF | SM3-256 | SM3-256 | pseudoXOF-512 | 规范表 1 |
+| 失败概率 | 2^-132.7 | 2^-181.2 | 2^-167.0 | 规范表 2 |
+| NGCC 等级 | 1 | 2 | 3 | |
 
-Sizes (bytes). The spec gives no size table for DKEX; the "spec" column below is derived
-from the algorithm definitions (VKBITS/SIGKBITS/SIGBITS = ML-DSA, PKBITS/SKBITS/CTBITS =
-DKE) and from the explicit state sizes stated in Algorithms 15/16/17/19.
+长度（字节）。规范没有给出 DKEX 长度表；下方“规范”列由算法定义（VKBITS/SIGKBITS/SIGBITS = ML-DSA，PKBITS/SKBITS/CTBITS = DKE）以及算法 15/16/17/19 明确规定的状态长度推导。
 
-| instance | pk spec | pk impl | sk spec | sk impl | st_A spec | st_A impl | st_B spec | st_B impl | total msg | ss | passes |
+| 实例 | 规范 pk | 实现 pk | 规范 sk | 实现 sk | 规范 st_A | 实现 st_A | 规范 st_B | 实现 st_B | 消息总长 | ss | 轮数 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | DKEX-128 | 1312 | 1312 | 2560 | 2560 | 2880 | 2880 | **64** | **1312** | 6408 / 6408 | 32 / 32 | 3 / 3 |
 | DKEX-256 | 2592 | 2592 | 4896 | 4896 | 5696 | 5696 | **64** | **2592** | 12390 / 12390 | 32 / 32 | 3 / 3 |
 | DKEX-512 | 2592 | 2592 | 4896 | 4896 | 9312 | 9312 | **128** | **2592** | 15718 / 15718 | 64 / 64 | 3 / 3 |
 
-Everything agrees except st_B — see discrepancy 1. Derivations that check out:
+除 st_B 外全部一致，参见差异 1。核对通过的推导：
 st_A = |sk_e| + |M_1| + |pk_A| = k·d_A·n/8 + (k·d_A·n/8 + |seed|) + VKBITS/8;
-m1 = M_1 = DKE pk; m2 = M_2 ‖ σ_B with M_2 = k·d·n/8 + ℓ·n/8; m3 = σ_A.
+m1 = M_1 = DKE 公钥；m2 = M_2 ‖ σ_B，其中 M_2 = k·d·n/8 + ℓ·n/8；m3 = σ_A。
 
-## The signal / reconciliation function (the security-critical part)
+## 信号/协调函数（安全关键部分）
 
-Identical to kex-01 (the two submissions ship the same `dke_utils.c` / `poly.c`).
-With ℓ such that 2^{ℓ+1} | (q−1) and **L = (q−1)/2^ℓ**, the *centred* Z_q =
-{−(q−1)/2,…,(q−1)/2} is cut into 2^ℓ intervals of length L centred on multiples of L:
+与 kex-01 相同（两个提交提供相同的 `dke_utils.c` / `poly.c`）。令 ℓ 满足 2^{ℓ+1} | (q−1)，并设 **L = (q−1)/2^ℓ**，将*中心化* Z_q = {−(q−1)/2,…,(q−1)/2} 划分为 2^ℓ 个长度为 L、以 L 的倍数为中心的区间：
 
 ```
 I_0 = [−L/2, L/2],   I_w = ((2w−1)L/2, (2w+1)L/2]   for w = 1 … 2^ℓ−1  (wrapping at ±q/2)
 ```
 
-**Sig (Algorithm 2).** For each coefficient, sample a fresh dither bit b ←$ {0,1} and
-output the unique w with `f[i] − b[i] mod q ∈ I_w`. The dither is what removes the
-statistical bias of the signal.
+**Sig（算法 2）。** 对每个系数，采样新鲜抖动位 b ←$ {0,1}，输出满足 `f[i] − b[i] mod q ∈ I_w` 的唯一 w。抖动消除了信号的统计偏差。
 
-**Rec (Algorithm 3).** `ss[i] = (f[i] − w[i]·L mod q) mod 2` — subtract wL to rotate
-I_w onto I_0, then take the parity of the centred representative.
+**Rec（算法 3）。** `ss[i] = (f[i] − w[i]·L mod q) mod 2`：减去 wL 将 I_w 旋转到 I_0，再取中心化代表元的奇偶性。
 
-Tolerance: Rec(x, Sig(y)) = Rec(y, Sig(y)) whenever x − y is even and
-|x − y| ≤ (q/2)(1 − 2^{−ℓ}) − 2. ℓ = 1 is the original Ding Key Exchange; larger ℓ widens
-the tolerance from ≈ q/4 − 2 to ≈ q/2 − 2 at the cost of leaking ℓ bits per coefficient.
-Lemma 2.1: Rec(x,·) remains perfectly unbiased conditioned on the published signal w.
-Both parties force the value even (`k ← 2·k`) before Sig/Rec, so the parity of the
-centred representative is the key bit.
+容差：只要 x − y 为偶数且
+|x − y| ≤ (q/2)(1 − 2^{−ℓ}) − 2，就有 Rec(x, Sig(y)) = Rec(y, Sig(y))。ℓ = 1 为原始 Ding Key Exchange；更大的 ℓ 将
+容差从 ≈ q/4 − 2 扩大到 ≈ q/2 − 2，代价是每个系数泄漏 ℓ 位。引理 2.1：给定公开信号 w 后，Rec(x,·) 仍完全无偏。双方在 Sig/Rec 前强制值为偶数（`k ← 2·k`），因此中心化代表元的奇偶性即为密钥位。
 
-**Key-reuse exposure — this is the important part for DKEX.** Unlike ADKEX, DKEX uses
-DKE *raw*, with no FO transform and no re-encryption check: `DKE.DeriveSecret` is a bare
-reconciliation oracle. If the initiator's DKE key pair (M_1, sk_e) were ever reused
-across sessions, the classical Ding signal-leakage / key-reuse attack would apply
-directly (adaptively chosen M_2 values plus the observable success/failure of
-reconciliation recover sk_e). Two things stop it here, and both must hold:
-1. **(M_1, sk_e) is ephemeral** — freshly generated in every pass 1 (Algorithm 15 line 2)
-   and explicitly erased in pass 3 (Algorithm 17 line 10).
-2. **A verifies σ_B *before* calling DKE.DeriveSecret** (Algorithm 17 lines 4–8): an
-   active attacker cannot deliver a chosen M_2 to A's reconciliation without forging B's
-   ML-DSA signature over the transcript that includes M_1 and M_2.
-The implementation honours both (see below), so the ordering in Algorithm 17 is
-load-bearing, not cosmetic.
+**密钥复用风险：这是 DKEX 的关键部分。** 与 ADKEX 不同，DKEX 直接使用*裸* DKE，没有 FO 变换和重加密检查：`DKE.DeriveSecret` 是裸协调预言机。若发起方的 DKE 密钥对 (M_1, sk_e) 在会话间复用，经典 Ding 信号泄漏/密钥复用攻击可直接适用（自适应选择 M_2，并观察协调成功/失败以恢复 sk_e）。这里有两个阻断条件，必须同时成立：
+1. **(M_1, sk_e) 是临时密钥**，在每次第 1 轮新生成（算法 15 第 2 行），并在第 3 轮显式擦除（算法 17 第 10 行）。
+2. **A 在调用 DKE.DeriveSecret *之前*验证 σ_B**（算法 17 第 4–8 行）：主动攻击者若要将选择的 M_2 送入 A 的协调过程，必须伪造 B 对包含 M_1、M_2 的转录的 ML-DSA 签名。
+实现满足两点（见下文），因此算法 17 的顺序是安全性的必要条件，并非形式安排。
 
-## Pseudocode
+## 伪代码
 
-### DKE, the unauthenticated core (Algorithms 10, 11, 12)
+### DKE：未经认证的核心（算法 10、11、12）
 ```
 DKE.Initiate(coins ∈ {0,1}^n):                          # A, ephemeral
     (r, ρ) ← XOF(coins; 2n);   Ā ← GenMatrix(ρ)
@@ -106,9 +80,9 @@ DKE.DeriveSecret(c = (u'_B, w), sk = s̄_A):              # A
     ss  ← Rec(k_A, w)
 ```
 
-### DKEX — pass structure (Algorithms 13–19, Figure 1)
+### DKEX：轮次结构（算法 13–19、图 1）
 
-Spec defines **3 passes**; OBSERVED reports `passes=3`. Agreement.
+规范定义 **3 轮**；OBSERVED 报告 `passes=3`。一致。
 
 ```
 Init_A()                                   # Algorithm 13
@@ -150,106 +124,27 @@ DeriveSS_B(m3, st_B, pk_A)                 # Algorithm 19
     if SIG.Verify(pk_A, T, σ_A) ≠ 1: return ⊥
     ss ← KDF(st_B ; N)
 ```
-LABEL_A = "DKEX-KSIG-ℓ-A", LABEL_B = "DKEX-KSIG-ℓ-B", ℓ ∈ {128,256,512}.
+LABEL_A = "DKEX-KSIG-ℓ-A", LABEL_B = "DKEX-KSIG-ℓ-B", ℓ ∈ {128,256,512}。
 
-## Implementation vs specification
+## 实现与规范对照
 
-Checked: `ADKEX_parameters.h`, `adkex_sig.h`, `parameters.h`, `KEX_AlgorithmInstance.c`,
-`adkex_derand.c` (Alg. 13–19), `adkex_sig_mldsa.c` (SIG adapter), `dkecpa.c` (Alg. 10–12),
-`dke_utils.c` + `poly.c` (Sig/Rec), `random_sampling.c`, `randombytes.c`. The build uses
-`-DDKE_FORCE_SCALAR -DDKE_HASH=0 -DDKE_RANDOM=0 -DADKEX_SIG_BACKEND_MLDSA`, i.e. the
-scalar SM3/DRNG reference paths and the vendored pq-crystals ML-DSA under `dilithium/`.
+已检查：`ADKEX_parameters.h`、`adkex_sig.h`、`parameters.h`、`KEX_AlgorithmInstance.c`、`adkex_derand.c`（算法 13–19）、`adkex_sig_mldsa.c`（SIG 适配器）、`dkecpa.c`（算法 10–12）、`dke_utils.c` + `poly.c`（Sig/Rec）、`random_sampling.c`、`randombytes.c`。构建使用 `-DDKE_FORCE_SCALAR -DDKE_HASH=0 -DDKE_RANDOM=0 -DADKEX_SIG_BACKEND_MLDSA`，即标量 SM3/DRNG 参考路径及 `dilithium/` 下引入的 pq-crystals ML-DSA。
 
-Agreements:
-- Table 2 is reproduced exactly for all three rows, including η = 2 for DKEX-256
-  (`parameters.h:165-171` sets `DKE_CBD_ETA` to 2 exactly when `DKE_MODE == 256`; the
-  `DKE_NOISE_A`/`DKE_NOISE_B` macros left at 3 are dead code). Table 1's primitive
-  choices match: ML-DSA-44 / ML-DSA-87 / ML-DSA-87 via `ADKEX_SIG_MLDSA_LEVEL` = 2/5/5,
-  and H/KDF = `sm3hash(256)` for N ≤ 256, `pseudoXOF(512)` for DKEX-512.
-- **Sig and Rec are bit-exact with the spec's interval definition.** The code computes
-  `Compress_q(x, ℓ) = round(2^ℓ·x/q) mod 2^ℓ` (`poly.c` `DKE_getsignal`) and
-  `⌊w·q/2^ℓ⌋` (`DKE_poly_fromsignal`). Working out the boundaries: the first x mapped to
-  w+1 is ⌈(2w+1)q/2^{ℓ+1}⌉ = (2w+1)L/2 + 1, which is exactly I_{w+1}'s lower end, and
-  ⌊w·q/2^ℓ⌋ = w·L exactly for every w < 2^ℓ. The dither is applied as k + (0 or −1),
-  i.e. k − b with b ∈ {0,1}; the parity is taken on the **centred** representative
-  (`DKE_poly_reduce_center` before `DKE_mod2`), the only reading consistent with the
-  spec's centred Z_q (q is odd, so using the least non-negative representative would
-  flip the bit for every negative coefficient). `k ← 2·k` (`DKE_poly_scale2`) is present
-  on both sides.
-- **The signature checks are present, complete, and correctly ordered.**
-  `adkex_derand.c` `ADKEX_pass3_msg_a_derand` recomputes T, calls
-  `adkex_sig_verify(pk_B, σ_B, T)` and returns −1 *before* `DKE_CPA_dec(ss, sk_e, M_2)`
-  — sk_e is never applied to an unauthenticated M_2. `ADKEX_derive_ss_b` verifies
-  `σ_A` against `pk_A` and returns −1 on failure, so B's Algorithm 19 check is not
-  skipped either. Neither check is inverted; `adkex_sig_verify` returns 1 only when
-  `crypto_sign_verify_internal` returns 0.
-- Pass 3 erases the ephemeral state exactly as Algorithm 17 line 10 requires
-  (`memset(sta, 0, ADKEX_STA_MAX_BITS/8)` before writing (ss ‖ T)), and the intermediate
-  `T`, `ss`, `pk_*_tmp` buffers are zeroised.
-- Randomness budgets match: ρ1 = N bits (`ADKEX_PASS1_COINBITS = ADKEX_SEEDBITS`),
-  ρ2 = 2N bits (`ADKEX_PASS2_DKEX_COINBITS = SEEDBITS + N`), SIG keygen = 32 bytes.
-- All randomness comes from the seeded DRNG. `kex_init_a`, `kex_init_b`,
-  `kex_generate_pass1_msg_a` and `kex_generate_pass2_msg_b` each call
-  `get_random_number(&drng_algorithm, …)`; the candidate's own `randombytes.c` is a
-  DRNG-backed replacement with no OS-entropy path, and the ML-DSA keygen seed is routed
-  into it through `adkex_sig_random_hook`.
+一致项：
+- 三组参数精确复现表 2，包括 DKEX-256 的 η = 2（`parameters.h:165-171` 仅在 `DKE_MODE == 256` 时将 `DKE_CBD_ETA` 设为 2；保留为 3 的 `DKE_NOISE_A`/`DKE_NOISE_B` 宏是死代码）。原语选择符合表 1：通过 `ADKEX_SIG_MLDSA_LEVEL` = 2/5/5 选择 ML-DSA-44 / ML-DSA-87 / ML-DSA-87；N ≤ 256 时 H/KDF = `sm3hash(256)`，DKEX-512 时为 `pseudoXOF(512)`。
+- **Sig 和 Rec 与规范区间定义逐位一致。** 代码计算 `Compress_q(x, ℓ) = round(2^ℓ·x/q) mod 2^ℓ`（`poly.c` 的 `DKE_getsignal`）和 `⌊w·q/2^ℓ⌋`（`DKE_poly_fromsignal`）。推导边界：首个映射到 w+1 的 x 为 ⌈(2w+1)q/2^{ℓ+1}⌉ = (2w+1)L/2 + 1，恰好是 I_{w+1} 下端点；对每个 w < 2^ℓ，⌊w·q/2^ℓ⌋ = w·L。抖动以 k + (0 或 −1) 施加，即 k − b，b ∈ {0,1}；奇偶性取自**中心化**代表元（`DKE_mod2` 前执行 `DKE_poly_reduce_center`），这是唯一符合规范中心化 Z_q 的解释（q 为奇数，使用最小非负代表元会翻转每个负系数的位）。双方均执行 `k ← 2·k`（`DKE_poly_scale2`）。
+- **签名检查存在、完整且顺序正确。** `adkex_derand.c` 的 `ADKEX_pass3_msg_a_derand` 重算 T，调用 `adkex_sig_verify(pk_B, σ_B, T)`，失败时在 `DKE_CPA_dec(ss, sk_e, M_2)` *之前*返回 −1，因此 sk_e 从不作用于未经认证的 M_2。`ADKEX_derive_ss_b` 用 `pk_A` 验证 `σ_A`，失败时返回 −1，所以也未跳过 B 的算法 19 检查。两个检查均未反向；仅当 `crypto_sign_verify_internal` 返回 0 时，`adkex_sig_verify` 才返回 1。
+- 第 3 轮按算法 17 第 10 行擦除临时状态（写入 (ss ‖ T) 前执行 `memset(sta, 0, ADKEX_STA_MAX_BITS/8)`），并清零中间 `T`、`ss`、`pk_*_tmp` 缓冲区。
+- 随机性预算一致：ρ1 = N 位（`ADKEX_PASS1_COINBITS = ADKEX_SEEDBITS`），ρ2 = 2N 位（`ADKEX_PASS2_DKEX_COINBITS = SEEDBITS + N`），SIG 密钥生成为 32 字节。
+- 所有随机性均来自已播种 DRNG。`kex_init_a`、`kex_init_b`、`kex_generate_pass1_msg_a` 和 `kex_generate_pass2_msg_b` 均调用 `get_random_number(&drng_algorithm, …)`；候选自身的 `randombytes.c` 是 DRNG 支持的替代实现，没有操作系统熵路径，ML-DSA 密钥生成种子经 `adkex_sig_random_hook` 接入该路径。
 
-Discrepancies:
-1. **(a) real deviation — st_B is |pk_SIG| bytes, not 2N.** Spec Algorithm 14 sets
-   st_B = ε and Algorithm 16 sets st_B ∈ {0,1}^{2N} (64 / 64 / 128 bytes). The
-   implementation stashes **pk_B in st_B at `kex_init_b`**
-   (`KEX_AlgorithmInstance.c:63`, `memcpy(stb, pkb, ADKEX_SIGPKBITS/8)`) because the
-   ICCS `kex_generate_pass2_msg_b` signature has no pk_B parameter but Algorithm 16 line
-   4 needs pk_B for the transcript. Consequently
-   `ADKEX_STB_MAX_BITS = max(SIGPKBITS, 2·SSBITS)` and `kex_get_stb_len_bytes()` reports
-   1312 / 2592 / 2592 instead of 64 / 64 / 128 — a 20× over-declaration at level 1 and
-   the only size in the whole candidate that does not match the specification. (The
-   *post-pass-2* length returned through `*stb_len_bytes` is the correct 2N; only the
-   declared maximum and the init_b state deviate.) kex-01 solved the same API problem
-   differently, by slicing pk_B out of sk_B, and therefore kept st_B at 3N. The same
-   trick is used for pk_A in st_A at `kex_init_a` (`:45`), but there it is invisible
-   because st_A's pass-1 layout already ends with pk_A.
-2. **(a) real deviation — non-canonical label encoding: the domain-separation strings
-   are hashed with a trailing NUL byte.** `ADKEX_LABEL_BITS` is fixed at 128 (16 bytes)
-   but `ADKEX_LABEL_A` = `"DKEX-KSIG-128-A"` and `ADKEX_LABEL_B` = `"DKEX-KSIG-128-B"`
-   are **15** ASCII characters. `adkex_derand.c:22-23` does
-   `memcpy(p, ADKEX_LABEL_A, ADKEX_LABEL_BITS/8)` — 16 bytes from a 16-byte string
-   literal — so the byte actually absorbed into T is `"DKEX-KSIG-128-A\0"`. It is
-   in-bounds and consistent on both sides, so the protocol works, but an implementation
-   that follows the spec's `LABEL_A = "DKEX-KSIG-ℓ-A"` literally computes a different T
-   and the handshake fails. The sibling submission kex-01 does not have this bug — its
-   `"ADKEX-KEMTLS-128"` happens to be exactly 16 characters — which is what makes this
-   look accidental rather than intentional. All three levels are affected (all six
-   labels are 15 characters).
-3. **(b) spec inconsistency — st_A length in Algorithm 18.** Algorithm 17 line 11 sets
-   st_A ← (ss, T) and its Output line says st_A ∈ {0,1}^{2N}, but Algorithm 18's Input
-   line says st_A ∈ {0,1}^N. The implementation uses 2N
-   (`ADKEX_KDF_INBITS = 2*ADKEX_SSBITS`, and `kex_generate_pass3_msg_a` reports
-   `*sta_len_bytes = ADKEX_KDF_INBITS/8`), which is the only self-consistent reading.
-4. **(b) spec omission — the randomness source and the signature variant are not
-   pinned.** Algorithms 13/14 write ρ ←$ {0,1}^{|ρ_SIG.KeyGen|} without fixing its
-   length, and the spec never says whether SIG.Sign is deterministic. The implementation
-   uses a 32-byte ML-DSA keygen seed and the **deterministic** ML-DSA variant
-   (`adkex_sig_mldsa.c:72-80`, `crypto_sign_signature_internal` with `rnd` zeroed and
-   the FIPS 204 empty-context prefix `{0,0}`). That is a legal FIPS 204 mode and is
-   required for KAT reproducibility, but it should be stated normatively.
-5. **(b) spec ambiguity inherited from the DKE core** — `SampleBinomialPoly` in
-   Algorithm 11 line 14 carries no η subscript, and the spec does not say that the
-   `nonce` counter continues from the s_B/e_B loops (it does in the code, leaving nonce
-   at 2k). Any re-implementation that restarts the nonce will not interoperate.
-6. **(informational) the spec itself flags DKEX-512 as under-authenticated.** §2.1.3 and
-   Table 1's ⋆ note that ML-DSA-87 cannot support a 512-bit authentication claim; only
-   confidentiality reaches that level.
-7. **(informational)** `skb_len_bytes`, `pka_len_bytes`, `m1_len_bytes`, `m2_len_bytes`
-   and `sta_len_bytes` are all cast to `(void)` and never validated in
-   `KEX_AlgorithmInstance.c`; a caller that supplies a short buffer gets an out-of-bounds
-   read rather than an error return. The ICCS harness always passes the declared lengths,
-   so this is not reachable from the KAT driver.
+差异：
+1. **(a) 实际偏离：st_B 为 |pk_SIG| 字节，而非 2N。** 规范算法 14 设 st_B = ε，算法 16 设 st_B ∈ {0,1}^{2N}（64 / 64 / 128 字节）。实现**在 `kex_init_b` 时将 pk_B 存入 st_B**（`KEX_AlgorithmInstance.c:63`，`memcpy(stb, pkb, ADKEX_SIGPKBITS/8)`），因为 ICCS 的 `kex_generate_pass2_msg_b` 签名没有 pk_B 参数，而算法 16 第 4 行需要它计算转录。因此 `ADKEX_STB_MAX_BITS = max(SIGPKBITS, 2·SSBITS)`，`kex_get_stb_len_bytes()` 报告 1312 / 2592 / 2592 而非 64 / 64 / 128：等级 1 多声明约 20×，也是整个候选唯一不符合规范的长度。（*第 2 轮后*经 `*stb_len_bytes` 返回的长度正确，为 2N；只有声明最大值和 init_b 状态偏离。）kex-01 通过从 sk_B 截取 pk_B 解决同一 API 问题，因此保持 st_B 为 3N。`kex_init_a` 中也用同一技巧将 pk_A 存入 st_A（`:45`），但 st_A 的第 1 轮布局本来就以 pk_A 结尾，因此看不出差异。
+2. **(a) 实际偏离：标签编码不符合规范，域分离字符串连同末尾 NUL 字节一起哈希。** `ADKEX_LABEL_BITS` 固定为 128（16 字节），但 `ADKEX_LABEL_A` = `"DKEX-KSIG-128-A"` 和 `ADKEX_LABEL_B` = `"DKEX-KSIG-128-B"` 都只有 **15** 个 ASCII 字符。`adkex_derand.c:22-23` 执行 `memcpy(p, ADKEX_LABEL_A, ADKEX_LABEL_BITS/8)`，从 16 字节字符串字面量中复制 16 字节，因此 T 实际吸收的是 `"DKEX-KSIG-128-A\0"`。没有越界，双方也一致，所以协议可以运行，但严格按规范 `LABEL_A = "DKEX-KSIG-ℓ-A"` 实现会得到不同 T，握手失败。同源提交 kex-01 没有此错误，因为其 `"ADKEX-KEMTLS-128"` 恰好为 16 字符，这使该差异更像意外而非有意设计。三个等级均受影响（六个标签均为 15 字符）。
+3. **(b) 规范不一致：算法 18 的 st_A 长度。** 算法 17 第 11 行设 st_A ← (ss, T)，输出行写 st_A ∈ {0,1}^{2N}，但算法 18 输入行写 st_A ∈ {0,1}^N。实现使用 2N（`ADKEX_KDF_INBITS = 2*ADKEX_SSBITS`，且 `kex_generate_pass3_msg_a` 报告 `*sta_len_bytes = ADKEX_KDF_INBITS/8`），这是唯一自洽的解释。
+4. **(b) 规范遗漏：未固定随机性来源和签名变体。** 算法 13/14 写 ρ ←$ {0,1}^{|ρ_SIG.KeyGen|}，未固定长度，也未说明 SIG.Sign 是否确定性。实现使用 32 字节 ML-DSA 密钥生成种子和**确定性** ML-DSA 变体（`adkex_sig_mldsa.c:72-80`，调用 `crypto_sign_signature_internal` 时将 `rnd` 清零，并使用 FIPS 204 空上下文前缀 `{0,0}`）。这是合法 FIPS 204 模式，也是 KAT 可复现性的要求，但应作规范性说明。
+5. **(b) 继承自 DKE 核心的规范歧义**：算法 11 第 14 行的 `SampleBinomialPoly` 没有 η 下标；规范未说明 `nonce` 计数器从 s_B/e_B 循环延续（代码如此执行，留下 nonce = 2k）。重新实现若重置 nonce，将无法互操作。
+6. **（信息项）规范自身指出 DKEX-512 的认证强度不足。** §2.1.3 和表 1 的 ⋆ 说明 ML-DSA-87 不能支持 512 位认证声明；只有机密性达到该等级。
+7. **（信息项）** `KEX_AlgorithmInstance.c` 中的 `skb_len_bytes`、`pka_len_bytes`、`m1_len_bytes`、`m2_len_bytes` 和 `sta_len_bytes` 均转为 `(void)`，从未验证；调用方若提供短缓冲区，会导致越界读取而非错误返回。ICCS 测试框架始终传入声明长度，因此无法从 KAT 驱动触发。
 
-Not verified: the vendored `dilithium/` tree was assumed to be the unmodified pq-crystals
-reference and was not diffed against upstream; the NTT/`basemul` layer and the
-`GenMatrix` rejection sampler were read but not checked constant-by-constant; the DFR
-figures of Table 2 were not recomputed. Only the DKEX-128 tree was read line by line.
-The DKE core files (`dke_utils.c`, `poly.c`, `dkecpa.c`, `parameters.h`,
-`random_sampling.c`) were verified byte-identical to kex-01's, so the Sig/Rec findings
-there apply unchanged here.
+未验证：假定引入的 `dilithium/` 树为未修改的 pq-crystals 参考实现，未与上游比较；已阅读 NTT/`basemul` 层及 `GenMatrix` 拒绝采样器，未逐常量检查；未重算表 2 的 DFR。仅逐行阅读 DKEX-128 树。已确认 DKE 核心文件（`dke_utils.c`、`poly.c`、`dkecpa.c`、`parameters.h`、`random_sampling.c`）与 kex-01 逐字节相同，因此其 Sig/Rec 发现原样适用于此。

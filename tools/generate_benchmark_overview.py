@@ -5,6 +5,7 @@ import csv
 from decimal import Decimal
 import json
 from pathlib import Path
+import tempfile
 from generate_performance_comparison import display_label
 from estimated_cycles import estimated_cycles
 from documentation_languages import write_document_pair
@@ -242,7 +243,37 @@ def generate(root=ROOT):
     return rows
 
 
+def check(root=ROOT):
+    """Regenerate in isolation and reject stale outputs without modifying them."""
+    root = Path(root).resolve()
+    outputs = ("overview.csv", "overview.md", "overview-en.md")
+    with tempfile.TemporaryDirectory(prefix="pqforge-overview-check-") as folder:
+        target = Path(folder)
+        sources = [root / "benchmarks/overview-frequencies.json"]
+        sources.extend((root / "benchmarks/ngcc").glob("*/comparison.csv"))
+        sources.extend((root / "benchmarks").glob("ngcc-opt-*/comparison.csv"))
+        sources.extend((root / "benchmarks/data").glob("*/performance.json"))
+        for source in sources:
+            destination = target / source.relative_to(root)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.symlink_to(source)
+        generate(target)
+        stale = [name for name in outputs
+                 if not (root / "benchmarks" / name).is_file()
+                 or (root / "benchmarks" / name).read_bytes()
+                 != (target / "benchmarks" / name).read_bytes()]
+    if stale:
+        raise ValueError("Stale overview outputs: " + ", ".join(stale)
+                         + "; run python3 tools/generate_benchmark_overview.py")
+    print("Overview outputs verified")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=ROOT)
-    generate(parser.parse_args().root)
+    parser.add_argument("--check", action="store_true", help="Check outputs without writing")
+    args = parser.parse_args()
+    try:
+        (check if args.check else generate)(args.root)
+    except ValueError as error:
+        parser.exit(1, f"{error}\n")

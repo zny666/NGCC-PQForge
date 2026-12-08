@@ -1,21 +1,25 @@
-No: the repair of hash-24-2 binds the chunk index into the leaf compressions through the flag input of the compression function, and it adds no compression call and displaces no message bits in QSH-512 or QSH-1024.
+# hash-24 修复成本
 
-Impact: none
-Scope: Function (small), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：hash-24-2 的修复通过压缩函数的标志输入，将分块索引绑定到叶压缩中；QSH-512 和 QSH-1024 均不增加压缩调用，也不占用消息位。
 
-- hash-24-2: Truncated tree chaining values cap QSH second-preimage security (Design, Confirmed)
+影响：无
+范围：函数（小），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **hash-24-2.** The root cause is that a leaf chunk passes on a chaining value of m/2 = n bits and no compression call binds the position of the chunk, so one replacement chunk is tested against all T leaf chaining values of a long target at a cost of 2^n/T. The costed repair is the standard chunk counter of tree hashing: the chunk index t becomes an input of the leaf compressions, which ties a replacement chunk to the one chaining value at its own position. `pseudocode.md` notes that QSH, unlike BLAKE3, which the specification cites as its tree-hash comparison ([44], physical p. 22), mixes no chunk counter into the leaf compressions. F_{3,w} already has an input for it. The w-bit flag word is XORed into state word S_0 (Algorithm 3, line 5), and the message block of the same call does not enter that word before the permutation (line 3 adds it to words v to u − 1). Every chunk starts from the fixed H^(0), so an index XORed there gives each leaf a different first permutation input. At QSH-1024 the chunk indices, up to 2^49, fit in the 64-bit flag word beside the four flag bits. At QSH-512 the indices, up to 2^50, do not fit in a 32-bit word, and the index needs a second state word. Scope: Function, specification and code: the flag computation of Algorithm 4, the flag input of Algorithm 3 at w = 32, and the matching lines of the chunk loops. Parent calls are not changed in this costing; their inputs are leaf values that the index ties to positions. Impact: none. No compression call is added, the tree shape is the same, and every block still carries m message bits. The answer does not depend on the flag word: an index that took 64 bits of message space in the first block of each chunk would cost 64/16384 = 0.4% at QSH-512 and 64/32768 = 0.2% at QSH-1024, which is still none. The other standard repair, a chaining value wider than m/2 bits, costs more: a parent could no longer take both children in one m-bit block, and with two calls per parent a full chunk takes 18 compression calls instead of 17, counting its 16 blocks and one parent per chunk (Algorithms 4 and 5), +5.9%. QSH-768 is not affected and does not change. The report records no proposed fix for this finding. Not checked: whether an index in the flag word interacts with the invariant subspace of hash-24-1; the optimized 64-bit path and the NEON code. Nothing was implemented or measured.
+- hash-24-2：截断的树链接值限制 QSH 的第二原像安全性（设计，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: §2.2 (physical p. 6) gives m = h/2, which is 1024 bits at w = 32 and 2048 bits at w = 64, and ρ = 16 blocks per chunk. The flag is one w-bit word with the values 2^0 to 2^3 (§2.3, physical p. 6; Table 2, physical p. 7). A chunk returns trunc_{m/2}(H^(L)) (Algorithm 4, physical p. 15), and a parent compresses cv_L ∥ cv_R in one call (Algorithm 5, physical p. 16). Table 5 (physical p. 21) claims 512 and 1024 bits for second preimages of QSH-512 and QSH-1024. The maximum message length is ℓ < 2^64 bits (physical p. 33). A hash candidate has no bandwidth. The throughput figures of Table 4 (physical p. 20) were not used.
-- Control: T = 2^64/(16 × 1024) = 2^50 and 2^64/(16 × 2048) = 2^49 chunks, so 2^n/T is 2^462 and 2^975, the report's figures.
-- Work: a full chunk is 16 compression calls, and a tree over Π chunks has Π − 1 parent calls. With the index in the flag input both counts are as submitted.
-- Index width: the padded message has ⌊ℓ/m⌋ + 2 blocks (§5.1, physical pp. 14–15), so the longest message has 2^50 + 1 chunks at QSH-512 and 2^49 + 1 at QSH-1024, and an index from 0 needs 51 and 50 bits. With the 4 flag bits that exceeds a 32-bit word and fits a 64-bit word.
-- Source: `hash-24/QSH/Implementations/03_Implementations/1_Reference_Implementation/QSH-512/CryptHash_AlgorithmInstance.c`, identical in the three instance directories (checked with `md5sum`). `F3` XORs the flag into `S[0]` (`:146-161`, flag at `:155`). The chunk loop sets the flags and calls `F3` (`:282-285`) and keeps the first V/2 words as the chaining value (`:288`). A parent is one `F3` call on the two child values (`:245-246`). The optimized QSH-512 source has the same steps at `:144-147` and `:166-167`.
+- **hash-24-2.** 根因是叶块传递 m/2 = n 位链接值，且没有压缩调用绑定分块位置，因此一个替换块可与长目标的全部 T 个叶链接值比较，成本为 2^n/T。计入成本的修复采用树杂凑的标准分块计数器：分块索引 t 成为叶压缩输入，将替换块绑定到自身位置上的一个链接值。`pseudocode.md` 指出 QSH 与 BLAKE3 不同，叶压缩未混入分块计数器；规范引用 BLAKE3 作为树杂凑对照（[44]，文件第 22 页）。F_{3,w} 已有可用输入。w 位标志字异或入状态字 S_0（算法 3 第 5 行），同次调用的消息块在置换前不进入该字（第 3 行将其加至字 v 至 u − 1）。每个分块从固定 H^(0) 开始，因此索引异或至该处使每个叶具有不同的首次置换输入。QSH-1024 的分块索引至 2^49，与四个标志位一起可放入 64 位标志字。QSH-512 的索引至 2^50，无法放入 32 位字，需要第二个状态字。范围：函数、规范和代码：算法 4 的标志计算、w = 32 时算法 3 的标志输入，以及分块循环对应代码行。本次成本估算不改变父调用；其输入是由索引绑定位置的叶值。影响：无。不增加压缩调用，树形不变，每块仍承载 m 个消息位。答案不依赖标志字：即使索引占用每分块首块的 64 个消息位，QSH-512 成本为 64/16384 = 0.4%，QSH-1024 为 64/32768 = 0.2%，仍按无影响计。另一标准修复将链接值扩展到 m/2 位以上，成本更高：父节点无法再用一个 m 位块容纳两个子节点；每父节点两次调用时，完整分块由 17 次压缩变为 18 次（计其 16 个块及每分块一个父节点，算法 4 和 5），+5.9%。QSH-768 不受影响且不变。报告未记录该问题的建议修复。未核查：标志字中的索引是否与 hash-24-1 的不变子空间相互作用；优化 64 位路径和 NEON 代码。没有实现或测量任何改动。
+
+## 证据
+
+- 基线：§2.2（文件第 6 页）给出 m = h/2，w = 32 时为 1024 位，w = 64 时为 2048 位，每分块 ρ = 16 个块。标志是一个 w 位字，取值为 2^0 至 2^3（§2.3，文件第 6 页；表 2，文件第 7 页）。分块返回 trunc_{m/2}(H^(L))（算法 4，文件第 15 页），父节点一次调用压缩 cv_L ∥ cv_R（算法 5，文件第 16 页）。表 5（文件第 21 页）声称 QSH-512 和 QSH-1024 的第二原像安全性为 512 和 1024 位。最大消息长度为 ℓ < 2^64 位（文件第 33 页）。杂凑候选没有带宽项。未使用表 4（文件第 20 页）的吞吐数据。
+- 对照：T = 2^64/(16 × 1024) = 2^50 和 2^64/(16 × 2048) = 2^49 个分块，因此 2^n/T 为 2^462 和 2^975，与报告一致。
+- 工作量：完整分块为 16 次压缩调用，Π 个分块上的树有 Π − 1 次父调用。索引放入标志输入后，两项计数与提交版本相同。
+- 索引宽度：填充消息有 ⌊ℓ/m⌋ + 2 个块（§5.1，文件第 14–15 页），因此最长消息在 QSH-512 有 2^50 + 1 个分块，在 QSH-1024 有 2^49 + 1 个分块，从 0 开始的索引需要 51 和 50 位。加上 4 个标志位，超过 32 位字，但可放入 64 位字。
+- 源码：`hash-24/QSH/Implementations/03_Implementations/1_Reference_Implementation/QSH-512/CryptHash_AlgorithmInstance.c`，三个实例目录中的文件相同（用 `md5sum` 核对）。`F3` 将标志异或入 `S[0]`（`:146-161`，标志在 `:155`）。分块循环设置标志并调用 `F3`（`:282-285`），保留前 V/2 个字作为链接值（`:288`）。父节点对两个子值调用一次 `F3`（`:245-246`）。优化 QSH-512 源码的对应步骤在 `:144-147` 和 `:166-167`。

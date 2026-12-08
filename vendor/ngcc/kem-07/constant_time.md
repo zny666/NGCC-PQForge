@@ -1,7 +1,9 @@
-# Constant-time review: BRQC
+# 常数时间审查：BRQC
 
-The PKE secret `y`, decoded message `m`, fallback `sigma`, and shared secret are secret. The ciphertext and embedded public key are public. This review follows BRQC-128; the same decoder pattern occurs in the other reference parameter sets, and `gabidulin.c`, `qpoly.c`, `parsing.c` and `rbc_vec.c` are byte-identical in the optimized tree at all three levels. It is a source-level audit, not a measured remote attack.
+[English](constant_time-en.md)
 
-`src/kem.c:214` decrypts under `sk`; `src/brqc.c:277-288` computes the word `v-u*y` and calls Gabidulin decoding. `src/gabidulin.c:185-201` derives pivot `next` from discrepancies in that word and uses it to load and store `u0[next]` and `u1[next]`. These memory addresses depend on secret-key processing. `src/qpoly.c:580` (`rbc_qpoly_left_div2`, called at `gabidulin.c:272`) has a degree-dependent decoder loop; the loop at line 509 belongs to `rbc_qpoly_left_div`, which the decoder does not call. Before decoding, `brqc.c:276` re-samples `x` and `y` from the secret seed on every decapsulation (`src/parsing.c:54-78`): the sampler branches on each seed-derived position and coefficient bit (`src/rbc-127/rbc_vec.c:268,287,290`) and the support is drawn in a rejection loop (`rbc_vec.c:184`). The final re-encryption comparison and fallback selection in `src/kem.c:228-254` are masked and are not the source of this finding. Public parameter and length checks are likewise outside the secret-leakage claim.
+PKE 私钥 `y`、解码消息 `m`、回退值 `sigma` 和共享秘密均为秘密数据。密文和嵌入的公钥是公开数据。本次审查追踪 BRQC-128；其他参考参数集中也存在相同解码器模式，且全部三个级别的优化目录中，`gabidulin.c`、`qpoly.c`、`parsing.c` 和 `rbc_vec.c` 均逐字节相同。这是源码级审计，并非经过测量的远程攻击。
 
-No full-key extraction or remote timing measurement is shown. The source-level witness is the chain `kem.c:214` → `brqc.c:277-288` → `gabidulin.c:185-201`; see `report.md` for the bounded finding.
+`src/kem.c:214` 用 `sk` 解密；`src/brqc.c:277-288` 计算字 `v-u*y` 并调用 Gabidulin 译码。`src/gabidulin.c:185-201` 从该字的差异值派生主元 `next`，并使用它读写 `u0[next]` 和 `u1[next]`。这些内存地址取决于私钥处理。`src/qpoly.c:580`（`rbc_qpoly_left_div2`，在 `gabidulin.c:272` 调用）包含依赖次数的解码器循环；第 509 行的循环属于解码器未调用的 `rbc_qpoly_left_div`。译码前，`brqc.c:276` 在每次解封装时从秘密种子重新采样 `x` 和 `y`（`src/parsing.c:54-78`）：采样器根据种子派生的每个位置及系数比特分支（`src/rbc-127/rbc_vec.c:268,287,290`），并通过拒绝循环抽取支撑（`rbc_vec.c:184`）。`src/kem.c:228-254` 中的最终重加密比较和回退选择使用掩码，不是此发现的来源。公开参数和长度检查也不在秘密泄漏主张的范围内。
+
+未展示完整密钥提取或远程计时测量。源码级见证是调用链 `kem.c:214` → `brqc.c:277-288` → `gabidulin.c:185-201`；限定范围的发现见 `report.md`。

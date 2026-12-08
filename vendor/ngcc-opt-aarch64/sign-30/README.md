@@ -1,40 +1,33 @@
-# TRINE AArch64 overlay
+# TRINE AArch64 覆盖层
 
-All six parameters retain the ICCS SM3 implementation. `TRINE-256-Balanced`
-and `TRINE-256-ShortSig` additionally replace `matrixmod.c` with exact NEON
-arithmetic for dimension 40 over the prime field 4093.
+[English](README-en.md)
 
-The matrix product keeps all 40 output columns in widening accumulators and
-loads each right-hand matrix row contiguously. Matrix-vector products and
-the transpose variant fuse input validation with their arithmetic scan.
-Linear combinations use 80-element tiles and defer output stores until all
-input elements have been checked.
+全部六个参数保留 ICCS SM3 实现。`TRINE-256-Balanced` 和 `TRINE-256-ShortSig`
+额外以素数域 4093 上维度 40 的精确 NEON 算术替换 `matrixmod.c`。
 
-Canonical dot products are bounded by `40 * 4092² = 669,778,560`, which fits
-in an unsigned 32-bit accumulator. Three folds using `4096 = 3 mod 4093`
-and one masked subtraction produce the original residue. Speculative sums
-for noncanonical inputs are discarded before the scalar fallback executes.
-Matrix products and vector products retain staged output for aliases.
-Overlapping linear combinations retain the reference's sequential behavior.
-Other dimensions, counts and parameter sets use the scalar implementation.
+矩阵乘法将全部 40 个输出列保存在宽化累加器中，
+连续载入右矩阵的每一行。矩阵向量乘法及其转置变体将输入验证与算术扫描融合。
+线性组合使用 80 元素分块，待全部输入元素检查完后再存储输出。
 
-Each parameter directory carries byte-identical original matrix code and
-headers. Its wrapper renames four private scalar fallback functions and
-retains the remaining matrix APIs. The production map adds no protocol,
-serialization, rejection-loop or randomness changes.
+规范点积上界为 `40 * 4092² = 669,778,560`，可放入无符号 32 位累加器。
+使用 `4096 = 3 mod 4093` 三次折叠和一次掩码减法产生原始余数。
+非规范输入的推测累加结果在标量回退执行前丢弃。
+矩阵乘法和向量乘法为别名保留分阶段输出。
+重叠线性组合保留参考的顺序行为。其他维度、计数和参数集使用标量实现。
 
-`tests/component_test.py` builds and validates both parameter variants.
-Validation compares every output element with an arbitrary-integer oracle,
-including canonical boundaries, noncanonical values, generic dimensions,
-zero-count combinations and overlapping outputs. `tests/page_abi.c` tests
-guarded buffers and aliases through the actual typed void APIs.
-`tests/abi_probe.S` checks AAPCS64 integer and SIMD callee-saved registers
-and includes deliberate-clobber controls.
+每个参数目录携带字节完全一致的原始矩阵代码和头文件。
+包装重命名四个私有标量回退函数，并保留其他矩阵 API。
+生产映射未引入协议、序列化、拒绝循环或随机性改动。
 
-For an actual production module, pass its `sign-30.build.json` to
-`--candidate-build-report`. The driver binds the module's exported matrix
-functions and verifies the captured build sources and module hashes.
-ASan/UBSan checks use a separate instrumented standalone build.
+`tests/component_test.py` 构建并验证两个参数变体。
+验证将每个输出元素与任意精度整数 oracle 比较，
+包括规范边界、非规范值、通用维度、零计数组合和重叠输出。
+`tests/page_abi.c` 通过实际带类型的 void API 测试保护缓冲和别名。
+`tests/abi_probe.S` 检查 AAPCS64 整数及 SIMD 被调用者保存寄存器，并包含故意破坏对照。
+
+对于实际生产模块，将其 `sign-30.build.json` 传给 `--candidate-build-report`。
+驱动绑定模块导出的矩阵函数，验证捕获的构建源码和模块摘要。
+ASan/UBSan 检查使用独立插桩单独构建。
 
 ```sh
 python3 vendor/ngcc-opt-aarch64/sign-30/tests/component_test.py build \
@@ -46,14 +39,12 @@ python3 vendor/ngcc-opt-aarch64/sign-30/tests/component_test.py memory \
   --output /absolute/cache/trine-components
 ```
 
-Run `measure` only while other compute work is idle. It records 30 samples
-in each of three batches, alternates scalar/candidate order, uses identical
-calibrated repeat counts and checks every output against the oracle.
-Component measurements are separate from full-algorithm acceptance and
-the main end-to-end performance table.
+仅在其他计算工作空闲时运行 `measure`。
+它记录三个批次、每批 30 样本，交替标量/候选顺序，
+使用相同校准重复次数，并对照 oracle 检查每个输出。
+组件测量与完整算法验收及主端到端性能表分开。
 
-Component results retained outside the repository
-contain all eight rows, 1,440 raw samples and validation receipts. The changed
-256 parameters passed three strict KAT records each; both 128 parameters passed
-ten records each. The two 512 KAT runs and new end-to-end measurements remain
-pending.
+仓库外保留的组件结果包含全部八行、1,440 个原始样本和验证收据。
+改变的 256 参数各通过三条严格 KAT 记录；
+两个 128 参数各通过十条记录。
+两个 512 KAT 运行和新端到端测量仍待完成。

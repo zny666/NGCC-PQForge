@@ -1,5 +1,7 @@
 # kem-22 Mithril — RVA23（K3 实测）向量化 Toom-4 基例 + 硬件 SM3
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。Mithril 为 Ring-LWR KEM（N=128，u16 mod 2^13），环乘 Toom-4，哈希 NGCC SM3。3 参数。
 
 ## 内核

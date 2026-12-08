@@ -1,10 +1,11 @@
-# Constant-time audit — hash-34
+# 常数时间审计：hash-34
 
-Scope: archived reference implementation, fixed digest parameters and fixed message length. Message contents and intermediate state are secret; length-dependent block count is documented but not treated as a candidate-specific vulnerability. Alternate optimized implementations and microarchitectural measurements remain outside this pass.
+[English](constant_time-en.md)
 
-Reference entry: `WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512/CryptHash_AlgorithmInstance.c:4`.
+范围：已归档的参考实现，固定摘要参数和固定消息长度。消息内容与中间状态视为秘密；依赖长度的分组数量已记录，但不作为候选特有漏洞。本轮不包含其他优化实现及微架构测量。
 
-A fixed-length source pass found no direct secret-dependent branch, table index, or variable-latency divide/remainder in the representative core. Public-parameter and message-length dispatch remains; this is a static review, not a proof of constant time across compilers or architectures.
+参考入口：`WChain/Implementations and Test_Vectors/Implementations/Reference_Implementation/WChain-V1-512/CryptHash_AlgorithmInstance.c:4`。
 
-Status: no issue confirmed in static pass. See the cited source lines; do not infer a full key-recovery or forgery attack from this result alone.
+在固定长度的源码检查中，所选代表性核心未发现直接依赖秘密的分支、表索引或可变延迟的除法/取余。仍有基于公开参数和消息长度的分派；此为静态审查，不能证明跨编译器或架构的常数时间性质。
 
+状态：静态检查未确认问题。参见所引源码行；仅凭这一结果不能推断完整的密钥恢复或伪造攻击。

@@ -1,5 +1,7 @@
 # kem-07 BRQC — RVA23（K3 实测）RVV 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。BRQC 是秩度量码基 KEM，热点为 GF(2^m) 域算术（m=127/163/229）。
 
 ## 内核

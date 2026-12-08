@@ -1,7 +1,9 @@
-# Constant-time review: BAG-Loong
+# 常数时间审查：BAG-Loong
 
-The recipient's long-term secret is the `x` component decoded from `sk_prime`; the PKE plaintext and KEM prekey are secret until encapsulation. The ciphertext, public key, encoded lengths, and salt are public. This review follows the submitted Loong-Block-ms-128 reference path; the other parameter directories have the same decoder structure. It is a source-level audit, not a measured remote attack.
+[English](constant_time-en.md)
 
-Decapsulation parses public encodings in `src/loong_kem.c:194-213`, then calls secret-key PKE decryption at `src/loong_kem.c:217-218`. In `src/loong_pke.c:1003-1014`, the secret `x` is multiplied by ciphertext `c1` and added to `c2` to form the decoded word. `src/gabidulin.c:213-227` searches for a nonzero discrepancy with a data-dependent loop and swaps at data-dependent index `j`; `src/gabidulin.c:230-279` branches on discrepancy values and selects distinct update paths. These are secret-dependent control flow and memory accesses during decapsulation. The same holds below the decoder: the field multiplication branches on each coefficient bit of its first operand and on each product bit during reduction (`lib/rbc-47/rbc_elt.c:186,192`), `recover_support_basis` branches on zero tail coordinates and on rank growth (`src/augabidulin.c:27,39`), and the re-encryption sampler branches on mask bits and occupied positions drawn from the message-derived seed (`src/loong_pke.c:459,502`). Public length checks and allocation-failure branches are not findings.
+接收方的长期秘密是从 `sk_prime` 解码出的 `x` 分量；PKE 明文与 KEM 预密钥在封装前是秘密的。密文、公钥、编码长度及盐是公开的。本审查沿提交的 Loong-Block-ms-128 参考路径展开；其他参数目录具有相同的解码器结构。这是源码层面的审计，并非实测远程攻击。
 
-No constant-time claim is made for the decoder. A cache/timing observer may learn pivot and discrepancy information tied to the recipient key and chosen ciphertext. No complete key-recovery experiment is established; see `report.md` for the bounded finding. Reproduction of the source trace: inspect `loong_kem.c:217-218`, `loong_pke.c:1003-1014`, and `gabidulin.c:213-279` in the reference directory.
+解封装在 `src/loong_kem.c:194-213` 解析公开编码，然后在 `src/loong_kem.c:217-218` 调用私钥 PKE 解密。在 `src/loong_pke.c:1003-1014`，秘密 `x` 与密文 `c1` 相乘，再加上 `c2`，形成待解码字。`src/gabidulin.c:213-227` 使用数据相关循环寻找非零差异量，并在数据相关索引 `j` 处交换；`src/gabidulin.c:230-279` 按差异量的值分支并选择不同更新路径。这些是解封装中依赖秘密的控制流与内存访问。解码器下层也如此：域乘法在第一个操作数的每个系数比特以及约减时的每个乘积比特上分支（`lib/rbc-47/rbc_elt.c:186,192`）；`recover_support_basis` 按尾部坐标是否为零及秩是否增长分支（`src/augabidulin.c:27,39`）；重新加密采样器按消息派生种子产生的掩码比特与已占位置分支（`src/loong_pke.c:459,502`）。公开长度检查和分配失败分支不属于本发现。
+
+此处未声称解码器具有常数时间性质。缓存 / 计时观察者可能获知与接收方密钥和选择密文有关的主元及差异量信息。尚未建立完整密钥恢复实验；范围受限的发现见 `report.md`。复现源码轨迹：检查参考目录中的 `loong_kem.c:217-218`、`loong_pke.c:1003-1014` 和 `gabidulin.c:213-279`。

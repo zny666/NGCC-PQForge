@@ -1,5 +1,7 @@
 # kem-26 NSS-HQC — RVA23（K3 实测）RVV 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。HQC 是码基 KEM，两大热点：环乘法（GF(2)[x]/(x^N-1)）与 Reed-Muller 译码。
 
 ## 内核

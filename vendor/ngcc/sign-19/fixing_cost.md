@@ -1,27 +1,29 @@
-No: replacing the 256-bit SM3 seed inside H_msg with a hash wide enough for the level changes no signature byte and adds at most about 2% to signing a 32-byte message in the eight Phoenix-SM3 sets from 192 to 512 bits.
+# sign-19 修复成本
 
-Impact: signing +1% to +2% at Phoenix-SM3-512f (estimate)
-Scope: Sub-algorithm (large), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：将 H_msg 内的 256 位 SM3 种子替换为适合该级别宽度的哈希，不改变任何签名字节；在 192 至 512 位的八个 Phoenix-SM3 参数集中，对 32 字节消息签名的增加最多约 2%。
 
-- sign-19-4: A 256-bit SM3 prehash caps message-retargeting security (Implementation, Confirmed)
-- sign-19-8: SM3 fixed points extend any signed message under its own signature (Implementation, Confirmed)
+影响：Phoenix-SM3-512f 签名 +1% 至 +2%（估计） 范围：子算法（大）、规范与代码 评估日期：2026-11-23
 
-## Remediation
+## 纳入评估的攻击
 
-- **sign-19-4, sign-19-8.** Both findings have one root cause: `H_msg` passes the message through one plain SM3 call, and its 32-byte digest, which is also the last chaining value, is the only message-dependent input of the expansion. The costed repair computes that seed with a hash whose chaining state and output are wide enough for the level, and expands from the wider seed. This is the usual repair for a narrow hash state, and one change repairs both findings. A wider output alone, or a length prefix, would leave the 256-bit chaining state that the long-message attack of sign-19-8 targets; a cap on message length or on signatures per key would give up what the call and the specification require. Scope: Sub-algorithm, specification and code: the specification defines `H_msg` only abstractly and gives no SM3 instantiation, so it must state one, and `hash_message` changes in the sixteen SM3 trees from 192 to 512 bits. The signature encoding does not change: the seed is not transmitted, and `R` is already n bytes. Impact: no transmitted byte. Speed is counted in SM3 compression calls for the 32-byte message of the submitted benchmark. Signing evaluates `H_msg` once per forced-pruning trial, about 1 to 13,000 times, and the seed hash is 2 to 4 of the 22 to 67 compressions of a trial, at most 0.53% of signing and 0.02% of verification. Counted by calls and bytes with an ideal wide hash, as the fixing-cost rules prescribe for the contest's `pseudohash` and `pseudoXOF`, which the tree already carries (`mgf1_sm3` calls `pseudoXOF`; nothing calls `pseudohash`), only the expansion input grows: signing +0.0% to +1.0%. If the wider hash is charged two SM3 passes over the message, which is what the shipped contest `pseudohash` does at 512, 768 and 1,024 bits, signing rises by up to 1.4%; at one pass per 256 bits of state, by up to 2.1%. All three maxima are at 512f. Verification rises by at most 0.07%. These are estimates: the trial counts come from sampling. What would tip the answer is message length. Signing hashes the whole message in every trial, so on longer messages the result follows the per-byte cost of the wider hash. By calls and bytes nothing changes at any length. At two SM3 passes the added hashing reaches 10% of signing at about 4 to 32 kB in seven sets and 10% of verification at about 78 to 668 kB. The header does not include this, because the stated timings are for 32-byte messages. The report records no proposed fix. Not checked: nothing was built or run; the AVX2 trees were not counted; the counter search of GWOTS+C and `PRF_msg` are left out of the counts; no wide hash is named or evaluated here.
+- sign-19-4：256 位 SM3 预哈希限制消息重定向安全性（实现，已确认）
+- sign-19-8：SM3 不动点允许扩展任意已签名消息且沿用其签名（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Script: `python3 -B sign-19/fixing_cost_msg_hash.py` (standard library, about three minutes, fixed sampling seed) reads the reference parameter headers and prints every figure below.
-- Baseline sizes: Table 4 (physical p. 40). A signature is `R`, a 4-byte counter, a 2-byte TFORS length, the TFORS signature and the hypertree signature (Section 6.2, physical p. 33). `SPX_BYTES` in the reference headers reproduces the stated size in seven of the eight sets; for SM3-192s the header gives 13,332 bytes against the stated 13,356, which the AVX2 header reproduces (`SPX_TFORS_SIG_MAX` 5,298 against 5,274). No term changes.
-- Baseline speed: the specification gives cycle counts only (Table 5, physical p. 42), taken with the submitted benchmark, which signs 32-byte messages (`test/benchmark.c:19`). The counts below are from the source. As a control, the stated reference cycles divided by the counted compressions give 863 to 920 for signing and 847 to 859 for verification across the eight sets.
-- Trials per signature (share of 2,000,000 or 200,000 sampled index sets within `SPX_TFORS_SIG_MAX`): about 5,988, 90, 13,072, 418, 4,184, 1, 12,739 and 4,024 for 192s, 192f, 256s, 256f, 384s, 384f, 512s and 512f.
-- Compressions per trial: seed 2, 2, 3, 3, 3, 3, 4, 4; with expansion and `H2`, 22, 22, 41, 41, 47, 47, 67, 67. Signing in total: about 7.94M, 0.41M, 7.33M, 0.78M, 11.48M, 2.41M, 17.19M and 4.15M. Verification: about 10,945 to 93,890.
-- Widths used as a costing aid: 512 bits for the 192- and 256-bit sets, 768 for 384, 1,024 for 512. They are the first multiples of 256 at which the report's cost terms, rewritten for a w-bit state as 2^w/q, 2^(w/2 + 4 + k1/2) and 2^(w − k1 − k2), reach the level with q = 2^k1 = 2^64 signatures and messages of 2^63 bits (k2 = 54). The second term decides: 292, 420 and 548 bits. This rewriting is judgment; the widths are not recommended parameters.
-- Change per trial and result, in set order. By calls and bytes: +0, +0, +3, +3, +4, +4, +10, +10 compressions; signing +0.00%, +0.00%, +0.53%, +0.16%, +0.15%, +0.00%, +0.74%, +0.97%. At two passes: signing +0.15%, +0.04%, +1.07%, +0.32%, +0.26%, +0.00%, +1.04%, +1.36%. At w/256 passes: +0.15%, +0.04%, +1.07%, +0.32%, +0.36%, +0.00%, +1.63%, +2.14%. Verification: at most +0.07% (512s).
-- Longer messages at two passes: 10% of signing at about 9.4, 32.3, 4.0, 13.2, 19.5, 19,186, 9.6 and 7.3 kB; 10% of verification at about 198, 78, 337, 150, 534, 337, 215 and 668 kB.
-- Source (`Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SM3-512s`): `hash_sm3.c:132–152` (32-byte seed), `hash_sm3.c:154–160` (expansion of R ‖ PK.seed ‖ seed), `hash_sm3.c:192–197` (`H2` pool), `sm3_drng.c:227–231` (`mgf1_sm3` calls `pseudoXOF`), `auxfunc.c:460,482` (contest `pseudohash` and `pseudoXOF`), `auxfunc.c:238,265,295,323,367,394` (two passes over the message at each width), `sign.c:179–198` (one `hash_message` per trial), `sign.c:291` (one in verification), `octopus.c:121–172` and `gwotsx1.c:40–80` (tree work).
-- Specification: `H_msg` is defined by its inputs and output length (physical p. 9); concrete instantiations are deferred to Section 6 (physical p. 10), which gives none; 2^64 signatures per key (physical pp. 4–5).
+- **sign-19-4、sign-19-8。** 两个问题具有同一根因：`H_msg` 将消息经过一次普通 SM3 调用，其 32 字节摘要也是最终链接值，并且是展开中唯一依赖消息的输入。计入成本的修复使用链接状态和输出均足够宽的哈希计算种子，再从更宽种子展开。这是窄哈希状态的常规修复，一次修改修复两个问题。仅加宽输出或加入长度前缀，仍留下 sign-19-8 长消息攻击针对的 256 位链接状态；限制消息长度或每密钥签名数则放弃了征集与规范要求。范围：子算法、规范与代码；规范只抽象定义 `H_msg`，未给出 SM3 实例，因此必须说明一种实例，并修改 192 至 512 位十六个 SM3 目录的 `hash_message`。签名编码不变：种子不传输，`R` 已为 n 字节。影响：传输字节不变。速度按提交基准的 32 字节消息所需 SM3 压缩调用计数。签名每次强制剪枝试验调用一次 `H_msg`，约 1 至 13,000 次；种子哈希占一次试验 22 至 67 次压缩中的 2 至 4 次，最多占签名 0.53%、验签 0.02%。按照修复成本规则，对目录已有的竞赛 `pseudohash` 与 `pseudoXOF`（`mgf1_sm3` 调用 `pseudoXOF`；没有调用 `pseudohash`）采用理想宽哈希，按调用和字节计数，仅展开输入增长：签名 +0.0% 至 +1.0%。若将更宽哈希计为两遍 SM3 消息处理，即随附竞赛 `pseudohash` 在 512、768 和 1,024 位所做的工作，签名最多增长 1.4%；若每 256 位状态处理一遍，最多增长 2.1%。三个最大值均位于 512f。验签最多增长 0.07%。这些是估计：试验次数来自采样。会改变答案的因素是消息长度。签名每次试验都哈希整个消息，所以长消息结果取决于宽哈希每字节成本。按调用和字节计数，任何长度均不变。两遍 SM3 时，七个参数集在约 4 至 32 kB 达到签名增加 10%，在约 78 至 668 kB 达到验签增加 10%。开头未纳入此项，因为声明计时针对 32 字节消息。报告未记录修复提议。未检查：未构建或运行任何内容；未对 AVX2 目录计数；GWOTS+C 的计数器搜索和 `PRF_msg` 未纳入计数；此处未指定或评估具体宽哈希。
+
+## 证据
+
+- 脚本：`python3 -B sign-19/fixing_cost_msg_hash.py`（标准库，约三分钟，固定采样种子）读取参考参数头文件并输出以下全部数值。
+- 基线大小：表 4（PDF 实际第 40 页）。签名由 `R`、4 字节计数器、2 字节 TFORS 长度、TFORS 签名与超树签名组成（第 6.2 节，PDF 实际第 33 页）。参考头文件中的 `SPX_BYTES` 在八个参数集中的七个复现声明大小；SM3-192s 头文件为 13,332 字节，声明为 13,356，AVX2 头文件复现声明值（`SPX_TFORS_SIG_MAX` 为 5,298 对 5,274）。没有项改变。
+- 速度基线：规范仅给周期数（表 5，PDF 实际第 42 页），由提交基准测得，该基准对 32 字节消息签名（`test/benchmark.c:19`）。以下计数来自源码。核对：声明参考周期除以压缩计数，八个参数集签名为 863 至 920，验签为 847 至 859。
+- 每签名试验次数（2,000,000 或 200,000 个采样索引集中落在 `SPX_TFORS_SIG_MAX` 内的比例）：192s、192f、256s、256f、384s、384f、512s 和 512f 约为 5,988、90、13,072、418、4,184、1、12,739 和 4,024。
+- 每次试验压缩数：种子 2、2、3、3、3、3、4、4；包含展开和 `H2` 后为 22、22、41、41、47、47、67、67。签名总计约 7.94M、0.41M、7.33M、0.78M、11.48M、2.41M、17.19M 和 4.15M。验签约 10,945 至 93,890。
+- 用于辅助成本评估的宽度：192 和 256 位参数集用 512 位，384 用 768，512 用 1,024。这些是将报告成本项对 w 位状态重写为 2^w/q、2^(w/2 + 4 + k1/2) 和 2^(w − k1 − k2) 后，在 q = 2^k1 = 2^64 个签名、消息为 2^63 位（k2 = 54）时达到级别的首个 256 的倍数。第二项决定结果：292、420 和 548 位。该重写是判断；这些宽度不是推荐参数。
+- 每次试验变化与结果，按参数集顺序。按调用和字节：压缩次数 +0、+0、+3、+3、+4、+4、+10、+10；签名 +0.00%、+0.00%、+0.53%、+0.16%、+0.15%、+0.00%、+0.74%、+0.97%。两遍时：签名 +0.15%、+0.04%、+1.07%、+0.32%、+0.26%、+0.00%、+1.04%、+1.36%。w/256 遍时：+0.15%、+0.04%、+1.07%、+0.32%、+0.36%、+0.00%、+1.63%、+2.14%。验签最多 +0.07%（512s）。
+- 两遍处理长消息：签名增加 10% 的阈值约为 9.4、32.3、4.0、13.2、19.5、19,186、9.6 和 7.3 kB；验签增加 10% 的阈值约为 198、78、337、150、534、337、215 和 668 kB。
+- 源码（`Implementations and Test_Vectors/Implementations/Reference_Implementation/Phoenix-SM3-512s`）：`hash_sm3.c:132–152`（32 字节种子）、`hash_sm3.c:154–160`（展开 R ‖ PK.seed ‖ seed）、`hash_sm3.c:192–197`（`H2` 池）、`sm3_drng.c:227–231`（`mgf1_sm3` 调用 `pseudoXOF`）、`auxfunc.c:460,482`（竞赛 `pseudohash` 与 `pseudoXOF`）、`auxfunc.c:238,265,295,323,367,394`（每个宽度对消息处理两遍）、`sign.c:179–198`（每次试验一次 `hash_message`）、`sign.c:291`（验签一次）、`octopus.c:121–172` 和 `gwotsx1.c:40–80`（树工作量）。
+- 规范：`H_msg` 以输入和输出长度定义（PDF 实际第 9 页）；具体实例推迟到第 6 节（PDF 实际第 10 页），但该节没有给出实例；每密钥 2^64 个签名（PDF 实际第 4–5 页）。

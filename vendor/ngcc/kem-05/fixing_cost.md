@@ -1,29 +1,33 @@
-No: seeding the library's generator repairs kem-05-1 in code and a stated limit of 2^64 encapsulations per public key repairs kem-05-2 in the specification, and neither changes a transmitted object or an operation count in any parameter set.
+# 修复成本
 
-Impact: none
-Scope: Single line (small), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：为库的生成器播种可在代码中修复 kem-05-1，而声明每个公钥最多允许 2^64 次封装可在规范中修复 kem-05-2；两者均不改变任何参数集的传输对象或操作次数。
 
-- kem-05-1: The default library deterministically generates a public secret key (Implementation, Confirmed)
-- kem-05-2: Same-key multi-instance decoding misses BIKE-MLThre-128 and -256 targets (Design, Confirmed)
+影响：无
+范围：单行（小），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 已考虑的攻击
 
-- **kem-05-1.** Root cause: the default library draws its key-generation and encapsulation seeds from an AES-CTR generator whose state starts at zero and which no library path seeds. The costed repair is the missing seeding call, made once from the platform generator before the first draw; the KAT wrapper already contains such a call. Scope: Single line, code. The specification only says to sample (h0, h1), σ and m at random (§1.3, physical pp. 4–5) and stays as it is. Impact: none. The code skips no specified work: once seeded, `get_seeds` draws the same number of bytes as before, and seeding is done once per process. The report records no proposed fix. Not checked: the optimized tree, and the bundled generator beyond its seeding.
-- **kem-05-2.** Root cause: every encapsulation under one public key adds r decoding targets to one same-code search. The costed repair is a stated limit of 2^64 encapsulations per public key. At that limit the finding's estimator gives 2^129.396 for BIKE-MLThre-128 and 2^259.995 for BIKE-MLThre-256, both at or above target. Static keys (§3.4, physical pp. 30–31) and the security notion are kept. Scope: Single line, specification. Impact: none. The report records no proposed fix. Alternative without a limit: at 2^80 ciphertexts the estimates are 2^124.258 and 2^253.731, and at unchanged r the smallest error weights that reach the targets are t = 139 (from 134) and t = 267 (from 264). A heavier error raises the decoding failure rate. The specification gives no failure-rate formula, so the block length that would hold 2^-128 and 2^-256 was not computed. If r grows in proportion to t, the public key and ciphertext grow about 4% at 128 and about 1% at 256 (judgment). Speed at those values was not estimated. These values are costing aids, not proposed parameters.
+- kem-05-1：默认库确定性地生成公开可知的私钥（实现，已确认）
+- kem-05-2：同密钥多实例译码未达到 BIKE-MLThre-128 和 -256 的目标（设计，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 1 (physical p. 3) gives (r, w, t) = (12323, 142, 134), (40973, 274, 264) and (150001, 546, 524). Table 9 (physical p. 33) gives public keys of 12,323 / 40,973 / 150,001 bits and ciphertexts of 12,579 / 41,229 / 150,513 bits. The formula |c| = r + μ (physical p. 33) with μ = 256, 256, 512 reproduces the ciphertext column. Neither repair changes r or μ.
-- kem-05-1, source under `kem-05/Implementations/reference/`: `Makefile:5,46` builds the library with `-DNIST_RAND=1` and `FromNIST/rng.c`; `FromNIST/rng.c:14` is the zero-initialised global state; `kem.h:23–26` draws both seeds with `randombytes`; `kem.c:114` and `kem.c:169` are the key-generation and encapsulation calls; `kat/KEM_AlgorithmInstance.c:11–21` is the only path in that tree that seeds it.
-- kem-05-2, estimator: the pinned `dsDOOM` loaded by `kem-05/reproduce_multi_instance.py`, with the witness's inputs (length 2r, dimension r − 1, weight t, r·2^s targets). It needs numpy and scipy; the default `python3` here lacks scipy, so an interpreter that has both was used. Command, for the first figure: `python3 -B -c "import sys; sys.path.insert(0,'kem-05'); import reproduce_multi_instance as w; print(w.load_estimator()(24646, 12322, 134, 12323 << 64)[:2])"`.
+- **kem-05-1。** 根因：默认库从 AES-CTR 生成器抽取密钥生成和封装种子，该生成器的状态初始为零，且没有任何库路径为其播种。估算的修复是补上缺失的播种调用，在首次抽取之前从平台生成器获取种子，执行一次；KAT 包装器已经包含这样的调用。范围：单行，代码。规范仅要求随机采样 (h0, h1)、σ 和 m（§1.3，物理页码 pp. 4–5），保持不变。影响：无。代码没有省略任何规定的工作：播种后，`get_seeds` 抽取的字节数与之前相同，且每个进程仅播种一次。报告未记录建议修复。未检查：优化目录，以及随附生成器除播种之外的部分。
+- **kem-05-2。** 根因：同一公钥下每次封装都会为同一码的搜索增加 r 个译码目标。估算的修复是声明每个公钥最多允许 2^64 次封装。在此上限下，发现的估计器给出 BIKE-MLThre-128 为 2^129.396、BIKE-MLThre-256 为 2^259.995，均达到或超过目标。静态密钥（§3.4，物理页码 pp. 30–31）及安全概念保持不变。范围：单行，规范。影响：无。报告未记录建议修复。无次数限制的替代方式：在 2^80 个密文下，估计为 2^124.258 和 2^253.731；r 不变时达到目标的最小错误权重为 t = 139（原为 134）和 t = 267（原为 264）。更大的错误权重提高译码失败率。规范未给出失败率公式，因此未计算能够维持 2^-128 和 2^-256 的块长度。如果 r 按 t 的比例增长，128 级别的公钥和密文约增加 4%，256 级别约增加 1%（判断）。未估计这些值下的速度。这些数值用于辅助成本估算，并非建议参数。
 
-  | set | 2^64 ciphertexts: time, memory | 2^80 ciphertexts: time | t below target at 2^80 | smallest t at target at 2^80 |
+## 证据
+
+- 基线：表 1（物理页码 p. 3）给出 (r, w, t) = (12323, 142, 134)、(40973, 274, 264) 和 (150001, 546, 524)。表 9（物理页码 p. 33）给出公钥为 12,323 / 40,973 / 150,001 比特，密文为 12,579 / 41,229 / 150,513 比特。公式 |c| = r + μ（物理页码 p. 33）在 μ = 256、256、512 时复现密文列。两种修复均不改变 r 或 μ。
+- kem-05-1，源码位于 `kem-05/Implementations/reference/`：`Makefile:5,46` 以 `-DNIST_RAND=1` 和 `FromNIST/rng.c` 构建库；`FromNIST/rng.c:14` 是零初始化的全局状态；`kem.h:23–26` 使用 `randombytes` 抽取两个种子；`kem.c:114` 和 `kem.c:169` 分别是密钥生成和封装调用；`kat/KEM_AlgorithmInstance.c:11–21` 是该目录中唯一为其播种的路径。
+- kem-05-2，估计器：`kem-05/reproduce_multi_instance.py` 加载固定版本的 `dsDOOM`，使用见证的输入（长度 2r、维数 r − 1、权重 t、r·2^s 个目标）。它需要 numpy 和 scipy；这里的默认 `python3` 缺少 scipy，因此使用了同时具备两者的解释器。第一个数值的命令：`python3 -B -c "import sys; sys.path.insert(0,'kem-05'); import reproduce_multi_instance as w; print(w.load_estimator()(24646, 12322, 134, 12323 << 64)[:2])"`。
+
+  | 参数集 | 2^64 个密文：时间、内存 | 2^80 个密文：时间 | 2^80 时低于目标的 t | 2^80 时达到目标的最小 t |
   |---|---|---|---|---|
   | BIKE-MLThre-128 | 2^129.396, 2^91.188 | 2^124.258 | 138: 2^127.415 | 139: 2^128.337 |
   | BIKE-MLThre-256 | 2^259.995, 2^94.648 | 2^253.731 | 266: 2^255.659 | 267: 2^256.623 |
-  | BIKE-MLThre-512 | 2^521.577, 2^98.390 | 2^513.965 | none | 524 (submitted) |
+  | BIKE-MLThre-512 | 2^521.577, 2^98.390 | 2^513.965 | 无 | 524（提交值） |
 
-- Alternative, scaling: r/(w·t) is 0.648, 0.566 and 0.524 for the three sets of Table 1, so r proportional to t at fixed w is assumed. Then 139/134 = +3.7% and 267/264 = +1.1% in r, which is the public key, and the same within 0.1% for the ciphertext r + 256. At r scaled by the same factors, 12783 and 41439 (not adjusted to an admissible block length), the estimator gives 2^128.776 and 2^256.759 at 2^80 ciphertexts.
+- 替代方式的缩放：表 1 的三个参数集的 r/(w·t) 分别为 0.648、0.566 和 0.524，因此假定 w 固定时 r 与 t 成正比。于是 r 分别按 139/134 = +3.7% 和 267/264 = +1.1% 增长，公钥即为 r；密文 r + 256 的增幅与此相差不超过 0.1%。将 r 按相同比例缩放至 12783 和 41439（未调整为允许的块长度）后，估计器在 2^80 个密文下给出 2^128.776 和 2^256.759。

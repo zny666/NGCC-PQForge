@@ -1,54 +1,45 @@
-# hash-32 ZC-EDMC — algorithm summary
+# hash-32 ZC-EDMC — 算法概述
 
-ZC-EDMC is **not** a Merkle–Damgård construction. It is the **SPONGE-EDMc**
-sponge variant: the absorption update is the *Encrypted* Davies–Meyer mapping
-`F(X) = h(g(X) ⊕ (0^r ‖ X_c))`, where the 12-round permutation ZC-m is split as
-`ZC-m = h ∘ g` into two 6-round halves and the capacity part of the input is fed
-forward **in the middle**. Squeezing uses the full unmodified 12-round ZC-m at
-rate `r′ = r`. `f` is the same "scaled-up Xoodoo" ZC-m as hash-30/31: widths
-1280 (5 planes × 4 lanes, 5-bit χ) and 1536 (3 planes × 8 lanes, 3-bit χ).
+[English](pseudocode-en.md)
 
-Specification: `hash-32-spec.pdf` (37 pages), Chapter 1 §1.1–§1.3
-(Algorithms 1–3, Tables 1.1/1.2). English.
+ZC-EDMC **不是** Merkle–Damgård 构造，而是 **SPONGE-EDMc** 海绵变体：吸收更新为*加密* Davies–Meyer 映射 `F(X) = h(g(X) ⊕ (0^r ‖ X_c))`，12 轮置换 ZC-m 按 `ZC-m = h ∘ g` 分为两个 6 轮部分，在**中间**前馈输入容量部分。挤出使用完整未修改的 12 轮 ZC-m，速率为 `r′ = r`。`f` 与 hash-30/31 相同，为“放大版 Xoodoo” ZC-m，宽度 1280（5 平面 × 4 通道，5 位 χ）和 1536（3 平面 × 8 通道，3 位 χ）。
 
-## Parameters
+规范：`hash-32-spec.pdf`（37 页），第 1 章 §1.1–§1.3（算法 1–3，表 1.1/1.2），英文。
 
-| parameter | ZC-EDMC-1280-512 | -1280-768 | -1280-1024 | -1536-512 | -1536-768 | -1536-1024 | meaning |
+## 参数
+
+| 参数 | ZC-EDMC-1280-512 | -1280-768 | -1280-1024 | -1536-512 | -1536-768 | -1536-1024 | 含义 |
 |---|---|---|---|---|---|---|---|
-| m (state width) | 1280 | 1280 | 1280 | 1536 | 1536 | 1536 | bits |
-| planes × lanes | 5×4 | 5×4 | 5×4 | 3×8 | 3×8 | 3×8 | 64-bit lanes |
-| χ width | 5-bit | 5-bit | 5-bit | 3-bit | 3-bit | 3-bit | |
-| n (digest) | 512 | 768 | 1024 | 512 | 768 | 1024 | bits |
-| c = n+64 | 576 | 832 | 1088 | 576 | 832 | 1088 | capacity |
-| r = m−c | 704 | 448 | 192 | 960 | 704 | 448 | absorb rate |
-| r′ | 704 | 448 | 192 | 960 | 704 | 448 | squeeze rate (= r) |
-| a (feed-forward width) | c = 576 | 832 | 1088 | 576 | 832 | 1088 | special case a = c |
-| n_r | 12 (6+6) | 12 | 12 | 12 | 12 | 12 | permutation rounds |
-| squeeze blocks ⌈n/r′⌉ | 1 | 2 | 6 | 1 | 2 | 3 | |
-| "Sec. level" (Table 1.2) | 512 | 768 | 1024 | 512 | 768 | 1024 | spec's own column |
-| collision (§3.1.1) | 256 | 384 | 512 | 256 | 384 | 512 | min{c/2, n/2} |
-| preimage | 512 | 768 | 1024 | 512 | 768 | 1024 | O(2^n), §3.1.1 |
-| 2nd preimage | min{n, c−log₂α} | ← | ← | ← | ← | ← | |
-| indifferentiability | c/2 = 288 | 416 | 544 | 288 | 416 | 544 | bits |
+| m（状态宽度） | 1280 | 1280 | 1280 | 1536 | 1536 | 1536 | 位 |
+| 平面 × 通道 | 5×4 | 5×4 | 5×4 | 3×8 | 3×8 | 3×8 | 64 位通道 |
+| χ 宽度 | 5 位 | 5 位 | 5 位 | 3 位 | 3 位 | 3 位 | |
+| n（摘要） | 512 | 768 | 1024 | 512 | 768 | 1024 | 位 |
+| c = n+64 | 576 | 832 | 1088 | 576 | 832 | 1088 | 容量 |
+| r = m−c | 704 | 448 | 192 | 960 | 704 | 448 | 吸收速率 |
+| r′ | 704 | 448 | 192 | 960 | 704 | 448 | 挤出速率（= r） |
+| a（前馈宽度） | c = 576 | 832 | 1088 | 576 | 832 | 1088 | 特例 a = c |
+| n_r | 12 (6+6) | 12 | 12 | 12 | 12 | 12 | 置换轮数 |
+| 挤出块数 ⌈n/r′⌉ | 1 | 2 | 6 | 1 | 2 | 3 | |
+| “安全级别”（表 1.2） | 512 | 768 | 1024 | 512 | 768 | 1024 | 规范自身的列 |
+| 碰撞（§3.1.1） | 256 | 384 | 512 | 256 | 384 | 512 | min{c/2, n/2} |
+| 原像 | 512 | 768 | 1024 | 512 | 768 | 1024 | O(2^n)，§3.1.1 |
+| 第二原像 | min{n, c−log₂α} | ← | ← | ← | ← | ← | |
+| 不可区分性 | c/2 = 288 | 416 | 544 | 288 | 416 | 544 | 位 |
 
-Sizes (bytes), specification vs the built reference library (OBSERVED):
+大小（字节）：规范与构建后的参考库（OBSERVED）对比：
 
-| instance | digest spec | digest impl | match |
+| 实例 | 规范摘要 | 实现摘要 | 是否一致 |
 |---|---|---|---|
-| ZC-EDMC-1280-512 / -1536-512 | 64 | 64 | yes |
-| ZC-EDMC-1280-768 / -1536-768 | 96 | 96 | yes |
-| ZC-EDMC-1280-1024 / -1536-1024 | 128 | 128 | yes |
+| ZC-EDMC-1280-512 / -1536-512 | 64 | 64 | 是 |
+| ZC-EDMC-1280-768 / -1536-768 | 96 | 96 | 是 |
+| ZC-EDMC-1280-1024 / -1536-1024 | 128 | 128 | 是 |
 
-## Pseudocode
+## 伪代码
 
-### ZC-m permutation
-Identical to hash-30; see `hash-30/pseudocode.md` for the full round function
-(`ι` on lane A0[0], column `χ`, plane-shift `ρ`, column-parity mixer `θ`, `ρ`;
-12 rounds, spec Algorithms 1 and 2, constants Table 1.1). Here it is additionally
-split: `g` = the first six rounds (constants `c_{-11} … c_{-6}`), `h` = the last
-six rounds (constants `c_{-5} … c_0`), so that `ZC-m = h ∘ g` (spec §1.3).
+### ZC-m 置换
+与 hash-30 相同；完整轮函数见 `hash-30/pseudocode.md`（通道 A0[0] 上的 `ι`、列 `χ`、平面移位 `ρ`、列奇偶混合 `θ`、`ρ`；12 轮，规范算法 1 和 2，常量表 1.1）。此处还将其划分：`g` = 前六轮（常量 `c_{-11} … c_{-6}`），`h` = 后六轮（常量 `c_{-5} … c_0`），满足 `ZC-m = h ∘ g`（规范 §1.3）。
 
-### Hash(M, n) — ZC-EDMC-m-n (spec Algorithm 3, §1.3)
+### Hash(M, n) — ZC-EDMC-m-n（规范算法 3，§1.3）
 ```
 ZC-EDMC-m-n(M):
   c <- n + 64;  r <- m - c;  r' <- r
@@ -71,95 +62,42 @@ ZC-EDMC-m-n(M):
   return leading n bits of Z
 ```
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: `src/ZC-EDMC-*/CryptHash_AlgorithmInstance.c` (≈195 lines, one file for
-all six instances) and the shared
-`ZC-EDMC/Implementations/lib/low/ZuD-{1280,1536}/plain/ZuD*-plain.c`.
-All six instances KAT-PASS (`results/summary.tsv`).
+已检查：`src/ZC-EDMC-*/CryptHash_AlgorithmInstance.c`（约 195 行，六实例共用一个文件）及共享 `ZC-EDMC/Implementations/lib/low/ZuD-{1280,1536}/plain/ZuD*-plain.c`。全部六实例通过 KAT（`results/summary.tsv`）。
 
-Agreements:
+一致项：
 
-- `absorb_block_custom()`: `AddBytes(M)` → save `oldState` → `permute_half()` →
-  `AddBytes(state, rateBytes + oldState, rateBytes, WIDTH_BYTES - rateBytes)` →
-  `permute_half()`. Structurally this is the EDM mapping of §1.3: half-permute,
-  XOR the **capacity part** of the input in the middle, half-permute.
-- `squeeze_bytes(&st, rateBytes, …)` with `permute()` = `Permute_12rounds`:
-  `r′ = r` and the full 12-round permutation during squeezing — Alg. 3 lines
-  13–16 and Table 1.2.
-- Padding (`01` suffix then pad10*1, MSB-first bit order), zero initialisation,
-  `capacity = n + 64` restricted to {576, 832, 1088} and the derived rates
-  704/448/192 (1280) and 960/704/448 (1536) match Table 1.2 exactly.
-- ZuD `chi`, `rho`, `theta`, `iota` match Algorithms 1 and 2 (same verification
-  as hash-30; ZuD-1536's in-place 3-bit χ is equivalent to the parallel form).
+- `absorb_block_custom()`：`AddBytes(M)` → 保存 `oldState` → `permute_half()` → `AddBytes(state, rateBytes + oldState, rateBytes, WIDTH_BYTES - rateBytes)` → `permute_half()`。结构上为 §1.3 的 EDM 映射：半置换，中间异或输入的**容量部分**，再半置换。
+- `squeeze_bytes(&st, rateBytes, …)` 与 `permute()` = `Permute_12rounds`：`r′ = r`，挤出采用完整 12 轮置换，符合算法 3 第 13–16 行与表 1.2。
+- 填充（`01` 后缀再 pad10*1，MSB 优先位序）、零初始化、限制在 {576, 832, 1088} 的 `capacity = n + 64`，以及推导出的速率 704/448/192（1280）和 960/704/448（1536），与表 1.2 完全一致。
+- ZuD 的 `chi`、`rho`、`theta`、`iota` 符合算法 1 和 2（与 hash-30 同样验证；ZuD-1536 原地 3 位 χ 等价于并行形式）。
 
-Discrepancies:
+差异：
 
-- **(a) Real deviation — the two halves are not `h ∘ g`.** Spec §1.3 states
-  "ZC-m is decomposed into two 6-round halves `g` and `h` such that
-  `ZC-m = h ∘ g`, where `g` uses round constants `c_{-11}, …, c_{-6}` and `h`
-  uses `c_{-5}, …, c_0`", and Algorithm 3 line 9 annotates
-  `F(X) = h(g(X) ⊕ (0^r ‖ X_c))`. The implementation's `permute_half()` is
-  `ZuD{1280,1536}_plain_Permute_6rounds()`, which is hard-coded to the
-  constants `rc6, rc5, rc4, rc3, rc2, rc1` — i.e. the **second** half `h` — and
-  it is called **twice**. The implemented absorption is therefore
-  `F(X) = h(h(X) ⊕ (0^r ‖ X_c))`, not `h(g(X) ⊕ …)`.
-  Notably, the inline display formula on spec p. 13 literally reads
-  `F(X) = h( h(X) ⊕ (0^r ‖ X_c) )` — so the spec is **internally inconsistent**:
-  its prose sentence, its Algorithm 3 annotation and its §2.1 rationale
-  (`F(x) = h(g(x) ⊕ 0^r‖⌊x⌋_c)`) all say `h ∘ g`, while one display equation and
-  the reference code say `h ∘ h`. The implementation follows the typo.
-  Consequences: (i) the composition used in absorption is *not* a decomposition
-  of ZC-m, so the "reuse the same permutation" rationale of §2.1 does not hold
-  as written; (ii) the same 6-round constant sequence is applied twice per
-  absorbed block, giving the absorption mapping a self-similar structure that
-  the spec's analysis does not cover; (iii) an implementation written from
-  Algorithm 3 will not reproduce the submitted KATs.
-- **(a) Real deviation — round-constant schedule (recorded as hash-32-4).** As in hash-30/31: spec
-  Table 1.1 gives `c_{-11..0} = 58, 38, 3C0, D0, 60, 120, 14, 2C, F0, 1A0, 380,
-  12`, the implementation uses the Xoodoo order `58, 38, 3C0, D0, 120, 14, 60,
-  2C, 380, F0, 1A0, 12`. Six of twelve positions differ. This compounds with the
-  previous item: under the spec's table, `h` would be `14, 2C, F0, 1A0, 380, 12`,
-  whereas `Permute_6rounds` applies `60, 2C, 380, F0, 1A0, 12`.
-- **(b) Spec presentation.** Table 1.2's "Sec. level" column equals `n`; that is
-  the preimage level, while collision resistance per §3.1.1 is `n/2` bits. The
-  `a ≥ …` values quoted in the §1.3 examples (e.g. `a ≥ 448` for
-  ZC-1280-EDMc[576,512]) are lower bounds on the feed-forward width; the shipped
-  instances all use `a = c`.
-- (cosmetic) `DIGEST_BIT_LENGTH` is unused by the `.c`; digest length and rate
-  come from the caller's `digest_len_bits`. The six shipped libraries of a given
-  width are the same function.
+- **(a) 实际偏差：两半并非 `h ∘ g`。** 规范 §1.3 称“ZC-m 分成两个 6 轮部分 `g` 与 `h`，满足 `ZC-m = h ∘ g`，其中 `g` 使用轮常量 `c_{-11}, …, c_{-6}`，`h` 使用 `c_{-5}, …, c_0`”，算法 3 第 9 行注释为 `F(X) = h(g(X) ⊕ (0^r ‖ X_c))`。实现的 `permute_half()` 为 `ZuD{1280,1536}_plain_Permute_6rounds()`，硬编码常量 `rc6, rc5, rc4, rc3, rc2, rc1`，即**后半** `h`，并调用**两次**。因此实际吸收为 `F(X) = h(h(X) ⊕ (0^r ‖ X_c))`，而非 `h(g(X) ⊕ …)`。值得注意，规范第 13 页的行内展示公式字面写为 `F(X) = h( h(X) ⊕ (0^r ‖ X_c) )`，所以规范**内部不一致**：正文句子、算法 3 注释与 §2.1 依据（`F(x) = h(g(x) ⊕ 0^r‖⌊x⌋_c)`）都写 `h ∘ g`，而一处展示公式与参考代码写 `h ∘ h`。实现遵循了笔误。后果：(i) 吸收中组合*不是* ZC-m 的分解，§2.1“复用同一置换”的依据不按文字成立；(ii) 每吸收块将相同 6 轮常量序列应用两次，产生规范分析未覆盖的自相似结构；(iii) 按算法 3 编写的实现无法复现提交 KAT。
+- **(a) 实际偏差：轮常量调度（记录为 hash-32-4）。** 与 hash-30/31 相同：规范表 1.1 为 `c_{-11..0} = 58, 38, 3C0, D0, 60, 120, 14, 2C, F0, 1A0, 380,
+  12`，实现使用 Xoodoo 顺序 `58, 38, 3C0, D0, 120, 14, 60,
+  2C, 380, F0, 1A0, 12`。十二位置中六个不同。与上一项叠加：按规范表，`h` 应为 `14, 2C, F0, 1A0, 380, 12`，`Permute_6rounds` 却应用 `60, 2C, 380, F0, 1A0, 12`。
+- **(b) 规范表述。** 表 1.2“安全级别”列等于 `n`，这是原像级别，§3.1.1 的碰撞抗性为 `n/2` 位。§1.3 示例中的 `a ≥ …` 值（如 ZC-1280-EDMc[576,512] 的 `a ≥ 448`）为前馈宽度下界；随附实例均采用 `a = c`。
+- （表面问题）`.c` 不使用 `DIGEST_BIT_LENGTH`；摘要长度与速率来自调用方的 `digest_len_bits`。给定宽度下六个随附库为同一函数。
 
-### Length extension — the key check
+### 长度扩展 — 关键检查
 
-**ZC-EDMC is not length-extendable; the "plain Davies–Meyer Merkle–Damgård chain"
-premise does not apply.** It is a sponge:
+**ZC-EDMC 不可进行长度扩展，“普通 Davies–Meyer Merkle–Damgård 链”的前提不适用。** 它是海绵：
 
-- the trailing `c = n + 64` capacity bits are never written by the message
-  (`AddBytes(state, block, 0, rateBytes)`) and never extracted
-  (`ExtractBytes(state, out, 0, take)` with `take ≤ rateBytes`);
-- the digest is `n` bits of an `m`-bit state, so `c = n + 64` capacity bits plus
-  `r − (n mod r)` rate bits are never revealed;
-- absorption is non-invertible: the middle feed-forward of `X_c` makes `F` a
-  `c`-bit-compressing one-way map rather than a permutation.
+- 尾部 `c = n + 64` 个容量位不被消息写入（`AddBytes(state, block, 0, rateBytes)`），也不被提取（`ExtractBytes(state, out, 0, take)`，`take ≤ rateBytes`）；
+- 摘要是 `m` 位状态中的 `n` 位，因此 `c = n + 64` 个容量位与 `r − (n mod r)` 个速率位永不暴露；
+- 吸收不可逆：`X_c` 的中间前馈使 `F` 成为压缩 `c` 位的单向映射，而非置换。
 
-The spec claims length-extension resistance explicitly (§3.5.1) and `c/2`
-indifferentiability (§3.1.1). Both are consistent with the implemented sponge —
-**not a finding.** No finalization step or counter exists, and none is needed.
-(The `h ∘ h` deviation above does not affect this: it changes which 12-round
-function is used inside absorption, not the rate/capacity separation.)
+规范显式声明抗长度扩展（§3.5.1）与 `c/2` 不可区分性（§3.1.1）。两者与实际海绵一致，**不是问题发现。** 没有终结步骤或计数器，也无需它们。（上文 `h ∘ h` 偏差不影响此点：改变的是吸收内部使用的 12 轮函数，而非速率/容量分离。）
 
-### What DM / DMC / EDMC change relative to each other
+### DM / DMC / EDMC 之间的区别
 
-| | absorption mapping `F(X)`, `X = X_r‖X_c` | squeeze rate r′ | rounds per absorbed block |
+| | 吸收映射 `F(X)`，`X = X_r‖X_c` | 挤出速率 r′ | 每吸收块轮数 |
 |---|---|---|---|
-| ZC-DM (hash-30) | `ZC-m(X) ⊕ X` (full-width feed-forward, after 12 rounds) | r | 12 |
-| ZC-DMC (hash-31) | `ZC-m(X) ⊕ (0^r ‖ X_c)` (capacity-only, after 12 rounds) | 64 | 12 |
-| **ZC-EDMC (hash-32)** | `h(g(X) ⊕ (0^r ‖ X_c))` (capacity-only, **after 6 rounds**, then 6 more) | r | 12 (6+6) |
+| ZC-DM (hash-30) | `ZC-m(X) ⊕ X`（12 轮后全宽前馈） | r | 12 |
+| ZC-DMC (hash-31) | `ZC-m(X) ⊕ (0^r ‖ X_c)`（12 轮后仅容量前馈） | 64 | 12 |
+| **ZC-EDMC (hash-32)** | `h(g(X) ⊕ (0^r ‖ X_c))`（仅容量，**6 轮后**，再执行 6 轮） | r | 12 (6+6) |
 
-Padding, initialisation, `c = n + 64` and the squeezing phase (full ZC-m) are
-identical in all three. EDMC's point is that the feed-forward is *encrypted* by
-the second half of the permutation, which the spec argues raises the preimage
-bound to `O(2^n)` while keeping exactly one permutation's worth of work per
-block; DMC instead buys a narrower feed-forward at the price of a 64-bit
-squeezing rate; DM is the plainest of the three.
+三者的填充、初始化、`c = n + 64` 与挤出阶段（完整 ZC-m）相同。EDMC 的要点是前馈被置换后半部分*加密*，规范认为这将原像界提升到 `O(2^n)`，每块仍恰为一次置换的工作量；DMC 以 64 位挤出速率换取更窄前馈；DM 是三者中最简单的。

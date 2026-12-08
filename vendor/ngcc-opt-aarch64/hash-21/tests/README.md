@@ -1,5 +1,7 @@
 # Neulaser 验证
 
+[English](README-en.md)
+
 生产实现按摘要长度选择展开空轮、内联更新和有界归约路径。批处理入口将
 unsigned count 的高 32 位清零；汇编要求 AdvSIMD 与 FEAT_SHA3。
 

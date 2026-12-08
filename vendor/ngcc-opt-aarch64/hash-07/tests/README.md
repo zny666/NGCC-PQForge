@@ -1,5 +1,7 @@
 # Dragon 第二轮源码交接
 
+[English](README-en.md)
+
 当前源码已完成六档构建、差分、ABI 检查、完整 KAT 和两次正式串行性能测量。
 
 ## 改动

@@ -1,13 +1,14 @@
-# Constant-time review — kem-21 MAMBA-Viper
+# 常量时间审查 — kem-21 MAMBA-Viper
 
-Scope: representative reference instance `Implementations/Reference_Implementation/MAMBA-Viper-128/kem.c`; other levels, optimized copies and compiled machine code are not certified by this source review.
+[English](constant_time-en.md)
 
-Secret-bearing values: private decapsulation key, recovered message/error state, rejection secret and shared secret. Public values: public key, ciphertext and encoded lengths. A decoder result is not automatically public merely because its ciphertext input is public.
+范围：代表性参考实例 `Implementations/Reference_Implementation/MAMBA-Viper-128/kem.c`；本次源码审查不为其他安全级别、优化副本或编译后的机器码提供认证。
 
-- Source trace: `Implementations/Reference_Implementation/MAMBA-Viper-128/kem.c:55` — Decapsulation passes the secret key and public ciphertext to `viper_pke_dec`, then uses a mask-based `cmov` at line 62 for implicit rejection. No secret branch is established by the cited wrapper. The `API_PKC/Native_Implementation` copies of `kem.c` instead select with `ok ? kr : z` inside a `memcpy` at line 61.
-- Branches, indexed accesses and division/remainder: this first pass classifies only the traced operand above. Public-seed rejection and fixed-divisor arithmetic are not treated as leaks; absence of other leaks has not been proved. `viper_pke_dec` and `viper_reencrypt_check` call the E8 codec in `viper_e8.c`, where `e8_unrank` (lines 55-69), `e8_rank` (lines 72-89) and `d8_candidate` (lines 141-156) loop and branch on the message label, the decoded residues and the rounding parity, and index `e8_count_cache` by running sums of those values; gcc 15.2.0 with the Makefile's `-O2 -std=c99` keeps conditional jumps at `viper_e8.c:60`, `:78` and `:141`. At Viper-128 (η=2) `viper_sample_secret` reads `cbd2_lut` at an index taken from the secret seed expansion (`viper.c:429-430`).
+含秘密的值：私有解封装密钥、恢复的消息/错误状态、拒绝秘密与共享秘密。公开值：公钥、密文与编码长度。解码器的结果不会仅因其密文输入公开就自动成为公开值。
 
-Assessment: No new side-channel report is promoted from this representative path. Lower-level decoding, sampling and compiler output remain open audit work.
+- 源码追踪：`Implementations/Reference_Implementation/MAMBA-Viper-128/kem.c:55` — 解封装将私钥和公开密文传给 `viper_pke_dec`，随后在第 62 行使用基于掩码的 `cmov` 实现隐式拒绝。所引包装层未显示秘密相关分支。`API_PKC/Native_Implementation` 中的 `kem.c` 副本则在第 61 行的 `memcpy` 内用 `ok ? kr : z` 选择。
+- 分支、索引访问与除法/取余：本轮初查仅分类上述已追踪操作数。公开种子的拒绝采样与固定除数算术不视为泄漏；尚未证明不存在其他泄漏。`viper_pke_dec` 与 `viper_reencrypt_check` 调用 `viper_e8.c` 中的 E8 编解码器，其中 `e8_unrank`（第 55-69 行）、`e8_rank`（第 72-89 行）及 `d8_candidate`（第 141-156 行）依据消息标签、解码余数及舍入奇偶性循环和分支，并用这些值的累加和索引 `e8_count_cache`；gcc 15.2.0 在 Makefile 的 `-O2 -std=c99` 下保留了 `viper_e8.c:60`、`:78` 和 `:141` 的条件跳转。在 Viper-128（η=2）中，`viper_sample_secret` 用秘密种子展开得到的索引读取 `cbd2_lut`（`viper.c:429-430`）。
 
-Reproduction is source/dataflow inspection at the cited location. A remote timing claim needs repeated same-public-input tests with changed secret state and an independent public-value control.
+评估：本代表性路径没有新增提升为正式报告的侧信道问题。底层解码、采样与编译器输出仍待审计。
 
+复现方式是在所引位置进行源码/数据流检查。远程计时结论需要保持公开输入相同、改变秘密状态的重复测试，以及独立的公开值对照。

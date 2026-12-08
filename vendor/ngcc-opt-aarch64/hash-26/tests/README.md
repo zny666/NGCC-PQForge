@@ -1,22 +1,19 @@
-# CHIME validation
+# CHIME 验证
 
-This kernel adopts the preserved fused20 candidate: register routing,
-XAR/EOR3 and BCAX replace the generic AdvSIMD round sequence.
-The manifest declares AdvSIMD and FEAT_SHA3. The wrappers and public
-API behavior are preserved, including the ignored digest selector.
-Every defined partial-round exit writes the full 192-byte state.
-Nonpositive rounds return before accessing state.
+[English](README-en.md)
 
-`model.py` is an independent integer row/word transcription of the frozen
-C permutation, including its 32-bit shuffles and alternating branch
-rotation. `validate.py` checks zero/all-one states, 32 seeded random
-states and all 1536 single-bit states over all 0–20 rounds at all 16
-alignments. Each production module passed 527,520 full-state comparisons,
-774 ABI probes and 96 exact protected-page placements.
-The defined round range ends at 20; the frozen C reads beyond its round
-constant table for larger counts.
+此内核采用保留的 fused20 候选：寄存器路由、XAR/EOR3 和 BCAX 替代通用 AdvSIMD 轮序列。
+清单声明 AdvSIMD 和 FEAT_SHA3。包装与公开 API 行为保持不变，包括忽略摘要选择器。
+每个已定义的部分轮数出口均写出完整 192 字节状态。
+非正轮数在访问状态前返回。
 
-Example with fresh paths outside the repository:
+`model.py` 是冻结 C 置换的独立整数行/字转写，包含其 32 位重排和交替分支旋转。
+`validate.py` 在全部 0–20 轮和 16 种对齐下检查全零/全一状态、
+32 个固定种子随机状态及全部 1536 个单比特状态。
+每个生产模块通过 527,520 次全状态比较、774 次 ABI 探测和 96 个精确保护页放置。
+已定义轮数范围止于 20；更大轮数下冻结 C 会读超轮常量表。
+
+使用仓库外新路径的示例：
 
 ```bash
 python3 tools/arm_optimization.py build --id hash-26 \
@@ -31,27 +28,21 @@ python3 "$FULL_KAT_DRIVER" --build "$CACHE/build/hash-26.build.json" \
   --output "$CACHE/full-kat"
 ```
 
-The ABI source is the campaign's four-argument `abi-reused.S`.
-Full frozen KAT is an additional release gate, covering every family
-for both parameters. The parent also passed a three-way native model
-comparison against independently linked frozen C and the preserved
-published predecessor: each parameter had 1,602,552 state/API/overlap
-checks, with partial-bit padding, capacity feedforward, direct public
-entries, ignored selectors and null-message behavior. Protected-page
-checks ran in isolated child processes, including read-only message
-pages and unaligned slack canaries.
+ABI 源码为战役的四参数 `abi-reused.S`。
+完整冻结 KAT 是额外发布门禁，覆盖两个参数的每族向量。
+父任务还通过对照独立链接的冻结 C 和保留的已发布前驱的三方原生模型比较：
+每参数 1,602,552 次状态/API/重叠检查，包含部分位填充、容量前馈、
+直接公开入口、忽略选择器和空消息行为。
+保护页检查在隔离子进程中运行，包含只读消息页和非对齐空余区哨兵。
 
-Historical exploratory measurements are preserved as prior evidence.
-The adopted source was freshly built and verified before new paired
-timing. Source manifests, native original libraries, predecessor pins,
-all oracle/KAT/page receipts and raw samples remain in the external
-campaign cache under `round2-resume/hash-26`.
+历史探索测量作为前序证据保留。
+采用源码在新配对计时前重新构建并验证。
+源码清单、原生原始库、前驱固定记录、全部 oracle/KAT/页收据和原始样本
+保留在仓库外战役缓存的 `round2-resume/hash-26` 下。
 
-Two exclusive paired runs used 30 samples × 3 batches, 56 message bytes
-and 512 calls per sample, normalized to a single call. CHIME-512 measured
-2.280/2.281× and CHIME-1024 measured 2.242/2.230× against the frozen
-reference. Direct paired predecessor gains were 1.270/1.295×.
-At 4096 bytes with 32 calls per sample, reference ratios were
-2.232/2.242× and predecessor gains were 1.316/1.306×.
-Both short-message ratios remain below the 2.5× target.
-The single published table uses the short-message confirmation data.
+两次独占配对运行使用 30 样本 × 3 批次、56 字节消息及每样本 512 次调用，
+归一化到单次调用。相对冻结参考，CHIME-512 测得 2.280/2.281×，
+CHIME-1024 测得 2.242/2.230×。相对前驱直接配对收益为 1.270/1.295×。
+在 4096 字节、每样本 32 次调用下，相对参考为 2.232/2.242×，
+相对前驱收益为 1.316/1.306×。两个短消息比值仍低于 2.5× 目标。
+唯一发布表采用短消息确认数据。

@@ -1,5 +1,7 @@
 # kem-24 MORNING-Scabbard — RVA23（K3 实测）向量化 Toom-Cook 基例 + 硬件 SM3
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。Scabbard 为 Kyber 类 KEM（SCABBARD_N=64/128/256），环乘 Toom-Cook（9 个 N_SM_16×N_SM_16 u16 竖式积），哈希 NGCC SM3。3 参数。
 
 ## 内核

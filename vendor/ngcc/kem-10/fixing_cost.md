@@ -1,20 +1,24 @@
-No: the one Critical finding is repaired by having decapsulation compare and hash the received ciphertext bytes, which changes no size and adds no work in CMultiURAG-512 or in the other two sets.
+# 修复成本
 
-Impact: none
-Scope: Function (small), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：唯一的严重发现可通过让解封装比较和哈希收到的密文字节修复，不改变 CMultiURAG-512 或其他两个参数集的尺寸，也不增加工作量。
 
-- kem-10-3: Ignored padding bits make CMultiURAG-512 ciphertexts malleable without changing the key (Implementation, Confirmed)
+影响：无
+范围：函数（小），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 已考虑的攻击
 
-- **kem-10-3.** Root cause: at Level-512 the packed `U` and `V` each end with 5 unused bits that the parser drops (`rbc_mat.c:434-444`, `rbc_vec.c:789-809`), and decapsulation then compares and hashes re-serialized copies of the parsed `U` and `V` (`kem.c:235-246`, `kem.c:259-260`). The received bytes are never compared. The costed repair is the usual one for a non-canonical encoding, which is to reject it: `cmultiurag_decaps` compares the received bytes of `U` and `V` with the serialized re-encryption and hashes the received bytes into `K`. A ciphertext with a nonzero unused bit then takes the implicit-rejection branch. This is the comparison of Algorithm 9, line 4 (physical p. 13), applied to the byte string. The specification fixes the lengths at ⌈N2·n·m/8⌉ and ⌈N1·N2·m/8⌉ bytes (Table 3 note, physical p. 14) and has no rule for the unused bits, so it gains one encoding rule: the unused bits are zero and the comparison is on bytes. Scope: Function, specification and code; the code change is confined to `cmultiurag_decaps`, in a `kem.c` whose compared and hashed lines are the same in all six trees. The Level-128 and Level-256 encodings have no unused bits, so the change has no effect there. Impact: none. Honest ciphertexts are unchanged, because the serializer already writes zero in the unused bits (`rbc_vec.c:761`), so no transmitted object changes. Decapsulation compares the same number of bytes and hashes an input of the same length, and the four re-serializations of the parsed values (`kem.c:235-236`, `kem.c:259-260`) give way to the received bytes. The code did not skip specified work at this step: it performs the Algorithm 9 comparison and both hash calls, on the wrong bytes. The report records no proposed fix for this finding; the team response linked under kem-10-6 does not mention the encoding. Not checked: nothing was built or run; the optimized tree was read by source only.
+- kem-10-3：忽略填充比特使 CMultiURAG-512 密文可塑，且不改变密钥（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline, Table 3 (physical p. 14): pks = ⌈m·n·N1/8⌉ + 64 and cts = ⌈N2·n·m/8⌉ + ⌈N1·N2·m/8⌉ + 64 bytes. With (m, n, N1, N2) from Table 2 (physical p. 14): Level-128 (79, 35, 11, 16), pk 3802 + 64 = 3866, ct 5530 + 1738 + 64 = 7332; Level-256 (127, 45, 15, 16), pk 10716 + 64 = 10780, ct 11430 + 3810 + 64 = 15304; Level-512 (181, 67, 19, 21), pk 28802 + 64 = 28866, ct 31834 + 9028 + 64 = 40926. These match Table 3 and `parameters.h:10,12,29,30` in each tree. The repair changes none of them.
-- Unused bits at Level-512: `U` has 21·67·181 = 254667 bits in 31834 bytes, and 8·31834 − 254667 = 5; `V` has 19·21·181 = 72219 bits in 9028 bytes, and 8·9028 − 72219 = 5. At Level-128 and Level-256, N2 = 16 makes both bit counts multiples of 8 (44240 and 13904; 91440 and 30480).
-- Source, under `Implementations/Reference_Implementation/CMultiURAG-512/src/`: `kem.c:203` parses the ciphertext; `kem.c:235-236` re-serialize the parsed `U` and `V`; `kem.c:244-246` compare them with the re-encryption; `kem.c:259-260` put the re-serialized values into the input of `H`; `rbc-181/rbc_mat.c:434-444` and `rbc-181/rbc_vec.c:789-809` are the parser and `rbc-181/rbc_vec.c:761` zeroes the output of the serializer. `kem.c` and `rbc-181/rbc_vec.c` are byte-identical between the reference and optimized trees (`cmp`).
-- Team response read for proposed fixes: https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/USDY6YVIGB3YM3F4T2KRLUU4KTMCHAZR/ (linked from the report's kem-10-6 "Proposed fixes"). It covers length validation, loop bounds and malformed inputs.
+- **kem-10-3。** 根因：在 Level-512，打包的 `U` 和 `V` 末尾各有 5 个未使用比特，解析器会丢弃它们（`rbc_mat.c:434-444`、`rbc_vec.c:789-809`），解封装随后比较和哈希的是解析所得 `U`、`V` 的重新序列化副本（`kem.c:235-246`、`kem.c:259-260`），从未比较收到的字节。估算的修复是非规范编码的通常处理方式，即拒绝它：`cmultiurag_decaps` 将收到的 `U`、`V` 字节与序列化的重加密结果比较，并将收到的字节哈希进 `K`。含非零未使用比特的密文随后进入隐式拒绝分支。这是将算法 9 第 4 行（物理页码 p. 13）的比较应用于字节串。规范固定长度为 ⌈N2·n·m/8⌉ 和 ⌈N1·N2·m/8⌉ 字节（表 3 注释，物理页码 p. 14），但未规定未使用比特，因此增加一条编码规则：未使用比特为零，且按字节比较。范围：函数，规范和代码；代码改动仅限 `cmultiurag_decaps`，所在 `kem.c` 的比较和哈希行在六个目录中相同。Level-128 和 Level-256 编码没有未使用比特，因此改动在那里没有影响。影响：无。诚实密文不变，因为序列化器已经将未使用比特写为零（`rbc_vec.c:761`），因此传输对象不变。解封装比较相同数量的字节，并哈希相同长度的输入；解析值的四次重新序列化（`kem.c:235-236`、`kem.c:259-260`）改为使用收到的字节。该步骤的代码没有省略规定工作：它执行了算法 9 的比较和两次哈希调用，只是使用了错误的字节。报告未对此发现记录建议修复；kem-10-6 下链接的团队回复未提及编码。未检查：未构建或运行任何内容；优化目录仅通过源码阅读检查。
+
+## 证据
+
+- 基线，表 3（物理页码 p. 14）：pks = ⌈m·n·N1/8⌉ + 64，cts = ⌈N2·n·m/8⌉ + ⌈N1·N2·m/8⌉ + 64 字节。使用表 2（物理页码 p. 14）的 (m, n, N1, N2)：Level-128 (79, 35, 11, 16)，pk 3802 + 64 = 3866，ct 5530 + 1738 + 64 = 7332；Level-256 (127, 45, 15, 16)，pk 10716 + 64 = 10780，ct 11430 + 3810 + 64 = 15304；Level-512 (181, 67, 19, 21)，pk 28802 + 64 = 28866，ct 31834 + 9028 + 64 = 40926。这些与每个目录的表 3 及 `parameters.h:10,12,29,30` 一致。修复不改变其中任何值。
+- Level-512 的未使用比特：`U` 在 31834 字节中包含 21·67·181 = 254667 比特，8·31834 − 254667 = 5；`V` 在 9028 字节中包含 19·21·181 = 72219 比特，8·9028 − 72219 = 5。Level-128 和 Level-256 中，N2 = 16 使两个比特数均为 8 的倍数（44240 和 13904；91440 和 30480）。
+- 源码位于 `Implementations/Reference_Implementation/CMultiURAG-512/src/`：`kem.c:203` 解析密文；`kem.c:235-236` 重新序列化解析所得 `U` 和 `V`；`kem.c:244-246` 将其与重加密结果比较；`kem.c:259-260` 将重新序列化值放入 `H` 的输入；`rbc-181/rbc_mat.c:434-444` 和 `rbc-181/rbc_vec.c:789-809` 是解析器，`rbc-181/rbc_vec.c:761` 将序列化器输出清零。参考和优化目录的 `kem.c`、`rbc-181/rbc_vec.c` 逐字节相同（`cmp`）。
+- 为查看建议修复而阅读的团队回复：https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/USDY6YVIGB3YM3F4T2KRLUU4KTMCHAZR/ （由报告 kem-10-6 的“建议修复”链接）。内容涵盖长度验证、循环界限和畸形输入。

@@ -1,0 +1,31 @@
+# YuanYang.KEM (kem-40) Optimization Notes
+
+[中文](README.md)
+
+This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/kem-40/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
+
+## Optimization Method
+
+Forward NTTs for all three parameter sets use four-lane NEON Montgomery butterflies, preserving canonical representatives modulo 2147352577. Each parameter bridge selects the corresponding transform size.
+
+Assembly entry points: [asm/forward.S](../../../../vendor/ngcc-opt-aarch64/kem-40/asm/forward.S), [asm/forward1024.S](../../../../vendor/ngcc-opt-aarch64/kem-40/asm/forward1024.S), [asm/forward2048.S](../../../../vendor/ngcc-opt-aarch64/kem-40/asm/forward2048.S).
+
+ISA requirements declared by the configuration: .
+
+## Parameter Sets and Integrated Sources
+
+Each per-parameter overlay selects its corresponding recipe directly. The table lists the files actually replaced or added, grouping parameter sets that use the same files. Include paths and compiler definitions are specified in the configuration.
+
+| Parameter Set | Integrated Sources |
+| --- | --- |
+| yuanyang-512 | [glue/ntt.c](../../../../vendor/ngcc-opt-aarch64/kem-40/glue/ntt.c) |
+| yuanyang-1024 | [glue/ntt1024.c](../../../../vendor/ngcc-opt-aarch64/kem-40/glue/ntt1024.c) |
+| yuanyang-2048 | [glue/ntt2048.c](../../../../vendor/ngcc-opt-aarch64/kem-40/glue/ntt2048.c) |
+
+## Performance Data
+
+The [final performance table](../../comparison.csv) and [final CSV](../../comparison.csv) record per-operation timings and sample counts for the currently adopted implementation. CSV timings are in µs and the display table uses ms; cycle counts are estimates based on an assumed 4.5 GHz frequency.
+
+See the [performance index](../../README-en.md) for the validation scope and measurement conditions. This page describes the method based on the currently integrated sources; conclusions from separate full API/KAT validation are documented in the corresponding cached records.
+
+This directory publishes only the README files; raw samples and machine-readable run records are stored in a cache outside the workspace.

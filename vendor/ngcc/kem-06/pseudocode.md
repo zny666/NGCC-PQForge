@@ -1,50 +1,52 @@
-# kem-06 BRA — algorithm summary
+# kem-06 BRA：算法概述
 
-BRA ("Blockwise RQC with Augmented Gabidulin codes") is a **rank-metric code-based**
-KEM: an IND-CPA PKE in the RQC/ideal-code style over the Ideal Blockwise Rank Syndrome
-Decoding (IBRSD) problem, lifted to IND-CCA2 by the **salted Fujisaki–Okamoto
-transform** (implicit rejection). Encryption encodes the message with an **Augmented
-Gabidulin (AG) `[n,k]_{q^m}` code**; decryption strips the ideal-code mask and runs a
-**Welch–Berlekamp-like (WBL) q-polynomial reconstruction decoder**.
+[English](pseudocode-en.md)
 
-Specification: `kem-06-spec.pdf` (35 pages, **English**; `中文资料/` holds only the
-Chinese basic-information and IP declaration, not the algorithm spec). §3.2 Alg. 1
-(decoder), §3.3 Alg. 2–5 (PKE), §3.4 Alg. 6–9 (KEM); parameters §4, Tables 2–3.
+BRA（“使用增广 Gabidulin 码的分块 RQC”）是一种**基于秩度量编码**的
+KEM：在理想分块秩伴随式译码（IBRSD）问题上构建 RQC／理想码风格的
+IND-CPA PKE，并通过**加盐 Fujisaki–Okamoto
+变换**（隐式拒绝）提升至 IND-CCA2。加密使用**增广
+Gabidulin（AG）`[n,k]_{q^m}` 码**编码消息；解密去除理想码掩码，并运行
+**类 Welch–Berlekamp（WBL）q 多项式重构解码器**。
 
-## Parameters
+规范：`kem-06-spec.pdf`（35 页，**英文**；`中文资料/` 仅含
+中文基本信息和知识产权声明，不含算法规范）。§3.2 算法 1
+（解码器）、§3.3 算法 2–5（PKE）、§3.4 算法 6–9（KEM）；参数 §4，表 2–3。
 
-| parameter | BRA-128 | BRA-256 | BRA-512 | meaning |
+## 参数
+
+| 参数 | BRA-128 | BRA-256 | BRA-512 | 含义 |
 |---|---|---|---|---|
-| q | 2 | 2 | 2 | base field |
-| m | 67 | 83 | 127 | extension degree, `F_{q^m}` |
-| n | 121 | 161 | 221 | code length / ring degree |
-| k | 4 | 4 | 5 | AG code dimension |
-| t | 67 | 83 | 127 | rank weight of generator `g` (= m) |
-| w_x, w_y | 4, 5 | 5, 5 | 6, 6 | secret-key rank weights |
-| w_r1, w_r2, w_e | 5, 5, 8 | 6, 6, 8 | 7, 8, 8 | encryption randomness weights |
-| r | 53 | 68 | 98 | error rank to decode, `r = w_x·w_r2 + w_y·w_r1 + w_e` |
-| decode bound | 58 | 78 | 108 | `min((n−k)/2, t−k)` ≥ r (Def. 3.4) |
-| P(X) | X^121+X^18+1 | X^161+X^18+1 | X^221+X^8+X^6+X^2+1 | ring modulus |
-| DFR | 2^−130 | 2^−262 | 2^−523 | Thm. 3.1 |
-| claimed security | 128 (2^189 MM) | 256 (2^304) | 512 (2^556) | bits, spec Table 3 |
+| q | 2 | 2 | 2 | 基域 |
+| m | 67 | 83 | 127 | 扩张次数，`F_{q^m}` |
+| n | 121 | 161 | 221 | 码长／环次数 |
+| k | 4 | 4 | 5 | AG 码维数 |
+| t | 67 | 83 | 127 | 生成元 `g` 的秩权重（= m） |
+| w_x, w_y | 4, 5 | 5, 5 | 6, 6 | 私钥秩权重 |
+| w_r1, w_r2, w_e | 5, 5, 8 | 6, 6, 8 | 7, 8, 8 | 加密随机量权重 |
+| r | 53 | 68 | 98 | 待译码错误秩，`r = w_x·w_r2 + w_y·w_r1 + w_e` |
+| 译码界 | 58 | 78 | 108 | `min((n−k)/2, t−k)` ≥ r（定义 3.4） |
+| P(X) | X^121+X^18+1 | X^161+X^18+1 | X^221+X^8+X^6+X^2+1 | 环模多项式 |
+| DFR | 2^−130 | 2^−262 | 2^−523 | 定理 3.1 |
+| 声称的安全性 | 128（2^189 MM） | 256 (2^304) | 512 (2^556) | 比特数，规范表 3 |
 
-Sizes (bytes), specification Table 3 vs the built reference library:
+尺寸（字节），规范表 3 与构建的参考库对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | ct spec | ct impl | ss | match |
+| 实例 | pk 规范值 | pk 实现值 | sk 规范值 | sk 实现值 | ct 规范值 | ct 实现值 | ss | 是否一致 |
 |---|---|---|---|---|---|---|---|---|
-| BRA-128 | 1078 | 1078 | 98 | **1176** | 2092 | 2092 | 64 | pk/ct/ss yes, **sk no** |
-| BRA-256 | 1735 | 1735 | 106 | **1841** | 3406 | 3406 | 64 | pk/ct/ss yes, **sk no** |
-| BRA-512 | 3573 | 3573 | 144 | **3717** | 7082 | 7082 | 64 | pk/ct/ss yes, **sk no** |
+| BRA-128 | 1078 | 1078 | 98 | **1176** | 2092 | 2092 | 64 | pk/ct/ss 一致，**sk 不一致** |
+| BRA-256 | 1735 | 1735 | 106 | **1841** | 3406 | 3406 | 64 | pk/ct/ss 一致，**sk 不一致** |
+| BRA-512 | 3573 | 3573 | 144 | **3717** | 7082 | 7082 | 64 | pk/ct/ss 一致，**sk 不一致** |
 
-Spec formulae `pks = ceil(mn/8)+64`, `cts = 2·ceil(mn/8)+64`, `sks = ceil(mk/8)+64`
-reproduce the impl pk/ct exactly. The sk gap is exactly `+pks`: the implementation
-stores `sk = sk_seed(64) ‖ sigma(ceil(mk/8)) ‖ pk`, i.e. the spec's `sks` **plus a
-cached copy of the public key** (`src/parsing.c:33-37`). Deliberate, but spec Table 3's
-sk column does not describe the shipped format.
+规范公式 `pks = ceil(mn/8)+64`、`cts = 2·ceil(mn/8)+64`、`sks = ceil(mk/8)+64`
+精确复现实现的 pk/ct。sk 差值恰好为 `+pks`：实现
+存储 `sk = sk_seed(64) ‖ sigma(ceil(mk/8)) ‖ pk`，即规范的 `sks` **加上
+缓存的公钥副本**（`src/parsing.c:33-37`）。这是有意设计，但规范表 3 的
+sk 列未描述交付格式。
 
-## Pseudocode
+## 伪代码
 
-### KeyGen (spec Alg. 3 + Alg. 7)
+### KeyGen（规范算法 3 + 算法 7）
 ```
 g ←θ1 S_t^n ;  h ←θ1 F_{q^m}^n          # g = rank-t generator of the AG code
 (x,y) ←θ2 S_{(w_x,w_y)}^{(n,n)}         # supports of x,y form a direct sum
@@ -53,7 +55,7 @@ s = x + h·y                             # in R = F_{q^m}[X]/<P(X)>
 return pk = (g,h,s),  sk = ((x,y), σ)
 ```
 
-### Encaps (spec Alg. 8, calling Alg. 4)
+### Encaps（规范算法 8，调用算法 4）
 ```
 m ←$ F_{q^m}^k ;  salt ←$ {0,1}^512 ;  θ = G(pk, m, salt)
                                         # PKE.Enc(pk, m; θ):
@@ -63,7 +65,7 @@ m ←$ F_{q^m}^k ;  salt ←$ {0,1}^512 ;  θ = G(pk, m, salt)
 ct = (u, v, salt) ;  K = H(pk, m, u, v, salt)      # 64 bytes
 ```
 
-### Decaps (spec Alg. 9, calling Alg. 5 and the rank-metric decoder Alg. 1)
+### Decaps（规范算法 9，调用算法 5 和秩度量解码器算法 1）
 ```
 parse sk = ((x,y), σ, pk);  parse ct = (u, v, salt)
 z = v − u·y = m·G_AG + (x·r2 + e − r1·y)    # Alg. 5 step 1; residual error rank
@@ -86,66 +88,65 @@ z = v − u·y = m·G_AG + (x·r2 + e − r1·y)    # Alg. 5 step 1; residual er
 if m = ⊥ or (u',v') ≠ (u,v) :  K = H(pk, σ, u, v, salt)   # implicit rejection
 else                        :  K = H(pk, m, u, v, salt)
 ```
-Hashes: `G` and `H` are the NGCC `pseudohash` (SM3 / HMAC-SM3), 512-bit output (§3.1);
-`G` seeds the encryption sampler, `H` outputs the shared secret. Randomness is the NGCC
-SM3-DRBG (55-byte state) with a 64-byte-seeded seedexpander.
+哈希：`G` 和 `H` 是 NGCC `pseudohash`（SM3 / HMAC-SM3），输出 512 比特（§3.1）；
+`G` 为加密采样器提供种子，`H` 输出共享秘密。随机性来自 NGCC
+SM3-DRBG（55 字节状态），使用以 64 字节播种的种子扩展器。
 
-## Implementation vs specification
+## 实现与规范的对照
 
-Checked: `src/BRA-*/src/{kem.c,bra.c,augmented_gabidulin.c,qpoly.c,parsing.c,parameters.h}`
-plus `src/rbc-{67,83,127}/`, as wired by `kem-06/Makefile`. Static reading only —
-nothing built or executed.
+已检查：`src/BRA-*/src/{kem.c,bra.c,augmented_gabidulin.c,qpoly.c,parsing.c,parameters.h}`
+及 `src/rbc-{67,83,127}/`，按 `kem-06/Makefile` 配置。仅静态阅读，
+未构建或执行任何内容。
 
-**Parameter spot-check** (sampled: q,m,n,k,w_x,w_y,w_r1,w_r2,w_e plus the four size
-macros, for all three instances): `parameters.h` matches spec Table 2 exactly, and
-`r = w_x·w_r2 + w_y·w_r1 + w_e` reproduces Table 2's r (53/68/98) in all three cases,
-each within `min((n−k)/2, t−k)`. `BRA_SALT_BYTES 64` matches §3.1's 512-bit salt;
-`BRA_SHARED_SECRET_BYTES 64` matches `|K|`.
+**参数抽查**（全部三个实例抽查 q,m,n,k,w_x,w_y,w_r1,w_r2,w_e 及四个尺寸
+宏）：`parameters.h` 与规范表 2 精确一致，
+`r = w_x·w_r2 + w_y·w_r1 + w_e` 在全部三种情况下复现表 2 的 r（53/68/98），
+均在 `min((n−k)/2, t−k)` 内。`BRA_SALT_BYTES 64` 与 §3.1 的 512 比特盐一致；
+`BRA_SHARED_SECRET_BYTES 64` 与 `|K|` 一致。
 
-Agreements: the salted FO transform is complete — `kem.c:222` binds
-`G = pseudohash(pk ‖ m ‖ salt)`, `kem.c:268` binds `H = pseudohash(pk ‖ m|σ ‖ u ‖ v ‖ salt)`
-(pk- and ciphertext-binding as in Alg. 8/9); the re-encryption compare (`kem.c:249-252`)
-is a non-short-circuiting OR-accumulator and the m/σ selection (`kem.c:257-259`) a
-branchless XOR mask, matching the §5 "Constant time" claim.
+一致之处：加盐 FO 变换完整；`kem.c:222` 绑定
+`G = pseudohash(pk ‖ m ‖ salt)`，`kem.c:268` 绑定 `H = pseudohash(pk ‖ m|σ ‖ u ‖ v ‖ salt)`
+（如算法 8/9 所述绑定公钥和密文）；重加密比较（`kem.c:249-252`）
+使用不短路的 OR 累加器，m/σ 选择（`kem.c:257-259`）采用
+无分支 XOR 掩码，符合 §5 的“常数时间”声明。
 
-Discrepancies:
+差异：
 
-- **(a) deviation — the decoder never signals failure.**
-  `rbc_augmented_gabidulin_decode()` returns `void`
-  (`src/BRA-128/src/augmented_gabidulin.h:29`, body `augmented_gabidulin.c:94-312`).
-  Spec Alg. 1 lines 5–8 require checking `deg_q f ≤ k−1` **and** `‖y − f(g)‖_R ≤ r`
-  and returning `⊥`; neither check exists in the code. `m` is taken unconditionally as
-  `qpoly->values[0..k-1]` (`augmented_gabidulin.c:283`). Decaps therefore relies solely
-  on the FO re-encryption comparison, which is sound for the KEM but is not Alg. 1.
-- **(a/c) deviation — decoding radius.** The code uses `t = (n−k)/2`
-  (`augmented_gabidulin.c:100`) as the reconstruction radius and never materialises the
-  spec's `r` or the `t−k` branch of `min((n−k)/2, t−k)`. There is no `BRA_PARAM_R` or
-  `BRA_PARAM_T` macro anywhere in `parameters.h`. For all three parameter sets
-  `(n−k)/2 ≤ t−k`, so the radius is numerically correct, but the AG-specific bound is
-  unverifiable from the constants alone.
-- **(a) known crash — unchecked path in the decoder's q-polynomial layer.**
-  `security_findings.md` records `*** stack smashing detected ***` (exit −6) for BRA-128
-  on bit-flipped, all-zero and wrong-key ciphertexts, and for BRA-256 on all-zero and
-  wrong-key ciphertexts. The statically visible unchecked path is in the WBL back-end:
-  `rbc_qpoly_left_div2()` (`src/BRA-128/src/qpoly.c:556-609`) sets `int i = k-1;` and
-  does `i--` once per iteration of `while(rtmp->degree >= b->degree)` with **no floor**,
-  passing `i` to `rbc_qpoly_mul2(t, b, s, capacity, i)` whose parameter is
-  **`uint32_t p2_degree`** (`qpoly.c:449`). On a malformed ciphertext the residual error
-  has rank ≫ r, the remainder degree greatly exceeds the honest case, the loop runs more
-  than `k` times, `i` wraps to ~2^32, and `mul2`'s `for(j = 0; j <= p2_degree; ++j)` with
-  `o->values[(i+j) % RBC_<m>_FIELD_M]` (`qpoly.c:457-465`) indexes far outside the
-  allocated coefficient array. `mul2`'s only guard (`qpoly.c:450`) tests
-  `o->max_degree < p1->degree + p2->degree` using the *actual* degrees while the loops are
-  driven by the *passed* degree arguments, so it does not bound the writes; the
-  `% FIELD_M` reduction alone permits indices up to `m−1` (66/82/126) into arrays whose
-  `max_degree+1` can be as small as `t+1`. **Not** confirmed dynamically — per the task's
-  safety rule no BRA binary or library was run and no crafted input was produced.
-- **(b) cosmetic.** `parameters.h` names the 64-byte hash output `SHA512_BYTES` with a
-  "SHA2_512 and SHA3_512" comment and the build links XKCP Keccak, while §3.1 specifies
-  SM3/HMAC-SM3 `pseudohash`. Call sites do use `pseudohash()` (`kem.c:126,141,222,268`),
-  so this is leftover RQC naming, not a functional deviation.
+- **(a) 偏离：解码器从不报告失败。**
+  `rbc_augmented_gabidulin_decode()` 返回 `void`
+  （`src/BRA-128/src/augmented_gabidulin.h:29`，函数体 `augmented_gabidulin.c:94-312`）。
+  规范算法 1 第 5–8 行要求检查 `deg_q f ≤ k−1` **和** `‖y − f(g)‖_R ≤ r`
+  并返回 `⊥`；代码没有任何一项检查。`m` 无条件取自
+  `qpoly->values[0..k-1]`（`augmented_gabidulin.c:283`）。因此 Decaps 完全依赖
+  FO 重加密比较，这对 KEM 是可靠的，但不是算法 1。
+- **(a/c) 偏离：译码半径。** 代码使用 `t = (n−k)/2`
+  （`augmented_gabidulin.c:100`）作为重构半径，从未显式表示
+  规范的 `r` 或 `min((n−k)/2, t−k)` 中的 `t−k` 分支。`parameters.h`
+  中没有任何 `BRA_PARAM_R` 或 `BRA_PARAM_T` 宏。全部三个参数集均满足
+  `(n−k)/2 ≤ t−k`，因此半径数值正确，但仅凭常数
+  无法验证 AG 特有的界。
+- **(a) 已知崩溃：解码器 q 多项式层中的未检查路径。**
+  `security_findings.md` 记录 BRA-128 在比特翻转、全零及错误密钥密文上出现
+  `*** stack smashing detected ***`（退出码 −6），BRA-256 在全零及
+  错误密钥密文上也出现该错误。静态可见的未检查路径位于 WBL 后端：
+  `rbc_qpoly_left_div2()`（`src/BRA-128/src/qpoly.c:556-609`）设置 `int i = k-1;`，
+  并在 `while(rtmp->degree >= b->degree)` 每轮执行一次 `i--`，**没有下界**，
+  随后将 `i` 传给 `rbc_qpoly_mul2(t, b, s, capacity, i)`，其参数为
+  **`uint32_t p2_degree`**（`qpoly.c:449`）。畸形密文使残余错误
+  秩 ≫ r，余式次数远超诚实情况，循环执行超过
+  `k` 次，`i` 回绕至约 ~2^32，而 `mul2` 的 `for(j = 0; j <= p2_degree; ++j)` 通过
+  `o->values[(i+j) % RBC_<m>_FIELD_M]`（`qpoly.c:457-465`）索引远超
+  分配的系数数组。`mul2` 的唯一保护（`qpoly.c:450`）使用*实际*次数检查
+  `o->max_degree < p1->degree + p2->degree`，但循环由*传入*的次数参数
+  驱动，因此没有限制写入；单独的
+  `% FIELD_M` 约简仍允许最大为 `m−1`（66/82/126）的索引，而数组的
+  `max_degree+1` 可能小至 `t+1`。**尚未**动态确认：按任务
+  安全规则，未运行任何 BRA 二进制或库，也未生成构造输入。
+- **(b) 命名问题。** `parameters.h` 将 64 字节哈希输出命名为 `SHA512_BYTES`，并附有
+  “SHA2_512 and SHA3_512”注释，构建还链接 XKCP Keccak，而 §3.1 指定
+  SM3/HMAC-SM3 `pseudohash`。调用点确实使用 `pseudohash()`（`kem.c:126,141,222,268`），
+  因此这是遗留 RQC 命名，不是功能偏离。
 
-Not verified: the rbc field/ideal-ring arithmetic was only skimmed; the DFR of Thm. 3.1,
-the constant-time property of the decoder itself (the WBL loop is masked, but
-`rbc_elt_inv`/`rbc_elt_nth_root` were not audited), and §7's security estimates were not
-independently checked.
+未验证：仅略读 rbc 域／理想环运算；未独立检查定理 3.1 的 DFR、
+解码器本身的常数时间性质（WBL 循环有掩码，但
+未审计 `rbc_elt_inv`/`rbc_elt_nth_root`）以及 §7 的安全估计。

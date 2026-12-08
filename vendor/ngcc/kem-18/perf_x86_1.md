@@ -1,140 +1,141 @@
-# kem-18 LoongKEM — performance on x86-64 (system x86_1)
+# kem-18 LoongKEM：x86-64 性能（系统 x86_1）
 
-[Performance x86_1](../performance/summary_x86_1.md) › `kem-18` · [method](../performance/method_x86_1.md) · [NICCS page](https://www.niccs.org.cn/niccs/Round1Additional/pc/content/content_2101560853666549760.html)
+[English](perf_x86_1-en.md)
 
-Independent measurement following the structure of the NICCS x86 self-assessment guide, §3.5 (1)–(7). Not a submitter self-assessment.
+性能 x86_1 (`../performance/summary_x86_1.md`) › `kem-18` · 方法 (`../performance/method_x86_1.md`) · [NICCS 页面](https://www.niccs.org.cn/niccs/Round1Additional/pc/content/content_2101560853666549760.html)
 
-## 1. Basic information
+按照 NICCS x86 自评指南 §3.5 (1)–(7) 的结构进行独立测量，并非提交者自评。
 
-- Category: public-key algorithm; function: key encapsulation
-- Algorithm: LoongKEM
-- Implementation versions measured: reference
-- Parameter sets: `Loong128`, `Loong256`, `Loong384`, `Loong512`
+## 1. 基本信息
 
-## 2. Assessment environment
+- 类别：公钥算法；功能：密钥封装
+- 算法：LoongKEM
+- 实测实现版本：参考实现
+- 参数集：`Loong128`, `Loong256`, `Loong384`, `Loong512`
 
-| item | value |
+## 2. 评测环境
+
+| 项目 | 值 |
 |---|---|
-| processor | 12th Gen Intel(R) Core(TM) i7-12700 (CPU 2, one core) |
-| clock | max 2.10 GHz, governor performance, turbo off, SMT off |
-| memory | 31788 MiB |
-| OS / kernel | Debian GNU/Linux 13 (trixie) / 6.12.107+deb13-amd64 |
-| compiler / build tool | gcc (Debian 14.2.0-19) 14.2.0 / cmake version 3.31.6 |
-| campaign start / end (UTC) | 2026-09-25T10:02:21 / 2026-09-28T10:51:21 |
+| 处理器 | 第 12 代 Intel(R) Core(TM) i7-12700（CPU 2，单核） |
+| 时钟 | 最高 2.10 GHz，调频策略为 performance，关闭睿频和 SMT |
+| 内存 | 31788 MiB |
+| 操作系统 / 内核 | Debian GNU/Linux 13 (trixie) / 6.12.107+deb13-amd64 |
+| 编译器 / 构建工具 | gcc (Debian 14.2.0-19) 14.2.0 / cmake 版本 3.31.6 |
+| 评测开始 / 结束时间（UTC） | 2026-09-25T10:02:21 / 2026-09-28T10:51:21 |
 
-## 3. Functional testing (KAT)
+## 3. 功能测试（KAT）
 
-Each library was checked against the submitted KAT vectors (SHA-256 manifest `kem-18/kat.sha256` in the harness) before timing.
+计时前，每个库都与提交的 KAT 测试向量进行核对（测试框架中的 SHA-256 清单为 `kem-18/kat.sha256`）。
 
-| instance | build flags | KAT |
+| 实例 | 构建选项 | KAT |
 |---|---|---|
-| `Loong128` | guide | PASS |
-| `Loong256` | guide | PASS |
-| `Loong384` | guide | PASS |
-| `Loong512` | guide | PASS |
+| `Loong128` | 指南 | PASS |
+| `Loong256` | 指南 | PASS |
+| `Loong384` | 指南 | PASS |
+| `Loong512` | 指南 | PASS |
 
-## 4. Performance
+## 4. 性能
 
-| instance | operation | mean cycles | mean time | ops/s | median trial | n (trials × iters) |
+| 实例 | 操作 | 平均周期数 | 平均耗时 | 每秒操作数 | 试次中位数 | n（试次数 × 迭代数） |
 |---|---|---|---|---|---|---|
-| `Loong128` | keygen | 6.26 M | 2.99 ms | 334 | 2.99 ms | 1605 (5 × 321) |
-| `Loong128` | enc | 6.34 M | 3.03 ms | 330 | 3.03 ms | 1650 (5 × 330) |
-| `Loong128` | dec | 6.42 M | 3.06 ms | 326 | 3.06 ms | 1640 (5 × 328) |
-| `Loong256` | keygen | 15.94 M | 7.63 ms | 131 | 7.52 ms | 645 (5 × 129) |
-| `Loong256` | enc | 15.84 M | 7.58 ms | 132 | 7.58 ms | 655 (5 × 131) |
-| `Loong256` | dec | 16.15 M | 7.73 ms | 129 | 7.68 ms | 650 (5 × 130) |
-| `Loong384` | keygen | 46.99 M | 22.4 ms | 44.5 | 22.5 ms | 220 (5 × 44) |
-| `Loong384` | enc | 47.40 M | 22.6 ms | 44.2 | 22.6 ms | 220 (5 × 44) |
-| `Loong384` | dec | 47.89 M | 22.9 ms | 43.7 | 22.9 ms | 220 (5 × 44) |
-| `Loong512` | keygen | 75.46 M | 36.1 ms | 27.7 | 36.1 ms | 140 (5 × 28) |
-| `Loong512` | enc | 75.94 M | 36.3 ms | 27.5 | 36.3 ms | 140 (5 × 28) |
-| `Loong512` | dec | 77.37 M | 37 ms | 27 | 36.8 ms | 140 (5 × 28) |
+| `Loong128` | 密钥生成 | 6.26 M | 2.99 ms | 334 | 2.99 ms | 1605 (5 × 321) |
+| `Loong128` | 封装 | 6.34 M | 3.03 ms | 330 | 3.03 ms | 1650 (5 × 330) |
+| `Loong128` | 解封装 | 6.42 M | 3.06 ms | 326 | 3.06 ms | 1640 (5 × 328) |
+| `Loong256` | 密钥生成 | 15.94 M | 7.63 ms | 131 | 7.52 ms | 645 (5 × 129) |
+| `Loong256` | 封装 | 15.84 M | 7.58 ms | 132 | 7.58 ms | 655 (5 × 131) |
+| `Loong256` | 解封装 | 16.15 M | 7.73 ms | 129 | 7.68 ms | 650 (5 × 130) |
+| `Loong384` | 密钥生成 | 46.99 M | 22.4 ms | 44.5 | 22.5 ms | 220 (5 × 44) |
+| `Loong384` | 封装 | 47.40 M | 22.6 ms | 44.2 | 22.6 ms | 220 (5 × 44) |
+| `Loong384` | 解封装 | 47.89 M | 22.9 ms | 43.7 | 22.9 ms | 220 (5 × 44) |
+| `Loong512` | 密钥生成 | 75.46 M | 36.1 ms | 27.7 | 36.1 ms | 140 (5 × 28) |
+| `Loong512` | 封装 | 75.94 M | 36.3 ms | 27.5 | 36.3 ms | 140 (5 × 28) |
+| `Loong512` | 解封装 | 77.37 M | 37 ms | 27 | 36.8 ms | 140 (5 × 28) |
 
-## 5. Resource consumption
+## 5. 资源消耗
 
-Static memory is approximated by the library's loadable ELF segments; peak memory is the process high-water mark (VmHWM) including the benchmark driver and libc, so both are upper-bound proxies rather than isolated algorithm memory.
+静态内存以库的可加载 ELF 段近似估计；峰值内存为进程的内存高水位（VmHWM），包含基准测试驱动程序和 libc。因此，两者都是内存上界的近似指标，并非算法自身的独立内存用量。
 
-| instance | operation | static: ELF image (bytes) | baseline RSS | peak RSS |
+| 实例 | 操作 | 静态：ELF 映像（字节） | 基线 RSS | 峰值 RSS |
 |---|---|---|---|---|
-| `Loong128` | keygen | 27293 | 1684 KiB | 2080 KiB |
-| `Loong128` | enc | 27293 | 1888 KiB | 2016 KiB |
-| `Loong128` | dec | 27293 | 1992 KiB | 2092 KiB |
-| `Loong256` | keygen | 28537 | 1708 KiB | 2508 KiB |
-| `Loong256` | enc | 28537 | 2420 KiB | 2512 KiB |
-| `Loong256` | dec | 28537 | 2436 KiB | 2552 KiB |
-| `Loong384` | keygen | 27425 | 1716 KiB | 3036 KiB |
-| `Loong384` | enc | 27425 | 2988 KiB | 3084 KiB |
-| `Loong384` | dec | 27425 | 2972 KiB | 3104 KiB |
-| `Loong512` | keygen | 28741 | 1728 KiB | 3868 KiB |
-| `Loong512` | enc | 28741 | 3796 KiB | 3908 KiB |
-| `Loong512` | dec | 28741 | 3872 KiB | 3952 KiB |
+| `Loong128` | 密钥生成 | 27293 | 1684 KiB | 2080 KiB |
+| `Loong128` | 封装 | 27293 | 1888 KiB | 2016 KiB |
+| `Loong128` | 解封装 | 27293 | 1992 KiB | 2092 KiB |
+| `Loong256` | 密钥生成 | 28537 | 1708 KiB | 2508 KiB |
+| `Loong256` | 封装 | 28537 | 2420 KiB | 2512 KiB |
+| `Loong256` | 解封装 | 28537 | 2436 KiB | 2552 KiB |
+| `Loong384` | 密钥生成 | 27425 | 1716 KiB | 3036 KiB |
+| `Loong384` | 封装 | 27425 | 2988 KiB | 3084 KiB |
+| `Loong384` | 解封装 | 27425 | 2972 KiB | 3104 KiB |
+| `Loong512` | 密钥生成 | 28741 | 1728 KiB | 3868 KiB |
+| `Loong512` | 封装 | 28741 | 3796 KiB | 3908 KiB |
+| `Loong512` | 解封装 | 28741 | 3872 KiB | 3952 KiB |
 
-## 6. Transmission and storage overhead
+## 6. 传输与存储开销
 
-External public-key, ciphertext and signature sizes follow the curated `performance/external_sizes.csv` catalog; secret-key and shared-secret lengths remain API figures. See [the size audit](../performance/EXTERNAL_SIZE_AUDIT.md) for disagreements.
+对外公钥、密文和签名尺寸采用整理后的 `performance/external_sizes.csv` 目录；私钥与共享秘密长度仍采用 API 的数值。存在差异时，请参阅尺寸审计 (`../performance/EXTERNAL_SIZE_AUDIT.md`)。
 
-| instance | public key | secret key | ciphertext | shared secret |
+| 实例 | 公钥 | 私钥 | 密文 | 共享秘密 |
 |---|---|---|---|---|
 | `Loong128` | 1472 | 1848 | 1512 | 16 |
 | `Loong256` | 3248 | 3888 | 3520 | 32 |
 | `Loong384` | 6444 | 7340 | 6680 | 48 |
 | `Loong512` | 10640 | 11832 | 10848 | 64 |
 
-## Symmetric primitives
+## 对称密码原语
 
-[Survey](../performance/symmetric-survey.md) verdict: **ICCS-only**
+调查 (`../performance/symmetric-survey.md`)结论：**ICCS-only**
 
-Share of each operation spent in the ICCS placeholder hash functions and in the ICCS DRNG (reference build, measured in the same run with link-time wrappers):
+每项操作中 ICCS 占位哈希函数和 ICCS DRNG 所占的耗时比例（参考构建，使用链接时包装器在同一轮运行中测量）：
 
-| instance | operation | pseudohash/XOF/sm3 | DRNG | calls per operation |
+| 实例 | 操作 | pseudohash/XOF/sm3 | DRNG | 每次操作的调用次数 |
 |---|---|---|---|---|
-| `Loong128` | keygen | 79% | 0.2% | drng 2, pseudoXOF 3, sm3hash 1 |
-| `Loong128` | enc | 78% | 0.1% | drng 1, pseudoXOF 5, sm3hash 1 |
-| `Loong128` | dec | 77% | 0.0% | pseudoXOF 6 |
-| `Loong256` | keygen | 79% | 0.1% | drng 2, pseudoXOF 3, sm3hash 1 |
-| `Loong256` | enc | 78% | 0.0% | drng 1, pseudoXOF 5, sm3hash 1 |
-| `Loong256` | dec | 77% | 0.0% | pseudoXOF 6 |
-| `Loong384` | keygen | 86% | 0.0% | drng 2, pseudoXOF 3, sm3hash 1 |
-| `Loong384` | enc | 85% | 0.0% | drng 1, pseudoXOF 5, sm3hash 1 |
-| `Loong384` | dec | 85% | 0.0% | pseudoXOF 6 |
-| `Loong512` | keygen | 87% | 0.0% | drng 2, pseudoXOF 3, sm3hash 1 |
-| `Loong512` | enc | 87% | 0.0% | drng 1, pseudoXOF 5, sm3hash 1 |
-| `Loong512` | dec | 86% | 0.0% | pseudoXOF 6 |
+| `Loong128` | 密钥生成 | 79% | 0.2% | drng 2, pseudoXOF 3, sm3hash 1 |
+| `Loong128` | 封装 | 78% | 0.1% | drng 1, pseudoXOF 5, sm3hash 1 |
+| `Loong128` | 解封装 | 77% | 0.0% | pseudoXOF 6 |
+| `Loong256` | 密钥生成 | 79% | 0.1% | drng 2, pseudoXOF 3, sm3hash 1 |
+| `Loong256` | 封装 | 78% | 0.0% | drng 1, pseudoXOF 5, sm3hash 1 |
+| `Loong256` | 解封装 | 77% | 0.0% | pseudoXOF 6 |
+| `Loong384` | 密钥生成 | 86% | 0.0% | drng 2, pseudoXOF 3, sm3hash 1 |
+| `Loong384` | 封装 | 85% | 0.0% | drng 1, pseudoXOF 5, sm3hash 1 |
+| `Loong384` | 解封装 | 85% | 0.0% | pseudoXOF 6 |
+| `Loong512` | 密钥生成 | 87% | 0.0% | drng 2, pseudoXOF 3, sm3hash 1 |
+| `Loong512` | 封装 | 87% | 0.0% | drng 1, pseudoXOF 5, sm3hash 1 |
+| `Loong512` | 解封装 | 86% | 0.0% | pseudoXOF 6 |
 
-## 7. Raw evidence index
+## 7. 原始证据索引
 
-Paths are relative to `performance/data/x86_1/` in the [harness](https://github.com/ngcc-dev/ngcc-harness); each JSON file records its commands, environment and trials.
+路径相对于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/data/x86_1/`；每个 JSON 文件都记录其命令、环境和试次。
 
-| instance | item | file |
+| 实例 | 项目 | 文件 |
 |---|---|---|
-| `Loong128` | KAT log (sha256 `1cfd7322649130cd…`) | `kat/kem-18/Loong128.log` |
-| `Loong128` | timing dec | `records/kem-18/Loong128__dec.json` |
-| `Loong128` | timing enc | `records/kem-18/Loong128__enc.json` |
-| `Loong128` | timing keygen | `records/kem-18/Loong128__keygen.json` |
-| `Loong128` | hash profile dec | `profile/kem-18/Loong128__dec.json` |
-| `Loong128` | hash profile enc | `profile/kem-18/Loong128__enc.json` |
-| `Loong128` | hash profile keygen | `profile/kem-18/Loong128__keygen.json` |
-| `Loong256` | KAT log (sha256 `79b118010d356bf2…`) | `kat/kem-18/Loong256.log` |
-| `Loong256` | timing dec | `records/kem-18/Loong256__dec.json` |
-| `Loong256` | timing enc | `records/kem-18/Loong256__enc.json` |
-| `Loong256` | timing keygen | `records/kem-18/Loong256__keygen.json` |
-| `Loong256` | hash profile dec | `profile/kem-18/Loong256__dec.json` |
-| `Loong256` | hash profile enc | `profile/kem-18/Loong256__enc.json` |
-| `Loong256` | hash profile keygen | `profile/kem-18/Loong256__keygen.json` |
-| `Loong384` | KAT log (sha256 `d511a3737e93b339…`) | `kat/kem-18/Loong384.log` |
-| `Loong384` | timing dec | `records/kem-18/Loong384__dec.json` |
-| `Loong384` | timing enc | `records/kem-18/Loong384__enc.json` |
-| `Loong384` | timing keygen | `records/kem-18/Loong384__keygen.json` |
-| `Loong384` | hash profile dec | `profile/kem-18/Loong384__dec.json` |
-| `Loong384` | hash profile enc | `profile/kem-18/Loong384__enc.json` |
-| `Loong384` | hash profile keygen | `profile/kem-18/Loong384__keygen.json` |
-| `Loong512` | KAT log (sha256 `248a9f4af1426223…`) | `kat/kem-18/Loong512.log` |
-| `Loong512` | timing dec | `records/kem-18/Loong512__dec.json` |
-| `Loong512` | timing enc | `records/kem-18/Loong512__enc.json` |
-| `Loong512` | timing keygen | `records/kem-18/Loong512__keygen.json` |
-| `Loong512` | hash profile dec | `profile/kem-18/Loong512__dec.json` |
-| `Loong512` | hash profile enc | `profile/kem-18/Loong512__enc.json` |
-| `Loong512` | hash profile keygen | `profile/kem-18/Loong512__keygen.json` |
+| `Loong128` | KAT 日志（sha256 `1cfd7322649130cd…`） | `kat/kem-18/Loong128.log` |
+| `Loong128` | 解封装计时 | `records/kem-18/Loong128__dec.json` |
+| `Loong128` | 封装计时 | `records/kem-18/Loong128__enc.json` |
+| `Loong128` | 密钥生成计时 | `records/kem-18/Loong128__keygen.json` |
+| `Loong128` | 解封装哈希剖析 | `profile/kem-18/Loong128__dec.json` |
+| `Loong128` | 封装哈希剖析 | `profile/kem-18/Loong128__enc.json` |
+| `Loong128` | 密钥生成哈希剖析 | `profile/kem-18/Loong128__keygen.json` |
+| `Loong256` | KAT 日志（sha256 `79b118010d356bf2…`） | `kat/kem-18/Loong256.log` |
+| `Loong256` | 解封装计时 | `records/kem-18/Loong256__dec.json` |
+| `Loong256` | 封装计时 | `records/kem-18/Loong256__enc.json` |
+| `Loong256` | 密钥生成计时 | `records/kem-18/Loong256__keygen.json` |
+| `Loong256` | 解封装哈希剖析 | `profile/kem-18/Loong256__dec.json` |
+| `Loong256` | 封装哈希剖析 | `profile/kem-18/Loong256__enc.json` |
+| `Loong256` | 密钥生成哈希剖析 | `profile/kem-18/Loong256__keygen.json` |
+| `Loong384` | KAT 日志（sha256 `d511a3737e93b339…`） | `kat/kem-18/Loong384.log` |
+| `Loong384` | 解封装计时 | `records/kem-18/Loong384__dec.json` |
+| `Loong384` | 封装计时 | `records/kem-18/Loong384__enc.json` |
+| `Loong384` | 密钥生成计时 | `records/kem-18/Loong384__keygen.json` |
+| `Loong384` | 解封装哈希剖析 | `profile/kem-18/Loong384__dec.json` |
+| `Loong384` | 封装哈希剖析 | `profile/kem-18/Loong384__enc.json` |
+| `Loong384` | 密钥生成哈希剖析 | `profile/kem-18/Loong384__keygen.json` |
+| `Loong512` | KAT 日志（sha256 `248a9f4af1426223…`） | `kat/kem-18/Loong512.log` |
+| `Loong512` | 解封装计时 | `records/kem-18/Loong512__dec.json` |
+| `Loong512` | 封装计时 | `records/kem-18/Loong512__enc.json` |
+| `Loong512` | 密钥生成计时 | `records/kem-18/Loong512__keygen.json` |
+| `Loong512` | 解封装哈希剖析 | `profile/kem-18/Loong512__dec.json` |
+| `Loong512` | 封装哈希剖析 | `profile/kem-18/Loong512__enc.json` |
+| `Loong512` | 密钥生成哈希剖析 | `profile/kem-18/Loong512__keygen.json` |
 
-Scripts: `performance/campaign.py`, `performance/ngcc_perf.c`, `performance/hashprof/` in the [harness](https://github.com/ngcc-dev/ngcc-harness).
-
+脚本位于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/campaign.py`、`performance/ngcc_perf.c` 和 `performance/hashprof/`。

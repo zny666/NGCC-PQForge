@@ -1,7 +1,9 @@
-# Constant-time review: CTL
+# 常数时间审查：CTL
 
-The private NTRU polynomials `f,g,F,G,w`, rejection seed `rr`, decrypted polynomial `s`, message `m`, and shared secret are secret. Ciphertext, public key, dimensions, and `Q` are public. This traces the CTL-257-512 reference C path; the 769/3329 and optimized x86 paths are not certified by it.
+[English](constant_time-en.md)
 
-In `crypto_kem/Implementations/CTL-257-512/api.c:716-789`, decapsulation decrypts with the private polynomials, re-encrypts, OR-accumulates all discrepancies, derives both good/bad key material, and selects with a mask. The code explicitly avoids branching on the comparison result (`api.c:767-789`). The visible `if (!mq_poly_inv_ntt(...))` and coefficient-bound branch in `kem257.c:605-622` occur in private-key reconstruction/key-generation support, not the cited decapsulation comparison. No secret-derived table index or variable-divisor operation was established in the representative decapsulation wrapper.
+NTRU 私有多项式 `f,g,F,G,w`、拒绝种子 `rr`、解密多项式 `s`、消息 `m` 及共享秘密属于秘密。密文、公钥、维度及 `Q` 属于公开信息。此处跟踪 CTL-257-512 的参考 C 路径；不能据此认证 769/3329 和优化 x86 路径。
 
-Status: wrapper-level source screen only. The transitive NTRU arithmetic, alternate parameter sets, and emitted machine code still require targeted analysis. The reference CTL-3329-2048 encryption uses a schoolbook product that branches on each bit of `s` (`kem3329.c:145`, reached from `api.c:690` and `api.c:764`), and CTL-3329-2048 key generation inverts `f` with a variable-time Euclidean algorithm (`poly_inv_xn1_mod3329`, `kem3329.c:197`); both are filed as kem-12-3 in `report.md`.
+`crypto_kem/Implementations/CTL-257-512/api.c:716-789` 中，解封装使用私有多项式解密，重新加密，以按位 OR 累积全部差异，导出有效/无效两种密钥材料，并以掩码选择。代码显式避免按比较结果分支（`api.c:767-789`）。`kem257.c:605-622` 中可见的 `if (!mq_poly_inv_ntt(...))` 及系数界限分支位于私钥重建/密钥生成辅助代码，而非所引用的解封装比较。在具有代表性的解封装封装层中，未确认秘密派生的表索引或可变除数运算。
+
+状态：仅对封装层进行源码筛查。传递调用的 NTRU 运算、其他参数集及生成的机器码仍需针对性分析。参考 CTL-3329-2048 加密使用逐位按 `s` 分支的朴素乘积（`kem3329.c:145`，由 `api.c:690` 和 `api.c:764` 到达）；CTL-3329-2048 密钥生成通过可变时间欧几里得算法求 `f` 的逆（`poly_inv_xn1_mod3329`，`kem3329.c:197`）；两者在 `report.md` 中均归为 kem-12-3。

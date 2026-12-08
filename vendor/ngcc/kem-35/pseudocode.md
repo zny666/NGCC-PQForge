@@ -1,60 +1,46 @@
-# kem-35 Scloud+ — algorithm summary
+# kem-35 Scloud+：算法概述
 
-Unstructured (plain, non-algebraic) LWE over Z_q with q = 2^10, in the FrodoKEM
-mould: rectangular matrices, no ring or module structure. An IND-CPA PKE
-(Scloud+.PKE) encodes the message into a **Barnes-Wall lattice code** (BW_32,
-BW_128 or the rotated RBW_128) rather than into a single bit-per-coefficient
-threshold, and the IND-CCA2 KEM is the Fujisaki-Okamoto transform with implicit
-rejection. Secret and error matrices are ternary, drawn from the
-Bernoulli-Difference (BD) distribution with parameter rho = 1/p.
+[English](pseudocode-en.md)
 
-Specification: `kem-35-spec.pdf` (33 pages), Sections 1.3-1.6 (algorithms and
-parameters) and 2.1-2.2 (symmetric instantiation and byte-level sampling).
+在 q = 2^10 的 Z_q 上使用无结构（普通、非代数）LWE，采用 FrodoKEM 形式：矩形矩阵，无环或模结构。IND-CPA PKE（Scloud+.PKE）将消息编码到 **Barnes-Wall 格码**（BW_32、BW_128 或旋转 RBW_128），而非每个系数单个位的阈值；IND-CCA2 KEM 则采用带隐式拒绝的 Fujisaki-Okamoto 变换。秘密矩阵和错误矩阵为三元矩阵，从参数 rho = 1/p 的 Bernoulli-Difference（BD）分布抽样。
 
-## Parameters
+规范：`kem-35-spec.pdf`（33 页），第 1.3-1.6 节（算法和参数）及 2.1-2.2 节（对称实例化与字节级采样）。
 
-The 15 built instances are 5 security levels x 3 symmetric families (AES,
-SHAKE, SM3). The family changes only which primitives instantiate XOF/PRF/H/G/KDF
-— all structural parameters and all key/ciphertext sizes are identical within a
-level, so the table has one column per level.
+## 参数
 
-| parameter | 128 | 192 | 256 | 384 | 512 | meaning |
+构建的 15 个实例是 5 个安全等级 x 3 个对称算法家族（AES、SHAKE、SM3）。家族只改变用于实例化 XOF/PRF/H/G/KDF 的原语；同一等级的全部结构参数及密钥/密文大小均相同，因此表格每个等级一列。
+
+| 参数 | 128 | 192 | 256 | 384 | 512 | 含义 |
 |---|---|---|---|---|---|---|
-| l_m = l_ss | 128 | 192 | 256 | 384 | 512 | message / shared-secret bits |
-| q = 2^t | 2^10 | 2^10 | 2^10 | 2^10 | 2^10 | modulus (t = 10 always) |
-| (m, n) | (608,608) | (832,832) | (1184,1184) | (1664,1664) | (2400,2400) | big LWE matrix A is m x n |
-| (mbar, nbar) | (8,8) | (12,11) | (12,11) | (16,16) | (16,16) | small dimensions |
-| rho_s | 1/4 | 1/2 | 1/6 | 1/6 | 1/12 | BD parameter for S, S' |
-| rho_e | 1/2 | 1/2 | 1/6 | 1/6 | 1/12 | BD parameter for E, E1, E2 |
-| coding lattice | BW_32 | BW_128 | RBW_128 | BW_128 | RBW_128 | Barnes-Wall (rotated for RBW) |
-| g = 2^tau | 2^3 | 2^3 | 2^4 | 2^3 | 2^4 | label modulus |
-| sigma | 2 | 1 | 1 | 2 | 2 | repetition / number of code blocks |
-| h | 512 | 512 | 512 | 768 | 1024 | hash-material bits |
-| claimed security | 128 | 192 | 256 | 384 | 512 | bits (spec Table 2; DFR < 2^-lambda) |
+| l_m = l_ss | 128 | 192 | 256 | 384 | 512 | 消息／共享秘密比特数 |
+| q = 2^t | 2^10 | 2^10 | 2^10 | 2^10 | 2^10 | 模数（t 始终为 10） |
+| (m, n) | (608,608) | (832,832) | (1184,1184) | (1664,1664) | (2400,2400) | 大 LWE 矩阵 A 为 m x n |
+| (mbar, nbar) | (8,8) | (12,11) | (12,11) | (16,16) | (16,16) | 小维数 |
+| rho_s | 1/4 | 1/2 | 1/6 | 1/6 | 1/12 | S、S' 的 BD 参数 |
+| rho_e | 1/2 | 1/2 | 1/6 | 1/6 | 1/12 | E、E1、E2 的 BD 参数 |
+| 编码格 | BW_32 | BW_128 | RBW_128 | BW_128 | RBW_128 | Barnes-Wall（RBW 为旋转版本） |
+| g = 2^tau | 2^3 | 2^3 | 2^4 | 2^3 | 2^4 | 标签模数 |
+| sigma | 2 | 1 | 1 | 2 | 2 | 重复次数 / 码块数 |
+| h | 512 | 512 | 512 | 768 | 1024 | 哈希材料位数 |
+| 声称的安全性 | 128 | 192 | 256 | 384 | 512 | 位（规范表 2；DFR < 2^-lambda） |
 
-Implementation constants (`Scloudplus-<L>/kem/parameters.h`): `scloudplus_m/n`,
-`scloudplus_mbar/nbar`, `scloudplus_tau`, `scloudplus_secret_bd` (= p for rho_s),
-`scloudplus_error_bd`, `scloudplus_code_rep` (= sigma), `scloudplus_bw_k`
-(d = 2^k: 5 -> BW_32, 7 -> BW/RBW_128), `scloudplus_hash_bytes` (= h/8).
-**All five levels were checked against spec Tables 2 and 3 and every value agrees.**
+实现常量（`Scloudplus-<L>/kem/parameters.h`）：`scloudplus_m/n`、`scloudplus_mbar/nbar`、`scloudplus_tau`、`scloudplus_secret_bd`（= rho_s 对应的 p）、`scloudplus_error_bd`、`scloudplus_code_rep`（= sigma）、`scloudplus_bw_k`（d = 2^k：5 -> BW_32，7 -> BW/RBW_128）、`scloudplus_hash_bytes`（= h/8）。**全部五个等级均已与规范表 2 和表 3 核对，每个值都一致。**
 
-Sizes (bytes), specification (Table 4) vs the built reference library (OBSERVED):
+大小（字节），规范（表 4）与构建的参考库（实测）比较：
 
-| instance (all 3 families) | pk spec | pk impl | sk spec | sk impl | ct spec | ct impl | ss | match |
+| 实例（全部 3 个家族） | pk 规范值 | pk 实现值 | sk 规范值 | sk 实现值 | ct 规范值 | ct 实现值 | ss | 是否一致 |
 |---|---|---|---|---|---|---|---|---|
-| Scloudplus-128 | 6096 | 6096 | (formula) 7440 | 7440 | 6160 | 6160 | 16 | yes |
-| Scloudplus-192 | 11456 | 11456 | 13872 | 13872 | 12645 | 12645 | 24 | yes |
-| Scloudplus-256 | 16296 | 16296 | 19680 | 19680 | 17925 | 17925 | 32 | yes |
-| Scloudplus-384 | 33296 | 33296 | 40144 | 40144 | 33600 | 33600 | 48 | yes |
-| Scloudplus-512 | 48016 | 48016 | 57872 | 57872 | 48320 | 48320 | 64 | yes |
+| Scloudplus-128 | 6096 | 6096 | （公式）7440 | 7440 | 6160 | 6160 | 16 | 是 |
+| Scloudplus-192 | 11456 | 11456 | 13872 | 13872 | 12645 | 12645 | 24 | 是 |
+| Scloudplus-256 | 16296 | 16296 | 19680 | 19680 | 17925 | 17925 | 32 | 是 |
+| Scloudplus-384 | 33296 | 33296 | 40144 | 40144 | 33600 | 33600 | 48 | 是 |
+| Scloudplus-512 | 48016 | 48016 | 57872 | 57872 | 48320 | 48320 | 64 | 是 |
 
-Table 4 gives no secret-key column; the "sk spec" values are the spec's own
-formula `sk = m*nbar*t/8 + n*nbar*2/8 + 16 + 2*h/8` (Algorithm 10) evaluated by
-hand — they reproduce the observed sizes exactly at all five levels.
+表 4 没有私钥列；“规范私钥”数值来自手工计算规范自身的公式 `sk = m*nbar*t/8 + n*nbar*2/8 + 16 + 2*h/8`（算法 10），在五个等级均精确复现实测大小。
 
-## Pseudocode
+## 伪代码
 
-### Subroutines (spec §1.3)
+### 子程序（规范 §1.3）
 
 ```
 gen(seedA) -> A in Z_q^{m x n}          # §1.3.2, packed10, row-at-a-time
@@ -75,7 +61,7 @@ Pack(C) = || Bit(c_ij, 10) row-major      # §1.3.4, byte aligned by constructio
 Packsk(S): ternary -> 2 bits (-1 -> 11, 0 -> 00, 1 -> 01), 4 per byte
 ```
 
-### MsgEnc / MsgDec (spec §1.3.5, Algorithms 2-6, Appendix A for RBW)
+### MsgEnc / MsgDec（规范 §1.3.5，算法 2-6，RBW 见附录 A）
 
 ```
 MsgEnc(m):                                              # Algorithm 2
@@ -102,7 +88,7 @@ BDD(t, BW_d):                                           # Algorithm 6
   (Appendix B gives the exact integer versions; all arithmetic lives in 2^-t Z)
 ```
 
-### KeyGen (Algorithms 7 and 10)
+### KeyGen（算法 7 和 10）
 
 ```
 PKE.KeyGen():
@@ -118,7 +104,7 @@ KEM.KeyGen():
   return pk, sk = sk' || pk || hpk || z
 ```
 
-### Encaps (Algorithms 8 and 11)
+### Encaps（算法 8 和 11）
 
 ```
 KEM.Encaps(pk):
@@ -137,7 +123,7 @@ PKE.Enc(pk, m, r):
   return Pack(C1) || Pack(C2)
 ```
 
-### Decaps (Algorithms 9 and 12)
+### Decaps（算法 9 和 12）
 
 ```
 KEM.Decaps(sk, ct):
@@ -148,7 +134,7 @@ KEM.Decaps(sk, ct):
   if ct = ct': ss <- KDF(k' || ct)  else  ss <- KDF(z || ct)      # implicit rejection
 ```
 
-### Symmetric instantiation (spec §2.1, Tables 5-6)
+### 对称实例化（规范 §2.1，表 5-6）
 
 ```
 domain separation: one fixed label byte prepended,  F:0x46  G:0x47  H:0x48  K:0x4b
@@ -160,84 +146,25 @@ BD sampling XOF    : SHAKE-128 for levels 128, 192 ; SHAKE-256 for 256, 384, 512
                      (SM3 family: bounded SM3 pseudo-XOF at every level)
 ```
 
-## Implementation vs specification
+## 实现与规范的对照
 
-What was checked. The 15 leaf directories `Scloudplus-<L>/kem/` hold only
-`parameters.h` plus a forwarding API file; the code is shared and lives in
-`Implementations and Test_Vectors/Implementations/_shared/`:
-`scloudplus_core/common/kem.c` (FO transform), `common/pke.c` (Algorithms 7-9),
-`common/sample.c` (Algorithm 1 / §2.2 BD parsing), `common/encode.c`
-(MsgEnc/MsgDec, Label/Delabel, BDD), `ref/matrix_reference.c` (gen and the four
-matrix products), `ref/pack_reference.c` (Pack/Unpack/Packsk),
-`common/hash_aes_shake.c` and `common/hash_sm3_portable.c` +
-`ref/sm3_reference.c` (F/G/H/K), `api_pkc/KEM_AlgorithmInstance.c` and
-`api_pkc/kat_random.c` (ICCS API).
+检查范围。15 个叶目录 `Scloudplus-<L>/kem/` 仅有 `parameters.h` 和转发 API 文件；代码共享，位于 `Implementations and Test_Vectors/Implementations/_shared/`：`scloudplus_core/common/kem.c`（FO 变换）、`common/pke.c`（算法 7-9）、`common/sample.c`（算法 1 / §2.2 BD 解析）、`common/encode.c`（MsgEnc/MsgDec、Label/Delabel、BDD）、`ref/matrix_reference.c`（生成和四种矩阵乘积）、`ref/pack_reference.c`（Pack/Unpack/Packsk）、`common/hash_aes_shake.c` 和 `common/hash_sm3_portable.c` + `ref/sm3_reference.c`（F/G/H/K）、`api_pkc/KEM_AlgorithmInstance.c` 和 `api_pkc/kat_random.c`（ICCS API）。
 
-Agreements worth stating:
+值得说明的一致之处：
 
-- **Every structural parameter of all five levels matches spec Tables 2 and 3**
-  (not a sample — the whole of m, n, mbar, nbar, rho_s, rho_e, tau, sigma, d, h
-  was compared). `scloudplus_secret_bd`/`error_bd` hold p = 1/rho directly.
-- All 15 pk/sk/ct/ss sizes match the spec, including the secret-key layout
-  `sk' || pk || H(pk) || z` implied by Algorithm 10.
-- Randomness is drawn only through `randombytes()`, which in the harness build
-  is `api_pkc/kat_random.c` -> `get_random_number(&drng_algorithm, ...)`, i.e.
-  the official seeded DRNG. `alpha` (keygen coins), `z` and the FO message `m`
-  are the only three calls, matching Algorithms 7, 10 and 11. `common/random.c`
-  (getrandom/urandom) exists in the tree but is not linked for the KAT build.
-- The FO transform in `common/kem.c` is complete and correct: `m || H(pk)` is
-  hashed by G (public-key binding present), decapsulation re-encrypts with the
-  *stored* pk, the ciphertext comparison is the branch-free
-  `scloudplus_verify`/`scloudplus_cmov` pair, and the shared secret is
-  `KDF(k'||ct)` or `KDF(z||ct)` with `ct` always the *received* ciphertext.
-- The four domain-separation label bytes 0x46/0x47/0x48/0x4b are present exactly
-  as spec §2.1 states (`common/hash_aes_shake.c:750-753`), and H switches from
-  labeled SHA3-512 to labeled SHAKE-256 precisely when `h > 512`
-  (`hash_aes_shake.c:802-816`), as the spec requires for levels 384 and 512.
-- The BD sampler's XOF selection is driven by the BD parameter rather than by
-  the level name (`common/sample.c:43-50`: SHAKE-256 iff p in {6,12}), which for
-  these five parameter sets yields exactly the spec's "SHAKE-128 for 128/192,
-  SHAKE-256 for 256/384/512". Equivalent, and it would stay correct if levels
-  were re-tuned, but it is an indirect encoding of the spec's rule.
-- BD byte parsing matches spec §2.2 bit for bit: p = 2 gives `b1 - b0` from each
-  bit pair (`sample.c:186-191`), p = 4 tests the low then the high two bits of a
-  nibble (`sample.c:236-242`), p = 6/12 use little-endian 3-/4-bit candidates
-  with rejection at 6,7 / 12..15. `pke_enc` draws E1 and E2 from one continuous
-  stream with all of E1 first (`common/pke.c:112`, `sample_e12`), as §2.2 states.
-- `gen` matches §2.2: the AES path uses counter `row * N_A + j` with the
-  zero-padded block and discards padding past L_A; the SHAKE path is
-  `SHAKE128(seedA || LE32(row), L_A)`; the 10-bit little-endian unpacking in
-  `unpack10_x4` (`ref/matrix_reference.c:73-79`) is exactly the spec's a0..a3
-  formulas.
-- Pack10 masks to the low 10 bits on write and reads 10 bits on parse
-  (`ref/pack_reference.c:38-41, 62-65`), so the ciphertext and public-key
-  encodings are canonical: every byte string of the right length decodes to
-  exactly one matrix and there are no unused high bits to abuse.
+- **五个等级的每个结构参数均符合规范表 2 和表 3**（并非抽样，而是比较了全部 m、n、mbar、nbar、rho_s、rho_e、tau、sigma、d、h）。`scloudplus_secret_bd`/`error_bd` 直接保存 p = 1/rho。
+- 全部 15 个实例的公钥/私钥/密文/共享秘密大小均符合规范，包括算法 10 隐含的私钥布局 `sk' || pk || H(pk) || z`。
+- 随机性仅通过 `randombytes()` 获取，测试框架构建中为 `api_pkc/kat_random.c` -> `get_random_number(&drng_algorithm, ...)`，即官方播种 DRNG。只有 `alpha`（密钥生成随机量）、`z` 和 FO 消息 `m` 这三次调用，符合算法 7、10 和 11。目录中有 `common/random.c`（getrandom/urandom），但 KAT 构建未链接它。
+- `common/kem.c` 的 FO 变换完整正确：G 哈希 `m || H(pk)`（包含公钥绑定），解封装用*存储的*公钥重加密，密文比较采用无分支的 `scloudplus_verify`/`scloudplus_cmov` 组合，共享秘密为 `KDF(k'||ct)` 或 `KDF(z||ct)`，其中 `ct` 始终是*收到的*密文。
+- 四个域分离标签字节 0x46/0x47/0x48/0x4b 完全按规范 §2.1 存在（`common/hash_aes_shake.c:750-753`）；H 恰在 `h > 512` 时从带标签 SHA3-512 切换为带标签 SHAKE-256（`hash_aes_shake.c:802-816`），符合规范对 384 和 512 等级的要求。
+- BD 采样器根据 BD 参数而非等级名选择 XOF（`common/sample.c:43-50`：当且仅当 p 属于 {6,12} 时用 SHAKE-256）；对这五组参数，恰好得到规范的“128/192 用 SHAKE-128，256/384/512 用 SHAKE-256”。这等价于规范，且重新调整等级参数后仍正确，但属于间接编码规范规则。
+- BD 字节解析逐位符合规范 §2.2：p = 2 从每个位对取 `b1 - b0`（`sample.c:186-191`），p = 4 依次测试半字节的低两位和高两位（`sample.c:236-242`），p = 6/12 使用小端 3-/4 位候选，在 6,7 / 12..15 拒绝。`pke_enc` 从同一连续流依次抽取 E1 和 E2，先取完 E1（`common/pke.c:112`、`sample_e12`），符合 §2.2。
+- `gen` 符合 §2.2：AES 路径以补零块使用计数器 `row * N_A + j`，并丢弃 L_A 之后的填充；SHAKE 路径为 `SHAKE128(seedA || LE32(row), L_A)`；`unpack10_x4`（`ref/matrix_reference.c:73-79`）的 10 位小端解包恰为规范 a0..a3 的公式。
+- Pack10 写入时掩蔽低 10 位，解析时读取 10 位（`ref/pack_reference.c:38-41, 62-65`），因此密文和公钥编码规范：每个长度正确的字节串恰解码为一个矩阵，没有可滥用的未使用高位。
 
-No deviation found. Two observations, both benign, neither a deviation:
+未发现偏差。两点观察均无害，也均不是偏差：
 
-- (c, deliberate equivalent) `pke.c:26-27` disables the pre-pack `reduce_c1`/
-  `reduce_c2` passes (`SCLOUDPLUS_PKE_KEEP_REDUCE_BEFORE_PACK 0`) because
-  `mat_add`/`mat_sub` already reduce and Pack10 masks the low 10 bits. Since
-  q = 2^10 the uint16 arithmetic is exact modulo q anyway; the serialized bytes
-  are unchanged.
-- (b, spec ambiguity — no security impact here) `unpack_sk_coeff`
-  (`ref/pack_reference.c:146-153`) sign-extends any 2-bit value with the high
-  bit set, so the codeword 10 (binary), which spec §1.3.4 never produces, decodes
-  to -2 rather than being rejected. The secret key is not attacker-supplied in
-  the KEM API (`kem_dec` only checks the length), so this is an
-  unreachable non-canonical acceptance, not an exploitable one. Worth noting
-  only because the spec describes Unpacksk as the exact inverse of a three-symbol
-  alphabet.
+- (c，有意采用的等价实现) `pke.c:26-27` 禁用打包前的 `reduce_c1`/`reduce_c2` 处理（`SCLOUDPLUS_PKE_KEEP_REDUCE_BEFORE_PACK 0`），因为 `mat_add`/`mat_sub` 已约简，Pack10 也掩蔽低 10 位。由于 q = 2^10，uint16 算术本就精确符合模 q 运算；序列化字节不变。
+- (b，规范歧义，在此无安全影响) `unpack_sk_coeff`（`ref/pack_reference.c:146-153`）对高位置位的任意 2 位值作符号扩展，因此规范 §1.3.4 从不产生的码字 10（二进制）会解码为 -2，而非被拒绝。在 KEM API 中，私钥并非攻击者提供（`kem_dec` 只检查长度），因此这是不可达的非规范接受，不是可利用问题。值得提及仅因为规范将 Unpacksk 描述为三符号字母表的精确逆。
 
-Coverage. Verified by reading: parameters, FO transform, PKE control flow,
-matrix generation, BD sampling, packing, and the symmetric instantiation table.
-The Label/Delabel/BDD code in `common/encode.c` was read structurally (the
-phi and phi^{-1} helpers, the k-1 butterfly layers of `apply_bw_layers`/
-`undo_bw_layers`, the RBW extra phi multiply at `encode.c:481-486` and
-`503-508`, the two-candidate distance comparison in `bddbwn`) and matches the
-shape of Algorithms 3-6 and Appendix A, but the integer rounding conventions of
-Appendix B were **not** checked term by term — that is the one step in this
-candidate I did not verify in full. All 15 instances reproduce the submitted
-KATs (RESULTS.md: 15/15 PASS), which is strong evidence that the coder is
-self-consistent with the vectors, though not that it matches Appendix B.
+覆盖范围。通过阅读验证：参数、FO 变换、PKE 控制流、矩阵生成、BD 采样、打包和对称实例化表。对 `common/encode.c` 的 Label/Delabel/BDD 代码进行了结构阅读（phi 和 phi^{-1} 辅助函数、`apply_bw_layers`/`undo_bw_layers` 的 k-1 层蝶形、`encode.c:481-486` 和 `503-508` 的 RBW 额外 phi 乘法、`bddbwn` 的双候选距离比较），结构符合算法 3-6 和附录 A，但**未**逐项核对附录 B 的整数舍入约定；这是本候选唯一未完整验证的步骤。全部 15 个实例复现提交 KAT（RESULTS.md：15/15 通过），强有力地证明编码器与向量自洽，但不能证明它符合附录 B。
