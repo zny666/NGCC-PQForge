@@ -3,7 +3,7 @@
   "id": "hash-26",
   "parameters": ["CHIME-512", "CHIME-1024"],
   "assembly": ["asm/chime.S"],
-  "required_features": ["v"],
+  "required_features": ["v", "zvbb"],
   "default": { "replace": {} },
   "overrides": {
     "CHIME-512": { "replace": { "/CryptHash_AlgorithmInstance.c": "chime_512_rvv.c" } },
