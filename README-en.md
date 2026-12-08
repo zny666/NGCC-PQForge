@@ -37,8 +37,8 @@ Coverage is the number of candidates with integrated optimized sources divided b
 | Hash | 35 | 18 | 51.43% |
 | KEM | 41 | 30 | 73.17% |
 | KEX | 9 | 8 | 88.89% |
-| Sign | 34 | 26 | 76.47% |
-| Total | 119 | 82 | 68.91% |
+| Sign | 34 | 27 | 79.41% |
+| Total | 119 | 83 | 69.75% |
 
 ## Quick start
 
