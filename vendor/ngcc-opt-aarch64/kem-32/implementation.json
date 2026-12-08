@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "kem-32",
+  "parameters": [
+    "QCTM128"
+  ],
+  "assembly": [
+    "asm/matrix.S"
+  ],
+  "required_features": [
+    "AdvSIMD"
+  ],
+  "overrides": {
+    "QCTM128": {
+      "replace": {
+        "goppa.c": "goppa_asm.c"
+      }
+    }
+  }
+}
