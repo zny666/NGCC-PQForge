@@ -24,11 +24,13 @@ Coverage is the number of candidates with integrated optimized sources divided b
 
 | Category | Total candidates | Optimized implementations | Coverage |
 |---|---:|---:|---:|
-| Hash | 35 | 34 | 97.14% |
+| Hash | 35 | 35 | 100.00% |
 | KEM | 41 | 40 | 97.56% |
 | KEX | 9 | 9 | 100.00% |
 | Sign | 34 | 33 | 97.06% |
-| Total | 119 | 116 | 97.48% |
+| Total | 119 | 117 | 98.32% |
+
+ARM covers all 35 Hash candidates. The [XRH-2 optimization notes](benchmarks/ngcc-opt-aarch64/evidence/hash-29/README-en.md) document the 512, 768, and 1024 parameter implementations, full KATs, boundary validation, and paired complete-hash results. Mean duration on 56-byte messages decreased by 0.37%, 0.29%, and 0.51%, respectively.
 
 **RISC-V (RVA23)**
 
@@ -67,14 +69,16 @@ Algorithm sources are bundled with the repository. Their manifests retain source
 | Usage examples | [C example](examples/kem.c), [OpenSSL EVP example](examples/evp.c) |
 | OpenSSL Provider | [Integration guide](docs/en/provider.md), currently covering Scloud+ and Frost |
 | Functional validation and KATs | `tests/`, `tools/test_ngcc.py`, `tools/test_ngcc_kats.py`, [KAT policy](docs/en/ngcc.md#validation-and-kats) |
-| Performance tests and data | **[Complete AArch64 optimized CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)**, [reference table for all 119 candidates](benchmarks/ngcc/aarch64/COMPARISON-en.md), [performance index](benchmarks/README-en.md), [collection guide](docs/en/performance-collection.md) |
+| Performance tests and data | **[Three-platform Overview](benchmarks/overview.csv)** ([field guide](benchmarks/overview-en.md)), [complete AArch64 optimized CSV](benchmarks/ngcc-opt-aarch64/comparison.csv), [reference table for all 119 candidates](benchmarks/ngcc/aarch64/COMPARISON-en.md), [performance index](benchmarks/README-en.md), [collection guide](docs/en/performance-collection.md) |
 | Implementation and backend design | [Architecture guide](docs/en/architecture.md) |
 | Selective builds | [Candidate, parameter, and backend selection](docs/en/build.md#select-candidates-parameters-and-backends) |
 | Contributing code, optimizations and repository maintenance | [Repository update and contribution rules](docs/en/update-rule.md) |
 
 A clean checkout passed compilation acceptance for 119 candidates and 589 modules, framework regressions 15/15, loading of all installed modules, six selected workflows, and an independent C consumer. See the [source delivery acceptance summary](tests/results/source-delivery.json).
 
-The **[complete AArch64 optimized CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** contains 116 candidates, 572 parameters, and 2252 measured operation rows. The [AArch64 reference table](benchmarks/ngcc/aarch64/COMPARISON-en.md) uses `Reference_Implementation / reference` and covers all 119 candidates and 589 reference parameter entries: 580 successful, 5 excluded, and 4 officially restricted, with 15,472 successful samples. Optimized results and reference data are stored separately.
+The **[complete AArch64 optimized CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** contains 117 candidates, 575 parameters, and 2258 measured operation rows. The [AArch64 reference table](benchmarks/ngcc/aarch64/COMPARISON-en.md) uses `Reference_Implementation / reference` and covers all 119 candidates and 589 reference parameter entries: 580 successful, 5 excluded, and 4 officially restricted, with 15,472 successful samples. Optimized results and reference data are stored separately.
+
+The [three-platform Overview](benchmarks/overview.csv) aligns each platform's reference and adopted implementation means by candidate, parameter, and operation. Assess individual optimization gains using the paired runs in the algorithm notes; Overview's historical reference baseline and the paired measurements may have different sampling conditions.
 
 After completing the quick-start build, collect new results with the commands below. The default is 30 measurements per parameter, producing raw JSON samples, CSV operation statistics, and a status table:
 

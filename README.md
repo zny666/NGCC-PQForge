@@ -24,11 +24,13 @@
 
 | 类别 | 候选总数 | 已有优化实现 | 覆盖率 |
 |---|---:|---:|---:|
-| Hash | 35 | 34 | 97.14% |
+| Hash | 35 | 35 | 100.00% |
 | KEM | 41 | 40 | 97.56% |
 | KEX | 9 | 9 | 100.00% |
 | Sign | 34 | 33 | 97.06% |
-| 合计 | 119 | 116 | 97.48% |
+| 合计 | 119 | 117 | 98.32% |
+
+ARM 已覆盖全部 35 个 Hash 候选。[XRH-2 优化说明](benchmarks/ngcc-opt-aarch64/evidence/hash-29/README.md)记录 512、768、1024 三档参数的实现、完整 KAT、边界验证和完整 Hash 配对结果；56 字节消息的均值耗时分别下降 0.37%、0.29%、0.51%。
 
 **RISC-V（RVA23）**
 
@@ -67,14 +69,16 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 | 调用示例 | [C 示例](examples/kem.c)、[OpenSSL EVP 示例](examples/evp.c) |
 | OpenSSL Provider | [集成说明](docs/zh/provider.md)，当前覆盖 Scloud+ 和 Frost |
 | 功能验证与 KAT | `tests/`、`tools/test_ngcc.py`、`tools/test_ngcc_kats.py`、[KAT 口径](docs/zh/ngcc.md#验证与-kat) |
-| 性能测试与数据 | **[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)**、[全部 119 个候选参考表](benchmarks/ngcc/aarch64/COMPARISON.md)、[性能目录入口](benchmarks/README.md)、[采集说明](docs/zh/performance-collection.md) |
+| 性能测试与数据 | **[三平台 Overview](benchmarks/overview.csv)**（[字段说明](benchmarks/overview.md)）、[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)、[全部 119 个候选参考表](benchmarks/ngcc/aarch64/COMPARISON.md)、[性能目录入口](benchmarks/README.md)、[采集说明](docs/zh/performance-collection.md) |
 | 实现与后端设计 | [架构说明](docs/zh/architecture.md) |
 | 按需构建 | [候选、参数与后端裁剪](docs/zh/build.md#选择候选参数与后端) |
 | 提交代码、算法优化与维护仓库 | [仓库更新与贡献规则](docs/zh/update-rule.md) |
 
 干净检出已完成 119 个候选、589 个模块的编译验收；框架回归 15/15、安装后的全部模块加载、六组选定流程及独立 C 消费程序通过。摘要见 [源码交付验收](tests/results/source-delivery.json)。
 
-**[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** 收录 116 个候选、572 个参数、2252 行实测操作统计。[AArch64 参考表](benchmarks/ngcc/aarch64/COMPARISON.md) 使用 `Reference_Implementation / reference`，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。优化结果与参考数据分别保存。
+**[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)** 收录 117 个候选、575 个参数、2258 行实测操作统计。[AArch64 参考表](benchmarks/ngcc/aarch64/COMPARISON.md) 使用 `Reference_Implementation / reference`，涵盖全部 119 个候选、589 个参考参数条目：580 项成功、5 项排除、4 项官方受限，共 15,472 个成功样本。优化结果与参考数据分别保存。
+
+[三平台 Overview](benchmarks/overview.csv)按候选、参数和操作对齐各平台的参考均值与采用实现均值。具体优化的收益以算法说明中的同轮配对结果为准；Overview 的历史参考基线与配对测量的采样条件可能不同。
 
 完成快速开始中的构建后，用以下命令采集新结果，默认每参数 30 次，输出 JSON 原始样本、CSV 操作统计和状态表：
 

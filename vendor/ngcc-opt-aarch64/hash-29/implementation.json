@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "hash-29",
+  "parameters": [
+    "XRH-2-512",
+    "XRH-2-768",
+    "XRH-2-1024"
+  ],
+  "assembly": [
+    "asm/xrh.S"
+  ],
+  "required_features": [],
+  "overrides": {
+    "XRH-2-512": {
+      "replace": {
+        "XRH-2-512/CryptHash_AlgorithmInstance.c": "XRH-2-512.c"
+      }
+    },
+    "XRH-2-768": {
+      "replace": {
+        "XRH-2-768/CryptHash_AlgorithmInstance.c": "XRH-2-768.c"
+      }
+    },
+    "XRH-2-1024": {
+      "replace": {
+        "XRH-2-1024/CryptHash_AlgorithmInstance.c": "XRH-2-1024.c"
+      }
+    }
+  }
+}
