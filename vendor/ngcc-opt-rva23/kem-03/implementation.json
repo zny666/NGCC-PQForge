@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "kem-03",
+  "parameters": [
+    "BAG-Loong-128",
+    "BAG-Loong-256",
+    "BAG-Loong-384",
+    "BAG-Loong-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "BAG-Loong-128": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_BAG-Loong-128_rvv.c",
+        "/drng.c": "drng_BAG-Loong-128_rvv.c"
+      }
+    },
+    "BAG-Loong-256": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_BAG-Loong-256_rvv.c",
+        "/drng.c": "drng_BAG-Loong-256_rvv.c"
+      }
+    },
+    "BAG-Loong-384": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_BAG-Loong-384_rvv.c",
+        "/drng.c": "drng_BAG-Loong-384_rvv.c"
+      }
+    },
+    "BAG-Loong-512": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_BAG-Loong-512_rvv.c",
+        "/drng.c": "drng_BAG-Loong-512_rvv.c"
+      }
+    }
+  }
+}

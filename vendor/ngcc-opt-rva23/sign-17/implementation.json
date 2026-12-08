@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "sign-17",
+  "parameters": [
+    "OPSsig-128",
+    "OPSsig-256",
+    "OPSsig-512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {}
+  },
+  "overrides": {
+    "OPSsig-128": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_OPSsig-128_rvv.c",
+        "/drng.c": "drng_OPSsig-128_rvv.c"
+      }
+    },
+    "OPSsig-256": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_OPSsig-256_rvv.c",
+        "/drng.c": "drng_OPSsig-256_rvv.c"
+      }
+    },
+    "OPSsig-512": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_OPSsig-512_rvv.c",
+        "/drng.c": "drng_OPSsig-512_rvv.c"
+      }
+    }
+  }
+}
