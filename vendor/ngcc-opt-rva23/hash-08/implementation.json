@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "hash-08",
+  "parameters": ["Duet-512", "Duet-768", "Duet-1024"],
+  "assembly": ["asm/duet.S"],
+  "required_features": ["v", "zvbb"],
+  "default": { "replace": {} },
+  "overrides": {
+    "Duet-512": { "replace": { "/CryptHash_Duet-512.c": "duet_512_rvv.c" } },
+    "Duet-768": { "replace": { "/CryptHash_Duet-768.c": "duet_768_rvv.c" } },
+    "Duet-1024": { "replace": { "/CryptHash_Duet-1024.c": "duet_1024_rvv.c" } }
+  }
+}
