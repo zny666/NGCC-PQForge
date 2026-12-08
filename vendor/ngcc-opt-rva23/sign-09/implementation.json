@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "sign-09",
+  "parameters": [
+    "dove_classic_128",
+    "dove_classic_256",
+    "dove_classic_512",
+    "dove_pkc_skc_128",
+    "dove_pkc_skc_256",
+    "dove_pkc_skc_512"
+  ],
+  "assembly": [
+    "asm/gf256.S",
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {
+      "/gf256.c": "gf256_rvv.c",
+      "/uov/blas_matrix_ref.c": "blas_matrix_ref_rvv.c",
+      "/auxfunc.c": "auxfunc_rvv.c",
+      "/drng.c": "drng_rvv.c"
+    }
+  },
+  "overrides": {}
+}
