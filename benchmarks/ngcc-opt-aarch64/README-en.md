@@ -4,7 +4,7 @@
 
 [Complete CSV](comparison.csv) · [Algorithm optimization notes](evidence) · [Adopted sources](../../vendor/ngcc-opt-aarch64)
 
-`comparison.csv` contains 117 candidates, 575 parameter sets, and 2258 rows of operation statistics, recording the final measurements of the currently adopted implementation for each parameter set. Each row identifies the category, candidate ID, algorithm, parameter set, backend, interface, and operation, together with the mean, median, P95, standard deviation, minimum, maximum, and sample count. Timings are in µs.
+`comparison.csv` contains 118 candidates, 576 parameter sets, and 2262 rows of operation statistics, recording the final measurements of the currently adopted implementation for each parameter set. Each row identifies the category, candidate ID, algorithm, parameter set, backend, interface, and operation, together with the mean, median, P95, standard deviation, minimum, maximum, and sample count. Timings are in µs.
 
 Measurements ran on Apple M4 Pro/macOS with the `AArch64_Assembly` backend, single-threaded without hard CPU affinity. Core isolation, frequency, cache state, and temperature were not fixed. Actual sample counts for each parameter set are in the CSV; see [performance collection](../../docs/en/performance-collection.md) for the collection method.
 
