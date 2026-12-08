@@ -103,3 +103,5 @@ python3 tools/benchmark_rva23_optimization.py \
 **已优化候选剩余热点复查（kem-03 范例）**：对中等收益候选的**优化版** perf 复查剩余热点。kem-03 BAG-Loong SM3 优化后 rbc_elt_mul 仍占 34%（GF(2^47/67/83/97) 比特串行 carry-less 乘）；clmul schoolbook 乘积（pqf_clmul_acc，product+1 防 128 位溢出）替换比特串行循环、模约简保留，**1.67–2.63× → 3.14–3.58×（128 target、余 pass，全 4 达标）**。结论：SM3 硬件化后须复查剩余热点，GF(2^m) carry-less 乘（rbc_elt/gf2x）是 clmul 通用收益点；"发现不了新优化点"前应复查已优化候选优化版的 perf 剩余分布。其它剩余热点：sign-15 toom4_32/schoolbook_8（N8=8 短 RVV 待测）、sign-24 GF2^16 大表（难）、sign-16 NTT（边际）。
 
 sign-15 lwrdsa 剩余热点复查：Toom schoolbook_8（N8=8 uint32 MAC）RVV vmul.vx+vadd 向量化，1.46–2.05× → 1.48–2.36×（边际但稳定正收益，N8=8 短基例符合 kex-06 教训：短 schoolbook RVV 收益有限）。复查结论：GF(2^m) carry-less 乘（kem-03 rbc）clmul 收益大（全达标），短整数 Toom schoolbook（sign-15 N8=8）RVV 收益边际；剩余热点复查优先找 carry-less GF 乘/clmul 与硬件密码指令点。
+
+kem-17 HQPQ 剩余热点复查：SM3+位访问优化后 gf2x karatsuba_mul 仍 13.6%（schoolbook_mul n≤16 比特串行 n×64 shift-xor）；clmul schoolbook（pqf_clmul_acc，n² 次）替换，hep-qc-1/3 升至 target（4.04/3.72×）、5 pass（3.25×）、7 1.66×。再次验证 carry-less GF(2) 多项式乘（gf2x/rbc_elt）→ clmul 是 K3 通用剩余收益点。kem-15 basemul（4.42%）、sign-05 bf128_mul（4.28%）占比小收益有限；sign-05 主剩余热点 pqf_bf8_inv1（vrgather LUT 表重载）属逆运算非乘。
