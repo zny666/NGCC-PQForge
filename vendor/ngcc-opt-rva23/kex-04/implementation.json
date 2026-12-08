@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "kex-04",
+  "parameters": ["DKEX-128", "DKEX-256", "DKEX-512"],
+  "assembly": ["asm/sm3.S"],
+  "required_features": ["v", "zvksh"],
+  "default": { "replace": { "/auxfunc.c": "auxfunc_rvv.c", "/drng.c": "drng_rvv.c" } },
+  "overrides": {}
+}
