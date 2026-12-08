@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "hash-23",
+  "parameters": ["QILIN-512", "QILIN-768", "QILIN-1024"],
+  "assembly": ["asm/qilin.S"],
+  "required_features": ["v", "zvbb"],
+  "default": { "replace": { "/CryptHash_AlgorithmInstance.c": "qilin_rvv.c" } },
+  "overrides": {}
+}

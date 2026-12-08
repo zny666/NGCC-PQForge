@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "hash-10",
+  "parameters": ["FEILIAN512", "FEILIAN768", "FEILIAN1024"],
+  "assembly": ["asm/feilian.S"],
+  "required_features": ["v", "zvbb"],
+  "default": { "replace": {} },
+  "overrides": {
+    "FEILIAN512": { "replace": { "/CryptHash_AlgorithmInstance.c": "feilian_512_rvv.c" } },
+    "FEILIAN768": { "replace": { "/CryptHash_AlgorithmInstance.c": "feilian_768_rvv.c" } },
+    "FEILIAN1024": { "replace": { "/CryptHash_AlgorithmInstance.c": "feilian_1024_rvv.c" } }
+  }
+}
