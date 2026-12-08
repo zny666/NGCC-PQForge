@@ -1,19 +1,23 @@
-No: the one Critical finding is repaired by having decapsulation compare and hash the received ciphertext bytes, which changes no size and adds no work in any BRQC parameter set.
+# 修复成本
 
-Impact: none
-Scope: Function (small), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：唯一的严重发现可通过让解封装比较和哈希收到的密文字节修复，不改变任何 BRQC 参数集的尺寸，也不增加工作量。
 
-- kem-07-2: Ignored padding bits make ciphertexts malleable without changing the key (Implementation, Confirmed)
+影响：无
+范围：函数（小），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 已考虑的攻击
 
-- **kem-07-2.** Root cause: each packed vector ends with unused bits that the parser drops (`rbc_vec.c:789-809`), and decapsulation then compares and hashes re-serialized copies of the parsed `u` and `v` (`kem.c:241-252`, `kem.c:265-266`). The received bytes are never compared. The costed repair is the usual one for a non-canonical encoding, which is to reject it: `brqc_decaps` compares the received bytes of `u` and `v` with the serialized re-encryption and hashes the received bytes into `K`. A ciphertext with a nonzero unused bit then takes the implicit-rejection branch. This is the comparison of Algorithm 9, line 4 (physical p. 14), applied to the byte string. The specification fixes the vector length at ⌈mn/8⌉ bytes (Table 3 note, physical p. 15) and has no rule for the unused bits, so it gains one encoding rule: the unused bits are zero and the comparison is on bytes. Scope: Function, specification and code; the code change is confined to `brqc_decaps`, on the same lines in all six trees. Impact: none. Honest ciphertexts are unchanged, because the serializer already writes zero in the unused bits (`rbc_vec.c:761`), so no transmitted object changes. Decapsulation compares the same 2·⌈mn/8⌉ bytes and hashes an input of the same length, and the four re-serializations of the parsed values (`kem.c:241-242`, `kem.c:265-266`) give way to the received bytes. The code did not skip specified work at this step: it performs the Algorithm 9 comparison and both hash calls, on the wrong bytes. The report records no proposed fix for this finding; the team's plan recorded under kem-07-4 covers length validation, degree handling, the allocation check and error handling, not the encoding. Not checked: nothing was built or run; the optimized trees were read by source only; the team response itself was not read.
+- kem-07-2：忽略填充比特使密文可塑，且不改变密钥（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline, Table 3 (physical p. 15): pks = ⌈mn/8⌉ + 64 and cts = 2⌈mn/8⌉ + 64 bytes. With (m, n) from Table 2 (physical p. 15): BRQC-128 (127, 119), mn = 15113 bits, 1890 bytes per vector, pk 1954, ct 3844; BRQC-256 (163, 161), 26243 bits, 3281 bytes, pk 3345, ct 6626; BRQC-512 (229, 227), 51983 bits, 6498 bytes, pk 6562, ct 13060. These match Table 3 and `parameters.h:10,12,26` in each tree. The repair changes none of them.
-- Unused bits per vector: 8·1890 − 15113 = 7, 8·3281 − 26243 = 5 and 8·6498 − 51983 = 1, as in the report.
-- Source, under `Implementations/Reference_Implementation/BRQC-128/src/`: `kem.c:208` parses the ciphertext; `kem.c:241-242` re-serialize the parsed `u` and `v`; `kem.c:250-252` compare them with the re-encryption; `kem.c:265-266` put the re-serialized values into the input of `H`; `rbc-127/rbc_vec.c:789-809` is the parser and `rbc-127/rbc_vec.c:761` zeroes the output of the serializer. The same lines hold in BRQC-256 (`rbc-163`) and BRQC-512 (`rbc-229`). In each set `kem.c` and `rbc_vec.c` are byte-identical between the reference and optimized trees (`cmp`).
+- **kem-07-2。** 根因：每个打包向量末尾都有未使用比特，解析器会丢弃它们（`rbc_vec.c:789-809`），解封装随后比较和哈希的是解析所得 `u`、`v` 的重新序列化副本（`kem.c:241-252`、`kem.c:265-266`），从未比较收到的字节。估算的修复是非规范编码的通常处理方式，即拒绝它：`brqc_decaps` 将收到的 `u`、`v` 字节与序列化的重加密结果比较，并将收到的字节哈希进 `K`。含非零未使用比特的密文随后进入隐式拒绝分支。这是将算法 9 第 4 行（物理页码 p. 14）的比较应用于字节串。规范固定向量长度为 ⌈mn/8⌉ 字节（表 3 注释，物理页码 p. 15），但未规定未使用比特，因此增加一条编码规则：未使用比特为零，且按字节比较。范围：函数，规范和代码；代码改动仅限 `brqc_decaps`，六个目录中均为相同行。影响：无。诚实密文不变，因为序列化器已经将未使用比特写为零（`rbc_vec.c:761`），因此传输对象不变。解封装比较相同的 2·⌈mn/8⌉ 字节，并哈希相同长度的输入；解析值的四次重新序列化（`kem.c:241-242`、`kem.c:265-266`）改为使用收到的字节。该步骤的代码没有省略规定工作：它执行了算法 9 的比较和两次哈希调用，只是使用了错误的字节。报告未对此发现记录建议修复；kem-07-4 下记录的团队计划涵盖长度验证、次数处理、分配检查和错误处理，不涵盖编码。未检查：未构建或运行任何内容；优化目录仅通过源码阅读检查；未阅读团队回复本身。
+
+## 证据
+
+- 基线，表 3（物理页码 p. 15）：pks = ⌈mn/8⌉ + 64，cts = 2⌈mn/8⌉ + 64 字节。采用表 2（物理页码 p. 15）的 (m, n)：BRQC-128 (127, 119)，mn = 15113 比特，每个向量 1890 字节，pk 1954，ct 3844；BRQC-256 (163, 161)，26243 比特，3281 字节，pk 3345，ct 6626；BRQC-512 (229, 227)，51983 比特，6498 字节，pk 6562，ct 13060。这些与每个目录的表 3 及 `parameters.h:10,12,26` 一致。修复不改变其中任何值。
+- 每个向量的未使用比特：8·1890 − 15113 = 7、8·3281 − 26243 = 5、8·6498 − 51983 = 1，与报告一致。
+- 源码位于 `Implementations/Reference_Implementation/BRQC-128/src/`：`kem.c:208` 解析密文；`kem.c:241-242` 重新序列化解析所得 `u` 和 `v`；`kem.c:250-252` 将其与重加密结果比较；`kem.c:265-266` 将重新序列化值放入 `H` 的输入；`rbc-127/rbc_vec.c:789-809` 是解析器，`rbc-127/rbc_vec.c:761` 将序列化器输出清零。BRQC-256（`rbc-163`）和 BRQC-512（`rbc-229`）对应相同行。每个参数集中，参考与优化目录的 `kem.c` 和 `rbc_vec.c` 均逐字节相同（`cmp`）。

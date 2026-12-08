@@ -1,26 +1,30 @@
-No: rejecting ciphertext coefficient fields of value q or more in decapsulation changes no size and adds only one comparison per coefficient to an operation of three transforms, two products and two hash calls, in all three parameter sets.
+# 修复成本
 
-Impact: none
-Scope: Function (small), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：在解封装中拒绝值不小于 q 的密文系数字段不改变大小，仅为每个系数增加一次比较，而三个参数组的操作原本已有三次变换、两次乘积和两次哈希调用。
 
-- kem-28-1: Noncanonical ciphertext encoding defeats IND-CCA security (Design, Confirmed)
+影响：无
+范围：函数（小），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 已考虑的攻击
 
-- **kem-28-1.** The root cause is that DecodePoly (Algorithms 12 and 14) accepts every 13- or 15-bit field and Decap (Algorithm 3) neither range-checks the decoded ciphertext polynomial nor compares the received bytes, so the fields `c` and `c + q` give one residue and one shared key. The costed repair is the standard canonical-encoding check: Decap returns ⊥ when a decoded ciphertext coefficient is `q` or more. It is the cheapest credible repair because it is one step of one algorithm, it leaves each ciphertext polynomial with a single accepted encoding in all three sets, and it keeps the transform and the parameters. Scope: Function, specification and code. Algorithm 3 gains the check after line 1, and each `kem_dec` gains it after `poly_frombytes(&p_c, ct)`. The specification changes because it does not state the check. The ciphertext format is unchanged: fewer byte strings are accepted, and EncodePoly already writes residues below `q`, so honest ciphertexts pass. Impact: none. No transmitted object changes. Decapsulation gains `n` comparisons (648, 1296 or 2592), one pass over the coefficients. In the reference OAEP-NTRU-648 code it already makes about 14,800 coefficient multiplications in three transforms and two base products, and 30 SM3 compressions in its two hash calls, so the added pass is under 1% of the operation by count. The share is no larger at the other two sets: their transforms have 7 and 8 layers, and their hash inputs and outputs grow with `n`. Key generation and encapsulation are unchanged. The report records no proposed fix. The report states that the optimized and additional trees have the same omission; their decoders were not read for this note, and nothing was built or measured.
+- kem-28-1：非规范密文编码破坏 IND-CCA 安全性（设计问题，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 4 (physical p. 29) gives |pk| = 1053, 2430, 4860 and |ct| = 1085, 2494, 4988 bytes. Control: ct = EncodePoly(c) ‖ σ (Algorithm 2 line 13, physical p. 7) with σ of λ/4 bytes (Algorithm 10, physical p. 9), so 13·648/8 + 32 = 1085, 15·1296/8 + 64 = 2494 and 15·2592/8 + 128 = 4988. The check changes none of these terms.
-- Unused field values: q = 7129 in 13-bit fields, q = 17497 and 28513 in 15-bit fields (Table 1, physical p. 15; Algorithms 11–14, physical pp. 10–13).
-- Specification steps: Algorithm 3 lines 1 and 14–16 (physical p. 7). Table 3 (physical p. 28) counts Decap as 2 hashes, 1 NTT, 2 inverse NTTs and 2 multiplications.
-- Source, reference trees: `poly_frombytes` at `poly.c:104` has no range check. `kem_dec` calls it on the ciphertext at `KEM_AlgorithmInstance.c:170` (OAEP-NTRU-648), `:215` (-1296) and `:185` (-2592), and already accumulates its other checks in `fail`.
-- Count for OAEP-NTRU-648, transforms: the forward transform makes 324 + 3·648 + 2·324 = 2,916 modular multiplications in 6 layers (`ntt.c:57–143`), and the inverse makes 2·324 + 3·648 + 3·324 = 3,564 (`ntt.c:155–224`). Decapsulation runs one forward and two inverse transforms (`KEM_AlgorithmInstance.c:174–182`; the second inverse is the normalized variant, counted as the first), 2,916 + 2·3,564 = 10,044.
-- Count for OAEP-NTRU-648, products: each base product is 216 blocks of 11 multiplications and 5 reductions (`ntt.c:399–407`, `poly.c:496–503`), 2,376 multiplications; two products give 4,752. With the transforms, 10,044 + 4,752 = 14,796.
-- Count for OAEP-NTRU-648, hashing: `hash_g` returns 162 bytes from a 163-byte input, 6 output blocks of 3 SM3 compressions; `hash_h_prime` returns 64 bytes from a 357-byte input, 2 output blocks of 6 compressions (`symmetric.c:26,39`; the contest `pseudoXOF` hashes input and counter once per 32 output bytes, `auxfunc.c:500–519`). Total 18 + 12 = 30.
-- Share: taking a transform multiplication with its Montgomery reduction and butterfly additions as 7 word operations, a base-product reduction as 4, an SM3 compression as about 2,000 and a comparison with its OR as 2, decapsulation costs 10,044·7 + 4,752 + 2·1,080·4 + 30·2,000 = 143,700 and the check adds 2·648 = 1,296, which is 0.9%. The weights are the assessor's; nothing was measured.
-- Not counted: decoding of three polynomials, the mod-3 lift, the SOTP check and the short-polynomial encodings, which add further passes over the coefficients and lower the share.
-- Layers at the other sets: (d, L3, L2) = (2, 4, 2) and (3, 3, 4) in Table 1 (physical p. 15), one initial layer plus L3 + L2, so 7 and 8 against 6.
+- **kem-28-1。** 根因：DecodePoly（算法 12、14）接受所有 13 或 15 位字段，Decap（算法 3）既不范围检查解码密文多项式，也不比较收到的字节，因此字段 `c` 与 `c + q` 得到同一剩余类和同一共享密钥。所核算修复是标准规范编码检查：解码密文系数为 `q` 或更大时 Decap 返回 ⊥。这是成本最低的可信修复，因为仅为单个算法增加一步，在三组中使每个密文多项式仅有一种可接受编码，且保留变换与参数。范围：函数、规范与代码。算法 3 第 1 行后增加检查，每个 `kem_dec` 在 `poly_frombytes(&p_c, ct)` 后增加检查。规范需修改，因为原文未规定此检查。密文格式不变：接受的字节串减少，EncodePoly 已写出小于 `q` 的剩余类，因此诚实密文通过。影响：无。传输对象不变。解封装增加 `n` 次比较（648、1296 或 2592），即遍历系数一次。OAEP-NTRU-648 参考代码已在三次变换和两次基乘积中做约 14,800 次系数乘法，两次哈希做 30 次 SM3 压缩，因此新增遍历按计数不足操作的 1%。其他两组占比不更大：变换有 7 和 8 层，哈希输入输出随 `n` 增长。密钥生成与封装不变。报告未记录建议修复。报告称优化与附加目录有同样遗漏；本说明未读取其解码器，未构建或测量任何内容。
+
+## 证据
+
+- 基准：表 4（物理第 29 页）给出 |pk| = 1053、2430、4860，|ct| = 1085、2494、4988 字节。对照：ct = EncodePoly(c) ‖ σ（算法 2 第 13 行，物理第 7 页），σ 为 λ/4 字节（算法 10，物理第 9 页），因此 13·648/8 + 32 = 1085，15·1296/8 + 64 = 2494，15·2592/8 + 128 = 4988。检查不改变任何项。
+- 未用字段值：13 位字段中 q = 7129，15 位字段中 q = 17497 和 28513（表 1，物理第 15 页；算法 11–14，物理第 10–13 页）。
+- 规范步骤：算法 3 第 1、14–16 行（物理第 7 页）。表 3（物理第 28 页）将 Decap 计为 2 次哈希、1 次 NTT、2 次逆 NTT 和 2 次乘法。
+- 源码，参考目录：`poly.c:104` 的 `poly_frombytes` 无范围检查。`kem_dec` 在 `KEM_AlgorithmInstance.c:170`（OAEP-NTRU-648）、`:215`（-1296）、`:185`（-2592）对密文调用它，已将其他检查累积在 `fail` 中。
+- OAEP-NTRU-648 变换计数：正向变换 6 层中做 324 + 3·648 + 2·324 = 2,916 次模乘（`ntt.c:57–143`），逆变换做 2·324 + 3·648 + 3·324 = 3,564 次（`ntt.c:155–224`）。解封装做一次正向与两次逆变换（`KEM_AlgorithmInstance.c:174–182`；第二次逆变换为归一化变体，按第一次计），2,916 + 2·3,564 = 10,044。
+- OAEP-NTRU-648 乘积计数：每次基乘积有 216 块，每块 11 次乘法、5 次约简（`ntt.c:399–407`、`poly.c:496–503`），即 2,376 次乘法；两次乘积为 4,752。加变换后 10,044 + 4,752 = 14,796。
+- OAEP-NTRU-648 哈希计数：`hash_g` 从 163 字节输入返回 162 字节，6 个输出块各做 3 次 SM3 压缩；`hash_h_prime` 从 357 字节输入返回 64 字节，2 个输出块各做 6 次压缩（`symmetric.c:26,39`；竞赛 `pseudoXOF` 每 32 输出字节对输入和计数器哈希一次，`auxfunc.c:500–519`）。总计 18 + 12 = 30。
+- 占比：带 Montgomery 约简和蝶形加法的变换乘法按 7 次字操作、基乘积约简按 4 次、SM3 压缩按约 2,000 次、比较及其按位或按 2 次，解封装成本为 10,044·7 + 4,752 + 2·1,080·4 + 30·2,000 = 143,700，检查增加 2·648 = 1,296，即 0.9%。权重由评估者选择；未做测量。
+- 未计：三个多项式解码、模 3 提升、SOTP 检查与短多项式编码；这些进一步遍历系数并降低占比。
+- 其他组层数：表 1（物理第 15 页）中 (d, L3, L2) = (2, 4, 2) 和 (3, 3, 4)，初始一层加 L3 + L2，因此为 7 和 8，而非 6。

@@ -1,61 +1,49 @@
-# hash-03 C Hash (Chìtù) — algorithm summary
+# hash-03 C Hash（Chìtù）算法概述
 
-A JH-style wide-pipe hash ("Rocket-JH") built on a single 1536-bit public
-permutation **C-Engine**, in which every iteration uses a *different* derived
-permutation obtained by counter-based domain separation: the 1536-bit
-permutation input is split into a 1472-bit block `x` and a 64-bit counter
-`ctr`, and only the leftmost 1472 bits of the output are kept (CTR-Perm), with
-an optional feed-forward XOR of `x` (CTR-Func). Message absorption is a JH
-round (`x1 = h1 ⊕ m`, `h2' = y2 ⊕ m`) at a 736-bit rate; finalisation is a
-separate lane. Short messages (`|M| < 1472`) take a mandatory fast path, LDRH,
-which is the XOR of two domain-separated permutation calls. It is **not** a
-sponge: there is no capacity/rate split in the usual sense.
+[English](pseudocode-en.md)
 
-Specification: `hash-03-spec.pdf` (63 physical pages), §1.2 (Rocket-JH, Alg. 1),
-§1.2.4 (CTR-Perm/CTR-Func), §1.2.5 (LDRH, Alg. 2), §1.3 (C-Engine, Alg. 3),
-§1.4 + Table 5 (parameters), §3.1 + Table 6 (security claims), App. A
-(endianness / padding / LMB clarifications), App. D (the M64 matrix).
-English-language spec; source comments are Chinese.
+这是一种 JH 风格的宽管道哈希（"Rocket-JH"），基于单个 1536 位公开置换 **C-Engine**。每次迭代通过基于计数器的域分离获得*不同*的派生置换：将 1536 位置换输入划分为 1472 位块 `x` 和 64 位计数器 `ctr`，仅保留输出最左侧的 1472 位（CTR-Perm），并可选择与 `x` 进行前馈异或（CTR-Func）。消息吸收采用 JH 轮（`x1 = h1 ⊕ m`, `h2' = y2 ⊕ m`），速率为 736 位；终结使用独立通道。短消息（`|M| < 1472`）必须进入快速路径 LDRH，该路径对两次域分离置换调用的结果进行异或。它**不是**海绵结构：不存在通常意义上的容量/速率划分。
 
-## Parameters
+规范：`hash-03-spec.pdf`（63 个物理页面），§1.2（Rocket-JH，算法 1）、§1.2.4（CTR-Perm/CTR-Func）、§1.2.5（LDRH，算法 2）、§1.3（C-Engine，算法 3）、§1.4 + 表 5（参数）、§3.1 + 表 6（安全性声明）、附录 A（端序/填充/LMB 说明）、附录 D（M64 矩阵）。规范为英文；源代码注释为中文。
 
-| parameter | C-Hash-512 | C-Hash-1024 | meaning |
+## 参数
+
+| 参数 | C-Hash-512 | C-Hash-1024 | 含义 |
 |---|---|---|---|
-| permutation width `b` | 1536 | 1536 | C-Engine state (spec §1.3) |
-| counter width `w` | 64 | 64 | domain-separation suffix |
-| effective block `n = b - w` | 1472 | 1472 | "state width" seen by the mode |
-| message block / rate `n/2` | 736 | 736 | bits absorbed per permutation call |
-| "capacity" `n/2` | 736 | 736 | the un-XORed half of the JH state |
-| discarded counter bits | 64 | 64 | truncated from every permutation output |
-| rounds of C-Engine | 28 | 28 | §1.3.1, Alg. 3 |
-| state geometry | 6 x 64 nibbles | same | 384 nibbles = 1536 bits |
-| S-box | 4-bit, `1 4 0 c 3 2 5 b a 8 6 f 7 9 d e` | same | Table 3 |
-| column S-box | 24-bit SPS = S, `M6x6`, `^0xC908B2`, S | same | §1.3.2, Eq. (4) |
-| M-layer | 64x64 binary matrix `M64` over GF(2^4), per row | same | App. D, branch number 18 |
-| round constants | 28 x 32-bit, from frac(pi) | same | Table 4 |
-| mode | CTR-Perm | CTR-Func | Table 5 |
-| `IV_hashlen` | `[512]_736` | `[1024]_736` | big-endian, 92 bytes |
-| output block `h` | 736 | 1472 | Table 5 |
-| `z = ceil(hashlen/h)` | 1 | 1 | one finalisation call |
-| LaneIDs (VIL, FIL, LDRH) | 0x01, 0x02, 0x03 | 0x81, 0x82, 0x83 | Table 5 |
-| LDXOF LaneID (not in the hash API) | 0x04 | 0x84 | App. B |
-| digest length | 512 | 1024 | |
-| claimed indifferentiability | 538 bits | 708 bits | Table 6 |
-| claimed collision (classical) | 256 | 512 | Table 6 |
-| claimed preimage / 2nd-preimage | 512 / 512 | 1024 / 1024 | Table 6 |
-| claimed quantum coll / pre | ~171 / 256 | ~341 / 512 | Table 6 |
+| 置换宽度 `b` | 1536 | 1536 | C-Engine 状态（规范 §1.3） |
+| 计数器宽度 `w` | 64 | 64 | 域分离后缀 |
+| 有效块 `n = b - w` | 1472 | 1472 | 模式所见的“状态宽度” |
+| 消息块/速率 `n/2` | 736 | 736 | 每次置换调用吸收的位数 |
+| “容量” `n/2` | 736 | 736 | JH 状态中不参与异或的一半 |
+| 丢弃的计数器位数 | 64 | 64 | 从每次置换输出中截去 |
+| C-Engine 轮数 | 28 | 28 | §1.3.1，算法 3 |
+| 状态布局 | 6 x 64 个半字节 | 相同 | 384 个半字节 = 1536 位 |
+| S 盒 | 4 位，`1 4 0 c 3 2 5 b a 8 6 f 7 9 d e` | 相同 | 表 3 |
+| 列 S 盒 | 24 位 SPS = S, `M6x6`, `^0xC908B2`, S | 相同 | §1.3.2，式 (4) |
+| M 层 | 每行作用的 GF(2^4) 上 64x64 二进制矩阵 `M64` | 相同 | 附录 D，分支数 18 |
+| 轮常量 | 28 x 32 位，来自 frac(pi) | 相同 | 表 4 |
+| 模式 | CTR-Perm | CTR-Func | 表 5 |
+| `IV_hashlen` | `[512]_736` | `[1024]_736` | 大端，92 字节 |
+| 输出块 `h` | 736 | 1472 | 表 5 |
+| `z = ceil(hashlen/h)` | 1 | 1 | 一次终结调用 |
+| LaneIDs（VIL, FIL, LDRH） | 0x01, 0x02, 0x03 | 0x81, 0x82, 0x83 | 表 5 |
+| LDXOF LaneID（不属于哈希 API） | 0x04 | 0x84 | 附录 B |
+| 摘要长度 | 512 | 1024 | |
+| 声称的不可区分性 | 538 位 | 708 位 | 表 6 |
+| 声称的碰撞安全性（经典） | 256 | 512 | 表 6 |
+| 声称的原像/第二原像安全性 | 512 / 512 | 1024 / 1024 | 表 6 |
+| 声称的量子碰撞/原像安全性 | ~171 / 256 | ~341 / 512 | 表 6 |
 
-Digest sizes, specification vs the built reference library
-(`OBSERVED/hash-03.txt`):
+摘要大小，规范与已构建参考库的对比（`OBSERVED/hash-03.txt`）：
 
-| instance (impl label) | digest spec (bits) | digest impl (bits) | bytes | match |
+| 实例（实现标签） | 规范摘要（位） | 实现摘要（位） | 字节 | 是否一致 |
 |---|---|---|---|---|
-| C-Hash-512 (`CHash_512`) | 512 | 512 | 64 | yes |
-| C-Hash-1024 (`CHash_1024`) | 1024 | 1024 | 128 | yes |
+| C-Hash-512（`CHash_512`） | 512 | 512 | 64 | 是 |
+| C-Hash-1024（`CHash_1024`） | 1024 | 1024 | 128 | 是 |
 
-## Pseudocode
+## 伪代码
 
-### Padding (spec §1.2.2, App. A)
+### 填充（规范 §1.2.2，附录 A）
 
 ```
 Pad(M): return M || 1 || 0^k,  k = min{j>=0 : |M|+1+j = 0 mod 736}
@@ -64,7 +52,7 @@ Pad(M): return M || 1 || 0^k,  k = min{j>=0 : |M|+1+j = 0 mod 736}
 LDRH/LDXOF use a different, fixed-width padding: x = M || 1 || 0^(1471-|M|)
 ```
 
-### CTR-Perm / CTR-Func and the counter (spec §1.2.4, Table 1)
+### CTR-Perm / CTR-Func 与计数器（规范 §1.2.4，表 1）
 
 ```
 ctr  = [LaneID]_8 || [Payload]_56                     # big-endian, 8 bytes
@@ -72,7 +60,7 @@ P_ctr (x)  = LMB(1472, C-Engine(x || ctr))            # CTR-Perm   (C-Hash-512)
 P'_ctr(x)  = LMB(1472, C-Engine(x || ctr)) XOR x      # CTR-Func   (C-Hash-1024)
 ```
 
-### Hash(M, hashlen) — spec Alg. 1, with the mandatory short-message route
+### Hash(M, hashlen)：规范算法 1，包含强制短消息路径
 
 ```
  1  if |M| < n (=1472):  return LDRH(M, hashlen, IDldrh)      # Alg. 2, mandatory
@@ -90,10 +78,9 @@ P'_ctr(x)  = LMB(1472, C-Engine(x || ctr)) XOR x      # CTR-Func   (C-Hash-1024)
 13  return LMB(hashlen, r_1 || ... || r_z)
 ```
 
-`P_ctr` is CTR-Perm for C-Hash-512 and CTR-Func for C-Hash-1024 in **all three
-phases** (init, VIL, FIL); LDRH always uses CTR-Perm.
+在**全部三个阶段**（初始化、VIL、FIL）中，C-Hash-512 的 `P_ctr` 为 CTR-Perm，C-Hash-1024 的为 CTR-Func；LDRH 始终使用 CTR-Perm。
 
-### LDRH(M, hashlen, LaneID) — spec Alg. 2 (|M| < 1472)
+### LDRH(M, hashlen, LaneID)：规范算法 2（|M| < 1472）
 
 ```
  1  x    <- M || 1 || 0^(1471-|M|)                # a single 1472-bit block
@@ -102,7 +89,7 @@ phases** (init, VIL, FIL); LDRH always uses CTR-Perm.
  4  return LMB(hashlen, y1 XOR y2)
 ```
 
-### C-Engine(X) — spec Alg. 3, 28 rounds on a 6x64 nibble state
+### C-Engine(X)：规范算法 3，对 6x64 半字节状态执行 28 轮
 
 ```
 S <- ParseToMatrix(X)            # row i = bytes X[32i..32i+31]; hi nibble -> even col
@@ -120,12 +107,11 @@ for r = 0..27:
 return Serialize(S)
 ```
 
-`M6x6` (Eq. 4) as XOR equations:
+`M6x6`（式 4）的异或方程为：
 `c0=b0+b2+b3, c1=b0+b1+b4, c2=b1+b2+b5, c3=b0+b1+b2+b3+b4,
-c4=b0+b1+b2+b4+b5, c5=b0+b1+b2+b3+b5`.
+c4=b0+b1+b2+b4+b5, c5=b0+b1+b2+b3+b5`。
 
-`M64` (App. D) is generated by a 4-round extended Lai-Massey network on the two
-32-nibble halves `L`, `R` of a row with rotation amounts `(15, 7, 23, 16)`:
+`M64`（附录 D）由 4 轮扩展 Lai-Massey 网络生成，该网络作用于一行的两个 32 半字节部分 `L`, `R`，旋转量为 `(15, 7, 23, 16)`：
 
 ```
 for a in (15, 7, 23, 16):
@@ -134,102 +120,39 @@ for a in (15, 7, 23, 16):
     R <- rotr32(R XOR T, 1)
 ```
 
-### Variable digest lengths
+### 可变摘要长度
 
-Not an XOF. `CryptHash()` accepts exactly `digest_len_bits in {512, 1024}` and
-selects the whole parameter set (mode, IV, lanes, `h`) from it; any other value
-is rejected with `-1`. The spec does define an XOF, LDXOF (App. B, LaneID
-0x04/0x84), but it is outside the hash API and is not reachable through it.
+不是 XOF。`CryptHash()` 仅接受 `digest_len_bits in {512, 1024}`，并据此选择整套参数（模式、IV、通道、`h`）；其他值均返回 `-1`。规范确实定义了 XOF：LDXOF（附录 B，LaneID 0x04/0x84），但它不属于哈希 API，也无法通过该 API 调用。
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: `hash-03/src/CHash_512/CryptHash_AlgorithmInstance.c` and
-`hash-03/src/CHash_1024/CryptHash_AlgorithmInstance.c` (598/597 lines). The two
-files are **byte-identical apart from three Chinese comment lines and one blank
-line** — both contain the full 512+1024 logic and select on `digest_len_bits`;
-only the headers differ (`ALGORITHM_INSTANCE`, `DIGEST_BIT_LENGTH`). Nothing
-else in the tree implements the algorithm.
+已检查：`hash-03/src/CHash_512/CryptHash_AlgorithmInstance.c` 和 `hash-03/src/CHash_1024/CryptHash_AlgorithmInstance.c`（598/597 行）。这两个文件**除三行中文注释和一个空行外逐字节相同**，均包含完整的 512+1024 逻辑，并根据 `digest_len_bits` 选择；仅头文件不同（`ALGORITHM_INSTANCE`, `DIGEST_BIT_LENGTH`）。目录树中没有其他算法实现。
 
-Verified agreements (not merely spot-checked):
+已验证的一致项（并非仅抽查）：
 
-- **4-bit S-box** `SBOX[16]` matches Table 3 exactly.
-- **All 28 round constants** `RC_U32[]` match Table 4 exactly, and the K-layer
-  injects them into the first 8 nibbles of row 0, high nibble first
-  (`nib = (rc >> (28-4k)) & 0xF`), matching §1.3.2.
-- **`M6x6`** is implemented as nine in-place `row_xor_row` operations
-  (`CryptHash_AlgorithmInstance.c:131-133`). I expanded them symbolically and
-  they reproduce Eq. (4) exactly, all six output equations.
-- **`COL_CONST = {0xC,0x9,0x0,0x8,0xB,0x2}`** = 0xC908B2, applied after `M6x6`
-  and before the second S-box, matching the SPS order in §1.3.2.
-- **`M64`**: I built the 64x64 GF(2) matrix of the implementation's 4-round
-  Lai-Massey loop (`:148-164`, amounts 15/7/23/16 plus a 1-position right
-  rotation of `R`) by feeding the 64 unit vectors, and compared it entry-by-
-  entry with the 64x64 matrix printed in Appendix D. **All 4096 entries match**
-  (the transpose does not, so the orientation is also right). The matrix has
-  full rank 64 over GF(2), row/column weights in {21,29}, and a short random
-  search found an input/output nibble-weight pair summing to 18, consistent
-  with the spec's claimed differential branch number of 18.
-- **Round count is 28**, not fewer (`C_Engine1536_Perm28_plain:183`), and the
-  round order is `S-Layer -> M-Layer -> K-Layer` as in Alg. 3.
-- **Mode parameters** (`make_variant:234-254`) match Table 5 exactly:
-  512 -> `h=736`, CTR-Perm, lanes `0x01/0x02/0x03`; 1024 -> `h=1472`, CTR-Func,
-  lanes `0x81/0x82/0x83`.
-- **`b/w/n` constants** `1536/64/1472/736` match §1.4.
-- **Initialization** (`:535-546`) computes `P(IV||0^736)` then XORs `IV` into
-  the *right* half, matching Alg. 1 line 1.
-- **VIL loop** (`:551-566`) matches Alg. 1 lines 4-6, with counter `i` starting
-  at 1 and the init call using `i = 0`.
-- **Padding** (`pad_message:482-511`) is `M||1||0*` to a multiple of 736 bits,
-  with the trailing partial byte masked and the 1 bit at position
-  `0x80 >> (|M| mod 8)`, matching §1.2.2 and the App. A worked example.
-- **Counter serialisation** (`make_CTR_bytes:259-265`) is big-endian with
-  LaneID in the most significant byte, matching §1.2.4 / App. A.
-- **IV** (`build_IV:224-228`) writes `hashlen` big-endian into the last two of
-  92 bytes, matching the App. A example (0x02 at offset 90, 0x00 at 91).
-- **LDRH routing** (`C_HASH:530`) triggers on `|M| < 1472` as §1.2.5 mandates,
-  with counters `[LaneID||1]` and `[LaneID||2]` and CTR-Perm (never CTR-Func),
-  matching Alg. 2 and the App. A note.
-- **LDXOF** (`C_HASH_LDXOF:422-475`) matches App. B Alg. 4 including the
-  counter layout `[LaneID]8||[OutputByteLen]24||[0x00]8||[i]24` from Table 1.
+- **4 位 S 盒** `SBOX[16]` 与表 3 完全一致。
+- **全部 28 个轮常量** `RC_U32[]` 与表 4 完全一致，K 层将其注入第 0 行的前 8 个半字节，高半字节在前（`nib = (rc >> (28-4k)) & 0xF`），与 §1.3.2 一致。
+- **`M6x6`** 通过九次原地 `row_xor_row` 操作实现（`CryptHash_AlgorithmInstance.c:131-133`）。我进行了符号展开，六个输出方程均与式 (4) 完全一致。
+- **`COL_CONST = {0xC,0x9,0x0,0x8,0xB,0x2}`** = 0xC908B2，在 `M6x6` 之后、第二次 S 盒之前施加，与 §1.3.2 的 SPS 顺序一致。
+- **`M64`**：我输入了 64 个单位向量，构造实现中 4 轮 Lai-Massey 循环（`:148-164`，旋转量为 15/7/23/16，另将 `R` 右旋 1 个位置）的 64x64 GF(2) 矩阵，并与附录 D 给出的 64x64 矩阵逐项比较。**全部 4096 项均一致**（转置矩阵不一致，因此方向也正确）。该矩阵在 GF(2) 上满秩 64，行/列重量属于 {21,29}；一次短暂随机搜索找到了输入/输出半字节重量之和为 18 的一对，与规范声称的差分分支数 18 一致。
+- **轮数为 28**，没有减少（`C_Engine1536_Perm28_plain:183`），轮内顺序为 `S-Layer -> M-Layer -> K-Layer`，与算法 3 一致。
+- **模式参数**（`make_variant:234-254`）与表 5 完全一致：512 -> `h=736`、CTR-Perm、通道 `0x01/0x02/0x03`；1024 -> `h=1472`、CTR-Func、通道 `0x81/0x82/0x83`。
+- **`b/w/n` 常量** `1536/64/1472/736` 与 §1.4 一致。
+- **初始化**（`:535-546`）计算 `P(IV||0^736)`，随后将 `IV` 异或到*右*半部，与算法 1 第 1 行一致。
+- **VIL 循环**（`:551-566`）与算法 1 第 4-6 行一致，计数器 `i` 从 1 开始，初始化调用使用 `i = 0`。
+- **填充**（`pad_message:482-511`）使用 `M||1||0*` 将消息补至 736 位的倍数，对末尾不完整字节施加掩码，并将 1 位放在 `0x80 >> (|M| mod 8)` 位置，与 §1.2.2 和附录 A 的示例一致。
+- **计数器序列化**（`make_CTR_bytes:259-265`）为大端，LaneID 位于最高有效字节，与 §1.2.4 / 附录 A 一致。
+- **IV**（`build_IV:224-228`）将 `hashlen` 以大端写入 92 字节中的最后两个字节，与附录 A 示例一致（偏移 90 为 0x02，91 为 0x00）。
+- **LDRH 路由**（`C_HASH:530`）按 §1.2.5 要求在 `|M| < 1472` 时触发，使用计数器 `[LaneID||1]` 和 `[LaneID||2]` 以及 CTR-Perm（从不使用 CTR-Func），与算法 2 和附录 A 注释一致。
+- **LDXOF**（`C_HASH_LDXOF:422-475`）与附录 B 算法 4 一致，包括表 1 中的计数器布局 `[LaneID]8||[OutputByteLen]24||[0x00]8||[i]24`。
 
-Discrepancies / observations:
+差异/观察：
 
-- **(c) presentational, not a deviation — `M64` is realised as a network, not a
-  matrix.** The spec's Alg. 3 line 13 says "the matrix `M64` is a 64 x 64
-  binary matrix" and App. D prints it; the implementation instead runs the
-  4-round Lai-Massey network that generates it. I verified the two are the same
-  linear map, so this is a deliberate equivalent optimisation. Note that App. D
-  says the matrix is "provided below in hexadecimal row format, with each
-  16-bit hex value representing four consecutive GF(2^4) elements", but what is
-  actually printed is a 0/1 matrix — a **spec text/figure inconsistency**, not
-  an implementation one.
-- **(b) dead/misleading constant.** `CH_LANE_INJECT` (0x01) and `CH_LANE_GEN`
-  (0x03) are defined at `:200-201` but never used; `CH_LANE_GEN` is set to
-  `0x03`, which is the LDRH lane, not the FIL lane `0x02`. The live code path
-  (`make_variant`) uses the correct `0x02`/`0x82`, so the KATs are unaffected,
-  but anyone reusing the macro would silently collide the FIL and LDRH lanes
-  and destroy the domain separation the whole security argument rests on.
-  Worth flagging to the submitters.
-- **(b) robustness.** `pad_message()` `calloc`s the entire padded message
-  (`l * 92` bytes) and never checks for `NULL`; the caller dereferences it
-  immediately. A long message therefore turns an allocation failure into a
-  crash, and the whole message must be buffered even though the mode is
-  streamable. Not a spec deviation.
-- **(b) unenforced spec bound.** §1.1 limits messages to `|M| < n * 2^(w-8) =
-  1472 * 2^56` bits so the 56-bit VIL round index cannot wrap; the code does
-  not check this. Unreachable in practice (~2^66 bits).
-- **(b) exported symbol.** `C_HASH_LDXOF` is non-static and is therefore
-  exported from the built shared library, but it is not declared in
-  `CryptHash_AlgorithmInstance.h`. Harmless; noted only because it is not part
-  of the ICCS API.
-- **Not verified:** I did not independently check the claimed branch number of
-  18 exhaustively (only an upper bound of 18 via random search, plus the
-  trivial bounds 22 from the minimum row/column weights of `M64` and its
-  inverse), did not check the indifferentiability proofs in App. C, and ran no
-  differential/algebraic analysis of C-Engine. The KAT check for both instances
-  passes in the build (`hash-03/security_findings.md`), which only shows the C
-  code is self-consistent with the shipped vectors.
-- **No deviation found** in round count, padding rule, rate/capacity split,
-  lane identifiers, IV, or digest truncation. On the dimensions this review was
-  asked to probe, hash-03 is the most faithful of the four hash candidates
-  examined.
+- **(c) 表示方式差异，并非偏离规范：`M64` 实现为网络而非矩阵。** 规范算法 3 第 13 行称“矩阵 `M64` 是 64 x 64 二进制矩阵”，附录 D 给出了该矩阵；实现则运行生成该矩阵的 4 轮 Lai-Massey 网络。我验证了两者是相同的线性映射，因此这是有意采用的等价优化。注意，附录 D 称矩阵“以下以十六进制行格式给出，每个 16 位十六进制值表示四个连续的 GF(2^4) 元素”，但实际给出的是 0/1 矩阵，这是**规范文字与图表不一致**，而非实现不一致。
+- **(b) 未使用/误导性常量。** `CH_LANE_INJECT`（0x01）和 `CH_LANE_GEN`（0x03）在 `:200-201` 定义，但从未使用；`CH_LANE_GEN` 被设为 `0x03`，这是 LDRH 通道，而非 FIL 通道 `0x02`。实际代码路径（`make_variant`）使用正确的 `0x02`/`0x82`，因此 KAT 不受影响；但复用该宏会使 FIL 与 LDRH 通道无声地发生冲突，破坏整个安全性论证所依赖的域分离。值得向提交者指出。
+- **(b) 健壮性。** `pad_message()` 使用 `calloc` 分配整个填充消息（`l * 92` 字节），从不检查 `NULL`；调用者立即解引用该指针。因此，长消息导致分配失败时会崩溃，而且尽管该模式支持流式处理，仍必须缓存整条消息。这并非规范偏离。
+- **(b) 未强制执行规范上界。** §1.1 将消息限制为 `|M| < n * 2^(w-8) =
+  1472 * 2^56` 位，防止 56 位 VIL 轮索引回绕；代码不检查此限制。实际中不可达到（~2^66 位）。
+- **(b) 导出符号。** `C_HASH_LDXOF` 不是 static，因此从构建的共享库导出，但未在 `CryptHash_AlgorithmInstance.h` 中声明。无害；仅因其不属于 ICCS API 而记录。
+- **未验证：** 我没有穷举独立验证声称的分支数 18（仅通过随机搜索获得上界 18，另根据 `M64` 及其逆矩阵的最小行/列重量得到平凡上界 22），没有检查附录 C 的不可区分性证明，也未对 C-Engine 进行差分/代数分析。构建中两个实例的 KAT 检查均通过（`hash-03/security_findings.md`），这仅表明 C 代码与附带向量自洽。
+- 在轮数、填充规则、速率/容量划分、通道标识、IV 和摘要截断方面**未发现偏离**。就本次审查要求探查的维度而言，hash-03 是所检查的四个哈希候选中最忠实于规范的一个。

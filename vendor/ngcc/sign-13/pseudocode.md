@@ -1,34 +1,28 @@
-# sign-13 GreatWall — algorithm summary
+# sign-13 GreatWall：算法概要
 
-VOLE-in-the-Head (VOLEitH) signature: a Fiat–Shamir-compiled NIZKPoK of a preimage
-of a public value under **Pylon**, a dedicated one-way function over F_{2^n}
-(inverse-Mersenne S-boxes + dense linearized-polynomial linear layers, nested
-feed-forward). Security rests only on preimage resistance of Pylon plus soundness
-of the VOLEitH/QuickSilver proof system (no structured algebraic assumption);
-EUF-CMA in the ROM/QROM. Construction and code are FAEST-derived
-(faest-one-tree, single interleaved GGM tree + grinding).
+[English](pseudocode-en.md)
 
-Specification: `sign-13-spec.pdf` (63 pages, English), §2.2 (Pylon), §2.3
-(scheme), Algorithms 1–19. Extra: `Algorithm specifications/Clarification4GreatWall.pdf`.
-The `中文资料/` directory contains only signed admin/IP forms, not the spec.
+VOLE-in-the-Head (VOLEitH) 签名：通过 Fiat–Shamir 编译得到的 NIZKPoK，证明知道公开值在 **Pylon** 下的原像。Pylon 是定义在 F_{2^n} 上的专用单向函数，采用逆梅森 S 盒、稠密线性化多项式线性层和嵌套前馈结构。安全性仅依赖 Pylon 的原像抗性以及 VOLEitH/QuickSilver 证明系统的可靠性（无结构化代数假设）；在 ROM/QROM 中满足 EUF-CMA。构造和代码源自 FAEST（faest-one-tree，单棵交错 GGM 树加搜索）。
 
-## Parameters
+规范：`sign-13-spec.pdf`（63 页，英文），§2.2（Pylon）、§2.3（方案）、算法 1–19。补充：`Algorithm specifications/Clarification4GreatWall.pdf`。`中文资料/` 目录仅包含已签署的行政/IP 表单，不含规范。
 
-Pylon (spec Table 2) — one parameter set per variant, shared by the S and F profiles:
+## 参数
 
-| parameter | GW-128 | GW-192 | GW-256 | GW-512 | meaning |
+Pylon（规范表 2）：每个变体对应一组参数，S 和 F 配置共用：
+
+| 参数 | GW-128 | GW-192 | GW-256 | GW-512 | 含义 |
 |---|---|---|---|---|---|
-| λ | 128 | 192 | 256 | 512 | security parameter |
-| n | 137 | 197 | 263 | 521 | field degree, F_{2^n} |
-| (e1,e2) | (70,75) | (94,105) | (129,136) | (248,273) | S-box exponents, S(x)=x^{(2^e−1)^{−1}} |
-| f(X) | X^137+X^21+1 | X^197+X^21+X^2+X+1 | X^263+X^93+1 | X^521+X^32+1 | irreducible poly |
-| r | 2 | 2 | 2 | 2 | Pylon rounds (2 S-boxes) |
-| ℓ = witness bits | 288 | 400 | 528 | 1056 | w=(pt,x1), each ⌈n/8⌉ bytes |
-| NGCC level (spec Table 3) | 1 | 1 | 3 | 5 | superseded by the clarification: — / 1 / 2 / 3 |
+| λ | 128 | 192 | 256 | 512 | 安全参数 |
+| n | 137 | 197 | 263 | 521 | 域次数，F_{2^n} |
+| (e1,e2) | (70,75) | (94,105) | (129,136) | (248,273) | S 盒指数，S(x)=x^{(2^e−1)^{−1}} |
+| f(X) | X^137+X^21+1 | X^197+X^21+X^2+X+1 | X^263+X^93+1 | X^521+X^32+1 | 不可约多项式 |
+| r | 2 | 2 | 2 | 2 | Pylon 轮数（2 个 S 盒） |
+| ℓ = 见证位数 | 288 | 400 | 528 | 1056 | w=(pt,x1)，各占 ⌈n/8⌉ 字节 |
+| NGCC 等级（规范表 3） | 1 | 1 | 3 | 5 | 已由澄清文件替代：— / 1 / 2 / 3 |
 
-VOLEitH profiles (spec Table 10; k0,k1,τ0 derived from Alg. 18 with n_ch = λ − w_grind):
+VOLEitH 配置（规范表 10；k0,k1,τ0 由算法 18 按 n_ch = λ − w_grind 推导）：
 
-| instance | τ | w_grind | T_open | k0 | k1 | τ0 | ℓ̂ = ℓ+2λ+B bits |
+| 实例 | τ | w_grind | T_open | k0 | k1 | τ0 | ℓ̂ = ℓ+2λ+B 位 |
 |---|---|---|---|---|---|---|---|
 | 128s | 11 | 7 | 100 | 11 | 11 | 0 | 560 |
 | 128f | 16 | 8 | 108 | 8 | 7 | 8 | 560 |
@@ -39,32 +33,26 @@ VOLEitH profiles (spec Table 10; k0,k1,τ0 derived from Alg. 18 with n_ch = λ �
 | 512s | 44 | 0 | 512 | 12 | 11 | 28 | 2096 |
 | 512f | 64 | 0 | 512 | 8 | 8 | 0 | 2096 |
 
-B = 16 (VOLE-consistency hash is λ+B bits). PRG = AES-λ-CTR (§2.3.4); for λ = 512
-the code has no AES and instead computes SHAKE256(K ‖ (iv ⊕ ctr) ‖ 0x00)
-(`GreatWall512s/prgs.h:6-54`, `hash.h:95-130`), which §2.3.4 does not mention.
-H0,H1,H2^j,H3 = SHAKE128 (λ=128) / SHAKE256 (otherwise) with a 1-byte domain
-separator (§2.3.4).
+B = 16（VOLE 一致性哈希为 λ+B 位）。PRG = AES-λ-CTR（§2.3.4）；λ = 512 时，代码不使用 AES，而是计算 SHAKE256(K ‖ (iv ⊕ ctr) ‖ 0x00)（`GreatWall512s/prgs.h:6-54`、`hash.h:95-130`），§2.3.4 未提及此情况。H0,H1,H2^j,H3 = SHAKE128（λ=128）/ SHAKE256（其他情况），使用 1 字节域分隔符（§2.3.4）。
 
-Sizes (bytes). The spec gives no closed-form size formula, only Table 10; the
-"spec" columns are Table 10 (pk, sig) and Alg. 1 (`sk := pt`, i.e. ⌈n/8⌉ bytes).
+大小（字节）。规范未给出闭式大小公式，仅列出表 10；“规范”列来自表 10（pk、sig）和算法 1（`sk := pt`，即 ⌈n/8⌉ 字节）。
 
-| instance | pk spec | pk impl | sk spec | sk impl | sig spec | sig impl | match |
+| 实例 | pk 规范 | pk 实现 | sk 规范 | sk 实现 | 签名规范 | 签名实现 | 一致 |
 |---|---|---|---|---|---|---|---|
-| 128s | 36 | 36 | 18 | 36 | 2758 | 2758 | pk/sig yes, **sk no** |
-| 128f | 36 | 36 | 18 | 36 | 3396 | 3396 | pk/sig yes, **sk no** |
-| 192s | 50 | 50 | 25 | 50 | 6804 | 6804 | pk/sig yes, **sk no** |
-| 192f | 50 | 50 | 25 | 50 | 8012 | 8012 | pk/sig yes, **sk no** |
-| 256s | 66 | 66 | 33 | 66 | 12236 | 12236 | pk/sig yes, **sk no** |
-| 256f | 66 | 66 | 33 | 66 | 14260 | 14260 | pk/sig yes, **sk no** |
-| 512s | 132 | 132 | 66 | 132 | 50012 | 50012 | pk/sig yes, **sk no** |
-| 512f | 132 | 132 | 66 | 132 | 57812 | 57812 | pk/sig yes, **sk no** |
+| 128s | 36 | 36 | 18 | 36 | 2758 | 2758 | pk/sig 一致，**sk 不一致** |
+| 128f | 36 | 36 | 18 | 36 | 3396 | 3396 | pk/sig 一致，**sk 不一致** |
+| 192s | 50 | 50 | 25 | 50 | 6804 | 6804 | pk/sig 一致，**sk 不一致** |
+| 192f | 50 | 50 | 25 | 50 | 8012 | 8012 | pk/sig 一致，**sk 不一致** |
+| 256s | 66 | 66 | 33 | 66 | 12236 | 12236 | pk/sig 一致，**sk 不一致** |
+| 256f | 66 | 66 | 33 | 66 | 14260 | 14260 | pk/sig 一致，**sk 不一致** |
+| 512s | 132 | 132 | 66 | 132 | 50012 | 50012 | pk/sig 一致，**sk 不一致** |
+| 512f | 132 | 132 | 66 | 132 | 57812 | 57812 | pk/sig 一致，**sk 不一致** |
 
-pk = ct‖iv_owf = 2·⌈n/8⌉ (18,25,33,66 → 36,50,66,132), matching Table 10 exactly.
-The implementation's sk = pt‖iv_owf is twice the spec's `sk := pt`; see below.
+pk = ct‖iv_owf = 2·⌈n/8⌉（18,25,33,66 → 36,50,66,132），与表 10 完全一致。实现中的 sk = pt‖iv_owf 是规范 `sk := pt` 的两倍；详见下文。
 
-## Pseudocode
+## 伪代码
 
-### KeyGen (spec Alg. 1, Pylon in Eq. (2) / §2.2)
+### KeyGen（规范算法 1，Pylon 见式 (2) / §2.2）
 
 ```
 repeat
@@ -78,7 +66,7 @@ until <a1,x1> != 0 and <a2,x2> != 0                  # non-degeneracy for the do
 return pk := (iv_owf, ct), sk := pt
 ```
 
-### Sign (spec Alg. 2, with Alg. 3–11)
+### Sign（规范算法 2，结合算法 3–11）
 
 ```
  1 ctr := 0; rho <-$ {0,1}^lambda
@@ -106,13 +94,9 @@ return pk := (iv_owf, ct), sk := pt
 23 return sigma := (c_1..c_{tau-1}, u~, d, a~, decom_I, chall3, iv_vole, ctr)
 ```
 
-`ZK.OWFProve` (Alg. 7–11): LinearTransform (Alg. 8) recomputes the wire values
-s1 = M1·pt⊕g1, y1 = x1, z1 = y1^{2^{e1}}, s2 = M2·(y1⊕pt)⊕iv_owf,
-y2 = M3^{-1}(ct⊕s2⊕g2⊕pt), z2 = y2^{2^{e2}}; two MulCstrnts (Alg. 9, s_j·y_j = z_j
-reduced mod f(X) — this is the inverse-Mersenne relation) and two DotCstrnts
-(Alg. 10, <a_i^dot, x_i> ≠ 0) give (a0,a1), compressed by ZKHash (Alg. 11).
+`ZK.OWFProve`（算法 7–11）：LinearTransform（算法 8）重新计算线路值 s1 = M1·pt⊕g1, y1 = x1, z1 = y1^{2^{e1}}, s2 = M2·(y1⊕pt)⊕iv_owf, y2 = M3^{-1}(ct⊕s2⊕g2⊕pt), z2 = y2^{2^{e2}}；两次 MulCstrnts（算法 9，s_j·y_j = z_j 模 f(X) 约减，即逆梅森关系）和两次 DotCstrnts（算法 10，<a_i^dot, x_i> ≠ 0）产生 (a0,a1)，再由 ZKHash（算法 11）压缩。
 
-### Verify (spec Alg. 13, with Alg. 14–15)
+### Verify（规范算法 13，结合算法 14–15）
 
 ```
  1 parse sigma; (iv_owf,ct) <- pk; mu := H1(ct||m)
@@ -128,56 +112,25 @@ reduced mod f(X) — this is the inverse-Mersenne relation) and two DotCstrnts
 11 accept iff H2^3(chall2 || a~ || b~ || ctr ; lambda) == chall3
 ```
 
-Signature layout (derived from Alg. 2 l.32; the spec states no formula):
-`(τ−1)·ℓ̂/8 + (λ+B)/8 + ℓ/8 + λ/8 + (2τ+T_open)·λ/8 + λ/8 + 16 + 4` bytes.
-This reproduces all eight OBSERVED sizes exactly (checked numerically).
+签名布局（由算法 2 第 32 行推导，规范未声明公式）：`(τ−1)·ℓ̂/8 + (λ+B)/8 + ℓ/8 + λ/8 + (2τ+T_open)·λ/8 + λ/8 + 16 + 4` 字节。该式精确复现全部八种实测大小（已进行数值核验）。
 
-## Implementation vs specification
+## 实现与规范对照
 
-Checked (reference implementation, `src/GreatWall*` → `Implementations/Reference_Implementation`):
-`api.c`/`faest.c` (KeyGen/Sign/Verify skeleton, key packing), `vole_commit.c`,
-`vector_com.c` (BAVC/GGM + grinding), `vole_check.c`, `quicksilver.c`,
-`owf_proof.c` (Pylon relation), `greatwall-<lvl>-matrix.c` (constants),
-`faest.h`/`config.h`/`owf_proof.h`/`vole_params.h` (sizes).
+已检查（参考实现，`src/GreatWall*` → `Implementations/Reference_Implementation`）：`api.c`/`faest.c`（KeyGen/Sign/Verify 骨架、密钥打包）、`vole_commit.c`、`vector_com.c`（BAVC/GGM 与搜索）、`vole_check.c`、`quicksilver.c`、`owf_proof.c`（Pylon 关系）、`greatwall-<lvl>-matrix.c`（常量）、`faest.h`/`config.h`/`owf_proof.h`/`vole_params.h`（大小）。
 
-Agreements (sampling: 6 constants per instance × all 8 instances):
-- `config.h` `BITS_PER_WITNESS` / `ZERO_BITS_IN_CHALLENGE_3` /
-  `BATCH_VECTOR_OPENING_SEEDS_TRESHOLD` equal spec Table 10's (τ, w_grind, T_open)
-  for **all eight** instances; also encoded in `CRYPTO_ALGNAME`
-  (e.g. `sec128_gwccs_11_7_100`).
-- `faest.h:13-21` `GREATWALL_SECRET_KEY_BITS` = 137/197/263/521 = spec Table 2's n.
-- `greatwall.h` matrix/constant symbols carry exactly Table 2's exponents:
-  `pow_mat_137_70/75`, `197_94/105`, `263_129/136`, `521_248/273`.
-- `owf_proof.c:222-227` reduces with X^137 = X^21 + 1 — spec Table 2's f(X) for n=137.
-- `owf_proof.c:531-662` implements Alg. 8 (M1, M2, M3^{-1}, Frobenius powers) plus
-  2 MulCstrnts + 2 DotCstrnts with α_i = SHAKE(iv_owf‖i) — matches Alg. 7 l.7-12.
-- `FAEST_SIGNATURE_BYTES` (`faest.h:35`) expands to the layout above and to the
-  observed sizes for all eight instances; no signature-size discrepancy.
+一致项（抽查：每个实例 6 个常量 × 全部 8 个实例）：
+- `config.h` 中的 `BITS_PER_WITNESS` / `ZERO_BITS_IN_CHALLENGE_3` / `BATCH_VECTOR_OPENING_SEEDS_TRESHOLD` 在**全部八个**实例中均等于规范表 10 的 (τ, w_grind, T_open)；这些值也编码在 `CRYPTO_ALGNAME` 中（例如 `sec128_gwccs_11_7_100`）。
+- `faest.h:13-21` 的 `GREATWALL_SECRET_KEY_BITS` = 137/197/263/521 = 规范表 2 的 n。
+- `greatwall.h` 的矩阵/常量符号准确包含表 2 的指数：`pow_mat_137_70/75`、`197_94/105`、`263_129/136`、`521_248/273`。
+- `owf_proof.c:222-227` 使用 X^137 = X^21 + 1 约减，与规范表 2 中 n=137 时的 f(X) 一致。
+- `owf_proof.c:531-662` 实现算法 8（M1、M2、M3^{-1}、Frobenius 幂），以及 2 次 MulCstrnts + 2 次 DotCstrnts，其中 α_i = SHAKE(iv_owf‖i)，与算法 7 第 7-12 行一致。
+- `FAEST_SIGNATURE_BYTES`（`faest.h:35`）展开后对应上述布局，且全部八个实例均与实测大小一致；签名大小不存在偏差。
 
-Discrepancies:
-1. **(a) Secret-key size.** Spec Alg. 1 sets `sk := pt` (⌈n/8⌉ = 18/25/33/66 bytes);
-   the implementation stores `pt‖iv_owf` (`faest.c:57-79`, `GREATWALL_SECRET_KEY_BYTES`
-   in `faest.h:26`) = 36/50/66/132 bytes, i.e. exactly 2× the spec value.
-   Functionally necessary for the NIST `crypto_sign(…, sk)` API (iv_owf is needed to
-   sign and is not otherwise recoverable), but the spec never says so and gives no
-   sk size in Table 10. Spec text should be corrected.
-2. **(b) μ binds the whole public key.** Spec Alg. 2 l.5 / Alg. 13 l.3 write
-   μ = H1(ct‖m); `faest.c:352` hashes the full packed pk = ct‖iv_owf. Harmless
-   (iv_owf is bound anyway through the OWF constraints) but a notation/spec gap.
-3. **(b) Undocumented outer restart counter.** `faest.c:369-379` feeds an 8-byte
-   `attempt_num` into H3 alongside sk‖μ‖ρ; spec Alg. 2 l.6 has only H3(pt‖μ‖ρ).
-   This is the outer re-randomisation loop (`faest.c:525-531`) when the inner
-   grinding loop exhausts its 32-bit counter; the spec does not describe it.
-4. **(b) k0/k1 definition inconsistent inside the spec.** §2.3 ("Small-field
-   instantiations") defines k0 = ⌈λ/τ⌉, k1 = ⌊λ/τ⌋, τ0 = λ mod τ, but Alg. 18
-   (ChalDec) uses n_ch = λ − w_grind. Alg. 14 l.9 (`pos != λ − w_grind`) and the
-   implementation follow Alg. 18; the §2.3 text is wrong whenever w_grind > 0.
-5. **(b) Security-level table.** Spec Table 3 maps 128→L1, 192→L1, 256→L3, 512→L5;
-   `Clarification4GreatWall.pdf` remaps to 192→L1, 256→L2, 512→L3 with 128 an
-   "additional variant". The two documents disagree; the clarification is newer.
+差异：
+1. **(a) 私钥大小。** 规范算法 1 设置 `sk := pt`（⌈n/8⌉ = 18/25/33/66 字节）；实现保存 `pt‖iv_owf`（`faest.c:57-79`，`faest.h:26` 中的 `GREATWALL_SECRET_KEY_BYTES`）= 36/50/66/132 字节，恰好是规范值的 2×。对 NIST `crypto_sign(…, sk)` API 而言，功能上确实需要如此（签名需要 iv_owf，且无法通过其他方式恢复），但规范从未说明，表 10 也未给出 sk 大小。应修正规范文本。
+2. **(b) μ 绑定整个公钥。** 规范算法 2 第 5 行 / 算法 13 第 3 行写作 μ = H1(ct‖m)；`faest.c:352` 对完整打包公钥 pk = ct‖iv_owf 求哈希。此差异无害（OWF 约束本就绑定 iv_owf），但属于记号/规范缺口。
+3. **(b) 未记录的外层重启计数器。** `faest.c:369-379` 将 8 字节 `attempt_num` 与 sk‖μ‖ρ 一起输入 H3；规范算法 2 第 6 行只有 H3(pt‖μ‖ρ)。这是内部搜索耗尽 32 位计数器后触发的外层重新随机化循环（`faest.c:525-531`）；规范未描述该机制。
+4. **(b) 规范内部 k0/k1 定义不一致。** §2.3（“小域实例化”）定义 k0 = ⌈λ/τ⌉, k1 = ⌊λ/τ⌋, τ0 = λ mod τ，但算法 18（ChalDec）使用 n_ch = λ − w_grind。算法 14 第 9 行（`pos != λ − w_grind`）和实现遵循算法 18；当 w_grind > 0 时，§2.3 的文本有误。
+5. **(b) 安全等级表。** 规范表 3 映射为 128→L1, 192→L1, 256→L3, 512→L5；`Clarification4GreatWall.pdf` 改为 192→L1, 256→L2, 512→L3，并将 128 视为“附加变体”。两份文件不一致；澄清文件更新。
 
-Not verified (time-boxed): the round constants / matrices in
-`greatwall-<lvl>-matrix.c` were not regenerated from SHAKE256("GreatWall-N") as
-§2.2 prescribes, and the density/permutation rejection conditions on L and L^{-1}
-were not re-checked. Constant-time behaviour and the KAT vectors are outside this
-file's scope (KATs: 8/8 PASS per `security_findings.md`).
+未验证（受时间限制）：未按 §2.2 要求从 SHAKE256("GreatWall-N") 重新生成 `greatwall-<lvl>-matrix.c` 中的轮常量/矩阵，也未重新检查 L 和 L^{-1} 的密度/置换拒绝条件。常数时间行为与 KAT 向量不在本文范围内（KAT：据 `security_findings.md`，8/8 通过）。

@@ -1,35 +1,37 @@
-No: the three Critical findings are repaired by one statement in the challenge sampler, a longer message representative that is hashed and never sent, and 64-bit length arithmetic, and none of these changes a public key or a signature or adds 1% to signing or verification.
+# sign-01 修复成本
 
-Impact: none
-Scope: Function (small), specification and code
-Assessed: 2026-11-24
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：三项严重问题分别可通过挑战采样器中的一条语句、加长仅用于哈希而不发送的消息代表值，以及 64 位长度运算修复；这些改动均不改变公钥或签名，也不会使签名或验证开销增加 1%。
 
-- sign-01-5: The challenge sampler collapses independent signs to one effective bit (Implementation, Confirmed)
-- sign-01-8: Short message representatives cap Aigis-Sig+ II and III below their claimed levels (Design, Confirmed)
-- sign-01-9: 32-bit message-length arithmetic gives long-message forgeries (Implementation, Confirmed)
+影响：无。范围：函数（小），规范与代码。评估日期：2026-11-24。
 
-## Remediation
+## 纳入评估的攻击
 
-- **sign-01-5.** Make the `PARAM_C <= 64` sampler follow Algorithm 24, which uses a separate sign bit for each nonzero coefficient (line 17, physical p. 29): `signs = 0` becomes a one-bit shift (`polyvec.c:99` in the reference and AArch64 trees, `sample.c:991` in AVX2, `sample.c:885` in NEON). The team's v1.0.1 update lists a fix of this sign handling for sets I and II in its reference, AVX2 and ARM code (item 3, as reported and not evaluated). Scope: Single line, code. Impact: none. The faulty branch already draws the same XOF output and runs the same loop, and the sparse multiplications already handle both signs by a table offset (`pspm.c:31–37`), so no specified work was skipped. The rejection bounds β1 = τη1 and β2 = τη2 (Table 1) are worst-case in the signs, so the two main rejection tests of Algorithm 30 do not depend on the sign pattern. The remaining tests, which the specification puts under 2% of repetitions (physical p. 17), involve c·t0 and were not recomputed.
-- **sign-01-8.** Lengthen the message representative as the team proposes: CRH output and κ2 go from 48 to 64 bytes for PARAMS II and from 96 to 128 bytes for PARAMS III in Table 3, and `CRHBYTES` follows at `params.h:43,67`. This puts the finding's generic collision bound at 2^256 and 2^512. XOF-256 has capacity 512 and XOF-512 has capacity 1024 (§5.2, physical p. 21), so the functions stay and only the lengths change. Scope: Single line, specification and code. Impact: none. µ and tr are hashed and tr is stored in the secret key; neither is part of the public key or the signature, and the size formulas of both contain κ1 only. The secret key grows by 16 bytes (4976 to 4992) and 32 bytes (8800 to 8832), and its encoding changes. With the SHA-3 instantiation of Table 3 the hashing work is unchanged for PARAMS II and grows by one Keccak permutation per signing attempt and per verification for PARAMS III, under 1% of the permutations counted below. In the submitted contest-primitive build the calls stay the same and the added bytes are 0.85% (PARAMS II) and 1.02% (PARAMS III) of the bytes hashed or squeezed per signature; the NTT and product arithmetic beside them is unchanged, which keeps PARAMS III signing under 1% (judgment, see Evidence). The proposal's own sizes and timings are not on record.
-- **sign-01-9.** Carry the lengths in 64 bits and check the hash status. `kdf128/256/512` take `int` lengths and form the bit length in `int` (`hashkdf.c:8–45`), the reference copy loops index the message with `int i` (`sign.c:95,170`), the AVX2 and NEON entry points take `int32_t mlen`, and the status of `pseudoXOF` is dropped. `pseudoXOF` itself takes 64-bit lengths (`auxfunc.h:44`), so the wrappers and their callers are what changes. The specification is sound here (µ = CRH(tr ∥ M) with M ∈ B*, Algorithm 30 line 3), and the USE_SHA3 build is not affected. Scope: Function, code. Impact: none: for every message short enough not to overflow (CRHBYTES + |M| < 2^28) the corrected code hashes exactly the bytes that the submitted code hashes. The report records no proposed fix for this finding. The v1.0.1 update, recorded under sign-01-3, lists added message-length checks (item 4); it predates this finding, and its code was not read.
+- sign-01-5：挑战采样器将独立符号压缩为一个有效比特（实现，已确认）
+- sign-01-8：过短的消息代表值使 Aigis-Sig+ II 和 III 低于其宣称的安全等级（设计，已确认）
+- sign-01-9：32 位消息长度运算导致长消息伪造（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline sizes, Table 2 (physical p. 18): |pk| 928, 1824, 4672 and |σ| 2015, 4533, 9134 bytes. Parameters from Table 1 (physical p. 18) and Table 3 (physical p. 22).
-- Public-key control, κ1 + kn(22−d)/8 (Algorithm 29, physical p. 32): 32 + 2·512·7/8 = 928; 32 + 4·512·7/8 = 1824; 64 + 8·512·9/8 = 4672.
-- Signature control, z bytes + κ1 + largest hint (Algorithm 30, physical p. 33, with the widths of `params.h:89,97,100`): 2·512·15/8 + 32 + 63 = 2015; 4·512·17/8 + 32 + 149 = 4533; 7·512·20/8 + 64 + 110 = 9134. Neither formula contains κ2.
-- Secret key, 2κ1 + κ2 + (2nℓ + kn·bitlen(2η2) + knd)/8 (Algorithm 29): II 64 + 48 + 4864 = 4976, with κ2 = 64 it is 4992 (+0.3%); III 128 + 96 + 8576 = 8800, with κ2 = 128 it is 8832 (+0.4%).
-- Hash inputs that carry µ or tr (`sign.c:61,98,173–174`, `polyvec.c:35–45,104–116,199–213`), counted in the next three items with the Table 3 functions (rates 136 bytes for XOF-256 and SHA3-256, 72 bytes for XOF-512 and SHA3-512, `fips202.h:7–12`).
-- PARAMS II: ExpandMask input 32 + 48 + 2 = 82 bytes becomes 98, one block either way. H input 48 + 4·192 = 816 bytes becomes 832, 7 blocks either way. CRH output 48 or 64 bytes, one block.
-- PARAMS III: ExpandMask input 64 + 96 + 2 = 162 bytes becomes 194, 3 blocks either way. H input 96 + 8·128 = 1120 bytes (16 blocks) becomes 1152 (17 blocks). CRH output 96 or 128 bytes, 2 blocks.
-- Both sets: CRH(tr ∥ M) absorbs 16 or 32 more bytes, which is at most one more block and only at some message lengths.
-- Work beside it at PARAMS III: ExpandA squeezes at least 9 SHAKE128 blocks for each of 8·7 polynomials (`poly.c:387–398`), 504 permutations per signature or verification. One signing attempt spends 7·20 = 140 permutations in ExpandMask (1280 output bytes per polynomial) and 16 in H; Table 2 gives 5.71 attempts. One added permutation is under 0.7% of an attempt's hashing and under 0.2% of a verification's.
-- Contest-primitive build (`USE_ICCS`, the submitted `lib/`). CRH, ExpandMask and, at PARAMS III, H are `pseudoXOF` or `pseudohash` (`hashkdf.c:8–75`); ExpandA and the challenge expansion draw from the ICCS DRBG in 32-byte blocks (`poly.c:356–381`, `polyvec.c:61–62,131–132`, `hashkdf.c:82–89`); H at PARAMS II is the contest SM3 (`hash256`). All of them stand in for the Table 3 functions, so they are counted by calls and by bytes in and out, for an empty message and the Table 2 attempts (5.16 and 5.71). The calls do not change.
-- PARAMS II: 96 (CRH) + 16 · (33 + 1408) (ExpandA) + 5.16 · [4 · (82 + 1088) (ExpandMask) + (816 + 32) (H) + (32 + 128) (challenge)] = 52,502.1 bytes; added 32 + 5.16 · (4 · 16 + 16) = 444.8 bytes, 0.847%. The contest SM3 of H then takes 14 compressions where it took 13; under this convention that is the 16 bytes counted.
-- PARAMS III: 192 + 56 · (65 + 1408) + 5.71 · [7 · (162 + 1280) + (1120 + 64) + (64 + 256)] = 148,904.6 bytes; added 64 + 5.71 · (7 · 32 + 32) = 1,525.8 bytes, 1.025% of the hashing. ExpandA is taken at its fixed 1408 bytes; its occasional extra 32-byte block would only lower the ratio.
-- Arithmetic beside it at PARAMS III, unchanged by the repair (`sign.c:102–139`, `ntt.c:16–57`, `pspm.c:20–83`): per attempt 7 forward NTTs of 2,304 Montgomery multiplications, 8 · 7 · 512 = 28,672 pointwise products and 8 inverse NTTs of 2,816, together 67,328, or 384,443 per signature; also 7 · 118 · 64 = 52,864 64-bit additions for c·s1 in every attempt and 8 · 118 · 512 = 483,328 32-bit additions for c·t0 in at least one attempt per signature.
-- Whole PARAMS III signing operation: with b the cost of one hashed byte and A that of the arithmetic, the increase reaches 1% only if 1,525.8 b ≥ 0.01 · (148,904.6 b + A), that is if A is worth less than 3,671 hashed bytes. With the Montgomery multiplications alone in A, one hashed byte would have to cost more than 384,443 / 3,671 = 104.7 of them. At the 72-byte rate of the specification's own XOF-512 that is about 7,540 Montgomery multiplications per Keccak-f[1600] call, which is 24 rounds of under 200 64-bit logical operations. The increase is therefore taken as under 1% (judgment); nothing was measured, and no cycle count per primitive was used.
-- Proposed fixes: the team's update linked from sign-01-5 in `report.md`, and the proposal recorded under sign-01-8. Neither was evaluated. No revised package was read, and nothing was built or measured.
+- **sign-01-5。** 使 `PARAM_C <= 64` 的采样器遵循算法 24，为每个非零系数使用独立符号比特（第 17 行，PDF 第 29 页）：将 `signs = 0` 改为移位一位（参考实现和 AArch64 目录中的 `polyvec.c:99`，AVX2 中的 `sample.c:991`，NEON 中的 `sample.c:885`）。团队的 v1.0.1 更新列出了参考、AVX2 和 ARM 代码中参数集 I 和 II 的符号处理修复（第 3 项，按其报告引用，未评估）。范围：单行代码。影响：无。错误分支已经提取相同的 XOF 输出并执行相同循环，稀疏乘法也已经通过表偏移处理两种符号（`pspm.c:31–37`），因此没有遗漏规范要求的工作。拒绝界 β1 = τη1 和 β2 = τη2（表 1）按符号的最坏情况设定，算法 30 的两个主要拒绝测试因此不依赖符号模式。其余测试涉及 c·t0，规范称其占重复次数不足 2%（PDF 第 17 页），此处未重新计算。
+- **sign-01-8。** 按团队提议加长消息代表值：表 3 中 PARAMS II 的 CRH 输出和 κ2 从 48 增至 64 字节，PARAMS III 从 96 增至 128 字节，`params.h:43,67` 的 `CRHBYTES` 同步调整。这将问题中的通用碰撞界提高至 2^256 和 2^512。XOF-256 的容量为 512，XOF-512 为 1024（§5.2，PDF 第 21 页），因此保留函数，仅修改长度。范围：单行，规范与代码。影响：无。µ 和 tr 参与哈希，tr 存储在私钥中；二者均不属于公钥或签名，两者的大小公式也仅包含 κ1。私钥分别增加 16 字节（4976 至 4992）和 32 字节（8800 至 8832），编码随之改变。使用表 3 的 SHA-3 实例时，PARAMS II 的哈希工作量不变；PARAMS III 每次签名尝试和验证增加一次 Keccak 置换，占下文统计置换次数不足 1%。提交的竞赛原语构建中调用次数不变，增加的字节占每个签名所哈希或挤出字节的 0.85%（PARAMS II）和 1.02%（PARAMS III）；其余 NTT 和乘积运算不变，因此判断 PARAMS III 签名增幅不足 1%（判断依据见证据）。提议本身的大小和耗时没有记录。
+- **sign-01-9。** 使用 64 位长度并检查哈希状态。`kdf128/256/512` 接受 `int` 长度并用 `int` 形成比特长度（`hashkdf.c:8–45`），参考实现的复制循环以 `int i` 索引消息（`sign.c:95,170`），AVX2 和 NEON 入口接受 `int32_t mlen`，且丢弃 `pseudoXOF` 状态。`pseudoXOF` 本身接受 64 位长度（`auxfunc.h:44`），因此修改包装函数及其调用方。规范在此处正确（µ = CRH(tr ∥ M)，M ∈ B*，算法 30 第 3 行），USE_SHA3 构建不受影响。范围：函数，代码。影响：无；对所有长度不足以溢出的消息（CRHBYTES + |M| < 2^28），修正后的代码与提交代码哈希完全相同的字节。报告未记录此问题的修复提议。sign-01-3 下记录的 v1.0.1 更新列出了新增消息长度检查（第 4 项）；该更新早于此问题，且未阅读其代码。
+
+## 证据
+
+- 基准大小，表 2（PDF 第 18 页）：|pk| 为 928、1824、4672，|σ| 为 2015、4533、9134 字节。参数来自表 1（PDF 第 18 页）和表 3（PDF 第 22 页）。
+- 公钥大小核算，κ1 + kn(22−d)/8（算法 29，PDF 第 32 页）：32 + 2·512·7/8 = 928；32 + 4·512·7/8 = 1824；64 + 8·512·9/8 = 4672。
+- 签名大小核算，z 的字节数 + κ1 + 最大提示（算法 30，PDF 第 33 页，使用 `params.h:89,97,100` 的位宽）：2·512·15/8 + 32 + 63 = 2015；4·512·17/8 + 32 + 149 = 4533；7·512·20/8 + 64 + 110 = 9134。两个公式均不含 κ2。
+- 私钥，2κ1 + κ2 + (2nℓ + kn·bitlen(2η2) + knd)/8（算法 29）：II 为 64 + 48 + 4864 = 4976，κ2 = 64 时为 4992（+0.3%）；III 为 128 + 96 + 8576 = 8800，κ2 = 128 时为 8832（+0.4%）。
+- 携带 µ 或 tr 的哈希输入（`sign.c:61,98,173–174`、`polyvec.c:35–45,104–116,199–213`），以下三项使用表 3 的函数统计（XOF-256 和 SHA3-256 的速率为 136 字节，XOF-512 和 SHA3-512 为 72 字节，`fips202.h:7–12`）。
+- PARAMS II：ExpandMask 输入从 32 + 48 + 2 = 82 字节增至 98，均为一个分组。H 输入从 48 + 4·192 = 816 字节增至 832，均为 7 个分组。CRH 输出为 48 或 64 字节，均为一个分组。
+- PARAMS III：ExpandMask 输入从 64 + 96 + 2 = 162 字节增至 194，均为 3 个分组。H 输入从 96 + 8·128 = 1120 字节（16 个分组）增至 1152（17 个分组）。CRH 输出为 96 或 128 字节，均为 2 个分组。
+- 两个参数集：CRH(tr ∥ M) 多吸收 16 或 32 字节，最多增加一个分组，且仅在部分消息长度下发生。
+- PARAMS III 的其他工作量：ExpandA 对 8·7 个多项式中的每一个至少挤出 9 个 SHAKE128 分组（`poly.c:387–398`），每个签名或验证共 504 次置换。每次签名尝试中，ExpandMask 使用 7·20 = 140 次置换（每个多项式输出 1280 字节），H 使用 16 次；表 2 给出 5.71 次尝试。新增一次置换占每次尝试哈希开销不足 0.7%，占每次验证不足 0.2%。
+- 竞赛原语构建（`USE_ICCS`，提交的 `lib/`）。CRH、ExpandMask 以及 PARAMS III 的 H 使用 `pseudoXOF` 或 `pseudohash`（`hashkdf.c:8–75`）；ExpandA 和挑战展开从 ICCS DRBG 提取 32 字节分组（`poly.c:356–381`、`polyvec.c:61–62,131–132`、`hashkdf.c:82–89`）；PARAMS II 的 H 为竞赛 SM3（`hash256`）。这些函数均替代表 3 中的函数，因此对空消息及表 2 的尝试次数（5.16 和 5.71），按调用次数和输入输出字节数统计。调用次数不变。
+- PARAMS II：96 (CRH) + 16 · (33 + 1408) (ExpandA) + 5.16 · [4 · (82 + 1088) (ExpandMask) + (816 + 32) (H) + (32 + 128)（挑战）= 52,502.1 字节；新增 32 + 5.16 · (4 · 16 + 16) = 444.8 字节，即 0.847%。H 中的竞赛 SM3 压缩次数随之从 13 增至 14；在此统计约定下，这对应所计的 16 字节。
+- PARAMS III：192 + 56 · (65 + 1408) + 5.71 · [7 · (162 + 1280) + (1120 + 64) + (64 + 256)] = 148,904.6 字节；新增 64 + 5.71 · (7 · 32 + 32) = 1,525.8 字节，占哈希量 1.025%。ExpandA 按固定 1408 字节计算；其偶尔增加的 32 字节分组只会降低该比例。
+- PARAMS III 的其他运算，修复前后不变（`sign.c:102–139`、`ntt.c:16–57`、`pspm.c:20–83`）：每次尝试有 7 次正向 NTT，各含 2,304 次 Montgomery 乘法，8 · 7 · 512 = 28,672 次逐点乘积，以及 8 次逆向 NTT，各含 2,816 次乘法，合计 67,328 次，每个签名为 384,443 次；此外，每次尝试为 c·s1 执行 7 · 118 · 64 = 52,864 次 64 位加法，每个签名至少有一次尝试为 c·t0 执行 8 · 118 · 512 = 483,328 次 32 位加法。
+- 完整 PARAMS III 签名操作：设 b 为哈希一个字节的成本，A 为运算成本，仅当 1,525.8 b ≥ 0.01 · (148,904.6 b + A)，即 A 的成本低于 3,671 个哈希字节时，增幅才达到 1%。即便 A 仅计 Montgomery 乘法，一个哈希字节的成本也必须超过 384,443 / 3,671 = 104.7 次此类乘法。按规范自身 XOF-512 的 72 字节速率，每次 Keccak-f[1600] 调用约需相当于 7,540 次 Montgomery 乘法，而该调用为 24 轮、每轮不足 200 次 64 位逻辑操作。因此判定增幅不足 1%（判断）；未进行测量，也未使用各原语的周期计数。
+- 修复提议：`report.md` 中 sign-01-5 链接的团队更新，以及 sign-01-8 下记录的提议。二者均未评估。未阅读修订包，也未构建或测量。

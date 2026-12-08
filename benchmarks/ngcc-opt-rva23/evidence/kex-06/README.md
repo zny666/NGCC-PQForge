@@ -1,5 +1,7 @@
 # MAMBA-NIKE（kex-06）RVA23 优化说明
 
+[English](README-en.md)
+
 本目录说明当前 RVA23 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-rva23/kex-06/implementation.json) 定义；单线程性能在 SpacemiT K3（RVA23U64 子集，VLEN=256）上采集。
 
 ## 优化方法

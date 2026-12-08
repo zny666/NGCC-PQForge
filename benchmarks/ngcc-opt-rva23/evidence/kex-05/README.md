@@ -1,5 +1,7 @@
 # LoomKEX（kex-05）RVA23 优化说明
 
+[English](README-en.md)
+
 本目录说明当前 RVA23 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-rva23/kex-05/implementation.json) 定义；单线程性能在 SpacemiT K3（RVA23U64 子集，VLEN=256）上采集。
 
 ## 优化方法
@@ -24,7 +26,7 @@
 
 ## 性能数据
 
-[最终性能表](../../COMPARISON.md)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms。
+[最终性能表](../../comparison.csv)与[最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms。
 
 
 逐参数 complete_protocol 均值收益（相对同平台参考基线）：

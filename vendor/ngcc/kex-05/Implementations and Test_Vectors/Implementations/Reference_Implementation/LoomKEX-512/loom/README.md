@@ -1,10 +1,12 @@
-# LOOM-AKE — LoomKEX-512
+# LOOM-AKE：LoomKEX-512
 
-Authenticated key exchange over **Weaver KEM** ([../kem](../kem)) and **Shuttle SIG** ([../sig](../sig)). Public API: [api.h](api.h).
+[English](<README-en.md>)
 
-## Build (this instance)
+基于 **Weaver KEM**（[../kem](../kem)）和 **Shuttle SIG**（[../sig](../sig)）的认证密钥交换。公开 API：[api.h](api.h)。
 
-From `Implementations/Reference_Implementation`:
+## 构建（本实例）
+
+在 `Implementations/Reference_Implementation` 中执行：
 
 ```bash
 mkdir -p build && cd build
@@ -13,10 +15,10 @@ cmake .. && cmake --build . -j$(nproc)
 ./bin/test_kex_state_LoomKEX-512
 ```
 
-## Parameter set
+## 参数集
 
-| LOOM_MODE | Weaver | Shuttle | SS (B) |
+| LOOM_MODE | Weaver | Shuttle | 共享秘密（B） |
 |-----------|--------|---------|--------|
 | 5 | WEAVER-512 (n=512, k=4, q=7681) | SHUTTLE-512 | 64 |
 
-See [../../../README.md](../../../README.md) for full wire sizes and KAT verification.
+完整线上大小和 KAT 验证见 ../../../README.md (`../../../README.md`)。

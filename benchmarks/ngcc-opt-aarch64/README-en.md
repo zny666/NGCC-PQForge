@@ -1,13 +1,17 @@
-# AArch64 optimized kernel performance
+# AArch64 Algorithm Kernel Optimization Performance
 
 [中文](README.md)
 
-[Complete CSV](comparison.csv) · [Optimization evidence](evidence/) · [Adopted sources](../../vendor/ngcc-opt-aarch64/)
+[Complete CSV](comparison.csv) · [Algorithm optimization notes](evidence) · [Adopted sources](../../vendor/ngcc-opt-aarch64)
 
-The CSV contains the adopted results for 116 candidates, 572 parameter sets and 2252 operation statistics rows. It records mean, median, P95, standard deviation, minimum, maximum and measured sample count in µs.
+`comparison.csv` contains 116 candidates, 572 parameter sets, and 2252 rows of operation statistics, recording the final measurements of the currently adopted implementation for each parameter set. Each row identifies the category, candidate ID, algorithm, parameter set, backend, interface, and operation, together with the mean, median, P95, standard deviation, minimum, maximum, and sample count. Timings are in µs.
 
-Measurements use Apple M4 Pro/macOS, the AArch64_Assembly backend and one thread without hard CPU affinity. Core isolation, clock frequency, cache and temperature are not fixed. Per-row sample counts are recorded in the CSV. Collection and targeted validation for each adopted change are documented in its evidence README.
+Measurements ran on Apple M4 Pro/macOS with the `AArch64_Assembly` backend, single-threaded without hard CPU affinity. Core isolation, frequency, cache state, and temperature were not fixed. Actual sample counts for each parameter set are in the CSV; see [performance collection](../../docs/en/performance-collection.md) for the collection method.
 
-Cycles are estimated as µs × an assumed 4.5 GHz × 1000, rounded to integers; they are not measured hardware cycles. The [frequency configuration](../overview-frequencies.json) records the assumptions. Runtime frequency was not recorded.
+The CSV fields `mean_cycles_estimated` and `median_cycles_estimated` are estimated cycle counts, calculated as the corresponding mean/median in µs × an assumed 4.5 GHz × 1000. See the [configuration](../overview-frequencies.json) for the frequency basis; the original measurements did not record the effective runtime frequency.
 
-Each algorithm evidence directory publishes README.md and README-en.md with a combined limit of 100,000 bytes. Raw samples, source/module hashes and build/verification records are kept in external caches linked from the evidence. Check limits with python3 tools/check_evidence_size.py.
+Each algorithm's optimization method, per-parameter integrated sources, paired gains, and validation scope are documented in `evidence/<候选 ID>/README.md`, with an English sibling in the same candidate directory. End-to-end and component gains are recorded separately in the corresponding notes; the final CSV contains measured end-to-end results for the adopted implementation.
+
+Each algorithm's evidence directory retains only `README.md` and `README-en.md`, with a combined size limit of 100 KB (100,000 bytes) for both language files. Full samples, source/module digests, build records, and validation records are stored in a cache outside the workspace. The publication check command is `python3 tools/check_evidence_size.py`.
+
+See the [reference performance table](../ngcc/aarch64/COMPARISON-en.md) for reference results on the same platform, the [candidate index](../../vendor/CANDIDATES-en.md) for algorithm names and IDs, and [optimization notes](../../docs/en/optimization.md) for integration methods and platform constraints.

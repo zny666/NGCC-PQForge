@@ -1,5 +1,7 @@
 # kem-04 BAG-Piglet — RVA23（K3 实测）RVV 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。位串行 GF(2^m) 域乘/字节查表平方 → zvbc clmul 累加（`asm/gf2.S` → `_shared/gf2/clmul.S`）。m=47/79/103/131。reduce/求逆/ABI 保留参考。
 
 ## 验证

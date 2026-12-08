@@ -1,0 +1,26 @@
+# BRQC（kem-07）RVA23 优化证据（最终确认）
+
+[English](<RESULT-en.md>)
+
+- **决定**：PROMOTE（3/3 参数 target：BRQC-128 = 74.6×、BRQC-256 = 24.4×、BRQC-512 = 58.6×，完整 KAT 通过）。
+- **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/kem-07/`）。
+- **实测平台**：SpacemiT K3（k3-p212），VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm）。
+- **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
+- **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，逐参数完整 KAT + 逐样本正确性 + 确定性公开输出校验；板上无其他计算负载。
+- **归档**：完整证据包 145 成员、1.1MB，sha256 见 `archive.json`；宿主机 `~/pqforge-evidence-cache/rva23/brqc-1/`，板卡 k3-p212 `~/pqf-rva23-archive/brqc-1/`。
+
+## 结果（端到端墙钟加速比，确认运行）
+
+| 参数 | KAT | e2e | 状态 |
+|---|---|---:|---|
+| BRQC-128 | pass | 74.6× | target |
+| BRQC-256 | pass | 24.4× | target |
+| BRQC-512 | pass | 58.6× | target |
+
+## 组件与结论
+
+- **GF(2^m) 域乘法**：参考 `rbc_elt_ur_mul` 位串行移位-XOR（预计算 64 个移位副本，O(M·SIZE)）→ zvbc 硬件无进位乘 `pqf_clmul_acc`（`vclmul.vv`/`vclmulh.vv`，64×64→128），`pqf_mul_raw` 用 SIZE² 次 clmul、`pqf_sqr_raw` 用 SIZE 次（特征 2 交叉项相消）。m=127/163/229，SIZE=2/3/4。
+- **求逆**：参考朴素 (M-2) 步平方-乘链 → Itoh-Tsujii 加法链（O(log M) 次乘法）。
+- 稀疏模数折叠（pqf_reduce）与全部序列化/采样/比较 ABI 逐字保留参考语义；单一通用胶水按参数 rbc_elt.h 选择域大小。
+- 差分验证：3 域 × 500 次 × 5 运算（mul/ur_mul/sqr/inv/reduce）共 7500 次逐位一致。
+- 超越 AArch64 同候选（36×）：zvbc 硬件 clmul + Itoh-Tsujii。

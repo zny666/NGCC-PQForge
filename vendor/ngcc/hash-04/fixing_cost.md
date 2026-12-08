@@ -1,32 +1,36 @@
-Yes: no repair is known that keeps CHAMP's two-generator matrix product and invertible output encoding against the square-root collision and preimage searches and the explicit CHAMP-512 collisions, so the impact on CHAMP-512 and CHAMP-1024 cannot be bounded.
+# hash-04 修复成本
 
-Impact: not bounded
-Scope: None known (large), specification and code
-With leads: Yes; not bounded; None known (large), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+是：尚无已知修复能保留 CHAMP 的双生成元矩阵乘积及可逆输出编码，同时抵御平方根碰撞和原像搜索以及显式 CHAMP-512 碰撞，因此无法界定对 CHAMP-512 和 CHAMP-1024 的影响。
 
-- hash-04-1: Palindrome messages reduce CHAMP collision bounds to 128 and 256 bits (Design, Confirmed)
-- hash-04-2: Exact reduced-size subgroup collisions support a square-root full-size route (Design, Lead)
-- hash-04-3: Known-length preimages admit an exact square-root search (Design, Confirmed)
-- hash-04-6: Explicit full-parameter collisions break CHAMP-512 (Design, Confirmed)
-- hash-04-7: Short commuting palindromes have a distribution-free square-root collision search (Design, Confirmed)
+影响：无法界定
+范围：无已知修复（大），规范和代码
+计入线索：是；无法界定；无已知修复（大），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **hash-04-1, hash-04-7.** The root cause is the structure of products of two `2 x 2` generators of equal determinant. Same-length palindromes take at most `p^2 - p` values (hash-04-1) and fall into `p + 2` commuting classes (hash-04-7, for both specified generator pairs). Both bounds depend only on `p`. The digest is the invertible encoding of the four matrix entries, so `h = 4 log2 p`, and the hash-04-7 search costs about `2^(h/8)` against a target of `2^(h/2)` for every prime that this encoding allows. A larger prime is therefore not a Parameter set repair. The bound of hash-04-7 reaches the target only at `log2 p >= h`, where the matrix has `4h` bits and the output step would have to compress it, which Section 3.2 excludes. Replacing the generators is not relied on, because hash-04-7 holds for both specified pairs and a symmetrizing form exists for any pair (see Evidence). A repair therefore has to change the matrix product or the output step. The report records no proposed fix, and none is costed. Scope: Construction, specification and code. Impact: not bounded.
-- **hash-04-2.** Lead. It projects the same `sqrt(p)` collision cost as hash-04-7 by a different search, so the same reasoning applies and it adds nothing to the scope or the impact. Scope: Construction, specification and code. Impact: not bounded.
-- **hash-04-3.** The root cause is that `H_M(XY) = H_M(X) H_M(Y)` and that the output encoding is invertible. A target digest decodes to its matrix, and a message of known length splits into two halves. The cost `2^(m/2)` does not depend on `p`, so no parameter change repairs it. Section 3.2 requires the invertible encoding in order to keep the features of Section 4. A repair has to give up that requirement and use an output step that cannot be inverted. No such change is proposed. Scope: Construction, specification and code. Impact: not bounded.
-- **hash-04-6.** Complete collisions exist at the submitted CHAMP-512 prime. The report does not establish how the search scales with `p` or whether it extends to CHAMP-1024, so no parameter estimate can be made. No proposed fix is recorded. Scope: None known, specification and code. Impact: not bounded.
+- hash-04-1：回文消息将 CHAMP 的碰撞界限降至 128 和 256 位（设计，已确认）
+- hash-04-2：缩小规模下的精确子群碰撞支持全规模平方根攻击路径（设计，线索）
+- hash-04-3：已知长度的原像允许精确平方根搜索（设计，已确认）
+- hash-04-6：显式全参数碰撞攻破 CHAMP-512（设计，已确认）
+- hash-04-7：短可交换回文具有不依赖分布的平方根碰撞搜索（设计，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: `p = 2^128 - 15449` for CHAMP-512 and `p = 2^256 - 36113` for CHAMP-1024 (Section 5.1, physical p. 4). The digest is the four matrix entries, each inverted and written as 128 or 256 bits (Sections 3.1, 3.3 and 3.4, physical p. 2; Section 5 steps 2 and 3, physical p. 3). Control: 4 x 128 = 512 and 4 x 256 = 1024. A hash has no bandwidth.
-- Work in the reference code: one `2 x 2` product modulo `p` per message byte, which is 8 `mulmod` and 4 `addmod` (`CHAMP/Implementations and Test_Vectors/API_CryptHash/Implementations/Reference_Implementation/CHAMP-512/CryptHash_AlgorithmInstance.c:201-208`, loop `:277-281`; CHAMP-1024 `:225-232`, `:306-310`), and four inversions at the end (`:299-302`; `:328-331`). Table 1 (physical p. 7) gives throughput of the optimized code only and was not used.
-- hash-04-7: the report bounds the expected draws by `sqrt(pi (p+2))`. `(log2(pi) + 128)/2 = 64.83` for CHAMP-512 and `(log2(pi) + 256)/2 = 128.83` for CHAMP-1024, against targets of 256 and 512. `sqrt(p) >= 2^(h/2)` needs `log2 p >= h`, which is 512 and 1024 bits; the encoding gives `log2 p = h/4`, which is 128 and 256 bits.
-- hash-04-1: `python3 -B hash-04/reproduce_structure.py` prints `palindrome image <= p^2-p` with `2^128` samples for CHAMP-512 and `2^256` for CHAMP-1024. A birthday bound of `2^(h/2)` on that image needs `log2 p >= h/2`, against `h/4`.
-- hash-04-3: `2^256` for a 512-bit input against `2^512`, and `2^512` for a 1024-bit input against `2^1024` (report). Section 3.2 (physical p. 2) says the conversion "has to be deterministic, efficient, and efficiently invertible", and Section 4 (physical p. 2-3) derives the claimed features from it.
-- Generators: for a symmetric `S` with entries `(a, b, c)`, "`SA` and `SB` symmetric" is two homogeneous linear equations in three unknowns, so a nonzero `S` exists for every pair. For the main pair they are `a - b - 4c = 0` and `2a + 7b + 6c = 0`, solved by the report's `S = (22, -14, 9)`. Whether `S` can be singular for some other pair was not examined.
-- Illustration only, not a costed repair: at the 512- and 1024-bit primes that the hash-04-7 bound alone would need, the reference schoolbook `mulmod` would use 8 x 8 = 64 limb products in place of 2 x 2 = 4 (CHAMP-512 `:177-198`) and 16 x 16 = 256 in place of 4 x 4 = 16 (CHAMP-1024 `:201-222`). That is 16 times the limb products per field multiplication, before any change to the output step.
-- Not checked: the forum post and the papers behind hash-04-6 and hash-04-7 were read only through the report. No full-size search was run. Other matrix groups or generator sets were not examined, since they would be a different construction.
+- **hash-04-1, hash-04-7.** 根因是两个行列式相同的 `2 x 2` 生成元的乘积结构。同长度回文最多取 `p^2 - p` 个值（hash-04-1），并落入 `p + 2` 个可交换类（hash-04-7，对规范的两组生成元均成立）。两个界限仅依赖 `p`。摘要是四个矩阵元素的可逆编码，因此 `h = 4 log2 p`；对于该编码允许的每个素数，hash-04-7 搜索成本约为 `2^(h/8)`，而目标为 `2^(h/2)`。因此，更大素数不是参数集层面的修复。hash-04-7 的界限仅在 `log2 p >= h` 时达到目标，此时矩阵为 `4h` 位，输出步骤必须将其压缩，而第 3.2 节排除了这一做法。不依赖更换生成元作为修复，因为 hash-04-7 对两组规范生成元均成立，且任意一对生成元都存在对称化形式（见证据）。因此，修复必须改变矩阵乘积或输出步骤。报告未记录建议修复，也未估算任何修复成本。范围：构造、规范和代码。影响：无法界定。
+- **hash-04-2.** 线索。它通过不同搜索推导出与 hash-04-7 相同的 `sqrt(p)` 碰撞成本，因此适用同样的推理，且不增加范围或影响。范围：构造、规范和代码。影响：无法界定。
+- **hash-04-3.** 根因是 `H_M(XY) = H_M(X) H_M(Y)` 以及输出编码可逆。目标摘要可解码为矩阵，已知长度的消息可分为两半。成本 `2^(m/2)` 不依赖 `p`，因此参数变化无法修复。第 3.2 节为保留第 4 节的特性而要求可逆编码。修复必须放弃这一要求，采用不可逆的输出步骤。目前没有提出此类改动。范围：构造、规范和代码。影响：无法界定。
+- **hash-04-6.** 在提交的 CHAMP-512 素数下存在完整碰撞。报告未确立搜索随 `p` 的缩放规律，也未确定是否扩展至 CHAMP-1024，因此无法进行参数估计。未记录建议修复。范围：无已知修复、规范和代码。影响：无法界定。
+
+## 证据
+
+- 基线：CHAMP-512 使用 `p = 2^128 - 15449`，CHAMP-1024 使用 `p = 2^256 - 36113`（第 5.1 节，文件第 4 页）。摘要是四个矩阵元素，各自求逆并写为 128 或 256 位（第 3.1、3.3、3.4 节，文件第 2 页；第 5 节步骤 2 和 3，文件第 3 页）。对照：4 x 128 = 512，4 x 256 = 1024。杂凑没有带宽项。
+- 参考代码工作量：每消息字节执行一次模 `p` 的 `2 x 2` 乘积，即 8 次 `mulmod` 和 4 次 `addmod`（`CHAMP/Implementations and Test_Vectors/API_CryptHash/Implementations/Reference_Implementation/CHAMP-512/CryptHash_AlgorithmInstance.c:201-208`，循环 `:277-281`；CHAMP-1024 `:225-232`、`:306-310`），最后进行四次求逆（`:299-302`；`:328-331`）。表 1（文件第 7 页）仅提供优化代码吞吐，未使用。
+- hash-04-7：报告将期望抽样次数界定为 `sqrt(pi (p+2))`。CHAMP-512 为 `(log2(pi) + 128)/2 = 64.83`，CHAMP-1024 为 `(log2(pi) + 256)/2 = 128.83`，目标分别为 256 和 512。`sqrt(p) >= 2^(h/2)` 要求 `log2 p >= h`，即 512 和 1024 位；编码给出 `log2 p = h/4`，即 128 和 256 位。
+- hash-04-1：`python3 -B hash-04/reproduce_structure.py` 输出 `palindrome image <= p^2-p`，CHAMP-512 使用 `2^128` 个样本，CHAMP-1024 使用 `2^256` 个样本。该像集上达到 `2^(h/2)` 的生日界限需要 `log2 p >= h/2`，而当前为 `h/4`。
+- hash-04-3：512 位输入下为 `2^256`，目标为 `2^512`；1024 位输入下为 `2^512`，目标为 `2^1024`（报告）。第 3.2 节（文件第 2 页）要求转换“必须是确定的、高效的且能高效求逆”，第 4 节（文件第 2-3 页）由此推导声称的特性。
+- 生成元：元素为 `(a, b, c)` 的对称 `S`，使“`SA` 和 `SB` 对称”的条件是三个未知数的两个齐次线性方程，因此任意一对生成元均存在非零 `S`。主生成元对的方程为 `a - b - 4c = 0` 和 `2a + 7b + 6c = 0`，报告给出解 `S = (22, -14, 9)`。未考察其他生成元对的 `S` 是否可能奇异。
+- 仅作说明，未计为修复：若采用仅满足 hash-04-7 界限所需的 512 和 1024 位素数，参考实现的朴素 `mulmod` 会分别以 8 x 8 = 64 个分肢乘积替代 2 x 2 = 4（CHAMP-512 `:177-198`），以 16 x 16 = 256 替代 4 x 4 = 16（CHAMP-1024 `:201-222`）。在输出步骤尚未改动前，每次域乘法的分肢乘积数已经为原来的 16 倍。
+- 未核查：hash-04-6 和 hash-04-7 背后的论坛帖子及论文仅通过报告阅读。未运行全规模搜索。未考察其他矩阵群或生成元集合，因为它们属于不同构造。

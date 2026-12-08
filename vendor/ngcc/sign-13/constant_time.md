@@ -1,14 +1,16 @@
-# Constant-time review — 13 GreatWall
+# 常数时间审查：13 GreatWall
 
-Scope: reference implementation, representative instance only: `Implementations/Reference_Implementation/GreatWall256s/SIG_AlgorithmInstance.c`. Other instances and optimized implementations have not been proven source-equivalent. This is a source-level triage, not a constant-time certification.
+[English](constant_time-en.md)
 
-Secret: witness/secret key and per-proof random tapes until revealed. Public: verification key, message, Fiat–Shamir challenge and opened transcript.
+范围：参考实现，仅检查代表性实例 `Implementations/Reference_Implementation/GreatWall256s/SIG_AlgorithmInstance.c`。其他实例和优化实现尚未证明源码等价。这是源码层面的初查，并非常数时间认证。
 
-- Branch/loop trace: `Implementations/Reference_Implementation/GreatWall256s/SIG_AlgorithmInstance.c:54` — The wrapper checks a signing return code; the actual Pylon/Faest witness path is deeper in the reference tree and is not certified by this check.
-- Secret-dependent field arithmetic: `faest_sign` (`GreatWall256s/faest.c:518`) recomputes the witness from the secret key on every call through `faest_unpack_secret_key` → `faest_compute_witness` (`faest.c:73,146`), which raises key-derived states to fixed exponents (`faest.c:261,277`). The reference multiplication `ref_gf_mul` branches on each bit of one operand (`block_impl.h:93`) and `ref_reduce_poly` branches on each high product bit (`block_impl.h:74`). `block_impl.h` is identical in all eight reference trees; the optimized `block_impl.h` uses `_mm_clmulepi64_si128` and has no `ref_gf_mul`. This is a source-level observation; it has not been measured.
-- Table S-box: the reference AES (`GreatWall256s/aes_impl.c:6`) indexes `aes_sbox` with key bytes in key expansion (`aes_impl.c:81–88`) and with state bytes in `sub_bytes_nb` (`aes_impl.c:39`); the AES-CTR PRG is keyed with GGM seeds (`prgs.h:68`).
-- Table lookups and division/remainder: this source triage does not certify their absence or constant-time compilation. Only the explicitly traced operands above are classified. Public lengths, fixed parameters and verifier checks are not findings.
+秘密数据：见证/私钥，以及各证明的随机带（公开前）。公开数据：验证密钥、消息、Fiat–Shamir 挑战和打开的转录。
 
-Assessment: No new vulnerability report is promoted from this representative source triage. A compiler/architecture-specific timing and cache test is still needed before claiming constant-time behavior or exploitable leakage.
+- 分支/循环追踪：`Implementations/Reference_Implementation/GreatWall256s/SIG_AlgorithmInstance.c:54`；包装层检查签名返回码；实际的 Pylon/Faest 见证路径位于参考目录更深处，此检查不能为其提供认证。
+- 秘密依赖的域运算：`faest_sign`（`GreatWall256s/faest.c:518`）每次经 `faest_unpack_secret_key` → `faest_compute_witness`（`faest.c:73,146`）从私钥重新计算见证，后者将密钥派生状态提升到固定指数次幂（`faest.c:261,277`）。参考乘法 `ref_gf_mul` 按一个操作数的各位分支（`block_impl.h:93`），`ref_reduce_poly` 按乘积的各个高位分支（`block_impl.h:74`）。`block_impl.h` 在八个参考目录中相同；优化版 `block_impl.h` 使用 `_mm_clmulepi64_si128`，且没有 `ref_gf_mul`。这是源码层面的观察，尚未测量。
+- 查表 S 盒：参考 AES（`GreatWall256s/aes_impl.c:6`）在密钥扩展中以密钥字节索引 `aes_sbox`（`aes_impl.c:81–88`），在 `sub_bytes_nb` 中以状态字节索引（`aes_impl.c:39`）；AES-CTR PRG 用 GGM 种子作为密钥（`prgs.h:68`）。
+- 查表与除法/取余：此次源码初查不能证明这些操作不存在，也不能证明编译结果为常数时间。这里只对上述明确追踪的操作数分类。公开长度、固定参数和验证器检查不列为问题。
 
-Recheck the cited source line and its caller before reusing this result. A timing claim requires controlled same-public-input tests with changed secret state and a public-value control.
+评估：此次代表性源码初查未形成新的漏洞报告。要确认常数时间行为或可利用的泄漏，仍需针对具体编译器和架构开展计时及缓存测试。
+
+复用此结果前，请重新检查引用的源码行及其调用者。计时结论需要受控测试：保持公开输入相同，改变秘密状态，并设置公开值对照组。

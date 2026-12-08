@@ -1,21 +1,23 @@
-No: implementing the specified challenge grinding (sign-26-2) adds 20 hash calls at Level-1 and 429 at Level-3 to each signing and verification, which is at most about 1.6% of the verifier's or the signer's work, and it changes no size.
+# sign-26 修复成本
 
-Impact: verification +1.6% at Level-3 (estimate); signing +1.6% at Level-3 (estimate)
-Scope: Function (small), code
-Assessed: 2026-11-24
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：实现规范中的挑战研磨（sign-26-2），会使 Level-1 和 Level-3 每次签名与验签分别增加 20 和 429 次哈希调用，至多约占验签者或签名者工作量的 1.6%，大小不变。
 
-- sign-26-2: Missing challenge grinding drops Levels 1 and 3 below their targets (Implementation, Confirmed)
+影响：Level-3 验签 +1.6%（估计）；Level-3 签名 +1.6%（估计） 范围：函数（小）、代码 评估日期：2026-11-24
 
-## Remediation
+## 纳入评估的攻击
 
-- **sign-26-2.** Root cause: `hash_to_challenge` makes one XOF call (`sign.c:738–769`), where section 5.1(4) (physical p. 33) builds HASH by iterating a hash ⌈2^λ/3^e2⌉ times. The repair is the one the report states: signer and verifier run the specified k-fold construction, with k = 21 at Level-1 and k = 430 at Level-3; k = 1 at Levels 2 and 4. It is the cheapest credible repair because it changes one routine and keeps the challenge space, the prime and every encoding. Scope: Function, code (the loop in `hash_to_challenge`, called at `sign.c:819` and `sign.c:1132`, and one constant per level). The code skipped specified work, so the corrected code does more than the baseline: 20 and 429 further hash calls per signing attempt and per verification, each on a 32- or 64-byte input. Impact: verification and signing each at most +0.6% at Level-1 and +1.6% at Level-3 (estimate). These are upper bounds: the signer runs, once per signature, every routine that the verifier bound counts, at no shorter length, and further work that is not counted. No transmitted object changes: the challenge stays in Z_{3^e2} and the signature keeps its length (Table 1). The report records no other proposed fix.
+- sign-26-2：缺失挑战研磨使 Level 1 和 3 低于目标（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 1 (physical p. 56) gives public key and signature sizes of 64 and 150 bytes at Level-1 and 128 and 293 at Level-3; they do not change. Table 3 (physical p. 57) gives Verify 12.54 ms and 96.01 ms and Sign 64.04 ms and 466.88 ms at Levels 1 and 3, as totals with no breakdown, so the operation counts are the evidence.
-- Iteration counts: `python3 -B sign-26/reproduce_grinding_shortfall.py` prints `specified_iterations` 21, 1, 430 and 1 for Levels 1 to 4. Source paths are relative to `Implementations/sqisign2d_lvlN/src`; `sign.c` is `sqisigndim2/ref/sqisigndim2x/sign.c`, which is byte-identical at the four levels.
-- Calculation: `python3 -B sign-26/fixing_cost_hash_work.py` compares the added hash work with a lower bound on the verifier's field work, in 64-bit word operations. One iteration is one Keccak-f[1600] permutation of 3,720 word operations (24 rounds of 155, counted in the submitted `common/generic/fips202.c:240`), because the iterated value of 8*NWORDS_FIELD = 32 or 64 bytes fits the 136-byte rate (`fips202.c:20`). One F_p multiplication is 100 word operations at Level-1 and 392 at Level-3 (calls in `fiat_p13178_mul` and `fiat_p263156_mul`). The script prints 20 x 3,720 = 74,400 against 119,181 x 100 = 11,918,100 at Level-1 (0.62%), and 429 x 3,720 = 1,595,880 against 261,301 x 392 = 102,429,992 at Level-3 (1.56%). The same script applies this bound to signing. `protocols_sign` runs, once per signature, `ec_curve_to_basis_3` on the public curve (`sign.c:883`), the 3^e2 challenge isogeny on it (`:903–905`), `ec_curve_to_basis_2` three times (`:882,939,949`) and `theta_chain_comput_balanced` of length size_d − nrsp with size_d = `SQISIGN_response_length` or one more (`:865–872`, `:474`), the routines that the verifier bound counts at `sign.c:1039,1047–1053,1124`. The attempt loop repeats only after 50 failed response samples (`sign.c:852`), so the added calls are made about once per signature. The Table 3 timings are not used.
-- The verifier bound counts only fixed-length loops of `protocols_verif` (`sign.c:1009–1147`): the cofactor ladders and triplings of the three torsion bases, the triplings of the 3^e2-isogeny chain, and the (2,2)-chain of length `SQISIGN_response_length` (128 and 260). It leaves out square roots, inversions, basis retries, the double-scalar ladders, the matrix application, gluing and 3-isogeny evaluations.
-- Not checked: nothing was built, run or measured. The percentages are upper bounds in two ways: the verifier count is a lower bound, and a 64-bit multiplication is counted like an XOR. The ICCS build calls `pseudoXOF` (`iccs/xof_iccs.c`); it is treated as an ideal XOF with the dimensions of the SHAKE256 that the generic build uses (`common/generic/xof_shake.c`). Section 5.1(4) gives the iteration count but not the byte encoding of the iterated input; an input longer than one block would scale the count by the number of blocks.
+- **sign-26-2。** 根因：`hash_to_challenge` 仅执行一次 XOF 调用（`sign.c:738–769`），而第 5.1(4) 节（PDF 实际第 33 页）通过迭代哈希 ⌈2^λ/3^e2⌉ 次构建 HASH。修复是报告所述：签名者与验签者运行规范 k 重构造，Level-1 的 k = 21，Level-3 为 k = 430；Level 2、4 为 k = 1。这是最便宜的可信修复，只改一个例程，保持挑战空间、素数和全部编码。范围：函数、代码（`hash_to_challenge` 循环，调用于 `sign.c:819` 和 `sign.c:1132`，每级别一个常量）。代码跳过规范工作，修正代码因此多于基线：每次签名尝试和验签增加 20、429 次哈希调用，各输入 32 或 64 字节。影响：验签与签名在 Level-1 均至多 +0.6%，Level-3 至多 +1.6%（估计）。这是上界：签名者每签名运行验签界所计的全部例程，长度均不更短，还执行未计数的额外工作。传输对象不变：挑战仍在 Z_{3^e2}，签名长度不变（表 1）。报告未记录其他修复提议。
+
+## 证据
+
+- 基线：表 1（PDF 实际第 56 页）给 Level-1 公钥和签名 64、150 字节，Level-3 为 128、293，均不变。表 3（PDF 实际第 57 页）给 Level 1、3 的 Verify 为 12.54 ms、96.01 ms，Sign 为 64.04 ms、466.88 ms；仅总量，无分项，因此操作计数是证据。
+- 迭代次数：`python3 -B sign-26/reproduce_grinding_shortfall.py` 输出 Level 1 至 4 的 `specified_iterations` 为 21、1、430、1。源码路径相对于 `Implementations/sqisign2d_lvlN/src`；`sign.c` 指 `sqisigndim2/ref/sqisigndim2x/sign.c`，四个级别逐字节相同。
+- 计算：`python3 -B sign-26/fixing_cost_hash_work.py` 以 64 位字操作将新增哈希工作与验签域运算下界比较。一次迭代为一次 Keccak-f[1600] 置换，3,720 个字操作（24 轮，每轮 155，按提交版 `common/generic/fips202.c:240` 计数），因为迭代值 8*NWORDS_FIELD = 32 或 64 字节适合 136 字节速率（`fips202.c:20`）。一次 F_p 乘法在 Level-1 为 100 个字操作，Level-3 为 392（`fiat_p13178_mul` 和 `fiat_p263156_mul` 的调用）。脚本输出 Level-1 为 20 x 3,720 = 74,400 对 119,181 x 100 = 11,918,100（0.62%）；Level-3 为 429 x 3,720 = 1,595,880 对 261,301 x 392 = 102,429,992（1.56%）。同一脚本将该界应用到签名。`protocols_sign` 每签名一次运行公有曲线上的 `ec_curve_to_basis_3`（`sign.c:883`）、其 3^e2 挑战同源映射（`:903–905`）、三次 `ec_curve_to_basis_2`（`:882,939,949`），以及长度 size_d − nrsp 的 `theta_chain_comput_balanced`，size_d 为 `SQISIGN_response_length` 或再加一（`:865–872`、`:474`）；这些正是验签界在 `sign.c:1039,1047–1053,1124` 计数的例程。尝试循环仅在 50 次响应采样失败后重复（`sign.c:852`），所以新增调用约每签名一次。不使用表 3 计时。
+- 验签界仅计 `protocols_verif`（`sign.c:1009–1147`）固定长度循环：三个扭点基的余因子阶梯与三倍点运算、3^e2 同源链的三倍点运算，以及长度为 `SQISIGN_response_length`（128、260）的 (2,2) 链。未含平方根、求逆、基重试、双标量阶梯、矩阵应用、粘合和 3 同源求值。
+- 未检查：未构建、运行或测量。百分比在两方面是上界：验签计数是下界，且 64 位乘法与 XOR 等价计数。ICCS 构建调用 `pseudoXOF`（`iccs/xof_iccs.c`）；按通用构建使用的 SHAKE256 维度（`common/generic/xof_shake.c`）视为理想 XOF。第 5.1(4) 节给迭代次数，但未给迭代输入字节编码；长于一个分组的输入会按分组数缩放计数。

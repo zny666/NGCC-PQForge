@@ -1,29 +1,33 @@
-Yes: making the screened sampler of re-encryption fixed-work (kem-30-1, Probable; the answer rests on this finding alone) adds spare candidate polynomials and spectral checks to every decapsulation, which is estimated to roughly double decapsulation work or more in all five parameter sets.
+# 修复成本
 
-Impact: decapsulation +350% to +370% at PolarLAC-512* (estimate)
-Scope: Sub-algorithm (large), specification and code
-Assessed: 2026-11-24
+[English](fixing_cost-en.md)
 
-## Attacks considered
+是：将重加密的筛选采样器改为固定工作量（kem-30-1，很可能成立；答案仅依赖此问题）会在每次解封装中增加备用候选多项式与频谱检查，估计五个参数组的解封装工作量均约翻倍或更多。
 
-- kem-30-1: Re-encryption rejection sampling leaks the decrypted-message class (Side-channel, Probable)
+影响：PolarLAC-512* 解封装 +350% 至 +370%（估计）
+范围：子算法（大），规范与代码
+评估日期：2026-11-24
 
-## Remediation
+## 已考虑的攻击
 
-- **kem-30-1.** `sample_screened_poly` repeats until the spectral bound holds (`pke.c:30–42`), and Algorithm 7 (physical p. 13) specifies the same unbounded loop. Re-encryption in decapsulation calls it for the 2k = 4 polynomials of `r` and `e1` (`pke.c:166–167`), so its work depends on the decrypted message. The costed repair is the technique that the finding names, fixed-work sampling: always generate and check 2k + s candidates, and select the first 2k accepted ones without branching. The result equals that of the submitted loop unless more than s candidates are rejected. To keep correctness, s is the smallest value for which this overflow is no more likely than the failure rate that the specification claims for the set. Scope: Sub-algorithm, specification and code. The sampler is rewritten, and Algorithm 7 gains a candidate bound and an overflow rule. No transmitted object changes. Impact: each spare candidate is one XOF call and one FFT bound check, +3.5% to +7% of decapsulation. The count gives s = 29, 24, 42, 55 and 88, and decapsulation +120% to +150% at PolarLAC-Light, +100% to +140% at -128, +170% to +180% at -256, +190% to +370% at -512 and +350% to +370% at -512* (estimate). Each range runs between the two classes of work counted, integer multiplications and hashed bytes. Encapsulation is unchanged if it keeps its early exit, which exposes only the rejection count of its own message. Key generation is unchanged. Proposed fix: the report records that the team proposes removing data-dependent rejection sampling. Its 2026-10-04 post (the confirmation linked from kem-30-1, read on 2026-11-24) says only that it will revise the encryption implementation to run in constant time by removing the data-dependent rejection sampling procedure; it names no sampler, bound or parameter and links no code. The other team posts in the thread up to 2026-11-22 add nothing on this point. If the proposal is a fixed-work sampler, it is the repair costed here. If it drops the screening of `r` and `e1`, the failure analysis relies on that screening (physical pp. 13 and 26) and would have to be redone; that was not costed. Sensitivity: three spare candidates already exceed 10% in every set. The specification advises against using the looser threshold T of Table 2 as the real threshold (physical p. 26); even with T, the count gives at most 7 to 20 spares, +29% to +83%. The answer would change only if the overflow did not have to be negligible (s of 2 or less). That needs a change to the transform, such as an encapsulation that redraws its message when a candidate is rejected. The report records no such proposal, so it is not a basis for the answer.
+- kem-30-1：重加密拒绝采样泄露解密消息类别（侧信道问题，很可能成立）
 
-## Evidence
+## 修复措施
 
-- Baseline sizes, Table 3 (physical p. 22): public key 530 / 530 / 1060 / 2116 / 2522 bytes and ciphertext 608 / 640 / 1280 / 2560 / 2970 bytes for PolarLAC-Light / -128 / -256 / -512 / -512*. Control at PolarLAC-128 from `params.h:13–38`: pk = 16 + 2·(256 + 1) = 530, ct = 2·256 + 256·4/8 = 640. The repair changes neither.
-- Inputs: rejection rate of T0 per polynomial 1.7% / 1.1% / 1.1% / 1.4% / 1.2% (Table 2, physical p. 21); claimed failure rate 2^-159 / 2^-146 / 2^-265 / 2^-324 / 2^-545 (Table 3).
-- Speed baseline: the reference C code with the contest XOF. The timings of Tables 7 and 8 (physical p. 39) have no breakdown, so the operation counts are the evidence.
-- Calculation: `python3 -B kem-30/fixing_cost_count.py` prints the per-set counts, s and the percentages above. Worked case, PolarLAC-128:
-  - One candidate: 64 + 5 bytes absorbed and 128 squeezed (`sample.c:50–72`, `symmetric.c:103–120`) = 197 bytes, and an FFT check of 576 twiddle products of 3 multiplications plus 256 for the norms (`fft.c:317–335,347–398,449–465`) = 1,984 multiplications.
-  - Submitted decapsulation (`KEM_AlgorithmInstance.c:177–223`, `pke.c:144–234`): about 3,408 bytes hashed (G 626, H 672, matrix 1,116, 5.04 expected candidates 994) and about 47,960 multiplications (4 NTT and 4 inverse NTT of 7 layers, 8 pointwise products, 4.04 FFT checks; 3 multiplications per `fqmul`, `ntt.c:62–83`).
-  - Per spare candidate: 197 / 3,408 = 5.8% and 1,984 / 47,960 = 4.1%.
-  - s = 24: Pr[more than 24 of 28 candidates rejected] = 2^-151.0, below 2^-146; s = 23 is not enough. 24 spares give +138% and +99%.
-- Cross-check: the report gives adjacent rejection classes as about 9,000 to 10,600 cycles apart for the first artifact, which `reproduce_timing_leak.sh` runs on PolarLAC-Light. Against the stated 239,763 cycles of C decapsulation (Table 8, taken on the submitters' host, so the comparison is rough) that is about 4% per candidate; the count gives 4.1% to 5.1%.
-- Source paths are under `Implementations/Reference_Implementation/x86/POLARLAC-128/`. The other four sets have the same loop (`pke.c:30–42` in each).
-- Model limits: it counts XOF bytes absorbed and squeezed and the multiplications of the NTT, pointwise and FFT code. It omits the polar decoder, packing, bit unpacking and the branch-free selection among candidates. Matrix sampling of PolarLAC-512* is taken at its minimum of 1,229 bytes per polynomial. The rate of T is stated only as an upper bound, λ^-3.
-- Proposed fixes read: the PolarLAC team's posts of 2026-09-30 (the Follow-up source of kem-30-1, which acknowledges the channel and proposes nothing) and 2026-10-04 (the confirmation linked under Practical follow-up, which announces the removal quoted above), read on 2026-11-24 through the forum API; the later team posts of 2026-10-04 and 2026-10-11 in the thread concern kem-30-2 and kem-30-3. No revised specification or code is linked.
-- Not checked: nothing was built or timed; the optimized x86 and ARM trees were not counted.
+- **kem-30-1。** `sample_screened_poly` 重复直到满足频谱界（`pke.c:30–42`），算法 7（物理第 13 页）也指定同一无界循环。解封装重加密为 `r` 与 `e1` 的 2k = 4 个多项式调用它（`pke.c:166–167`），因此工作量依赖解密消息。所核算修复是该问题提到的固定工作量采样：总生成并检查 2k + s 个候选，无分支选择前 2k 个通过者。除非拒绝候选超过 s 个，结果与提交循环相同。为保持正确性，s 为使此溢出概率不高于规范声称该组失败率的最小值。范围：子算法、规范与代码。重写采样器，算法 7 增加候选界和溢出规则。传输对象不变。影响：每个备用候选增加一次 XOF 调用与一次 FFT 界检查，占解封装 +3.5% 至 +7%。计数给出 s = 29、24、42、55、88，解封装增幅为 PolarLAC-Light +120% 至 +150%、-128 +100% 至 +140%、-256 +170% 至 +180%、-512 +190% 至 +370%、-512* +350% 至 +370%（估计）。每个区间两端对应两类工作计数：整数乘法与哈希字节。若封装保留提前退出则不变，只暴露自己消息的拒绝次数。密钥生成不变。建议修复：报告记录团队建议移除数据相关拒绝采样。其 2026-10-04 帖子（kem-30-1 链接的确认，于 2026-11-24 阅读）仅说将通过移除数据相关拒绝采样过程，使加密实现以常量时间运行；未命名采样器、界或参数，也未链接代码。同线程截至 2026-11-22 的其他团队帖子未补充此点。若提案是固定工作量采样器，即本核算修复。若取消 `r` 与 `e1` 筛选，失败分析依赖此筛选（物理第 13、26 页），必须重做；未核算该方案。敏感性：三个备用候选在每组中已超过 10%。规范不建议将表 2 较宽松阈值 T 用作真实阈值（物理第 26 页）；即使用 T，计数仍需最多 7 至 20 个备用候选，+29% 至 +83%。仅当溢出无需可忽略（s 为 2 或更少）时答案才改变。这需要改变变换，例如封装在候选被拒绝时重抽消息。报告未记录此类提案，因此不能作为答案依据。
+
+## 证据
+
+- 基准大小，表 3（物理第 22 页）：PolarLAC-Light / -128 / -256 / -512 / -512* 公钥 530 / 530 / 1060 / 2116 / 2522 字节，密文 608 / 640 / 1280 / 2560 / 2970 字节。PolarLAC-128 对照来自 `params.h:13–38`：pk = 16 + 2·(256 + 1) = 530，ct = 2·256 + 256·4/8 = 640。修复不改变两者。
+- 输入：每多项式 T0 拒绝率 1.7% / 1.1% / 1.1% / 1.4% / 1.2%（表 2，物理第 21 页）；声称失败率 2^-159 / 2^-146 / 2^-265 / 2^-324 / 2^-545（表 3）。
+- 速度基准：带竞赛 XOF 的参考 C 代码。表 7、8 的计时（物理第 39 页）未拆分，因此以操作计数作证据。
+- 计算：`python3 -B kem-30/fixing_cost_count.py` 打印各组计数、s 与上述百分比。PolarLAC-128 算例：
+  - 一个候选：吸收 64 + 5 字节、挤出 128（`sample.c:50–72`、`symmetric.c:103–120`），= 197 字节；FFT 检查有 576 个旋转因子乘积，每个 3 次乘法，范数另需 256（`fft.c:317–335,347–398,449–465`），= 1,984 次乘法。
+  - 提交版解封装（`KEM_AlgorithmInstance.c:177–223`、`pke.c:144–234`）：约哈希 3,408 字节（G 626、H 672、矩阵 1,116、预期 5.04 候选 994），约 47,960 次乘法（4 次 NTT、4 次逆 NTT，均 7 层，8 次逐点乘积、4.04 次 FFT 检查；每个 `fqmul` 3 次乘法，`ntt.c:62–83`）。
+  - 每备用候选：197 / 3,408 = 5.8%，1,984 / 47,960 = 4.1%。
+  - s = 24：Pr[28 个候选中拒绝超过 24 个] = 2^-151.0，低于 2^-146；s = 23 不够。24 个备用候选带来 +138% 与 +99%。
+- 交叉检查：报告对首个产物给出相邻拒绝类别相差约 9,000 至 10,600 周期，`reproduce_timing_leak.sh` 在 PolarLAC-Light 上运行它。相对声称的 C 解封装 239,763 周期（表 8，提交方主机测得，故比较粗略），每候选约 4%；计数给出 4.1% 至 5.1%。
+- 源码路径位于 `Implementations/Reference_Implementation/x86/POLARLAC-128/`。其他四组有同一循环（各组 `pke.c:30–42`）。
+- 模型限制：计数 XOF 吸收与挤出的字节，以及 NTT、逐点和 FFT 代码中的乘法。忽略极化解码器、打包、位解包与候选间无分支选择。PolarLAC-512* 矩阵采样按每多项式最少 1,229 字节计算。T 的拒绝率仅给出上界 λ^-3。
+- 已读建议修复：通过论坛 API 于 2026-11-24 阅读 PolarLAC 团队 2026-09-30 帖（kem-30-1 后续来源，承认通道但未提建议）和 2026-10-04 帖（实际跟进下链接的确认，宣布上述移除）；同线程后续 2026-10-04、2026-10-11 团队帖涉及 kem-30-2、kem-30-3。没有链接修订规范或代码。
+- 未检查：未构建或计时任何内容；未计数优化 x86 与 ARM 目录。

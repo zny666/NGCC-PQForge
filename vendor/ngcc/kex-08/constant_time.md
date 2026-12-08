@@ -1,9 +1,11 @@
-# NIIKE constant-time review
+# NIIKE 常数时间审查
 
-Scope: NIIKE-lv128 representative reference, plus comparison of the lv256/lv512 key-generation helpers. The long-term secret is the integer vector `secretkey_t`; shared isogeny/j-invariant before output is secret. Public keys, peer encodings and fixed torsion/strategy parameters are public.
+[English](<constant_time-en.md>)
 
-- `ngccapi/KEX_AlgorithmInstance.c:59-80,133-159` applies a secret vector to make public keys or shared values. `protocols/bundleprotocols.c:47-59` selects secret-dependent isogeny directions through `compare_gt` and `bundleswap_*` masks while keeping public loop bounds. Strategy checks at lines 60-70 depend on fixed traversal counters, not on `s[i]`.
-- `NIIKE-lv128/protocols/bundleprotocols_internal.c:53-62` rejects random candidate key-vector entries above public bounds. This is variable key-generation work; rejected candidates are not the returned key. It was not promoted as a leakage of the retained secret vector. The lv512 helper (`NIIKE-lv512/protocols/bundleprotocols_internal.c:53-79`) has a byte-identical optimized copy and a separate fixed-two-key defect, `kex-08-2`.
-- `protocols/bundleprotocols.c:193-213` has a debug-only curve-equality assertion/abort. The check is an invariant of the internal two-branch computation, not a demonstrated key-recovery oracle. Length-driven polynomial-recursion branches in `ec/bundle_poly-mul.c:26-45,127-166` use public/fixed polynomial lengths.
+范围：NIIKE-lv128 代表性参考实现，并比较 lv256/lv512 密钥生成辅助函数。长期秘密为整数向量 `secretkey_t`；输出前的共享同源映射/j-不变量为秘密。公钥、对端编码及固定挠点/策略参数为公开值。
 
-No new constant-time report was confirmed here. The raw shared-key distinguisher already tracked as `kex-08-1` is a design/output-distribution issue, not a timing leak. The lv512 fixed two-key cycle is independently tracked as `kex-08-2`; it is a direct key-generation defect, not a timing leak. This review is not a complete machine-code or malicious-peer-key analysis.
+- `ngccapi/KEX_AlgorithmInstance.c:59-80,133-159` 应用秘密向量生成公钥或共享值。`protocols/bundleprotocols.c:47-59` 通过 `compare_gt` 和 `bundleswap_*` 掩码选择依赖秘密的同源方向，同时保持公开循环边界。第 60-70 行策略检查依赖固定遍历计数器，而非 `s[i]`。
+- `NIIKE-lv128/protocols/bundleprotocols_internal.c:53-62` 拒绝超过公开边界的随机候选密钥向量项。这是可变的密钥生成工作；被拒绝候选并非返回密钥，因此未上升为保留秘密向量泄漏。lv512 辅助函数（`NIIKE-lv512/protocols/bundleprotocols_internal.c:53-79`）有逐字节相同的优化副本，以及独立的固定双密钥缺陷 `kex-08-2`。
+- `protocols/bundleprotocols.c:193-213` 有仅调试模式启用的曲线相等断言/终止。检查是内部双分支计算的不变量，未证实为密钥恢复预言机。`ec/bundle_poly-mul.c:26-45,127-166` 中由长度驱动的多项式递归分支使用公开/固定多项式长度。
+
+本次未确认新的常数时间报告。已以 `kex-08-1` 跟踪的原始共享密钥区分器是设计/输出分布问题，而非计时泄漏。lv512 固定双密钥循环独立跟踪为 `kex-08-2`，是直接密钥生成缺陷而非计时泄漏。本审查未完整分析机器码或恶意对端密钥。

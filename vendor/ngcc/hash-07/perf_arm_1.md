@@ -1,33 +1,35 @@
-# hash-07 Dragon Hash Family — performance on AArch64 (system arm_1)
+# hash-07 Dragon Hash Family：AArch64 性能（系统 arm_1）
 
-[Performance arm_1](../performance/summary_arm_1.md) › `hash-07` · [method](../performance/method_arm_1.md) · [NICCS page](https://www.niccs.org.cn/niccs/Round1Submissions4/pc/content/content_2101539781751689216.html)
+[English](perf_arm_1-en.md)
 
-Independent measurement following the structure of the NICCS ARM self-assessment guide, §3.5 (1)–(7). Not a submitter self-assessment.
+性能 arm_1 (`../performance/summary_arm_1.md`) › `hash-07` · 方法 (`../performance/method_arm_1.md`) · [NICCS 页面](https://www.niccs.org.cn/niccs/Round1Submissions4/pc/content/content_2101539781751689216.html)
 
-## 1. Basic information
+按照 NICCS ARM 自评指南 §3.5 (1)–(7) 的结构进行独立测量。本报告并非提交者自评。
 
-- Category: cryptographic hash algorithm; function: hash
-- Algorithm: Dragon Hash Family
-- Implementation versions measured: reference
-- Parameter sets: `Dragon-512`, `Dragon-768`, `Dragon-1024`, `Dragon-XOF-256`, `Dragon-XOF-384`, `Dragon-XOF-512`
+## 1. 基本信息
 
-## 2. Assessment environment
+- 类别：密码杂凑算法；功能：杂凑
+- 算法：Dragon Hash Family
+- 测量的实现版本：参考实现
+- 参数集：`Dragon-512`, `Dragon-768`, `Dragon-1024`, `Dragon-XOF-256`, `Dragon-XOF-384`, `Dragon-XOF-512`
 
-| item | value |
+## 2. 评测环境
+
+| 项目 | 值 |
 |---|---|
-| processor | Qualcomm Oryon (CPU 2, one core) |
-| machine | ASUS Vivobook S 15 |
-| clock | fixed 2.71 GHz (governor performance, minimum = maximum), boost off, SMT none |
-| memory | 30562 MiB |
-| OS / kernel | Ubuntu 26.04.1 LTS / 7.0.0-34-generic |
-| compiler / build tool | gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 / cmake version 4.2.3 |
-| campaign start / end (UTC) | 2026-09-28T15:05:46 / 2026-09-29T08:43:52 |
+| 处理器 | Qualcomm Oryon（CPU 2，单核） |
+| 机器 | ASUS Vivobook S 15 |
+| 频率 | 固定 2.71 GHz（调速器为 performance，最低 = 最高），关闭 boost，无 SMT |
+| 内存 | 30562 MiB |
+| 操作系统 / 内核 | Ubuntu 26.04.1 LTS / 7.0.0-34-generic |
+| 编译器 / 构建工具 | gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 / cmake version 4.2.3 |
+| 测量活动开始 / 结束（UTC） | 2026-09-28T15:05:46 / 2026-09-29T08:43:52 |
 
-## 3. Functional testing (KAT)
+## 3. 功能测试（KAT）
 
-Each library was checked against the submitted KAT vectors (SHA-256 manifest `hash-07/kat.sha256` in the harness) before timing.
+计时前，每个库均与提交的 KAT 向量进行核对（测试框架中的 SHA-256 清单为 `hash-07/kat.sha256`）。
 
-| instance | build flags | KAT |
+| 实例 | 构建标志 | KAT |
 |---|---|---|
 | `Dragon-512` | guide | PASS |
 | `Dragon-768` | guide | PASS |
@@ -36,9 +38,9 @@ Each library was checked against the submitted KAT vectors (SHA-256 manifest `ha
 | `Dragon-XOF-384` | guide | PASS |
 | `Dragon-XOF-512` | guide | PASS |
 
-## 4. Performance
+## 4. 性能
 
-| instance | message | mean cycles | cycles/byte | mean time | MB/s | n |
+| 实例 | 消息 | 平均周期 | 周期/字节 | 平均耗时 | MB/s | n |
 |---|---|---|---|---|---|---|
 | `Dragon-512` | 32 B | 3862 | 120.7 | 1.44 µs | 22.3 | 100000 (5 × 20000) |
 | `Dragon-512` | 128 B | 8117 | 63.4 | 3.01 µs | 42.5 | 100000 (5 × 20000) |
@@ -89,11 +91,11 @@ Each library was checked against the submitted KAT vectors (SHA-256 manifest `ha
 | `Dragon-XOF-512` | 16384 B | 997.5 k | 60.9 | 370 µs | 44.3 | 8165 (5 × 1633) |
 | `Dragon-XOF-512` | 65536 B | 3.96 M | 60.4 | 1.47 ms | 44.6 | 1940 (5 × 388) |
 
-## 5. Resource consumption
+## 5. 资源消耗
 
-Static memory is approximated by the library's loadable ELF segments; peak memory is the process high-water mark (VmHWM) including the benchmark driver and libc, so both are upper-bound proxies rather than isolated algorithm memory.
+静态内存以库的可加载 ELF 段近似估计；峰值内存取进程内存使用的高水位（VmHWM），其中包含基准驱动程序和 libc。因此，两者都是内存上界的近似指标，并非算法独占内存。
 
-| instance | operation | static: ELF image (bytes) | baseline RSS | peak RSS |
+| 实例 | 操作 | 静态：ELF 映像（字节） | 基线 RSS | 峰值 RSS |
 |---|---|---|---|---|
 | `Dragon-512` | hash_32 | 11676 | 3440 KiB | 3504 KiB |
 | `Dragon-512` | hash_128 | 11676 | 1400 KiB | 1464 KiB |
@@ -144,66 +146,65 @@ Static memory is approximated by the library's loadable ELF segments; peak memor
 | `Dragon-XOF-512` | hash_16384 | 12116 | 1416 KiB | 1480 KiB |
 | `Dragon-XOF-512` | hash_65536 | 12116 | 1464 KiB | 1528 KiB |
 
-## 7. Raw evidence index
+## 7. 原始证据索引
 
-Paths are relative to `performance/data/arm_1/` in the [harness](https://github.com/ngcc-dev/ngcc-harness); each JSON file records its commands, environment and trials.
+路径相对于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/data/arm_1/`；每个 JSON 文件记录对应的命令、环境和试次。
 
-| instance | item | file |
+| 实例 | 项目 | 文件 |
 |---|---|---|
-| `Dragon-512` | KAT log (sha256 `28055ad2fd219a2a…`) | `kat/hash-07/Dragon-512.log` |
-| `Dragon-512` | timing hash_1024 | `records/hash-07/Dragon-512__hash_1024.json` |
-| `Dragon-512` | timing hash_128 | `records/hash-07/Dragon-512__hash_128.json` |
-| `Dragon-512` | timing hash_16384 | `records/hash-07/Dragon-512__hash_16384.json` |
-| `Dragon-512` | timing hash_32 | `records/hash-07/Dragon-512__hash_32.json` |
-| `Dragon-512` | timing hash_4096 | `records/hash-07/Dragon-512__hash_4096.json` |
-| `Dragon-512` | timing hash_512 | `records/hash-07/Dragon-512__hash_512.json` |
-| `Dragon-512` | timing hash_65536 | `records/hash-07/Dragon-512__hash_65536.json` |
-| `Dragon-512` | timing hash_8192 | `records/hash-07/Dragon-512__hash_8192.json` |
-| `Dragon-768` | KAT log (sha256 `d55d9cdd6b8272d5…`) | `kat/hash-07/Dragon-768.log` |
-| `Dragon-768` | timing hash_1024 | `records/hash-07/Dragon-768__hash_1024.json` |
-| `Dragon-768` | timing hash_128 | `records/hash-07/Dragon-768__hash_128.json` |
-| `Dragon-768` | timing hash_16384 | `records/hash-07/Dragon-768__hash_16384.json` |
-| `Dragon-768` | timing hash_32 | `records/hash-07/Dragon-768__hash_32.json` |
-| `Dragon-768` | timing hash_4096 | `records/hash-07/Dragon-768__hash_4096.json` |
-| `Dragon-768` | timing hash_512 | `records/hash-07/Dragon-768__hash_512.json` |
-| `Dragon-768` | timing hash_65536 | `records/hash-07/Dragon-768__hash_65536.json` |
-| `Dragon-768` | timing hash_8192 | `records/hash-07/Dragon-768__hash_8192.json` |
-| `Dragon-1024` | KAT log (sha256 `4cdf4487d79d9233…`) | `kat/hash-07/Dragon-1024.log` |
-| `Dragon-1024` | timing hash_1024 | `records/hash-07/Dragon-1024__hash_1024.json` |
-| `Dragon-1024` | timing hash_128 | `records/hash-07/Dragon-1024__hash_128.json` |
-| `Dragon-1024` | timing hash_16384 | `records/hash-07/Dragon-1024__hash_16384.json` |
-| `Dragon-1024` | timing hash_32 | `records/hash-07/Dragon-1024__hash_32.json` |
-| `Dragon-1024` | timing hash_4096 | `records/hash-07/Dragon-1024__hash_4096.json` |
-| `Dragon-1024` | timing hash_512 | `records/hash-07/Dragon-1024__hash_512.json` |
-| `Dragon-1024` | timing hash_65536 | `records/hash-07/Dragon-1024__hash_65536.json` |
-| `Dragon-1024` | timing hash_8192 | `records/hash-07/Dragon-1024__hash_8192.json` |
-| `Dragon-XOF-256` | KAT log (sha256 `53b8bf6a38d67f7b…`) | `kat/hash-07/Dragon-XOF-256.log` |
-| `Dragon-XOF-256` | timing hash_1024 | `records/hash-07/Dragon-XOF-256__hash_1024.json` |
-| `Dragon-XOF-256` | timing hash_128 | `records/hash-07/Dragon-XOF-256__hash_128.json` |
-| `Dragon-XOF-256` | timing hash_16384 | `records/hash-07/Dragon-XOF-256__hash_16384.json` |
-| `Dragon-XOF-256` | timing hash_32 | `records/hash-07/Dragon-XOF-256__hash_32.json` |
-| `Dragon-XOF-256` | timing hash_4096 | `records/hash-07/Dragon-XOF-256__hash_4096.json` |
-| `Dragon-XOF-256` | timing hash_512 | `records/hash-07/Dragon-XOF-256__hash_512.json` |
-| `Dragon-XOF-256` | timing hash_65536 | `records/hash-07/Dragon-XOF-256__hash_65536.json` |
-| `Dragon-XOF-256` | timing hash_8192 | `records/hash-07/Dragon-XOF-256__hash_8192.json` |
-| `Dragon-XOF-384` | KAT log (sha256 `db401e0f4f78d8f1…`) | `kat/hash-07/Dragon-XOF-384.log` |
-| `Dragon-XOF-384` | timing hash_1024 | `records/hash-07/Dragon-XOF-384__hash_1024.json` |
-| `Dragon-XOF-384` | timing hash_128 | `records/hash-07/Dragon-XOF-384__hash_128.json` |
-| `Dragon-XOF-384` | timing hash_16384 | `records/hash-07/Dragon-XOF-384__hash_16384.json` |
-| `Dragon-XOF-384` | timing hash_32 | `records/hash-07/Dragon-XOF-384__hash_32.json` |
-| `Dragon-XOF-384` | timing hash_4096 | `records/hash-07/Dragon-XOF-384__hash_4096.json` |
-| `Dragon-XOF-384` | timing hash_512 | `records/hash-07/Dragon-XOF-384__hash_512.json` |
-| `Dragon-XOF-384` | timing hash_65536 | `records/hash-07/Dragon-XOF-384__hash_65536.json` |
-| `Dragon-XOF-384` | timing hash_8192 | `records/hash-07/Dragon-XOF-384__hash_8192.json` |
-| `Dragon-XOF-512` | KAT log (sha256 `745084dcce2602e2…`) | `kat/hash-07/Dragon-XOF-512.log` |
-| `Dragon-XOF-512` | timing hash_1024 | `records/hash-07/Dragon-XOF-512__hash_1024.json` |
-| `Dragon-XOF-512` | timing hash_128 | `records/hash-07/Dragon-XOF-512__hash_128.json` |
-| `Dragon-XOF-512` | timing hash_16384 | `records/hash-07/Dragon-XOF-512__hash_16384.json` |
-| `Dragon-XOF-512` | timing hash_32 | `records/hash-07/Dragon-XOF-512__hash_32.json` |
-| `Dragon-XOF-512` | timing hash_4096 | `records/hash-07/Dragon-XOF-512__hash_4096.json` |
-| `Dragon-XOF-512` | timing hash_512 | `records/hash-07/Dragon-XOF-512__hash_512.json` |
-| `Dragon-XOF-512` | timing hash_65536 | `records/hash-07/Dragon-XOF-512__hash_65536.json` |
-| `Dragon-XOF-512` | timing hash_8192 | `records/hash-07/Dragon-XOF-512__hash_8192.json` |
+| `Dragon-512` | KAT 日志（sha256 `28055ad2fd219a2a…`） | `kat/hash-07/Dragon-512.log` |
+| `Dragon-512` | 计时 hash_1024 | `records/hash-07/Dragon-512__hash_1024.json` |
+| `Dragon-512` | 计时 hash_128 | `records/hash-07/Dragon-512__hash_128.json` |
+| `Dragon-512` | 计时 hash_16384 | `records/hash-07/Dragon-512__hash_16384.json` |
+| `Dragon-512` | 计时 hash_32 | `records/hash-07/Dragon-512__hash_32.json` |
+| `Dragon-512` | 计时 hash_4096 | `records/hash-07/Dragon-512__hash_4096.json` |
+| `Dragon-512` | 计时 hash_512 | `records/hash-07/Dragon-512__hash_512.json` |
+| `Dragon-512` | 计时 hash_65536 | `records/hash-07/Dragon-512__hash_65536.json` |
+| `Dragon-512` | 计时 hash_8192 | `records/hash-07/Dragon-512__hash_8192.json` |
+| `Dragon-768` | KAT 日志（sha256 `d55d9cdd6b8272d5…`） | `kat/hash-07/Dragon-768.log` |
+| `Dragon-768` | 计时 hash_1024 | `records/hash-07/Dragon-768__hash_1024.json` |
+| `Dragon-768` | 计时 hash_128 | `records/hash-07/Dragon-768__hash_128.json` |
+| `Dragon-768` | 计时 hash_16384 | `records/hash-07/Dragon-768__hash_16384.json` |
+| `Dragon-768` | 计时 hash_32 | `records/hash-07/Dragon-768__hash_32.json` |
+| `Dragon-768` | 计时 hash_4096 | `records/hash-07/Dragon-768__hash_4096.json` |
+| `Dragon-768` | 计时 hash_512 | `records/hash-07/Dragon-768__hash_512.json` |
+| `Dragon-768` | 计时 hash_65536 | `records/hash-07/Dragon-768__hash_65536.json` |
+| `Dragon-768` | 计时 hash_8192 | `records/hash-07/Dragon-768__hash_8192.json` |
+| `Dragon-1024` | KAT 日志（sha256 `4cdf4487d79d9233…`） | `kat/hash-07/Dragon-1024.log` |
+| `Dragon-1024` | 计时 hash_1024 | `records/hash-07/Dragon-1024__hash_1024.json` |
+| `Dragon-1024` | 计时 hash_128 | `records/hash-07/Dragon-1024__hash_128.json` |
+| `Dragon-1024` | 计时 hash_16384 | `records/hash-07/Dragon-1024__hash_16384.json` |
+| `Dragon-1024` | 计时 hash_32 | `records/hash-07/Dragon-1024__hash_32.json` |
+| `Dragon-1024` | 计时 hash_4096 | `records/hash-07/Dragon-1024__hash_4096.json` |
+| `Dragon-1024` | 计时 hash_512 | `records/hash-07/Dragon-1024__hash_512.json` |
+| `Dragon-1024` | 计时 hash_65536 | `records/hash-07/Dragon-1024__hash_65536.json` |
+| `Dragon-1024` | 计时 hash_8192 | `records/hash-07/Dragon-1024__hash_8192.json` |
+| `Dragon-XOF-256` | KAT 日志（sha256 `53b8bf6a38d67f7b…`） | `kat/hash-07/Dragon-XOF-256.log` |
+| `Dragon-XOF-256` | 计时 hash_1024 | `records/hash-07/Dragon-XOF-256__hash_1024.json` |
+| `Dragon-XOF-256` | 计时 hash_128 | `records/hash-07/Dragon-XOF-256__hash_128.json` |
+| `Dragon-XOF-256` | 计时 hash_16384 | `records/hash-07/Dragon-XOF-256__hash_16384.json` |
+| `Dragon-XOF-256` | 计时 hash_32 | `records/hash-07/Dragon-XOF-256__hash_32.json` |
+| `Dragon-XOF-256` | 计时 hash_4096 | `records/hash-07/Dragon-XOF-256__hash_4096.json` |
+| `Dragon-XOF-256` | 计时 hash_512 | `records/hash-07/Dragon-XOF-256__hash_512.json` |
+| `Dragon-XOF-256` | 计时 hash_65536 | `records/hash-07/Dragon-XOF-256__hash_65536.json` |
+| `Dragon-XOF-256` | 计时 hash_8192 | `records/hash-07/Dragon-XOF-256__hash_8192.json` |
+| `Dragon-XOF-384` | KAT 日志（sha256 `db401e0f4f78d8f1…`） | `kat/hash-07/Dragon-XOF-384.log` |
+| `Dragon-XOF-384` | 计时 hash_1024 | `records/hash-07/Dragon-XOF-384__hash_1024.json` |
+| `Dragon-XOF-384` | 计时 hash_128 | `records/hash-07/Dragon-XOF-384__hash_128.json` |
+| `Dragon-XOF-384` | 计时 hash_16384 | `records/hash-07/Dragon-XOF-384__hash_16384.json` |
+| `Dragon-XOF-384` | 计时 hash_32 | `records/hash-07/Dragon-XOF-384__hash_32.json` |
+| `Dragon-XOF-384` | 计时 hash_4096 | `records/hash-07/Dragon-XOF-384__hash_4096.json` |
+| `Dragon-XOF-384` | 计时 hash_512 | `records/hash-07/Dragon-XOF-384__hash_512.json` |
+| `Dragon-XOF-384` | 计时 hash_65536 | `records/hash-07/Dragon-XOF-384__hash_65536.json` |
+| `Dragon-XOF-384` | 计时 hash_8192 | `records/hash-07/Dragon-XOF-384__hash_8192.json` |
+| `Dragon-XOF-512` | KAT 日志（sha256 `745084dcce2602e2…`） | `kat/hash-07/Dragon-XOF-512.log` |
+| `Dragon-XOF-512` | 计时 hash_1024 | `records/hash-07/Dragon-XOF-512__hash_1024.json` |
+| `Dragon-XOF-512` | 计时 hash_128 | `records/hash-07/Dragon-XOF-512__hash_128.json` |
+| `Dragon-XOF-512` | 计时 hash_16384 | `records/hash-07/Dragon-XOF-512__hash_16384.json` |
+| `Dragon-XOF-512` | 计时 hash_32 | `records/hash-07/Dragon-XOF-512__hash_32.json` |
+| `Dragon-XOF-512` | 计时 hash_4096 | `records/hash-07/Dragon-XOF-512__hash_4096.json` |
+| `Dragon-XOF-512` | 计时 hash_512 | `records/hash-07/Dragon-XOF-512__hash_512.json` |
+| `Dragon-XOF-512` | 计时 hash_65536 | `records/hash-07/Dragon-XOF-512__hash_65536.json` |
+| `Dragon-XOF-512` | 计时 hash_8192 | `records/hash-07/Dragon-XOF-512__hash_8192.json` |
 
-Scripts: `performance/campaign.py`, `performance/ngcc_perf.c`, `performance/hashprof/` in the [harness](https://github.com/ngcc-dev/ngcc-harness).
-
+脚本：位于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/campaign.py`、`performance/ngcc_perf.c`、`performance/hashprof/`。

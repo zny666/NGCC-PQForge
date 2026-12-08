@@ -1,9 +1,11 @@
-# MAMBA-NIKE constant-time review
+# MAMBA-NIKE 常数时间审查
 
-Scope: MAMBA-NIKE-128 representative reference implementation; other levels share a similar layout but were not exhaustively compiled. The local long-term NIKE secret/noise, private reconciliation vector and derived shared key are secret. Public keys, their fixed lengths, and public matrix seeds are public.
+[English](<constant_time-en.md>)
 
-- `MAMBA-NIKE-128/KEX_AlgorithmInstance.c:312-352` derives shared material using the local secret and peer public key. `MAMBA-NIKE-128/error_correction.c:61-95,103-120` processes secret-derived reconciliation values with fixed loop bounds, shifts and masks. Its `f/g/LDDecode` arithmetic at lines 12-57 uses no division instruction or data-indexed table; divisions by powers of two are explicit shifts.
-- `MAMBA-NIKE-128/poly.c:57-100` contains a rejection branch (`val < PARAM_Q`) for generating a polynomial from an XOF. Trace the seed before calling this a leak: the matrix seed is public in the NIKE protocol. In the power-of-two-Q path, the loop accepts all 13-bit words.
-- `MAMBA-NIKE-128/toom.c:194,215,220` divides secret-derived multiplication intermediates by public compile-time constants 12, 18, and 15. This is a compiler/platform review point, not automatically a variable-time divisor: the divisor is fixed. No secret-dependent `idiv` or timing witness was established in this pass.
+范围：MAMBA-NIKE-128 代表性参考实现；其他等级布局相似，但未穷尽编译。本地长期 NIKE 秘密/噪声、私有协调向量及派生共享密钥为秘密。公钥、固定长度及公开矩阵种子为公开值。
 
-No new report was filed. This source review is limited to the cited reference paths and does not certify the whole implementation constant-time.
+- `MAMBA-NIKE-128/KEX_AlgorithmInstance.c:312-352` 使用本地秘密和对端公钥派生共享材料。`MAMBA-NIKE-128/error_correction.c:61-95,103-120` 用固定循环边界、移位和掩码处理秘密派生的协调值。第 12-57 行 `f/g/LDDecode` 运算无除法指令或数据索引表；除以二的幂显式实现为移位。
+- `MAMBA-NIKE-128/poly.c:57-100` 在从 XOF 生成多项式时含拒绝分支（`val < PARAM_Q`）。认定泄漏前需追踪种子：NIKE 协议中的矩阵种子是公开的。Q 为二的幂的路径接受全部 13 比特字。
+- `MAMBA-NIKE-128/toom.c:194,215,220` 将秘密派生的乘法中间值除以公开编译期常量 12、18、15。这需要编译器/平台审查，但除数固定，不能自动视为可变时间除数。本轮未形成依赖秘密的 `idiv` 或计时证据。
+
+未提交新报告。本源码审查仅覆盖引用的参考路径，不认证整个实现为常数时间。

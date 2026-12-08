@@ -1,5 +1,7 @@
 # _shared/keccak — Keccak-f1600 4 路并行 RVV 内核（实测结论：K3 上不建议采用）
 
+[English](README-en.md)
+
 - `gen_keccak.py` → `perm4.S`：`pqf_keccak4_permute(uint64_t s[25][4])`，lane-major 布局，
   e64 m1（VLEN≥256，vl=4），4 个独立状态并行。
 - 设计：ρ+π 寄存器重命名（24 条原地 `vror.vi`，零移动）；θ 列奇偶 stage-major 交错；

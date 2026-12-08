@@ -1,55 +1,45 @@
-# sign-12 Galas — algorithm summary
+# sign-12 Galas：算法概要
 
-Galas is a VOLE-in-the-Head (VOLEitH) signature: a Fiat–Shamir-compiled
-QuickSilver zero-knowledge proof of knowledge of a preimage of the *Gala* keyed
-one-way function over F_{2^λ}. Security rests on (i) one-wayness of the
-single-pair degree-3 Gala relation, (ii) soundness of the inherited
-BAVC/VOLE/QuickSilver machinery, (iii) the NGCC `pseudohash`/`pseudoXOF`
-interfaces as domain-separated ROs/PRGs. Transcript layout follows FAEST.
-Signing is *deterministic* (spec §7.2); there is no randomized variant.
+[English](pseudocode-en.md)
 
-Specification: `sign-12-spec.pdf` (51 pages), §3.1 (overview), §5 (Gala OWF and
-constraints), §6 (BAVC/VOLE/QuickSilver), §7 (KeyGen/Sign/Verify), §8.1
-(parameters).
+Galas 是 VOLE-in-the-Head（VOLEitH）签名：经 Fiat–Shamir 编译的 QuickSilver 零知识知识证明，证明知道 F_{2^λ} 上 *Gala* 带密钥单向函数的某个原像。安全性依赖 (i) 单对、次数为 3 的 Gala 关系的单向性，(ii) 所继承 BAVC/VOLE/QuickSilver 机制的可靠性，(iii) 将 NGCC `pseudohash`/`pseudoXOF` 接口视为域分离的随机预言机/PRG。转录布局遵循 FAEST。签名为*确定性*（规范 §7.2），没有随机化变体。
 
-## Parameters
+规范：`sign-12-spec.pdf`（51 页），§3.1（概览）、§5（Gala OWF 与约束）、§6（BAVC/VOLE/QuickSilver）、§7（KeyGen/Sign/Verify）、§8.1（参数）。
 
-Derived: m = λ/2, d_QS = 3, ℓ = 5λ/2, B = 16 bits, ℓ̂ = ℓ + 3λ + B,
-n_iv = 160 bits, k_tree = ⌊(λ−w_grind)/τ⌋+1, τ₁ = (λ−w_grind) mod τ, τ₀ = τ−τ₁,
-L = τ₁·2^{k_tree} + τ₀·2^{k_tree−1}  (§8.1.1–8.1.2, Table 9).
+## 参数
 
-| parameter | 160S | 160F | 256S | 256F | 384S | 384F | 512S | 512F | meaning |
+派生量：m = λ/2、d_QS = 3、ℓ = 5λ/2、B = 16 位、ℓ̂ = ℓ + 3λ + B、n_iv = 160 位、k_tree = ⌊(λ−w_grind)/τ⌋+1、τ₁ = (λ−w_grind) mod τ、τ₀ = τ−τ₁、L = τ₁·2^{k_tree} + τ₀·2^{k_tree−1}（§8.1.1–8.1.2，表 9）。
+
+| 参数 | 160S | 160F | 256S | 256F | 384S | 384F | 512S | 512F | 含义 |
 |---|---|---|---|---|---|---|---|---|---|
-| λ | 160 | 160 | 256 | 256 | 384 | 384 | 512 | 512 | field F_{2^λ} / security param |
-| τ | 14 | 20 | 21 | 35 | 32 | 48 | 42 | 64 | VOLE/BAVC repetitions |
-| w_grind | 7 | 8 | 7 | 12 | 6 | 6 | 8 | 6 | forced zero bits in Δ |
-| T_open | 132 | 144 | 218 | 232 | 336 | 332 | 456 | 445 | max revealed BAVC seeds |
-| k_tree | 11 | 8 | 12 | 7 | 12 | 8 | 13 | 8 | BAVC index depth |
-| L | 27648 | 4096 | 79872 | 4416 | 118784 | 11520 | 172032 | 15616 | total BAVC leaves |
-| ℓ = 5λ/2 | 400 | 400 | 640 | 640 | 960 | 960 | 1280 | 1280 | witness bits |
-| d_QS | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | QuickSilver degree bound |
-| claimed security | 128(80) | 128(80) | 256(128) | 256(128) | 384(192) | 384(192) | 512(256) | 512(256) | bits, classical(quantum), Table 6 |
+| λ | 160 | 160 | 256 | 256 | 384 | 384 | 512 | 512 | 域 F_{2^λ} / 安全参数 |
+| τ | 14 | 20 | 21 | 35 | 32 | 48 | 42 | 64 | VOLE/BAVC 重复次数 |
+| w_grind | 7 | 8 | 7 | 12 | 6 | 6 | 8 | 6 | Δ 中强制为零的位数 |
+| T_open | 132 | 144 | 218 | 232 | 336 | 332 | 456 | 445 | 公开 BAVC 种子上限 |
+| k_tree | 11 | 8 | 12 | 7 | 12 | 8 | 13 | 8 | BAVC 索引深度 |
+| L | 27648 | 4096 | 79872 | 4416 | 118784 | 11520 | 172032 | 15616 | BAVC 叶总数 |
+| ℓ = 5λ/2 | 400 | 400 | 640 | 640 | 960 | 960 | 1280 | 1280 | 见证位数 |
+| d_QS | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | QuickSilver 次数界 |
+| 声称的安全性 | 128(80) | 128(80) | 256(128) | 256(128) | 384(192) | 384(192) | 512(256) | 512(256) | 位，经典（量子），表 6 |
 
-Sizes (bytes), specification (Table 9 / Table 7) vs the built reference library:
+大小（字节）：规范（表 9 / 表 7）与已构建参考库的对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | sig spec | sig impl | match |
+| 实例 | pk 规范 | pk 实现 | sk 规范 | sk 实现 | 签名规范 | 签名实现 | 一致 |
 |---|---|---|---|---|---|---|---|
-| Galas-160S | 40 | 40 | **20** | **40** | 4812 | 4812 | sk **MISMATCH** |
-| Galas-160F | 40 | 40 | **20** | **40** | 5964 | 5964 | sk **MISMATCH** |
-| Galas-256S | 64 | 64 | **32** | **64** | 12114 | 12114 | sk **MISMATCH** |
-| Galas-256F | 64 | 64 | **32** | **64** | 15950 | 15950 | sk **MISMATCH** |
-| Galas-384S | 96 | 96 | **48** | **96** | 27784 | 27784 | sk **MISMATCH** |
-| Galas-384F | 96 | 96 | **48** | **96** | 33384 | 33384 | sk **MISMATCH** |
-| Galas-512S | 128 | 128 | **64** | **128** | 49516 | 49516 | sk **MISMATCH** |
-| Galas-512F | 128 | 128 | **64** | **128** | 59416 | 59416 | sk **MISMATCH** |
+| Galas-160S | 40 | 40 | **20** | **40** | 4812 | 4812 | sk **不匹配** |
+| Galas-160F | 40 | 40 | **20** | **40** | 5964 | 5964 | sk **不匹配** |
+| Galas-256S | 64 | 64 | **32** | **64** | 12114 | 12114 | sk **不匹配** |
+| Galas-256F | 64 | 64 | **32** | **64** | 15950 | 15950 | sk **不匹配** |
+| Galas-384S | 96 | 96 | **48** | **96** | 27784 | 27784 | sk **不匹配** |
+| Galas-384F | 96 | 96 | **48** | **96** | 33384 | 33384 | sk **不匹配** |
+| Galas-512S | 128 | 128 | **64** | **128** | 49516 | 49516 | sk **不匹配** |
+| Galas-512F | 128 | 128 | **64** | **128** | 59416 | 59416 | sk **不匹配** |
 
-The spec's own size formula (§3.1.3)
-`|σ| = (τ−1)ℓ̂ + (λ+B) + ℓ + (d_QS−1)λ + (2τ+T_open)λ + λ + n_iv + 32` bits
-reproduces every `sig spec` entry exactly (checked for 160S: 38496 bits = 4812 B).
+规范自身的大小公式（§3.1.3）`|σ| = (τ−1)ℓ̂ + (λ+B) + ℓ + (d_QS−1)λ + (2τ+T_open)λ + λ + n_iv + 32` 位，精确复现每个 `sig spec`（签名规范）条目（已检查 160S：38496 位 = 4812 B）。
 
-## Pseudocode
+## 伪代码
 
-### Gala OWF (spec Algorithm 1) and validity predicate (Algorithm 2)
+### Gala OWF（规范算法 1）与有效性谓词（算法 2）
 ```
 GalaEval(k, x):                       # c0,c1,c2 ∈ F and F2-linear M0..M2, L0..L3
   a0 ← M0(x ⊕ k ⊕ c0); a1 ← M1(k ⊕ c1); a2 ← M2(k ⊕ c2)
@@ -59,10 +49,9 @@ GalaEval(k, x):                       # c0,c1,c2 ∈ F and F2-linear M0..M2, L0.
 
 Good(k, x): k[0]=k[1]=1  AND  a0,a1,a2 ≠ 0  AND  z ≠ 0
 ```
-The constants/maps are *public, fixed per parameter set*, generated offline by a
-SHAKE256 procedure (§5.1.1); they are never sampled by KeyGen/Sign/Verify.
+常量/映射*公开且按参数集固定*，通过 SHAKE256 程序离线生成（§5.1.1）；KeyGen/Sign/Verify 从不采样它们。
 
-### KeyGen (spec Algorithm 19, §7.1)
+### KeyGen（规范算法 19，§7.1）
 ```
 repeat
   k ←$ F ;  set the first two serialized bits of k to 1
@@ -75,7 +64,7 @@ sk ← k              # λ bits  (Table 7)
 return (pk, sk)
 ```
 
-### Sign (spec Algorithms 20 and 21, §7.2) — deterministic
+### Sign（规范算法 20、21，§7.2）：确定性
 ```
 BuildWitness(pk, sk):                  # Alg. 20
   a_i as in GalaEval; σ_i ← InvNormWitness(a_i)   # m-bit subfield-compressed
@@ -101,7 +90,7 @@ Sign(pk, sk, M):                       # Alg. 21
   return ⊥
 ```
 
-### Verify (spec Algorithm 22, §7.3)
+### Verify（规范算法 22，§7.3）
 ```
 Parse pk = x ‖ y; parse σ into the 8 fields of Table 8 (reject on wrong length)
 I_Δ ← DecodeOpenChallenge(Δ);           if ⊥ → 0
@@ -114,7 +103,7 @@ chall_2 ← H_FS2(chall_1, π_VOLE, T_VOLE, d)
 return [ H_FS3(chall_2, χ_QS, π_QS, ctr) = Δ ]
 ```
 
-### Hash layer (spec §4.2, Tables 5 and 6)
+### 哈希层（规范 §4.2，表 5、6）
 ```
 H_D(input, n):  X ← concat(absorbed fields, little-endian)
                 B_j ← pseudohash(r_λ, X ‖ sep_D ‖ uint32_le(j)),  j = 0,1,2,…
@@ -125,46 +114,19 @@ raw pseudohash block r_λ: 512 (λ=160,256), 768 (λ=384), 1024 (λ=512) bits
 PRG/XOF frame: seed ‖ iv ‖ u32le(tweak) ‖ u32le(counter)   (§4.2.4)
 ```
 
-## Implementation vs specification
+## 实现与规范对照
 
-What was checked: `src/Galas-160S/ngcc/SIG_AlgorithmInstance.c` (`sig_keygen`,
-`sig_sign`, `sig_verify`, serialization offsets, the H1–H3 challenge wrappers),
-`src/Galas-160S/galas/instances.c` (parameter sets), `galas/owf.c`,
-`galas/galas_params_160.h` (public constants). The eight instance directories
-are byte-identical apart from `INSTANCE.txt`; the set is chosen by
-`-DGALAS_INSTANCE=` (see `sign-12/Makefile`).
+检查范围：`src/Galas-160S/ngcc/SIG_AlgorithmInstance.c`（`sig_keygen`、`sig_sign`、`sig_verify`、序列化偏移、H1–H3 挑战包装）、`src/Galas-160S/galas/instances.c`（参数集）、`galas/owf.c`、`galas/galas_params_160.h`（公开常量）。八个实例目录除 `INSTANCE.txt` 外逐字节相同；参数集通过 `-DGALAS_INSTANCE=` 选择（见 `sign-12/Makefile`）。
 
-Agreements:
-- All 32 tuples (λ, τ, w_grind, T_open) and all eight `sig_bytes` in
-  `galas/instances.c:31-54` match Table 9 exactly; `w_grind`, `T_open`, `τ`
-  spot-checked for 160S/256F/512F. `k_tree`/`τ0`/`τ1`/`L` are computed by the
-  `K_OF`/`TAU0_OF`/`TAU1_OF`/`L_OF` macros (`instances.c:6-13`) with the same
-  formulas as §8.1.2. `ℓ = 5λ/2`, `ℓ̂ = ℓ + 3λ + B`, `B = 16`, `|π_QS| = 2λ`,
-  `n_iv = 160` are reproduced by `witness_bits`/`ell_hat_bits`/
-  `vole_check_bytes`/`qs_proof_bytes` (`SIG_AlgorithmInstance.c:113-141`).
-- The signature field order and lengths (`sig_off_*`, lines 143-152) match
-  Table 8, including the fixed-length zero-padded BAVC opening.
-- The transcript matches Alg. 21 step by step: µ (line 289), (K_root, iv_pre)
-  from H3(k, µ) (line 296), iv = H4(iv_pre) (line 297), VOLE.Commit (310),
-  chall_1 (313), d = w ⊕ u (335), VOLEHash into the H2 context (338),
-  chall_2 (340), QS.Prove (345), grinding loop with DecodeOpenChallenge +
-  BAVC.Open (362-367). The stored counter `ctr − 1` (line 375) is the
-  successful one, since the `for` increment runs after the body.
-- Signing draws no randomness, as §7.2 requires.
+一致项：
+- `galas/instances.c:31-54` 中全部 32 个元组值（λ、τ、w_grind、T_open）及八个 `sig_bytes` 均精确符合表 9；对 160S/256F/512F 抽查 `w_grind`、`T_open`、`τ`。`k_tree`/`τ0`/`τ1`/`L` 通过 `K_OF`/`TAU0_OF`/`TAU1_OF`/`L_OF` 宏（`instances.c:6-13`）采用与 §8.1.2 相同的公式计算。`ℓ = 5λ/2`、`ℓ̂ = ℓ + 3λ + B`、`B = 16`、`|π_QS| = 2λ`、`n_iv = 160` 均由 `witness_bits`/`ell_hat_bits`/ `vole_check_bytes`/`qs_proof_bytes` 复现（`SIG_AlgorithmInstance.c:113-141`）。
+- 签名字段顺序及长度（`sig_off_*`，第 143-152 行）符合表 8，包括定长零填充的 BAVC 打开信息。
+- 转录逐步符合算法 21：µ（第 289 行）、从 H3(k, µ) 得到 (K_root, iv_pre)（第 296 行）、iv = H4(iv_pre)（第 297 行）、VOLE.Commit（310）、chall_1（313）、d = w ⊕ u（335）、VOLEHash 进入 H2 上下文（338）、chall_2（340）、QS.Prove（345）、带 DecodeOpenChallenge + BAVC.Open 的研磨循环（362-367）。存储的计数器 `ctr − 1`（第 375 行）对应成功尝试，因为 `for` 的递增在循环体后运行。
+- 签名不抽取随机性，符合 §7.2 要求。
 
-Discrepancies:
+差异：
 
-1. **(a) real deviation — KeyGen ignores the API DRNG (known finding; all 8
-   instances KAT MISMATCH, see `security_findings.md`).** The spec is explicit
-   about where randomness enters KeyGen: Algorithm 19 lines 2–3 read
-   `k ←$ F; set the first two serialized bits of k to 1` and `x ←$ F`, and §9.3
-   (“Gala relation hardness”) repeats the requirement — *“for a random valid
-   public key (x, y) generated by k ←$ F, x ←$ F, rejection sampling on
-   Good(k, x)”*. The security claim in §1.1 is conditioned on public keys being
-   “generated by Algorithm 19”.
-   The implementation instead builds a **private** DRNG context inside
-   `sig_keygen`:
-   `src/Galas-160S/ngcc/SIG_AlgorithmInstance.c:69-73`
+1. **(a) 真实偏离：KeyGen 忽略 API DRNG（已知问题；全部 8 个实例 KAT 不匹配，见 `security_findings.md`）。** 规范明确 KeyGen 的随机性入口：算法 19 第 2–3 行读取 `k ←$ F; set the first two serialized bits of k to 1` 及 `x ←$ F`，§9.3（“Gala 关系困难性”）再次要求*“随机有效公钥 (x, y) 由 k ←$ F、x ←$ F 生成，并对 Good(k, x) 拒绝采样”*。§1.1 的安全声明以公钥“由算法 19 生成”为条件。实现却在 `sig_keygen` 内构造**私有** DRNG 上下文：`src/Galas-160S/ngcc/SIG_AlgorithmInstance.c:69-73`
    ```c
    DRNG_ctx drng;
    uint8_t default_seed[32] = {0};
@@ -172,34 +134,8 @@ Discrepancies:
    unsigned long long sd_len = (g_kat_seed && g_kat_seed_len) ? g_kat_seed_len : sizeof(default_seed);
    init_random_number(&drng, sd, sd_len);
    ```
-   with `g_kat_seed` set only by the non-API helper `galas_set_kat_seed()`
-   (`SIG_AlgorithmInstance.c:50-54`, declared at `SIG_AlgorithmInstance.h:45`),
-   which is called only from the candidate's own `ngcc/kat_gen.c`. `k` and `x`
-   are then drawn from this local `drng` (lines 81-82), never from the ICCS
-   `drng_algorithm` that the NGCC API seeds. Consequence through the official
-   API: **every seed yields the identical key pair** (the 32-zero-byte default),
-   so the submitted KATs cannot be reproduced — the public key already differs
-   at record 0. Signing itself is deterministic and correct: verified out of
-   tree, feeding `k, x` from `drng_algorithm` reproduces records 0-2 of
-   `KAT_SIG_Galas-160S.txt` byte-for-byte, so *only the RNG plumbing deviates*.
-2. **(a) real deviation — secret-key length.** Spec Table 7 is normative:
-   `sk` has one field, `k`, of `λ bits`, and §8.1.3 states “sk = k has λ bits”
-   (Table 9 column `pk/sk (B)` gives 40/20, 64/32, 96/48, 128/64). The
-   implementation stores `sk = x ‖ k` of `2λ` bits
-   (`SIG_AlgorithmInstance.c:39-44` and `:93-96`; `sk_bytes` is set to
-   `2*lambda/8` in `instances.c:31-54`, with the comment “secret keys follow the
-   FAEST reference convention x‖k”). Observed `sk` is therefore twice the
-   specified size for all eight instances. This is self-consistent and
-   functionally harmless (`sig_sign` recomputes `y` from `sk`,
-   `SIG_AlgorithmInstance.c:277-283`), but the shipped key sizes do not match
-   the spec's own normative serialization table.
-3. **(b) spec ambiguity, minor.** Spec Alg. 21 takes `(pk, sk, M)`; the NGCC API
-   `sig_sign` takes only `sk`, and the implementation reconstructs
-   `pk = x ‖ GalaEval(k, x)` from `sk = x‖k`. Equivalent given deviation 2, and
-   unavoidable under the NGCC API shape.
+其中 `g_kat_seed` 仅由非 API 辅助函数 `galas_set_kat_seed()` 设置（`SIG_AlgorithmInstance.c:50-54`，声明于 `SIG_AlgorithmInstance.h:45`），而该函数仅由候选自身的 `ngcc/kat_gen.c` 调用。`k`、`x` 随后从此本地 `drng` 抽取（第 81-82 行），从不使用 NGCC API 初始化的 ICCS `drng_algorithm`。通过官方 API 的后果：**每个种子均产生相同密钥对**（默认 32 个零字节），故无法复现提交 KAT，公钥在记录 0 就已不同。签名本身确定且正确：在目录树外验证，从 `drng_algorithm` 提供 `k, x` 可逐字节复现 `KAT_SIG_Galas-160S.txt` 记录 0-2，因此*仅 RNG 接线发生偏离*。
+2. **(a) 真实偏离：私钥长度。** 规范表 7 具有规范性：`sk` 仅有一个字段 `k`，长 `λ bits`；§8.1.3 称“sk = k 有 λ 位”（表 9 的 `pk/sk (B)` 列为 40/20、64/32、96/48、128/64）。实现存储 `sk = x ‖ k`，长 `2λ` 位（`SIG_AlgorithmInstance.c:39-44` 及 `:93-96`；`instances.c:31-54` 中 `sk_bytes` 设置为 `2*lambda/8`，注释为“私钥遵循 FAEST 参考约定 x‖k”）。因此八个实例实测 `sk` 均为规定大小的两倍。这自洽且功能上无害（`sig_sign` 从 `sk` 重算 `y`，`SIG_AlgorithmInstance.c:277-283`），但交付密钥大小不符合规范自己的规范性序列化表。
+3. **(b) 规范歧义，次要。** 规范算法 21 接收 `(pk, sk, M)`；NGCC API `sig_sign` 仅接收 `sk`，实现从 `sk = x‖k` 重构 `pk = x ‖ GalaEval(k, x)`。在偏离 2 下等价，且 NGCC API 形式使之不可避免。
 
-Not verified: the internals of `bavc.c`, `vole.c`, `qs_*.c` and
-`universal_hashing.c` against §6.1–6.5 (only their call sites and output
-lengths were checked); and the Appendix B constant tables in
-`galas_params_*.h` were not compared against the machine-readable files'
-SHA-256 hashes.
+未验证：未对照 §6.1–6.5 检查 `bavc.c`、`vole.c`、`qs_*.c`、`universal_hashing.c` 内部（仅检查调用点及输出长度）；未将 `galas_params_*.h` 的附录 B 常量表与机器可读文件的 SHA-256 哈希比较。

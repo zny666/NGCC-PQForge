@@ -1,27 +1,31 @@
-Yes: DKEX-512 needs a signature at the 512-bit classical level in place of ML-DSA-87, and a parameter set of that strength is judged to about double the signing public key and the signatures carried in messages 2 and 3.
+# kex-04 修复成本评估
 
-Impact: long-term public key +98% at DKEX-512 (judgment); message 3 +91% at DKEX-512 (judgment); message 2 +55% at DKEX-512 (judgment); signature work in passes 2 and 3 and in the responder's derivation +88% to +250% at DKEX-512 (judgment)
-Scope: Parameter set (large), specification and code
-Assessed: 2026-11-23
+[English](<fixing_cost-en.md>)
 
-## Attacks considered
+是：DKEX-512 需要以达到 512 比特经典安全等级的签名替代 ML-DSA-87；判断该强度参数集会使签名公钥及消息 2、3 中携带的签名约增至两倍。
 
-- kex-04-3: DKEX-512 authentication has only a 256-bit key-generation space (Design, Confirmed)
+影响：DKEX-512 长期公钥 +98%（判断）；DKEX-512 消息 3 +91%（判断）；DKEX-512 消息 2 +55%（判断）；DKEX-512 第 2、3 轮和响应方派生中的签名工作 +88% 至 +250%（判断）
+范围：参数集（大），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **kex-04-3.** The root cause is that DKEX-512 claims the 512-bit level and authenticates both parties with ML-DSA-87, whose key generation starts from a 32-byte seed and which the specification itself rates at about 256 classical bits. The costed repair is the one the specification names: substitute a signature that reaches the 512-bit level, with no change to the key-exchange layer (physical pp. 10, 22 and 37). The report records no other proposal. Widening only the 32-byte seed is not costed as the repair. It would remove the 2^256 seed search, but the specification states that the authentication of DKEX-512 with ML-DSA-87 is limited to about 256 bits, so the level that the call requires would still not be kept. Withdrawing DKEX-512 is not a repair, because 512 bits is a required level.
+- kex-04-3：DKEX-512 认证的密钥生成空间仅为 256 比特（设计问题，已确认）
 
-  Scope: Parameter set, specification and code. Algorithms 15 to 19 stay. The `Sig` entry of the parameter set π512 (physical p. 10) and Tables 1, 4 and 5 change, as do the vendored signature code and the lengths in `adkex_sig.h`. The lengths of `pk_A`, `pk_B`, `m2` and `m3` change. The specification says that no standardized signature reaches the level, so the parameter set has to be new; none was derived for this note.
+## 修复
 
-  Impact: no cost model for a 512-bit signature is available, so the relative-deficit rule of `security/FIXING_COST_ANALYSIS.md` is used. The target is 512 bits and the reported attack costs at most 2^256, a deficit of 256 bits or 50% of the target, so the security exponent has to double. The scaling law assumed is that the exponent grows linearly in the module dimension and the sizes linearly with it. The submission's own two signature sets show the law: from ML-DSA-44 at the 128-bit level to ML-DSA-87 at the 256-bit level the public key grows by a factor 1.976 and the signature by 1.912 (Table 4, physical p. 23). Applying the same factors once more gives a public key of about 5,121 bytes and a signature of about 8,847 bytes. The long-term public key then grows by 98%, message 3 by 91%, message 2 by 55% and the total transmitted by 54% (judgment). Signing and verification work scales with the same dimensions: over the last doubling the matrix grew from 16 to 56 polynomials (a factor 3.5) and the vectors from 8 to 15 (a factor 1.875), so one more doubling is taken as +88% to +250% (judgment). Pass 2 signs once, pass 3 verifies and signs, and the responder's derivation verifies. That derivation is one verification and one KDF call over 128 bytes, so the step as a whole moves by the verification figure; the share of signature work in passes 2 and 3 of the reference build was not counted. In the Cortex-M4 stage counts of Table 8 (physical p. 25), pass 3 takes 471,785 cycles at DKEX-512 against 98,605 for pass 1, which has no signature operation, so signature work is the larger part of these steps in that build. DKEX-128 and DKEX-256 are not affected.
+- **kex-04-3.** 根因是 DKEX-512 声称 512 比特等级，却以 ML-DSA-87 认证双方；其密钥生成从 32 字节种子开始，规范自身也将其评为约 256 个经典安全比特。估算的修复采用规范指定方案：换用达到 512 比特等级的签名，不改变密钥交换层（物理页 10、22、37）。报告未记录其他提议。未将只扩大 32 字节种子作为修复估算：它能消除 2^256 种子搜索，但规范指出 ML-DSA-87 下 DKEX-512 的认证仍限于约 256 比特，因而不能维持征集要求的等级。撤回 DKEX-512 不是修复，因为 512 比特是必需等级。
 
-  The figures are a lower bound of the kind a parameter estimate gives: designers add margin, and the rejection rate, the challenge space and the modulus of a larger set were not examined. Not checked: whether a signature of another family would be smaller at this level, and the specification's remark that the signature may be replaced by one selected in the NGCC program. Nothing was measured.
+  范围：参数集、规范和代码。算法 15 至 19 保留。需修改参数集 π512 的 `Sig` 项（物理页 10）、表 1、4、5，以及引入的签名代码和 `adkex_sig.h` 中的长度。`pk_A`、`pk_B`、`m2`、`m3` 长度改变。规范称没有标准化签名达到此等级，因此需要新参数集；本说明未推导该参数集。
 
-## Evidence
+  影响：没有可用的 512 比特签名成本模型，因此采用 `security/FIXING_COST_ANALYSIS.md` 的相对缺口规则。目标 512 比特，报告攻击成本至多 2^256，缺口为 256 比特，即目标的 50%，因此安全指数需翻倍。假定指数随模维数线性增长，大小也随之线性增长。提交方案自身两套签名参数体现此规律：从 128 比特等级的 ML-DSA-44 到 256 比特等级的 ML-DSA-87，公钥增长 1.976 倍，签名增长 1.912 倍（表 4，物理页 23）。再次应用这些因子，公钥约为 5,121 字节，签名约为 8,847 字节。长期公钥增长 98%，消息 3 增长 91%，消息 2 增长 55%，总传输量增长 54%（判断）。签名和验证工作随相同维数增长：上一次翻倍中矩阵从 16 增至 56 个多项式（3.5 倍），向量从 8 增至 15（1.875 倍），故再翻倍估为 +88% 至 +250%（判断）。第 2 轮签名一次，第 3 轮验证并签名，响应方派生执行验证。该派生包含一次验证和对 128 字节的一次 KDF，因此整体按验证增幅变化；未计数参考构建第 2、3 轮签名工作占比。表 8（物理页 25）的 Cortex-M4 阶段计数中，DKEX-512 第 3 轮为 471,785 周期，无签名操作的第 1 轮为 98,605，因此该构建中签名工作占这些步骤的大部分。DKEX-128 和 DKEX-256 不受影响。
 
-- Baseline, Table 4 (physical p. 23): ML-DSA-87 signing public key 2,592 and signature 4,627 bytes at DKEX-512; ML-DSA-44 1,312 and 2,420 bytes at DKEX-128. Table 5 (p. 23): DKEX-512 messages 3,392, 7,699 and 4,627 bytes, total 15,718.
-- Control: the vendored formulas `dilithium/params.h:72` and `:78` give public key 32 + 320·K and signature `CTILDEBYTES` + L·`POLYZ_PACKEDBYTES` + ω + K. Mode 5 (K = 8, L = 7): 32 + 2,560 = 2,592 and 64 + 7·640 + 75 + 8 = 4,627. Mode 2 (K = 4, L = 4): 32 + 1,280 = 1,312 and 32 + 4·576 + 80 + 4 = 2,420. Message 2 is the DKE response plus one signature, 3,072 + 4,627 = 7,699 (`ADKEX_parameters.h:87`), and message 3 is one signature (`:88`).
-- Estimate: 2,592/1,312 = 1.976 and 4,627/2,420 = 1.912. Public key 2,592 · 1.976 = 5,121 (+97.6%). Signature 4,627 · 1.912 = 8,847 (+91.2%). Message 2: 3,072 + 8,847 = 11,919 (+54.8%). Total: 3,392 + 11,919 + 8,847 = 24,158 against 15,718 (+53.7%). Work: K·L = 16 and 56, K + L = 8 and 15 (`dilithium/params.h:16–17`, `:38–39`).
-- Specification statements relied on: "we will certainly must change the signature used for DKEX-512" (physical p. 10); ML-DSA-87 "gives NIST category 5, about 256 classical bits" and "the target is recovered by substituting a higher-strength signature once one is standardized, with no change to the key-exchange layer" (p. 22); the same in the Feature Statements (p. 37).
-- Source lines: 32-byte key-generation coins `adkex_sig.h:53`, `adkex_sig_mldsa.c:55–63`, `dilithium/params.h:6`, `dilithium/sign.c:23–35`; signature operations in the passes `adkex_derand.c:88`, `:108`, `:117`, `:146`; the responder's derivation `:137–151`, KDF input `ADKEX_parameters.h:83`.
+  这些数值属于参数估算型下界：设计者会增加余量，而未检查更大参数集的拒绝率、挑战空间和模数。未检查其他签名族在此等级是否更小，以及规范所述可替换为 NGCC 项目选中签名的备注。未进行测量。
+
+## 证据
+
+- 基线，表 4（物理页 23）：DKEX-512 的 ML-DSA-87 签名公钥为 2,592 字节、签名 4,627 字节；DKEX-128 的 ML-DSA-44 为 1,312 和 2,420 字节。表 5（页 23）：DKEX-512 消息为 3,392、7,699、4,627 字节，总量 15,718。
+- 对照：引入的 `dilithium/params.h:72`、`:78` 公式给出公钥 32 + 320·K、签名 `CTILDEBYTES` + L·`POLYZ_PACKEDBYTES` + ω + K。模式 5（K = 8、L = 7）：32 + 2,560 = 2,592，64 + 7·640 + 75 + 8 = 4,627。模式 2（K = 4、L = 4）：32 + 1,280 = 1,312，32 + 4·576 + 80 + 4 = 2,420。消息 2 为 DKE 响应加一个签名，3,072 + 4,627 = 7,699（`ADKEX_parameters.h:87`），消息 3 为一个签名（`:88`）。
+- 估计：2,592/1,312 = 1.976，4,627/2,420 = 1.912。公钥 2,592 · 1.976 = 5,121（+97.6%）。签名 4,627 · 1.912 = 8,847（+91.2%）。消息 2：3,072 + 8,847 = 11,919（+54.8%）。总量：3,392 + 11,919 + 8,847 = 24,158，对比 15,718（+53.7%）。工作量：K·L = 16 和 56，K + L = 8 和 15（`dilithium/params.h:16–17`、`:38–39`）。
+- 采用的规范陈述：“我们必然需要更换 DKEX-512 使用的签名”（物理页 10）；ML-DSA-87“达到 NIST 类别 5，约 256 个经典安全比特”，并且“待更高强度签名标准化后通过替换恢复目标，无需改变密钥交换层”（页 22）；特性声明中也有相同陈述（页 37）。
+- 源码行：32 字节密钥生成随机币 `adkex_sig.h:53`、`adkex_sig_mldsa.c:55–63`、`dilithium/params.h:6`、`dilithium/sign.c:23–35`；各轮签名操作 `adkex_derand.c:88`、`:108`、`:117`、`:146`；响应方派生 `:137–151`，KDF 输入 `ADKEX_parameters.h:83`。

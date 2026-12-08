@@ -1,59 +1,45 @@
-# sign-04 CEDRUSα (CEDRUS-alpha) — algorithm summary
+# sign-04 CEDRUSα (CEDRUS-alpha)：算法概要
 
-Stateless hash-based signature in the SPHINCS+/SLH-DSA framework, instantiated over
-SM3: a `d`-layer hypertree of XMSS trees whose leaves are *inhomogeneous* WOTSα
-one-time keys, with a FORC few-time scheme (FORS trees whose leaves sit at the end
-of short hash chains) at the bottom, used in the randomized hash-and-sign paradigm.
-Security rests only on the (2nd-)preimage / collision resistance of the SM3-derived
-`F, H, T_l, PRF, PRF_MSG, H_MSG`; the spec explicitly warns (p. 36) that it *assumes*
-`XOF_SM3(·,8n)` gives 8n-bit security and ignores known Merkle–Damgård issues in SM3.
+[English](pseudocode-en.md)
 
-Specification: `sign-04-spec.pdf` (53 pages, English), Chapter 1 §§1.2–1.11,
-Algorithms 1–21. Two differences from SLH-DSA/SPHINCS+ are claimed (§2.2, §5.1):
-(i) WOTSα is *inhomogeneous* — chain `j` has its own length `w_j`, and the message is
-mapped by a constant-sum encoding `τ_w^cs = ρ_w^cs ∘ Int` (Alg. 3) instead of base-`w`
-digits + checksum, so no checksum chains are needed; (ii) FORC replaces FORS — each
-FORS leaf is the end of a length-`w'` hash chain, and `log2 w'` extra digest bits per
-tree select how far along that chain the signer reveals, adding `k·log2 w'` bits of
-signed message at zero signature-size cost.
+在 SPHINCS+/SLH-DSA 框架中以 SM3 实例化的无状态哈希签名：由 XMSS 树构成的 `d` 层超树，叶节点为*非均匀* WOTSα 一次性密钥，底部采用 FORC 有限次方案（FORS 树的叶位于短哈希链末端），用于随机化哈希后签名范式。安全性仅依赖 SM3 派生的 `F, H, T_l, PRF, PRF_MSG, H_MSG` 的（第 2）原像 / 碰撞抗性；规范明确警告（第 36 页），它*假设* `XOF_SM3(·,8n)` 提供 8n 位安全性，并忽略 SM3 已知的 Merkle–Damgård 问题。
 
-## Parameters
+规范：`sign-04-spec.pdf`（53 页，英文），第 1 章 §§1.2–1.11，算法 1–21。声称与 SLH-DSA/SPHINCS+ 有两处差异（§2.2、§5.1）：(i) WOTSα *非均匀*，每条链 `j` 有自己的长度 `w_j`，消息通过恒定和编码 `τ_w^cs = ρ_w^cs ∘ Int`（算法 3）映射，而非 base-`w` 数字加校验和，因此无需校验和链；(ii) FORC 替代 FORS，每个 FORS 叶是长度 `w'` 的哈希链末端，每棵树额外的 `log2 w'` 个摘要位选择签名者公开到链上何处，在不增加签名大小的情况下新增 `k·log2 w'` 个签署消息位。
 
-| parameter | 160s | 160f | 256s | 256f | 384s | 384f | 512s | 512f | meaning |
+## 参数
+
+| 参数 | 160s | 160f | 256s | 256f | 384s | 384f | 512s | 512f | 含义 |
 |---|---|---|---|---|---|---|---|---|---|
-| n | 20 | 20 | 32 | 32 | 48 | 48 | 64 | 64 | hash output / node size (bytes) |
-| h | 68 | 66 | 67 | 65 | 65 | 65 | 65 | 66 | total hypertree height |
-| d | 9 | 17 | 9 | 14 | 8 | 12 | 8 | 11 | number of XMSS layers |
-| a | 10 | 7 | 12 | 8 | 12 | 10 | 13 | 10 | FORC subtree height |
-| k | 16 | 28 | 23 | 45 | 38 | 51 | 47 | 66 | number of FORC subtrees |
-| w | [49]²×[48]²⁸ | [18]³⁵×[17]⁵ | [46]⁷×[45]⁴¹ | [18]⁶³ | [22]⁷⁰×[21]¹⁸ | [30]⁶¹×[29]¹⁹ | [36]⁴⁹×[35]⁵² | [28]²⁷×[27]⁸² | per-chain Winternitz vector |
-| w′ | 8 | 4 | 4 | 2 | 4 | 2 | 4 | 4 | FORC leaf-chain length |
-| len | 30 | 40 | 48 | 63 | 88 | 80 | 101 | 109 | WOTSα chains |
-| claimed security | 160 | 160 | 256 | 256 | 384 | 384 | 512 | 512 | classical bits (half that quantum) |
+| n | 20 | 20 | 32 | 32 | 48 | 48 | 64 | 64 | 哈希输出 / 节点大小（字节） |
+| h | 68 | 66 | 67 | 65 | 65 | 65 | 65 | 66 | 超树总高度 |
+| d | 9 | 17 | 9 | 14 | 8 | 12 | 8 | 11 | XMSS 层数 |
+| a | 10 | 7 | 12 | 8 | 12 | 10 | 13 | 10 | FORC 子树高度 |
+| k | 16 | 28 | 23 | 45 | 38 | 51 | 47 | 66 | FORC 子树数 |
+| w | [49]²×[48]²⁸ | [18]³⁵×[17]⁵ | [46]⁷×[45]⁴¹ | [18]⁶³ | [22]⁷⁰×[21]¹⁸ | [30]⁶¹×[29]¹⁹ | [36]⁴⁹×[35]⁵² | [28]²⁷×[27]⁸² | 逐链 Winternitz 向量 |
+| w′ | 8 | 4 | 4 | 2 | 4 | 2 | 4 | 4 | FORC 叶链长度 |
+| len | 30 | 40 | 48 | 63 | 88 | 80 | 101 | 109 | WOTSα 链数 |
+| 声称的安全性 | 160 | 160 | 256 | 256 | 384 | 384 | 512 | 512 | 经典安全位数（量子为其一半） |
 
-Derived: `cs = ⌊Σ(w_j−1)/2⌋`, `m = ⌈k(a+log₂w′)/8⌉ + ⌈(h−h₀)/8⌉ + ⌈h₀/8⌉`.
-The spec defines per-layer heights `h = (h₀,…,h_{d−1})` with `Σhᵢ = h` but **never
-gives their values**; the implementation fixes `h₀..h_{k−1} = ⌊h/d⌋+1`,
-rest `= ⌊h/d⌋`, with `k = h − d⌊h/d⌋` (`sign.c:133-139`).
+派生量：`cs = ⌊Σ(w_j−1)/2⌋`、`m = ⌈k(a+log₂w′)/8⌉ + ⌈(h−h₀)/8⌉ + ⌈h₀/8⌉`。规范定义逐层高度 `h = (h₀,…,h_{d−1})` 且 `Σhᵢ = h`，却**从未给出取值**；实现固定 `h₀..h_{k−1} = ⌊h/d⌋+1`，其余 `= ⌊h/d⌋`，其中 `k = h − d⌊h/d⌋`（`sign.c:133-139`）。
 
-Sizes (bytes), specification (Table 1.1) vs the built reference library:
+大小（字节）：规范（表 1.1）与已构建参考库的对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | sig spec | sig impl | match |
+| 实例 | pk 规范 | pk 实现 | sk 规范 | sk 实现 | 签名规范 | 签名实现 | 一致 |
 |---|---|---|---|---|---|---|---|
-| CEDRUSALPHA-160s | 40 | 40 | 80 | 80 | 10300 | 10300 | yes |
-| CEDRUSALPHA-160f | 40 | 40 | 80 | 80 | 19420 | 19420 | yes |
-| CEDRUSALPHA-256s | 64 | 64 | 128 | 128 | 25568 | 25568 | yes |
-| CEDRUSALPHA-256f | 64 | 64 | 128 | 128 | 43296 | 43296 | yes |
-| CEDRUSALPHA-384s | 96 | 96 | 192 | 192 | 60672 | 60672 | yes |
-| CEDRUSALPHA-384f | 96 | 96 | 192 | 192 | 76176 | 76176 | yes |
-| CEDRUSALPHA-512s | 128 | 128 | 256 | 256 | 98048 | 98048 | yes |
-| CEDRUSALPHA-512f | 128 | 128 | 256 | 256 | 127488 | 127488 | yes |
+| CEDRUSALPHA-160s | 40 | 40 | 80 | 80 | 10300 | 10300 | 是 |
+| CEDRUSALPHA-160f | 40 | 40 | 80 | 80 | 19420 | 19420 | 是 |
+| CEDRUSALPHA-256s | 64 | 64 | 128 | 128 | 25568 | 25568 | 是 |
+| CEDRUSALPHA-256f | 64 | 64 | 128 | 128 | 43296 | 43296 | 是 |
+| CEDRUSALPHA-384s | 96 | 96 | 192 | 192 | 60672 | 60672 | 是 |
+| CEDRUSALPHA-384f | 96 | 96 | 192 | 192 | 76176 | 76176 | 是 |
+| CEDRUSALPHA-512s | 128 | 128 | 256 | 256 | 98048 | 98048 | 是 |
+| CEDRUSALPHA-512f | 128 | 128 | 256 | 256 | 127488 | 127488 | 是 |
 
-All eight reproduce `n + k(a+1)n + (h + d·len)n` exactly; `pk = 2n`, `sk = 4n`.
+八个实例均精确复现 `n + k(a+1)n + (h + d·len)n`；`pk = 2n`、`sk = 4n`。
 
-## Pseudocode
+## 伪代码
 
-### KeyGen (Alg. 19)
+### KeyGen（算法 19）
 ```
 keyGen(SK.seed, SK.prf, PK.seed):            # each n bytes, from a RBG of >= 8n bits
   ADRS <- toByte(0,32); ADRS.setLayerAddress(d-1)
@@ -61,7 +47,7 @@ keyGen(SK.seed, SK.prf, PK.seed):            # each n bytes, from a RBG of >= 8n
   return SK = (SK.seed, SK.prf, PK.seed, PK.root),  PK = (PK.seed, PK.root)
 ```
 
-### Sign (Alg. 20; sub-algorithms 4-6, 11, 13-17)
+### Sign（算法 20；子算法 4-6、11、13-17）
 ```
 sign(msg, SK, addrnd):
   optRand <- addrnd            # hedged (default); optRand <- PK.seed => deterministic
@@ -101,7 +87,7 @@ SignOTS(M, ..):                                                              # A
       sig[i] <- chain(sk_i, 0, s_i, PK.seed, ADRS{OTS_HASH, chain=i})   # s_i F-steps
 ```
 
-### Verify (Alg. 21, 7, 10, 12, 18)
+### Verify（算法 21、7、10、12、18）
 ```
 verify(msg, SIG, PK):
   if |SIG| != n + k(a+1)n + d*len*n + h*n:  return false      # exact-length check
@@ -115,12 +101,12 @@ verify(msg, SIG, PK):
       # compresses with T_len, then folds AUTH up h_j levels; compare top to PK.root.
 ```
 
-### Signature layout (Alg. 20 line 16 / Alg. 21 line 1)
+### 签名布局（算法 20 第 16 行 / 算法 21 第 1 行）
 ```
 sig = R (n) || [ FORC node_i (n) || AUTH_i (a*n) ]_{i<k} || [ OTS_j (len*n) || AUTH_j (h_j*n) ]_{j<d}
 ```
 
-### Hashes (§1.3, Tables 1.2/1.3)
+### 哈希（§1.3，表 1.2/1.3）
 ```
 n <= 32 (160,256):  PRF_MSG = Trunc_n(SM3(SK.prf || optRand || M))
                     PRF/F/H/T_l = Trunc_n(SM3(PK.seed || toByte(0,64-n) || ADRS_c || X))
@@ -131,86 +117,26 @@ ADRS: 32 bytes = layerAddr(4) || treeAddr(12) || addrType(4) || 12 type-specific
       ADRS_c is a 22-byte compressed form (1-byte layer, 8-byte tree, 1-byte type).
 ```
 
-## Implementation vs specification
+## 实现与规范对照
 
-Checked: `src/CEDRUSALPHA-{160s,256f,512s}` in depth, the other five only via
-`params/params-cedrusa-sm3-*.h`. Files mapped: `sign.c` = Alg. 19/20/21,
-`wots.c`+`wotsx1.c` = Alg. 3–7, `merkle.c`+`utilsx1.c` = Alg. 8–12,
-`fors.c` = Alg. 13–18, `hash_sm3.c` = PRF/PRF_MSG/H_MSG, `thash_sm3_simple.c` = F/H/T_l,
-`address.c` = §1.5. Nothing was built or executed.
+已检查：深入检查 `src/CEDRUSALPHA-{160s,256f,512s}`，其余五个仅通过 `params/params-cedrusa-sm3-*.h` 检查。文件对应：`sign.c` = 算法 19/20/21，`wots.c`+`wotsx1.c` = 算法 3–7，`merkle.c`+`utilsx1.c` = 算法 8–12，`fors.c` = 算法 13–18，`hash_sm3.c` = PRF/PRF_MSG/H_MSG，`thash_sm3_simple.c` = F/H/T_l，`address.c` = §1.5。未构建或执行任何代码。
 
-Agreements. All sampled constants match Table 1.1 exactly: 160s `SPX_N 20,
+一致项。抽查的全部常量与表 1.1 完全一致：160s `SPX_N 20,
 SPX_FULL_HEIGHT 68, SPX_D 9, SPX_FORS_HEIGHT 10, SPX_FORS_TREES 16, SPX_FORS_W 8,
-SPX_WOTS_LEN 30`, `SPX_WOTS_W_ARRAY = {49,49,48×28}`; 256f `{32,65,14,8,45,2,63}`,
-`[18]⁶³`; 512s `{64,65,8,13,47,4,101}`, `[36]⁴⁹×[35]⁵²`. The cached `SPX_WOTS_S`
-equals `⌊Σ(w_j−1)/2⌋` in all three (706, 535, 1741). `message_to_indices`
-(`fors.c:64-83`) is Alg. 16 bit-for-bit (LSB-first, `a` then `log₂w′` bits).
-`hash_message` (`hash_sm3.c:77-121`) splits the digest with exactly the byte widths
-and moduli of Alg. 20 lines 5–9. `crypto_sign_verify` rejects any `siglen != SPX_BYTES`
-(`sign.c:183`), so no trailing-byte malleability (consistent with the
-`signature-encoding-malleability: not_found` entry in `security_findings.md`).
-The FORC leaf chain runs `w′` steps and the signer stops at `lengths[i]`
-(`fors.c:31-35,127`), matching Alg. 14/15/17.
+SPX_WOTS_LEN 30`、`SPX_WOTS_W_ARRAY = {49,49,48×28}`；256f `{32,65,14,8,45,2,63}`、`[18]⁶³`；512s `{64,65,8,13,47,4,101}`、`[36]⁴⁹×[35]⁵²`。三个实例缓存的 `SPX_WOTS_S` 均等于 `⌊Σ(w_j−1)/2⌋`（706、535、1741）。`message_to_indices`（`fors.c:64-83`）逐位符合算法 16（低位优先，先 `a` 位再 `log₂w′` 位）。`hash_message`（`hash_sm3.c:77-121`）按算法 20 第 5–9 行完全相同的字节宽度与模数拆分摘要。`crypto_sign_verify` 拒绝任何 `siglen != SPX_BYTES`（`sign.c:183`），故无尾随字节可塑性（符合 `security_findings.md` 的 `signature-encoding-malleability: not_found` 条目）。FORC 叶链运行 `w′` 步，签名者在 `lengths[i]` 处停止（`fors.c:31-35,127`），符合算法 14/15/17。
 
-Discrepancies found:
+发现的差异：
 
-1. **(a) real deviation, 160s/160f only — WOTSα message truncated to 16 of 20 bytes.**
-   `chain_lengths()` (`wots.c:154-166`) builds the big integer as
-   `for (i = 0; i < SPX_N/8; i++) m[i] = bytes_to_ull(msg+i*8, 8)`. For `n = 20`,
-   `SPX_N/8 == 2`, so only `msg[0..15]` enter `Int(M)` and `msg[16..19]` are silently
-   dropped. Alg. 6 line 5 / Alg. 7 line 5 require `Int(M)` over the whole n-byte
-   element. Signer and verifier agree, so KATs pass, but the one-time signature then
-   authenticates only 128 of the 160 bits of the FORC public key / lower-layer XMSS
-   root, which looks like it lowers the forgery cost for CEDRUSα-160 well below the
-   claimed 160 bits. `n = 32/48/64` are exact multiples of 8 and unaffected.
-   Recorded as sign-04-1 in `report.md`.
+1. **(a) 真实偏离，仅影响 160s/160f：WOTSα 消息从 20 字节截断为 16 字节。** `chain_lengths()`（`wots.c:154-166`）以 `for (i = 0; i < SPX_N/8; i++) m[i] = bytes_to_ull(msg+i*8, 8)` 构造大整数。对 `n = 20`，`SPX_N/8 == 2`，故只有 `msg[0..15]` 进入 `Int(M)`，`msg[16..19]` 被静默丢弃。算法 6 第 5 行 / 算法 7 第 5 行要求对整个 n 字节元素计算 `Int(M)`。签名与验证一致，故 KAT 通过，但一次性签名实际仅认证 FORC 公钥 / 下层 XMSS 根的 160 位中的 128 位，似乎会使 CEDRUSα-160 的伪造成本远低于声称的 160 位。`n = 32/48/64` 均为 8 的整数倍，不受影响。已在 `report.md` 记录为 sign-04-1。
 
-2. **(a) real deviation — PK.seed absent from PRF, and no block-aligned padding.**
-   Both tables define `PRF(PK.seed, SK.seed, ADRS)` with `PK.seed` first;
-   `prf_addr()` (`hash_sm3.c:22-39`) computes `SM3(SK.seed ‖ ADRS)` with no `PK.seed`
-   at all. Separately, §1.11 and Table 1.2 specify, for the SM3 (n ≤ 32) instances,
-   `PK.seed ‖ toByte(0,64−n) ‖ ADRS_c` with the 22-byte compressed address; the code
-   (`thash_sm3_simple.c:13-30`, `hash_sm3.c:22-39`) uses the full 32-byte `ADRS` and
-   no zero padding — i.e. every instance is built the Table 1.3 way. The documented
-   Merkle–Damgård state-reuse optimisation is therefore not implemented, and the
-   Table 1.2 definitions would not reproduce the shipped KATs.
+2. **(a) 真实偏离：PRF 缺少 PK.seed，且没有块对齐填充。** 两张表均定义 `PRF(PK.seed, SK.seed, ADRS)`，将 `PK.seed` 放在最前；`prf_addr()`（`hash_sm3.c:22-39`）计算 `SM3(SK.seed ‖ ADRS)`，完全没有 `PK.seed`。另外，§1.11 与表 1.2 为 SM3（n ≤ 32）实例指定 `PK.seed ‖ toByte(0,64−n) ‖ ADRS_c`，采用 22 字节压缩地址；代码（`thash_sm3_simple.c:13-30`、`hash_sm3.c:22-39`）使用完整 32 字节 `ADRS`，没有零填充，即所有实例均按表 1.3 构建。因此，文档所述 Merkle–Damgård 状态复用优化没有实现，表 1.2 的定义也无法复现交付 KAT。
 
-3. **(b) spec ambiguity / internal inconsistency — phantom counters.** Figure 1.14
-   shows `SIG_FORS+C` as `4 + k(a+1)n` bytes and `SIG_HT` as `4d + (h + d·len)n`
-   bytes, and Alg. 20 line 16 emits `R ‖ ctr_FTS ‖ σ_FORC ‖ σ_HT`, but `ctr_FTS` is
-   never computed anywhere in Alg. 20, and Alg. 21 line 1 checks the length *without*
-   any counter bytes. `H_MSG` likewise takes a `ctr ∈ B^{n_ctr}` argument in §1.3 and
-   in Tables 1.2/1.3 that Alg. 20 line 4 does not pass. The implementation has no
-   counters (`sign.c:116-160`) and the observed sizes confirm the counter-free
-   formula, so this is leftover text from the counter ("+C") sibling submission.
+3. **(b) 规范歧义 / 内部不一致：不存在的计数器。** 图 1.14 显示 `SIG_FORS+C` 为 `4 + k(a+1)n` 字节，`SIG_HT` 为 `4d + (h + d·len)n` 字节，算法 20 第 16 行输出 `R ‖ ctr_FTS ‖ σ_FORC ‖ σ_HT`，但算法 20 从未计算 `ctr_FTS`，算法 21 第 1 行则*不计*计数器字节地检查长度。§1.3 与表 1.2/1.3 中 `H_MSG` 同样接收 `ctr ∈ B^{n_ctr}` 参数，但算法 20 第 4 行未传入。实现没有计数器（`sign.c:116-160`），实测大小也证实无计数器公式，因此这是计数器（“+C”）同族提交的残留文本。
 
-4. **(b) spec gap — per-layer heights `h_i` are undefined.** §1.4 introduces
-   `h = (h₀,…,h_{d−1})` and every algorithm indexes it, but no table gives it, and for
-   several sets `d ∤ h` (e.g. 160s: 68/9). The implementation's split (5×8 + 4×7 for
-   160s) is a choice the spec does not state; `SPX_BOTTOM_TREE_HEIGHT` used for the
-   `idxLeaf` bit width is derived consistently with it.
+4. **(b) 规范缺漏：逐层高度 `h_i` 未定义。** §1.4 引入 `h = (h₀,…,h_{d−1})`，所有算法都索引该向量，但没有表给出取值，且部分参数集满足 `d ∤ h`（例如 160s：68/9）。实现的划分（160s 为 5×8 + 4×7）是规范未说明的选择；用于 `idxLeaf` 位宽的 `SPX_BOTTOM_TREE_HEIGHT` 与该选择一致。
 
-5. **(c) deliberate equivalent relabelling — reversed chain indexing.**
-   `encode()` writes `out[l-1-i]` and `gen_chain`/`wots_pk_from_sig` use
-   `wots_w[SPX_WOTS_LEN-1-i]` (`wots.c:98,178,183`), so chain `i` uses `w_{len-1-i}`
-   rather than the spec's `w_i`. Sign and verify are consistent, and the address's
-   `chainAddr` is still unique per chain, so this is a relabelling, not a defect —
-   but the `ADRS.chainAddr ↔ w_j` correspondence stated in §1.5 (Fig. 1.2) is inverted.
-   Similarly `bytes_to_ull` fills `m[0]` (the *low* limb) from the *first* 8 message
-   bytes, so `Int(M)` is limb-reversed relative to Eq. (1.1); again self-consistent.
+5. **(c) 有意且等价的重新标记：链索引反转。** `encode()` 写入 `out[l-1-i]`，`gen_chain`/`wots_pk_from_sig` 使用 `wots_w[SPX_WOTS_LEN-1-i]`（`wots.c:98,178,183`），因此链 `i` 使用 `w_{len-1-i}` 而非规范的 `w_i`。签名与验证一致，每条链的地址 `chainAddr` 仍唯一，故这是重新标记而非缺陷，但 §1.5（图 1.2）规定的 `ADRS.chainAddr ↔ w_j` 对应被反转。类似地，`bytes_to_ull` 将消息*最前*的 8 字节填入 `m[0]`（*低*字），所以相对于式 (1.1)，`Int(M)` 的字顺序反转；仍然自洽。
 
-Recomputed from the eight `params.h` files: `log2 |C_cs(∏[w_j])|` is 160.027, 160.028,
-256.012, 256.004, 384.030, 384.012, 512.013, 512.036 for 160f, 160s, 256f, 256s, 384f,
-384s, 512f, 512s, so `|C_cs(∏[w_j])| ≥ 2^{8n}` holds in every set. The `dp` table of
-`encode` (`wots.c:111-126`) is held in `⌊n/8⌋` 64-bit words and wraps in every set; a
-Python model of `encode` with the wrapped table gave no failed and no colliding encoding
-on 2,002 sampled inputs per set.
+根据八个 `params.h` 文件重新计算：160f、160s、256f、256s、384f、384s、512f、512s 的 `log2 |C_cs(∏[w_j])|` 分别为 160.027、160.028、256.012、256.004、384.030、384.012、512.013、512.036，因此所有参数集均满足 `|C_cs(∏[w_j])| ≥ 2^{8n}`。`encode` 的 `dp` 表（`wots.c:111-126`）存储于 `⌊n/8⌋` 个 64 位字中，所有参数集均发生回绕；使用回绕表的 `encode` Python 模型，对每个参数集抽样 2,002 个输入，未发现编码失败或碰撞。
 
-Not verified: the security-reduction and concrete
--security arguments of Chapter 3 were not reviewed; the `treehashx1` authentication
--path construction and `address.c` field packing were read but not traced against
-every address figure, except that `set_chain_addr` (`address.c:79-82`) stores only the
-low byte of the chain index while `fors.c:52,122,182` pass values up to `k·2^a − 1`
-(sign-04-2); instances 160f, 256s, 384s, 384f, 512f were checked only at
-the `params.h` level. Finding 1's quantitative security impact is a reading of the
-code, not a mounted attack.
+未验证：未审阅第 3 章的安全归约及具体安全性论证；阅读了 `treehashx1` 的认证路径构造与 `address.c` 的字段打包，但没有逐一对照全部地址图追踪，例外是 `set_chain_addr`（`address.c:79-82`）仅存储链索引低字节，而 `fors.c:52,122,182` 传入最大 `k·2^a − 1` 的值（sign-04-2）；160f、256s、384s、384f、512f 仅检查了 `params.h`。发现 1 的定量安全性影响来自代码解读，而非已实施的攻击。

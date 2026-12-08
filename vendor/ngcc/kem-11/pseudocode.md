@@ -1,47 +1,40 @@
-# kem-11 COMPASS-KEM — algorithm summary
+# kem-11 COMPASS-KEM：算法概述
 
-Module-lattice KEM based on **Module Learning With Rounding** (MLWR) plus a
-non-standard "biased MLWR" variant the authors introduce to repair the SABER
-proof. An IND-CPA PKE (COMPASS-PKE) with *no explicit error polynomials* —
-all noise comes from the rounding/compression operators Comp_d — is turned into
-an IND-CCA KEM by the FO transform with implicit rejection. The code is an
-ML-KEM (Kyber) reference tree with the error additions commented out.
+[English](pseudocode-en.md)
 
-Specification: `kem-11-spec.pdf` (31 pages), §2.4 (PKE, Algorithms 1–3) and
-§2.5 (KEM, Algorithms 4–6); parameters in §3.2 Table 1, sizes Table 2, DFR
-Table 3.
+基于**模舍入学习问题**（MLWR）的模格 KEM，另采用作者为修复 SABER 证明而引入的非标准“有偏 MLWR”变体。其 IND-CPA PKE（COMPASS-PKE）**没有显式误差多项式**，全部噪声来自舍入/压缩算子 Comp_d；通过带隐式拒绝的 FO 变换构造 IND-CCA KEM。代码采用 ML-KEM（Kyber）参考源码树，但将误差加法注释掉。
 
-## Parameters
+规范：`kem-11-spec.pdf`（31 页），§2.4（PKE，算法 1–3）与 §2.5（KEM，算法 4–6）；参数见 §3.2 表 1，大小见表 2，DFR 见表 3。
 
-Spec Table 1 (printed p. 15, PDF p. 18). p = (q-1)/2^d, eta_s = eta_2.
+## 参数
 
-| parameter | Level 1 (128) | Level 2 (256) | Level 3 (384) | Level 4 (512) | meaning |
+规范表 1（印刷页码第 15 页，PDF 第 18 页）。p = (q-1)/2^d，eta_s = eta_2。
+
+| 参数 | 级别 1（128） | 级别 2（256） | 级别 3（384） | 级别 4（512） | 含义 |
 |---|---|---|---|---|---|
-| n | 256 | 256 | 512 | 512 | ring degree, R_q = Z_q[X]/(X^n+1) |
-| q | 3329 | 3329 | 7681 | 7681 | modulus |
-| p | 832 | 832 | 1920 | 1920 | rounded modulus (q-1)/2^d |
-| k x l | 2x2 | 4x4 | 3x3 | 4x4 | module rank |
-| eta_s = eta_2 | 3 | 2 | 3 | 4 | CBD parameter for s and r |
-| (d, d1, d2) | (2,2,8) | (2,2,6) | (2,2,8) | (2,2,6) | compression bits for t, c1, c2 |
-| DFR (Table 3) | 2^-189.27 | 2^-181.13 | 2^-404.51 | 2^-250.31 | decryption failure rate |
-| claimed security | 128 | 256 | 384 | 512 | bits (spec's "Required Security") |
+| n | 256 | 256 | 512 | 512 | 环次数，R_q = Z_q[X]/(X^n+1) |
+| q | 3329 | 3329 | 7681 | 7681 | 模数 |
+| p | 832 | 832 | 1920 | 1920 | 舍入后的模数 (q-1)/2^d |
+| k x l | 2x2 | 4x4 | 3x3 | 4x4 | 模秩 |
+| eta_s = eta_2 | 3 | 2 | 3 | 4 | s 与 r 的 CBD 参数 |
+| (d, d1, d2) | (2,2,8) | (2,2,6) | (2,2,8) | (2,2,6) | t、c1、c2 的压缩位数 |
+| DFR（表 3） | 2^-189.27 | 2^-181.13 | 2^-404.51 | 2^-250.31 | 解密失败率 |
+| 声称的安全性 | 128 | 256 | 384 | 512 | 位数（规范的“所需安全性”） |
 
-Sizes (bytes), spec Table 2 vs the built reference library:
+大小（字节），规范表 2 与实际构建的参考库对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | ct spec | ct impl | ss spec | ss impl | match |
+| 实例 | pk 规范值 | pk 实现值 | sk 规范值 | sk 实现值 | ct 规范值 | ct 实现值 | ss 规范值 | ss 实现值 | 是否一致 |
 |---|---|---|---|---|---|---|---|---|---|
-| COMPASS-KEM-128 | 672 | 672 | 1504 | 1504 | 768 | 768 | 32 (n/8) | 32 | yes |
-| COMPASS-KEM-256 | 1312 | 1312 | 2912 | 2912 | 1472 | 1472 | 32 (n/8) | 32 | yes |
-| COMPASS-KEM-384 | 2144 | 2144 | 4704 | 4704 | 2432 | 2432 | **64 (n/8)** | **32** | **no** |
-| COMPASS-KEM-512 | 2848 | 2848 | 6240 | 6240 | 3264 | 3264 | **64 (n/8)** | **32** | **no** |
+| COMPASS-KEM-128 | 672 | 672 | 1504 | 1504 | 768 | 768 | 32 (n/8) | 32 | 是 |
+| COMPASS-KEM-256 | 1312 | 1312 | 2912 | 2912 | 1472 | 1472 | 32 (n/8) | 32 | 是 |
+| COMPASS-KEM-384 | 2144 | 2144 | 4704 | 4704 | 2432 | 2432 | **64 (n/8)** | **32** | **否** |
+| COMPASS-KEM-512 | 2848 | 2848 | 6240 | 6240 | 3264 | 3264 | **64 (n/8)** | **32** | **否** |
 
-pk/sk/ct match to the byte. The spec gives no explicit shared-secret column;
-n/8 comes from §2.3.1 ("H and J ... produce one n-bit (n/8-byte) output") and
-Algorithm 6's `Output: K in B^{n/8}`.
+pk/sk/ct 精确到字节均一致。规范没有显式的共享秘密列；n/8 来自 §2.3.1（“H 和 J ... 产生一个 n 位（n/8 字节）输出”）及算法 6 的 `Output: K in B^{n/8}`。
 
-## Pseudocode
+## 伪代码
 
-### COMPASS-PKE.KeyGen (spec Algorithm 1)
+### COMPASS-PKE.KeyGen（规范算法 1）
 ```
 1. iota <-$ B^{n/8}
 2. (rho, sigma) <- G(iota)
@@ -52,7 +45,7 @@ Algorithm 6's `Output: K in B^{n/8}`.
 7. t    <- Comp_d(t')
 8. pk = (rho, t);   sk = (iota, shat)
 ```
-### COMPASS-PKE.Encrypt(pk, m, r) (spec Algorithm 2)
+### COMPASS-PKE.Encrypt(pk, m, r)（规范算法 2）
 ```
 1. Ahat <- ExpandA(rho)
 2. t'   <- Decomp_d(t)
@@ -63,29 +56,28 @@ Algorithm 6's `Output: K in B^{n/8}`.
 7. c2'  <- c2' + m * floor(q/2)   (mod q)    // one message bit per coefficient
 8. c1 <- Comp_{d1}(c1');  c2 <- Comp_{d2}(c2');  ct = (c1, c2)
 ```
-### COMPASS-PKE.Decrypt(sk, ct) (spec Algorithm 3)
+### COMPASS-PKE.Decrypt(sk, ct)（规范算法 3）
 ```
 1. c1' <- Decomp_{d1}(c1);  c2' <- Decomp_{d2}(c2)
 2. u <- c2' - INTT(NTT(c1')^T (*) shat)  (mod q)
 3. for i in 0..n-1: m[i] <- 1 if floor(q/4) <= u[i] < floor(3q/4) else 0
 ```
-There is no decoder and no failure symbol: decryption always returns an n-bit
-string; wrong plaintexts are caught only by the FO re-encryption check.
+没有解码器或失败符号：解密总返回 n 位字符串；错误明文仅由 FO 重新加密检查发现。
 
-### COMPASS-KEM.KeyGen (spec Algorithm 4)
+### COMPASS-KEM.KeyGen（规范算法 4）
 ```
 1. (ek_PKE, dk_PKE) <- PKE.KeyGen()
 2. z <-$ B^{n/8}
 3. ek = ek_PKE;  dk = dk_PKE || ek || H(ek) || z
 ```
-### COMPASS-KEM.Encaps (spec Algorithm 5)
+### COMPASS-KEM.Encaps（规范算法 5）
 ```
 1. m <-$ B^{n/8}
 2. (K, r) <- G(m || H(ek))
 3. c <- PKE.Encrypt(ek, m, r)
 4. return (K, c)
 ```
-### COMPASS-KEM.Decaps (spec Algorithm 6)
+### COMPASS-KEM.Decaps（规范算法 6）
 ```
 1. parse dk = (dk_PKE, ek_PKE, h, z)
 2. m'      <- PKE.Decrypt(dk_PKE, c)
@@ -95,69 +87,26 @@ string; wrong plaintexts are caught only by the FO re-encryption check.
 6. if c != c': K' <- Kbar        // implicit rejection; flag must be destroyed
 7. return K'
 ```
-Hashes (spec §2.3.1): H, J : B* -> B^{n/8}; G : B* -> B^{n/8} x B^{n/8}.
-Implementation: `H = sm3hash(256)`, `G = pseudohash(512)` (32+32 bytes),
-`J = rkprf` (`symmetric.h:39-55`); ExpandA, Sample and `rkprf` all call the
-ICCS `pseudoXOF` (`symmetric-shake.c:30,81,112`), not SHAKE.
+散列（规范 §2.3.1）：H, J : B* -> B^{n/8}；G : B* -> B^{n/8} x B^{n/8}。实现：`H = sm3hash(256)`、`G = pseudohash(512)`（32+32 字节）、`J = rkprf`（`symmetric.h:39-55`）；ExpandA、Sample 与 `rkprf` 均调用 ICCS 的 `pseudoXOF`（`symmetric-shake.c:30,81,112`），而非 SHAKE。
 
-## Implementation vs specification
+## 实现与规范的对照
 
-Checked: `src/COMPASS-KEM-{128,256,384,512}/params.h` for constants, and
-`kem.c`, `indcpa.c`, `poly.c`, `symmetric.h` of the 128 and 384 instances for
-the algorithm flow.
+已检查：`src/COMPASS-KEM-{128,256,384,512}/params.h` 中的常量，以及 128 与 384 实例的 `kem.c`、`indcpa.c`、`poly.c`、`symmetric.h` 中的算法流程。
 
-Agreements:
-- n, q, k, l, eta_s, eta_2, d, d1, d2 match Table 1 for all four instances
-  (all nine constants checked per instance in `params.h`).
-- p is implicit but consistent: `POLYCOMPRESSEDBYTES_D1` = 320 = 256*10/8 for
-  p = 832 (10 bits) and 704 = 512*11/8 for p = 1920 (11 bits).
-- Every pk/sk/ct size matches Table 2 exactly (formulas in `params.h`).
-- The FO transform is complete and standard: `crypto_kem_dec` (`kem.c:142`)
-  decrypts, re-derives `(K', r') = G(m' || h)` with the stored `h = H(ek)`,
-  re-encrypts, compares with `verify()`, computes `rkprf(z, ct)` and selects
-  with `cmov` — constant-time, no branch on the reject flag, as §2.5.3 demands.
-- The message encoding uses `(q-1)/2`, which equals the spec's `floor(q/2)`
-  for both 3329 and 7681; the decode window `[(q-1)/4, (q-1)/4 + (q-1)/2)` is
-  the spec's `[floor(q/4), floor(3q/4))`.
-- Error polynomials are genuinely absent (`indcpa.c:265-266, 338-340, 353-354`
-  are commented out), i.e. the scheme really is LWR and not LWE, as Algorithms
-  1–2 specify.
+一致之处：
+- 四个实例的 n、q、k、l、eta_s、eta_2、d、d1、d2 均与表 1 一致（逐个实例检查 `params.h` 中全部九个常量）。
+- p 为隐含值，但一致：p = 832（10 位）时 `POLYCOMPRESSEDBYTES_D1` = 320 = 256*10/8，p = 1920（11 位）时为 704 = 512*11/8。
+- 每项 pk/sk/ct 大小均精确匹配表 2（公式见 `params.h`）。
+- FO 变换完整且标准：`crypto_kem_dec`（`kem.c:142`）解密，使用存储的 `h = H(ek)` 重新导出 `(K', r') = G(m' || h)`，重新加密，使用 `verify()` 比较，计算 `rkprf(z, ct)`，并通过 `cmov` 选择，符合 §2.5.3 要求的常数时间且不按拒绝标志分支。
+- 消息编码使用 `(q-1)/2`，对 3329 与 7681 均等于规范的 `floor(q/2)`；解码窗口 `[(q-1)/4, (q-1)/4 + (q-1)/2)` 即规范的 `[floor(q/4), floor(3q/4))`。
+- 确实没有误差多项式（`indcpa.c:265-266, 338-340, 353-354` 被注释掉），即该方案确实是 LWR 而非 LWE，与算法 1–2 一致。
 
-Discrepancies:
-- **(a) real deviation — the 512-bit-degree instances encapsulate only 256
-  bits.** `COMPASS_KEM_SYMBYTES`/`COMPASS_KEM_SSBYTES` are hard-coded to 32
-  (`params.h`, near the end) for all four levels, and
-  `COMPASS_KEM_INDCPA_MSGBYTES = SYMBYTES`. In `poly_frommsg`
-  (`src/COMPASS-KEM-384/poly.c:332-352`) only the first 256 coefficients carry
-  message bits and coefficients 256..511 are explicitly zeroed ("MLWR
-  heterogeneous protection"); `poly_tomsg` (`poly.c:381`) likewise decodes only
-  256 bits. The spec fixes m, K, H, J, and each G output at n/8 bytes, i.e. 64
-  bytes when n = 512. For Levels 3 and 4 the implementation therefore uses a
-  32-byte plaintext and a 32-byte shared secret against a claimed 384- and
-  512-bit security target. The observed `ss=32` for all four instances
-  confirms this at the ABI. Whether the spec's own 384/512-bit claim is
-  meaningful with a 32-byte key is a design question the spec does not
-  address, but the code does not implement what §2.3.1/Algorithms 5–6 say.
-- **(b)/(a) sk does not contain iota.** Algorithm 1 step 9 sets
-  `sk = (iota, shat)` and Algorithm 3 parses `sk = (z, shat)`, but
-  `COMPASS_KEM_INDCPA_SECRETKEYBYTES = POLYVECBYTES` only
-  (`params.h`), and `pack_sk` (`indcpa.c:285`) stores just `shat`. The seed is
-  never kept. Harmless for decryption (shat alone suffices) and the sizes in
-  Table 2 already assume this, so the spec text is the inconsistent side.
-- **(c) equivalent/extra domain separation.** `indcpa_keypair_derand`
-  (`indcpa.c:257-259`) computes `(rho, sigma) = G(coins || k)` — a
-  module-rank byte is appended before hashing, as in ML-KEM. Algorithm 1 step
-  2 says plain `G(iota)`. Output-neutral, but it means an independent
-  implementation written from the spec would not reproduce the KATs.
-- **(c)** `pack_pk`/`unpack_pk` apply Comp_d / Decomp_d inside the
-  serialization routines rather than as separate steps, and the public key is
-  kept in the NTT domain after `polyvec_ntt(&pkpv)` in `indcpa_enc`; both are
-  the spec's own computation reordered.
+差异：
+- **(a) 实质偏差：512 位次数的实例只封装 256 位。** 全部四个级别的 `COMPASS_KEM_SYMBYTES`/`COMPASS_KEM_SSBYTES` 均硬编码为 32（`params.h` 末尾附近），且 `COMPASS_KEM_INDCPA_MSGBYTES = SYMBYTES`。`poly_frommsg`（`src/COMPASS-KEM-384/poly.c:332-352`）仅在前 256 个系数存入消息位，系数 256..511 显式置零（“MLWR 异构保护”）；`poly_tomsg`（`poly.c:381`）同样仅解码 256 位。规范规定 m、K、H、J 及每个 G 输出均为 n/8 字节，n = 512 时即 64 字节。因此级别 3、4 的实现使用 32 字节明文与 32 字节共享秘密，却声明 384 和 512 位安全目标。四个实例实测均为 `ss=32`，在 ABI 层面证实这一点。32 字节密钥下规范自身的 384/512 位声明是否有意义，是规范未讨论的设计问题；但代码确实未实现 §2.3.1/算法 5–6 的规定。
+- **(b)/(a) sk 不含 iota。** 算法 1 步骤 9 设置 `sk = (iota, shat)`，算法 3 解析 `sk = (z, shat)`，但仅有 `COMPASS_KEM_INDCPA_SECRETKEYBYTES = POLYVECBYTES`（`params.h`），且 `pack_sk`（`indcpa.c:285`）只存储 `shat`。种子从未保留。这不影响解密（仅 shat 即已足够），表 2 的大小也已采用此假设，因此不一致来自规范正文。
+- **(c) 等价/额外域分离。** `indcpa_keypair_derand`（`indcpa.c:257-259`）计算 `(rho, sigma) = G(coins || k)`，如 ML-KEM 一样，在散列前附加模秩字节。算法 1 步骤 2 只规定 `G(iota)`。不影响输出性质，但意味着独立实现若按规范编写，将无法复现 KAT。
+- **(c)** `pack_pk`/`unpack_pk` 在序列化例程内应用 Comp_d / Decomp_d，而非作为独立步骤；`indcpa_enc` 中 `polyvec_ntt(&pkpv)` 后公钥保留在 NTT 域。两者均只是对规范自身计算重新排序。
 
-Randomness: `crypto_kem_keypair` and `crypto_kem_enc` (`kem.c:55, 120`) draw
-their coins from `get_random_number(&drng_algorithm, ...)`, i.e. the NGCC
-seeded DRNG. The shipped `randombytes.c` (/dev/urandom) is not linked.
+随机性：`crypto_kem_keypair` 与 `crypto_kem_enc`（`kem.c:55, 120`）通过 `get_random_number(&drng_algorithm, ...)` 获取随机币，即 NGCC 的带种子 DRNG。随附的 `randombytes.c`（/dev/urandom）未链接。
 
-Not verified: the NTT constants and the `gen_a`/`gen_at` rejection sampler were
-not checked against §2.3.2 (2.18)–(2.22), and the DFR values of Table 3 were
-not recomputed.
+未验证：未按 §2.3.2 (2.18)–(2.22) 检查 NTT 常量及 `gen_a`/`gen_at` 拒绝采样器，未重新计算表 3 的 DFR 值。

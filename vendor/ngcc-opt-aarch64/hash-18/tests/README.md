@@ -1,27 +1,25 @@
-# MEGASCON validation
+# MEGASCON 验证
 
-The SHA3 kernel has a table-only constant path for 1–16 rounds and retains
-the SplitMix64 path above 16. Bulk absorption keeps all 256 state bytes in
-registers across ordinary sponge/XOF blocks at rates 128 and 160, with
-15 rounds per block. Odd-round blocks alternate banks. F-sponge retains
-its capacity feedforward and uses exact-width XOR loads.
+[English](README-en.md)
 
-MIX combines rotated XOR pairs with XAR:
+SHA3 内核在 1–16 轮使用仅查表常量路径，超过 16 轮保留 SplitMix64 路径。
+批量吸收在 rate 为 128 和 160 的普通海绵/XOF 块之间将全部 256 字节状态保留在寄存器中，
+每块 15 轮。奇数轮块交替使用寄存器组。
+F-sponge 保留容量区前馈，并使用精确宽度 XOR 载入。
+
+MIX 使用 XAR 合并旋转 XOR 对：
 `R_d(u) XOR R_b(v) = R_d(u XOR R_(b-d)(v))`.
-This reduces each two-vector row from 14 to 12 instructions without
-changing the rotation constants or the full-state permutation.
-The required features remain AdvSIMD and FEAT_SHA3.
+这使每个双向量行从 14 条指令减至 12 条，旋转常量和全状态置换保持不变。
+所需特性仍为 AdvSIMD 和 FEAT_SHA3。
 
-`model.py` expresses the original 64-bit row permutation independently
-of assembly. `bulk.py` compares all three full-state entry points over
-0/1/2/3/14/15/16/17/18/31/32/63/64/65 rounds and all 16 alignments.
-It separately models bulk absorption at both rates and counts
-0/1/2/3/4/5/8/17, including bank parity transitions.
-Each of the ten production modules passed 704 mathematical comparisons,
-705 ABI probes and 116 protected-page placements. Zero-block null-pointer
-calls return without accessing state or source.
+`model.py` 独立于汇编表达原始 64 位行置换。
+`bulk.py` 在 0/1/2/3/14/15/16/17/18/31/32/63/64/65 轮及全部 16 种对齐下
+比较三个全状态入口。它另行建模两个 rate、计数 0/1/2/3/4/5/8/17 的批量吸收，
+包含寄存器组奇偶切换。十个生产模块各通过 704 次数学比较、
+705 次 ABI 探测和 116 个保护页放置。
+零块空指针调用在不访问状态或源的情况下返回。
 
-Example with fresh output paths outside the repository:
+使用仓库外新输出路径的示例：
 
 ```bash
 python3 tools/arm_optimization.py build --id hash-18 \
@@ -36,25 +34,19 @@ python3 "$FULL_KAT_DRIVER" --build "$CACHE/build/hash-18.build.json" \
   --output "$CACHE/full-kat"
 ```
 
-The ABI source is the campaign's eight-argument `round2-resume/abi8.S`.
-The retained public driver checks partial-bit padding, XOF output and
-aliasing against immutable reference modules. The parent additionally
-passed an independent hash/padding/feedforward/XOF oracle, invalid and
-fractional output sizes, negative/zero XOF output, exact/partial overlap,
-source immutability, read/write page boundaries for the public API, and
-every frozen KAT family for all ten parameters.
+ABI 源码为战役的八参数 `round2-resume/abi8.S`。
+保留的公开驱动对照不可变参考模块检查部分位填充、XOF 输出和别名。
+父任务还通过独立哈希/填充/前馈/XOF oracle、无效和小数输出长度、
+负/零 XOF 输出、完全/部分重叠、源不可变性、公开 API 读写页边界，
+以及全部十个参数的每族冻结 KAT。
 
-Both candidates and their source/build/test/raw timing evidence remain
-in the external campaign cache at `round2-resume/hash-18`. The first
-candidate's source is preserved under `candidate01/source`; the fused
-MIX candidate uses `build-parent-02`.
+两个候选及其源码/构建/测试/原始计时证据保留在仓库外战役缓存的 `round2-resume/hash-18`。
+第一个候选源码保留在 `candidate01/source`；融合 MIX 候选使用 `build-parent-02`。
 
-Two exclusive paired 56-byte runs used 30 samples × 3 batches and
-256 calls per sample, normalized to a single call. Reference ratios
-were 3.749–4.130× initially and 3.835–4.095× on confirmation.
-Direct paired predecessor gains were 1.073–1.112×.
-At 4096 bytes with 32 calls per sample, reference ratios were
-4.132–4.396× and predecessor gains were 1.099–1.138×.
-The single published table uses the short-message confirmation data.
-The earlier table/absorption-only candidate showed small short-message
-gains and was retained as evidence rather than used for publication.
+两次独占配对 56 字节运行使用 30 样本 × 3 批次，每样本 256 次调用，归一化到单次调用。
+相对参考初次为 3.749–4.130×，确认时为 3.835–4.095×。
+相对前驱的直接配对收益为 1.073–1.112×。
+在 4096 字节、每样本 32 次调用下，相对参考为 4.132–4.396×，
+相对前驱为 1.099–1.138×。
+唯一发布表采用短消息确认数据。早期仅查表/吸收候选的短消息收益较小，
+作为证据保留，未用于发布。

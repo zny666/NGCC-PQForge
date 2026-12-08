@@ -1,46 +1,37 @@
-# sign-10 Facto-DSA — algorithm summary
+# sign-10 Facto-DSA：算法概要
 
-Facto-DSA is a multivariate (MQ-family) hash-and-sign signature in the
-`T ∘ F ∘ S` paradigm whose central map is *polynomial multiplication* in
-F_q[t]: `F_{Q,R}(X,Y) = M_n((Q(X)+R(Y)) ⊗ Y)` with `Q` a triangular quadratic
-map and `R` a random quadratic map (spec §1.1.2, §1.3.3). The public key is a
-dense system of `m` homogeneous **cubic** forms in `r = 2n` variables; signing
-inverts it by factoring a degree-`D` polynomial into two degree-`<n` factors and
-solving the triangular system by square roots (`q ≡ 3 mod 4`). Security is
-claimed EUF-CMA in the ROM (spec §1.1.1, §3.1), resting on a new
-"Facto-DSA public inversion" assumption plus MinRank/Gröbner resistance (§2.1,
-§3.2.4). Output-minus (`s = D − m` hidden rows) supplies the signing freedom.
+[English](pseudocode-en.md)
 
-Specification: `sign-10-spec.pdf` (58 pages), §1.4 (Algorithms 1–11), §2.2
-(parameter table).
+Facto-DSA 是 `T ∘ F ∘ S` 范式下的多变量（MQ 家族）哈希后签名，其中心映射为 F_q[t] 中的*多项式乘法*：`F_{Q,R}(X,Y) = M_n((Q(X)+R(Y)) ⊗ Y)`，其中 `Q` 为三角二次映射，`R` 为随机二次映射（规范 §1.1.2、§1.3.3）。公钥是 `r = 2n` 个变量上的 `m` 个齐次**三次**形式组成的稠密系统；签名通过将次数 `D` 的多项式分解为两个次数 `<n` 的因子，再通过求平方根解三角系统（`q ≡ 3 mod 4`）来求逆。声称 ROM 下 EUF-CMA 安全性（规范 §1.1.1、§3.1），依赖新的“Facto-DSA 公钥求逆”假设及 MinRank/Gröbner 抗性（§2.1、§3.2.4）。输出删减（`s = D − m` 个隐藏行）提供签名自由度。
 
-## Parameters
+规范：`sign-10-spec.pdf`（58 页），§1.4（算法 1–11）、§2.2（参数表）。
 
-| parameter | Facto-DSA-128 | Facto-DSA-256 | Facto-DSA-512 | meaning |
+## 参数
+
+| 参数 | Facto-DSA-128 | Facto-DSA-256 | Facto-DSA-512 | 含义 |
 |---|---|---|---|---|
-| q | 65519 | 65519 | 65519 | prime field, q ≡ 3 (mod 4) |
-| n | 10 | 17 | 32 | factor vector length |
-| r = 2n | 20 | 34 | 64 | public variables |
-| D = 2n−1 | 19 | 33 | 63 | product length |
-| m | 13 | 32 | 62 | public cubic equations |
-| s = D−m | 6 | 1 | 1 | output-minus / completion dimension |
-| R_max | 512 | 1024 | 2048 | signing trials |
-| claimed security | 128 | 256 | 512 | bits classical (quantum: 80/128/256) |
+| q | 65519 | 65519 | 65519 | 素数域，q ≡ 3 (mod 4) |
+| n | 10 | 17 | 32 | 因子向量长度 |
+| r = 2n | 20 | 34 | 64 | 公开变量数 |
+| D = 2n−1 | 19 | 33 | 63 | 乘积长度 |
+| m | 13 | 32 | 62 | 公开三次方程数 |
+| s = D−m | 6 | 1 | 1 | 输出删减 / 补全维度 |
+| R_max | 512 | 1024 | 2048 | 签名尝试次数 |
+| 声称的安全性 | 128 | 256 | 512 | 经典位数（量子：80/128/256） |
 
-Sizes (bytes), specification §2.2 Table 2 vs the built reference library:
+大小（字节）：规范 §2.2 表 2 与已构建参考库的对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | sig spec | sig impl | match |
+| 实例 | pk 规范 | pk 实现 | sk 规范 | sk 实现 | 签名规范 | 签名实现 | 一致 |
 |---|---|---|---|---|---|---|---|
-| Facto-DSA-128 | 40,040 | 40040 | 3,094 | 3094 | 40 | 40 | yes |
-| Facto-DSA-256 | 456,960 | 456960 | 11,662 | 11662 | 68 | 68 | yes |
-| Facto-DSA-512 | 5,674,240 | 5674240 | 61,922 | 61922 | 128 | 128 | yes |
+| Facto-DSA-128 | 40,040 | 40040 | 3,094 | 3094 | 40 | 40 | 是 |
+| Facto-DSA-256 | 456,960 | 456960 | 11,662 | 11662 | 68 | 68 | 是 |
+| Facto-DSA-512 | 5,674,240 | 5674240 | 61,922 | 61922 | 128 | 128 | 是 |
 
-All three follow the spec's own formulae: pk = `2m·C(r+2,3)`, sig = `2r`,
-sk = `2(r² + D² + N_Q(n) + N_R(n)) + 32` (§2.2). No size discrepancy.
+三个实例均遵循规范自身的公式：pk = `2m·C(r+2,3)`、签名 = `2r`、sk = `2(r² + D² + N_Q(n) + N_R(n)) + 32`（§2.2）。没有大小差异。
 
-## Pseudocode
+## 伪代码
 
-### KeyGen (spec Algorithm 9, §1.4.3)
+### KeyGen（规范算法 9，§1.4.3）
 ```
 S  ← SampleInvertibleMatrix(q, r);  S^-1 ← MatrixInverse(S)
 (L1, L2) ← SplitRows(S, n, n)                  # X = L1 z, Y = L2 z
@@ -54,7 +45,7 @@ pk ← EncodePublicKey(param, C);  pkh ← Hpk(Encode(pk))
 sk ← EncodeSecretKey(param, S^-1, U^-1, Q, R, pkh)
 ```
 
-### Sign (spec Algorithm 10, §1.4.4)
+### Sign（规范算法 10，§1.4.4）
 ```
 (param, S^-1, U^-1, Q, R, pkh) ← DecodeSecretKey(sk)
 h ← HashToField_q^m(FDSA-H, pkh ‖ M)           # deterministic target, Alg. 3
@@ -74,7 +65,7 @@ for j = 0 .. Rmax-1:
 return ⊥
 ```
 
-### TriangularInvert(Q, W) (spec Algorithm 7)
+### TriangularInvert(Q, W)（规范算法 7）
 ```
 B ← {()}                                       # branch list
 for i = 0 .. n-1:
@@ -88,7 +79,7 @@ for i = 0 .. n-1:
 return SelectBranch(B)
 ```
 
-### Verify (spec Algorithm 11, §1.4.5)
+### Verify（规范算法 11，§1.4.5）
 ```
 (param, C) ← DecodePublicKey(pk)
 if ByteLength(σ) ≠ 2r: reject
@@ -99,7 +90,7 @@ h   ← HashToField_q^m(FDSA-H, pkh ‖ M)
 accept iff C·µ = h
 ```
 
-### Hash / XOF layer (spec §1.4.2, Algorithm 3)
+### 哈希 / XOF 层（规范 §1.4.2，算法 3）
 ```
 Hpk(b)                   = fixed-length digest of the canonical pk encoding (32 bytes)
 HashToField_q^m(ℓ, d):   B ← XOF(ℓ ‖ d);  repeat { w ← ReadUInt16(B); accept if w < q }
@@ -107,82 +98,30 @@ HashToField_q^m(ℓ, d):   B ← XOF(ℓ ‖ d);  repeat { w ← ReadUInt16(B); 
 Domain label: "FDSA-H" (the spec lists exactly one label)
 ```
 
-## Implementation vs specification
+## 实现与规范对照
 
-Checked: `src/<inst>/SIG_AlgorithmInstance.{h,c}` (one file per instance, plus
-verbatim ICCS `drng.c` / `auxfunc.c`); `Makefile` builds all three instances
-from `Reference_Implementation/Facto-DSA-{128,256,512}`.
+已检查：`src/<inst>/SIG_AlgorithmInstance.{h,c}`（每个实例一个文件，另加原样的 ICCS `drng.c` / `auxfunc.c`）；`Makefile` 从 `Reference_Implementation/Facto-DSA-{128,256,512}` 构建全部三个实例。
 
-Parameter sampling (6 constants × 3 instances, all in
-`src/<inst>/SIG_AlgorithmInstance.{h,c}`): `FACTO_N` = 10/17/32, `FACTO_M` =
-13/32/62, `FACTO_Q` = 65519, and derived `FACTO_D = 2N−1`, `FACTO_S = D−M`
-(= 6/1/1), `FACTO_RMAX` = 512/1024/2048 — **all agree with spec Table 2**.
-`PK_BYTES`, `SK_BYTES`, `SN_BYTES` (lines 82–84) reproduce the spec's size
-formulae and the observed library sizes exactly.
+参数抽样（6 个常量 × 3 个实例，均位于 `src/<inst>/SIG_AlgorithmInstance.{h,c}`）：`FACTO_N` = 10/17/32、`FACTO_M` = 13/32/62、`FACTO_Q` = 65519，以及派生 `FACTO_D = 2N−1`、`FACTO_S = D−M`（= 6/1/1）、`FACTO_RMAX` = 512/1024/2048，**全部符合规范表 2**。`PK_BYTES`、`SK_BYTES`、`SN_BYTES`（第 82–84 行）精确复现规范大小公式及库实测大小。
 
-Agreements: cubic monomial order `0 ≤ a ≤ b ≤ c < r` and `FACTO_CUBIC_TERMS =
-C(r+2,3)`; discriminant `Δ = β² + 4a(W_i − γ)` in `invert_Q_rec` matches Alg. 7
-line 7; `f_sqrt` uses the `q ≡ 3 mod 4` exponentiation; verify enforces
-`sn_len == 2r`, rejects limbs ≥ q in both σ and pk, recomputes `pkh` from the
-whole pk, and accepts iff `P(z) = h` (Alg. 11 followed step for step).
+一致项：三次单项式顺序 `0 ≤ a ≤ b ≤ c < r` 及 `FACTO_CUBIC_TERMS =
+C(r+2,3)`；`invert_Q_rec` 的判别式 `Δ = β² + 4a(W_i − γ)` 符合算法 7 第 7 行；`f_sqrt` 使用 `q ≡ 3 mod 4` 的幂运算；验证强制 `sn_len == 2r`，拒绝 σ、pk 中 ≥ q 的字，从整个 pk 重算 `pkh`，且当且仅当 `P(z) = h` 时接受（逐步遵循算法 11）。
 
-Discrepancies / deviations:
+差异 / 偏离：
 
-- **(a) deviation, benign-to-positive** — domain label. Spec §1.4.2 defines the
-  single label `FDSA-H`; the code uses per-instance labels `"FDSA-H-128"`,
-  `"FDSA-H-256"`, `"FDSA-H-512"` (`SIG_AlgorithmInstance.c:1487` in each
-  instance dir). Stronger separation than specified, but the spec text is what
-  a third-party re-implementation would follow — KATs would not interoperate.
-- **(a) deviation** — the hash input is `label ‖ pkh ‖ M ‖ ctr32` with a 4-byte
-  big-endian counter appended per XOF block (`…:1495–1515`); Alg. 3 specifies a
-  single `XOF(label ‖ data)` stream with no counter. `M` carries no length
-  prefix, but the trailing fixed-width counter keeps the encoding unambiguous.
-- **(c) equivalent representation** — the secret key stores `T`'s right inverse
-  `U` (D×m) plus a kernel basis `K` (s×D) obtained by Gaussian elimination from
-  a uniformly random full-rank `T` (`SK_U_ELEMS`/`SK_K_ELEMS`, lines 70–71;
-  `random_matrix(T, M, D)` at :1342), instead of the spec's `U ∈ GL_D(F_q)`
-  with `T = FirstRows(U, m)` and stored `U^-1`. Completion is
-  `y = U·h + Σ_s β_s K_s` with random `β_s` (`sample_completion`, :1797). Same
-  affine solution set `{y : T y = h}` and the same element count
-  (`D·m + s·D = D²`), hence the identical sk size.
-- **(c) restricted search** — Alg. 10 iterates over *all* bounded factor splits
-  (Alg. 5) and all `λ ∈ F*_q`. The code takes **one** split per trial
-  (`split_factorisation`, subset-sum DP choosing the admissible A-degree
-  closest to D/2) and at most `FACTO_MAX_SCALES = 64` scalings (λ = 1 then 63
-  random nonzero values) before drawing a fresh completion. Covered by the
-  spec's own wording "rescaling schedule Λ ⊆ F*_q" (§1.4.4 d) but not by
-  Algorithm 10 as written; it lowers per-trial success probability, which the
-  §2.3 failure analysis does not model.
-- **(a) omission** — the internal re-check `P(z) = h` (Alg. 10 lines 24–25,
-  §1.4.4 step 3f) is **not performed**: `try_split_solution` returns `z` as
-  soon as `invert_Q` succeeds, and `sig_sign` emits it directly (:1818–1854,
-  :2010–2030). Correctness makes it redundant in the fault-free case, but the
-  spec mandates it and it is the natural fault-attack countermeasure.
-- **(a) minor** — `EncodePublicKey`/`EncodeSecretKey` are specified to carry a
-  "parameter identifier" (§1.4.2 routine table, Alg. 9 line 10). The
-  implementation encodes only the raw field-element tables (`PK_BYTES =
-  m·C(r+2,3)·2`), the instance being fixed at compile time; consequently
-  `DecodePublicKey` cannot "reject" on a parameter mismatch as the spec allows.
-- **(c)** `invert_Q_rec` implements Alg. 7 as depth-first backtracking over both
-  square roots rather than a breadth-first branch list with a `BranchSchedule`
-  cap — it explores at least as many branches, so it is equivalent or stronger.
+- **(a) 偏离，影响无害乃至正面**：域标签。规范 §1.4.2 定义单一标签 `FDSA-H`；代码使用逐实例标签 `"FDSA-H-128"`、`"FDSA-H-256"`、`"FDSA-H-512"`（每个实例目录的 `SIG_AlgorithmInstance.c:1487`）。分离强于规范，但第三方重新实现会遵循规范文本，KAT 将无法互操作。
+- **(a) 偏离**：哈希输入为 `label ‖ pkh ‖ M ‖ ctr32`，每个 XOF 分组末尾附加 4 字节大端计数器（`…:1495–1515`）；算法 3 指定不带计数器的单个 `XOF(label ‖ data)` 流。`M` 没有长度前缀，但尾部定宽计数器使编码无歧义。
+- **(c) 等价表示**：私钥存储 `T` 的右逆 `U`（D×m）及核基 `K`（s×D），由均匀随机满秩 `T` 高斯消元得到（`SK_U_ELEMS`/`SK_K_ELEMS`，第 70–71 行；:1342 的 `random_matrix(T, M, D)`），而非规范的 `U ∈ GL_D(F_q)`、`T = FirstRows(U, m)` 及存储的 `U^-1`。补全为 `y = U·h + Σ_s β_s K_s`，使用随机 `β_s`（`sample_completion`，:1797）。仿射解集 `{y : T y = h}` 相同，元素数也相同（`D·m + s·D = D²`），所以 sk 大小一致。
+- **(c) 受限搜索**：算法 10 遍历*所有*有界因子划分（算法 5）及所有 `λ ∈ F*_q`。代码每次尝试仅取**一种**划分（`split_factorisation`，子集和 DP 选择最接近 D/2 的合法 A 次数），最多尝试 `FACTO_MAX_SCALES = 64` 次缩放（λ = 1，随后 63 个随机非零值），然后重新抽取补全。规范自身的“缩放日程 Λ ⊆ F*_q”（§1.4.4 d）措辞允许此做法，但算法 10 的写法不允许；它降低每次尝试的成功概率，而 §2.3 失败分析未对此建模。
+- **(a) 遗漏**：**未执行**内部复查 `P(z) = h`（算法 10 第 24–25 行，§1.4.4 步骤 3f）：`try_split_solution` 在 `invert_Q` 成功后立即返回 `z`，`sig_sign` 直接输出（:1818–1854、:2010–2030）。无故障时正确性使其冗余，但规范强制要求，且它是自然的故障攻击防护措施。
+- **(a) 次要问题**：规范要求 `EncodePublicKey`/`EncodeSecretKey` 携带“参数标识符”（§1.4.2 例程表，算法 9 第 10 行）。实现仅编码原始域元素表（`PK_BYTES =
+  m·C(r+2,3)·2`），实例在编译时固定；因此 `DecodePublicKey` 无法按规范允许的方式因参数不匹配而“拒绝”。
+- **(c)** `invert_Q_rec` 通过对两个平方根进行深度优先回溯实现算法 7，而非带 `BranchSchedule` 上限的广度优先分支列表；它探索的分支至少同样多，因此等价或更强。
 
-Not verified (time-boxed): byte-level agreement of `pseudoXOF`/`sm3` with the
-submission API spec, the §2.3 failure-probability bound under the restricted
-split/scale search, and any estimator claim in §3.2.
+未验证（限定时间内）：`pseudoXOF`/`sm3` 与提交 API 规范的字节级一致性、受限划分/缩放搜索下 §2.3 的失败概率界，以及 §3.2 的任何估算器声明。
 
-Known from `security_findings.md` (not re-derived): Facto-DSA-512 ships **no
-KAT file** (NOKAT); -128 and -256 pass KAT. Parameter/estimator validation and
-hash-domain auditing are open there as well.
+从 `security_findings.md` 已知（未重新推导）：Facto-DSA-512 **未提供 KAT 文件**（NOKAT）；-128、-256 通过 KAT。参数/估算器验证与哈希域审计在那里也尚未完成。
 
-## Subsequent algebraic-recovery review
+## 后续代数恢复审查
 
-`sign-10-1` observes that the hidden `n`-dimensional linear subspace
-`K2 = ker(L2)` lies in the public zero locus. A random `(n+1)`-dimensional
-subspace of the `2n`-dimensional ambient space must intersect it, converting
-the specification's `q^n` point search into a restricted polynomial-system
-solve. The implementation in `cryptanalysis/` recovers the exact `K2` from
-public reduced instances through `n=7` and recovers an equivalent triangular
-map at `n=6`. Full-size solving degree and the final container-identification
-step are not demonstrated; [report.md](report.md) therefore records a Lead,
-not a confirmed forgery.
+`sign-10-1` 观察到隐藏的 `n` 维线性子空间 `K2 = ker(L2)` 位于公钥零点集内。`2n` 维环境空间中的随机 `(n+1)` 维子空间必与之相交，从而将规范的 `q^n` 点搜索转化为受限多项式系统求解。`cryptanalysis/` 实现在公开缩小实例上恢复了直至 `n=7` 的精确 `K2`，并在 `n=6` 恢复等价三角映射。尚未展示完整规模的求解次数及最终容器识别步骤；因此 report.md (`report.md`) 将其记录为线索，而非已确认伪造。

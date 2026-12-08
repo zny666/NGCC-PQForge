@@ -1,21 +1,25 @@
-No: the repair of hash-09-1 gives the padding bit one bit order at every message length, and it changes no block count and no permutation call in any of the five Eijen instances.
+# hash-09 修复成本
 
-Impact: none
-Scope: Function (small), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：hash-09-1 的修复让填充比特在所有消息长度下采用一致的比特序，不改变五个 Eijen 实例中任何一个的分组数量或置换调用次数。
 
-- hash-09-1: Trivial collisions in all Eijen implementations (Implementation, Confirmed)
+影响：无
+范围：函数（小），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **hash-09-1.** The root cause is that `eijen_final_partial` writes the padding bit in two bit orders: `0x01` after a byte-aligned message, and `0x80 >> partial_bits` after a partial byte (`eijen_ref.c:179-185`, `eijen_avx2.c:251-257`). After seven zero bits both branches write the byte `0x01`. The repair is the one that the finding names: one bit order in both branches, and a sentence in the specification that fixes it. Two forms are open. The partial byte can follow the LSB-first order of the specification's worked example, which keeps every byte-aligned digest. Or the byte-aligned branch can write `0x80`, which changes every byte-aligned digest and the worked example. Each changes one to three statements in the finalization code of each source file, and each is a standard bit-order convention. Scope: Function, specification and code. The specification changes because §2.3 defines `pad10*` on bit strings, and the order of bits within a byte appears only in the "abc" example of Appendix B. Impact: none. The padded length |M| + 1 + k and the number of blocks are the same in either form, so every message takes the same permutation calls as in the submitted code. The report records no proposed fix for this finding. Not checked: which of the two orders the submitters intend; the four-way one-block helper behind `eijen_hash4_same`, which takes byte-aligned messages only and writes its own `0x01` (`eijen_avx2.c:345,350`); no repair was written or run.
+- hash-09-1：所有 Eijen 实现均存在平凡碰撞（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 1 (physical p. 5) gives b = 2048 and r = 1728, 1600, 1472, 1216 and 960 bits for Eijen-256, -384, -512, -768 and -1024. A hash candidate has no bandwidth. The specification's timings were not used; the count below is the whole evidence.
-- Specification: §2.3 (physical p. 5) pads with M ∥ 1 ∥ 0^k, where k ≥ 0 is the smallest value with |M| + 1 + k ≡ 0 (mod r). The padded message has ⌈(|M| + 1)/r⌉ blocks. Appendix B.1 (physical p. 24) prints the first word of padded "abc" as `0000000001636261`, which is the byte string `61 62 63 01`. The same example prints the last of its 27 rate words as `8000000000000000`, which §2.3 does not describe and the submitted code does not write (it zero-fills the block after the padding byte, `eijen_ref.c:187`); this was not traced. Read as a second padding bit, it would add a block only when |M| ≡ r − 1 (mod r), and a block needed only at particular lengths does not count as impact.
-- Count: every rate is a whole number of bytes (`rate_bytes` 216, 200, 184, 152 and 120 at `eijen_internal.h:10-14`; 8 × 216 = 1728, and so on). A partial final byte holds at most 7 message bits, so the padding bit fits in that byte in either order, and the padded message has ⌈(|M| + 1)/8⌉ bytes before the zero fill, as it has now.
-- Skipped work: the submitted code absorbs ⌊⌊|M|/8⌋/(r/8)⌋ + 1 = ⌊|M|/r⌋ + 1 blocks (`eijen_ref.c:144-161,175-188`). This equals ⌈(|M| + 1)/r⌉, so the code skips no specified block, and the repair adds none.
-- Source: the reference file is identical in the five instance directories, and so is the optimized file (checked with `md5sum`).
+- **hash-09-1。** 根因是 `eijen_final_partial` 用两种比特序写入填充比特：字节对齐消息后写 `0x01`，不完整字节后写 `0x80 >> partial_bits`（`eijen_ref.c:179-185`、`eijen_avx2.c:251-257`）。在七个零比特之后，两个分支都写入字节 `0x01`。修复采用该问题所指出的方法：两个分支使用相同比特序，并在规范中增加一句明确规定。可选两种形式。不完整字节可遵循规范算例的最低有效位优先顺序，从而保留所有字节对齐摘要；或者字节对齐分支改写 `0x80`，这将改变所有字节对齐摘要和算例。每种形式都只改变各源码文件终结代码中的一至三条语句，且都属于标准比特序约定。范围：函数，规范和代码。规范也需修改，因为 §2.3 在比特串上定义 `pad10*`，字节内部的比特序仅在附录 B 的“abc”算例中出现。影响：无。两种形式的填充长度 |M| + 1 + k 和分组数量相同，因此每条消息的置换调用次数均与提交代码相同。报告未记录该问题的修复提案。未检查：提交者意图采用哪种顺序；`eijen_hash4_same` 背后的四路单分组辅助函数，它仅接收字节对齐消息并自行写入 `0x01`（`eijen_avx2.c:345,350`）；未编写或运行修复。
+
+## 证据
+
+- 基线：表 1（物理页 5）给出 b = 2048，Eijen-256、-384、-512、-768 和 -1024 的 r 分别为 1728、1600、1472、1216 和 960 位。杂凑候选没有通信带宽开销。未使用规范中的计时；下述计数是全部证据。
+- 规范：§2.3（物理页 5）采用 M ∥ 1 ∥ 0^k 填充，其中 k ≥ 0 是满足 |M| + 1 + k ≡ 0 (mod r) 的最小值。填充消息含 ⌈(|M| + 1)/r⌉ 个分组。附录 B.1（物理页 24）将填充后“abc”的第一个字列为 `0000000001636261`，即字节串 `61 62 63 01`。同一算例将 27 个速率字中的最后一个列为 `8000000000000000`，但 §2.3 未描述这一点，提交代码也未写入它（填充字节后将分组补零，`eijen_ref.c:187`）；此点未追查。若将其解释为第二个填充比特，仅在 |M| ≡ r − 1 (mod r) 时增加一个分组，而仅在特定长度需要增加的分组不计为影响。
+- 计数：所有速率均为整字节数（`eijen_internal.h:10-14` 中 `rate_bytes` 为 216、200、184、152 和 120；8 × 216 = 1728，依此类推）。不完整的末字节最多含 7 个消息比特，因此两种顺序的填充比特均能放入该字节；补零前，填充消息仍与目前一样含 ⌈(|M| + 1)/8⌉ 个字节。
+- 跳过的工作：提交代码吸收 ⌊⌊|M|/8⌋/(r/8)⌋ + 1 = ⌊|M|/r⌋ + 1 个分组（`eijen_ref.c:144-161,175-188`）。这等于 ⌈(|M| + 1)/r⌉，所以代码没有跳过规范要求的分组，修复也不增加分组。
+- 源码：五个实例目录中的参考文件完全相同，优化文件也完全相同（使用 `md5sum` 核对）。

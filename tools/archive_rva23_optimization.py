@@ -124,7 +124,7 @@ def collect(evidence, runner=None, harness=None, supplements=()):
                 add(path, "source/" + str(path.relative_to(ROOT)))
     for path in (ROOT / "tests").glob("test_*optimization*.py"):
         add(path, "source/" + str(path.relative_to(ROOT)))
-    for name in ("CMakeLists.txt", "docs/rva23-optimization.md"):
+    for name in ("CMakeLists.txt", "docs/zh/optimization.md", "docs/en/optimization.md"):
         add(ROOT / name, "source/" + name)
     return files, rows
 

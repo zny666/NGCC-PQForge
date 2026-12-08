@@ -1,53 +1,43 @@
-# kem-36 TRIKE — algorithm summary
+# kem-36 TRIKE：算法概述
 
-TRIKE ("Triple Quasi-Cyclic Code KEM") is a code-based IND-CCA2 KEM over
-`R = F2[x]/(x^r - 1)`. Security rests on Quasi-Cyclic Syndrome Decoding (QCSD)
-and on a new Ratio Quasi-Cyclic Codeword Finding (RQCCF) assumption: the sparse
-secret `(h0,h1,h2)` is hidden behind two *ring divisions*, which is what lets the
-public key shrink to one ring element. An IND-CPA PKE is built first, then the
-Fujisaki–Okamoto transform with implicit rejection gives the KEM. Decoding uses a
-BIKE-style bit-flipping decoder plus a key-generation-time weak-key rejection test.
+[English](pseudocode-en.md)
 
-Specification: `kem-36-spec.pdf` (35 pages), section 1.4 (Algorithms 1–8),
-parameters in section 1.5 (Tables 1–3).
+TRIKE（“三重准循环码 KEM”）是在 `R = F2[x]/(x^r - 1)` 上的基于编码 IND-CCA2 KEM。安全性依赖准循环伴随式译码（QCSD）及新的比值准循环码字寻找（RQCCF）假设：稀疏秘密 `(h0,h1,h2)` 隐藏在两次*环除法*后，使公钥可缩小为一个环元素。先构建 IND-CPA PKE，再通过带隐式拒绝的 Fujisaki–Okamoto 变换得到 KEM。译码使用 BIKE 风格的位翻转译码器，并在密钥生成时进行弱密钥拒绝测试。
 
-## Parameters
+规范：`kem-36-spec.pdf`（35 页），第 1.4 节（算法 1–8），参数见第 1.5 节（表 1–3）。
 
-| parameter | TRIKE-2 | TRIKE-5 | TRIKE-7 | TRIKE-9 | meaning |
+## 参数
+
+| 参数 | TRIKE-2 | TRIKE-5 | TRIKE-7 | TRIKE-9 | 含义 |
 |---|---|---|---|---|---|
-| r | 15581 | 35363 | 69691 | 114043 | block length (prime, 2 primitive mod r) |
-| w | 105 | 165 | 249 | 333 | total secret weight; d = w/3 odd |
-| d = w/3 | 35 | 55 | 83 | 111 | per-block secret weight (`PARAM_D`) |
-| t | 263 | 429 | 659 | 877 | total error weight over the 3 blocks |
-| l | 256 | 256 | 512 | 512 | seed/message length in bits (`PARAM_M`) |
-| c_a | 0.0026330727 | 0.0018298784 | 0.0013203507 | 0.0010658397 | affine threshold slope |
-| c_b | 16.52 | 21.05 | 25.52 | 30.25 | affine threshold intercept |
-| δ | 4 | 6 | 6 | 7 | threshold offset |
-| I_max | 7 | 7 | 7 | 7 | BF iterations (**not in the spec**, see below) |
-| claimed security | 128 | 256 | 384 | 512 | classical bits (quantum 80/128/192/256) |
-| claimed DFR | 2^-128 | 2^-256 | 2^-384 | 2^-512 | spec Table 1 |
+| r | 15581 | 35363 | 69691 | 114043 | 块长（素数，2 是模 r 的本原元） |
+| w | 105 | 165 | 249 | 333 | 秘密总重量；d = w/3 为奇数 |
+| d = w/3 | 35 | 55 | 83 | 111 | 每块秘密重量（`PARAM_D`） |
+| t | 263 | 429 | 659 | 877 | 3 个块上的错误总重量 |
+| l | 256 | 256 | 512 | 512 | 种子/消息长度，位（`PARAM_M`） |
+| c_a | 0.0026330727 | 0.0018298784 | 0.0013203507 | 0.0010658397 | 仿射阈值斜率 |
+| c_b | 16.52 | 21.05 | 25.52 | 30.25 | 仿射阈值截距 |
+| δ | 4 | 6 | 6 | 7 | 阈值偏移 |
+| I_max | 7 | 7 | 7 | 7 | BF 迭代次数（**规范未给出**，见下文） |
+| 声称的安全性 | 128 | 256 | 384 | 512 | 经典位数（量子 80/128/192/256） |
+| 声明的 DFR | 2^-128 | 2^-256 | 2^-384 | 2^-512 | 规范表 1 |
 
-Spec size formulas (§2.2): `|sk| = 4w + 3⌈r/8⌉ + 2⌈l/8⌉`, `|pk| = ⌈r/8⌉ + ⌈l/8⌉`,
-`|ct| = 2⌈r/8⌉ + ⌈l/8⌉`. Sizes (bytes), spec Table 3 vs the built reference library:
+规范大小公式（§2.2）：`|sk| = 4w + 3⌈r/8⌉ + 2⌈l/8⌉`、`|pk| = ⌈r/8⌉ + ⌈l/8⌉`、`|ct| = 2⌈r/8⌉ + ⌈l/8⌉`。大小（字节），规范表 3 与构建的参考库比较：
 
-| instance | pk spec | pk impl | sk spec | sk impl | ct spec | ct impl | ss | match |
+| 实例 | pk 规范值 | pk 实现值 | sk 规范值 | sk 实现值 | ct 规范值 | ct 实现值 | ss | 是否一致 |
 |---|---|---|---|---|---|---|---|---|
-| TRIKE-2 | 1980 | 1980 | 6328 | 6328 | 3928 | 3928 | 32 | yes |
-| TRIKE-5 | 4453 | 4453 | 13988 | 13988 | 8874 | 8874 | 32 | yes |
-| TRIKE-7 | 8776 | 8776 | 27260 | 27260 | 17488 | 17488 | 64 | yes |
-| TRIKE-9 | 14320 | 14320 | 44228 | 44228 | 28576 | 28576 | 64 | yes |
+| TRIKE-2 | 1980 | 1980 | 6328 | 6328 | 3928 | 3928 | 32 | 是 |
+| TRIKE-5 | 4453 | 4453 | 13988 | 13988 | 8874 | 8874 | 32 | 是 |
+| TRIKE-7 | 8776 | 8776 | 27260 | 27260 | 17488 | 17488 | 64 | 是 |
+| TRIKE-9 | 14320 | 14320 | 44228 | 44228 | 28576 | 28576 | 64 | 是 |
 
-All four match exactly. (`sizeof(secret_key_t)` rounds up to a 4-byte multiple
-because of the `uint32_t` index arrays; spec Table 3 already reflects this, e.g.
-TRIKE-5 13987 → 13988.)
+四组均精确一致。（由于 `uint32_t` 索引数组，`sizeof(secret_key_t)` 向上取整至 4 字节倍数；规范表 3 已反映此点，例如 TRIKE-5 13987 → 13988。）
 
-## Pseudocode
+## 伪代码
 
-Hash functions (spec §1.4.1): `H1,H2: M → R_even`, `H3: M → R_odd`,
-`H4: M × R_odd → E(t)`, `K: M×R×R → M`, `L: E(t) → M`, where
-`K(w) = {(h0,h1,h2) : wt(hi) = w/3}` and `E(t) = {(e0,e1,e2) : Σ wt(ei) = t}`.
+哈希函数（规范 §1.4.1）：`H1,H2: M → R_even`、`H3: M → R_odd`、`H4: M × R_odd → E(t)`、`K: M×R×R → M`、`L: E(t) → M`，其中 `K(w) = {(h0,h1,h2) : wt(hi) = w/3}`、`E(t) = {(e0,e1,e2) : Σ wt(ei) = t}`。
 
-### KeyGen (Algorithm 4)
+### KeyGen（算法 4）
 ```
 1: (h0,h1,h2) <-$ K(w);  sigma <-$ M;  sigma' <-$ M
 2: t1,t2,r1 <- H1(sigma), H2(sigma), H3(sigma)
@@ -58,7 +48,7 @@ Hash functions (spec §1.4.1): `H1,H2: M → R_even`, `H3: M → R_odd`,
 5: return (pk, sk)
 ```
 
-### Encaps (Algorithm 5)
+### Encaps（算法 5）
 ```
 1: m <-$ M                                  # l bits
 2: (e0,e1,e2) <- H4(m, r2)                  # weight t over the 3 blocks
@@ -70,7 +60,7 @@ Hash functions (spec §1.4.1): `H1,H2: M → R_even`, `H3: M → R_odd`,
 8: return (K, c)
 ```
 
-### Decaps (Algorithm 6)
+### Decaps（算法 6）
 ```
 1: (u, v, c2) <- c
 2: t1,t2,r1 <- H1(sigma), H2(sigma), H3(sigma)
@@ -82,7 +72,7 @@ Hash functions (spec §1.4.1): `H1,H2: M → R_even`, `H3: M → R_odd`,
 8: else                                      K <- K(sigma', c)   # implicit rejection
 ```
 
-### Bit-Flipping Decoder (Algorithm 8)
+### 位翻转译码器（算法 8）
 ```
 e' <- 0;  s' <- s;  w <- wt(s)
 for it = 1..I_max:
@@ -100,97 +90,34 @@ threshold(w, w', it):  M <- (d+1)/2;  Tnow <- ca*w' + cb;  Tinit <- ca*w + cb
     return max(Tnow, T')       # <-- implementation returns min, see below
 ```
 
-## Implementation vs specification
+## 实现与规范的对照
 
-Checked: `src/TRIKE-*/src/{KEM_AlgorithmInstance.c, sample.c, decoder.c, gf2x.c,
-trike_params.h, trike_types.h}` for all four built instances, and
-`src/*/ICCS/{drng.c,auxfunc.c}` for the RNG/hash plumbing.
+已检查：全部四种构建实例的 `src/TRIKE-*/src/{KEM_AlgorithmInstance.c, sample.c, decoder.c, gf2x.c,
+trike_params.h, trike_types.h}`，以及 RNG/哈希接线对应的 `src/*/ICCS/{drng.c,auxfunc.c}`。
 
-**Agreements.** Every parameter in the table above was read out of
-`trike_params.h` for all four instances and matches spec Tables 1–2 exactly,
-including the fixed-point encodings `COA/1e10` and `COB/1e2`. Key generation
-draws three independent values (`seed`, `sigma2`, `sigma`) from the official
-`drng_algorithm` (`KEM_AlgorithmInstance.c:178-180`) — the secret
-`(h0,h1,h2)` is derived from `seed`, *not* from the public `sigma`, so the
-published `sigma` does not expose the key. The FO re-encryption check, the
-implicit-rejection branch keyed on `sigma'`, the `E(t)` sampler (t distinct
-positions out of `3r`, then split across the blocks — `sample.c:230-255`), and
-the parity forcing that realises `R_even`/`R_odd` (`sample.c:204-213`, which also
-zeroes the unused high bits of the last byte, so the encoding is canonical) all
-follow the spec. `gf2x.c` multiplication is masked/branch-free and `gf2x_mod`
-masks the high bits.
+**一致之处。** 从全部四种实例的 `trike_params.h` 读取上表每个参数，均精确符合规范表 1–2，包括定点编码 `COA/1e10`、`COB/1e2`。密钥生成从官方 `drng_algorithm` 抽取三个独立值（`seed`、`sigma2`、`sigma`）（`KEM_AlgorithmInstance.c:178-180`）；秘密 `(h0,h1,h2)` 从 `seed` 派生，*不是*从公开 `sigma` 派生，因此公开 `sigma` 不泄露密钥。FO 重加密检查、基于 `sigma'` 的隐式拒绝分支、`E(t)` 采样器（从 `3r` 中抽 t 个不同位置，再分配到各块，`sample.c:230-255`），以及实现 `R_even`/`R_odd` 的奇偶性强制（`sample.c:204-213`，还将末字节未使用高位清零，使编码规范），均遵循规范。`gf2x.c` 乘法采用掩码/无分支实现，`gf2x_mod` 掩蔽高位。
 
-**(a) Real deviation — decoder threshold uses `min` where the spec says `max`.**
-`decoder.c:44-48`:
+**(a) 实际偏差：译码器阈值在规范要求 `max` 的位置使用 `min`。** `decoder.c:44-48`：
 ```c
 uint32_t fs = (uint32_t)ceil(COA_FP * unsat + COB_FP);
 uint32_t mask = -(fs < t);
 return (t & ~mask) | (fs & mask);     /* fs < t  ->  returns fs */
 ```
-This returns `min(Tnow, T')`, but Algorithm 8's `threshold()` (spec p. 9, line 13)
-specifies `return max(Tnow, T')`. The effect is not cosmetic: `T'` is meant to be
-a *floor* that keeps the threshold at `M + δ` (≈ 22 for TRIKE-2) once the
-syndrome shrinks; with `min` the floor never applies and the threshold decays
-towards `c_b` (16.52 → 17). On the first iteration `unsat == wt(s)`, so the
-implementation returns `ceil(Tp)` while the spec returns `ceil(Tp) + δ` — a
-flat δ (4…7) difference. The spec's DFR figures in Table 1 (2^-128 … 2^-512),
-which the IND-CCA2 claim depends on, were derived for the documented rule
-("The decoder uses the larger of the two values as the threshold", §1.4.4), so
-the shipped decoder is not the one that was analysed. The KATs pass, which only
-shows the vectors were generated with this same code.
+这里返回 `min(Tnow, T')`，但算法 8 的 `threshold()`（规范第 9 页，第 13 行）规定 `return max(Tnow, T')`。其影响不只是表面差异：`T'` 本应是*下限*，在伴随式缩小时将阈值保持在 `M + δ`（TRIKE-2 约为 22）；采用 `min` 后，下限从不生效，阈值降向 `c_b`（16.52 → 17）。首轮 `unsat == wt(s)`，因此实现返回 `ceil(Tp)`，规范返回 `ceil(Tp) + δ`，相差固定 δ（4…7）。IND-CCA2 主张所依赖的规范表 1 DFR（2^-128 … 2^-512），是按文档规则推导的（“译码器使用两者中较大的值作为阈值”，§1.4.4），因此随附译码器不是已分析的那个。KAT 通过只说明向量由同一代码生成。
 
-**(a) Real deviation — constant-time claims not met.** Spec §2.3 states "The
-reference implementation ... is designed to be constant-time" and that the
-decoder uses "fixed-point arithmetic, ensuring both predictable runtime and
-resistance against timing side-channel attacks". In fact:
-- `decoder.c:22-44` computes the threshold in double-precision floating point
-  (`double`, `ceil()`) from secret-dependent syndrome weights. Besides the
-  side-channel claim this is a cross-platform reproducibility hazard (x87 excess
-  precision, FMA contraction, `-ffast-math`).
-- `sample.c:22-144` `weak_key_test` is fully branchy, allocates with `calloc`
-  (return value unchecked), and `sample.c:189-194` retries key generation a
-  *data-dependent* number of times on the secret support.
-- `KEM_AlgorithmInstance.c:131-134` `compare_vec` implements the FO
-  re-encryption comparison with `memcmp`, which is early-exit and not
-  constant-time, on secret-derived data.
+**(a) 实际偏差：未达到常数时间主张。** 规范 §2.3 称“参考实现……设计为常数时间”，译码器采用“定点算术，确保可预测运行时间和对计时侧信道攻击的抵抗”。实际情况：
+- `decoder.c:22-44` 从依赖秘密的伴随式重量，以双精度浮点（`double`、`ceil()`）计算阈值。除侧信道主张外，这还带来跨平台复现风险（x87 额外精度、FMA 融合、`-ffast-math`）。
+- `sample.c:22-144` 的 `weak_key_test` 全面使用分支，以 `calloc` 分配内存（未检查返回值），`sample.c:189-194` 根据秘密支撑集，以*依赖数据*的次数重试密钥生成。
+- `KEM_AlgorithmInstance.c:131-134` 的 `compare_vec` 用 `memcmp` 对秘密派生数据实现 FO 重加密比较，提前退出，并非常数时间。
 
-**(a) Memory leak in decapsulation.** `KEM_AlgorithmInstance.c:306` allocates
-`h0` with `aligned_alloc`, but the free list at lines 367–377 omits `free(h0)`
-(every other buffer is freed). Each `kem_dec` call leaks `PADDED_R_SIZE_BYTES`
-(2 KiB for TRIKE-2, 16 KiB for TRIKE-9). No `aligned_alloc`/`calloc` return value
-is checked anywhere in the file; `sample.c:233` and `decoder.c:89,119` instead
-return silently on allocation failure, which would leave an all-zero error vector
-or an undecoded syndrome rather than signalling an error.
+**(a) 解封装内存泄漏。** `KEM_AlgorithmInstance.c:306` 用 `aligned_alloc` 分配 `h0`，但第 367–377 行的释放列表漏掉 `free(h0)`（其他缓冲区均释放）。每次 `kem_dec` 泄漏 `PADDED_R_SIZE_BYTES`（TRIKE-2 为 2 KiB，TRIKE-9 为 16 KiB）。该文件任何位置都未检查 `aligned_alloc`/`calloc` 返回值；`sample.c:233` 和 `decoder.c:89,119` 则在分配失败时静默返回，这会留下全零错误向量或未译码伴随式，而非报告错误。
 
-**(b) Spec ambiguity — weak-key rejection is undocumented.** `sample.c` rejects
-keys whose secret-block distance spectra exceed `PARAM_S` / `PARAM_SS`
-(46/83, 105/172, 235/405, 433/737 for TRIKE-2/5/7/9). The spec advertises weak-key
-rejection (§1.1, Appendix A) but neither the two thresholds nor the spectrum
-statistic appear in any parameter table, so the rule cannot be checked against
-the specification.
+**(b) 规范歧义：弱密钥拒绝未记载。** `sample.c` 拒绝秘密块距离谱超过 `PARAM_S` / `PARAM_SS` 的密钥（TRIKE-2/5/7/9 分别为 46/83、105/172、235/405、433/737）。规范宣传弱密钥拒绝（§1.1、附录 A），但任何参数表都没有这两个阈值或谱统计量，因此无法按规范核对该规则。
 
-**(b) Spec ambiguity — `I_max` is never given.** Algorithm 8 takes `I_max` as an
-input and §2.3 says "fixed-iteration", but no table lists it; the implementation
-hard-wires `BIT_FLIP_ITER 7` for all four instances.
+**(b) 规范歧义：从未给出 `I_max`。** 算法 8 将 `I_max` 作为输入，§2.3 称“固定迭代次数”，但没有表列出它；实现为全部四种实例硬编码 `BIT_FLIP_ITER 7`。
 
-**(b) Spec internal inconsistencies.** §1.4.3 prose writes `pk = (σ, σ′, r2)`
-while Algorithm 4 line 4 writes `pk ← (σ, r2)`; the size formula `⌈r/8⌉ + ⌈l/8⌉`
-and the implementation both agree with Algorithm 4 (publishing σ′ would destroy
-implicit rejection). Algorithm 7 line 6 tests `H4(m, r2)` where `m′` is meant.
-Algorithm 8 line 19 sets `s′ = h0e0′+h1e1′+h2e2′` without adding the input
-syndrome; the implementation computes the residual `s′ = s + Σ hj ej′`
-(`decoder.c:87`), which is the only form that decodes — the spec line is a typo.
+**(b) 规范内部不一致。** §1.4.3 文字写 `pk = (σ, σ′, r2)`，而算法 4 第 4 行写 `pk ← (σ, r2)`；大小公式 `⌈r/8⌉ + ⌈l/8⌉` 和实现均符合算法 4（公开 σ′ 会破坏隐式拒绝）。算法 7 第 6 行测试 `H4(m, r2)`，本应使用 `m′`。算法 8 第 19 行设置 `s′ = h0e0′+h1e1′+h2e2′`，没有加上输入伴随式；实现计算残差 `s′ = s + Σ hj ej′`（`decoder.c:87`），这是唯一能译码的形式，规范该行是笔误。
 
-**(c) Deliberate equivalents.** `H1,H2,H3` are instantiated as three successive
-reads from one DRNG stream seeded with σ rather than three separate functions
-(`sample.c:216-227`); `L` is evaluated over the zero-padded ZMM-aligned error
-buffer rather than `3⌈r/8⌉` packed bytes (`KEM_AlgorithmInstance.c:262`) —
-consistent between encaps and decaps, so behaviour is unaffected. Secret keys
-store `h0`, `t0`, `r2` and the support lists, the time/space trade-off §2.2
-describes.
+**(c) 有意采用的等价实现。** `H1,H2,H3` 实例化为从以 σ 播种的同一 DRNG 流连续读取三次，而非三个独立函数（`sample.c:216-227`）；`L` 在补零、ZMM 对齐的错误缓冲区上求值，而非 `3⌈r/8⌉` 个打包字节（`KEM_AlgorithmInstance.c:262`）；封装和解封装一致，因此行为不变。私钥存储 `h0`、`t0`、`r2` 和支撑集列表，符合 §2.2 所述时间/空间权衡。
 
-**Not verified.** The DFR claims of Table 1 and the weak-key analysis of
-Appendix A were not re-derived; the `min`/`max` finding above means the shipped
-decoder differs from the analysed one, but quantifying the resulting DFR was out
-of scope. `gf2x_inv` (used for the two ring divisions) was read only for its
-structure (Itoh–Tsujii style, `INV_MAX_ITER 14`), not verified against r.
+**未验证。** 未重新推导表 1 的 DFR 主张和附录 A 的弱密钥分析；上述 `min`/`max` 发现说明随附译码器不同于已分析版本，但量化由此造成的 DFR 不在范围内。对 `gf2x_inv`（用于两次环除法）只阅读了结构（Itoh–Tsujii 风格，`INV_MAX_ITER 14`），未针对 r 验证。

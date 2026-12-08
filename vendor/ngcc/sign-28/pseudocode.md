@@ -1,63 +1,55 @@
-# sign-28 SYDO — algorithm summary
+# sign-28 SYDO：算法概要
 
-Code-based signature from the **regular syndrome decoding (RSD)** problem over
-F2, proved in zero knowledge with a **VOLE-in-the-Head** proof system
-(FAEST/BAVC lineage) and made non-interactive by Fiat–Shamir with a grinding
-(proof-of-work) counter. The RSD relation is expressed as a degree-d polynomial
-constraint system over F2^λ and checked QuickSilver-style over the VOLE
-correlation. Hardness reduces to unstructured binary SD near the
-Gilbert–Varshamov bound (§5.1.1, Theorem 3).
+[English](pseudocode-en.md)
 
-Specification: `sign-28-spec.pdf` (65 pages), §4.1 (Algorithms 1–3), §4.2
-(subroutines, Algorithms 4–28), §5.2 (parameters, Tables 5.2–5.4).
+基于编码的签名，源自 F2 上的**正则综合译码（RSD）**问题，通过 **VOLE-in-the-Head** 证明系统（FAEST/BAVC 路线）进行零知识证明，再用带搜索（工作量证明）计数器的 Fiat–Shamir 实现非交互性。RSD 关系表示为 F2^λ 上的 d 次多项式约束系统，并在 VOLE 相关性上以 QuickSilver 风格检查。困难性归约至 Gilbert–Varshamov 界附近的无结构二元 SD（§5.1.1，定理 3）。
 
-## Parameters
+规范：`sign-28-spec.pdf`（65 页），§4.1（算法 1–3）、§4.2（子例程，算法 4–28）、§5.2（参数，表 5.2–5.4）。
 
-RSD parameters (Table 5.2) — the same for the `s` and `f` variant of a level:
+## 参数
 
-| parameter | SYDO-160 | SYDO-256 | SYDO-512 | meaning |
+RSD 参数（表 5.2）：同一等级的 `s` 和 `f` 变体相同：
+
+| 参数 | SYDO-160 | SYDO-256 | SYDO-512 | 含义 |
 |---|---|---|---|---|
-| λ | 160 | 256 | 512 | security parameter |
-| n | 16461 | 26226 | 49941 | code length |
-| n − k | 480 | 768 | 1456 | codimension (syndrome length) |
-| w | 59 | 94 | 179 | regular weight; n/w = 279 / 279 / 279 |
-| ℓ | 2 | 2 | 2 | number of encoding blocks |
-| (ηj) | (2, 8) | (2, 8) | (2, 8) | block bit-widths; Σηj = 10 |
-| (rj) | (1, 3) | (1, 3) | (1, 3) | block repetitions; d = Σrj = 4 |
-| claimed security | 160 cl. / 80 q. | 256 / 128 | 512 / 256 | bits (spec's own claim) |
+| λ | 160 | 256 | 512 | 安全参数 |
+| n | 16461 | 26226 | 49941 | 码长 |
+| n − k | 480 | 768 | 1456 | 余维度（综合长度） |
+| w | 59 | 94 | 179 | 正则重量；n/w = 279 / 279 / 279 |
+| ℓ | 2 | 2 | 2 | 编码分组数 |
+| (ηj) | (2, 8) | (2, 8) | (2, 8) | 分组位宽；Σηj = 10 |
+| (rj) | (1, 3) | (1, 3) | (1, 3) | 分组重复次数；d = Σrj = 4 |
+| 声称的安全性 | 160 经典 / 80 量子 | 256 / 128 | 512 / 256 | 位（规范自身声明） |
 
-VOLEitH proof-system parameters (Table 5.3):
+VOLEitH 证明系统参数（表 5.3）：
 
-| parameter | 160s | 160f | 256s | 256f | 512s | 512f | meaning |
+| 参数 | 160s | 160f | 256s | 256f | 512s | 512f | 含义 |
 |---|---|---|---|---|---|---|---|
-| N | 2^11 | 2^8 | 2^11 | 2^8 | 2^11 | 2^8 | GGM-tree leaves per repetition |
-| τ | 14 | 20 | 23 | 32 | 46 | 64 | repetitions |
-| wgrind | 8 | 2 | 5 | 2 | 8 | 2 | grinding (PoW) bits |
-| Topen | 132 | 138 | 225 | 236 | 445 | 446 | max seeds in a BAVC opening |
-| d | 4 | 4 | 4 | 4 | 4 | 4 | constraint-system degree bound |
-| B | 16 | 16 | 16 | 16 | 16 | 16 | VOLE-hash parameter (bits) |
+| N | 2^11 | 2^8 | 2^11 | 2^8 | 2^11 | 2^8 | 每次重复的 GGM 树叶子数 |
+| τ | 14 | 20 | 23 | 32 | 46 | 64 | 重复次数 |
+| wgrind | 8 | 2 | 5 | 2 | 8 | 2 | 研磨（PoW）位数 |
+| Topen | 132 | 138 | 225 | 236 | 445 | 446 | BAVC 打开中的种子上限 |
+| d | 4 | 4 | 4 | 4 | 4 | 4 | 约束系统次数上界 |
+| B | 16 | 16 | 16 | 16 | 16 | 16 | VOLE 哈希参数（位） |
 
-Soundness condition (§5.2): `τ·log2 N − log2 d + wgrind ≥ λ`, with
-`τ := ⌊λ / log2 N⌋`. The `s` variant uses bigger trees (fewer repetitions,
-smaller signature); `f` uses smaller trees (faster GGM expansion, bigger
-signature).
+可靠性条件（§5.2）：`τ·log2 N − log2 d + wgrind ≥ λ`，其中 `τ := ⌊λ / log2 N⌋`。`s` 变体采用更大的树（重复次数少、签名小）；`f` 采用更小的树（GGM 扩展快、签名大）。
 
-Sizes (bytes), specification (§5.2 Table 5.4) vs the built reference library:
+大小（字节），规范（§5.2 表 5.4）与已构建参考库对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | sig spec | sig impl | match |
+| 实例 | pk 规范 | pk 实现 | sk 规范 | sk 实现 | 签名规范 | 签名实现 | 一致 |
 |---|---|---|---|---|---|---|---|
-| sydo_160s | 80 | 80 | 174 | 174 | 5428 | 5428 | yes |
-| sydo_160f | 80 | 80 | 174 | 174 | 6724 | 6724 | yes |
-| sydo_256s | 128 | 128 | 278 | 278 | 14444 | 14444 | yes |
-| sydo_256f | 128 | 128 | 278 | 278 | 17604 | 17604 | yes |
-| sydo_512s | 246 | 246 | 534 | 534 | 56672 | 56672 | yes |
-| sydo_512f | 246 | 246 | 534 | 534 | 67716 | 67716 | yes |
+| sydo_160s | 80 | 80 | 174 | 174 | 5428 | 5428 | 是 |
+| sydo_160f | 80 | 80 | 174 | 174 | 6724 | 6724 | 是 |
+| sydo_256s | 128 | 128 | 278 | 278 | 14444 | 14444 | 是 |
+| sydo_256f | 128 | 128 | 278 | 278 | 17604 | 17604 | 是 |
+| sydo_512s | 246 | 246 | 534 | 534 | 56672 | 56672 | 是 |
+| sydo_512f | 246 | 246 | 534 | 534 | 67716 | 67716 | 是 |
 
-All eighteen numbers agree with Table 5.4.
+全部十八个数值与表 5.4 一致。
 
-## Pseudocode
+## 伪代码
 
-### KeyGen — Algorithm 1 (§4.1.1)
+### KeyGen：算法 1（§4.1.1）
 ```
 seed_sk <-$ {0,1}^λ ;  seed_pk <-$ {0,1}^λ
 (x, w)  <- RSD.ExpandWitness(seed_sk)      // Alg. 23: x = regular weight-w vector,
@@ -68,7 +60,7 @@ sk := (pk, w)                              // + seed_sk, see the type line of Al
 return (sk, pk)
 ```
 
-### Sign — Algorithm 2 (§4.1.2)
+### Sign：算法 2（§4.1.2）
 ```
  Phase 0 — Initialization
    depth := log N ;  β := ceil((n−k)/λ) ;  ctr := 0        // 32-bit counter
@@ -98,7 +90,7 @@ return (sk, pk)
    return σ := (c1..c_{τ−1}, ũ, d, π_RSD, decom_I, chall3, ivpre, ctr)
 ```
 
-### Verify — Algorithm 3 (§4.1.3)
+### Verify：算法 3（§4.1.3）
 ```
  β := ceil((n−k)/λ)
  parse σ := (c1..c_{τ−1}, ũ, d, π_RSD, decom_I, chall3, ivpre, ctr)
@@ -117,7 +109,7 @@ return (sk, pk)
  return (chall3 == chall3')
 ```
 
-### Symmetric primitives (§4.2.2)
+### 对称原语（§4.2.2）
 ```
 PRG(sd, iv, twk; m)  (Alg. 8): counter-mode over a block cipher —
     Rijndael-192 for λ=160, Rijndael-256 for λ=256, the BLAKE2s core for λ=512;
@@ -126,86 +118,30 @@ SeedExp: AES-192-CTR (λ=160), AES-256-CTR (λ=256), BLAKE2s core (λ=512).
 Hash_i(msg; m)    := pseudoXOF(msg || i, m)       for i ∈ {0,1,3,4}
 Hash_2^j(msg; m)  := pseudoXOF(msg || (8+j), m)   for j ∈ {0,1,2,3}
 ```
-Discrepancy (recorded as `sign-28-7`): at λ = 160 the VOLE tapes of Alg. 20 are
-built in 128-bit rows, each the first 128 bits of the block for counter `row`
-(`src/vole_impl.inc:40–46,129,234,266`), not the 160-bit pieces of Alg. 8. Both
-trees reproduce the official λ = 160 KATs; λ = 256 and 512 agree with Alg. 8.
+偏差（记录为 `sign-28-7`）：λ = 160 时，算法 20 的 VOLE 带按 128 位行构建，每行是计数器 `row` 对应分组的前 128 位（`src/vole_impl.inc:40–46,129,234,266`），而非算法 8 的 160 位片段。两个源码树均复现官方 λ = 160 KAT；λ = 256 和 512 与算法 8 一致。
 
-The hash family is explicitly *not* SHAKE: §4.2.2 states "we instantiate the
-hash functions using the pseudo-XOF function provided by NGCC", with one-byte
-suffix domain separation. Domain separation is therefore specified and is
-byte-distinct across all six hash roles.
+哈希族明确*不是* SHAKE：§4.2.2 说明“使用 NGCC 提供的伪 XOF 函数实例化哈希函数”，采用单字节后缀域分隔。因此域分隔已有规定，六种哈希角色的字节标签均不同。
 
-## Implementation vs specification
+## 实现与规范对照
 
-What was checked. The Makefile builds
-`Implementations/Reference_Implementation/sydo_<level><f|s>/src`. I read
-`src/sydo.c` (the parameter table, `keygen_from_seed`, key packing/offsets,
-`sign_from_seed`), `src/sydo.h` (the paramset struct), `src/instances.h`, and
-grepped `rsd.c`, `vole.c`, `vole_commit.h`, `bavc.c`, `quicksilver.c` for the
-corresponding subroutine names.
+已检查内容。Makefile 构建 `Implementations/Reference_Implementation/sydo_<level><f|s>/src`。已阅读 `src/sydo.c`（参数表、`keygen_from_seed`、密钥打包/偏移、`sign_from_seed`）、`src/sydo.h`（参数组结构）、`src/instances.h`，并在 `rsd.c`、`vole.c`、`vole_commit.h`、`bavc.c`、`quicksilver.c` 中检索对应子例程名称。
 
-Agreements.
-- All six parameter sets are carried in one table at
-  `src/sydo_160f/src/sydo.c:43-48`, field order
-  `(id, name, secpar_bits, tau, zero_bits_in_delta, bavc_opening_threshold,
+一致项。
+- 全部六组参数位于 `src/sydo_160f/src/sydo.c:43-48` 同一表中，字段顺序为 `(id, name, secpar_bits, tau, zero_bits_in_delta, bavc_opening_threshold,
   rsd_n, rsd_w, rsd_codim, signature_size, public_key_size, secret_key_size,
-  witness_size, keygen_seed_size)`. Every entry matches the spec:
-  λ = 160/256/512; τ = 14/20/23/32/46/64 (Table 5.3); `zero_bits_in_delta`
-  = wgrind = 8/2/5/2/8/2 (Table 5.3); `bavc_opening_threshold` = Topen =
-  132/138/225/236/445/446 (Table 5.3); n = 16461/26226/49941, n−k =
-  480/768/1456, w = 59/94/179 (Table 5.2). I sampled all of these rather than
-  a subset because they are in a single literal table.
-- The modelling constants at `src/sydo.c:33-40` match Table 5.2:
-  `NUM_BLOCKS = 2` (ℓ=2), `BLOCK0_SIZE/BLOCK1_SIZE = 2/8` ((ηj) = (2,8)),
-  `BLOCK0_WEIGHT/BLOCK1_WEIGHT = 1/3` ((rj) = (1,3), so d = Σrj = 4 as §5.2
-  states), and `ELEMENTARY_VECTOR_LEN = 279` = n/w for all three levels.
-  `UNIVERSAL_HASH_B_BITS = 16` (`instances.h:18`) = B = 16.
-- The VOLEitH structure of Algorithms 2 and 3 is present as named modules
-  (`vole_commit.h`, `vole_check.c`, `bavc.c`, `quicksilver.c`, `rsd.c`), and
-  the grinding counter and Topen rejection are both in the sign path.
-- The signature-size closed form of §5.2 reproduces Table 5.4 to within a few
-  bytes per instance (e.g. 6719 vs 6724 for 160f, 17588 vs 17604 for 256f);
-  the small residue is per-field byte alignment that the bit-level formula
-  does not model. `signature_size` in the C table equals Table 5.4 exactly,
-  and equals the observed sizes exactly.
+  witness_size, keygen_seed_size)`。各项均与规范一致：λ = 160/256/512；τ = 14/20/23/32/46/64（表 5.3）；`zero_bits_in_delta` = wgrind = 8/2/5/2/8/2（表 5.3）；`bavc_opening_threshold` = Topen = 132/138/225/236/445/446（表 5.3）；n = 16461/26226/49941，n−k = 480/768/1456，w = 59/94/179（表 5.2）。因这些值集中在单一字面量表中，已全部抽查而非仅查子集。
+- `src/sydo.c:33-40` 的建模常量与表 5.2 一致：`NUM_BLOCKS = 2`（ℓ=2）、`BLOCK0_SIZE/BLOCK1_SIZE = 2/8`（(ηj) = (2,8)）、`BLOCK0_WEIGHT/BLOCK1_WEIGHT = 1/3`（(rj) = (1,3)，因此 d = Σrj = 4，与 §5.2 一致）、`ELEMENTARY_VECTOR_LEN = 279` = 三个等级的 n/w。`UNIVERSAL_HASH_B_BITS = 16`（`instances.h:18`）= B = 16。
+- 算法 2 和 3 的 VOLEitH 结构体现为具名模块（`vole_commit.h`、`vole_check.c`、`bavc.c`、`quicksilver.c`、`rsd.c`），签名路径包含搜索计数器和 Topen 拒绝。
+- §5.2 签名大小闭式公式与表 5.4 每个实例相差数个字节（例如 160f 为 6719 对 6724，256f 为 17588 对 17604）；小量残差来自位级公式未建模的逐字段字节对齐。C 表中的 `signature_size` 与表 5.4 完全一致，也与实测大小完全一致。
 
-**Discrepancy 1 (spec defect, cosmetic but size-relevant) — the |sk| formula in
-§5.2 omits one λ term.** §5.2 states
+**偏差 1（规范缺陷，形式问题但影响大小）：§5.2 的 |sk| 公式遗漏一个 λ 项。** §5.2 给出
 ```
 |sk|bit = λ + (n−k) + w·Σηj
 ```
-which evaluates to 1230 / 1964 / 3758 bits = 154 / 246 / 470 bytes — not the
-174 / 278 / 534 of its own Table 5.4. The correct expression carries a second
-λ for `seed_sk`:
-`|sk|bit = λ + (n−k) + λ + w·Σηj` → 174 / 278 / 534 bytes (witness
-byte-padded). Algorithm 1's *output type line* already has this extra
-`× {0,1}^λ` factor, so the type signature and Table 5.4 are right and only the
-prose formula in §5.2 is wrong; line 8 of Alg. 1 (`sk := (pk, w)`) likewise
-drops the seed. The implementation follows the type line: `sydo.c:563-565`
-writes `sk = pk ‖ seed_sk ‖ witness`, with `sk_witness_offset()` (`sydo.c:70-72`)
-= `public_key_size + λ/8`, and `witness_size` = 74/118/224 =
-⌈w·Σηj/8⌉ = ⌈590/8⌉ / ⌈940/8⌉ / ⌈1790/8⌉. Classification: (b) a specification
-editing error, not an implementation deviation — the shipped sizes are the
-ones Table 5.4 advertises.
+计算得到 1230 / 1964 / 3758 位 = 154 / 246 / 470 字节，而非自身表 5.4 的 174 / 278 / 534。正确表达式为 `seed_sk` 增加第二个 λ：`|sk|bit = λ + (n−k) + λ + w·Σηj` → 174 / 278 / 534 字节（见证按字节填充）。算法 1 的*输出类型行*已包含额外 `× {0,1}^λ` 因子，因此类型签名和表 5.4 正确，仅 §5.2 正文公式有误；算法 1 第 8 行（`sk := (pk, w)`）同样遗漏种子。实现遵循类型行：`sydo.c:563-565` 写入 `sk = pk ‖ seed_sk ‖ witness`，`sk_witness_offset()`（`sydo.c:70-72`）= `public_key_size + λ/8`，`witness_size` = 74/118/224 = ⌈w·Σηj/8⌉ = ⌈590/8⌉ / ⌈940/8⌉ / ⌈1790/8⌉。分类：(b) 规范编辑错误，非实现偏差；提交大小就是表 5.4 声明的大小。
 
-**Observation (not a discrepancy) — keygen entropy is 2λ, not λ.**
-`keygen_seed_size` = 40 / 64 / 128 bytes = 2λ bits, and `keygen_from_seed`
-(`sydo.c:549-550`) splits it into `seed_sk = seed[0..λ/8)` and
-`seed_pk = seed[λ/8..2λ/8)`. That is exactly Algorithm 1 lines 3–4 (two
-independent λ-bit seeds), just plumbed through one 2λ-bit API seed so KATs are
-reproducible. Classification: (c) a deliberate equivalent presentation.
+**观察（并非偏差）：密钥生成熵为 2λ，而非 λ。** `keygen_seed_size` = 40 / 64 / 128 字节 = 2λ 位，`keygen_from_seed`（`sydo.c:549-550`）将其划分为 `seed_sk = seed[0..λ/8)` 和 `seed_pk = seed[λ/8..2λ/8)`。准确对应算法 1 第 3–4 行（两个独立 λ 位种子），只是通过单个 2λ 位 API 种子传入以保证 KAT 可复现。分类：(c) 有意的等价表达。
 
-**Observation — the implementation adds a keypair self-check the spec does not
-require.** `sydo_ref_sign_from_seed` (`sydo.c:708-710`) re-derives the public
-key from sk and compares it in constant time (`sydo_timingsafe_bcmp`) before
-signing, aborting on mismatch. This is a defensive addition over Algorithm 2;
-it costs a keygen per signature but blocks fault/mismatched-key attacks.
+**观察：实现增加了规范未要求的密钥对自检。** `sydo_ref_sign_from_seed`（`sydo.c:708-710`）在签名前从 sk 重新推导公钥，并以常数时间比较（`sydo_timingsafe_bcmp`），不匹配时中止。这是算法 2 之外的防御性增强；每次签名多一次密钥生成成本，但阻止故障/密钥不匹配攻击。
 
-Not verified. I did not check `RSD.Prove`/`RSD.Verify` (Algorithms 21–22), the
-QuickSilver degree-d polynomial check, `BAVC.Open`/`Reconstruct` (Algorithms
-12–13), or `VOLE.Hash` (Alg. 19) line-by-line against the spec — that is the
-bulk of the proof system and was beyond the time budget. I did not run any
-code. The `pseudoXOF` instantiation and Rijndael-192/BLAKE2s PRG selection were
-not checked against `aes.c`/`fields.c`. Byte-exact signature field layout was
-not reconstructed, so I cannot state the serialization is injective.
+未验证。未逐行对照规范检查 `RSD.Prove`/`RSD.Verify`（算法 21–22）、QuickSilver d 次多项式检查、`BAVC.Open`/`Reconstruct`（算法 12–13）或 `VOLE.Hash`（算法 19），这些占证明系统主体，超出时间预算。未运行代码。未对照 `aes.c`/`fields.c` 检查 `pseudoXOF` 实例化及 Rijndael-192/BLAKE2s PRG 选择。未重建逐字节签名字段布局，因此无法声明序列化为单射。

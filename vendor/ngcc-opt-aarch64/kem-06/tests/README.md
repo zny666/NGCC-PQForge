@@ -1,21 +1,21 @@
-# BRA field and protocol validation
+# BRA 域与协议验证
 
-The PMULL kernels replace field multiplication and squaring for degrees 67,
-83 and 127. Reduction, inverse iteration order, samplers and protocol encodings
-retain the submitted behavior. Raw products occupy three words for degrees
-67/83 and four words for degree 127. The three-word kernels write within that
-declared range.
+[English](README-en.md)
 
-All three parameters passed the independent field model, deterministic
-PK/SK/CT/SS byte comparisons, seed reset, damaged and short ciphertext checks,
-output guards and complete submitted KATs.
+PMULL 内核替换次数 67、83 和 127 的域乘法与平方。
+归约、求逆迭代顺序、采样器和协议编码保留提交版本行为。
+次数 67/83 的未归约乘积占三个字，次数 127 占四个字。
+三字内核在声明范围内写入。
 
-Formal serial measurements used 10 samples in each of three paired batches.
-End-to-end median speedups against the frozen reference were 12.4398x,
-15.8583x and 23.6866x for BRA-128, BRA-256 and BRA-512.
+三个参数均通过独立域模型、确定性 PK/SK/CT/SS 字节比较、种子重置、
+损坏和短密文检查、输出保护及完整提交 KAT。
 
-Build with `tools/arm_optimization.py build --id kem-06`. Use the module paths
-from its build report:
+正式串行测量使用三个配对批次，每批 10 个样本。
+BRA-128、BRA-256 和 BRA-512 相对冻结参考的端到端中位数加速比
+分别为 12.4398x、15.8583x 和 23.6866x。
+
+使用 `tools/arm_optimization.py build --id kem-06` 构建。
+使用其构建报告中的模块路径：
 
 ```sh
 python3 vendor/ngcc-opt-aarch64/kem-06/tests/field_differential.py \
@@ -29,6 +29,5 @@ python3 vendor/ngcc-opt-aarch64/kem-06/tests/protocol.py \
   --output /absolute/new/protocol-evidence
 ```
 
-The field model includes noncanonical high bits and the reference inverse's
-distinct output/input alias behavior. Protocol comparison runs each module in
-an isolated subprocess and saves the complete byte transcripts.
+域模型包含非规范高位和参考求逆特有的输出输入别名行为。
+协议比较在隔离子进程中运行各模块，并保存完整字节记录。

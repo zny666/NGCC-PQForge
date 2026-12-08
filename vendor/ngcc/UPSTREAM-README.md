@@ -1,32 +1,18 @@
-# NGCC Round 1 reproduction harness
+# NGCC 第 1 轮复现测试框架
 
-Build tooling and runnable reproducers for the findings published at
-<https://ngcc.dev>. Where a candidate's **reference implementation** is
-included, it is compiled from the submitter's own sources into one shared
-library per parameter set, driven through the official ICCS API as the
-official `KAT_*.c` generators do. Runtime findings are checked by the
-candidate-local reproducers or `tools/ngcc_attack`; other findings use static
-checks or documented source review.
+[English](<UPSTREAM-README-en.md>)
 
-The required candidate reference sources and FEILIAN RTL witness sources are
-included in this repository. No candidate Makefile, CMake script, other
-submitted script or prebuilt binary is run. Each `<id>/Makefile` lists the
-sources explicitly and compiles them with fixed flags (see `api/README.md`,
-"Rules that every candidate Makefile follows").
+本页保留上游项目的目录与历史说明。PQForge 当前入口：[源码与来源](../README.md) · [性能结果](../../benchmarks/README.md) · [贡献与维护](../../docs/zh/update-rule.md)。下文的 `performance/` 等路径属于上游布局。
 
-Software source and include files from all 119 submission packages, including
-optimized/AVX2 and ARM variants, are retained under their original paths for a
-separate [performance evaluation](performance/README.md): per-candidate
-`<id>/perf_<system>.md` reports measured on fixed-frequency hosts, with the raw
-evidence in `performance/data/<system>/`, kept separate from the security findings.
-The November supplement measures ML-KEM, ML-DSA and XOF output speed on
-both benchmark machines. [Arm results](performance/supplement/summary_arm_1.md) ·
-[x86 results](performance/supplement/summary_x86_1.md)
+为 <https://ngcc.dev> 发布的发现提供构建工具和可运行复现程序。对于包含**参考实现**的候选，直接从提交方源码为每个参数集编译一个共享库，像官方 `KAT_*.c` 生成器一样通过官方 ICCS API 驱动。运行时发现由候选本地复现程序或 `tools/ngcc_attack` 检查；其他发现采用静态检查或有记录的源码审查。
 
-This repository is not affiliated with NICCS. `SOURCE_ARCHIVES.md` records the
-official submission archives from which the included source files were taken.
+本仓库包含所需候选参考源码及 FEILIAN RTL 证据源码。不运行任何候选 Makefile、CMake 脚本、其他提交脚本或预编译二进制。每个 `<id>/Makefile` 显式列出源码，以固定标志编译（见 `api/README.md` 的“每个候选 Makefile 遵循的规则”）。
 
-## Quick start
+全部 119 个提交包的软件源码和头文件，包括优化/AVX2 和 ARM 变体，保留原始路径以供独立性能评估 (`performance/README.md`)：每候选 `<id>/perf_<system>.md` 报告在固定频率主机测得，原始证据在 `performance/data/<system>/`，与安全发现分开。十一月补充测量了两台基准机器上的 ML-KEM、ML-DSA 和 XOF 输出速度。Arm 结果 (`performance/supplement/summary_arm_1.md`) · x86 结果 (`performance/supplement/summary_x86_1.md`)
+
+本仓库与 NICCS 无隶属关系。`SOURCE_ARCHIVES.md` 记录所含源码来源的官方提交归档。
+
+## 快速开始
 
 ```sh
 make -C api harness                  # bin/ngcc_kat, the KAT harness
@@ -42,28 +28,11 @@ make check-reference-data            # validate all specs and parameter records
 make check-publishable-files          # exclude ZIPs, full vectors, IP paperwork
 ```
 
-`make -j8 all test` builds and KAT-tests every included candidate. Run
-`make reproduce` after the libraries have been built. Base requirements are
-gcc, GNU make, Python 3, CMake, and `pdftotext`; some candidate Makefiles also
-need GMP or OpenSSL development libraries. The complete reproduction suite
-additionally needs clang for the kem-06 ASan check, NumPy and SciPy for the
-Python witnesses, and SageMath for kex-08-1, sign-15-4, and kem-09-2.
-The FEILIAN `hash-10-2` RTL witness needs Verilator and a C++ compiler. The
-sign-15-4 optimized build needs an AVX2-capable CPU. Several witnesses fetch
-separately published, commit-pinned artifacts over the network: sign-10-2,
-sign-16-2, sign-18-5, sign-25-3, kem-06-1's ciphertext extension, kem-30-1,
-kem-35-1, kex-06-2, sign-21-1, sign-22-4, and sign-28-1/-2. The kem-09-2 and kem-18-2 estimates need the pinned
-lattice-estimator checkout documented in their reports. The sign-18-5 witness
-loads only the Origami library built by this harness and needs Python SM3
-support.
+`make -j8 all test` 构建并对全部纳入候选执行 KAT 测试。库构建后运行 `make reproduce`。基本依赖为 gcc、GNU make、Python 3、CMake、`pdftotext`；部分候选 Makefile 还需要 GMP 或 OpenSSL 开发库。完整复现套件还需要 clang（kem-06 ASan 检查）、NumPy 和 SciPy（Python 证据程序）、SageMath（kex-08-1、sign-15-4、kem-09-2）。FEILIAN `hash-10-2` RTL 证据程序需要 Verilator 和 C++ 编译器。sign-15-4 优化构建需要支持 AVX2 的 CPU。若干证据程序通过网络获取单独发布并固定提交的材料：sign-10-2、sign-16-2、sign-18-5、sign-25-3、kem-06-1 密文扩展、kem-30-1、kem-35-1、kex-06-2、sign-21-1、sign-22-4、sign-28-1/-2。kem-09-2 和 kem-18-2 估算需要其报告记录的固定 lattice-estimator 检出版本。sign-18-5 证据程序只加载此框架构建的 Origami 库，需要 Python SM3 支持。
 
-Network-dependent witnesses report `SKIP` when their pinned artifact cannot be
-retrieved. The roughly ten-minute `sign-28-2` padding sweep is omitted from an
-unfiltered run; use `tools/reproduce.sh sign-28` or set `NGCC_SLOW=1` to include
-it.
+依赖网络的证据程序无法获取固定材料时报告 `SKIP`。约十分钟的 `sign-28-2` 填充扫描默认不进入未过滤运行；使用 `tools/reproduce.sh sign-28` 或设置 `NGCC_SLOW=1` 纳入它。
 
-If the default Python lacks NumPy or Sage, point the witnesses to an
-appropriate environment, for example:
+默认 Python 缺少 NumPy 或 Sage 时，将证据程序指向适当环境，例如：
 
 ```sh
 AMOEBA_PYTHON=/path/to/sage/bin/python \
@@ -72,12 +41,9 @@ NGCC_SAGE_PYTHON=/path/to/sage/bin/python \
   tools/reproduce.sh
 ```
 
-The QUBE reference tree has a documented mismatch against its submitted
-top-level KAT files: `make -C kem-33 test` is expected to report four
-`MISMATCH` results and one `NOKAT`. See `kem-33/README.md`; this does not
-affect the separate `kem-33-1` witness.
+QUBE 参考树与提交的顶层 KAT 文件有已记录的不匹配：预计 `make -C kem-33 test` 报告四项 `MISMATCH` 和一项 `NOKAT`。见 `kem-33/README.md`；这不影响独立的 `kem-33-1` 证据程序。
 
-## Layout
+## 布局
 
 ```
 api/            KAT harness (bin/ngcc_kat), link shim, generic make rules; api/README.md
@@ -101,31 +67,10 @@ extract.sh      optional: unpack an original archive for provenance checks
 SOURCE_ARCHIVES.md  archive sizes and SHA-256 digests for included candidates
 ```
 
-Candidate ids (`sign-NN`, `kem-NN`, `kex-NN`, `hash-NN`) follow the numbering
-of the official Round 1 lists. Every candidate has its submitted specification
-and a human-readable extraction of its algorithms and parameter tables. Every
-submitted implementation instance is also represented in `data/parameters.csv`.
-Software source and include files from every submission are retained, but a
-directory without a Makefile is not yet a build target. To inspect original
-non-source package material, use `IDS=<id> ./download.sh`; verify the ZIP
-against `SOURCE_ARCHIVES.md` before opening it. Full extraction with
-`./extract.sh <id>` is optional and may create ignored local vectors and
-documents.
+候选编号（`sign-NN`、`kem-NN`、`kex-NN`、`hash-NN`）遵循官方第 1 轮列表。每个候选均有提交规范及可读的算法和参数表提取稿。每个提交实现实例也列入 `data/parameters.csv`。保留每个提交包的软件源码和头文件，但没有 Makefile 的目录尚非构建目标。检查原始包中的非源码材料时，使用 `IDS=<id> ./download.sh`；打开 ZIP 前按 `SOURCE_ARCHIVES.md` 校验。可选的完整提取命令 `./extract.sh <id>` 可能生成被忽略的本地向量和文档。
 
-Submitted test-vector files are not included: the compact `kat.sha256`
-manifests let `make test` compare freshly generated vectors to every required
-reference digest without retaining multi-gigabyte text files.
-Original ZIPs and other bulky package material may be kept locally for
-provenance checks, but are ignored by Git. Run `make check-publishable-files`
-before adding files; it checks both tracked files and files Git would normally
-add, while allowing candidate specifications and the performance guides.
+不纳入提交的测试向量文件：紧凑 `kat.sha256` 清单让 `make test` 将新生成向量与全部必需参考摘要比较，无需保留数 GB 文本文件。原始 ZIP 和其他大型包材料可在本地保存以核查来源，但被 Git 忽略。添加文件前运行 `make check-publishable-files`；它检查已跟踪文件及 Git 通常会添加的文件，同时允许候选规范和性能指南。
 
-Every published issue is identified in `security/vulnerabilities.csv` by its
-stable `xxx-yy-z` ID. The verification field distinguishes runtime witnesses,
-static checks, findings covered by both, and review findings for which no cheap
-automated witness is claimed. The public report prose is maintained at
-<https://ngcc.dev/reports/>; this harness does not carry partial report copies.
+每个已发布问题在 `security/vulnerabilities.csv` 中以稳定 `xxx-yy-z` ID 标识。验证字段区分运行时证据、静态检查、两者均覆盖的发现，以及未声称具有低成本自动证据的审查发现。公开报告正文维护于 <https://ngcc.dev/reports/>；此框架不携带不完整报告副本。
 
-`api/drng.c`, `api/auxfunc.c` and the `api/API_PKC`, `api/API_CryptHash`
-trees are the official NICCS API package files, unmodified; the harness links
-the official DRNG into any instance directory that ships without its own copy.
+`api/drng.c`、`api/auxfunc.c`、`api/API_PKC` 和 `api/API_CryptHash` 树是未修改的官方 NICCS API 包文件；框架为未附带自身副本的实例目录链接官方 DRNG。

@@ -1,5 +1,7 @@
 # XRH-1（hash-28）完整哈希优化
 
+[English](README-en.md)
+
 采用实现覆盖 `XRH-1-512`、`XRH-1-768`、`XRH-1-1024`。接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/hash-28/implementation.json) 定义，汇编入口为 [asm/xrh.S](../../../../vendor/ngcc-opt-aarch64/hash-28/asm/xrh.S)。
 
 ## 优化方法

@@ -1,49 +1,43 @@
-# kem-34 Rudraksh2 — algorithm summary
+# kem-34 Rudraksh2：算法概述
 
-Lightweight module-LWE KEM. An IND-CPA PKE (Kyber-like: Â·ŝ+ê with NTT-domain
-public matrix, ciphertext compression to moduli p and t) is turned into an
-IND-CCA2 KEM by the FrodoKEM-style FO transform with implicit rejection. The
-distinguishing feature is the message encoder: an *extended 2-dimensional Minal
-lattice code* ("B2-Minal") that packs 4 message bits into 2 Z_q coefficients,
-so the message space is µ = 2n bits and n can be as small as 64.
+[English](pseudocode-en.md)
 
-Specification: `kem-34-spec.pdf` (33 pages), section 1.1–1.4 (Algorithms 1–15,
-parameters Table 1, sizes Table 2).
+轻量级模 LWE KEM。通过 FrodoKEM 风格、带隐式拒绝的 FO 变换，将 IND-CPA PKE（类似 Kyber：Â·ŝ+ê，公开矩阵在 NTT 域，密文压缩到模数 p 和 t）转为 IND-CCA2 KEM。其特色是消息编码器：*扩展 2 维 Minal 格码*（“B2-Minal”），将 4 个消息位打包到 2 个 Z_q 系数，因此消息空间 µ = 2n 位，n 可小至 64。
 
-## Parameters
+规范：`kem-34-spec.pdf`（33 页），第 1.1–1.4 节（算法 1–15、参数表 1、大小表 2）。
 
-Only the "-I" variants are implemented (spec also defines -II sets, not built).
+## 参数
 
-| parameter | lwekem128 | lwekem256 | lwekem512 | meaning |
+仅实现“-I”变体（规范还定义 -II 参数组，未构建）。
+
+| 参数 | lwekem128 | lwekem256 | lwekem512 | 含义 |
 |---|---|---|---|---|
-| ℓ | 9 | 9 | 8 | module rank |
-| n | 64 | 128 | 256 | ring degree, R_q = Z_q[x]/(x^n+1) |
-| q | 3329 | 3329 | 7681 | prime modulus |
-| ⌈log2 q⌉ | 12 | 12 | 13 | bits per uncompressed coefficient |
-| p | 2^12 | 2^11 | 2^13 | compression modulus for u = b′ |
-| t | 2^6 | 2^9 | 2^7 | compression modulus for v = c_m |
-| η | 2 | 1 | 2 | CBD parameter for s, e, s′, e′, e″ |
-| (B, β) | (2, 220) | (2, 220) | (2, 510) | Minal dimension, tailoring parameter |
-| lenK | 128 | 256 | 512 | seed/shared-secret size, **bits** |
-| µ = 2n | 128 | 256 | 512 | message bits |
-| failure prob (log2) | −100 | −161 | −160 | spec's DFR claim |
-| claimed security | 128 | 256 | 512 | classical bits (quantum 80/128/256) |
+| ℓ | 9 | 9 | 8 | 模秩 |
+| n | 64 | 128 | 256 | 环次数，R_q = Z_q[x]/(x^n+1) |
+| q | 3329 | 3329 | 7681 | 素数模数 |
+| ⌈log2 q⌉ | 12 | 12 | 13 | 每个未压缩系数的位数 |
+| p | 2^12 | 2^11 | 2^13 | u = b′ 的压缩模数 |
+| t | 2^6 | 2^9 | 2^7 | v = c_m 的压缩模数 |
+| η | 2 | 1 | 2 | s、e、s′、e′、e″ 的 CBD 参数 |
+| (B, β) | (2, 220) | (2, 220) | (2, 510) | Minal 维数、定制参数 |
+| lenK | 128 | 256 | 512 | 种子/共享秘密大小，**位** |
+| µ = 2n | 128 | 256 | 512 | 消息位数 |
+| 失败概率（log2） | −100 | −161 | −160 | 规范声称的 DFR |
+| 声称的安全性 | 128 | 256 | 512 | 经典位数（量子 80/128/256） |
 
-Sizes (bytes), specification (Table 2) vs the built reference library:
+大小（字节），规范（表 2）与构建的参考库比较：
 
-| instance | pk spec | pk impl | sk spec | sk impl | ct spec | ct impl | ss | match |
+| 实例 | pk 规范值 | pk 实现值 | sk 规范值 | sk 实现值 | ct 规范值 | ct 实现值 | ss | 是否一致 |
 |---|---|---|---|---|---|---|---|---|
-| lwekem128 | 880 | 880 | 1776 | 1776 | 912 | 912 | 16 | yes |
-| lwekem256 | 1760 | 1760 | 3552 | 3552 | 1728 | 1728 | 32 | yes |
-| lwekem512 | 3392 | 3392 | 6848 | 6848 | 3552 | 3552 | 64 | yes |
+| lwekem128 | 880 | 880 | 1776 | 1776 | 912 | 912 | 16 | 是 |
+| lwekem256 | 1760 | 1760 | 3552 | 3552 | 1728 | 1728 | 32 | 是 |
+| lwekem512 | 3392 | 3392 | 6848 | 6848 | 3552 | 3552 | 64 | 是 |
 
-## Pseudocode
+## 伪代码
 
-Symmetric primitives (spec §1.1): one XOF instantiated three ways —
-H(x) = XOF(x, lenK), G(x) = XOF(x, 2·lenK), PRF = XOF. In the implementation
-all three are the ICCS `pseudoXOF()` (SM3-based), `symmetric.h:12-15`.
+对称原语（规范 §1.1）：同一个 XOF 的三种实例化，H(x) = XOF(x, lenK)，G(x) = XOF(x, 2·lenK)，PRF = XOF。实现中三者均为 ICCS 的 `pseudoXOF()`（基于 SM3），见 `symmetric.h:12-15`。
 
-### KeyGen — spec Alg. 10 (PKE) + Alg. 13 (KEM)
+### KeyGen：规范算法 10（PKE）+ 算法 13（KEM）
 ```
 (seedA, seedse) <- U({0,1}^lenK x {0,1}^lenK)        # Alg.10 l.1
 Â  <- SampleMatrix(seedA)            in R_q,n^{lxl}  # Alg.5, samples NTT(A) directly
@@ -58,7 +52,7 @@ sk <- sk_pke || pk || pkh || z
 return (pk, sk)
 ```
 
-### Encaps — spec Alg. 14, calling Alg. 11 (PKE.Encrypt)
+### Encaps：规范算法 14，调用算法 11（PKE.Encrypt）
 ```
 m <- U({0,1}^lenK)
 (K, seed_r) <- G(H(pk), m)                           # Alg.14 l.2
@@ -75,10 +69,9 @@ PKE.Encrypt(pk, m; seed_r):                          # Alg.11
   u <- Compress_p(b');  v <- Compress_t(c_m)
   return PolyToBytes_p(u) || PolyToBytes_t(v)
 ```
-Encode (Alg. 6/8): for i = 0..µ/4−1, (c[i], c[i+n/2]) = G2·(m[4i..4i+3]) where
-G2 = [[⌊q/4⌉, β],[β, ⌊q/4⌉]] on the inner 2 bits plus ⌊q/2⌉·(outer 2 bits).
+编码（算法 6/8）：对 i = 0..µ/4−1，(c[i], c[i+n/2]) = G2·(m[4i..4i+3])，其中内部 2 位乘以 G2 = [[⌊q/4⌉, β],[β, ⌊q/4⌉]]，再加上 ⌊q/2⌉·(外部 2 位)。
 
-### Decaps — spec Alg. 15, calling Alg. 12 (PKE.Decrypt)
+### Decaps：规范算法 15，调用算法 12（PKE.Decrypt）
 ```
 (sk_pke || pk || pkh || z) <- sk
 m' <- PKE.Decrypt(sk_pke, c):                        # Alg.12
@@ -90,68 +83,26 @@ c* <- PKE.Encrypt(pk, m'; seed_r')
 K'' <- H(c, z)
 return  K'  if c = c*  else  K''                     # implicit rejection
 ```
-MinalB2.Decode (Alg. 7): phase 1 reduces c mod ⌊q/2⌉ and does minimum-distance
-decoding against the 4 pure-Minal codewords to get (m2,m3); phase 2 recovers
-(m0,m1) from ⌊|δ|/⌊q/4⌉⌋ where δ = c − G1·(m2,m3) mod ± q.
+MinalB2.Decode（算法 7）：阶段 1 将 c 模 ⌊q/2⌉ 约简，并针对 4 个纯 Minal 码字进行最小距离译码，得到 (m2,m3)；阶段 2 从 ⌊|δ|/⌊q/4⌉⌋ 恢复 (m0,m1)，其中 δ = c − G1·(m2,m3) mod ± q。
 
-## Implementation vs specification
+## 实现与规范的对照
 
-Checked: `src/<inst>/{params.h, indcpa.c, poly.c, polyvec.c, cbd.c, minal.c,
-reduce.c, KEM_lwekem<NNN>.c}` for all three instances (`api.c`, `kex.c` are not
-built, per the Makefile note).
+已检查：全部三种实例的 `src/<inst>/{params.h, indcpa.c, poly.c, polyvec.c, cbd.c, minal.c,
+reduce.c, KEM_lwekem<NNN>.c}`（按 Makefile 注释，`api.c`、`kex.c` 不参与构建）。
 
-Agreements:
-- All 11 spec parameters of Table 1 (ℓ, n, q, ⌈log2 q⌉, p, t, η, lenK) match
-  `params.h` in all three instances, and the β of the Minal code matches per
-  instance (`lwekem128/minal.c:11`, `lwekem256/minal.c:15`,
-  `lwekem512/minal.c:15` = 220 / 220 / 510, matching spec 220 / 220 / 510).
-- All nine pk/sk/ct sizes reproduce Table 2 exactly from the `params.h`
-  formulas; ss = lenK/8 bytes as specified.
-- The FO transform is complete: re-encryption (`KEM_lwekem128.c:124`),
-  constant-time compare `verify()` (`:126`), and constant-time `cmov()` to the
-  rejection key H(c‖z) (`:131-132`). Implicit rejection is genuinely implemented.
-- All randomness in KeyGen and Encaps is drawn from the official
-  `drng_algorithm` (`indcpa.c:262`, `KEM_lwekem128.c:66,82`); no other entropy
-  source is linked.
+一致之处：
+- 表 1 的全部 11 个规范参数（ℓ、n、q、⌈log2 q⌉、p、t、η、lenK）均与三种实例的 `params.h` 一致，Minal 码的 β 也逐实例一致（`lwekem128/minal.c:11`、`lwekem256/minal.c:15`、`lwekem512/minal.c:15` = 220 / 220 / 510，符合规范 220 / 220 / 510）。
+- 根据 `params.h` 公式得到的全部九个公钥/私钥/密文大小均精确复现表 2；共享秘密按规定为 lenK/8 字节。
+- FO 变换完整：重加密（`KEM_lwekem128.c:124`）、常数时间比较 `verify()`（`:126`），以及通过常数时间 `cmov()` 选择拒绝密钥 H(c‖z)（`:131-132`）。确实实现了隐式拒绝。
+- KeyGen 和 Encaps 的所有随机性来自官方 `drng_algorithm`（`indcpa.c:262`、`KEM_lwekem128.c:66,82`）；未链接其他熵源。
 
-Deviations and notes:
-- **(a) API contract:** `kem_keygen`/`kem_enc`/`kem_dec` never write the
-  `[out]` length parameters `*pk_len_bytes`, `*sk_len_bytes`, `*ss_len_bytes`,
-  `*ct_len_bytes` (`KEM_lwekem128.c:51-141` and the 256/512 twins), although
-  `api/API_PKC/.../KEM_AlgorithmInstance.h:47-52` declares them as outputs. A
-  caller that does not pre-initialise them reads uninitialised memory.
-- **(b)/(c) seed derivation:** Alg. 10 l.1 says seedA and seedse are two
-  independent uniform lenK-bit draws. The implementation draws a *single*
-  lenK-bit value from the DRNG and expands it with G to get both
-  (`indcpa.c:262-264`), so key generation consumes lenK, not 2·lenK, bits of
-  entropy. Standard Kyber practice, but not what the spec writes.
-- **(b) hash argument order:** the spec writes G(H(pk), m) (Alg. 14 l.2) and
-  G(pkh, m′) (Alg. 15 l.3); the code computes G(m ‖ H(pk))
-  (`KEM_lwekem128.c:82-87`, `:113-121`). Consistent between Encaps and Decaps,
-  so only the serialisation order differs from the spec text.
-- **(c) matrix sampling byte order:** Alg. 5 extracts ⌈log2 q⌉-bit integers
-  LSB-first from the PRF stream. `gen_matrix()` instead reverses the byte order
-  *within each aligned 8-byte block* of the XOF output before rejection
-  sampling (`indcpa.c:206-211` and again at `:226-232`). The result is still
-  uniform, but the encoding is non-canonical and cannot be reproduced from the
-  spec text alone. `rej_uniform()` also uses a 12-bit extraction hard-wired for
-  ⌈log2 q⌉ = 12 (`indcpa.c:149-150`); the 512 instance has its own 13-bit copy.
-- **(c) unbounded failure:** `gen_matrix()` calls `abort()` if 256 XOF blocks
-  fail to fill one polynomial (`indcpa.c:220`). Probability is negligible but
-  it is a hard process kill rather than an error return.
-- **(a, minor) missing reduction before decoding:** `minal_b2_code_decode()`
-  documents the precondition "0 ≤ target[i] < q" but the 128 and 256 instances
-  do not enforce it (`lwekem128/minal.c:122-126`); only lwekem512 calls
-  `freeze()` on both coordinates first (`lwekem512/minal.c:146-147`). In the
-  built code `poly_sub()` applies `barrett_reduce()` (`poly.c`, output in
-  {0,…,2q}), so the input can exceed q and the decode is being fed a
-  non-canonical representative. KATs still pass, so this is at worst a
-  correctness-margin issue, but the three instances are inconsistent.
-- No unpacking range check: `poly_frombytes`/`polyvec_frombytes` accept any
-  ⌈log2 q⌉-bit word, so a ciphertext or public key with coefficients in
-  [q, 2^⌈log2 q⌉) is accepted. Harmless for the KEM (decaps re-encrypts and
-  compares), but it means public keys have many non-canonical encodings.
+偏差与备注：
+- **(a) API 契约：** `kem_keygen`/`kem_enc`/`kem_dec` 从不写入 `[out]` 长度参数 `*pk_len_bytes`、`*sk_len_bytes`、`*ss_len_bytes`、`*ct_len_bytes`（`KEM_lwekem128.c:51-141` 及 256/512 对应文件），尽管 `api/API_PKC/.../KEM_AlgorithmInstance.h:47-52` 将它们声明为输出。未预先初始化它们的调用方会读取未初始化内存。
+- **(b)/(c) 种子派生：** 算法 10 第 1 行称 seedA 和 seedse 是两次独立均匀的 lenK 位抽样。实现从 DRNG 只抽取*一个* lenK 位值，再通过 G 扩展得到两者（`indcpa.c:262-264`），因此密钥生成消耗 lenK 而非 2·lenK 位熵。这是 Kyber 的标准做法，但并非规范所写。
+- **(b) 哈希参数顺序：** 规范写 G(H(pk), m)（算法 14 第 2 行）和 G(pkh, m′)（算法 15 第 3 行）；代码计算 G(m ‖ H(pk))（`KEM_lwekem128.c:82-87`、`:113-121`）。封装与解封装一致，因此仅序列化顺序不同于规范文字。
+- **(c) 矩阵采样字节序：** 算法 5 从 PRF 流按低位优先提取 ⌈log2 q⌉ 位整数。`gen_matrix()` 则先反转 XOF 输出*每个对齐的 8 字节块内部*的字节序，再进行拒绝采样（`indcpa.c:206-211`，以及 `:226-232`）。结果仍均匀，但编码不规范，不能仅凭规范文字复现。`rej_uniform()` 还使用硬编码的 12 位提取，适用于 ⌈log2 q⌉ = 12（`indcpa.c:149-150`）；512 实例有自己的 13 位副本。
+- **(c) 无界失败：** 若 256 个 XOF 块仍未填满一个多项式，`gen_matrix()` 会调用 `abort()`（`indcpa.c:220`）。概率可忽略，但这是直接终止进程，而非返回错误。
+- **(a，轻微) 译码前缺少约简：** `minal_b2_code_decode()` 说明前置条件为“0 ≤ target[i] < q”，但 128 和 256 实例未强制满足它（`lwekem128/minal.c:122-126`）；仅 lwekem512 先对两个坐标调用 `freeze()`（`lwekem512/minal.c:146-147`）。构建代码中 `poly_sub()` 调用 `barrett_reduce()`（`poly.c`，输出属于 {0,…,2q}），因此输入可能超过 q，译码器收到非规范代表元。KAT 仍通过，因此最坏只是正确性余量问题，但三种实例不一致。
+- 解包无范围检查：`poly_frombytes`/`polyvec_frombytes` 接受任意 ⌈log2 q⌉ 位字，因此接受系数位于 [q, 2^⌈log2 q⌉) 的密文或公钥。对 KEM 无害（解封装会重加密并比较），但意味着公钥有很多非规范编码。
 
-Not verified: the NTT twiddle tables and Montgomery/Barrett constants were not
-recomputed; the AVX2 and Cortex-M4 trees were not reviewed; the -II parameter
-sets are not implemented and were not checked.
+未验证：未重新计算 NTT 旋转因子表和 Montgomery/Barrett 常量；未审阅 AVX2 和 Cortex-M4 目录；-II 参数组未实现，也未检查。

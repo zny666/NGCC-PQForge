@@ -1,72 +1,56 @@
-# kem-25 NEV — algorithm summary
+# kem-25 NEV：算法概述
 
-NTRU/RLWE hybrid KEM over `R_q = Z_q[x]/(x^n+1)`. The one-way PKE
-(`NEV-PKE-OW`) is an NTRU-style scheme `h = g/f` with `f = f' + v^{-1}`, where
-`v = 1 − x^{n/k}` and `v^{-1} = ((q+1)/2)(1 + x^{n/k} + … + x^{(k−1)n/k})`. The
-message is embedded not as a coset but *inside the noise* by a randomized
-encoding `Pt2noise` and recovered by a correlation/vector decoder `Noise2Pt`
-over k = 4 coefficients per message bit — hence no extra ciphertext component.
-The IND-CCA KEM is the FO transform with **explicit rejection**.
+[English](pseudocode-en.md)
 
-Specification: `kem-25-spec.pdf` (98 pages), §3.1 (Pt2noise/Noise2Pt, Lemma 3),
-§3.2 (NEV-PKE-OW), §3.5 (NEV-KEM-CCA); implementation-level restatement
-§5.7/§5.10 (Algorithms 15–18, 25–27); parameters Table 2 (p. 18).
+在 `R_q = Z_q[x]/(x^n+1)` 上的 NTRU/RLWE 混合 KEM。单向 PKE（`NEV-PKE-OW`）是 NTRU 风格方案 `h = g/f`，其中 `f = f' + v^{-1}`，`v = 1 − x^{n/k}`，`v^{-1} = ((q+1)/2)(1 + x^{n/k} + … + x^{(k−1)n/k})`。消息不是嵌入陪集，而是通过随机编码 `Pt2noise` 嵌入*噪声内部*，由相关/向量解码器 `Noise2Pt` 恢复，每消息位使用 k = 4 个系数，因此无需额外密文分量。IND-CCA KEM 是采用**显式拒绝**的 FO 变换。
 
-## Parameters
+规范：`kem-25-spec.pdf`（98 页），§3.1（Pt2noise/Noise2Pt，引理 3）、§3.2（NEV-PKE-OW）、§3.5（NEV-KEM-CCA）；实现级重述见 §5.7/§5.10（算法 15–18、25–27）；参数见表 2（第 18 页）。
 
-k = 4 for every set (4 ring coefficients per message bit), `κ = SEED_BYTES` =
-message = shared-secret length, and `n/k = 8κ` bits. `B_η` = centred binomial;
-`T_{1/p}` = ternary with `Pr[±1] = 1/p` each; `T*_{1/3}` = its rounded variant.
-The three "-C*" (compressed) sets replace the uncompressed ciphertext `c = hr+m`
-by `c' = ⌊h^{-1}m · 256/769⌉` (Remark 5).
+## 参数
 
-| set (dir) | PARAMS | n | q | κ | χ_f | χ_g | χ_r | χ_e | compress | DFR | NTRU primal C/Q | MATZOV† | claimed |
+各组均为 k = 4（每消息位 4 个环系数），`κ = SEED_BYTES` = 消息 = 共享秘密长度，`n/k = 8κ` 位。`B_η` = 中心二项分布；`T_{1/p}` = 三元分布，各有 `Pr[±1] = 1/p`；`T*_{1/3}` = 其舍入变体。三个“-C*”（压缩）组将未压缩密文 `c = hr+m` 替换为 `c' = ⌊h^{-1}m · 256/769⌉`（注 5）。
+
+| 参数组（目录） | PARAMS | n | q | κ | χ_f | χ_g | χ_r | χ_e | 压缩 | DFR | NTRU 原始攻击 经典/量子 | MATZOV† | 声称值 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NEV-C1* (NEV-C1-c) | 1 | 512 | 769 | 16 | B1 | B2 | T*_{1/3} | B2 | yes | 2^−160 | 132/116 | 129 | 128 |
-| NEV-R1 (NEV-R1) | 4 | 512 | 1409 | 16 | B3 | B3 | B3 | B3 | no | 2^−133 | 135/119 | 134 | 128 |
-| NEV-D1 (NEV-D1) | 7 | 512 | 3329 | 16 | B7 | B7 | B7 | B7 | no | 2^−136 | 135/118 | 134 | 128 |
-| NEV-C1 (NEV-C1) | 10 | 512 | 769 | 16 | B1 | B2 | T_{1/3} | B2 | no | ≈2^−160 | ≈132/116 | ≈129 | 128 |
-| NEV-C2* (NEV-C2-c) | 2 | 1024 | 769 | 32 | B1 | T_{1/8} | T*_{1/3} | B2 | yes | 2^−162 | 266/234 | 268 | 256 |
-| NEV-R2 (NEV-R2) | 5 | 1024 | 1409 | 32 | B2 | B2 | B2 | B2 | no | 2^−158 | 284/250 | 261 | 256 |
-| NEV-D2 (NEV-D2) | 8 | 1024 | 3329 | 32 | B4 | B4 | B4 | B4 | no | 2^−217 | 280/246 | 264 | 256 |
-| NEV-C2 (NEV-C2) | 11 | 1024 | 769 | 32 | B1 | T_{1/8} | T_{1/3} | B2 | no | ≈2^−162 | ≈266/234 | ≈268 | 256 |
-| NEV-C3* (NEV-C3-c) | 3 | 2048 | 769 | 64 | T_{1/8} | T_{1/8} | T*_{1/3} | B1 | yes | 2^−163 | 546/480 | 521 | 512 |
-| NEV-R3 (NEV-R3) | 6 | 2048 | 1409 | 64 | T_{1/3} | T_{1/3} | T_{1/3} | B2 | no | 2^−147 | 583/513 | 526 | 512 |
-| NEV-D3 (NEV-D3) | 9 | 2048 | 3329 | 64 | B2 | B3 | B2 | B3 | no | 2^−301 | 572/503 | 516 | 512 |
-| NEV-C3 (NEV-C3) | 12 | 2048 | 769 | 64 | T_{1/8} | T_{1/8} | T_{1/3} | B1 | no | ≈2^−163 | ≈546/480 | ≈521 | 512 |
+| NEV-C1*（NEV-C1-c） | 1 | 512 | 769 | 16 | B1 | B2 | T*_{1/3} | B2 | 是 | 2^−160 | 132/116 | 129 | 128 |
+| NEV-R1（NEV-R1） | 4 | 512 | 1409 | 16 | B3 | B3 | B3 | B3 | 否 | 2^−133 | 135/119 | 134 | 128 |
+| NEV-D1（NEV-D1） | 7 | 512 | 3329 | 16 | B7 | B7 | B7 | B7 | 否 | 2^−136 | 135/118 | 134 | 128 |
+| NEV-C1（NEV-C1） | 10 | 512 | 769 | 16 | B1 | B2 | T_{1/3} | B2 | 否 | ≈2^−160 | ≈132/116 | ≈129 | 128 |
+| NEV-C2*（NEV-C2-c） | 2 | 1024 | 769 | 32 | B1 | T_{1/8} | T*_{1/3} | B2 | 是 | 2^−162 | 266/234 | 268 | 256 |
+| NEV-R2（NEV-R2） | 5 | 1024 | 1409 | 32 | B2 | B2 | B2 | B2 | 否 | 2^−158 | 284/250 | 261 | 256 |
+| NEV-D2（NEV-D2） | 8 | 1024 | 3329 | 32 | B4 | B4 | B4 | B4 | 否 | 2^−217 | 280/246 | 264 | 256 |
+| NEV-C2（NEV-C2） | 11 | 1024 | 769 | 32 | B1 | T_{1/8} | T_{1/3} | B2 | 否 | ≈2^−162 | ≈266/234 | ≈268 | 256 |
+| NEV-C3*（NEV-C3-c） | 3 | 2048 | 769 | 64 | T_{1/8} | T_{1/8} | T*_{1/3} | B1 | 是 | 2^−163 | 546/480 | 521 | 512 |
+| NEV-R3（NEV-R3） | 6 | 2048 | 1409 | 64 | T_{1/3} | T_{1/3} | T_{1/3} | B2 | 否 | 2^−147 | 583/513 | 526 | 512 |
+| NEV-D3（NEV-D3） | 9 | 2048 | 3329 | 64 | B2 | B3 | B2 | B3 | 否 | 2^−301 | 572/503 | 516 | 512 |
+| NEV-C3（NEV-C3） | 12 | 2048 | 769 | 64 | T_{1/8} | T_{1/8} | T_{1/3} | B1 | 否 | ≈2^−163 | ≈546/480 | ≈521 | 512 |
 
-(Spec Table 2 lists the nine C*/R/D sets; the three uncompressed "NEV-C1/2/3"
-sets are described in the §4 text as differing only in `χ_r = T_{1/3}` instead of
-`T*_{1/3}`, "their estimated security and decryption failure rates remain
-essentially the same" — hence the ≈ entries, which the spec does not tabulate.)
+（规范表 2 列出九个 C*/R/D 组；§4 正文将三个未压缩“NEV-C1/2/3”组描述为仅将 `χ_r = T_{1/3}` 替代 `T*_{1/3}`，“其估计安全性与解密失败率基本相同”，因此使用 ≈ 项，规范未将其列入表格。）
 
-Sizes (bytes), specification Table 2 vs the built reference library (OBSERVED).
-Table 2 gives only (PK, CT); the secret key is `(sk', pk, H1(pk))`, i.e.
-`2·POLY_BYTES + κ`, which is what the library reports.
+大小（字节），规范表 2 与构建后的参考库（实测）对比。表 2 仅给出 (PK, CT)；私钥为 `(sk', pk, H1(pk))`，即 `2·POLY_BYTES + κ`，与库报告一致。
 
-| instance | pk spec | pk impl | ct spec | ct impl | sk (derived) | sk impl | ss | match |
+| 实例 | pk 规范值 | pk 实现值 | ct 规范值 | ct 实现值 | sk（推导值） | sk 实现值 | ss | 是否一致 |
 |---|---|---|---|---|---|---|---|---|
-| NEV_512_769_C_ICCS | 615 | 615 | 512 | 512 | 1246 | 1246 | 16 | yes |
-| NEV_512_1409_ICCS | 672 | 672 | 672 | 672 | 1360 | 1360 | 16 | yes |
-| NEV_512_3329_ICCS | 768 | 768 | 768 | 768 | 1552 | 1552 | 16 | yes |
-| NEV_512_769_ICCS | 615 | 615 | 615 | 615 | 1246 | 1246 | 16 | yes |
-| NEV_1024_769_C_ICCS | 1229 | 1229 | 1024 | 1024 | 2490 | 2490 | 32 | yes |
-| NEV_1024_1409_ICCS | 1344 | 1344 | 1344 | 1344 | 2720 | 2720 | 32 | yes |
-| NEV_1024_3329_ICCS | 1536 | 1536 | 1536 | 1536 | 3104 | 3104 | 32 | yes |
-| NEV_1024_769_ICCS | 1229 | 1229 | 1229 | 1229 | 2490 | 2490 | 32 | yes |
-| NEV_2048_769_C_ICCS | 2458 | 2458 | 2048 | 2048 | 4980 | 4980 | 64 | yes |
-| NEV_2048_1409_ICCS | 2688 | 2688 | 2688 | 2688 | 5440 | 5440 | 64 | yes |
-| NEV_2048_3329_ICCS | 3072 | 3072 | 3072 | 3072 | 6208 | 6208 | 64 | yes |
-| NEV_2048_769_ICCS | 2458 | 2458 | 2458 | 2458 | 4980 | 4980 | 64 | yes |
+| NEV_512_769_C_ICCS | 615 | 615 | 512 | 512 | 1246 | 1246 | 16 | 是 |
+| NEV_512_1409_ICCS | 672 | 672 | 672 | 672 | 1360 | 1360 | 16 | 是 |
+| NEV_512_3329_ICCS | 768 | 768 | 768 | 768 | 1552 | 1552 | 16 | 是 |
+| NEV_512_769_ICCS | 615 | 615 | 615 | 615 | 1246 | 1246 | 16 | 是 |
+| NEV_1024_769_C_ICCS | 1229 | 1229 | 1024 | 1024 | 2490 | 2490 | 32 | 是 |
+| NEV_1024_1409_ICCS | 1344 | 1344 | 1344 | 1344 | 2720 | 2720 | 32 | 是 |
+| NEV_1024_3329_ICCS | 1536 | 1536 | 1536 | 1536 | 3104 | 3104 | 32 | 是 |
+| NEV_1024_769_ICCS | 1229 | 1229 | 1229 | 1229 | 2490 | 2490 | 32 | 是 |
+| NEV_2048_769_C_ICCS | 2458 | 2458 | 2048 | 2048 | 4980 | 4980 | 64 | 是 |
+| NEV_2048_1409_ICCS | 2688 | 2688 | 2688 | 2688 | 5440 | 5440 | 64 | 是 |
+| NEV_2048_3329_ICCS | 3072 | 3072 | 3072 | 3072 | 6208 | 6208 | 64 | 是 |
+| NEV_2048_769_ICCS | 2458 | 2458 | 2458 | 2458 | 4980 | 4980 | 64 | 是 |
 
-All 12 KATs reproduce (PASS ×12).
+全部 12 个 KAT 均重现（通过 ×12）。
 
-## Pseudocode
+## 伪代码
 
-One block covers all 12 sets; the only per-set differences are `(n, q, κ)`, the
-four distributions, and whether the ciphertext is compressed.
+一个块覆盖全部 12 组；组间仅 `(n, q, κ)`、四种分布及密文是否压缩不同。
 
-### Plaintext encoding / decoding (spec §3.1, Fig. 4)
+### 明文编码 / 解码（规范 §3.1，图 4）
 ```
 v = 1 - x^{n/k},   v^{-1} = ((q+1)/2) * (1 + x^{n/k} + ... + x^{(k-1)n/k}),  k = 4
 
@@ -84,7 +68,7 @@ Noise2Pt(w):
   M_j  = 1 if t_j < k*(q-1)/4 else 0
 ```
 
-### NEV-PKE-OW (spec §3.2 / Algorithms 15–18)
+### NEV-PKE-OW（规范 §3.2 / 算法 15–18）
 ```
 KeyGen():
   repeat  f' <- chi_f ;  f = f' + v^{-1}   until f invertible in R_q
@@ -100,7 +84,7 @@ Dec(sk = f, c):
   return M' = Noise2Pt(w)
 ```
 
-### NEV-KEM-CCA (spec §3.5 / Algorithms 25–27)
+### NEV-KEM-CCA（规范 §3.5 / 算法 25–27）
 ```
 KeyGen():  (pk,sk') <- PKE-OW.KeyGen();  sk = (sk', pk, H1(pk))
 
@@ -117,111 +101,30 @@ Decap(sk, c):
            return K'
 ```
 
-Symmetric roles (`api.h`): `H1 = Hash` (κ-byte output), `H2 = Hash2` (2κ-byte
-output), the noise PRG is `KDF`. In the NGCC build (`-DUSE_ICCS`) all three are
-the official ICCS `pseudoXOF`/`sm3hash`/`pseudohash`; the candidate's own build
-(`-DUSE_SHA3`) uses SHAKE-128/256/512 instead.
+对称角色（`api.h`）：`H1 = Hash`（κ 字节输出）、`H2 = Hash2`（2κ 字节输出），噪声 PRG 为 `KDF`。NGCC 构建（`-DUSE_ICCS`）中三者均为官方 ICCS `pseudoXOF`/`sm3hash`/`pseudohash`；候选自己的构建（`-DUSE_SHA3`）改用 SHAKE-128/256/512。
 
-## Implementation vs specification
+## 实现与规范的对照
 
-Built tree: `Implementations/Reference_Implementation/NEV-*` with
-`poly.c ntt.c owpke.c verify.c sample.c pack.c cca.c cpa.c symmetrics/*
-kat_test/{rng,drng,KEM_AlgorithmInstance}.c`, `-DPARAMS=<1..12> -DUSE_ICCS`.
-**All twelve directories are byte-identical** (verified by `diff` on
-`cca.c owpke.c sample.c poly.c pack.c params.h` against NEV-R1) — the parameter
-set is selected purely by `-DPARAMS=N`, so one review covers all twelve.
+构建目录：`Implementations/Reference_Implementation/NEV-*`，含 `poly.c ntt.c owpke.c verify.c sample.c pack.c cca.c cpa.c symmetrics/*
+kat_test/{rng,drng,KEM_AlgorithmInstance}.c`，`-DPARAMS=<1..12> -DUSE_ICCS`。**全部十二个目录逐字节一致**（将 `cca.c owpke.c sample.c poly.c pack.c params.h` 与 NEV-R1 用 `diff` 核对），参数组完全由 `-DPARAMS=N` 选择，因此一次审查覆盖全部十二个。
 
-Agreements:
+一致之处：
 
-- Every distribution in spec Table 2 is reproduced by `params.h`'s
-  `ETA_F/ETA_G/ETA_R/ETA_E`, where 1–7 select `poly_binomial_dist<η>` (B_η) and
-  the two sentinel values 8 → `poly_bias8_ternary` (T_{1/8}) and 9 →
-  `poly_bias3_ternary` (T_{1/3}) (`sample.c:843-912`). All 12 columns checked;
-  e.g. PARAMS=2 → `(ETA_F,ETA_G)=(1,8)` = `(B1, T_{1/8})` = spec's NEV-C2*, and
-  PARAMS=6 → `(9,9,9,2)` = `(T_{1/3},T_{1/3},T_{1/3},B2)` = NEV-R3.
-  `poly_bias8_ternary` really does yield `Pr[±1] = 1/8` (a `cbd1` sample, which is
-  nonzero with probability 1/2, ANDed with an independent 1/2 mask);
-  `ternary3` (`sample.c:87-106`) is rejection-sampled base-3, i.e. uniform ternary
-  = T_{1/3}.
-- `POLY_BYTES` per set equals spec Table 2's PK column exactly, and the compressed
-  sets use `PKE_OW_CT_BYTES = PARAM_N` = the Table's CT column. `KEM_CCA_SK_BYTES
-  = PKE_OW_SK_BYTES + PK + κ` matches the spec's `sk = (sk', pk, H1(pk))`.
-- `poly_add_vinv` (`poly.c`) adds `(q+1)/2` at the four positions
-  `0, d/4, d/2, 3d/4`, i.e. `v^{-1} = ((q+1)/2)Σ x^{i n/k}` with k = 4, matching §3.1.
-- `ow_pke_keypair` / `ow_pke_enc_interal` / `ow_pke_dec` in the uncompressed
-  branch (`owpke.c:93-169`)
-  implement `h = g/f`, `c = h r + Pt2noise(M)`, `w = f c`, `M' = Noise2Pt(w)`
-  exactly as §3.2. The `COMPRESS == 1` branch (`owpke.c:14-89`), used by the
-  three compressed sets, follows Remark 5 instead: the stored public key is
-  `f/g` (the spec's `h^{-1}`), `sk = g`, no `r` is sampled,
-  `c = poly_compress(pk · Pt2noise(M))`, and decryption computes
-  `Noise2Pt(g · poly_decompress(c))`. The invertibility rejection loops increment the PRG nonce on
-  each retry, so retries do not reuse coins.
-- The FO wrapper (`cca.c:12-52`) matches Algorithms 25–27 line for line,
-  including `H1(pk)` being stored in `sk` and reused at decapsulation rather than
-  recomputed, and `Hash2(M ‖ H1(pk))` producing `(K ‖ ρ)`.
-- Randomness in the NGCC build comes only from the official DRNG:
-  `kat_test/rng.c` defines `randombytes()` as
-  `get_random_number(&drng_algorithm, x, 8*xlen)`, replacing the shipped
-  `randombytes.c`. `ow_pke_keypair` additionally hashes the seed before use.
+- 规范表 2 的所有分布均由 `params.h` 的 `ETA_F/ETA_G/ETA_R/ETA_E` 重现，其中 1–7 选择 `poly_binomial_dist<η>`（B_η），两个哨兵值 8 → `poly_bias8_ternary`（T_{1/8}）、9 → `poly_bias3_ternary`（T_{1/3}）（`sample.c:843-912`）。全部 12 列已检查，例如 PARAMS=2 → `(ETA_F,ETA_G)=(1,8)` = `(B1, T_{1/8})` = 规范 NEV-C2*，PARAMS=6 → `(9,9,9,2)` = `(T_{1/3},T_{1/3},T_{1/3},B2)` = NEV-R3。`poly_bias8_ternary` 确实产生 `Pr[±1] = 1/8`（非零概率为 1/2 的 `cbd1` 样本与独立 1/2 掩码按位与）；`ternary3`（`sample.c:87-106`）是采用拒绝采样的 3 进制展开，即均匀三元分布 = T_{1/3}。
+- 各组 `POLY_BYTES` 与规范表 2 的 PK 列完全相等，压缩组使用 `PKE_OW_CT_BYTES = PARAM_N`，即表中 CT 列。`KEM_CCA_SK_BYTES
+  = PKE_OW_SK_BYTES + PK + κ` 与规范 `sk = (sk', pk, H1(pk))` 一致。
+- `poly_add_vinv`（`poly.c`）在四个位置 `0, d/4, d/2, 3d/4` 加 `(q+1)/2`，即 k = 4 时的 `v^{-1} = ((q+1)/2)Σ x^{i n/k}`，与 §3.1 一致。
+- 未压缩分支（`owpke.c:93-169`）的 `ow_pke_keypair` / `ow_pke_enc_interal` / `ow_pke_dec` 按 §3.2 精确实现 `h = g/f`、`c = h r + Pt2noise(M)`、`w = f c`、`M' = Noise2Pt(w)`。三个压缩组使用的 `COMPRESS == 1` 分支（`owpke.c:14-89`）遵循注 5：存储公钥为 `f/g`（规范的 `h^{-1}`），`sk = g`，不采样 `r`，`c = poly_compress(pk · Pt2noise(M))`，解密计算 `Noise2Pt(g · poly_decompress(c))`。可逆性拒绝循环每次重试增加 PRG nonce，因此不重复使用随机币。
+- FO 包装层（`cca.c:12-52`）逐行符合算法 25–27，包括将 `H1(pk)` 存入 `sk` 并在解封装复用而非重算，以及由 `Hash2(M ‖ H1(pk))` 产生 `(K ‖ ρ)`。
+- NGCC 构建的随机性仅来自官方 DRNG：`kat_test/rng.c` 将 `randombytes()` 定义为 `get_random_number(&drng_algorithm, x, 8*xlen)`，替换随附的 `randombytes.c`。`ow_pke_keypair` 还在使用种子前对其哈希。
 
-Discrepancies:
+差异：
 
-- **(b) Spec-internal inconsistency the code inherits: the compressed sets use
-  explicit rejection although §4 says they require implicit rejection.**
-  Spec §4 (p. 18) states that the `c' = ⌊h^{-1}m·256/769⌉` compression comes "at
-  the cost of introducing a rounding-based hardness assumption **and requiring an
-  implicit rejection strategy for the security proof**". But the spec's own
-  Algorithm 27 (§5.10) returns ⊥, and `cca.c:47-51` is the single shared
-  implementation for all twelve sets:
-  `fail = verify(...); if (!fail) { ss = kr; } return fail;`
-  So NEV-C1*, NEV-C2*, NEV-C3* (built as `NEV_*_769_C_ICCS`) ship with explicit
-  rejection, which is not the transform their claimed IND-CCA proof is stated for.
-  There is no `COMPRESS`-dependent branch anywhere in `cca.c`.
-- **(c) On rejection, `kem_cca_dec` leaves the shared-secret buffer untouched**
-  (`cca.c:48-51`) and signals only through the return value. That is faithful to
-  the spec's ⊥, but it means a caller that ignores the return code reads whatever
-  was in `ss` beforehand rather than a pseudorandom value; there is no implicit
-  fallback key in `sk` at all.
-- **(c) Two compensating off-by-ones in `Noise2Pt`.** Spec §3.1 says
-  `w̃_i = (w_i − (q+1)/2) mod± q` and `M_j = 1 iff t_j < k(q−1)/4` (= `q−1` for
-  k = 4). The code (`pack.c`, `flipabs` and `poly_tomsg`) uses
-  `|caddq(w_i) − ⌊q/2⌋|` — i.e. `(q−1)/2`, one less than `(q+1)/2` — and then
-  decides `M_j = 1` iff `t_j − q` is negative, i.e. `t_j < q` rather than
-  `t_j < q − 1`. The decision boundary therefore sits up to 5 units away from the
-  spec's. Since the correct/incorrect gap is ≈ `k(q+1)/2 − k(q−1)/4 ≈ 1400`, this
-  is far inside the noise margin and does not measurably change the tabulated DFRs,
-  but it is not the stated rule, and the implementation is internally inconsistent
-  (`poly_add_vinv` uses `(q+1)/2`, `flipabs` uses `⌊q/2⌋`).
-- **(c) Domain separation in the ICCS build is incidental.** In the SHA3 build
-  `H1`, `H2` and the noise `KDF` are three distinct primitives
-  (SHAKE-128/256/512). Under `-DUSE_ICCS` (`symmetrics/hashkdf.c:58-119`) `hash128`,
-  `kdf128`, `kdf256` and `kdf512` call `pseudoXOF`, `hash256` calls
-  `sm3hash(256, …)` and `hash512`/`hash1024` call `pseudohash(512/1024, …)`,
-  **none with a label or prefix**; the streaming `KDF_ABSORB`/`KDF_SQUEEZEBLOCK`
-  used by `poly_bias3_ternary` is `sm3hash(256, input ‖ be32(counter))` per
-  32-byte block (`hashkdf.c:17-54`). Roles that share a function (e.g. `H1` and
-  `KDF` at κ = 16, both `pseudoXOF`)
-  stay separated only because their input lengths happen to differ (`H1` absorbs
-  `POLY_BYTES`, `H2` absorbs `2κ`, `KDF` absorbs `κ+1`, the keygen seed hash
-  absorbs `κ`). Nothing in the code enforces that, and the spec's §5.3 "Instantiating
-  of PRG" (Table 3) describes the SHAKE instantiation, not this one.
-- **(c) Non-canonical decoding is not rejected.** `poly_frombytes` (`pack.c`)
-  is base-q decoding (`encode16`/`decode6` pack two/six coefficients into a
-  radix-q integer) and performs no range check; a ciphertext whose packed integer
-  exceeds `q^2` (resp. `q^6`) decodes to out-of-range coefficients. The FO
-  re-encryption comparison rejects such ciphertexts, so this is not exploitable
-  here, but there is no explicit input validation.
-- **(c) Serialization note.** The uncompressed ciphertext is written from the
-  *partial-NTT domain* (`owpke.c:142-147`: no inverse NTT before `poly_tobytes`),
-  and the stored `sk = f` is likewise in the NTT domain. This is a bijective
-  re-encoding of the spec's ring elements, but the spec's §5.5 "Encoding of R_q
-  Elements" describes the coefficient-domain base-q packing without saying which
-  domain the packed element is in, so the wire format is not reconstructible from
-  the specification alone.
+- **(b) 代码继承了规范内部不一致：压缩组使用显式拒绝，但 §4 说需要隐式拒绝。** 规范 §4（第 18 页）指出 `c' = ⌊h^{-1}m·256/769⌉` 压缩“代价是引入基于舍入的困难性假设，**并要求安全证明采用隐式拒绝策略**”。但规范自己的算法 27（§5.10）返回 ⊥，`cca.c:47-51` 是全部十二组共用的唯一实现：`fail = verify(...); if (!fail) { ss = kr; } return fail;`。因此 NEV-C1*、NEV-C2*、NEV-C3*（构建为 `NEV_*_769_C_ICCS`）随附显式拒绝，与其声称的 IND-CCA 证明所适用的变换不同。`cca.c` 任何位置均无依赖 `COMPRESS` 的分支。
+- **(c) 拒绝时 `kem_cca_dec` 不改共享秘密缓冲区**（`cca.c:48-51`），仅通过返回值报告。这忠于规范的 ⊥，但意味着忽略返回码的调用者读取 `ss` 先前内容而非伪随机值；`sk` 中完全没有隐式回退密钥。
+- **(c) `Noise2Pt` 中两个相互抵消的差一错误。** 规范 §3.1 要求 `w̃_i = (w_i − (q+1)/2) mod± q`，`M_j = 1 iff t_j < k(q−1)/4`（k = 4 时等于 `q−1`）。代码（`pack.c` 的 `flipabs` 与 `poly_tomsg`）使用 `|caddq(w_i) − ⌊q/2⌋|`，即 `(q−1)/2`，比 `(q+1)/2` 小一；随后在 `t_j − q` 为负时判定 `M_j = 1`，即 `t_j < q`，而非 `t_j < q − 1`。因此判定边界可与规范相差最多 5 个单位。由于正确/错误间隔约为 `k(q+1)/2 − k(q−1)/4 ≈ 1400`，这远在噪声裕量内，不会可测地改变表中 DFR；但不是规定规则，且实现内部不一致（`poly_add_vinv` 使用 `(q+1)/2`，`flipabs` 使用 `⌊q/2⌋`）。
+- **(c) ICCS 构建的域分离是偶然实现的。** SHA3 构建中 `H1`、`H2` 与噪声 `KDF` 是三种不同原语（SHAKE-128/256/512）。`-DUSE_ICCS` 下（`symmetrics/hashkdf.c:58-119`），`hash128`、`kdf128`、`kdf256`、`kdf512` 调用 `pseudoXOF`，`hash256` 调用 `sm3hash(256, …)`，`hash512`/`hash1024` 调用 `pseudohash(512/1024, …)`，**均无标签或前缀**；`poly_bias3_ternary` 使用的流式 `KDF_ABSORB`/`KDF_SQUEEZEBLOCK` 对每个 32 字节块执行 `sm3hash(256, input ‖ be32(counter))`（`hashkdf.c:17-54`）。共用函数的角色（例如 κ = 16 时 `H1` 与 `KDF` 均为 `pseudoXOF`）仅因输入长度恰好不同而保持分离（`H1` 吸收 `POLY_BYTES`，`H2` 吸收 `2κ`，`KDF` 吸收 `κ+1`，密钥生成种子哈希吸收 `κ`）。代码没有强制这一点，规范 §5.3“PRG 实例化”（表 3）描述的是 SHAKE 实例化，而非此实现。
+- **(c) 未拒绝非规范解码。** `poly_frombytes`（`pack.c`）执行以 q 为基数的解码（`encode16`/`decode6` 将二/六个系数打包为 q 进制整数），没有范围检查；打包整数超过 `q^2`（另一种为 `q^6`）的密文解码出超范围系数。FO 重加密比较会拒绝此类密文，因此此处不可利用，但没有显式输入验证。
+- **(c) 序列化说明。** 未压缩密文从*部分 NTT 域*写出（`owpke.c:142-147`：`poly_tobytes` 前未做逆 NTT），存储的 `sk = f` 也在 NTT 域。这是规范环元素的双射重编码，但规范 §5.5“R_q 元素编码”仅描述系数域的 q 进制打包，未说明打包元素处于哪个域，因此仅凭规范无法重建传输格式。
 
-Not verified: the DFR, Core-SVP and MATZOV† numbers of Table 2; the partial-NTT
-identities; and the exact coefficient-index permutation used by `poly_tomsg`
-(groups `{i, i+16, i+32, i+48}` within 64-coefficient blocks rather than the
-spec's `i ≡ j mod n/k`) — the two agree up to the NTT ordering, which was not
-re-derived here, only confirmed self-consistent through KAT reproduction.
+未验证：表 2 的 DFR、Core-SVP 与 MATZOV† 数值；部分 NTT 恒等式；以及 `poly_tomsg` 使用的精确系数索引置换（在 64 系数块内分组为 `{i, i+16, i+32, i+48}`，而非规范的 `i ≡ j mod n/k`）。两者在 NTT 顺序变换后相符，此处未重新推导，仅通过 KAT 重现确认其内部自洽。

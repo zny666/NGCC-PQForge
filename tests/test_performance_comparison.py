@@ -37,6 +37,15 @@ class ComparisonTests(unittest.TestCase):
                 self.assertFalse((Path(output) / old).exists())
             self.assertFalse({"source", "batch", "key", "api_parameter_label"} & set(rows[0]))
             self.assertNotIn("recheck", (baseline / "COMPARISON.md").read_text())
+            chinese = (baseline / "COMPARISON.md").read_text()
+            english = (baseline / "COMPARISON-en.md").read_text()
+            self.assertIn("[English](COMPARISON-en.md)", chinese)
+            self.assertIn("[中文](COMPARISON.md)", english)
+            self.assertIn("../../../vendor/CANDIDATES-en.md", english)
+            # Translation must retain every published measurement cell.
+            chinese_rows = [line for line in chinese.splitlines() if line.startswith("| kem-")]
+            english_rows = [line for line in english.splitlines() if line.startswith("| kem-")]
+            self.assertEqual(chinese_rows, english_rows)
             self.assertNotIn("202612", (baseline / "comparison.csv").read_text())
             skipped = [r for r in rows if r["operation"] == "not_measured"]
             self.assertEqual(len(skipped), 9)

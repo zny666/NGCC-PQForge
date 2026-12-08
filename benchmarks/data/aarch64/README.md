@@ -1,5 +1,7 @@
 # AArch64 性能样本与证据
 
+[English](README-en.md)
+
 `performance.json` 是唯一的参考实现数据集，包含 589 个参数状态、580 项成功记录、15,472 个样本和 1,698 行成功操作统计。另有 5 项排除、4 项官方受限，参考 CSV 共保留 1,707 行。确认后的数据已替换对应条目，样本数和统计同步更新。
 
 查看 [全部候选参考 baseline](../../ngcc/aarch64/COMPARISON.md)、[参考 CSV](../../ngcc/aarch64/comparison.csv) 或 [数据质量说明](data-quality.md)。全部记录统一使用 `Reference_Implementation / reference`，展示结果以均值为主，同时保留中位数、P95、标准差与样本数。

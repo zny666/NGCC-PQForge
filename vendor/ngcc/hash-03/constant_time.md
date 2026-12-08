@@ -1,9 +1,11 @@
-# Constant-time audit — hash-03
+# 常数时间审计：hash-03
 
-Scope: archived reference implementation, fixed digest parameters and fixed message length. Message contents and intermediate state are secret; length-dependent block count is documented but not treated as a candidate-specific vulnerability. Alternate optimized implementations and microarchitectural measurements remain outside this pass.
+[English](constant_time-en.md)
 
-Reference entry: `C Hash/Implementations/Reference_Implementation/CHash_1024/CryptHash_AlgorithmInstance.c:585`.
+范围：已归档的参考实现，固定摘要参数和固定消息长度。消息内容与中间状态视为秘密；依赖长度的分组数量已记录，但不作为候选特有漏洞。本轮不包含其他优化实现及微架构测量。
 
-The core has `SBOX[s[k] & 0x0f]` (`CryptHash_AlgorithmInstance.c:127,144`). This is a secret-dependent address into a 16-byte table. A shared cache line does not prove constant-time behavior: sub-line address channels may exist, and alignment/target architecture matter. No candidate-specific observation or message-recovery channel was established, so this remains an unpromoted lead rather than an exemption for small tables.
+参考入口：`C Hash/Implementations/Reference_Implementation/CHash_1024/CryptHash_AlgorithmInstance.c:585`。
 
-Status: lead/no report. See the cited source lines; do not infer a full key-recovery or forgery attack from this result alone.
+核心代码包含 `SBOX[s[k] & 0x0f]`（`CryptHash_AlgorithmInstance.c:127,144`）。这是对 16 字节表的秘密相关地址访问。共用一条缓存行并不能证明常数时间行为：可能存在缓存行内部的地址信道，而且对齐方式和目标架构会影响结果。未建立候选特有的观测或消息恢复信道，因此此项仍是尚未升级为正式问题的线索，而非小表的豁免理由。
+
+状态：线索/未报告。参见所引源码行；仅凭这一结果不能推断完整的密钥恢复或伪造攻击。

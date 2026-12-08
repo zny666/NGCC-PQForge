@@ -1,5 +1,7 @@
 # kem-01 Aigis-Enc+ — RVV 移植设计笔记
 
+[English](DESIGN-en.md)
+
 ## 进度（2026-12-06）
 
 - **NTT/invNTT 内核已完成**（asm/ntt.S + gen_ntt.py 生成器，ntt_rvv.c 胶水）：

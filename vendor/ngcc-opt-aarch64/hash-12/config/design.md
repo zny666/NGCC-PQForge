@@ -1,76 +1,65 @@
-# Native AArch64 Overlay
+# 原生 AArch64 覆盖层
 
-Candidate c03 derives from the frozen published scalar-stack implementation.
-It retains every scalar constant injection, unsigned reduction, target-group
-mapping, ADD/EOR mask and immediate ROR. No SIMD state residency or rotation
-table is used.
+[English](design-en.md)
 
-Each stage reads its complete source buffer and writes the exact published
-even/odd transpose offsets into a disjoint destination. The two buffers are
-the caller's 256-byte state and a 256-byte, 16-byte-aligned stack frame.
-Three caller-saved pointer moves exchange source and destination after each
-stage, replacing the published 16 LDP + 16 STP copy. No source word is
-overwritten while any group in that stage still needs it.
+候选 c03 基于已冻结发布的标量栈实现。
+它保留所有标量常量注入、无符号归约、目标组映射、ADD/EOR 掩码和立即数 ROR。
+未使用 SIMD 状态驻留或旋转表。
 
-x12 retains the original state pointer. After all rounds, a pointer comparison
-copies the result back only when it is in the scratch buffer. Five production
-rounds have 25 stages and need one final 256-byte copy. Even validation round
-counts need none. Eighty adjacent reduction-load pairs per round become LDP
-without changing the reduction tree or load byte ranges.
+每个阶段读取完整源缓冲，并按已发布版本精确的偶/奇转置偏移写入不重叠目标。
+两个缓冲分别为调用者的 256 字节状态和一个 256 字节、16 字节对齐栈帧。
+每阶段结束后通过三次调用者保存指针移动交换源与目标，替代已发布的 16 LDP + 16 STP 复制。
+只要该阶段任一组仍需要某个源字，就不会覆盖它。
 
-The loop body is 1192 source instructions per round, versus 1417 in the
-published implementation. The removed copies save 12,288 read/write bytes
-per five-round permutation after accounting for final copy-back. Pair loads
-retain the same bytes and arithmetic dependencies; actual LDP micro-ops,
-throughput and stack forwarding remain machine-dependent.
+x12 保留原状态指针。全部轮次结束后比较指针，仅当结果位于临时缓冲时回拷。
+生产的五轮包含 25 个阶段，需要一次最终 256 字节复制。
+偶数验证轮数不需要复制。每轮八十对相邻归约载入改为 LDP，
+归约树和载入字节范围保持不变。
 
-`pqf_iphe` runs five rounds. `pqf_iphe_rounds` accepts counts 0..5;
-zero and invalid counts return before touching pointers or allocating a frame.
-State/constants are internally disjoint, with exactly 256/208 accessible
-bytes and no caller alignment requirement. x18, x19-x29, all SIMD registers
-and LR remain untouched.
+循环体每轮有 1192 条源码指令，已发布实现为 1417 条。
+计入最终回拷后，移除的复制使每次五轮置换减少 12,288 字节读写。
+成对载入保留相同字节和算术依赖；实际 LDP 微操作、吞吐和栈转发取决于机器。
 
-`pqf_iphe_absorb` is the archived exact-word RBIT+REV leaf: raw MSB-first
-message bytes become per-byte bit-reversed little-endian state words.
-Counts 0..23, invalid counts no-load, disjoint buffers, exact 8-byte loads.
-Complete blocks and the nonzero prefix of the first padded block use it.
+`pqf_iphe` 执行五轮。`pqf_iphe_rounds` 接受轮数 0..5；
+零和无效轮数在访问指针或分配栈帧前返回。
+内部状态与常量不重叠，可访问字节数精确为 256/208，无调用者对齐要求。
+x18、x19-x29、全部 SIMD 寄存器和 LR 保持不动。
 
-The final padding buffer remains 384 zeroed bytes. Copy only the remaining
-ceil(bits/8) raw bytes when nonempty, discard unused low bits of the last
-wire byte, and set the first MSB-first pad bit before absorb. Absorb only
-ceil((remaining_bits+1)/64) words into the first padding block. Zero suffix
-words need no state access. In the last padding block, XOR bit 63 of the
-last rate word directly to inject the terminal pad bit. When two padding
-blocks are required, the second has only that terminal bit.
-Padding thresholds, block counts, capacity-only feed-forward and digest order
-are unchanged. Public message/digest aliases remain supported: output starts
-only after every message read and permutation has completed.
+`pqf_iphe_absorb` 是已归档的精确字 RBIT+REV 叶函数：
+原始 MSB-first 消息字节变为逐字节位反转的小端状态字。
+计数 0..23，无效计数不载入，缓冲不重叠，精确执行 8 字节载入。
+完整块及首个填充块的非零前缀使用此函数。
 
-ISA: baseline AArch64 integer instructions; no optional crypto features.
-The existing parent gate also checks AdvSIMD for its ABI harness.
-`implementation.json`, public headers, drng.h, oracle.c, verify.c and abi.S
-are unchanged. Historical c01/c02, old freezes, published source and KAT
-anchors remain preserved in the hash-12 cache.
+最终填充缓冲仍为 384 个清零字节。非空时只复制剩余 ceil(bits/8) 个原始字节，
+丢弃最后一个传输字节的未使用低位，并在吸收前设置首个 MSB-first 填充位。
+首个填充块只吸收 ceil((remaining_bits+1)/64) 个字。
+零后缀字无需访问状态。在最后填充块中，直接对最后一个 rate 字的第 63 位 XOR，
+注入末端填充位。需要两个填充块时，第二块仅含该末端位。
+填充门槛、块数、仅容量区前馈和摘要顺序保持不变。
+公开消息/摘要别名仍受支持：全部消息读取和置换完成后才开始输出。
 
-Parent validation passed the independent integer/boolean oracle, public API,
-AAPCS64 register and stack checks, protected-page bounds, all three reference
-and candidate full KATs, and all three ISA audits. The published predecessor's
-three full KATs also passed.
+ISA：基线 AArch64 整数指令，无可选密码特性。
+现有父任务门禁还为 ABI 测试框架检查 AdvSIMD。
+`implementation.json`、公开头文件、drng.h、oracle.c、verify.c 和 abi.S 均未改变。
+历史 c01/c02、旧冻结记录、已发布源码和 KAT 锚点仍保留在 hash-12 缓存中。
 
-Six exclusive timing sets used 30 samples in each of three batches per side.
-For Iphe-512/768/1024, the confirmed 56-byte reference speedups are
-9.418738x / 9.118570x / 8.538504x. Confirmed speedups over the previously
-published assembly are 1.331878x / 1.334216x / 1.322120x. For 4096-byte
-messages, predecessor speedups are 1.420994x / 1.389878x / 1.425635x.
-All retained raw samples were independently validated and their statistics
-recomputed. Exactly six summary rows were replaced; the table retains 2050 rows.
+父任务验证通过独立整数/布尔 oracle、公开 API、AAPCS64 寄存器与栈检查、
+保护页边界、全部三个参考与候选完整 KAT，以及全部三个 ISA 审计。
+已发布前驱的三个完整 KAT 也通过。
 
-The parent cache retains the original `FROZEN-c03.json`,
-`source-pins-c03.sha256`, `REPORT-c03.md`, complete build/KAT receipts,
-six timing directories, `raw-audit-c03.json` and `release-c03.json`.
-`archive-c03r03/evidence.tar.gz` contains 742 verified members, including
-compiled source snapshots, binaries, raw samples and full KAT evidence.
-Recipe links are recorded with target/member hashes and flattened into regular
-archive files. All archive members passed readback digest verification.
-This post-validation documentation update has its own receipt and preserves
-the original build and source pins.
+六组独占计时每侧采用三个批次，每批 30 个样本。
+Iphe-512/768/1024 的确认 56 字节相对参考加速比为
+9.418738x / 9.118570x / 8.538504x。
+相对之前已发布汇编的确认加速比为 1.331878x / 1.334216x / 1.322120x。
+4096 字节消息相对前驱加速比为 1.420994x / 1.389878x / 1.425635x。
+全部保留的原始样本经过独立验证并重新计算统计量。
+精确替换六个汇总行；表格仍保留 2050 行。
+
+父任务缓存保留原始 `FROZEN-c03.json`、`source-pins-c03.sha256`、
+`REPORT-c03.md`、完整构建/KAT 收据、六个计时目录、
+`raw-audit-c03.json` 和 `release-c03.json`。
+`archive-c03r03/evidence.tar.gz` 包含 742 个已验证成员，
+包括编译源码快照、二进制、原始样本和完整 KAT 证据。
+构建配方链接记录目标/成员摘要，并展开为普通归档文件。
+全部归档成员通过读回摘要验证。
+此验证后文档更新具有独立收据，并保留原始构建和源码固定记录。

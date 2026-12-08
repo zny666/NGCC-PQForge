@@ -1,22 +1,26 @@
-No: setting the NTRE-512 sampling seed to the 64 bytes that Algorithm 5 specifies is a one-constant code change that alters no size and adds at most about 1% to key generation when the contest XOF is costed by calls and bytes.
+# 修复成本
 
-Impact: key generation +0% to +1% at NTRE-512 (estimate)
-Scope: Single line (small), code
-Assessed: 2026-11-24
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：按算法 5 将 NTRE-512 采样种子设为 64 字节只需修改一个代码常量，不改变任何大小；按调用次数和字节数核算竞赛 XOF 时，密钥生成增幅至多约 1%。
 
-- kem-27-1: NTRE-512's 256-bit secret seed caps offline key-recovery work (Implementation, Confirmed)
+影响：NTRE-512 密钥生成 +0% 至 +1%（估计）
+范围：单行（小），代码
+评估日期：2026-11-24
 
-## Remediation
+## 已考虑的攻击
 
-- **kem-27-1.** Root cause: `NTRE_SYMBYTES` is 32 (`src/params.h:10` in the reference trees, `params.h:10` in the optimized trees), so key generation draws a 32-byte seed for each of f' and g' (`KEM_AlgorithmInstance.c:91–105`), while Algorithm 5 (physical p. 6) draws s from B^64. The costed repair is the one the NTRE team proposes: set `NTRE_SYMBYTES` to 64, so that the code follows the specification. Every use of the seed length goes through that macro (`KEM_AlgorithmInstance.c:26–104`, `src/symmetric.c:36–41`), so nothing else changes. Scope: Single line, code; one constant in each of the six `params.h` copies. The specification stays as it is. Impact: key generation +0% to +1% at NTRE-512 (estimate). The seed is used only inside key generation. It is not stored in the public key, the ciphertext or the secret key, so no object changes size. Key generation makes the same two XOF calls with the same 576 output bytes each, and each call absorbs 65 bytes instead of 33; the generator returns 64 bytes per seed instead of 32. Encapsulation and decapsulation do not use the seed. The XOF is the contest's `pseudoXOF` and the generator the contest DRBG, which the ruleset costs as ideal replacements by calls and bytes. Counted that way, with the input absorbed once and output in blocks of b bytes, the two XOF calls take 18 → 20 blocks at b = 64 and 10 → 10 at b = 136, and the generator output stays one block. Against the dominant work of one key generation, which is two NTTs of 2,304 coefficients, the blockwise inversion of f, one blockwise product, G(pk) and the sampling, that is +0.6% at b = 64 and +0.0% at b = 136, and +1.0% if the arithmetic weighs half as much as counted. The proposal states no sizes or timings. Alternative, not costed: the helper as built hashes the whole input with a 4-byte counter for every 32-byte output block (`auxfunc.c:482`), so the longer input needs two SM3 compressions per block where the submitted one needs one, and the DRBG one more compression per seed. Key generation then takes 135 compressions instead of 97, which by the same operation count is +11% of key generation (+6% to +17% with the arithmetic weighted double or half). That figure is a property of the placeholder's counter mode, which the ruleset does not cost. Not checked: a measured profile, and the optimized trees.
+- kem-27-1：NTRE-512 的 256 位秘密种子限制离线密钥恢复工作量（实现问题，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline sizes: Table 4 (physical p. 38) and Algorithms 8 and 11 (physical pp. 7–8). NTRE-3457-2304: pk = ct = 12 · 2304 / 8 = 3,456 bytes; sk = 2 · 3,456 + 32 = 6,944 bytes. None of the three contains the sampling seed.
-- Sampling: Algorithm 5 outputs XOF(s, n/4), which is 576 bytes at n = 2304 (`NTRE_SAMPLEBYTES`, `src/params.h:19`). Key generation calls it once per attempt for f' and once for g' (Algorithm 8, physical p. 7).
-- Helper count, as built: output blocks per sampling call = 576 / 32 = 18. SM3 compressions per block = ceil((L + 9) / 64), where L = 1 + seed + 4 is the prefix, seed and counter: 1 at L = 37 and 2 at L = 69. Two calls: 36 submitted, 72 repaired. G(pk) = ceil((3,456 + 9) / 64) = 55 in both. Totals: 36 + 55 = 91 and 72 + 55 = 127. The DRBG (`drng.c:265–310`) adds per seed one compression of V per 32 output bytes and two for the update: 3 per 32-byte seed and 4 per 64-byte seed, 6 and 8 for the two seeds.
-- Count: `python3 -B kem-27/fixing_cost_keygen_work.py`. It counts 32-bit word operations: 2,080 per SM3 compression (GB/T 32905 §5.3); one NTT 144,000 (`src/ntt.c:167–209`: one radix-2 layer, two radix-3 layers, five radix-2 layers, with fqmul as one product and a 4-operation Montgomery reduction and Barrett reductions of 5); inversion of f 136,512 (`src/ntt.c:255–282`, 576 blocks with a 27-product Fermat inversion each); one blockwise product 45,504; sampling and packing 27,648. Arithmetic in all 497,664 with two NTTs. It prints: as built 97 → 135 compressions with the DRBG, hash share 28%, key generation +11.3% (+17.1% and +6.3% with the arithmetic weighted half and double); idealized at b = 64 XOF blocks 18 → 20, key generation +0.6% (+1.0% at half weight); at b = 136, 10 → 10 and +0.0%. One attempt at f is counted. A retry after a non-invertible block (`poly.c:92–118`) repeats the sampling call, the NTT and the inversion together, so it changes the shares little; the retry rate was not computed.
-- Stated timings (Table 4, physical p. 38), context only: NTRE-3457-2304 key generation 376,672 cycles in C and 137,912 with AVX2. The table does not separate hashing.
-- Proposed fix, quoted as reported and not evaluated: the [NTRE team's response](https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/OAGYDCAYEJTJ6WE5PHBNNCTAGDZ57LXD/) sets `NTRE_SYMBYTES` to 64 and regenerates the KATs.
+- **kem-27-1。** 根因：`NTRE_SYMBYTES` 为 32（参考目录 `src/params.h:10`，优化目录 `params.h:10`），因此密钥生成为 f' 和 g' 各抽取 32 字节种子（`KEM_AlgorithmInstance.c:91–105`），而算法 5（物理第 6 页）从 B^64 抽取 s。所核算修复正是 NTRE 团队的建议：将 `NTRE_SYMBYTES` 设为 64，使代码符合规范。所有种子长度使用都通过此宏（`KEM_AlgorithmInstance.c:26–104`、`src/symmetric.c:36–41`），所以其他内容不变。范围：单行，代码；六个 `params.h` 副本各改一个常量。规范保持原样。影响：NTRE-512 密钥生成 +0% 至 +1%（估计）。种子仅在密钥生成内部使用，不存入公钥、密文或私钥，因此没有对象改变大小。密钥生成仍做两次 XOF 调用，各输出 576 字节，各吸收 65 而非 33 字节；生成器对每个种子返回 64 而非 32 字节。封装与解封装不用此种子。XOF 为竞赛 `pseudoXOF`，生成器为竞赛 DRBG，规则按调用次数和字节数核算理想替代成本。按此计算，输入吸收一次、输出以 b 字节块产生时，两次 XOF 调用在 b = 64 下为 18 → 20 块，在 b = 136 下为 10 → 10，生成器输出仍为一块。相比一次密钥生成的主要工作：两个 2,304 系数 NTT、f 的分块求逆、一次分块乘积、G(pk) 和采样，b = 64 时增幅 +0.6%，b = 136 时 +0.0%，若算术权重减半则 +1.0%。提案未给出大小或计时。未核算替代方案：实际构建的辅助函数对每个 32 字节输出块将完整输入与 4 字节计数器哈希（`auxfunc.c:482`），因此长输入每块需两次 SM3 压缩，提交版需一次，DRBG 每个种子多一次压缩。密钥生成此时为 135 而非 97 次压缩，相同操作计数下密钥生成 +11%（算术权重翻倍或减半时 +6% 至 +17%）。此数值是占位实现计数器模式的属性，规则不核算它。未检查：实测性能剖析与优化目录。
+
+## 证据
+
+- 基准大小：表 4（物理第 38 页）和算法 8、11（物理第 7–8 页）。NTRE-3457-2304：pk = ct = 12 · 2304 / 8 = 3,456 字节；sk = 2 · 3,456 + 32 = 6,944 字节。三者均不含采样种子。
+- 采样：算法 5 输出 XOF(s, n/4)，n = 2304 时为 576 字节（`NTRE_SAMPLEBYTES`，`src/params.h:19`）。密钥生成每次尝试为 f' 调用一次，为 g' 调用一次（算法 8，物理第 7 页）。
+- 实际构建的辅助函数计数：每次采样调用输出块数 = 576 / 32 = 18。每块 SM3 压缩次数 = ceil((L + 9) / 64)，其中 L = 1 + seed + 4 为前缀、种子与计数器：L = 37 时为 1，L = 69 时为 2。两次调用：提交版 36，修复后 72。两版 G(pk) = ceil((3,456 + 9) / 64) = 55。总计：36 + 55 = 91，72 + 55 = 127。DRBG（`drng.c:265–310`）每种子每 32 输出字节增加一次 V 压缩，并增加两次更新压缩：每个 32 字节种子 3 次，每个 64 字节种子 4 次；两个种子为 6 和 8 次。
+- 计数：`python3 -B kem-27/fixing_cost_keygen_work.py`。按 32 位字操作计数：每次 SM3 压缩 2,080（GB/T 32905 §5.3）；一次 NTT 144,000（`src/ntt.c:167–209`：一个基 2 层、两个基 3 层、五个基 2 层，fqmul 算一次乘积和 4 操作 Montgomery 约简，Barrett 约简算 5）；f 求逆 136,512（`src/ntt.c:255–282`，576 块，每块一次含 27 次乘积的 Fermat 求逆）；一次分块乘积 45,504；采样与打包 27,648。含两个 NTT 的算术总计 497,664。打印结果：实际构建含 DRBG 为 97 → 135 次压缩，哈希占比 28%，密钥生成 +11.3%（算术权重减半、翻倍时 +17.1%、+6.3%）；b = 64 理想化 XOF 块数 18 → 20，密钥生成 +0.6%（权重减半时 +1.0%）；b = 136 时 10 → 10，+0.0%。只计 f 一次尝试。遇不可逆块后的重试（`poly.c:92–118`）同时重复采样调用、NTT 与求逆，因此占比改变很小；未计算重试率。
+- 声称计时（表 4，物理第 38 页），仅供背景：NTRE-3457-2304 密钥生成 C 实现 376,672 周期，AVX2 实现 137,912。表未单列哈希。
+- 建议修复，仅按报告引用、未评估：[NTRE 团队回复](https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/OAGYDCAYEJTJ6WE5PHBNNCTAGDZ57LXD/) 将 `NTRE_SYMBYTES` 设为 64 并重新生成 KAT。

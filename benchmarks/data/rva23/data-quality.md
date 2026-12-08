@@ -1,5 +1,7 @@
 # RVA23（K3 实测）参考基线数据质量
 
+[English](data-quality-en.md)
+
 ## 测量平台
 
 - 2× SpacemiT K3 Pico ITX（SSH：k3-p212、k3-p213），8 核 @2.2GHz，`userspace` 调频器，测量严格绑核 `--cpu 2`（执行前核验亲和性），测前核验 `scaling_cur_freq=2200000`。

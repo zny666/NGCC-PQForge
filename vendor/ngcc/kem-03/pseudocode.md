@@ -1,48 +1,43 @@
-# kem-03 BAG-Loong — algorithm summary
+# kem-03 BAG-Loong：算法概述
 
-Rank-metric code-based KEM ("Loong with Blended-block errors and Augmented Gabidulin
-codes"). Hardness: the 2-BRSL / ℓ-BRSD blended-block rank (syndrome) decoding problems
-over F_{q^m}, q = 2 — an *unstructured* (no ideal/quasi-cyclic) rank instance. An
-IND-CPA PKE whose auxiliary code is an **augmented Gabidulin** code is lifted to an
-IND-CCA2 KEM by the **salted FO (SFO)** transform with implicit rejection.
+[English](pseudocode-en.md)
 
-Specification: `kem-03-spec.pdf` (26 pages, English), §1.3 Algorithm 1 (PKE),
-§1.4 Algorithm 2 (KEM), §1.5 Tables 1–3 (parameters/sizes), §2.3 (AG decoding).
+基于秩度量编码的 KEM（“采用混合块误差和增广 Gabidulin 码的 Loong”）。困难性为 F_{q^m} 上的 2-BRSL / ℓ-BRSD 混合块秩（综合征）解码问题，q = 2；这是*无结构*的秩实例（没有理想 / 准循环结构）。辅助码为**增广 Gabidulin** 码的 IND-CPA PKE，通过带隐式拒绝的**加盐 FO（SFO）**变换提升为 IND-CCA2 KEM。
 
-## Parameters
+规范：`kem-03-spec.pdf`（26 页，英文），§1.3 算法 1（PKE）、§1.4 算法 2（KEM）、§1.5 表 1–3（参数 / 尺寸）、§2.3（AG 解码）。
 
-| parameter | 128 | 256 | 384 | 512 | meaning |
+## 参数
+
+| 参数 | 128 | 256 | 384 | 512 | 含义 |
 |---|---|---|---|---|---|
-| n | 42 | 65 | 83 | 104 | H is n×n over F_{q^m} |
-| m | 47 | 67 | 83 | 97 | extension degree (prime, anti-algebraic) |
-| n′ | 46 | 67 | 83 | 97 | Gabidulin length inside the AG code (n′ ≤ m) |
-| n₁ | 10 | 12 | 14 | 15 | X,Y are n×n₁; AG length is n₁n₂ |
-| n₂ | 10 | 13 | 15 | 15 | ciphertext block rows |
-| ε | 33 | 51 | 66 | 73 | augmentation/tail-support dimension |
-| k | 3 | 4 | 5 | 6 | AG code dimension = message length in F_{q^m} |
-| A_{X,Y} | [[5,4],[4,5]] | [[5,3],[3,6]] | [[6,3],[3,6]] | [[7,4],[4,7]] | keygen blended-rank matrix |
-| A_{R1,E|R2} | [[5,3],[3,5]] | [[6,3],[3,6]] | [[7,4],[4,7]] | [[7,4],[4,7]] | encryption blended-rank matrix |
-| f(X) | X⁴⁷+X⁵+1 | X⁶⁷+X⁵+X²+X+1 | X⁸³+X⁷+X⁴+X²+1 | (see note) | F_{q^m} = F_q[X]/⟨f⟩ (Table 2) |
-| claimed security | 128 | 256 | 384 | 512 | bits classical (80/128/192/256 quantum) |
+| n | 42 | 65 | 83 | 104 | H 是 F_{q^m} 上的 n×n 矩阵 |
+| m | 47 | 67 | 83 | 97 | 扩张次数（素数，抗代数攻击） |
+| n′ | 46 | 67 | 83 | 97 | AG 码内的 Gabidulin 长度（n′ ≤ m） |
+| n₁ | 10 | 12 | 14 | 15 | X,Y 为 n×n₁；AG 长度为 n₁n₂ |
+| n₂ | 10 | 13 | 15 | 15 | 密文块行数 |
+| ε | 33 | 51 | 66 | 73 | 增广 / 尾部支撑维度 |
+| k | 3 | 4 | 5 | 6 | AG 码维度 = F_{q^m} 中的消息长度 |
+| A_{X,Y} | [[5,4],[4,5]] | [[5,3],[3,6]] | [[6,3],[3,6]] | [[7,4],[4,7]] | 密钥生成混合秩矩阵 |
+| A_{R1,E|R2} | [[5,3],[3,5]] | [[6,3],[3,6]] | [[7,4],[4,7]] | [[7,4],[4,7]] | 加密混合秩矩阵 |
+| f(X) | X⁴⁷+X⁵+1 | X⁶⁷+X⁵+X²+X+1 | X⁸³+X⁷+X⁴+X²+1 | （见注释） | F_{q^m} = F_q[X]/⟨f⟩（表 2） |
+| 声称的安全性 | 128 | 256 | 384 | 512 | 经典比特安全性（量子为 80/128/192/256） |
 
-q = 2 throughout. Decoding radius δ = ⌊(n′ − k + ε)/2⌋ (§1.2, §2.2).
+全程 q = 2。解码半径 δ = ⌊(n′ − k + ε)/2⌋（§1.2、§2.2）。
 
-Sizes (bytes), specification (Table 3) vs the built reference library:
+尺寸（字节）：规范（表 3）与构建出的参考库对照：
 
-| instance | pk spec | pk impl | sk spec | sk impl | ct spec | ct impl | ss | match |
+| 实例 | pk 规范值 | pk 实现值 | sk 规范值 | sk 实现值 | ct 规范值 | ct 实现值 | ss | 是否一致 |
 |---|---|---|---|---|---|---|---|---|
-| BAG-Loong-128 | 2500 | 2500 | — | 5064 | 3055 | 3071 | 16 | pk yes, **ct +16** |
-| BAG-Loong-256 | 6597 | 6597 | — | 13258 | 8384 | 8400 | 32 | pk yes, **ct +16** |
-| BAG-Loong-384 | 12152 | 12152 | — | 24368 | 15096 | 15112 | 48 | pk yes, **ct +16** |
-| BAG-Loong-512 | 19043 | 19043 | — | 38150 | 21644 | 21660 | 64 | pk yes, **ct +16** |
+| BAG-Loong-128 | 2500 | 2500 | — | 5064 | 3055 | 3071 | 16 | pk 一致，**ct +16** |
+| BAG-Loong-256 | 6597 | 6597 | — | 13258 | 8384 | 8400 | 32 | pk 一致，**ct +16** |
+| BAG-Loong-384 | 12152 | 12152 | — | 24368 | 15096 | 15112 | 48 | pk 一致，**ct +16** |
+| BAG-Loong-512 | 19043 | 19043 | — | 38150 | 21644 | 21660 | 64 | pk 一致，**ct +16** |
 
-The spec's ct column is exactly ⌈(n·n₂ + n₁·n₂)·m/8⌉, i.e. (C₁,C₂) only; Algorithm 2
-also outputs the 128-bit `salt`, so the shipped ciphertext is 16 bytes larger at every
-level. The spec gives no secret-key size column.
+规范的 ct 列恰为 ⌈(n·n₂ + n₁·n₂)·m/8⌉，即仅包含 (C₁,C₂)；算法 2 还输出 128 比特 `salt`，因此随附实现的密文在每个等级都多 16 字节。规范没有私钥尺寸列。
 
-## Pseudocode
+## 伪代码
 
-### KeyGen — spec Algorithm 1 (PKE) + Algorithm 2 (KEM)
+### 密钥生成 KeyGen：规范算法 1（PKE）+ 算法 2（KEM）
 ```
 PKE.KeyGen(1^λ):
   ρ_H  <-$ {0,1}^{2λ}                       # spec text says {0,1}^512; size formula uses 2λ/8
@@ -55,7 +50,7 @@ KEM.KeyGen:
   return pk := pk',  sk := (sk', pk', ξ)
 ```
 
-### Encaps — spec Algorithm 2
+### 封装 Encaps：规范算法 2
 ```
 Encap(pk):
   m    <-$ F_{q^m}^k ;  salt <-$ {0,1}^128
@@ -72,7 +67,7 @@ PKE.Enc(pk=(ρ_H,S), m; θ):
   return C = (C1, C2)
 ```
 
-### Decaps — spec Algorithm 2, with the AG decoder of §2.3
+### 解封装 Decaps：规范算法 2，采用 §2.3 的 AG 解码器
 ```
 Decap(sk=(sk',pk',ξ), ct, salt):
   m' <- PKE.Dec(sk', ct)
@@ -100,67 +95,20 @@ D_{G_g^+}(ybar):
   6. f := left-Euclidean-divide (V2 ∘ f) by V2 ; reject if remainder != 0
   7. return m = coefficients of f (k elements of F_{q^m})
 ```
-The spec does **not** fix the inner Gabidulin decoder of step 5 (it only says "apply the
-decoding algorithm for G(g, n′, ε+k)"); this is a genuine specification gap.
+规范**未**明确第 5 步内部的 Gabidulin 解码器，仅说“应用 G(g, n′, ε+k) 的解码算法”；这是真实的规范空缺。
 
-Hashes (spec §1.2): `G = SHA3-512`, `K = SHAKE256`, expansion of ρ_H and of the error
-samplers by `shake256(·)`, `ID(·)` a deterministic entropy extraction from pk.
+哈希（规范 §1.2）：`G = SHA3-512`、`K = SHAKE256`，ρ_H 与误差采样器通过 `shake256(·)` 扩展，`ID(·)` 为从 pk 确定性提取熵。
 
-## Implementation vs specification
+## 实现与规范的对照
 
-Checked `src/BAG-Loong-128/` (full read) plus a parameter diff over all four instances
-(`src/<label>/src/loong_parameters.h`). Mapping: `loong_kem.c` = Algorithm 2,
-`loong_pke.c` = Algorithm 1 (`loong_pke.c:1017` calls the decoder), `augabidulin.c`
-= §2.3 steps 1–5, `gabidulin.c`/`qpoly.c` = the inner q-polynomial decoder and step 6,
-`parsing.c` = packing, `lib/rbc-<m>/` = F_{q^m} arithmetic.
+已完整阅读 `src/BAG-Loong-128/`，并对全部四个实例进行参数差异检查（`src/<label>/src/loong_parameters.h`）。对应关系：`loong_kem.c` 为算法 2，`loong_pke.c` 为算法 1（`loong_pke.c:1017` 调用解码器），`augabidulin.c` 为 §2.3 第 1–5 步，`gabidulin.c`/`qpoly.c` 为内部 q 多项式解码器与第 6 步，`parsing.c` 为打包，`lib/rbc-<m>/` 为 F_{q^m} 运算。
 
-- **Parameters agree.** Sampled n, m, n′, n₁, n₂, ε, k, A-matrices and security bits for
-  all four instances against Table 1: exact match (e.g. 128: n=42, m=47, n′=46, ε=33,
-  k=3, A_{X,Y}=[[5,4],[4,5]]; 512: n=104, m=97, n′=97, ε=73, k=6). The file also carries
-  `LOONG_PARAM_STATIC_ASSERT` lines re-asserting each value.
-- **Decoder matches §2.3.** `augabidulin_code_decode()` (`augabidulin.c:107-179`):
-  `recover_support_basis` on the last n₁n₂−n′ coordinates (step 2),
-  `qpoly_set_interpolate_zero` for V2 (step 3), `qpoly_evaluate` loop (step 4),
-  `gabidulin_code_init(..., k + tail_rank, n_prime)` then
-  `gabidulin_code_decode_with_annihilator` (step 5), and `qpoly_left_div` against the
-  annihilator with a zero-remainder check (step 6, `gabidulin.c:415-422`). Guard
-  `k + ε ≤ n′` is enforced at init.
-- **(a) Deviation — tail rank:** the code uses the *measured* tail rank rather than the
-  fixed ε of the spec, giving the inner code dimension k+tail_rank, and rejects when
-  `tail_rank > ε` (`augabidulin.c:30,145`). The specification uses ε as a minimum in the
-  failure analysis, not as a cap on the decoder input; see kem-03-5.
-- **(a) Deviation — symmetric primitives.** The spec names SHA3-512 / SHAKE256. The
-  implementation uses the NGCC `lib/api_pkc` primitives instead: `loong_hash.c:187`
-  `ID = sm3hash(256, ...)`, `loong_hash.c:196` `G = pseudohash(512, ...)`,
-  `loong_hash.c:162/211` `K` and every XOF expansion = `pseudoXOF(...)`. Inputs are
-  length-framed with a domain tag (`build_tagged_message`), which the spec does not
-  describe. Plausibly mandated by the competition API, but the spec was not updated.
-- **(a) Deviation — (k,θ) is not split.** Spec: `(k,θ) ← G(...)`, a 512-bit value split
-  into a pre-key and encryption coins. `loong_kem.h:6-7` sets
-  `LOONG_KEM_G_SECRET_BYTES = LOONG_KEM_THETA_BYTES = LOONG_G_BYTES = 64`, and
-  `loong_kem.c:148/159` passes the *same* 64 bytes as both θ (encryption seed) and k
-  (KDF secret). The two uses are separated only by the tags `BAG-Loong/PKE-enc/v1` and
-  `BAG-Loong/K/v1` (`loong_hash.c:12,15,225,258`).
-- **(b) Spec ambiguity — KDF binds ct′, not ct.** Algorithm 2 literally writes
-  `K(k',ct')` and `K(ξ,ct')`; `loong_kem.c:241` follows it (`ct_prime` in both branches).
-  Consequence: the rejection key is bound to the re-encryption, not to the received
-  ciphertext, and `salt` never enters K. This is the spec's own wording, but it is not
-  the standard SFO binding.
-- **Size mismatch:** every instance's ciphertext is spec+16 (the salt); see table above.
-  pk matches exactly (2λ/8 seed + ⌈n·n₁·m/8⌉); sk = 2λ/8 + |X| + |pk| + 64 (ξ), which is
-  self-consistent but never stated in the spec.
-- **Spec-internal inconsistency:** Table 2 gives f(X) = X¹⁰⁴+X⁴+X³+X+1 for BAG-Loong-512,
-  but that instance has m = 97; the implementation uses degree 97
-  (`LOONG_FIELD_POLY_DEGREE 97`, with an explicit `LOONG_FIELD_POLY_NEEDS_ERRATUM 0`
-  assert). Table 2's 512 row appears to be an erratum (n = 104 substituted for m = 97).
-  Also §1.3 writes S := H·X + Y while §2.2 eq.(1) writes (I H)(Y;X)ᵀ = S.
-- **Not verified / caveats:** the support sampler `sample_support_pair_logical`
-  (`loong_pke.c:350-418`) discards its XOF reader and fills the supports from the fixed
-  pool 1, β, β², … (kem-03-3); only the matrix coefficients come from the seed. The
-  position-rejection logic was not traced line by line, and the DFR formula of §1.2
-  was not recomputed. The decode path is **not constant time**: `recover_support_basis`
-  branches per coordinate, `augabidulin.c` and `gabidulin.c` return
-  `LOONG_ERR_CRYPTO_REJECT` early on secret-dependent conditions, and
-  `loong_kem.c:219-221` branches on `dec_status`. Only the final compare/select
-  (`loong_ct_equal`/`loong_ct_select`) is constant time. This matches the
-  `KEM-CONSTANT-TIME-REJECT-SELECT` item left `not_tested` in `security_findings.md`.
+- **参数一致。** 对照表 1 抽查全部四个实例的 n、m、n′、n₁、n₂、ε、k、A 矩阵及安全比特数，完全一致（例如 128：n=42、m=47、n′=46、ε=33、k=3、A_{X,Y}=[[5,4],[4,5]]；512：n=104、m=97、n′=97、ε=73、k=6）。文件还包含再次断言各数值的 `LOONG_PARAM_STATIC_ASSERT` 行。
+- **解码器符合 §2.3。** `augabidulin_code_decode()`（`augabidulin.c:107-179`）：对最后 n₁n₂−n′ 个坐标执行 `recover_support_basis`（第 2 步），对 V2 执行 `qpoly_set_interpolate_zero`（第 3 步），执行 `qpoly_evaluate` 循环（第 4 步），随后调用 `gabidulin_code_init(..., k + tail_rank, n_prime)` 和 `gabidulin_code_decode_with_annihilator`（第 5 步），最后针对零化多项式执行 `qpoly_left_div` 并检查余数为零（第 6 步，`gabidulin.c:415-422`）。初始化时强制检查 `k + ε ≤ n′`。
+- **(a) 偏差：尾部秩。** 代码使用*实测*尾部秩，而非规范固定的 ε，内部码维度为 k+tail_rank，并在 `tail_rank > ε` 时拒绝（`augabidulin.c:30,145`）。规范在失败分析中把 ε 作为下限，而非解码器输入的上限；见 kem-03-5。
+- **(a) 偏差：对称原语。** 规范指定 SHA3-512 / SHAKE256。实现改用 NGCC `lib/api_pkc` 原语：`loong_hash.c:187` 的 `ID = sm3hash(256, ...)`、`loong_hash.c:196` 的 `G = pseudohash(512, ...)`、`loong_hash.c:162/211` 的 `K` 及所有 XOF 扩展均为 `pseudoXOF(...)`。输入使用域标签和长度分帧（`build_tagged_message`），规范未描述。可能是竞赛 API 的要求，但规范未更新。
+- **(a) 偏差：(k,θ) 未拆分。** 规范中的 `(k,θ) ← G(...)` 将一个 512 比特值拆成预密钥和加密随机币。`loong_kem.h:6-7` 设置 `LOONG_KEM_G_SECRET_BYTES = LOONG_KEM_THETA_BYTES = LOONG_G_BYTES = 64`，而 `loong_kem.c:148/159` 将*相同*的 64 字节同时作为 θ（加密种子）和 k（KDF 秘密）传入。两种用途仅由标签 `BAG-Loong/PKE-enc/v1` 和 `BAG-Loong/K/v1` 分离（`loong_hash.c:12,15,225,258`）。
+- **(b) 规范歧义：KDF 绑定 ct′ 而非 ct。** 算法 2 原文写为 `K(k',ct')` 和 `K(ξ,ct')`；`loong_kem.c:241` 遵循这一表述（两个分支均使用 `ct_prime`）。后果：拒绝密钥绑定的是重新加密结果，而非收到的密文，且 `salt` 从未进入 K。这是规范自身的表述，但不是标准 SFO 绑定方式。
+- **尺寸差异：** 每个实例的密文均为规范尺寸 +16（盐）；见上表。pk 完全一致（2λ/8 种子 + ⌈n·n₁·m/8⌉）；sk = 2λ/8 + |X| + |pk| + 64（ξ），内部自洽，但规范从未说明。
+- **规范内部不一致：** 表 2 为 BAG-Loong-512 给出 f(X) = X¹⁰⁴+X⁴+X³+X+1，但该实例的 m = 97；实现使用 97 次多项式（`LOONG_FIELD_POLY_DEGREE 97`，并显式断言 `LOONG_FIELD_POLY_NEEDS_ERRATUM 0`）。表 2 的 512 行似乎需要勘误（用 n = 104 替代了 m = 97）。此外，§1.3 写为 S := H·X + Y，而 §2.2 公式 (1) 写为 (I H)(Y;X)ᵀ = S。
+- **未验证 / 注意事项：** 支撑采样器 `sample_support_pair_logical`（`loong_pke.c:350-418`）丢弃其 XOF 读取器，并从固定池 1、β、β²、… 填充支撑（kem-03-3）；只有矩阵系数来自种子。未逐行追踪位置拒绝逻辑，也未重算 §1.2 的解密失败率公式。解码路径**不是常数时间**：`recover_support_basis` 按坐标分支，`augabidulin.c` 和 `gabidulin.c` 在依赖秘密的条件下提前返回 `LOONG_ERR_CRYPTO_REJECT`，`loong_kem.c:219-221` 按 `dec_status` 分支。仅最终比较 / 选择（`loong_ct_equal`/`loong_ct_select`）为常数时间。这与 `security_findings.md` 中仍标为 `not_tested` 的 `KEM-CONSTANT-TIME-REJECT-SELECT` 项一致。

@@ -1,6 +1,8 @@
 # 参考实现性能
 
-本目录对应 [vendor/ngcc](../../vendor/ngcc/) 的参考源码，表格按实测目标分开。每张表覆盖全部 119 个候选，使用 `Reference_Implementation / reference`。
+[English](README-en.md)
+
+本目录对应 [vendor/ngcc](../../vendor/ngcc) 的参考源码，表格按实测目标分开。每张表覆盖全部 119 个候选，使用 `Reference_Implementation / reference`。
 
 | 测量目标 | 实测环境 | 结果 |
 |---|---|---|

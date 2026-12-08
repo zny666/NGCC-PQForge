@@ -1,15 +1,18 @@
-# Sigurd (sign-24) optimization evidence
+# sign-24 aarch64 adopted implementation
 
-[中文](README.md) · [Adopted CSV](../../comparison.csv) · [Source configuration](../../../../vendor/ngcc-opt-aarch64/sign-24/implementation.json)
+[中文](README.md)
 
-All parameter sets use AArch64 SM3 kernels in auxiliary hashing and random-number generation, with FEAT_SHA3 required by the configuration. Sigurd-512 additionally uses NEON carryless multiplication for polynomial convolution, accumulates unreduced GF(2^16) products and reduces once after accumulation. Vectorized Reed–Solomon encoding and public-state construction reduce scalar loops and repeated field reductions. The Sigurd-512 recipe adds `sig_core.c` and `rsencode.c`; these use shared `glue/gf16_neon.h`. Sigurd-128 and Sigurd-256 retain their published sources and override recipes.
+The adopted parameter coverage and source recipes are defined by [implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-24/implementation.json). The [final performance CSV](../../comparison.csv) contains operation means, distributions, and measured sample counts. See the [platform notes](../../README-en.md) for measurement conditions and validation scope.
 
-| Parameter | End-to-end mean speedup | Median speedup | Samples per side |
+## Adopted parameters, source recipes and results
+
+| Parameter | Source recipe |
+| --- | --- |
+| Sigurd-128 | [glue/Sigurd-128/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-24/glue/Sigurd-128/auxfunc.c)<br>[glue/Sigurd-128/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-24/glue/Sigurd-128/drng.c) |
+| Sigurd-256 | [glue/Sigurd-256/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-24/glue/Sigurd-256/auxfunc.c)<br>[glue/Sigurd-256/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-24/glue/Sigurd-256/drng.c) |
+| Sigurd-512 | [glue/Sigurd-512/auxfunc.c](../../../../vendor/ngcc-opt-aarch64/sign-24/glue/Sigurd-512/auxfunc.c)<br>[glue/Sigurd-512/drng.c](../../../../vendor/ngcc-opt-aarch64/sign-24/glue/Sigurd-512/drng.c)<br>[glue/Sigurd-512/sig_core.c](../../../../vendor/ngcc-opt-aarch64/sign-24/glue/Sigurd-512/sig_core.c)<br>[glue/Sigurd-512/rsencode.c](../../../../vendor/ngcc-opt-aarch64/sign-24/glue/Sigurd-512/rsencode.c) |
+| Parameter | End-to-end mean speedup | Median speedup | Samples per side数 |
 | --- | ---: | ---: | ---: |
 | Sigurd-512 | 1.073× | 1.053× | 9 |
 
-Ratios compare the retained change against the frozen AArch64 implementation adopted at task start. Each end-to-end sample sums keygen, sign and verify. Each side has three batches of three samples with alternating batch order, 56-byte messages and one API thread on Apple M4 Pro/macOS. Ratios use wall time. The CSV directly contains adopted operation statistics in µs; estimated cycles use an assumed 4.5 GHz.
-
-Native checks compare 256 deferred-convolution cases against scalar finite-field multiplication. Directed comparisons cover 35 Reed–Solomon lane/length combinations and three public-state constructions with byte-for-byte output checks. The isolated publication build repeats directed comparisons and checks complete API deterministic public outputs against the measured optimized module.
-
-External cache root: `/Users/bytedance/Library/Caches/pqforge-arm-optimization/deep-batch-20261207/`. Measurement: `sigurd/deferred-v1/confirmation9/Sigurd-512/receipt.json`. Native checks: `native/sigurd.json`. Publication build/comparisons: `sigurd/publish/build/sign-24.build.json` and `sigurd/publish/directed-diff.json`. Source binding/API checks: `publish-source-bindings.json` and `publish-verification.json`. Combined evidence stays below 100,000 bytes; raw samples and build receipts remain in the external cache.
+Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.

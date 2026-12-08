@@ -1,57 +1,43 @@
-# hash-22 Pavelor — algorithm summary
+# hash-22 Pavelor — 算法概述
 
-Pavelor is a classical sponge hash family built on **Paff**, a 24-round,
-2560-bit permutation whose round function is twenty parallel *AES round
-transformations without round-key XOR* wired together by two fixed index
-permutations `p1`, `p2` (an AESENC-based "wide-trail over subblocks" design in
-the Haraka / AESQ / Simpira family). Security rests on the hermetic-sponge
-argument: generic capacity bound plus absence of structural attacks on the
-full-round Paff.
+[English](pseudocode-en.md)
 
-Specification: `hash-22-spec.pdf` (49 pages), §1.2 (mode), §1.3 (permutation),
-§2.5.2 (final parameters), §3.1 (claims).
+Pavelor 是基于 **Paff** 的经典海绵哈希族。Paff 是 24 轮、2560 位置换，轮函数由二十个并行的*不执行轮密钥异或的 AES 轮变换*通过两个固定索引置换 `p1`、`p2` 连接而成（属于 Haraka / AESQ / Simpira 系列中基于 AESENC 的“子块广义轨迹”设计）。安全性依赖封闭海绵论证：通用容量界，加上全轮 Paff 不存在结构攻击的假设。
 
-## Parameters
+规范：`hash-22-spec.pdf`（49 页），§1.2（模式）、§1.3（置换）、§2.5.2（最终参数）、§3.1（声明）。
 
-| parameter | Pavelor-512 | Pavelor-768 | Pavelor-1024 | meaning |
+## 参数
+
+| 参数 | Pavelor-512 | Pavelor-768 | Pavelor-1024 | 含义 |
 |---|---|---|---|---|
-| state width b | 2560 | 2560 | 2560 | bits = 20 subblocks × 128 bits |
-| rate r | 1536 | 1024 | 512 | bits XORed/read per permutation call |
-| capacity c | 1024 | 1536 | 2048 | b − r, always c = 2h |
-| digest h | 512 | 768 | 1024 | bits |
-| rounds | 24 | 24 | 24 | `Paff = ρ23 ∘ … ∘ ρ0`, §1.3 |
-| AES rounds / permutation | 24 × 19 = 456 | idem | idem | one `A()` per non-constant subblock |
-| absorb calls | ⌈(|M|+2)/r⌉ | idem | idem | one Paff per r-bit block |
-| squeeze calls | 1 | 1 | 2 | ⌈h/r⌉ |
-| IV | ⟨r⟩₁₂₈‖⟨c⟩₁₂₈‖⟨b⟩₁₂₈‖⟨h⟩₁₂₈‖0…0 | idem | idem | §1.2.2 |
-| collision (classical) | 2²⁵⁶ | 2³⁸⁴ | 2⁵¹² | spec Table 5 |
-| preimage (classical) | 2⁵¹² | 2⁷⁶⁸ | 2¹⁰²⁴ | spec Table 5 |
-| 2nd-preimage (classical) | 2⁵¹² | 2⁷⁶⁸ | 2¹⁰²⁴ | spec Table 5 |
-| collision (quantum) | 2⁵¹²ᐟ³ | 2²⁵⁶ | 2¹⁰²⁴ᐟ³ | spec Table 6 |
-| preimage / 2nd-preimage (quantum) | 2²⁵⁶ | 2³⁸⁴ | 2⁵¹² | spec Table 6 |
+| 状态宽度 b | 2560 | 2560 | 2560 | 位 = 20 子块 × 128 位 |
+| 速率 r | 1536 | 1024 | 512 | 每次置换调用异或/读取的位数 |
+| 容量 c | 1024 | 1536 | 2048 | b − r，始终 c = 2h |
+| 摘要 h | 512 | 768 | 1024 | 位 |
+| 轮数 | 24 | 24 | 24 | `Paff = ρ23 ∘ … ∘ ρ0`，§1.3 |
+| 每次置换的 AES 轮数 | 24 × 19 = 456 | 同左 | 同左 | 每个非恒定子块一次 `A()` |
+| 吸收调用数 | ⌈(|M|+2)/r⌉ | 同左 | 同左 | 每个 r 位块调用一次 Paff |
+| 挤出调用数 | 1 | 1 | 2 | ⌈h/r⌉ |
+| IV | ⟨r⟩₁₂₈‖⟨c⟩₁₂₈‖⟨b⟩₁₂₈‖⟨h⟩₁₂₈‖0…0 | 同左 | 同左 | §1.2.2 |
+| 碰撞（经典） | 2²⁵⁶ | 2³⁸⁴ | 2⁵¹² | 规范表 5 |
+| 原像（经典） | 2⁵¹² | 2⁷⁶⁸ | 2¹⁰²⁴ | 规范表 5 |
+| 第二原像（经典） | 2⁵¹² | 2⁷⁶⁸ | 2¹⁰²⁴ | 规范表 5 |
+| 碰撞（量子） | 2⁵¹²ᐟ³ | 2²⁵⁶ | 2¹⁰²⁴ᐟ³ | 规范表 6 |
+| 原像 / 第二原像（量子） | 2²⁵⁶ | 2³⁸⁴ | 2⁵¹² | 规范表 6 |
 
-Sizes (bytes), specification vs the built reference library:
+大小（字节）：规范与构建后的参考库对比：
 
-| instance | digest spec | digest impl (OBSERVED) | match |
+| 实例 | 规范摘要 | 实现摘要（OBSERVED） | 是否一致 |
 |---|---|---|---|
-| Pavelor-512 | 64 | digest_bits=512, digest_bytes=64 | yes |
-| Pavelor-768 | 96 | digest_bits=768, digest_bytes=96 | yes |
-| Pavelor-1024 | 128 | digest_bits=1024, digest_bytes=128 | yes |
+| Pavelor-512 | 64 | digest_bits=512, digest_bytes=64 | 是 |
+| Pavelor-768 | 96 | digest_bits=768, digest_bytes=96 | 是 |
+| Pavelor-1024 | 128 | digest_bits=1024, digest_bytes=128 | 是 |
 
-Round-count / structure detail (relevant to rebound and differential
-cryptanalysis): every round applies **19** independent AES `A` transformations
-(one per subblock except the constant-injection slot), so the full permutation
-costs 456 AES rounds. The spec's MILP bounds (Table 7) give ≥125 differentially
-and >86 linearly active S-boxes at **7** rounds, already past 2⁻⁵¹² for a single
-characteristic; the design target derived from diffusion analysis was
-`Dsub = 6`, `Dbyte = 7`, and the §2.5 cost model uses `Rsec = 2·Dsub = 12`.
-Shipping 24 rounds is therefore **2× the spec's own security-round target**, i.e.
-a large declared margin; the MITM (§3.3.2) and rebound (§3.3.3) analyses reach
-at most 7–11 rounds.
+轮数与结构细节（涉及反弹和差分密码分析）：每轮施加 **19** 个独立的 AES `A` 变换（除常量注入槽外，每个子块一个），所以完整置换耗费 456 个 AES 轮。规范 MILP 界（表 7）在 **7** 轮时给出差分活跃 S 盒 ≥125 个、线性活跃 S 盒 >86 个，单条特征概率已低于 2⁻⁵¹²；扩散分析推导的设计目标为 `Dsub = 6`、`Dbyte = 7`，§2.5 成本模型采用 `Rsec = 2·Dsub = 12`。提交的 24 轮因此是**规范自身安全轮数目标的 2 倍**，声明余量较大；MITM（§3.3.2）和反弹（§3.3.3）分析最多达到 7–11 轮。
 
-## Pseudocode
+## 伪代码
 
-### Pavelor-h(M) (Algorithm 1)
+### Pavelor-h(M)（算法 1）
 ```
 M* <- Pad(M, r)
 S  <- InitState(h)
@@ -60,27 +46,23 @@ H  <- Squeeze(S, h, r)
 return H
 ```
 
-### Pad — Algorithm 2 (§1.2.1)
+### Pad — 算法 2（§1.2.1）
 ```
 Pad(M, r):
     M1 = M || 1
     k  = (r - 1 - (|M1| mod r)) mod r
     return M1 || 0^k || 1          # i.e.  M || 1 || 0^k || 1   ("10*1")
 ```
-Both the leading and the trailing 1 are mandatory, so `|M*|` is always a
-positive multiple of r and the rule is injective (this is the length-extension
-argument of §3.3.1 combined with c = 2h).
+开头与末尾的 1 都是必需的，因此 `|M*|` 始终为 r 的正整数倍，规则为单射（这是 §3.3.1 的长度扩展论证结合 c = 2h）。
 
-### InitState — Algorithm 3 (§1.2.2)
+### InitState — 算法 3（§1.2.2）
 ```
 S_j <- IV_{h,j},  0 <= j < 20
 IV_h = <r>_128 || <c>_128 || <b>_128 || <h>_128 || 0^128 || ... || 0^128
 ```
-This is the **domain separation between digest lengths**: r, c and h all enter
-the initial state, so Pavelor-512/768/1024 are provably distinct functions even
-though they share Paff.
+这是**摘要长度间的域分离**：r、c、h 均进入初始状态，因此 Pavelor-512/768/1024 即使共用 Paff，也可证明是不同函数。
 
-### Absorb — Algorithm 4 (§1.2.3)
+### Absorb — 算法 4（§1.2.3）
 ```
 split M* into l blocks M^(0..l-1) of r bits
 for i = 0 .. l-1:
@@ -88,7 +70,7 @@ for i = 0 .. l-1:
     S      <- Paff(S)
 ```
 
-### Squeeze — Algorithm 5 (§1.2.4), variable digest length
+### Squeeze — 算法 5（§1.2.4），可变摘要长度
 ```
 H = eps
 while |H| < h:
@@ -97,11 +79,9 @@ while |H| < h:
     S <- Paff(S)
 return floor(H)_h
 ```
-Only h ∈ {512, 768, 1024} is defined; there is no XOF/arbitrary-length mode.
-For h ≤ r (512 and 768) one squeeze block suffices; Pavelor-1024 (r = 512)
-needs two, with one extra Paff between them.
+仅定义 h ∈ {512, 768, 1024}，没有 XOF/任意长度模式。h ≤ r（512 和 768）时一个挤出块即可；Pavelor-1024（r = 512）需要两块，块间额外调用一次 Paff。
 
-### Paff — Algorithm 6 (§1.3), 24 rounds
+### Paff — 算法 6（§1.3），24 轮
 ```
 A(X)            = MixColumns(ShiftRows(SubBytes(X)))      # AES round, no key XOR
 AESENC(X, Y)    = A(X) XOR Y
@@ -120,74 +100,27 @@ for i = 0 .. 23:
     #   S_{i+1,7} = RC_i XOR S_{i,8}
 return S_24
 ```
-`RC_0..RC_23` are 128-bit words from the fractional part of π (spec Table 3,
-starting 0x243f6a8885a308d313198a2e03707344; RC7 and RC22 deviate from π, see below).
+`RC_0..RC_23` 为来自 π 小数部分的 128 位字（规范表 3，从 0x243f6a8885a308d313198a2e03707344 开始；RC7 和 RC22 偏离 π，见下文）。
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: `src/Pavelor-{512,768,1024}/CryptHash_AlgorithmInstance.c` — the three
-files are **byte-identical** (md5 `7326775e…`); only `DIGEST_BIT_LENGTH` in the
-`.h` differs. `drng.c` is the unmodified official DRNG, unused by the hash. All
-3 instances PASS KAT (RESULTS.md).
+已检查：`src/Pavelor-{512,768,1024}/CryptHash_AlgorithmInstance.c`，三个文件**逐字节相同**（md5 `7326775e…`），仅 `.h` 中的 `DIGEST_BIT_LENGTH` 不同。`drng.c` 是未修改的官方 DRNG，哈希不使用它。全部 3 个实例通过 KAT（RESULTS.md）。
 
-Verified item by item:
+逐项验证：
 
-- **Round count is 24**, `for (int round = 0; round < 24; round++)` in `paff()`
-  (line 110) — matches §1.3 exactly. No reduced-round shortcut.
-- **All 20 round-function lines** of `paff()` (lines 112–132) were checked
-  against Algorithm 6 one at a time, and against the `p1`/`p2` tables of §2.5.2:
-  every (source, XOR-source) pair agrees, including the constant slot
-  `next[7] = RC[round] XOR s[8]`.
-- **Round constants**: `RC[0]` and `RC[23]` (and spot checks at 6, 10, 15)
-  reproduce spec Table 3 byte for byte. 22 of the 24 equal consecutive 128-bit
-  pieces of frac(π); RC7 and RC22 are the π pieces `0x0801f2e2…4e69` and
-  `0x0f6d6ff3…2004` shifted by one hex digit (b). The code follows Table 3.
-- **AES round**: `aes_round_no_key()` is SubBytes (standard AES S-box table,
-  verified against the FIPS-197 values), ShiftRows in the column-major byte
-  layout, then MixColumns via the standard `a ^ x ^ xtime(a_i ^ a_{i+1})`
-  identity. `aesenc()` XORs the second operand afterwards = `AESENC(X,Y)` ✓.
-- **Rate/capacity**: `init_state()` sets r = 1536/1024/512 for h = 512/768/1024
-  and c = 2560 − r, matching Table 1; c = 2h holds for all three.
-- **IV**: `put_u128_low16()` writes ⟨x⟩₁₂₈ big-endian into subblocks 0..3 as
-  r, c, b=2560, h, rest zero — reproduces spec Table 2 (e.g. Pavelor-512 gives
-  0x600, 0x400, 0xA00, 0x200 ✓).
-- **Padding**: `absorb_padded()` implements `M‖1‖0^k‖1` incrementally. I checked
-  all three boundary cases against Algorithm 2: `rem = 0` (incl. the empty
-  message) → final block `1‖0^{r-2}‖1`; `rem = r-2` → `M‖1‖1`; `rem = r-1` →
-  the block is closed with the first 1 and an **extra** all-but-last-bit-zero
-  block `0^{r-1}‖1` is absorbed. All agree with the spec. The file also ships a
-  straight-line `absorb_padded_reference()` and a `PavelorBackToBackSelfTest()`
-  that cross-checks the two over 27 (length, h) cases — dead code in the built
-  library, but useful evidence the authors checked this themselves.
-- **Squeeze**: `squeeze_digest()` permutes *between* output blocks and not
-  before the first or after the last, matching Algorithm 5 (the `if (written <
-  out_bytes) paff(state);` guard). Only Pavelor-1024 takes the second iteration.
+- **轮数为 24**，`paff()` 第 110 行为 `for (int round = 0; round < 24; round++)`，与 §1.3 完全一致，没有减轮捷径。
+- 将 `paff()` 的**全部 20 行轮函数代码**（第 112–132 行）逐一与算法 6 及 §2.5.2 的 `p1`/`p2` 表核对；每个（来源、异或来源）对均一致，包括常量槽 `next[7] = RC[round] XOR s[8]`。
+- **轮常量：** `RC[0]` 和 `RC[23]`（以及在 6、10、15 处的抽查）逐字节复现规范表 3。24 个常量中 22 个等于 frac(π) 的连续 128 位片段；RC7 和 RC22 分别是 π 片段 `0x0801f2e2…4e69` 和 `0x0f6d6ff3…2004` 移位一个十六进制数字的结果 (b)。代码遵循表 3。
+- **AES 轮：** `aes_round_no_key()` 依次执行 SubBytes（标准 AES S 盒表，已与 FIPS-197 值核对）、列优先字节布局中的 ShiftRows，以及通过标准恒等式 `a ^ x ^ xtime(a_i ^ a_{i+1})` 实现的 MixColumns。`aesenc()` 随后异或第二操作数，即 `AESENC(X,Y)`，核对通过。
+- **速率与容量：** `init_state()` 对 h = 512/768/1024 设置 r = 1536/1024/512，c = 2560 − r，符合表 1；三个实例均满足 c = 2h。
+- **IV：** `put_u128_low16()` 将 ⟨x⟩₁₂₈ 按大端序写入子块 0..3，分别为 r、c、b=2560、h，其余为零；复现规范表 2（例如 Pavelor-512 得到 0x600、0x400、0xA00、0x200，核对通过）。
+- **填充：** `absorb_padded()` 增量实现 `M‖1‖0^k‖1`。我与算法 2 核对了三种边界：`rem = 0`（含空消息）→ 末块 `1‖0^{r-2}‖1`；`rem = r-2` → `M‖1‖1`；`rem = r-1` → 第一位 1 封闭当前块，再吸收一个**额外**的除末位外全零块 `0^{r-1}‖1`。全部符合规范。文件还包含直接实现 `absorb_padded_reference()` 和 `PavelorBackToBackSelfTest()`，在 27 个（长度、h）情形中交叉检查两种实现；构建库中这部分为死代码，但可作为作者自行检查过的证据。
+- **挤出：** `squeeze_digest()` 在输出块*之间*执行置换，不在首块前或末块后执行，符合算法 5（条件为 `if (written <
+  out_bytes) paff(state);`）。仅 Pavelor-1024 执行第二次迭代。
 
-Discrepancies and notes:
+差异与备注：
 
-- **(b) Apparent spec inconsistency, resolved — worth stating because it reads
-  like a defect.** §1.3 / Algorithm 6 put the round-constant injection at
-  *output* subblock `j = 7`, while §2.5.2 gives `ΓR` with its single zero at
-  *index 11*. These are consistent only once one notices that `ΓR` is indexed by
-  the **input** subblock and `p1(7) = 11`; i.e. the masked intermediate word
-  `T_11 = RC_i` is routed to output 7 by `p1`. The spec never says which
-  indexing `ΓR` uses. The implementation follows §1.3 (`next[7] = RC ^ s[8]`),
-  which is the correct reading. No deviation, but the spec should state it.
-- **(a) Minor API deviation: the instance's declared digest length is not
-  enforced.** `CryptHash()` (line 290) checks only `digest_len_bits % 8 == 0`
-  and that `init_state()` recognises the length; it never compares against
-  `DIGEST_BIT_LENGTH`. Because the three `.c` files are identical, calling the
-  *Pavelor-512* shared library with `digest_len_bits = 1024` silently returns a
-  full Pavelor-1024 digest. This does not affect KAT conformance (the driver
-  passes `DIGEST_BIT_LENGTH`) and is not a cryptographic weakness — the IV
-  domain-separates the three — but it is a deviation from the one-instance-
-  per-library convention that the other candidates in this batch enforce.
-- **No round-count, padding, capacity/rate or domain-separation deviation was
-  found.** The 24 rounds, the `10*1` padding, the (r, c) pairs of Table 1 and the
-  ⟨r,c,b,h⟩ IV are all implemented as specified.
-- **Coverage:** no independent differential/rebound analysis of Paff was
-  performed here; the spec's own Table 7 bounds (≤7 rounds) and the §3.3.3
-  rebound discussion were read but not re-derived. Because the round function is
-  literally 19 AES rounds per round, rebound/super-S-box techniques apply
-  directly and the 24-round claim depends on the (unverified here) claim that
-  cross-subblock diffusion needs `Dsub = 6` rounds.
+- **(b) 看似存在的规范不一致已澄清，因其读来像缺陷，值得说明。** §1.3 / 算法 6 在*输出*子块 `j = 7` 注入轮常量，§2.5.2 给出的 `ΓR` 却在*索引 11* 处有唯一零值。只有注意到 `ΓR` 按**输入**子块索引、且 `p1(7) = 11` 时才可看出一致：被掩蔽的中间字 `T_11 = RC_i` 经 `p1` 路由到输出 7。规范从未说明 `ΓR` 的索引方式。实现遵循 §1.3（`next[7] = RC ^ s[8]`），这是正确解释。没有偏差，但规范应明确说明。
+- **(a) 轻微 API 偏差：未强制实例声明的摘要长度。** `CryptHash()` 第 290 行仅检查 `digest_len_bits % 8 == 0` 及 `init_state()` 是否识别长度，从不与 `DIGEST_BIT_LENGTH` 比较。三个 `.c` 文件相同，因此以 `digest_len_bits = 1024` 调用 *Pavelor-512* 共享库会悄然返回完整 Pavelor-1024 摘要。这不影响 KAT 一致性（驱动传入 `DIGEST_BIT_LENGTH`），也不是密码学弱点（IV 对三者进行域分离），但偏离本批其他候选执行的每库一个实例约定。
+- **未发现轮数、填充、容量/速率或域分离偏差。** 24 轮、`10*1` 填充、表 1 的 (r, c) 对，以及 ⟨r,c,b,h⟩ IV 均按规范实现。
+- **覆盖范围：** 此处未独立执行 Paff 的差分/反弹分析；已阅读规范表 7 的界（≤7 轮）及 §3.3.3 的反弹讨论，但未重新推导。轮函数确实每轮包含 19 个 AES 轮，因此反弹/超级 S 盒技术可直接适用，24 轮声明依赖跨子块扩散需要 `Dsub = 6` 轮的声明（此处未验证）。

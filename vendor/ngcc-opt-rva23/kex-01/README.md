@@ -1,5 +1,7 @@
 # kex-01 ADKEX — RVA23（K3 实测）RVV 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。与 DKEM 同源 Ding NTT + NGCC SM3。
 
 ## 内核

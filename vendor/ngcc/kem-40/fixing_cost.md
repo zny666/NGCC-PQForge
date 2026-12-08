@@ -1,24 +1,28 @@
-No: passing the whole 512-bit encryption seed to the generator in YuanYang.KEM-2048 is a one-argument code change that alters no size and no hash or sampling count.
+# YuanYang.KEM 修复成本评估
 
-Impact: none
-Scope: Single line (small), code
-Assessed: 2026-11-24
+[English](fixing_cost-en.md)
 
-## Attacks considered
+将 YuanYang.KEM-2048 的完整 512 位加密种子传入生成器只需改变一个代码参数，不改变任何尺寸、哈希次数或采样次数。
 
-- kem-40-5: Truncated encryption seed permits a 2^440 challenge-key distinguisher at the 512-bit level (Implementation, Confirmed)
+影响：无
+范围：单行（小），代码
+评估日期：2026-11-24
 
-## Remediation
+## 考虑的攻击
 
-- **kem-40-5.** The root cause is the length argument in `yy_encrypt`: it hands `min(1 + YY_SEC/8, SEEDLEN)` = 55 of the 65 seed bytes to `init_random_number`, although Algorithm 3 gives Encrypt a seed `ρ` of λ = 512 bits. The costed repair is to pass all 65 bytes, the 64-byte seed and its domain byte. The generator's instantiate routine takes an input of any length and hashes all of it, so nothing else has to change, and the specification is sound on the seed width and stays as it is. This is the cheapest credible repair because it restores the specified seed in the one affected set and leaves the scheme, its parameters and its encodings alone; the 512 and 1024 sets pass 17 and 33 bytes and are not truncated. Scope: Single line, code: one argument in the reference `kem.c`, and in the optimized copy, which is byte-identical. Impact: none. The seed is a secret intermediate value, so the public key and the ciphertext are unchanged. The seed derivation hashes 60 bytes before the repair and 70 after it, two SM3 compression calls per digest in both cases, and the generator then returns the same number of bytes, so encapsulation and the re-encryption in decapsulation do the same work. Key generation does not use this path. The message, the blinding string `msg′` and the shared key are 512 bits each in the code, so no plaintext width has to grow. The generator is the contest's ICCS SM3 DRBG (`drng.c`, `init_random_number` and `get_random_number`), not an expander of the scheme's own: Algorithm 3 draws `msg′`, `s` and `e` from `ρ` without naming one. By the standing NGCC convention that DRBG is a placeholder for a perfect DRBG: its 55-byte (440-bit) working state (`drng.h:15`) is not a weakness, while seeding it with less input than the level is. The finding places the truncation at this caller, and that seeding is what the repair changes; the generator's state is not costed. Using the external RBG as the deterministic encryption generator at all is kem-40-3 (Low) and is not costed here. The report records no proposed fix. Nothing was built or run.
+- kem-40-5：截断的加密种子在 512 位等级允许成本为 2^440 的挑战密钥区分器（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 4 (physical p. 20) gives a public key of 3328 bytes and a ciphertext of 2880 bytes for YuanYang.KEM-2048. Neither carries the seed.
-- Specification steps: Algorithm 3 input `ρ ∈ {0,1}^λ` and lines 1 and 3, which draw `msg′`, `s` and `e` from `ρ` (physical p. 10); λ = d/4 = 512 (physical p. 9); Algorithm 8 line 2 derives `(K, ρ)` (physical p. 12).
-- Source, `Implementations/Reference_Implementation/yuanyang-2048`: the capped call at `kem.c:111`, with `YY_SEC` = `YUANYANG_D/4` at `kem.c:32` and `SEEDLEN` = 55 at `drng.h:15`; the 65-byte seed is `tmphash + YY_SEC/8` at `kem.c:165`. The instantiate routine copies `nonce_len_bytes` bytes and hashes them in `SM3_df` (`drng.c:244–252`, `drng.c:200–235`).
-- Count, seeding: `SM3_df` computes two digests over 1 + 4 + L bytes. For L = 55 that is 60 bytes and for L = 65 it is 70 bytes; with SM3's 9 bytes of minimum padding both fill two 64-byte blocks, so 4 compression calls before and after.
-- Count, expansion: the generator returns 64 bytes for `msg′` (`kem.c:119`) and, through the buffered `prng`, one byte per coefficient of `s` and `e` (`kem.c:80–95`), 2·2048 bytes, whatever the seed length.
-- Widths: `msg` is `YY_SEC/8` = 64 bytes (`kem.c:157–158`), `msg′` is `YY_SEC` = 512 bits (`kem.c:119`), and the shared key is 64 bytes (`kem.c:169–170`).
-- Generator: `drng.c` and `drng.h` carry the ICCS header and are the contest's DRBG. Its state is `V[SEEDLEN]` at `drng.h:24`; output block i is SM3 of the 55-byte value `V + i` (`drng.c:276–300`). The convention above sets this state aside; what remains is the caller's cap of the seed length at `SEEDLEN` (`kem.c:111`).
-- Controls: `1 + YY_SEC/8` is 17 and 33 for the 512 and 1024 sets (`kem.c:111` in each tree), below the cap.
+- **kem-40-5。** 根因是 `yy_encrypt` 的长度参数：它将 65 个种子字节中的 `min(1 + YY_SEC/8, SEEDLEN)` = 55 个传给 `init_random_number`，尽管算法 3 给 Encrypt 的种子 `ρ` 为 λ = 512 位。估算修复传入全部 65 字节，即 64 字节种子与其域字节。生成器实例化例程接受任意长度并全部哈希，因此其他部分无需改变；规范的种子宽度正确，保持不变。这是成本最低的可信修复，因为它恢复唯一受影响参数组的规定种子，并保留方案、参数和编码；512、1024 参数组分别传入 17、33 字节，没有截断。范围：单行，代码，修改参考 `kem.c` 和字节相同的优化副本中的一个参数。影响：无。种子为秘密中间值，所以公钥、密文不变。播种派生修复前哈希 60 字节，之后 70 字节，两种情况每个摘要均调用两次 SM3 压缩，随后生成器返回相同字节数，因此封装与解封装中的重加密工作量相同。密钥生成不使用此路径。代码中消息、盲化串 `msg′` 和共享密钥各为 512 位，因此无需扩大明文宽度。生成器为竞赛 ICCS SM3 DRBG（`drng.c`、`init_random_number`、`get_random_number`），并非方案自有扩展器：算法 3 从 `ρ` 抽取 `msg′`、`s`、`e` 而未指定扩展器。按既定 NGCC 约定，该 DRBG 是完美 DRBG 的占位实现：其 55 字节（440 位）工作状态（`drng.h:15`）不视为弱点，但少于等级要求的播种输入是弱点。发现将截断定位在调用者，修复也只改变播种；不估算生成器状态。使用外部 RBG 作为确定性加密生成器属于 kem-40-3（Low），此处不估算。报告未记录修复建议。未编译或运行任何内容。
+
+## 证据
+
+- 基线：表 4（物理页 20）给出 YuanYang.KEM-2048 公钥 3328 字节、密文 2880 字节。两者均不携带种子。
+- 规范步骤：算法 3 的输入 `ρ ∈ {0,1}^λ` 与第 1、3 行从 `ρ` 抽取 `msg′`、`s`、`e`（物理页 10）；λ = d/4 = 512（物理页 9）；算法 8 第 2 行派生 `(K, ρ)`（物理页 12）。
+- 源码，`Implementations/Reference_Implementation/yuanyang-2048`：受上限约束的调用位于 `kem.c:111`，`YY_SEC` = `YUANYANG_D/4` 在 `kem.c:32`，`SEEDLEN` = 55 在 `drng.h:15`；65 字节种子为 `kem.c:165` 的 `tmphash + YY_SEC/8`。实例化例程复制 `nonce_len_bytes` 字节，并在 `SM3_df` 中哈希（`drng.c:244–252`、`drng.c:200–235`）。
+- 播种计数：`SM3_df` 对 1 + 4 + L 字节计算两个摘要。L = 55 时为 60 字节，L = 65 时为 70 字节；加上 SM3 最少 9 字节填充，两者均占两个 64 字节块，所以修复前后均为 4 次压缩调用。
+- 扩展计数：生成器为 `msg′` 返回 64 字节（`kem.c:119`），并通过带缓冲的 `prng` 为 `s`、`e` 每个系数返回一字节（`kem.c:80–95`），共 2·2048 字节，与种子长度无关。
+- 宽度：`msg` 为 `YY_SEC/8` = 64 字节（`kem.c:157–158`），`msg′` 为 `YY_SEC` = 512 位（`kem.c:119`），共享密钥为 64 字节（`kem.c:169–170`）。
+- 生成器：`drng.c` 与 `drng.h` 带 ICCS 头部，是竞赛 DRBG。状态为 `drng.h:24` 的 `V[SEEDLEN]`；输出块 i 是 55 字节值 `V + i` 的 SM3（`drng.c:276–300`）。上述约定不考虑此状态；保留的问题是调用者将种子长度限制为 `SEEDLEN`（`kem.c:111`）。
+- 对照：512、1024 参数组的 `1 + YY_SEC/8` 为 17、33（各目录的 `kem.c:111`），均低于上限。

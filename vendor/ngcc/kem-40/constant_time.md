@@ -1,14 +1,17 @@
-# Constant-time review — kem-40 YuanYang.KEM
+# 常数时间审查：kem-40 YuanYang.KEM
 
-Scope: representative reference instance `Implementations/Reference_Implementation/yuanyang-512/kem.c`; other levels, optimized copies and compiled machine code are not certified by this source review.
+[English](constant_time-en.md)
 
-Secret-bearing values: private decapsulation key, recovered message/error state, rejection secret and shared secret. Public values: public key, ciphertext and encoded lengths. A decoder result is not automatically public merely because its ciphertext input is public.
+范围：代表性参考实例 `Implementations/Reference_Implementation/yuanyang-512/kem.c`；本次源码审查未认证其他级别、优化副本或编译后的机器码。
 
-- Source trace: `Implementations/Reference_Implementation/yuanyang-512/kem.c:224` — Decapsulation computes a private `overflow` from the key and ciphertext, then indexes `finvint[(i-overflow+h)%h]`; the memory address depends on that secret intermediate.
-- Branches, indexed accesses and division/remainder: this first pass classifies only the traced operand above. Public-seed rejection and fixed-divisor arithmetic are not treated as leaks; absence of other leaks has not been proved.
+秘密相关值：解封装私钥、恢复的消息/错误状态、拒绝秘密和共享秘密。公开值：公钥、密文和编码长度。解码器结果是否公开，需要独立判断；密文输入公开并不意味着解码结果也公开。
 
-Assessment: Source-confirmed secret-indexed address pattern in all three levels of the reference and optimized trees (`kem.c` is byte-identical in the six directories); `kem-40-2` records it as Low/Confirmed because no measured cache trace or full-key recovery is available and the fix is local.
+- 源码追踪：`Implementations/Reference_Implementation/yuanyang-512/kem.c:224`： 解封装由密钥和密文计算秘密 `overflow`，随后索引 `finvint[(i-overflow+h)%h]`；内存地址依赖该秘密中间值。
 
-Reproduction is source/dataflow inspection at the cited location. A remote timing claim needs repeated same-public-input tests with changed secret state and an independent public-value control.
+- 分支、索引访问及除法/取余：此次初查仅对上文追踪的操作数分类。公开种子的拒绝采样和固定除数运算不列为泄漏；其他泄漏是否不存在尚未得到证明。
 
-Key-generation follow-up: `kem-keygen.c:44` invokes `poly_inv_xn1_q` on secret `f`, reaching extended-Euclid `mod_inv` (`poly_inv_ntt.c:110-139`), whose secret-dependent divisions remain `idiv` in a GCC `-O2` build. This is one key-generation trace, not a repeated chosen-ciphertext oracle; no separate key-extraction result is inferred. The decapsulation `centered_mod`/`yy_encrypt` divisions at `kem.c:99-103,127` are size-build (`-Os`) leads and need an actual timing/security analysis.
+评估：参考及优化源码树的全部三个级别均在源码中证实存在秘密索引地址模式（六个目录中的 `kem.c` 字节完全一致）；`kem-40-2` 将其记录为 Low/Confirmed，因为尚无实测缓存轨迹或完整密钥恢复，且修复局限于局部。
+
+复现方式是在引用位置检查源码及数据流。远程计时结论需要重复测试：保持公开输入相同，改变秘密状态，并设置独立的公开值对照组。
+
+密钥生成后续检查：`kem-keygen.c:44` 对秘密 `f` 调用 `poly_inv_xn1_q`，进入扩展欧几里得算法的 `mod_inv`（`poly_inv_ntt.c:110-139`）；其中依赖秘密的除法在 GCC `-O2` 构建中仍为 `idiv`。这是一次密钥生成轨迹，未形成可重复查询的选择密文预言机，因此未据此推断独立的密钥提取结果。解封装中 `centered_mod`/`yy_encrypt` 在 `kem.c:99-103,127` 的除法是体积优化构建（`-Os`）线索，仍需实际的计时/安全性分析。

@@ -1,22 +1,26 @@
-No: the submitters' proposed word-dependent round constants change one step of the round function and add no operation per round, so CHIME-512 and CHIME-1024 keep their cost per byte.
+# hash-26 修复成本
 
-Impact: none
-Scope: Function (small), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：提交者提出的按字区分轮常量仅改变轮函数的一个步骤，不增加每轮操作，因此 CHIME-512 和 CHIME-1024 的每字节成本不变。
 
-- hash-26-1: An invariant subspace reduces CHIME collision bounds to 64 and 160 bits (Design, Confirmed)
+影响：无
+范围：函数（小），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **hash-26-1.** The root cause has two parts. Every layer of the round function maps a 256-bit array of four equal 64-bit words to an array of the same form, and each round constant `RC_i` is four copies of one word `X_i` (Sections 1.2 and 3.2). The costed repair is the submitters' proposal, which removes the second part: the four words of each round constant become word-dependent. Breaking a symmetry of the round function with asymmetric round constants is also the standard technique for an invariant subspace of this kind. The report records no attack against the proposal. The change is confined to the AddRoundConstant step and its table: Sections 1.2 and 3.2 and Table 7 in the specification, the `ARC` table and its XOR loop in the reference code, and `ARC64` and `init_arc` in the optimized code. Both instances share the permutation and the table, so the same change applies to both. Scope: Function, specification and code. Impact: none (count). AddRoundConstant already XORs four 64-bit words into `A0` in every round, so word-dependent values add no operation. The rate, the state and the round numbers stay, so the cost per byte and the cost of a one-block message do not change. The constant table grows from 20 to 80 words of 64 bits.
+- hash-26-1：不变子空间将 CHIME 的碰撞界限降至 64 和 160 位（设计，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: CHIME-512 is a sponge with rate 512, capacity 1024 and 15 rounds (Section 1.5.1, physical p. 4). CHIME-1024 is a sponge with feeding-forward with rate 448, capacity 1088 and 20 rounds (Section 1.5.2, physical p. 5). The code runs 15 and 20 rounds (`CHIME/Implementations/Reference_Implementation/CHIME-512/CryptHash_AlgorithmInstance.c:831`; `CHIME-1024/CryptHash_AlgorithmInstance.c:861`). The digest lengths are fixed and a hash has no bandwidth. Table 2 (physical p. 8) gives software throughput; it is context and was not used.
-- Round constants as specified: `RC[i]` contains "four identical 64-bit words" (Section 1.2, physical p. 3); `X_i` is given by the formula in Section 3.2 (physical p. 9) and listed for 20 rounds in Table 7 (physical p. 10); AddRoundConstant is `A0 <- A0 xor RC_i` (Section 1.6.2, physical p. 6).
-- Count, reference CHIME-512, 64-bit word operations per round, with the permutations of 32-bit and 64-bit words (`sh_0x39`, `sh_0x4e`, `pq_0x93`, `p128_0x01`) not counted. The linear layer has 11 array XORs and 5 shifts or rotations of four words each = 64 (Section 1.6.1, physical p. 5-6; `:359-410`). AddRoundConstant has 4 XOR (`:490-492`; CHIME-1024 `:491-493`). The nonlinear layer has 2 x 4 x 9 = 72 (`chi3`, `:292-304`). Total 140, of which AddRoundConstant is 4, or 3%, before and after the change.
-- Optimized code: one 256-bit XOR per round, `s.A0 = X(s.A0, ARC[r])` (`CHIME/Implementations/Optimized_Implementation/CHIME-512/P.hpp:370`; `CHIME-1024/P.hpp:376`). The table is built once from `ARC64` with `_mm256_set1_epi64x` (`CHIME-512/P.cpp:18-22`; `CHIME-1024/P.cpp:22-26`). A word-dependent table changes that initialization and not the round.
-- Proposed fix: the submission team's [erratum post](https://list.niccs.org.cn/archives/list/crypthashforum@list.niccs.org.cn/message/HLW3FPCIRT2UIR3YMYJJ5YW7SCGZENUL/) describes "a correction to the round-constant layout, where the four 64-bit words of each round constant are revised to be word-dependent rather than identical", as reported by the submitters and not evaluated.
-- Not checked: the erratum PDF attached to the post was not read, so the new constant formula was not examined, including whether the new words have a symmetry of their own. The post says the erratum also holds specification clarifications and editorial corrections; these were not costed. Other invariant subspaces of the revised permutation were not searched for. The hardware figures of Tables 3 to 5 (physical p. 8-9) were not assessed, and the archive holds no RTL.
+- **hash-26-1.** 根因分为两部分。轮函数的每一层均将四个相同 64 位字组成的 256 位数组映射到同样形式的数组，且每个轮常量 `RC_i` 都是同一字 `X_i` 的四份复制（第 1.2、3.2 节）。计入成本的修复采用提交者提案，消除第二部分：每个轮常量的四个字改为按字区分。通过非对称轮常量打破轮函数对称性也是处理这类不变子空间的标准技术。报告未记录针对提案的攻击。改动限于 AddRoundConstant 步骤及其表：规范第 1.2、3.2 节和表 7，参考代码的 `ARC` 表及其 XOR 循环，以及优化代码的 `ARC64` 和 `init_arc`。两个实例共享置换和表，因此适用相同改动。范围：函数、规范和代码。影响：无（计数）。AddRoundConstant 每轮已将四个 64 位字异或入 `A0`，按字区分的值不增加操作。速率、状态和轮数不变，因此每字节成本及单块消息成本不变。常量表从 20 个 64 位字增至 80 个。
+
+## 证据
+
+- 基线：CHIME-512 为速率 512、容量 1024、15 轮的海绵（第 1.5.1 节，文件第 4 页）。CHIME-1024 为带前馈、速率 448、容量 1088、20 轮的海绵（第 1.5.2 节，文件第 5 页）。代码执行 15 和 20 轮（`CHIME/Implementations/Reference_Implementation/CHIME-512/CryptHash_AlgorithmInstance.c:831`；`CHIME-1024/CryptHash_AlgorithmInstance.c:861`）。摘要长度固定，杂凑没有带宽项。表 2（文件第 8 页）给出软件吞吐，仅作背景，未使用。
+- 规范轮常量：`RC[i]` 包含“四个相同的 64 位字”（第 1.2 节，文件第 3 页）；`X_i` 由第 3.2 节公式给出（文件第 9 页），表 7 列出 20 轮取值（文件第 10 页）；AddRoundConstant 为 `A0 <- A0 xor RC_i`（第 1.6.2 节，文件第 6 页）。
+- 计数，参考 CHIME-512 每轮 64 位字操作，不计 32 位和 64 位字置换（`sh_0x39`、`sh_0x4e`、`pq_0x93`、`p128_0x01`）。线性层包含 11 次数组 XOR 和 5 次移位或循环移位，每次四个字，共 64（第 1.6.1 节，文件第 5-6 页；`:359-410`）。AddRoundConstant 为 4 次 XOR（`:490-492`；CHIME-1024 `:491-493`）。非线性层为 2 x 4 x 9 = 72（`chi3`，`:292-304`）。合计 140，其中 AddRoundConstant 为 4，即 3%，改动前后相同。
+- 优化代码：每轮一次 256 位 XOR，`s.A0 = X(s.A0, ARC[r])`（`CHIME/Implementations/Optimized_Implementation/CHIME-512/P.hpp:370`；`CHIME-1024/P.hpp:376`）。表从 `ARC64` 用 `_mm256_set1_epi64x` 一次构建（`CHIME-512/P.cpp:18-22`；`CHIME-1024/P.cpp:22-26`）。按字区分的表改变初始化，而不改变轮。
+- 建议修复：提交团队的[勘误帖子](https://list.niccs.org.cn/archives/list/crypthashforum@list.niccs.org.cn/message/HLW3FPCIRT2UIR3YMYJJ5YW7SCGZENUL/)描述“修正轮常量布局，每个轮常量的四个 64 位字改为按字区分，而非相同”，按提交者陈述记载，未作评估。
+- 未核查：未阅读帖子所附勘误 PDF，因此未检查新常量公式，包括新字是否具有自身对称性。帖子称勘误还包含规范澄清和编辑修正；未估算这些成本。未搜索修改后置换的其他不变子空间。未评估表 3 至 5（文件第 8-9 页）的硬件数据，归档中无 RTL。

@@ -1,0 +1,106 @@
+# NGCC-PQForge RISC-V Optimization and Test Plan (Target Platform: SpacemiT K3)
+
+[中文](OPTIMIZATION-PLAN.md)
+
+Date: 2026-12-06. Code location: `vendor/ngcc-opt-rva23/<id>/`; evidence location: `benchmarks/ngcc-opt-rva23/`.
+The methodology follows this repository's optimization conventions (`docs/en/optimization.md`) and jdk-pqc RISC-V optimization experience (`~/jdk-pqc/results/deep-opt-20261204/优化方法与修复问题报告.md`).
+
+## 0. Goals and Hard Constraints
+
+- **Target platform**: physical K3 board `k3-p212` (SSH alias, key authentication), 8 cores @2.2GHz, VLEN=256 (`csrr vlenb` measured on board =32), kernel 6.18.3, native Bianbu gcc 15.2.0. The repository prohibits cross-compilation of reference/asm modules (CMakeLists.txt:122); **all official builds run natively on K3**.
+- **Actual ISA** (measured from on-board /proc/cpuinfo): rv64gcv + zba/zbb/zbc/zbs + zvbb/zvbc/zvkb/zvkg/zvkned/zvknha/zvknhb/zvksed/zvksh/zvkt/zvfh and others. **No Zacas/Zabha** → not full RVA23U64. Constraints:
+  1. Optimized kernels must not depend on Zacas/Zabha (jdk-pqc lesson: amocas implied by `-mcpu` once caused a K3 startup segmentation fault).
+  2. Measurement evidence must record the actual ISA string + deviations from RVA23U64, without claiming the full profile (see Phase 0.4 gate adaptation).
+- **K3-specific advantages** (correcting earlier understanding): `zvbc` (GF(2) carryless multiplication vclmul), `zvksed` (SM4), `zvknha/zvknhb` (SHA-256/512), `zvkned` (AES), `zvbb` (vrol/vror/vwsll/vbrev). Multivariate/code-based/SM4/AES/Keccak candidates all offer instruction-level opportunities.
+- **Acceptance criteria** (same as aarch64): identical parameters, interfaces, and deterministic inputs; end-to-end acceleration **≥2.5× passes, 3.5× expected**; KAT passes for all parameters + byte-level differential tests for all APIs + integer oracles; archive negative results as measured, without cherry-picking.
+
+## 1. Environment Facts (Verified)
+
+| Item | Status |
+|---|---|
+| k3-p212 | Idle (load 2.0 comes from kernel vq threads in D state, not user workload); cpu2 `userspace` fixed frequency confirmed at 2.2GHz; 31G disk space remaining |
+| k3-p213 / 214 | 213 has workload; 214 Jenkins Spark fully loaded (load 27) → **use only 212**, recheck before every measurement |
+| On-board compiler | gcc 15.2.0; compilation succeeds with `-march=rv64gcv_zvbb_zvbc_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvfh` |
+| On-board cmake | **Missing** → `python3 -m pip install --user cmake` (Python 3.14 + pip 25.1 available); asm overlays themselves use make/link_rules.mk |
+| Local cross GCC | `~/riscv_toolchain/toolchain/bin/riscv64-unknown-linux-gnu-gcc` (Xuantie 14.1.1), only for quick compilation smoke tests, not official artifacts |
+| Local QEMU | `~/riscv_toolchain/qemu/bin/qemu-riscv64` (Xuantie 8.2.94, zhijiang CPU); user mode requires `-r 6.8.5` (host kernel 5.4 hwprobe disables ext_v); used for cross-validation across VLEN 128/256/512/1024 correctness matrices. **zhijiang zvk* coverage remains to be verified**; K3 is authoritative for kernels using missing extensions |
+| Repository synchronization | rsync the worktree to the board (e.g. `~/zny-test/NGCC-PQForge/`); generate source hashes required for build receipts on board |
+
+## 2. Phase 0: Infrastructure Wiring (Before Any Candidate Optimization)
+
+Current state: CMake already points riscv64 `PQFORGE_OPT_SOURCE` to this directory (CMakeLists.txt:18–28), but selection/build/publication paths all hard-code aarch64.
+
+1. **`tools/build_selection.py`** (~lines 109–111): generalize manifest paths to `ngcc-opt-${arch}/<id>/implementation.json`, enabling the rva23 asm backend.
+2. **Create `tools/rva23_optimization.py`** (port `arm_optimization.py`): detect riscv64 host, CC=gcc (native on board), march as needed `rv64gcv_zvbb_zvbc_zvkb_zvkned[_zvknha_zvknhb|_zvksed]`, BACKEND=`RVA23_Assembly`; reuse PQF_REMOVE/PQF_ADD/PQF_INC/PQF_DEFS overlay hooks, symlink-isolated workspaces, and build receipts (input SHA-256/commands/source snapshot/host).
+3. **CMakeLists.txt** dispatches asm branches to architecture-specific tools; **`tools/performance.py`** `assembly_jobs()` removes hard-coded `from arm_optimization import BACKEND`.
+4. **Publication gate adaptation**: `tools/generate_performance_comparison.py` `measured_target()` currently requires `isa_profile: "RVA23U64"`. Minimal change: accept K3 measurement evidence (full ISA string + explicit deviations list: no Zacas/Zabha), and update this directory's README to state "target directory rva23, measured platform K3 (RVA23U64 subset)." Preserve auditability and hash/receipt validation.
+5. **On-board environment**: rsync the repository, install cmake through pip, smoke-build 1 reference module with `build_ngcc.py` + replay `ngcc_kat` to confirm the baseline pipeline; check `perf_event_paranoid` (perf stat availability).
+6. **Port differential/measurement tools**: `benchmark_rva23_optimization.py` (parameterize the arm version: --qualify, 30 samples×3 batches, paired scalar control); reuse the `api-parity.c` template directly.
+7. **Pipeline rehearsal**: choose 1 minimal candidate (suggest sign-02 BiT single parameter or hash-33 Thunder), exercising "overlay build → ctest → KAT on both sides → api-parity → paired measurements → evidence archive." Label rehearsal artifacts pipeline-shakedown; exclude them from optimization results.
+
+**M0 deliverable**: the tool changes above + 1 end-to-end rehearsal evidence directory.
+
+## 3. Candidate Priorities (119 NGCC Candidates, Revised for Actual K3 Extensions)
+
+### P1 First Batch (3 Candidates, Most Complete Templates and Best RVV Fit)
+| Candidate | Hotspot Kernel | RVV Opportunity | Template |
+|---|---|---|---|
+| **kem-35 Scloud+** | Unstructured LWE matrix×vector mod 2^10 | 16-bit `vwmaccu` widening multiply-accumulate | Both avx2 + neon templates; clean ref kernel separation (matrix/sample/fips202x4/aes/sm3) |
+| **sign-31 TSUOV** | GF(256) tensor UOV evaluation = byte dot products | `vwaddu/vwmaccu`; explore zvbc for GF multiplication | aarch64 `asm/dot4.S` (recent commit 3cc53fcb) |
+| **kem-01 Aigis-Enc+** | Kyber-style NTT q=3329 | 16-bit Barrett/Montgomery butterflies | `ntt_exact.S/karatsuba/vector.S`; NTT kernel reusable with sign-01 |
+
+### P2 Second Batch (4 Candidates)
+- **sign-01 Aigis-Sig+** (Dilithium-style): NTT + Keccak + sparse multiplication + sampling, four templates, reuses the P1 NTT kernel.
+- **sign-02 BiT**: q=7681 Montgomery butterflies, `butterfly.S/butterfly256.S` templates (f6ebdf43).
+- **kem-26 NSS-HQC**: GF(2) sparse×dense polynomial multiplication → **direct zvbc vclmul opportunity**; aarch64 HQC-512 keygen precedent of 925× suggests substantial headroom.
+- **hash-35 Wish + hash-22 Pavelor**: wide AES rounds → **zvkned vaesem/vaesef**; aarch64 already achieves 72×.
+
+### P3 Third Batch (As Opportunities Arise)
+- **sign-33 VDOO** (three F2 layers, binary_field.S, zvbc; heavyweight reference sign at 43s).
+- **kem-20 MAMBA-Frost** (Frodo-style matrix multiplication + zvkned AES; 92,000 lines, isolate hotspots first).
+- **sign-34 YuanYang.DSA** (Falcon-style NTRU-GPV NTT, shared kernels).
+- **sign-19 Phoenix** (Keccak-f1600, zvbb vror in ρ, fused-kernel commit 52ab82af).
+- **sign-05 Chinith / sign-13 GreatWall** (SM4 core → **direct zvksed opportunity**; promoted from the old "avoid" list because the extension is measured on K3).
+
+### Avoid (With Reasons)
+- Related-source sign-25/26/27, kem-31, kex-08: scalar GMP big-integer operations, poor RVV benefit.
+- kem-32 QCTM: irregular Goppa decoding and no aarch64 template (reference keygen is expensive at 187s, but ROI is poor).
+- kem-38/sign-32 UVW, TRINE-512: explicitly excluded by `metadata/ngcc/performance-policy.json`.
+- kex-02/03/05/09: KEM-composition protocol wrappers; optimize the underlying KEM.
+- Sub-millisecond lightweight candidates (kem-08/09/13 and others): low ROI, defer.
+
+## 4. Standard Per-Candidate Workflow (7 Steps, Publish Adopted Sources and Compact Evidence)
+
+1. **Baseline profiling**: native K3 reference build; use perf record (when permitted) or timing decomposition to locate hotspots; retain a baseline with `performance.py baseline --id <id> --parameter <p> --samples 30`.
+2. **Kernel design**: compare aarch64 asm templates + jdk-pqc RVV experience (5-instruction Montgomery reduction, per-stage generated "contiguous vs gather" decisions, byte planes avoiding unaligned accesses, explicitly independent temporaries for register aliases). Prefer VLEN-independent code (driven by vsetvli); declare mandatory VLEN=256 assumptions explicitly in implementation.json/README. **No Zacas/Zabha dependency**.
+3. **Overlay implementation**: `vendor/ngcc-opt-rva23/<id>/{implementation.json, asm/*.S, glue/*.c}`, preserving NGCC interfaces and parameter-specific replace mappings through overrides.
+4. **Build**: native K3 `rva23_optimization.py build` → build receipt (SHA-256 of all inputs, compilation commands, source snapshot, host information).
+5. **Correctness** (all checks must pass):
+   - ctest `assembly_<id>` cases.
+   - `test_ngcc_kats.py` all-parameter KAT replay, matching vectors generated by candidate/installed modules (`--kat-sha kat.sha256` frozen manifest).
+   - api-parity differential tests: dlopen baseline/candidate .so files, compare **every exported API** output byte per call under the same seed + DRNG state + 0xA5 guard sentinels; integer/arithmetic oracles.
+   - Signatures additionally reject modified messages; KEMs compare shared secrets (docs/en/ngcc.md).
+   - Optional cross-validation: local Xuantie QEMU zhijiang VLEN 128/256/512/1024 matrix (`-r 6.8.5`).
+6. **Performance**: paired `--qualify` measurements, 30 samples×3 batches, separate process per variant, alternating AB/BA, `taskset -c 2` affinity, verify 2.2GHz before measurement; end-to-end (KEM keygen+encaps+decaps / signature keygen+sign+verify / hash API) + per-API reports; separate short/medium/long inputs. Measure vectorization fixed overhead and small-input break-even, setting size thresholds when needed (base64 lesson: negative benefit at 24B → 48B threshold). **Fewer instructions ≠ faster**: use perf stat cycles/instructions to verify CPI (array-hash lesson: instructions 0.72× but CPI 1.38→1.93, net regression). Below 2.5×, iterate or record negative results as measured.
+7. **Publication**: retain adopted overlay sources, final `COMPARISON.md` + `comparison.csv` (backend=RVA23_Assembly), and K3/toolchain/ISA/VLEN conditions. Organize compact evidence under `evidence/<候选 ID>/`, with at most 100 KB (100,000 bytes, all parameters and subdirectories combined) per algorithm; publish after passing `tools/check_evidence_size.py`. Raw samples, complete KATs, source/binary snapshots, per-command receipts, rejected attempts, and previous archives remain in a cache outside the workspace; reference results remain separately in `benchmarks/ngcc/rva23/`.
+
+## 5. Risks and Mitigations
+
+| Risk | Mitigation |
+|---|---|
+| Shared board becomes occupied | Use only 212; check workload (user processes in R/D state) before every measurement; pause and wait when occupied |
+| RVA23U64 publication gate vs K3 missing Zacas/Zabha | Minimal Phase 0.4 adaptation + truthful deviation list in evidence and explicit README declaration |
+| No on-board cmake | Install via pip --user; asm pipeline itself uses make, only ctest needs cmake |
+| Unknown zhijiang QEMU zvk* coverage | Verify in Phase 0; K3 is authoritative for kernels using missing extensions; QEMU runs only covered VLEN matrices |
+| Restricted perf permissions | Check perf_event_paranoid; if unavailable, use timing decomposition + static instruction-count estimates, stating evidence strength |
+| Large candidates (Frost 92,000 lines) | Isolate hotspots first; overlay only hotspot files; downgrade/skip ineffective attempts and archive reasons |
+| Unequal rejection-sampling workloads | Fix ngcc_seed and use identical seed/DRNG for baseline and candidate, ensuring identical sampling paths |
+
+## 6. Milestones
+
+- **M0**: infrastructure wiring + pipeline rehearsal (1 minimal candidate end-to-end).
+- **M1**: three P1 candidates (Scloud+, TSUOV, Aigis-Enc+) meet the target and are archived; first comparison.csv data.
+- **M2**: four P2 candidates (Aigis-Sig+, BiT, NSS-HQC, Wish/Pavelor).
+- **M3**: P3 as opportunities arise + aggregate COMPARISON.md report.
+
+Each milestone delivers current adopted overlay code, final comparison updates, and necessary explanations, committed after confirmation. Complete validation materials remain in a cache outside the workspace.

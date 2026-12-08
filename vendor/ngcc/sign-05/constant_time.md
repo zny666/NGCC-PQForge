@@ -1,14 +1,16 @@
-# Constant-time review — 05 Chinith
+# 常数时间审查：05 Chinith
 
-Scope: reference implementation, representative instance only: `Implementations/Reference_Implementation/sm4th_d3_128s_tight/sig_impl.c`. Other instances and optimized implementations have not been proven source-equivalent. This is a source-level triage, not a constant-time certification.
+[English](constant_time-en.md)
 
-Secret: witness/secret key and per-proof random tapes until revealed. Public: verification key, message, Fiat–Shamir challenge and opened transcript.
+范围：参考实现，仅检查代表性实例 `Implementations/Reference_Implementation/sm4th_d3_128s_tight/sig_impl.c`。其他实例和优化实现尚未证明源码等价。这是源码层面的初查，并非常数时间认证。
 
-- Branch/loop trace: `Implementations/Reference_Implementation/sm4th_d3_128s_tight/sig_impl.c:484–490` — Challenge-3 grinding and opening use outcome-dependent branches; the predicate is transcript/challenge derived, so these lines alone are not evidence of secret-key leakage.
-- Table lookups and division/remainder: this source triage does not certify their absence or constant-time compilation. Only the explicitly traced operands above are classified. Public lengths, fixed parameters and verifier checks are not findings.
+秘密数据：见证/私钥，以及各证明的随机带（公开前）。公开数据：验证密钥、消息、Fiat–Shamir 挑战和打开的转录。
 
-- Table lookups outside `sig_impl.c`: key generation and every signature evaluate the one-way function on the secret key through the default table S-boxes (`SM4_S`, uBlock T-tables, AES T-tables). Finding: sign-05-2.
+- 分支/循环追踪：`Implementations/Reference_Implementation/sm4th_d3_128s_tight/sig_impl.c:484–490`；Challenge-3 的磨取与打开使用依赖结果的分支；谓词由转录/挑战派生，因此仅凭这些行不能证明私钥泄漏。
+- 查表与除法/取余：此次源码初查不能证明这些操作不存在，也不能证明编译结果为常数时间。这里只对上述明确追踪的操作数分类。公开长度、固定参数和验证器检查不列为问题。
 
-Assessment: sign-05-2 is promoted from the one-way-function table lookups; the `sig_impl.c` triage above found no further report. A compiler/architecture-specific timing and cache test is still needed before claiming constant-time behavior or exploitable leakage.
+- `sig_impl.c` 之外的查表：密钥生成及每次签名都通过默认的查表 S 盒（`SM4_S`、uBlock T 表、AES T 表）在私钥上求值单向函数。问题编号：sign-05-2。
 
-Recheck the cited source line and its caller before reusing this result. A timing claim requires controlled same-public-input tests with changed secret state and a public-value control.
+评估：单向函数查表形成了 sign-05-2 问题；上述 `sig_impl.c` 初查未形成其他报告。要确认常数时间行为或可利用的泄漏，仍需针对具体编译器和架构开展计时及缓存测试。
+
+复用此结果前，请重新检查引用的源码行及其调用者。计时结论需要受控测试：保持公开输入相同，改变秘密状态，并设置公开值对照组。

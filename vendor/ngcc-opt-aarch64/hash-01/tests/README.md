@@ -1,25 +1,25 @@
-# AFS-TrEDM Assembly Evidence
+# AFS-TrEDM 汇编证据
 
-The three parameter modules use the native ARX S-box and expanded GF(32)
-Cauchy MDS XOR networks. The nonlinear layer processes four lanes with NEON.
-Public round constants are derived once in the source; rounds beyond the
-24-round table retain the original SplitMix64 derivation.
+[English](README-en.md)
 
-All parameters passed full strict-manifest KAT, 4,653 kernel cases, and 3,096
-public-API differential cases each. Tests cover every 64-bit boundary through
-4096 bits, partial bytes, unaligned buffers, output canaries, overlap, all six
-linear directions, and round-range wraparound.
+三个参数模块使用原生 ARX S 盒和展开的 GF(32) Cauchy MDS XOR 网络。
+非线性层通过 NEON 处理四个 lane。
+公开轮常数在源码中一次性派生；超出 24 轮表的轮次保留原始 SplitMix64 派生。
 
-Latest paired 56-byte exploratory wall-median gains: 512 **2.999x**,
-768 **3.219x**, 1024 **3.521x**. Each uses 90 samples in three alternating
-baseline/assembly batches on the local M4 Pro, unpinned, one measurement worker.
-Other agents were active; qualification remains with the parent coordinator.
+所有参数均通过完整严格清单 KAT，各通过 4,653 个内核用例和 3,096 个公开 API 差分用例。
+测试覆盖直至 4096 位的每个 64 位边界、部分字节、非对齐缓冲、
+输出哨兵、重叠、全部六个线性方向和轮次范围回绕。
 
-Evidence root: `/Users/bytedance/Library/Caches/pqforge-arm-optimization/early-hashes`.
-Current receipts: `v3/build01/hash-01.build.json`; tests: `v3/test01/verification.json`;
-raw/KAT results: `v3/evidence/hash-01`. Iterations `v1`, `v2`, and `v3` are retained.
-Complete archive: `archive/evidence.tar.gz`, with checksums in `archive/archive.json`.
+最新 56 字节配对探索测量的墙钟中位数收益：512 **2.999x**、
+768 **3.219x**、1024 **3.521x**。各档在本机 M4 Pro 上使用三个基线/汇编交替批次，
+共 90 个样本，不绑核，单个测量工作进程。
+测量时其他 agent 仍在运行；正式验收仍由父任务协调者负责。
 
-Run `tests/verify.py --build-report <receipt> --output <fresh-cache-directory>`
-from the candidate overlay directory with Python 3. Build outputs and test artifacts belong outside
-the repository. The frozen baseline is read-only throughout.
+证据根目录：`/Users/bytedance/Library/Caches/pqforge-arm-optimization/early-hashes`。
+当前收据：`v3/build01/hash-01.build.json`；测试：`v3/test01/verification.json`；
+原始/KAT 结果：`v3/evidence/hash-01`。保留 `v1`、`v2` 和 `v3` 三次迭代。
+完整归档：`archive/evidence.tar.gz`，校验和位于 `archive/archive.json`。
+
+在候选覆盖层目录中使用 Python 3 运行
+`tests/verify.py --build-report <receipt> --output <fresh-cache-directory>`。
+构建输出和测试产物放在仓库外。冻结基线始终只读。

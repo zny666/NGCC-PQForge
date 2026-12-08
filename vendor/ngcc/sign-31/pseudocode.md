@@ -1,54 +1,45 @@
-# sign-31 TSUOV — algorithm summary
+# sign-31 TSUOV：算法概要
 
-TSUOV ("Tensor-Structured UOV") is a hash-and-sign multivariate signature in the
-Unbalanced Oil-and-Vinegar family; security rests on the MQ problem plus the
-Oil–Vinegar (key-recovery) problem. It unifies QR-UOV (block structure over
-F_{q^ℓ} via a symmetric Φ with irreducible characteristic polynomial), MAYO
-(whipping, here written as a tensor with matrices E^{sa}) and SNOVA: the oil
-space is enlarged from dimension o to oℓk by two tensor products, and the
-number of equations used for key generation (m1) is decoupled from the number
-used for signing (m2). Petzoldt-style compression puts everything but P̄_{i,3}
-behind seeds.
+[English](pseudocode-en.md)
 
-Specification: `sign-31-spec.pdf` (41 pages), §4 "Algorithm Specification"
-(§4.1 description, §4.2 key/signature representation, §4.3 PRG/Hash,
-Algorithms 1–3, §4.4 Table 1).
+TSUOV（“张量结构 UOV”）是 Unbalanced Oil-and-Vinegar 族的哈希后签名多变量方案；安全性依赖 MQ 问题及 Oil–Vinegar（密钥恢复）问题。它统一 QR-UOV（通过特征多项式不可约的对称 Φ 在 F_{q^ℓ} 上形成分组结构）、MAYO（搅拌，此处写作含矩阵 E^{sa} 的张量）和 SNOVA：通过两次张量积将油空间从维度 o 扩展为 oℓk，并将密钥生成使用的方程数（m1）与签名使用的方程数（m2）解耦。Petzoldt 风格压缩使除 P̄_{i,3} 外的全部内容由种子表示。
 
-## Parameters
+规范：`sign-31-spec.pdf`（41 页），§4“算法规范”（§4.1 描述、§4.2 密钥/签名表示、§4.3 PRG/Hash、算法 1–3、§4.4 表 1）。
 
-| parameter | TSUOV 128 | TSUOV 256 | TSUOV 512 | meaning |
+## 参数
+
+| 参数 | TSUOV 128 | TSUOV 256 | TSUOV 512 | 含义 |
 |---|---|---|---|---|
-| λ | 128 | 256 | 512 | ICCS security level (bits); seed/salt = λ bits |
-| q | 31 | 31 | 31 | prime field order, ⌈log2 q⌉ = 5 |
-| ℓ | 2 | 2 | 2 | extension degree, Φ = [[1,8],[8,−1]], f(x)=x²−3 |
-| n | 64 | 119 | 230 | variables (v = n − o) |
-| o | 4 | 5 | 12 | oil variables per block |
-| m1 | 61 | 114 | 218 | equations used in KeyGen |
-| m2 | 88 | 160 | 240 | equations used in Sign/Verify |
-| k | 11 | 16 | 10 | tensor/whipping factor (oil dim = oℓk) |
-| g(z) | z⁸⁸−z²−3z−4 | z¹⁶⁰−z²−4z−6 | z²⁴⁰−z²−12z−15 | irreducible, defines E^{sa} |
+| λ | 128 | 256 | 512 | ICCS 安全等级（位）；种子/盐 = λ 位 |
+| q | 31 | 31 | 31 | 素域阶，⌈log2 q⌉ = 5 |
+| ℓ | 2 | 2 | 2 | 扩张次数，Φ = [[1,8],[8,−1]], f(x)=x²−3 |
+| n | 64 | 119 | 230 | 变量（v = n − o） |
+| o | 4 | 5 | 12 | 每个分组的油变量数 |
+| m1 | 61 | 114 | 218 | KeyGen 使用的方程数 |
+| m2 | 88 | 160 | 240 | Sign/Verify 使用的方程数 |
+| k | 11 | 16 | 10 | 张量/搅拌因子（油维度 = oℓk） |
+| g(z) | z⁸⁸−z²−3z−4 | z¹⁶⁰−z²−4z−6 | z²⁴⁰−z²−12z−15 | 不可约，定义 E^{sa} |
 
-Sizes (bytes), specification Table 1 vs the built reference library:
+大小（字节），规范表 1 与已构建参考库对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | sig spec | sig impl | match |
+| 实例 | pk 规范 | pk 实现 | sk 规范 | sk 实现 | 签名规范 | 签名实现 | 一致 |
 |---|---|---|---|---|---|---|---|
 | TSUOV_128 | 778 | 779 | 32 | 32 | 896 | 896 | pk **+1** |
-| TSUOV_256 | 2170 | 2170 | 64 | 64 | 2412 | 2412 | yes |
-| TSUOV_512 | 21319 | 21319 | 128 | 128 | 2939 | 2939 | yes |
+| TSUOV_256 | 2170 | 2170 | 64 | 64 | 2412 | 2412 | 是 |
+| TSUOV_512 | 21319 | 21319 | 128 | 128 | 2939 | 2939 | 是 |
 
-§4.2 formulas: pk = ⌈log q⌉·m1·ℓ·o(o+1)/2 + λ bits, sk = 2λ bits,
-sig = ⌈log q⌉·nℓk + λ bits.
+§4.2 公式：pk = ⌈log q⌉·m1·ℓ·o(o+1)/2 + λ 位，sk = 2λ 位，sig = ⌈log q⌉·nℓk + λ 位。
 
-## Pseudocode
+## 伪代码
 
-### Setup (§4.1)
+### Setup（§4.1）
 ```
 Φ ∈ Mat_{ℓ×ℓ}(F_q) symmetric with irreducible char. poly; F_q[Φ] ≅ F_{q^ℓ}, image λ
 v = n − o;  E^{sa} ∈ Mat_{k×k}(F_q) (s∈[m2], a∈[m1]) from z^{j+i(k-1)} mod g(z)
 F*_s = Σ_a E^{sa} ⊗ F_a ,  P*_s = Σ_a E^{sa} ⊗ P_a ,  P*_s = (I_k⊗S^T) F*_s (I_k⊗S)
 ```
 
-### KeyGen (spec Algorithm 1, CompactKeyGen)
+### KeyGen（规范算法 1，CompactKeyGen）
 ```
 1  seed_sk <-$ {0,1}^λ
 2  S' := PRG(seed_sk) ∈ F_{q^ℓ}^{v×o}          # S = [[I_v, S'],[0, I_o]]
@@ -61,7 +52,7 @@ F*_s = Σ_a E^{sa} ⊗ F_a ,  P*_s = Σ_a E^{sa} ⊗ P_a ,  P*_s = (I_k⊗S^T) F
 9  csk = seed_sk || seed_pk
 ```
 
-### Sign (spec Algorithm 2)
+### Sign（规范算法 2）
 ```
  1  µ = Expand_µ(seed_pk || M)                       # pseudohash(512, ·)
  2  S' = PRG(seed_sk)
@@ -84,7 +75,7 @@ F*_s = Σ_a E^{sa} ⊗ F_a ,  P*_s = Σ_a E^{sa} ⊗ P_a ,  P*_s = (I_k⊗S^T) F
 19          return sig = salt || Pack_{⌈log q⌉}(s_0,…,s_{k-1})
 ```
 
-### Verify (spec Algorithm 3)
+### Verify（规范算法 3）
 ```
 1  parse sig = salt || s ;  parse cpk = seed_pk || {P_{i,3}}
 2  µ = Expand_µ(seed_pk || M) ;  t = Hash(µ || salt) ∈ F_q^{m2}
@@ -97,79 +88,31 @@ F*_s = Σ_a E^{sa} ⊗ F_a ,  P*_s = Σ_a E^{sa} ⊗ P_a ,  P*_s = (I_k⊗S^T) F
 9  return (y == t)
 ```
 
-### Hashes / PRG (spec §4.3)
+### 哈希 / PRG（规范 §4.3）
 ```
 PRG(seed||t)   = RejSamp(L, τ_L, pseudoXOF(τ, seed || be16(t)))        # → F_q elements
 Expand_µ(x)    = pseudohash(512, seed_pk || M) ∈ {0,1}^512
 Hash(µ||salt)  = RejSamp(m2, τ_{m2}, pseudoXOF(τ_{m2}, µ || salt)) ∈ F_q^{m2}
 π_ℓ(x̄) = Φ_x̄[0,:] ,  π_1(x̄) = Φ_x̄[0,0]
 ```
-(the PRG's underlying primitive in the submitted code is SM3-based MGF:
-`mgf.c:12 sm3hash(256, …)`, with `pseudoXOF`/`pseudohash` from the ICCS
-`auxfunc`.)
+（提交代码中 PRG 的底层原语为基于 SM3 的 MGF：`mgf.c:12 sm3hash(256, …)`，并使用 ICCS `auxfunc` 提供的 `pseudoXOF`/`pseudohash`。）
 
-## Implementation vs specification
+## 实现与规范对照
 
-Checked, in
-`Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128`
-(the 256/512 directories differ only in `TSUOV_VARIANT` and the rejection-
-sampling lengths): `tsuov_params.h` (constants), `SIG_AlgorithmInstance.c`
-(ICCS API), `tsuov_core.c` (`TSUOV_KeyGen`, `TSUOV_Sign`, `TSUOV_Verify`, the
-E-multiplication tables, `Expand_µ`, `Hash`), `Fql.h` (bit packing), `mgf.c`.
-The scheme was not executed.
+已检查，位于 `Implementations/Digital_Signature-TSUOV-x86-Reference_Implementation/API_PKC/Implementations/Reference_Implementation/TSUOV_128`（256/512 目录仅 `TSUOV_VARIANT` 和拒绝采样长度不同）：`tsuov_params.h`（常量）、`SIG_AlgorithmInstance.c`（ICCS API）、`tsuov_core.c`（`TSUOV_KeyGen`、`TSUOV_Sign`、`TSUOV_Verify`、E 乘法表、`Expand_µ`、`Hash`）、`Fql.h`（位打包）、`mgf.c`。未执行方案。
 
-Agreements:
-- `tsuov_params.h` matches spec Table 1 for all three sets: q=31, ℓ=2, k=11/16/10,
-  m1=61/114/218, m2=88/160/240, O=4/5/12 with V=60/114/218 so n=V+O=64/119/230,
-  seed/salt length λ/8 = 16/32/64. `TSUOV_ceil_log_2_q 5`. The `F_COEF`
-  comments give g(z) = z^{m2}+30z²+28z+27 etc., i.e. exactly the spec's
-  z⁸⁸−z²−3z−4 / z¹⁶⁰−z²−4z−6 / z²⁴⁰−z²−12z−15 over F31.
-- `TSUOV_Verify` really computes the spec's equation and returns the comparison
-  (`verify &= (acc[i] == msg[i])`, tsuov_core.c ~:1040), and
-  `SIG_AlgorithmInstance.c:100 sig_verify` propagates it (`return 0` only when
-  `TSUOV_Verify` is true). No inverted or omitted check.
-- All randomness comes from the shared seeded DRNG: `sig_random_seed` calls
-  `get_random_number(&drng_algorithm, …)` (SIG_AlgorithmInstance.c:19) for
-  seed_sk, seed_pk (KeyGen) and seed_v, seed_r, seed_sol (Sign). No OS-entropy
-  path is compiled in.
-- Public key layout is `seed_pk || upper-triangle P3` and secret key is
-  `seed_sk || seed_pk` exactly as §4.2; `CRYPTO_PUBLICKEYBYTES` /
-  `CRYPTO_BYTES` in `SIG_AlgorithmInstance.h:25-26` are the spec's formulas.
+一致项：
+- `tsuov_params.h` 对全部三组参数与规范表 1 一致：q=31, ℓ=2, k=11/16/10, m1=61/114/218, m2=88/160/240, O=4/5/12，V=60/114/218，因此 n=V+O=64/119/230，种子/盐长度 λ/8 = 16/32/64。`TSUOV_ceil_log_2_q 5`。`F_COEF` 注释给出 g(z) = z^{m2}+30z²+28z+27 等，即 F31 上规范的 z⁸⁸−z²−3z−4 / z¹⁶⁰−z²−4z−6 / z²⁴⁰−z²−12z−15。
+- `TSUOV_Verify` 确实计算规范方程并返回比较结果（`verify &= (acc[i] == msg[i])`，tsuov_core.c 约 :1040），`SIG_AlgorithmInstance.c:100 sig_verify` 传播该结果（仅 `TSUOV_Verify` 为真时 `return 0`）。没有反向或遗漏检查。
+- 全部随机性来自共用的有种子 DRNG：`sig_random_seed` 调用 `get_random_number(&drng_algorithm, …)`（SIG_AlgorithmInstance.c:19），为 KeyGen 提供 seed_sk、seed_pk，为 Sign 提供 seed_v、seed_r、seed_sol。未编译 OS 熵路径。
+- 公钥布局为 `seed_pk || upper-triangle P3`，私钥为 `seed_sk || seed_pk`，准确对应 §4.2；`SIG_AlgorithmInstance.h:25-26` 的 `CRYPTO_PUBLICKEYBYTES` / `CRYPTO_BYTES` 为规范公式。
 
-Discrepancies:
-- **(b, spec arithmetic) TSUOV 128 public key: spec says 778 B, library reports
-  779 B.** ⌈log q⌉·m1·ℓ·o(o+1)/2 = 5·61·2·10 = 6100 bits = 762.5 B, which the
-  code rounds up per key (`CEIL_DIV(L·m1·O·(O+1)·5, 16) + SEED_LEN` = 763+16 =
-  779) while Table 1 truncated to 762+16 = 778. The 256 and 512 rows were
-  rounded up in the table, so Table 1 is internally inconsistent; the
-  implementation is the self-consistent one. Not a code defect.
-- **(a) Non-canonical signature/public-key encodings are accepted.**
-  `Fql.h:91 restore_Fq` returns a raw 5-bit value in [0,31], but F31 elements
-  are 0..30; nothing rejects the value 31. The E-multiplication tables
-  (`tsuov_core.c:182-226`) are 32 entries wide with `T1[31]` holding the value
-  for 31 ≡ 0 (mod 31), so there is no out-of-bounds read, but a coefficient
-  encoded as 31 behaves as 0. Consequence: for every valid signature there are
-  other distinct byte strings that also verify (strong-unforgeability /
-  malleability), and public keys have multiple encodings. The spec's
-  `Pack_{⌈log q⌉}` (§4.3) does not state a range check either, so this is at
-  best a spec gap the implementation inherits.
-- **(a, minor) `sig_verify` ignores `sn_len_bytes` and `pk_len_bytes`**
-  (SIG_AlgorithmInstance.c:104-105 cast them to void), so a truncated signature
-  is read past its end rather than rejected. TRINE (sign-30) does check this.
-- **(b/c) Candidate salts come from one seed.** Algorithm 2 line 26 samples a
-  fresh `salt` in every loop iteration. `TSUOV_Sign` (`tsuov_core.c:978-985`)
-  instead takes successive `TSUOV_SALT_LEN`-byte blocks of the `mgf.c` stream
-  keyed by the single DRNG-drawn `seed_r` (`PRG2_init(seed_r)`, `PRG2_yield`),
-  so all candidate salts of one signature are determined by `seed_r`.
-- **(minor, not a spec issue) `static TSUOV_P3 P3`** in `sig_keygen` and
-  `sig_verify` — a multi-megabyte shared mutable buffer in the library; the
-  API is not re-entrant.
-- KAT packaging (already recorded in RESULTS.md): the top-level
-  `Test_Vectors/KAT_SIG_TSUOV-<n>.txt` files are in a private format the ICCS
-  driver cannot produce; the in-tree `API_PKC/Test_Vector/KAT_SIG_TSUOV_<n>.txt`
-  vectors are the ones that reproduce.
+差异：
+- **(b，规范算术) TSUOV 128 公钥：规范为 778 B，库报告 779 B。** ⌈log q⌉·m1·ℓ·o(o+1)/2 = 5·61·2·10 = 6100 位 = 762.5 B，代码逐密钥向上取整（`CEIL_DIV(L·m1·O·(O+1)·5, 16) + SEED_LEN` = 763+16 = 779），表 1 却截断为 762+16 = 778。256 和 512 行在表中向上取整，因此表 1 内部不一致，实现是自洽的。不是代码缺陷。
+- **(a) 接受非规范签名/公钥编码。** `Fql.h:91 restore_Fq` 返回 [0,31] 范围的原始 5 位值，但 F31 元素为 0..30；没有拒绝值 31。E 乘法表（`tsuov_core.c:182-226`）宽度为 32 项，`T1[31]` 保存 31 ≡ 0 (mod 31) 对应值，因此不会越界读取，但编码为 31 的系数表现为 0。后果：每个有效签名还有其他不同字节串同样通过验证（强不可伪造性 / 可塑性），公钥也有多种编码。规范 `Pack_{⌈log q⌉}`（§4.3）同样未规定范围检查，因此至少是实现继承的规范缺口。
+- **(a，轻微) `sig_verify` 忽略 `sn_len_bytes` 和 `pk_len_bytes`**（SIG_AlgorithmInstance.c:104-105 将其转为 void），因此截断签名会被越界读取而非拒绝。TRINE（sign-30）检查此项。
+- **(b/c) 候选盐来自单个种子。** 算法 2 第 26 行每次循环迭代采样新鲜 `salt`。`TSUOV_Sign`（`tsuov_core.c:978-985`）却从以单次 DRNG 获取的 `seed_r` 为键的 `mgf.c` 流（`PRG2_init(seed_r)`、`PRG2_yield`）依次取 `TSUOV_SALT_LEN` 字节分组，因此一次签名的全部候选盐由 `seed_r` 决定。
+- **（轻微，非规范问题）`static TSUOV_P3 P3`** 位于 `sig_keygen` 和 `sig_verify`，是库中数 MB 的共享可变缓冲区；API 不可重入。
+- KAT 打包（已记录于 RESULTS.md）：顶层 `Test_Vectors/KAT_SIG_TSUOV-<n>.txt` 使用 ICCS 驱动无法产生的私有格式；可复现的是源码树中的 `API_PKC/Test_Vector/KAT_SIG_TSUOV_<n>.txt` 向量。
 
-Not verified: the E-matrix construction from g(z) was checked only against the
-source comments, not recomputed; the tensor identity P*_s = (I_k⊗S^T)F*_s(I_k⊗S)
-and the linearisation bookkeeping in `TSUOV_Sign` (the `ctr1/ctr2` walks) were
-not re-derived. §6 security analysis was not audited.
+未验证：从 g(z) 构造 E 矩阵仅与源码注释核对，未重新计算；未重新推导张量恒等式 P*_s = (I_k⊗S^T)F*_s(I_k⊗S) 及 `TSUOV_Sign` 的线性化索引管理（`ctr1/ctr2` 遍历）。未审计 §6 安全分析。

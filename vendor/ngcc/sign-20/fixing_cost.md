@@ -1,24 +1,26 @@
-No: replacing the multi-pipe SM3 hash, the SM3 counter-mode XOF and the SM3 Hash-DRBG of QingLuan-384 and QingLuan-512 with primitives whose internal state is as wide as the level changes no transmitted object and, costed by dimensions, adds no hashing work.
+# sign-20 修复成本
 
-Impact: none
-Scope: Sub-algorithm (large), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：将 QingLuan-384 和 QingLuan-512 的多管线 SM3 哈希、SM3 计数器模式 XOF 和 SM3 Hash-DRBG 替换为内部状态宽度符合级别的原语，不改变传输对象，按维度计成本也不增加哈希工作量。
 
-- sign-20-3: Nested SM3 multicollisions give sub-target message binding for QingLuan-384 and -512 (Design, Confirmed)
-- sign-20-5: Qing Luan's random-generation state caps the 384- and 512-bit sets at 256 bits (Design, Confirmed)
+影响：无 范围：子算法（大）、规范与代码 评估日期：2026-11-23
 
-## Remediation
+## 纳入评估的攻击
 
-- **sign-20-3.** The root cause is that every pipe of `Hash` is an iterated SM3 with a 256-bit chaining value, so the concatenation is inverted in about 2^256 times a polynomial in the pipe count. More pipes or a longer output do not change that. The costed repair replaces `Hash` at the 384- and 512-bit sets with a hash whose chaining state, or sponge capacity, is wide enough for the level. This is the usual repair for a hash narrower than the level; the report records no proposed fix. Scope: Sub-algorithm, specification and code (§1.5.2, `src/hash.c` and its `api_pkc/hash_adapter.c` copy in both sets). Impact: none (judgment). No transmitted object changes, because digests and the salt are already 2λ bits and round seeds λ bits. The submission names no wider hash, so the speed is costed by dimensions. The submitted hash already carries 768 and 1,024 bits of chaining state and pays for them: it runs 3 and 4 SM3 compression calls for every 64-byte block, which is 21.3 and 16 message bytes per call. A replacement with the same block and state dimensions absorbs the same bytes per step, so the dimensions add no work. The cost of one step of a real wide primitive against 3 or 4 SM3 calls was not determined; the answer would change if the replacement hash and XOF made a signature at least 10% slower than the submitted ones, which do most of the symmetric work (see Evidence). The submission's property of being built on SM3 alone cannot be kept at these two levels by a standard technique. A new wide-state mode of SM3 would be a new construction and is not costed. QingLuan-384 is the optional level and could be withdrawn instead; QingLuan-512 is required.
-- **sign-20-5.** Three states are narrower than the level. (a) The Hash-DRBG seed is fixed at 32 bytes (§1.5.4, physical p. 5; `src/utils.c:28,45–46`). The repair widens the DRBG seed and state to the level, which needs the wider hash of sign-20-3 underneath. The values are secret, and the DRBG supplies only 144 or 192 bytes per signature (`src/sign.c:70–71`). (b) The QingLuan-512 XOF squeezes `SM3(K || BE32(i))` with a block-aligned 128-byte `K`, so one 256-bit chaining value fixes every output block (`src/hash.c:361–367`). (c) The per-signature round seeds come from the same XOF (`src/sign.c:73–82`). The repair for (b) and (c) rebuilds the XOF so that the state carried between output blocks is at least as wide as the level. With `Hash` replaced under sign-20-3 this is the same change of primitive and is counted once. Scope: Sub-algorithm, specification and code. Impact: none (judgment). `Seed_pk` (2λ bits) and the opened round seeds (λ bits) keep their lengths, and nothing else that is sent depends on these states. The submitted squeeze already costs 2 SM3 compression calls per 32 output bytes at 384 and 3 at 512, so a replacement of the needed state width is not costed as slower. The report records no proposed fix. The report says the block-alignment argument does not reach the 96-byte QingLuan-384 key; the XOF is costed as replaced at both levels, because sign-20-3 replaces the hash that keys it.
+- sign-20-3：嵌套 SM3 多碰撞使 QingLuan-384 和 -512 的消息绑定低于目标安全性（设计，已确认）
+- sign-20-5：Qing Luan 随机生成状态将 384 和 512 位参数集限制为 256 位（设计，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline sizes, §1.12 (physical pp. 9–10): |pk| = 227 and 302 bytes, |sig| = 164,940 and 292,816 bytes at 384 and 512. Control with the §1.12 formula and the parameter table on p. 9 (t, w, n = 763, 631, 370 and 1018, 842, 491; Seed 48 and 64, Salt and Hash 96 and 128 bytes): 96 + 2·96 + 631·48 + 631·96 + 132·(324 + 139 + 96) = 164,940 and 128 + 2·128 + 842·64 + 842·128 + 176·(430 + 185 + 128) = 292,816. No term changes, because no length changes.
-- Hash work: each pipe compresses every block (`src/hash.c:193–205`), and `HASH_PIPES` is 3 and 4 (p. 9), so 64/3 = 21.3 and 64/4 = 16 bytes are absorbed per SM3 compression call.
-- XOF work: each 32-byte output block is `sm3()` over `PARAM_HASH_BYTES + 4` = 100 or 132 bytes (`src/hash.c:361–367`); with at least 9 bytes of SM3 padding that is 2 or 3 compression calls.
-- Share of the symmetric work at 512 (count, expected): a round expansion draws n·8/7 + n·128/127 = 1,056 bytes (`src/rsdp.c:48–76`, one byte per draw; `src/mpc.c:62–63`), which is 33 output blocks or 99 compression calls, after 16 calls to absorb 196 bytes. It runs twice per round (`src/sign.c:91,112`). `cmt0` hashes 491 bytes (32 calls) and `cmt1` 196 bytes (16 calls). That is 278 calls per round and about 283,000 for t = 1018 rounds, plus about 55,000 for the transcript digests, the matrix and the seed leaves. §4.1.2 (p. 19) gives 98.97 million field multiplications for the same signature and §4.2.2 (p. 21) about 0.87 s; the specification gives no breakdown.
-- DRBG: 48 + 96 = 144 and 64 + 128 = 192 bytes per signature against the counts above, which is under 1%.
-- Nothing was measured, and the report's witnesses were not re-run. The files cited are under `Implementations and Test_Vectors/Implementations/Reference_Implementation/QingLuan-512/`; the QingLuan-384 copies of `hash.c`, `utils.c`, `sign.c`, `mpc.c` and `rsdp.c` are byte-identical.
+- **sign-20-3。** 根因：`Hash` 的每条管线都是链接值为 256 位的迭代 SM3，因此其拼接可在约 2^256 乘以管线数量的多项式时间内求逆。增加管线或输出长度不改变这一点。计入成本的修复将 384 和 512 位参数集的 `Hash` 替换为链接状态或海绵容量符合该级别的哈希。这是哈希窄于级别时的常规修复；报告未记录修复提议。范围：子算法、规范与代码（§1.5.2，两参数集的 `src/hash.c` 及其 `api_pkc/hash_adapter.c` 副本）。影响：无（判断）。传输对象不变，因为摘要和盐已为 2λ 位，轮种子为 λ 位。提交方案未指定更宽哈希，所以速度按维度评估。提交哈希已经维护并支付 768 和 1,024 位链接状态的成本：每个 64 字节分组运行 3 和 4 次 SM3 压缩，即每次调用吸收 21.3 和 16 个消息字节。具有相同分组和状态维度的替代方案每步吸收相同字节，因此维度不增加工作量。未确定真实宽原语的一步相对 3 或 4 次 SM3 调用的成本；如果承担大部分对称工作（见证据）的替代哈希和 XOF 使签名至少慢 10%，答案会改变。仅基于 SM3 的提交方案性质无法通过标准技术在这两个级别保留。新的 SM3 宽状态模式属于新构造，未计入成本。QingLuan-384 是可选级别，可改为撤回；QingLuan-512 是必需级别。
+- **sign-20-5。** 三个状态窄于级别。(a) Hash-DRBG 种子固定为 32 字节（§1.5.4，PDF 实际第 5 页；`src/utils.c:28,45–46`）。修复将 DRBG 种子和状态加宽到级别，底层需使用 sign-20-3 的更宽哈希。这些值是秘密值，DRBG 每签名仅提供 144 或 192 字节（`src/sign.c:70–71`）。(b) QingLuan-512 XOF 使用分组对齐的 128 字节 `K` 挤出 `SM3(K || BE32(i))`，因此一个 256 位链接值决定所有输出分组（`src/hash.c:361–367`）。(c) 每签名轮种子来自同一 XOF（`src/sign.c:73–82`）。(b) 和 (c) 的修复重建 XOF，使输出分组之间携带的状态至少与级别同宽。在 sign-20-3 替换 `Hash` 后，这是同一原语修改，仅计一次。范围：子算法、规范与代码。影响：无（判断）。`Seed_pk`（2λ 位）和公开轮种子（λ 位）长度不变，其他传输内容也不依赖这些状态。提交版每 32 个输出字节在 384 和 512 已分别花费 2 和 3 次 SM3 压缩，因此所需状态宽度的替代方案不计为更慢。报告未记录修复提议。报告指出分组对齐论证不适用于 QingLuan-384 的 96 字节密钥；两个级别的 XOF 都按替换评估，因为 sign-20-3 替换其使用的哈希。
+
+## 证据
+
+- 基线大小，§1.12（PDF 实际第 9–10 页）：384 和 512 的 |pk| = 227 和 302 字节，|sig| = 164,940 和 292,816 字节。用 §1.12 公式和第 9 页参数表核对（t、w、n = 763、631、370 和 1018、842、491；Seed 为 48 和 64，Salt 和 Hash 为 96 和 128 字节）：96 + 2·96 + 631·48 + 631·96 + 132·(324 + 139 + 96) = 164,940，以及 128 + 2·128 + 842·64 + 842·128 + 176·(430 + 185 + 128) = 292,816。长度均不变，故没有项改变。
+- 哈希工作量：每条管线压缩每个分组（`src/hash.c:193–205`），`HASH_PIPES` 为 3 和 4（第 9 页），因此每次 SM3 压缩吸收 64/3 = 21.3 和 64/4 = 16 字节。
+- XOF 工作量：每个 32 字节输出分组是在 `PARAM_HASH_BYTES + 4` = 100 或 132 字节上执行 `sm3()`（`src/hash.c:361–367`）；加上至少 9 字节 SM3 填充，需要 2 或 3 次压缩调用。
+- 512 级别对称工作量占比（计数，期望）：轮展开抽取 n·8/7 + n·128/127 = 1,056 字节（`src/rsdp.c:48–76`，每次抽取一字节；`src/mpc.c:62–63`），即 33 个输出分组或 99 次压缩，之前吸收 196 字节调用 16 次。每轮运行两次（`src/sign.c:91,112`）。`cmt0` 哈希 491 字节（32 次），`cmt1` 哈希 196 字节（16 次）。合计每轮 278 次，t = 1018 轮约 283,000 次，另加转录摘要、矩阵和种子叶约 55,000 次。§4.1.2（第 19 页）给同一签名 98.97 百万次域乘法，§4.2.2（第 21 页）约 0.87 s；规范未给分项。
+- DRBG：每签名 48 + 96 = 144 和 64 + 128 = 192 字节，相对上述计数不足 1%。
+- 未进行测量，未重新运行报告见证。引用文件位于 `Implementations and Test_Vectors/Implementations/Reference_Implementation/QingLuan-512/` 下；QingLuan-384 的 `hash.c`、`utils.c`、`sign.c`、`mpc.c` 和 `rsdp.c` 副本逐字节相同。

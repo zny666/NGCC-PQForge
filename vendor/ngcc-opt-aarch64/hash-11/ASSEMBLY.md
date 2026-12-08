@@ -1,35 +1,31 @@
-# Garnet Native AArch64 Overlay
+# Garnet 原生 AArch64 覆盖层
 
-`asm/aes.S` provides an AES-only test entry, a complete permutation round,
-and a fixed-round sequence entry. The sequence keeps all sixteen 128-bit
-state lanes in caller-saved vector registers across rounds.
+[English](ASSEMBLY-en.md)
 
-The exact round order is keyless AES encryption round followed by key XOR,
-column mixing, Fibonacci constant addition, then diagonal mixing.
-Column and diagonal mixing use the frozen GF(2^128) polynomials with
-low-word reducers `0x87` and `0x20008005`, respectively. For each quadruple,
-the output is `s[i] XOR total XOR 2*(s[i] XOR s[i+1])`. Signed lane masks,
-an eight-byte rotation, and a `{reducer, 1}` mask implement full 128-bit
-doubling, including the low-to-high carry. SHA3 `EOR3` combines three XORs.
+`asm/aes.S` 提供仅 AES 的测试入口、完整置换轮和固定轮数序列入口。
+该序列在各轮之间将全部十六个 128 位状态 lane 保存在调用者保存向量寄存器中。
 
-The C overlays preserve all frozen absorption positions, IVs, capacities,
-bit padding, message length injection, round counts, feedforward, and
-squeezing. They intentionally preserve the repaired reference profile for
-both Garnet_1024 labels. They do not claim to implement an alternative
-author profile or repair additional algorithm behavior.
+精确轮顺序为无密钥 AES 加密轮，随后密钥 XOR、列混合、Fibonacci 常量加法和对角混合。
+列混合和对角混合使用冻结的 GF(2^128) 多项式，
+低字归约常数分别为 `0x87` 和 `0x20008005`。
+每个四元组的输出为 `s[i] XOR total XOR 2*(s[i] XOR s[i+1])`。
+有符号 lane 掩码、八字节旋转和 `{reducer, 1}` 掩码实现完整 128 位倍乘，
+包含低位到高位的进位。SHA3 `EOR3` 合并三个 XOR。
 
-The constant-row stride is 48 bytes for Garnet_512.c and 24 bytes for the
-other variants. All eight parameter modules use their original selected
-512-capacity source plus the original 768/1024 dispatch structure.
-Assembly requires FEAT_AES and FEAT_SHA3, never SVE or SM3.
-No callee-saved vector or general-purpose registers are touched.
+C 覆盖层保留全部冻结的吸收位置、IV、容量、位填充、消息长度注入、
+轮数、前馈和挤出。两个 Garnet_1024 标签均有意保留已修复参考配置。
+未声明实现另一种作者配置，也未声明修复额外算法行为。
 
-Build using `tools/arm_optimization.py` and `implementation.json`.
-`test_assembly.py` invokes the owned AES-hash validation driver; see
-`../hash-35/ASSEMBLY.md` for its arguments and stable cache evidence paths.
-Every frozen KAT file passes. The two 1024 labels have only two frozen
-files each; absent long-message/loop expectations are not claimed as tests.
+Garnet_512.c 的常量行步长为 48 字节，其他变体为 24 字节。
+全部八个参数模块使用原先选定的 512 容量源码及原始 768/1024 分派结构。
+汇编要求 FEAT_AES 和 FEAT_SHA3，不使用 SVE 或 SM3。
+不触碰被调用者保存向量或通用寄存器。
 
-All eight parameters exceed 2.5x in the corrected-runner exploratory
-56-byte end-to-end API measurements. The 3.5x stretch target is not met.
-Coordinated qualification remains separate from these exploratory results.
+使用 `tools/arm_optimization.py` 和 `implementation.json` 构建。
+`test_assembly.py` 调用负责的 AES 哈希验证驱动；
+参数和稳定缓存证据路径见 `../hash-35/ASSEMBLY.md`。
+每个冻结 KAT 文件均通过。两个 1024 标签各只有两个冻结文件；
+缺失的长消息/loop 期望不计为已执行测试。
+
+全部八个参数在修正运行器的探索性 56 字节端到端 API 测量中超过 2.5x。
+尚未达到 3.5x 进阶目标。协调后的正式验收与这些探索结果分开。

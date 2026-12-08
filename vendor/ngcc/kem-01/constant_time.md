@@ -1,7 +1,9 @@
-# Constant-time review: Aigis-Enc+
+# 常数时间审查：Aigis-Enc+
 
-Secret inputs are the key-generation seed, the long-term PKE key in `sk`, the encapsulation prekey and coins, the decrypted prekey, the rejection seed, and the shared secret. `pk`, `ct`, encoded lengths, and parameter constants are public. The trace below is for reference Aigis-Enc+-I; II/III use the same KEM structure. This is a source-level review, not a machine-code proof across compilers.
+[English](constant_time-en.md)
 
-`kem.c:65` calls `owcpa_dec` on the secret key; `kem.c:72` re-encrypts the resulting secret prekey before the `verify`/`cmov` path at `:74-80`. `verify.c:15-26,41-48` uses fixed-length accumulation and a byte mask. The candidate already has a separate functional rejection failure in `report.md`; it must not be confused with a timing result. `pack.c:19-22` reaches `poly_compress10` and `poly_compress` on the *re-encrypted*, secret-derived ciphertext, whose divisions by compile-time `PARAM_Q` occur at `polyvec.c:56` and `poly.c:84-85` (`poly.c:72` for Aigis-Enc+-II); the public input-ciphertext path is not the only caller. GCC `-Os` with the reference definitions emits `div` in `poly_compress` (two sites for Aigis-Enc+-I) and in `poly_compress10` (one site); GCC `-O2` did not in the reviewed build. Fixed divisors therefore cannot be cleared by source inspection alone. A timing oracle and key-recovery transfer have not been demonstrated.
+秘密输入包括密钥生成种子、`sk` 中的长期 PKE 密钥、封装预密钥及随机币、解密得到的预密钥、拒绝种子和共享秘密。`pk`、`ct`、编码长度及参数常量是公开的。下述调用轨迹对应参考实现 Aigis-Enc+-I；II/III 采用相同的 KEM 结构。这是源码层面的审查，并非跨编译器的机器码证明。
 
-Status: size-optimized secret-operand divide lead, not a demonstrated side-channel attack. Optimized variants and other compilers are not certified constant-time.
+`kem.c:65` 使用私钥调用 `owcpa_dec`；`kem.c:72` 对所得秘密预密钥重新加密，之后才进入 `:74-80` 的 `verify`/`cmov` 路径。`verify.c:15-26,41-48` 使用固定长度累积和字节掩码。该候选的 `report.md` 已另行记录拒绝处理的功能性故障，不能将其混同于计时结果。`pack.c:19-22` 对*重新加密*、由秘密派生的密文调用 `poly_compress10` 和 `poly_compress`，其中以编译期常量 `PARAM_Q` 为除数的运算位于 `polyvec.c:56` 和 `poly.c:84-85`（Aigis-Enc+-II 中为 `poly.c:72`）；公开输入密文路径并非唯一调用方。在参考定义下，GCC `-Os` 在 `poly_compress` 中生成 `div`（Aigis-Enc+-I 有两处），在 `poly_compress10` 中生成一处；本次审查的 GCC `-O2` 构建未生成这些指令。因此，仅凭源码检查无法排除固定除数的风险。尚未展示计时预言机或向密钥恢复的迁移。
+
+状态：发现面向尺寸优化构建中的秘密操作数除法线索，尚未展示侧信道攻击。优化变体和其他编译器尚未获得常数时间认证。

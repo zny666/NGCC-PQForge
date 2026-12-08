@@ -1,14 +1,16 @@
-# Constant-time review — 34 YuanYang.DSA
+# 常数时间审查：34 YuanYang.DSA
 
-Scope: reference implementation, representative instance only: `Implementations/Reference_Implementation/yuanyang-512/sign.c`. Other instances and optimized implementations have not been proven source-equivalent. This is a source-level triage, not a constant-time certification.
+[English](constant_time-en.md)
 
-Secret: signing-key polynomials/basis, per-signature masks and sampler state. Public: verification key, algorithm parameters, message and serialized signature.
+范围：参考实现，仅检查代表性实例 `Implementations/Reference_Implementation/yuanyang-512/sign.c`。其他实例和优化实现尚未证明源码等价。这是源码层面的初查，并非常数时间认证。
 
-- Branch/loop trace: `Implementations/Reference_Implementation/yuanyang-512/sign.c:511` — Sampler acceptance and retry depend on private lattice-point state; this expected rejection path needs a distinguishability test before claiming key leakage. In `sampler.c` of the same tree, `sampler_zero` (`:392-451`, called at `sign.c:164,168`) returns at `:422` when the drawn sign bit is 0 and otherwise reads `yuanyang_large_zero_berexp[z0]` (`:440-441`), a table indexed by the base-sampler output `z0`; `berexp_compare` (`:235-259`) draws a data-dependent number of random bytes; `sampler` (`:305-390`) retries until acceptance. `gaussian0_sampler` (`:177-233`) scans its whole table.
-- Table lookups and division/remainder: this source triage does not certify their absence or constant-time compilation. Only the explicitly traced operands above are classified. Public lengths, fixed parameters and verifier checks are not findings.
+秘密数据：签名密钥多项式/基、每次签名的掩码及采样器状态。公开数据：验证密钥、算法参数、消息和序列化签名。
 
-Assessment: No new vulnerability report is promoted from this representative source triage. A compiler/architecture-specific timing and cache test is still needed before claiming constant-time behavior or exploitable leakage.
+- 分支/循环追踪：`Implementations/Reference_Implementation/yuanyang-512/sign.c:511`；采样器接受与重试依赖私有格点状态；要确认密钥泄漏，此预期的拒绝路径需要可区分性测试。同目录 `sampler.c` 中的 `sampler_zero`（`:392-451`，由 `sign.c:164,168` 调用）在取到的符号位为 0 时于 `:422` 返回，否则读取 `yuanyang_large_zero_berexp[z0]`（`:440-441`），该表由基础采样器输出 `z0` 索引；`berexp_compare`（`:235-259`）取出的随机字节数依赖数据；`sampler`（`:305-390`）重试直至接受。`gaussian0_sampler`（`:177-233`）扫描整张表。
+- 查表与除法/取余：此次源码初查不能证明这些操作不存在，也不能证明编译结果为常数时间。这里只对上述明确追踪的操作数分类。公开长度、固定参数和验证器检查不列为问题。
 
-Recheck the cited source line and its caller before reusing this result. A timing claim requires controlled same-public-input tests with changed secret state and a public-value control.
+评估：此次代表性源码初查未形成新的漏洞报告。要确认常数时间行为或可利用的泄漏，仍需针对具体编译器和架构开展计时及缓存测试。
 
-Key-generation division follow-up: `keygen/keygen.c:42` inverts secret `f_q` via `poly_inv_xn1_q`, reaching extended-Euclid `mod_inv` at `poly_inv_ntt.c:111-139`. GCC `-O2` emits two `idiv` instructions in `mod_inv` (other divides in the object may have public operands). This is a single key-generation trace; without a measured channel and an extraction argument it does not establish a forgery or justify a new Critical report.
+复用此结果前，请重新检查引用的源码行及其调用者。计时结论需要受控测试：保持公开输入相同，改变秘密状态，并设置公开值对照组。
+
+密钥生成除法的后续检查：`keygen/keygen.c:42` 经 `poly_inv_xn1_q` 对秘密 `f_q` 求逆，到达 `poly_inv_ntt.c:111-139` 的扩展欧几里得 `mod_inv`。GCC `-O2` 在 `mod_inv` 中生成两条 `idiv` 指令（目标文件中其他除法可能使用公开操作数）。这是单次密钥生成轨迹；没有测得的信道和提取论证时，它不能证明伪造，也不足以支持新的严重级报告。

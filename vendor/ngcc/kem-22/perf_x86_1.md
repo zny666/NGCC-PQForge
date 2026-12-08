@@ -1,43 +1,45 @@
-# kem-22 Mithril — performance on x86-64 (system x86_1)
+# kem-22 Mithril：x86-64 性能（系统 x86_1）
 
-[Performance x86_1](../performance/summary_x86_1.md) › `kem-22` · [method](../performance/method_x86_1.md) · [NICCS page](https://www.niccs.org.cn/niccs/Round1Additional/pc/content/content_2101560862650748928.html)
+[English](perf_x86_1-en.md)
 
-Independent measurement following the structure of the NICCS x86 self-assessment guide, §3.5 (1)–(7). Not a submitter self-assessment.
+性能 x86_1 (`../performance/summary_x86_1.md`) › `kem-22` · 方法 (`../performance/method_x86_1.md`) · [NICCS 页面](https://www.niccs.org.cn/niccs/Round1Additional/pc/content/content_2101560862650748928.html)
 
-## 1. Basic information
+按照 NICCS x86 自评指南 §3.5 (1)–(7) 的结构进行独立测量。本报告并非提交者自评。
 
-- Category: public-key algorithm; function: key encapsulation
-- Algorithm: Mithril
-- Implementation versions measured: optimized (AVX2), reference
-- Parameter sets: `Mithril-128`, `Mithril-128-avx2`, `Mithril-256`, `Mithril-256-avx2`, `Mithril-512`, `Mithril-512-avx2`
+## 1. 基本信息
 
-## 2. Assessment environment
+- 类别：公钥算法；功能：密钥封装
+- 算法：Mithril
+- 测量的实现版本：优化实现（AVX2）、参考实现
+- 参数集：`Mithril-128`, `Mithril-128-avx2`, `Mithril-256`, `Mithril-256-avx2`, `Mithril-512`, `Mithril-512-avx2`
 
-| item | value |
+## 2. 评测环境
+
+| 项目 | 值 |
 |---|---|
-| processor | 12th Gen Intel(R) Core(TM) i7-12700 (CPU 2, one core) |
-| clock | max 2.10 GHz, governor performance, turbo off, SMT off |
-| memory | 31788 MiB |
-| OS / kernel | Debian GNU/Linux 13 (trixie) / 6.12.107+deb13-amd64 |
-| compiler / build tool | gcc (Debian 14.2.0-19) 14.2.0 / cmake version 3.31.6 |
-| campaign start / end (UTC) | 2026-09-25T10:02:21 / 2026-09-28T10:51:21 |
+| 处理器 | 12th Gen Intel(R) Core(TM) i7-12700（CPU 2，单核） |
+| 频率 | 最高 2.10 GHz，调速器为 performance，关闭 turbo，关闭 SMT |
+| 内存 | 31788 MiB |
+| 操作系统 / 内核 | Debian GNU/Linux 13 (trixie) / 6.12.107+deb13-amd64 |
+| 编译器 / 构建工具 | gcc (Debian 14.2.0-19) 14.2.0 / cmake 版本 3.31.6 |
+| 测量活动开始 / 结束（UTC） | 2026-09-25T10:02:21 / 2026-09-28T10:51:21 |
 
-## 3. Functional testing (KAT)
+## 3. 功能测试（KAT）
 
-Each library was checked against the submitted KAT vectors (SHA-256 manifest `kem-22/kat.sha256` in the harness) before timing.
+计时前，每个库均与提交的 KAT 向量进行核对（测试框架中的 SHA-256 清单为 `kem-22/kat.sha256`）。
 
-| instance | build flags | KAT |
+| 实例 | 构建标志 | KAT |
 |---|---|---|
-| `Mithril-128` | guide | PASS |
+| `Mithril-128` | 指南 | PASS |
 | `Mithril-128-avx2` | guide-performance | PASS |
-| `Mithril-256` | guide | PASS |
+| `Mithril-256` | 指南 | PASS |
 | `Mithril-256-avx2` | guide-performance | PASS |
-| `Mithril-512` | guide | PASS |
+| `Mithril-512` | 指南 | PASS |
 | `Mithril-512-avx2` | guide-performance | PASS |
 
-## 4. Performance
+## 4. 性能
 
-| instance | operation | mean cycles | mean time | ops/s | median trial | n (trials × iters) |
+| 实例 | 操作 | 平均周期 | 平均耗时 | 每秒操作数 | 试次中位数 | n（试次数 × 迭代数） |
 |---|---|---|---|---|---|---|
 | `Mithril-128` | keygen | 340.6 k | 163 µs | 6.13e+03 | 163 µs | 28495 (5 × 5699) |
 | `Mithril-128` | enc | 376.6 k | 180 µs | 5.54e+03 | 180 µs | 27000 (5 × 5400) |
@@ -58,11 +60,11 @@ Each library was checked against the submitted KAT vectors (SHA-256 manifest `ke
 | `Mithril-512-avx2` | enc | 576.9 k | 276 µs | 3.63e+03 | 276 µs | 17705 (5 × 3541) |
 | `Mithril-512-avx2` | dec | 610.7 k | 292 µs | 3.43e+03 | 292 µs | 16730 (5 × 3346) |
 
-## 5. Resource consumption
+## 5. 资源消耗
 
-Static memory is approximated by the library's loadable ELF segments; peak memory is the process high-water mark (VmHWM) including the benchmark driver and libc, so both are upper-bound proxies rather than isolated algorithm memory.
+静态内存以库的可加载 ELF 段近似估计；峰值内存取进程内存使用的高水位（VmHWM），其中包含基准驱动程序和 libc。因此，两者都是内存上界的近似指标，并非算法独占内存。
 
-| instance | operation | static: ELF image (bytes) | baseline RSS | peak RSS |
+| 实例 | 操作 | 静态：ELF 映像（字节） | 基线 RSS | 峰值 RSS |
 |---|---|---|---|---|
 | `Mithril-128` | keygen | 32401 | 1712 KiB | 1784 KiB |
 | `Mithril-128` | enc | 32401 | 1696 KiB | 1760 KiB |
@@ -83,11 +85,11 @@ Static memory is approximated by the library's loadable ELF segments; peak memor
 | `Mithril-512-avx2` | enc | 73289 | 1800 KiB | 1904 KiB |
 | `Mithril-512-avx2` | dec | 73289 | 1820 KiB | 1908 KiB |
 
-## 6. Transmission and storage overhead
+## 6. 传输与存储开销
 
-External public-key, ciphertext and signature sizes follow the curated `performance/external_sizes.csv` catalog; secret-key and shared-secret lengths remain API figures. See [the size audit](../performance/EXTERNAL_SIZE_AUDIT.md) for disagreements.
+对外公钥、密文和签名尺寸采用整理后的 `performance/external_sizes.csv` 目录；私钥与共享秘密长度仍采用 API 数值。存在差异时，参见尺寸审计 (`../performance/EXTERNAL_SIZE_AUDIT.md`)。
 
-| instance | public key | secret key | ciphertext | shared secret |
+| 实例 | 公钥 | 私钥 | 密文 | 共享秘密 |
 |---|---|---|---|---|
 | `Mithril-128` | 944 | 1136 | 928 | 16 |
 | `Mithril-128-avx2` | 944 | 1136 | 928 | 16 |
@@ -96,13 +98,13 @@ External public-key, ciphertext and signature sizes follow the curated `performa
 | `Mithril-512` | 3056 | 3728 | 3504 | 64 |
 | `Mithril-512-avx2` | 3056 | 3728 | 3504 | 64 |
 
-## Symmetric primitives
+## 对称密码原语
 
-[Survey](../performance/symmetric-survey.md) verdict: **ICCS-only**
+调查 (`../performance/symmetric-survey.md`)结论：**ICCS-only**
 
-Share of each operation spent in the ICCS placeholder hash functions and in the ICCS DRNG (reference build, measured in the same run with link-time wrappers):
+各操作中 ICCS 占位哈希函数和 ICCS DRNG 所占的耗时比例（参考构建，通过链接时包装器在同一轮运行中测量）：
 
-| instance | operation | pseudohash/XOF/sm3 | DRNG | calls per operation |
+| 实例 | 操作 | pseudohash/XOF/sm3 | DRNG | 每次操作调用次数 |
 |---|---|---|---|---|
 | `Mithril-128` | keygen | 40% | 4.9% | drng 3, pseudoXOF 7 |
 | `Mithril-128` | enc | 38% | 1.3% | drng 1, pseudoXOF 8 |
@@ -114,45 +116,44 @@ Share of each operation spent in the ICCS placeholder hash functions and in the 
 | `Mithril-512` | enc | 17% | 0.2% | drng 1, pseudoXOF 20 |
 | `Mithril-512` | dec | 15% | 0.0% | pseudoXOF 20 |
 
-## 7. Raw evidence index
+## 7. 原始证据索引
 
-Paths are relative to `performance/data/x86_1/` in the [harness](https://github.com/ngcc-dev/ngcc-harness); each JSON file records its commands, environment and trials.
+路径相对于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/data/x86_1/`；每个 JSON 文件记录对应的命令、环境和试次。
 
-| instance | item | file |
+| 实例 | 项目 | 文件 |
 |---|---|---|
-| `Mithril-128` | KAT log (sha256 `3a88a33a0c5b5bac…`) | `kat/kem-22/Mithril-128.log` |
-| `Mithril-128` | timing dec | `records/kem-22/Mithril-128__dec.json` |
-| `Mithril-128` | timing enc | `records/kem-22/Mithril-128__enc.json` |
-| `Mithril-128` | timing keygen | `records/kem-22/Mithril-128__keygen.json` |
-| `Mithril-128` | hash profile dec | `profile/kem-22/Mithril-128__dec.json` |
-| `Mithril-128` | hash profile enc | `profile/kem-22/Mithril-128__enc.json` |
-| `Mithril-128` | hash profile keygen | `profile/kem-22/Mithril-128__keygen.json` |
-| `Mithril-128-avx2` | KAT log (sha256 `9ff90ed4d8b9d11f…`) | `kat/kem-22/Mithril-128-avx2.log` |
-| `Mithril-128-avx2` | timing dec | `records/kem-22/Mithril-128-avx2__dec.json` |
-| `Mithril-128-avx2` | timing enc | `records/kem-22/Mithril-128-avx2__enc.json` |
-| `Mithril-128-avx2` | timing keygen | `records/kem-22/Mithril-128-avx2__keygen.json` |
-| `Mithril-256` | KAT log (sha256 `6618fcf364f6ef34…`) | `kat/kem-22/Mithril-256.log` |
-| `Mithril-256` | timing dec | `records/kem-22/Mithril-256__dec.json` |
-| `Mithril-256` | timing enc | `records/kem-22/Mithril-256__enc.json` |
-| `Mithril-256` | timing keygen | `records/kem-22/Mithril-256__keygen.json` |
-| `Mithril-256` | hash profile dec | `profile/kem-22/Mithril-256__dec.json` |
-| `Mithril-256` | hash profile enc | `profile/kem-22/Mithril-256__enc.json` |
-| `Mithril-256` | hash profile keygen | `profile/kem-22/Mithril-256__keygen.json` |
-| `Mithril-256-avx2` | KAT log (sha256 `7522a8f004213a5c…`) | `kat/kem-22/Mithril-256-avx2.log` |
-| `Mithril-256-avx2` | timing dec | `records/kem-22/Mithril-256-avx2__dec.json` |
-| `Mithril-256-avx2` | timing enc | `records/kem-22/Mithril-256-avx2__enc.json` |
-| `Mithril-256-avx2` | timing keygen | `records/kem-22/Mithril-256-avx2__keygen.json` |
-| `Mithril-512` | KAT log (sha256 `9ba8ea80c538090a…`) | `kat/kem-22/Mithril-512.log` |
-| `Mithril-512` | timing dec | `records/kem-22/Mithril-512__dec.json` |
-| `Mithril-512` | timing enc | `records/kem-22/Mithril-512__enc.json` |
-| `Mithril-512` | timing keygen | `records/kem-22/Mithril-512__keygen.json` |
-| `Mithril-512` | hash profile dec | `profile/kem-22/Mithril-512__dec.json` |
-| `Mithril-512` | hash profile enc | `profile/kem-22/Mithril-512__enc.json` |
-| `Mithril-512` | hash profile keygen | `profile/kem-22/Mithril-512__keygen.json` |
-| `Mithril-512-avx2` | KAT log (sha256 `13f02d381ca0ee94…`) | `kat/kem-22/Mithril-512-avx2.log` |
-| `Mithril-512-avx2` | timing dec | `records/kem-22/Mithril-512-avx2__dec.json` |
-| `Mithril-512-avx2` | timing enc | `records/kem-22/Mithril-512-avx2__enc.json` |
-| `Mithril-512-avx2` | timing keygen | `records/kem-22/Mithril-512-avx2__keygen.json` |
+| `Mithril-128` | KAT 日志（sha256 `3a88a33a0c5b5bac…`） | `kat/kem-22/Mithril-128.log` |
+| `Mithril-128` | 解封装计时 | `records/kem-22/Mithril-128__dec.json` |
+| `Mithril-128` | 封装计时 | `records/kem-22/Mithril-128__enc.json` |
+| `Mithril-128` | 密钥生成计时 | `records/kem-22/Mithril-128__keygen.json` |
+| `Mithril-128` | 解封装哈希剖析 | `profile/kem-22/Mithril-128__dec.json` |
+| `Mithril-128` | 封装哈希剖析 | `profile/kem-22/Mithril-128__enc.json` |
+| `Mithril-128` | 密钥生成哈希剖析 | `profile/kem-22/Mithril-128__keygen.json` |
+| `Mithril-128-avx2` | KAT 日志（sha256 `9ff90ed4d8b9d11f…`） | `kat/kem-22/Mithril-128-avx2.log` |
+| `Mithril-128-avx2` | 解封装计时 | `records/kem-22/Mithril-128-avx2__dec.json` |
+| `Mithril-128-avx2` | 封装计时 | `records/kem-22/Mithril-128-avx2__enc.json` |
+| `Mithril-128-avx2` | 密钥生成计时 | `records/kem-22/Mithril-128-avx2__keygen.json` |
+| `Mithril-256` | KAT 日志（sha256 `6618fcf364f6ef34…`） | `kat/kem-22/Mithril-256.log` |
+| `Mithril-256` | 解封装计时 | `records/kem-22/Mithril-256__dec.json` |
+| `Mithril-256` | 封装计时 | `records/kem-22/Mithril-256__enc.json` |
+| `Mithril-256` | 密钥生成计时 | `records/kem-22/Mithril-256__keygen.json` |
+| `Mithril-256` | 解封装哈希剖析 | `profile/kem-22/Mithril-256__dec.json` |
+| `Mithril-256` | 封装哈希剖析 | `profile/kem-22/Mithril-256__enc.json` |
+| `Mithril-256` | 密钥生成哈希剖析 | `profile/kem-22/Mithril-256__keygen.json` |
+| `Mithril-256-avx2` | KAT 日志（sha256 `7522a8f004213a5c…`） | `kat/kem-22/Mithril-256-avx2.log` |
+| `Mithril-256-avx2` | 解封装计时 | `records/kem-22/Mithril-256-avx2__dec.json` |
+| `Mithril-256-avx2` | 封装计时 | `records/kem-22/Mithril-256-avx2__enc.json` |
+| `Mithril-256-avx2` | 密钥生成计时 | `records/kem-22/Mithril-256-avx2__keygen.json` |
+| `Mithril-512` | KAT 日志（sha256 `9ba8ea80c538090a…`） | `kat/kem-22/Mithril-512.log` |
+| `Mithril-512` | 解封装计时 | `records/kem-22/Mithril-512__dec.json` |
+| `Mithril-512` | 封装计时 | `records/kem-22/Mithril-512__enc.json` |
+| `Mithril-512` | 密钥生成计时 | `records/kem-22/Mithril-512__keygen.json` |
+| `Mithril-512` | 解封装哈希剖析 | `profile/kem-22/Mithril-512__dec.json` |
+| `Mithril-512` | 封装哈希剖析 | `profile/kem-22/Mithril-512__enc.json` |
+| `Mithril-512` | 密钥生成哈希剖析 | `profile/kem-22/Mithril-512__keygen.json` |
+| `Mithril-512-avx2` | KAT 日志（sha256 `13f02d381ca0ee94…`） | `kat/kem-22/Mithril-512-avx2.log` |
+| `Mithril-512-avx2` | 解封装计时 | `records/kem-22/Mithril-512-avx2__dec.json` |
+| `Mithril-512-avx2` | 封装计时 | `records/kem-22/Mithril-512-avx2__enc.json` |
+| `Mithril-512-avx2` | 密钥生成计时 | `records/kem-22/Mithril-512-avx2__keygen.json` |
 
-Scripts: `performance/campaign.py`, `performance/ngcc_perf.c`, `performance/hashprof/` in the [harness](https://github.com/ngcc-dev/ngcc-harness).
-
+脚本：位于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/campaign.py`、`performance/ngcc_perf.c`、`performance/hashprof/`。

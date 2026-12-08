@@ -1,7 +1,9 @@
-# Constant-time review: CheetahKEM
+# 常数时间审查：CheetahKEM
 
-The secret noise vector in `sk`, recovered message, rejection seed, and shared secret are secret. `pk`, `ct`, and lengths are public. This review follows Cheetah128 reference source; other parameter directories are not independently certified.
+[English](constant_time-en.md)
 
-`KEM_Cheetah.c:174-206` decrypts by multiplying the public ciphertext component with the secret noise vector and extracting the plaintext. `KEM_Cheetah.c:265-294` re-encrypts and selects the fallback shared secret with a fixed-length XOR accumulator and mask, without branching on failure. `mod.c:30,42,62` uses `% Q` and `ntt.c:20` likewise reduces by constant `Q`; source syntax alone does not establish a variable-latency hardware divide because `Q` is compile-time constant. `decode_msg` (`poly.c:917-931`) maps each secret message bit with a ternary, which GCC 15.2 compiles without a branch at `-O1` and above. `poly.c:45` rejects samples while constructing a public matrix from public seed, so that branch is not a secret leak in decapsulation.
+`sk` 中的秘密噪声向量、恢复的消息、拒绝种子和共享秘密均为秘密数据。`pk`、`ct` 和长度是公开数据。本次审查追踪 Cheetah128 参考源码；其他参数目录没有获得独立认证。
 
-Status: no confirmed secret-dependent branch or lookup in the traced KEM path; GCC 15.2 emits no division instruction at `-O2` or `-O3` for any parameter set of the reference, optimized or additional tree, but `-Os` emits one for each `% Q` site in `mod.c` and `ntt.c`; other compilers remain to be checked. No report from this review.
+`KEM_Cheetah.c:174-206` 将公开密文分量与秘密噪声向量相乘并提取明文，以此解密。`KEM_Cheetah.c:265-294` 执行重加密，并通过固定长度 XOR 累加器和掩码选择回退共享秘密，不根据失败分支。`mod.c:30,42,62` 使用 `% Q`，`ntt.c:20` 同样按常数 `Q` 约简；由于 `Q` 是编译期常数，仅凭源码语法不能确认存在可变延迟的硬件除法。`decode_msg`（`poly.c:917-931`）通过三元表达式映射每个秘密消息比特，GCC 15.2 在 `-O1` 及以上将其编译为无分支代码。`poly.c:45` 在用公开种子构造公开矩阵时拒绝样本，因此该分支不是解封装中的秘密泄漏。
+
+状态：追踪的 KEM 路径中没有确认依赖秘密的分支或查表；GCC 15.2 在 `-O2` 或 `-O3` 下，对参考、优化和附加目录中任何参数集均不生成除法指令，但 `-Os` 为 `mod.c` 和 `ntt.c` 的每个 `% Q` 位置生成一条除法；其他编译器仍待检查。本次审查未产生报告。

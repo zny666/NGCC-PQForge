@@ -1,5 +1,7 @@
 # kem-23 Mito — RVA23（K3 实测）zvbc 无进位乘环乘优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。Mito 为 GF(2)[x]/(x^n−1) 环乘码基 KEM，9 参数（Mito-1/1-E/2-E × 128/256/512）共用同一 `gf2x.c`。
 
 ## 内核（asm/gf2.S → _shared/gf2/clmul.S）

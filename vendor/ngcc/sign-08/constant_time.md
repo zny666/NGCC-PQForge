@@ -1,15 +1,17 @@
-# Constant-time review — 08 DARTS
+# 常数时间审查：08 DARTS
 
-Scope: reference implementation, representative instance only: `Implementations/Reference_Implementation/DARTS512/sign.c`. `sign.c` is byte-identical in the three reference, three AVX2 and three NEON per-set trees; other files differ between trees (for example `sampler.c`) and have not been proven equivalent. This is a source-level triage, not a constant-time certification.
+[English](constant_time-en.md)
 
-Secret: signing-key polynomials/basis, per-signature masks and sampler state. Public: verification key, algorithm parameters, message and serialized signature.
+范围：参考实现，仅检查代表性实例 `Implementations/Reference_Implementation/DARTS512/sign.c`。`sign.c` 在三个参考、三个 AVX2 和三个 NEON 分参数目录中逐字节相同；其他文件（如 `sampler.c`）在目录间不同，尚未证明等价。这是源码层面的初查，并非常数时间认证。
 
-- Branch/loop trace: `Implementations/Reference_Implementation/DARTS512/sign.c:239` — The `reject1 || …` branch controls a rejection sampler on secret-key-dependent response values.
-- Branch/loop trace: `sign.c:196-199` — the `compress_reject` restart compares `Comp_d(w0)` with `Comp_d(w0 + (1-b)c)`, so it can be taken only when the hidden bit `b` is 0 (`poly_mul_1_b`, `poly.c:147-153`). In key generation, `rej_p` (`sampler.c:153-174`) consumes one extra stream bit for each non-zero secret coefficient, so the number of refill iterations depends on the secret.
-- Table lookups and division/remainder: this source triage does not certify their absence or constant-time compilation. Only the explicitly traced operands above are classified. Public lengths, fixed parameters and verifier checks are not findings.
+秘密数据：签名密钥多项式/基、每次签名的掩码及采样器状态。公开数据：验证密钥、算法参数、消息和序列化签名。
 
-Assessment: No new vulnerability report is promoted from this representative source triage. A compiler/architecture-specific timing and cache test is still needed before claiming constant-time behavior or exploitable leakage.
+- 分支/循环追踪：`Implementations/Reference_Implementation/DARTS512/sign.c:239`；`reject1 || …` 分支根据依赖私钥的响应值控制拒绝采样。
+- 分支/循环追踪：`sign.c:196-199`；`compress_reject` 重启比较 `Comp_d(w0)` 与 `Comp_d(w0 + (1-b)c)`，因此仅在隐藏位 `b` 为 0 时可能触发（`poly_mul_1_b`、`poly.c:147-153`）。密钥生成中的 `rej_p`（`sampler.c:153-174`）为每个非零秘密系数额外消耗一个流比特，因此补充流的迭代次数依赖秘密。
+- 查表与除法/取余：此次源码初查不能证明这些操作不存在，也不能证明编译结果为常数时间。这里只对上述明确追踪的操作数分类。公开长度、固定参数和验证器检查不列为问题。
 
-Recheck the cited source line and its caller before reusing this result. A timing claim requires controlled same-public-input tests with changed secret state and a public-value control.
+评估：此次代表性源码初查未形成新的漏洞报告。要确认常数时间行为或可利用的泄漏，仍需针对具体编译器和架构开展计时及缓存测试。
 
-Size-build follow-up: `poly_pack_highbits` (`poly.c:522-525`) and `poly_compress` (`:41`) process `w = A·y`, where signing mask `y` is secret. GCC `-Os` emits division in these routines; the reviewed `-O2` build does not. The eventual signature may disclose some function of `w`, so a side-channel claim needs leakage beyond that public transcript and a route to EUF-CMA forgery; neither is established here.
+复用此结果前，请重新检查引用的源码行及其调用者。计时结论需要受控测试：保持公开输入相同，改变秘密状态，并设置公开值对照组。
+
+体积优化构建的后续检查：`poly_pack_highbits`（`poly.c:522-525`）和 `poly_compress`（`:41`）处理 `w = A·y`，其中签名掩码 `y` 是秘密。GCC `-Os` 在这些例程中生成除法；已审查的 `-O2` 构建没有除法。最终签名可能公开 `w` 的某种函数，因此侧信道结论需要证明超出公开转录的泄漏及通向 EUF-CMA 伪造的路径；此处两者均未建立。

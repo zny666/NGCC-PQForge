@@ -1,5 +1,7 @@
 # hash-27 Vedak — RVA23（K3 实测）整轮 SPN 向量化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。Vedak 为 40 字（u64，320 字节）状态、40 轮 SPN 置换海绵哈希；三参数（512/768/1024）共用同一置换，仅速率/容量不同，单胶水覆盖。
 
 ## 内核（asm/gen_vedak.py → asm/vedak.S）

@@ -1,24 +1,28 @@
-Yes: the only proposed repair of the round-key cancellation, a relocated key-expansion S-box, is recorded as still giving collisions in all six instances, so the key expansion has to be redesigned and the cost per block cannot be bounded.
+# hash-19 修复成本
 
-Impact: not bounded
-Scope: Construction (large), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+是：唯一提出的轮密钥抵消修复是调整密钥扩展 S 盒的位置，但记录显示所有六个实例仍存在碰撞，因此密钥扩展必须重新设计，每分组成本无法界定。
 
-- hash-19-1: Round-key cancellation gives deterministic full-round collisions (Design, Confirmed)
+影响：无法界定
+范围：构造（大），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **hash-19-1.** The root cause is in the key expansion (Section 2.4.4, Algorithms 3 and 4). Each 576-bit sub-block of the message is expanded on its own by one S-box row, a word transposition and rotations, and the round key is the XOR of the sub-blocks. Words 5 and 7 are moved identically in the sub-blocks, never enter the S-box and are rotated by odd amounts, so a two-periodic difference placed in both cancels from every round key. The first candidate is the submitters' revision: the S-box acts on the first row of the first block and on the second row of the second block. It adds no word operation, because the number of S-box calls per round is unchanged, and the submitters call the overhead negligible. It would be a Function change, specification and code, with impact none. It is not relied on, because the report records an attack against it: ePrint 2026/2886 reports that the revised reference code keeps the per-round cancellation and gives explicit collisions for all six revised variants. The report records that claim without evaluating it, and notes that it concerns the revised code and not the revised specification. No other fix is recorded. A repair then needs a new key expansion in which no message difference cancels from every round key, and a differential analysis that covers it: Section 6.2.1 ties key collisions to related-key trails, and Section 6.2.3 analyzes the cipher state only. That changes the compression function. Scope: Construction, specification and code. Impact: not bounded, because no such key expansion is proposed or costed. For context, the key expansion is 31 of the 95 word operations per round in the DM instances and 31 of 104 in the MDPH instances, and the specification kept it light for speed. A heavier expansion would add work in proportion to that share, and a change of the transposition or rotation tables alone would add none. Neither is proposed, and an assessor's choice between them is not a basis for an answer. If the submitters' revision, or another change of that size, were shown to remove the cancellation, the answer would be `No` with scope Function.
+- hash-19-1：轮密钥抵消产生确定性的全轮碰撞（设计，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: all six instances use the 576-bit cipher with 16 rounds (Table 1, physical p. 5) and 1152-bit message blocks (Algorithm 5 line 8, physical p. 17; Algorithm 6 line 12, physical p. 18). The DM instances (MoFang-256, -512 and -256-XOF) make one cipher call per block. The MDPH instances (MoFang-768, -1024 and -768-XOF) make two (Algorithm 6 lines 3 and 4), and the reference code runs the key expansion in each (`MoFang/Implementations/Reference_Implementation/MoFang-1024/CryptHash_AlgorithmInstance.c:193-228`). The digest lengths are fixed and a hash has no bandwidth. Tables 9 and 10 (physical p. 30) give throughput; they are context and were not used.
-- Key expansion as specified: text on physical p. 12-13, Tables 5 and 6 (physical p. 13), Algorithm 3 (physical p. 14) and Algorithm 4 (physical p. 15). In Table 5 the entries for words (1,2) and (2,1) are (2,1) and (1,2) for every block, so each block swaps these two words. The design rationale keeps the expansion light: "we discard the computationally heavy MDS matrix" (physical p. 12) and "we apply S-box operation for the first row only in three" to maintain performance (Section 5.2.2, physical p. 23).
-- Count, reference MoFang-512 (`MoFang/Implementations/Reference_Implementation/MoFang-512/CryptHash_AlgorithmInstance.c`), 64-bit word operations per round with word moves not counted. State path: three S-box calls of 6 operations = 18 (`:59-80`), `MixColumns` 19 XOR (`:106-116`), 9 rotations (`:118-130`), `AddM_Key1` 18 XOR (`:83-89`); 64 in all. Key expansion (`:133-162`): two S-box calls = 12, 18 rotations, 1 constant XOR; 31 in all. Total 95, and 31/95 = 33%.
-- Count, reference MoFang-1024 (same tree, `MoFang-1024/CryptHash_AlgorithmInstance.c`): `AddM_Key2` has 27 XOR (`:124-130`), so the state path is 73. The first sub-block is only transposed and the other two take one S-box call and 9 rotations each (`:133-175`), so the key expansion is again 31. Total 104, and 31/104 = 30%.
-- Proposed fix: the [revision notice](https://list.niccs.org.cn/archives/list/crypthashforum@list.niccs.org.cn/message/MKUGDOEMKQFY4M7UWJT5EF5AMOCUKITQ/) moves the S-box of the second block to the second row and states "The performance overhead is negligible", as reported by the submitters and not evaluated. By count it leaves the 12 S-box operations of the key expansion per round unchanged.
-- Analysis in the specification: Section 6.2.1 (physical p. 24) says that for a key collision "high-probability related-key differential trails are required". Section 6.2.3 (physical p. 25-26) counts active S-boxes in trails of the 576-bit cipher state and gives no trail through the key expansion.
-- Recorded attack on the proposal: the abstract of [ePrint 2026/2886](https://eprint.iacr.org/2026/2886) says that moving the S-box of the second message half to row 1 "does not eliminate the original per-round key cancellation", as recorded in the report's `Proposed fixes` subsection. In the paper, Theorem 2.1 gives 16 inputs with equal round keys whenever six words of the second half are zero, Tables 3 and 4 give a 144-byte pair with a common digest in each of the six revised reference variants, and Section 6.2 says the results follow the revised code and not the letter of the revised specification. Section 7 says that "merely moving the S-box does not eliminate the per-round key cancellation" and that message expansions should avoid symmetries such as the period-two masks under odd rotations; it names no replacement key expansion. These are the paper's claims and were not reproduced.
-- Not checked: the erratum and updated specification attached to the notice, the submitters' repository, and the appendices of ePrint 2026/2886 were not read. The optimized and vector code was not counted. No candidate key expansion was analyzed.
+- **hash-19-1。** 根因位于密钥扩展（§2.4.4，算法 3 和 4）。消息的每个 576 位子分组独立经过一行 S 盒、字转置和旋转进行扩展，轮密钥是各子分组的异或。字 5 和 7 在子分组中以相同方式移动，永不进入 S 盒，且旋转量均为奇数，因此同时放入两者的周期为二的差分会在每个轮密钥中抵消。第一个候选修复是提交者修订：S 盒作用于第一个分组的第一行和第二个分组的第二行。每轮 S 盒调用数不变，故不增加字运算；提交者称开销可忽略。该方案属于函数层修改，涉及规范和代码，影响为无。但本分析不依赖它，因为报告记录了针对它的攻击：ePrint 2026/2886 报告修订参考代码保留逐轮抵消，并给出全部六个修订变体的显式碰撞。报告未评估该主张，并注明其针对修订代码，而非修订规范。没有其他修复记录。因此，修复需要一种不会让消息差分在每个轮密钥中抵消的新密钥扩展，以及覆盖它的差分分析：§6.2.1 将密钥碰撞与相关密钥轨迹联系起来，而 §6.2.3 仅分析密码状态。这将改变压缩函数。范围：构造，规范和代码。影响：无法界定，因为没有提出或计算这样的密钥扩展。作为背景，DM 实例每轮 95 次字运算中密钥扩展占 31 次，MDPH 实例每轮 104 次中也占 31 次，规范为速度而保持其轻量。更复杂的扩展会按这一占比增加工作量，仅改变转置或旋转表则不增加工作量；两者均无提案，评估者自行选择不能作为结论依据。若证明提交者修订或同等规模的其他改动能消除抵消，则结论为 `No`，范围为函数。
+
+## 证据
+
+- 基线：全部六个实例采用 576 位、16 轮密码（表 1，物理页 5）和 1152 位消息分组（算法 5 第 8 行，物理页 17；算法 6 第 12 行，物理页 18）。DM 实例（MoFang-256、-512 和 -256-XOF）每分组调用密码一次；MDPH 实例（MoFang-768、-1024 和 -768-XOF）调用两次（算法 6 第 3 和 4 行），参考代码在每次调用中执行密钥扩展（`MoFang/Implementations/Reference_Implementation/MoFang-1024/CryptHash_AlgorithmInstance.c:193-228`）。摘要长度固定，杂凑没有通信带宽开销。表 9 和 10（物理页 30）的吞吐量仅作背景，未用于计算。
+- 规范中的密钥扩展：物理页 12-13 的文字、表 5 和 6（物理页 13）、算法 3（物理页 14）及算法 4（物理页 15）。表 5 中，各分组的字 (1,2) 和 (2,1) 对应项分别为 (2,1) 和 (1,2)，因此每个分组交换这两个字。设计理由强调轻量扩展：“舍弃计算开销大的 MDS 矩阵”（物理页 12），并为维持性能“仅在三行中的第一行施加 S 盒运算”（§5.2.2，物理页 23）。
+- 计数：参考 MoFang-512（`MoFang/Implementations/Reference_Implementation/MoFang-512/CryptHash_AlgorithmInstance.c`），每轮按 64 位字运算计，不计字移动。状态路径：三次 S 盒调用，每次 6 次运算，共 18 次（`:59-80`）；`MixColumns` 为 19 次 XOR（`:106-116`）；9 次旋转（`:118-130`）；`AddM_Key1` 为 18 次 XOR（`:83-89`）；合计 64 次。密钥扩展（`:133-162`）：两次 S 盒调用 = 12，18 次旋转，1 次常数 XOR；合计 31。总计 95，31/95 = 33%。
+- 计数：参考 MoFang-1024（同一目录树，`MoFang-1024/CryptHash_AlgorithmInstance.c`）：`AddM_Key2` 有 27 次 XOR（`:124-130`），因此状态路径为 73 次。第一个子分组仅转置，另两个各执行一次 S 盒调用和 9 次旋转（`:133-175`），因此密钥扩展仍为 31 次。总计 104，31/104 = 30%。
+- 修复提案：[修订公告](https://list.niccs.org.cn/archives/list/crypthashforum@list.niccs.org.cn/message/MKUGDOEMKQFY4M7UWJT5EF5AMOCUKITQ/) 将第二个分组的 S 盒移至第二行，并称“性能开销可忽略”；这是提交者主张，未评估。按计数，每轮密钥扩展的 12 次 S 盒运算保持不变。
+- 规范中的分析：§6.2.1（物理页 24）称密钥碰撞“需要高概率的相关密钥差分轨迹”。§6.2.3（物理页 25-26）计数 576 位密码状态轨迹中的活跃 S 盒，没有给出经过密钥扩展的轨迹。
+- 针对提案记录的攻击：[ePrint 2026/2886](https://eprint.iacr.org/2026/2886) 的摘要称，将第二个消息半部的 S 盒移至行 1“没有消除原有的逐轮密钥抵消”，报告的 `Proposed fixes` 小节记录了这一点。论文的定理 2.1 给出第二个半部六个字均为零时，轮密钥相同的 16 个输入；表 3 和 4 给出一对 144 字节消息，在六个修订参考变体中各具有相同摘要；§6.2 说明结果遵循修订代码，而非修订规范的字面规定。§7 称“仅移动 S 盒无法消除逐轮密钥抵消”，消息扩展应避免奇数旋转下周期二掩码等对称性，但未提出替代密钥扩展。这些是论文主张，未复现。
+- 未检查：未阅读公告所附勘误和更新规范、提交者仓库及 ePrint 2026/2886 附录。未计数优化和向量代码。未分析候选密钥扩展。

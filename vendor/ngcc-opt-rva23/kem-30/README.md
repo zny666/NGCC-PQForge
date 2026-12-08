@@ -1,5 +1,7 @@
 # kem-30 PolarLAC — RVA23（K3 实测）RVV 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。实测平台 SpacemiT K3（VLEN=256，RVA23U64 子集）。
 基线为 `benchmarks/data/rva23/performance.json` 冻结的 K3 参考模块。
 

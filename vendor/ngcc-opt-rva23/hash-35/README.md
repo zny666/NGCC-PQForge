@@ -1,5 +1,7 @@
 # hash-35 Wish — RVA23（K3 实测）RVV 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。Wish 是 AES 基哈希：状态 = num_lanes × 16 字节，
 每步对全部 lane 做两轮 AESR（SubBytes+ShiftRows+MixColumns）+ rcon/tweak XOR + 字节混合层。
 
@@ -17,4 +19,4 @@
 
 - 差分：2 配置 × 300 次随机消息（含非字节对齐位长）600 次逐位一致。
 - 确认：Wish512 87.3×、Wish1024 164.9×（target，完整 KAT，30×3 配对）。
-- 见 [证据](../../../benchmarks/ngcc-opt-rva23/evidence/hash-35/)。
+- 见 [证据](../../../benchmarks/ngcc-opt-rva23/evidence/hash-35)。

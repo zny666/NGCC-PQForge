@@ -1,56 +1,48 @@
-# hash-27 Vedak — algorithm summary
+# hash-27 Vedak — 算法概述
 
-Vedak is a plain sponge hash family over **Vedak-p**, a 2560-bit, 40-round,
-nibble-oriented SPN permutation designed for SIMD. The state is 640 nibbles
-seen as a 10 × 4 array of 64-bit words; each round applies 640 parallel 4-bit
-S-boxes (ν), a 10 × 10 binary matrix down each of the 4 columns (λ), a
-per-row 32-bit word permutation plus blockwise 32-bit rotation (ψ), and a
-32-bit round constant on the first 8 nibbles (ω). Security is the standard
-sponge capacity argument with `c = 2ℓ`.
+[English](pseudocode-en.md)
 
-Specification: `hash-27-spec.pdf` (45 pages), §2.2–2.4 (algorithm), §3.2
-(component rationale, Tables 4 and 5), §4 (claims).
+Vedak 是基于 **Vedak-p** 的普通海绵哈希族；Vedak-p 是面向 SIMD 设计的 2560 位、40 轮、以半字节为单位的 SPN 置换。状态为 640 个半字节，视为 10 × 4 的 64 位字数组；每轮施加 640 个并行 4 位 S 盒（ν）、沿 4 列分别施加 10 × 10 二元矩阵（λ）、逐行执行 32 位字置换与分块 32 位旋转（ψ），再向前 8 个半字节加入 32 位轮常量（ω）。安全性采用 `c = 2ℓ` 下的标准海绵容量论证。
 
-## Parameters
+规范：`hash-27-spec.pdf`（45 页），§2.2–2.4（算法）、§3.2（组件依据，表 4 和 5）、§4（声明）。
 
-| parameter | Vedak-512 | Vedak-768 | Vedak-1024 | meaning |
+## 参数
+
+| 参数 | Vedak-512 | Vedak-768 | Vedak-1024 | 含义 |
 |---|---|---|---|---|
-| state width | 2560 | 2560 | 2560 | bits = 640 nibbles = 40 × 64-bit words |
-| rate r | 1536 | 1024 | 512 | bits, Table 1 |
-| capacity c | 1024 | 1536 | 2048 | bits, c = 2ℓ |
-| digest ℓ | 512 | 768 | 1024 | bits |
-| rounds | 40 | 40 | 40 | §2.4, "40 iterations" |
-| S-box | 4-bit bijection, 640/round | idem | idem | §2.4.1 |
-| λ matrix | 10 × 10 binary, 4 copies | idem | idem | §2.4.2 |
-| ψ | P_w^(i) + ≪₃₂ m_i per row | idem | idem | §2.4.3, Table 2 |
-| round constants | RC₀..RC₃₉, 32 bits each | idem | idem | Table 3 |
-| squeeze blocks ⌈ℓ/r⌉ | 1 | 1 | 2 | 1024 > 512 |
-| collision (classical) | 2²⁵⁶ | 2³⁸⁴ | 2⁵¹² | Table 6 |
-| preimage / 2nd-preimage | 2⁵¹² | 2⁷⁶⁸ | 2¹⁰²⁴ | Table 6 |
-| preimage (quantum) | 2²⁵⁶ | 2³⁸⁴ | 2⁵¹² | §4 (Grover) |
+| 状态宽度 | 2560 | 2560 | 2560 | 位 = 640 半字节 = 40 × 64 位字 |
+| 速率 r | 1536 | 1024 | 512 | 位，表 1 |
+| 容量 c | 1024 | 1536 | 2048 | 位，c = 2ℓ |
+| 摘要 ℓ | 512 | 768 | 1024 | 位 |
+| 轮数 | 40 | 40 | 40 | §2.4，“40 次迭代” |
+| S 盒 | 4 位双射，每轮 640 个 | 同左 | 同左 | §2.4.1 |
+| λ 矩阵 | 10 × 10 二元矩阵，4 份 | 同左 | 同左 | §2.4.2 |
+| ψ | 每行 P_w^(i) + ≪₃₂ m_i | 同左 | 同左 | §2.4.3，表 2 |
+| 轮常量 | RC₀..RC₃₉，各 32 位 | 同左 | 同左 | 表 3 |
+| 挤出块数 ⌈ℓ/r⌉ | 1 | 1 | 2 | 1024 > 512 |
+| 碰撞（经典） | 2²⁵⁶ | 2³⁸⁴ | 2⁵¹² | 表 6 |
+| 原像 / 第二原像 | 2⁵¹² | 2⁷⁶⁸ | 2¹⁰²⁴ | 表 6 |
+| 原像（量子） | 2²⁵⁶ | 2³⁸⁴ | 2⁵¹² | §4（Grover） |
 
-Round margin: the spec's own best attacks (§4.3, Table) reach only **5 rounds**
-(preimage on all three variants at 2⁵⁰⁸/2⁷⁶⁴/2¹⁰²⁰, collision on Vedak-1024 at
-2⁵¹⁰) against a 40-round permutation, and §3.2.3 shows the linear layer reaches
-full diffusion in 5 rounds and cannot in 4.
+轮数余量：规范自身最佳攻击（§4.3，表）对 40 轮置换仅达到 **5 轮**（三变体原像复杂度 2⁵⁰⁸/2⁷⁶⁴/2¹⁰²⁰，Vedak-1024 碰撞复杂度 2⁵¹⁰）；§3.2.3 表明线性层在 5 轮达到完整扩散，4 轮则不能。
 
-Sizes (bytes), specification vs the built reference library:
+大小（字节）：规范与构建后的参考库对比：
 
-| instance | digest spec | digest impl (OBSERVED) | match |
+| 实例 | 规范摘要 | 实现摘要（OBSERVED） | 是否一致 |
 |---|---|---|---|
-| Vedak-512 | 64 | digest_bits=512, digest_bytes=64 | yes |
-| Vedak-768 | 96 | digest_bits=768, digest_bytes=96 | yes |
-| Vedak-1024 | 128 | digest_bits=1024, digest_bytes=128 | yes |
+| Vedak-512 | 64 | digest_bits=512, digest_bytes=64 | 是 |
+| Vedak-768 | 96 | digest_bits=768, digest_bytes=96 | 是 |
+| Vedak-1024 | 128 | digest_bits=1024, digest_bytes=128 | 是 |
 
-## Pseudocode
+## 伪代码
 
-### Padding (§2.3)
+### 填充（§2.3）
 ```
 pad_r(M) = M || 1 || 0^t || 1,   t = (-|M| - 2) mod r
 |pad_r(M)| == 0 (mod r)                        # multi-rate pad10*1
 ```
 
-### Vedak hash (Algorithm 1, §2.2)
+### Vedak 哈希（算法 1，§2.2）
 ```
 M' = pad_r(M);  parse as M_0 .. M_{n-1}, each r bits
 S  = 0^2560                                    # all-zero initial state
@@ -63,14 +55,9 @@ while |Z*| < l:
     Z* = Z* || S[0 : r-1]
 return Z = Z*[0 : l-1]
 ```
-**Variable digest length:** only ℓ ∈ {512, 768, 1024}, each with its own
-(r, c) = (2560−2ℓ, 2ℓ). There is **no domain-separation constant**: all three
-start from the all-zero state with the same `10*1` pad and the same 40-round
-permutation, and separation comes solely from the differing rate. Vedak-512 and
-Vedak-768 need one squeeze block; Vedak-1024 (r = 512) needs two, with one extra
-permutation between them.
+**可变摘要长度：** 仅 ℓ ∈ {512, 768, 1024}，各自有 (r, c) = (2560−2ℓ, 2ℓ)。**没有域分离常量**：三者均从全零状态开始，使用相同 `10*1` 填充及相同 40 轮置换，仅通过不同速率分离。Vedak-512 和 Vedak-768 需要一个挤出块；Vedak-1024（r = 512）需要两个，块间额外执行一次置换。
 
-### Vedak-p (Algorithm 2, §2.4) — 40 rounds
+### Vedak-p（算法 2，§2.4）— 40 轮
 ```
 state X = (X_{i,j}), 0<=i<10, 0<=j<4, each X_{i,j} a 64-bit word (16 nibbles)
                                      linear index t = 4i + j
@@ -81,13 +68,13 @@ for Round = 1 .. 40:
     X = omega(W)   # round constant
 ```
 
-### ν (§2.4.1)
+### ν（§2.4.1）
 ```
 s = [1,0,5,6,C,9,2,8,A,7,3,F,E,B,4,D]        # 4-bit bijection
 U_t = ( s(x_{t,0}), ..., s(x_{t,15}) )       # 16 S-boxes per 64-bit word
 ```
 
-### λ (§2.4.2) — the same 10×10 binary matrix M on each of the 4 columns
+### λ（§2.4.2）— 对 4 列分别施加同一 10×10 二元矩阵 M
 ```
 (V_{0,j} .. V_{9,j})^T = M * (U_{0,j} .. U_{9,j})^T,   j = 0..3
 
@@ -98,10 +85,8 @@ V_3 = U1^U4^U5^U6^U7          V_8 = U1^U2^U3^U5^U6^U8
 V_4 = U1^U3^U7^U8^U9          V_9 = U0^U1^U4^U6^U8^U9
 ```
 
-### ψ (§2.4.3, and its decomposition in §3.2.3)
-Each row i of four 64-bit words is seen as eight 32-bit words
-`V_{i,j} = Ṽ_{i,2j} ‖ Ṽ_{i,2j+1}`. `P^(i)` = a 32-bit word permutation
-`P_w^(i)` followed by a blockwise 32-bit cyclic rotation by `m_i`:
+### ψ（§2.4.3，以及 §3.2.3 中的分解）
+每行 i 的四个 64 位字视为八个 32 位字 `V_{i,j} = Ṽ_{i,2j} ‖ Ṽ_{i,2j+1}`。`P^(i)` = 32 位字置换 `P_w^(i)`，随后按块循环旋转 32 位字 `m_i` 位：
 ```
 i :   0            1            2            3            4
 Pw : (5,4,7,6,     (2,3,0,1,    (6,7,4,5,    (7,6,5,4,    (3,2,1,0,
@@ -113,8 +98,7 @@ Pw : (0,1,2,3,     (0,1,3,2,    (4,5,7,6,    (5,4,6,7,    (1,0,2,3,
       4,5,6,7)      4,5,7,6)     0,1,3,2)     1,0,2,3)     5,4,6,7)
 m  :  0             20           12           20           4
 ```
-`P_w^(i)` factors (§3.2.3) into a 64-bit word permutation `P_i` (Table 4) and a
-per-position 32-bit half-swap flag `α_{i,j}` (Table 5):
+`P_w^(i)` 在 §3.2.3 中分解为 64 位字置换 `P_i`（表 4）与逐位置的 32 位半字交换标志 `α_{i,j}`（表 5）：
 ```
 P_i    : [2,3,0,1] [1,0,3,2] [3,2,1,0] [3,2,1,0] [1,0,3,2]
          [0,1,2,3] [0,1,2,3] [2,3,0,1] [2,3,0,1] [0,1,2,3]
@@ -123,100 +107,38 @@ alpha_i: 1111      0000      0000      1111      1111
 Swap32(xL || xR) = xR || xL
 ```
 
-### ω (§2.4.4)
+### ω（§2.4.4）
 ```
 X_{0,0}[0:31] ^= RC_d          # 32-bit constant on the first 8 nibbles
 RC_0 = 0x2c387d69 ... RC_39 = 0xb4a0e5f1       # spec Table 3
 ```
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: `src/Vedak-{512,768,1024}/CryptHash_AlgorithmInstance.c`. All three are
-**functionally identical** (512 differs from 768/1024 only by two blank lines;
-768 and 1024 are byte-identical). `drng.c` is the unmodified official DRNG. All
-3 instances PASS KAT.
+已检查：`src/Vedak-{512,768,1024}/CryptHash_AlgorithmInstance.c`。三者**功能相同**（512 仅比 768/1024 多两个空行；768 与 1024 逐字节相同）。`drng.c` 是未修改的官方 DRNG。全部 3 个实例通过 KAT。
 
-Verified:
+已验证：
 
-- **Round count is 40** (`#define VEDAKF_ROUNDS 40`, `for r < 40`) ✓ §2.4. No
-  shortfall.
-- **Round order** `apply_S → apply_L → apply_P → apply_AC` = ν, λ, ψ, ω ✓
-  Algorithm 2.
-- **Rate/capacity** `r_bitlen = 2560 - 2*digest_len_bits` = 1536 / 1024 / 512 ✓
-  Table 1, with c = 2ℓ ✓.
-- **S-box.** `S_BOX_8[256]` is the byte-wise square of the §2.4.1 table; I
-  verified entries 0x00, 0x01, 0x0F, 0x40, 0x4C against
-  `s = [1,0,5,6,C,9,2,8,A,7,3,F,E,B,4,D]` — all correct ✓.
-- **λ.** All ten output equations in `apply_L()` reproduce the ten rows of the
-  §2.4.2 matrix M exactly (checked row by row) ✓, applied per column with the
-  indexing `state[j + 4*i]` = `X_{i,j}` ✓ (`t = 4i + j`, §2.4).
-- **ψ word permutation.** `PI[10][4]` equals spec **Table 4** entry for entry,
-  and `ALPHA[10][4]` equals spec **Table 5** entry for entry ✓. I also checked
-  that composing them reproduces the `P_w^(i)` of Table 2: e.g. i = 6 gives
-  (0,1,3,2,4,5,7,6) ✓, i = 8 gives (5,4,6,7,1,0,2,3) ✓, i = 3 gives
-  (7,6,5,4,3,2,1,0) ✓.
-- **ψ rotation magnitudes.** `RHO = {4,1,3,0,7,0,5,3,5,1}` with
-  `shift = RHO[i]*4` gives {16,4,12,0,28,0,20,12,20,4} = the `m_i` column of
-  spec Table 2 exactly ✓ (direction: see discrepancy 1).
-- **ω.** `state[0] ^= ((u64)rc << 32)` XORs the constant into the **high** 32
-  bits of word 0; with `load64_be`/`store64_be` that is the first 8 nibbles of
-  the state ✓ §2.4.4. `RC[40]` reproduces spec Table 3 verbatim ✓.
-- **Padding.** `zero_bits = (r - ((L+2) mod r)) mod r` and the two `1` bits at
-  positions `L` and `padded_bits-1` implement `M‖1‖0^t‖1` with
-  `t = (−|M|−2) mod r` ✓ §2.3; the two bits can never collide because
-  `padded_bits − 1 ≥ L + 1`.
-- **Absorb/squeeze.** Initial state all-zero ✓; message XORed into the first
-  `r/64` words ✓; the squeeze loop reads `min(r, remaining)` and permutes only
-  *between* blocks ✓ Algorithm 1 — so Vedak-512/768 do one read and Vedak-1024
-  does two with one extra permutation ✓.
-- **Byte order.** `load64_be`/`store64_be` throughout, consistent with the
-  spec's `S[0 : r−1]` MSB-first bit indexing ✓ (unlike hash-23/hash-26, Vedak's
-  reference code is endian-neutral).
+- **轮数为 40**（`#define VEDAKF_ROUNDS 40`、`for r < 40`），符合 §2.4，没有不足。
+- **轮顺序** `apply_S → apply_L → apply_P → apply_AC` = ν、λ、ψ、ω，符合算法 2。
+- **速率/容量** `r_bitlen = 2560 - 2*digest_len_bits` = 1536 / 1024 / 512，符合表 1，c = 2ℓ。
+- **S 盒。** `S_BOX_8[256]` 为 §2.4.1 表的逐字节平方；我将项 0x00、0x01、0x0F、0x40、0x4C 与 `s = [1,0,5,6,C,9,2,8,A,7,3,F,E,B,4,D]` 核对，全部正确。
+- **λ。** `apply_L()` 全部十个输出方程精确复现 §2.4.2 矩阵 M 的十行（已逐行检查），逐列施加，索引 `state[j + 4*i]` = `X_{i,j}`（`t = 4i + j`，§2.4），核对通过。
+- **ψ 字置换。** `PI[10][4]` 与规范**表 4**逐项相等，`ALPHA[10][4]` 与规范**表 5**逐项相等。我还检查两者组合复现表 2 的 `P_w^(i)`：如 i = 6 得 (0,1,3,2,4,5,7,6)，i = 8 得 (5,4,6,7,1,0,2,3)，i = 3 得 (7,6,5,4,3,2,1,0)，均符合。
+- **ψ 旋转量。** `RHO = {4,1,3,0,7,0,5,3,5,1}` 与 `shift = RHO[i]*4` 得到 {16,4,12,0,28,0,20,12,20,4}，与规范表 2 的 `m_i` 列完全一致（方向见差异 1）。
+- **ω。** `state[0] ^= ((u64)rc << 32)` 将常量异或至字 0 的**高** 32 位；配合 `load64_be`/`store64_be`，这就是状态的前 8 个半字节，符合 §2.4.4。`RC[40]` 逐字复现规范表 3。
+- **填充。** `zero_bits = (r - ((L+2) mod r)) mod r` 与位位置 `L`、`padded_bits-1` 的两个 `1` 实现 `M‖1‖0^t‖1`，其中 `t = (−|M|−2) mod r`，符合 §2.3；因 `padded_bits − 1 ≥ L + 1`，两位绝不会重叠。
+- **吸收/挤出。** 初始状态全零；消息异或至前 `r/64` 个字；挤出循环读取 `min(r, remaining)`，仅在块*之间*执行置换，符合算法 1。因此 Vedak-512/768 读取一次，Vedak-1024 读取两次并额外执行一次置换。
+- **字节序。** 全程使用 `load64_be`/`store64_be`，符合规范 `S[0 : r−1]` 的 MSB 优先位索引（不同于 hash-23/hash-26，Vedak 参考代码不依赖主机字节序）。
 
-Discrepancies:
+差异：
 
-1. **(a) Rotation direction in ψ contradicts the specification's notation.**
-   §2.4.3 writes the blockwise 32-bit rotation as `≪₃₂ m_i`, and §2.1 defines
-   `≪` (U+226A) as "left cyclic shift by m bits" — the second table entry, for
-   the blockwise variant, reuses the *same glyph* and says only "blockwise
-   32-bit cyclic shift by m bits" without restating the direction. The
-   reference implementation performs a **right** rotation:
-   `L = rotr32(L, shift); R = rotr32(R, shift);` (`CryptHash_AlgorithmInstance.c:227-228`),
-   with `shift = RHO[i]*4` equal to `m_i`. Since `rotr(x,m) = rotl(x,32−m)`, the
-   two readings agree only for `m_i ∈ {0, 16}` — rows 3, 5 and 0. For the other
-   **seven** rows (m = 4, 12, 28, 20, 12, 20, 4) an implementer following the
-   spec's left-shift notation builds a different permutation and fails the KATs.
-   The magnitudes in Table 2 match the code exactly, so this is purely a
-   direction/notation defect, but it makes §2.4.3 unimplementable as written.
-   (Note the same glyph-collision pattern as hash-26.)
-2. **(b) `≪₃₂` is never formally defined.** §2.1 gives a one-line gloss and
-   §2.4.3/§3.2.3 give no formula, so even the "blockwise" granularity (each
-   32-bit half rotated independently, as the code does, rather than the 64-bit
-   word rotated by m) has to be inferred.
-3. **No domain separation between digest lengths.** All three variants use the
-   all-zero initial state, the same `10*1` pad and the same 40-round Vedak-p;
-   only the rate differs. This follows Algorithm 1 as written and does not
-   create a cross-variant relation (different r ⇒ different block splitting),
-   but Vedak, like Qilin and unlike SHA-3, has no suffix bits at all — which
-   matters if the same permutation is ever reused for other modes.
-4. **(a) Minor API laxity.** `CryptHash()` validates only that
-   `digest_len_bits ∈ {512, 768, 1024}`; it never compares against
-   `DIGEST_BIT_LENGTH`. Because the three `.c` files are identical, the
-   Vedak-512 library will happily produce a 128-byte Vedak-1024 digest. Does
-   not affect KAT conformance.
-5. **(a) Dead code from an earlier version.** Lines 76–93 contain a **second,
-   commented-out `S_BOX_8` table** implementing a different 4-bit S-box
-   (`s'(0)=3, s'(1)=0, s'(2)=6, …`). It is inert, but it is a leftover from a
-   previous S-box choice and should be removed from a reference implementation.
-6. **(a) Performance / portability nits.** The padded message is built one bit
-   at a time (`for i < msg_len_bits: set_bit_msb_first(...)`), which is O(|M|)
-   bit operations rather than a `memcpy`; and `vedak_hash_bits()` takes
-   `size_t msg_len_bits` while `CryptHash()` receives `unsigned long long`, so
-   messages longer than `SIZE_MAX` bits are silently truncated on 32-bit hosts.
-7. **No round-count, padding or rate/capacity deviation was found.** 40 rounds,
-   the multi-rate pad, and the (r, c) = (2560−2ℓ, 2ℓ) splits are all exactly as
-   specified, and every parameter table (M, Table 2/3/4/5) matches the code.
+1. **(a) ψ 旋转方向与规范符号矛盾。** §2.4.3 将分块 32 位旋转写为 `≪₃₂ m_i`，§2.1 将 `≪`（U+226A）定义为“向左循环移位 m 位”；分块变体的第二个表项复用*同一字形*，仅称“分块 32 位循环移位 m 位”，未重述方向。参考实现执行**右**旋：`L = rotr32(L, shift); R = rotr32(R, shift);`（`CryptHash_AlgorithmInstance.c:227-228`），其中 `shift = RHO[i]*4` 等于 `m_i`。由于 `rotr(x,m) = rotl(x,32−m)`，仅 `m_i ∈ {0, 16}`（第 3、5、0 行）时两种解释一致。其余**七**行（m = 4、12、28、20、12、20、4），按规范左移符号实现会得到不同置换并无法通过 KAT。表 2 的量值与代码完全相等，因此仅为方向/符号缺陷，但使 §2.4.3 无法按文字实现。（注意，与 hash-26 有相同的字形冲突模式。）
+2. **(b) `≪₃₂` 从未正式定义。** §2.1 仅一句解释，§2.4.3/§3.2.3 没有公式，甚至“分块”粒度也需推断（代码独立旋转每个 32 位半字，而非将 64 位字旋转 m 位）。
+3. **摘要长度之间没有域分离。** 三变体均使用全零初始状态、相同 `10*1` 填充与相同 40 轮 Vedak-p，仅速率不同。这符合算法 1 的文字定义，不产生跨变体关系（不同 r ⇒ 不同分块），但 Vedak 与 Qilin 一样、不同于 SHA-3，完全没有后缀位；如果同一置换未来用于其他模式，这一点就重要。
+4. **(a) 轻微 API 宽松问题。** `CryptHash()` 仅验证 `digest_len_bits ∈ {512, 768, 1024}`，从不与 `DIGEST_BIT_LENGTH` 比较。三个 `.c` 文件相同，因此 Vedak-512 库也会生成 128 字节 Vedak-1024 摘要。不影响 KAT 一致性。
+5. **(a) 旧版本死代码。** 第 76–93 行包含实现不同 4 位 S 盒的**第二个被注释掉的 `S_BOX_8` 表**（`s'(0)=3, s'(1)=0, s'(2)=6, …`）。它不执行，但属于旧 S 盒选择的残留，应从参考实现移除。
+6. **(a) 性能/可移植性小问题。** 填充消息逐位构建（`for i < msg_len_bits: set_bit_msb_first(...)`），为 O(|M|) 位操作而非 `memcpy`；`vedak_hash_bits()` 接收 `size_t msg_len_bits`，`CryptHash()` 接收 `unsigned long long`，因此在 32 位主机上超过 `SIZE_MAX` 位的消息会悄然截断。
+7. **未发现轮数、填充或速率/容量偏差。** 40 轮、多速率填充以及 (r, c) = (2560−2ℓ, 2ℓ) 划分均完全符合规范，每个参数表（M、表 2/3/4/5）都与代码一致。
 
-Coverage: no independent differential/linear/MITM analysis of Vedak-p was
-attempted; §4.1–§4.3's MILP bounds and the 5-round attacks were read but not
-re-derived.
+覆盖范围：未尝试独立对 Vedak-p 做差分/线性/MITM 分析；已阅读 §4.1–§4.3 的 MILP 界与 5 轮攻击，但未重新推导。

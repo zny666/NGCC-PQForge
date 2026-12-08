@@ -1,15 +1,17 @@
-# Constant-time review — 28 SYDO
+# 常数时间审查：28 SYDO
 
-Scope: all six submitted reference trees and the corresponding optimized signing path, with representative tracing in `sydo_160f`. This remains a source-level review, not a constant-time certification.
+[English](constant_time-en.md)
 
-Secret: the long-term RSD witness and all values arithmetically derived from it during signing; the secret key and per-signature seed material remain secret until the protocol intentionally reveals the corresponding transcript values. Public: verification key, message, final signature and verifier-only intermediates.
+范围：全部六个提交的参考目录及对应优化签名路径，以 `sydo_160f` 作代表性追踪。这仍是源码层面审查，并非常数时间认证。
 
-- Secret branches: `src/quicksilver.c:810–923` emits the prover's membership constraints with branches on the witness-derived `cache->a0[]` and `cache->a1[]` bits. The branch pattern is not made public by the signature interface. Replacing these conditional copies/XORs with masks is a local constant-time repair.
-- Witness expansion: reference signing rederives the public key and calls `sample_x_positions` on the long-term `seed_sk`; its inlined `set_bit_lsb_first` branches on each encoded secret-position bit (`src/sydo.c:99–114,238–292,580–616,700–709`). LK-PQC-Hunter reports per-key callgrind profile differences, although the aggregate profile also includes benign XOF rejection variation and could not hold the public key fixed. Optimized signing directly passes every stored witness bit through the same branching helper (`src/sign.cpp:142`; `src/keys.inc:83–90,686–716`), without the rejection-sampling confound. The defect is tracked as `sign-28-6` for all twelve submitted trees.
-- Secret comparisons/cache behavior: `src/primitives.c:92–99` and `126–133` use early-exit `memcmp` on PRG keys derived from secret tree-node seeds and branch on cache hits. Disabling the cache or comparing/selecting every entry with masks is a local repair. The global cache is also not thread-safe.
-- Wrapper branch: `SIG_AlgorithmInstance.c:76` tests an RNG return code, not a secret bit.
-- Division/remainder and table lookups: this review does not certify their absence throughout the deeper proof implementation.
+秘密数据：长期 RSD 见证及签名期间从其算术派生的所有值；私钥及每签名种子材料在协议有意公开相应转录值之前保持秘密。公开数据：验证密钥、消息、最终签名和仅用于验证器的中间值。
 
-No timing or cache observation channel, witness recovery, or forgery was demonstrated. The locally repairable witness-expansion branch is tracked as the Low implementation finding `sign-28-6`; the other source-only branches remain unpromoted. The definite stack over-read in `universal_hashing_impl.inc` is a memory-safety issue rather than a timing finding and is tracked as `sign-28-4`.
+- 秘密分支：`src/quicksilver.c:810–923` 根据见证派生的 `cache->a0[]` 和 `cache->a1[]` 位分支，生成证明器的成员约束。签名接口未公开分支模式。用掩码替换这些条件复制/XOR 是局部常数时间修复。
+- 见证扩展：参考签名重新派生公钥，并在长期 `seed_sk` 上调用 `sample_x_positions`；其内联的 `set_bit_lsb_first` 按每个编码秘密位置位分支（`src/sydo.c:99–114,238–292,580–616,700–709`）。LK-PQC-Hunter 报告不同密钥的 callgrind 剖析存在差异，但总剖析也包含无害的 XOF 拒绝变化，且未能保持公钥固定。优化签名直接将每个存储的见证位传给同一分支辅助函数（`src/sign.cpp:142`；`src/keys.inc:83–90,686–716`），没有拒绝采样混杂因素。该缺陷在全部十二个提交目录中记录为 `sign-28-6`。
+- 秘密比较/缓存行为：`src/primitives.c:92–99` 和 `126–133` 对秘密树节点种子派生的 PRG 密钥使用提前退出的 `memcmp`，并根据缓存命中分支。关闭缓存或用掩码比较/选择每个表项是局部修复。全局缓存也不具备线程安全性。
+- 包装层分支：`SIG_AlgorithmInstance.c:76` 检查 RNG 返回码，而非秘密位。
+- 除法/取余及查表：此次审查不能证明更深层证明实现中完全不存在这些操作。
 
-Recheck the cited source lines and callers before reusing this result. A timing claim requires controlled same-public-input tests with changed secret state and a public-value control.
+尚未展示计时或缓存观测信道、见证恢复或伪造。可局部修复的见证扩展分支记录为低危实现问题 `sign-28-6`；其他仅有源码证据的分支未形成正式问题。`universal_hashing_impl.inc` 中确定的栈越界读取属于内存安全问题，而非计时问题，记录为 `sign-28-4`。
+
+复用此结果前，请重新检查引用的源码行及其调用者。计时结论需要受控测试：保持公开输入相同，改变秘密状态，并设置公开值对照组。

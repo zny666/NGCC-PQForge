@@ -1,27 +1,31 @@
-No: the costed repair of kem-37-3 is a stated limit of 2^64 encapsulations per public key, which changes no transmitted object and no operation in any of the four sets.
+# TriQ-KEM 修复成本评估
 
-Impact: none
-Scope: Single line (small), specification
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+kem-37-3 的估算修复声明每公钥 2^64 次封装上限，不改变四组参数的任何传输对象或操作。
 
-- kem-37-3: Same-key multi-instance decoding puts all TriQ-KEM sets below target (Design, Confirmed)
+影响：无
+范围：单行（小），规范
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **kem-37-3.** Root cause: every ciphertext under one key gives n rotated targets u = r1 + h·r2 for one [2n, n] decoding search, and the estimate falls below target only after 2^73 (TriQ-KEM-128), 2^77 (TriQ-KEM-256, -384) and 2^78 (TriQ-KEM-512) honest ciphertexts. The costed repair is a stated limit of 2^64 encapsulations per public key. At that limit the finding's estimator gives 2^130.500, 2^260.775, 2^389.227 and 2^517.231, all at or above target. The limit is on honest encapsulations: use with a long-term key, the IND-CCA2 notion and the specification's budget of 2^80 decapsulation queries (physical p. 11) are kept. Scope: Single line, specification. Impact: none. The report records no proposed fix for this finding. Alternative without a limit: at 2^80 ciphertexts the estimates are 2^125.247, 2^254.586, 2^382.493 and 2^510.565. At unchanged n the smallest weights wr that reach the targets are 69 (from 67), 133 (from 132), 197 (from 196) and 261 (from 260). A heavier r1, r2 raises the error that the decoder sees. The specification sets wx = wy = wr (physical p. 11); if that shape is kept and n grows in proportion to the error products 2·wr^2 + we with the code unchanged, the encapsulation key grows about 6%, 1.5%, 1.0% and 0.8% and the ciphertext about half as much (judgment). Raising wr alone would halve these figures and leave the stated shape. Table 8 (physical p. 19) states failure bounds 2.3, 21.6, 28.9 and 18.6 bits beyond the targets of physical p. 11, so part of the heavier error may fit at unchanged n. Not checked: the failure bounds of Table 6 and the bounded-density parameters of Table 4 at the new values, the ISD tables, and the work of the alternative. These values are costing aids, not proposed parameters.
+- kem-37-3：同密钥多实例解码使全部 TriQ-KEM 参数低于目标（设计，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 2 (physical p. 11) gives (n1·n2, n, wr, we) = (16128, 16301, 67, 106), (49152, 50363, 132, 234), (96768, 97651, 196, 350) and (156672, 157627, 260, 475). Sizes (physical p. 12): |ek| = k/8 + ⌈n/8⌉ and |c| = ⌈n/8⌉ + ⌈n1·n2/8⌉ + 32. Control against Table 5 (physical p. 12): TriQ-KEM-128 16 + 2038 = 2054 and 2038 + 2016 + 32 = 4086; TriQ-KEM-512 64 + 19704 = 19768 and 19704 + 19584 + 32 = 39320. The limit changes none of these values.
-- Estimator: the pinned `dsDOOM` loaded by `security/reproduce_code_multi_instance.py`, with the witness's inputs (length 2n, dimension n, weight 2wr, n·2^s targets). It needs numpy and scipy; the default `python3` here lacks scipy, so an interpreter that has both was used. Command, for the first figure: `python3 -B -c "import sys; sys.path.insert(0,'security'); import reproduce_code_multi_instance as w; print(w.load_estimator()(2*16301, 16301, 134, 16301 << 64)[:2])"`.
+- **kem-37-3。** 根因：同密钥每个密文为一次 [2n, n] 解码搜索提供 n 个旋转目标 u = r1 + h·r2；只有诚实密文达到 2^73（TriQ-KEM-128）、2^77（TriQ-KEM-256、-384）、2^78（TriQ-KEM-512）后估算才低于目标。估算修复声明每公钥 2^64 次封装上限。此上限下发现的估算器给出 2^130.500、2^260.775、2^389.227、2^517.231，均达到或超过目标。上限针对诚实封装；保留长期密钥用途、IND-CCA2 概念和规范 2^80 次解封装查询预算（物理页 11）。范围：单行，规范。影响：无。报告未记录针对此发现的修复建议。无上限替代：2^80 个密文时估算为 2^125.247、2^254.586、2^382.493、2^510.565。n 不变时达到目标的最小重量 wr 为 69（原 67）、133（原 132）、197（原 196）、261（原 260）。更重 r1、r2 增大解码器看到的错误。规范设 wx = wy = wr（物理页 11）；保留此形状、代码不变且 n 按错误乘积 2·wr^2 + we 等比例增加时，封装密钥约增长 6%、1.5%、1.0%、0.8%，密文约为其一半（判断）。仅提高 wr 会将增幅减半，但偏离声明形状。表 8（物理页 19）声明的失败界比物理页 11 目标多 2.3、21.6、28.9、18.6 位，因此 n 不变时可能容纳部分更重错误。未检查新值的表 6 失败界、表 4 有界密度参数、ISD 表及替代方案工作量。这些值仅辅助估算，并非建议参数。
 
-  | set | 2^64 ciphertexts: time, memory | 2^80 ciphertexts: time | wr below target at 2^80 | smallest wr at target at 2^80 |
+## 证据
+
+- 基线：表 2（物理页 11）给 (n1·n2, n, wr, we) = (16128, 16301, 67, 106)、(49152, 50363, 132, 234)、(96768, 97651, 196, 350)、(156672, 157627, 260, 475)。尺寸（物理页 12）：|ek| = k/8 + ⌈n/8⌉，|c| = ⌈n/8⌉ + ⌈n1·n2/8⌉ + 32。与表 5（物理页 12）核对：TriQ-KEM-128 为 16 + 2038 = 2054、2038 + 2016 + 32 = 4086；TriQ-KEM-512 为 64 + 19704 = 19768、19704 + 19584 + 32 = 39320。上限不改变这些值。
+- 估算器：由 `security/reproduce_code_multi_instance.py` 加载固定版本 `dsDOOM`，使用复现证据输入（长度 2n、维数 n、重量 2wr、n·2^s 个目标）。需要 numpy、scipy；此处默认 `python3` 缺 scipy，因此用同时具备两者的解释器。首个数值命令：`python3 -B -c "import sys; sys.path.insert(0,'security'); import reproduce_code_multi_instance as w; print(w.load_estimator()(2*16301, 16301, 134, 16301 << 64)[:2])"`。
+
+  | 参数组 | 2^64 密文: 时间, 内存 | 2^80 密文: 时间 | 低于目标的 wr，在 2^80 | 达到目标的最小 wr，在 2^80 |
   |---|---|---|---|---|
   | TriQ-KEM-128 | 2^130.500, 2^91.993 | 2^125.247 | 68: 2^127.099 | 69: 2^128.954 |
   | TriQ-KEM-256 | 2^260.775, 2^95.243 | 2^254.586 | 132: 2^254.586 | 133: 2^256.511 |
   | TriQ-KEM-384 | 2^389.227, 2^97.152 | 2^382.493 | 196: 2^382.493 | 197: 2^384.450 |
   | TriQ-KEM-512 | 2^517.231, 2^98.533 | 2^510.565 | 260: 2^510.565 | 261: 2^512.532 |
 
-- Alternative, scaling: the decoder's error is e′ = x·r2 + r1·y + e (physical p. 20), with products wx·wr + wr·wy + we. With wx = wy = wr this is 2·67^2 + 106 = 9084 at TriQ-KEM-128 and 2·69^2 + 106 = 9628 at wr = 69 (+6.0%); the other sets give 35612 / 35082 (+1.5%), 77968 / 77182 (+1.0%) and 136717 / 135675 (+0.8%). Theorem V.8 (physical p. 21) states that the error probability falls as n grows at fixed weights. The specification calls n the smallest primitive prime above n1·n2 (physical p. 11), but the submitted n are not the smallest (16139 is one above 16128), so n is taken as free above n1·n2. For TriQ-KEM-128, n is then about 17,277, |ek| = 16 + 2160 = 2176 (+5.9%) and |c| = 2160 + 2016 + 32 = 4208 (+3.0%). At n = 17299, 51133, 98669 and 158843, the next primitive primes from the scaled lengths, the estimator gives 2^128.951, 2^256.673, 2^384.548 and 2^512.616.
+- 替代缩放：解码器错误为 e′ = x·r2 + r1·y + e（物理页 20），乘积为 wx·wr + wr·wy + we。wx = wy = wr 时，TriQ-KEM-128 为 2·67^2 + 106 = 9084，wr = 69 时为 2·69^2 + 106 = 9628（+6.0%）；其他参数组为 35612 / 35082（+1.5%）、77968 / 77182（+1.0%）、136717 / 135675（+0.8%）。定理 V.8（物理页 21）说明固定重量时错误概率随 n 增大下降。规范称 n 是 n1·n2 以上最小本原素数（物理页 11），但提交 n 并非最小（16128 以上有 16139），故将 n 视为 n1·n2 以上自由值。TriQ-KEM-128 的 n 此时约 17,277，|ek| = 16 + 2160 = 2176（+5.9%），|c| = 2160 + 2016 + 32 = 4208（+3.0%）。在缩放长度的下一个本原素数 n = 17299、51133、98669、158843 处，估算器给 2^128.951、2^256.673、2^384.548、2^512.616。

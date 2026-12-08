@@ -1,13 +1,17 @@
-# Constant-time review — kem-35 Scloud+
+# 常数时间审查：kem-35 Scloud+
 
-Scope: reference and optimized implementations, supplemented by the measured trace in [kem-35-1](report.md#kem-35-1-re-encryption-rejection-sampling-leaks-the-decrypted-message-class).
+[English](constant_time-en.md)
 
-Secret-bearing values: private decapsulation key, recovered message/error state, rejection secret and shared secret. Public values: public key, ciphertext and encoded lengths. A decoder result is not automatically public merely because its ciphertext input is public.
+范围：参考与优化实现，并辅以 kem-35-1 (`report.md`) 中的实测轨迹。
 
-- Source trace: `Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/common/kem.c:108` — After private decryption at line 103, fixed-length verification produces `fail_mask`; `scloudplus_cmov` at lines 110–112 selects the rejection input. This FO selection is masked, not a secret-value branch in the inspected core. Barnes–Wall decoding (`common/encode.c:239-309`, `bddbwn`, shared by both trees) is branch-free at source level: recursion depth and loop bounds depend only on the public `n`, and the nearer candidate is chosen by `ct_mask_u64_lt` (line 301) and a masked select.
-- Deeper trace: re-encryption derives its sampler seed from the decrypted message. The BD6/BD12 rejection samplers in `common/sample.c` and `avx2/sample_avx2.c` consume a data-dependent number of batches and XOF squeezes and compact accepted bits through a secret-derived index. This affects the 256-, 384-, and 512-bit sets; the non-rejection 128- and 192-bit samplers are controls.
-- Branches, indexed accesses and division/remainder: public-seed rejection and fixed-divisor arithmetic are not treated as leaks; absence of unrelated leaks has not been proved.
+秘密相关值：解封装私钥、恢复的消息/错误状态、拒绝秘密和共享秘密。公开值：公钥、密文和编码长度。解码器结果是否公开，需要独立判断；密文输入公开并不意味着解码结果也公开。
 
-Assessment: the decrypted-message timing channel is filed as kem-35-1. A practical follow-up recovers 12,743 of 13,024 secret coefficients from physical timings, but supplies neither a method for correcting the remaining 281 coefficients nor a working recovered decapsulation key. Unrelated compiler output remains open audit work.
+- 源码追踪：`Implementations and Test_Vectors/Implementations/_shared/scloudplus_core/common/kem.c:108`： 第 103 行执行私钥解密后，固定长度验证产生 `fail_mask`；第 110–112 行的 `scloudplus_cmov` 选择拒绝输入。所检查核心中的 FO 选择使用掩码，没有按秘密值分支。Barnes–Wall 解码（`common/encode.c:239-309`、`bddbwn`，两种源码树共享）在源码层面没有分支：递归深度和循环界限仅依赖公开的 `n`，通过 `ct_mask_u64_lt`（第 301 行）及掩码选择较近的候选。
 
-Reproduction is the source/dataflow inspection above plus the deterministic squeeze-count and timing witness in `reproduce_reencryption_timing.sh`.
+- 深层追踪：重新加密从解密消息派生采样器种子。`common/sample.c` 与 `avx2/sample_avx2.c` 中的 BD6/BD12 拒绝采样器消耗的批次与 XOF 挤出次数依赖数据，并使用秘密派生索引压紧被接受的比特。这影响 256、384 和 512 位参数集；不采用拒绝采样的 128 和 192 位采样器作为对照。
+
+- 分支、索引访问及除法/取余：公开种子的拒绝采样和固定除数运算不列为泄漏；无关泄漏是否不存在尚未得到证明。
+
+评估：解密消息的计时通道记录为 kem-35-1。实际攻击的后续工作从物理计时中恢复了 13,024 个秘密系数中的 12,743 个，但未提供修正剩余 281 个系数的方法，也未得到可用的解封装私钥。无关的编译器输出仍待审查。
+
+复现方式为上文的源码/数据流检查，以及 `reproduce_reencryption_timing.sh` 中确定性的挤出次数与计时证据程序。

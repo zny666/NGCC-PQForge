@@ -1,32 +1,30 @@
-# Phoenix AArch64 overlay
+# Phoenix AArch64 覆盖层
 
-`Phoenix-SHAKE-256f` uses the FEAT_SHA3 Keccak permutation and fused short PRF
-and thash entries in `asm/keccak.S`. The glue preserves the original SHAKE256
-state layout, context reset, address encoding, message processing and public
-API. Other SHAKE profiles retain their published implementations. Global
-assembly remains `asm/sm3.S`; Keccak is added only in the 256f override.
+[English](README-en.md)
 
-All 16 supported base profiles passed complete reference, published-predecessor
-and candidate KATs: 48 full runs against the original strict digest anchors.
-All 16 also passed protocol parity against both baselines, with eight cases
-per baseline, plus mathematical, ABI, protected-page and ISA checks. The ten
-SHAKE profiles include independent Keccak/SHAKE256, state/chunk, PRF/thash and
-guard checks. Candidate-only Keccak symbols occur solely in the 256f module.
-The four restricted SM3 profiles and their four failed Wide variants retain
-their original status in the complete 24-profile source contract.
+`Phoenix-SHAKE-256f` 使用 `asm/keccak.S` 中的 FEAT_SHA3 Keccak 置换
+及融合短 PRF 和 thash 入口。胶水保留原始 SHAKE256 状态布局、上下文重置、
+地址编码、消息处理和公开 API。其他 SHAKE 配置保留已发布实现。
+全局汇编仍为 `asm/sm3.S`；仅在 256f 覆盖配置中增加 Keccak。
 
-Isolated 256f timing used four serial, exclusive sets, each with 30 samples
-in three batches per side and 56-byte messages. Formal/confirmation reference
-speedups are 1.057336x / 1.057401x; published-predecessor speedups are
-1.052700x / 1.054708x. This is a verified positive increment below the campaign
-2.5x qualification threshold. Every raw sample, public-case digest and
-statistical summary was independently recomputed. Exactly four operation rows
-were replaced in the 2050-row comparison table.
+全部 16 个受支持基础配置通过参考、已发布前驱和候选完整 KAT，
+共 48 次完整运行，对照原始严格摘要锚点。
+全部 16 个还通过对照两个基线的协议一致性检查，每基线八个用例，
+以及数学、ABI、保护页和 ISA 检查。
+十个 SHAKE 配置包含独立 Keccak/SHAKE256、状态/块、PRF/thash 和保护检查。
+候选专有 Keccak 符号仅存在于 256f 模块。
+四个受限 SM3 配置及其四个失败 Wide 变体在完整 24 配置源码契约中保留原状态。
 
-The parent verification cache retains complete source and binary receipts,
-all KAT/protocol/oracle logs, the four raw timing sets, native compiler/SDK/OS
-and linked-library identities, and original non256f results and modules.
-The normalized evidence archive passed member-by-member readback verification
-for all 118,829 members. Supplemental recipe links have explicit target/member
-hashes and regular-file archive copies. The production ledger records sampling
-per profile, preserving original non256f sample counts and data.
+隔离 256f 计时使用四组串行独占测量，每侧三个批次、每批 30 样本和 56 字节消息。
+正式/确认相对参考加速比为 1.057336x / 1.057401x；
+相对已发布前驱为 1.052700x / 1.054708x。
+这是已验证的正增量，低于战役 2.5x 验收门槛。
+每个原始样本、公开用例摘要和统计汇总均独立重算。
+2050 行比较表精确替换四个操作行。
+
+父任务验证缓存保留完整源码和二进制收据、全部 KAT/协议/oracle 日志、
+四组原始计时、原生编译器/SDK/OS 及链接库身份，
+以及原始非 256f 结果和模块。
+规范化证据归档的全部 118,829 个成员通过逐成员读回验证。
+补充构建配方链接具有显式目标/成员摘要及普通文件归档副本。
+生产账本按配置记录采样，保留原始非 256f 样本数和数据。

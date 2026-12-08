@@ -1,9 +1,10 @@
-# Scloud+ Implementations
+# Scloud+ 实现
 
-This directory contains the submitted compact Scloud+ implementation layout.
+[English](README-en.md)
 
-It contains the portable Reference tier and the optimized AVX2/NEON tier used
-for the submitted KEM instances.
+此目录包含提交的紧凑 Scloud+ 实现布局。
+
+其中包含用于所提交 KEM 实例的可移植参考实现层，以及 AVX2/NEON 优化实现层。
 
 ```text
 Reference_Implementation/   portable Reference tier
@@ -11,33 +12,20 @@ Optimized_Implementation/   AVX2 or NEON Optimized tier
 _shared/                    shared API_PKC facade and algorithm kernels
 ```
 
-Each security level has a single build entry under
-`{Reference_Implementation,Optimized_Implementation}/Scloudplus-*/kem/`.
-Those leaf directories intentionally contain only the build files and the
-level-specific `parameters.h`.  Shared code includes
-`scloudplus_param_common.h`, which imports the leaf `parameters.h` through the
-build entry include path.
+每个安全级别在 `{Reference_Implementation,Optimized_Implementation}/Scloudplus-*/kem/` 下有一个构建入口。叶目录仅包含构建文件和级别专用的 `parameters.h`。共享代码包含 `scloudplus_param_common.h`，通过构建入口的包含路径导入叶目录中的 `parameters.h`。
 
-`parameters.h` contains only the constants fixed by the security level:
-dimensions, sampler parameters, message-code parameters, byte lengths, and API
-sizes.  Primitive family and backend choices are supplied by CMake compile
-definitions, or equivalently by a direct Makefile/embedded build that provides
-the same definitions.
+`parameters.h` 仅包含由安全级别固定的常量：维度、采样器参数、消息编码参数、字节长度和 API 大小。密码原语家族与后端由 CMake 编译定义指定，也可通过提供相同定义的 Makefile 或嵌入式构建指定。
 
-## Build Options
+## 构建选项
 
-Select the primitive family with `SCLOUDPLUS_FAMILY`; it defaults to `AES` when
-omitted.
+通过 `SCLOUDPLUS_FAMILY` 选择密码原语家族；省略时默认为 `AES`。
 
-- Reference tier: backend is fixed to `REF`.
-- Optimized tier: `SCLOUDPLUS_BACKEND=AUTO` selects `AVX2` on x86_64/AMD64 and
-  `NEON` on AArch64/ARM64.  Pass `SCLOUDPLUS_BACKEND=AVX2` or
-  `SCLOUDPLUS_BACKEND=NEON` for explicit backend testing.
+- 参考实现层：后端固定为 `REF`。
+- 优化实现层：`SCLOUDPLUS_BACKEND=AUTO` 在 x86_64/AMD64 上选择 `AVX2`，在 AArch64/ARM64 上选择 `NEON`。显式测试后端时，传入 `SCLOUDPLUS_BACKEND=AVX2` 或 `SCLOUDPLUS_BACKEND=NEON`。
 
-The public-matrix byte format is fixed to packed10 in this submission, so it is
-not a build option.
+本次提交的公开矩阵字节格式固定为 packed10，不作为构建选项。
 
-Example:
+示例：
 
 ```sh
 cmake -S Reference_Implementation/Scloudplus-128/kem \
@@ -48,7 +36,7 @@ cmake --build build/ref128-aes
 ./build/ref128-aes/test_scloudplus
 ```
 
-Public targets exposed by each leaf CMake entry:
+各叶目录 CMake 入口提供以下公开目标：
 
 - `test_scloudplus`
 - `kem_loop_scloudplus`
@@ -58,9 +46,4 @@ Public targets exposed by each leaf CMake entry:
 - `bench_scloudplus`
 - `scloudplus_kem`
 
-For AArch64 SM3 optimized builds, the compiler must support the ARM SM3/SM4
-intrinsics used by `neon/sm3_aarch64.c`.  The optimized CMake entries pass
-`-march=armv8.2-a+sm4` on non-Darwin AArch64 builds; this is the minimum target
-feature set needed by GCC 10-compatible SM3/SM4 intrinsic headers.  Darwin
-arm64 builds use the fallback path in `neon/sm3_aarch64.c` because Apple clang
-does not provide the same intrinsic interface.
+AArch64 SM3 优化构建要求编译器支持 `neon/sm3_aarch64.c` 使用的 ARM SM3/SM4 内建函数。优化 CMake 入口在非 Darwin 的 AArch64 构建中传入 `-march=armv8.2-a+sm4`，这是兼容 GCC 10 的 SM3/SM4 内建函数头文件所需的最小目标特性集。Darwin arm64 构建使用 `neon/sm3_aarch64.c` 中的回退路径，因为 Apple clang 不提供相同的内建函数接口。

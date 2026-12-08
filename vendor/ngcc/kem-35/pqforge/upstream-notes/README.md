@@ -1,9 +1,10 @@
-# Scloud+ Minimal Implementation
+# Scloud+ 最小实现
 
-This branch is a compact implementation package for Scloud+ KEM.  It keeps a
-single public-matrix byte format and only the Reference and Optimized tiers.
+[English](README-en.md)
 
-## Layout
+此分支是 Scloud+ KEM 的紧凑实现包，使用单一的公开矩阵字节格式，仅保留参考与优化两个实现层。
+
+## 布局
 
 ```text
 Implementations/
@@ -14,13 +15,11 @@ Self_Evaluation/
 Test_Vectors/
 ```
 
-All concrete builds use the same public-matrix representation; historical
-algorithm names and KAT filenames keep the `packed10` tag for compatibility
-with earlier submission material.
+全部具体构建使用相同的公开矩阵表示；历史算法名称和 KAT 文件名保留 `packed10` 标签，以兼容早期提交材料。
 
-## Build
+## 构建
 
-Reference example:
+参考实现示例：
 
 ```sh
 cmake -S Implementations/Reference_Implementation/Scloudplus-256/kem \
@@ -31,7 +30,7 @@ cmake --build build/ref-256-sm3
 ./build/ref-256-sm3/test_scloudplus
 ```
 
-Optimized x86_64 example:
+x86_64 优化实现示例：
 
 ```sh
 cmake -S Implementations/Optimized_Implementation/Scloudplus-512/kem \
@@ -42,7 +41,7 @@ cmake --build build/opt-512-shake
 ./build/opt-512-shake/test_scloudplus
 ```
 
-Optimized AArch64 example:
+AArch64 优化实现示例：
 
 ```sh
 cmake -S Implementations/Optimized_Implementation/Scloudplus-512/kem \
@@ -53,26 +52,16 @@ cmake --build build/opt-512-aes
 ./build/opt-512-aes/test_scloudplus
 ```
 
-## CMake Options
+## CMake 选项
 
-- `SCLOUDPLUS_FAMILY`: `AES`, `SHAKE`, or `SM3`; defaults to `AES`.
-- `SCLOUDPLUS_BACKEND`: Optimized tier only, `AUTO`, `AVX2`, or `NEON`;
-  defaults to `AUTO`.
+- `SCLOUDPLUS_FAMILY`：`AES`、`SHAKE` 或 `SM3`，默认为 `AES`。
+- `SCLOUDPLUS_BACKEND`：仅用于优化实现层，可选 `AUTO`、`AVX2` 或 `NEON`，默认为 `AUTO`。
 
-The Reference tier always uses the portable reference backend.  In the
-Optimized tier, `AUTO` selects `AVX2` on x86_64/AMD64 and `NEON` on
-AArch64/ARM64.  Set `SCLOUDPLUS_BACKEND` explicitly only when you need to test
-one backend deliberately.  The public matrix format is fixed and is not a user
-option.
+参考实现层始终使用可移植的参考后端。优化实现层中，`AUTO` 在 x86_64/AMD64 上选择 `AVX2`，在 AArch64/ARM64 上选择 `NEON`。需要专门测试某个后端时，显式设置 `SCLOUDPLUS_BACKEND`。公开矩阵格式固定，不作为用户选项。
 
-## Direct Compiler Use
+## 直接使用编译器
 
-CMake is only a convenience wrapper.  Each `kem/` directory has a checked-in
-level-specific `parameters.h`; the shared `scloudplus_param_common.h` header
-derives the family/backend-dependent constants from compiler definitions.
-Embedded projects or Makefiles can compile the same sources directly by passing
-the family/backend macros.  For example, a portable AES-128 correctness build
-can be compiled with:
+CMake 提供便捷的构建包装。每个 `kem/` 目录都包含已纳入版本库的级别专用 `parameters.h`；共享的 `scloudplus_param_common.h` 头文件根据编译器定义派生依赖家族/后端的常量。嵌入式项目或 Makefile 可通过传入家族/后端宏直接编译相同源码。例如，可按以下方式编译可移植的 AES-128 正确性测试：
 
 ```sh
 cc -std=c99 -O2 \
@@ -96,16 +85,16 @@ cc -std=c99 -O2 \
   -o test_scloudplus
 ```
 
-## Targets
+## 目标
 
-Each `kem/` entry builds:
+每个 `kem/` 入口构建以下目标：
 
-- `test_scloudplus`: correctness tests.
-- `kem_loop_scloudplus`: repeated KEM loop smoke test.
-- `tamper_scloudplus`: ciphertext tamper and implicit-rejection test.
-- `kat_kem_scloudplus`: deterministic KAT generator.
-- `verify_kat_kem`: deterministic KAT replay verifier.
-- `bench_scloudplus`: local benchmark entry.
-- `scloudplus_kem`: shared KEM library.
+- `test_scloudplus`：正确性测试。
+- `kem_loop_scloudplus`：重复 KEM 循环冒烟测试。
+- `tamper_scloudplus`：密文篡改与隐式拒绝测试。
+- `kat_kem_scloudplus`：确定性 KAT 生成器。
+- `verify_kat_kem`：确定性 KAT 重放验证器。
+- `bench_scloudplus`：本地基准入口。
+- `scloudplus_kem`：共享 KEM 库。
 
-Canonical KAT files are stored in `Test_Vectors/`.
+标准 KAT 文件存放于 `Test_Vectors/`。

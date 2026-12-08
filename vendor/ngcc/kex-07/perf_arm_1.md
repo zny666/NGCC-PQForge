@@ -1,47 +1,49 @@
-# kex-07 NEV-AKE — performance on AArch64 (system arm_1)
+# kex-07 NEV-AKE：AArch64 性能（系统 arm_1）
 
-[Performance arm_1](../performance/summary_arm_1.md) › `kex-07` · [method](../performance/method_arm_1.md) · [NICCS page](https://www.niccs.org.cn/niccs/Round1Additional/pc/content/content_2101560626045865984.html)
+[English](<perf_arm_1-en.md>)
 
-Independent measurement following the structure of the NICCS ARM self-assessment guide, §3.5 (1)–(7). Not a submitter self-assessment.
+arm_1 性能 (`../performance/summary_arm_1.md`) › `kex-07` · 方法 (`../performance/method_arm_1.md`) · [NICCS 页面](https://www.niccs.org.cn/niccs/Round1Additional/pc/content/content_2101560626045865984.html)
 
-## 1. Basic information
+按照 NICCS ARM 自评指南 §3.5 (1)–(7) 的结构进行的独立测量，由测量方完成，而非提交方自评。
 
-- Category: public-key algorithm; function: key exchange
-- Algorithm: NEV-AKE
-- Implementation versions measured: reference
-- Parameter sets: `NEV_AKE_512_769`, `NEV_AKE_512_769_C`, `NEV_AKE_512_1409`, `NEV_AKE_1024_769`, `NEV_AKE_1024_769_C`, `NEV_AKE_1024_1409`, `NEV_AKE_2048_769`, `NEV_AKE_2048_769_C`, `NEV_AKE_2048_1409`
+## 1. 基本信息
 
-## 2. Assessment environment
+- 类别：公钥算法；功能：密钥交换
+- 算法：NEV-AKE
+- 测量的实现版本：参考实现
+- 参数集：`NEV_AKE_512_769`, `NEV_AKE_512_769_C`, `NEV_AKE_512_1409`, `NEV_AKE_1024_769`, `NEV_AKE_1024_769_C`, `NEV_AKE_1024_1409`, `NEV_AKE_2048_769`, `NEV_AKE_2048_769_C`, `NEV_AKE_2048_1409`
 
-| item | value |
+## 2. 评估环境
+
+| 项目 | 值 |
 |---|---|
-| processor | Qualcomm Oryon (CPU 2, one core) |
-| machine | ASUS Vivobook S 15 |
-| clock | fixed 2.71 GHz (governor performance, minimum = maximum), boost off, SMT none |
-| memory | 30562 MiB |
-| OS / kernel | Ubuntu 26.04.1 LTS / 7.0.0-34-generic |
-| compiler / build tool | gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 / cmake version 4.2.3 |
-| campaign start / end (UTC) | 2026-09-28T15:05:46 / 2026-09-29T08:43:52 |
+| 处理器 | Qualcomm Oryon（CPU 2，单核） |
+| 机器 | ASUS Vivobook S 15 |
+| 时钟频率 | 固定为 2.71 GHz（调频策略为 performance，最低频率 = 最高频率），关闭加速，无 SMT |
+| 内存 | 30562 MiB |
+| 操作系统 / 内核 | Ubuntu 26.04.1 LTS / 7.0.0-34-generic |
+| 编译器 / 构建工具 | gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 / cmake 版本 4.2.3 |
+| 测量开始 / 结束时间（UTC） | 2026-09-28T15:05:46 / 2026-09-29T08:43:52 |
 
-## 3. Functional testing (KAT)
+## 3. 功能测试（KAT）
 
-Each library was checked against the submitted KAT vectors (SHA-256 manifest `kex-07/kat.sha256` in the harness) before timing.
+计时前，每个库均使用提交的 KAT 向量完成核验（SHA-256 清单位于测试框架的 `kex-07/kat.sha256`）。
 
-| instance | build flags | KAT |
+| 实例 | 构建标志 | KAT |
 |---|---|---|
-| `NEV_AKE_512_769` | guide | PASS |
-| `NEV_AKE_512_769_C` | guide | PASS |
-| `NEV_AKE_512_1409` | guide | PASS |
-| `NEV_AKE_1024_769` | guide | PASS |
-| `NEV_AKE_1024_769_C` | guide | PASS |
-| `NEV_AKE_1024_1409` | guide | PASS |
-| `NEV_AKE_2048_769` | guide | PASS |
-| `NEV_AKE_2048_769_C` | guide | PASS |
-| `NEV_AKE_2048_1409` | guide | PASS |
+| `NEV_AKE_512_769` | 按指南 | 通过 |
+| `NEV_AKE_512_769_C` | 按指南 | 通过 |
+| `NEV_AKE_512_1409` | 按指南 | 通过 |
+| `NEV_AKE_1024_769` | 按指南 | 通过 |
+| `NEV_AKE_1024_769_C` | 按指南 | 通过 |
+| `NEV_AKE_1024_1409` | 按指南 | 通过 |
+| `NEV_AKE_2048_769` | 按指南 | 通过 |
+| `NEV_AKE_2048_769_C` | 按指南 | 通过 |
+| `NEV_AKE_2048_1409` | 按指南 | 通过 |
 
-## 4. Performance
+## 4. 性能
 
-| instance | operation | mean cycles | mean time | ops/s | median trial | n (trials × iters) |
+| 实例 | 操作 | 平均周期数 | 平均耗时 | 操作次数/秒 | 试次中位耗时 | n（试次数 × 迭代数） |
 |---|---|---|---|---|---|---|
 | `NEV_AKE_512_769` | exchange | 668.8 k | 248 µs | 4.03e+03 | 248 µs | 12575 (5 × 2515) |
 | `NEV_AKE_512_769` | init_a | 59.1 k | 21.9 µs | 4.57e+04 | 21.9 µs | 12575 (5 × 2515) |
@@ -107,11 +109,11 @@ Each library was checked against the submitted KAT vectors (SHA-256 manifest `ke
 | `NEV_AKE_2048_1409` | derive_a | 1.41 M | 523 µs | 1.91e+03 | 523 µs | 1815 (5 × 363) |
 | `NEV_AKE_2048_1409` | derive_b | 189 | 25.3 ns | 3.96e+07 | 26.2 ns | 1815 (5 × 363) |
 
-## 5. Resource consumption
+## 5. 资源消耗
 
-Static memory is approximated by the library's loadable ELF segments; peak memory is the process high-water mark (VmHWM) including the benchmark driver and libc, so both are upper-bound proxies rather than isolated algorithm memory.
+静态内存以库的可加载 ELF 段近似估计；峰值内存采用进程内存高水位（VmHWM），其中包含基准测试驱动和 libc。因此，两者均为内存用量的上界估计，未单独隔离算法内存。
 
-| instance | operation | static: ELF image (bytes) | baseline RSS | peak RSS |
+| 实例 | 操作 | 静态内存：ELF 映像（字节） | 基线 RSS | 峰值 RSS |
 |---|---|---|---|---|
 | `NEV_AKE_512_769` | exchange | 41852 | 1460 KiB | 1528 KiB |
 | `NEV_AKE_512_769` | init_a | 41852 | 1460 KiB | 1528 KiB |
@@ -177,11 +179,11 @@ Static memory is approximated by the library's loadable ELF segments; peak memor
 | `NEV_AKE_2048_1409` | derive_a | 52464 | 3600 KiB | 3664 KiB |
 | `NEV_AKE_2048_1409` | derive_b | 52464 | 1600 KiB | 1668 KiB |
 
-## 6. Transmission and storage overhead
+## 6. 传输与存储开销
 
-Bandwidth counts all specified protocol messages and each required public key once. Public keys are transmitted bytes too. Certificates and transport framing are excluded. The published raw timing records are unchanged.
+带宽开销统计规范中的全部协议消息，并将每个必需公钥计入一次。公钥也属于传输字节；证书和传输层封装不计入。已发布的原始计时记录保持不变。
 
-| instance | passes | messages (bytes; raw API) | protocol-message bytes | public key A / B | bandwidth (bytes) | long-term sk (API cap) | shared secret |
+| 实例 | 交互轮数 | 消息（字节；原始 API） | 协议消息字节数 | 公钥 A / B | 带宽开销（字节） | 长期 sk（API 容量） | 共享秘密 |
 |---|---|---|---|---|---|---|---|
 | `NEV_AKE_512_769` | 2 | 1230 / 1230 | 2460 | 615 / 615 | 3690 | 1246 | 16 |
 | `NEV_AKE_512_769_C` | 2 | 1127 / 1127 | 2254 | 615 / 615 | 3484 | 1246 | 16 |
@@ -193,13 +195,13 @@ Bandwidth counts all specified protocol messages and each required public key on
 | `NEV_AKE_2048_769_C` | 2 | 4506 / 4506 | 9012 | 2458 / 2458 | 13928 | 4980 | 64 |
 | `NEV_AKE_2048_1409` | 2 | 5376 / 5376 | 10752 | 2688 / 2688 | 16128 | 5440 | 64 |
 
-## Symmetric primitives
+## 对称密码原语
 
-[Survey](../performance/symmetric-survey.md) verdict: **ICCS-only** — own fips202.c compiled but unreachable
+调查 (`../performance/symmetric-survey.md`)结论：**仅使用 ICCS**：自带 fips202.c 虽已编译，但不可达
 
-Share of each operation spent in the ICCS placeholder hash functions and in the ICCS DRNG (reference build, measured in the same run with link-time wrappers):
+每次操作中用于 ICCS 占位哈希函数和 ICCS DRNG 的时间占比（参考构建，在同一次测量中使用链接期包装函数采集）：
 
-| instance | operation | pseudohash/XOF/sm3 | DRNG | calls per operation |
+| 实例 | 操作 | pseudohash/XOF/sm3 | DRNG | 每次操作的调用次数 |
 |---|---|---|---|---|
 | `NEV_AKE_512_769` | exchange | 56% | 5.1% | drng 8, pseudoXOF 22, sm3hash 25 |
 | `NEV_AKE_512_769_C` | exchange | 53% | 5.4% | drng 8, pseudoXOF 22, sm3hash 5 |
@@ -211,93 +213,92 @@ Share of each operation spent in the ICCS placeholder hash functions and in the 
 | `NEV_AKE_2048_769_C` | exchange | 60% | 1.2% | drng 8, pseudoXOF 19, pseudohash 3, sm3hash 14 |
 | `NEV_AKE_2048_1409` | exchange | 61% | 1.0% | drng 8, pseudoXOF 13, pseudohash 3, sm3hash 154 |
 
-## 7. Raw evidence index
+## 7. 原始证据索引
 
-Paths are relative to `performance/data/arm_1/` in the [harness](https://github.com/ngcc-dev/ngcc-harness); each JSON file records its commands, environment and trials.
+路径相对于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中的 `performance/data/arm_1/`；每个 JSON 文件记录命令、环境和试次。
 
-| instance | item | file |
+| 实例 | 项目 | 文件 |
 |---|---|---|
-| `NEV_AKE_512_769` | KAT log (sha256 `97715c9472d4d783…`) | `kat/kex-07/NEV_AKE_512_769.log` |
-| `NEV_AKE_512_769` | timing derive_a | `records/kex-07/NEV_AKE_512_769__derive_a.json` |
-| `NEV_AKE_512_769` | timing derive_b | `records/kex-07/NEV_AKE_512_769__derive_b.json` |
-| `NEV_AKE_512_769` | timing exchange | `records/kex-07/NEV_AKE_512_769__exchange.json` |
-| `NEV_AKE_512_769` | timing init_a | `records/kex-07/NEV_AKE_512_769__init_a.json` |
-| `NEV_AKE_512_769` | timing init_b | `records/kex-07/NEV_AKE_512_769__init_b.json` |
-| `NEV_AKE_512_769` | timing pass1 | `records/kex-07/NEV_AKE_512_769__pass1.json` |
-| `NEV_AKE_512_769` | timing pass2 | `records/kex-07/NEV_AKE_512_769__pass2.json` |
-| `NEV_AKE_512_769` | hash profile exchange | `profile/kex-07/NEV_AKE_512_769__exchange.json` |
-| `NEV_AKE_512_769_C` | KAT log (sha256 `075b11832b1587d9…`) | `kat/kex-07/NEV_AKE_512_769_C.log` |
-| `NEV_AKE_512_769_C` | timing derive_a | `records/kex-07/NEV_AKE_512_769_C__derive_a.json` |
-| `NEV_AKE_512_769_C` | timing derive_b | `records/kex-07/NEV_AKE_512_769_C__derive_b.json` |
-| `NEV_AKE_512_769_C` | timing exchange | `records/kex-07/NEV_AKE_512_769_C__exchange.json` |
-| `NEV_AKE_512_769_C` | timing init_a | `records/kex-07/NEV_AKE_512_769_C__init_a.json` |
-| `NEV_AKE_512_769_C` | timing init_b | `records/kex-07/NEV_AKE_512_769_C__init_b.json` |
-| `NEV_AKE_512_769_C` | timing pass1 | `records/kex-07/NEV_AKE_512_769_C__pass1.json` |
-| `NEV_AKE_512_769_C` | timing pass2 | `records/kex-07/NEV_AKE_512_769_C__pass2.json` |
-| `NEV_AKE_512_769_C` | hash profile exchange | `profile/kex-07/NEV_AKE_512_769_C__exchange.json` |
-| `NEV_AKE_512_1409` | KAT log (sha256 `3ca9300cfc71f629…`) | `kat/kex-07/NEV_AKE_512_1409.log` |
-| `NEV_AKE_512_1409` | timing derive_a | `records/kex-07/NEV_AKE_512_1409__derive_a.json` |
-| `NEV_AKE_512_1409` | timing derive_b | `records/kex-07/NEV_AKE_512_1409__derive_b.json` |
-| `NEV_AKE_512_1409` | timing exchange | `records/kex-07/NEV_AKE_512_1409__exchange.json` |
-| `NEV_AKE_512_1409` | timing init_a | `records/kex-07/NEV_AKE_512_1409__init_a.json` |
-| `NEV_AKE_512_1409` | timing init_b | `records/kex-07/NEV_AKE_512_1409__init_b.json` |
-| `NEV_AKE_512_1409` | timing pass1 | `records/kex-07/NEV_AKE_512_1409__pass1.json` |
-| `NEV_AKE_512_1409` | timing pass2 | `records/kex-07/NEV_AKE_512_1409__pass2.json` |
-| `NEV_AKE_512_1409` | hash profile exchange | `profile/kex-07/NEV_AKE_512_1409__exchange.json` |
-| `NEV_AKE_1024_769` | KAT log (sha256 `6c9bbcc8d674cd96…`) | `kat/kex-07/NEV_AKE_1024_769.log` |
-| `NEV_AKE_1024_769` | timing derive_a | `records/kex-07/NEV_AKE_1024_769__derive_a.json` |
-| `NEV_AKE_1024_769` | timing derive_b | `records/kex-07/NEV_AKE_1024_769__derive_b.json` |
-| `NEV_AKE_1024_769` | timing exchange | `records/kex-07/NEV_AKE_1024_769__exchange.json` |
-| `NEV_AKE_1024_769` | timing init_a | `records/kex-07/NEV_AKE_1024_769__init_a.json` |
-| `NEV_AKE_1024_769` | timing init_b | `records/kex-07/NEV_AKE_1024_769__init_b.json` |
-| `NEV_AKE_1024_769` | timing pass1 | `records/kex-07/NEV_AKE_1024_769__pass1.json` |
-| `NEV_AKE_1024_769` | timing pass2 | `records/kex-07/NEV_AKE_1024_769__pass2.json` |
-| `NEV_AKE_1024_769` | hash profile exchange | `profile/kex-07/NEV_AKE_1024_769__exchange.json` |
-| `NEV_AKE_1024_769_C` | KAT log (sha256 `55f96cd88a1f9934…`) | `kat/kex-07/NEV_AKE_1024_769_C.log` |
-| `NEV_AKE_1024_769_C` | timing derive_a | `records/kex-07/NEV_AKE_1024_769_C__derive_a.json` |
-| `NEV_AKE_1024_769_C` | timing derive_b | `records/kex-07/NEV_AKE_1024_769_C__derive_b.json` |
-| `NEV_AKE_1024_769_C` | timing exchange | `records/kex-07/NEV_AKE_1024_769_C__exchange.json` |
-| `NEV_AKE_1024_769_C` | timing init_a | `records/kex-07/NEV_AKE_1024_769_C__init_a.json` |
-| `NEV_AKE_1024_769_C` | timing init_b | `records/kex-07/NEV_AKE_1024_769_C__init_b.json` |
-| `NEV_AKE_1024_769_C` | timing pass1 | `records/kex-07/NEV_AKE_1024_769_C__pass1.json` |
-| `NEV_AKE_1024_769_C` | timing pass2 | `records/kex-07/NEV_AKE_1024_769_C__pass2.json` |
-| `NEV_AKE_1024_769_C` | hash profile exchange | `profile/kex-07/NEV_AKE_1024_769_C__exchange.json` |
-| `NEV_AKE_1024_1409` | KAT log (sha256 `bad981cfb7db65a6…`) | `kat/kex-07/NEV_AKE_1024_1409.log` |
-| `NEV_AKE_1024_1409` | timing derive_a | `records/kex-07/NEV_AKE_1024_1409__derive_a.json` |
-| `NEV_AKE_1024_1409` | timing derive_b | `records/kex-07/NEV_AKE_1024_1409__derive_b.json` |
-| `NEV_AKE_1024_1409` | timing exchange | `records/kex-07/NEV_AKE_1024_1409__exchange.json` |
-| `NEV_AKE_1024_1409` | timing init_a | `records/kex-07/NEV_AKE_1024_1409__init_a.json` |
-| `NEV_AKE_1024_1409` | timing init_b | `records/kex-07/NEV_AKE_1024_1409__init_b.json` |
-| `NEV_AKE_1024_1409` | timing pass1 | `records/kex-07/NEV_AKE_1024_1409__pass1.json` |
-| `NEV_AKE_1024_1409` | timing pass2 | `records/kex-07/NEV_AKE_1024_1409__pass2.json` |
-| `NEV_AKE_1024_1409` | hash profile exchange | `profile/kex-07/NEV_AKE_1024_1409__exchange.json` |
-| `NEV_AKE_2048_769` | KAT log (sha256 `4eb3f32bf690260e…`) | `kat/kex-07/NEV_AKE_2048_769.log` |
-| `NEV_AKE_2048_769` | timing derive_a | `records/kex-07/NEV_AKE_2048_769__derive_a.json` |
-| `NEV_AKE_2048_769` | timing derive_b | `records/kex-07/NEV_AKE_2048_769__derive_b.json` |
-| `NEV_AKE_2048_769` | timing exchange | `records/kex-07/NEV_AKE_2048_769__exchange.json` |
-| `NEV_AKE_2048_769` | timing init_a | `records/kex-07/NEV_AKE_2048_769__init_a.json` |
-| `NEV_AKE_2048_769` | timing init_b | `records/kex-07/NEV_AKE_2048_769__init_b.json` |
-| `NEV_AKE_2048_769` | timing pass1 | `records/kex-07/NEV_AKE_2048_769__pass1.json` |
-| `NEV_AKE_2048_769` | timing pass2 | `records/kex-07/NEV_AKE_2048_769__pass2.json` |
-| `NEV_AKE_2048_769` | hash profile exchange | `profile/kex-07/NEV_AKE_2048_769__exchange.json` |
-| `NEV_AKE_2048_769_C` | KAT log (sha256 `c69ef84f6adb240f…`) | `kat/kex-07/NEV_AKE_2048_769_C.log` |
-| `NEV_AKE_2048_769_C` | timing derive_a | `records/kex-07/NEV_AKE_2048_769_C__derive_a.json` |
-| `NEV_AKE_2048_769_C` | timing derive_b | `records/kex-07/NEV_AKE_2048_769_C__derive_b.json` |
-| `NEV_AKE_2048_769_C` | timing exchange | `records/kex-07/NEV_AKE_2048_769_C__exchange.json` |
-| `NEV_AKE_2048_769_C` | timing init_a | `records/kex-07/NEV_AKE_2048_769_C__init_a.json` |
-| `NEV_AKE_2048_769_C` | timing init_b | `records/kex-07/NEV_AKE_2048_769_C__init_b.json` |
-| `NEV_AKE_2048_769_C` | timing pass1 | `records/kex-07/NEV_AKE_2048_769_C__pass1.json` |
-| `NEV_AKE_2048_769_C` | timing pass2 | `records/kex-07/NEV_AKE_2048_769_C__pass2.json` |
-| `NEV_AKE_2048_769_C` | hash profile exchange | `profile/kex-07/NEV_AKE_2048_769_C__exchange.json` |
-| `NEV_AKE_2048_1409` | KAT log (sha256 `ba806724bcbe4b85…`) | `kat/kex-07/NEV_AKE_2048_1409.log` |
-| `NEV_AKE_2048_1409` | timing derive_a | `records/kex-07/NEV_AKE_2048_1409__derive_a.json` |
-| `NEV_AKE_2048_1409` | timing derive_b | `records/kex-07/NEV_AKE_2048_1409__derive_b.json` |
-| `NEV_AKE_2048_1409` | timing exchange | `records/kex-07/NEV_AKE_2048_1409__exchange.json` |
-| `NEV_AKE_2048_1409` | timing init_a | `records/kex-07/NEV_AKE_2048_1409__init_a.json` |
-| `NEV_AKE_2048_1409` | timing init_b | `records/kex-07/NEV_AKE_2048_1409__init_b.json` |
-| `NEV_AKE_2048_1409` | timing pass1 | `records/kex-07/NEV_AKE_2048_1409__pass1.json` |
-| `NEV_AKE_2048_1409` | timing pass2 | `records/kex-07/NEV_AKE_2048_1409__pass2.json` |
-| `NEV_AKE_2048_1409` | hash profile exchange | `profile/kex-07/NEV_AKE_2048_1409__exchange.json` |
+| `NEV_AKE_512_769` | KAT 日志 (sha256 `97715c9472d4d783…`) | `kat/kex-07/NEV_AKE_512_769.log` |
+| `NEV_AKE_512_769` | derive_a 计时 | `records/kex-07/NEV_AKE_512_769__derive_a.json` |
+| `NEV_AKE_512_769` | derive_b 计时 | `records/kex-07/NEV_AKE_512_769__derive_b.json` |
+| `NEV_AKE_512_769` | exchange 计时 | `records/kex-07/NEV_AKE_512_769__exchange.json` |
+| `NEV_AKE_512_769` | init_a 计时 | `records/kex-07/NEV_AKE_512_769__init_a.json` |
+| `NEV_AKE_512_769` | init_b 计时 | `records/kex-07/NEV_AKE_512_769__init_b.json` |
+| `NEV_AKE_512_769` | pass1 计时 | `records/kex-07/NEV_AKE_512_769__pass1.json` |
+| `NEV_AKE_512_769` | pass2 计时 | `records/kex-07/NEV_AKE_512_769__pass2.json` |
+| `NEV_AKE_512_769` | exchange 哈希性能剖析 | `profile/kex-07/NEV_AKE_512_769__exchange.json` |
+| `NEV_AKE_512_769_C` | KAT 日志 (sha256 `075b11832b1587d9…`) | `kat/kex-07/NEV_AKE_512_769_C.log` |
+| `NEV_AKE_512_769_C` | derive_a 计时 | `records/kex-07/NEV_AKE_512_769_C__derive_a.json` |
+| `NEV_AKE_512_769_C` | derive_b 计时 | `records/kex-07/NEV_AKE_512_769_C__derive_b.json` |
+| `NEV_AKE_512_769_C` | exchange 计时 | `records/kex-07/NEV_AKE_512_769_C__exchange.json` |
+| `NEV_AKE_512_769_C` | init_a 计时 | `records/kex-07/NEV_AKE_512_769_C__init_a.json` |
+| `NEV_AKE_512_769_C` | init_b 计时 | `records/kex-07/NEV_AKE_512_769_C__init_b.json` |
+| `NEV_AKE_512_769_C` | pass1 计时 | `records/kex-07/NEV_AKE_512_769_C__pass1.json` |
+| `NEV_AKE_512_769_C` | pass2 计时 | `records/kex-07/NEV_AKE_512_769_C__pass2.json` |
+| `NEV_AKE_512_769_C` | exchange 哈希性能剖析 | `profile/kex-07/NEV_AKE_512_769_C__exchange.json` |
+| `NEV_AKE_512_1409` | KAT 日志 (sha256 `3ca9300cfc71f629…`) | `kat/kex-07/NEV_AKE_512_1409.log` |
+| `NEV_AKE_512_1409` | derive_a 计时 | `records/kex-07/NEV_AKE_512_1409__derive_a.json` |
+| `NEV_AKE_512_1409` | derive_b 计时 | `records/kex-07/NEV_AKE_512_1409__derive_b.json` |
+| `NEV_AKE_512_1409` | exchange 计时 | `records/kex-07/NEV_AKE_512_1409__exchange.json` |
+| `NEV_AKE_512_1409` | init_a 计时 | `records/kex-07/NEV_AKE_512_1409__init_a.json` |
+| `NEV_AKE_512_1409` | init_b 计时 | `records/kex-07/NEV_AKE_512_1409__init_b.json` |
+| `NEV_AKE_512_1409` | pass1 计时 | `records/kex-07/NEV_AKE_512_1409__pass1.json` |
+| `NEV_AKE_512_1409` | pass2 计时 | `records/kex-07/NEV_AKE_512_1409__pass2.json` |
+| `NEV_AKE_512_1409` | exchange 哈希性能剖析 | `profile/kex-07/NEV_AKE_512_1409__exchange.json` |
+| `NEV_AKE_1024_769` | KAT 日志 (sha256 `6c9bbcc8d674cd96…`) | `kat/kex-07/NEV_AKE_1024_769.log` |
+| `NEV_AKE_1024_769` | derive_a 计时 | `records/kex-07/NEV_AKE_1024_769__derive_a.json` |
+| `NEV_AKE_1024_769` | derive_b 计时 | `records/kex-07/NEV_AKE_1024_769__derive_b.json` |
+| `NEV_AKE_1024_769` | exchange 计时 | `records/kex-07/NEV_AKE_1024_769__exchange.json` |
+| `NEV_AKE_1024_769` | init_a 计时 | `records/kex-07/NEV_AKE_1024_769__init_a.json` |
+| `NEV_AKE_1024_769` | init_b 计时 | `records/kex-07/NEV_AKE_1024_769__init_b.json` |
+| `NEV_AKE_1024_769` | pass1 计时 | `records/kex-07/NEV_AKE_1024_769__pass1.json` |
+| `NEV_AKE_1024_769` | pass2 计时 | `records/kex-07/NEV_AKE_1024_769__pass2.json` |
+| `NEV_AKE_1024_769` | exchange 哈希性能剖析 | `profile/kex-07/NEV_AKE_1024_769__exchange.json` |
+| `NEV_AKE_1024_769_C` | KAT 日志 (sha256 `55f96cd88a1f9934…`) | `kat/kex-07/NEV_AKE_1024_769_C.log` |
+| `NEV_AKE_1024_769_C` | derive_a 计时 | `records/kex-07/NEV_AKE_1024_769_C__derive_a.json` |
+| `NEV_AKE_1024_769_C` | derive_b 计时 | `records/kex-07/NEV_AKE_1024_769_C__derive_b.json` |
+| `NEV_AKE_1024_769_C` | exchange 计时 | `records/kex-07/NEV_AKE_1024_769_C__exchange.json` |
+| `NEV_AKE_1024_769_C` | init_a 计时 | `records/kex-07/NEV_AKE_1024_769_C__init_a.json` |
+| `NEV_AKE_1024_769_C` | init_b 计时 | `records/kex-07/NEV_AKE_1024_769_C__init_b.json` |
+| `NEV_AKE_1024_769_C` | pass1 计时 | `records/kex-07/NEV_AKE_1024_769_C__pass1.json` |
+| `NEV_AKE_1024_769_C` | pass2 计时 | `records/kex-07/NEV_AKE_1024_769_C__pass2.json` |
+| `NEV_AKE_1024_769_C` | exchange 哈希性能剖析 | `profile/kex-07/NEV_AKE_1024_769_C__exchange.json` |
+| `NEV_AKE_1024_1409` | KAT 日志 (sha256 `bad981cfb7db65a6…`) | `kat/kex-07/NEV_AKE_1024_1409.log` |
+| `NEV_AKE_1024_1409` | derive_a 计时 | `records/kex-07/NEV_AKE_1024_1409__derive_a.json` |
+| `NEV_AKE_1024_1409` | derive_b 计时 | `records/kex-07/NEV_AKE_1024_1409__derive_b.json` |
+| `NEV_AKE_1024_1409` | exchange 计时 | `records/kex-07/NEV_AKE_1024_1409__exchange.json` |
+| `NEV_AKE_1024_1409` | init_a 计时 | `records/kex-07/NEV_AKE_1024_1409__init_a.json` |
+| `NEV_AKE_1024_1409` | init_b 计时 | `records/kex-07/NEV_AKE_1024_1409__init_b.json` |
+| `NEV_AKE_1024_1409` | pass1 计时 | `records/kex-07/NEV_AKE_1024_1409__pass1.json` |
+| `NEV_AKE_1024_1409` | pass2 计时 | `records/kex-07/NEV_AKE_1024_1409__pass2.json` |
+| `NEV_AKE_1024_1409` | exchange 哈希性能剖析 | `profile/kex-07/NEV_AKE_1024_1409__exchange.json` |
+| `NEV_AKE_2048_769` | KAT 日志 (sha256 `4eb3f32bf690260e…`) | `kat/kex-07/NEV_AKE_2048_769.log` |
+| `NEV_AKE_2048_769` | derive_a 计时 | `records/kex-07/NEV_AKE_2048_769__derive_a.json` |
+| `NEV_AKE_2048_769` | derive_b 计时 | `records/kex-07/NEV_AKE_2048_769__derive_b.json` |
+| `NEV_AKE_2048_769` | exchange 计时 | `records/kex-07/NEV_AKE_2048_769__exchange.json` |
+| `NEV_AKE_2048_769` | init_a 计时 | `records/kex-07/NEV_AKE_2048_769__init_a.json` |
+| `NEV_AKE_2048_769` | init_b 计时 | `records/kex-07/NEV_AKE_2048_769__init_b.json` |
+| `NEV_AKE_2048_769` | pass1 计时 | `records/kex-07/NEV_AKE_2048_769__pass1.json` |
+| `NEV_AKE_2048_769` | pass2 计时 | `records/kex-07/NEV_AKE_2048_769__pass2.json` |
+| `NEV_AKE_2048_769` | exchange 哈希性能剖析 | `profile/kex-07/NEV_AKE_2048_769__exchange.json` |
+| `NEV_AKE_2048_769_C` | KAT 日志 (sha256 `c69ef84f6adb240f…`) | `kat/kex-07/NEV_AKE_2048_769_C.log` |
+| `NEV_AKE_2048_769_C` | derive_a 计时 | `records/kex-07/NEV_AKE_2048_769_C__derive_a.json` |
+| `NEV_AKE_2048_769_C` | derive_b 计时 | `records/kex-07/NEV_AKE_2048_769_C__derive_b.json` |
+| `NEV_AKE_2048_769_C` | exchange 计时 | `records/kex-07/NEV_AKE_2048_769_C__exchange.json` |
+| `NEV_AKE_2048_769_C` | init_a 计时 | `records/kex-07/NEV_AKE_2048_769_C__init_a.json` |
+| `NEV_AKE_2048_769_C` | init_b 计时 | `records/kex-07/NEV_AKE_2048_769_C__init_b.json` |
+| `NEV_AKE_2048_769_C` | pass1 计时 | `records/kex-07/NEV_AKE_2048_769_C__pass1.json` |
+| `NEV_AKE_2048_769_C` | pass2 计时 | `records/kex-07/NEV_AKE_2048_769_C__pass2.json` |
+| `NEV_AKE_2048_769_C` | exchange 哈希性能剖析 | `profile/kex-07/NEV_AKE_2048_769_C__exchange.json` |
+| `NEV_AKE_2048_1409` | KAT 日志 (sha256 `ba806724bcbe4b85…`) | `kat/kex-07/NEV_AKE_2048_1409.log` |
+| `NEV_AKE_2048_1409` | derive_a 计时 | `records/kex-07/NEV_AKE_2048_1409__derive_a.json` |
+| `NEV_AKE_2048_1409` | derive_b 计时 | `records/kex-07/NEV_AKE_2048_1409__derive_b.json` |
+| `NEV_AKE_2048_1409` | exchange 计时 | `records/kex-07/NEV_AKE_2048_1409__exchange.json` |
+| `NEV_AKE_2048_1409` | init_a 计时 | `records/kex-07/NEV_AKE_2048_1409__init_a.json` |
+| `NEV_AKE_2048_1409` | init_b 计时 | `records/kex-07/NEV_AKE_2048_1409__init_b.json` |
+| `NEV_AKE_2048_1409` | pass1 计时 | `records/kex-07/NEV_AKE_2048_1409__pass1.json` |
+| `NEV_AKE_2048_1409` | pass2 计时 | `records/kex-07/NEV_AKE_2048_1409__pass2.json` |
+| `NEV_AKE_2048_1409` | exchange 哈希性能剖析 | `profile/kex-07/NEV_AKE_2048_1409__exchange.json` |
 
-Scripts: `performance/campaign.py`, `performance/ngcc_perf.c`, `performance/hashprof/` in the [harness](https://github.com/ngcc-dev/ngcc-harness).
-
+脚本位于[测试框架](https://github.com/ngcc-dev/ngcc-harness)中：`performance/campaign.py`、`performance/ngcc_perf.c`、`performance/hashprof/`。

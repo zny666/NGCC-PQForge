@@ -1,9 +1,11 @@
-# ADKEX constant-time review
+# ADKEX 常数时间审查
 
-Scope: ADKEX-128 representative reference implementation; 256/512 share the same protocol structure but were not machine-code audited. Persistent responder KEM `sk_B`, initiator ephemeral decapsulation key, provisional KEM messages, PRNG coins and final shared secret are secret. Public keys, `m1/m2` ciphertexts, their fixed lengths and transcript labels are public.
+[English](<constant_time-en.md>)
 
-- `ADKEX-128/KEX_AlgorithmInstance.c:53-54,71-72,96-97` generates secret long-term and ephemeral coins, then calls the deterministic core. `ADKEX-128/adkex_derand.c:68-99` passes secret keys through decapsulation and the KDF.
-- `ADKEX-128/dkecca.c:95-114` decrypts and re-encrypts, then uses `DKE_verify` and `DKE_cmov` for implicit rejection. Both are fixed-length, mask-based loops in `ADKEX-128/verify.c:16-37`; no secret-dependent early-exit comparison was found in that path.
-- `ADKEX-128/dke_utils.c:72-81` (the `DKE_USE_OPT_C` variant, which `parameters.h:43-44` always defines and `build.sh` selects with `-DDKE_FORCE_SCALAR`) converts private random bits as `-(int16_t)((byte >> j) & 1)`, avoiding secret-bit branches and table indices; the `DKE_cmov_int16` variant at `:85-93` is not compiled in this build. Hash-length conditions in `ADKEX-128/dke_hash.c:96,120,137` are public configuration/length tests.
+范围：ADKEX-128 的代表性参考实现；256/512 具有相同的协议结构，但未审计机器码。响应方持久保存的 KEM `sk_B`、发起方临时解封装密钥、临时 KEM 消息、PRNG 随机币和最终共享秘密均为秘密。公钥、`m1/m2` 密文、其固定长度和转录标签为公开值。
 
-No new secret-dependent branch, lookup, or variable-divisor site was confirmed in these traced paths. This is not a proof of constant time: AVX2/AArch64 implementations and all compiler output remain outside this review.
+- `ADKEX-128/KEX_AlgorithmInstance.c:53-54,71-72,96-97` 生成秘密的长期及临时随机币，然后调用确定性核心。`ADKEX-128/adkex_derand.c:68-99` 将秘密密钥传入解封装和 KDF。
+- `ADKEX-128/dkecca.c:95-114` 解密并重新加密，然后使用 `DKE_verify` 和 `DKE_cmov` 实现隐式拒绝。二者在 `ADKEX-128/verify.c:16-37` 中均为固定长度、基于掩码的循环；在该路径中未发现依赖秘密的提前退出比较。
+- `ADKEX-128/dke_utils.c:72-81`（`DKE_USE_OPT_C` 变体，由 `parameters.h:43-44` 始终定义，`build.sh` 通过 `-DDKE_FORCE_SCALAR` 选择）用 `-(int16_t)((byte >> j) & 1)` 转换私有随机比特，避免依赖秘密比特的分支和表索引；位于 `:85-93` 的 `DKE_cmov_int16` 变体未编译进本构建。`ADKEX-128/dke_hash.c:96,120,137` 中的哈希长度条件检查公开配置或长度。
+
+在这些已追踪路径中，未确认新的依赖秘密的分支、查表或可变除数位置。这并非常数时间证明：AVX2/AArch64 实现和全部编译器输出均在本次审查范围之外。

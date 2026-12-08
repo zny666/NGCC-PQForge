@@ -1,5 +1,7 @@
 # kem-36 TRIKE — RVA23（K3 实测）zvbc 向量化环乘 + 解码器优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。TRIKE 为 GF(2)[x]/(x^r−1) 环乘码基 KEM，4 参数（TRIKE-2/5/7/9，r=15581/32987/62981/103043）。各参数 `gf2x.c`/`decoder.c` 风格不同，按参数分派胶水。
 
 ## 内核（asm/gf2.S）

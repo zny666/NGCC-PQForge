@@ -1,5 +1,7 @@
 # 候选配置
 
+[English](README-en.md)
+
 - [ngcc/candidates.json](ngcc/candidates.json)：119 个候选的统一清单，供构建、打包、报告及性能表生成工具读取。
 - [ngcc/performance-policy.json](ngcc/performance-policy.json)：性能采集例外，供 `tools/benchmark_all.py` 和 `tools/performance.py` 读取。候选默认纳入采集；这里只记录 UVW 与两个 TRINE-512 模块的排除规则。
 

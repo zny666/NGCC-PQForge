@@ -1,5 +1,7 @@
 # 第二轮验证通过
 
+[English](README-en.md)
+
 本目录仅属于当前候选。`generate.py` 只生成或比较源码文本，默认只写同候选
 `asm/permutation.S`，不依赖或修改 `hash-09/tests/generate.py`。
 `validate.py` 和 `parent_validate.sh` 会构建并运行，须由父进程统一执行。

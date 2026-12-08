@@ -1,8 +1,10 @@
-# Loom constant-time review
+# Loom 常数时间审查
 
-Scope: LoomKEX-128 representative reference implementation; 256/512 and alternative compiled modes were not exhaustively compared. Secrets include KEM decapsulation keys, recovered messages, ephemeral KEM coins, signature keys and derived AKE secret; transcript bytes and wire lengths are public.
+[English](<constant_time-en.md>)
 
-- `LoomKEX-128/kem/kem_cpaf.c:151-168` decrypts with the private key, recomputes a ciphertext tag, and explicitly returns `-1` on mismatch. The branch is not a *new timing-only* finding: this rigid API already exposes the same validity bit as its return value. Its broader protocol significance should be assessed with the existing Loom reports, not relabelled as a separate constant-time leak without an additional secret-value witness.
-- `LoomKEX-128/kem/indcpa.c:171-201` has rejection tests when expanding a matrix from a public seed. Those branches concern public-derived coefficients. A second rejection sampler is seeded by secret data: `LoomKEX-128/kem/poly_invq.c:53-86` (`rej_uniform`, reached through `polyvec_invq` at `kem/indcpa.c:351`) compares three-bit values of `prf(coins, nonce)` with the public bucket size at `:76`, where `coins` are the encapsulation coins passed from `kem/kem_cpaf.c:107` (`kex-05-9`). `LoomKEX-128/loom/state_serialize.c:149-174,254-281` tests public buffer sizes, role/stage and header fields; the state structure itself contains secrets, but these cited predicates do not inspect secret key bytes.
+范围：LoomKEX-128 代表性参考实现；未穷尽比较 256/512 及其他编译模式。秘密包括 KEM 解封装密钥、恢复的消息、临时 KEM 随机币、签名密钥和派生的 AKE 秘密；转录字节和线上长度为公开值。
 
-Apart from `kex-05-9`, no separate constant-time report was established in the traced reference path. The embedded signature and alternate Loom modes still need a deeper compiled-code audit; this note does not certify them.
+- `LoomKEX-128/kem/kem_cpaf.c:151-168` 用私钥解密、重算密文标签，并在不匹配时显式返回 `-1`。此分支并非*新的纯计时*发现：这个严格 API 已通过返回值暴露相同有效性比特。更广泛的协议意义应结合既有 Loom 报告评估；没有额外秘密值证据时，不应另标为独立的常数时间泄漏。
+- `LoomKEX-128/kem/indcpa.c:171-201` 从公开种子展开矩阵时有拒绝检查，这些分支涉及公开派生系数。另一个拒绝采样器以秘密数据作为种子：`LoomKEX-128/kem/poly_invq.c:53-86`（`rej_uniform`，经 `kem/indcpa.c:351` 的 `polyvec_invq` 到达）在 `:76` 将 `prf(coins, nonce)` 的三比特值与公开桶大小比较；`coins` 是从 `kem/kem_cpaf.c:107` 传入的封装随机币（`kex-05-9`）。`LoomKEX-128/loom/state_serialize.c:149-174,254-281` 检查公开缓冲区大小、角色/阶段及头字段；状态结构含秘密，但这些谓词不检查秘密密钥字节。
+
+除 `kex-05-9` 外，在追踪的参考路径上未形成独立常数时间报告。内嵌签名和其他 Loom 模式仍需更深入的编译码审计；本说明不认证它们。

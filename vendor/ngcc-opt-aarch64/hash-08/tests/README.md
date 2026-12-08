@@ -1,35 +1,29 @@
-# Duet validation
+# Duet 验证
 
-The 960-bit and 1920-bit permutations keep state in registers across rounds.
-The 1920-bit linear layer folds paired cyclic XOR terms through lane swaps.
-EOR3 combines Boolean terms; XAR fuses the 64-bit linear rotations. With
-`R_k` denoting a left rotation, the latter computes
-`R_i(X ^ R_21(X ^ R_22(X)))`, equal to
-`R_i(X) ^ R_(i+21)(X) ^ R_(i+43)(X)`.
-The manifest requires AdvSIMD and FEAT_SHA3.
+[English](README-en.md)
 
-Both entry points accept caller-supplied constants and unsigned round counts.
-Zero rounds return before any memory access. Constants overlapping state select
-per-round writeback, preserving the next round's observation of updated memory.
-Normal calls store state only after the last round. The 64-byte frame preserves
-d8–d15; x18 and callee-saved GPRs remain untouched. Loads and stores cover
-exactly 120 or 240 state bytes.
+960 位和 1920 位置换在各轮之间将状态保存在寄存器中。
+1920 位线性层通过 lane 交换合并成对的循环 XOR 项。
+EOR3 合并布尔项；XAR 融合 64 位线性旋转。以 `R_k` 表示左旋，
+后者计算 `R_i(X ^ R_21(X ^ R_22(X)))`，等价于
+`R_i(X) ^ R_(i+21)(X) ^ R_(i+43)(X)`。
+清单要求 AdvSIMD 和 FEAT_SHA3。
 
-`oracle.py` independently constructs the five-bit Boolean truth table from
-monomials, substitutes each bit, and applies cyclic XOR taps and integer
-rotations. It checks all normal round counts, extra counts through 37,
-all 16 state and constant alignments, every normal round split, byte overlaps,
-zero-round inaccessible pointers, immutable constants and protected pages.
-Public API comparisons cover partial input/output bits, rate boundaries,
-multi-block messages, arbitrary output lengths and input/output overlaps
-against the frozen reference modules.
+两个入口均接受调用者提供的常量和无符号轮数。零轮在任何内存访问前返回。
+常量与状态重叠时选择逐轮回写，保留下一轮读取已更新内存的行为。
+正常调用仅在末轮后存储状态。64 字节栈帧保留 d8–d15；
+x18 和被调用者保存 GPR 保持不动。载入和存储精确覆盖 120 或 240 字节状态。
 
-`public_pages.py` checks the complete public entry point with the reusable
-four-argument ABI probe, read-only inputs, output canaries and protected
-boundaries. Full frozen KAT covers all four vector families for each of the
-three registered parameters.
+`oracle.py` 从单项式独立构造五位布尔真值表，逐位代入，并应用循环 XOR 抽头和整数旋转。
+它检查全部正常轮数、直至 37 的额外轮数、全部 16 种状态与常量对齐、
+每种正常轮次拆分、字节重叠、零轮不可访问指针、常量不可变性和保护页。
+公开 API 对照冻结参考模块比较部分输入输出位、rate 边界、多块消息、
+任意输出长度和输入输出重叠。
 
-Example from the repository root, using fresh cache paths:
+`public_pages.py` 使用可复用的四参数 ABI 探针、只读输入、输出哨兵和保护边界
+检查完整公开入口。完整冻结 KAT 覆盖三个注册参数各自的全部四族向量。
+
+从仓库根目录运行的示例，使用新的缓存路径：
 
 ```bash
 python3 -B tools/arm_optimization.py build --id hash-08 --jobs 14 \
@@ -49,21 +43,17 @@ python3 -B "$FULL_KAT_DRIVER" --build "$CACHE/build/hash-08.build.json" \
   --output "$CACHE/full-kat"
 ```
 
-The native release passed 10,240 independent primitive comparisons,
-7,040 constant/state overlap cases, 71,424 split-round cases,
-17,280 primitive ABI probes, 1,024 primitive protected-page placements,
-84,480 public API comparisons and 2,880 public ABI/page checks per parameter.
-All twelve frozen KAT families passed. Source hashes, build receipts,
-disassembly, preserved predecessor modules and raw timing samples reside
-in the external campaign cache under `round2-resume/hash-08`.
+原生发布版每参数通过 10,240 次独立原语比较、7,040 个常量/状态重叠用例、
+71,424 个轮次拆分用例、17,280 次原语 ABI 探测、1,024 个原语保护页放置、
+84,480 次公开 API 比较和 2,880 次公开 ABI/页检查。
+全部十二族冻结 KAT 通过。源码摘要、构建收据、反汇编、保留的前驱模块
+和原始计时样本位于仓库外战役缓存的 `round2-resume/hash-08` 下。
 
-Two exclusive paired measurements used 56 message bytes, 256 calls per sample
-and 30 samples × 3 alternating batches, normalized to one call.
-Duet-512 measured 1.765/1.736× against the frozen reference; Duet-768 measured
-3.628/3.651×; Duet-1024 measured 3.636/3.646×.
-The larger parameters exceeded 3.5× in both measurements; Duet-512 remains
-below 2.5×. Direct paired gains over the preserved published predecessor were
-1.491/1.786/1.800×.
-At 4096 message bytes and 32 calls per sample, reference ratios were
-1.764/3.897/3.894×, with predecessor gains of 1.527/1.826/1.834×.
-The single published comparison table uses the short-message confirmation.
+两次独占配对测量使用 56 字节消息、每样本 256 次调用和 30 样本 × 3 个交替批次，
+归一化到单次调用。相对冻结参考，Duet-512 测得 1.765/1.736×，
+Duet-768 测得 3.628/3.651×，Duet-1024 测得 3.636/3.646×。
+较大参数在两次测量中均超过 3.5×；Duet-512 仍低于 2.5×。
+相对保留的已发布前驱，直接配对收益为 1.491/1.786/1.800×。
+在 4096 字节消息、每样本 32 次调用下，相对参考为 1.764/3.897/3.894×，
+相对前驱为 1.527/1.826/1.834×。
+唯一发布的比较表使用短消息确认结果。

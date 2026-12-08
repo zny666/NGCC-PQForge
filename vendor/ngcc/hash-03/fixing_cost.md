@@ -1,25 +1,29 @@
-Yes: the only Critical finding, hash-03-1, is Probable, and the repair proposed by the C-Hash team reserves zero bits in every message block of C-Hash-1024, which raises the cost per byte of a long message by 61% to 92%.
+# hash-03 修复成本
 
-Impact: long-message hashing +61% to +92% at C-Hash-1024 (estimate)
-Scope: Sub-algorithm (large), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+是：唯一的严重问题 hash-03-1 很可能成立；C-Hash 团队提出的修复在 C-Hash-1024 的每个消息块中预留零位，使长消息的每字节成本增加 61% 至 92%。
 
-- hash-03-1: A backward tree reduces C-Hash-1024 second-preimage work below 1024 bits (Design, Probable)
+影响：C-Hash-1024 长消息杂凑开销 +61% 至 +92%（估计）
+范围：子算法（大），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **hash-03-1.** Root cause: in a VIL round the 736-bit message block is XORed into the left half of the state before CTR-Func and into the right half after it. A forward probe is therefore a predecessor of a target state when only the left 736 output bits match, because a free block absorbs the other 736. The costed repair is the one that the C-Hash team proposed and `report.md` records: reserve zero bits in every 736-bit block, so that a predecessor must also match the reserved bits. No cheaper credible repair was identified. The 1,536-bit C-Engine fixes the state at 1,472 bits, so the number of message bits per call is the only quantity that can move without a new permutation. Scope: Sub-algorithm, specification and code. The padding and block rule (§1.2.2 and Algorithm 1 line 2) changes for C-Hash-1024, and with it the message-block entry of §1.4, the rate statement of §4.1 and the second-preimage argument of Appendix C.7.2; the team says its Appendix C proof missed this strategy. In the code, `pad_message` and the block loop change. Impact: with the team's 352 reserved bits a call absorbs 384 message bits in place of 736, so a long message needs 736/384 = 1.917 times the C-Engine calls per byte, +92% (count). This is the team's stated throughput loss of about 48% (384/736 = 0.522). The smallest byte-aligned reservation that keeps the finding's tree model at 2^1024 calls for every tree depth is 280 bits, which leaves 456 message bits per call: 736/456 = 1.614, +61% (estimate, no margin). Comparing the exponent alone, without the depth factor, gives 288 bits: 736/448 = 1.643, +64%. Both ends of the range are above 10%, so the answer does not depend on the margin. The lower end counts trees deeper than the report's two levels, which the team's reply describes and the report has not assessed: 64 reserved bits (+9.5%) hold the two-level tree at 2^1024, but a third level then costs 2^968, so that reservation blocks only the two-level form and is not costed. C-Hash-512, the LDRH path for messages under 1,472 bits, and the initialization and finalization calls are unchanged. Keeping 736 message bits per call would instead need a state of about 1,024 + 736 = 1,760 bits under the same model, and so a permutation wider than C-Engine; that is not costed. Not checked: the team's post was not re-read, and the figures are those recorded in `report.md`; where the reserved bits sit in the block; whether the revised mode meets the claims; the deeper-tree cost, which the report has not assessed.
+- hash-03-1：反向树将 C-Hash-1024 的第二原像工作量降至 1024 位以下（设计，很可能成立）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 5 (physical p. 14) gives C-Hash-1024 `(b, w, n) = (1536, 64, 1472)`, `(z, h) = (1, 1472)`, CTR-Func. The message block is `n/2 = 736` bits (§1.2.2, physical p. 7). One 28-round C-Engine call absorbs one block (Algorithm 1 lines 3–6, physical p. 8; §4.1, physical p. 27). The claimed second-preimage level is 1024 bits (Table 6, physical p. 22).
-- Source: `C Hash/Implementations/Reference_Implementation/CHash_1024/CryptHash_AlgorithmInstance.c:550–565` makes one `apply_P` call per 92-byte block; `:302–310` is CTR-Func with one `C_Engine1536_Perm28_plain` call (`:178–187`, 28 rounds); `:481–510` pads to a multiple of 736 bits. The code does the specified work.
-- Model, from the finding: with a backward-step condition of `c` bits and `N` probes at each of `d` counters, a join with `N` forward states is expected when `N^(d+1) = 2^(d·c + 1472)`, so `log2 N = c + (1472 − c)/(d + 1)`. Control: `c = 736`, `d = 2` gives 981.33, the report's figure. The exponent falls towards `c` as `d` grows.
-- With `z` reserved bits, `c = 736 + z`. `c ≥ 1024` needs `z ≥ 288`. At `z = 288`: 1173.3 for `d = 2`, limit 1024. At `z = 352` (the team's value): 1216 for `d = 2`, limit 1088. At `z = 64`: 1024 for `d = 2` and 968 for `d = 3`.
-- Calls counted as the finding counts them, `d·N` backward probes and `f·N` forward calls for `f` prefix blocks (`4N = 2^983.33` at `z = 0`, `d = 2`, the report's figure): `python3 -B hash-03/fixing_cost_tree_model.py` prints the minimum over `d` as 2^1017.78 at `z = 272` (`d = 323`), 2^1025.76 at `z = 280` (`d = 317`), 2^1033.73 at `z = 288` and 2^1097.51 at `z = 352`. It prints the smallest byte-aligned `z` as 64 for two levels only, 288 for every depth by exponent alone, and 280 for every depth with calls counted.
-- Calls per message byte are `736/(736 − z)`: 736/456 = 1.614 at `z = 280`, 736/448 = 1.643 at `z = 288` and 736/384 = 1.917 at `z = 352`; 736/672 = 1.095 at `z = 64`. Throughput is 456/736 = 0.620, 448/736 = 0.609 and 384/736 = 0.522 of the baseline.
-- Message length: the VIL round index has 2^56 values (Table 1, physical p. 9). 2^56 blocks of 384 bits are 2^64.58 bits, of 448 bits 2^64.81 bits and of 456 bits 2^64.83 bits, all above the required 2^64 − 1 bits.
-- Stated timings, as context only: C-Hash-1024 at 65,536 bytes takes 2,843.3 cycles/byte (REF) and 38.1 cycles/byte (OPT, AVX2) (Table 9, physical p. 30).
-- Proposed fix: `report.md`, hash-03-1, "Proposed fixes", from the C-Hash team's reply of 2026-10-10: 352 zero bits in every 736-bit block, stated throughput cost about 48%. Quoted as reported by its source and not evaluated.
+- **hash-03-1.** 根因：在 VIL 轮中，736 位消息块在 CTR-Func 前异或入状态左半部，在其后异或入右半部。因此，只要输出左侧 736 位匹配，前向试探便可成为目标状态的前驱，因为自由选择的块会吸收另 736 位。计入成本的修复是 C-Hash 团队提出并由 `report.md` 记录的方案：在每个 736 位块中预留零位，使前驱还必须匹配预留位。未找到成本更低的可信修复。1,536 位 C-Engine 将状态固定为 1,472 位，因此不引入新置换时，唯一可调整的量是每次调用吸收的消息位数。范围：子算法、规范和代码。C-Hash-1024 的填充和分块规则（§1.2.2 及算法 1 第 2 行）需要修改，随之修改 §1.4 的消息块条目、§4.1 的速率说明及附录 C.7.2 的第二原像论证；团队称其附录 C 证明遗漏了这一策略。代码中的 `pad_message` 和分块循环需要修改。影响：采用团队的 352 个预留位时，每次调用吸收的消息位由 736 变为 384，长消息每字节所需 C-Engine 调用为原来的 736/384 = 1.917 倍，即 +92%（计数）。这对应团队所述约 48% 的吞吐损失（384/736 = 0.522）。在问题的树模型下，对所有树深度均维持 2^1024 次调用所需的最小字节对齐预留量为 280 位，每次调用剩余 456 个消息位：736/456 = 1.614，即 +61%（估计，无余量）。仅比较指数、不计深度因子时，需要 288 位：736/448 = 1.643，即 +64%。范围两端均高于 10%，因此答案不依赖余量。下限计入比报告两层树更深的树；团队回复描述了这类树，但报告尚未评估：64 个预留位（+9.5%）可将两层树维持在 2^1024，但第三层成本会降至 2^968，因此该预留量仅阻断两层形式，不纳入成本。C-Hash-512、消息短于 1,472 位的 LDRH 路径以及初始化和终结调用均不变。在同一模型下，若每次调用仍吸收 736 个消息位，状态需约为 1,024 + 736 = 1,760 位，因此需要比 C-Engine 更宽的置换；未对此估算成本。未核查：未重新阅读团队帖子，数字取自 `report.md`；预留位在块中的位置；修改后的模式是否满足声称的安全性；报告尚未评估的更深树成本。
+
+## 证据
+
+- 基线：表 5（文件第 14 页）给出 C-Hash-1024 的 `(b, w, n) = (1536, 64, 1472)`、`(z, h) = (1, 1472)`，使用 CTR-Func。消息块为 `n/2 = 736` 位（§1.2.2，文件第 7 页）。一次 28 轮 C-Engine 调用吸收一个块（算法 1 第 3–6 行，文件第 8 页；§4.1，文件第 27 页）。声称的第二原像安全级别为 1024 位（表 6，文件第 22 页）。
+- 源码：`C Hash/Implementations/Reference_Implementation/CHash_1024/CryptHash_AlgorithmInstance.c:550–565` 每个 92 字节块调用一次 `apply_P`；`:302–310` 是 CTR-Func，调用一次 `C_Engine1536_Perm28_plain`（`:178–187`，28 轮）；`:481–510` 将消息填充至 736 位的倍数。代码执行了规范规定的工作。
+- 来自问题的模型：反向步骤条件为 `c` 位，每个 `d` 计数器进行 `N` 次试探，当 `N^(d+1) = 2^(d·c + 1472)` 时预期与 `N` 个前向状态相接，因此 `log2 N = c + (1472 − c)/(d + 1)`。对照：`c = 736`、`d = 2` 得到 981.33，与报告一致。随着 `d` 增长，指数趋近 `c`。
+- 预留 `z` 位时，`c = 736 + z`。`c ≥ 1024` 要求 `z ≥ 288`。`z = 288` 时：`d = 2` 得 1173.3，极限为 1024。`z = 352`（团队取值）时：`d = 2` 得 1216，极限为 1088。`z = 64` 时：`d = 2` 得 1024，`d = 3` 得 968。
+- 按问题的方式统计调用：`d·N` 次反向试探，以及 `f` 个前缀块对应的 `f·N` 次前向调用（`z = 0`、`d = 2` 时 `4N = 2^983.33`，与报告一致）：`python3 -B hash-03/fixing_cost_tree_model.py` 输出对 `d` 取最小值，`z = 272` 时为 2^1017.78（`d = 323`），`z = 280` 时为 2^1025.76（`d = 317`），`z = 288` 时为 2^1033.73，`z = 352` 时为 2^1097.51。它输出最小字节对齐 `z`：仅两层时为 64，所有深度且仅按指数时为 288，所有深度且统计调用时为 280。
+- 每消息字节调用数为 `736/(736 − z)`：`z = 280` 时 736/456 = 1.614，`z = 288` 时 736/448 = 1.643，`z = 352` 时 736/384 = 1.917；`z = 64` 时 736/672 = 1.095。吞吐为基线的 456/736 = 0.620、448/736 = 0.609 和 384/736 = 0.522。
+- 消息长度：VIL 轮索引有 2^56 个取值（表 1，文件第 9 页）。2^56 个 384 位块为 2^64.58 位，448 位块为 2^64.81 位，456 位块为 2^64.83 位，均超过要求的 2^64 − 1 位。
+- 报告计时，仅作背景：C-Hash-1024 在 65,536 字节下为 2,843.3 周期/字节（REF）和 38.1 周期/字节（OPT，AVX2）（表 9，文件第 30 页）。
+- 建议修复：`report.md` 的 hash-03-1 “Proposed fixes”部分，来自 C-Hash 团队 2026-10-10 的回复：每个 736 位块中放置 352 个零位，声称吞吐成本约为 48%。按来源记载引用，未作评估。

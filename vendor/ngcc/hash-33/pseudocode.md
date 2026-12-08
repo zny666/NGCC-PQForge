@@ -1,65 +1,44 @@
-# hash-33 Thunder — algorithm summary
+# hash-33 Thunder — 算法概述
 
-Thunder is a **sponge-with-feed-forward** family: the mode is
-`Sponge-F^{P,pd10*}` of Guo et al. (spec ref [GHJ+25], "to appear at CRYPTO
-2026"), in which the *inner* (capacity) part of the state is fed forward across
-every permutation call and the digest is squeezed **from the inner part**. This
-lifts (second-)preimage resistance from the usual `c/2` to ≈`min{c, h}` and so
-allows `c = h + 64` instead of `c ≥ 2h`. The permutation **Thunder-p** is a
-Keccak-p-shaped 1600-bit (5×5×64) permutation with 12 rounds and round
-`R = ψ ∘ π ∘ θ ∘ ρ ∘ ι`, but with a *degree-3* nonlinear layer `ψ` and a
-double-column-parity `θ` instead of Keccak's χ and θ.
-A constant `C` injected into the inner part of the **final** block is what
-prevents length extension (necessary, since the output *is* the inner part).
+[English](pseudocode-en.md)
 
-Specification: `hash-33-spec.pdf` (52 pages), §2 "Specification"
-(§2.2 mode, §2.3 Thunder-p, §2.4 hash, §2.5 XOF, §2.6 claims; Tables 1–7,
-Figs. 2 and 4). English. The build uses only
-`Thunder/Implementations and Test_vector/Thunder-X86/.../Reference_Implementation`.
-The ARM tree and the optimized and additional implementations were reviewed on
-2026-11-17: all are plain C and agree with the reference for all message
-lengths from 0 to 4,200 bits. One directory,
-`Thunder-X86/.../Additional_Implementation/Thunder-1024`, does not compile as
-shipped: it pairs the optimized source, which defines `IV`, with the reference
-header, which also defines it.
+Thunder 是**带前馈的海绵**族：模式为 Guo 等的 `Sponge-F^{P,pd10*}`（规范参考文献 [GHJ+25]，“即将发表于 CRYPTO 2026”），每次置换调用都前馈状态的*内部*（容量）部分，并**从内部部分**挤出摘要。这将（第二）原像抗性从通常的 `c/2` 提升到约 `min{c, h}`，因此允许 `c = h + 64` 而非 `c ≥ 2h`。置换 **Thunder-p** 具有 Keccak-p 形状，1600 位（5×5×64）、12 轮，轮函数 `R = ψ ∘ π ∘ θ ∘ ρ ∘ ι`，但使用*次数为 3* 的非线性层 `ψ` 与双列奇偶 `θ`，替代 Keccak 的 χ 与 θ。在**最后**一块内部部分注入的常量 `C` 防止长度扩展（由于输出*就是*内部部分，此步骤必需）。
 
-## Parameters
+规范：`hash-33-spec.pdf`（52 页），§2“规范”（§2.2 模式、§2.3 Thunder-p、§2.4 哈希、§2.5 XOF、§2.6 声明；表 1–7，图 2 和 4），英文。构建仅使用 `Thunder/Implementations and Test_vector/Thunder-X86/.../Reference_Implementation`。ARM 目录以及优化与附加实现于 2026-11-17 审阅：均为普通 C，在 0 到 4,200 位的全部消息长度上与参考实现一致。一个目录 `Thunder-X86/.../Additional_Implementation/Thunder-1024` 按随附内容无法编译：其优化源代码定义 `IV`，配套参考头文件也定义了它。
 
-| parameter | Thunder-512 | Thunder-768 | Thunder-1024 | XOF-256 | XOF-384 | XOF-512 | meaning |
+## 参数
+
+| 参数 | Thunder-512 | Thunder-768 | Thunder-1024 | XOF-256 | XOF-384 | XOF-512 | 含义 |
 |---|---|---|---|---|---|---|---|
-| b | 1600 | 1600 | 1600 | 1600 | 1600 | 1600 | state width (5×5×64) |
-| c | 576 | 832 | 1088 | 576 | 832 | 1088 | capacity (inner) |
-| r = b−c | 1024 | 768 | 512 | 1024 | 768 | 512 | absorbing rate |
-| n_c = c/64 | 9 | 13 | 17 | 9 | 13 | 17 | capacity lanes |
-| n_r = r/64 | 16 | 12 | 8 | 16 | 12 | 8 | rate lanes |
-| r′ (squeeze rate) | h = 512 | 768 | 1024 | **1280** | **1152** | **1024** | bits per squeeze |
-| rounds | 12 | 12 | 12 | 12 | 12 | 12 | Thunder-p |
-| h (digest) | 512 | 768 | 1024 | ν (arbitrary) | ν | ν | bits |
-| IV | distinct 9 lanes | distinct 13 | distinct 17 | distinct 9 | distinct 13 | distinct 17 | Table 6 — domain separation |
-| claimed collision | 256 | 384 | 512 | min{256, ν/2} | min{384, ν/2} | min{512, ν/2} | bits (Tables 1, 5, 7) |
-| claimed preimage | 512 | 768 | 1024 | min{256, ν} | min{384, ν} | min{512, ν} | bits |
-| data limit | 2^64 | 2^64 | 2^64 | 2^64 | 2^64 | 2^64 | message bits |
+| b | 1600 | 1600 | 1600 | 1600 | 1600 | 1600 | 状态宽度（5×5×64） |
+| c | 576 | 832 | 1088 | 576 | 832 | 1088 | 容量（内部） |
+| r = b−c | 1024 | 768 | 512 | 1024 | 768 | 512 | 吸收速率 |
+| n_c = c/64 | 9 | 13 | 17 | 9 | 13 | 17 | 容量通道数 |
+| n_r = r/64 | 16 | 12 | 8 | 16 | 12 | 8 | 速率通道数 |
+| r′（挤出速率） | h = 512 | 768 | 1024 | **1280** | **1152** | **1024** | 每次挤出位数 |
+| 轮数 | 12 | 12 | 12 | 12 | 12 | 12 | Thunder-p |
+| h（摘要） | 512 | 768 | 1024 | ν（任意） | ν | ν | 位 |
+| IV | 独有的 9 通道 | 独有的 13 通道 | 独有的 17 通道 | 独有的 9 通道 | 独有的 13 通道 | 独有的 17 通道 | 表 6 — 域分离 |
+| 声称的碰撞强度 | 256 | 384 | 512 | min{256, ν/2} | min{384, ν/2} | min{512, ν/2} | 位（表 1、5、7） |
+| 声称的原像强度 | 512 | 768 | 1024 | min{256, ν} | min{384, ν} | min{512, ν} | 位 |
+| 数据上限 | 2^64 | 2^64 | 2^64 | 2^64 | 2^64 | 2^64 | 消息位数 |
 
-Sizes (bytes), specification vs the built reference library (OBSERVED):
+大小（字节）：规范与构建后的参考库（OBSERVED）对比：
 
-| instance | digest spec | digest impl | match |
+| 实例 | 规范摘要 | 实现摘要 | 是否一致 |
 |---|---|---|---|
-| Thunder-512 | 64 | 64 | yes |
-| Thunder-768 | 96 | 96 | yes |
-| Thunder-1024 | 128 | 128 | yes |
-| Thunder-XOF-256 | ν (arbitrary) | 160 | n/a — harness fixes ν = r′ = 1280 |
-| Thunder-XOF-384 | ν (arbitrary) | 144 | n/a — harness fixes ν = r′ = 1152 |
-| Thunder-XOF-512 | ν (arbitrary) | 128 | n/a — harness fixes ν = r′ = 1024 |
+| Thunder-512 | 64 | 64 | 是 |
+| Thunder-768 | 96 | 96 | 是 |
+| Thunder-1024 | 128 | 128 | 是 |
+| Thunder-XOF-256 | ν（任意） | 160 | 不适用 — 测试框架固定 ν = r′ = 1280 |
+| Thunder-XOF-384 | ν（任意） | 144 | 不适用 — 测试框架固定 ν = r′ = 1152 |
+| Thunder-XOF-512 | ν（任意） | 128 | 不适用 — 测试框架固定 ν = r′ = 1024 |
 
-The three XOFs are exposed through the fixed-length `CryptHash` API at exactly
-one squeeze block (`DIGEST_BIT_LENGTH = SQUEEZE_BIT_LENGTH = r′`), so no
-squeezing permutation call is made. Their `r′ > c` (e.g. 1280 > 576): a squeeze
-block spans the whole inner part plus part of the outer part, which the mode
-permits because of the feed-forward (spec §2.5).
+三个 XOF 通过定长 `CryptHash` API 暴露，恰为一个挤出块（`DIGEST_BIT_LENGTH = SQUEEZE_BIT_LENGTH = r′`），因此不调用挤出置换。其 `r′ > c`（如 1280 > 576）：挤出块覆盖整个内部部分及部分外部部分；由于前馈，模式允许这样做（规范 §2.5）。
 
-## Pseudocode
+## 伪代码
 
-### Thunder-p permutation (spec §2.3, Tables 2–4)
+### Thunder-p 置换（规范 §2.3，表 2–4）
 ```
 State D[x][y][z], x,y in Z_5, z in Z_64;  linear lane index idx(x,y) = 5y + x.
 
@@ -75,10 +54,9 @@ for i = 0 .. 11:
     psi  : D'[x][y][z] = D[x][y+3][z]
                          XOR ( ~D[x][y+1][z] AND D[x][y+2][z] AND ~D[x][y+4][z] )
 ```
-`ψ` has algebraic degree 3 (Keccak's χ has degree 2); `θ` mixes two column
-parities `P` and `Q` rather than one.
+`ψ` 的代数次数为 3（Keccak 的 χ 为 2）；`θ` 混合两个列奇偶值 `P` 和 `Q`，而非一个。
 
-### Hash(M, h) — Thunder-h (spec §2.2 Fig. 2, §2.4)
+### Hash(M, h) — Thunder-h（规范 §2.2 图 2、§2.4）
 ```
 Thunder-h(M):                                   # h in {512,768,1024}, c = h+64
   # Initialization: IV lanes into the c lowest-indexed lanes, rate lanes zero
@@ -96,116 +74,45 @@ Thunder-h(M):                                   # h in {512,768,1024}, c = h+64
   # Squeezing: h < c, so ONE squeeze and no further permutation call
   return right_h(X)                                       # digest = inner lanes
 ```
-Byte/lane conventions (§2.4.2, §2.4.4): the block `M' = M_{n_r-1}‖…‖M_0` is laid
-into the `n_r` highest-indexed lanes, `M_{n_r-1}` into lane 24; the digest is
-`D_{n_d-1}‖…‖D_0` with `n_d = h/64`, each lane serialized most-significant-byte
-first.
+字节/通道约定（§2.4.2、§2.4.4）：块 `M' = M_{n_r-1}‖…‖M_0` 放入索引最高的 `n_r` 个通道，`M_{n_r-1}` 放入通道 24；摘要为 `D_{n_d-1}‖…‖D_0`，`n_d = h/64`，每个通道按最高有效字节优先序列化。
 
-### XOF — Thunder-XOF-s(M, ν) (spec §2.5)
-Identical absorption; squeezing repeats
-`Z[i] <- right_{r'}(X); S <- right_c(X); X <- P(X) XOR (0^r || S)`
-until ν bits have been produced, then truncates to ν.
+### XOF — Thunder-XOF-s(M, ν)（规范 §2.5）
+吸收相同；挤出重复 `Z[i] <- right_{r'}(X); S <- right_c(X); X <- P(X) XOR (0^r || S)`，直至生成 ν 位，再截断到 ν。
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: `src/Thunder-512/CryptHash_AlgorithmInstance.{c,h}` (310 + 65 lines)
-and the five sibling instances. The three fixed-output instances share a
-byte-identical `.c`; the three XOF instances share a second `.c` that differs
-only by the multi-block squeeze loop (`copy_bits_msb`, `extract_squeeze_block`).
-All parameters live in the per-instance header. All six instances KAT-PASS
-(`results/summary.tsv`). Source comments are in GB-encoded Chinese.
+已检查：`src/Thunder-512/CryptHash_AlgorithmInstance.{c,h}`（310 + 65 行）及五个同系列实例。三个定长输出实例共享逐字节相同的 `.c`；三个 XOF 实例共享另一个 `.c`，仅多块挤出循环不同（`copy_bits_msb`、`extract_squeeze_block`）。全部参数位于各实例头文件。全部六实例通过 KAT（`results/summary.tsv`）。源代码注释为 GB 编码中文。
 
-Agreements (spot-checked constants — the whole permutation, not a sample):
+一致之处（常量抽查；检查的是完整置换，而非样本）：
 
-- `RC[12]` = Table 2, exactly and in order (0x1, 0x3, 0xA, 0x88, 0x8081,
-  0x8002, 0x9, 0x83, 0x800A, 0x89, 0x8083, 0x800B).
-- `pho_rotc[25]` = Table 3 τ(x,y) row by row (y=0: 45,33,13,1,27 … y=4:
-  6,18,49,17,43); implemented with `ROTR64`, consistent with the spec's
-  "read index z + τ" convention.
-- `theta_rotc[5] = {41,50,6,10,27}` = `t_y` of Table 4; `u = 26, r = 1, s = 36`
-  = Table 4. `E[x] = ROTR(P[x],u) ^ ROTR(P[x-1],u+1)` and
-  `F[x] = Q[x+1] ^ ROTR(Q[x+3],36)` are the spec's `E`/`F` pre-rotated by `u`
-  (`x-2 ≡ x+3 mod 5`); the update
-  `state[x+5y] ^= E[x] ^ ROTR(F[x], t_y+u)` then reproduces
-  `D ⊕ E[x][z+u] ⊕ F[x][z+u+t_y]` exactly.
-- `pi_piln[]` is the gather form of `D'[y][2x+3y+2] = D[x][y]`; I checked four
-  entries by hand ((x,y) = (0,0)→10, (1,0)→20, (2,0)→5, (0,1)→1) and all agree.
-- `chi_step()` = `ψ`: `state[j] = t3 ^ ((~t1) & t2 & (~t4))`, i.e.
-  `D[x][y+3] ⊕ ~D[x][y+1]·D[x][y+2]·~D[x][y+4]` — the bar placement that the
-  PDF's overlines imply (they are lost in text extraction, but the degree-3
-  form with two complements is unambiguous from the code and matches §2.3).
-- Round order `iota → pho → theta → pi → chi` = `R = ψ ∘ π ∘ θ ∘ ρ ∘ ι`; 12
-  rounds.
-- `CAPACITY_BITS` = 576/832/1088 and `RATE_BITS = 1600 - CAPACITY_BITS` =
-  1024/768/512 reproduce Table 5 and Table 7 for all six instances.
-- **IV values**: each header's `IV[]` is Table 6's list *written in reverse*,
-  and the loader does `X[i] = IV[IV_LANE_NUM-1-i]`, so lane `j` receives spec
-  `IV_j`. Verified for all six instances (e.g. Thunder-512 lane 0 =
-  `BF6F0F35E3B4B690` = Table 6 `IV0`; XOF-512 lane 0 = `C2884D525C702B64` =
-  Table 6 `IV0`).
-- Feed-forward: `S[..] = X[i]` for the `n_c` capacity lanes, `permutation(X)`,
-  then `X[i] ^= S[..]` — exactly `X ← P(X) ⊕ (0^r ‖ right_c(X))` (Fig. 2 line 9).
-  In the final block the snapshot is taken **after** `X[0] ^= C`, matching
-  Fig. 2 lines 8–9.
-- Message layout: `X[24-i] ^= load64_be(msg + 8i)` puts the first eight message
-  bytes in lane 24, i.e. `M_{n_r-1}` into the highest-indexed lane (§2.4.2).
-  Digest: `store64_be(digest + 8i, X[n_d-1-i])` = `D_{n_d-1}‖…‖D_0` (§2.4.4).
-- Padding: `pad_block[full] |= 0x80 >> partial_bits` (or `= 0x80`) is the pd10*
-  `1` bit in MSB-first order; `need_extra_zero_block = (rem_bits == r-1)`
-  appends the extra all-zero block, exactly the `|M_rem| = r−1` case of §2.4.3.
-- Domain constant: `X[0] ^= !need_extra_zero_block` on the first padded block
-  and `X[0] ^= 1` on the extra block — so `C = 0^{c-1}‖1` is XORed into the
-  lowest bit of lane 0 (the last bit of the inner part) of the **last** block
-  only, and of no other block. Matches §2.4.3.
+- `RC[12]` 与表 2 精确且顺序一致（0x1、0x3、0xA、0x88、0x8081、0x8002、0x9、0x83、0x800A、0x89、0x8083、0x800B）。
+- `pho_rotc[25]` 与表 3 τ(x,y) 逐行一致（y=0：45,33,13,1,27 … y=4：6,18,49,17,43）；以 `ROTR64` 实现，符合规范“读取索引 z + τ”约定。
+- `theta_rotc[5] = {41,50,6,10,27}` = 表 4 的 `t_y`；`u = 26, r = 1, s = 36` = 表 4。`E[x] = ROTR(P[x],u) ^ ROTR(P[x-1],u+1)` 与 `F[x] = Q[x+1] ^ ROTR(Q[x+3],36)` 是规范 `E`/`F` 预先旋转 `u` 的形式（`x-2 ≡ x+3 mod 5`）；更新 `state[x+5y] ^= E[x] ^ ROTR(F[x], t_y+u)` 随后精确复现 `D ⊕ E[x][z+u] ⊕ F[x][z+u+t_y]`。
+- `pi_piln[]` 是 `D'[y][2x+3y+2] = D[x][y]` 的聚集形式；我手算四项（(x,y) = (0,0)→10、(1,0)→20、(2,0)→5、(0,1)→1），全部一致。
+- `chi_step()` = `ψ`：`state[j] = t3 ^ ((~t1) & t2 & (~t4))`，即 `D[x][y+3] ⊕ ~D[x][y+1]·D[x][y+2]·~D[x][y+4]`，取反位置符合 PDF 上划线（文本提取会丢失，但代码中带两个取反的次数 3 形式无歧义，符合 §2.3）。
+- 轮顺序 `iota → pho → theta → pi → chi` = `R = ψ ∘ π ∘ θ ∘ ρ ∘ ι`，12 轮。
+- `CAPACITY_BITS` = 576/832/1088，`RATE_BITS = 1600 - CAPACITY_BITS` = 1024/768/512，对全部六实例复现表 5 与表 7。
+- **IV 值：** 每个头文件的 `IV[]` 是表 6 列表的*逆序*书写，加载器执行 `X[i] = IV[IV_LANE_NUM-1-i]`，因此通道 `j` 收到规范 `IV_j`。全部六实例已验证（如 Thunder-512 通道 0 = `BF6F0F35E3B4B690` = 表 6 `IV0`；XOF-512 通道 0 = `C2884D525C702B64` = 表 6 `IV0`）。
+- 前馈：对 `n_c` 个容量通道保存 `S[..] = X[i]`，执行 `permutation(X)`，再 `X[i] ^= S[..]`，正是 `X ← P(X) ⊕ (0^r ‖ right_c(X))`（图 2 第 9 行）。末块在 `X[0] ^= C` **之后**保存快照，符合图 2 第 8–9 行。
+- 消息布局：`X[24-i] ^= load64_be(msg + 8i)` 将消息前八字节放入通道 24，即将 `M_{n_r-1}` 放入最高索引通道（§2.4.2）。摘要：`store64_be(digest + 8i, X[n_d-1-i])` = `D_{n_d-1}‖…‖D_0`（§2.4.4）。
+- 填充：`pad_block[full] |= 0x80 >> partial_bits`（或 `= 0x80`）是 MSB 优先的 pd10* `1` 位；`need_extra_zero_block = (rem_bits == r-1)` 追加额外全零块，正是 §2.4.3 的 `|M_rem| = r−1` 情形。
+- 域常量：第一个填充块执行 `X[0] ^= !need_extra_zero_block`，额外块执行 `X[0] ^= 1`；因此 `C = 0^{c-1}‖1` 仅在**最后**一块异或至通道 0 最低位（内部部分最后一位），其他块不异或。符合 §2.4.3。
 
-Discrepancies / notes:
+差异/说明：
 
-- No parameter or constant mismatch found between spec and implementation.
-- (cosmetic) The header comment "`IV[0] is the least significant lane`" is wrong
-  — the array is in descending spec-index order and `IV[n_c-1]` ends up in lane
-  0. The net placement is correct.
-- (b, harness) The XOF instances have no specified digest length; the NGCC
-  wrapper pins `DIGEST_BIT_LENGTH` to one squeeze block (1280/1152/1024 bits),
-  which is why OBSERVED reports 160/144/128 bytes. The spec's security targets
-  for these instances are stated as `log2 q` = 256/384/512, so the *name* is the
-  security level, not the output length — easy to misread in a size table.
-- Fixed-output `CryptHash` ignores `digest_len_bits` and always writes the full
-  digest. Filed as `hash-33-2`.
-- Verified on 2026-11-17: `ψ` is a bijection with degree 3 in both directions,
-  differential uniformity 14 and linearity 24, as §3.2 states; `θ` has rank
-  1600; no kernel vector of `θ` has weight below 6, consistent with branch
-  number 12; Table 8 (84, 1553 and 1600 bits of forward coverage) reproduces
-  exactly; the round constants follow the affine LFSR `new = s1 ⊕ s4 ⊕ 1`
-  clocked once per round; the two- and three-round entries of Table 13
-  reproduce (1 and 0.913); and the trail of Table 14 is consistent. No
-  weight-6 kernel state stays in the kernel for a second round under any
-  S-box transition.
-- Not verified: the trail weights beyond two rounds (Tables 9 and 10, which
-  are best-found values, not bounds), the four- and five-round entries of
-  Table 13, and the provenance of the IV constants. The spec gives no
-  derivation rule for Table 6, and the values are not produced by the SM3
-  counter rule that the sibling Dragon submission states. This is a
-  transparency gap, not a break.
+- 未发现规范与实现间参数或常量不一致。
+- （表面问题）头文件注释“`IV[0] is the least significant lane`”错误；数组按规范索引降序排列，`IV[n_c-1]` 最终放入通道 0。实际位置正确。
+- (b，测试框架) XOF 实例没有规定摘要长度；NGCC 包装将 `DIGEST_BIT_LENGTH` 固定为一个挤出块（1280/1152/1024 位），因此 OBSERVED 报告 160/144/128 字节。规范以 `log2 q` = 256/384/512 表示这些实例安全目标，所以*名称*是安全级别而非输出长度，大小表中容易误读。
+- 定长输出 `CryptHash` 忽略 `digest_len_bits`，始终写入完整摘要。记录为 `hash-33-2`。
+- 于 2026-11-17 验证：`ψ` 为双射，正逆方向次数均为 3，差分均匀度 14、线性度 24，符合 §3.2；`θ` 秩为 1600；`θ` 没有权重低于 6 的核向量，符合分支数 12；表 8（正向覆盖 84、1553、1600 位）精确复现；轮常量遵循每轮推进一次的仿射 LFSR `new = s1 ⊕ s4 ⊕ 1`；表 13 的两轮和三轮项复现（1 与 0.913）；表 14 轨迹一致。在任意 S 盒转移下，没有权重 6 的核状态能在第二轮继续留在核内。
+- 未验证：超过两轮的轨迹权重（表 9 和 10，为找到的最佳值而非界）、表 13 的四轮和五轮项，以及 IV 常量来源。规范未给表 6 推导规则，其值也不由同系列 Dragon 提交说明的 SM3 计数器规则产生。这是透明性空缺，而非破解。
 
-### Domain separation between digest lengths — the key check
+### 摘要长度之间的域分离 — 关键检查
 
-**Thunder separates its output lengths properly.** Three independent mechanisms:
+**Thunder 正确分离其输出长度。** 三种独立机制：
 
-1. **Distinct IVs.** Spec Table 6: "Each instance uses a distinct c-bit IV for
-   domain separation." Verified in every header: all six instances (including
-   the two pairs that share a capacity — Thunder-512/XOF-256 with c = 576,
-   Thunder-768/XOF-384 with c = 832, Thunder-1024/XOF-512 with c = 1088) load
-   completely different IV lane sets. So sharing the permutation across output
-   lengths is *not* undefended here.
-2. **Distinct rate/capacity split** for the three security levels
-   (576/832/1088), so messages are even blocked differently.
-3. **Final-block constant** `C = 0^{c-1}‖1` separating the last block from all
-   others; this is also the length-extension defence (§2.2, Table 1 footnote),
-   which matters more than usual because the digest is read from the inner part.
+1. **不同 IV。** 规范表 6：“每个实例使用不同的 c 位 IV 进行域分离。”每个头文件均已验证：全部六实例（包括共用容量的两对，Thunder-512/XOF-256 的 c = 576、Thunder-768/XOF-384 的 c = 832、Thunder-1024/XOF-512 的 c = 1088）加载完全不同的 IV 通道集合。因此这里跨输出长度共用置换*并非*毫无防护。
+2. 三种安全级别（576/832/1088）具有**不同的速率/容量划分**，因此消息分块也不同。
+3. **末块常量** `C = 0^{c-1}‖1` 将末块与其他块分离；它也是长度扩展防护（§2.2，表 1 脚注），由于摘要从内部部分读取，这比通常更重要。
 
-The one caveat is inherent to any XOF: within a single XOF instance, outputs of
-different lengths are prefixes of one another (`Thunder-XOF-256(M,256)` is a
-prefix of `Thunder-XOF-256(M,512)`). The spec presents these as XOFs, so this is
-expected behaviour, not a deviation — but the three harness-exposed fixed
-lengths (1280/1152/1024) are *not* separate hash functions and must not be
-treated as such.
+唯一注意事项是任何 XOF 都有的内在性质：同一 XOF 实例中，不同长度输出互为前缀（`Thunder-XOF-256(M,256)` 是 `Thunder-XOF-256(M,512)` 的前缀）。规范将其定义为 XOF，因此是预期行为而非偏差；但测试框架暴露的三种固定长度（1280/1152/1024）*不是*独立哈希函数，不得如此处理。

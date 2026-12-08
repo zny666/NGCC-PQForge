@@ -1,46 +1,39 @@
-# hash-16 LLH — algorithm summary
+# hash-16 LLH 算法概述
 
-Ultra-low-latency hash family built as a **sponge variant with a capacity
-feed-forward**. The state is a 24 x w bit matrix (24 "words" of w bits);
-the permutation `P` is fully bitsliced: a 24-bit "super S-box" `S24` applied to
-each of the w columns, a per-word rotation (ShiftRows), and a round constant on
-the last word. Instances differ only in the word size w ∈ {32, 64, 96, 128},
-which scales state, rate, capacity, round count and digest together.
+[English](pseudocode-en.md)
 
-Specification: `hash-16-spec.pdf` (16 pages, English), Sect. 2.2–2.4 +
-Appendix A.
+超低延迟哈希家族，构造为**带容量前馈的海绵变体**。状态为 24 x w 位矩阵（24 个 w 位“字”）；置换 `P` 完全采用位切片：对 w 列中的每列应用 24 位“超级 S 盒” `S24`，逐字旋转（ShiftRows），并在最后一个字上施加轮常量。实例仅字大小 w ∈ {32, 64, 96, 128} 不同，它同时缩放状态、速率、容量、轮数和摘要。
 
-## Parameters
+规范：`hash-16-spec.pdf`（16 页，英文），第 2.2–2.4 节 + 附录 A。
 
-| parameter | LLH-256 | LLH-512 | LLH-768 | LLH-1024 | meaning |
+## 参数
+
+| 参数 | LLH-256 | LLH-512 | LLH-768 | LLH-1024 | 含义 |
 |---|---|---|---|---|---|
-| w (word size) | 32 | 64 | 96 | 128 | bits per state row |
-| b = 24w (state) | 768 | 1536 | 2304 | 3072 | Table 1-3 |
-| r = 8w (rate) | 256 | 512 | 768 | 1024 | first 8 words |
-| c = 16w (capacity) | 512 | 1024 | 1536 | 2048 | last 16 words |
-| N_r (rounds) | 16 | 24 | 32 | 40 | `N_r = 8 + ceil(w/4)`, Sect. 1.4.2 |
-| d (digest) | 256 | 512 | 768 | 1024 | `d = r` |
-| claimed collision | 128 | 256 | 384 | 512 | `min(d/2, c/2) = d/2` |
-| claimed preimage | 256 | 512 | 768 | 1024 | `d` bits, Sect. 1.1 |
-| max message | 2^64 - 1 bits | " | " | " | Sect. 1.1 |
+| w（字大小） | 32 | 64 | 96 | 128 | 每个状态行的位数 |
+| b = 24w（状态） | 768 | 1536 | 2304 | 3072 | 表 1-3 |
+| r = 8w（速率） | 256 | 512 | 768 | 1024 | 前 8 个字 |
+| c = 16w（容量） | 512 | 1024 | 1536 | 2048 | 后 16 个字 |
+| N_r（轮数） | 16 | 24 | 32 | 40 | `N_r = 8 + ceil(w/4)`，第 1.4.2 节 |
+| d（摘要） | 256 | 512 | 768 | 1024 | `d = r` |
+| 声称的碰撞安全性 | 128 | 256 | 384 | 512 | `min(d/2, c/2) = d/2` |
+| 声称的原像安全性 | 256 | 512 | 768 | 1024 | `d` 位，第 1.1 节 |
+| 最大消息 | 2^64 - 1 位 | " | " | " | 第 1.1 节 |
 
-Digest length, specification vs the built reference library
-(`OBSERVED/hash-16.txt`):
+摘要长度，规范与已构建参考库的对比（`OBSERVED/hash-16.txt`）：
 
-| instance | d spec | digest_bits impl | digest_bytes impl | match |
+| 实例 | 规范 d | 实现 digest_bits | 实现 digest_bytes | 是否一致 |
 |---|---|---|---|---|
-| LLH-256 | 256 | 256 | 32 | yes |
-| LLH-512 | 512 | 512 | 64 | yes |
-| LLH-768 | 768 | 768 | 96 | yes |
-| LLH-1024 | 1024 | 1024 | 128 | yes |
+| LLH-256 | 256 | 256 | 32 | 是 |
+| LLH-512 | 512 | 512 | 64 | 是 |
+| LLH-768 | 768 | 768 | 96 | 是 |
+| LLH-1024 | 1024 | 1024 | 128 | 是 |
 
-No XOF instance. `d` is always exactly the rate `r`, so there is no squeezing
-loop and no output-length parameter; `CryptHash()` rejects any
-`digest_len_bits != DIGEST_BIT_LENGTH`.
+没有 XOF 实例。`d` 始终恰好等于速率 `r`，因此没有挤出循环，也没有输出长度参数；`CryptHash()` 拒绝任何 `digest_len_bits != DIGEST_BIT_LENGTH`。
 
-## Pseudocode
+## 伪代码
 
-### Round function `RoundFun` (Sect. 2.4), state = W[0..23], each w bits
+### 轮函数 `RoundFun`（第 2.4 节），状态 = W[0..23]，每个 w 位
 ```
 # (1) SubColumn — the ONLY nonlinear layer, applied to each of the w columns
 #     (bitsliced: every operation below is a full w-bit word operation)
@@ -70,7 +63,7 @@ W[23] ^= RC_t                                  # RC_t = bits [t*w, (t+1)*w) of f
 ```
 `P(S) = RoundFun applied N_r times.`
 
-### Hash(M, L)  (Sect. 2.2)
+### Hash(M, L)（第 2.2 节）
 ```
 r = 8w ;  blocks are loaded LITTLE-ENDIAN into the first 8 words
 
@@ -93,90 +86,38 @@ for i = 1..k:
 S^(k+1) = P( S^(k) )
 return Z = S^(k+1)_{0..d-1}                    # d = r = the first 8 words
 ```
-Injectivity of the encoding does **not** come from the padding (`1*` padding is
-not suffix-free, and a message whose length is a multiple of `r` gets no
-padding at all) — it comes from `L` being embedded in the initial state.
+编码单射性**不**来自填充（`1*` 填充不是后缀无关的，长度为 `r` 倍数的消息完全不填充），而是来自将 `L` 嵌入初始状态。
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: `src/LLH-*/llh_core.c` (the algorithm) and
-`src/LLH-*/CryptHash_AlgorithmInstance.c` (the API wrapper, which `#include`s
-`llh_core.c` after `#define W ...`; `hash-16/Makefile` correctly compiles only
-`CryptHash_AlgorithmInstance.c` + `drng.c`). The LLH_ASIC tree was ignored as
-instructed. The four `llh_core.c` copies differ only in `word_t`/`llh_rotl`
-(32 / 64 / 96-as-{u32,u64} / `__uint128_t`), the `SIGMA` table and the `RC`
-table.
+已检查：`src/LLH-*/llh_core.c`（算法）和 `src/LLH-*/CryptHash_AlgorithmInstance.c`（API 包装，在 `#define W ...` 后 `#include` `llh_core.c`；`hash-16/Makefile` 正确地仅编译 `CryptHash_AlgorithmInstance.c` + `drng.c`）。按要求忽略了 LLH_ASIC 树。四份 `llh_core.c` 副本仅 `word_t`/`llh_rotl`（32 / 64 / 96-as-{u32,u64} / `__uint128_t`）、`SIGMA` 表和 `RC` 表不同。
 
-Verified agreements:
+已验证的一致项：
 
-- **Rounds:** `NR_DEFAULT = 8 + (W/32)*8` gives 16 / 24 / 32 / 40, identical to
-  the spec rule `N_r = 8 + ceil(w/4)` and to Table 1-3 for all four w. **No
-  round reduction.**
-- **Rate/capacity:** `RATE_ROWS 8`, `CAP_ROWS 16`, `ROWS 24` ⇒ r = 8w,
-  c = 16w, b = 24w — matches Table 1-3 for every instance.
-- **S6:** `llh_round`'s six `T[]` equations are exactly
-  `x_k ^ x_{k+2} ^ (x_{k+1} & x_{k+3})` over each of the four columns
-  {0,4,8,12,16,20}, {1,5,…}, {2,6,…}, {3,7,…}, with `WORD_NOT` applied on rows
-  k = 0,1,3,4 and not on k = 2,5 — i.e. XOR with `0x1B = 0b011011` in the
-  spec's LSB-first 6-bit convention. Exact match.
-- **Derangement:** I extracted the image of spec Table 2-3 (page 9 of the PDF,
-  it is a figure and not extractable as text) and compared it to the six
-  `LLH_MIX_FAMILY` index tuples. The spec's output matrix is
-  `4 9 18 23 / 8 1 22 15 / 12 17 6 3 / 20 5 10 19 / 0 21 14 11 / 16 13 2 7`,
-  identical to the code's tuples. It is a genuine derangement (no fixed point)
-  and a bijection on 0..23.
-- **D matrix:** `LLH_MIX_FAMILY` computes `R'_j = XOR_{i != j} R_i`, which is
-  right-multiplication by the spec's `D` over GF(2). Match.
-- **ShiftRows:** all 24 `SIGMA` values match spec Table 2-4 for each of
-  w = 32, 64, 96, 128 (checked all 96 entries).
-- **AddConstant:** `state[23] ^= rc` = `W_23 ^= RC_t` (last word only). All
-  round constants match Appendix A tables A-1…A-4 (16 / 24 / 32 / 40 entries,
-  the digits of frac(e)); the w = 64 and w = 128 tables are literally the
-  w = 32 stream re-segmented, as the spec's derivation rule requires.
-- **Mode:** `hash_process_block` = `permutation(); capacity ^= prev_capacity;
-  rate ^= block` = `S^(i) = P(S^(i-1)) ⊕ (M_i ‖ S^(i-1)_cap)` of Sect. 2.2.2(2),
-  and `hash_final` performs the final `P` and reads the first 8 words —
-  Sect. 2.2.2(3). Match.
-- **Initialization:** `hash_init` writes the 64-bit message length into the
-  last 64 bits of the state: `row[23] = L` for w >= 64, and `row[22] = L_lo32,
-  row[23] = L_hi32` for w = 32 (where a single word is only 32 bits). Under the
-  little-endian word/byte convention of Sect. 2.2.1 this is the same
-  `0^(b-64) ‖ L` for w = 32 and 64. For w = 96 and 128 the code stores L in
-  bits 0..63 of word 23 and leaves the last w−64 state bits zero, which the
-  formula does not determine; the C code, the RTL and the KATs agree with each
-  other.
-- **Padding:** `hash_final` appends a block only when `buf_len != 0`, filling
-  with `0xFF` — i.e. `1*` padding, and no padding at all when `L mod r == 0`.
-  Exactly Sect. 2.2.1 rules (1) and (2).
-- **Bit order:** `load_word` is little-endian (`0A 01 03 04 -> 0x0403010A`, the
-  spec's own example), and the non-byte-aligned tail handling in
-  `CryptHash_AlgorithmInstance.c` reverses the API's MSB-first tail bits into
-  LSB-first and ORs in `0xFF << rem_bits`. For the spec's example (2-bit
-  message "10") this yields `0xFD`, exactly the value the spec states.
+- **轮数：** `NR_DEFAULT = 8 + (W/32)*8` 得到 16 / 24 / 32 / 40，对全部四种 w 均与规范规则 `N_r = 8 + ceil(w/4)` 和表 1-3 一致。**未削减轮数。**
+- **速率/容量：** `RATE_ROWS 8`、`CAP_ROWS 16`、`ROWS 24` ⇒ r = 8w、c = 16w、b = 24w，每个实例均与表 1-3 一致。
+- **S6：** `llh_round` 的六个 `T[]` 方程恰为作用于四列 {0,4,8,12,16,20}、{1,5,…}、{2,6,…}、{3,7,…} 的 `x_k ^ x_{k+2} ^ (x_{k+1} & x_{k+3})`，在 k = 0,1,3,4 行施加 `WORD_NOT`，在 k = 2,5 行不施加，即按规范最低有效位优先的 6 位约定异或 `0x1B = 0b011011`。完全一致。
+- **错排：** 我提取了规范表 2-3 的图片（PDF 第 9 页，是无法提取为文字的图），与六个 `LLH_MIX_FAMILY` 索引元组比较。规范输出矩阵为 `4 9 18 23 / 8 1 22 15 / 12 17 6 3 / 20 5 10 19 / 0 21 14 11 / 16 13 2 7`，与代码元组相同。它是真正的错排（无不动点），也是 0..23 上的双射。
+- **D 矩阵：** `LLH_MIX_FAMILY` 计算 `R'_j = XOR_{i != j} R_i`，即在 GF(2) 上右乘规范的 `D`。一致。
+- **ShiftRows：** w = 32、64、96、128 时，全部 24 个 `SIGMA` 值均与规范表 2-4 一致（检查了全部 96 项）。
+- **AddConstant：** `state[23] ^= rc` = `W_23 ^= RC_t`（仅最后一个字）。全部轮常量与附录 A 的表 A-1…A-4 一致（16 / 24 / 32 / 40 项，frac(e) 的数字）；w = 64 和 w = 128 的表就是 w = 32 的流重新分段，符合规范派生规则。
+- **模式：** `hash_process_block` = `permutation(); capacity ^= prev_capacity;
+  rate ^= block` = 第 2.2.2(2) 节的 `S^(i) = P(S^(i-1)) ⊕ (M_i ‖ S^(i-1)_cap)`，`hash_final` 执行最后的 `P` 并读取前 8 个字，见第 2.2.2(3) 节。一致。
+- **初始化：** `hash_init` 将 64 位消息长度写入状态最后 64 位：w >= 64 时 `row[23] = L`，w = 32 时 `row[22] = L_lo32,
+  row[23] = L_hi32`（单字仅为 32 位）。根据第 2.2.1 节的小端字/字节约定，这在 w = 32 和 64 时是相同的 `0^(b-64) ‖ L`。w = 96 和 128 时，代码将 L 存入字 23 的第 0..63 位，并将状态最后 w−64 位留零，公式未确定这一点；C 代码、RTL 和 KAT 相互一致。
+- **填充：** `hash_final` 仅在 `buf_len != 0` 时附加一块，以 `0xFF` 填充，即 `1*` 填充；`L mod r == 0` 时完全不填充。与第 2.2.1 节规则 (1) 和 (2) 完全一致。
+- **位序：** `load_word` 为小端（`0A 01 03 04 -> 0x0403010A`，规范自身示例），`CryptHash_AlgorithmInstance.c` 中的非字节对齐尾部处理，将 API 的最高有效位优先尾部位反转为最低有效位优先，再或入 `0xFF << rem_bits`。对规范示例（2 位消息“10”），得到 `0xFD`，恰为规范给出的值。
 
-Discrepancies: **none found.** No round-count reduction, no altered padding
-rule, no rate/capacity mismatch, and no constant hard-wired that the spec says
-should vary (in particular `N_r`, `SIGMA` and `RC` all scale with `w`).
+差异：**未发现。** 无轮数削减，无填充规则修改，无速率/容量不一致，也未将规范要求变化的常量硬编码（特别是 `N_r`、`SIGMA` 和 `RC` 均随 `w` 缩放）。
 
-Notes / observations (not deviations):
+说明/观察（非偏离）：
 
-- The padding is `1*` with no length field in the message stream; message
-  encoding injectivity depends entirely on `L` in the initial state. The spec
-  is explicit about this, and the API always supplies `L`, so it is sound for
-  the one-shot interface — but any incremental/streaming API built on
-  `hash_init/hash_absorb/hash_final` must know `L` up front. The shipped
-  `hash_init(ctx, msg_len_bits)` signature reflects that constraint.
-- `llh_rotl` is UB for a 0-bit rotation; no `SIGMA` entry is 0 for any w.
-- The w = 96 instance emulates a 96-bit word as `{uint32 hi, uint64 lo}` with a
-  hand-written branchy rotation. I reviewed the branches (n<32, n==32, …) and
-  found no boundary error, but I did not exhaustively test them; the KAT for
-  LLH-768 passes, which exercises the concrete `SIGMA` values used.
-- `CryptHash()` correctly validates `digest_len_bits` and NULL pointers, unlike
-  several sibling candidates.
-- Not verified: the "ultra-low latency" depth claims, and any cryptanalysis of
-  the super S-box `S24` or of the reduced-round permutation. The spec contains
-  no differential/linear bound tables to check against.
+- 填充为 `1*`，消息流中没有长度字段；消息编码单射性完全依赖初始状态中的 `L`。规范明确说明了这一点，且 API 始终提供 `L`，因此对单次调用接口成立；但任何基于 `hash_init/hash_absorb/hash_final` 构建的增量/流式 API 都必须提前知道 `L`。附带 `hash_init(ctx, msg_len_bits)` 签名反映了该约束。
+- `llh_rotl` 在旋转 0 位时有未定义行为；任意 w 下均无 `SIGMA` 项为 0。
+- w = 96 实例以 `{uint32 hi, uint64 lo}` 模拟 96 位字，采用手写的带分支旋转。我审查了分支（n<32、n==32、…），未发现边界错误，但未穷举测试；LLH-768 的 KAT 通过，覆盖了所用具体 `SIGMA` 值。
+- 与若干同系列候选不同，`CryptHash()` 正确验证 `digest_len_bits` 和 NULL 指针。
+- 未验证：“超低延迟”的深度声明，以及对超级 S 盒 `S24` 或减轮置换的任何密码分析。规范没有可供检查的差分/线性界表。
 
-## Review of 2026-11-17
+## 2026-11-17 审查
 
-S6, the derangement matrix, σ, the round counts and all 112 round constants were recomputed and match the code and Appendix A. The reference and optimized C trees agree for every bit length from 0 to 11 blocks. The submitted ASIC RTL does not: its padder discards a short final block; filed as `hash-16-1`. The optimized AVX-512 path uses aligned loads on unaligned table entries and crashes when enabled, but the shipped Makefiles force the AVX2 path.
+重新计算了 S6、错排矩阵、σ、轮数和全部 112 个轮常量，与代码和附录 A 一致。参考和优化 C 树在从 0 到 11 个块的每个位长上一致。提交的 ASIC RTL 不一致：其填充器丢弃短末块；已以 `hash-16-1` 提交。优化 AVX-512 路径对未对齐的表项使用对齐加载，启用时会崩溃，但附带 Makefile 强制使用 AVX2 路径。

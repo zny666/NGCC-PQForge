@@ -1,5 +1,7 @@
 # hash-03 C Hash — RVA23（K3 实测）RVV 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。nibble SPN 哈希（BigU-1536，384 nibble 状态，28 轮）。
 
 ## 内核（asm/gen_chash.py → asm/chash.S）

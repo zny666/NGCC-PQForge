@@ -1,24 +1,28 @@
-No: a stated limit of 2^64 encapsulations per public key repairs kem-16-2 for HARE-5 and HARE-9, and HARE-7 also needs a slightly heavier and longer parameter set, estimated at about 1% more encapsulation key and 1.5% more work per operation.
+# 修复成本
 
-Impact: encapsulation key +1% at HARE-7 (estimate); ciphertext +0.5% at HARE-7 (estimate); key generation, encapsulation and decapsulation +1.5% at HARE-7 (estimate)
-Scope: Parameter set (large), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：声明每公钥最多 2^64 次封装，可修复 HARE-5 与 HARE-9 的 kem-16-2；HARE-7 还需要略重、略长的参数集，估计封装密钥增加约 1%，每项操作工作量增加约 1.5%。
 
-- kem-16-2: Same-key multi-instance decoding misses three HARE targets (Design, Confirmed)
+影响：HARE-7 封装密钥 +1%（估计）；HARE-7 密文 +0.5%（估计）；HARE-7 密钥生成、封装及解封装 +1.5%（估计）
+范围：参数集（大），规范及代码
+评估日期：2026-11-23
 
-## Remediation
+## 已考虑的攻击
 
-- **kem-16-2.** Root cause: every ciphertext exposes u = r1 + h·r2 under the fixed h, so Q ciphertexts give nQ targets for one same-code search. A stated limit of 2^64 encapsulations per public key is a credible repair for HARE-5 (HARE-256) and HARE-9 (HARE-512): at the limit the finding's estimator gives 2^259.097 and 2^516.244, and the IND-CCA2 claim (§7.3.2, physical p. 19) and use with static keys are kept. It does not cover HARE-7 (HARE-384), whose estimate at 2^64 is 2^383.175. The costed repair is therefore the limit plus a new HARE-7 parameter set. The smallest change that keeps the shape w = wr of Table 2 is w = wr = 194 (from 193), which gives 2^385.226 at the limit; the Model 1 failure bound that Table 2 states for HARE-7 (< 2^-384) then needs n = 105883 (from 104869), the first primitive prime at which the bound holds again; we, n1, n2 and α stay. Scope: Parameter set, specification and code: one statement of the limit, the HARE-7 rows of Tables 2 and 3, and the HARE-384 `parameters.h`. Impact at HARE-7: encapsulation key 13,157 to 13,284 bytes (+1%), ciphertext 23,693 to 23,820 bytes (+0.5%), and about +1.5% work in each operation, which is dominated by one, two and three multiplications of length n (estimate, n^log2(3) model; counting the schoolbook leaf products of the submitted Karatsuba recursion gives +0.8%). HARE-2, HARE-5 and HARE-9 do not change. The estimate has no margin and is a lower bound; it is under 5%. The report records no proposed fix for this finding. HARE-7 is the optional 384-bit level: withdrawing it would leave the limit as the whole repair, with impact none, but the note costs the repair. Raising only wr to 194 needs n = 105331 (+0.4%). Alternative without a limit: at 2^80 ciphertexts the smallest weights are w = wr = 133, 197 and 261 for HARE-5, -7 and -9, with n = 53891, 108947 and 176507. That is encapsulation key +2.9%, +3.9% and +1.5%, ciphertext +1.6%, +2.2% and +0.8%, and multiplication work +4.7%, +6.3% and +2.3% under the same model, or +7.2%, +9.7% and +1.9% by the leaf count (estimate); for HARE-7 the alternative is between 5% and 10%. For HARE-5 the alternative holds the Model 1 value at its submitted 2^-239.21, because the Model 2 bound of Table 2 cannot be recomputed from the submission. All values are costing aids, not proposed parameters. Not checked: the ISD estimates of Table 4 at the new values, the Model 2 bound, other ways to restore the failure bound (we, α, n1), and the multiplication of the optimized implementation.
+- kem-16-2：同密钥多实例解码未达到三个 HARE 安全目标（设计，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 2 (physical p. 11): HARE-5 n = 52379, w = wr = 131, we = 224, n1 = 81, n2 = 640, α = 9; HARE-7 n = 104869, w = wr = 193, we = 361, n1 = 91, n2 = 1152, α = 15, DFR < 2^-384 (Model 1); HARE-9 n = 173981, w = wr = 259, we = 449, n1 = 151, n2 = 1152, α = 13, DFR < 2^-519 (Model 1). Table 3 (physical p. 12): |ek| and |c| are 6580 and 11790 bytes (HARE-5), 13157 and 23693 (HARE-7), 21812 and 39294 (HARE-9).
-- Size formulas, §4.2 (physical p. 11): |ek| = |seed| + ⌈n/8⌉ and |c| = ⌈n/8⌉ + ⌈(l1 − l2 + k2⌊l1/n2⌋)/8⌉ + |salt|, with l1 = n1·n2 of Table 2, the covering code's k2 = 41 and block length 51 (physical p. 5; `Reference_Implementation/HARE-384/kr/parameters.h:25–33`), and seed and salt of level/8 bytes. Control, HARE-7: 48 + ⌈104869/8⌉ = 48 + 13109 = 13157; l1 = 104832, ⌊l1/51⌋ = 2055, l1 − l2 = 27, ⌈(27 + 41 × 2055)/8⌉ = 10536, and 13109 + 10536 + 48 = 23693. At n = 105883: ⌈n/8⌉ = 13236, so |ek| = 13284 (+127 bytes, +0.97%) and |c| = 23820 (+0.54%). The script below checks all four rows of Table 3.
-- Estimator: the pinned `dsDOOM` loaded by `kem-16/reproduce_multi_instance.py`, with the witness's inputs (length 2n, dimension n, weight 2wr, n·2^s targets). It needs numpy and scipy; the default `python3` here lacks scipy, so an interpreter that has both was used. Command, for the first figure: `python3 -B -c "import sys; sys.path.insert(0,'kem-16'); import reproduce_multi_instance as w; print(w.load_estimator()(2*52379, 52379, 2*131, 52379 << 64)[:2])"`.
+- **kem-16-2.** 根因：每个密文都在固定 h 下暴露 u = r1 + h·r2，因此 Q 个密文为同码搜索提供 nQ 个目标。声明每公钥最多 2^64 次封装，是 HARE-5（HARE-256）与 HARE-9（HARE-512）的可信修复：在该上限下，问题所用估算器给出 2^259.097 和 2^516.244，并保留 IND-CCA2 声明（§7.3.2，PDF 实际页码第 19 页）及静态密钥用途。但它不能覆盖 HARE-7（HARE-384），其在 2^64 下估计为 2^383.175。因此所计量修复为该上限加一个新 HARE-7 参数集。保持表 2 的 w = wr 形式的最小变化是 w = wr = 194（原为 193），在上限下达到 2^385.226；随后为保持表 2 声明的 HARE-7 模型 1 失败界（< 2^-384），需要 n = 105883（原为 104869），这是界重新成立的第一个本原素数；we、n1、n2 与 α 不变。范围：参数集，规范及代码：增加一条上限声明，修改表 2、3 的 HARE-7 行及 HARE-384 的 `parameters.h`。HARE-7 的影响：封装密钥从 13,157 到 13,284 字节（+1%），密文从 23,693 到 23,820 字节（+0.5%），每项操作工作量约 +1.5%；各操作主要包含一次、两次、三次长度为 n 的乘法（估计，n^log2(3) 模型；按提交 Karatsuba 递归的朴素叶节点乘积计数则为 +0.8%）。HARE-2、HARE-5、HARE-9 不变。估计无余量且为下界，低于 5%。报告未记录该问题的拟议修复。HARE-7 为可选的 384 位级别：撤回它可使上限成为全部修复且影响为无，但本说明计量实际修复。仅将 wr 增至 194 需要 n = 105331（+0.4%）。不设上限的替代方案：在 2^80 个密文下，HARE-5、-7、-9 的最小权重为 w = wr = 133、197、261，n = 53891、108947、176507。对应封装密钥 +2.9%、+3.9%、+1.5%，密文 +1.6%、+2.2%、+0.8%；同模型乘法工作量 +4.7%、+6.3%、+2.3%，按叶节点计数则为 +7.2%、+9.7%、+1.9%（估计）；HARE-7 替代方案处于 5% 至 10% 之间。HARE-5 替代方案将模型 1 值保持在提交的 2^-239.21，因为无法从提交材料重算表 2 的模型 2 界。全部数值仅用于成本估算，并非拟议参数。未检查：新数值下表 4 的 ISD 估计、模型 2 界、恢复失败界的其他方式（we、α、n1）及优化实现乘法。
 
-  | n | wr | ciphertexts | time | memory |
+## 证据
+
+- 基线：表 2（PDF 实际页码第 11 页）：HARE-5 n = 52379，w = wr = 131，we = 224，n1 = 81，n2 = 640，α = 9；HARE-7 n = 104869，w = wr = 193，we = 361，n1 = 91，n2 = 1152，α = 15，DFR < 2^-384（模型 1）；HARE-9 n = 173981，w = wr = 259，we = 449，n1 = 151，n2 = 1152，α = 13，DFR < 2^-519（模型 1）。表 3（PDF 实际页码第 12 页）：|ek| 与 |c| 为 6580 和 11790 字节（HARE-5）、13157 和 23693（HARE-7）、21812 和 39294（HARE-9）。
+- 大小公式，§4.2（PDF 实际页码第 11 页）：|ek| = |seed| + ⌈n/8⌉，|c| = ⌈n/8⌉ + ⌈(l1 − l2 + k2⌊l1/n2⌋)/8⌉ + |salt|；其中 l1 = 表 2 的 n1·n2，覆盖码的 k2 = 41、块长 51（PDF 实际页码第 5 页；`Reference_Implementation/HARE-384/kr/parameters.h:25–33`），种子及盐为 level/8 字节。HARE-7 核对：48 + ⌈104869/8⌉ = 48 + 13109 = 13157；l1 = 104832，⌊l1/51⌋ = 2055，l1 − l2 = 27，⌈(27 + 41 × 2055)/8⌉ = 10536，13109 + 10536 + 48 = 23693。n = 105883 时：⌈n/8⌉ = 13236，因此 |ek| = 13284（+127 字节，+0.97%），|c| = 23820（+0.54%）。下方脚本检查表 3 全部四行。
+- 估算器：`kem-16/reproduce_multi_instance.py` 加载固定版本 `dsDOOM`，使用复现证据的输入（长度 2n、维度 n、权重 2wr、n·2^s 个目标）。需要 numpy 和 scipy；此处默认 `python3` 缺少 scipy，因此使用同时具备两者的解释器。第一个数值的命令：`python3 -B -c "import sys; sys.path.insert(0,'kem-16'); import reproduce_multi_instance as w; print(w.load_estimator()(2*52379, 52379, 2*131, 52379 << 64)[:2])"`。
+
+  | n | wr | 密文数 | 时间 | 内存 |
   |---|---|---|---|---|
   | 52379 | 131 | 2^64 | 2^259.097 | 2^95.356 |
   | 104869 | 193 | 2^64 | 2^383.175 | 2^97.358 |
@@ -26,13 +30,13 @@ Assessed: 2026-11-23
   | 104869 | 194 | 2^64 | 2^385.138 | 2^97.358 |
   | 105883 | 194 | 2^64 | 2^385.226 | 2^97.385 |
   | 105331 | 194 | 2^64 | 2^385.178 | 2^97.370 |
-  | 52379 | 131, 132, 133 | 2^80 | 2^253.007, 2^254.941, 2^256.877 | 2^111.356 at 133 |
-  | 104869 | 193, 196, 197 | 2^80 | 2^376.576, 2^382.443, 2^384.399 | 2^113.358 at 197 |
-  | 173981 | 259, 260, 261 | 2^80 | 2^509.701, 2^511.667, 2^513.634 | 2^114.818 at 261 |
+  | 52379 | 131, 132, 133 | 2^80 | 2^253.007, 2^254.941, 2^256.877 | 133 时为 2^111.356 |
+  | 104869 | 193, 196, 197 | 2^80 | 2^376.576, 2^382.443, 2^384.399 | 197 时为 2^113.358 |
+  | 173981 | 259, 260, 261 | 2^80 | 2^509.701, 2^511.667, 2^513.634 | 261 时为 2^114.818 |
   | 53891 | 133 | 2^80 | 2^257.018 | 2^111.438 |
   | 108947 | 197 | 2^80 | 2^384.754 | 2^113.468 |
   | 176507 | 261 | 2^80 | 2^512.907 | 2^114.860 |
 
-- Failure bound and code length: `python3 -B kem-16/fixing_cost_dfr.py` (standard library; it imports the Model 1 functions of `kem-16/reproduce_model1_dfr.py`). It prints, for HARE-7: submitted log2 DFR = -384.9304; w = wr = 194 at n = 104869: -366.5341; smallest primitive prime n = 105883 (+0.967%): -384.7885; |ek| 13157 -> 13284, |ct| 23693 -> 23820; 1639 -> 1655 words, +1.55%; leaf word products 366128 -> 368878, +0.75%. For wr = 194 only: n = 105331, -384.0693. The search bisects on n and assumes that the bound falls as n grows.
-- Alternative: `python3 -B kem-16/fixing_cost_dfr.py --ceiling` prints HARE-5 n = 53891 (-239.4568 against the submitted -239.2123), |ek| 6769, |ct| 11979, +4.68% (leaf count +7.20%); HARE-7 n = 108947 (-384.2060), |ek| 13667, |ct| 24203, +6.26% (leaf count +9.65%); HARE-9 n = 176507 (-519.1046 against the bound -519), |ek| 22128, |ct| 39610, +2.28% (leaf count +1.86%).
-- Speed: `vect_mul` is a Karatsuba multiplication of ⌈n/64⌉ words (`gf2x.c:74–156` under `kem-16/Implementations and Test_Vectors/Implementations/_shared/hare_core/ref/`); it is called once in key generation (`hqc.c:54`), twice in encryption (`hqc.c:120,127`) and once in decryption (`hqc.c:191`), and decapsulation re-encrypts (Algorithm 8, physical p. 11). Table 5 (physical p. 20) gives 106450.7, 220198.8 and 330734.3 kilocycles for HARE-7, a ratio of 1 : 2.07 : 3.11, so the multiplications dominate. The work ratio used is (words'/words)^log2(3) = (1655/1639)^1.585 = 1.0155. The leaf count is the number of word products in the schoolbook leaves of that recursion, which splits down to at most 16 words (`gf2x.c:22,39–60,75–78`). It moves in steps with n: the leaves are 12 or 13 words at both HARE-7 lengths of the costed repair, and 13 or 14 words at n = 108947. Nothing was measured.
+- 失败界及码长：`python3 -B kem-16/fixing_cost_dfr.py`（标准库；导入 `kem-16/reproduce_model1_dfr.py` 的模型 1 函数）。对 HARE-7 输出：提交的 log2 DFR = -384.9304；n = 104869 且 w = wr = 194 时为 -366.5341；最小本原素数 n = 105883（+0.967%）时为 -384.7885；|ek| 13157 -> 13284，|ct| 23693 -> 23820；1639 -> 1655 个字，+1.55%；叶节点字乘积 366128 -> 368878，+0.75%。仅 wr = 194 时：n = 105331，-384.0693。搜索对 n 二分，假设 n 增大时界下降。
+- 替代方案：`python3 -B kem-16/fixing_cost_dfr.py --ceiling` 输出 HARE-5 n = 53891（-239.4568，对比提交的 -239.2123），|ek| 6769，|ct| 11979，+4.68%（叶节点计数 +7.20%）；HARE-7 n = 108947（-384.2060），|ek| 13667，|ct| 24203，+6.26%（叶节点计数 +9.65%）；HARE-9 n = 176507（-519.1046，对比界 -519），|ek| 22128，|ct| 39610，+2.28%（叶节点计数 +1.86%）。
+- 速度：`vect_mul` 是 ⌈n/64⌉ 个字的 Karatsuba 乘法（`kem-16/Implementations and Test_Vectors/Implementations/_shared/hare_core/ref/` 下的 `gf2x.c:74–156`）；密钥生成调用一次（`hqc.c:54`），加密两次（`hqc.c:120,127`），解密一次（`hqc.c:191`），解封装还重新加密（算法 8，PDF 实际页码第 11 页）。表 5（PDF 实际页码第 20 页）给出 HARE-7 为 106450.7、220198.8、330734.3 千周期，比值为 1 : 2.07 : 3.11，因此乘法占主导。采用的工作量比为 (words'/words)^log2(3) = (1655/1639)^1.585 = 1.0155。叶节点计数指该递归朴素叶节点中的字乘积数量，递归分割至最多 16 个字（`gf2x.c:22,39–60,75–78`）。它随 n 阶梯式变化：所计量修复的两种 HARE-7 长度下叶节点均为 12 或 13 个字，n = 108947 时为 13 或 14 个字。未进行测量。

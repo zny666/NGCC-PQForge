@@ -1,7 +1,9 @@
-# Constant-time review: DKEM
+# 常数时间审查：DKEM
 
-The key-generation and encapsulation coins, the private CPA vector `sA`, recovered CPA secret, rejection `z`, and shared secret are secret. The ciphertext, public key, tag, and dimensions are public. This follows DKEM-128 reference C; other parameter sets and assembly paths are outside this note.
+[English](constant_time-en.md)
 
-`dkecca.c:81-115` calls `DKE_CPA_dec`, re-encapsulates, compares the full ciphertext, derives the fallback, then uses `DKE_cmov`. `dkecpa.c:189-206` computes the private-vector/ciphertext product with fixed-size NTT and polynomial routines; it has no source-level conditional on the resulting secret. Public/compile-time `#if` branches select implementation variants, not secret values. No secret-indexed lookup, branch, or variable-divisor operation was established in this representative chain.
+密钥生成及封装随机币、CPA 私有向量 `sA`、恢复的 CPA 秘密、拒绝值 `z` 及共享秘密属于秘密。密文、公钥、标签及维度属于公开信息。此处依据 DKEM-128 参考 C 实现；其他参数集和汇编路径不在本说明范围内。
 
-Status: source-level screen, not a compiler or transitive-arithmetic proof. No report from this review.
+`dkecca.c:81-115` 调用 `DKE_CPA_dec`，重新封装，比较完整密文，导出回退值，随后使用 `DKE_cmov`。`dkecpa.c:189-206` 用固定大小的 NTT 和多项式例程计算私有向量与密文的乘积，源码中没有根据所得秘密执行的条件判断。公开/编译时 `#if` 分支选择实现变体，而非秘密值。在此代表性调用链中，未确认秘密索引查表、分支或可变除数运算。
+
+状态：源码层面筛查，不构成编译器或传递调用算术的证明。本次审查未形成报告。

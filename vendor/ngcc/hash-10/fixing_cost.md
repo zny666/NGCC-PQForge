@@ -1,21 +1,25 @@
-No: the repair of hash-10-2 forms the compression domain from a bit count that includes the current block in the 1SC, 4SC and 8SC RTL wrappers, as the specification and the submitted 2SC wrapper do, and it adds no clock cycle per block.
+# hash-10 修复成本
 
-Impact: none
-Scope: Function (small), code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：hash-10-2 的修复在 1SC、4SC 和 8SC RTL 包装层中，使用包含当前分组的比特计数构造压缩域，与规范及提交的 2SC 包装层一致，每个分组不增加时钟周期。
 
-- hash-10-2: Three FEILIAN RTL cores have trivial zero-extension collisions (Implementation, Confirmed)
+影响：无
+范围：函数（小），代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **hash-10-2.** The root cause is that the 1SC, 4SC and 8SC wrappers pass `hashed_bits_reg`, the count of completed blocks, to the compression function, and add the current block only when it has finished (`core.sv:135,157` in 1SC and 4SC; `:137,160` in 8SC). §2.3 adds the block length to t before the call. The repair adds the current block's bits before `make_domain`. The submitted 2SC wrapper already does this with one combinational adder (`FEILIAN_2SC/core.sv:120-124,141`), and it is the first part of the team's proposed fix. Scope: Function, code; two declarations, two assignments and one changed argument in each of three `core.sv` files. The specification is sound on this point and stays as it is. Impact: none. The finding exists only in the RTL, so it is costed in clock cycles per block. The new sum is combinational, and no state of `core.sv`, `compression.sv` or `round.sv` changes, so a block takes the same cycles as before. The C implementations are not affected. The team's fix also latches the block, the domain and the chaining state for each transaction. The report records no cycle or area figure for the revised RTL, and the revised RTL was not read. The 8SC compression module already registers all three at start (`FEILIAN_8SC/compression.sv:79-82`). If the latches cost one clock per block in the other two cores, that is 1 clock in about 40 at 4SC, or 2.5%, and less at 1SC (judgment), with up to 1024 + 256 register bits per core for the block and the domain. Not checked: the clock period with the adder ahead of the domain input; no synthesis or simulation was run; the team's erratum was not fetched.
+- hash-10-2：三个 FEILIAN RTL 核存在平凡的补零扩展碰撞（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: a hash candidate has no bandwidth. Table 5.5 (physical p. 35) gives FPGA results for the compression function FEILIAN-f only. The text above it says "Message buffering, padding logic, bit counters, and output registers are outside the measured block". The defect and the repair are in the bit counter of the wrapper `core.sv`, outside that block.
-- Specification: §2.3 (physical p. 14) iterates `t ← t + 1024`, `tw ← (ver, flag, t)`, `h_{i+1} ← FEILIAN-f(h_i, M_i, tw)`, and for the last block `t ← t + ∥M_ℓ∥` before the call. The zero padding of the last block is on physical p. 13.
-- Source: `diff FEILIAN_1SC/core.sv FEILIAN_2SC/core.sv` shows two differences. One is the pre-compression sum (`FEILIAN_2SC/core.sv:120-124,141`). The other is the order of the two counter words in `make_domain` (`:93-94`), which belongs to hash-10-3 and is not costed. The 1SC and 4SC `core.sv` files are identical.
-- Cycles: in 1SC, `compression.sv:50-61` passes `m` and `d` straight to the round module, and `core.sv:135` drives `d` from combinational logic. The repair changes that logic only.
-- Cycles per compression call, from Table 5.5 (Virtex-5 rows), latency × maximum frequency: 1.58 us × 101.0 MHz = 159.6 at 1SC, 0.48 us × 84.3 MHz = 40.5 at 4SC, 0.35 us × 60.0 MHz = 21.0 at 8SC. One added clock in 40.5 is 2.5%.
+- **hash-10-2。** 根因是 1SC、4SC 和 8SC 包装层将已完成分组的计数 `hashed_bits_reg` 传入压缩函数，只在当前分组完成时才将其加入计数（1SC 和 4SC 的 `core.sv:135,157`；8SC 的 `:137,160`）。§2.3 要求调用前先将分组长度加到 t。修复在 `make_domain` 前加入当前分组的比特数。提交的 2SC 包装层已通过一个组合加法器完成此操作（`FEILIAN_2SC/core.sv:120-124,141`），这也是团队修复提案的第一部分。范围：函数，代码；三个 `core.sv` 文件各修改两个声明、两个赋值和一个参数。规范在此处正确，保持不变。影响：无。问题仅存在于 RTL，因此成本按每分组时钟周期计。新增求和为组合逻辑，`core.sv`、`compression.sv` 和 `round.sv` 的状态均不改变，所以每个分组的周期数与以前相同。C 实现不受影响。团队修复还为每次事务锁存分组、域和链接状态。报告未记录修订 RTL 的周期或面积数据，修订 RTL 也未经阅读。8SC 压缩模块已在启动时寄存这三者（`FEILIAN_8SC/compression.sv:79-82`）。若另外两个核的锁存每分组消耗一个时钟，则 4SC 约 40 个时钟中增加 1 个，即 2.5%；1SC 的比例更小（判断）。每核用于分组和域的寄存器最多增加 1024 + 256 位。未检查：加法器位于域输入之前时的时钟周期；未进行综合或仿真；未获取团队勘误。
+
+## 证据
+
+- 基线：杂凑候选没有通信带宽开销。表 5.5（物理页 35）仅给出压缩函数 FEILIAN-f 的 FPGA 结果。表上方文字说明“消息缓冲、填充逻辑、比特计数器和输出寄存器不在测量模块内”。缺陷与修复均位于包装层 `core.sv` 的比特计数器中，属于该模块之外。
+- 规范：§2.3（物理页 14）迭代执行 `t ← t + 1024`、`tw ← (ver, flag, t)`、`h_{i+1} ← FEILIAN-f(h_i, M_i, tw)`；末块则在调用前执行 `t ← t + ∥M_ℓ∥`。末块补零规则见物理页 13。
+- 源码：`diff FEILIAN_1SC/core.sv FEILIAN_2SC/core.sv` 显示两处差异。一处是压缩前求和（`FEILIAN_2SC/core.sv:120-124,141`）；另一处是 `make_domain` 中两个计数器字的顺序（`:93-94`），属于 hash-10-3，未计成本。1SC 和 4SC 的 `core.sv` 文件完全相同。
+- 周期：1SC 的 `compression.sv:50-61` 将 `m` 和 `d` 直接传给轮模块，`core.sv:135` 以组合逻辑驱动 `d`。修复只改变该逻辑。
+- 每次压缩调用的周期数，由表 5.5 的 Virtex-5 行计算，延迟 × 最高频率：1SC 为 1.58 us × 101.0 MHz = 159.6；4SC 为 0.48 us × 84.3 MHz = 40.5；8SC 为 0.35 us × 60.0 MHz = 21.0。40.5 个周期中增加一个时钟为 2.5%。

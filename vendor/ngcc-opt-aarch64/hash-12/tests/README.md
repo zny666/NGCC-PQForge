@@ -1,54 +1,47 @@
-# Iphe Deferred Gates
+# Iphe 延后门禁
 
-Candidate c03 is source-only and unexecuted. The parent owns execution and
-serial timing. `deferred.sh` has an explicit release gate and runs no benchmark.
-Use native Apple AArch64 with AdvSIMD and the ordinary base PCS.
-Use `FROZEN-c03.json` and `source-pins-c03.sha256` in the hash-12 cache.
-The old `FREEZE.json` and `code-pins.sha256` describe archived c01 only.
-The parent passed c01/c02 correctness gates and measured predecessor
-regressions. Both negative candidates remain archived. c03 must pass its
-own gates on its own pinned source, especially alternating stage buffers,
-odd/even round copy-back, sparse MSB-first final padding and its terminal bit.
+[English](README-en.md)
 
-`oracle.c` has two arithmetic implementations: native uint64_t and
-individual-bit ripple carry/XOR/shift/rotation. Its reduction is bottom-up,
-and its group map comes from the published loop rather than assembly tables.
-The public hash oracle loads message bits individually, adds both pad bits,
-applies capacity-only feed-forward, and serializes little-endian digests.
+候选 c03 仅有源码，尚未执行。执行和串行计时由父任务负责。
+`deferred.sh` 具有显式发布门禁，不运行基准测试。
+使用具备 AdvSIMD 和普通基础 PCS 的原生 Apple AArch64。
+使用 hash-12 缓存中的 `FROZEN-c03.json` 和 `source-pins-c03.sha256`。
+旧 `FREEZE.json` 和 `code-pins.sha256` 仅描述已归档 c01。
+父任务已通过 c01/c02 正确性门禁，并测得相对前驱的退化。
+两个负结果候选均保留归档。c03 必须在自身固定源码上通过独立门禁，
+尤其是阶段缓冲交替、奇偶轮回拷、稀疏 MSB-first 最终填充及其末端位。
 
-`verify.c` checks the directly linked assembly and each of the three
-parent-built candidate modules. Coverage includes deterministic random
-states/constants (seed `0x12f04d5127681024`), all state and constant bit-basis
-inputs, 0..5 rounds, invalid counts, all offsets 0..31, constant/input
-immutability, redzones, and exact-ending native guard pages. The module
-primitive symbols must be exported for this macOS gate.
+`oracle.c` 有两种算术实现：原生 uint64_t 和逐位行波进位/XOR/移位/旋转。
+其归约自底向上，分组映射来自已发布循环而非汇编表。
+公开哈希 oracle 逐位载入消息，加入两个填充位，执行仅容量区前馈并序列化小端摘要。
 
-Public checks compare the frozen reference modules, oracle and candidate:
-all message lengths 0..4096 bits, 128 random lengths up to 65536 bits per
-parameter, each padding threshold at all offsets, negative/zero/positive
-message-digest overlap, invalid arguments and exact-ending input/output pages.
-Internal state/constant overlap and absorb state/message overlap are outside
-the primitive contracts; public message/digest overlap is covered.
+`verify.c` 检查直接链接的汇编和父任务构建的三个候选模块。
+覆盖确定性随机状态/常量（种子 `0x12f04d5127681024`）、全部状态与常量位基输入、
+0..5 轮、无效计数、全部偏移 0..31、常量/输入不可变性、红区和精确尾地址原生保护页。
+此 macOS 门禁要求导出模块原语符号。
 
-`abi.S` guards x19-x29, d8-d15 and SP restoration around each three-argument
-assembly leaf call, including zero/invalid-count returns. x18 is reserved
-and is never seeded or modified. A corrupted return address/SP may fault
-instead of producing a mask; either outcome is a gate failure.
+公开检查比较冻结参考模块、oracle 和候选：
+全部消息长度 0..4096 位、每参数 128 个不超过 65536 位的随机长度、
+各偏移上的每个填充门槛、负/零/正向消息摘要重叠、无效参数和精确尾地址输入输出页。
+内部状态/常量重叠及吸收状态/消息重叠不属于原语契约；覆盖公开消息/摘要重叠。
 
-## Parent Order
+`abi.S` 在每次三参数汇编叶函数调用前后检查 x19-x29、d8-d15 和 SP 恢复，
+包括零/无效计数返回。x18 保留，始终不初始化或修改。
+返回地址/SP 损坏可能触发故障而非产生掩码；两种结果均为门禁失败。
 
-1. Complete parent Phoenix/BIKE builds and gates; stop all build workers.
-2. Authorize and run this correctness gate serially, with fresh output.
-3. Inspect native/ABI/page logs and all six complete KAT logs.
-4. Only then run the parent's paired public-API timing: 30 samples x 3
-   alternating batches, reference vs candidate and published vs candidate,
-   all three parameters. Require >=2.5x reference speedup; target >=3.5x.
-   Report predecessor-time/candidate-time incremental speedup separately.
-   Require a real predecessor improvement at 56 B and preservation of the
-   predecessor advantage at 4096 B before accepting c03.
-5. Preserve module/source/tool hashes, raw results and failures in cache.
+## 父任务顺序
 
-Deferred command, after authorization only:
+1. 完成父任务 Phoenix/BIKE 构建和门禁；停止全部构建工作进程。
+2. 授权后串行运行本正确性门禁，使用新输出目录。
+3. 检查原生/ABI/页日志和全部六份完整 KAT 日志。
+4. 然后才运行父任务的公开 API 配对计时：30 样本 x 3 个交替批次，
+   比较参考与候选、已发布版本与候选，覆盖全部三个参数。
+   要求相对参考加速比 >=2.5x，目标 >=3.5x。
+   单独报告前驱耗时/候选耗时的增量加速比。
+   接受 c03 前，要求在 56 B 上确有前驱改进，并在 4096 B 上保留前驱优势。
+5. 将模块/源码/工具摘要、原始结果和失败记录保留在缓存中。
+
+延后命令，仅授权后运行：
 
 ```bash
 PQFORGE_IPHE_RELEASE='RELEASE IPHE GATES' bash \
@@ -59,9 +52,8 @@ PQFORGE_IPHE_RELEASE='RELEASE IPHE GATES' bash \
   /Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/hash-12/run-c03
 ```
 
-The supplied baseline must be the frozen bundled reference modules, not an
-overlay rebuilt under the baseline label. Current published source and KAT
-pins live in the actual `round2-resume/hash-12` cache. All 12 canonical strict
-anchors are frozen; the harness hashes normalized KAT text, while the cache
-byte-pin ledger separately protects the recovered historical KAT files.
-No expectation is generated or changed to match the candidate.
+所提供基线必须是冻结的随仓库参考模块，不得使用以基线标签重建的覆盖层。
+当前已发布源码和 KAT 固定记录位于实际 `round2-resume/hash-12` 缓存。
+全部 12 个规范严格锚点均冻结；测试框架对规范化 KAT 文本计算摘要，
+缓存字节固定账本另行保护恢复的历史 KAT 文件。
+不得为匹配候选而生成或更改期望结果。

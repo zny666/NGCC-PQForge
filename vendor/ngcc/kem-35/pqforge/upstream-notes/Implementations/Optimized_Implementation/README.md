@@ -1,12 +1,9 @@
-# Scloud+ Optimized Tier
+# Scloud+ 优化实现层
 
-This tier contains five security-level entries: `Scloudplus-128`,
-`Scloudplus-192`, `Scloudplus-256`, `Scloudplus-384`, and `Scloudplus-512`.
+[English](README-en.md)
 
-Each level has a single `kem/` build entry and a level-specific
-`kem/parameters.h`.  The public-matrix byte format is fixed and is
-intentionally not exposed as a build option.
+此层包含五个安全级别入口：`Scloudplus-128`、`Scloudplus-192`、`Scloudplus-256`、`Scloudplus-384` 和 `Scloudplus-512`。
 
-The Optimized tier supports `SCLOUDPLUS_BACKEND=AVX2` on x86_64 and
-`SCLOUDPLUS_BACKEND=NEON` on AArch64.  The default
-`SCLOUDPLUS_BACKEND=AUTO` selects the backend from the target architecture.
+每个级别有一个 `kem/` 构建入口，以及该级别专用的 `kem/parameters.h`。公开矩阵的字节格式固定，不作为构建选项。
+
+优化实现层在 x86_64 上支持 `SCLOUDPLUS_BACKEND=AVX2`，在 AArch64 上支持 `SCLOUDPLUS_BACKEND=NEON`。默认的 `SCLOUDPLUS_BACKEND=AUTO` 根据目标架构选择后端。

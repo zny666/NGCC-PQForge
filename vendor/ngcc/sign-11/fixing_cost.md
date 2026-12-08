@@ -1,28 +1,30 @@
-No: taking the PORS+FP instance index from the counter-bearing hash and adding the two missing checks to the specified OTS verifier change no signature byte and add well under 1% of hash work in all eight FlexTree parameter sets.
+# sign-11 修复成本
 
-Impact: none
-Scope: Function (small), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：从含计数器的哈希提取 PORS+FP 实例索引，并为规范 OTS 验证方补上两个缺失检查，不改变签名字节；全部八个 FlexTree 参数集增加的哈希工作远低于 1%。
 
-- sign-11-1: PORS counter grinding reduces every claimed security level (Design, Confirmed)
-- sign-11-3: The specified OTS verifier omits its encoding checks (Design, Confirmed)
+影响：无。范围：函数（小），规范与代码。评估日期：2026-11-23。
 
-## Remediation
+## 纳入评估的攻击
 
-- **sign-11-1.** The finding states two repairs. The costed one binds the counter into the hash that selects the PORS+FP instance: `idxTree` and `idxLeaf` are taken from the output of `H_PORS(R, ctr, md)`, which already carries the counter, and no longer from `H_MSG`, which does not. Every counter trial then selects a new instance, which is the selection `(R, msg, ctr) → (idxTree, idxLeaf, I)` that Section 3.1 already describes and the model of the specification's bound (3.7). Scope: Function, specification and code: the index derivation moves from Algorithms 23 and 24 to Algorithms 19 and 20, and the `H_PORS` output grows by the index bytes (Tables 1.4 and 1.5). Impact: none (count). The signature already carries `R` and the 4-byte counter and gains nothing. The number of `H_PORS` calls is unchanged, because acceptance depends only on the subset. Each call outputs 9 or 10 more bytes, which is one more 32-byte output block in three sets and none in the other five. The trials are 0.7% of the signing hash calls at 160f, which needs no extra block, and under 0.01% in the other seven sets; verification makes one such call. The other reading of the same repair, adding the counter to `H_MSG`, hashes the message once per trial, about 1,251 times at 160f, so its cost grows with the message length; it is not the cheapest. The second stated repair, a unique minimal counter that the verifier checks, adds 1/τ − 1 `H_PORS` evaluations to verification: +24% of the verification hash calls at 160f and at most +3% elsewhere (estimate). The report has no `Proposed fixes` subsection. Not checked: whether the repaired selection meets the subset-resilience property that Section 3.1 assumes; the reporter's adjusted 20- to 32-bit figures; non-hash work per trial, which does not change.
-- **sign-11-3.** The repair adds the zero-bit test and the constant-sum test to Algorithm 10 and to `Ver` in Construction 1, as Algorithm 9 already requires of the signer. The submitted verifier performs both tests, so this is a specification change that adds no work and no byte. Scope: Function, specification. Impact: none. Not checked: the code tests a different bit window from the one Algorithm 9 names; that is a separate finding below Critical and is not costed.
+- sign-11-1：PORS 计数器穷举降低所有宣称安全等级（设计，已确认）
+- sign-11-3：规范 OTS 验证方遗漏编码检查（设计，已确认）
 
-## Evidence
+## 修复措施
 
-- Script: `python3 -B sign-11/fixing_cost_grinding.py` (standard library, about four minutes) prints every figure below.
-- Baseline sizes: Table 1.3 (physical p. 46). Equation (4.1) (physical p. 59) reproduces all eight stated signature sizes, for example 20 + (4 + 27·20 + 155·20) + 17·(4 + 40·20) + 67·20 = 18,672 bytes for FlexTree-160f. No term changes.
-- Baseline work: Table 4.1 (physical p. 61). Equation (4.7) reproduces the eight verification counts exactly. The signing count of physical p. 60, with τ computed exactly by the script, reproduces the eight signing counts to within 2 calls when its tree term uses C_xmssNode(0) where the text has C_xmssNode(0) + 1; with the text's term it is 0.02% to 0.14% higher.
-- Trials: 1/τ(t, k, mMAX) = 1.8, 1251.4, 1.0, 15.0, 93.4, 35.9, 351.8 and 189.4 for 160s, 160f, 256s, 256f, 384s, 384f, 512s and 512f. Against the signing counts of Table 4.1 the trials are 0.695% of the calls at 160f and at most 0.007% elsewhere.
-- `H_PORS` output: n + ⌈log2 C(t,k)/8⌉ bytes (Tables 1.4 and 1.5, physical pp. 47–48) is 44, 50, 73, 77, 110, 126, 151 and 157 bytes. The index bytes ⌈(h − h0)/8⌉ + ⌈h0/8⌉ (Algorithm 23, lines 5–6, physical p. 43) are 10 for 384s and 512s and 9 otherwise. At 32 output bytes per block the count rises by one block for 384f, 512s and 512f.
-- Minimal-counter alternative: 1/τ − 1 more calls per verification is 23.6% of the verification calls at 160f, 2.6% at 512s, 1.5% at 384s, 1.0% at 512f and at most 0.2% elsewhere.
-- Bound (3.7) (physical p. 57) at 2^64 signatures evaluates to 160.000, 160.007, 256.000, 256.035, 384.000, 384.000, 512.000 and 512.000 bits, each at least 8n. This is the specification's own model with one fresh instance per trial; it is a costing aid and not an evaluation of the repair.
-- Report witness: `python3 security/flextree_kudinov_validation.py` ran and passed; it gives counter-grinding figures from 128.892 bits (160f) to 480.017 bits (512s) for the submitted design.
-- Specification steps: Algorithm 23, lines 4–9 (index and `md` from `H_MSG`, no counter); Algorithm 19, lines 3–7 (counter search on `H_PORS`); Algorithm 24, lines 9–18; Algorithm 20, line 2 (physical pp. 40, 43–44). Algorithm 9, line 6, against Algorithm 10, lines 6–10 (physical pp. 30–31); Construction 1 (physical p. 50).
-- Source (`Implementations/Reference_Implementation/Flextree-160f`): `sign.c:133,141` and `sign.c:213,220` (digest and index, then PORS+FP); `hash_sm3.c:113–118` (index from the message digest); `pors_fp.c:219–236` (`pseudoXOF` over R ‖ ctr ‖ md); `pors_fp.c:681–699` (counter loop). `wots.c:99` in the eight reference trees and `wots.c:134` in the eight optimized trees test the constant sum and the zero bits.
+- **sign-11-1。** 问题给出两种修复。评估的一种将计数器绑定到选择 PORS+FP 实例的哈希：`idxTree` 和 `idxLeaf` 从已含计数器的 `H_PORS(R, ctr, md)` 输出提取，不再从不含计数器的 `H_MSG` 提取。每次计数器尝试因此选择新实例，即第 3.1 节已描述的选择 `(R, msg, ctr) → (idxTree, idxLeaf, I)`，也是规范界 (3.7) 的模型。范围：函数，规范与代码；索引派生从算法 23、24 移至算法 19、20，`H_PORS` 输出增加索引字节（表 1.4、1.5）。影响：无（计数）。签名已携带 `R` 和 4 字节计数器，不增加内容。接受仅依赖子集，`H_PORS` 调用次数不变。每次调用多输出 9 或 10 字节，三个参数集多一个 32 字节输出分组，其他五个不增加。160f 的尝试占签名哈希调用 0.7%，且无需额外分组；其他七个不足 0.01%；验证执行一次此调用。同一修复的另一种解释为将计数器加入 `H_MSG`，每次尝试哈希消息，160f 约 1,251 次，成本随消息长度增长，因此不是最便宜方案。第二种修复为验证方检查唯一最小计数器，验证增加 1/τ − 1 次 `H_PORS`：160f 验证哈希调用 +24%，其他最多 +3%（估计）。报告没有修复提议（`Proposed fixes`）小节。未检查：修正选择是否满足第 3.1 节假定的子集韧性；报告方调整的 20 至 32 位数值；每次尝试不变的非哈希工作。
+- **sign-11-3。** 按算法 9 对签名方的要求，为算法 10 及构造 1 的 `Ver` 增加零比特测试和常和测试。提交验证方已经执行两项测试，因此仅修改规范，不增加工作或字节。范围：函数，规范。影响：无。未检查：代码测试的比特窗口与算法 9 不同；这是另一项低于严重等级的问题，未计成本。
+
+## 证据
+
+- 脚本：`python3 -B sign-11/fixing_cost_grinding.py`（标准库，约四分钟）输出下文全部数值。
+- 基准大小：表 1.3（PDF 第 46 页）。公式 (4.1)（PDF 第 59 页）复现全部八个签名大小，例如 FlexTree-160f 为 20 + (4 + 27·20 + 155·20) + 17·(4 + 40·20) + 67·20 = 18,672 字节。各项均不变。
+- 基准工作：表 4.1（PDF 第 61 页）。公式 (4.7) 精确复现八个验证计数。PDF 第 60 页的签名计数使用脚本精确计算的 τ，当树项用 C_xmssNode(0) 替代正文的 C_xmssNode(0) + 1 时，与八个签名计数差异不超过 2 次调用；使用正文项时高 0.02% 至 0.14%。
+- 尝试次数：160s、160f、256s、256f、384s、384f、512s、512f 的 1/τ(t, k, mMAX) 分别为 1.8、1251.4、1.0、15.0、93.4、35.9、351.8、189.4。相较表 4.1 的签名计数，160f 尝试占调用 0.695%，其他最多 0.007%。
+- `H_PORS` 输出：n + ⌈log2 C(t,k)/8⌉ 字节（表 1.4、1.5，PDF 第 47–48 页）为 44、50、73、77、110、126、151、157 字节。索引字节 ⌈(h − h0)/8⌉ + ⌈h0/8⌉（算法 23 第 5–6 行，PDF 第 43 页）在 384s、512s 为 10，其他为 9。每组输出 32 字节时，384f、512s、512f 增加一个分组。
+- 最小计数器替代方案：每次验证增加 1/τ − 1 次调用，占 160f 验证调用 23.6%、512s 的 2.6%、384s 的 1.5%、512f 的 1.0%，其他最多 0.2%。
+- 界 (3.7)（PDF 第 57 页）在 2^64 个签名下计算为 160.000、160.007、256.000、256.035、384.000、384.000、512.000、512.000 位，均至少为 8n。这是规范自身每次尝试使用新实例的模型，仅作成本辅助，不是修复评估。
+- 报告见证：`python3 security/flextree_kudinov_validation.py` 已运行并通过，给出提交设计的计数器穷举安全性从 128.892 位（160f）至 480.017 位（512s）。
+- 规范步骤：算法 23 第 4–9 行（从 `H_MSG` 提取索引和 `md`，无计数器）；算法 19 第 3–7 行（在 `H_PORS` 上搜索计数器）；算法 24 第 9–18 行；算法 20 第 2 行（PDF 第 40、43–44 页）。算法 9 第 6 行与算法 10 第 6–10 行（PDF 第 30–31 页）；构造 1（PDF 第 50 页）。
+- 源码（`Implementations/Reference_Implementation/Flextree-160f`）：`sign.c:133,141` 和 `sign.c:213,220`（摘要与索引，然后 PORS+FP）；`hash_sm3.c:113–118`（从消息摘要提取索引）；`pors_fp.c:219–236`（对 R ‖ ctr ‖ md 执行 `pseudoXOF`）；`pors_fp.c:681–699`（计数器循环）。八个参考目录的 `wots.c:99` 和八个优化目录的 `wots.c:134` 检查常和及零比特。

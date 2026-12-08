@@ -1,21 +1,25 @@
-No: the repair of hash-17-1 emits the second padding block that pad10*1 requires when one bit of the rate is left, and that block occurs only at message lengths of r − 1 modulo r in the three MasterCube instances.
+# hash-17 修复成本
 
-Impact: none
-Scope: Function (small), code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：hash-17-1 的修复在速率仅剩一个比特时，输出 pad10*1 要求的第二个填充分组；在三个 MasterCube 实例中，这一分组仅在消息长度模 r 为 r − 1 时出现。
 
-- hash-17-1: Trivial collisions at every rate boundary (Implementation, Confirmed)
+影响：无
+范围：函数（小），代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **hash-17-1.** The root cause is that the code always pads inside one rate block. `pad10star1` ORs the first padding bit after the message and the last padding bit into the last bit of the block (`mastercube.h:25,28`), and `_sponge_absorb_helper` absorbs exactly one padded block after the full blocks (`MasterCube-512.c:311-317,329-338`). With r − 1 message bits in the last block, both padding bits fall on the same bit. Definition 1 requires both bits, so that length needs one more block. The repair is the team's proposed fix: emit an additional block when only one bit remains. Scope: Function, code; the padding helper and the tail of the absorb routine, repeated in each source tree. Definition 1 of the specification is sound; the team says it also added a sentence on the extra block to its document. Impact: none. The extra Cube-f call is needed only when |M| mod r = r − 1, one residue in r, and never for a byte-aligned message. An extra block that is needed only at particular lengths does not count as impact (`security/FIXING_COST_ANALYSIS.md`, Baseline). At every other length the block count is unchanged. The team states that the fix "can lead to an extra block after padding" and that, with this fix and its fix of the inverse round applied, re-benchmarking shows that "the performance variations remain within the normal experimental deviation range"; this is quoted as reported and was not evaluated. Not checked: the erratum and the revised package attached to the team's post were not read; the six Verilog cores under `Additional_Implementation`, of which the three round-sequential ones pad with the whole bytes `0x80` and `0x01` (`mastercube.v:166,173`); no repair was written or run.
+- hash-17-1：每个速率边界均存在平凡碰撞（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: a hash candidate has no bandwidth. Table 1 (physical p. 4) gives r = 960, 704 and 448 bits for MasterCube-512, -768 and -1024. The specification's timings were not used; the block count is the whole evidence.
-- Specification: Definition 1 (physical p. 5): pad10*1 "appends a single bit 1 followed by the minimum number of bits 0 followed by a single bit 1 such that the length of the result is a multiple of the block length". The padded message has ⌈(|M| + 2)/r⌉ blocks.
-- Count: the submitted code absorbs ⌊|M|/r⌋ + 1 blocks, one Cube-f call each (`MasterCube-512.c:319-338`). Write |M| = qr + s with 0 ≤ s < r. Then ⌈(|M| + 2)/r⌉ is q + 1 for s ≤ r − 2 and q + 2 for s = r − 1. The two counts differ only at s = r − 1, which is 1 of 960, 704 or 448 residues. Each r is a multiple of 8, so r − 1 is not a byte-aligned length.
-- Source: the three reference files differ only in the function name, `digest_bits` and `block_bits` (`diff`). The body of `pad10star1` is the same in all 18 copies of `mastercube.h`, apart from line endings in three.
-- Proposed fix: [MasterCube team's response](https://list.niccs.org.cn/archives/list/crypthashforum@list.niccs.org.cn/message/IG2TAQNA7YHL4JLOOWBTJGKBVVVESWZK/), read on 2026-11-23.
+- **hash-17-1。** 根因是代码总在一个速率分组内完成填充。`pad10star1` 将消息后的第一个填充比特及最后一个填充比特通过 OR 写入分组末位（`mastercube.h:25,28`），`_sponge_absorb_helper` 在完整分组之后恰好吸收一个填充分组（`MasterCube-512.c:311-317,329-338`）。若末块包含 r − 1 个消息比特，两个填充比特落在同一位。定义 1 要求保留两个比特，所以该长度需再增加一个分组。修复采用团队提案：仅剩一个比特时输出附加分组。范围：函数，代码；填充辅助函数和吸收例程末尾，各源码目录均需修改。规范的定义 1 正确；团队表示还在文档中增加了一句附加分组说明。影响：无。额外 Cube-f 调用仅在 |M| mod r = r − 1 时需要，即 r 个余数中的一个，字节对齐消息永不需要。仅在特定长度需要的额外分组不计为影响（`security/FIXING_COST_ANALYSIS.md`，基线）。其他所有长度的分组计数均不变。团队称修复“可能在填充后产生额外分组”，并称同时应用该修复和逆轮修复后，重新跑测显示“性能变化仍在正常实验偏差范围内”；此处仅转述，未评估。未检查：未阅读团队帖子所附勘误及修订包；未检查 `Additional_Implementation` 下六个 Verilog 核，其中三个逐轮执行的核以整字节 `0x80` 和 `0x01` 填充（`mastercube.v:166,173`）；未编写或运行修复。
+
+## 证据
+
+- 基线：杂凑候选没有通信带宽开销。表 1（物理页 4）给出 MasterCube-512、-768 和 -1024 的 r 分别为 960、704 和 448 位。未使用规范中的计时；分组计数是全部证据。
+- 规范：定义 1（物理页 5）：pad10*1“追加一个比特 1，随后追加最少数量的比特 0，再追加一个比特 1，使结果长度为分组长度的整数倍”。填充消息含 ⌈(|M| + 2)/r⌉ 个分组。
+- 计数：提交代码吸收 ⌊|M|/r⌋ + 1 个分组，每个调用一次 Cube-f（`MasterCube-512.c:319-338`）。令 |M| = qr + s，0 ≤ s < r。则 s ≤ r − 2 时，⌈(|M| + 2)/r⌉ 为 q + 1；s = r − 1 时为 q + 2。两个计数仅在 s = r − 1 时不同，分别是 960、704 或 448 个余数中的 1 个。各 r 均为 8 的倍数，所以 r − 1 不是字节对齐长度。
+- 源码：三个参考文件仅函数名、`digest_bits` 和 `block_bits` 不同（`diff`）。全部 18 份 `mastercube.h` 中的 `pad10star1` 函数体相同，只有三份的行结束符不同。
+- 修复提案：[MasterCube 团队回复](https://list.niccs.org.cn/archives/list/crypthashforum@list.niccs.org.cn/message/IG2TAQNA7YHL4JLOOWBTJGKBVVVESWZK/)，阅读日期为 2026-11-23。

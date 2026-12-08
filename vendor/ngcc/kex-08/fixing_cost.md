@@ -1,23 +1,27 @@
-No: hashing the shared j-invariant with a KDF and restoring the random sampling of the NIIKE-lv512 secret key change no public key and add less than 1% of work to key generation and key agreement at all three levels.
+# kex-08 修复成本评估
 
-Impact: none
-Scope: Function (small), specification and code
-Assessed: 2026-11-23
+[English](<fixing_cost-en.md>)
 
-## Attacks considered
+否：以 KDF 哈希共享 j-不变量，并恢复 NIIKE-lv512 私钥随机采样，不改变公钥；三个等级的密钥生成与密钥协商工作增幅均小于 1%。
 
-- kex-08-1: The raw shared j-invariant is distinguishable from a uniform key (Design, Confirmed)
-- kex-08-2: NIIKE-lv512 key generation cycles between two hard-coded secret keys (Implementation, Confirmed)
+影响：无
+范围：函数（小），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **kex-08-1.** The root cause is that `NIIKE.KeyAgr` (Algorithm 5, physical p. 24), `NIIKE.ModifiedKeyAgr` for NGCC-III (Algorithm 9, physical p. 36) and `kex_derive_ss_a`/`_b` (`ngccapi/KEX_AlgorithmInstance.c:143–144, 158–159`) return the encoded j-invariant itself. The costed repair is the recorded proposal: apply a KDF to the shared key material. That is one added step at the end of Algorithms 5 and 9 and one hash call after `fp2_encode`. The proof of Theorem 9.1.7 (physical p. 56) already speaks of the digest H(K). Scope: Function, specification and code. Impact: none. NIIKE sends no protocol message, and the public key is not touched. The shared secret becomes the KDF output in place of the 62/128/2049-byte value of Table 7.1; it is not transmitted. The call asks for an output of at least 128/256/512 bits, which is shorter than the hashed value at every level. The added work is one hash over the encoded j-invariant (64/128/4100 bytes in the submitted code) per key agreement, against B = 35/70/1 class-group actions on r = 13/14/2 tuples. The proposal is quoted as reported and was not evaluated, and the updated implementation that the team announced was not seen. The specification names no hash (the proof uses a random oracle H), so the hash is costed by its input length alone.
-- **kex-08-2.** The root cause is that the lv512 `make_SecretKey` ignores its DRNG argument and copies one of two literal vectors (`NIIKE-lv512/protocols/bundleprotocols_internal.c:53–70`). The sampling loop used at the other levels is present but commented out (`:71–78`). The specification is sound: NGCC-III uses `NIIKE.ModifiedKeyGen`, and Algorithm 8 line 1 (physical p. 35) samples each sk_i uniformly in [0, e_i], which is the range [0, B·e_i] of Algorithm 4 line 1 (physical p. 23) at B = 1. The repair is to make the code follow it by restoring that loop. Scope: Function, code; the optimized helper is the same file. Impact: none. No size depends on how the key is chosen. The submitted code skips no specified work that matters for speed. Both literal vectors lie inside the specified ranges, so they are valid samples, and the work of the class-group action does not depend on the key: Algorithm 7 (physical p. 35) and the shared `protocols/bundleprotocols.c:47–59` compute one ℓ_i-isogeny for every step t = 1, …, e_i, and the key only sets the swap bit. The restored loop makes about 1012 DRNG draws per key. Not checked: lv512 was not run, and its other differences from the specification (759 primes, key and shared-secret lengths) are outside this finding.
+- kex-08-1：原始共享 j-不变量可与均匀密钥区分（设计问题，已确认）
+- kex-08-2：NIIKE-lv512 密钥生成在两把硬编码私钥间循环（实现问题，已确认）
 
-## Evidence
+## 修复
 
-- Baseline sizes: Table 7.1 (physical p. 40) gives a private key of 196/332/3032 B, a public key of 4030/8943/40980 B and a shared secret of 62/128/2049 B. The parameter sets (physical pp. 36–37) give log2 p = 248/511/16392, r = 13/14/2 and B = 35/70/1.
-- Control: the public-key column equals five F_p² elements per tuple, 10·r·log2(p)/8 = 4030, 8942.5 (printed as 8943) and 40980 bytes. Eq. (4.3) (physical p. 25), 6·r·log2 p bits, gives 2418 bytes at NGCC-I and does not reproduce the column. The shared-secret column equals 2·log2(p)/8 = 62 and 127.75 (printed as 128) bytes at NGCC-I and -II, and log2(p)/8 = 2049 bytes at NGCC-III. Neither repair changes r or p, so the public-key sizes after repair are the submitted ones.
-- Built library, for the record: the public key is r·5·FP2_ENCODED_BYTES = 13·5·64 = 4160, 14·5·128 = 8960 and 2·5·4100 = 41000 bytes, and the shared secret is FP2_ENCODED_BYTES = 64/128/4100 bytes (`precomp/include/encode_sizes.h` and `protocol_setup.h` of each level; `bundleprotocols_internal.c:8–33`). They differ from Table 7.1 for reasons unrelated to the two findings.
-- Work, as context: Table 7.2 (physical p. 41) times the reference key generation at 18.37/428.60/68323.43 gigacycles and key agreement at 15.14/375.70/67945.89 gigacycles. One hash over at most 4100 bytes is under 70 compression or permutation calls at 64 bytes or more per call, and 1012 DRNG draws return 4 bytes each. Nothing was measured here.
-- Check for kex-08-2: `python3 -B kex-08/fixing_cost_lv512_key_range.py` reads the submitted lv512 sources and prints B = 1, r = 2, n = 759; e_i = 2 for 758 entries and 1 for one; each literal vector has 759 entries with values 0/1/2 occurring 240/267/252 and 252/257/250 times, none outside [0, B·e_i]; 1012 expected draws for the sampling loop; and that the optimized helper is byte-identical to the reference one.
+- **kex-08-1.** 根因是 `NIIKE.KeyAgr`（算法 5，物理页 24）、NGCC-III 的 `NIIKE.ModifiedKeyAgr`（算法 9，物理页 36）及 `kex_derive_ss_a`/`_b`（`ngccapi/KEX_AlgorithmInstance.c:143–144, 158–159`）直接返回编码后的 j-不变量。估算的修复采用记录提议：对共享密钥材料应用 KDF。在算法 5、9 末尾增加一步，在 `fp2_encode` 后增加一次哈希。定理 9.1.7 的证明（物理页 56）已提及摘要 H(K)。范围：函数、规范和代码。影响：无。NIIKE 不发送协议消息，公钥不改动。共享秘密由 KDF 输出替代表 7.1 的 62/128/2049 字节值，不传输。征集要求至少输出 128/256/512 比特，每个等级都短于被哈希值。每次协商增加对编码 j-不变量（提交代码中为 64/128/4100 字节）的一次哈希，对照在 r = 13/14/2 个元组上的 B = 35/70/1 次类群作用。提议按报告引用而未评估，未见团队宣布的更新实现。规范未指定哈希（证明使用随机预言机 H），因此仅按输入长度估算哈希成本。
+- **kex-08-2.** 根因是 lv512 的 `make_SecretKey` 忽略 DRNG 参数，复制两个字面向量之一（`NIIKE-lv512/protocols/bundleprotocols_internal.c:53–70`）。其他等级使用的采样循环存在但被注释（`:71–78`）。规范正确：NGCC-III 使用 `NIIKE.ModifiedKeyGen`，算法 8 第 1 行（物理页 35）在 [0, e_i] 内均匀采样每个 sk_i，即 B = 1 时算法 4 第 1 行（物理页 23）的 [0, B·e_i]。修复是恢复循环，使代码遵循规范。范围：函数、代码；优化辅助函数为同一文件。影响：无。大小不依赖密钥选择方式。提交代码未跳过对速度有重要影响的指定工作。两个字面向量均在指定范围内，是有效样本；类群作用工作量不依赖密钥：算法 7（物理页 35）和共享 `protocols/bundleprotocols.c:47–59` 为每步 t = 1, …, e_i 计算一次 ℓ_i-同源，密钥仅设置交换比特。恢复循环每个密钥约抽取 1012 次 DRNG。未检查：未运行 lv512，其与规范的其他差异（759 个素数、密钥和共享秘密长度）在此发现范围之外。
+
+## 证据
+
+- 基线大小：表 7.1（物理页 40）给出私钥 196/332/3032 B、公钥 4030/8943/40980 B、共享秘密 62/128/2049 B。参数集（物理页 36–37）给出 log2 p = 248/511/16392、r = 13/14/2、B = 35/70/1。
+- 对照：公钥列等于每个元组五个 F_p² 元素，10·r·log2(p)/8 = 4030、8942.5（印为 8943）、40980 字节。式 (4.3)（物理页 25）的 6·r·log2 p 比特在 NGCC-I 下得到 2418 字节，无法复现该列。共享秘密列在 NGCC-I、-II 等于 2·log2(p)/8 = 62、127.75（印为 128）字节，在 NGCC-III 等于 log2(p)/8 = 2049 字节。两项修复均不改变 r、p，因此修复后公钥大小仍为提交值。
+- 构建库，记录如下：公钥为 r·5·FP2_ENCODED_BYTES = 13·5·64 = 4160、14·5·128 = 8960、2·5·4100 = 41000 字节，共享秘密为 FP2_ENCODED_BYTES = 64/128/4100 字节（每个等级的 `precomp/include/encode_sizes.h`、`protocol_setup.h`；`bundleprotocols_internal.c:8–33`）。它们与表 7.1 的差异原因与这两个发现无关。
+- 工作量背景：表 7.2（物理页 41）参考密钥生成为 18.37/428.60/68323.43 十亿周期，密钥协商为 15.14/375.70/67945.89 十亿周期。对至多 4100 字节的一次哈希，在每次至少处理 64 字节时少于 70 次压缩或置换调用，1012 次 DRNG 抽取各返回 4 字节。本次未测量。
+- kex-08-2 检查：`python3 -B kex-08/fixing_cost_lv512_key_range.py` 读取提交 lv512 源码，输出 B = 1、r = 2、n = 759；758 项 e_i = 2，一项为 1；每个字面向量有 759 项，0/1/2 分别出现 240/267/252 和 252/257/250 次，均在 [0, B·e_i] 内；采样循环期望抽取 1012 次；优化辅助函数与参考实现逐字节相同。

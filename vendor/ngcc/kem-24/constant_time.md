@@ -1,13 +1,14 @@
-# Constant-time review — kem-24 MORNING-Scabbard
+# 常量时间审查 — kem-24 MORNING-Scabbard
 
-Scope: representative reference instance `Implementations/Reference_Implementation/scabbard128/KEM_scabbard128.c`; other levels, optimized copies and compiled machine code are not certified by this source review.
+[English](constant_time-en.md)
 
-Secret-bearing values: private decapsulation key, recovered message/error state, rejection secret and shared secret. Public values: public key, ciphertext and encoded lengths. A decoder result is not automatically public merely because its ciphertext input is public.
+范围：代表性参考实例 `Implementations/Reference_Implementation/scabbard128/KEM_scabbard128.c`；本次源码审查不为其他安全级别、优化副本或编译后的机器码提供认证。
 
-- Source trace: `Implementations/Reference_Implementation/scabbard128/KEM_scabbard128.c:124` — Ciphertext comparison feeds `cmov` at line 128. The final FO selection does not visibly branch on the secret validity bit here.
-- Branches, indexed accesses and division/remainder: this first pass classifies only the traced operand above. Public-seed rejection and fixed-divisor arithmetic are not treated as leaks; absence of other leaks has not been proved.
+含秘密的值：私有解封装密钥、恢复的消息/错误状态、拒绝秘密与共享秘密。公开值：公钥、密文与编码长度。解码器的结果不会仅因其密文输入公开就自动成为公开值。
 
-Assessment: No new side-channel report is promoted from this representative path. Lower-level decoding, sampling and compiler output remain open audit work.
+- 源码追踪：`Implementations/Reference_Implementation/scabbard128/KEM_scabbard128.c:124` — 密文比较结果传给第 128 行的 `cmov`。此处最终 FO 选择未见依据秘密有效位的分支。
+- 分支、索引访问与除法/取余：本轮初查仅分类上述已追踪操作数。公开种子的拒绝采样与固定除数算术不视为泄漏；尚未证明不存在其他泄漏。
 
-Reproduction is source/dataflow inspection at the cited location. A remote timing claim needs repeated same-public-input tests with changed secret state and an independent public-value control.
+评估：本代表性路径没有新增提升为正式报告的侧信道问题。底层解码、采样与编译器输出仍待审计。
 
+复现方式是在所引位置进行源码/数据流检查。远程计时结论需要保持公开输入相同、改变秘密状态的重复测试，以及独立的公开值对照。

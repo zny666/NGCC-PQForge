@@ -1,25 +1,27 @@
-Yes: sampling the masking polynomial over F_(2^k) (sign-29-1) and keying the GGM child derivation with the parent seed (sign-29-7) leave every size unchanged but add an estimated 15% to 25% to the hashing that dominates signing and verification at Tins-256.
+# sign-29 修复成本
 
-Impact: signing +15% to +25% at Tins-256 (estimate); verification +15% to +25% at Tins-256 (estimate)
-Scope: Sub-algorithm (large), specification and code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+是：在 F_(2^k) 上采样掩码多项式（sign-29-1），并以父种子作为 GGM 子节点派生密钥（sign-29-7），保持全部大小不变，但使主导 Tins-256 签名与验签的哈希工作估计增加 15% 至 25%。
 
-- sign-29-1: One signature reveals the complete signing witness (Design, Confirmed)
-- sign-29-7: Public-salt GGM expansion exposes the complete signing witness (Implementation, Confirmed)
+影响：Tins-256 签名 +15% 至 +25%（估计）；Tins-256 验签 +15% 至 +25%（估计） 范围：子算法（大）、规范与代码 评估日期：2026-11-23
 
-## Remediation
+## 纳入评估的攻击
 
-- **sign-29-1.** The root cause is that the masking polynomial P_δ takes its coefficients in the 12-bit subfield (Table 1, physical p. 4; §3.1 step 1, p. 6), while the published p_mid lies in F_(2^k). The costed repair samples δ_rnd, δ and δ_base in F_(2^k), the field of the polynomial that they mask. α_base, β_base and the evaluation points stay in F_(2^12). The report records the submitters' statement that sampling this polynomial over the subfield was a known risk taken for efficiency, and a mask drawn from the field of the masked polynomial is, in our reading, the usual choice in the TCitH framework that the specification builds on. The report records no proposed fix, and the proposal was withdrawn. Scope: Sub-algorithm, specification and code. ExpandSeeds outputs 2n − 4 + k bits in place of 2n − 4 + µ (Algorithm 8, p. 13), and δ changes field in Table 1, §3.1 and Algorithms 9, 10, 13 and 14, and in `CommitPoly`, `ComputePoly`, `ComputeEva` and `RecomputePolyProof`. No encoding changes. Impact on sizes: none, because p_mid already takes k bits per repetition in the size formula (p. 16), and δ is derived from the leaf seeds and never sent. Impact on signing and verification: each of the τN leaves expands k − 12 more generator bits (288 → 552, 544 → 1,060 and 1,056 → 2,088). In the submitted SM3 generator that is 1, 2 and 4 more compression calls per leaf, or +7.3%, +7.6% and +6.7% of all calls at Tins-128, -256 and -512 (estimate). Counted as bytes absorbed and produced it is +12.5% in each set. The repaired code also multiplies a k-bit δ_rnd by φ(i) in every leaf: 23, 44 and 87 subfield multiplications where the submitted code does one. That work is not in the percentages. Not checked: whether any other value needs the larger field, the soundness and zero-knowledge arguments at the new field, and the optimized and multi-core trees.
-- **sign-29-7.** The specification is sound here: Algorithm 4 (p. 11) derives both children from the parent seed. The submitted `ChildNodeGen` receives the parent seed and does not use it (`Tins128/bavc_commit.c:109–124`; the Tins256 and Tins512 copies carry the comment "TODO: use encryption rather than XOF" at `:120`). The costed repair makes the two derivation calls depend on the parent seed. Scope: Function, code. Impact on sizes: none. Impact on work: the code skipped specified work, so this counts. The call count stays at two per internal node, and each call absorbs λ more bits. In the submitted `pseudoXOF` that crosses an SM3 block boundary at Tins-256 and Tins-512: 2 → 4 and 8 → 12 compression calls per internal node, or +7.6% and +6.7% of all calls, and nothing at Tins-128 (estimate). Counted as bytes it is +12% in each set. The specification's Encrypt-λ is an unnamed block cipher with a λ-bit key and block (p. 10), so its cost against the submitted hash calls cannot be counted. With a replacement XOF whose block holds the 2λ-bit input this repair adds no calls, and the answer would then rest on sign-29-1 alone: +7% by compression calls and +12.5% by bytes, before the added field multiplications.
+- sign-29-1：一个签名暴露完整签名见证（设计，已确认）
+- sign-29-7：公开盐 GGM 展开暴露完整签名见证（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline sizes: Table 5 (physical p. 21) states signatures of 3,284, 13,012 and 51,187 bytes. The formula |σ| = 2λ + 64 + 2λ + (λ·Topen + τ·2λ) + τ(2n − 4 + k) bits (p. 16) with Table 2 (p. 17) gives 26,272, 104,096 and 409,496 bits, which is the same. The last term already holds τ·k bits of p_mid; aux holds only α and β (Algorithm 9 line 10, p. 14).
-- Baseline work: the specification says that the cost of signing and verification comes from the hash calls (p. 21). `python3 -B sign-29/fixing_cost_hash_work.py` counts the SM3 compression calls of the reference code: 675,919, 2,572,638 and 11,560,602 per signature. Table 4's signing cycles (p. 21) divided by these counts give 691, 692 and 730 cycles per call, so the count follows the stated timings. Nothing was measured.
-- Calls per leaf as submitted, for tree, leaf commitment, h_com and seed expansion: 2 + 1 + 0.5 + 10 at Tins-128, 2 + 9 + 2 + 13 at Tins-256 and 8 + 29 + 4 + 19 at Tins-512. Repaired: tree 2, 4 and 12; seed expansion 11, 15 and 23.
-- Result of the script, signing: sign-29-7 alone +0.0%, +7.6%, +6.7%; sign-29-1 alone +7.3%, +7.6%, +6.7%; both +7.3%, +15.3%, +13.3%. Verification, both: +7.4%, +15.4%, +13.3%. Bytes absorbed and produced per leaf, both: +24.5%, +24.8%, +24.9%. The range in the Impact line is the call count (lower) and the byte count (upper) at Tins-256.
-- Field work added by sign-29-1: 22, 43 and 86 more `ff12b_mul` calls per leaf, each 12 shift-and-add steps (`ff_arith.c:299–321`), beside 13.5, 26 and 60 SM3 compression calls per leaf. It was counted and not converted to time.
-- Source lines: leaf expansion `Tins128/bavc_commit.c:342,357` and `:582,600`; δ products `:380,613`; generator `drng.c:240–318`; `pseudoXOF` `auxfunc.c:482`; hash wrappers `auxfunc.c:187,224,353`.
-- The counts use the local reference trees, where Tins128 has `LAMBDA 128` as in Table 2. sign-29-4 records that the current archive's Tins128 sets `LAMBDA=160`; that tree was not inspected.
+- **sign-29-1。** 根因：掩码多项式 P_δ 的系数取自 12 位子域（表 1，PDF 实际第 4 页；§3.1 第 1 步，第 6 页），公开 p_mid 却位于 F_(2^k)。计入成本的修复在被掩码多项式所在域 F_(2^k) 中采样 δ_rnd、δ、δ_base。α_base、β_base 和求值点仍在 F_(2^12)。报告记录提交者称，在子域采样该多项式是为效率承担的已知风险；按我们的理解，在被掩码多项式的域中抽取掩码，是规范所基于 TCitH 框架中的通常选择。报告未记录修复提议，方案已撤回。范围：子算法、规范与代码。ExpandSeeds 从输出 2n − 4 + µ 位改为 2n − 4 + k 位（算法 8，第 13 页）；表 1、§3.1、算法 9、10、13、14，以及 `CommitPoly`、`ComputePoly`、`ComputeEva`、`RecomputePolyProof` 中 δ 改变域。编码不变。大小影响：无，大小公式（第 16 页）中 p_mid 每次重复已占 k 位，δ 从叶种子派生，从不传输。签名和验签影响：τN 个叶各多展开 k − 12 个生成器位（288 → 552、544 → 1,060、1,056 → 2,088）。提交 SM3 生成器中每叶多 1、2、4 次压缩，分别占 Tins-128、-256、-512 全部调用的 +7.3%、+7.6%、+6.7%（估计）。按吸收与生成字节计，每集为 +12.5%。修复代码还在每叶将 k 位 δ_rnd 乘 φ(i)：需 23、44、87 次子域乘法，而提交版一次。百分比未包含该工作。未检查：其他值是否需要更大域、新域上的可靠性与零知识论证，以及优化和多核目录。
+- **sign-29-7。** 此处规范正确：算法 4（第 11 页）从父种子派生两个子节点。提交 `ChildNodeGen` 接收父种子却不使用（`Tins128/bavc_commit.c:109–124`；Tins256、Tins512 副本 `:120` 有注释 "TODO: use encryption rather than XOF"）。计入成本的修复使两个派生调用依赖父种子。范围：函数、代码。大小影响：无。工作量影响：代码跳过规范工作，因此需要计数。每内部节点调用数仍为两次，每次多吸收 λ 位。提交 `pseudoXOF` 在 Tins-256、Tins-512 跨过 SM3 分组边界：每内部节点压缩调用 2 → 4、8 → 12，占全部调用 +7.6%、+6.7%；Tins-128 不变（估计）。按字节计每集 +12%。规范 Encrypt-λ 是未指定名称、密钥和分组均为 λ 位的分组密码（第 10 页），无法计算相对提交哈希调用的成本。若替代 XOF 的分组可容纳 2λ 位输入，该修复不增加调用，答案就只取决于 sign-29-1：按压缩调用 +7%，按字节 +12.5%，还未计新增域乘法。
+
+## 证据
+
+- 基线大小：表 5（PDF 实际第 21 页）声明签名 3,284、13,012、51,187 字节。公式 |σ| = 2λ + 64 + 2λ + (λ·Topen + τ·2λ) + τ(2n − 4 + k) 位（第 16 页）结合表 2（第 17 页）给 26,272、104,096、409,496 位，结果相同。最后一项已含 p_mid 的 τ·k 位；aux 仅含 α 和 β（算法 9 第 10 行，第 14 页）。
+- 基线工作量：规范称签名和验签成本来自哈希调用（第 21 页）。`python3 -B sign-29/fixing_cost_hash_work.py` 计算参考代码 SM3 压缩调用：每签名 675,919、2,572,638、11,560,602。表 4 签名周期（第 21 页）除以计数给每调用 691、692、730 周期，因此计数符合声明计时。未测量。
+- 提交版每叶调用，依次为树、叶承诺、h_com、种子展开：Tins-128 为 2 + 1 + 0.5 + 10，Tins-256 为 2 + 9 + 2 + 13，Tins-512 为 8 + 29 + 4 + 19。修复后：树为 2、4、12，种子展开为 11、15、23。
+- 脚本结果，签名：仅 sign-29-7 为 +0.0%、+7.6%、+6.7%；仅 sign-29-1 为 +7.3%、+7.6%、+6.7%；两者为 +7.3%、+15.3%、+13.3%。验签，两者：+7.4%、+15.4%、+13.3%。每叶吸收和生成字节，两者：+24.5%、+24.8%、+24.9%。影响行的 Tins-256 范围以下界调用计数和上界字节计数给出。
+- sign-29-1 新增域工作：每叶多 22、43、86 次 `ff12b_mul`，每次 12 个移位加法步骤（`ff_arith.c:299–321`），对比每叶 13.5、26、60 次 SM3 压缩。已计数，未转换为时间。
+- 源码行：叶展开 `Tins128/bavc_commit.c:342,357` 和 `:582,600`；δ 乘积 `:380,613`；生成器 `drng.c:240–318`；`pseudoXOF` 为 `auxfunc.c:482`；哈希包装器 `auxfunc.c:187,224,353`。
+- 计数使用本地参考目录，其中 Tins128 与表 2 一样为 `LAMBDA 128`。sign-29-4 记录当前归档的 Tins128 设置 `LAMBDA=160`；未检查该目录。

@@ -1,19 +1,23 @@
-No: the one Critical finding is a wrong destination buffer in decapsulation, and correcting it in the code changes no size and adds no work.
+# 修复成本
 
-Impact: none
-Scope: Single line (small), code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：唯一的严重问题是解封装中的目标缓冲区错误；修正该代码不会改变尺寸，也不会增加工作量。
 
-- kem-01-1: Ineffective implicit rejection breaks IND-CCA security (Implementation, Confirmed)
+影响：无
+范围：单行（小），代码
+评估日期：2026-11-23
 
-## Remediation
+## 已考虑的攻击
 
-- **kem-01-1.** Make `mkem_dec` follow Algorithm 20: on a failed comparison the constant-time move must write the rejection key into the returned secret `ss`, not into the local `buf` (`kem.c:80`). That is the root cause the report states. The specification is sound on the point, so only the code changes. Scope: Single line, code. The same line is in all twelve `kem.c` files (reference, AVX2, NEON and AArch64, three levels each). Impact: none. The submitted code already runs the re-encryption, the comparison of all `CT_BYTES` and the rejection hash over `SEED_BYTES + CT_BYTES` bytes on every call, so the corrected code does the same work, and no transmitted object changes. The report records no proposed fix. The reference and AArch64 trees also read the rejection secret from the wrong address (`kem.c:76`, finding kem-01-2, Low). That is a second one-argument correction in the same function. It adds no work and is not costed here.
+- kem-01-1：隐式拒绝无效，破坏 IND-CCA 安全性（实现问题，已确认）
 
-## Evidence
+## 修复措施
 
-- Specification: Algorithm 20 (Aigis-Enc+.Decap), physical p. 25, lines 7 to 11: `c′ := Enc_internal(pk, M′, ρ″)`, `K := H3(s, c)`, and `K := K′` only if `c = c′`. Table 1 (physical p. 15) states public keys of 656, 1312 and 2624 bytes and ciphertexts of 896, 1664 and 3584 bytes. The repair touches neither.
-- Source, `Implementations/Reference_Implementation/Aigis-Enc+-I/kem.c`: line 71 copies the candidate key to `ss`; line 72 re-encrypts; line 74 is `verify(ct, cmp, CT_BYTES)`; line 78 is `KDF(buf2, SEED_BYTES, buf2, SEED_BYTES + CT_BYTES)`; line 80 is `cmov(buf, buf2, SEED_BYTES, fail)`. Lines 71 to 80 hold the same calls in the other eleven `kem.c` files; line 76 reads `sk-SEED_BYTES` in the reference and AArch64 trees and `sk + SK_BYTES - SEED_BYTES` in the AVX2 and NEON trees.
-- Not checked: nothing was built or run for this note, and the assembly and vector code below `kem.c` were not read.
+- **kem-01-1。** 使 `mkem_dec` 遵循算法 20：比较失败时，常数时间移动必须将拒绝密钥写入返回的秘密 `ss`，而非局部 `buf`（`kem.c:80`）。这是报告指出的根因。规范在此处正确，因此仅需修改代码。范围：单行，代码。全部十二个 `kem.c` 文件中都有同一行（参考、AVX2、NEON 和 AArch64 实现，各有三个等级）。影响：无。提交代码每次调用都已执行重新加密、全部 `CT_BYTES` 的比较，以及覆盖 `SEED_BYTES + CT_BYTES` 字节的拒绝哈希，因此修正后的代码执行相同工作，传输对象也不发生变化。报告未记录修复提案。参考实现和 AArch64 目录还从错误地址读取拒绝秘密（`kem.c:76`，问题 kem-01-2，低危）。这是同一函数内另一处单参数修正，不增加工作量，本说明未计入其成本。
+
+## 证据
+
+- 规范：算法 20（Aigis-Enc+.Decap），物理页码第 25 页，第 7 至 11 行：`c′ := Enc_internal(pk, M′, ρ″)`、`K := H3(s, c)`，且仅当 `c = c′` 时令 `K := K′`。表 1（物理页码第 15 页）列出公钥尺寸为 656、1312 和 2624 字节，密文尺寸为 896、1664 和 3584 字节。修复不影响这些尺寸。
+- 源码 `Implementations/Reference_Implementation/Aigis-Enc+-I/kem.c`：第 71 行将候选密钥复制到 `ss`；第 72 行重新加密；第 74 行是 `verify(ct, cmp, CT_BYTES)`；第 78 行是 `KDF(buf2, SEED_BYTES, buf2, SEED_BYTES + CT_BYTES)`；第 80 行是 `cmov(buf, buf2, SEED_BYTES, fail)`。其余十一个 `kem.c` 文件的第 71 至 80 行具有相同调用；参考和 AArch64 目录的第 76 行读取 `sk-SEED_BYTES`，AVX2 和 NEON 目录则读取 `sk + SK_BYTES - SEED_BYTES`。
+- 未检查：本说明未构建或运行任何代码，也未阅读 `kem.c` 下层的汇编与向量代码。

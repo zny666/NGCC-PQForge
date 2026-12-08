@@ -1,25 +1,23 @@
-# Eijen AArch64 Overlay
+# Eijen AArch64 覆盖层
 
-`asm/permutation.S` keeps two columns per vector. The four independent
-MixQuad groups are interleaved instruction by instruction. The two sigma
-shuffles and intervening linear layer are fused into three-input XORs:
-each output word is the XOR of the other three words in its permuted
-column. Commuting these XOR operands pairs each output lane with one
-direct vector operand and one or two `ext #8` operands.
+[English](design-en.md)
 
-Two rounds alternate between register banks v0–v15 and v16–v31. This
-avoids copying each complete intermediate state. The last output uses
-an exhausted source register and one final vector move, keeping scratch
-storage in registers without changing the reference word permutation.
+`asm/permutation.S` 每个向量保存两列。四个独立 MixQuad 组按指令交错执行。
+两次 sigma 重排与中间线性层融合为三输入 XOR：
+每个输出字为其置换后所在列中另外三个字的 XOR。
+交换这些 XOR 操作数的顺序，可使每个输出 lane 配对一个直接向量操作数
+及一到两个 `ext #8` 操作数。
 
-Glue retains the reference API, capacity feed-forward, partial-bit padding,
-streaming semantics, and output placement.
+两轮交替使用 v0–v15 和 v16–v31 寄存器组，避免复制每个完整中间状态。
+最后一个输出使用已结束使用的源寄存器和一次最终向量移动，
+使临时存储保持在寄存器中，同时保留参考字置换。
 
-To regenerate this candidate alone, import `tests/generate.py` and call
-`eijen()`. Its main entry point also regenerates other hash candidates.
+胶水保留参考 API、容量区前馈、部分位填充、流式语义和输出位置。
 
-`tests/kernel_round2.py` compares all five parameter modules with an
-independent scalar model using arbitrary states and round constants,
-unaligned state buffers, and guards. `tests/validate.py --id hash-09`
-checks API differential cases, streaming, overlap, ABI preservation,
-and all four frozen KAT families per parameter.
+若只重新生成本候选，导入 `tests/generate.py` 并调用 `eijen()`。
+其主入口还会重新生成其他哈希候选。
+
+`tests/kernel_round2.py` 使用任意状态和轮常数、非对齐状态缓冲及保护区，
+将全部五个参数模块与独立标量模型比较。
+`tests/validate.py --id hash-09` 检查 API 差分用例、流式处理、重叠、
+ABI 保持以及每参数全部四族冻结 KAT。

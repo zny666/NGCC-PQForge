@@ -1,21 +1,25 @@
-No: seeding the random number generator that the four FIPS202 implementations leave unseeded is a code-only change that alters no size and no operation count.
+# 修复成本
 
-Impact: none
-Scope: Single line (small), code
-Assessed: 2026-11-23
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：为四个 FIPS202 实现中未初始化种子的随机数生成器设种子，仅需修改代码，不改变大小或操作次数。
 
-- kem-15-3: The FIPS202 variants generate predictable keys because their RNG is never seeded (Implementation, Confirmed)
+影响：无
+范围：单行（小），代码
+评估日期：2026-11-23
 
-## Remediation
+## 已考虑的攻击
 
-- **kem-15-3.** The root cause is that `randombytes` in the four FIPS202 trees expands a static all-zero seed and counter, and nothing in the KEM API calls `randombytes_init`. The specification is sound on the point: key generation and encapsulation draw `z`, `ρ` and `m` uniformly at random (Algorithms 8, 11 and 12). The costed repair is the missing call: seed that generator once, before its first use, from the randomness that the caller supplies. The primary reference and optimized trees already draw from the caller-seeded `drng_algorithm` at the same three call sites, and the KAT driver of the FIPS202 trees seeds that object too. This is the cheapest credible repair because it removes the unseeded state in all four trees and leaves the scheme, its parameters and its encodings as they are. Scope: Single line, code. Impact: none. No transmitted object depends on the generator. Each draw stays one SHAKE256 call on a 40-byte input for 32 output bytes, so key generation (two draws), encapsulation (one draw) and decapsulation (no draw) do the same work as the submitted code; the seeding itself happens once per process. The report records no proposed fix for this finding. The two forum posts and the repository page linked under the proposed fixes of kem-15-1 and kem-15-2 do not mention the generator; the repository's files were not read. The repaired trees were not built or run.
+- kem-15-3：FIPS202 变体的 RNG 从未设种子，因此生成可预测密钥（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 11 (physical p. 21) gives public keys of 615 and 1229 bytes and ciphertexts of 512 and 1024 bytes for FLIT128 and FLIT256. The FIPS202 instantiation exists at these two levels only (§4.2.3, physical p. 20). The repair changes none of these sizes.
-- Specification steps: Algorithm 8 line 1 (`z ← {0,1}^λ`, physical p. 10), Algorithm 11 line 1 (`ρ ← {0,1}^λ`) and Algorithm 12 line 1 (`m ← {0,1}^λ`), both on physical p. 11.
-- Source, identical in `FLIT_FIPS202_REF128`, `REF256`, `OPT128` and `OPT256` under `Implementations/Additional_Implementation/`: the zero seed and counter at `rng.c:16–17`; `randombytes` at `rng.c:32–42`, one `shake256` call over the 32-byte seed and 8-byte counter; `randombytes_init` at `rng.c:19–30`, which no KEM function calls. The draws are at `indcpa.c:33` and `kem.c:32` (key generation) and `kem.c:59` (encapsulation), each of `SEEDBYTES` = 32 bytes.
-- Primary trees for comparison: `Implementations/Reference_Implementation/FLIT128/indcpa.c:34` and `kem.c:33,60` call `get_random_number(&drng_algorithm, …)`, as do the same lines of the FLIT256 and FLIT512 reference trees and of the three optimized trees. The FIPS202 KAT driver seeds `drng_algorithm` at `KAT_KEM.c:105`.
-- Count: two draws in key generation, one in encapsulation, none in decapsulation, before and after the repair.
+- **kem-15-3.** 根因是四个 FIPS202 源码树的 `randombytes` 展开静态全零种子及计数器，且 KEM API 中没有任何调用 `randombytes_init` 的地方。规范对此规定正确：密钥生成及封装均匀随机抽取 `z`、`ρ` 和 `m`（算法 8、11、12）。所计量的修复是补上缺失调用：在生成器首次使用前，用调用者提供的随机性初始化种子一次。主要参考及优化源码树已在相同的三个调用位置从调用者设种子的 `drng_algorithm` 获取随机性，FIPS202 源码树的 KAT 驱动也为此对象设种子。这是成本最低的可信修复，因为它消除全部四个源码树的未设种子状态，同时保持方案、参数及编码不变。范围：单行，代码。影响：无。传输对象不依赖生成器。每次抽取仍是对 40 字节输入调用一次 SHAKE256，输出 32 字节，因此密钥生成（两次抽取）、封装（一次抽取）、解封装（不抽取）的工作量与提交代码相同；设种子本身每进程只执行一次。报告未记录该问题的拟议修复。kem-15-1 与 kem-15-2 拟议修复下链接的两篇论坛帖子及仓库页面未提到生成器；未读取仓库文件。未构建或运行修复后的源码树。
+
+## 证据
+
+- 基线：表 11（PDF 实际页码第 21 页）给出 FLIT128 与 FLIT256 的公钥为 615 和 1229 字节，密文为 512 和 1024 字节。FIPS202 实例化仅存在于这两个级别（§4.2.3，PDF 实际页码第 20 页）。修复不改变这些大小。
+- 规范步骤：算法 8 第 1 行（`z ← {0,1}^λ`，PDF 实际页码第 10 页），算法 11 第 1 行（`ρ ← {0,1}^λ`）及算法 12 第 1 行（`m ← {0,1}^λ`），后两者均位于 PDF 实际页码第 11 页。
+- 源码：`Implementations/Additional_Implementation/` 下 `FLIT_FIPS202_REF128`、`REF256`、`OPT128`、`OPT256` 均相同：零种子及计数器位于 `rng.c:16–17`；`randombytes` 位于 `rng.c:32–42`，对 32 字节种子及 8 字节计数器调用一次 `shake256`；`randombytes_init` 位于 `rng.c:19–30`，没有 KEM 函数调用它。抽取位于 `indcpa.c:33` 和 `kem.c:32`（密钥生成）及 `kem.c:59`（封装），每次 `SEEDBYTES` = 32 字节。
+- 用于对比的主要源码树：`Implementations/Reference_Implementation/FLIT128/indcpa.c:34` 和 `kem.c:33,60` 调用 `get_random_number(&drng_algorithm, …)`；FLIT256、FLIT512 参考源码树及三个优化源码树的相同行同样如此。FIPS202 KAT 驱动在 `KAT_KEM.c:105` 为 `drng_algorithm` 设种子。
+- 计数：修复前后密钥生成均抽取两次，封装一次，解封装零次。

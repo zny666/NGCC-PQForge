@@ -1,12 +1,14 @@
-# Constant-time review — 06 COMPASS-SIG
+# 常数时间审查：06 COMPASS-SIG
 
-Scope: reference implementation, representative instance only: `Implementations/Reference_Implementation/sign.c`. The per-set directories `COMPASS-SIG-<N>/` that the build uses hold a different `sign.c`; that file, `poly.c`, `polyvec.c`, `rounding.c`, `packing.c` and `symmetric-shake.c` are each byte-identical across the four reference and four optimized per-set trees. This is a source-level triage, not a constant-time certification.
+[English](constant_time-en.md)
 
-Secret: signing-key polynomials/basis, per-signature masks and sampler state. Public: verification key, algorithm parameters, message and serialized signature.
+范围：参考实现，仅检查代表性实例 `Implementations/Reference_Implementation/sign.c`。构建使用的分参数目录 `COMPASS-SIG-<N>/` 包含另一份 `sign.c`；该文件及 `poly.c`、`polyvec.c`、`rounding.c`、`packing.c`、`symmetric-shake.c` 在四个参考和四个优化分参数目录中分别逐字节相同。这是源码层面的初查，并非常数时间认证。
 
-- Branch/loop trace: `Implementations/Reference_Implementation/sign.c:220` — The `polyvecl_chknorm(&z, …)` retry branch tests a secret-key-dependent response. In the per-set `COMPASS-SIG-128/sign.c` the same branch is at line 176, and lines 211–219 leave the `w1` comparison loop at the first mismatching coefficient.
-- Table lookups and division/remainder: this source triage does not certify their absence or constant-time compilation. Only the explicitly traced operands above are classified. Public lengths, fixed parameters and verifier checks are not findings.
+秘密数据：签名密钥多项式/基、每次签名的掩码及采样器状态。公开数据：验证密钥、算法参数、消息和序列化签名。
 
-Assessment: No new vulnerability report is promoted from this representative source triage. A compiler/architecture-specific timing and cache test is still needed before claiming constant-time behavior or exploitable leakage.
+- 分支/循环追踪：`Implementations/Reference_Implementation/sign.c:220`；`polyvecl_chknorm(&z, …)` 的重试分支检查依赖私钥的响应。在分参数 `COMPASS-SIG-128/sign.c` 中，相同分支位于第 176 行，第 211–219 行则在首个不匹配系数处退出 `w1` 比较循环。
+- 查表与除法/取余：此次源码初查不能证明这些操作不存在，也不能证明编译结果为常数时间。这里只对上述明确追踪的操作数分类。公开长度、固定参数和验证器检查不列为问题。
 
-Recheck the cited source line and its caller before reusing this result. A timing claim requires controlled same-public-input tests with changed secret state and a public-value control.
+评估：此次代表性源码初查未形成新的漏洞报告。要确认常数时间行为或可利用的泄漏，仍需针对具体编译器和架构开展计时及缓存测试。
+
+复用此结果前，请重新检查引用的源码行及其调用者。计时结论需要受控测试：保持公开输入相同，改变秘密状态，并设置公开值对照组。

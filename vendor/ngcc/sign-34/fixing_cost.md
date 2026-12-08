@@ -1,26 +1,28 @@
-No: making the 1024 and 2048 code hash the salt before the message and public key, as Algorithm 8 specifies, with a 512-bit intermediate value at 2048, changes no transmitted object and, for a one-block message, adds at most 2.0% to signing at YuanYang.DSA-2048 and under 1% to verification.
+# sign-34 修复成本
 
-Impact: signing +2.0% at YuanYang.DSA-2048 (estimate)
-Scope: Function (small), code
-Assessed: 2026-11-24
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：使 1024 和 2048 代码按算法 8 在消息和公钥前先哈希盐，2048 使用 512 位中间值，不改变传输对象；单分组消息时 YuanYang.DSA-2048 签名最多增加 2.0%，验签不足 1%。
 
-- sign-34-5: An unsalted 256-bit prehash permits signature transfer at the higher levels (Implementation, Confirmed)
+影响：YuanYang.DSA-2048 签名 +2.0%（估计） 范围：函数（小）、代码 评估日期：2026-11-24
 
-## Remediation
+## 纳入评估的攻击
 
-- **sign-34-5.** Make the code compute the target as `H(salt || M || pk)`, as Algorithm 8, line 4 and Algorithm 14, line 3 specify (physical pp. 15 and 20): the salt is absorbed first, inside the salt loop, in place of the fixed value `SM3(M || h)` that is computed before the salt is drawn. Under the finding's model a collision prepared in advance then does not apply, because the signer draws the salt of λ + 80 bits afterwards; the transfer needs a second preimage of the intermediate value under that salt, about 2^256 for a 256-bit value. That is the level of YuanYang.DSA-1024. YuanYang.DSA-2048 claims 512 bits and also needs the intermediate value to be 512 bits wide, or the XOF to absorb `salt || M || pk` itself. The costed construction at 2048 is v = H512(salt || M || pk), costed by its dimensions as an iterated hash with a 512-bit chaining value that absorbs 64 bytes per compression call, as SM3 does, followed by the challenge XOF on v alone, which v already binds to the salt. At 1024 it is SM3(salt || M || pk), with the challenge XOF on salt || v as now. Scope: Function, code: the two hash helpers and their call order (`common.c:33–54,57–136`, `sign.c:596,619,628` and `vrfy.c:116,127` in the yuanyang-2048 reference tree, and the same code in the other trees). The specification already has this order and stays. The signature encoding does not change, since the salt is already sent and the stated signature sizes include it. Impact, for the 64-byte benchmark message, in compression calls: verification goes from 176 to 176 at 1024 and from 356 to 357 at 2048 (+0.3%), which is none. In signing the hash of `M || pk` moves into the salt loop and runs 1.1 times per signature instead of once: 190.2 to 193.6 calls at 1024 (+1.8%) and 385.0 to 392.7 at 2048 (+2.0%) (estimate). These are increases in the hashing part only. Lattice sampling and the sampler's random-byte generation are not counted, so the increase in the whole of signing is smaller, but it is not shown to be below 1%. Feeding salt || v to the challenge XOF at 2048 instead would cost more with the placeholder as built, which hashes its whole input for every 32 output bytes: 140 input bytes are 3 blocks instead of 2, 435 calls instead of 290, about +43% of the hashing in signing and +41% in verification. That variant is not the cheapest one. For a long message the hash of `M` dominates signing, and it then runs 1.1 times per signature instead of once, approaching +10%; the rules compare a one-block message, and verification hashes it once, as submitted. Not checked: the optimized trees beyond the call order.
+- sign-34-5：无盐 256 位预哈希允许高等级签名转移（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: Table 6 (physical p. 35) gives signatures of 1,150 and 2,364 bytes at 1024 and 2048, salt included. Control with `yuanyang_params.h:12–13,28,36`: 42 + 1108 = 1150 and 72 + 2292 = 2364. Table 3 (physical p. 26) gives the salt as λ + 80 = 336 and 592 bits; the code and Table 6 use 72 bytes at 2048.
-- Submitted order: `seed = sm3hash(256, M || h)` (`common.c:50–52`), computed once before the loop (`sign.c:596`); the salt is drawn at `sign.c:619`; the challenge is `pseudoXOF(salt || seed)` (`common.c:83–95`, `sign.c:628`). Verification repeats it (`vrfy.c:116,127`).
-- Hash work in verification of the 64-byte benchmark message (physical p. 35), in SM3 compression calls. Prehash: 64 + 2·1024 = 2112 bytes is 34 calls and 64 + 2·2048 = 4160 bytes is 66. Challenge: 2,268 and 4,626 stream bytes (`common.c:63–73`) are 71 and 145 KDF blocks of 2 calls each, 142 and 290. Totals: 176 and 356.
-- With the salt first: 2154 bytes is still 34 calls, and 4232 bytes is 67 (64-byte blocks with 9 bytes of padding). The challenge XOF on v || counter at 2048 is 68 bytes, 2 blocks per 32-byte output block as before, so 290 calls; on salt || v || counter at 1024 it is 78 bytes, 2 blocks, 142 calls. Verification: 34 + 142 = 176 at 1024 (+0) and 67 + 290 = 357 at 2048 (+1 of 356, +0.28%).
-- Signing, with 1.1 attempts per signature: submitted 34 + 1.1·142 = 190.2 and 66 + 1.1·290 = 385.0 calls; repaired 1.1·(34 + 142) = 193.6 and 1.1·(67 + 290) = 392.7; +3.4 (+1.79%) and +7.7 (+2.00%). The same calls are counted before and after; the hashing part is a lower bound on signing work, so the percentages are upper bounds.
-- Share of hashing, as context only: at 512 the specification attributes 11.29% of verification time to `SM3(m || h)` and 48.43% to the challenge expansion (physical p. 36); the call counts there are 18 and 70, a similar proportion. Lattice sampling is 85.29% of signing time at 512, and the SM3-based DRNG called by the Gaussian samplers is a large part of signing (Table 7, physical p. 36). These timings are not used for the percentages.
-- Repetitions: Table 3 gives 1.1 (physical p. 26), so the hash of `M` runs 1.1 times per signature when it is inside the salt loop.
-- The finding's cost for the submitted order, 2^128.24, is printed by `python3 -B sign-34/reproduce_prehash_ceiling.py`.
-- Not counted: the code calls the contest's `sm3hash` and `pseudoXOF`, which the specification describes as placeholders to be replaced (physical p. 36), so calls and bytes are counted and an ideal hash of the needed width is assumed. The placeholders as built cost more for a wide value: the 512-bit `pseudohash` makes two SM3 passes over its input (`auxfunc.c:224–279`), and KDF-SM3 hashes its whole input for every 32 output bytes (`auxfunc.c:482–519`). A 512-bit intermediate value built from the 512-bit `pseudohash` as built would add one more pass over `salt || M || h`, about 67 compression calls on 356 in YuanYang.DSA-2048 verification (+19% of its hashing); that cost belongs to the placeholder, not to the costed construction.
-- The public map's codomain has `q^d` elements, far above 2^512, so the usual check for hash-and-sign schemes adds nothing.
+- **sign-34-5。** 使代码按算法 8 第 4 行和算法 14 第 3 行计算目标 `H(salt || M || pk)`（PDF 实际第 15、20 页）：在盐循环内先吸收盐，替代抽盐前计算的固定 `SM3(M || h)`。按问题模型，签名者随后抽取 λ + 80 位盐，使预先准备的碰撞不再适用；转移需要该盐下中间值的第二原像，256 位值约需 2^256。这是 YuanYang.DSA-1024 的级别。YuanYang.DSA-2048 声明 512 位，还需要中间值宽为 512 位，或 XOF 自身吸收 `salt || M || pk`。2048 的成本评估构造为 v = H512(salt || M || pk)，按维度计为链接值 512 位且像 SM3 一样每次压缩吸收 64 字节的迭代哈希，之后挑战 XOF 仅输入 v，v 已绑定盐。1024 为 SM3(salt || M || pk)，挑战 XOF 仍输入 salt || v。范围：函数、代码；两个哈希辅助函数及调用顺序（yuanyang-2048 参考目录 `common.c:33–54,57–136`、`sign.c:596,619,628`、`vrfy.c:116,127`，其他目录同代码）。规范已有该顺序，保持不变。盐已传输且声明签名大小已包含，故签名编码不变。对 64 字节基准消息的压缩调用影响：1024 验签 176 变为 176，2048 从 356 变为 357（+0.3%），视为无。签名中 `M || pk` 哈希移入盐循环，每签名运行 1.1 次而非一次：1024 从 190.2 至 193.6 次（+1.8%），2048 从 385.0 至 392.7（+2.0%）（估计）。这仅是哈希部分增幅。格采样与采样器随机字节生成未计，所以完整签名增幅更小，但未证明低于 1%。若 2048 改向挑战 XOF 输入 salt || v，实际占位原语对每 32 输出字节哈希整个输入，140 字节输入需 3 分组而非 2，435 次调用而非 290，约使签名哈希 +43%、验签哈希 +41%。该变体不是最便宜方案。长消息中 `M` 哈希主导签名，每签名运行 1.1 次而非一次，趋近 +10%；规则比较单分组消息，验签仍像提交版只哈希一次。未检查：优化目录除调用顺序以外内容。
+
+## 证据
+
+- 基线：表 6（PDF 实际第 35 页）给 1024、2048 签名 1,150、2,364 字节，包含盐。用 `yuanyang_params.h:12–13,28,36` 核对：42 + 1108 = 1150，72 + 2292 = 2364。表 3（PDF 实际第 26 页）给盐 λ + 80 = 336、592 位；代码与表 6 在 2048 用 72 字节。
+- 提交顺序：`seed = sm3hash(256, M || h)`（`common.c:50–52`），循环前一次计算（`sign.c:596`）；`sign.c:619` 抽盐；挑战为 `pseudoXOF(salt || seed)`（`common.c:83–95`、`sign.c:628`）。验签重复同样步骤（`vrfy.c:116,127`）。
+- 64 字节基准消息（PDF 实际第 35 页）的验签哈希工作，以 SM3 压缩调用计。预哈希：64 + 2·1024 = 2112 字节为 34 次，64 + 2·2048 = 4160 字节为 66 次。挑战：2,268、4,626 个流字节（`common.c:63–73`）为 71、145 个 KDF 分组，每个 2 次，即 142、290。总计 176、356。
+- 盐优先后：2154 字节仍为 34 次，4232 字节为 67 次（64 字节分组，9 字节填充）。2048 中 v || counter 的挑战 XOF 输入为 68 字节，每 32 字节输出仍为 2 个分组，因此 290 次；1024 中 salt || v || counter 为 78 字节，2 个分组，142 次。验签：1024 为 34 + 142 = 176（+0），2048 为 67 + 290 = 357（356 上增加 1，+0.28%）。
+- 签名，每签名 1.1 次尝试：提交版 34 + 1.1·142 = 190.2、66 + 1.1·290 = 385.0 次；修复版 1.1·(34 + 142) = 193.6、1.1·(67 + 290) = 392.7；增加 +3.4（+1.79%）、+7.7（+2.00%）。前后按同样调用计数；哈希部分是签名工作下界，因此百分比是上界。
+- 哈希占比，仅背景：512 时规范将验签时间的 11.29% 归于 `SM3(m || h)`，48.43% 归于挑战展开（PDF 实际第 36 页）；对应调用数 18、70，占比相似。512 时格采样占签名时间 85.29%，高斯采样器调用的 SM3 DRNG 占签名很大部分（表 7，PDF 实际第 36 页）。计时不用于百分比。
+- 重复次数：表 3 给 1.1（PDF 实际第 26 页），因此 `M` 哈希移入盐循环后每签名运行 1.1 次。
+- `python3 -B sign-34/reproduce_prehash_ceiling.py` 输出问题中提交顺序成本 2^128.24。
+- 未计数：代码调用竞赛 `sm3hash`、`pseudoXOF`，规范称其为待替换占位原语（PDF 实际第 36 页），因此按调用和字节计，并假设所需宽度的理想哈希。实际占位原语对宽值更贵：512 位 `pseudohash` 对输入做两遍 SM3（`auxfunc.c:224–279`），KDF-SM3 对每 32 输出字节哈希整个输入（`auxfunc.c:482–519`）。若用实际 512 位 `pseudohash` 构建 512 位中间值，则多一遍 `salt || M || h`，YuanYang.DSA-2048 验签 356 次上多约 67 次（哈希 +19%）；此成本属于占位原语，而非成本评估构造。
+- 公开映射陪域有 `q^d` 个元素，远超过 2^512，因此哈希签名方案的常规检查不增加内容。

@@ -1,22 +1,26 @@
-No: the repair of hash-11-3 keeps the byte counts and loop indices of the Garnet reference code in 64-bit types, and it changes no digest length and no work per block for Garnet-512, Garnet-768 or Garnet-1024.
+# hash-11 修复成本
 
-Impact: none
-Scope: Function (small), code
-Assessed: 2026-11-24
+[English](fixing_cost-en.md)
 
-## Attacks considered
+否：hash-11-3 的修复在 Garnet 参考代码中使用 64 位类型保存字节计数和循环索引，不改变 Garnet-512、Garnet-768 或 Garnet-1024 的摘要长度及每分组工作量。
 
-- hash-11-3: 32-bit byte counts give collisions between 4 GiB messages and crash on 2 GiB messages (Implementation, Confirmed)
+影响：无
+范围：函数（小），代码
+评估日期：2026-11-24
 
-## Remediation
+## 考虑的攻击
 
-- **hash-11-3.** The root cause is 32-bit length arithmetic. `pad_message` holds the message byte count in an `int`, and the absorption loops index with `int i` and compare against `(int)byte_num` (`Garnet_512_896.c:578,582,584,628,664,682`, and the same in `Garnet_512.c` and the three other `Garnet_512_<rate>.c` files). Garnet-768 and Garnet-1024 have the `int` count in `pad_message` and an `int` loop index against a 64-bit count (`Garnet_768.c:661,756,787`; `Garnet_1024.c:688,783,814`). The specification covers messages of up to 2^64 − 1 bits. The repair is 64-bit length arithmetic: `uint64_t` or `size_t` counts and indices in `pad_message`, `pad_message2` where a file has it, and the hash routine of each file, with the `(int)` casts removed. This is a standard change that makes the code follow the specification. Scope: Function, code; declarations and casts in two or three routines of each of the seven reference files, and the `int` count at `hash_garnet_universal.c:442` in the additional implementation. The specification stays as it is. Impact: none. Only types change. The same rate blocks are absorbed with one P^b call each, and a message short enough for the `int` counts to be exact keeps its digest. The report records no proposed fix for this finding. Not checked: the optimized assembly implementations and their `main.c` drivers; the other defects that the report notes in `hash_garnet_universal.c` (it does not compile as shipped and pads the caller's buffer in place); no repair was written or run.
+- hash-11-3：32 位字节计数造成 4 GiB 消息之间的碰撞，并在 2 GiB 消息上崩溃（实现，已确认）
 
-## Evidence
+## 修复措施
 
-- Baseline: a hash candidate has no bandwidth. The specification's timings were not used; the block count is the whole evidence.
-- Specification: the maximal message length is 2^64 − 1 bits (§1, physical p. 1, and §2, physical p. 3). The Sponge absorbing update is S^(j+1) = P^b(S^j ⊕ I_r(M'_j)), one P^b call per rate block (§2.5, physical p. 9).
-- Source: the wrapper already holds the byte length in `size_t` (`Garnet_512_896.c:735`), and the hash routine holds `byte_num` in `uint64_t` (`:635`; `u64` at `Garnet_768.c:760` and `Garnet_1024.c:787`). The 32-bit values are the `int byte_num` of `pad_message` and `pad_message2` (`Garnet_512_896.c:578,606`), the loop index `int i` (`:628`) and the casts (`:664,682`).
-- Arithmetic, from the report: 2^35 + 128 bits is 2^32 + 16 bytes, which an `int` holds as 16.
-- Work per block: the absorb loop calls the round function 10 times per 112-byte block at the 896-bit rate of Garnet-512 (`Garnet_512_896.c:664-677`). The repair changes the type of `i` in that loop and nothing inside it.
-- Skipped work: below 2^31 bytes the block count is the same as now. From 2^31 bytes on, the submitted code crashes or returns a wrong digest; at 2^32 + 16 bytes Garnet-512 absorbs 16 bytes only (report). Such inputs are not a speed baseline under the ruleset, because the code does not handle them correctly; on the inputs it does handle, the repair changes no work per block.
+- **hash-11-3。** 根因是 32 位长度算术。`pad_message` 用 `int` 保存消息字节数，吸收循环使用 `int i` 索引并与 `(int)byte_num` 比较（`Garnet_512_896.c:578,582,584,628,664,682`，`Garnet_512.c` 和其他三个 `Garnet_512_<rate>.c` 文件也相同）。Garnet-768 和 Garnet-1024 的 `pad_message` 使用 `int` 计数，循环以 `int` 索引与 64 位计数比较（`Garnet_768.c:661,756,787`；`Garnet_1024.c:688,783,814`）。规范覆盖最长 2^64 − 1 位消息。修复采用 64 位长度算术：各文件的 `pad_message`、存在时的 `pad_message2` 以及杂凑例程使用 `uint64_t` 或 `size_t` 计数和索引，并移除 `(int)` 强制转换。这是使代码符合规范的标准修改。范围：函数，代码；七个参考文件各自两或三个例程中的声明和强制转换，以及附加实现 `hash_garnet_universal.c:442` 的 `int` 计数。规范保持不变。影响：无。只修改类型；相同的速率分组仍各调用一次 P^b，长度足够短、能由 `int` 精确计数的消息保留其摘要。报告未记录该问题的修复提案。未检查：优化汇编实现及其 `main.c` 驱动；报告列出的 `hash_garnet_universal.c` 其他缺陷（提交状态下无法编译，且原地填充调用者缓冲区）；未编写或运行修复。
+
+## 证据
+
+- 基线：杂凑候选没有通信带宽开销。未使用规范中的计时；分组计数是全部证据。
+- 规范：最长消息为 2^64 − 1 位（§1，物理页 1；§2，物理页 3）。Sponge 的吸收更新为 S^(j+1) = P^b(S^j ⊕ I_r(M'_j))，每个速率分组调用一次 P^b（§2.5，物理页 9）。
+- 源码：包装层已经用 `size_t` 保存字节长度（`Garnet_512_896.c:735`），杂凑例程用 `uint64_t` 保存 `byte_num`（`:635`；`Garnet_768.c:760` 和 `Garnet_1024.c:787` 为 `u64`）。32 位值是 `pad_message` 和 `pad_message2` 中的 `int byte_num`（`Garnet_512_896.c:578,606`）、循环索引 `int i`（`:628`）及强制转换（`:664,682`）。
+- 算术，依据报告：2^35 + 128 位等于 2^32 + 16 字节，`int` 将其保存为 16。
+- 每分组工作量：Garnet-512 在 896 位速率下，对每个 112 字节分组调用轮函数 10 次（`Garnet_512_896.c:664-677`）。修复只改变该循环中 `i` 的类型，循环体不变。
+- 跳过的工作：低于 2^31 字节时，分组计数与目前相同。从 2^31 字节起，提交代码崩溃或返回错误摘要；在 2^32 + 16 字节时，Garnet-512 仅吸收 16 字节（报告）。按照规则，这些输入不能作为速度基线，因为代码未正确处理它们；对于代码能够处理的输入，修复不改变每分组工作量。

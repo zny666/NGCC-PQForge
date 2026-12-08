@@ -1,0 +1,29 @@
+# Pavelor: A Highly Secure Hash Algorithm for Software Implementation (hash-22) Optimization Notes
+
+[中文](README.md)
+
+This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/hash-22/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
+
+## Optimization Method
+
+AESE/AESMC executes the AES rounds, applying the round transformation with a zero key before XOR with the submitted algorithm's round key. A single assembly entry point handles state reads and writes across multiple rounds.
+
+Assembly entry points: [asm/aes.S](../../../../vendor/ngcc-opt-aarch64/hash-22/asm/aes.S).
+
+ISA requirements declared by the configuration: `FEAT_AES`.
+
+## Parameter Sets and Integrated Sources
+
+Each per-parameter overlay selects its corresponding recipe directly. The table lists the files actually replaced or added, grouping parameter sets that use the same files. Include paths and compiler definitions are specified in the configuration.
+
+| Parameter Set | Integrated Sources |
+| --- | --- |
+| Pavelor-512<br>Pavelor-768<br>Pavelor-1024 | [pavelor_asm.c](../../../../vendor/ngcc-opt-aarch64/hash-22/pavelor_asm.c) |
+
+## Performance Data
+
+The [final performance table](../../comparison.csv) and [final CSV](../../comparison.csv) record per-operation timings and sample counts for the currently adopted implementation. CSV timings are in µs and the display table uses ms; cycle counts are estimates based on an assumed 4.5 GHz frequency.
+
+See the [performance index](../../README-en.md) for the validation scope and measurement conditions. This page describes the method based on the currently integrated sources; conclusions from separate full API/KAT validation are documented in the corresponding cached records.
+
+This directory publishes only the README files; raw samples and machine-readable run records are stored in a cache outside the workspace.

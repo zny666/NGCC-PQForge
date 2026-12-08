@@ -1,5 +1,7 @@
 # hash-04 CHAMP — RVA23（K3 实测）融合 mulmod + 加法链求逆优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。CHAMP 为 GL(2,F_p) Cayley 图游走哈希，p 为伪梅森素数（CHAMP-512: 2^128−15449，u128；CHAMP-1024: 2^256−36113，u256）。每字节乘预计算 2×2 矩阵，末尾 4 分量 Fermat 求逆。
 
 ## 内核（asm/gen_champ.py → asm/champ.S，纯标量 mul/mulhu）

@@ -1,11 +1,13 @@
-# TriQ-KEX constant-time review
+# TriQ-KEX 常数时间审查
 
-Scope: four submitted reference variants. The code paths below were traced in TriQ-KEX-128; `src/ref/vector.c`, `parsing.c`, and `triq_pke.c` are byte-identical across 128/256/384/512. This is a source-level review of the cited paths, not a machine-code proof of all functions or platforms.
+[English](<constant_time-en.md>)
 
-Secrets: the long-term KEM decryption seed, PRF keys, ephemeral KEM messages/coins, and derived session key. Public values: transmitted identities, public keys, ciphertexts and their lengths. A validity predicate after secret-key decapsulation is not automatically public merely because the ciphertext is public.
+范围：四个提交的参考变体。在 TriQ-KEX-128 中追踪以下路径；`src/ref/vector.c`、`parsing.c`、`triq_pke.c` 在 128/256/384/512 中逐字节相同。本审查针对所引路径的源码，不是全部函数或平台的机器码证明。
 
-- Confirmed leak (`kex-09-1`): `src/common/kem.c:156` decrypts with the secret `dk_pke`; `src/ref/triq_pke.c:140-144` expands it; `src/ref/parsing.c:19-22` seeds the XOF with it; `src/ref/vector.c:69-90` has secret-derived rejection, duplicate-test and variable draw count. The sampler is called again for every decapsulation. `reproduce_ct_sampler.c` observes different XOF fetch counts on two fixed secret seeds. The implementation comment at `vector.c:164` claiming this sampler is only used in key generation is false for this path.
-- Fixed-time controls in the inspected core: `src/common/kem.c:166-174` combines decapsulation comparison flags into a mask and selects the real/rejection key without branching; `src/ref/vector.c:135-155` writes a secret support set with a full fixed-index scan rather than indexing `v` directly; `src/ref/gf.c:108-135` uses fixed loops for GF multiplication. These do not undo the secret-dependent sampler above.
-- Other variable paths: `src/ref/vector.c:249-253` has bounded-density retry when sampling encryption randomness. It also runs during **decapsulation re-encryption** (`src/common/kem.c:156-164` → `src/ref/triq_pke.c:96-98`), with coins derived from the secret-key-recovered message, not only during public encapsulation. The [Guo et al. HQC/BIKE attack](https://eprint.iacr.org/2021/1485.pdf) makes this a follow-up key-recovery lead, recorded as `kex-09-2`; a complete key recovery has not been shown for TriQ-KEX. Length and allocation checks in `src/common/symmetric.c:15-40` depend on public/parameter lengths or resource state, not demonstrated secret values.
+秘密：长期 KEM 解密种子、PRF 密钥、临时 KEM 消息/随机币和派生会话密钥。公开值：传输的身份、公钥、密文和长度。秘密密钥解封装后的有效性谓词，不会仅因密文公开而自动成为公开值。
 
-Coverage limit: this audit traced the KEM/key-exchange call graph and searched branch, table-index and division/remainder sites in representative reference sources. It did not prove every auxiliary implementation or compiler output constant-time.
+- 已确认泄漏（`kex-09-1`）：`src/common/kem.c:156` 用秘密 `dk_pke` 解密；`src/ref/triq_pke.c:140-144` 展开它；`src/ref/parsing.c:19-22` 将其作为 XOF 种子；`src/ref/vector.c:69-90` 有秘密派生的拒绝、重复检查和可变抽取次数。每次解封装都会再次调用该采样器。`reproduce_ct_sampler.c` 观察到两个固定秘密种子的 XOF 获取次数不同。`vector.c:164` 声称采样器仅用于密钥生成的实现注释，在此路径上是错误的。
+- 已检查核心的固定时间对照：`src/common/kem.c:166-174` 将解封装比较标志合成掩码，无分支地选择真实/拒绝密钥；`src/ref/vector.c:135-155` 通过完整固定索引扫描写入秘密支撑集，而非直接索引 `v`；`src/ref/gf.c:108-135` 的 GF 乘法使用固定循环。这些不能消除上述依赖秘密的采样器。
+- 其他可变路径：`src/ref/vector.c:249-253` 在采样加密随机性时有有界密度重试。它也在**解封装重加密**中运行（`src/common/kem.c:156-164` → `src/ref/triq_pke.c:96-98`），随机币来自秘密密钥恢复的消息，并非仅用于公开封装。[Guo 等人的 HQC/BIKE 攻击](https://eprint.iacr.org/2021/1485.pdf)使其成为后续密钥恢复线索，记录为 `kex-09-2`；尚未对 TriQ-KEX 展示完整密钥恢复。`src/common/symmetric.c:15-40` 的长度和分配检查依赖公开/参数长度或资源状态，未证明依赖秘密值。
+
+覆盖限制：本审计追踪 KEM/密钥交换调用图，在代表性参考源码中搜索分支、表索引及除法/余数位置，未证明每个辅助实现或编译器输出均为常数时间。

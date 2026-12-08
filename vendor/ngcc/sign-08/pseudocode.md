@@ -1,52 +1,46 @@
-# sign-08 DARTS — algorithm summary
+# sign-08 DARTS：算法概要
 
-Module-lattice Fiat–Shamir **with aborts** (not hash-and-sign / no GPV trapdoor),
-using **bimodal** rejection sampling over Euclidean **hyperballs** (ℓ2-norm,
-"double sphere distribution") instead of discrete Gaussians. Security rests on
-MLWE (key recovery) and MSIS (forgery) over `R_q = Z_q[x]/(x^n+1)`. Lineage:
-HAETAE/Cheon et al. hyperball sampling + BLISS-style bimodal trick; keys are
-built so that `A·s ≡ ((q+1)/2)·α (mod q)`, which is what makes the bimodal
-`(-1)^b` branch verify. Signatures are entropy-coded with rANS.
+[English](pseudocode-en.md)
 
-Specification: `sign-08-spec.pdf` (28 pages), §1.1–§1.5 (Algorithms 1–8,
-Tables 1–2). Hash/XOF instantiated as **SM3-XOF** in the built reference code
-(spec Tables 4/5 give both SM3 and FIPS-202 benchmarks).
+采用 Fiat–Shamir **中止机制**的模格签名（非哈希后签名，无 GPV 陷门），在欧氏**超球体**（ℓ2 范数，“双球分布”）上使用**双峰**拒绝采样，而非离散高斯分布。安全性依赖 `R_q = Z_q[x]/(x^n+1)` 上的 MLWE（密钥恢复）与 MSIS（伪造）。来源：HAETAE/Cheon 等人的超球体采样及 BLISS 风格双峰技巧；密钥构造满足 `A·s ≡ ((q+1)/2)·α (mod q)`，从而使双峰 `(-1)^b` 分支能够验证。签名采用 rANS 熵编码。
 
-## Parameters
+规范：`sign-08-spec.pdf`（28 页），§1.1–§1.5（算法 1–8，表 1–2）。已构建参考代码将哈希/XOF 实例化为 **SM3-XOF**（规范表 4/5 同时给出 SM3 与 FIPS-202 基准）。
 
-Spec Table 2 (p. 13). Code symbol names in parentheses where they differ.
+## 参数
 
-| parameter | DARTS128 | DARTS256 | DARTS512 | meaning |
+规范表 2（第 13 页）。代码符号名不同时列于括号中。
+
+| 参数 | DARTS128 | DARTS256 | DARTS512 | 含义 |
 |---|---|---|---|---|
-| n | 512 | 512 | 1024 | degree of R, R_q |
-| q | 130817 | 130817 | 260609 | modulus (prime, n/2 \| q-1 → incomplete NTT) |
-| (k, ℓ) | (1, 2) | (2, 3) | (2, 3) | dimensions of z2, z1 |
-| ρ(λ) | 32 | 32 | 64 | seed bytes (`SEEDBYTES`) |
-| τ | 30 | 59 | 115 | weight of challenge c (all +1 coeffs) |
-| p | 0.15 | 0.3125 | 0.20 | ternary-secret parameter, Pr[s_i=±1]=p |
-| γ | 34.93 | 62.02 | 72.73 | sk-rejection parameter (`GAMMA`) |
-| ⌊log2\|C\|⌋ | 161 | 257 | 513 | challenge-space entropy |
-| B_sc | 191.30 | 476.40 | 780.01 | bound on ‖sc‖ |
-| d | 10 | 9 | 10 | compression parameter (`D`) |
-| B0 | 5858.47 | 18429.83 | 73426.13 | inner rejection radius |
-| B′ | 6046.76 | 18900.22 | 74202.04 | outer rejection radius (`B1`) |
-| B | 6049.79 | 18906.23 | 74206.14 | y-sampling radius (`B`) |
-| B″ | 7500.00 | 23000.00 | 80000.00 | verify radius (`B11`) |
-| B_SIS | 10435.93 | 31240.06 | 91607.91 | SIS radius used in security analysis |
-| M | 4.83 | 5.03 | 3.24 | expected signing repetitions |
-| claimed security | 128 | 256 | 512 | bits (spec Table 3: classical core-SVP 137/261/535 SIS, 153/256/524 with dim-for-free) |
+| n | 512 | 512 | 1024 | R、R_q 的次数 |
+| q | 130817 | 130817 | 260609 | 模数（素数，n/2 \| q-1 → 不完全 NTT） |
+| (k, ℓ) | (1, 2) | (2, 3) | (2, 3) | z2、z1 的维度 |
+| ρ(λ) | 32 | 32 | 64 | 种子字节数（`SEEDBYTES`） |
+| τ | 30 | 59 | 115 | 挑战 c 重量（系数均为 +1） |
+| p | 0.15 | 0.3125 | 0.20 | 三元秘密参数，Pr[s_i=±1]=p |
+| γ | 34.93 | 62.02 | 72.73 | 私钥拒绝参数（`GAMMA`） |
+| ⌊log2\|C\|⌋ | 161 | 257 | 513 | 挑战空间熵 |
+| B_sc | 191.30 | 476.40 | 780.01 | ‖sc‖ 的界 |
+| d | 10 | 9 | 10 | 压缩参数（`D`） |
+| B0 | 5858.47 | 18429.83 | 73426.13 | 内拒绝半径 |
+| B′ | 6046.76 | 18900.22 | 74202.04 | 外拒绝半径（`B1`） |
+| B | 6049.79 | 18906.23 | 74206.14 | y 采样半径（`B`） |
+| B″ | 7500.00 | 23000.00 | 80000.00 | 验证半径（`B11`） |
+| B_SIS | 10435.93 | 31240.06 | 91607.91 | 安全分析所用 SIS 半径 |
+| M | 4.83 | 5.03 | 3.24 | 预期签名重复次数 |
+| 声称的安全性 | 128 | 256 | 512 | 位（规范表 3：经典 core-SVP SIS 为 137/261/535，采用免费维度技巧时为 153/256/524） |
 
-Sizes (bytes), specification (Table 2, p. 13) vs the built reference library:
+大小（字节）：规范（表 2，第 13 页）与已构建参考库的对比：
 
-| instance | pk spec | pk impl | sk spec | sk impl | sig spec | sig impl | match |
+| 实例 | pk 规范 | pk 实现 | sk 规范 | sk 实现 | 签名规范 | 签名实现 | 一致 |
 |---|---|---|---|---|---|---|---|
-| DARTS128 | 1120 | 1120 | 1536 | 1536 | 1449 | 1449 | yes |
-| DARTS256 | 2208 | 2208 | 2880 | 2880 | 2489 | 2489 | yes |
-| DARTS512 | 4672 | 4672 | 6016 | 6016 | 5851 | 5851 | yes |
+| DARTS128 | 1120 | 1120 | 1536 | 1536 | 1449 | 1449 | 是 |
+| DARTS256 | 2208 | 2208 | 2880 | 2880 | 2489 | 2489 | 是 |
+| DARTS512 | 4672 | 4672 | 6016 | 6016 | 5851 | 5851 | 是 |
 
-## Pseudocode
+## 伪代码
 
-### KeyGen (spec Algorithm 6, p. 8)
+### KeyGen（规范算法 6，第 8 页）
 ```
  1  seed        <- {0,1}^rho(lambda)
  2  (seedA, seeds, K) <- Hgen(seed)
@@ -62,7 +56,7 @@ Sizes (bytes), specification (Table 2, p. 13) vs the built reference library:
 10  return pk = (A0, seedA),  sk = (pk, s, K)
 ```
 
-### Sign (spec Algorithm 7, p. 9)
+### Sign（规范算法 7，第 9 页）
 ```
  1  reconstruct A = (A0, A1, I_k) from pk
  2  mu      <- H1(pk, M)
@@ -81,7 +75,7 @@ Sizes (bytes), specification (Table 2, p. 13) vs the built reference library:
 17  return sigma = ( c, ez, x, rANS.Encode(h) )
 ```
 
-### Verify (spec Algorithm 8, p. 9)
+### Verify（规范算法 8，第 9 页）
 ```
  1  z1~ <- Decomp_d( rANS.Decode(x) ) + ez
  2  h~  <- rANS.Decode( Encode(h) )
@@ -93,7 +87,7 @@ Sizes (bytes), specification (Table 2, p. 13) vs the built reference library:
 12  return [ ||(z1~, z2~)||_2 < B'' ]        // B'' = B' + sqrt(n(k+l))/2 + sqrt(nk)*ceil(q/2^{d+1})  (Thm. 1)
 ```
 
-### Hashes / compression
+### 哈希 / 压缩
 ```
 Hgen, H1, H2 = SM3-XOF (absorb-once / absorb-twice, squeeze)   [symmetric.c]
   absorb  : derived_seed = pseudohash(512, input)              [symmetric.c:10,28,83]
@@ -106,7 +100,8 @@ NTT: (log2 n - 2)-level incomplete NTT, x^n+1 = prod (x^4 - zeta^{2 br(i)+1}),
      base case multiplied with Karatsuba (16 -> 9 mults).
 ```
 
-### Signature byte layout (implementation, `packing.c:145` / `packing.c:217`)
+### 签名字节布局（实现，`packing.c:145` /
+`packing.c:217`）
 ```
 sig = c[N/8 bits, 1 bit per coeff]           (POLY_C_PACKEDBYTES = 64/64/128)
    || LowBits(z1)  = ez, L polys, "BAT" packing (POLY_LOWBITS_PACKEDBYTES * L)
@@ -117,86 +112,24 @@ sig = c[N/8 bits, 1 bit per coeff]           (POLY_C_PACKEDBYTES = 64/64/128)
    || zero padding to CRYPTO_SIGNATUREBYTES
 ```
 
-## Implementation vs specification
+## 实现与规范对照
 
-**What was checked.** Built sources per `sign-08/Makefile` (`sign.c packing.c
-polyvec.c poly.c ntt.c reduce.c sampler.c encoding.c polyfix.c polymat.c fft.c
-fixpoint.c symmetric.c drng.c auxfunc.c`) in
-`Implementations/Reference_Implementation/DARTS{128,256,512}` (three copies of
-the same tree, parameter set fixed by `DARTS_MODE` in `config.h`). Mapped
-Alg. 6 → `sign.c:crypto_sign_keypair`, Alg. 7 → `sign.c:crypto_sign_signature`,
-Alg. 8 → `sign.c:crypto_sign_verify` (line ~285+), Alg. 1–3 → `polymat.c` /
-`poly.c` / `sampler.c`, Alg. 4–5 → `encoding.c`, packing → `packing.c` +
-`poly.c:626/746`. Parameters spot-checked in `params.h` for all three modes:
-`N`, `Q`, `K`, `L`, `TAU`, `D`, `GAMMA`, `P`, `B/B0/B1/B11`.
+**检查范围。** 按 `sign-08/Makefile` 构建的源码（`sign.c packing.c polyvec.c poly.c ntt.c reduce.c sampler.c encoding.c polyfix.c polymat.c fft.c fixpoint.c symmetric.c drng.c auxfunc.c`），位于 `Implementations/Reference_Implementation/DARTS{128,256,512}`（同一目录树的三个副本，参数集由 `config.h` 的 `DARTS_MODE` 固定）。对应关系：算法 6 → `sign.c:crypto_sign_keypair`，算法 7 → `sign.c:crypto_sign_signature`，算法 8 → `sign.c:crypto_sign_verify`（约第 285+ 行），算法 1–3 → `polymat.c` /
+`poly.c` /
+`sampler.c`，算法 4–5 → `encoding.c`，打包 → `packing.c` +
+`poly.c:626/746`。三种模式均在 `params.h` 抽查 `N`、`Q`、`K`、`L`、`TAU`、`D`、`GAMMA`、`P`、`B/B0/B1/B11`。
 
-**Agreements.**
-- All nine spec sizes (Table 2) reproduce exactly from `params.h` formulas and
-  match OBSERVED byte-for-byte: `pk = SEEDBYTES + K*POLY_Q_PACKEDBYTES`,
-  `sk = pk + SEEDBYTES + (K+L)*POLY_S_PACKEDBYTES`,
-  `sig = POLY_C_PACKEDBYTES + L*POLY_LOWBITS_PACKEDBYTES + 2 + ENCODE_MAXSIZE`.
-- `n, q, (k,ℓ), τ, d, B″` agree with Table 2 for all three sets.
-- Bimodal structure is present and correct: keygen actually inverts `s0` and
-  forms `A0 = -s0^{-1}(A1 s1 + e1 - ((q+1)/2)α)`; the secret-rejection test
-  `N(s) > γ²n` is implemented (`sign.c`, `squared_singular_value >= GAMMA*GAMMA*N`
-  via the FFT in `fft.c`).
-- Sign's three rejection predicates map 1:1 onto Alg. 7 step 12, with `b` bit 0
-  carrying the bimodal sign and bit 1 carrying `b'`, matching `expandY`'s
-  `(y, b, b')` output. The byte is derived from `seed ‖ ni` with the nonce `ni`
-  that the next call uses for its first mask polynomial (`polyfix.c:256,288-299`,
-  retry at `sign.c:169`), so after a rejection its bits are the sign bits of
-  coefficients 0–7 of the next `y1[0]` (sign-08-5). The hint-safety abort (step 9)
-  is present.
-- Transcript binding matches between signer and verifier: both absorb
-  `pk ‖ M` for `mu` (the signer passes `sk`, whose first `CRYPTO_PUBLICKEYBYTES`
-  bytes are `pk`), then `c = poly_challenge(pack(w1), mu)`. The verifier
-  compares the recomputed `c1` against the transmitted `c` coefficient-wise,
-  so the transmitted weight-τ structure needs no separate check.
-- `unpack_sig` **does** reject non-zero trailing padding (`packing.c:252-256`)
-  and re-derives the two length fields with an explicit total-length bound —
-  i.e. the *outer* signature framing is canonical, unlike the sibling findings
-  recorded for sign-01 / sign-07. `crypto_sign_verify` also rejects
-  `siglen != CRYPTO_SIGNATUREBYTES`. The rANS decoders validate initial state,
-  symbol range, final state and consumed length (`encoding.c:159-190`,
-  `encoding.c:260-288`).
+**一致项。**
+- 规范九项大小（表 2）均由 `params.h` 公式精确复现，并逐字节符合实测：`pk = SEEDBYTES + K*POLY_Q_PACKEDBYTES`、`sk = pk + SEEDBYTES + (K+L)*POLY_S_PACKEDBYTES`、`sig = POLY_C_PACKEDBYTES + L*POLY_LOWBITS_PACKEDBYTES + 2 + ENCODE_MAXSIZE`。
+- 三个参数集的 `n, q, (k,ℓ), τ, d, B″` 均符合表 2。
+- 双峰结构存在且正确：密钥生成实际求逆 `s0`，并构造 `A0 = -s0^{-1}(A1 s1 + e1 - ((q+1)/2)α)`；已实现秘密拒绝测试 `N(s) > γ²n`（`sign.c`，通过 `fft.c` 的 FFT 计算 `squared_singular_value >= GAMMA*GAMMA*N`）。
+- Sign 的三个拒绝谓词与算法 7 步骤 12 按 1:1 对应，`b` 的第 0 位携带双峰符号，第 1 位携带 `b'`，符合 `expandY` 输出 `(y, b, b')`。该字节由 `seed ‖ ni` 派生，其中 nonce `ni` 被下一次调用用于首个掩码多项式（`polyfix.c:256,288-299`，重试位于 `sign.c:169`），故拒绝后其位就是下一个 `y1[0]` 的系数 0–7 的符号位（sign-08-5）。提示安全中止（步骤 9）存在。
+- 签名与验证的转录绑定一致：双方均为 `mu` 吸收 `pk ‖ M`（签名者传入 `sk`，其前 `CRYPTO_PUBLICKEYBYTES` 字节为 `pk`），随后计算 `c = poly_challenge(pack(w1), mu)`。验证者逐系数比较重算 `c1` 与传入 `c`，故无需单独检查传入挑战的重量 τ 结构。
+- `unpack_sig` **确实**拒绝非零尾随填充（`packing.c:252-256`），并重新推导两个长度字段、显式检查总长度上界；即*外层*签名封装具规范唯一性，不同于 sign-01 / sign-07 已记录的同族问题。`crypto_sign_verify` 还拒绝 `siglen != CRYPTO_SIGNATUREBYTES`。rANS 解码器验证初始状态、符号范围、最终状态及消耗长度（`encoding.c:159-190`、`encoding.c:260-288`）。
 
-**Discrepancy (a) — real deviation: non-canonical `ez` / LowBits encoding
-(DARTS128 and DARTS256; SUF/malleability).**
-`poly_pack_lowbits` (`poly.c:626`) packs each group of 8 coefficients as
-24 (or 32) bits of `x2` plus a **base-17 digit string** `base17_val =
-Σ x1[j]·17^(7-j)` written into a **33-bit** field. Valid values are
-`< 17^8 = 6 975 757 441`, but the field holds `< 2^33 = 8 589 934 592`, leaving
-`1 614 177 151` unused codepoints per block. `poly_unpack_lowbits`
-(`poly.c:768` reads the 33 bits, `poly.c:784` peels digits with
-`% 17` / `/= 17`) performs **no range check**, and the discarded final quotient
-makes `v` and `v + 17^8` decode to *identical* `x1[0..7]`, hence identical
-coefficients. Consequently, for any valid signature, any 57-bit (resp. 65-bit)
-block whose `base17_val < 2^33 - 17^8` can be replaced by
-`base17_val + 17^8`, producing a **different byte string that decodes to the
-same `z1`**, reproduces the same `w1~` and `c`, and is accepted by
-`crypto_sign_verify`. A signature contains `L·n/8` = 128 (128-bit set), 192
-(256-bit set) such blocks and the condition holds for roughly a quarter of blocks,
-so essentially every signature is malleable. This breaks the SUF-CMA property
-that spec §3.3.3 explicitly adds. DARTS512 is **not** affected: its LowBits
-packing is a plain `r[i] = coeff + 128` byte map (`poly.c:726-731`), a
-bijection. Recorded as sign-08-6; `sign-08/security_findings.md` lists
-`signature-encoding-malleability` as `not_found`, but that harness only tried
-random bit mutations, truncation and extension, which cannot hit this
-structured transformation. There is no `sign-08/review-o48.md`.
+**差异 (a)：真实偏离，`ez` / LowBits 编码不具规范唯一性（DARTS128、DARTS256；SUF/可塑性）。** `poly_pack_lowbits`（`poly.c:626`）将每组 8 个系数打包为 24（或 32）位 `x2` 加一个 **17 进制数字串** `base17_val = Σ x1[j]·17^(7-j)`，后者写入 **33 位**字段。有效值 `< 17^8 = 6 975 757 441`，字段却容纳 `< 2^33 = 8 589 934 592`，每块留下 `1 614 177 151` 个未使用码点。`poly_unpack_lowbits`（`poly.c:768` 读取 33 位，`poly.c:784` 用 `% 17` /
+`/= 17` 提取数字）**没有范围检查**，丢弃的最终商使 `v` 与 `v + 17^8` 解码为*相同*的 `x1[0..7]`，从而系数相同。因此，对任何有效签名，满足 `base17_val < 2^33 - 17^8` 的任意 57 位（或 65 位）块都可替换为 `base17_val + 17^8`，得到**不同字节串，却解码出相同 `z1`**，复现相同 `w1~`、`c`，并被 `crypto_sign_verify` 接受。每个签名包含 `L·n/8` = 128（128 位参数集）、192（256 位参数集）个此类块，约四分之一满足条件，故几乎所有签名均可塑。这破坏规范 §3.3.3 明确新增的 SUF-CMA 属性。DARTS512 **不受**影响：其 LowBits 打包是普通字节映射 `r[i] = coeff + 128`（`poly.c:726-731`），为双射。已记录为 sign-08-6；`sign-08/security_findings.md` 将 `signature-encoding-malleability` 列为 `not_found`，但该框架仅尝试随机位变异、截断与扩展，无法命中这种结构化转换。没有 `sign-08/review-o48.md`。
 
-**Discrepancy (b) — numeric mismatches between Table 2 and `params.h`
-(cosmetic-to-minor).** DARTS256: `GAMMA 62.08` vs spec `62.02`;
-`B0 18429.40` vs spec `18429.83`; `B 18906.24` vs spec `18906.23`.
-DARTS512: `B0 73426.15` vs spec `73426.13`. The `B0` gap at the 256-bit set
-(0.43) is larger than rounding and slightly changes the rejection region and
-therefore the output distribution relative to the analysed `M_reject`; the
-others are last-digit rounding. Classified as a spec/implementation
-transcription inconsistency, not a security break by itself.
+**差异 (b)：表 2 与 `params.h` 的数值不一致（从表面到轻微影响）。** DARTS256：`GAMMA 62.08` 对规范 `62.02`；`B0 18429.40` 对规范 `18429.83`；`B 18906.24` 对规范 `18906.23`。DARTS512：`B0 73426.15` 对规范 `73426.13`。256 位参数集的 `B0` 差距（0.43）大于舍入误差，略微改变拒绝区域，从而使输出分布偏离所分析的 `M_reject`；其余是末位舍入。归类为规范/实现转录不一致，本身不构成安全性破坏。
 
-**Not verified (time-boxed).** `expandY`'s hyperball sampler
-(`sampler.c`/`polyfix.c`/`fixpoint.c`) was not checked against the
-uniformity/precision requirements of refs [21],[8]; the rANS frequency tables
-in `precomputations_rANS` were not checked against the claimed symbol
-distributions; the incomplete-NTT constants (`ROOT_OF_UNITY 667 / 1092`) and
-the `N(s)` FFT evaluation were not independently recomputed. No estimator
-re-run for Table 3.
+**未验证（限定时间内）。** 未对照参考文献 [21]、[8] 的均匀性/精度要求检查 `expandY` 超球体采样器（`sampler.c`/`polyfix.c`/`fixpoint.c`）；未对照声称的符号分布检查 `precomputations_rANS` 中的 rANS 频率表；未独立重算不完全 NTT 常量（`ROOT_OF_UNITY 667 / 1092`）及 `N(s)` FFT 计算。未为表 3 重跑估算器。

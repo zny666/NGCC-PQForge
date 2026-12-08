@@ -1,35 +1,39 @@
-Yes: generating the ephemeral key in every session, as Fig. 3 specifies, moves each composite public key from the long-term key into the messages and adds one EKeyGen to each party's session, at all three parameter sets.
+# kex-02 修复成本评估
 
-Impact: protocol messages +106.5% at AFS-KEX-C256 (count); each party's session steps +26% to +33% at AFS-KEX-C256 and AFS-KEX-C512 (estimate)
-Scope: Sub-algorithm (large), specification and code
-Assessed: 2026-11-23
+[English](<fixing_cost-en.md>)
 
-## Attacks considered
+是：按照图 3 在每次会话生成临时密钥，会在全部三个参数集中将每个复合公钥从长期密钥移入消息，并为双方各增加一次会话内 EKeyGen。
 
-- kex-02-1: The ephemeral key is generated once as long-term state (Implementation, Confirmed)
+影响：AFS-KEX-C256 的协议消息 +106.5%（计数）；AFS-KEX-C256 和 AFS-KEX-C512 中每方的会话步骤 +26% 至 +33%（估计）
+范围：子算法（大），规范和代码
+评估日期：2026-11-23
 
-## Remediation
+## 考虑的攻击
 
-- **kex-02-1.** The root cause is that `kex_init_self` draws `seed_e`, runs `EKeyGen` and stores `cpk` and `csk` in the long-term public and secret keys, so every session under one key reuses one ephemeral key. The costed repair is the protocol of Fig. 3 (physical p. 10): each party draws its seed and runs `EKeyGen` in its own first pass, sends `cpk` in that pass, keeps `csk` in the session state, and erases it afterwards. No cheaper repair removes the root cause, because the peer cannot hold a fresh `cpk` before the session, so it has to be sent. The four passes of the interface carry Fig. 3 as it is: `cpk_A`; `(cpk_B, ct_A)`; `(ct_B, c_seed^A)`; `c_seed^B`. The report records no proposed fix. Scope: Sub-algorithm, specification and code. The protocol wrapper `KEX_AlgorithmInstance.c` is rewritten (long-term key format, session state, the order of encapsulation and all four messages); the BW-KEM code is not touched. Fig. 3 stays, but the NGCC-interface paragraph of §4 (physical p. 26), which assumes that `cpk` is obtained before the handshake, and Table 6 with the text that describes it (physical p. 27) change. Impact: the messages of one session total `2|pk| + 2|ct| + 2λ/8` = 3,136, 6,080 and 12,288 bytes, against 1,568, 2,944 and 6,016 in Table 6: +100%, +106.5% and +104.3% (count). Each party's session work gains one `EKeyGen`: +22% to +33% at C128 and +26% to +33% at C256 and C512, by the count of polynomial operations (estimate). The long-term public key halves (1,568 to 784 bytes at C128) and key generation loses the same `EKeyGen`; these savings are not offset against the increases.
+- kex-02-1：临时密钥只生成一次并作为长期状态保存（实现问题，已确认）
 
-  Two other baselines give no increase and are recorded here. Table 4 Panel A (physical p. 19) already states 3,136, 6,080 and 12,288 bytes for pMAKE-BW as drawn in Fig. 3, so the repaired messages equal that table. Table 5 (physical p. 27) times one complete exchange including `kex_init`, and that total does not change, because the `EKeyGen` only moves from `kex_init` into a pass. The answer rests on Table 6 and on the per-session steps, which is what a party pays when a long-term key serves more than one session.
+## 修复
 
-  Not checked: the AVX2 trees, where §4 says the protocol layer is kept identical, and the Cortex-M4 tree; the session-state size after the repair; identity strings, which Table 4 also omits (the interface names the peer by the static public key that it passes as an argument).
+- **kex-02-1.** 根因是 `kex_init_self` 抽取 `seed_e`、运行 `EKeyGen`，并将 `cpk` 和 `csk` 存入长期公钥和私钥，导致同一密钥下的全部会话复用一个临时密钥。此处估算的修复采用图 3（物理页 10）的协议：每方在自己的首轮抽取种子并运行 `EKeyGen`，在该轮发送 `cpk`，把 `csk` 保存在会话状态中并在之后擦除。更低成本的修复无法消除根因，因为对端在会话前不可能持有新生成的 `cpk`，所以必须发送它。接口四轮原样承载图 3：`cpk_A`；`(cpk_B, ct_A)`；`(ct_B, c_seed^A)`；`c_seed^B`。报告未记录修复提议。范围：子算法、规范和代码。需重写协议包装层 `KEX_AlgorithmInstance.c`（长期密钥格式、会话状态、封装顺序及全部四条消息），不修改 BW-KEM 代码。图 3 保留，但 §4（物理页 26）中假定握手前取得 `cpk` 的 NGCC 接口段落，以及表 6 和说明文字（物理页 27）需修改。影响：一次会话消息总量 `2|pk| + 2|ct| + 2λ/8` = 3,136、6,080 和 12,288 字节，对比表 6 的 1,568、2,944 和 6,016，分别为 +100%、+106.5% 和 +104.3%（计数）。每方会话工作增加一次 `EKeyGen`：按多项式操作计数，C128 为 +22% 至 +33%，C256 和 C512 为 +26% 至 +33%（估计）。长期公钥减半（C128 从 1,568 降至 784 字节），密钥生成减少同一次 `EKeyGen`；这些节省未与增量相抵。
 
-## Evidence
+  另有两个基线没有增量，在此记录。表 4 的 A 部分（物理页 19）已为图 3 的 pMAKE-BW 列出 3,136、6,080 和 12,288 字节，因此修复后的消息与该表相同。表 5（物理页 27）计时的是含 `kex_init` 的完整交换；`EKeyGen` 仅从 `kex_init` 移入某轮，总量不变。本结论依据表 6 和每次会话步骤，反映长期密钥用于多次会话时每方支付的成本。
 
-- Baseline sizes, Table 6 (physical p. 27): public key 1,568 / 3,136 / 6,272; passes 768 + 784 + 16 = 1,568, 1,440 + 1,472 + 32 = 2,944, 2,944 + 3,008 + 64 = 6,016. Table 1 (physical p. 17): `|pk|` 784 / 1,568 / 3,136, `|ct|` 768 / 1,440 / 2,944, λ/8 = 16 / 32 / 64, k = 2 / 4 / 4.
-- Control: Table 6 is `2|pk|` for the public key and `2|ct| + 2λ/8` for the messages: 2·768 + 32 = 1,568, 2·1,440 + 64 = 2,944, 2·2,944 + 128 = 6,016. The source returns the same (`AFS_KEX_C128/KEX_AlgorithmInstance.c:48`, `:53`).
-- Repaired messages: `2|pk| + 2|ct| + 2λ/8` = 2·784 + 2·768 + 32 = 3,136; 2·1,568 + 2·1,440 + 64 = 6,080; 2·3,136 + 2·2,944 + 128 = 12,288. These equal the pMAKE-BW column of Table 4 Panel A. Ratios to Table 6: 3,136/1,568 = 2.000, 6,080/2,944 = 2.065, 12,288/6,016 = 2.043. At C128 the four passes become 784, 1,552, 784 and 16 bytes (Table 6: 768, 784, 16, 0).
-- Source of the defect: `AFS_KEX_C128/KEX_AlgorithmInstance.c:69–74` (seed and `indcpa_keypair_ekeygen` inside `kex_init_self`), `:98–103` (`cpk`, `csk` and the seed written to the long-term keys and state). The file is identical in the C256 and C512 trees.
-- Work of one party in one session, submitted code: one `Encaps` (`indcpa_enc`), one `Decaps` (`indcpa_dec` and a re-encryption, `kem.c:155–162`) and one `EKeyGen` to check the peer (`KEX_AlgorithmInstance.c:154`, `:217`, `:240` for the initiator). The repair adds one `EKeyGen` (`indcpa.c:243–275`: one matrix expansion, 2k noise polynomials, 2k NTTs, k² products). A party's passes and derivation are counted together, because the repair also moves work between passes when the order of encapsulation changes.
+  未检查：AVX2 树（§4 称协议层保持相同）和 Cortex-M4 树；修复后的会话状态大小；身份字符串，表 4 也未计入它们（接口以作为参数传入的静态公钥标识对端）。
 
-  | per party and session | submitted | repaired | k = 2 | k = 4 |
+## 证据
+
+- 基线大小，表 6（物理页 27）：公钥 1,568 / 3,136 / 6,272；各轮总量 768 + 784 + 16 = 1,568、1,440 + 1,472 + 32 = 2,944、2,944 + 3,008 + 64 = 6,016。表 1（物理页 17）：`|pk|` 784 / 1,568 / 3,136，`|ct|` 768 / 1,440 / 2,944，λ/8 = 16 / 32 / 64，k = 2 / 4 / 4。
+- 对照：表 6 的公钥为 `2|pk|`，消息为 `2|ct| + 2λ/8`：2·768 + 32 = 1,568、2·1,440 + 64 = 2,944、2·2,944 + 128 = 6,016。源码返回相同值（`AFS_KEX_C128/KEX_AlgorithmInstance.c:48`、`:53`）。
+- 修复后消息：`2|pk| + 2|ct| + 2λ/8` = 2·784 + 2·768 + 32 = 3,136；2·1,568 + 2·1,440 + 64 = 6,080；2·3,136 + 2·2,944 + 128 = 12,288。它们等于表 4 A 部分的 pMAKE-BW 列。相对表 6 的比例：3,136/1,568 = 2.000、6,080/2,944 = 2.065、12,288/6,016 = 2.043。C128 四轮变为 784、1,552、784 和 16 字节（表 6：768、784、16、0）。
+- 缺陷来源：`AFS_KEX_C128/KEX_AlgorithmInstance.c:69–74`（`kex_init_self` 内的种子和 `indcpa_keypair_ekeygen`）、`:98–103`（把 `cpk`、`csk` 和种子写入长期密钥及状态）。该文件在 C256 和 C512 树中相同。
+- 提交代码中每方每次会话的工作：一次 `Encaps`（`indcpa_enc`）、一次 `Decaps`（`indcpa_dec` 和重加密，`kem.c:155–162`），以及用于检查对端的一次 `EKeyGen`（发起方对应 `KEX_AlgorithmInstance.c:154`、`:217`、`:240`）。修复增加一次 `EKeyGen`（`indcpa.c:243–275`：一次矩阵展开、2k 个噪声多项式、2k 次 NTT、k² 次乘积）。由于封装顺序变化也会在轮次间移动工作量，双方各自的交互轮和派生步骤合并计数。
+
+  | 每方每次会话 | 提交实现 | 修复后 | k = 2 | k = 4 |
   |---|---|---|---|---|
-  | uniform polynomials expanded | 3k² | 4k² | +33.3% | +33.3% |
-  | noise polynomials sampled | 6k + 2 | 8k + 2 | +28.6% | +30.8% |
-  | polynomial products | 3k² + 3k | 4k² + 3k | +22.2% | +26.7% |
-  | forward and inverse NTTs | 7k + 3 | 9k + 3 | +23.5% | +25.8% |
+  | 展开的均匀多项式 | 3k² | 4k² | +33.3% | +33.3% |
+  | 采样的噪声多项式 | 6k + 2 | 8k + 2 | +28.6% | +30.8% |
+  | 多项式乘积 | 3k² + 3k | 4k² + 3k | +22.2% | +26.7% |
+  | 正向和逆向 NTT | 7k + 3 | 9k + 3 | +23.5% | +25.8% |
 
-  The counts are read from `indcpa_enc` (`indcpa.c:293–332`), `indcpa_dec` (`:347–365`) and `indcpa_keypair_ekeygen` in the C128 tree; the C256 and C512 routines have the same shape. The FO hashes (`kem.c:93`, `:159`, `:167`), the session PRF and the Barnes–Wall codec do not change and are not in the table, so a party's steps as a whole rise somewhat less than the table shows. Nothing was measured.
-- Specification claim that the submitted code departs from: fresh ephemeral KEM key material for each session, erased after use (physical pp. 7 and 23).
+  计数来自 C128 树的 `indcpa_enc`（`indcpa.c:293–332`）、`indcpa_dec`（`:347–365`）和 `indcpa_keypair_ekeygen`；C256 和 C512 例程结构相同。FO 哈希（`kem.c:93`、`:159`、`:167`）、会话 PRF 和 Barnes–Wall 编解码器不变，未列入表中，所以每方整体步骤的增幅略低于表中数值。未进行测量。
+- 提交代码偏离的规范要求：每次会话生成新鲜的临时 KEM 密钥材料，用后擦除（物理页 7 和 23）。

@@ -1,50 +1,40 @@
-# hash-20 Mozi — algorithm summary
+# hash-20 Mozi — 算法概述
 
-Sponge hash family over a 2048-bit permutation organised as a 4 x 4 array of
-128-bit lanes (`I[x][y][z]`). Each round applies a 4-bit S-box across `x`, an
-MDS MixColumn over GF(2^4) along `y`, a per-`y` rotation of the 128-bit lanes
-(ShiftRow), and a one-byte round constant. Two modes: **Mozi-384/512 (+ both
-XOFs)** use a plain sponge with 20 rounds; **Mozi-768/1024** use a feed-forward
-sponge (F-Sponge) with 24 rounds, a capacity domain-separation bit on the last
-block, and an output taken from the capacity end. The mode layer is the same
-construction (and the same C skeleton) as hash-18 Megascon; only the
-permutation differs.
+[English](pseudocode-en.md)
 
-Specification: `hash-20-spec.pdf` (34 pages, English), Sect. 2.2–2.4,
-Algorithms 1–4, Tables 1–3, 5.
+该海绵哈希族基于 2048 位置换，组织为 4 x 4 的 128 位通道数组（`I[x][y][z]`）。每轮沿 `x` 施加 4 位 S 盒，沿 `y` 执行 GF(2^4) 上的 MDS MixColumn，按 `y` 旋转 128 位通道（ShiftRow），并加入单字节轮常量。两种模式：**Mozi-384/512（以及两个 XOF）**使用 20 轮普通海绵；**Mozi-768/1024** 使用 24 轮前馈海绵（F-Sponge），在最后一块设置容量域分离位，并从容量末端取输出。模式层与 hash-18 Megascon 使用相同构造（和相同 C 框架），仅置换不同。
 
-## Parameters
+规范：`hash-20-spec.pdf`（34 页，英文），第 2.2–2.4 节、算法 1–4、表 1–3、5。
 
-| parameter | -384 | -512 | -768 | -1024 | -384-XOF | -512-XOF | meaning |
+## 参数
+
+| 参数 | -384 | -512 | -768 | -1024 | -384-XOF | -512-XOF | 含义 |
 |---|---|---|---|---|---|---|---|
-| mode | SPONGE | SPONGE | F-SPONGE | F-SPONGE | SPONGE | SPONGE | Table 1 |
-| state | 2048 | 2048 | 2048 | 2048 | 2048 | 2048 | 4 x 4 lanes of 128 bits |
-| rate r | 1280 | 1024 | 1216 | 960 | 1280 | 1024 | bits (160/128/152/120 bytes) |
-| capacity c | 768 | 1024 | 832 | 1088 | 768 | 1024 | bits |
-| rounds | 20 (a) | 20 (a) | 24 (b) | 24 (b) | 20 (a) | 20 (a) | Table 1 |
-| digest h | 384 | 512 | 768 | 1024 | 0 (arbitrary ℓ) | 0 (arbitrary ℓ) | Table 1 |
-| output taken from | MSB (rate) | MSB (rate) | LSB (capacity) | LSB (capacity) | MSB (rate) | MSB (rate) | Alg. 1 / Alg. 2 |
-| claimed collision | 192 | 256 | 384 | 512 | min(384, ℓ/2) | min(512, ℓ/2) | Table 5 |
-| claimed preimage | 384 | 512 | 768 | 1024 | min(384, ℓ) | min(512, ℓ) | Table 5 |
-| claimed 2nd preimage | 384 | 512 | 768 | 1024 | min(384, ℓ) | min(512, ℓ) | Table 5 |
+| 模式 | SPONGE | SPONGE | F-SPONGE | F-SPONGE | SPONGE | SPONGE | 表 1 |
+| 状态 | 2048 | 2048 | 2048 | 2048 | 2048 | 2048 | 4 x 4 个 128 位通道 |
+| 速率 r | 1280 | 1024 | 1216 | 960 | 1280 | 1024 | 位（160/128/152/120 字节） |
+| 容量 c | 768 | 1024 | 832 | 1088 | 768 | 1024 | 位 |
+| 轮数 | 20 (a) | 20 (a) | 24 (b) | 24 (b) | 20 (a) | 20 (a) | 表 1 |
+| 摘要 h | 384 | 512 | 768 | 1024 | 0（任意 ℓ） | 0（任意 ℓ） | 表 1 |
+| 输出来源 | MSB（速率部分） | MSB（速率部分） | LSB（容量部分） | LSB（容量部分） | MSB（速率部分） | MSB（速率部分） | 算法 1 / 算法 2 |
+| 声称的碰撞强度 | 192 | 256 | 384 | 512 | min(384, ℓ/2) | min(512, ℓ/2) | 表 5 |
+| 声称的原像强度 | 384 | 512 | 768 | 1024 | min(384, ℓ) | min(512, ℓ) | 表 5 |
+| 声称的第二原像强度 | 384 | 512 | 768 | 1024 | min(384, ℓ) | min(512, ℓ) | 表 5 |
 
-Digest length, specification vs the built reference libraries
-(`OBSERVED/hash-20.txt`). The six XOF libraries are two source directories
-built three times each, with the output length supplied through
-`-DNGCC_DIGEST_BITS` (the shipped header only names the 2048-bit variant):
+摘要长度：规范与构建后的参考库对比（`OBSERVED/hash-20.txt`）。六个 XOF 库来自两个源代码目录，每个构建三次，通过 `-DNGCC_DIGEST_BITS` 提供输出长度（随附头文件仅命名了 2048 位变体）：
 
-| instance | source dir | h/ℓ spec | digest_bits impl | digest_bytes impl | match |
+| 实例 | 源代码目录 | 规范 h/ℓ | 实现 digest_bits | 实现 digest_bytes | 是否一致 |
 |---|---|---|---|---|---|
-| MOZI-384 | MOZI-384 | 384 | 384 | 48 | yes |
-| MOZI-512 | MOZI-512 | 512 | 512 | 64 | yes |
-| MOZI-768 | MOZI-768 | 768 | 768 | 96 | yes |
-| MOZI-1024 | MOZI-1024 | 1024 | 1024 | 128 | yes |
-| MOZI-384-XOF-256/1024/2048 | MOZI-384-XOF | arbitrary ℓ | 256 / 1024 / 2048 | 32 / 128 / 256 | yes |
-| MOZI-512-XOF-256/1024/2048 | MOZI-512-XOF | arbitrary ℓ | 256 / 1024 / 2048 | 32 / 128 / 256 | yes |
+| MOZI-384 | MOZI-384 | 384 | 384 | 48 | 是 |
+| MOZI-512 | MOZI-512 | 512 | 512 | 64 | 是 |
+| MOZI-768 | MOZI-768 | 768 | 768 | 96 | 是 |
+| MOZI-1024 | MOZI-1024 | 1024 | 1024 | 128 | 是 |
+| MOZI-384-XOF-256/1024/2048 | MOZI-384-XOF | 任意 ℓ | 256 / 1024 / 2048 | 32 / 128 / 256 | 是 |
+| MOZI-512-XOF-256/1024/2048 | MOZI-512-XOF | 任意 ℓ | 256 / 1024 / 2048 | 32 / 128 / 256 | 是 |
 
-## Pseudocode
+## 伪代码
 
-### Permutation `p_a` (spec Algorithm 3), state `A[x][y]`, 4x4 lanes of 128 bits
+### 置换 `p_a`（规范算法 3），状态 `A[x][y]`，4x4 个 128 位通道
 ```
 for i = 0 .. rounds-1:
   S-box (4-bit, across x, for each y; spec Alg. 3 lines 4-7 — note the
@@ -65,7 +55,7 @@ for i = 0 .. rounds-1:
 A = D
 ```
 
-### `SPONGE_{h,r,a}(M, ℓ)` — Mozi-384 / -512 / both XOFs (spec Algorithm 1)
+### `SPONGE_{h,r,a}(M, ℓ)` — Mozi-384 / -512 / 两个 XOF（规范算法 1）
 ```
 I <- 0^2048                                  # all-zero IV, no h- or r-dependent constant
 M_1..M_s <- M ‖ 1 ‖ 0*                       # pad to a multiple of r; always adds >= 1 bit
@@ -74,10 +64,9 @@ Z <- MSB_r(I)
 for i = 1..floor(ℓ/r):  I <- p_a(I) ;  Z <- Z ‖ MSB_r(I)
 return MSB_ℓ(Z)
 ```
-Variable digest lengths are handled only by the squeeze-block count and the
-final truncation; **`h` never enters the computation**.
+可变摘要长度仅通过挤出块数与最终截断处理；**`h` 从不参与计算**。
 
-### `F-SPONGE_{h,r,b}(M)` — Mozi-768 / -1024 (spec Algorithm 2)
+### `F-SPONGE_{h,r,b}(M)` — Mozi-768 / -1024（规范算法 2）
 ```
 I <- 0^2048
 M_1..M_s <- M ‖ 1 ‖ 0*
@@ -88,128 +77,57 @@ for i = 1..s:
 return LSB_h(I)
 ```
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: all ten `src/MOZI-*/CryptHash_AlgorithmInstance.c` (each self-contained;
-the permutation source is duplicated verbatim in every one).
+已检查：全部十个 `src/MOZI-*/CryptHash_AlgorithmInstance.c`（各自独立完整；每个文件中的置换源代码均逐字相同）。
 
-Verified agreements:
+已验证的一致项：
 
-- **Permutation:** the four S-box lines in `permutation()` are literally spec
-  Algorithm 3 lines 4-7, and I checked the resulting 4-bit map against spec
-  Table 2 (`SB = [0,8,6,13,5,15,7,12,4,14,2,3,9,1,11,10]`) on several inputs —
-  it matches with `A[0]` as the most significant bit. (Unlike hash-19 MoFang,
-  Mozi's algebraic S-box definition and its lookup table agree.)
-- **MixColumn:** `bitSliceMDS()` performs exactly the 12 steps of spec
-  Algorithm 4 in the same order, and `MUL()` is the spec's `MUL` LFSR. (b) MUL
-  maps (x0..x3) to (x3, x0⊕x3, x1, x2), the transpose of the Sect. 2.4.2 α
-  matrix (x1, x2, x3, x0⊕x1); with α no KAT is reproduced. Both have branch
-  number 5.
-- **ShiftRow:** `rhoY[4][4]` matches spec Table 3 entry for entry
-  (`{0,14,20,22} {0,13,68,91} {0,27,42,106} {0,32,48,80}`), selected by
-  `i mod 4`, and the 128-bit code path implements a rotate **right** by
-  `rho` over the (high:low) = (`[1]`:`[0]`) word pair, as spec Eq. (4) requires,
-  including the `= 64` and `> 64` cases.
-- **AddConstant:** `D[3][3][0] ^= RCON[r]` XORs the one-byte constant into the
-  least significant byte of lane `D[3,3]` — exactly Sect. 2.4.4 — and
-  `RCON[0..23]` matches the spec's pi-digit table.
-- **Rounds:** 20 for the sponge instances, 24 for the F-sponge instances,
-  matching both Sect. 2.1 (`a = 20, b = 24`) and Table 1. **No reduction.**
-  (Note: the sibling Megascon spec has a stale `a=20/b=24` in Sect. 2.1 that
-  contradicts its Table 1; Mozi is internally consistent here.)
-- **Rates:** 160 / 128 / 152 / 120 bytes = 1280 / 1024 / 1216 / 960 bits and
-  160 / 128 for the XOFs — all match Table 1, as do the implied capacities.
-- **Padding:** `0x80` after the last message bit then zeros, with
-  `((L + r) / r) * r` rounding so a padding block is always added even for
-  `L ≡ 0 (mod r)` — `M ‖ 1 ‖ 0*` of Algorithms 1 and 2.
-- **State indexing:** the byte→lane mapping `state[(4x+y)*16 + k]` matches the
-  spec's `i = (4x+y)·128 + z` lane order.
-- **F-Sponge:** the `forward` snapshot of `state[rate..255]` XORed back after
-  the permutation is `(0^r ‖ LSB_c(I)) ⊕ p_b(I)`, and `output[i] =
-  state[256-hash+i]` is `LSB_h(I)` — both as in Algorithm 2.
-- **Squeeze:** `ceil(ℓ/r)` rate blocks with a permutation between them produces
-  the same `MSB_ℓ` as Algorithm 1's `1 + floor(ℓ/r)` blocks; the final partial
-  byte is masked.
+- **置换：** `permutation()` 中的四行 S 盒代码与规范算法 3 第 4-7 行逐字相同；我在若干输入上将得到的 4 位映射与规范表 2（`SB = [0,8,6,13,5,15,7,12,4,14,2,3,9,1,11,10]`）比对，以 `A[0]` 为最高有效位时一致。（不同于 hash-19 MoFang，Mozi 的代数 S 盒定义与查找表一致。）
+- **MixColumn：** `bitSliceMDS()` 严格按相同顺序执行规范算法 4 的 12 步，`MUL()` 为规范的 `MUL` LFSR。(b) MUL 将 (x0..x3) 映射为 (x3, x0⊕x3, x1, x2)，是第 2.4.2 节 α 矩阵 (x1, x2, x3, x0⊕x1) 的转置；采用 α 无法复现任何 KAT。两者分支数均为 5。
+- **ShiftRow：** `rhoY[4][4]` 与规范表 3 逐项一致（`{0,14,20,22} {0,13,68,91} {0,27,42,106} {0,32,48,80}`），按 `i mod 4` 选择；128 位代码路径对 (高:低) = (`[1]`:`[0]`) 字对向**右**旋转 `rho` 位，符合规范式 (4)，包括 `= 64` 和 `> 64` 情形。
+- **AddConstant：** `D[3][3][0] ^= RCON[r]` 将单字节常量异或至通道 `D[3,3]` 的最低有效字节，完全对应第 2.4.4 节；`RCON[0..23]` 符合规范的 pi 数位表。
+- **轮数：** 海绵实例 20 轮，F-sponge 实例 24 轮，同时符合第 2.1 节（`a = 20, b = 24`）与表 1。**没有减轮。**（注意：同系列 Megascon 规范第 2.1 节过时的 `a=20/b=24` 与其表 1 矛盾；Mozi 在此内部一致。）
+- **速率：** 160 / 128 / 152 / 120 字节 = 1280 / 1024 / 1216 / 960 位，XOF 为 160 / 128；全部符合表 1，隐含容量也一致。
+- **填充：** 最后一个消息位后放置 `0x80` 再补零，通过 `((L + r) / r) * r` 取整，因此即使 `L ≡ 0 (mod r)` 也始终添加填充块，对应算法 1 和 2 的 `M ‖ 1 ‖ 0*`。
+- **状态索引：** 字节到通道的映射 `state[(4x+y)*16 + k]` 符合规范的 `i = (4x+y)·128 + z` 通道顺序。
+- **F-Sponge：** 置换后异或回 `state[rate..255]` 的 `forward` 快照对应 `(0^r ‖ LSB_c(I)) ⊕ p_b(I)`，`output[i] =
+  state[256-hash+i]` 对应 `LSB_h(I)`，两者均符合算法 2。
+- **挤出：** `ceil(ℓ/r)` 个速率块在块间执行置换，与算法 1 的 `1 + floor(ℓ/r)` 块生成相同的 `MSB_ℓ`；最后一个不完整字节经过掩码处理。
 
-### Discrepancy 1 — **(a) real weakness: no domain separation at all between instances or output lengths**
+### 差异 1 — **(a) 实际弱点：实例或输出长度之间完全没有域分离**
 
-Algorithm 1 uses an all-zero IV, `10*` padding, and never absorbs `h`, `r` or an
-instance identifier. Two consequences, both verified by compiling the
-unmodified reference sources in a scratch directory:
+算法 1 使用全零 IV、`10*` 填充，从不吸收 `h`、`r` 或实例标识符。这带来两个结果，均通过在临时目录编译未修改参考源代码验证：
 
-1. **The fixed-length hash is a prefix of the XOF at the same rate**, for every
-   message:
-   `Mozi-384(M) = MSB_384(Mozi-384-XOF(M, ℓ))` and
-   `Mozi-512(M) = MSB_512(Mozi-512-XOF(M, ℓ))` — both **YES** in the test.
-   XOF outputs of different lengths are likewise prefixes of one another
-   (`XOF(256)` is a prefix of `XOF(2048)` — **YES**). The spec claims separate
-   security levels for `Mozi-384` and `Mozi-384-XOF`, but they are the same
-   function.
-2. **Mozi-384 is a truncation of Mozi-512 for every single-block message.**
-   Because the IV is zero and the padding is `10*` with no rate encoding,
-   absorbing a message that fits in one block gives the *same* 2048-bit state
-   whichever rate is used (the extra rate bytes are XORed with zeros).
-   Measured:
+1. **对每条消息，定长哈希都是同速率 XOF 的前缀：** `Mozi-384(M) = MSB_384(Mozi-384-XOF(M, ℓ))` 和 `Mozi-512(M) = MSB_512(Mozi-512-XOF(M, ℓ))`，测试结果均为**是**。不同长度的 XOF 输出也互为前缀（`XOF(256)` 是 `XOF(2048)` 的前缀，结果为**是**）。规范为 `Mozi-384` 与 `Mozi-384-XOF` 声称不同的安全级别，但它们是同一个函数。
+2. **对每条单块消息，Mozi-384 都是 Mozi-512 的截断。** 由于 IV 为零、填充为 `10*` 且不编码速率，无论使用何种速率，吸收能放入一块的消息都会生成*相同*的 2048 位状态（多余的速率字节与零异或）。测量结果：
 
    | `|M|` | `Mozi-384(M) == MSB_384(Mozi-512(M))` |
    |---|---|
-   | 24 bits | **YES** |
-   | 1000 bits | **YES** |
-   | 3000 bits | no (512 needs 2 blocks, 384 does not) |
+   | 24 位 | **是** |
+   | 1000 位 | **是** |
+   | 3000 位 | 否（512 需要 2 块，384 不需要） |
 
-   Example for the 24-bit test message:
-   `Mozi-384 = A037EBE9…FB111B1E` and
-   `Mozi-512 = A037EBE9…FB111B1E 57CD8917EDD0BA17EB1FCE266810D3CC`.
+   24 位测试消息的示例：`Mozi-384 = A037EBE9…FB111B1E`，`Mozi-512 = A037EBE9…FB111B1E 57CD8917EDD0BA17EB1FCE266810D3CC`。
 
-   So for every message of at most 1023 bits — the normal case for signatures,
-   KDFs and commitments — `Mozi-384`, `Mozi-512`, `Mozi-384-XOF` and
-   `Mozi-512-XOF` emit **one and the same output stream**, differing only in the
-   truncation point. A collision or preimage on one instance transfers
-   immediately to the others, and Table 5's per-instance claims cannot hold
-   independently. This is a *specification* flaw (Algorithm 1 as written),
-   faithfully implemented; the fix is an instance-dependent IV or a
-   domain-separation suffix (as SHA-3/SHAKE use). **Identical defect to hash-18
-   Megascon.**
+   因此，对任意不超过 1023 位的消息（签名、KDF 和承诺中的常见情形），`Mozi-384`、`Mozi-512`、`Mozi-384-XOF` 和 `Mozi-512-XOF` 都输出**完全相同的输出流**，仅截断点不同。一个实例上的碰撞或原像会立即转移到其他实例，表 5 按实例的声明无法独立成立。这是*规范*缺陷（算法 1 的书面定义），实现忠实遵循；修复方式是采用依赖实例的 IV 或域分离后缀（如 SHA-3/SHAKE）。**与 hash-18 Megascon 的缺陷完全相同。**
 
-   The F-sponge pair is **not** affected: `Mozi-768` and `Mozi-1024` place their
-   domain bit at different offsets and read different LSB windows; I verified
-   `Mozi-768(M) != LSB_768(Mozi-1024(M))`.
+   F-sponge 对**不**受影响：`Mozi-768` 和 `Mozi-1024` 在不同偏移放置域位，并读取不同的 LSB 窗口；我验证了 `Mozi-768(M) != LSB_768(Mozi-1024(M))`。
 
-### Discrepancy 2 — **(a) the F-sponge domain-separation bit is at the wrong end of the capacity relative to Algorithm 2**
+### 差异 2 — **(a) 相对于算法 2，F-sponge 域分离位位于容量的错误一端**
 
-Spec Algorithm 2 line 7 (and Sect. 4.6 item 2) both say the last block XORs
-`0^(c-1) ‖ 1` into the inner part, i.e. the **last** bit of the capacity
-(state bit 2047). The implementation does `state[rate] ^= 0x80`, i.e. the
-**first** bit of the capacity (state bit `r`):
+规范算法 2 第 7 行（以及第 4.6 节第 2 项）均称最后一块向内部部分异或 `0^(c-1) ‖ 1`，即容量的**最后**一位（状态位 2047）。实现执行 `state[rate] ^= 0x80`，即容量的**第一**位（状态位 `r`）：
 
 ```
 if (i == blocks - 1) { state[rate] ^= 0x80; }   // domain separation
 ```
 
-The code's placement is the safer one: with `T = LSB_h(I)` and the capacity
-feed-forward `(0^r ‖ LSB_c(I)) ⊕ p_b(I)`, the spec's bit 2047 sits *inside* the
-output window and is XORed straight into the last output bit, whereas bit `r`
-(1216 for Mozi-768, 960 for Mozi-1024) lies in the `c - h` bits of capacity that
-are never output. The implementation matches the formulation used in the
-sibling Megascon spec (`M_i ‖ 1 ‖ 0^(2048-r-1)`). Either way, Algorithm 2 and
-the reference code disagree and the specification needs fixing.
+代码的位置更安全：对于 `T = LSB_h(I)` 与容量前馈 `(0^r ‖ LSB_c(I)) ⊕ p_b(I)`，规范的第 2047 位位于输出窗口*内部*，直接异或至最后一个输出位；而位 `r`（Mozi-768 为 1216，Mozi-1024 为 960）位于永不输出的 `c - h` 个容量位中。实现符合同系列 Megascon 规范的表达式（`M_i ‖ 1 ‖ 0^(2048-r-1)`）。无论如何，算法 2 与参考代码不一致，规范需要修正。
 
-### Other observations
+### 其他观察
 
-- **Memory leak in every instance.** `hash_sponge`/`hash_Fsponge` `malloc()`
-  the padded message and never `free()` it (0 `free` calls in all ten files),
-  and the `malloc` result is not NULL-checked. Every call leaks
-  `ceil((L+1)/r)*r/8` bytes.
-- `hash_sponge` for the fixed-length instances validates `rate`/`hash` and
-  `printf`s to stdout on failure — inappropriate for a library routine.
-- `CryptHash()` derives the byte length as `digest_len_bits / 8` without
-  checking that `digest_len_bits` is a multiple of 8 or equal to the instance's
-  own `DIGEST_BIT_LENGTH` (the fixed-length instances catch a wrong value only
-  indirectly via the `hash != 48/64/96/128` test).
-- Spec Eq. (4) writes ShiftRow as `RotR(C, rho)` and also as
-  `C[x,y,z-rho mod 128]`; the two readings are opposite conventions. The code
-  implements a right rotation of the little-endian 128-bit lane. With no test
-  vectors in the specification this could not be settled independently; the
-  KATs are self-consistent (all 10 instances PASS).
-- Not verified: the differential/linear active-S-box bounds of Sect. 4, the
-  sponge indifferentiability argument, or any cryptanalysis of the permutation.
+- **每个实例均存在内存泄漏。** `hash_sponge`/`hash_Fsponge` 对填充消息调用 `malloc()`，从不调用 `free()`（全部十个文件中 `free` 调用为 0 次），也不检查 `malloc` 结果是否为 NULL。每次调用泄漏 `ceil((L+1)/r)*r/8` 字节。
+- 定长实例的 `hash_sponge` 检查 `rate`/`hash`，失败时用 `printf` 打印到 stdout，不适合库函数。
+- `CryptHash()` 通过 `digest_len_bits / 8` 得到字节长度，没有检查 `digest_len_bits` 是否为 8 的倍数或等于实例自身的 `DIGEST_BIT_LENGTH`（定长实例仅通过 `hash != 48/64/96/128` 测试间接捕获错误值）。
+- 规范式 (4) 将 ShiftRow 写为 `RotR(C, rho)`，同时又写为 `C[x,y,z-rho mod 128]`，两者采用相反约定。代码对小端 128 位通道执行右旋。规范没有测试向量，无法独立确认；KAT 自洽（全部 10 个实例通过）。
+- 未验证：第 4 节的差分/线性活跃 S 盒界、海绵不可区分性论证，以及任何针对置换的密码分析。

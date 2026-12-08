@@ -1,43 +1,34 @@
-# hash-10 FEILIAN — algorithm summary
+# hash-10 FEILIAN 算法概述
 
-HAIFA-style iterated hash: a single 1024-bit compression function
-**FEILIAN-f(h, m, tw)** with a 1024-bit chaining state, a 1024-bit message
-block and a 256-bit tweak `tw = (ver, flag, t0, t1)` carrying the instance
-version, a final-block flag and a 128-bit counter of processed message bits.
-Inside, the state is a 4 x 4 matrix of 64-bit words and the compression
-function runs 5 phases x 4 rounds = 20 rounds of an ARX
-SubColumn / ShiftRow / AddConstant structure, closed with a Davies–Meyer-style
-feed-forward `h' = h XOR v5`. All three instances share one compression
-function; they differ only in `ver` and in how much of the final 1024-bit state
-is output.
+[English](pseudocode-en.md)
 
-Specification: `hash-10-spec.pdf` (68 pages), Chapter 2 (§2.1 constants,
-§2.2 compression function, §2.3 hash function), claims in §4.1 / Table 4.1.
-English-language spec.
+HAIFA 风格迭代哈希：采用单个 1024 位压缩函数 **FEILIAN-f(h, m, tw)**，包含 1024 位链接状态、1024 位消息块和 256 位微调值 `tw = (ver, flag, t0, t1)`，微调值携带实例版本、末块标志以及已处理消息位数的 128 位计数器。内部状态为 4 x 4 个 64 位字矩阵，压缩函数执行 5 个阶段 x 4 轮 = 20 轮 ARX SubColumn / ShiftRow / AddConstant 结构，以 Davies–Meyer 风格前馈 `h' = h XOR v5` 收尾。三个实例共享一个压缩函数；仅 `ver` 和最终 1024 位状态的输出长度不同。
 
-## Parameters
+规范：`hash-10-spec.pdf`（68 页），第 2 章（§2.1 常量、§2.2 压缩函数、§2.3 哈希函数），声明位于 §4.1 / 表 4.1。规范为英文。
 
-| parameter | FEILIAN-512 | FEILIAN-768 | FEILIAN-1024 | meaning |
+## 参数
+
+| 参数 | FEILIAN-512 | FEILIAN-768 | FEILIAN-1024 | 含义 |
 |---|---|---|---|---|
-| chaining state | 1024 | 1024 | 1024 | 4 x 4 matrix of 64-bit words |
-| message block ("rate") | 1024 | 1024 | 1024 | bits absorbed per compression call |
-| capacity | n/a | n/a | n/a | not a sponge; HAIFA iteration |
-| tweak | 256 | 256 | 256 | `(ver, flag, t0, t1)` |
+| 链接状态 | 1024 | 1024 | 1024 | 4 x 4 个 64 位字矩阵 |
+| 消息块（“速率”） | 1024 | 1024 | 1024 | 每次压缩调用吸收的位数 |
+| 容量 | 不适用 | 不适用 | 不适用 | 非海绵结构；HAIFA 迭代 |
+| 微调值 | 256 | 256 | 256 | `(ver, flag, t0, t1)` |
 | `ver` | 0x200 | 0x300 | 0x400 | = 512 / 768 / 1024 |
-| phases x rounds | 5 x 4 = 20 | 5 x 4 = 20 | 5 x 4 = 20 | §2.2.4 |
-| counter t | 128 bits | 128 | 128 | message bits processed |
-| digest, spec | 512 (= h0..h7) | 768 (= h0..h11) | 1024 (= h0..h15) | truncation of the final state |
-| digest_bits / _bytes in OBSERVED | 512 / 64 | 768 / 96 | 1024 / 128 | matches spec |
-| claimed collision | 256 | 384 | 512 | Table 4.1 |
-| claimed preimage | 512 | 768 | 1024 | Table 4.1 |
-| claimed 2nd-preimage | 512 | 768 | 1024 | Table 4.1 |
-| max message length | < 2^128 bits | | | §2.3 |
+| 阶段数 x 轮数 | 5 x 4 = 20 | 5 x 4 = 20 | 5 x 4 = 20 | §2.2.4 |
+| 计数器 t | 128 位 | 128 | 128 | 已处理消息位数 |
+| 规范摘要 | 512 (= h0..h7) | 768 (= h0..h11) | 1024 (= h0..h15) | 截断最终状态 |
+| OBSERVED 中的 digest_bits / _bytes | 512 / 64 | 768 / 96 | 1024 / 128 | 与规范一致 |
+| 声称的碰撞安全性 | 256 | 384 | 512 | 表 4.1 |
+| 声称的原像安全性 | 512 | 768 | 1024 | 表 4.1 |
+| 声称的第二原像安全性 | 512 | 768 | 1024 | 表 4.1 |
+| 最大消息长度 | < 2^128 位 | | | §2.3 |
 
-All OBSERVED digest sizes match the specification.
+OBSERVED 中全部摘要大小均与规范一致。
 
-## Pseudocode
+## 伪代码
 
-### Padding and iteration (spec §2.3)
+### 填充与迭代（规范 §2.3）
 
 ```
 Split M into 1024-bit blocks M_0 || M_1 || ... || M_l
@@ -58,7 +49,7 @@ h_{l+1} = FEILIAN-f(h_l, M_l', tw)
 digest = h0 || ... || h_{d-1},   d = 8 / 12 / 16 words for 512 / 768 / 1024
 ```
 
-### Compression function (spec §2.2.4)
+### 压缩函数（规范 §2.2.4）
 
 ```
 FEILIAN-f(h, m, tw):
@@ -81,7 +72,7 @@ R_xor(v, m):                       R(v):
       row0 ^= (m8..m11)       row2 ^= (m12..m15)        [second half]
 ```
 
-### Layers (spec §2.2.2)
+### 各层（规范 §2.2.2）
 
 ```
 SubColumn SC, per column (a1, b1, a0, b0) = (v[0][c], v[1][c], v[2][c], v[3][c]):
@@ -104,49 +95,28 @@ AddConstant AC (spec §2.2.2):
   where at phase i, (C0',C1',C2',C3') = (C_{i%4}, C_{(i+1)%4}, C_{(i+2)%4}, C_{(i+3)%4})
 ```
 
-Constants: `IV` = the first sixteen 64-bit words of frac(pi);
-`Const = (C0..C3)` = frac(sqrt(2)), frac(sqrt(3)), frac(sqrt(5)), frac(sqrt(7)).
+常量：`IV` = frac(pi) 的前十六个 64 位字；`Const = (C0..C3)` = frac(sqrt(2)), frac(sqrt(3)), frac(sqrt(5)), frac(sqrt(7))。
 
-## Implementation vs specification
+## 实现与规范对比
 
-Source reviewed: `hash-10/src/FEILIAN{512,768,1024}/CryptHash_AlgorithmInstance.c`
-(367 lines; the three files are identical apart from `FEILIAN_VERSION`,
-`HASH_BYTES`, `HASH_ROWS` and comments). Line numbers are from the 512 file.
+已审查源代码：`hash-10/src/FEILIAN{512,768,1024}/CryptHash_AlgorithmInstance.c`（367 行；三个文件除 `FEILIAN_VERSION`、`HASH_BYTES`、`HASH_ROWS` 和注释外相同）。行号来自 512 文件。
 
-Verified agreements:
+已验证的一致项：
 
-- `TOTAL_ROUNDS 20`, five 4-round phases with `rnd % 4 == 0` selecting
-  `round_with_msg` (ll. 281–288) — matches §2.2.4 / the Phase definition.
-- Phase constants `rc_groups[5] = { RC1, RC2, RC3, RC4, RC1 }` (l. 279) with
-  `RC1..RC4` the four cyclic rotations of `Const` (ll. 144–162) — matches
-  `(C_{i%4}, C_{(i+1)%4}, C_{(i+2)%4}, C_{(i+3)%4})` for i = 0..4. The four
-  `Const` values equal the spec's `C0..C3` exactly.
-- `sbox_column()` (ll. 179–187) is a faithful transcription of the spec's
-  `SubColumn`, with `Sigma0 = x ^ (x>>>5) ^ (x>>>48)` and
-  `Sigma1 = x ^ (x>>>11) ^ (x>>>40)` (ll. 46–54) as specified, and the
-  column mapped as `(a1,b1,a0,b0) = (row0,row1,row2,row3)`.
-- `shift_rows()` (ll. 199–212) produces exactly the spec's displayed result
-  `(v0,v1,v2,v3 / v5,v6,v7,v4 / v10,v11,v8,v9 / v15,v12,v13,v14)`.
-- `round_with_msg()` injects `m0..m3` into row 0 and `m4..m7` into row 2, then
-  after SC/SR injects `m8..m11` / `m12..m15` — matches the spec's `R_xor`
-  injection matrix (rows 1 and 3 receive nothing).
-- `feilian_compress()` keeps `h_initial` and finishes with
-  `add_state(h_out, h_initial)` — the `h' = v0 XOR v5` feed-forward.
-- `ver` = 0x200 / 0x300 / 0x400 per instance; `flag` = 0 / all-ones
-  (ll. 267–269) — matches §2.2.1.
-- Counter: non-final blocks add 1024, the last block adds
-  `msg_bits - i*1024`, i.e. the unpadded bit length of `M_l` (ll. 316–324) —
-  matches `t <- t + ||M_l||`. `t0` is the high half, `t1` the low half
-  (`set_hash_bits`, ll. 133–138, plus `flag_and_bits[2]/[3]`).
-- Digest truncation: `store_state()` emits the first `HASH_ROWS` rows
-  (2 / 3 / 4) = `h0..h7` / `h0..h11` / `h0..h15` — matches §2.3.
-- Last-block handling: a message whose length is an exact multiple of 1024
-  gets no extra block (`pad_bits = 0`), matching "If the last block is full,
-  M_l' = M_l"; the empty message is one all-zero block with `t = 0`.
+- `TOTAL_ROUNDS 20`，五个 4 轮阶段，通过 `rnd % 4 == 0` 选择 `round_with_msg`（第 281–288 行），与 §2.2.4 / Phase 定义一致。
+- 阶段常量 `rc_groups[5] = { RC1, RC2, RC3, RC4, RC1 }`（第 279 行），其中 `RC1..RC4` 为 `Const` 的四个循环旋转（第 144–162 行），与 i = 0..4 时的 `(C_{i%4}, C_{(i+1)%4}, C_{(i+2)%4}, C_{(i+3)%4})` 一致。四个 `Const` 值与规范 `C0..C3` 完全相同。
+- `sbox_column()`（第 179–187 行）忠实转录规范 `SubColumn`，按规定采用 `Sigma0 = x ^ (x>>>5) ^ (x>>>48)` 和 `Sigma1 = x ^ (x>>>11) ^ (x>>>40)`（第 46–54 行），列映射为 `(a1,b1,a0,b0) = (row0,row1,row2,row3)`。
+- `shift_rows()`（第 199–212 行）产生的结果与规范显示的 `(v0,v1,v2,v3 / v5,v6,v7,v4 / v10,v11,v8,v9 / v15,v12,v13,v14)` 完全一致。
+- `round_with_msg()` 将 `m0..m3` 注入第 0 行、`m4..m7` 注入第 2 行，随后在 SC/SR 后注入 `m8..m11` / `m12..m15`，与规范 `R_xor` 注入矩阵一致（第 1、3 行不接收消息）。
+- `feilian_compress()` 保存 `h_initial`，最后执行 `add_state(h_out, h_initial)`，即 `h' = v0 XOR v5` 前馈。
+- 各实例的 `ver` = 0x200 / 0x300 / 0x400；`flag` = 0 / 全一（第 267–269 行），与 §2.2.1 一致。
+- 计数器：非末块加 1024，末块加 `msg_bits - i*1024`，即 `M_l` 未填充的位长（第 316–324 行），与 `t <- t + ||M_l||` 一致。`t0` 为高半部，`t1` 为低半部（`set_hash_bits`，第 133–138 行，以及 `flag_and_bits[2]/[3]`）。
+- 摘要截断：`store_state()` 输出前 `HASH_ROWS` 行（2 / 3 / 4）= `h0..h7` / `h0..h11` / `h0..h15`，与 §2.3 一致。
+- 末块处理：长度恰为 1024 整数倍的消息不增加额外块（`pad_bits = 0`），符合“若末块已满，则 M_l' = M_l”；空消息为一个全零块，`t = 0`。
 
-### Discrepancy 1 (real deviation, all instances): padding does not mask the partial final byte — **the anchored `hash-unused-bits` finding**
+### 差异 1（真实偏离，全部实例）：填充未对末尾不完整字节施加掩码，即**已定位的 `hash-unused-bits` 问题**
 
-`pad_message()` ll. 84–90:
+`pad_message()` 第 84–90 行：
 
 ```c
 size_t msg_bytes = (msg_bits + 7) / 8;
@@ -155,31 +125,19 @@ size_t msg_bytes = (msg_bits + 7) / 8;
 memcpy(*padded, msg, msg_bytes);
 ```
 
-The whole final byte is copied, so the `8 - (msg_bits mod 8)` bits *after* the
-declared end of the message are absorbed into the compression function. Nothing
-anywhere else masks them.
+整个最后字节被复制，因此声明消息末尾*之后*的 `8 - (msg_bits mod 8)` 位被吸收进压缩函数。其他任何地方均未对这些位施加掩码。
 
-**The specification is at fault-free here — the implementation is wrong.**
-§2.3 defines the input as a bit string `M` of bit length `< 2^128`, splits it
-into 1024-bit blocks, and pads the last block with `'0'` **bits**
-(`M_l' <- M_l || 0...0`); the counter update `t <- t + ||M_l||` is likewise in
-bits. There is no partial-byte ambiguity to exploit: the padded block must be
-`M_l` followed by zeros. The shipped ICCS `README` additionally fixes the
-MSB-first convention for partial bytes, under which the correct code is
+**规范在这里没有问题，错误在实现。** §2.3 将输入定义为位长 `< 2^128` 的位串 `M`，划分为 1024 位块，并用 `'0'` **位**填充末块（`M_l' <- M_l || 0...0`）；计数器更新 `t <- t + ||M_l||` 同样以位为单位。不存在可利用的不完整字节歧义：填充块必须是 `M_l` 后接零。附带 ICCS `README` 还规定了不完整字节的最高有效位优先约定，在该约定下，正确代码为
 
 ```c
 if (msg_bits % 8) padded[msg_bytes-1] = msg[msg_bytes-1] & (0xFF << (8 - msg_bits % 8));
 ```
 
-This is the source of the already-recorded `hash-unused-bits` finding for all
-three instances (`hash-10/security_findings.md`). Unlike hash-05's padding,
-there is no carry bug — the declared message bits are preserved; only the
-trailing garbage leaks in. The counter `t` still separates messages of
-different lengths, which is why the `hash-zero-padding` check passes.
+这是三个实例已记录的 `hash-unused-bits` 问题的来源（`hash-10/security_findings.md`）。与 hash-05 的填充不同，这里没有进位缺陷，声明消息位被保留；只有尾部垃圾泄露进来。计数器 `t` 仍区分不同长度消息，因此 `hash-zero-padding` 检查通过。
 
-### Discrepancy 2 (real deviation, all instances): the AddConstant layer puts the tweak and the round constants in the wrong rows
+### 差异 2（真实偏离，全部实例）：AddConstant 层将微调值和轮常量放入错误的行
 
-Spec §2.2.2 shows `AC` XORing
+规范 §2.2.2 显示 `AC` 异或
 
 ```
 row 0 : 0,   0,    0,  0
@@ -188,8 +146,7 @@ row 2 : 0,   0,    0,  0
 row 3 : C0', C1',  C2', C3'
 ```
 
-Both `round_without_msg()` (ll. 226–229) and `round_with_msg()` (ll. 249–252)
-do the opposite:
+`round_without_msg()`（第 226–229 行）和 `round_with_msg()`（第 249–252 行）均采用相反做法：
 
 ```c
 for (int c = 0; c < MATRIX_COLS; c++) {
@@ -198,49 +155,20 @@ for (int c = 0; c < MATRIX_COLS; c++) {
 }
 ```
 
-Rows 1 and 3 are swapped with respect to the specification. The state-row
-indexing elsewhere is unambiguous and matches the spec (the `FEILIAN_IV`
-matrix, the message-injection rows, and the digest = rows 0..k), so this is a
-genuine mismatch, not a transposed convention. A spec-faithful implementation
-produces different digests from the shipped KATs. Security-wise the two
-placements are probably of comparable strength (SubColumn treats rows 0/2 as
-the `a` words and 1/3 as the `b` words, so swapping moves the tweak from a
-`b1` position to a `b0` position), but the specification and the code define
-different functions.
+相对规范，第 1、3 行被交换。其他位置的状态行索引没有歧义且与规范一致（`FEILIAN_IV` 矩阵、消息注入行，以及摘要 = 第 0..k 行），因此这是真实不一致，而非转置约定。忠实于规范的实现会产生与附带 KAT 不同的摘要。从安全性看，两种位置可能强度相当（SubColumn 将第 0/2 行视为 `a` 字、第 1/3 行视为 `b` 字，因此交换将微调值从 `b1` 位置移到 `b0` 位置），但规范与代码定义了不同函数。
 
-### Discrepancy 3 (specification typo): `IV7`
+### 差异 3（规范笔误）：`IV7`
 
-Spec §2.1 lists `IV7 = 0x3D84D5B5B5470917`. The implementation uses
-`0x3f84d5b5b5470917` (l. 170). The IV is documented as "the first decimal
-digits of pi"; the correct 8th 64-bit word of frac(pi) is
-`0x3F84D5B5B5470917` (the same value appears in the well-known pi word table,
-and the spec itself uses `0x3F84D5B5B5470917` in hash-06/hash-08's copies of
-the same table). So the implementation is right and the **specification has a
-one-nibble typo**. Anyone implementing from the document alone would produce
-digests that disagree with the KATs.
+规范 §2.1 列出 `IV7 = 0x3D84D5B5B5470917`。实现使用 `0x3f84d5b5b5470917`（第 170 行）。文档称 IV 来自“pi 的前若干十进制数字”；frac(pi) 正确的第八个 64 位字为 `0x3F84D5B5B5470917`（知名 pi 字表含相同值，规范本身在 hash-06/hash-08 的相同表副本中也使用 `0x3F84D5B5B5470917`）。因此实现正确，**规范有一个半字节的笔误**。仅根据文档实现的人会产生与 KAT 不同的摘要。
 
-### Minor observations
+### 次要观察
 
-- The spec never states the byte order used to map message bytes to the
-  64-bit words `m0..m15`, nor the order used to serialise the digest words.
-  The implementation uses **little-endian** within each 64-bit word
-  (`load_block`, `store_state`, ll. 60–68 / 115–127). This is a spec gap, not
-  a deviation.
-- The counter is carried in `size_t msg_bits` and two 64-bit accumulators
-  where the high word can only ever be incremented by carry from a `size_t`
-  value, so the effective maximum message length is 2^64 - 1 bits, not the
-  `< 2^128` of §2.3. Not reachable through the ICCS API, which itself caps at
-  `unsigned long long`.
-- `CryptHash()` accepts any `0 < digest_len_bits <= DIGEST_BIT_LENGTH` and
-  truncates (masking the last partial byte), rather than requiring equality.
-  Harmless but non-standard for this API.
-- `pad_message()` over-allocates by one byte when `msg_bits` is not a multiple
-  of 8 (`msg_bytes + ceil(pad_bits/8)`); the block count and all reads stay in
-  bounds, so this is only wasted memory.
+- 规范从未说明消息字节映射到 64 位字 `m0..m15` 的字节序，也未说明摘要字的序列化顺序。实现对每个 64 位字使用**小端**（`load_block`、`store_state`，第 60–68 / 115–127 行）。这是规范空缺，而非偏离。
+- 计数器使用 `size_t msg_bits` 和两个 64 位累加器，高字只能由 `size_t` 值进位而递增，因此有效最大消息长度为 2^64 - 1 位，而非 §2.3 的 `< 2^128`。无法通过 ICCS API 达到，该 API 自身也以 `unsigned long long` 为上限。
+- `CryptHash()` 接受任意 `0 < digest_len_bits <= DIGEST_BIT_LENGTH` 并截断（对最后不完整字节施加掩码），而非要求相等。无害，但不符合该 API 的通常约定。
+- 当 `msg_bits` 不是 8 的倍数时，`pad_message()` 多分配一个字节（`msg_bytes + ceil(pad_bits/8)`）；块数和所有读取仍在边界内，因此只是内存浪费。
 
-### Not verified
+### 未验证
 
-- The remaining 15 `IV` words against the pi expansion (only `IV7` was
-  cross-checked because it differed).
-- The indifferentiability argument (§4.3) and the dedicated attacks of §4.6;
-  the numbers in the parameter table are the spec's own claims.
+- 剩余 15 个 `IV` 字与 pi 展开值的对比（仅因 `IV7` 不同而交叉检查了它）。
+- 不可区分性论证（§4.3）和 §4.6 的专用攻击；参数表中的数值来自规范本身的声明。

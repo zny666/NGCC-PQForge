@@ -1,7 +1,9 @@
-# Constant-time review: COMPASS-KEM
+# 常数时间审查：COMPASS-KEM
 
-The CPA secret key, recovered prekey, rejection seed, and shared secret are secret. The public key, ciphertext, and matrix seed are public. This follows the COMPASS-KEM-128 reference implementation; the other parameter sets use the same sources with a different `-DSECURITY_LEVEL`.
+[English](constant_time-en.md)
 
-`kem.c:142-169` calls `indcpa_dec`, re-encrypts, and selects the rejection or candidate secret through fixed-length `verify` and `cmov`. The control decision is not a source-level `if`. Public-seed matrix rejection sampling is not a secret leak simply because it branches. Compression uses shifts and modular reduction uses Montgomery/Barrett multiplication; the only source-level `/` and `%` in this path are between compile-time constants. No additional secret-dependent branch or lookup was established in the representative decapsulation chain.
+CPA 私钥、恢复的预密钥、拒绝种子及共享秘密属于秘密。公钥、密文及矩阵种子属于公开信息。此处依据 COMPASS-KEM-128 参考实现；其他参数集使用相同源码，仅 `-DSECURITY_LEVEL` 不同。
 
-Status: source-level screen plus a valgrind memcheck run (GCC 15.2 `-O3`, x86-64) of the reference and optimized builds of all four parameter sets, with the key-generation coins, encapsulation message, CPA secret key and rejection seed marked undefined. The only reports are in `rej_uniform` on the public matrix seed during key generation; encapsulation and decapsulation of a valid and of a modified ciphertext give none. Other compilers and targets are not covered. No report from this review.
+`kem.c:142-169` 调用 `indcpa_dec`，重新加密，并通过固定长度的 `verify` 和 `cmov` 选择拒绝秘密或候选秘密。控制决策在源码中不是 `if`。公开种子的矩阵拒绝采样不能仅因存在分支就被视为秘密泄漏。压缩使用移位，模约减使用 Montgomery/Barrett 乘法；此路径中源码层面的 `/` 和 `%` 仅作用于编译时常量。在具有代表性的解封装调用链中，未确认其他依赖秘密的分支或查表。
+
+状态：源码层面筛查，并对全部四个参数集的参考构建与优化构建运行 valgrind memcheck（GCC 15.2 `-O3`，x86-64），将密钥生成随机币、封装消息、CPA 私钥和拒绝种子标记为未定义。唯一的报告来自密钥生成时针对公开矩阵种子的 `rej_uniform`；对有效密文及修改后密文的封装、解封装均未报告问题。未覆盖其他编译器和目标平台。本次审查未形成报告。

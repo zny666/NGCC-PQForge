@@ -1,5 +1,7 @@
 # kem-06 BRA — RVA23（K3 实测）RVV 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。BRA 是秩度量码基 KEM，热点为 GF(2^m) 域乘法（m=67/83/127）。
 
 ## 内核

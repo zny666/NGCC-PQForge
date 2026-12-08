@@ -1,27 +1,25 @@
-# CHAMP Assembly Evidence
+# CHAMP 汇编证据
 
-Both parameters use native UMULH multiplication and carry-exact
-pseudo-Mersenne reduction. CHAMP-512 uses a register-only Comba kernel.
-Glue retains the reference matrix walk and serialization, uses a Fermat
-addition chain, and shares one inversion across four entries with prefix
-products. Zero entries remain zero.
+[English](README-en.md)
 
-Both parameters passed full strict-manifest KAT, 8,290 kernel cases, and 3,096
-public-API differential cases each. Modular multiplication is checked against
-both the scalar reference and Python integer arithmetic, including canonical
-edge values, squaring-style operands, and output/input aliasing. Public tests
-include every 64-bit boundary through 4096 bits, partial bytes, unaligned
-buffers, output canaries, and overlapping buffers.
+两个参数均使用原生 UMULH 乘法和精确保留进位的伪梅森归约。
+CHAMP-512 使用仅寄存器的 Comba 内核。
+胶水保留参考矩阵遍历和序列化，使用 Fermat 加法链，并通过前缀积让四个元素共享一次求逆。
+零元素保持为零。
 
-Latest paired 56-byte exploratory wall-median gains: 512 **3.839x**,
-1024 **5.144x**. Each uses 90 samples in three alternating baseline/assembly
-batches on the local M4 Pro, unpinned, one measurement worker. Other agents
-were active; qualification remains with the parent coordinator.
+两个参数均通过完整严格清单 KAT，各通过 8,290 个内核用例和 3,096 个公开 API 差分用例。
+模乘同时对照标量参考和 Python 整数算术检查，包括规范边界值、
+平方形式操作数及输出输入别名。公开测试包括直至 4096 位的每个 64 位边界、
+部分字节、非对齐缓冲、输出哨兵和重叠缓冲。
 
-Evidence root: `/Users/bytedance/Library/Caches/pqforge-arm-optimization/early-hashes`.
-Current receipts: `v3/build04/hash-04.build.json`; tests: `v3/test04/verification.json`;
-raw/KAT results: `v3/evidence/hash-04`. All three iterations are retained.
-Complete archive: `archive/evidence.tar.gz`, with checksums in `archive/archive.json`.
+最新 56 字节配对探索测量的墙钟中位数收益：512 **3.839x**、1024 **5.144x**。
+各档在本机 M4 Pro 上使用三个基线/汇编交替批次，共 90 个样本，不绑核，
+单个测量工作进程。测量时其他 agent 仍在运行；正式验收仍由父任务协调者负责。
 
-Run `tests/verify.py --build-report <receipt> --output <fresh-cache-directory>`
-with Python 3. Keep generated artifacts outside the repository.
+证据根目录：`/Users/bytedance/Library/Caches/pqforge-arm-optimization/early-hashes`。
+当前收据：`v3/build04/hash-04.build.json`；测试：`v3/test04/verification.json`；
+原始/KAT 结果：`v3/evidence/hash-04`。保留全部三次迭代。
+完整归档：`archive/evidence.tar.gz`，校验和位于 `archive/archive.json`。
+
+使用 Python 3 运行 `tests/verify.py --build-report <receipt> --output <fresh-cache-directory>`。
+生成产物保留在仓库外。

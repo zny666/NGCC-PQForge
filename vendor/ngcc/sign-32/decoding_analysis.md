@@ -1,283 +1,281 @@
-# UVW signature (NICCS round-1 "sign-32"): design-level assessment from the decoding side
+# UVW 签名（NICCS 第 1 轮“sign-32”）：从解码角度进行设计层面的评估
 
-Date: 2026-10-09. Scope: design-level security of UVW, a Wave-type ternary
-hash-and-sign scheme, assessed with our own finite-size cost formulas. The
-four implementation findings already in the audit (sign-32-1 accept-all
-verifier, sign-32-2 all-zero crash, sign-32-3 pair-correlated signatures,
-sign-32-4 DRBG reset) are cited, not re-derived. Under the rules for this
-pass nothing from the submission archive was built or executed, Feussner's
-package was not run, and the toy experiment uses our own generator.
-Every number is marked (stated) = taken from the spec or audit,
-(cited) = from a paper, or (computed) = our own scripts in
-`decoding/{cost.py,keyatk.py,toy.py}` (outputs in `decoding/out_*.txt`).
-`cost.py` and `keyatk.py` use the Python standard library; `toy.py` needs
-NumPy. The larger estimator runs are recorded in the output files.
+[English](decoding_analysis-en.md)
 
-## 0. Parameters
+日期：2026-10-09。范围：UVW 这一 Wave 型三元哈希后签名方案的设计安全，
+使用我们自己的有限尺寸成本公式评估。已有审计的四项实现发现
+（sign-32-1 接受所有输入的验证器、sign-32-2 全零输入崩溃、
+sign-32-3 配对相关签名、sign-32-4 DRBG 重置）仅作引用，不重新推导。
+本轮规则下未编译或执行提交压缩包中的任何内容，未运行 Feussner 的包，
+小尺寸实验使用自有生成器。每个数字标为“给定”（stated，来自规范或审计）、
+“引用”（cited，来自论文）或“计算”（computed，来自自有脚本
+`decoding/{cost.py,keyatk.py,toy.py}`，输出在 `decoding/out_*.txt`）。
+`cost.py` 与 `keyatk.py` 使用 Python 标准库；`toy.py` 需要 NumPy。
+更大规模估算器运行结果记录在输出文件中。
 
-(q, n, k, k1, k2, w) = (3, 9700, 4850, 3250, 1600, 8633), (3, 19200, 9600,
-6433, 3167, 17088), (3, 39000, 19500, 13066, 6434, 34710) for UVW128/256/512
-(stated, spec Table 1). R = 1/2 and W = w/n = 0.8900 for all three
-(computed). The spec claims classical Msg/Key security 133.7/304.5,
-257.7/603.1, 517.4/1226.1 bits (stated, Table 2) while section 1.6 of the
-same document says "classical security strengths of 160, 256, and 512 bits"
-(stated): the headline for Level 1 is 26 bits above its own Table 2 forgery
-figure. The expected number of weight-w solutions is 2^8626, 2^17080, 2^34699
-(computed): UVW forgery sits in the extreme many-solution regime.
+## 0. 参数
 
-## 1. Forgery (message attack)
+UVW128/256/512 的 (q, n, k, k1, k2, w) 分别为
+(3, 9700, 4850, 3250, 1600, 8633)、(3, 19200, 9600, 6433, 3167, 17088)、
+(3, 39000, 19500, 13066, 6434, 34710)（给定，规范表 1）。
+三者均为 R = 1/2、W = w/n = 0.8900（计算）。规范声明经典 Msg/Key
+安全性为 133.7/304.5、257.7/603.1、517.4/1226.1 位（给定，表 2），
+同一文档第 1.6 节却称“经典安全强度为 160、256、512 位”（给定）：
+Level 1 的标题声明比其自身表 2 的伪造数值高 26 位。
+重量 w 的解的期望数量为 2^8626、2^17080、2^34699（计算）：
+UVW 伪造位于极端多解区间。
 
-### 1.1 What the spec evaluates
+## 1. 伪造（消息攻击）
 
-Section 3.3.2 quotes Loyer's Theorem 7 (cited, ePrint 2023/1263):
+### 1.1 规范评估的内容
+
+第 3.3.2 节引用 Loyer 定理 7（引用，ePrint 2023/1263）：
 
     T_msg = max{ (3^l / 2^{(k+l)/2^{a-1}})^{1/(a-2)} ,  3^{n-k-l} / (2^{w-p} C(n-k-l, w-p)) }
 
-The first term is the list size 2^lambda of the smoothed Wagner algorithm of
-Bricout-Chailloux-Debris-Alazard-Lequesne (BCDL19 Proposition 4, cited:
-lambda = l log2(3)/(a-2) - (k+l)/((a-2) 2^{a-1}), valid for the largest
-integer a with 3^{l/(a-1)} < 2^{(k+l)/2^{a-1}}, a >= 3); the second is
-1/P_{p,l} from BCDL19 Proposition 2 with p = k+l (all information-set
-coordinates nonzero). Loyer's own version has 2^a - 1 search leaves because
-one leaf holds the DOOM syndromes; the spec writes the DOOM-free exponent
-2^{a-1}. Both are "up to polynomial factors".
+第一项为 Bricout-Chailloux-Debris-Alazard-Lequesne 平滑 Wagner 算法的
+列表大小 2^lambda（BCDL19 命题 4，引用：
+lambda = l log2(3)/(a-2) - (k+l)/((a-2) 2^{a-1})，
+对满足 3^{l/(a-1)} < 2^{(k+l)/2^{a-1}} 的最大整数 a 有效，a >= 3）；
+第二项为 BCDL19 命题 2 中取 p = k+l 的 1/P_{p,l}
+（所有信息集坐标均非零）。Loyer 自己的版本有 2^a - 1 个搜索叶子，
+因为其中一个叶子保存 DOOM 校验子；规范使用不含 DOOM 的指数 2^{a-1}。
+两者均忽略多项式因子。
 
-### 1.2 Our finite-size evaluation (computed, cost.py)
+### 1.2 我们的有限尺寸评估（计算，cost.py）
 
-All costs are log2, optimised over integer a and l; p = k+l throughout.
+所有成本均为 log2，对整数 a、l 优化；始终取 p = k+l。
 
-| model | UVW128 | UVW256 | UVW512 | Wave I | Wave III | Wave V |
+| 模型 | UVW128 | UVW256 | UVW512 | Wave I | Wave III | Wave V |
 |---|---|---|---|---|---|---|
-| spec formula as written, integer a (BCDL19 constraint) | 132.7 (a=6,l=439) | 258.9 (6,859) | 521.6 (6,1734) | 133.7 | 198.6 | 263.4 |
-| same with Loyer's 2^a-1 DOOM leaves | 132.5 | 258.5 | 520.6 | 133.5 | 198.3 | 263.0 |
-| Sendrier 2023 eq. (12), real-valued a, GBA-DOOM | 131.5 (a=5.37) | 256.5 | 516.8 | 132.7 | 197.2 | 261.7 |
-| same without DOOM | 131.9 | 257.2 | 518.2 | 133.2 | 197.9 | 262.7 |
-| BCDL19 Thm 1 plain Wagner, no smoothing | 135.1 (a=5) | 263.9 | 532.0 | 134.7 | 200.0 | 265.0 |
-| Narisada et al. 2026 Thm 1 tree model, best over split/rep patterns | 133.5 (all-split, a=6) | 260.8 (a=6) | 526.7 (a=6) | 135.7 | 199.5 | 264.6 |
-| Narisada et al. 2026 Prop. 5 bit cost (All-Split, log-memory factor) | 157.4 (a=6, 2^146 bits memory) | 287.8 | 554.3 | 158.3 | 225.7 | 292.3 |
-| spec Table 2 (stated) | 133.7 | 257.7 | 517.4 | - | - | - |
-| Narisada Table 2 (cited) | - | - | - | 158 | 226 | 290 |
-| Loyer Table 1 smoothed Wagner (cited) | - | - | - | 129 | 194 | 258 |
+| 按原文写出的规范公式，整数 a（BCDL19 约束） | 132.7 (a=6,l=439) | 258.9 (6,859) | 521.6 (6,1734) | 133.7 | 198.6 | 263.4 |
+| 同上，使用 Loyer 的 2^a-1 个 DOOM 叶子 | 132.5 | 258.5 | 520.6 | 133.5 | 198.3 | 263.0 |
+| Sendrier 2023 式 (12)，实数 a，GBA-DOOM | 131.5 (a=5.37) | 256.5 | 516.8 | 132.7 | 197.2 | 261.7 |
+| 同上，不含 DOOM | 131.9 | 257.2 | 518.2 | 133.2 | 197.9 | 262.7 |
+| BCDL19 定理 1，普通 Wagner，不平滑 | 135.1 (a=5) | 263.9 | 532.0 | 134.7 | 200.0 | 265.0 |
+| Narisada 等 2026 定理 1 树模型，在分裂/表示模式中取最优 | 133.5（全部分裂，a=6） | 260.8 (a=6) | 526.7 (a=6) | 135.7 | 199.5 | 264.6 |
+| Narisada 等 2026 命题 5 位成本（全部分裂，对数内存因子） | 157.4（a=6，内存 2^146 位） | 287.8 | 554.3 | 158.3 | 225.7 | 292.3 |
+| 规范表 2（给定） | 133.7 | 257.7 | 517.4 | - | - | - |
+| Narisada 表 2（引用） | - | - | - | 158 | 226 | 290 |
+| Loyer 表 1 平滑 Wagner（引用） | - | - | - | 129 | 194 | 258 |
 
-Calibration: our Proposition 5 implementation reproduces Narisada's
-158/226/290 for Wave I/III/V as 158.3/225.7/292.3, and the as-written spec
-formula reproduces the spec's three Table 2 values within -1.0, +1.2 and
-+4.2 bits. The spec's numbers are therefore the smoothed-Wagner
-(BCDL19/Loyer) finite-size formula at a = 6, l about 0.045 n, p = k+l,
-without polynomial factors, without DOOM leaves; the residual differences
-are grid/rounding.
+校准：我们的命题 5 实现对 Wave I/III/V 得到 158.3/225.7/292.3，
+复现 Narisada 的 158/226/290；按原文写出的规范公式复现其表 2 三个值，
+差距为 -1.0、+1.2、+4.2 位。因此规范数值对应 a = 6、l 约 0.045 n、
+p = k+l 的平滑 Wagner（BCDL19/Loyer）有限尺寸公式，未计多项式因子，
+未计 DOOM 叶子；剩余差异来自网格与舍入。
 
-Representations: the Narisada framework at q = 3 reduces to shifted binary
-vectors with no nonzero-overlap representations (alpha-bar = 0), so "rep"
-levels are MMT-style one-sided splits. Our optimiser over all 2^(a-1) mode
-patterns up to a = 7 chose all-split for every parameter set; BCDL19 section
-4.5 says the same for R = 0.5 ("the gain obtained by using representations
-is relatively small") and Narisada's optimiser selects All-Split a = 6 for
-the Wave point (cited). The depth-2/3 representation trees that win at the
-hardest instances (BCDL19 section 6, exponent 0.247; Narisada All-Rep a = 3,
-0.243) lose here. DOOM is worth under one bit at a = 5-6 (table rows 3-4;
-Sendrier 2023 and Narisada footnote agree, cited).
+表示：在 q = 3 时，Narisada 框架归结为移位二元向量，没有非零重叠表示
+（alpha-bar = 0），因此“rep”层为 MMT 型单侧分裂。我们对最高 a = 7
+的全部 2^(a-1) 模式优化，对每组参数均选择全部分裂；
+BCDL19 第 4.5 节对 R = 0.5 也给出相同结论
+（“使用表示得到的收益相对较小”），Narisada 的优化器对 Wave 点选择
+全部分裂 a = 6（引用）。在最困难实例上获胜的深度 2/3 表示树
+（BCDL19 第 6 节，指数 0.247；Narisada 全部表示 a = 3，0.243）
+在这里落败。a = 5-6 时 DOOM 的收益不到一位
+（表第 3-4 行；Sendrier 2023 和 Narisada 脚注也一致，引用）。
 
-### 1.3 Why 133.7 is below 0.0151 n
+### 1.3 为什么 133.7 低于 0.0151 n
 
-0.0151 n = 146.5 / 289.9 / 588.9 bits (computed) is the exponent for Wave's
-point W = 0.894 (Narisada Table 1, tau = 0.0151 at (3, 0.500, 0.894), cited;
-Sendrier Table: c = 0.0150016 at W = 0.89412, cited). The forgery exponent at
-R = 1/2 increases with W up to W = 1 (BCDL19 Fig. 8, cited; Sendrier's
-table: c = 0.01399 at W = 0.89193, 0.01622 at W = 0.89665, cited). UVW uses
-W = 0.8900, below all of Wave's candidate points, and the same GBA-DOOM model
-gives exponent 0.01356 / 0.01336 / 0.01325 there (computed, finite-n
-evaluation; at Wave I our finite-n value is 0.01548 against Sendrier's
-asymptotic 0.01500, the difference being binomial polynomial factors). So the
-claimed numbers are consistent with the asymptotic model at UVW's own W; the
-0.0151 figure simply does not apply at W = 0.89. UVW128 (n = 9700) and Wave I
-(n = 8576) end up with the same forgery cost to within one bit: UVW spends
-13% more length to pay for the lower weight.
+0.0151 n = 146.5 / 289.9 / 588.9 位（计算），是 Wave 在
+W = 0.894 点的指数（Narisada 表 1，在 (3, 0.500, 0.894) 处
+tau = 0.0151，引用；Sendrier 表在 W = 0.89412 处 c = 0.0150016，引用）。
+R = 1/2 时伪造指数随 W 增大而增加，直到 W = 1
+（BCDL19 图 8，引用；Sendrier 表在 W = 0.89193 处 c = 0.01399，
+W = 0.89665 处 c = 0.01622，引用）。UVW 采用 W = 0.8900，
+低于 Wave 的所有候选点；相同 GBA-DOOM 模型在这里给出
+0.01356 / 0.01336 / 0.01325（计算，有限 n 评估；
+Wave I 的有限 n 值为 0.01548，对应 Sendrier 渐近值 0.01500，
+差异来自二项式多项式因子）。所以声明数值与 UVW 自身 W 对应的渐近
+模型一致；0.0151 数值不适用于 W = 0.89。UVW128（n = 9700）
+与 Wave I（n = 8576）的伪造成本最终相差不到一位：
+UVW 以增加 13% 长度补偿较低重量。
 
-### 1.4 Verdict on forgery
+### 1.4 伪造结论
 
-In the spec's own cost model generic forgery is AT the claimed Table 2 level
-(within 1-4 bits, all three sets). In a gate/bit-count model with
-logarithmic memory cost (Narisada Prop. 5) it is about 24-33 bits above
-Table 2: 157 / 288 / 554. Against the section 1.6 headline "160 classical
-bits" UVW128 is 2.6 bits short even in the generous bit model and 27 bits
-short in the model the spec itself uses; UVW256/512 exceed 256/512 in the
-bit model only. Nothing we know undercuts the Table 2 values: plain Wagner,
-smoothed Wagner, representation trees and DOOM all land within 2 bits of each
-other. The 2^146-bit memory of the a = 6 tree is the usual caveat on these
-figures.
+在规范自身成本模型中，通用伪造达到所声明的表 2 等级
+（三组均相差 1-4 位）。在带对数内存成本的门/位计数模型
+（Narisada 命题 5）中，比表 2 高约 24-33 位，为 157 / 288 / 554。
+对于第 1.6 节标题中的“160 位经典安全”，即使在较宽裕的位模型中，
+UVW128 仍差 2.6 位，在规范自身模型中差 27 位；
+UVW256/512 仅在位模型中超过 256/512。已知方法均未低于表 2 值：
+普通 Wagner、平滑 Wagner、表示树和 DOOM 的结果彼此相差不超过
+2 位。a = 6 树的 2^146 位内存是这些数值通常附带的限制。
 
-## 2. Key recovery and distinguishing
+## 2. 密钥恢复与区分
 
-### 2.1 The trapdoor (spec section 2.2.1, Algorithms 4-7)
+### 2.1 陷门（规范第 2.2.1 节，算法 4-7）
 
-Secret: H_X, H_Y in F3^{(m-k1) x m}, H_Z in F3^{(m-k2) x m} with m = n/2, and a
-monomial D (permutation times diagonal in {1,2}). H_sk = [[H_X, H_Y],
-[-H_Z, H_Z]] D; the public key is the systematic form (I | R) of H_sk
-(stated). Writing a codeword before D as (y1, y2): H_Z (y2 - y1) = 0 and
-(H_X + H_Y) y1 = -H_Y (y2 - y1), so the code is
+秘密为 H_X、H_Y in F3^{(m-k1) x m}，H_Z in F3^{(m-k2) x m}，
+m = n/2，以及单项矩阵 D（置换乘以取值 {1,2} 的对角矩阵）。
+H_sk = [[H_X, H_Y], [-H_Z, H_Z]] D；
+公钥为 H_sk 的系统形式 (I | R)（给定）。
+将 D 变换前的码字写为 (y1, y2)，有 H_Z (y2 - y1) = 0、
+(H_X + H_Y) y1 = -H_Y (y2 - y1)，所以码为
 
     C = { (u + v_z, u + v_z + z) D : u in U = ker(H_X + H_Y) (dim k1), z in Z = ker H_Z (dim k2) }
 
-with v_z a fixed linear lift (computed derivation). This is Wave's
-generalized (U | U+V) code {(a*u + b*v, c*u + d*v)} (DST19 Prop. 1, cited)
-with the U-part scaled only by the monomial (a_i, c_i) = (d_pi(i),
-d_pi(i+m)) and the V-part replaced by two different vectors (v_z, v_z + z)
-from a k2-dimensional space; the "W" of the name is V + Z. Spec section 2.2.2
-shows Wave is the special case D = diag(c) + I, H_Z = H_V, H_Y = -b*H_U, H_X
-= (c+b)*H_U (stated). Consequences: (i) the code contains the paired subcode
-{(u, u) D}, dim k1, with N_(u,u)(t) = C(m, t/2) 2^{t/2} / 3^{m-k1} words of
-weight t (spec Prop. 6, stated; identical to Wave's type-U count, cited);
-(ii) the dual contains the paired subcode {(-h, h) D : h in rowspace H_Z},
-dim m - k2 = k1 since k = m; (iii) type-V words (v_z, v_z + z) have no
-pairing, so UVW has fewer low-weight anomalies than Wave's type-V words.
+其中 v_z 为固定线性提升（计算推导）。这是 Wave 的广义 (U | U+V) 码
+{(a*u + b*v, c*u + d*v)}（DST19 命题 1，引用），U 部分只受单项矩阵
+(a_i, c_i) = (d_pi(i), d_pi(i+m)) 缩放，V 部分则替换为来自一个
+k2 维空间的两个不同向量 (v_z, v_z + z)；名称中的“W”为 V + Z。
+规范第 2.2.2 节说明 Wave 是 D = diag(c) + I、H_Z = H_V、
+H_Y = -b*H_U、H_X = (c+b)*H_U 的特例（给定）。推论：
+(i) 码包含配对子码 {(u, u) D}，维数 k1，重量 t 的码字数为
+N_(u,u)(t) = C(m, t/2) 2^{t/2} / 3^{m-k1}
+（规范命题 6，给定；与 Wave 的 U 型计数相同，引用）；
+(ii) 对偶码包含配对子码 {(-h, h) D : h in rowspace H_Z}，
+维数 m - k2 = k1，因为 k = m；(iii) V 型码字 (v_z, v_z + z)
+没有配对，所以 UVW 的低重量异常比 Wave 的 V 型码字更少。
 
-Decoding: Dec_Z solves e2 H_Z^T = s2 by one Prange step with t ~ D2 nonzero
-information-set coordinates (D2 uniform on [0, k2] in the code; the spec
-does not fix it, stated in pseudocode.md). Dec_XY takes an information set I
-of H_X + H_Y of size k1, forces e1(i) != 0 and e1(i) + e2(i) != 0 for every
-i in I (over F3 this means e1(i) = e2(i) whenever e2(i) != 0), solves the rest
-linearly and repeats until |(e1, e1+e2)| = w exactly (stated, Alg. 5). The
-expected output weight is 2k1 + (2/3)(n - 2k1) (stated), so k1 = (3/2) w - n
-+ g with gap g; UVW128 has g = 0.5, i.e. Wave's "no gap" setting (computed;
-Sendrier 2023 section 4.3: g = 0 "would require an additional heuristic
-assumption", cited). Hence k1/k = 0.67 is not a free security margin as spec
-Fig. 9 presents it: it is forced by W = 0.89 and g = 0.
+解码：Dec_Z 通过一个 Prange 步骤求解 e2 H_Z^T = s2，
+信息集含 t ~ D2 个非零坐标（代码中 D2 在 [0, k2] 上均匀分布；
+规范未固定它，pseudocode.md 中给定）。Dec_XY 取 H_X + H_Y 的
+大小为 k1 的信息集 I，强制每个 i in I 上 e1(i) != 0 且
+e1(i) + e2(i) != 0（在 F3 上意味着只要 e2(i) != 0，
+就有 e1(i) = e2(i)），线性求解其余部分，并重复直到
+|(e1, e1+e2)| 恰等于 w（给定，算法 5）。
+预期输出重量为 2k1 + (2/3)(n - 2k1)（给定），因此
+k1 = (3/2) w - n + g，其中 g 为间隙；UVW128 的 g = 0.5，
+即 Wave 的“零间隙”设置（计算；Sendrier 2023 第 4.3 节称
+g = 0 “需要额外的启发式假设”，引用）。所以规范图 9 展示的
+k1/k = 0.67 并非可自由选择的安全余量，而是由 W = 0.89、g = 0 强制决定。
 
-### 2.2 Key-recovery cost
+### 2.2 密钥恢复成本
 
-Spec: Loyer Theorem 5 / Sendrier's type-U search (Dumer ISD for one of the
-N_(u,u)(t) paired codewords, optimised over t), 304.5 / 603.1 / 1226.1 bits
-(stated). Our own Dumer model, iteration cost max(L, L^2/3^l) with L =
-C((k+l)/2, p/2) 2^{p/2}, success per iteration N_U(t) C(k+l,p) C(n-k-l,t-p)
-/ C(n,t), optimised over t, p, l (computed, keyatk.py): 308.2 (t = 0.210 n,
-p = 72, l = 192), 608.7, 1288 (p-grid bound reached, upper bound) and 146.1
-for Wave I, against Loyer/Sendrier's 138 with MMT (cited). Optimal t/n = 0.21
-matches Sendrier's remark (0.209, cited), far above the weight t0 = 0.089 n
-where the first (u,u) word appears (computed) and the public code's
-Gilbert-Varshamov distance 0.160 n (computed). The code and its dual give the
-same cost because k = n/2. Loyer's Remark 2: Wagner does not beat Dumer here
-(cited). CryptographicEstimators' SDFq cannot model the structured
-multiplicity and rejects w > n-k, so it was used only as a unique-solution
-sanity point: Stern 913 bits at (9700, 4850, 862) (computed), consistent with
-the exponent of our iteration model. Key recovery is therefore about 2.3x the
-forgery exponent: the parameters are forgery-bound, and the k1/k = 0.696
-crossing in spec Fig. 9 is Sendrier's balance point for Wave (kU/k = 0.692
-at R = 1/2, cited), which UVW deliberately does not use.
+规范：Loyer 定理 5 / Sendrier 的 U 型搜索
+（用 Dumer ISD 搜索 N_(u,u)(t) 个配对码字之一，对 t 优化），
+为 304.5 / 603.1 / 1226.1 位（给定）。
+我们的 Dumer 模型迭代成本为 max(L, L^2/3^l)，
+L = C((k+l)/2, p/2) 2^{p/2}，每轮成功率为
+N_U(t) C(k+l,p) C(n-k-l,t-p) / C(n,t)，对 t、p、l 优化
+（计算，keyatk.py）：308.2（t = 0.210 n，p = 72，l = 192）、
+608.7、1288（达到 p 网格边界，为上界），Wave I 为 146.1，
+对应 Loyer/Sendrier 使用 MMT 的 138（引用）。
+最优 t/n = 0.21 符合 Sendrier 的备注（0.209，引用），
+远高于首个 (u,u) 码字出现时的重量 t0 = 0.089 n（计算）和
+公开码的 Gilbert-Varshamov 距离 0.160 n（计算）。
+因为 k = n/2，码与对偶码成本相同。Loyer 备注 2 指出 Wagner
+在这里不胜过 Dumer（引用）。CryptographicEstimators 的 SDFq
+不能刻画结构性多重性，且拒绝 w > n-k，因此仅用作唯一解检查点：
+在 (9700, 4850, 862) 处 Stern 为 913 位（计算），
+与迭代模型的指数一致。密钥恢复指数约为伪造的 2.3x：
+参数受伪造限制；规范图 9 的 k1/k = 0.696 交点是
+Sendrier 对 Wave 的平衡点（R = 1/2 时 kU/k = 0.692，引用），
+UVW 刻意未采用该点。
 
-### 2.3 Cheap structural invariants (toy experiment, computed, toy.py)
+### 2.3 低成本结构不变量（小尺寸实验，计算，toy.py）
 
-Keys generated with our own numpy code following Alg. 6 (random H_X, H_Y,
-H_Z, random monomial D), compared with random F3 codes, three keys each:
+使用自有 numpy 代码依照算法 6 生成密钥（随机 H_X、H_Y、H_Z，
+随机单项矩阵 D），与随机 F3 码比较，每类三个密钥：
 
-| n, k, k1, k2 | hull dim UVW / random | Schur square of C and of C^perp | shortened-code squares |
+| n, k, k1, k2 | hull 维数 UVW / 随机 | C 与 C^perp 的 Schur 平方 | 缩短码平方 |
 |---|---|---|---|
-| 48, 24, 16, 8 | 0,0,0 / 1,0,1 | 48 (full) both | equal to min(n-s, k'(k'+1)/2) for both |
-| 80, 40, 27, 13 | 0,0,2 / 0,0,0 | 80 (full) both | equal |
-| 120, 60, 40, 20 | 0,0,1 / 0,1,2 | 120 (full) both | equal |
+| 48, 24, 16, 8 | 0,0,0 / 1,0,1 | 两者均为 48（满维） | 两者均等于 min(n-s, k'(k'+1)/2) |
+| 80, 40, 27, 13 | 0,0,2 / 0,0,0 | 两者均为 80（满维） | 相同 |
+| 120, 60, 40, 20 | 0,0,1 / 0,1,2 | 两者均为 120（满维） | 相同 |
 
-No invariant separates the families, as expected from DST19's argument that
-non-trivial a, b, c, d (here the monomial) kill hull attacks (cited). The
-exhaustive weight distribution at n = 20, k = 10, k1 = 7, k2 = 3 does show the
-Prop. 6 tails: weight-4 counts 8, 4, 10 (UVW) vs 4, 2, 0 (random) against a
-predicted (u,u) excess of 6.7, and weight-20 counts 50, 50, 44 vs 24, 22, 18
-against predicted 17.8 + 37.9 = 55.7 (computed). The paired subcode is real
-but, at the UVW sizes, only reachable by the 300+-bit ISD above.
+没有不变量能区分两类码，符合 DST19 关于非平凡 a、b、c、d
+（此处为单项矩阵）消除 hull 攻击的论证（引用）。
+在 n = 20、k = 10、k1 = 7、k2 = 3 下穷举重量分布，
+确实显示命题 6 的尾部：重量 4 的数量为 8、4、10（UVW），
+对照为 4、2、0（随机），预测 (u,u) 额外数量为 6.7；
+重量 20 的数量为 50、50、44，对照为 24、22、18，
+预测为 17.8 + 37.9 = 55.7（计算）。
+配对子码确实存在，但在 UVW 尺寸下，只能通过上述 300+ 位 ISD 触及。
 
-### 2.4 Does the generalization weaken anything?
+### 2.4 推广是否削弱了安全性？
 
-Not structurally: it is Wave's family with a monomial instead of four
-coefficient vectors, the same k1-dimensional paired subcodes in code and
-dual, and a less structured V-part. The weaknesses are parametric and
-distributional: g = 0 (section 2.1), and the sampler (section 3).
+从结构上看没有：它属于 Wave 家族，使用单项矩阵替代四个系数向量，
+码与对偶码含相同的 k1 维配对子码，V 部分结构更弱。
+弱点来自参数和分布：g = 0（第 2.1 节），以及采样器（第 3 节）。
 
-## 3. Signature-distribution leakage (sign-32-3)
+## 3. 签名分布泄漏（sign-32-3）
 
-Mechanism (audit report.md and Feussner's note, cited): a signature gives
-the last k coordinates of e and the full e is recomputed as e' = H(m,r) - e
-R^T. Before D, e = (e1, e1 + e2); for every i in the fresh information set I
-(|I| = k1 = 3250) both members of the hidden pair are nonzero, and their
-ratio is +1 when e2(i) = 0 and -1 otherwise. The fixed D keeps the same 4850
-pairs and relative scales for the key's lifetime. Our heuristic pair
-statistics (computed): P(e2 coordinate = 0) = 0.388; for a true pair P(both
-nonzero) = 0.823 vs 0.792 for a random pair of a weight-0.89 vector, and
-P(opposite | both nonzero) = 0.58 vs 0.50, up to the fixed scale d_i d_j.
-With 300 signatures a Barreto-Persichetti-type statistic |#opposite -
-#equal| gives about 2.5 sigma per true pair over 4.7e7 candidate pairs;
-Feussner's likelihood score plus mutual-nearest-neighbour filtering yielded
-4,074 candidates of which 3,992 were true, only 1,600 are needed to span the
-pair-sum subspace S(F3^1600 x 0), and quotienting the 9,700 public columns by
-it recovers all 4,850 pairs and scales exactly (cited); 200 signatures
-failed the public quotient certificate (cited). The equivalent key
-[[H~_X, H~_Y], [-H~_Z, H~_Z]] then runs the spec's own decoders (cited).
+机制（审计 report.md 和 Feussner 说明，引用）：签名给出 e 的最后
+k 个坐标，完整 e 通过 e' = H(m,r) - e R^T 重算。
+D 变换前，e = (e1, e1 + e2)；对新信息集 I 的每个 i
+（|I| = k1 = 3250），隐藏配对两成员均非零，
+e2(i) = 0 时比值为 +1，否则为 -1。固定 D 在密钥整个生命周期内
+保留相同的 4850 个配对及相对缩放。
+我们的启发式配对统计（计算）：P(e2 coordinate = 0) = 0.388；
+真实配对 P(both nonzero) = 0.823，而重量 0.89 向量随机配对为 0.792；
+P(opposite | both nonzero) = 0.58，对照为 0.50，差别受固定缩放
+d_i d_j 影响。300 个签名下，Barreto-Persichetti 型统计量
+|#opposite - #equal| 在 4.7e7 个候选配对中给每个真实配对约
+2.5 sigma 信号；Feussner 的似然评分加互为最近邻过滤得到
+4,074 个候选，其中 3,992 个为真实配对。只需 1,600 个即可张成
+配对和子空间 S(F3^1600 x 0)，将 9,700 个公开列对此取商，
+即可精确恢复全部 4,850 个配对和缩放（引用）；
+200 个签名未通过公开取商证书（引用）。
+随后等价密钥 [[H~_X, H~_Y], [-H~_Z, H~_Z]]
+可运行规范自身的解码器（引用）。
 
-Design or implementation? Design. Spec Alg. 5 step 3 mandates the forced
-pair condition |x_I| = |(x + e2)_I| = k1, the only rejection is on the total
-weight, and the p. 10 claim that this makes the output "indistinguishable
-from those of a purely random large-weight vector [10]" is wrong: total
-weight does not control pair statistics. Wave had exactly this problem in
-its first draft, Barreto-Persichetti (ePrint 2018/1111) recovered the key
-from a few hundred signatures with the statistic above, and Wave's final
-design added two-dimensional rejection sampling on (|e_V|, m1(e)) where
-m1(e) counts pairs (i, i+n/2) with exactly one nonzero, with a proven
-statistical-distance bound (DST19 sections 5.1-5.3, Props. 4-6, Thm 1, and
-section 8.4: 25,000 proper signatures resisted the attack; cited). UVW's
-spec has no counterpart: section 3.2.3 analyses syndromes of vectors already
-uniform on the sphere, not the decoder's output (Feussner section 8, cited;
-our reading agrees), D2 is left unspecified, and the reference code follows
-the spec (uniform D2, weight-only rejection; audit pseudocode.md, stated).
-A fix needs Wave-style tuned distributions for t = |e2| and rejection on the
-pair statistics, which costs rejection rate and, following Sendrier, a gap
-g > 0, i.e. a parameter change, not a code patch. UVW256/512 use the same
-sampler (stated); only UVW128 was demonstrated (cited).
+这是设计缺陷。规范算法 5 第 3 步要求强制配对条件
+|x_I| = |(x + e2)_I| = k1，只按总重量拒绝；
+第 10 页称这使输出“与纯随机大重量向量无法区分 [10]”，这一声明错误：
+总重量不能控制配对统计。Wave 初稿恰有同一问题，
+Barreto-Persichetti（ePrint 2018/1111）使用上述统计从几百个签名
+恢复密钥；Wave 最终设计增加对 (|e_V|, m1(e)) 的二维拒绝采样，
+其中 m1(e) 统计恰有一个非零成员的配对 (i, i+n/2)，并证明统计
+距离界（DST19 第 5.1-5.3 节，命题 4-6、定理 1，以及第 8.4 节：
+25,000 个正确采样的签名抵抗了攻击；引用）。
+UVW 规范没有对应机制：第 3.2.3 节分析的是球面上已均匀分布向量
+的校验子，而非解码器输出（Feussner 第 8 节，引用；我们的阅读一致）；
+D2 未指定，参考代码遵循规范（均匀 D2，仅按重量拒绝；
+审计 pseudocode.md，给定）。修复需要 Wave 型精心调节的
+t = |e2| 分布和基于配对统计的拒绝采样，代价是拒绝率；
+按 Sendrier 的分析还需 g > 0，即修改参数，无法仅靠代码补丁完成。
+UVW256/512 使用相同采样器（给定）；目前仅对 UVW128 做了攻击演示（引用）。
 
-## 4. Relevance to our decoding work
+## 4. 与我们的解码工作的关系
 
-Our ternary target is decodingchallenge.org's LW3SD at R = log3(2) = 0.36907,
-w = floor(0.99 n), n = 250 (stated on the challenge page), the
-unique-solution corner where BCDL19 (section 6, 0.247) and Narisada (All-Rep
-a = 3, 0.243) put the hardest ternary instances; the ladder stands at n = 240
-(Narisada et al., "a variant of Wagner's algorithm", 2025-10-22, after
-Esser-May-Zweydinger's MMT variant to n = 200; cited from the hall of fame).
-UVW forgery is the opposite corner: 2^8626 solutions, all-split Wagner with
-a = 5-6 and lists of 2^133, representations and DOOM worth under two bits.
-Neither the record ladder's algorithms nor its constants say anything about
-UVW's cost; the ladder validates representation trees at R = 0.37, W = 0.99,
-not depth-6 merge trees at R = 0.5, W = 0.89. What a concrete implementation
-would calibrate is the 24-bit gap between the spec's polynomial-factor-free
-133 and the bit-cost 157: per-element merge and memory cost of a depth-5/6
-ternary Wagner tree, measurable at n = 1500-2500 where the predicted cost is
-2^{0.0135 n + c} = 2^30-2^45 (computed, extrapolation). That calibration is
-only useful if UVW survives the sampler redesign; as submitted, sign-32-1
-and sign-32-3 make the forgery cost moot.
+我们的三元目标是 decodingchallenge.org 的 LW3SD：
+R = log3(2) = 0.36907、w = floor(0.99 n)、n = 250
+（挑战页面给定），位于唯一解角落；BCDL19
+（第 6 节，0.247）与 Narisada（全部表示 a = 3，0.243）
+将最难三元实例置于此处。纪录达到 n = 240
+（Narisada 等，“Wagner 算法的一个变体”，2025-10-22，
+此前 Esser-May-Zweydinger 的 MMT 变体达到 n = 200；
+引用自名人堂）。UVW 伪造位于相反角落：2^8626 个解，
+全部分裂 Wagner，a = 5-6，列表大小 2^133，
+表示和 DOOM 收益不到两位。纪录算法及其常数无法说明 UVW 成本；
+纪录验证的是 R = 0.37、W = 0.99 下的表示树，
+而非 R = 0.5、W = 0.89 下的深度 6 合并树。
+具体实现可以校准规范忽略多项式因子的 133 与位成本 157 之间的
+24 位差距：深度 5/6 三元 Wagner 树每元素合并与内存成本，
+在 n = 1500-2500 处可测，预测成本为
+2^{0.0135 n + c} = 2^30-2^45（计算，外推）。
+只有 UVW 完成采样器重新设计后，这种校准才有用；
+在当前提交中，sign-32-1 与 sign-32-3 使伪造成本失去意义。
 
-## 5. Summary
+## 5. 总结
 
-1. Generic forgery: 132.7/258.9/521.6 (our evaluation of the spec's formula)
-   vs claimed 133.7/257.7/517.4: at the claim. Bit-cost model: 157/288/554.
-   UVW128 misses its own 160-bit headline in the models evaluated here, but
-   exceeds the NGCC 128-bit target; this discrepancy is not a finding.
-2. The 0.0151 n exponent belongs to W = 0.894; at UVW's W = 0.890 the model
-   gives 0.0133-0.0136 n, which is what the spec's numbers reflect.
-3. Key recovery: 308/609/1288 bits (Dumer, t = 0.21 n) vs claimed
-   304.5/603.1/1226.1; no cheap hull/square distinguisher at toy sizes.
-4. The (U+V, U+W) structure is Wave's with a monomial; k1/k = 0.67 is the
-   zero-gap setting, not a margin.
-5. sign-32-3 is a design defect: the Barreto-Persichetti leakage that Wave
-   fixed with rejection sampling in 2018, reintroduced by Alg. 5 step 3.
+1. 通用伪造：132.7/258.9/521.6（我们对规范公式的评估），
+   对应声明 133.7/257.7/517.4，达到声明值。位成本模型为 157/288/554。
+   在本文评估的模型中，UVW128 未达到自身 160 位标题声明，
+   但超过 NGCC 的 128 位目标；这一差异不作为审计发现。
+2. 0.0151 n 指数属于 W = 0.894；在 UVW 的 W = 0.890 下，
+   模型给出 0.0133-0.0136 n，规范数值反映的正是这一点。
+3. 密钥恢复：308/609/1288 位（Dumer，t = 0.21 n），
+   对应声明 304.5/603.1/1226.1；小尺寸下没有低成本 hull/平方区分器。
+4. (U+V, U+W) 是带单项矩阵的 Wave 结构；
+   k1/k = 0.67 是零间隙设置，并非安全余量。
+5. sign-32-3 是设计缺陷：Wave 在 2018 年用拒绝采样修复的
+   Barreto-Persichetti 泄漏被算法 5 第 3 步重新引入。
 
-## References
+## 参考文献
 
-- UVW Signature Scheme, NICCS round-1 submission archive (spec PDF sign-32-spec.pdf): https://www.niccs.org.cn/niccs/Proposal/Public-Key%20Cryptographic%20Algorithms/Round%201%20candidates/UVW%20signature.zip
-- Audit record: [public UVW-Sign report](https://ngcc.dev/reports/sign-32.html) and [harness pseudocode](https://github.com/ngcc-dev/ngcc-harness/blob/main/sign-32/pseudocode.md).
-- M. Feussner, "Pairwise Signature Leakage in UVW-128", PKC Forum post 2026-09-27: https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SDUWEI2UT7BAEIDNVKTSMJF3YYJXUDFQ/ ; note: https://github.com/martinfeussner/NGCC-Signature-Audit/blob/91f2ddf0590a24ad39afc2ce2ee4f2627ec54726/UVW/UVW_Attack_Description.pdf
-- R. Bricout, A. Chailloux, T. Debris-Alazard, M. Lequesne, "Ternary Syndrome Decoding with Large Weight", SAC 2019: https://eprint.iacr.org/2019/304
-- S. Narisada, H. Okada, Y. Aikawa, K. Fukushima, "A Generalized ISD Framework for Large-Weight Syndrome Decoding", 2026: https://eprint.iacr.org/2026/1947
-- J. Loyer, "Quantum security analysis of Wave", IACR CiC: https://eprint.iacr.org/2023/1263
-- N. Sendrier, "Wave Parameter Selection", PQCrypto 2023: https://eprint.iacr.org/2023/588
-- T. Debris-Alazard, N. Sendrier, J.-P. Tillich, "Wave: A New Family of Trapdoor One-Way Preimage Sampleable Functions Based on Codes", ASIACRYPT 2019: https://eprint.iacr.org/2018/996 (text used: https://arxiv.org/abs/1810.07554)
-- P. S. L. M. Barreto, E. Persichetti, "Cryptanalysis of the Wave Signature Scheme", 2018: https://eprint.iacr.org/2018/1111
-- N. Sendrier, "Decoding One Out of Many", PQCrypto 2011: https://eprint.iacr.org/2011/367
-- Wave NIST submission and documentation: https://wave-sign.org/
-- Decoding challenge, Large Weight Ternary Syndrome Decoding: https://decodingchallenge.org/large-weight
-- CryptographicEstimators (SDFq, low weight only): https://github.com/Crypto-TII/CryptographicEstimators
+- 文献：UVW Signature Scheme, NICCS round-1 submission archive (spec PDF sign-32-spec.pdf): https://www.niccs.org.cn/niccs/Proposal/Public-Key%20Cryptographic%20Algorithms/Round%201%20candidates/UVW%20signature.zip
+- 文献：审计记录： [公开 UVW-Sign 报告](https://ngcc.dev/reports/sign-32.html) and [测试框架伪代码](https://github.com/ngcc-dev/ngcc-harness/blob/main/sign-32/pseudocode.md).
+- 文献：M. Feussner, "Pairwise Signature Leakage in UVW-128", PKC Forum post 2026-09-27: https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SDUWEI2UT7BAEIDNVKTSMJF3YYJXUDFQ/ ; note: https://github.com/martinfeussner/NGCC-Signature-Audit/blob/91f2ddf0590a24ad39afc2ce2ee4f2627ec54726/UVW/UVW_Attack_Description.pdf
+- 文献：R. Bricout, A. Chailloux, T. Debris-Alazard, M. Lequesne, "Ternary Syndrome Decoding with Large Weight", SAC 2019: https://eprint.iacr.org/2019/304
+- 文献：S. Narisada, H. Okada, Y. Aikawa, K. Fukushima, "A Generalized ISD Framework for Large-Weight Syndrome Decoding", 2026: https://eprint.iacr.org/2026/1947
+- 文献：J. Loyer, "Quantum security analysis of Wave", IACR CiC: https://eprint.iacr.org/2023/1263
+- 文献：N. Sendrier, "Wave Parameter Selection", PQCrypto 2023: https://eprint.iacr.org/2023/588
+- 文献：T. Debris-Alazard, N. Sendrier, J.-P. Tillich, "Wave: A New Family of Trapdoor One-Way Preimage Sampleable Functions Based on Codes", ASIACRYPT 2019: https://eprint.iacr.org/2018/996 (text used: https://arxiv.org/abs/1810.07554)
+- 文献：P. S. L. M. Barreto, E. Persichetti, "Cryptanalysis of the Wave Signature Scheme", 2018: https://eprint.iacr.org/2018/1111
+- 文献：N. Sendrier, "Decoding One Out of Many", PQCrypto 2011: https://eprint.iacr.org/2011/367
+- 文献：Wave NIST submission and documentation: https://wave-sign.org/
+- 文献：Decoding challenge, Large Weight Ternary Syndrome Decoding: https://decodingchallenge.org/large-weight
+- 文献：CryptographicEstimators (SDFq, low weight only): https://github.com/Crypto-TII/CryptographicEstimators

@@ -1,58 +1,45 @@
-# kem-30 PolarLAC — algorithm summary
+# kem-30 PolarLAC：算法概述
 
-LAC-style module-LWE KEM over R_q = Z_q[x]/(x^n + 1) with a very small modulus
-(q = 257, or 769 for the 512* set), rank k = 2, ternary secrets/noise, and a
-rate-1/2 error-correcting code. Its distinguishing feature is that LAC's
-BCH + D2 error correction is replaced by a **polar code with soft-decision
-successive-cancellation decoding**, backed by two further anti-DFR-attack
-techniques: *spectral (frequency-domain) rejection sampling* of secrets and
-noise, and a *degraded virtual channel* used to compute the decoder's
-likelihood ratios. IND-CCA comes from an FO transform with implicit rejection
-applied to PolarLAC.PKE.CPA.
+[English](pseudocode-en.md)
 
-Specification: `kem-30-spec.pdf` (44 pages, English), §4.1 (Algorithms 8–10,
-PKE), §4.2 (Algorithms 11–13 KEM; 14–15 salted variant), the polar subroutines
-in Algorithms 1–2, compression in 3–4, sampling in 5–7; parameters §5.5 Table 3
-and §5.4 Table 2.
+LAC 风格模 LWE KEM，在 R_q = Z_q[x]/(x^n + 1) 上采用很小模数（q = 257，512* 组为 769）、秩 k = 2、三元秘密/噪声与码率 1/2 纠错码。其特点是用**带软判决连续消除解码的极化码**替换 LAC 的 BCH + D2 纠错，并配合两种抵御 DFR 攻击的方法：秘密与噪声的*频谱（频域）拒绝采样*，以及计算解码器似然比的*退化虚拟信道*。IND-CCA 来自对 PolarLAC.PKE.CPA 应用带隐式拒绝的 FO 变换。
 
-## Parameters
+规范：`kem-30-spec.pdf`（44 页，英文），§4.1（算法 8–10，PKE）、§4.2（算法 11–13 KEM，14–15 带盐变体），极化子程序在算法 1–2，压缩在 3–4，采样在 5–7；参数见 §5.5 表 3 和 §5.4 表 2。
 
-| parameter | Light | 128 | 256 | 512 | 512* | meaning |
+## 参数
+
+| 参数 | Light | 128 | 256 | 512 | 512* | 含义 |
 |---|---|---|---|---|---|---|
-| k | 2 | 2 | 2 | 2 | 2 | module rank |
-| n | 256 | 256 | 512 | 1024 | 1024 | ring degree, x^n + 1 |
-| q | 257 | 257 | 257 | 257 | 769 | modulus |
-| dis (Ψ_σ) | Ψ_{1/4} | Ψ_{3/8} | Ψ_{1/4} | Ψ_{11/64} | Ψ_{3/8} | ternary secret/noise distribution |
-| R | 1/2 | 1/2 | 1/2 | 1/2 | 1/2 | message length / code length |
-| l_v | 256 | 256 | 512 | 1024 | 1024 | polar code length |
-| l_m = l_k | 128 | 128 | 256 | 512 | 512 | message / session-key bits |
-| d1 | 8 | 8 | 8 | 8 | 9.60 | bits per c1 coefficient |
-| d2 | 3 | 4 | 4 | 4 | 4 | bits per c2 coefficient |
-| T0 (spectral threshold) | 24 | 30 | 36 | 43 | 64 | ‖FFT(x)‖_∞ bound actually used |
-| T (analysis threshold) | 36 | 42 | 58 | 80 | 116 | conservative bound in the DFR proof |
-| DFR | 2^−159 | 2^−146 | 2^−265 | 2^−324 | 2^−545 | spec's claim |
-| claimed security (core-SVP C/Q) | 121.6/111.7 | 132.5/122.6 | 261.6/240.8 | 512.1/482.5 | 527.1/484.7 | bits |
-| claimed security (refined BKZ) | 143.8/138.8 | 154.5/148.1 | 280.8/263.4 | 527.3/499.3 | 540.1/500.3 | bits |
+| k | 2 | 2 | 2 | 2 | 2 | 模秩 |
+| n | 256 | 256 | 512 | 1024 | 1024 | 环次数，x^n + 1 |
+| q | 257 | 257 | 257 | 257 | 769 | 模数 |
+| dis（Ψ_σ） | Ψ_{1/4} | Ψ_{3/8} | Ψ_{1/4} | Ψ_{11/64} | Ψ_{3/8} | 三元秘密/噪声分布 |
+| R | 1/2 | 1/2 | 1/2 | 1/2 | 1/2 | 消息长度 / 码长 |
+| l_v | 256 | 256 | 512 | 1024 | 1024 | 极化码长度 |
+| l_m = l_k | 128 | 128 | 256 | 512 | 512 | 消息 / 会话密钥位数 |
+| d1 | 8 | 8 | 8 | 8 | 9.60 | 每 c1 系数位数 |
+| d2 | 3 | 4 | 4 | 4 | 4 | 每 c2 系数位数 |
+| T0（频谱阈值） | 24 | 30 | 36 | 43 | 64 | 实际使用的 ‖FFT(x)‖_∞ 界 |
+| T（分析阈值） | 36 | 42 | 58 | 80 | 116 | DFR 证明中的保守界 |
+| DFR | 2^−159 | 2^−146 | 2^−265 | 2^−324 | 2^−545 | 规范声明 |
+| 声称安全性（core-SVP 经典/量子） | 121.6/111.7 | 132.5/122.6 | 261.6/240.8 | 512.1/482.5 | 527.1/484.7 | 比特 |
+| 声称安全性（精细 BKZ） | 143.8/138.8 | 154.5/148.1 | 280.8/263.4 | 527.3/499.3 | 540.1/500.3 | 比特 |
 
-Sizes (bytes), specification (Table 3) vs the built reference library:
+尺寸（字节）：规范（表 3）与构建出的参考库对照：
 
-| instance | pk spec | pk impl | sk spec | sk impl | ct spec | ct impl | ss impl | match |
+| 实例 | pk 规范值 | pk 实现值 | sk 规范值 | sk 实现值 | ct 规范值 | ct 实现值 | ss 实现值 | 是否一致 |
 |---|---|---|---|---|---|---|---|---|
-| POLARLAC-Light | 530 | 530 | 1570 | 1570 | 608 | 608 | 16 | yes |
-| POLARLAC-128 | 530 | 530 | 1570 | 1570 | 640 | 640 | 16 | yes |
-| POLARLAC-256 | 1060 | 1060 | 3140 | 3140 | 1280 | 1280 | 32 | yes |
-| POLARLAC-512 | 2116 | 2116 | 6276 | 6276 | 2560 | 2560 | 64 | yes |
-| POLARLAC-512-Star | 2522 | 2522 | 6682 | 6682 | 2970 | 2970 | 64 | yes |
+| POLARLAC-Light | 530 | 530 | 1570 | 1570 | 608 | 608 | 16 | 是 |
+| POLARLAC-128 | 530 | 530 | 1570 | 1570 | 640 | 640 | 16 | 是 |
+| POLARLAC-256 | 1060 | 1060 | 3140 | 3140 | 1280 | 1280 | 32 | 是 |
+| POLARLAC-512 | 2116 | 2116 | 6276 | 6276 | 2560 | 2560 | 64 | 是 |
+| POLARLAC-512-Star | 2522 | 2522 | 6682 | 6682 | 2970 | 2970 | 64 | 是 |
 
-All fifteen values agree. Table 3 gives no separate ss column; the spec sets
-l_k = l_m = n/2 bits, i.e. 16/16/32/64/64 bytes, which is what the library
-reports. Structure: pk = seed_a (16/16/32/64/64 bytes for Light/128/256/512/512*) ‖
-zero-selector-packed b (k·(n+1) bytes for Light/128, k·(n+2) for 256/512, q=257);
-sk = s_ntt(2kn bytes) ‖ pk ‖ z(l_m/8); ct = c1(k·n·d1/8) ‖ c2(l_v·d2/8).
+十五个值全部一致。表 3 不单列 ss；规范设 l_k = l_m = n/2 位，即 16/16/32/64/64 字节，与库报告一致。结构：pk = seed_a（Light/128/256/512/512* 分别 16/16/32/64/64 字节）‖ 零选择器打包 b（q=257，Light/128 为 k·(n+1) 字节，256/512 为 k·(n+2)）；sk = s_ntt(2kn 字节) ‖ pk ‖ z(l_m/8)；ct = c1(k·n·d1/8) ‖ c2(l_v·d2/8)。
 
-## Pseudocode
+## 伪代码
 
-### PolarEnc / PolarDec — Algorithms 1–2 (§4.1)
+### PolarEnc / PolarDec — 算法 1–2（§4.1）
 ```
 PolarEnc(m):  u <- 0;  u_I <- m  (I = information set of Polar[l_v, I])
               m̂ <- u^t · G ;  return m̂ ∈ {0,1}^{l_v}
@@ -60,7 +47,7 @@ PolarDec(y):  LR_i <- P(y_i | m̂_i = 0) / P(y_i | m̂_i = 1),  i = 0..l_v-1
               u <- SCDecoder(LR);  return m <- u_I
 ```
 
-### PolarLAC.PKE.CPA — Algorithms 8–10 (§4.1)
+### PolarLAC.PKE.CPA — 算法 8–10（§4.1）
 ```
 KG():
   repeat
@@ -86,7 +73,7 @@ Dec(sk = s, c):
   return PolarDec(c_m)
 ```
 
-### PolarLAC.KEM.CCA — Algorithms 11–13 (§4.2)
+### PolarLAC.KEM.CCA — 算法 11–13（§4.2）
 ```
 KG():   (pk, sk') <- PKE.KG();  z <-$ S;  sk := (sk', pk, z)
 
@@ -104,119 +91,35 @@ Dec(sk, c):                                       // FO with implicit rejection
   return K
 ```
 
-The spec also gives a **salted** variant (Algorithms 14–15) with
-(seed, K) <- G(m ‖ pk ‖ salt) and c = (salt, ĉ), as a multi-target defence; it is
-optional and, per Table 3's ciphertext sizes, not the one costed.
+规范还给出**带盐**变体（算法 14–15），用 (seed, K) <- G(m ‖ pk ‖ salt)，c = (salt, ĉ) 抵御多目标攻击；这是可选项，按表 3 密文大小，不是所核算版本。
 
-## The polar-code decoding step (the distinguishing feature)
+## 极化码解码步骤（突出特点）
 
-Three pieces, per §4.1 and §6:
+根据 §4.1 与 §6，分为三部分：
 
-1. **Frozen/information set.** Polar[l_v, I] is fixed per parameter set; I is
-   chosen by reliability of the synthesised channels W_n (§2.4, Fig. 1), with
-   |I| = l_m = l_v/2 (rate exactly 1/2). The spec discusses polarization of both
-   capacity and *reliability* and states that for KEMs reliability is the design
-   target; it does not print the concrete I, nor state whether Bhattacharyya
-   parameters, density evolution or Gaussian approximation was used to rank the
-   channels. That is a specification gap — the information set is only
-   recoverable from the implementation's tables.
-2. **LLRs from a degraded virtual channel (§6).** Rather than assume the
-   decryption noise h = e^t·r − s^t·e1 + e2 + n_{c1} + n_{c2} is i.i.d. — which
-   a CCA adversary can violate by choosing spectrally correlated r, e — the spec
-   constructs a *virtual* noise e_vir that is memoryless, symmetric and
-   provably of larger magnitude than the real noise e_real (Fig. 5), by a
-   two-step degradation pipeline argued in the frequency domain. The likelihood
-   ratios LR_i of Algorithm 2 are computed against e_vir, so the decoder is
-   deliberately mis-matched in the safe direction.
-3. **SC decoding.** The likelihood ratios are handed to a successive-cancellation
-   decoder (§4.1, citing Arıkan). The spec specifies SC only — no list decoding,
-   no BP — and claims the polarization phenomenon plus soft-decision decoding
-   gives the DFR bounds of Table 3.
+1. **冻结/信息集。** 每参数组固定 Polar[l_v, I]；I 按合成信道 W_n 的可靠性选择（§2.4，图 1），|I| = l_m = l_v/2（码率恰为 1/2）。规范讨论容量与*可靠性*的极化，声明 KEM 设计目标为可靠性；未给出具体 I，也未说明用 Bhattacharyya 参数、密度演化还是高斯近似排序信道。这是规范缺口，信息集只能从实现表恢复。
+2. **来自退化虚拟信道的 LLR（§6）。** 规范不假设解密噪声 h = e^t·r − s^t·e1 + e2 + n_{c1} + n_{c2} 独立同分布，CCA 对手可选择频谱相关的 r、e 破坏该假设；而是通过频域论证的两步退化流程构造*虚拟*噪声 e_vir，使其无记忆、对称，且可证明幅度大于真实噪声 e_real（图 5）。算法 2 的似然比 LR_i 针对 e_vir 计算，因此解码器有意向安全方向失配。
+3. **SC 解码。** 似然比传给连续消除解码器（§4.1，引 Arıkan）。规范仅指定 SC，没有列表解码、没有 BP，声称极化现象与软判决解码给出表 3 的 DFR 界。
 
-## Implementation vs specification
+## 实现与规范的对照
 
-Checked (built sources per `kem-30/Makefile`:
-`Implementations/Reference_Implementation/x86/<inst>/` — `polar.c`, `poly.c`,
-`pke.c`, `sample.c`, `ntt.c`, `fft.c`, `symmetric.c`, `fips202.c`,
-`KEM_AlgorithmInstance.c`, `auxfunc.c`, `drng.c`, built with
-`-DBIT_USE_SHAKE=0 -DRL_KEM_USE_CONJ_NTT_REJECTION=0`).
+已检查（按 `kem-30/Makefile` 构建的源码：`Implementations/Reference_Implementation/x86/<inst>/` 中的 `polar.c`、`poly.c`、`pke.c`、`sample.c`、`ntt.c`、`fft.c`、`symmetric.c`、`fips202.c`、`KEM_AlgorithmInstance.c`、`auxfunc.c`、`drng.c`，构建选项 `-DBIT_USE_SHAKE=0 -DRL_KEM_USE_CONJ_NTT_REJECTION=0`）。
 
-The decoder, concretely:
-- `polar.c:395 decode_polar` is a genuine **Fast-SSC (simplified successive
-  cancellation)** decoder, not a slicer: the min-sum `f`/`g` recursions are the
-  `f_macro`/`g_macro` at `polar.c:20-21`, the LLR/bit recursion depths come from
-  the `llr_layer_vec` / `bit_layer_vec` / `lambda_offset` tables
-  (`polar.c:35-47`), and the code is pre-decomposed into 47 constituent nodes in
-  `node_type_matrix` (`polar.c:52`) typed R0 (−1), R1 (1), Rep (2) and Type-I (3),
-  each decoded by a specialised routine instead of bit-by-bit. This is
-  functionally SC (identical output to plain SC for these node types), just
-  faster — a class (c) equivalent optimisation. **List size is 1**; no SCL, as
-  the spec specifies.
-- The information set is the hard-coded `info_nodes[]` bitmap and
-  `data_pos_sorted[128]` (`polar.c:30`, `polar.c:59`), |I| = 128 = l_v/2 for
-  POLARLAC-128, matching R = 1/2.
-- The "virtual worse channel" is realised as a **precomputed fixed-point LLR
-  table**: `poly.c:26 llr_table[]` holds 256 int64 entries and `poly.c:332` does
-  `llr[i] = llr_table[centered + RATIO - 1]`, i.e. the LLR is a pure lookup on
-  the centred coefficient value of c_m, with "0 modulated to −q/4, 1 to +q/4".
-  The table contents are fixed, but the address is indexed by the decrypted
-  coefficient. The lookup is therefore a secret-dependent cache access, not a
-  constant-time LLR computation; the table's derivation from e_vir is also not
-  reproducible from the spec (see below).
+具体解码器：
+- `polar.c:395 decode_polar` 是真正的 **Fast-SSC（简化连续消除）**解码器，而非切片器：最小和 `f`/`g` 递归是 `polar.c:20-21` 的 `f_macro`/`g_macro`，LLR/位递归深度来自 `llr_layer_vec` / `bit_layer_vec` / `lambda_offset` 表（`polar.c:35-47`）；代码在 `node_type_matrix`（`polar.c:52`）中预分解为 47 个分量节点，类型 R0（−1）、R1（1）、Rep（2）、Type-I（3），各由专用例程而非逐位解码。功能上是 SC（这些节点类型输出与普通 SC 相同），只是更快，属 (c) 等价优化。**列表大小为 1**；按规范没有 SCL。
+- 信息集是硬编码 `info_nodes[]` 位图与 `data_pos_sorted[128]`（`polar.c:30`、`polar.c:59`），POLARLAC-128 的 |I| = 128 = l_v/2，与 R = 1/2 一致。
+- “更差虚拟信道”实现为**预计算定点 LLR 表**：`poly.c:26 llr_table[]` 含 256 个 int64 项，`poly.c:332` 执行 `llr[i] = llr_table[centered + RATIO - 1]`，即 LLR 纯粹按 c_m 的中心化系数查表，“0 调制为 −q/4，1 为 +q/4”。表内容固定，但地址由解密系数索引。因此查表是依赖秘密的缓存访问，不是常量时间 LLR 计算；从 e_vir 推导该表也无法根据规范复现（见下文）。
 
-Agreements:
-- Every Table 3 parameter I sampled matches `params.h` across all five
-  instances: k = 2 (`RL_KEM_K`), n = 256/256/512/1024/1024 (`RL_KEM_N`),
-  q = 257 ×4 and 769 for 512* (`RL_KEM_Q`), l_v = n (`RL_KEM_Lv`),
-  d2 = 3 for Light and 4 elsewhere (`D_C2_BITS`), l_m/8 = 16/16/32/64/64
-  (`MESSAGE_LEN_BYTES`), q̄ = 129 (`RATIO`).
-- The Table 2 spectral thresholds match, stored squared:
-  `RL_KEM_T` = 576, 900 (written `30*30`), 1296, 1849, 4096 = T0² for
-  T0 = 24, 30, 36, 43, 64. The implementation uses **T0**, the measured
-  ~1–1.7 %-rejection threshold, not the conservative T of the DFR proof — which
-  is exactly what the spec says it does (§5.4: "T0 is the threshold we used in
-  implementation, while T is the one [used in the analysis]").
-- The FO transform of Algorithms 11–13 is implemented faithfully and in constant
-  time: `derive_g` computes (ss, seed) = XOF(m ‖ pk) (`KEM_AlgorithmInstance.c:59-75`),
-  `derive_reject_key` computes H(z ‖ ct) (`:77-91`), and `kem_dec` re-encrypts,
-  compares with `ct_verify` and selects with `ct_cmov` (`:217-220`) — no branch
-  on the decryption result.
-- The zero-selector public-key compression of §5.3 is present
-  (`PK_ZERO_SELECTOR_BYTES`, `PK_POLY_BYTES = RL_KEM_N + PK_ZERO_SELECTOR_BYTES`),
-  giving pk = 16 + k(n+1) = 530 at n = 256, exactly Table 3.
+一致之处：
+- 抽查的表 3 参数在五个实例中均与 `params.h` 一致：k = 2（`RL_KEM_K`）、n = 256/256/512/1024/1024（`RL_KEM_N`）、4 组 q = 257，512* 为 769（`RL_KEM_Q`）、l_v = n（`RL_KEM_Lv`）、Light 的 d2 = 3，其余为 4（`D_C2_BITS`）、l_m/8 = 16/16/32/64/64（`MESSAGE_LEN_BYTES`）、q̄ = 129（`RATIO`）。
+- 表 2 的频谱阈值一致，以平方存储：`RL_KEM_T` = 576、900（写为 `30*30`）、1296、1849、4096 = T0²，对应 T0 = 24、30、36、43、64。实现使用**T0**，即实测约 ~1–1.7 % 拒绝阈值，而非 DFR 证明的保守 T；这正是规范所述（§5.4：“T0 是实现所用阈值，T 用于分析”）。
+- 算法 11–13 的 FO 变换忠实且以常量时间实现：`derive_g` 计算 (ss, seed) = XOF(m ‖ pk)（`KEM_AlgorithmInstance.c:59-75`），`derive_reject_key` 计算 H(z ‖ ct)（`:77-91`），`kem_dec` 重加密，以 `ct_verify` 比较，以 `ct_cmov` 选择（`:217-220`）；不对解密结果分支。
+- 存在 §5.3 零选择器公钥压缩（`PK_ZERO_SELECTOR_BYTES`、`PK_POLY_BYTES = RL_KEM_N + PK_ZERO_SELECTOR_BYTES`），n = 256 时 pk = 16 + k(n+1) = 530，与表 3 完全一致。
 
-Discrepancies / notes:
-- **(b) the hash backend is a build-time switch, and the spec's §5 choice is not
-  what "BIT_USE_SHAKE" defaults to in all trees.** `symmetric.c` and
-  `random_fips.h` select between SHAKE (via `fips202.c`) and SM3 (via
-  `auxfunc.c`) on `BIT_USE_SHAKE`. The candidate's own Makefile defaults to
-  `BIT_USE_SHAKE=0` (SM3 + the NGCC `drng_algorithm`), which is what
-  `kem-30/Makefile` pins and what the submitted KATs were produced with; with
-  `BIT_USE_SHAKE=1` the tree would instead draw entropy from the OS
-  (`getrandom` / `/dev/urandom`) rather than from the NGCC DRNG, which would be
-  a conformance problem for KAT reproducibility. This matches the note already
-  recorded in `RESULTS.md` (kem-30 "`BIT_USE_SHAKE=1` path"); flagged here only
-  for cross-reference, not rediscovered.
-- **(b) specification gap — the information set and the LLR table are not
-  derivable from the spec.** §2.4/§4.1 say the polar code is "uniquely
-  determined by l_v and I" but never print I, and §6 describes e_vir
-  qualitatively (spherical, memoryless, larger magnitude) without giving the
-  standard deviation actually chosen or the quantisation used for the LLRs. The
-  implementation's `data_pos_sorted[]` and `llr_table[]` are therefore
-  unverifiable against the document: an independent implementer could not
-  reproduce this scheme's ciphertexts. I could not verify these two tables.
-- **(b) the salted variant is specified but not implemented.** Algorithms 14–15
-  add a public salt to defend against the multi-target attack the spec itself
-  cites for FrodoKEM-640 and HQC-128 (§4.2). The reference implements the
-  unsalted Algorithms 12–13 — ct = c1 ‖ c2 with no salt field, consistent with
-  Table 3's ciphertext sizes. So the spec describes a defence that the submitted
-  parameter sets and code do not carry.
-- **(c) SSC node decomposition.** As above, `node_type_matrix` replaces bit-wise
-  SC with constituent-code decoding. Equivalent output, undocumented in the spec.
+差异／说明：
+- **(b) 哈希后端由构建时开关选择，规范 §5 的选择不同于所有目录中“BIT_USE_SHAKE”的默认值。** `symmetric.c` 与 `random_fips.h` 按 `BIT_USE_SHAKE` 在 SHAKE（经 `fips202.c`）和 SM3（经 `auxfunc.c`）间选择。候选自己的 Makefile 默认 `BIT_USE_SHAKE=0`（SM3 + NGCC `drng_algorithm`），也是 `kem-30/Makefile` 固定值与提交 KAT 的生成配置；`BIT_USE_SHAKE=1` 时目录会从 OS（`getrandom` / `/dev/urandom`）而非 NGCC DRNG 获取熵，造成 KAT 可复现性符合问题。这与 `RESULTS.md` 已记录说明一致（kem-30“`BIT_USE_SHAKE=1` 路径”）；此处仅交叉引用，并非重新发现。
+- **(b) 规范缺口 — 无法从规范推导信息集与 LLR 表。** §2.4/§4.1 说极化码“由 l_v 与 I 唯一确定”，但从未列出 I；§6 定性描述 e_vir（球形、无记忆、幅度更大），未给出实际标准差或 LLR 量化。因此实现的 `data_pos_sorted[]` 和 `llr_table[]` 无法与文档核验；独立实现者不能重现该方案密文。未能验证这两张表。
+- **(b) 规定了带盐变体，但未实现。** 算法 14–15 增加公开盐，以防规范本身对 FrodoKEM-640 和 HQC-128 引用的多目标攻击（§4.2）。参考实现是无盐算法 12–13，ct = c1 ‖ c2，无盐字段，与表 3 密文大小一致。因此规范描述了提交参数组与代码未包含的防御。
+- **(c) SSC 节点分解。** 如上，`node_type_matrix` 用分量码解码替换逐位 SC。输出等价，规范未记录。
 
-Not verified: the DFR analysis of §6 and the novel-attack analysis of §6.4; the
-`fft.c` spectral rejection sampler against Algorithm 7 beyond confirming the T0²
-constants; the ARM/SVE and AVX2 trees (not built); the 512-Star 9.6-bit c1
-packing in detail (its pk/ct sizes match Table 3, which I took as sufficient).
-The library was not executed; KAT conformance is reported in
-`kem-30/security_findings.md` and `RESULTS.md`.
+未验证：§6 DFR 分析与 §6.4 新攻击分析；`fft.c` 频谱拒绝采样器与算法 7 的对应仅确认 T0² 常量；ARM/SVE 与 AVX2 目录（未构建）；512-Star 的 9.6 位 c1 打包细节（其 pk/ct 大小与表 3 一致，此处认为足够）。未执行库；KAT 符合性见 `kem-30/security_findings.md` 与 `RESULTS.md`。

@@ -1,4 +1,6 @@
-# WeaverKEM — KAT Testing Guide
+# WeaverKEM — KAT 测试指南
+
+[English](TESTING-en.md)
 
 本文档说明如何在 **Unix/Linux** 和 **Windows (MSYS2 MINGW64)** 上编译并测试 Reference 与 Optimized 实现，并验证测试向量的正确性。
 

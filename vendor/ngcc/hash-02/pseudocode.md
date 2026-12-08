@@ -1,76 +1,59 @@
-# hash-02 AXIS — algorithm summary
+# hash-02 AXIS：算法概要
 
-A stream-cipher-style ("expandable iterative stream") hash, not a sponge and
-not Merkle-Damgard. The 1536-bit state is eight 192-bit shift registers in a
-ring. One *beat* updates all eight registers: each register absorbs one
-message (or constant) bit, receives a 6-to-1 nonlinear contribution from
-registers `j+1, j+3, j+5`, one linear bit from register `j-1` and one nonlinear
-bit from itself, XORs the result into six fixed tap positions, then shifts by
-one. Hashing is three phases of beats: message processing, 1024 blank
-finalisation beats driven by a constant stream, and a digest-generation phase
-whose beats emit 1 or 2 output bits each. There is no permutation, no round
-function, no rate/capacity split in the sponge sense.
+[English](pseudocode-en.md)
 
-Specification: `hash-02-spec.pdf` (57 pages), §1.2 (notation, `ExL`, `UpL`,
-beat counts), §2.1 (state), §2.2 (padding, SBox, `UpRes`/`UpFull`/`ReUpFull`,
-`GenDigest`), §2.3 + Alg. 1 (the hash), Table 1 (initial constants), Table 2
-and Table 4 (security goals). English-language spec.
+流密码风格（“可扩展迭代流”）的杂凑，不是海绵，也不是 Merkle-Damgard。1536 位状态由环形排列的八个 192 位移位寄存器组成。每个*节拍*更新全部八个寄存器：各寄存器吸收一个消息位（或常量位），接收来自寄存器 `j+1, j+3, j+5` 的 6 到 1 非线性贡献、来自寄存器 `j-1` 的一个线性位以及自身的一个非线性位，将结果异或至六个固定抽头位置，然后移位一位。杂凑分为三个节拍阶段：消息处理、由常量流驱动的 1024 个空白终结节拍，以及每节拍输出 1 或 2 位的摘要生成阶段。没有置换、轮函数，也没有海绵意义上的速率/容量划分。
 
-## Parameters
+规范：`hash-02-spec.pdf`（57 页），§1.2（符号、`ExL`、`UpL`、节拍计数）、§2.1（状态）、§2.2（填充、SBox、`UpRes`/`UpFull`/`ReUpFull`、`GenDigest`）、§2.3 及算法 1（杂凑）、表 1（初始常量）、表 2 和表 4（安全目标）。规范语言为英语。
 
-| parameter | AXIS-512 | AXIS-768 | AXIS-1024 | meaning |
+## 参数
+
+| 参数 | AXIS-512 | AXIS-768 | AXIS-1024 | 含义 |
 |---|---|---|---|---|
-| state width | 1536 | 1536 | 1536 | 8 registers x 192 bits |
-| register width | 192 | 192 | 192 | one shift register |
-| "rate" (message bits/beat) | 2 | 1.5 (avg) | 1 | §2.3 message processing |
-| "capacity" | n/a | n/a | n/a | not a sponge; the whole state chains |
-| "rounds" | n/a | n/a | n/a | beats, not rounds |
-| `NMeBeat` | `len(Mbar)/2` | see below | `len(Mbar)` | message beats |
-| `NFinBeat` | 1024 | 1024 | 1024 | blank beats, all instances |
-| `NDigGen` | 256 | 512 | 1024 | digest-generation beats |
-| digest bits/beat | 2 | 1.5 (avg) | 1 | §2.3 digest generation |
-| digest `d` | 512 | 768 | 1024 | `NDigGen x bits/beat` |
-| `ExL` (indices 6..0) | `(11,125,107,96,32,12,0)` | same | same | extraction taps |
-| `UpL` (indices 5..0) | `(188,178,162,90,75,66)` | same | same | injection taps |
-| nonlinear function | `x5x4 ^ x3x2 ^ x1x0` | same | same | 6-to-1, §2.2 Eq. (1) |
-| initial state | Table 1 constants | same | same | identical for all three |
-| classical collision | 256 | 384 | 512 | Table 2 |
-| classical preimage | 512 | 768 | 1024 | Table 2 |
-| classical 2nd-preimage | 512 | 768 | 1024 | Table 2 |
-| quantum collision | 128 (`d/4`) | 192 | 256 | Table 4 (deliberately conservative) |
-| quantum pre / 2nd-pre | 256 | 384 | 512 | Table 4 |
+| 状态宽度 | 1536 | 1536 | 1536 | 8 个寄存器 x 192 位 |
+| 寄存器宽度 | 192 | 192 | 192 | 一个移位寄存器 |
+| “速率”（消息位/节拍） | 2 | 1.5（平均） | 1 | §2.3 消息处理 |
+| “容量” | 不适用 | 不适用 | 不适用 | 不是海绵；整个状态参与链接 |
+| “轮数” | 不适用 | 不适用 | 不适用 | 使用节拍，而非轮 |
+| `NMeBeat` | `len(Mbar)/2` | 见下文 | `len(Mbar)` | 消息节拍 |
+| `NFinBeat` | 1024 | 1024 | 1024 | 所有实例的空白节拍 |
+| `NDigGen` | 256 | 512 | 1024 | 摘要生成节拍 |
+| 摘要位/节拍 | 2 | 1.5（平均） | 1 | §2.3 摘要生成 |
+| 摘要 `d` | 512 | 768 | 1024 | `NDigGen x bits/beat` |
+| `ExL`（索引 6..0） | `(11,125,107,96,32,12,0)` | 相同 | 相同 | 提取抽头 |
+| `UpL`（索引 5..0） | `(188,178,162,90,75,66)` | 相同 | 相同 | 注入抽头 |
+| 非线性函数 | `x5x4 ^ x3x2 ^ x1x0` | 相同 | 相同 | 6 到 1，§2.2 式 (1) |
+| 初始状态 | 表 1 常量 | 相同 | 相同 | 三个实例完全相同 |
+| 经典碰撞 | 256 | 384 | 512 | 表 2 |
+| 经典原像 | 512 | 768 | 1024 | 表 2 |
+| 经典第二原像 | 512 | 768 | 1024 | 表 2 |
+| 量子碰撞 | 128 (`d/4`) | 192 | 256 | 表 4（刻意保守） |
+| 量子原像 / 第二原像 | 256 | 384 | 512 | 表 4 |
 
-`NMeBeat` for AXIS-768 (`L = len(Mbar)`): `2L/3` if `L mod 192 = 0`;
-`2L/3 + 64/3` if `L mod 192 = 64`; `2L/3 + 32/3` if `L mod 192 = 128`.
+AXIS-768 的 `NMeBeat`（`L = len(Mbar)`）：`L mod 192 = 0` 时为 `2L/3`；`L mod 192 = 64` 时为 `2L/3 + 64/3`；`L mod 192 = 128` 时为 `2L/3 + 32/3`。
 
-The three instances differ **only** in the message/digest bit rates and
-`NDigGen`. The state, taps, nonlinear function and initial constants are
-identical, and so is `NFinBeat`. There is no domain separation between the
-three instances beyond the differing beat schedule.
+三个实例**仅**在消息/摘要位速率及 `NDigGen` 上不同。状态、抽头、非线性函数、初始常量完全相同，`NFinBeat` 也相同。除不同节拍调度外，三个实例之间没有域分离。
 
-Digest sizes, specification vs the built reference library
-(`OBSERVED/hash-02.txt`):
+摘要大小，规范与构建出的参考库对比（`OBSERVED/hash-02.txt`）：
 
-| instance | digest spec (bits) | digest impl (bits) | bytes | match |
+| 实例 | 规范摘要（位） | 实现摘要（位） | 字节数 | 是否一致 |
 |---|---|---|---|---|
-| AXIS-512 | 512 | 512 | 64 | yes |
-| AXIS-768 | 768 | 768 | 96 | yes |
-| AXIS-1024 | 1024 | 1024 | 128 | yes |
+| AXIS-512 | 512 | 512 | 64 | 是 |
+| AXIS-768 | 768 | 768 | 96 | 是 |
+| AXIS-1024 | 1024 | 1024 | 128 | 是 |
 
-## Pseudocode
+## 伪代码
 
-Indices follow the spec's convention: `X[0]` is the **rightmost** bit, and
-`S^j[i+1] = S^j[0]` when `i = 191` (bit indices mod 192, register indices
-mod 8).
+索引遵循规范约定：`X[0]` 为**最右侧**位；`i = 191` 时 `S^j[i+1] = S^j[0]`（位索引模 192，寄存器索引模 8）。
 
-### Padding — spec §2.2 `Pad10^{s+1}1`
+### 填充：规范 §2.2 `Pad10^{s+1}1`
 
 ```
 s <- ( -len(M) - 3 ) mod 64
 Mbar <- M || 1 || 0^(s+1) || 1 || Binary64( len(M) )     # |Mbar| = 0 mod 64
 ```
 
-### Register update — spec §2.2 `UpRes(S, j, m, ExL, UpL)`
+### 寄存器更新：规范 §2.2 `UpRes(S, j, m, ExL, UpL)`
 
 ```
  1  tau <- SBox( S^{j+5}[ExL[3]], S^{j+5}[ExL[2]],
@@ -86,23 +69,21 @@ Mbar <- M || 1 || 0^(s+1) || 1 || Binary64( len(M) )     # |Mbar| = 0 mod 64
  7  S^j[191..0] <- S^j[0,191,...,1]              # cyclic shift by one position
 ```
 
-`SBox(x5,x4,x3,x2,x1,x0) = x5*x4 XOR x3*x2 XOR x1*x0` (three AND terms only).
-`UpRes` reads the *current* state, so within a beat register `j` already sees
-the updated registers `0..j-1`.
+`SBox(x5,x4,x3,x2,x1,x0) = x5*x4 XOR x3*x2 XOR x1*x0`（仅三个 AND 项）。`UpRes` 读取*当前*状态，因此一个节拍内，寄存器 `j` 已能看到更新后的寄存器 `0..j-1`。
 
 ```
 UpFull (S, mu||mv, ExL, UpL): for j = 0..7: UpRes(S, j, (j even ? mu : mv), ...)
 ReUpFull(S, c7||..||c0, ExL, UpL): for j = 0..7: UpRes(S, j, c_j, ...)
 ```
 
-### Digest extraction — spec §2.2 `GenDigest(S, ExL[0])`, `ExL[0] = 0`
+### 摘要提取：规范 §2.2 `GenDigest(S, ExL[0])`，`ExL[0] = 0`
 
 ```
 h_mu <- S^6[0] XOR S^4[0] XOR ( S^2[0] AND S^0[0] )
 h_nu <- S^7[0] XOR S^5[0] XOR ( S^3[0] AND S^1[0] )
 ```
 
-### The hash — spec Alg. 1
+### 杂凑：规范算法 1
 
 ```
  1  S <- initS                                       # Table 1, 8 x 192 bits
@@ -118,136 +99,38 @@ h_nu <- S^7[0] XOR S^5[0] XOR ( S^3[0] AND S^1[0] )
 11  return HV = h_{NDigGen-1} || ... || h_0
 ```
 
-Message-bit schedule per beat (§2.3): AXIS-512 takes `mu||mv = Mbar[i+1]||Mbar[i]`
-every beat; AXIS-1024 takes `mu = mv = Mbar[i]` every beat; AXIS-768 alternates
-(`mu = mv = Mbar[i]` on even beats, two fresh bits on odd beats), with the last
-64 bits (if `|Mbar| mod 192 = 64`) or last 32 bits (if `= 128`) forced to
-one-bit beats. Digest schedule is the mirror image: AXIS-512 emits
-`h_mu||h_nu` every beat, AXIS-1024 emits `h_mu` only, AXIS-768 emits `h_mu` on
-even beats and `h_mu||h_nu` on odd beats.
+每节拍消息位调度（§2.3）：AXIS-512 每节拍取 `mu||mv = Mbar[i+1]||Mbar[i]`；AXIS-1024 每节拍取 `mu = mv = Mbar[i]`；AXIS-768 交替执行（偶数节拍取 `mu = mv = Mbar[i]`，奇数节拍取两个新位），最后 64 位（若 `|Mbar| mod 192 = 64`）或最后 32 位（若 `= 128`）强制为单消息位节拍。摘要调度为对应的镜像：AXIS-512 每节拍输出 `h_mu||h_nu`，AXIS-1024 仅输出 `h_mu`，AXIS-768 偶数节拍输出 `h_mu`，奇数节拍输出 `h_mu||h_nu`。
 
-### Variable digest lengths
+### 可变摘要长度
 
-Not an XOF and not variable. `CryptHash()` rejects
-`digest_len_bits != DIGEST_BIT_LENGTH` with `-2`. The digest length is
-determined by `NDigGen` and the per-beat output rate, both fixed per instance.
-Note that the digest-generation phase *is* structurally a squeeze and could
-produce any length, but the spec defines only the three.
+不是 XOF，也不支持可变长度。`CryptHash()` 对 `digest_len_bits != DIGEST_BIT_LENGTH` 返回 `-2` 拒绝。摘要长度由 `NDigGen` 和每节拍输出速率决定，两者在各实例中均固定。注意摘要生成阶段在结构上*确实*是一种挤出，可以产生任意长度，但规范仅定义三个长度。
 
-## Implementation vs specification
+## 实现与规范对比
 
-Checked: `hash-02/src/AXIS-512/axis_core.c` (1703 lines), `def.h`,
-`CryptHash_AlgorithmInstance.{c,h}`. `axis_core.c` and `def.h` are
-**byte-identical** across the three instance directories; only
-`CryptHash_AlgorithmInstance.c` (the `AXIS_VARIANT_*` argument) and the header
-differ.
+已核查：`hash-02/src/AXIS-512/axis_core.c`（1703 行）、`def.h`、`CryptHash_AlgorithmInstance.{c,h}`。三个实例目录中的 `axis_core.c` 和 `def.h` **字节相同**；仅 `CryptHash_AlgorithmInstance.c`（`AXIS_VARIANT_*` 参数）及头文件不同。
 
-Verified agreements:
+已验证的一致项：
 
-- **`ExL` and `UpL`** (`def.h:22-34`) match §1.2 exactly:
-  `AXIS_EXL_0..6 = 0,12,32,96,107,125,11` and
-  `AXIS_UPL_0..5 = 66,75,90,162,178,188`.
-- **Initial constants**: `AXIS_INIT_WORDS` stores each 192-bit constant as
-  three little-endian 64-bit words; reassembled
-  (`w2||w1||w0`) they are exactly Table 1's `Constant0..Constant7`
-  (e.g. `Constant0 = 243F6A88 85A308D3 B7E15162 8AED2A6A 9E3779B9 7F4A7C15`).
-  `axis_get_bit` indexes bit 0 as the LSB, i.e. the spec's right-to-left
-  numbering.
-- **`SBox`**: `axis_sbox6(x0..x5) = (x0&x1)^(x2&x3)^(x4&x5)`, invoked with the
-  argument order that reproduces §2.2's
-  `S^{j+5}[ExL[3]]*S^{j+5}[ExL[2]] ^ S^{j+3}[ExL[5]]*S^{j+3}[ExL[1]] ^
-  S^{j+1}[ExL[4]]*S^{j+1}[ExL[0]]` for `tau`, and
-  `S^j[ExL[5]]*S^j[ExL[2]] ^ S^j[ExL[4]]*S^j[ExL[1]] ^ S^j[ExL[3]]*S^j[ExL[0]]`
-  for the self term (`axis_upres_b_default`, `axis_step_generic`,
-  `axis_reupfull`). All three copies of the update agree with each other and
-  with the spec.
-- **`t0`/`t1` tap assignment**: `UpL[2,1,0]` (66/75/90) get `t1` and
-  `UpL[5,4,3]` (162/178/188) get `t0` — the spec's *crossed* assignment
-  (`t1` to the low taps, `t0` to the high taps) is reproduced correctly; this
-  is easy to get backwards and the code has it right.
-- **Shift**: `axis_shift_right_one` gives `new[i] = old[i+1]`, `new[191] =
-  old[0]`, exactly §2.2 step 7 (a cyclic shift, not a logical shift).
-- **Sequential in-register update**: registers are updated in place in the
-  order `j = 0..7`, so `S^{j-1}` is the already-updated value — matching
-  `UpFull`'s sequential definition.
-- **`GenDigest`**: `axis_gen512_h0/h1` are exactly `S^6[0]^S^4[0]^(S^2[0]&S^0[0])`
-  and `S^7[0]^S^5[0]^(S^3[0]&S^1[0])`, with `ExL[0] = 0`.
-- **`NFinBeat = 1024`** for all three (`AXIS512/768/1024_BLANK_ROUNDS`), and
-  `NDigGen` = 256 / 512 / 1024 beats producing 512 / 768 / 1024 bits, matching
-  §1.2 and §2.3. Output ordering is `HV = h_{N-1}||...||h_0` (first generated
-  bit lands at the rightmost position).
-- **AXIS-768 tail rule**: `axis_768_one_bit_tail()` returns 64 when
-  `(|Mbar|/64) mod 3 = 1` and 32 when `= 2`, which is exactly
-  `|Mbar| mod 192 = 64` and `= 128`; I checked algebraically that the
-  resulting beat count equals the spec's three-case `NMeBeat` formula in all
-  three cases.
-- **Constant stream**: `C` is the infinite repetition of `initS`, read from
-  offset `|Mbar|` (`axis_constant_stream_bit`), with `c_j` taken from stream
-  position `8*beat + j` — consistent with "determined by the length of the
-  padded message" and "the lowest eight consecutive bits".
-- **Bit order**: the padded message is consumed from `|Mbar|-1` downwards in
-  the implementation's left-to-right indexing, which is index `0` upwards in
-  the spec's right-to-left indexing — the two conventions match.
+- **`ExL` 和 `UpL`**（`def.h:22-34`）与 §1.2 完全一致：`AXIS_EXL_0..6 = 0,12,32,96,107,125,11`，`AXIS_UPL_0..5 = 66,75,90,162,178,188`。
+- **初始常量**：`AXIS_INIT_WORDS` 将每个 192 位常量存为三个小端 64 位字；重组后（`w2||w1||w0`）完全对应表 1 的 `Constant0..Constant7`（例如 `Constant0 = 243F6A88 85A308D3 B7E15162 8AED2A6A 9E3779B9 7F4A7C15`）。`axis_get_bit` 将第 0 位索引为 LSB，即规范的从右向左编号。
+- **`SBox`**：`axis_sbox6(x0..x5) = (x0&x1)^(x2&x3)^(x4&x5)`，调用参数顺序使 `tau` 对应 §2.2 的 `S^{j+5}[ExL[3]]*S^{j+5}[ExL[2]] ^ S^{j+3}[ExL[5]]*S^{j+3}[ExL[1]] ^
+  S^{j+1}[ExL[4]]*S^{j+1}[ExL[0]]`，自身项对应 `S^j[ExL[5]]*S^j[ExL[2]] ^ S^j[ExL[4]]*S^j[ExL[1]] ^ S^j[ExL[3]]*S^j[ExL[0]]`（`axis_upres_b_default`、`axis_step_generic`、`axis_reupfull`）。三份更新代码彼此一致且符合规范。
+- **`t0`/`t1` 抽头赋值**：`UpL[2,1,0]`（66/75/90）接收 `t1`，`UpL[5,4,3]`（162/178/188）接收 `t0`；正确复现规范的*交叉*赋值（`t1` 给低抽头，`t0` 给高抽头）。此处容易颠倒，代码正确。
+- **移位**：`axis_shift_right_one` 给出 `new[i] = old[i+1]`、`new[191] =
+  old[0]`，完全对应 §2.2 第 7 步（循环移位而非逻辑移位）。
+- **寄存器顺序原位更新**：寄存器按 `j = 0..7` 顺序原位更新，因此 `S^{j-1}` 为已更新的值，与 `UpFull` 的顺序定义一致。
+- **`GenDigest`**：`axis_gen512_h0/h1` 完全对应 `S^6[0]^S^4[0]^(S^2[0]&S^0[0])` 和 `S^7[0]^S^5[0]^(S^3[0]&S^1[0])`，其中 `ExL[0] = 0`。
+- 三者均为 **`NFinBeat = 1024`**（`AXIS512/768/1024_BLANK_ROUNDS`），`NDigGen` = 256 / 512 / 1024 个节拍，生成 512 / 768 / 1024 位，与 §1.2、§2.3 一致。输出顺序为 `HV = h_{N-1}||...||h_0`（最先生成的位落在最右侧）。
+- **AXIS-768 尾部规则**：`(|Mbar|/64) mod 3 = 1` 时，`axis_768_one_bit_tail()` 返回 64；`= 2` 时返回 32，恰好对应 `|Mbar| mod 192 = 64` 和 `= 128`；我用代数检查了三个情形，所得节拍数均等于规范三分支 `NMeBeat` 公式。
+- **常量流**：`C` 为无限重复的 `initS`，从偏移 `|Mbar|` 读取（`axis_constant_stream_bit`），`c_j` 取自流位置 `8*beat + j`，符合“由填充消息长度决定”及“最低的八个连续位”。
+- **位序**：实现以从左向右索引从 `|Mbar|-1` 向下消费填充消息，对应规范从右向左索引由 `0` 向上，两种约定一致。
 
-Discrepancies:
+差异：
 
-- **(a) REAL DEVIATION (recorded as hash-02-8) — the padding zero count is off by 64 bits when
-  `|M| = 62 (mod 64)`.** The spec's `Pad10^{s+1}1` (§2.2) uses
-  `s = (-len - 3) mod 64` and appends `s+1` zeros, i.e. **between 1 and 64**
-  zero bits (total padding 67..130 bits). The implementation computes
-  `zero_count = (64 - ((message_bits + 2) & 63)) & 63`
-  (`axis_core.c:1050`, and identically at `:1096`, `:1306`, `:1401`, `:1465`), i.e.
-  **0 to 63** zeros (total padding 66..129 bits). The two agree for every
-  residue of `|M| mod 64` except `62`, where the spec appends
-  `s+1 = 64` zeros and the implementation appends **none** — producing
-  `M || 1 || 1 || Binary64(|M|)`, which is not even of the form `10*1` that the
-  padding function's own name asserts. The padded message is 64 bits (one
-  192-bit-aligned group of beats) shorter than the spec requires, so
-  `NMeBeat` and the digest both differ. Affected lengths are exactly
-  `|M| in {62, 126, 190, 254, ...}`, all of which have 6 bits in the final
-  partial byte. The shipped KAT generator sweeps every bit length from 0 to
-  4096, so the shipped KAT files **do** contain these lengths and encode the
-  implementation's behaviour; an independent implementation written from the
-  specification would fail the KATs at `Msg_Len = 62`. This is a concrete,
-  testable spec-vs-implementation conformance defect. Both rules are
-  individually injective (the `Binary64(|M|)` field disambiguates), so I see
-  no security consequence — it is an interoperability defect, and either the
-  specification or the code has to change.
-- **(b) spec text errors.** §1.2 defines `NDigGen` as "the number of beats in
-  the finalization phase" — a copy-paste of the `NFinBeat` entry; it is the
-  digest-generation beat count. §2.2 writes `Pad10^{s+1}1(M)` in the heading
-  but Alg. 1 line 2 calls it `Pad10^{s+1}1(64, M)` with an undocumented first
-  argument.
-- **(b) dead code / unverified equivalence.** `axis_core.c` carries two
-  parallel implementations of every phase: a bit-at-a-time reference path and
-  a 32-beat "SoA" block path selected by `axis_hash_byte_aligned_fast()` for
-  byte-aligned messages, plus a generated header
-  `axis_zero32_expr_word_generated.h`. The byte-aligned fast path is what the
-  ICCS API actually uses for byte-aligned inputs, and it is *not* the path I
-  traced against the specification. I verified the bitwise path
-  (`axis_step_default` / `axis_step_generic` / `axis_reupfull`) line by line
-  against §2.2; **I did not verify that the 32-beat block path computes the
-  same function.** Any divergence between the two would be invisible to the
-  shipped KATs only if the KATs were generated with the same path, which they
-  were. This is an audit gap, stated explicitly.
-- **(b) `axis_binary64_double_bits()` is a no-op** (`axis_core.c:825`) whose
-  name and comment claim it "encodes the 64-bit length field with each source
-  bit duplicated as required by the AXIS padding rule" — it just returns its
-  argument. The spec has no bit-duplication in the length field, so the code
-  is right and the comment is a leftover from an earlier design; flagged
-  because the name actively misleads a reviewer.
-- **(b) robustness.** `axis_core_update_bits()` silently sets
-  `allocation_failed` on OOM and `axis_core_final()` then returns an
-  **all-zero digest** with return code 0 from `CryptHash()`. A caller cannot
-  distinguish a genuine digest from an allocation failure. Also, the context
-  buffers the entire message in heap memory even though the construction is
-  a pure stream and needs no buffering.
-- **(b) no domain separation between instances.** The three variants share the
-  identical initial state, taps and `NFinBeat`; they differ only in the beat
-  schedule. The spec offers no argument that e.g. a prefix relationship
-  between AXIS-512 and AXIS-1024 digests is impossible. Not a deviation, but
-  the spec's §3 makes no cross-instance claim.
-- **Not verified:** the security claims of §3, the algebraic-degree estimates
-  in Table 3, and the equivalence of the two implementation paths noted above.
-  All three instances pass the candidate's KATs in the build
-  (`hash-02/security_findings.md`).
+- **(a) 真实偏差（记录为 hash-02-8）：`|M| = 62 (mod 64)` 时，填充零位数相差 64 位。** 规范 `Pad10^{s+1}1`（§2.2）使用 `s = (-len - 3) mod 64`，追加 `s+1` 个零，即 **1 至 64** 个零位（总填充 67..130 位）。实现计算 `zero_count = (64 - ((message_bits + 2) & 63)) & 63`（`axis_core.c:1050`，`:1096`、`:1306`、`:1401`、`:1465` 相同），即 **0 至 63** 个零（总填充 66..129 位）。除 `|M| mod 64` 的余数 `62` 外，两者均一致；在该余数下，规范追加 `s+1 = 64` 个零，实现**不追加任何零**，产生 `M || 1 || 1 || Binary64(|M|)`，甚至不是填充函数名称声称的 `10*1` 形式。填充消息比规范短 64 位（一个按 192 位对齐的节拍组），因此 `NMeBeat` 和摘要均不同。受影响长度恰为 `|M| in {62, 126, 190, 254, ...}`，最后的不完整字节均有 6 位。提交 KAT 生成器遍历 0 至 4096 的每个位长度，因此提交 KAT 文件**确实**包含这些长度并编码实现行为；根据规范编写的独立实现在 `Msg_Len = 62` 时会无法通过 KAT。这是具体且可测试的规范/实现符合性缺陷。两套规则各自均为单射（`Binary64(|M|)` 字段消歧），因此我未看到安全后果；这是互操作缺陷，规范或代码必须有一方修改。
+- **(b) 规范文字错误。** §1.2 将 `NDigGen` 定义为“终结阶段的节拍数”，复制了 `NFinBeat` 条目；它实际是摘要生成节拍数。§2.2 标题写 `Pad10^{s+1}1(M)`，但算法 1 第 2 行调用 `Pad10^{s+1}1(64, M)`，第一个参数未说明。
+- **(b) 死代码 / 未验证的等价性。** `axis_core.c` 为每个阶段保留两个并行实现：逐位参考路径，以及对字节对齐消息由 `axis_hash_byte_aligned_fast()` 选择的 32 节拍“SoA”块路径，还有生成头文件 `axis_zero32_expr_word_generated.h`。ICCS API 对字节对齐输入实际使用该快速路径，而这*不是*我对照规范追踪的路径。我逐行验证位路径（`axis_step_default` / `axis_step_generic` / `axis_reupfull`）符合 §2.2；**未验证 32 节拍块路径是否计算相同函数。** 仅当 KAT 由同一路径生成时，两路径的差异才对提交 KAT 不可见；它们确实由同一路径生成。这是明确记录的审计缺口。
+- **(b) `axis_binary64_double_bits()` 不执行任何操作**（`axis_core.c:825`）；其名称和注释声称“按照 AXIS 填充规则，将每个源位复制，以编码 64 位长度字段”，但它只是返回参数。规范长度字段没有位复制，因此代码正确，注释是旧设计残留；记录此项是因为名称会主动误导审查者。
+- **(b) 健壮性。** `axis_core_update_bits()` 在 OOM 时静默设置 `allocation_failed`，随后 `axis_core_final()` 返回**全零摘要**，`CryptHash()` 返回码为 0。调用者无法区分真实摘要与分配失败。此外，即使构造是无需缓冲的纯流结构，上下文仍在堆中缓冲整个消息。
+- **(b) 实例间没有域分离。** 三个变体共用相同初始状态、抽头和 `NFinBeat`，仅节拍调度不同。规范未论证例如 AXIS-512 与 AXIS-1024 摘要间的前缀关系为何不可能。这不是偏差，但规范 §3 未作跨实例声明。
+- **未验证：** §3 安全性声明、表 3 的代数次数估计，以及上述两个实现路径的等价性。三个实例均在构建中通过候选 KAT（`hash-02/security_findings.md`）。

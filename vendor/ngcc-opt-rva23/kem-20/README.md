@@ -1,5 +1,7 @@
 # kem-20 MAMBA-Frost — RVA23（K3 实测）RVV 优化
 
+[English](README-en.md)
+
 后端身份 `RVA23_Assembly`。MAMBA-Frost 热点之一为 AES-128/256 ECB 加密（密钥扩展后的分组加密）。
 
 ## 内核
