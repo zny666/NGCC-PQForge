@@ -111,3 +111,35 @@
 完整 API 配对对照 24 例通过，比较输出字节、长度、状态与 DRNG；2 组完整 KAT 通过。
 
 完整证据位于 `/Users/bytedance/Library/Caches/pqforge-arm-optimization/qube-pike-trine`：`final/sign-30/<parameter>/receipt.json`、`optimized/sign-30/sign-30.build.json`、`baseline.json`、`api-diff.json`、`kat.json`。源码、模块、KAT 与原始样本均绑定 SHA-256。
+
+
+## 热点驱动的深入优化
+
+行乘减采用 16 位 Montgomery 算术：q=4093、R=65536、R mod q=48、q⁻¹ mod R=50517。低位乘法与两次 SQDMULH 得到有符号 Montgomery 商；a−h 的范围为 [−2302,6138]，以两次掩码修正恢复规范域元素。因子转换使用固定常数取模，未引入秘密索引访存。原有主元、别名、标量尾部及非规范输入回退语义保持一致。
+
+算术对照 2,472 例、ASan/UBSan 保护页对照 3,576 例通过；每参数另穷举全部因子和全部被乘元素，检查 a=0、a=q−1、混合 a 及 a=b 原地覆盖。行长补齐至 8 的倍数，全部元素均经过 NEON 路径，每参数共 67,190,688 个 lane 对照。实际观测 h∈[−2046,2291]、d∈[−2291,6138]。
+
+| 参数 | 端到端均值提升 | 中位数提升 | 每侧样本数 |
+| --- | ---: | ---: | ---: |
+| TRINE-256-Balanced | 1.245× | 1.265× | 9 |
+| TRINE-256-ShortSig | 1.194× | 1.197× | 9 |
+
+完整 API 配对 24 例及 2 组完整 KAT 通过；输出字节、长度、状态和 DRNG 对齐。倍数相对本轮开始时的已采用 AArch64 实现。Apple M4 Pro/macOS，单线程、未绑核，每侧三批交替顺序，正式测量串行，消息 56 字节。端到端为同一样本三项 API 耗时之和。最终 CSV 已替换为采用数据，cycle 按 4.5 GHz 估算。
+
+完整证据：`/Users/bytedance/Library/Caches/pqforge-arm-optimization/qube-pike-trine-deep` 中的 `baseline.json`、`final/sign-30/<parameter>/receipt.json`、`optimized/sign-30/sign-30.build.json`、`api-diff.json`、`kat.json` 与 `validation-bindings.json`，以 SHA-256 绑定源码、测试、模块、KAT 和原始样本。
+
+
+## 固定因子倒数内核优化
+
+固定因子行乘减采用 16 位舍入倒数：k=round(f×32768/4093)，SQRDMULH 估计商，低位乘法重构余数。近似误差小于 1/16，余数位于 [−2302,2302]，a−h 位于 [−2302,6394]。按组件实测选择掩码或无符号最小值修正；后者从 d−q、d、d+q 中选择规范余数。采用归一化候选时，同一倒数用于主元行乘法，以 min(h,h+q) 修正。固定常数计算不引入秘密索引访存；主元、别名、标量尾部及非规范回退语义保持一致。
+
+全因子、全被乘元素 NEON lane 对照通过（TRINE-256-Balanced: 83,988,360 / TRINE-256-ShortSig: 83,988,360），覆盖 a=0、a=q−1、混合 a 及原地覆盖；归一化候选额外穷举全部因子与域元素组合。每参数另通过 1236 组矩阵算术对照及 1788 组 ASan/UBSan 保护页对照。实际观测 h∈[−2291,2291]、d∈[−2291,6383]。
+
+| 参数 | 端到端均值提升 | 中位数提升 | 每侧样本数 |
+| --- | ---: | ---: | ---: |
+| TRINE-256-Balanced | 1.168× | 1.245× | 9 |
+| TRINE-256-ShortSig | 1.238× | 1.244× | 9 |
+
+完整 API 配对 24 例及 2 组完整 KAT 通过；输出字节、长度、状态和 DRNG 对齐。倍数相对本轮开始时的已采用 AArch64 实现。Apple M4 Pro/macOS，单线程、未绑核，每侧三批交替顺序，正式测量串行，消息 56 字节。端到端为同一样本三项 API 耗时之和。最终 CSV 已替换为采用数据，cycle 按 4.5 GHz 估算。
+
+完整证据：`/Users/bytedance/Library/Caches/pqforge-arm-optimization/trine-reciprocal-final` 中的 `baseline.json`、`final/sign-30/<parameter>/receipt.json`、`optimized/sign-30/sign-30.build.json`、`api-diff.json`、`kat.json` 与 `validation-bindings.json`，以 SHA-256 绑定源码、测试、模块、KAT 和原始样本。

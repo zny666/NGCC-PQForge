@@ -111,3 +111,35 @@ Ratios compare with the published AArch64 implementation at task start. Apple M4
 Full paired API comparisons passed 24 cases checking output bytes, lengths, statuses and DRNG; all 2 full parameter-specific KATs passed.
 
 Complete evidence is retained at `/Users/bytedance/Library/Caches/pqforge-arm-optimization/qube-pike-trine`: `final/sign-30/<parameter>/receipt.json`, `optimized/sign-30/sign-30.build.json`, `baseline.json`, `api-diff.json` and `kat.json`. SHA-256 binds sources, modules, KAT artifacts and raw samples.
+
+
+## Profile-driven deeper optimization
+
+Row multiply-subtract uses 16-bit Montgomery arithmetic: q=4093, R=65536, R mod q=48 and q⁻¹ mod R=50517. Low-half products and two SQDMULH operations produce the signed Montgomery quotient; a−h lies in [−2302,6138] and two masked corrections restore canonical field elements. Factor conversion uses fixed-constant reduction without secret-indexed memory. Pivot, alias, scalar-tail and noncanonical fallback semantics are preserved.
+
+Passed 2,472 arithmetic and 3,576 ASan/UBSan guarded comparisons. Each parameter also exhaustively tested all factors and multiplicands with a=0, a=q−1, mixed a and in-place a=b. Rows were padded to a multiple of eight so every element used the NEON path, totaling 67,190,688 lane comparisons per parameter. Observed h∈[−2046,2291] and d∈[−2291,6138].
+
+| Parameter | End-to-end mean speedup | Median speedup | Samples per side |
+| --- | ---: | ---: | ---: |
+| TRINE-256-Balanced | 1.245× | 1.265× | 9 |
+| TRINE-256-ShortSig | 1.194× | 1.197× | 9 |
+
+Passed 24 full paired API comparisons and 2 full KATs, matching output bytes, lengths, statuses and DRNG state. Ratios compare with the adopted AArch64 implementation at task start. Apple M4 Pro/macOS, one thread, no CPU pinning, three alternating-order batches per side, serial formal measurements and 56-byte messages. End-to-end sums three API times within each sample. Adopted results replace the final CSV values; cycles are estimated at 4.5 GHz.
+
+Complete evidence at `/Users/bytedance/Library/Caches/pqforge-arm-optimization/qube-pike-trine-deep` includes `baseline.json`, `final/sign-30/<parameter>/receipt.json`, `optimized/sign-30/sign-30.build.json`, `api-diff.json`, `kat.json` and `validation-bindings.json`; SHA-256 binds sources, tests, modules, KATs and raw samples.
+
+
+## Constant-factor reciprocal kernels
+
+Constant-factor row multiply-subtract uses a 16-bit rounded reciprocal: k=round(f×32768/4093). SQRDMULH estimates the quotient and low-half products reconstruct the remainder. Approximation error is below 1/16; h lies in [−2302,2302] and a−h in [−2302,6394]. Component measurements select masked or unsigned-minimum correction; the latter selects the canonical residue among d−q, d and d+q. Where selected, pivot-row scaling uses the same reciprocal and min(h,h+q). Fixed-constant arithmetic introduces no secret-indexed memory. Pivot, alias, scalar-tail and noncanonical fallback semantics are preserved.
+
+Exhaustive all-factor/all-multiplicand NEON comparisons passed (TRINE-256-Balanced: 83,988,360 / TRINE-256-ShortSig: 83,988,360), covering a=0, a=q−1, mixed a and in-place aliasing; scaling candidates additionally exhausted every factor/field-element combination. Each parameter also passed 1236 matrix arithmetic and 1788 ASan/UBSan guarded comparisons. Observed h∈[−2291,2291] and d∈[−2291,6383].
+
+| Parameter | End-to-end mean speedup | Median speedup | Samples per side |
+| --- | ---: | ---: | ---: |
+| TRINE-256-Balanced | 1.168× | 1.245× | 9 |
+| TRINE-256-ShortSig | 1.238× | 1.244× | 9 |
+
+Passed 24 full paired API comparisons and 2 full KATs, matching output bytes, lengths, statuses and DRNG state. Ratios compare with the adopted AArch64 implementation at task start. Apple M4 Pro/macOS, one thread, no CPU pinning, three alternating-order batches per side, serial formal measurements and 56-byte messages. End-to-end sums three API times within each sample. Adopted results replace the final CSV values; cycles are estimated at 4.5 GHz.
+
+Complete evidence at `/Users/bytedance/Library/Caches/pqforge-arm-optimization/trine-reciprocal-final` includes `baseline.json`, `final/sign-30/<parameter>/receipt.json`, `optimized/sign-30/sign-30.build.json`, `api-diff.json`, `kat.json` and `validation-bindings.json`; SHA-256 binds sources, tests, modules, KATs and raw samples.
