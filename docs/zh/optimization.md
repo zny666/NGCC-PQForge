@@ -87,5 +87,8 @@ K3 确认测量使用 cpu2、2.2 GHz 定频、原生工具链和独立进程，�
 8. **外联助手成本**：GCC 已能内联并向量化的简单循环，改为外联 RVV 助手可能退化；应优先检查算法组织与真实调用成本。
 9. **旋转立即数**：已验证 `vror.vi` 支持 e64 的 0–63 立即数。当前工具链不支持相应六位 `vrol.vi`，左旋 n 可用右旋 `(64-n)%64` 表达。
 10. **远程执行**：板端长任务应持久化进程和日志，避免 SSH 断开造成样本丢失。恢复时核对完整样本与模块摘要。
+11. **热点须追到调用链底层**：perf 优化版定位剩余热点时，须确认主调用方。sign-05 的 bf8_inv 主调用方是 SM4_T_non_lin_sub 的代数 S-box（affine+inv+affine），而非 witness prover 的逆值重建；误改 prover 无收益。
+12. **代数 S-box 整体查表**：affine(inv(affine(x))) 形式的 S-box 可预计算完整 256 字节表，用单次批量 vrgather（一次加载表、gather 多字节）替换逐字节 affine+inv+affine，收益远大于单独优化逆元；vrgather 索引无关时间故常数时间。已查表（REF_USE_LOOKUP_TABLES）的变体无此收益。
+13. **非字对齐循环移位 RVV 化**：mod x^N-1（N 非 64 倍数）的循环移位异或可用「线性移位+折叠」：cyclic_shift(d,s)=(d<<s)^((d<<s)>>N)，向量写 d<<shift 入临时缓冲再向量折叠（tmp[j]^tmp[j+N/64]>>N%64|tmp[j+N/64+1]<<(64-N%64)），避开 scatter；临时缓冲 memset 开销可接受。
 
 平台实际收益与验证范围见 [RVA23 结果](../../benchmarks/ngcc-opt-rva23/README.md)，单个算法方法见对应 evidence。平台探针记录指令可用性，组件测量记录局部耗时，完整流程收益通过对应 API 的端到端配对测量确认。

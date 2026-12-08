@@ -6,12 +6,13 @@
 #include "gf2x.h"
 
 #include <string.h>
+extern void pqf_xor_shifted(uint64_t*,const uint64_t*,uint32_t,uint32_t,uint32_t);
 
-static __attribute__((always_inline)) inline void xor_linear_word(uint64_t *out, uint64_t word, uint32_t bitpos);
-static __attribute__((always_inline)) inline void xor_word_mod_xr(uint64_t *out, uint64_t word, uint32_t bitpos);
-static __attribute__((always_inline)) inline void xor_shifted(uint64_t *out, const uint64_t *dense, uint32_t shift);
+static void xor_linear_word(uint64_t *out, uint64_t word, uint32_t bitpos);
+static void xor_word_mod_xr(uint64_t *out, uint64_t word, uint32_t bitpos);
+static void xor_shifted(uint64_t *out, const uint64_t *dense, uint32_t shift);
 
-static __attribute__((always_inline)) inline void xor_linear_word(uint64_t *out, uint64_t word, uint32_t bitpos) {
+static void xor_linear_word(uint64_t *out, uint64_t word, uint32_t bitpos) {
     const uint32_t word_index = bitpos >> 6;
     const unsigned offset = bitpos & 63U;
 
@@ -25,7 +26,7 @@ static __attribute__((always_inline)) inline void xor_linear_word(uint64_t *out,
     }
 }
 
-static __attribute__((always_inline)) inline void xor_word_mod_xr(uint64_t *out, uint64_t word, uint32_t bitpos) {
+static void xor_word_mod_xr(uint64_t *out, uint64_t word, uint32_t bitpos) {
     const uint32_t first_bits = PARAM_N - bitpos;
 
     if (word == 0) {
@@ -41,19 +42,8 @@ static __attribute__((always_inline)) inline void xor_word_mod_xr(uint64_t *out,
     }
 }
 
-static __attribute__((always_inline)) inline void xor_shifted(uint64_t *out, const uint64_t *dense, uint32_t shift) {
-    for (uint32_t i = 0; i < VEC_N_SIZE_64; i++) {
-        uint64_t word = dense[i];
-        uint32_t bitpos = i * 64U + shift;
-
-        if (i + 1U == VEC_N_SIZE_64) {
-            word &= QUBE_TAIL_MASK(PARAM_N);
-        }
-        if (bitpos >= PARAM_N) {
-            bitpos -= PARAM_N;
-        }
-        xor_word_mod_xr(out, word, bitpos);
-    }
+static void xor_shifted(uint64_t *out, const uint64_t *dense, uint32_t shift) {
+    pqf_xor_shifted(out, dense, shift, PARAM_N, VEC_N_SIZE_64);
 }
 
 void ring_mul_by_support(uint64_t *out, const uint64_t *dense, const uint32_t *support, uint16_t weight) {
