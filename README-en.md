@@ -30,8 +30,6 @@ Coverage is the number of candidates with integrated optimized sources divided b
 | Sign | 34 | 33 | 97.06% |
 | Total | 119 | 117 | 98.32% |
 
-ARM covers all 35 Hash candidates. The [XRH-2 optimization notes](benchmarks/ngcc-opt-aarch64/evidence/hash-29/README-en.md) document the 512, 768, and 1024 parameter implementations, full KATs, boundary validation, and paired complete-hash results. Mean duration on 56-byte messages decreased by 0.37%, 0.29%, and 0.51%, respectively.
-
 **RISC-V (RVA23)**
 
 | Category | Total candidates | Optimized implementations | Coverage |
