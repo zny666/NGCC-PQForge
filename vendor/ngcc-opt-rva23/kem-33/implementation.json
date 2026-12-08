@@ -13,7 +13,8 @@
   ],
   "required_features": [
     "v",
-    "zvksh"
+    "zvksh",
+    "zbc"
   ],
   "default": {
     "replace": {}
@@ -22,31 +23,36 @@
     "qube-128": {
       "replace": {
         "/auxfunc.c": "auxfunc_qube-128_rvv.c",
-        "/drng.c": "drng_qube-128_rvv.c"
+        "/drng.c": "drng_qube-128_rvv.c",
+        "/gf.c": "gf8_qube-128.c"
       }
     },
     "qube-192": {
       "replace": {
         "/auxfunc.c": "auxfunc_qube-192_rvv.c",
-        "/drng.c": "drng_qube-192_rvv.c"
+        "/drng.c": "drng_qube-192_rvv.c",
+        "/gf.c": "gf8_qube-192.c"
       }
     },
     "qube-256": {
       "replace": {
         "/auxfunc.c": "auxfunc_qube-256_rvv.c",
-        "/drng.c": "drng_qube-256_rvv.c"
+        "/drng.c": "drng_qube-256_rvv.c",
+        "/gf.c": "gf8_qube-256.c"
       }
     },
     "qube-384": {
       "replace": {
         "/auxfunc.c": "auxfunc_qube-384_rvv.c",
-        "/drng.c": "drng_qube-384_rvv.c"
+        "/drng.c": "drng_qube-384_rvv.c",
+        "/gf.c": "gf8_qube-384.c"
       }
     },
     "qube-512": {
       "replace": {
         "/auxfunc.c": "auxfunc_qube-512_rvv.c",
-        "/drng.c": "drng_qube-512_rvv.c"
+        "/drng.c": "drng_qube-512_rvv.c",
+        "/gf.c": "gf8_qube-512.c"
       }
     }
   }

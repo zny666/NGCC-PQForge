@@ -4,13 +4,14 @@
 
 ## 优化方法
 
-- QUBE 为码基 KEM（5 参数 qube-128/192/256/384/512）。perf：gf_carryless_mul（GF8 窗口化常数时间乘）21% + sm3_bit_compress 20.5% + gf2x vect_mul。aarch64 仅优化 SM3（1.6–2.1×）未碰 gf2x。
-- **硬件 SM3**（`asm/sm3.S`，zvksh）：替换 auxfunc/drng 的 sm3_bit_compress。GF8 窗口化乘与 gf2x 为剩余（GF8 clmul+约简复杂、gf2x 占比小）。
-- 完整 KAT 通过（5 参数）。端到端约 1.2–1.5×（below_target），SM3 硬件化主导。
+- QUBE 为码基 KEM（5 参数 qube-128/192/256/384/512）。perf：gf_carryless_mul（GF8 carry-less 乘）21% + sm3_bit_compress 20.5%。
+- **硬件 SM3**（`asm/sm3.S`，zvksh）：替换 auxfunc/drng 的 sm3_bit_compress。
+- **GF8 carry-less clmul**（`gf8_*.c`）：gf_carryless_mul 是完整 8×8→16 位 carry-less 乘（c[0..1]），参考用窗口化常数时间 ~30 op；改用标量 zbc `clmul` 一条指令（march 缺 zbc 故 `.insn r 0x33,0x1,0x5` 编码），全 65536 输入差分匹配。
+- 完整 KAT 通过（5 参数）。端到端约 2.0–2.7×（qube-256 pass，余 below_target），SM3 + GF8 clmul 双重收益。
 
 汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-rva23/kem-33/asm/sm3.S)。
 
-配置声明的 ISA 要求：`v`、`zvksh`。
+配置声明的 ISA 要求：`v`、`zvksh`、`zbc`。
 
 ## 参数与接入源码
 
@@ -18,11 +19,11 @@
 
 | 参数 | 接入源码 |
 | --- | --- |
-| qube-128 | [auxfunc_qube-128_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/auxfunc_qube-128_rvv.c)<br>[drng_qube-128_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/drng_qube-128_rvv.c) |
-| qube-192 | [auxfunc_qube-192_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/auxfunc_qube-192_rvv.c)<br>[drng_qube-192_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/drng_qube-192_rvv.c) |
-| qube-256 | [auxfunc_qube-256_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/auxfunc_qube-256_rvv.c)<br>[drng_qube-256_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/drng_qube-256_rvv.c) |
-| qube-384 | [auxfunc_qube-384_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/auxfunc_qube-384_rvv.c)<br>[drng_qube-384_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/drng_qube-384_rvv.c) |
-| qube-512 | [auxfunc_qube-512_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/auxfunc_qube-512_rvv.c)<br>[drng_qube-512_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/drng_qube-512_rvv.c) |
+| qube-128 | [auxfunc_qube-128_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/auxfunc_qube-128_rvv.c)<br>[drng_qube-128_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/drng_qube-128_rvv.c)<br>[gf8_qube-128.c](../../../../vendor/ngcc-opt-rva23/kem-33/gf8_qube-128.c) |
+| qube-192 | [auxfunc_qube-192_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/auxfunc_qube-192_rvv.c)<br>[drng_qube-192_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/drng_qube-192_rvv.c)<br>[gf8_qube-192.c](../../../../vendor/ngcc-opt-rva23/kem-33/gf8_qube-192.c) |
+| qube-256 | [auxfunc_qube-256_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/auxfunc_qube-256_rvv.c)<br>[drng_qube-256_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/drng_qube-256_rvv.c)<br>[gf8_qube-256.c](../../../../vendor/ngcc-opt-rva23/kem-33/gf8_qube-256.c) |
+| qube-384 | [auxfunc_qube-384_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/auxfunc_qube-384_rvv.c)<br>[drng_qube-384_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/drng_qube-384_rvv.c)<br>[gf8_qube-384.c](../../../../vendor/ngcc-opt-rva23/kem-33/gf8_qube-384.c) |
+| qube-512 | [auxfunc_qube-512_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/auxfunc_qube-512_rvv.c)<br>[drng_qube-512_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/drng_qube-512_rvv.c)<br>[gf8_qube-512.c](../../../../vendor/ngcc-opt-rva23/kem-33/gf8_qube-512.c) |
 
 ## 性能数据
 
@@ -33,11 +34,11 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| qube-128 | 1.43× | 15 |
-| qube-192 | 1.34× | 15 |
-| qube-256 | 1.23× | 15 |
-| qube-384 | 1.26× | 15 |
-| qube-512 | 1.52× | 15 |
+| qube-128 | 2.29× | 15 |
+| qube-192 | 2.31× | 15 |
+| qube-256 | 2.75× | 15 |
+| qube-384 | 2.03× | 15 |
+| qube-512 | 2.02× | 15 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
