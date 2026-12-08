@@ -8,11 +8,13 @@
     "BAG-Loong-512"
   ],
   "assembly": [
-    "asm/sm3.S"
+    "asm/sm3.S",
+    "asm/gf2.S"
   ],
   "required_features": [
     "v",
-    "zvksh"
+    "zvksh",
+    "zvbc"
   ],
   "default": {
     "replace": {}
@@ -21,25 +23,29 @@
     "BAG-Loong-128": {
       "replace": {
         "/auxfunc.c": "auxfunc_BAG-Loong-128_rvv.c",
-        "/drng.c": "drng_BAG-Loong-128_rvv.c"
+        "/drng.c": "drng_BAG-Loong-128_rvv.c",
+        "/rbc_elt.c": "rbcelt_BAG-Loong-128.c"
       }
     },
     "BAG-Loong-256": {
       "replace": {
         "/auxfunc.c": "auxfunc_BAG-Loong-256_rvv.c",
-        "/drng.c": "drng_BAG-Loong-256_rvv.c"
+        "/drng.c": "drng_BAG-Loong-256_rvv.c",
+        "/rbc_elt.c": "rbcelt_BAG-Loong-256.c"
       }
     },
     "BAG-Loong-384": {
       "replace": {
         "/auxfunc.c": "auxfunc_BAG-Loong-384_rvv.c",
-        "/drng.c": "drng_BAG-Loong-384_rvv.c"
+        "/drng.c": "drng_BAG-Loong-384_rvv.c",
+        "/rbc_elt.c": "rbcelt_BAG-Loong-384.c"
       }
     },
     "BAG-Loong-512": {
       "replace": {
         "/auxfunc.c": "auxfunc_BAG-Loong-512_rvv.c",
-        "/drng.c": "drng_BAG-Loong-512_rvv.c"
+        "/drng.c": "drng_BAG-Loong-512_rvv.c",
+        "/rbc_elt.c": "rbcelt_BAG-Loong-512.c"
       }
     }
   }
