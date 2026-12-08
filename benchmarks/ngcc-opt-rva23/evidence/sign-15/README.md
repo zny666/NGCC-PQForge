@@ -4,9 +4,10 @@
 
 ## 优化方法
 
-- lwrdsa 为格基签名（4 参数）。perf：sm3_bit_compress 占 55%。
-- **硬件 SM3**（`asm/sm3.S`，zvksh）：替换 auxfunc/drng 的 sm3_bit_compress。
-- 完整 KAT 通过（4 参数）。端到端约 1.46–2.05×（below_target），SM3 硬件化主导，剩余 NTT/多项式。
+- lwrdsa 为格基签名（4 参数）。perf：SM3 55% + toom4_32 39% + schoolbook_8 25%（SM3 优化后剩余 Toom 多项式乘）。
+- **硬件 SM3**（`asm/sm3.S`，zvksh）：替换 auxfunc/drng sm3_bit_compress。
+- **Toom schoolbook RVV**（`poly_*.c`）：schoolbook_8（N8=8 uint32 MAC）改 RVV vmul.vx+vadd 向量化（每 i 一次向量乘加 res[i..i+8]）。N8=8 短基例收益边际但稳定正。
+- 完整 KAT 通过。端到端 128/192/256/512 约 2.0/2.36/1.62/1.48×（below_target），SM3 + Toom RVV 双重收益。
 
 汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-rva23/sign-15/asm/sm3.S)。
 
@@ -32,10 +33,10 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| lwrdsa128 | 1.87× | 15 |
-| lwrdsa192 | 2.34× | 15 |
-| lwrdsa256 | 1.23× | 15 |
-| lwrdsa512 | 1.56× | 15 |
+| lwrdsa128 | 1.99× | 15 |
+| lwrdsa192 | 2.69× | 15 |
+| lwrdsa256 | 1.40× | 15 |
+| lwrdsa512 | 1.55× | 15 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
