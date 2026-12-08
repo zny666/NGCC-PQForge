@@ -20,6 +20,9 @@ other purposes.
 #define gf_mul(a,b) ((gf_elem_t)((uint32_t)(a) * (uint32_t)(b) % UVW_Q))
 #define gf_add(a,b) ((gf_elem_t)({ uint16_t _r=(uint16_t)((a)+(b)-UVW_Q); uint16_t _m=(uint16_t)(-(_r>>15)); _r=(uint16_t)(_r+(_m&UVW_Q)); _r; }))
 #define gf_sub(a,b) ((gf_elem_t)({ uint16_t _r=(uint16_t)((a)-(b)); uint16_t _m=(uint16_t)(-(_r>>15)); _r=(uint16_t)(_r+(_m&UVW_Q)); _r; }))
+#define UVW_BARRETT_M ((uint32_t)((1ULL<<32)/UVW_Q))
+void pqf_uvw_row_sub_mul(uint16_t*,const uint16_t*,uint32_t,int,uint32_t,uint32_t);
+void pqf_uvw_scale_row(uint16_t*,uint32_t,int,uint32_t,uint32_t);
 
 #include <stdlib.h>
 #include <string.h>
@@ -759,11 +762,7 @@ static int compute_rank(gf_elem_t *matrix_copy, int rows, int cols)
                 current_row_ptr[j] = 0;
 
                 // k 直接从 j + 1 开始
-                for (int k = j + 1; k < cols; k++)
-                {
-                    gf_elem_t sub_val = gf_mul(factor, pivot_row_ptr[k]);
-                    current_row_ptr[k] = gf_sub(current_row_ptr[k], sub_val);
-                }
+                pqf_uvw_row_sub_mul(current_row_ptr + j + 1, pivot_row_ptr + j + 1, factor, cols - j - 1, UVW_Q, UVW_BARRETT_M);
             }
         }
 
@@ -1078,15 +1077,9 @@ static int gf_mat_inverse(gf_elem_t *inv, const gf_elem_t *A, int k)
         row_i_A[i] = 1; // 直接写 1，省去乘法
 
         // tmp_A：只乘右侧有效数据
-        for (int j = i + 1; j < k; j++)
-        {
-            row_i_A[j] = gf_mul(row_i_A[j], inv_val);
-        }
+        pqf_uvw_scale_row(row_i_A + i + 1, inv_val, k - i - 1, UVW_Q, UVW_BARRETT_M);
         // inv：必须乘整行
-        for (int j = 0; j < k; j++)
-        {
-            row_i_inv[j] = gf_mul(row_i_inv[j], inv_val);
-        }
+        pqf_uvw_scale_row(row_i_inv, inv_val, k, UVW_Q, UVW_BARRETT_M);
 
         // 3.4 行消元
         for (int r = 0; r < k; r++)
@@ -1104,15 +1097,9 @@ static int gf_mat_inverse(gf_elem_t *inv, const gf_elem_t *A, int k)
                 gf_elem_t *row_r_inv = inv + r * k;
 
                 // tmp_A：只减右侧有效数据
-                for (int j = i + 1; j < k; j++)
-                {
-                    row_r_A[j] = gf_sub(row_r_A[j], gf_mul(factor, row_i_A[j]));
-                }
+                pqf_uvw_row_sub_mul(row_r_A + i + 1, row_i_A + i + 1, factor, k - i - 1, UVW_Q, UVW_BARRETT_M);
                 // inv：必须减整行
-                for (int j = 0; j < k; j++)
-                {
-                    row_r_inv[j] = gf_sub(row_r_inv[j], gf_mul(factor, row_i_inv[j]));
-                }
+                pqf_uvw_row_sub_mul(row_r_inv, row_i_inv, factor, k, UVW_Q, UVW_BARRETT_M);
             }
         }
     }
@@ -1431,10 +1418,7 @@ static int systematic_gaussian_elimination(gf_elem_t *G, int rows, int cols)
         row_i[i] = 1; // 明确赋值为 1，省去一次乘法
 
         // 只处理右侧有效载荷
-        for (int c = i + 1; c < cols; c++)
-        {
-            row_i[c] = gf_mul(row_i[c], inv_val);
-        }
+        pqf_uvw_scale_row(row_i + i + 1, inv_val, cols - i - 1, UVW_Q, UVW_BARRETT_M);
 
         // 4. 行消元 (将第 i 列的其他元素化为 0)
         for (int r = 0; r < rows; r++)
@@ -1450,10 +1434,7 @@ static int systematic_gaussian_elimination(gf_elem_t *G, int rows, int cols)
                 row_r[i] = 0; // 明确赋值为 0，省去一次乘减操作
 
                 // 避开已知是 0 的区域
-                for (int c = i + 1; c < cols; c++)
-                {
-                    row_r[c] = gf_sub(row_r[c], gf_mul(factor, row_i[c]));
-                }
+                pqf_uvw_row_sub_mul(row_r + i + 1, row_i + i + 1, factor, cols - i - 1, UVW_Q, UVW_BARRETT_M);
             }
         }
     }

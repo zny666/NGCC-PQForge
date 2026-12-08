@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "hash-33",
+  "parameters": ["Thunder-512", "Thunder-768", "Thunder-1024"],
+  "assembly": ["asm/thunder.S"],
+  "required_features": ["v", "zvbb"],
+  "default": { "replace": {} },
+  "overrides": {
+    "Thunder-512": { "replace": { "/CryptHash_AlgorithmInstance.c": "thunder_512_rvv.c" } },
+    "Thunder-768": { "replace": { "/CryptHash_AlgorithmInstance.c": "thunder_768_rvv.c" } },
+    "Thunder-1024": { "replace": { "/CryptHash_AlgorithmInstance.c": "thunder_1024_rvv.c" } }
+  }
+}
