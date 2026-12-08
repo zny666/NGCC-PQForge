@@ -10,9 +10,11 @@
 - **GF(p) 算术宏内联**（`KEM_AlgorithmInstance_*.c`、`list_decoding_*.c`）：在调用方 include gf_math.h 后插入 `gf_mul/gf_add/gf_sub` 宏（statement-expression 复现参考的 16-bit 下溢掩码 mod-q 语义），把域算术内联进高斯消元/译码循环，消除跨文件调用开销；`% UVW_Q` 由编译器折叠为乘移。全 Q×Q 输入差分匹配参考函数。
 - **gf_vec_mat_mul 累加 RVV 化**（`asm/gf_accum.S` pqf_gf_accum32 + `gf_math_128.c`）：矩阵向量乘的 `accum[j] += scalar*row[j]` 内循环用 e16→e32 vzext + vmul.vx + vadd 向量化（m4 对齐寄存器）。500 组随机差分匹配。
 - 完整 KAT 通过（UVW-KEM-128）。UVW-KEM-256/512 基线单样本 ~170 s（qualify 不现实），本轮仅纳入 128；源码已接入 256/512（同宏内联）。
-- 剩余热点：优化版 perf 显示 systematic_gaussian_elimination 51% + uvw_rs_list_decode 32%（域算术已内联，剩余为循环结构/访存与 mod-q 本身）；进一步需 RVV 行运算 + Barrett mod-q（ widen 乘移），本轮未做。
+- **GF(p) 行运算 RVV 化（剩余热点复查）**（`asm/uvw_row.S` `pqf_uvw_row_sub_mul`/`pqf_uvw_scale_row`）：优化版 perf 仍显示 systematic_gaussian_elimination 51% + uvw_rs_list_decode 32%。把高斯消元/矩阵求逆/RS 译码的 7 处行内循环（`row_r[c]=gf_sub(row_r[c],gf_mul(factor,row_i[c]))` 与归一化 `gf_mul(row_i[c],inv)`）替换为 Barrett mod-q RVV 行内核：e16 m2（vl=16）→ e32 vzext → e64 vwmulu 乘积 → `vmul.vx` M=floor(2^32/q) + `vsrl` 32 求商 + 条件减 q，再窄化回 u16 并做下溢校正。3000 组随机行差分匹配参考宏。keygen 提升至 ~1.9×。
+- 完整 KAT 通过（UVW-KEM-128）。UVW-KEM-256/512 基线单样本 ~170 s（qualify 不现实），本轮仅纳入 128；源码已接入 256/512（同宏内联）。
+- 剩余热点：decaps 的 rr_dfs/compute_rank 搜索结构（非 GF 行运算）仍主导，端到端 ~1.72×（below_target）；行内核主要收益在 keygen。
 
-汇编入口：[asm/gf_accum.S](../../../../vendor/ngcc-opt-rva23/kem-38/asm/gf_accum.S)。配置声明的 ISA 要求：`v`。
+汇编入口：[asm/gf_accum.S](../../../../vendor/ngcc-opt-rva23/kem-38/asm/gf_accum.S) · [asm/uvw_row.S](../../../../vendor/ngcc-opt-rva23/kem-38/asm/uvw_row.S)。配置声明的 ISA 要求：`v`。
 
 ## 参数与接入源码
 
@@ -28,8 +30,8 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| UVW-KEM-128 | 1.69× | 15 |
+| UVW-KEM-128 | 1.72× | 15 |
 
-below_target（GF(p) 调用开销消除收益有限，剩余高斯消元循环需 RVV 行运算）。验证口径与测量条件见[性能入口说明](../../README.md)。
+below_target（GF(p) 宏内联 + RVV 行运算后 keygen ~1.9×，但 decaps 的 rr_dfs 搜索结构仍主导端到端）。验证口径与测量条件见[性能入口说明](../../README.md)。
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
