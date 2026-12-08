@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "sign-14",
+  "parameters": [
+    "Lynxer-160f",
+    "Lynxer-160s",
+    "Lynxer-256f",
+    "Lynxer-256s",
+    "Lynxer-384f",
+    "Lynxer-384s",
+    "Lynxer-512f",
+    "Lynxer-512s"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {
+      "/fields.c": "fields_rvv.c",
+      "/auxfunc.c": "auxfunc_rvv.c",
+      "/drng.c": "drng_rvv.c"
+    }
+  },
+  "overrides": {}
+}
