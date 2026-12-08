@@ -21,19 +21,22 @@
     "lwrdsa128": {
       "replace": {
         "/auxfunc.c": "auxfunc_lwrdsa128_rvv.c",
-        "/drng.c": "drng_lwrdsa128_rvv.c"
+        "/drng.c": "drng_lwrdsa128_rvv.c",
+        "/poly.c": "poly_lwrdsa128.c"
       }
     },
     "lwrdsa192": {
       "replace": {
         "/auxfunc.c": "auxfunc_lwrdsa192_rvv.c",
-        "/drng.c": "drng_lwrdsa192_rvv.c"
+        "/drng.c": "drng_lwrdsa192_rvv.c",
+        "/poly.c": "poly_lwrdsa192.c"
       }
     },
     "lwrdsa256": {
       "replace": {
         "/auxfunc.c": "auxfunc_lwrdsa256_rvv.c",
-        "/drng.c": "drng_lwrdsa256_rvv.c"
+        "/drng.c": "drng_lwrdsa256_rvv.c",
+        "/poly.c": "poly_lwrdsa256.c"
       }
     },
     "lwrdsa512": {
