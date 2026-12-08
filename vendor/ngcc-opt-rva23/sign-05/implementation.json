@@ -23,12 +23,14 @@
   "overrides": {
     "sm4th_d3_128f_loose": {
       "replace": {
-        "/fields.c": "fields_sm4th_d3_128f_loose.c"
+        "/fields.c": "fields_sm4th_d3_128f_loose.c",
+        "/sm4_core.c": "sm4_core_sbox.c"
       }
     },
     "sm4th_d3_128f_tight": {
       "replace": {
-        "/fields.c": "fields_sm4th_d3_128f_tight.c"
+        "/fields.c": "fields_sm4th_d3_128f_tight.c",
+        "/sm4_core.c": "sm4_core_sbox.c"
       }
     },
     "sm4th_d3_128s_loose": {
@@ -43,12 +45,14 @@
     },
     "sm4th_em_d2_128f_loose": {
       "replace": {
-        "/fields.c": "fields_sm4th_em_d2_128f_loose.c"
+        "/fields.c": "fields_sm4th_em_d2_128f_loose.c",
+        "/sm4_core.c": "sm4_core_sbox.c"
       }
     },
     "sm4th_em_d2_128f_tight": {
       "replace": {
-        "/fields.c": "fields_sm4th_em_d2_128f_tight.c"
+        "/fields.c": "fields_sm4th_em_d2_128f_tight.c",
+        "/sm4_core.c": "sm4_core_sbox.c"
       }
     },
     "sm4th_em_d2_128s_loose": {

@@ -25,40 +25,55 @@
         "/auxfunc.c": "auxfunc_qube-128_rvv.c",
         "/drng.c": "drng_qube-128_rvv.c",
         "/gf.c": "gf8_qube-128.c",
-        "/gf2x.c": "gf2x_inline.c"
-      }
+        "/gf2x.c": "gf2x_rvv.c"
+      },
+      "add": [
+        "pqf_gf2x_rvv.c"
+      ]
     },
     "qube-192": {
       "replace": {
         "/auxfunc.c": "auxfunc_qube-192_rvv.c",
         "/drng.c": "drng_qube-192_rvv.c",
         "/gf.c": "gf8_qube-192.c",
-        "/gf2x.c": "gf2x_inline.c"
-      }
+        "/gf2x.c": "gf2x_rvv.c"
+      },
+      "add": [
+        "pqf_gf2x_rvv.c"
+      ]
     },
     "qube-256": {
       "replace": {
         "/auxfunc.c": "auxfunc_qube-256_rvv.c",
         "/drng.c": "drng_qube-256_rvv.c",
         "/gf.c": "gf8_qube-256.c",
-        "/gf2x.c": "gf2x_inline.c"
-      }
+        "/gf2x.c": "gf2x_rvv.c"
+      },
+      "add": [
+        "pqf_gf2x_rvv.c"
+      ]
     },
     "qube-384": {
       "replace": {
         "/auxfunc.c": "auxfunc_qube-384_rvv.c",
         "/drng.c": "drng_qube-384_rvv.c",
         "/gf.c": "gf8_qube-384.c",
-        "/gf2x.c": "gf2x_inline.c"
-      }
+        "/gf2x.c": "gf2x_rvv.c"
+      },
+      "add": [
+        "pqf_gf2x_rvv.c"
+      ]
     },
     "qube-512": {
       "replace": {
         "/auxfunc.c": "auxfunc_qube-512_rvv.c",
         "/drng.c": "drng_qube-512_rvv.c",
         "/gf.c": "gf8_qube-512.c",
-        "/gf2x.c": "gf2x_inline.c"
-      }
+        "/gf2x.c": "gf2x_rvv.c"
+      },
+      "add": [
+        "pqf_gf2x_rvv.c"
+      ]
     }
   }
 }
