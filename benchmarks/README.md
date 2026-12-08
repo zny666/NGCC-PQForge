@@ -26,12 +26,12 @@ benchmarks/
 | 全部 119 个候选的 RISC-V（K3）参考结果 | [对比表](ngcc/rva23/COMPARISON.md) · [CSV](ngcc/rva23/comparison.csv) | [vendor/ngcc](../vendor/ngcc/) |
 | AArch64 优化实测结果 | [CSV](ngcc-opt-aarch64/comparison.csv) · [说明](ngcc-opt-aarch64/README.md) | [vendor/ngcc-opt-aarch64](../vendor/ngcc-opt-aarch64/) |
 | x86_64 优化状态 | [说明](ngcc-opt-x86_64/README.md) | [vendor/ngcc-opt-x86_64](../vendor/ngcc-opt-x86_64/) |
-| RVA23 优化实测结果 | [完整表](ngcc-opt-rva23/COMPARISON.md) · [CSV](ngcc-opt-rva23/comparison.csv) · [说明](ngcc-opt-rva23/README.md) | [vendor/ngcc-opt-rva23](../vendor/ngcc-opt-rva23/) |
+| RVA23 优化实测结果 | [CSV](ngcc-opt-rva23/comparison.csv) · [说明](ngcc-opt-rva23/README.md) | [vendor/ngcc-opt-rva23](../vendor/ngcc-opt-rva23/) |
 | 原始样本与测量证据 | AArch64：[数据说明](data/aarch64/README.md) · [JSON](data/aarch64/performance.json) · [数据质量](data/aarch64/data-quality.md)；K3：[JSON](data/rva23/performance.json) · [数据质量](data/rva23/data-quality.md) | — |
 
 算法名称与编号见 [全部候选索引](../vendor/CANDIDATES.md)，测量与生成命令见 [采集说明](../docs/performance-collection.md)。
 
-参考数据使用 `Reference_Implementation / reference`。AArch64 实测环境为 Apple M4 Pro/macOS，单线程、未硬绑核，共 15,472 个成功样本。RISC-V 参考基线实测于 2× SpacemiT K3（VLEN=256，绑核 cpu2 @2.2GHz，gcc 15.2 原生构建，`CLOCK_MONOTONIC_RAW` 1 ns），共 13,549 个成功样本；两数据集均覆盖 589 个参考参数条目：580 项成功、5 项排除、4 项官方受限。独立保存的 [AArch64 优化完整 CSV](ngcc-opt-aarch64/comparison.csv) 包含 116 个候选、572 个参数、2252 行实测操作统计；部分长耗时档位为限时降采样测量（5 个样本 × 1 个批次）。
+参考数据使用 `Reference_Implementation / reference`。AArch64 实测环境为 Apple M4 Pro/macOS，单线程、未硬绑核，共 15,472 个成功样本。RISC-V 参考基线实测于 2× SpacemiT K3（VLEN=256，绑核 cpu2 @2.2GHz，gcc 15.2 原生构建，`CLOCK_MONOTONIC_RAW` 1 ns），共 13,549 个成功样本；两数据集均覆盖 589 个参考参数条目：580 项成功、5 项排除、4 项官方受限。独立保存的 [AArch64 优化完整 CSV](ngcc-opt-aarch64/comparison.csv) 包含 116 个候选、572 个参数、2252 行实测操作统计；部分长耗时档位为限时降采样测量（5 个样本 × 1 个批次）。[RVA23 优化完整 CSV](ngcc-opt-rva23/comparison.csv) 包含 68 个候选、295 个参数、1247 行实测操作统计（SpacemiT K3 绑核 cpu2 @2.2GHz，每参数 5 样本 × 3 批次 qualify，长耗时档位降采样）。
 
 表格耗时为“均值 / 中位数”，单位 ms；CSV 保留全部操作统计、样本数、后端、接口及计时精度，耗时单位 µs。
 
