@@ -732,18 +732,43 @@ static uint16x8_t pqf_row_product(uint16x8_t a, uint16x8_t b)
 }
 static void pqf_row_scale(Fq *a, int n, Fq factor)
 {
-    int c=0; uint16x8_t f=vdupq_n_u16(factor);
-    for(;c+8<=n;c+=8)
-        vst1q_u16(a+c,pqf_row_product(vld1q_u16(a+c),f));
+    /* The same rounded reciprocal gives h in [-2302,2302].
+     * The unsigned minimum of h and h+q canonicalizes it. */
+    int c=0;
+    int16x8_t f=vdupq_n_s16(factor);
+    int16x8_t k=vdupq_n_s16(((uint32_t)factor*32768+2046)/4093);
+    int16x8_t q=vdupq_n_s16(4093);
+    for(;c+8<=n;c+=8) {
+        int16x8_t y=vreinterpretq_s16_u16(vld1q_u16(a+c));
+        int16x8_t quotient=vqrdmulhq_s16(y,k);
+        int16x8_t h=vmlsq_s16(vmulq_s16(y,f),quotient,q);
+        uint16x8_t u=vreinterpretq_u16_s16(h);
+        vst1q_u16(a+c,vminq_u16(u,vaddq_u16(u,vreinterpretq_u16_s16(q))));
+    }
     for(;c<n;++c)a[c]=(uint32_t)a[c]*factor%4093;
 }
 static void pqf_row_sub(Fq *a,const Fq *b,int n,Fq factor)
 {
-    int c=0; uint16x8_t f=vdupq_n_u16(factor),q=vdupq_n_u16(4093);
+    /* k=round(factor*2^15/q). For canonical y and factor,
+     * |y*k/2^15-y*factor/q| <= 4092/65536 < 1/16.
+     * SQRDMULH rounds the approximate quotient to the nearest integer.
+     * Hence h=y*factor-q*quotient lies in [-2302,2302].
+     * All low-half operations reconstruct h exactly as a signed 16-bit
+     * value; a-h lies in [-2302,6394]. Two masked corrections suffice. */
+    int c=0;
+    int16x8_t f=vdupq_n_s16(factor);
+    int16x8_t k=vdupq_n_s16(((uint32_t)factor*32768+2046)/4093);
+    int16x8_t q=vdupq_n_s16(4093);
     for(;c+8<=n;c+=8) {
-        uint16x8_t x=vld1q_u16(a+c),y=pqf_row_product(vld1q_u16(b+c),f);
-        uint16x8_t d=vsubq_u16(x,y);
-        vst1q_u16(a+c,vaddq_u16(d,vandq_u16(vcltq_u16(x,y),q)));
+        int16x8_t x=vreinterpretq_s16_u16(vld1q_u16(a+c));
+        int16x8_t y=vreinterpretq_s16_u16(vld1q_u16(b+c));
+        int16x8_t quotient=vqrdmulhq_s16(y,k);
+        int16x8_t h=vmlsq_s16(vmulq_s16(y,f),quotient,q);
+        int16x8_t d=vsubq_s16(x,h);
+        uint16x8_t u=vreinterpretq_u16_s16(d);
+        uint16x8_t uq=vreinterpretq_u16_s16(q);
+        u=vminq_u16(vminq_u16(u,vaddq_u16(u,uq)),vsubq_u16(u,uq));
+        vst1q_u16(a+c,u);
     }
     for(;c<n;++c) {
         int d=a[c]-(uint32_t)b[c]*factor%4093;
