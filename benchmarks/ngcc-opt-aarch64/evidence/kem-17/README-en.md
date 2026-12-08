@@ -24,3 +24,19 @@ Column permutation passed 6 additional ASan/UBSan comparisons covering identity,
 Tiled binary matrix multiplication passed 10 ASan/UBSan scalar comparisons covering zero, identity and random matrices, noncanonical bytes, nonzero output accumulation and input/output aliasing. See `validate-matrix.json`.
 
 Fixed-tail SM3 assembly passed 256 arbitrary-initial-state comparisons. XOF tests include fallback inputs with a nonzero final context byte. See `validate-fixed-tail.json`.
+
+
+## Additional kernel optimization
+
+For a 208-byte context and at most 32 output bytes, XOF computes SM3(ctx || BE32(1)) directly: compress the first three blocks, then construct the fourth from the last 16 context bytes, counter, padding and length. This removes generic pseudoXOF heap allocation and extra context copies. Arbitrary nonzero context suffixes, the 26-byte refresh width and overlapping output/context write order are preserved; longer outputs retain the existing path.
+
+| Parameter | Mean time reduction | Median time reduction | CPU mean reduction | Samples per side |
+| --- | ---: | ---: | ---: | ---: |
+| hep-qc-5 | 5.30% | 4.69% | 5.21% | 15 |
+| hep-qc-7 | 4.08% | 3.10% | 3.83% | 15 |
+
+Additional gains compare against the adopted AArch64 implementation frozen for this round. Full API measurements alternate order for each pair within the same process: 15 samples per side, 56-byte messages, one API thread, up to four concurrent single-thread measurement jobs, no hard CPU affinity. End-to-end sums the three API times in each sample. Deterministic full-output checksums match in every pair; raw Wall and CPU samples are retained. Corresponding final CSV rows are replaced directly and Overview is regenerated. Ratios use the paired baseline from this round.
+
+Each parameter passes 1194 XOF output, complete-state, boundary, overlap and canary comparisons plus ABI checks; 1024 independent OpenSSL EVP SM3 digest comparisons and 33792 ASan/UBSan output/state boundary cases also pass for each parameter. Both complete parameter KATs pass.
+
+External cache: `/Users/bytedance/Library/Caches/pqforge-arm-optimization/qctm-vdoo-hep-next`. Raw pairs: `pairs/hep-final/<parameter>/receipt.json` and both sample JSON files alongside it. Source and module digests: `build/hep-final/kem-17/kem-17.build.json`; validation: `validation/`. Earlier screening data remain in the cache; the final CSV uses these formal samples.

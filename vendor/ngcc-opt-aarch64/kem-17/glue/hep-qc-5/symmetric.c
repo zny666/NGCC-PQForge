@@ -115,7 +115,15 @@ void hash_j(uint8_t *output, const uint8_t hash_ek_kem[SEED_BYTES], const uint8_
  * @param[out] h        Output buffer.
  * @param[in] outlen    Number of bytes to generate.
  */
+void pqf_hep_sm3_ctx208(const unsigned char *, unsigned char *);
 static void xof_proc(uint64_t *ctx, uint8_t *h, size_t outlen) {
+    if (outlen <= 32) {
+        unsigned char staged[32];
+        pqf_hep_sm3_ctx208((const unsigned char *)ctx, staged);
+        memcpy(h, staged, outlen);
+        memcpy(ctx, staged, CTX_LEN);
+        return;
+    }
     unsigned char aux[CTX_LEN * 8] = {0};
     memcpy(aux, ctx, sizeof(aux));
     if (outlen <= sizeof(aux)) {

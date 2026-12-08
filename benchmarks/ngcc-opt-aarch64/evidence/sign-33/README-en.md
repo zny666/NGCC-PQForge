@@ -20,3 +20,19 @@ The S transform caches tables directly in the four-output kernel's interleaved o
 The four-output assembly passed 66 guarded-page cases with source, output and table ends adjacent to inaccessible pages; see `guard-vdoo.json` in the cache.
 
 The four triangular kernels passed 112 ASan/UBSan comparisons against scalar references, covering 1/15/16/17/31/32/33/63/64/65, actual matrix dimensions and zero diagonals. See `validate-triangular.json`.
+
+
+## Additional kernel optimization
+
+The four-output reduction adds 64-byte panels with 16 vector accumulators. One 128-byte set of multiplication tables serves 64 source bytes; remaining 32-byte panels retain the existing path. Assembly saves and restores ABI-preserved d8–d15. vdoo_256 improves by about 1% in the mean, with smaller median and CPU gains; its change is close to measurement noise. vdoo_512 shows a clearer gain.
+
+| Parameter | Mean time reduction | Median time reduction | CPU mean reduction | Samples per side |
+| --- | ---: | ---: | ---: | ---: |
+| vdoo_256 | 1.05% | 0.55% | 0.69% | 15 |
+| vdoo_512 | 18.81% | 18.59% | 18.80% | 15 |
+
+Additional gains compare against the adopted AArch64 implementation frozen for this round. Full API measurements alternate order for each pair within the same process: 15 samples per side, 56-byte messages, one API thread, up to four concurrent single-thread measurement jobs, no hard CPU affinity. End-to-end sums the three API times in each sample. Deterministic full-output checksums match in every pair; raw Wall and CPU samples are retained. Corresponding final CSV rows are replaced directly and Overview is regenerated. Ratios use the paired baseline from this round.
+
+Each parameter passes 544 random, boundary and canary comparisons plus ABI checks, and 48 protected-page cases with source, output and lookup-table ends adjacent to inaccessible pages. Both complete parameter KATs pass.
+
+External cache: `/Users/bytedance/Library/Caches/pqforge-arm-optimization/qctm-vdoo-hep-next`. Raw pairs: `pairs/vdoo-final/<parameter>/receipt.json` and both sample JSON files alongside it. Source and module digests: `build/vdoo-final/sign-33/sign-33.build.json`; validation: `validation/`. Earlier screening data remain in the cache; the final CSV uses these formal samples.
