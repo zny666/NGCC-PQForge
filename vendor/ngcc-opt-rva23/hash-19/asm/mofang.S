@@ -3571,7 +3571,7 @@ pqf_mofang_dbl:
 .globl pqf_mofang_dm
 .type pqf_mofang_dm,@function
 pqf_mofang_dm:
-    addi sp, sp, -336
+    addi sp, sp, -192
     sd s0, 0(sp)
     sd s1, 8(sp)
     sd s2, 16(sp)
@@ -3586,7 +3586,7 @@ pqf_mofang_dm:
     sd s11, 88(sp)
     sd ra, 96(sp)
     sd a0, 104(sp)
-    mv s11, a2
+    mv t6, a2
     li t0, 1
     vsetvli t0, t0, e64, m1, ta, ma
     ld t0, 0(a0)
@@ -3616,169 +3616,80 @@ pqf_mofang_dm:
     ld t0, 64(a0)
     sd t0, 176(sp)
     vmv.v.x v9, t0
-    ld t0, 0(a1)
-    sd t0, 184(sp)
-    ld t0, 8(a1)
-    sd t0, 192(sp)
-    ld t0, 16(a1)
-    sd t0, 200(sp)
-    ld t0, 24(a1)
-    sd t0, 208(sp)
-    ld t0, 32(a1)
-    sd t0, 216(sp)
-    ld t0, 40(a1)
-    sd t0, 224(sp)
-    ld t0, 48(a1)
-    sd t0, 232(sp)
-    ld t0, 56(a1)
-    sd t0, 240(sp)
-    ld t0, 64(a1)
-    sd t0, 248(sp)
-    ld t0, 72(a1)
-    sd t0, 256(sp)
-    ld t0, 80(a1)
-    sd t0, 264(sp)
-    ld t0, 88(a1)
-    sd t0, 272(sp)
-    ld t0, 96(a1)
-    sd t0, 280(sp)
-    ld t0, 104(a1)
-    sd t0, 288(sp)
-    ld t0, 112(a1)
-    sd t0, 296(sp)
-    ld t0, 120(a1)
-    sd t0, 304(sp)
-    ld t0, 128(a1)
-    sd t0, 312(sp)
-    ld t0, 136(a1)
-    sd t0, 320(sp)
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    mv t0, a1
+    ld s0, 0(t0)
+    ld s1, 8(t0)
+    ld s2, 16(t0)
+    ld s3, 24(t0)
+    ld s4, 32(t0)
+    ld s5, 40(t0)
+    ld s6, 48(t0)
+    ld s7, 56(t0)
+    ld s8, 64(t0)
+    ld s9, 72(t0)
+    ld s10, 80(t0)
+    ld s11, 88(t0)
+    ld a0, 96(t0)
+    ld a1, 104(t0)
+    ld a2, 112(t0)
+    ld a3, 120(t0)
+    ld a4, 128(t0)
+    ld a5, 136(t0)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -3821,133 +3732,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 46
     vror.vi v8, v8, 43
     vror.vi v9, v9, 40
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -3990,133 +3829,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 48
     vror.vi v8, v8, 24
     vror.vi v9, v9, 57
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -4159,133 +3926,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 46
     vror.vi v8, v8, 43
     vror.vi v9, v9, 40
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -4328,133 +4023,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 48
     vror.vi v8, v8, 24
     vror.vi v9, v9, 57
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -4497,133 +4120,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 46
     vror.vi v8, v8, 43
     vror.vi v9, v9, 40
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -4666,133 +4217,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 48
     vror.vi v8, v8, 24
     vror.vi v9, v9, 57
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -4835,133 +4314,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 46
     vror.vi v8, v8, 43
     vror.vi v9, v9, 40
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -5004,133 +4411,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 48
     vror.vi v8, v8, 24
     vror.vi v9, v9, 57
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -5173,133 +4508,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 46
     vror.vi v8, v8, 43
     vror.vi v9, v9, 40
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -5342,133 +4605,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 48
     vror.vi v8, v8, 24
     vror.vi v9, v9, 57
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -5511,133 +4702,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 46
     vror.vi v8, v8, 43
     vror.vi v9, v9, 40
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -5680,133 +4799,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 48
     vror.vi v8, v8, 24
     vror.vi v9, v9, 57
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -5849,133 +4896,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 46
     vror.vi v8, v8, 43
     vror.vi v9, v9, 40
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -6018,133 +4993,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 48
     vror.vi v8, v8, 24
     vror.vi v9, v9, 57
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -6187,133 +5090,61 @@ pqf_mofang_dm:
     vror.vi v7, v7, 46
     vror.vi v8, v8, 43
     vror.vi v9, v9, 40
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
-    ld a0, 184(sp)
-    ld a1, 192(sp)
-    ld a2, 200(sp)
-    ld a3, 208(sp)
-    ld a4, 216(sp)
-    ld a5, 224(sp)
-    ld a6, 232(sp)
-    ld a7, 240(sp)
-    ld s9, 248(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    ld a0, 184(sp)
-    ld a1, 216(sp)
-    ld a2, 248(sp)
-    ld a3, 200(sp)
-    ld a4, 208(sp)
-    ld a5, 240(sp)
-    ld a6, 192(sp)
-    ld a7, 224(sp)
-    ld s9, 232(sp)
-    rori a0, a0, 63
-    rori a1, a1, 59
-    rori a2, a2, 53
-    rori a3, a3, 47
-    rori a5, a5, 33
-    rori a6, a6, 23
-    rori a7, a7, 17
-    rori s9, s9, 5
-    sd a0, 184(sp)
-    sd a1, 192(sp)
-    sd a2, 200(sp)
-    sd a3, 208(sp)
-    sd a4, 216(sp)
-    sd a5, 224(sp)
-    sd a6, 232(sp)
-    sd a7, 240(sp)
-    sd s9, 248(sp)
-    ld a0, 256(sp)
-    ld a1, 264(sp)
-    ld a2, 272(sp)
-    ld a3, 280(sp)
-    ld a4, 288(sp)
-    ld a5, 296(sp)
-    ld a6, 304(sp)
-    ld a7, 312(sp)
-    ld s9, 320(sp)
-    and s10, a1, a2
-    xor a0, a0, s10
-    and s10, a0, a2
-    xor a1, a1, s10
-    or s10, a0, a1
-    xor a2, a2, s10
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    ld a0, 256(sp)
-    ld a1, 304(sp)
-    ld a2, 280(sp)
-    ld a3, 288(sp)
-    ld a4, 264(sp)
-    ld a5, 312(sp)
-    ld a6, 320(sp)
-    ld a7, 296(sp)
-    ld s9, 272(sp)
-    rori a0, a0, 61
-    rori a1, a1, 57
-    rori a2, a2, 45
-    rori a3, a3, 21
-    rori a4, a4, 11
-    rori a5, a5, 3
-    rori a7, a7, 35
-    rori s9, s9, 27
-    ld t0, 0(s11)
-    xor a0, a0, t0
-    addi s11, s11, 8
-    sd a0, 256(sp)
-    sd a1, 264(sp)
-    sd a2, 272(sp)
-    sd a3, 280(sp)
-    sd a4, 288(sp)
-    sd a5, 296(sp)
-    sd a6, 304(sp)
-    sd a7, 312(sp)
-    sd s9, 320(sp)
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
+    and a6, s1, s2
+    xor s0, s0, a6
+    and a6, s0, s2
+    xor s1, s1, a6
+    or a6, s0, s1
+    xor s2, s2, a6
+    rori a7, s1, 23
+    rori s1, s4, 59
+    mv s4, s3
+    rori s3, s2, 47
+    rori s2, s8, 53
+    rori s8, s6, 5
+    mv s6, a7
+    rori a7, s5, 17
+    rori s5, s7, 33
+    mv s7, a7
+    rori s0, s0, 63
+    and a6, s10, s11
+    xor s9, s9, a6
+    and a6, s9, s11
+    xor s10, s10, a6
+    or a6, s9, s10
+    xor s11, s11, a6
+    rori a7, s10, 11
+    rori s10, a3, 57
+    mv a3, a5
+    rori a5, s11, 27
+    rori s11, a0, 45
+    rori a0, a1, 21
+    mv a1, a7
+    rori a7, a2, 35
+    rori a2, a4, 3
+    mv a4, a7
+    rori s9, s9, 61
+    ld t0, 0(t6)
+    xor s9, s9, t0
+    addi t6, t6, 8
     vand.vv v10, v2, v3
     vxor.vv v1, v1, v10
     vand.vv v10, v1, v3
@@ -6356,42 +5187,24 @@ pqf_mofang_dm:
     vror.vi v7, v7, 48
     vror.vi v8, v8, 24
     vror.vi v9, v9, 57
-    ld s0, 184(sp)
-    ld t0, 256(sp)
-    xor s0, s0, t0
-    vxor.vx v1, v1, s0
-    ld s1, 192(sp)
-    ld t0, 264(sp)
-    xor s1, s1, t0
-    vxor.vx v2, v2, s1
-    ld s2, 200(sp)
-    ld t0, 272(sp)
-    xor s2, s2, t0
-    vxor.vx v3, v3, s2
-    ld s3, 208(sp)
-    ld t0, 280(sp)
-    xor s3, s3, t0
-    vxor.vx v4, v4, s3
-    ld s4, 216(sp)
-    ld t0, 288(sp)
-    xor s4, s4, t0
-    vxor.vx v5, v5, s4
-    ld s5, 224(sp)
-    ld t0, 296(sp)
-    xor s5, s5, t0
-    vxor.vx v6, v6, s5
-    ld s6, 232(sp)
-    ld t0, 304(sp)
-    xor s6, s6, t0
-    vxor.vx v7, v7, s6
-    ld s7, 240(sp)
-    ld t0, 312(sp)
-    xor s7, s7, t0
-    vxor.vx v8, v8, s7
-    ld s8, 248(sp)
-    ld t0, 320(sp)
-    xor s8, s8, t0
-    vxor.vx v9, v9, s8
+    xor t0, s0, s9
+    vxor.vx v1, v1, t0
+    xor t0, s1, s10
+    vxor.vx v2, v2, t0
+    xor t0, s2, s11
+    vxor.vx v3, v3, t0
+    xor t0, s3, a0
+    vxor.vx v4, v4, t0
+    xor t0, s4, a1
+    vxor.vx v5, v5, t0
+    xor t0, s5, a2
+    vxor.vx v6, v6, t0
+    xor t0, s6, a3
+    vxor.vx v7, v7, t0
+    xor t0, s7, a4
+    vxor.vx v8, v8, t0
+    xor t0, s8, a5
+    vxor.vx v9, v9, t0
     ld t1, 104(sp)
     ld t0, 112(sp)
     vmv.v.x v10, t0
@@ -6451,7 +5264,7 @@ pqf_mofang_dm:
     ld s10, 80(sp)
     ld s11, 88(sp)
     ld ra, 96(sp)
-    addi sp, sp, 336
+    addi sp, sp, 192
     ret
 .size pqf_mofang_dm, .-pqf_mofang_dm
 .section .note.GNU-stack,"",@progbits

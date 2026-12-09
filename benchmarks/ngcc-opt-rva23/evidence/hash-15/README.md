@@ -21,6 +21,14 @@
 
 汇编入口：[asm/f1600.S](../../../../vendor/ngcc-opt-rva23/hash-15/asm/f1600.S)。配置声明的 ISA 要求：`v`、`zvbb`。
 
+## 第二轮优化：消除 gather 开销（3.7× → 4.5×）
+
+首版每轮约 485 cycles，其中 **pi 的单次 m8 `vrgather` 约 146 cycles、theta 的 10 次 m2 `vrgather` 广播约 150 cycles**，合计 61%。直接测量表明 K3 `vrgather` 成本随 LMUL 而非 vl 变化（m8≈146、m4≈43、m2≈15 cycles，见 [hash-30 证据](../hash-30/README.md)）。
+
+- **theta 广播改用 `vmv`**：P 需要逐 lane 旋转，故 `vmv.x.s` 取标量后 `vmv.v.x` 广播；Q 只是标量异或，直接 `vmv.x.s` + `vxor.vx`，**连广播都不需要**。每行省掉 2 次 m2 gather。
+- **pi 改为原地循环走法**：pi 的置换分解为**单个 24-循环加不动点 0**，故 `ld tmp, A[c0]` 后沿循环 `A[c_k] = A[c_{k+1}]`，最后写回 tmp——48 条标量访存、1 个临时寄存器，**取代 m8 gather 与两次 vtype 切换**。
+- 置换微基准由 4.832× 升至 **6.159×**，端到端 8 个参数由 3.69–3.77× 升至 **4.50–4.63×**。
+
 ## 与 Laurus（hash-14）共用内核
 
 Litchi 与 Laurus 的 `F1600_StatePermute` **功能完全相同**（RC 表、theta[5][5]、pi 公式一致，源码仅差尾部空白）；aarch64 侧两份 `asm/permutation.S` 经 `cmp` 验证**字节完全相同**。因此本内核同时服务 hash-14 与 hash-15，两份 overlay 的 `asm/f1600.S` 为同一文件。
@@ -47,10 +55,10 @@ Litchi 与 Laurus 的 `F1600_StatePermute` **功能完全相同**（RC 表、the
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| litchi_512 | 3.690× | target | 90 |
-| litchi_768 | 3.728× | target | 90 |
-| litchi_1024 | 3.709× | target | 90 |
-| litchi_xof | 3.737× | target | 90 |
+| litchi_512 | 4.631× | target | 90 |
+| litchi_768 | 4.547× | target | 90 |
+| litchi_1024 | 4.572× | target | 90 |
+| litchi_xof | 4.506× | target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`，AB/BA 交替。
 

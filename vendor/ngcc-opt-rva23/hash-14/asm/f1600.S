@@ -50,61 +50,66 @@ pqf_f1600:
     vror.vv v4, v24, v10
     vredxor.vs v6, v24, v0
     vredxor.vs v8, v4, v0
-    vrgather.vv v16, v6, v0
+    vmv.x.s t5, v6
+    vmv.v.x v16, t5
     addi t4, t2, 0
     vle64.v v10, (t4)
     vror.vv v16, v16, v10
     vxor.vv v24, v24, v16
-    vrgather.vv v16, v8, v0
-    vxor.vv v24, v24, v16
+    vmv.x.s t5, v8
+    vxor.vx v24, v24, t5
     addi t4, t3, 40
     vle64.v v10, (t4)
     vror.vv v4, v22, v10
     vredxor.vs v6, v22, v0
     vredxor.vs v8, v4, v0
-    vrgather.vv v16, v6, v0
+    vmv.x.s t5, v6
+    vmv.v.x v16, t5
     addi t4, t2, 40
     vle64.v v10, (t4)
     vror.vv v16, v16, v10
     vxor.vv v22, v22, v16
-    vrgather.vv v16, v8, v0
-    vxor.vv v22, v22, v16
+    vmv.x.s t5, v8
+    vxor.vx v22, v22, t5
     addi t4, t3, 80
     vle64.v v10, (t4)
     vror.vv v4, v18, v10
     vredxor.vs v6, v18, v0
     vredxor.vs v8, v4, v0
-    vrgather.vv v16, v6, v0
+    vmv.x.s t5, v6
+    vmv.v.x v16, t5
     addi t4, t2, 80
     vle64.v v10, (t4)
     vror.vv v16, v16, v10
     vxor.vv v18, v18, v16
-    vrgather.vv v16, v8, v0
-    vxor.vv v18, v18, v16
+    vmv.x.s t5, v8
+    vxor.vx v18, v18, t5
     addi t4, t3, 120
     vle64.v v10, (t4)
     vror.vv v4, v12, v10
     vredxor.vs v6, v12, v0
     vredxor.vs v8, v4, v0
-    vrgather.vv v16, v6, v0
+    vmv.x.s t5, v6
+    vmv.v.x v16, t5
     addi t4, t2, 120
     vle64.v v10, (t4)
     vror.vv v16, v16, v10
     vxor.vv v12, v12, v16
-    vrgather.vv v16, v8, v0
-    vxor.vv v12, v12, v16
+    vmv.x.s t5, v8
+    vxor.vx v12, v12, t5
     addi t4, t3, 160
     vle64.v v10, (t4)
     vror.vv v4, v14, v10
     vredxor.vs v6, v14, v0
     vredxor.vs v8, v4, v0
-    vrgather.vv v16, v6, v0
+    vmv.x.s t5, v6
+    vmv.v.x v16, t5
     addi t4, t2, 160
     vle64.v v10, (t4)
     vror.vv v16, v16, v10
     vxor.vv v14, v14, v16
-    vrgather.vv v16, v8, v0
-    vxor.vv v14, v14, v16
+    vmv.x.s t5, v8
+    vxor.vx v14, v14, t5
     mv t1, a0
     vse64.v v24, (t1)
     addi t1, t1, 40
@@ -116,15 +121,54 @@ pqf_f1600:
     addi t1, t1, 40
     vse64.v v14, (t1)
     addi t1, t1, 40
-    li t0, 25
-    vsetvli t0, t0, e64, m8, ta, ma
-    la t1, f1600_pi
-    vle64.v v16, (t1)
-    vle64.v v8, (a0)
-    vrgather.vv v24, v8, v16
-    vse64.v v24, (a0)
-    li t0, 5
-    vsetvli t0, t0, e64, m2, ta, ma
+    ld t0, 8(a0)
+    ld t1, 104(a0)
+    sd t1, 8(a0)
+    ld t1, 120(a0)
+    sd t1, 104(a0)
+    ld t1, 152(a0)
+    sd t1, 120(a0)
+    ld t1, 48(a0)
+    sd t1, 152(a0)
+    ld t1, 128(a0)
+    sd t1, 48(a0)
+    ld t1, 16(a0)
+    sd t1, 128(a0)
+    ld t1, 168(a0)
+    sd t1, 16(a0)
+    ld t1, 40(a0)
+    sd t1, 168(a0)
+    ld t1, 64(a0)
+    sd t1, 40(a0)
+    ld t1, 96(a0)
+    sd t1, 64(a0)
+    ld t1, 56(a0)
+    sd t1, 96(a0)
+    ld t1, 32(a0)
+    sd t1, 56(a0)
+    ld t1, 136(a0)
+    sd t1, 32(a0)
+    ld t1, 80(a0)
+    sd t1, 136(a0)
+    ld t1, 88(a0)
+    sd t1, 80(a0)
+    ld t1, 192(a0)
+    sd t1, 88(a0)
+    ld t1, 112(a0)
+    sd t1, 192(a0)
+    ld t1, 24(a0)
+    sd t1, 112(a0)
+    ld t1, 72(a0)
+    sd t1, 24(a0)
+    ld t1, 160(a0)
+    sd t1, 72(a0)
+    ld t1, 176(a0)
+    sd t1, 160(a0)
+    ld t1, 144(a0)
+    sd t1, 176(a0)
+    ld t1, 184(a0)
+    sd t1, 144(a0)
+    sd t0, 184(a0)
     addi a2, a2, -1
     bnez a2, .Lf1600_round
     ret

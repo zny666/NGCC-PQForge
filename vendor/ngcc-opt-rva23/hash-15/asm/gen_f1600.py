@@ -24,6 +24,25 @@ def pi_index():
             for i in range(5) for j in range(5)]
 
 
+def _pi_cycle():
+    src = pi_index()
+    seen, out = set(), []
+    for i in range(25):
+        if i in seen or src[i] == i:
+            continue
+        c, j = [], i
+        while j not in seen:
+            seen.add(j)
+            c.append(j)
+            j = src[j]
+        out.append(c)
+    assert len(out) == 1 and len(out[0]) == 24, out
+    return out[0]
+
+
+PI_CYCLE = _pi_cycle()
+
+
 def build():
     L = []
     e = L.append
@@ -76,27 +95,28 @@ def build():
         e("    vror.vv v4, %s, v10" % reg)
         e("    vredxor.vs v6, %s, v0" % reg)
         e("    vredxor.vs v8, v4, v0")
-        e("    vrgather.vv v16, v6, v0")
+        # broadcast via vmv, not vrgather: a K3 m2 gather costs ~15 cycles
+        e("    vmv.x.s t5, v6")
+        e("    vmv.v.x v16, t5")
         e("    addi t4, t2, %d" % off)
         e("    vle64.v v10, (t4)")
         e("    vror.vv v16, v16, v10")
         e("    vxor.vv %s, %s, v16" % (reg, reg))
-        e("    vrgather.vv v16, v8, v0")
-        e("    vxor.vv %s, %s, v16" % (reg, reg))
-    # pi: publish rows, then one 25-lane gather with vd disjoint from vs2/vs1
+        e("    vmv.x.s t5, v8")
+        e("    vxor.vx %s, %s, t5" % (reg, reg))
+    # pi: publish the rows, then walk the permutation's single 24-cycle in
+    # place.  This replaces an m8 vrgather (~146 cycles) and both vtype
+    # toggles with 48 scalar memory ops and one temporary.
     e("    mv t1, a0")
     for reg in ROW_REG:
         e("    vse64.v %s, (t1)" % reg)
         e("    addi t1, t1, 40")
-    e("    li t0, 25")
-    e("    vsetvli t0, t0, e64, m8, ta, ma")
-    e("    la t1, f1600_pi")
-    e("    vle64.v v16, (t1)")
-    e("    vle64.v v8, (a0)")
-    e("    vrgather.vv v24, v8, v16")
-    e("    vse64.v v24, (a0)")
-    e("    li t0, 5")
-    e("    vsetvli t0, t0, e64, m2, ta, ma")
+    cyc = PI_CYCLE
+    e("    ld t0, %d(a0)" % (cyc[0] * 8))
+    for k in range(len(cyc) - 1):
+        e("    ld t1, %d(a0)" % (cyc[k + 1] * 8))
+        e("    sd t1, %d(a0)" % (cyc[k] * 8))
+    e("    sd t0, %d(a0)" % (cyc[-1] * 8))
     e("    addi a2, a2, -1")
     e("    bnez a2, .Lf1600_round")
     e("    ret")

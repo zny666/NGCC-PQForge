@@ -19,6 +19,10 @@ This candidate therefore **adopts the same RVV kernel as hash-15**, and the two 
 
 Assembly entry: [asm/f1600.S](../../../../vendor/ngcc-opt-rva23/hash-14/asm/f1600.S). Declared ISA requirements: `v`, `zvbb`.
 
+## Second round (shared kernel with hash-15)
+
+The kernel now avoids gather cost: theta broadcasts use `vmv.x.s`/`vmv.v.x` and `vxor.vx`, and pi walks its single 24-cycle in place (48 scalar memory ops replacing the m8 `vrgather` and both vtype toggles). See the [hash-15 evidence](../hash-15/README-en.md). This candidate's 4 parameters rose from 3.72-3.77x to **4.50-4.52x**.
+
 ## Parameters and integrated source
 
 | Parameter | Integrated source |
@@ -41,10 +45,10 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| Laurus-512 | 3.738x | target | 90 |
-| Laurus-768 | 3.772x | target | 90 |
-| Laurus-1024 | 3.755x | target | 90 |
-| Laurus-XOF | 3.715x | target | 90 |
+| Laurus-512 | 4.502x | target | 90 |
+| Laurus-768 | 4.500x | target | 90 |
+| Laurus-1024 | 4.501x | target | 90 |
+| Laurus-XOF | 4.516x | target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`, alternating AB/BA. This candidate had never been attempted on K3 before.
 

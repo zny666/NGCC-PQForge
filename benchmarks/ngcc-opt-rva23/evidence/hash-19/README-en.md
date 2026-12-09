@@ -27,6 +27,17 @@ The hot spot is the 16-round block cipher over a 3x3x64-bit state: `SubBytes` (3
 
 Assembly entry: [asm/mofang.S](../../../../vendor/ngcc-opt-rva23/hash-19/asm/mofang.S). Declared ISA requirements: `v`, `zvbb`, `zbb`.
 
+## Second round: DM keys fully resident in GPRs (6.8-7.5x -> 8.7-10.4x)
+
+The first DM kernel kept k0/k1 on the stack, costing **78 key memory ops per round** (each expand did 9 ld + 3 sd + 9 ld + 9 sd, plus 18 ld for kk). `encrypt1` has only two 9-word key schedules = **18 registers**, and the state lives in vector registers, so the GPRs are free:
+
+- k0 -> s0-s8, k1 -> s9/s10/s11/a0-a5, with **zero key memory traffic** for the whole permutation (only one ct constant load per round).
+- Permutations are walked **in place by cycle decomposition**, rotate amounts indexed by destination, mixing `rori` and `mv` (a zero rotate degenerates to mv).
+- Fixed points (index 0) rotate separately - the first version omitted this and failed the oracle; fixed.
+- kk is a plain `xor` of two registers then `vxor.vx`, removing 18 loads.
+
+DBL has three key schedules = 27 words, which together with the S-box and cycle temporaries would exceed the 28 usable GPRs, so it keeps the stack version (already 12.0-12.7x).
+
 ## Parameters and integrated source
 
 | Parameter | Kernel | Integrated source |
@@ -49,12 +60,12 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| MoFang-256 | 7.517x | target | 90 |
-| MoFang-512 | 7.231x | target | 90 |
-| MoFang-256-XOF | 6.830x | target | 90 |
-| MoFang-768 | 12.654x | target | 90 |
-| MoFang-1024 | 12.068x | target | 90 |
-| MoFang-768-XOF | 9.937x | target | 90 |
+| MoFang-256 | 10.378x | target | 90 |
+| MoFang-512 | 9.580x | target | 90 |
+| MoFang-256-XOF | 8.859x | target | 90 |
+| MoFang-768 | 12.705x | target | 90 |
+| MoFang-1024 | 12.159x | target | 90 |
+| MoFang-768-XOF | 10.009x | target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`, alternating AB/BA.
 

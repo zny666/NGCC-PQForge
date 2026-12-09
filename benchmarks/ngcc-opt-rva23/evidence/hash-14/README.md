@@ -19,6 +19,10 @@
 
 汇编入口：[asm/f1600.S](../../../../vendor/ngcc-opt-rva23/hash-14/asm/f1600.S)。配置声明的 ISA 要求：`v`、`zvbb`。
 
+## 第二轮优化（与 hash-15 共用内核）
+
+内核已消除 gather 开销：theta 广播改用 `vmv.x.s`/`vmv.v.x` 与 `vxor.vx`，pi 改为原地走其单个 24-循环（48 条标量访存取代 m8 `vrgather` 与两次 vtype 切换）。详见 [hash-15 证据](../hash-15/README.md)。本候选 4 个参数由 3.72–3.77× 升至 **4.50–4.52×**。
+
 ## 参数与接入源码
 
 | 参数 | 接入源码 |
@@ -41,10 +45,10 @@
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| Laurus-512 | 3.738× | target | 90 |
-| Laurus-768 | 3.772× | target | 90 |
-| Laurus-1024 | 3.755× | target | 90 |
-| Laurus-XOF | 3.715× | target | 90 |
+| Laurus-512 | 4.502× | target | 90 |
+| Laurus-768 | 4.500× | target | 90 |
+| Laurus-1024 | 4.501× | target | 90 |
+| Laurus-XOF | 4.516× | target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`，AB/BA 交替。本候选此前从未在 K3 上尝试过优化。
 

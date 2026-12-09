@@ -21,6 +21,14 @@ This directory describes the adopted RVA23 implementation. Parameter coverage an
 
 Assembly entry: [asm/f1600.S](../../../../vendor/ngcc-opt-rva23/hash-15/asm/f1600.S). Declared ISA requirements: `v`, `zvbb`.
 
+## Second round: removing gather cost (3.7x -> 4.5x)
+
+The first version cost about 485 cycles per round, of which **pi's single m8 `vrgather` was ~146 cycles and theta's ten m2 `vrgather` broadcasts ~150 cycles** - 61% combined. Direct measurement shows K3 `vrgather` cost scales with LMUL, not vl (m8 ~146, m4 ~43, m2 ~15 cycles; see the [hash-30 evidence](../hash-30/README-en.md)).
+
+- **theta broadcasts now use `vmv`**: P needs a per-lane rotate, so `vmv.x.s` extracts the scalar and `vmv.v.x` broadcasts it; Q is just a scalar XOR, so `vmv.x.s` + `vxor.vx` needs **no broadcast at all**. Two m2 gathers removed per row.
+- **pi now walks its cycle in place**: the permutation decomposes into **a single 24-cycle plus fixed point 0**, so `ld tmp, A[c0]` then `A[c_k] = A[c_{k+1}]` around the cycle and finally store tmp - 48 scalar memory ops and one temporary, **replacing the m8 gather and both vtype toggles**.
+- The permutation microbenchmark rose from 4.832x to **6.159x**, and end-to-end across all 8 parameters from 3.69-3.77x to **4.50-4.63x**.
+
 ## Shared kernel with Laurus (hash-14)
 
 Litchi and Laurus have **functionally identical** `F1600_StatePermute` (same RC table, same theta[5][5], same pi formula; the sources differ only in trailing whitespace). On the aarch64 side the two `asm/permutation.S` files are **byte-identical**, verified with `cmp`. One kernel therefore serves both hash-14 and hash-15, and the two overlays carry the same `asm/f1600.S`.
@@ -47,10 +55,10 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| litchi_512 | 3.690x | target | 90 |
-| litchi_768 | 3.728x | target | 90 |
-| litchi_1024 | 3.709x | target | 90 |
-| litchi_xof | 3.737x | target | 90 |
+| litchi_512 | 4.631x | target | 90 |
+| litchi_768 | 4.547x | target | 90 |
+| litchi_1024 | 4.572x | target | 90 |
+| litchi_xof | 4.506x | target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`, alternating AB/BA.
 
