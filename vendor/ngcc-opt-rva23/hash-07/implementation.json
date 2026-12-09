@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "hash-07",
+  "parameters": [
+    "Dragon-512",
+    "Dragon-768",
+    "Dragon-1024"
+  ],
+  "assembly": [
+    "asm/dragon.S"
+  ],
+  "required_features": [
+    "v",
+    "zbb"
+  ],
+  "default": {
+    "replace": {
+      "/CryptHash_AlgorithmInstance.c": "dragon_inline.c"
+    }
+  },
+  "overrides": {}
+}

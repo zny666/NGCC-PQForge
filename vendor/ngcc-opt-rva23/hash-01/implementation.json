@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "hash-01",
+  "parameters": [
+    "AFS-TrEDM-512",
+    "AFS-TrEDM-768",
+    "AFS-TrEDM-1024"
+  ],
+  "assembly": [
+    "asm/mds.S"
+  ],
+  "required_features": [
+    "v"
+  ],
+  "default": {
+    "replace": {
+      "/afs_lmds1600_s6.c": "afs_lmds1600_s6_rvv.c"
+    }
+  },
+  "overrides": {}
+}
