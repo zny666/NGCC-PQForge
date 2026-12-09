@@ -1,10 +1,25 @@
 {
   "schema": 1,
   "id": "kem-16",
-  "parameters": ["HARE-128-kr", "HARE-256-kr", "HARE-384-kr", "HARE-512-kr"],
-  "assembly": ["asm/gf2.S"],
-  "required_features": ["v", "zvbc"],
+  "parameters": [
+    "HARE-128-kr",
+    "HARE-256-kr",
+    "HARE-384-kr",
+    "HARE-512-kr"
+  ],
+  "assembly": [
+    "asm/gf2.S",
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvbc",
+    "zvksh"
+  ],
   "default": {
-    "replace": {"/ref/gf2x.c": "gf2x_rvv.c"}
+    "replace": {
+      "/ref/gf2x.c": "gf2x_rvv.c",
+      "/auxfunc.c": "glue/auxfunc.c"
+    }
   }
 }

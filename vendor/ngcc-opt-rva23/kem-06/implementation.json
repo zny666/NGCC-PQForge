@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "id": "kem-06",
-  "parameters": ["BRA-128", "BRA-256", "BRA-512"],
-  "assembly": ["asm/gf2.S"],
-  "required_features": ["v", "zvbc"],
+  "parameters": [
+    "BRA-128",
+    "BRA-256",
+    "BRA-512"
+  ],
+  "assembly": [
+    "asm/gf2.S",
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvbc",
+    "zvksh"
+  ],
   "default": {
-    "replace": {"/rbc_elt.c": "rbc_elt_rvv.c"}
+    "replace": {
+      "/rbc_elt.c": "rbc_elt_rvv.c",
+      "/auxfunc.c": "glue/auxfunc.c"
+    }
   }
 }

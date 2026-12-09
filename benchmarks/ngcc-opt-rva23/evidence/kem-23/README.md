@@ -13,15 +13,35 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| Mito-1-128 | pass | 4.84× | target |
-| Mito-1-256 | pass | 5.74× | target |
-| Mito-1-512 | pass | 8.09× | target |
-| Mito-1-E-128 | pass | 4.74× | target |
-| Mito-1-E-256 | pass | 6.39× | target |
-| Mito-1-E-512 | pass | 7.44× | target |
-| Mito-2-E-128 | pass | 5.26× | target |
-| Mito-2-E-256 | pass | 6.67× | target |
-| Mito-2-E-512 | pass | 8.40× | target |
+| Mito-1-128 | pass | 5.10× | target |
+| Mito-1-256 | pass | 6.03× | target |
+| Mito-1-512 | pass | 8.20× | target |
+| Mito-1-E-128 | pass | 4.99× | target |
+| Mito-1-E-256 | pass | 6.67× | target |
+| Mito-1-E-512 | pass | 7.63× | target |
+| Mito-2-E-128 | pass | 5.63× | target |
+| Mito-2-E-256 | pass | 6.94× | target |
+| Mito-2-E-512 | pass | 8.68× | target |
+
+## 第二轮：接入共享硬件 SM3（增量收益）
+
+本候选原先的热点（GF(2^m)/gf2x 等）已由第一轮修复，但其自带软件 SM3 压缩 `sm3_bit_compress` 仍在辅助哈希路径上。本轮把它换成仓库已验证的 **K3 硬件 SM3 内核** [`_shared/sm3/hw_compress.S`](../../../../vendor/ngcc-opt-rva23/_shared/sm3/hw_compress.S)（zvksh `vsm3c.vi`/`vsm3me.vv` 草案编码）。兼容性逐项核对：同 IV、同变体常量（`0x79cc4519`/`0x7a879d8a`）、同大端装载、同 `dgst[i] ^= A..H` 链式、同签名，故**只替换压缩函数体**，其余逐字保留。
+
+**增量**（本轮累计 ÷ 第一轮已发布）：
+
+| 参数 | 第一轮 | 本轮累计 | 增量 | KAT |
+|---|---:|---:|---:|---|
+| Mito-1-128 | 4.83× | 5.10× | 1.055× | pass |
+| Mito-1-256 | 5.74× | 6.03× | 1.051× | pass |
+| Mito-1-512 | 8.06× | 8.20× | 1.018× | pass |
+| Mito-1-E-128 | 4.74× | 4.99× | 1.052× | pass |
+| Mito-1-E-256 | 6.39× | 6.67× | 1.044× | pass |
+| Mito-1-E-512 | 7.49× | 7.63× | 1.018× | pass |
+| Mito-2-E-128 | 5.29× | 5.63× | 1.064× | pass |
+| Mito-2-E-256 | 6.66× | 6.94× | 1.042× | pass |
+| Mito-2-E-512 | 8.42× | 8.68× | 1.032× | pass |
+
+确认运行 `--qualify --samples 10 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，完整 KAT 通过。累计值已同步到本文档顶部结果表与 CSV；**增量才是本轮的新增收益**，累计值包含第一轮成果。
 
 ## 组件与结论
 

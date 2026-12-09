@@ -37,16 +37,29 @@
 - 配对测量含逐样本正确性与确定性公开输出校验。
 - aarch64 侧同方法另有 1040 例 ASan/UBSan 对照与 12 例完整 API 对照（见 aarch64 evidence），本移植未改动其算法语义。
 
+## 第二轮：接入共享硬件 SM3（增量 1.054×）
+
+第一轮只移植了 ISA 中立的 Kronecker 求解器；aarch64 侧的另一部分收益来自 SM3/DRNG。本轮把 `auxfunc.c` 的软件 `sm3_bit_compress` 换成共享 K3 硬件内核 [`_shared/sm3/hw_compress.S`](../../../../vendor/ngcc-opt-rva23/_shared/sm3/hw_compress.S)（zvksh 草案编码），兼容性逐项核对（同 IV、同变体常量、同大端装载、同链式、同签名），只替换压缩函数体。
+
+| 操作 | 第一轮 | 本轮累计 | 增量 |
+|---|---:|---:|---:|
+| keygen | 1.190× | 1.256× | 1.055× |
+| encaps | 1.070× | 1.071× | 1.001× |
+| decaps | 1.209× | 1.213× | 1.003× |
+| **end_to_end** | **1.190×** | **1.254×** | **1.054×** |
+
+确认运行 `--qualify --samples 5 --batches 3 --workers 1 --cpu 2`（keygen 单样本约 5.5 s，沿用慢算法 3×5 口径），完整 KAT 通过。仍为 below_target：剩余耗时在 GMP 大整数范数下降，SM3 只占小部分。
+
 ## 性能数据
 
 [最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs。
 
 | 参数 | 操作 | 均值提升 | 状态 | N |
 | --- | --- | ---: | --- | ---: |
-| CTL-3329-2048 | keygen | 1.190× | below_target | 15 |
-| CTL-3329-2048 | encaps | 1.070× | below_target | 15 |
-| CTL-3329-2048 | decaps | 1.209× | below_target | 15 |
-| CTL-3329-2048 | **end_to_end** | **1.190×** | below_target | 15 |
+| CTL-3329-2048 | keygen | 1.256× | below_target | 15 |
+| CTL-3329-2048 | encaps | 1.071× | below_target | 15 |
+| CTL-3329-2048 | decaps | 1.213× | below_target | 15 |
+| CTL-3329-2048 | **end_to_end** | **1.254×** | below_target | 15 |
 
 **诚实记为 below_target**：为真实正收益且完整 KAT 通过，但未达 2.5× 门槛。aarch64 侧公布的 1.448× 是**相对上一轮已采用实现**的增量，且其 3.07× decaps 还包含本轮未移植的 NEON SM3/DRNG 批处理；本轮只移植 ISA 中立的 Kronecker 求解器部分，故对参考的净收益为 1.19×。
 

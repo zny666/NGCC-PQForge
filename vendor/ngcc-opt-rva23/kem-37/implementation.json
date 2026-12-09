@@ -1,10 +1,25 @@
 {
   "schema": 1,
   "id": "kem-37",
-  "parameters": ["TriQ-KEM-128", "TriQ-KEM-256", "TriQ-KEM-384", "TriQ-KEM-512"],
-  "assembly": ["asm/gf2.S"],
-  "required_features": ["v", "zvbc"],
+  "parameters": [
+    "TriQ-KEM-128",
+    "TriQ-KEM-256",
+    "TriQ-KEM-384",
+    "TriQ-KEM-512"
+  ],
+  "assembly": [
+    "asm/gf2.S",
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvbc",
+    "zvksh"
+  ],
   "default": {
-    "replace": {"/gf2x.c": "gf2x_rvv.c"}
+    "replace": {
+      "/gf2x.c": "gf2x_rvv.c",
+      "/auxfunc.c": "glue/auxfunc.c"
+    }
   }
 }
