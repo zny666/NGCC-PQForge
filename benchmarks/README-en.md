@@ -26,8 +26,8 @@ benchmarks/
 
 | Topic | Entry | Corresponding sources |
 |---|---|---|
-| AArch64 reference results for all 119 candidates | [Comparison table](ngcc/aarch64/COMPARISON-en.md) · [CSV](ngcc/aarch64/comparison.csv) | [vendor/ngcc](../vendor/ngcc) |
-| RISC-V (K3) reference results for all 119 candidates | [Comparison table](ngcc/rva23/COMPARISON-en.md) · [CSV](ngcc/rva23/comparison.csv) | [vendor/ngcc](../vendor/ngcc) |
+| AArch64 reference results for all 119 candidates | [CSV](ngcc/aarch64/comparison.csv) · [Notes](ngcc/aarch64/README-en.md) | [vendor/ngcc](../vendor/ngcc) |
+| RISC-V (K3) reference results for all 119 candidates | [CSV](ngcc/rva23/comparison.csv) · [Notes](ngcc/rva23/README-en.md) | [vendor/ngcc](../vendor/ngcc) |
 | Measured AArch64 optimization results | [CSV](ngcc-opt-aarch64/comparison.csv) · [Notes](ngcc-opt-aarch64/README-en.md) | [vendor/ngcc-opt-aarch64](../vendor/ngcc-opt-aarch64) |
 | x86_64 optimization status | [Notes](ngcc-opt-x86_64/README-en.md) | [vendor/ngcc-opt-x86_64](../vendor/ngcc-opt-x86_64) |
 | Measured RVA23 optimization results | [CSV](ngcc-opt-rva23/comparison.csv) · [Notes](ngcc-opt-rva23/README-en.md) | [vendor/ngcc-opt-rva23](../vendor/ngcc-opt-rva23) |
@@ -37,11 +37,11 @@ See the [complete candidate index](../vendor/CANDIDATES-en.md) for algorithm nam
 
 Reference data uses `Reference_Implementation / reference`. See each platform's reference tables and data quality notes for measurement environments, sample counts, and restricted entries. The separately stored [complete AArch64 optimized CSV](ngcc-opt-aarch64/comparison.csv) contains 118 candidates, 576 parameters, and 2262 measured operation rows. Sampling conditions and validation scope are recorded in the corresponding platform and algorithm notes.
 
-Table times are “mean / median” in ms. CSV files retain all operation statistics, sample counts, backends, APIs, and timing precision, with times in µs.
+CSV files retain all operation statistics, sample counts, backends, APIs, and timing precision, with times in µs. READMEs in the same directories provide compact notes and navigation.
 
 `data/aarch64/performance.json` and `data/rva23/performance.json` are the sole data sources for their respective reference tables. They retain only reference implementation samples, statistics, and evidence. Confirmed samples directly replace the corresponding entries. Data is separated by measured target; CPU, system, and measurement conditions remain in the evidence. After measuring a new target, store its data under `data/<target>/` and generate its reference table. RVA23 publication requires explicit RVA23U64 configuration evidence. A measured subset platform such as K3 must record `isa_profile: RVA23U64-subset`, its complete ISA string, and a list of deviations.
 
-Regenerate the local reference table while preserving existing optimized CSV files and notes:
+Regenerate reference CSVs and compact notes while preserving existing optimized CSV files and notes:
 
 ```sh
 python3 tools/generate_performance_comparison.py

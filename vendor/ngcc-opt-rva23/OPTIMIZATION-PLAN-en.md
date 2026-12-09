@@ -82,7 +82,7 @@ Current state: CMake already points riscv64 `PQFORGE_OPT_SOURCE` to this directo
    - Signatures additionally reject modified messages; KEMs compare shared secrets (docs/en/ngcc.md).
    - Optional cross-validation: local Xuantie QEMU zhijiang VLEN 128/256/512/1024 matrix (`-r 6.8.5`).
 6. **Performance**: paired `--qualify` measurements, 30 samples×3 batches, separate process per variant, alternating AB/BA, `taskset -c 2` affinity, verify 2.2GHz before measurement; end-to-end (KEM keygen+encaps+decaps / signature keygen+sign+verify / hash API) + per-API reports; separate short/medium/long inputs. Measure vectorization fixed overhead and small-input break-even, setting size thresholds when needed (base64 lesson: negative benefit at 24B → 48B threshold). **Fewer instructions ≠ faster**: use perf stat cycles/instructions to verify CPI (array-hash lesson: instructions 0.72× but CPI 1.38→1.93, net regression). Below 2.5×, iterate or record negative results as measured.
-7. **Publication**: retain adopted overlay sources, final `COMPARISON.md` + `comparison.csv` (backend=RVA23_Assembly), and K3/toolchain/ISA/VLEN conditions. Organize compact evidence under `evidence/<候选 ID>/`, with at most 100 KB (100,000 bytes, all parameters and subdirectories combined) per algorithm; publish after passing `tools/check_evidence_size.py`. Raw samples, complete KATs, source/binary snapshots, per-command receipts, rejected attempts, and previous archives remain in a cache outside the workspace; reference results remain separately in `benchmarks/ngcc/rva23/`.
+7. **Publication**: retain adopted overlay sources, final `comparison.csv` (backend=RVA23_Assembly), and K3/toolchain/ISA/VLEN conditions in compact README notes. Organize compact evidence under `evidence/<候选 ID>/`, with at most 100 KB (100,000 bytes, all parameters and subdirectories combined) per algorithm; publish after passing `tools/check_evidence_size.py`. Raw samples, complete KATs, source/binary snapshots, per-command receipts, rejected attempts, and previous archives remain in a cache outside the workspace; reference results remain separately in `benchmarks/ngcc/rva23/`.
 
 ## 5. Risks and Mitigations
 
@@ -101,6 +101,6 @@ Current state: CMake already points riscv64 `PQFORGE_OPT_SOURCE` to this directo
 - **M0**: infrastructure wiring + pipeline rehearsal (1 minimal candidate end-to-end).
 - **M1**: three P1 candidates (Scloud+, TSUOV, Aigis-Enc+) meet the target and are archived; first comparison.csv data.
 - **M2**: four P2 candidates (Aigis-Sig+, BiT, NSS-HQC, Wish/Pavelor).
-- **M3**: P3 as opportunities arise + aggregate COMPARISON.md report.
+- **M3**: P3 as opportunities arise + complete comparison.csv and compact notes.
 
 Each milestone delivers current adopted overlay code, final comparison updates, and necessary explanations, committed after confirmation. Complete validation materials remain in a cache outside the workspace.

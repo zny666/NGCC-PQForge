@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the complete comparison from the single final performance dataset."""
+"""Publish complete CSV statistics and compact notes from the final dataset."""
 import argparse
 import collections
 import csv
@@ -14,7 +14,6 @@ from estimated_cycles import estimated_cycles
 from documentation_languages import write_document_pair
 
 ORDER = {"kem": 0, "sign": 1, "kex": 2, "hash": 3}
-LABELS = {"kem": "KEM", "sign": "签名", "kex": "密钥交换", "hash": "哈希"}
 
 ARCHITECTURES = {"arm64": "aarch64", "aarch64": "aarch64", "x86_64": "x86_64",
                  "AMD64": "x86_64", "amd64": "x86_64", "riscv64": "riscv64"}
@@ -59,6 +58,11 @@ def environment_label(environment, language="zh"):
     return f"{environment['cpu']}/{environment['os']}，{environment['worker_threads']} 线程执行、{affinity}"
 
 
+def remove_comparison_markdown(directory):
+    for name in ("COMPARISON.md", "COMPARISON-en.md"):
+        (directory / name).unlink(missing_ok=True)
+
+
 def optimized_tables(profiles, rows, environment, output):
     architecture = measured_target(environment)
     optimized = [r for r in profiles if r["backend"] in SIMD_ARCHITECTURES]
@@ -67,27 +71,7 @@ def optimized_tables(profiles, rows, environment, output):
     if not optimized:
         return {}
     selected = []
-    text = [f"# {architecture} 优化实现性能", "",
-            f"环境：{environment_label(environment)}。", "",
-            "只收录该架构实测 SIMD 实现，并列出同算法、同参数、同接口的 scalar 对照。",
-            "native 与 EVP 分表；耗时为 **均值 / 中位数，单位 ms**，加速比为 scalar 均值 / 优化均值。", "",
-            f"[完整 CSV](comparison.csv) · [原始样本与证据](../data/{architecture}/performance.json) · "
-            "[候选名称与源码索引](../../vendor/CANDIDATES.md)", ""]
-    english = [f"# {architecture} optimized implementation performance", "",
-               f"Environment: {environment_label(environment, 'en')}.", "",
-               "Only SIMD implementations measured on this architecture are included, alongside "
-               "scalar controls with the same algorithm, parameters, and API.",
-               "native and EVP use separate tables. Times are **mean / median in ms**; "
-               "speedup is scalar mean / optimized mean.", "",
-               f"[Complete CSV](comparison.csv) · [Raw samples and evidence](../data/{architecture}/performance.json) · "
-               "[Candidate names and source index](../../vendor/CANDIDATES.md)", ""]
     for api in sorted({r["api"] for r in optimized}):
-        text += [f"## {api}", "",
-                 "| 候选 | 参数 | 后端 | N | 密钥生成 | 封装 | 解封装 | 均值加速比（生成 / 封装 / 解封装） |",
-                 "|---|---|---|---|---|---|---|---|"]
-        english += [f"## {api}", "",
-                    "| Candidate | Parameter | Backend | N | Key generation | Encapsulation | Decapsulation | Mean speedup (keygen / encaps / decaps) |",
-                    "|---|---|---|---|---|---|---|---|"]
         for fast in [r for r in optimized if r["api"] == api]:
             controls = [r for r in profiles if r["candidate_id"] == fast["candidate_id"]
                         and r["parameter"] == fast["parameter"] and r["api"] == api
@@ -98,26 +82,12 @@ def optimized_tables(profiles, rows, environment, output):
             for profile in (control, fast):
                 if profile not in selected:
                     selected.append(profile)
-                times, ratios = [], []
-                for op in ("keygen", "encaps", "decaps"):
-                    stat = profile["statistics"][op]
-                    times.append(f"{stat['mean_us']/1000:.6g} / {stat['median_us']/1000:.6g}")
-                    mean = fast["statistics"][op]["mean_us"]
-                    ratios.append(f"{control['statistics'][op]['mean_us']/mean:.3g}×" if mean > 0 else "—")
-                values = [profile["candidate_id"] + " " + profile["algorithm"], profile["parameter"],
-                          profile["backend"], str(profile["samples"]), *times,
-                          " / ".join(ratios) if profile is fast else "对照"]
-                text.append("| " + " | ".join(values) + " |")
-                english.append("| " + " | ".join("Control" if v == "对照" else v for v in values) + " |")
-        text += [""]
-        english += [""]
     identities = {(r["candidate_id"], r["parameter"], r["backend"], r["api"]) for r in selected}
     selected_rows = [r for r in rows if (r["candidate_id"], r["parameter"], r["backend"], r["api"]) in identities]
     target = output / ("ngcc-opt-" + architecture)
     target.mkdir(parents=True, exist_ok=True)
     write_csv(target / "comparison.csv", selected_rows)
-    if architecture != "aarch64":
-        write_document_pair(target / "COMPARISON.md", "\n".join(text), "\n".join(english))
+    remove_comparison_markdown(target)
     return {architecture: {"profiles": len(selected), "operation_rows": len(selected_rows)}}
 
 
@@ -270,91 +240,39 @@ def generate(data_path, inventory_path, output):
                 row[f"{metric}_cycles_estimated"] = estimated_cycles(
                     row.get(f"{metric}_us"), frequency) if row["status"] == "pass" else ""
     write_csv(baseline / "comparison.csv", rows)
-    text = ["# 全部候选参考实现性能对比", "",
-            "**全部 119 个候选、589 个参考参数条目的最终结果。** 580 项有成功采样，5 项按范围排除，4 项官方受限。", "",
-            "主表统一使用 Reference_Implementation / reference，见 [性能入口](../../README.md)。", "",
-            "耗时单元格为 **均值 / 中位数，单位 ms**。CSV 保留所有操作的均值、中位数、P95、标准差、最大/最小值和样本数，单位 µs。", "",
-            f"环境：{environment_label(environment)}。实验参数单独标识；参数名称不直接作为安全等级声明。", "",
+    title = {"aarch64": "AArch64", "rva23": "RVA23", "x86_64": "x86_64"}[architecture]
+    text = [f"# {title} 参考性能", "",
             f"[完整 CSV](comparison.csv) · [样本与证据](../../data/{architecture}/performance.json) · "
             f"[数据质量](../../data/{architecture}/data-quality.md) · "
-            "[候选名称与源码索引](../../../vendor/CANDIDATES.md)", ""]
-    english = ["# Reference implementation performance for all candidates", "",
-               "**Final results for all 119 candidates and 589 reference parameter entries.** "
-               "580 entries have successful samples, 5 are excluded by scope, and 4 are officially restricted.", "",
-               "The main table consistently uses Reference_Implementation / reference; "
-               "see the [performance index](../../README.md).", "",
-               "Timing cells show **mean / median in ms**. The CSV retains mean, median, P95, "
-               "standard deviation, maximum/minimum, and sample counts for all operations, in µs.", "",
-               f"Environment: {environment_label(environment, 'en')}. Experimental parameters "
-               "are marked separately; parameter names are not direct claims of security level.", "",
+            "[候选索引](../../../vendor/CANDIDATES.md)", "",
+            "`comparison.csv` 收录 119 个候选、589 个参考参数条目和 1707 行操作统计："
+            "580 项有成功采样，5 项按范围排除，4 项官方受限。", "",
+            "后端与接口统一为 `Reference_Implementation / reference`。"
+            "CSV 保留均值、中位数、P95、样本标准差、最小值、最大值和样本数，耗时单位 µs；"
+            "未测量及受限项的耗时为空。", "",
+            f"环境：{environment_label(environment)}。实验参数单独标识。", ""]
+    english = [f"# {title} reference performance", "",
                f"[Complete CSV](comparison.csv) · [Samples and evidence](../../data/{architecture}/performance.json) · "
                f"[Data quality](../../data/{architecture}/data-quality.md) · "
-               "[Candidate names and source index](../../../vendor/CANDIDATES.md)", ""]
+               "[Candidate index](../../../vendor/CANDIDATES.md)", "",
+               "`comparison.csv` contains 119 candidates, 589 reference parameter entries, and 1707 operation rows. "
+               "580 entries have successful samples, 5 are excluded by scope, and 4 are officially restricted.", "",
+               "Backend and API are consistently `Reference_Implementation / reference`. "
+               "The CSV retains mean, median, P95, sample standard deviation, minimum, maximum, "
+               "and sample counts, in µs. Unmeasured and restricted entries have blank timings.", "",
+               f"Environment: {environment_label(environment, 'en')}. Experimental parameters are marked separately.", ""]
     if cycles_enabled:
-        text += [f"cycle 列为均值 / 中位数的频率估算值：对应 µs × 假定 {frequency} GHz × 1000；"
-                 "µs 按 6 位小数计算，结果四舍五入到整数。"
-                 "CSV 列名为 mean_cycles_estimated、median_cycles_estimated。"
-                 "原测量未绑核、未记录实际运行频率，估算值不是硬件计数器实测。"
-                 "频率及依据见 [配置](../../overview-frequencies.json)。", ""]
-        english += [f"The cycle columns estimate mean / median cycles from frequency: "
-                    f"corresponding µs × assumed {frequency} GHz × 1000, using µs rounded to "
-                    "6 decimal places and rounding the result to an integer. CSV columns are "
-                    "mean_cycles_estimated and median_cycles_estimated. Original measurements "
-                    "did not pin cores or record actual operating frequency; estimates are not "
-                    "hardware counter measurements. See the [configuration](../../overview-frequencies.json) "
-                    "for frequencies and their basis.", ""]
-    groups = {"kem": [("keygen", "密钥生成"), ("encaps", "封装"), ("decaps", "解封装")],
-              "sign": [("keygen", "密钥生成"), ("sign", "签名"), ("verify", "验签")],
-              "kex": [("complete_protocol", "完整协议")], "hash": [("hash", "哈希")]}
-    english_labels = {"kem": "KEM", "sign": "Signatures", "kex": "Key exchange", "hash": "Hashes"}
-    operation_labels = {"keygen": "Key generation", "encaps": "Encapsulation",
-                        "decaps": "Decapsulation", "sign": "Signing", "verify": "Verification",
-                        "complete_protocol": "Complete protocol", "hash": "Hash"}
-    note_labels = {"实验参数": "Experimental parameters", "官方参数受限": "Official parameters restricted",
-                   "仅源码与功能集成": "Source and functional integration only",
-                   "暂不采集性能": "Performance not collected"}
-    for category in ORDER:
-        selected = [r for r in profiles if r["category"] == category]
-        text += [f"## {LABELS[category]}（{len(selected)} 条目）", ""]
-        headings = ["候选", "参数", "后端 / 接口", "状态", "N"] + [label for _, label in groups[category]] + ["说明"]
-        if cycles_enabled:
-            headings[-1:-1] = [label + " cycles（估算）" for _, label in groups[category]]
-        text += ["| " + " | ".join(headings) + " |", "|" + "|".join(["---"] * len(headings)) + "|"]
-        english_headings = ["Candidate", "Parameter", "Backend / API", "Status", "N"]
-        english_headings += [operation_labels[operation] for operation, _ in groups[category]]
-        if cycles_enabled:
-            english_headings += [operation_labels[operation] + " cycles (estimated)"
-                                 for operation, _ in groups[category]]
-        english_headings += ["Notes"]
-        english += [f"## {english_labels[category]} ({len(selected)} entries)", "",
-                    "| " + " | ".join(english_headings) + " |",
-                    "|" + "|".join(["---"] * len(english_headings)) + "|"]
-        for profile in selected:
-            values = [profile["candidate_id"] + " " + profile["algorithm"], profile["parameter"],
-                      profile["backend"] + " / " + profile["api"], profile["status"], profile.get("samples", 0)]
-            for operation, _ in groups[category]:
-                stat = profile["statistics"].get(operation)
-                values.append(f"{stat['mean_us']/1000:.6g} / {stat['median_us']/1000:.6g}" if stat else "—")
-            if cycles_enabled:
-                for operation, _ in groups[category]:
-                    stat = profile["statistics"].get(operation)
-                    values.append(f"{stat['mean_cycles_estimated']} / {stat['median_cycles_estimated']}"
-                                  if stat else "—")
-            values.append(profile["note"])
-            text.append("| " + " | ".join(str(v).replace("|", "\\|").replace("\n", " ") for v in values) + " |")
-            english_values = [str(v).replace("（实验）", "(experimental)") for v in values[:-1]]
-            english_values.append(note_labels.get(profile["note"], profile["note"]))
-            english.append("| " + " | ".join(v.replace("|", "\\|").replace("\n", " ")
-                                             for v in english_values) + " |")
-        text += [""]
-        english += [""]
-    text += ["未测量和受限项的耗时为空。KEX 各轮及导出步骤在 CSV 中保留；极短步骤按计时分辨率受限解读。", "",
-             "部分 NGCC 参数的 90 次测量重复了 30 种输入案例，不等同于 90 个独立随机输入。", ""]
-    english += ["Timings for unmeasured and restricted entries are blank. The CSV retains "
-                "each KEX round and derivation step; very short steps are limited by clock resolution.", "",
-                "For some NGCC parameters, 90 measurements repeat 30 input cases rather than "
-                "using 90 independent random inputs.", ""]
-    write_document_pair(baseline / "COMPARISON.md", "\n".join(text), "\n".join(english))
+        text += [f"CSV 的 cycles 按 µs × 假定 {frequency} GHz × 1000 估算，"
+                 "并非硬件计数器实测。频率及依据见[配置](../../overview-frequencies.json)。", ""]
+        english += [f"CSV cycles are estimated as µs × an assumed {frequency} GHz × 1000, "
+                    "rather than measured with hardware counters. "
+                    "See the [configuration](../../overview-frequencies.json) for the frequency basis.", ""]
+    text += ["采样方法与限制见[数据质量说明](../../data/" + architecture + "/data-quality.md)。"
+             "完整操作统计以 CSV 为入口。", ""]
+    english += [f"See [data quality notes](../../data/{architecture}/data-quality.md) "
+                "for sampling methods and limitations. The CSV is the complete operation-statistics entry.", ""]
+    write_document_pair(baseline / "README.md", "\n".join(text), "\n".join(english))
+    remove_comparison_markdown(baseline)
     return {"candidates": 119, "profiles": len(profiles), "operation_rows": len(rows),
             "samples": sum(r.get("samples", 0) for r in profiles),
             "statuses": dict(collections.Counter(r["status"] for r in profiles)),

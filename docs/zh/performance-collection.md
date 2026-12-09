@@ -63,7 +63,7 @@ python3 tools/generate_optimized_comparison.py
 python3 tools/check_evidence_size.py
 ```
 
-参考导出器核对状态与选择范围，参考完整表生成器要求全候选参考覆盖。局部测试结果导出到缓存查看；发布总表时使用完整候选集的参考记录。确认后的参考记录直接覆盖对应参数，采用优化数据独立保存。
+参考导出器核对状态与选择范围，参考 CSV 生成器要求全候选参考覆盖，并生成同目录的精简双语 README。局部测试结果导出到缓存查看；发布完整 CSV 时使用完整候选集的参考记录。确认后的参考记录直接覆盖对应参数，采用优化数据独立保存。
 
 RVA23 环境须记录 `isa_profile`；K3 等子集平台使用 `RVA23U64-subset`，附完整 `isa_actual` 与 `isa_deviations`。平台要求见 [优化](optimization.md#rva23-与-k3)。
 

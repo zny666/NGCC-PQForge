@@ -14,4 +14,4 @@ Each algorithm's optimization method, per-parameter integrated sources, paired g
 
 Each algorithm's evidence directory retains only `README.md` and `README-en.md`, with a combined size limit of 100 KB (100,000 bytes) for both language files. Full samples, source/module digests, build records, and validation records are stored in a cache outside the workspace. The publication check command is `python3 tools/check_evidence_size.py`.
 
-See the [reference performance table](../ngcc/aarch64/COMPARISON-en.md) for reference results on the same platform, the [candidate index](../../vendor/CANDIDATES-en.md) for algorithm names and IDs, and [optimization notes](../../docs/en/optimization.md) for integration methods and platform constraints.
+See the [reference CSV](../ngcc/aarch64/comparison.csv) and [compact notes](../ngcc/aarch64/README-en.md) for reference results on the same platform, the [candidate index](../../vendor/CANDIDATES-en.md) for algorithm names and IDs, and [optimization notes](../../docs/en/optimization.md) for integration methods and platform constraints.

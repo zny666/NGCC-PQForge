@@ -63,7 +63,7 @@ python3 tools/generate_optimized_comparison.py
 python3 tools/check_evidence_size.py
 ```
 
-The reference exporter verifies statuses and selection scope; the complete reference renderer requires full candidate reference coverage. Export partial test results to cache directories for inspection, and use reference records covering the full candidate set when publishing the complete table. Confirmed reference records replace the corresponding parameter records directly; adopted data remains separate.
+The reference exporter verifies statuses and selection scope. The reference CSV generator requires full candidate coverage and writes compact bilingual READMEs in the same directory. Export partial test results to cache directories for inspection, and use reference records covering the full candidate set when publishing the complete CSV. Confirmed reference records replace the corresponding parameter records directly; adopted data remains separate.
 
 RVA23 environments must record `isa_profile`. Subset platforms such as K3 use `RVA23U64-subset`, with complete `isa_actual` and `isa_deviations`. See [Optimization](optimization.md#rva23-and-k3) for platform requirements.
 

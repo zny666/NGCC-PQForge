@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from generate_performance_comparison import generate, measured_target
+from generate_performance_comparison import generate, measured_target, optimized_tables
 
 
 class ComparisonTests(unittest.TestCase):
@@ -36,16 +36,17 @@ class ComparisonTests(unittest.TestCase):
             for old in ("COMPARISON.md", "comparison.csv", "optimized", "results"):
                 self.assertFalse((Path(output) / old).exists())
             self.assertFalse({"source", "batch", "key", "api_parameter_label"} & set(rows[0]))
-            self.assertNotIn("recheck", (baseline / "COMPARISON.md").read_text())
-            chinese = (baseline / "COMPARISON.md").read_text()
-            english = (baseline / "COMPARISON-en.md").read_text()
-            self.assertIn("[English](COMPARISON-en.md)", chinese)
-            self.assertIn("[中文](COMPARISON.md)", english)
+            chinese = (baseline / "README.md").read_text()
+            english = (baseline / "README-en.md").read_text()
+            self.assertNotIn("recheck", chinese)
+            self.assertIn("[English](README-en.md)", chinese)
+            self.assertIn("[中文](README.md)", english)
             self.assertIn("../../../vendor/CANDIDATES-en.md", english)
-            # Translation must retain every published measurement cell.
-            chinese_rows = [line for line in chinese.splitlines() if line.startswith("| kem-")]
-            english_rows = [line for line in english.splitlines() if line.startswith("| kem-")]
-            self.assertEqual(chinese_rows, english_rows)
+            self.assertEqual({p.name for p in baseline.iterdir()},
+                             {"comparison.csv", "README.md", "README-en.md"})
+            for document_text in (chinese, english):
+                self.assertFalse(any(line.startswith("|") for line in document_text.splitlines()))
+                self.assertLess(len(document_text.splitlines()), 30)
             self.assertNotIn("202612", (baseline / "comparison.csv").read_text())
             skipped = [r for r in rows if r["operation"] == "not_measured"]
             self.assertEqual(len(skipped), 9)
@@ -87,10 +88,61 @@ class ComparisonTests(unittest.TestCase):
             baseline = Path(output) / "ngcc/aarch64"
             with (baseline / "comparison.csv").open() as file:
                 self.assertEqual(len(list(csv.DictReader(file))), 1707)
-            self.assertTrue((baseline / "COMPARISON.md").is_file())
+            self.assertTrue((baseline / "README.md").is_file())
             self.assertEqual((optimized / "comparison.csv").read_bytes(), csv_bytes)
             self.assertEqual((optimized / "README.md").read_bytes(), readme_bytes)
             self.assertEqual({p.name for p in optimized.iterdir()}, {"comparison.csv", "README.md"})
+
+    def test_both_reference_targets_remove_stale_tables_and_keep_complete_csv(self):
+        root = Path(__file__).resolve().parents[1]
+        _, inventory = self.paths()
+        for target, samples in (("aarch64", 15472), ("rva23", 13549)):
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as output:
+                baseline = Path(output) / "ngcc" / target
+                baseline.mkdir(parents=True)
+                original = (root / "benchmarks/ngcc" / target / "comparison.csv").read_bytes()
+                (baseline / "comparison.csv").write_bytes(original)
+                for _ in range(2):
+                    for name in ("COMPARISON.md", "COMPARISON-en.md"):
+                        (baseline / name).write_text("# stale table\n| candidate | timing |\n")
+                    result = generate(root / "benchmarks/data" / target / "performance.json",
+                                      inventory, output)
+                    self.assertEqual(result["samples"], samples)
+                    self.assertEqual((baseline / "comparison.csv").read_bytes(), original)
+                    self.assertEqual({p.name for p in baseline.iterdir()},
+                                     {"comparison.csv", "README.md", "README-en.md"})
+                    for name in ("README.md", "README-en.md"):
+                        notes = (baseline / name).read_text()
+                        self.assertIn("(comparison.csv)", notes)
+                        self.assertNotIn("COMPARISON", notes)
+                        self.assertFalse(any(line.startswith("|") for line in notes.splitlines()))
+                        self.assertLess(len(notes.splitlines()), 30)
+
+    def test_legacy_simd_export_removes_tables_and_preserves_platform_notes(self):
+        for target, backend, environment in (
+                ("aarch64", "neon", {"architecture": "arm64"}),
+                ("rva23", "rvv", {"architecture": "riscv64", "isa_profile": "RVA23U64"})):
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as output:
+                directory = Path(output) / ("ngcc-opt-" + target)
+                directory.mkdir()
+                notes = b"# Platform notes\n\nMeasured validation scope.\n"
+                (directory / "README.md").write_bytes(notes)
+                for name in ("COMPARISON.md", "COMPARISON-en.md"):
+                    (directory / name).write_text("# stale table")
+                base = {"candidate_id": "kem-01", "parameter": "test", "api": "native",
+                        "status": "pass", "category": "kem", "algorithm": "test"}
+                profiles = [dict(base, backend=value) for value in ("scalar", backend)]
+                rows = [dict(profile, operation=operation, samples=3, mean_us=1)
+                        for profile in profiles for operation in ("keygen", "encaps", "decaps")]
+                result = optimized_tables(profiles, rows, environment, Path(output))
+                self.assertEqual(result[target], {"profiles": 2, "operation_rows": 6})
+                self.assertEqual((directory / "README.md").read_bytes(), notes)
+                self.assertEqual({p.name for p in directory.iterdir()},
+                                 {"comparison.csv", "README.md"})
+                with (directory / "comparison.csv").open() as file:
+                    exported = list(csv.DictReader(file))
+                self.assertEqual(len(exported), 6)
+                self.assertEqual({row["backend"] for row in exported}, {"scalar", backend})
 
     def test_duplicates_cannot_generate_a_partial_comparison(self):
         data, inventory = self.paths()

@@ -134,14 +134,14 @@ Keep the provenance of original KAT expectations and local repaired expectations
 | Content | Location |
 |---|---|
 | Platform reference samples and data quality | `benchmarks/data/<target>/` |
-| Reference tables and operation statistics | `benchmarks/ngcc/<target>/COMPARISON.md`, `COMPARISON-en.md`, `comparison.csv` |
+| Reference results and operation statistics | `benchmarks/ngcc/<target>/comparison.csv`, with compact `README.md` and `README-en.md` notes |
 | Adopted optimization statistics | `benchmarks/ngcc-opt-<target>/comparison.csv` |
 | Algorithm methods, adoption and validation scope | `benchmarks/ngcc-opt-<target>/evidence/<id>/README.md`, `README-en.md` |
 | Platform notes and navigation | `benchmarks/ngcc-opt-<target>/README.md`, `README-en.md` |
 | Cross-platform overview | `benchmarks/overview.csv`, with `overview.md` and `overview-en.md` field guides |
 | Functional validation receipts | `tests/results/` |
 
-AArch64 and RVA23 both use CSVs as their complete optimization results. Directory notes provide navigation, measurement conditions, and validation scope. x86_64 currently records pending measurements; add target-specific publication and generation support when introducing measured data, and populate fields from actual results.
+All platforms use CSVs as their complete reference and optimization results. Directory notes provide navigation, measurement conditions, and validation scope. Generators output CSVs and compact notes without duplicating per-parameter Markdown tables. x86_64 currently records pending measurements; add target-specific publication and generation support when introducing measured data, and populate fields from actual results.
 
 Keep project summaries, aggregate coverage, and navigation in the homepage and directory indexes. Put individual algorithms' parameter details, optimization progress, performance gains, and validation records in their evidence documents. Check aggregate statistics against integrated manifests and final CSVs, and keep shared integration guides focused on reusable methods and platform constraints.
 

@@ -14,4 +14,4 @@ CSV 中的 `mean_cycles_estimated`、`median_cycles_estimated` 为估算周期�
 
 每算法证据目录仅保留 `README.md` 与 `README-en.md`，两种语言文件的总大小最多 100 KB（100,000 字节）。完整样本、源码／模块摘要、构建和验证记录保存在工作区外缓存。发布检查命令为 `python3 tools/check_evidence_size.py`。
 
-同平台参考结果见[参考性能表](../ngcc/aarch64/COMPARISON.md)，算法名称与编号见[候选索引](../../vendor/CANDIDATES.md)，接入方法与平台约束见[优化说明](../../docs/zh/optimization.md)。
+同平台参考结果见[参考 CSV](../ngcc/aarch64/comparison.csv)与[精简说明](../ngcc/aarch64/README.md)，算法名称与编号见[候选索引](../../vendor/CANDIDATES.md)，接入方法与平台约束见[优化说明](../../docs/zh/optimization.md)。
