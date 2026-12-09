@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "hash-12",
+  "parameters": ["Iphe-512", "Iphe-768", "Iphe-1024"],
+  "assembly": ["asm/iphe.S"],
+  "required_features": ["v", "zvbb", "zbb", "zba"],
+  "default": {
+    "replace": {"/CryptHash_AlgorithmInstance.c": "iphe_rvv.c"}
+  }
+}
