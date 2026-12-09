@@ -25,7 +25,9 @@ Assembly entry: [asm/cuishen.S](../../../../vendor/ngcc-opt-rva23/hash-06/asm/cu
 
 On K3, gcc 15.2 already compiles the reference well: after sharing, each round measures about 26 cycles, close to this core's peak scalar IPC. Sharing the key schedule removes only the duplicated half of the expansion; the remaining cost is dominated by the two cipher paths, so end-to-end lands at 1.26-1.34x.
 
-A fused register-resident kernel (m/b/cnt resident in GPRs, rho-style renaming, the two instances paired into e64 vl=2, round keys computed on the fly) is estimated at roughly 3x, but **Cuishen-768/1024 use LINK_WORDS=8**, so m[16]+b[8]+cnt[2] = 26 registers already exceeds the usable budget and cannot share one design with 512 (LINK_WORDS=4); it needs separate handling or stack spill. Not landed this round, recorded honestly as a remaining optimization point.
+The fused register-resident kernel **was implemented and measured, gave no gain, and was reverted**: m[16]+b[4]+cnt[2] resident in GPRs, the two instances paired into four e64 vl=2 vectors, an 8-round macro block absorbing every permutation (m's rotate-by-6 has period 8, b's shift period 4, cnt and the cipher state period 2), round keys computed on the fly, no round_keys array and no per-round memcpy. An independent oracle over 200 random paired blocks x 64 rounds is bit-exact and KAT passes, but end-to-end is **1.255x**, slightly below the shared-key-schedule C version (1.282x).
+
+Reason: both the asm and gcc settle at about **27 cycles/round** - the serial ARX and key-schedule dependency chains cap IPC at the same level, so removing memory traffic does not break through it. The earlier "roughly 3x" estimate assumed ideal IPC and is disproved by measurement. **Cuishen-512 has no remaining optimization point**; 768/1024 with LINK_WORDS=8 would need 26 key registers and cannot even fit this design.
 
 ## Parameters and integrated source
 
