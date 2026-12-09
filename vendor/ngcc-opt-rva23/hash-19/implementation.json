@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "hash-19",
+  "parameters": [
+    "MoFang-256",
+    "MoFang-512",
+    "MoFang-768",
+    "MoFang-1024",
+    "MoFang-256-XOF",
+    "MoFang-768-XOF"
+  ],
+  "assembly": [
+    "asm/mofang.S"
+  ],
+  "required_features": [
+    "v",
+    "zvbb",
+    "zbb"
+  ],
+  "overrides": {
+    "MoFang-256": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/MoFang-256/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "MoFang-512": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/MoFang-512/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "MoFang-768": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/MoFang-768/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "MoFang-1024": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/MoFang-1024/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "MoFang-256-XOF": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/MoFang-256-XOF/CryptHash_AlgorithmInstance.c"
+      }
+    },
+    "MoFang-768-XOF": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/MoFang-768-XOF/CryptHash_AlgorithmInstance.c"
+      }
+    }
+  }
+}
