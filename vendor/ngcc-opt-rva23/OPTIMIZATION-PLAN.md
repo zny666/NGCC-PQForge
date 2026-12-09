@@ -95,7 +95,7 @@
    向量化固定开销测小输入盈亏平衡点，必要时设尺寸门槛（base64 教训：24B 负收益→48B 门槛）。
    **指令数少 ≠ 更快**：perf stat cycles/instructions 验 CPI（array-hash 教训：指令 0.72× 但 CPI 1.38→1.93 净负收益）。
    <2.5× 时迭代或如实记负结果。
-7. **发布**：仓库保留采用的 overlay 源码、最终 `COMPARISON.md` + `comparison.csv`（backend=RVA23_Assembly）及 K3/工具链/ISA/VLEN 条件说明。
+7. **发布**：仓库保留采用的 overlay 源码、最终 `comparison.csv`（backend=RVA23_Assembly）及精简 README 中的 K3/工具链/ISA/VLEN 条件说明。
    精简证据按 `evidence/<候选 ID>/` 组织，每算法总文件大小最多 100 KB（100,000 字节，所有参数和子目录合计），通过 `tools/check_evidence_size.py` 后发布。
    原始样本、完整 KAT、源码与二进制快照、逐命令收据、未采纳尝试和前序归档保存在工作区外缓存；参考结果 `benchmarks/ngcc/rva23/` 独立保存。
 
@@ -116,6 +116,6 @@
 - **M0**：基础设施接线 + 管线演练（1 个最小候选端到端）。
 - **M1**：P1 三候选（Scloud+、TSUOV、Aigis-Enc+）达标归档，comparison.csv 首批数据。
 - **M2**：P2 四候选（Aigis-Sig+、BiT、NSS-HQC、Wish/Pavelor）。
-- **M3**：P3 择机 + 总 COMPARISON.md 汇总报告。
+- **M3**：P3 择机 + 完整 comparison.csv 与精简说明。
 
 每里程碑交付：当前采用 overlay 代码、最终 comparison 更新和必要说明，确认后提交。完整验证材料留在工作区外缓存。

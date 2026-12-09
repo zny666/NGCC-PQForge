@@ -134,14 +134,14 @@ KAT 原始预期与本地修复预期分别保留来源。修复改变输出时�
 | 内容 | 位置 |
 |---|---|
 | 各平台参考样本与数据质量 | `benchmarks/data/<target>/` |
-| 参考表与逐操作统计 | `benchmarks/ngcc/<target>/COMPARISON.md`、`COMPARISON-en.md`、`comparison.csv` |
+| 参考结果与逐操作统计 | `benchmarks/ngcc/<target>/comparison.csv`，`README.md` 与 `README-en.md` 提供精简说明 |
 | 当前采用优化统计 | `benchmarks/ngcc-opt-<target>/comparison.csv` |
 | 算法优化方法、采用与验证范围 | `benchmarks/ngcc-opt-<target>/evidence/<id>/README.md`、`README-en.md` |
 | 平台说明与导航 | `benchmarks/ngcc-opt-<target>/README.md`、`README-en.md` |
 | 跨平台总览 | `benchmarks/overview.csv`，字段说明为 `overview.md`、`overview-en.md` |
 | 功能验证收据 | `tests/results/` |
 
-AArch64 与 RVA23 的优化完整结果均以 CSV 为入口，目录说明提供导航、测量条件与验证范围。x86_64 当前保留待测状态；新增正式数据时同时补目标专属发布与生成逻辑，按实测结果填列。
+各平台的参考与优化完整结果均以 CSV 为入口，目录说明提供导航、测量条件与验证范围。生成器只输出 CSV 与精简说明，不再复制逐参数 Markdown 大表。x86_64 当前保留待测状态；新增正式数据时同时补目标专属发布与生成逻辑，按实测结果填列。
 
 首页与目录入口保留项目概况、整体覆盖统计和导航；单个算法的参数细节、优化进展、性能收益与验证记录放在对应 evidence。整体统计更新时核对实际接入清单与最终 CSV，通用接入说明使用可复用的方法和平台约束。
 

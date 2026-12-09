@@ -12,8 +12,9 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_documentation.py'
       - name: Check per-algorithm evidence size
         run: python3 tools/check_evidence_size.py
-      - name: Check overview matches adopted platform data
+      - name: Check CSV publication and overview
         run: |
+          python3 -m unittest discover -s tests -p 'test_performance_comparison.py'
           python3 tools/generate_benchmark_overview.py --check
           python3 -m unittest discover -s tests -p 'test_benchmark_overview.py'
   native:

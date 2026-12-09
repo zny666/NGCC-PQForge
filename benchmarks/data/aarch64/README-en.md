@@ -4,7 +4,7 @@
 
 `performance.json` is the sole reference implementation dataset, containing 589 parameter statuses, 580 successful records, 15,472 samples, and 1,698 successful operation rows. Another 5 entries are excluded and 4 are officially restricted; the reference CSV retains 1,707 rows in total. Confirmed data has replaced the corresponding entries, with sample counts and statistics updated together.
 
-See the [reference baseline for all candidates](../../ngcc/aarch64/COMPARISON-en.md), [reference CSV](../../ngcc/aarch64/comparison.csv), or [data quality notes](data-quality-en.md). All records use `Reference_Implementation / reference`. Results emphasize means while retaining medians, P95, standard deviations, and sample counts.
+See the [reference CSV](../../ngcc/aarch64/comparison.csv), [reference result notes](../../ngcc/aarch64/README-en.md), or [data quality notes](data-quality-en.md). All records use `Reference_Implementation / reference`. Results emphasize means while retaining medians, P95, standard deviations, and sample counts.
 
 The environment is Apple M4 Pro/macOS, with one thread and no fixed CPU affinity. Experimental parameters and entries limited by timer resolution are explicitly marked. Excluded and officially restricted entries have no successful timings. Complete execution logs, historical samples, and validation procedures remain in local caches.
 

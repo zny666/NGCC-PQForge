@@ -26,8 +26,8 @@ benchmarks/
 
 | 查看内容 | 入口 | 对应源码 |
 |---|---|---|
-| 全部 119 个候选的 AArch64 参考结果 | [对比表](ngcc/aarch64/COMPARISON.md) · [CSV](ngcc/aarch64/comparison.csv) | [vendor/ngcc](../vendor/ngcc) |
-| 全部 119 个候选的 RISC-V（K3）参考结果 | [对比表](ngcc/rva23/COMPARISON.md) · [CSV](ngcc/rva23/comparison.csv) | [vendor/ngcc](../vendor/ngcc) |
+| 全部 119 个候选的 AArch64 参考结果 | [CSV](ngcc/aarch64/comparison.csv) · [说明](ngcc/aarch64/README.md) | [vendor/ngcc](../vendor/ngcc) |
+| 全部 119 个候选的 RISC-V（K3）参考结果 | [CSV](ngcc/rva23/comparison.csv) · [说明](ngcc/rva23/README.md) | [vendor/ngcc](../vendor/ngcc) |
 | AArch64 优化实测结果 | [CSV](ngcc-opt-aarch64/comparison.csv) · [说明](ngcc-opt-aarch64/README.md) | [vendor/ngcc-opt-aarch64](../vendor/ngcc-opt-aarch64) |
 | x86_64 优化状态 | [说明](ngcc-opt-x86_64/README.md) | [vendor/ngcc-opt-x86_64](../vendor/ngcc-opt-x86_64) |
 | RVA23 优化实测结果 | [CSV](ngcc-opt-rva23/comparison.csv) · [说明](ngcc-opt-rva23/README.md) | [vendor/ngcc-opt-rva23](../vendor/ngcc-opt-rva23) |
@@ -37,7 +37,7 @@ benchmarks/
 
 参考数据使用 `Reference_Implementation / reference`，测量环境、样本数与受限状态见各平台参考表及数据质量说明。独立保存的[AArch64 优化完整 CSV](ngcc-opt-aarch64/comparison.csv)包含 118 个候选、576 个参数、2262 行实测操作统计；各参数的采样条件与验证范围见对应平台及算法说明。
 
-表格耗时为“均值 / 中位数”，单位 ms；CSV 保留全部操作统计、样本数、后端、接口及计时精度，耗时单位 µs。
+CSV 保留全部操作统计、样本数、后端、接口及计时精度，耗时单位 µs；同目录 README 提供精简说明与导航。
 
 `data/aarch64/performance.json` 与 `data/rva23/performance.json` 分别是各自参考表的唯一数据源，只保留参考实现样本及其统计和证据。确认后的样本直接覆盖对应条目。数据按实测目标分开，CPU、系统和测量条件保留在证据中。新增目标实测后，放入对应 `data/<target>/`，再生成其参考表。RVA23 发布需要明确的 RVA23U64 配置证据；实测平台为其子集（如 K3）时须记录 `isa_profile: RVA23U64-subset` 及完整 ISA 字符串与差异清单。
 
