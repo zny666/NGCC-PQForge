@@ -10,7 +10,7 @@
 
 本候选的 `ZuD1280-plain.c` 与 hash-30（ZC-DM）、hash-31（ZC-DMC）经 md5 验证**字节完全相同**，公开符号名一致，故**直接采用同一份标量内核** `asm/zud.S`（三份 overlay 的 asm 为同一文件）。完整方法、被否定的 RVV 路线与正确性细节见 [hash-30 证据](../hash-30/README.md)，要点：
 
-- **先否定 RVV m8 gather 路线**：chi/theta parity 为 stride-C 循环，向量化后每轮仅约 31 条指令，但 K3 上 m8 `vrgather.vv` 约 38 cycles/op，实测端到端 0.05×（1280）/ 0.52×（1536），严重负收益，已废弃。
+- **先否定 RVV m8 gather 路线**：chi/theta parity 为 stride-C 循环，向量化后每轮仅约 31 条指令，但 K3 上 m8 `vrgather.vv` 约 146 cycles/op（m4 约 43、m2 约 15；成本随 LMUL 而非 vl 变化），实测端到端 0.05×（1280）/ 0.52×（1536），严重负收益，已废弃。
 - **采用标量寄存器驻留**（aarch64 `asm/permute.S` 为纯标量、已验证 2.43×）：1280 的 20 lane 常驻 s0–s11 + a0–a7，1536 的 24 lane 常驻 s0–s11 + a0–a7 + t0–t3，整个置换期间状态不落内存。
 - **rho 置换 → 寄存器重命名**：src 映射分解为循环，每个 m-循环仅 m 次 `rori` + 1 次 `mv`。
 - **chi/theta → zbb `andn`/`xor` 网络**；**iota 用 12 位立即数**（常量均 ≤ 0x3C0），无需轮常量指针。

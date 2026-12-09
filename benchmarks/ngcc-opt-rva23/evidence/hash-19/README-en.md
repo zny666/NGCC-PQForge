@@ -17,7 +17,7 @@ The hot spot is the 16-round block cipher over a 3x3x64-bit state: `SubBytes` (3
 ### Implementation (`asm/mofang.S`, emitted by `asm/gen_mofang.py`)
 
 - **DBL pairing**: the two 3x3 states ride as the two lanes of **nine e64 m1 vectors** (lane0 = g instance, lane1 = h instance; `vmv.v.x` broadcasts, then `vmv.s.x` + `vslide1up.vx` injects the differing 1 at `[2][2]`). All state operations are elementwise — **zero cross-lane ops, zero vrgather**.
-- **m8 deliberately avoided**: m8 `vrgather.vv` measures about 38 cycles/op on K3 (see the hash-30 evidence), while m1 has no such penalty — K3 CHIME (hash-26) already reached 4.87-5.28x with this same style.
+- **m8 deliberately avoided**: m8 `vrgather.vv` measures about 146 cycles/op (m4 ~43, m2 ~15; cost scales with LMUL, not vl) on K3 (see the hash-30 evidence), while m1 has no such penalty — K3 CHIME (hash-26) already reached 4.87-5.28x with this same style.
 - **S-box**: `out0=(in1&in2)^in0; out1=(out0&in2)^in1; out2=(out0|out1)^in2`, sequential and in place, 6 vector instructions per row (`vand`/`vxor`/`vor`) with one temporary.
 - **MixColumns**: three column XORs (6 instructions) plus `mul_row`'s `[t0,t1,t2] -> [t2,t2^t0,t1]` (one XOR plus register-role renaming) plus nine row XORs = 16 instructions.
 - **ShiftRows**: zvbb `vror.vi` with amount `(64-rhoy)%64`, skipping zero rotates — 8 instructions per round.

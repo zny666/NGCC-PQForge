@@ -23,7 +23,7 @@ Analyzing the permutation showed that **sigma maps each position vector from exa
 
 The kernel now **alternates two register banks** (v8/v10/v12/v14 and v16/v18/v20/v22): each sigma writes from the current bank into the other, which naturally satisfies K3's rule that **vrgather's vd must not overlap vs2 or vs1**. `P1<-P0` is the identity and degenerates to one `vmv.v.v`. Each sigma costs 3 gathers + 1 move, and the whole kernel stays **m2 vl=8 with zero vtype toggling and zero m8**.
 
-The gain jumped from 1.15x to **2.54-2.60x**, confirming that m8 gather (~38 cycles/op on K3, see the hash-30 evidence) and LMUL switching were the dominant costs.
+The gain jumped from 1.15x to **2.54-2.60x**, confirming that m8 gather (~146 cycles/op (m4 ~43, m2 ~15) on K3, see the hash-30 evidence) and LMUL switching were the dominant costs.
 
 Assembly entry: [asm/eijen.S](../../../../vendor/ngcc-opt-rva23/hash-09/asm/eijen.S), emitted by `asm/gen_eijen.py`, which parses sigma's source vectors and lane indices directly out of the reference `eijen_sigma` source rather than transcribing them by hand. Declared ISA requirements: `v`, `zvbb`.
 
