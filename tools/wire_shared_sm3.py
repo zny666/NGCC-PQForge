@@ -15,8 +15,11 @@ SM3's share of the candidate's runtime, so it varies widely. Adopted: kem-02
 1.33-1.42x, kem-21 1.25-1.28x, kem-40 1.09-1.14x. Rejected: sign-02 BiT
 0.993-1.001x and sign-34 YuanYang.DSA 1.002-1.015x (SM3 is not on their hot
 path, so the wiring is pure overhead).
-Candidates whose per-sample cost is minutes or more (kem-32, sign-30, sign-25/26/27,
-kem-31, kex-08) are not measurable under the standard protocol and were skipped.
+Also rejected: hash-16/20/21/28/29/34, whose SM3 lives in drng.c and is not on
+the hash path at all (0.85-1.10x, noise). Candidates whose per-sample cost is
+minutes or more (kem-32, sign-30, sign-25/26/27, kem-31, kex-08) are not
+measurable under the standard protocol and were skipped; sign-32 UVW is
+excluded by project scope. The tractable sweep is therefore exhausted.
 """
 import json
 import pathlib
