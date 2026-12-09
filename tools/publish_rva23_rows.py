@@ -12,8 +12,8 @@ import math
 import statistics
 import sys
 
-ALG = {"hash-06": "Cuishen", "kem-12": "CTL", "hash-19": "MoFang", "hash-09": "Eijen", "hash-14": "Laurus", "hash-15": "Litchi", "hash-12": "Iphe", "hash-30": "ZC-DM", "hash-31": "ZC-DMC", "hash-32": "ZC-EDMC"}
-CAT = {"hash-06": "hash", "kem-12": "kem", "hash-19": "hash", "hash-09": "hash", "hash-14": "hash", "hash-15": "hash", "hash-12": "hash", "hash-30": "hash", "hash-31": "hash", "hash-32": "hash"}
+ALG = {"hash-06": "Cuishen", "kem-12": "CTL", "hash-19": "MoFang", "hash-09": "Eijen", "hash-14": "Laurus", "hash-15": "Litchi", "hash-12": "Iphe", "hash-30": "ZC-DM", "hash-31": "ZC-DMC", "hash-32": "ZC-EDMC", "kem-27": "NTRE", "kem-41": "ZEN", "kem-28": "OAEP-NTRU", "kem-02": "Amoeba", "kem-09": "CheetahKEM"}
+CAT = {"hash-06": "hash", "kem-12": "kem", "hash-19": "hash", "hash-09": "hash", "hash-14": "hash", "hash-15": "hash", "hash-12": "hash", "hash-30": "hash", "hash-31": "hash", "hash-32": "hash", "kem-27": "kem", "kem-41": "kem", "kem-28": "kem", "kem-02": "kem", "kem-09": "kem"}
 
 
 def rows_for(run_dir, cid):

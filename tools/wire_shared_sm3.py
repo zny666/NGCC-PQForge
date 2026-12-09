@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Wire the shared K3 hardware SM3 compression into candidates that ship the
+identical software sm3_bit_compress.
+
+Every target here uses the same IV, the same variant constants
+(T0..15 = 0x79cc4519, T16..63 = 0x7a879d8a), big-endian message loading and the
+same chaining (dgst[i] ^= A..H), which is exactly the contract of
+_shared/sm3/hw_compress.S (draft vsm3c/vsm3me encodings that K3 executes).
+Only the compress body is replaced; init, padding, sm3_bit and every caller are
+untouched.
+"""
+import json
+import pathlib
+import re
+import shutil
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+OPT = ROOT / "vendor/ngcc-opt-rva23"
+SIG = "static void sm3_bit_compress(unsigned int dgst[8], const unsigned char *msg, unsigned long long blocks)"
+DECL = "void pqf_sm3_hw_compress(unsigned int *, const unsigned char *, unsigned long long);\n"
+SM3_ASM = "/* %s SM3: shared K3 hardware compression (draft vsm3c/vsm3me). */\n" \
+          '#include "../../_shared/sm3/hw_compress.S"\n'
+
+
+def wire(cid, rel):
+    base = OPT / cid
+    (base / "asm").mkdir(parents=True, exist_ok=True)
+    (base / "asm" / "sm3.S").write_text(SM3_ASM % cid)
+    src = ROOT / "vendor/ngcc" / cid / rel
+    t = src.read_text()
+    assert "0x7a879d8a" in t and "0x79cc4519" in t, cid
+    assert "0x7380166F" in t, cid
+    m = re.search(re.escape(SIG) + r"\s*\{", t)
+    assert m, cid
+    end = t.index("\n}\n", m.start()) + len("\n}\n")
+    sig = t[m.start():m.end() - 1]
+    body = "{\n\tpqf_sm3_hw_compress(dgst, msg, blocks);\n}\n"
+    out = t[:m.start()] + DECL + sig + body + t[end:]
+    dst = base / "glue" / "auxfunc.c"
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text(out)
+    perf = json.loads((ROOT / "benchmarks/data/rva23/performance.json").read_text())
+    params = sorted({pathlib.Path(r["module"]).stem[3:] for r in perf["statuses"]
+                     if r["id"] == cid and r.get("status") == "pass"})
+    (base / "implementation.json").write_text(json.dumps({
+        "schema": 1, "id": cid, "parameters": params,
+        "assembly": ["asm/sm3.S"], "required_features": ["v", "zvksh"],
+        "default": {"replace": {"/auxfunc.c": "glue/auxfunc.c"}},
+    }, indent=2) + "\n")
+    print(cid, params)
+
+
+TARGETS = {
+    "kem-41": "Implementations/Reference_Implementation/ZEN_128/auxfunc.c",
+    "kem-28": "Implementations/Reference_Implementation/OAEP-NTRU-1296/auxfunc.c",
+    "kem-02": "Implementations/Reference_Implementation/Amoeba-1152/src/symmetric/auxfunc.c",
+    "kem-09": "Implementations/Reference_Implementation/Cheetah128/auxfunc.c",
+}
+
+if __name__ == "__main__":
+    for cid in (sys.argv[1:] or TARGETS):
+        wire(cid, TARGETS[cid])
