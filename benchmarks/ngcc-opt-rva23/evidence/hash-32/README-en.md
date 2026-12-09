@@ -10,7 +10,7 @@ The hot spot is the ZuD permutation `ZuD1280_plain_Permute_*` / `ZuD1536_plain_P
 
 This candidate's `ZuD1280-plain.c` is **byte-identical** (md5-verified) to hash-30 (ZC-DM) and hash-31 (ZC-DMC), with matching public symbol names, so it **adopts the same scalar kernel** `asm/zud.S` (the three overlays carry the same asm file). The full method, the rejected RVV route, and the correctness details are in the [hash-30 evidence](../hash-30/README-en.md); in summary:
 
-- **RVV m8 gather route rejected first**: chi and the theta parity are stride-C cycles, so the vectorized form needs only about 31 instructions per round, but m8 `vrgather.vv` costs roughly 38 cycles/op on K3. Measured end-to-end 0.05x (1280) / 0.52x (1536) — a severe loss, discarded.
+- **RVV m8 gather route rejected first**: chi and the theta parity are stride-C cycles, so the vectorized form needs only about 31 instructions per round, but m8 `vrgather.vv` costs roughly 146 cycles/op (m4 ~43, m2 ~15; cost scales with LMUL, not vl) on K3. Measured end-to-end 0.05x (1280) / 0.52x (1536) — a severe loss, discarded.
 - **Scalar register residency adopted** (the aarch64 `asm/permute.S` is pure scalar and measured 2.43x): 1280's 20 lanes stay in s0-s11 + a0-a7, 1536's 24 lanes in s0-s11 + a0-a7 + t0-t3, and the state never touches memory during the permutation.
 - **rho permutation -> register renaming**: the src mapping is decomposed into cycles, each m-cycle costing only m `rori` plus 1 `mv`.
 - **chi/theta -> zbb `andn`/`xor` networks**; **iota via 12-bit immediates** (all constants <= 0x3C0), so no round-constant pointer is needed.

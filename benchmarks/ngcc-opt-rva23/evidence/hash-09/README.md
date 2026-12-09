@@ -23,7 +23,7 @@
 
 改为**双寄存器 bank 交替**（v8/v10/v12/v14 与 v16/v18/v20/v22）：每次 sigma 从当前 bank 写入另一 bank，天然满足 K3 的 **vrgather vd 不得与 vs2/vs1 重叠**约束；`P1←P0` 为恒等，退化成一条 `vmv.v.v`。每次 sigma 仅 3 gather + 1 move，**全程 m2 vl=8，零 vtype 切换、零 m8**。
 
-收益从 1.15× 跃升到 **2.54–2.60×**，印证 K3 上 m8 gather（约 38 cycles/op，见 hash-30 证据）与 LMUL 切换是主要开销。
+收益从 1.15× 跃升到 **2.54–2.60×**，印证 K3 上 m8 gather（约 146 cycles/op（m4 约 43、m2 约 15；成本随 LMUL 而非 vl 变化），见 hash-30 证据）与 LMUL 切换是主要开销。
 
 汇编入口：[asm/eijen.S](../../../../vendor/ngcc-opt-rva23/hash-09/asm/eijen.S)（由 `asm/gen_eijen.py` 生成，sigma 的源向量与 lane 索引直接从参考 `eijen_sigma` 源码解析推导，不手工转录）。配置声明的 ISA 要求：`v`、`zvbb`。
 

@@ -17,7 +17,7 @@
 ### 实现（`asm/mofang.S`，由 `asm/gen_mofang.py` 生成）
 
 - **DBL 配对**：两个 3×3 状态作为 **9 个 e64 m1 向量的两条 lane**（lane0=g 实例，lane1=h 实例，`vmv.v.x` 广播后对 `[2][2]` 用 `vmv.s.x`+`vslide1up.vx` 注入差 1）。全部状态运算逐元素，**零跨 lane 操作、零 vrgather**。
-- **刻意避开 m8**：K3 上 m8 `vrgather.vv` 实测约 38 cycles/op（见 hash-30 证据），而 m1 无此问题——K3 CHIME（hash-26）已用同风格拿到 4.87–5.28×。
+- **刻意避开 m8**：K3 上 m8 `vrgather.vv` 实测约 146 cycles/op（m4 约 43、m2 约 15；成本随 LMUL 而非 vl 变化）（见 hash-30 证据），而 m1 无此问题——K3 CHIME（hash-26）已用同风格拿到 4.87–5.28×。
 - **S 盒**：`out0=(in1&in2)^in0; out1=(out0&in2)^in1; out2=(out0|out1)^in2`，顺序原地，每行 6 条向量指令（`vand`/`vxor`/`vor`），1 个临时寄存器。
 - **MixColumns**：3 个列异或（6 条）+ `mul_row` 的 `[t0,t1,t2]→[t2,t2^t0,t1]`（1 条异或 + 寄存器角色重命名）+ 9 条行异或 = 16 条。
 - **ShiftRows**：zvbb `vror.vi`，旋转量 `(64−rhoy)%64`，0 旋转跳过，每轮 8 条。

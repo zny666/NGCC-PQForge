@@ -10,7 +10,21 @@
 
 ### 先否定的路线：RVV m8 gather
 
-首版按向量化实现：chi 与 theta parity 都是 stride-C 循环，用 `vrgather.vv` 取移位副本，rho 用一次 gather + 一次 `vror.vv`，每轮仅约 31 条向量指令。**实测端到端 0.05×（1280）/ 0.52×（1536），严重负收益**；置换微基准 7206 ns vs 参考 5266 ns。原因是 K3 上 **m8 `vrgather.vv` 约 38 cycles/op**，指令条数少但单条极贵。该版本已废弃。
+首版按向量化实现：chi 与 theta parity 都是 stride-C 循环，用 `vrgather.vv` 取移位副本，rho 用一次 gather + 一次 `vror.vv`，每轮仅约 31 条向量指令。**实测端到端 0.05×（1280）/ 0.52×（1536），严重负收益**；置换微基准 7206 ns vs 参考 5266 ns。原因是 K3 上 **m8 `vrgather.vv` 约 146 cycles/op（m4 约 43、m2 约 15；成本随 LMUL 而非 vl 变化）**，指令条数少但单条极贵。该版本已废弃。
+
+### K3 `vrgather.vv` 实测单价（后续候选共用此结论）
+
+独立微基准，cpu3、2.2 GHz、`CLOCK_MONOTONIC_RAW`，每轮 `I = vadd.vx(I,1)` 形成串行依赖以防编译器外提，再减去不含 gather 的同构循环基线：
+
+| 配置 | cycles/op |
+| --- | ---: |
+| e8 m8 vl=256 | 146.9 |
+| e8 m8 vl=20 | 146.3 |
+| e64 m8 vl=20 | 146.2 |
+| e8 m4 vl=20 | 43.0 |
+| e64 m2 vl=8 | 15.0 |
+
+**成本随 LMUL 变化，与 vl 和 SEW 基本无关。** 推论：(1) 大 LMUL gather 必须避免，宁可用标量或多次小 LMUL 操作；(2) 把大量查表塞进一次 m8 gather 并不能摊薄成本——hash-21 Neulaser 的 256 字节 S 盒虽恰好装满 VLEN=256 的 e8 m8，10 个独立 `nl_F` 摊下来仍约 14.7 cycles/次，不优于标量；(3) 早期文档中"约 38 cycles/op"是由 ZC 端到端回归间接推算的估值，现以本直接测量取代。
 
 ### 采用路线：标量寄存器驻留（aarch64 已验证）
 

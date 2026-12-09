@@ -10,7 +10,21 @@ The hot spot is the ZuD permutation `ZuD1280_plain_Permute_*` / `ZuD1536_plain_P
 
 ### Rejected route: RVV m8 gather
 
-The first version was vectorized: chi and the theta parity are both stride-C cycles, so shifted copies came from `vrgather.vv`, and rho was one gather plus one `vror.vv` — only about 31 vector instructions per round. **Measured end-to-end 0.05x (1280) / 0.52x (1536), a severe loss**; the permutation microbenchmark gave 7206 ns against the reference's 5266 ns. The cause is that **m8 `vrgather.vv` costs roughly 38 cycles/op on K3**: few instructions, but each is very expensive. That version was discarded.
+The first version was vectorized: chi and the theta parity are both stride-C cycles, so shifted copies came from `vrgather.vv`, and rho was one gather plus one `vror.vv` — only about 31 vector instructions per round. **Measured end-to-end 0.05x (1280) / 0.52x (1536), a severe loss**; the permutation microbenchmark gave 7206 ns against the reference's 5266 ns. The cause is that **m8 `vrgather.vv` costs roughly 146 cycles/op (m4 ~43, m2 ~15; cost scales with LMUL, not vl) on K3**: few instructions, but each is very expensive. That version was discarded.
+
+### Measured K3 `vrgather.vv` unit cost (shared conclusion for later candidates)
+
+Independent microbenchmark on cpu3 at 2.2 GHz with `CLOCK_MONOTONIC_RAW`; each iteration does `I = vadd.vx(I,1)` to form a serial dependency so the compiler cannot hoist the gather, then subtracts an isomorphic loop without the gather:
+
+| Configuration | cycles/op |
+| --- | ---: |
+| e8 m8 vl=256 | 146.9 |
+| e8 m8 vl=20 | 146.3 |
+| e64 m8 vl=20 | 146.2 |
+| e8 m4 vl=20 | 43.0 |
+| e64 m2 vl=8 | 15.0 |
+
+**Cost scales with LMUL and is essentially independent of vl and SEW.** Consequences: (1) large-LMUL gathers must be avoided in favour of scalar code or several small-LMUL operations; (2) packing many lookups into one m8 gather does not amortise the cost — hash-21 Neulaser's 256-byte S-box exactly fills an e8 m8 group at VLEN=256, yet spread over 10 independent `nl_F` calls it is still ~14.7 cycles each, no better than scalar; (3) the "about 38 cycles/op" figure in earlier revisions was an indirect estimate from the ZC end-to-end regression and is superseded by this direct measurement.
 
 ### Adopted route: scalar register residency (aarch64-proven)
 
