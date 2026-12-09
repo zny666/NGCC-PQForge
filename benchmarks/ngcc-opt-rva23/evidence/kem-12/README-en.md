@@ -37,16 +37,29 @@ Assembly entry: [asm/ctl.S](../../../../vendor/ngcc-opt-rva23/kem-12/asm/ctl.S) 
 - Paired measurement includes per-sample correctness and deterministic public-output checks.
 - The aarch64 side additionally ran 1040 ASan/UBSan comparisons and 12 full-API comparisons for the same method (see the aarch64 evidence); this port does not alter its algorithmic semantics.
 
+## Second round: shared hardware SM3 (increment 1.054x)
+
+Round one ported only the ISA-neutral Kronecker solver; part of the aarch64 gain came from SM3/DRNG. This round replaces the software `sm3_bit_compress` in `auxfunc.c` with the shared K3 hardware kernel [`_shared/sm3/hw_compress.S`](../../../../vendor/ngcc-opt-rva23/_shared/sm3/hw_compress.S) (zvksh draft encodings), with compatibility checked item by item (same IV, variant constants, big-endian loading, chaining, signature); only the compress body is replaced.
+
+| Operation | Round 1 | Cumulative now | Increment |
+|---|---:|---:|---:|
+| keygen | 1.190x | 1.256x | 1.055x |
+| encaps | 1.070x | 1.071x | 1.001x |
+| decaps | 1.209x | 1.213x | 1.003x |
+| **end_to_end** | **1.190x** | **1.254x** | **1.054x** |
+
+Confirmation run `--qualify --samples 5 --batches 3 --workers 1 --cpu 2` (keygen is ~5.5 s per sample, so the slow-algorithm 3x5 protocol is used), full KAT pass. Still below_target: the remaining cost is GMP big-integer norm descent, of which SM3 is only a small part.
+
 ## Performance
 
 The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation. CSV units are µs.
 
 | Parameter | Operation | Mean speedup | Status | N |
 | --- | --- | ---: | --- | ---: |
-| CTL-3329-2048 | keygen | 1.190x | below_target | 15 |
-| CTL-3329-2048 | encaps | 1.070x | below_target | 15 |
-| CTL-3329-2048 | decaps | 1.209x | below_target | 15 |
-| CTL-3329-2048 | **end_to_end** | **1.190x** | below_target | 15 |
+| CTL-3329-2048 | keygen | 1.256x | below_target | 15 |
+| CTL-3329-2048 | encaps | 1.071x | below_target | 15 |
+| CTL-3329-2048 | decaps | 1.213x | below_target | 15 |
+| CTL-3329-2048 | **end_to_end** | **1.254x** | below_target | 15 |
 
 **Honestly recorded as below_target**: a real positive gain with full KAT passing, but short of the 2.5x threshold. The 1.448x published on aarch64 is an increment **over the previous adopted implementation**, and its 3.07x decaps figure also includes NEON SM3/DRNG batching that was not ported this round. Only the ISA-neutral Kronecker solver was ported here, so the net gain over the reference is 1.19x.
 

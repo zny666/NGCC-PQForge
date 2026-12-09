@@ -5,13 +5,18 @@
     "CTL-3329-2048"
   ],
   "assembly": [
-    "asm/ctl.S"
+    "asm/ctl.S",
+    "asm/sm3.S"
   ],
-  "required_features": [],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
   "overrides": {
     "CTL-3329-2048": {
       "replace": {
-        "/ntru_solver.c": "glue/CTL-3329-2048/ntru_solver.c"
+        "/ntru_solver.c": "glue/CTL-3329-2048/ntru_solver.c",
+        "/auxfunc.c": "glue/auxfunc.c"
       }
     }
   }

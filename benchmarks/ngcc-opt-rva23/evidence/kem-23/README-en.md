@@ -13,15 +13,35 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| Mito-1-128 | pass | 4.84× | target |
-| Mito-1-256 | pass | 5.74× | target |
-| Mito-1-512 | pass | 8.09× | target |
-| Mito-1-E-128 | pass | 4.74× | target |
-| Mito-1-E-256 | pass | 6.39× | target |
-| Mito-1-E-512 | pass | 7.44× | target |
-| Mito-2-E-128 | pass | 5.26× | target |
-| Mito-2-E-256 | pass | 6.67× | target |
-| Mito-2-E-512 | pass | 8.40× | target |
+| Mito-1-128 | pass | 5.10× | target |
+| Mito-1-256 | pass | 6.03× | target |
+| Mito-1-512 | pass | 8.20× | target |
+| Mito-1-E-128 | pass | 4.99× | target |
+| Mito-1-E-256 | pass | 6.67× | target |
+| Mito-1-E-512 | pass | 7.63× | target |
+| Mito-2-E-128 | pass | 5.63× | target |
+| Mito-2-E-256 | pass | 6.94× | target |
+| Mito-2-E-512 | pass | 8.68× | target |
+
+## Second round: shared hardware SM3 (incremental gain)
+
+This candidate's original hot spot (GF(2^m)/gf2x etc.) was fixed in round one, but its own software SM3 compression `sm3_bit_compress` was still on the auxiliary-hashing path. This round replaces it with the repository's verified **K3 hardware SM3 kernel** [`_shared/sm3/hw_compress.S`](../../../../vendor/ngcc-opt-rva23/_shared/sm3/hw_compress.S) (zvksh `vsm3c.vi`/`vsm3me.vv` draft encodings). Compatibility was checked item by item: same IV, same variant constants (`0x79cc4519`/`0x7a879d8a`), same big-endian loading, same `dgst[i] ^= A..H` chaining, same signature - so **only the compress body is replaced**, everything else verbatim.
+
+**Increment** (this round's cumulative / round one's published):
+
+| Parameter | Round 1 | Cumulative now | Increment | KAT |
+|---|---:|---:|---:|---|
+| Mito-1-128 | 4.83x | 5.10x | 1.055x | pass |
+| Mito-1-256 | 5.74x | 6.03x | 1.051x | pass |
+| Mito-1-512 | 8.06x | 8.20x | 1.018x | pass |
+| Mito-1-E-128 | 4.74x | 4.99x | 1.052x | pass |
+| Mito-1-E-256 | 6.39x | 6.67x | 1.044x | pass |
+| Mito-1-E-512 | 7.49x | 7.63x | 1.018x | pass |
+| Mito-2-E-128 | 5.29x | 5.63x | 1.064x | pass |
+| Mito-2-E-256 | 6.66x | 6.94x | 1.042x | pass |
+| Mito-2-E-512 | 8.42x | 8.68x | 1.032x | pass |
+
+Confirmation run `--qualify --samples 10 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, full KAT pass. The cumulative column is synced into this document's results table and the CSV; **the increment is this round's new gain** - the cumulative figure includes round one.
 
 ## Components and Conclusions
 

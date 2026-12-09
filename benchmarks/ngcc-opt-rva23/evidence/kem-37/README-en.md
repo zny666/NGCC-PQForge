@@ -13,10 +13,25 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| TriQ-KEM-128 | pass | 4.12× | target |
-| TriQ-KEM-256 | pass | 5.84× | target |
-| TriQ-KEM-384 | pass | 6.20× | target |
-| TriQ-KEM-512 | pass | 6.38× | target |
+| TriQ-KEM-128 | pass | 5.21× | target |
+| TriQ-KEM-256 | pass | 6.70× | target |
+| TriQ-KEM-384 | pass | 6.79× | target |
+| TriQ-KEM-512 | pass | 7.44× | target |
+
+## Second round: shared hardware SM3 (incremental gain)
+
+This candidate's original hot spot (GF(2^m)/gf2x etc.) was fixed in round one, but its own software SM3 compression `sm3_bit_compress` was still on the auxiliary-hashing path. This round replaces it with the repository's verified **K3 hardware SM3 kernel** [`_shared/sm3/hw_compress.S`](../../../../vendor/ngcc-opt-rva23/_shared/sm3/hw_compress.S) (zvksh `vsm3c.vi`/`vsm3me.vv` draft encodings). Compatibility was checked item by item: same IV, same variant constants (`0x79cc4519`/`0x7a879d8a`), same big-endian loading, same `dgst[i] ^= A..H` chaining, same signature - so **only the compress body is replaced**, everything else verbatim.
+
+**Increment** (this round's cumulative / round one's published):
+
+| Parameter | Round 1 | Cumulative now | Increment | KAT |
+|---|---:|---:|---:|---|
+| TriQ-KEM-128 | 4.11x | 5.21x | 1.266x | pass |
+| TriQ-KEM-256 | 5.82x | 6.70x | 1.151x | pass |
+| TriQ-KEM-384 | 6.20x | 6.79x | 1.095x | pass |
+| TriQ-KEM-512 | 6.51x | 7.44x | 1.143x | pass |
+
+Confirmation run `--qualify --samples 10 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, full KAT pass. The cumulative column is synced into this document's results table and the CSV; **the increment is this round's new gain** - the cumulative figure includes round one.
 
 ## Components and Conclusions
 

@@ -13,10 +13,25 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| HARE-128-kr | pass | 3.46× | pass |
-| HARE-256-kr | pass | 3.66× | target |
-| HARE-384-kr | pass | 5.32× | target |
-| HARE-512-kr | pass | 4.97× | target |
+| HARE-128-kr | pass | 3.72× | pass |
+| HARE-256-kr | pass | 3.79× | target |
+| HARE-384-kr | pass | 5.57× | target |
+| HARE-512-kr | pass | 5.22× | target |
+
+## 第二轮：接入共享硬件 SM3（增量收益）
+
+本候选原先的热点（GF(2^m)/gf2x 等）已由第一轮修复，但其自带软件 SM3 压缩 `sm3_bit_compress` 仍在辅助哈希路径上。本轮把它换成仓库已验证的 **K3 硬件 SM3 内核** [`_shared/sm3/hw_compress.S`](../../../../vendor/ngcc-opt-rva23/_shared/sm3/hw_compress.S)（zvksh `vsm3c.vi`/`vsm3me.vv` 草案编码）。兼容性逐项核对：同 IV、同变体常量（`0x79cc4519`/`0x7a879d8a`）、同大端装载、同 `dgst[i] ^= A..H` 链式、同签名，故**只替换压缩函数体**，其余逐字保留。
+
+**增量**（本轮累计 ÷ 第一轮已发布）：
+
+| 参数 | 第一轮 | 本轮累计 | 增量 | KAT |
+|---|---:|---:|---:|---|
+| HARE-128-kr | 3.46× | 3.72× | 1.074× | pass |
+| HARE-256-kr | 3.69× | 3.79× | 1.027× | pass |
+| HARE-384-kr | 5.32× | 5.57× | 1.048× | pass |
+| HARE-512-kr | 4.96× | 5.22× | 1.052× | pass |
+
+确认运行 `--qualify --samples 10 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，完整 KAT 通过。累计值已同步到本文档顶部结果表与 CSV；**增量才是本轮的新增收益**，累计值包含第一轮成果。
 
 ## 组件与结论
 

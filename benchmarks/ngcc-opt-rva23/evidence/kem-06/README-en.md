@@ -13,9 +13,23 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| BRA-128 | pass | 33.4× | target |
-| BRA-256 | pass | 42.8× | target |
-| BRA-512 | pass | 62.0× | target |
+| BRA-128 | pass | 34.08× | target |
+| BRA-256 | pass | 44.57× | target |
+| BRA-512 | pass | 63.44× | target |
+
+## Second round: shared hardware SM3 (incremental gain)
+
+This candidate's original hot spot (GF(2^m)/gf2x etc.) was fixed in round one, but its own software SM3 compression `sm3_bit_compress` was still on the auxiliary-hashing path. This round replaces it with the repository's verified **K3 hardware SM3 kernel** [`_shared/sm3/hw_compress.S`](../../../../vendor/ngcc-opt-rva23/_shared/sm3/hw_compress.S) (zvksh `vsm3c.vi`/`vsm3me.vv` draft encodings). Compatibility was checked item by item: same IV, same variant constants (`0x79cc4519`/`0x7a879d8a`), same big-endian loading, same `dgst[i] ^= A..H` chaining, same signature - so **only the compress body is replaced**, everything else verbatim.
+
+**Increment** (this round's cumulative / round one's published):
+
+| Parameter | Round 1 | Cumulative now | Increment | KAT |
+|---|---:|---:|---:|---|
+| BRA-128 | 33.46x | 34.08x | 1.018x | pass |
+| BRA-256 | 42.66x | 44.57x | 1.045x | pass |
+| BRA-512 | 61.91x | 63.44x | 1.025x | pass |
+
+Confirmation run `--qualify --samples 10 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, full KAT pass. The cumulative column is synced into this document's results table and the CSV; **the increment is this round's new gain** - the cumulative figure includes round one.
 
 ## Components and Conclusions
 

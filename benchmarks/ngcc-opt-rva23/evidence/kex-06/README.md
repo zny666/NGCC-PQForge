@@ -23,6 +23,14 @@
 | --- | --- |
 | MAMBA-NIKE-128<br>MAMBA-NIKE-192<br>MAMBA-NIKE-256<br>MAMBA-NIKE-384<br>MAMBA-NIKE-512 | [poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-06/poly_rvv.c) |
 
+## ⚠ 已发布数据不可复现（HEAD 缺陷，待修）
+
+**当前提交的 overlay 无法链接**：`poly_rvv.c` 声明并调用 `pqf_nike_interp7`，但 `asm/nike.S` 只定义了 `pqf_nike_eval7`、`pqf_nike_conv64_acc`、`pqf_nike_conv64`、`pqf_nike_conv32`，**全仓库没有 `pqf_nike_interp7` 的定义**。以 harness 同款流程构建报 `undefined reference to pqf_nike_interp7`。
+
+该缺陷自引入 commit `0ba276643` 起即存在（`git log -S` 确认该符号从未被定义过），因此本目录表格中的 4.5–7.3× 与 CSV 中 kex-06 的 5 行**无法从当前提交源码复现**。
+
+修复需要补回 7 点 Toom-Cook 插值核（求值点为 `inf, 2, 1, -1, 1/2, -1/2, 0`，其中 `1/2` 点按 8 倍缩放），且需在 mod 2^16 下处理 `/12` 等非可逆除法——`poly_rvv.c` 的注释说明其依赖"仅一层 Toom、结果模 q = 2^13"的精确性论证。在补回并重新通过 KAT 与配对确认之前，**不应把本候选的数据视为已验证**。
+
 ## 性能数据
 
 [最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms。

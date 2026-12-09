@@ -13,10 +13,25 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| HARE-128-kr | pass | 3.46× | pass |
-| HARE-256-kr | pass | 3.66× | target |
-| HARE-384-kr | pass | 5.32× | target |
-| HARE-512-kr | pass | 4.97× | target |
+| HARE-128-kr | pass | 3.72× | pass |
+| HARE-256-kr | pass | 3.79× | target |
+| HARE-384-kr | pass | 5.57× | target |
+| HARE-512-kr | pass | 5.22× | target |
+
+## Second round: shared hardware SM3 (incremental gain)
+
+This candidate's original hot spot (GF(2^m)/gf2x etc.) was fixed in round one, but its own software SM3 compression `sm3_bit_compress` was still on the auxiliary-hashing path. This round replaces it with the repository's verified **K3 hardware SM3 kernel** [`_shared/sm3/hw_compress.S`](../../../../vendor/ngcc-opt-rva23/_shared/sm3/hw_compress.S) (zvksh `vsm3c.vi`/`vsm3me.vv` draft encodings). Compatibility was checked item by item: same IV, same variant constants (`0x79cc4519`/`0x7a879d8a`), same big-endian loading, same `dgst[i] ^= A..H` chaining, same signature - so **only the compress body is replaced**, everything else verbatim.
+
+**Increment** (this round's cumulative / round one's published):
+
+| Parameter | Round 1 | Cumulative now | Increment | KAT |
+|---|---:|---:|---:|---|
+| HARE-128-kr | 3.46x | 3.72x | 1.074x | pass |
+| HARE-256-kr | 3.69x | 3.79x | 1.027x | pass |
+| HARE-384-kr | 5.32x | 5.57x | 1.048x | pass |
+| HARE-512-kr | 4.96x | 5.22x | 1.052x | pass |
+
+Confirmation run `--qualify --samples 10 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, full KAT pass. The cumulative column is synced into this document's results table and the CSV; **the increment is this round's new gain** - the cumulative figure includes round one.
 
 ## Components and Conclusions
 

@@ -13,15 +13,18 @@
     "Mito-2-E-512"
   ],
   "assembly": [
-    "asm/gf2.S"
+    "asm/gf2.S",
+    "asm/sm3.S"
   ],
   "required_features": [
     "v",
-    "zvbc"
+    "zvbc",
+    "zvksh"
   ],
   "default": {
     "replace": {
-      "/gf2x.c": "gf2x_rvv.c"
+      "/gf2x.c": "gf2x_rvv.c",
+      "/auxfunc.c": "glue/auxfunc.c"
     }
   }
 }
