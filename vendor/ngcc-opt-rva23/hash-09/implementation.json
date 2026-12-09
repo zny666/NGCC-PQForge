@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "hash-09",
+  "parameters": [
+    "Eijen-256",
+    "Eijen-384",
+    "Eijen-512",
+    "Eijen-768",
+    "Eijen-1024"
+  ],
+  "assembly": [
+    "asm/eijen.S"
+  ],
+  "required_features": [
+    "v",
+    "zvbb"
+  ],
+  "default": {
+    "replace": {
+      "/eijen_ref.c": "glue/eijen_ref.c"
+    }
+  }
+}
