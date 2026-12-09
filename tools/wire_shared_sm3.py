@@ -8,6 +8,15 @@ same chaining (dgst[i] ^= A..H), which is exactly the contract of
 _shared/sm3/hw_compress.S (draft vsm3c/vsm3me encodings that K3 executes).
 Only the compress body is replaced; init, padding, sm3_bit and every caller are
 untouched.
+
+Measured outcomes (end-to-end, --qualify, cpu2, 90 samples/side): the gain is
+SM3's share of the candidate's runtime, so it varies widely. Adopted: kem-02
+1.81-2.29x, kem-09 1.62-2.43x, kem-41 1.48-1.74x, kem-28 1.32-1.71x, kem-27
+1.33-1.42x, kem-21 1.25-1.28x, kem-40 1.09-1.14x. Rejected: sign-02 BiT
+0.993-1.001x and sign-34 YuanYang.DSA 1.002-1.015x (SM3 is not on their hot
+path, so the wiring is pure overhead).
+Candidates whose per-sample cost is minutes or more (kem-32, sign-30, sign-25/26/27,
+kem-31, kex-08) are not measurable under the standard protocol and were skipped.
 """
 import json
 import pathlib
@@ -56,6 +65,9 @@ TARGETS = {
     "kem-28": "Implementations/Reference_Implementation/OAEP-NTRU-1296/auxfunc.c",
     "kem-02": "Implementations/Reference_Implementation/Amoeba-1152/src/symmetric/auxfunc.c",
     "kem-09": "Implementations/Reference_Implementation/Cheetah128/auxfunc.c",
+    "kem-21": "API_PKC/API_PKC/Implementations/Reference_Implementation/AlgorithmInstance/auxfunc.c",
+    "kem-40": "Implementations/Reference_Implementation/yuanyang-1024/auxfunc.c",
+    "kem-14": "Implementations and Test_Vectors/Implementations/Reference_Implementation/DTRU-1024/auxfunc.c",
 }
 
 if __name__ == "__main__":

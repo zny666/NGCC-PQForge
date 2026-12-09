@@ -18,7 +18,7 @@
 
 该内核在 kem-01 上已记录比参考软件 SM3 快 5.6×；本候选的端到端收益取决于 SM3 在其总耗时中的占比。
 
-汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-rva23/kem-09/asm/sm3.S)（`#include` 共享内核）。配置声明的 ISA 要求：`v`、`zvksh`。接入由 [`tools/wire_shared_sm3.py`](../../../../tools/wire_shared_sm3.py) 生成。
+汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-rva23/kem-09/asm/sm3.S)（`#include` 共享内核）。配置声明的 ISA 要求：`v`、`zvksh`。接入由 [`tools/wire_shared_sm3.py`](../../../../tools/wire_shared_sm3.py) 生成，写入前断言 IV 与变体常量匹配。
 
 ## 参数与接入源码
 

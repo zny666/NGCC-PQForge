@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "kem-14",
+  "parameters": [
+    "DTRU-1024",
+    "DTRU-1024-PACK_PK",
+    "DTRU-1536",
+    "DTRU-1536-PACK_PK",
+    "DTRU-2048",
+    "DTRU-2048-PACK_PK",
+    "DTRU-648",
+    "DTRU-648-PACK_PK",
+    "DTRU-768",
+    "DTRU-768-PACK_PK",
+    "DTRU-Light"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {
+      "/auxfunc.c": "glue/auxfunc.c"
+    }
+  }
+}
