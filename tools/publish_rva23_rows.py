@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Emit repo-format comparison.csv rows from a qualify run's raw samples.
+
+Statistics follow tools/benchmark_all.py: mean/median/stdev over pooled batches,
+p95 = sorted[ceil(N*0.95)-1].  For KEMs, end_to_end is the per-sample sum of the
+protocol operations, matching the harness' complete-flow definition.
+"""
+import csv
+import glob
+import json
+import math
+import statistics
+import sys
+
+ALG = {"hash-06": "Cuishen", "kem-12": "CTL"}
+CAT = {"hash-06": "hash", "kem-12": "kem"}
+
+
+def rows_for(run_dir, cid):
+    out = []
+    for f in sorted(glob.glob(f"{run_dir}/{cid}/*/result.json")):
+        d = json.load(open(f))
+        base = f.rsplit("/", 1)[0]
+        per = {}
+        for rf in sorted(glob.glob(base + "/optimized-*.json")):
+            r = json.load(open(rf))
+            for row in r["measurements"]:
+                for op, v in row.items():
+                    per.setdefault(op, []).append(v)
+                if len(row) > 1:
+                    per.setdefault("end_to_end", []).append(sum(row.values()))
+        if "end_to_end" not in per and "hash" in per:
+            per["end_to_end"] = per["hash"]
+        for op, times in sorted(per.items()):
+            s = sorted(times)
+            out.append({
+                "category": CAT[cid], "candidate_id": cid, "algorithm": ALG[cid],
+                "parameter": d["parameter"], "backend": "RVA23_Assembly",
+                "api": "reference", "operation": op, "samples": len(times),
+                "mean_us": statistics.mean(times) / 1000,
+                "median_us": statistics.median(times) / 1000,
+                "p95_us": s[math.ceil(len(times) * .95) - 1] / 1000,
+                "stdev_us": statistics.stdev(times) / 1000 if len(times) > 1 else 0,
+                "min_us": min(times) / 1000, "max_us": max(times) / 1000})
+    return out
+
+
+if __name__ == "__main__":
+    allrows = []
+    for arg in sys.argv[1:]:
+        cid, run_dir = arg.split("=", 1)
+        allrows += rows_for(run_dir, cid)
+    w = csv.DictWriter(sys.stdout, fieldnames=list(allrows[0].keys()))
+    w.writeheader()
+    for r in allrows:
+        w.writerow(r)

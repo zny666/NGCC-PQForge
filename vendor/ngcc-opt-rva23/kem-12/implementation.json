@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "kem-12",
+  "parameters": [
+    "CTL-3329-2048"
+  ],
+  "assembly": [
+    "asm/ctl.S"
+  ],
+  "required_features": [],
+  "overrides": {
+    "CTL-3329-2048": {
+      "replace": {
+        "/ntru_solver.c": "glue/CTL-3329-2048/ntru_solver.c"
+      }
+    }
+  }
+}
