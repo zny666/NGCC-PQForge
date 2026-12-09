@@ -13,8 +13,8 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | Facto-DSA-512 | [SIG_Facto-DSA-512_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-10/SIG_Facto-DSA-512_rvv.c)<br>[auxfunc_Facto-DSA-512_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-10/auxfunc_Facto-DSA-512_rvv.c)<br>[drng_Facto-DSA-512_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-10/drng_Facto-DSA-512_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| Facto-DSA-128 | 0.60× | 15 |
-| Facto-DSA-256 | 0.60× | 15 |
+| Facto-DSA-128 | 1.22× | 15 |
+| Facto-DSA-256 | 1.20× | 15 |
 | Facto-DSA-512 | 0.73× | 15 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.
