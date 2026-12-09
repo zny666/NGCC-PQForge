@@ -26,6 +26,20 @@ CTPTR = "s11"
 ST = ["v%d" % (1 + n) for n in range(9)]
 
 
+def cycles(src):
+    seen, out = set(), []
+    for i in range(len(src)):
+        if i in seen or src[i] == i:
+            continue
+        c, j = [], i
+        while j not in seen:
+            seen.add(j)
+            c.append(j)
+            j = src[j]
+        out.append(c)
+    return out
+
+
 def build():
     L = []
     e = L.append
@@ -204,14 +218,21 @@ def build():
 
 
 def build_dm():
-    """Single-state DM kernel: encrypt1 has two key schedules and one lane."""
+    """Single-state DM kernel with both key schedules resident in GPRs.
+
+    encrypt1 has two 9-word key schedules, so 18 registers hold them for the
+    whole permutation and the per-round key traffic disappears (the stack-based
+    version did 78 key loads/stores per round).  Permutations are walked as
+    cycles with the rotate amount indexed by destination.
+    """
     L = []
     e = L.append
-    save = 12 * 8 + 8
-    st_off = save + 8            # original state copy, 9 words
-    k0 = st_off + 72
-    k1 = k0 + 72
-    frame = 16 * ((k1 + 72 + 15) // 16)
+    K0 = ["s%d" % i for i in range(9)]
+    K1 = ["s9", "s10", "s11"] + ["a%d" % i for i in range(6)]
+    SBX, CYC = "a6", "a7"
+    CT = "t6"
+    ptr_off, orig = 104, 112
+    frame = 192
 
     e(".p2align 4")
     e(".globl pqf_mofang_dm")
@@ -221,63 +242,58 @@ def build_dm():
     for i in range(12):
         e("    sd s%d, %d(sp)" % (i, i * 8))
     e("    sd ra, 96(sp)")
-    e("    sd a0, %d(sp)" % save)
-    e("    mv %s, a2" % CTPTR)
+    e("    sd a0, %d(sp)" % ptr_off)
+    e("    mv %s, a2" % CT)
     e("    li t0, 1")
     e("    vsetvli t0, t0, e64, m1, ta, ma")
     for n in range(9):
         e("    ld t0, %d(a0)" % (n * 8))
-        e("    sd t0, %d(sp)" % (st_off + n * 8))
+        e("    sd t0, %d(sp)" % (orig + n * 8))
         e("    vmv.v.x %s, t0" % ST[n])
+    e("    mv t0, a1")
     for n in range(9):
-        e("    ld t0, %d(a1)" % (n * 8))
-        e("    sd t0, %d(sp)" % (k0 + n * 8))
+        e("    ld %s, %d(t0)" % (K0[n], n * 8))
     for n in range(9):
-        e("    ld t0, %d(a1)" % (72 + n * 8))
-        e("    sd t0, %d(sp)" % (k1 + n * 8))
+        e("    ld %s, %d(t0)" % (K1[n], 72 + n * 8))
 
-    def load_keys(off):
+    def sbox(K):
+        e("    and %s, %s, %s" % (SBX, K[1], K[2]))
+        e("    xor %s, %s, %s" % (K[0], K[0], SBX))
+        e("    and %s, %s, %s" % (SBX, K[0], K[2]))
+        e("    xor %s, %s, %s" % (K[1], K[1], SBX))
+        e("    or %s, %s, %s" % (SBX, K[0], K[1]))
+        e("    xor %s, %s, %s" % (K[2], K[2], SBX))
+
+    def perm_rotate(K, src, rots):
+        for cyc in cycles(src):
+            m = len(cyc)
+            if m == 1:
+                r = (64 - rots[cyc[0]]) % 64
+                if r:
+                    e("    rori %s, %s, %d" % (K[cyc[0]], K[cyc[0]], r))
+                continue
+            rl = (64 - rots[cyc[m - 1]]) % 64
+            if rl:
+                e("    rori %s, %s, %d" % (CYC, K[cyc[0]], rl))
+            else:
+                e("    mv %s, %s" % (CYC, K[cyc[0]]))
+            for k in range(m - 1):
+                r = (64 - rots[cyc[k]]) % 64
+                if r:
+                    e("    rori %s, %s, %d" % (K[cyc[k]], K[cyc[k + 1]], r))
+                else:
+                    e("    mv %s, %s" % (K[cyc[k]], K[cyc[k + 1]]))
+            e("    mv %s, %s" % (K[cyc[m - 1]], CYC))
+        for i in range(len(src)):
+            if src[i] == i:
+                r = (64 - rots[i]) % 64
+                if r:
+                    e("    rori %s, %s, %d" % (K[i], K[i], r))
+
+    def kk_add():
         for n in range(9):
-            e("    ld %s, %d(sp)" % (KR[n], off + n * 8))
-
-    def load_permuted(off, src):
-        for d in range(9):
-            e("    ld %s, %d(sp)" % (KR[d], off + src[d] * 8))
-
-    def store_natural(off):
-        for d in range(9):
-            e("    sd %s, %d(sp)" % (KR[d], off + d * 8))
-
-    def sbox_row0():
-        e("    and %s, %s, %s" % (TMP, KR[1], KR[2]))
-        e("    xor %s, %s, %s" % (KR[0], KR[0], TMP))
-        e("    and %s, %s, %s" % (TMP, KR[0], KR[2]))
-        e("    xor %s, %s, %s" % (KR[1], KR[1], TMP))
-        e("    or %s, %s, %s" % (TMP, KR[0], KR[1]))
-        e("    xor %s, %s, %s" % (KR[2], KR[2], TMP))
-
-    def expand(off, src, rots, ct_xor):
-        load_keys(off)
-        sbox_row0()
-        for n in range(3):
-            e("    sd %s, %d(sp)" % (KR[n], off + n * 8))
-        load_permuted(off, src)
-        for n in range(9):
-            r = (64 - rots[n]) % 64
-            if r:
-                e("    rori %s, %s, %d" % (KR[n], KR[n], r))
-        if ct_xor:
-            e("    ld t0, 0(%s)" % CTPTR)
-            e("    xor %s, %s, t0" % (KR[0], KR[0]))
-            e("    addi %s, %s, 8" % (CTPTR, CTPTR))
-        store_natural(off)
-
-    def kk_and_add():
-        for n in range(9):
-            e("    ld %s, %d(sp)" % (KK[n], k0 + n * 8))
-            e("    ld t0, %d(sp)" % (k1 + n * 8))
-            e("    xor %s, %s, t0" % (KK[n], KK[n]))
-            e("    vxor.vx %s, %s, %s" % (ST[n], ST[n], KK[n]))
+            e("    xor t0, %s, %s" % (K0[n], K1[n]))
+            e("    vxor.vx %s, %s, t0" % (ST[n], ST[n]))
 
     def subbytes():
         for row in range(3):
@@ -299,21 +315,25 @@ def build_dm():
                 v = ST[3 * row + j]
                 e("    vxor.vv %s, %s, %s" % (v, v, t))
 
-    kk_and_add()
+    kk_add()
     for rnd in range(ROUND):
-        expand(k0, SRC0, RHOK0, False)
-        expand(k1, SRC1, RHOK1, True)
+        sbox(K0)
+        perm_rotate(K0, SRC0, RHOK0)
+        sbox(K1)
+        perm_rotate(K1, SRC1, RHOK1)
+        e("    ld t0, 0(%s)" % CT)
+        e("    xor %s, %s, t0" % (K1[0], K1[0]))
+        e("    addi %s, %s, 8" % (CT, CT))
         subbytes()
         mixcolumns()
         for n in range(9):
             r = (64 - (RHOY0 if rnd % 2 == 0 else RHOY1)[n]) % 64
             if r:
                 e("    vror.vi %s, %s, %d" % (ST[n], ST[n], r))
-        kk_and_add()
-    # state ^= original
-    e("    ld t1, %d(sp)" % save)
+        kk_add()
+    e("    ld t1, %d(sp)" % ptr_off)
     for n in range(9):
-        e("    ld t0, %d(sp)" % (st_off + n * 8))
+        e("    ld t0, %d(sp)" % (orig + n * 8))
         e("    vmv.v.x v10, t0")
         e("    vxor.vv %s, %s, v10" % (ST[n], ST[n]))
         e("    vmv.x.s t0, %s" % ST[n])
@@ -325,6 +345,8 @@ def build_dm():
     e("    ret")
     e(".size pqf_mofang_dm, .-pqf_mofang_dm")
     return L
+
+
 
 
 if __name__ == "__main__":

@@ -27,6 +27,17 @@
 
 汇编入口：[asm/mofang.S](../../../../vendor/ngcc-opt-rva23/hash-19/asm/mofang.S)。配置声明的 ISA 要求：`v`、`zvbb`、`zbb`。
 
+## 第二轮优化：DM 密钥全驻留 GPR（6.8–7.5× → 8.7–10.4×）
+
+首版 DM 内核把 k0/k1 放在栈上，每轮 **78 次密钥访存**（两次 expand 各 9 ld + 3 sd + 9 ld + 9 sd，加上 kk 的 18 ld）。`encrypt1` 只有两套 9 字密钥 = **18 个寄存器**，而状态在向量寄存器里，GPR 完全空得出来：
+
+- k0 → s0–s8，k1 → s9/s10/s11/a0–a5，整个置换期间**零密钥访存**（仅每轮一次 ct 常量装载）。
+- 置换按**循环分解原地走**，旋转量按目标索引；`rori` 与 `mv` 混合（旋转量为 0 时退化成 mv）。
+- 不动点（index 0）单独旋转——首版漏了这一步导致 oracle 失败，已修正。
+- kk 直接 `xor` 两个寄存器后 `vxor.vx`，省掉 18 次装载。
+
+DBL 有 3 套密钥 = 27 字，加上 S 盒与循环临时寄存器会超出 28 个可用 GPR，故保持栈版本（其 12.0–12.7× 已很高）。
+
 ## 参数与接入源码
 
 | 参数 | 内核 | 接入源码 |
@@ -49,12 +60,12 @@
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| MoFang-256 | 7.517× | target | 90 |
-| MoFang-512 | 7.231× | target | 90 |
-| MoFang-256-XOF | 6.830× | target | 90 |
-| MoFang-768 | 12.654× | target | 90 |
-| MoFang-1024 | 12.068× | target | 90 |
-| MoFang-768-XOF | 9.937× | target | 90 |
+| MoFang-256 | 10.378× | target | 90 |
+| MoFang-512 | 9.580× | target | 90 |
+| MoFang-256-XOF | 8.859× | target | 90 |
+| MoFang-768 | 12.705× | target | 90 |
+| MoFang-1024 | 12.159× | target | 90 |
+| MoFang-768-XOF | 10.009× | target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`，AB/BA 交替。
 
