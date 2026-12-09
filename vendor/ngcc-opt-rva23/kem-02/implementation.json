@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "kem-02",
+  "parameters": [
+    "Amoeba128",
+    "Amoeba192",
+    "Amoeba256",
+    "Amoeba384",
+    "Amoeba512"
+  ],
+  "assembly": [
+    "asm/sm3.S"
+  ],
+  "required_features": [
+    "v",
+    "zvksh"
+  ],
+  "default": {
+    "replace": {
+      "/auxfunc.c": "glue/auxfunc.c"
+    }
+  }
+}
