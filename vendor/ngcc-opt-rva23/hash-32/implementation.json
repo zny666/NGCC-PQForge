@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "hash-32",
+  "parameters": [
+    "ZC-EDMC-1280-1024",
+    "ZC-EDMC-1280-512",
+    "ZC-EDMC-1280-768",
+    "ZC-EDMC-1536-1024",
+    "ZC-EDMC-1536-512",
+    "ZC-EDMC-1536-768"
+  ],
+  "assembly": [
+    "asm/zud.S"
+  ],
+  "required_features": [
+    "zbb"
+  ],
+  "overrides": {
+    "ZC-EDMC-1280-512": {
+      "replace": {
+        "/ZuD1280-plain.c": "glue/ZuD-1280/plain/ZuD1280-plain.c"
+      }
+    },
+    "ZC-EDMC-1280-768": {
+      "replace": {
+        "/ZuD1280-plain.c": "glue/ZuD-1280/plain/ZuD1280-plain.c"
+      }
+    },
+    "ZC-EDMC-1280-1024": {
+      "replace": {
+        "/ZuD1280-plain.c": "glue/ZuD-1280/plain/ZuD1280-plain.c"
+      }
+    },
+    "ZC-EDMC-1536-512": {
+      "replace": {
+        "/ZuD1536-plain.c": "glue/ZuD-1536/plain/ZuD1536-plain.c"
+      }
+    },
+    "ZC-EDMC-1536-768": {
+      "replace": {
+        "/ZuD1536-plain.c": "glue/ZuD-1536/plain/ZuD1536-plain.c"
+      }
+    },
+    "ZC-EDMC-1536-1024": {
+      "replace": {
+        "/ZuD1536-plain.c": "glue/ZuD-1536/plain/ZuD1536-plain.c"
+      }
+    }
+  }
+}
