@@ -12,8 +12,8 @@ import math
 import statistics
 import sys
 
-ALG = {"hash-06": "Cuishen", "kem-12": "CTL", "hash-19": "MoFang"}
-CAT = {"hash-06": "hash", "kem-12": "kem", "hash-19": "hash"}
+ALG = {"hash-06": "Cuishen", "kem-12": "CTL", "hash-19": "MoFang", "hash-09": "Eijen"}
+CAT = {"hash-06": "hash", "kem-12": "kem", "hash-19": "hash", "hash-09": "hash"}
 
 
 def rows_for(run_dir, cid):
