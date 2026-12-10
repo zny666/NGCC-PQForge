@@ -14,7 +14,9 @@
 - 消息大端装载、链式语义相同（`dgst[i] ^= A..H`）
 - 函数签名相同：`(unsigned int dgst[8], const unsigned char *msg, unsigned long long blocks)`
 
-因此**只替换 `sm3_bit_compress` 的函数体**为一次内核调用；`sm3_bit_init`、填充、`sm3_bit` 与全部调用方逐字保留。同一候选各参数共用同一份 `auxfunc.c`，故一份替换覆盖全部参数。
+因此**只替换 `sm3_bit_compress` 的函数体**为一次内核调用；`sm3_bit_init`、填充、`sm3_bit` 与全部调用方逐字保留。同一候选各参数共用同一份源文件，故一份替换覆盖全部参数。
+
+本候选在 `auxfunc.c` 之外，`drng.c` 里还有一份**契约完全相同的第二份** `sm3_bit_compress`，且其 DRNG 被真实 API（不只是 KAT 生成器）调用，因此两份一并接入。
 
 该内核在 kem-01 上已记录比参考软件 SM3 快 5.6×；本候选的端到端收益取决于 SM3 在其总耗时中的占比。
 
@@ -24,17 +26,17 @@
 
 | 参数 | 接入源码 |
 | --- | --- |
-| DTRU-1024 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) |
-| DTRU-1024-PACK_PK | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) |
-| DTRU-1536 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) |
-| DTRU-1536-PACK_PK | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) |
-| DTRU-2048 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) |
-| DTRU-2048-PACK_PK | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) |
-| DTRU-648 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) |
-| DTRU-648-PACK_PK | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) |
-| DTRU-768 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) |
-| DTRU-768-PACK_PK | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) |
-| DTRU-Light | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) |
+| DTRU-1024 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/drng.c) |
+| DTRU-1024-PACK_PK | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/drng.c) |
+| DTRU-1536 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/drng.c) |
+| DTRU-1536-PACK_PK | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/drng.c) |
+| DTRU-2048 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/drng.c) |
+| DTRU-2048-PACK_PK | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/drng.c) |
+| DTRU-648 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/drng.c) |
+| DTRU-648-PACK_PK | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/drng.c) |
+| DTRU-768 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/drng.c) |
+| DTRU-768-PACK_PK | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/drng.c) |
+| DTRU-Light | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/kem-14/glue/drng.c) |
 
 ## 验证
 
@@ -47,17 +49,17 @@
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| DTRU-1024 | 1.180× | below_target | 90 |
-| DTRU-1024-PACK_PK | 1.189× | below_target | 90 |
-| DTRU-1536 | 1.257× | below_target | 90 |
-| DTRU-1536-PACK_PK | 1.191× | below_target | 90 |
-| DTRU-2048 | 1.256× | below_target | 90 |
-| DTRU-2048-PACK_PK | 1.189× | below_target | 90 |
-| DTRU-648 | 1.136× | below_target | 90 |
-| DTRU-648-PACK_PK | 1.144× | below_target | 90 |
-| DTRU-768 | 1.238× | below_target | 90 |
-| DTRU-768-PACK_PK | 1.220× | below_target | 90 |
-| DTRU-Light | 1.139× | below_target | 90 |
+| DTRU-1024 | 1.301× | below_target | 90 |
+| DTRU-1024-PACK_PK | 1.312× | below_target | 90 |
+| DTRU-1536 | 1.353× | below_target | 90 |
+| DTRU-1536-PACK_PK | 1.271× | below_target | 90 |
+| DTRU-2048 | 1.347× | below_target | 90 |
+| DTRU-2048-PACK_PK | 1.267× | below_target | 90 |
+| DTRU-648 | 1.281× | below_target | 90 |
+| DTRU-648-PACK_PK | 1.284× | below_target | 90 |
+| DTRU-768 | 1.367× | below_target | 90 |
+| DTRU-768-PACK_PK | 1.327× | below_target | 90 |
+| DTRU-Light | 1.226× | below_target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替。**诚实记为 below_target**：为真实正收益且 KAT 通过，但未达 2.5× 门槛——SM3 只占本候选总耗时的一部分，其余为 NTT/多项式或大整数运算。
 

@@ -14,7 +14,9 @@ This candidate ships its own software SM3 compression `sm3_bit_compress`, used f
 - same big-endian message loading and chaining (`dgst[i] ^= A..H`)
 - same signature: `(unsigned int dgst[8], const unsigned char *msg, unsigned long long blocks)`
 
-So **only the body of `sm3_bit_compress` is replaced** with one kernel call; `sm3_bit_init`, padding, `sm3_bit` and every caller are preserved verbatim. All parameters of a candidate share one `auxfunc.c`, so one replacement covers them all.
+So **only the body of `sm3_bit_compress` is replaced** with one kernel call; `sm3_bit_init`, padding, `sm3_bit` and every caller are preserved verbatim. All parameters of a candidate share one source file, so one replacement covers them all.
+
+Besides `auxfunc.c`, this candidate ships a **second, contract-identical** `sm3_bit_compress` inside `drng.c`, and its DRNG is called from the real API (not only the KAT generator), so both copies are wired.
 
 The kernel is already recorded as 5.6x faster than the reference software SM3 on kem-01; this candidate's end-to-end gain depends on SM3's share of its total runtime.
 
@@ -24,9 +26,9 @@ Assembly entry: [asm/sm3.S](../../../../vendor/ngcc-opt-rva23/kem-27/asm/sm3.S) 
 
 | Parameter | Integrated source |
 | --- | --- |
-| NTRE-128 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-27/glue/auxfunc.c) |
-| NTRE-256 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-27/glue/auxfunc.c) |
-| NTRE-512 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-27/glue/auxfunc.c) |
+| NTRE-128 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-27/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/kem-27/glue/drng.c) |
+| NTRE-256 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-27/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/kem-27/glue/drng.c) |
+| NTRE-512 | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-27/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/kem-27/glue/drng.c) |
 
 ## Verification
 
@@ -39,9 +41,9 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| NTRE-128 | 1.401x | below_target | 90 |
-| NTRE-256 | 1.325x | below_target | 90 |
-| NTRE-512 | 1.417x | below_target | 90 |
+| NTRE-128 | 1.466x | below_target | 90 |
+| NTRE-256 | 1.349x | below_target | 90 |
+| NTRE-512 | 1.441x | below_target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`, alternating AB/BA. **Honestly recorded as below_target**: a real positive gain with passing KAT, but short of the 2.5x threshold - SM3 is only part of this candidate's runtime, the rest being NTT/polynomial or big-integer work.
 
