@@ -19,9 +19,3 @@
 数据来自各平台的参考 CSV 和采用优化 CSV，入口见[性能目录](README.md)。各平台使用自己的参考基线，采样条件可能不同；具体改动的配对收益与验证范围见对应算法的 evidence 说明。
 
 生成命令：`python3 tools/generate_benchmark_overview.py`。`python3 tools/generate_optimized_comparison.py` 也会同步更新 CSV 和本说明。
-
-
-## 内存与尺寸入口
-
-[AArch64 内存与尺寸合并表](ngcc-opt-aarch64/memory/comparison.csv) 提供两侧资源用量与输出长度，
-其统计口径见 [内存采集说明](../docs/zh/memory-collection.md)。
