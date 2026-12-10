@@ -8,23 +8,64 @@ The adopted parameter coverage and source recipes are defined by [implementation
 
 | Parameter | Source recipe |
 | --- | --- |
-| Lore-SHAKE-L1 | [auxfunc_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L1_rvv.c)<br>[drng_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L1_rvv.c) |
-| Lore-SHAKE-L2 | [auxfunc_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L2_rvv.c)<br>[drng_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L2_rvv.c) |
-| Lore-SHAKE-L3 | [auxfunc_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L3_rvv.c)<br>[drng_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L3_rvv.c) |
-| Lore-SHAKE-L4 | [auxfunc_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L4_rvv.c)<br>[drng_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L4_rvv.c) |
+| Lore-SHAKE-L1 | [auxfunc_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L1_rvv.c)<br>[drng_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L1_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L2 | [auxfunc_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L2_rvv.c)<br>[drng_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L2_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L3 | [auxfunc_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L3_rvv.c)<br>[drng_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L3_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L4 | [auxfunc_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L4_rvv.c)<br>[drng_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L4_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
 | Lore-SM3-L1 | [auxfunc_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L1_rvv.c)<br>[drng_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L1_rvv.c) |
 | Lore-SM3-L2 | [auxfunc_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L2_rvv.c)<br>[drng_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L2_rvv.c) |
 | Lore-SM3-L3 | [auxfunc_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L3_rvv.c)<br>[drng_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L3_rvv.c) |
 | Lore-SM3-L4 | [auxfunc_Lore-SM3-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L4_rvv.c)<br>[drng_Lore-SM3-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L4_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| Lore-SHAKE-L1 | 1.02× | 15 |
-| Lore-SHAKE-L2 | 1.00× | 15 |
-| Lore-SHAKE-L3 | 1.00× | 15 |
-| Lore-SHAKE-L4 | 1.00× | 15 |
-| Lore-SM3-L1 | 2.03× | 15 |
-| Lore-SM3-L2 | 1.43× | 15 |
-| Lore-SM3-L3 | 1.35× | 15 |
-| Lore-SM3-L4 | 1.33× | 15 |
+| Lore-SHAKE-L1 | 2.86× | 90 |
+| Lore-SHAKE-L2 | 1.48× | 90 |
+| Lore-SHAKE-L3 | 1.46× | 90 |
+| Lore-SHAKE-L4 | 1.29× | 90 |
+| Lore-SM3-L1 | 2.03× | 90 |
+| Lore-SM3-L2 | 1.44× | 90 |
+| Lore-SM3-L3 | 1.35× | 90 |
+| Lore-SM3-L4 | 1.37× | 90 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.
+
+## Second round: constant-index unrolled Keccak-f1600 for Lore-SHAKE
+
+Round one only wired SM3, which does **nothing for the four Lore-SHAKE
+parameters** (1.00-1.02x) because they use SHAKE, not SM3. perf put
+`keccak_permute` at **53.2%** of Lore-SHAKE-L1's runtime.
+
+The cause is compilation, not the algorithm: the reference `keccak_permute`
+computes `(x+4)%5`, `(x+1)%5` and `(2*x+3*y)%5` inside its innermost loops, and
+gcc -O2 does not unroll them, so every lane access pays a multiply-shift modulo.
+Measured **786 cycles/round**, against ~48 for a constant-index scalar
+implementation.
+
+[gen_keccak19.py](../../../../vendor/ngcc-opt-rva23/kem-19/gen_keccak19.py)
+generates [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c):
+all 24 rounds unrolled with **every index, every rho rotation and every round
+constant folded at generation time**, emitted as straight-line code over the
+25-word state so gcc can keep it in registers. The permutation is still
+standard Keccak-f1600 (theta/rho/pi/chi/iota) with the reference's RC and rho
+tables.
+
+Microbenchmark: reference 18580 cycles/permutation -> optimized 1106,
+**16.80x** (46 cycles/round). Differential: 1026 cases (1000 random 25-word
+states, all-zero, 25 single-bit states), bit-exact -
+[tests/verify_f1600.c](../../../../vendor/ngcc-opt-rva23/kem-19/tests/verify_f1600.c).
+
+[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)
+replaces only the body of `keccak_permute` with one kernel call; absorb,
+squeeze, padding and every caller are verbatim. The four SHAKE parameters share
+one identical `fips202.c` (matching md5). The four Lore-SM3 parameters have no
+`fips202.c` and are unaffected. Full author KAT 8/8 pass; paired `--qualify`
+on cpu2, 90 samples per side. Lore-SHAKE-L1 reaches `pass` at 2.87x; L2/L3
+1.46-1.48x and L4 1.29x remain `below_target` because the polynomial work
+outgrows Keccak's share at higher levels.
+
+**Note**: hash-15's `pqf_f1600` cannot be reused - Litchi/Laurus use a custom
+Keccak variant (iota first, chi in algebraic normal form, theta with a
+`theta[5][5]` rotation table), not standard Keccak-f1600, and the differential
+fails immediately. `_shared/keccak/perm4.S` is standard Keccak but 4-way
+parallel, already measured at 0.80-0.90x (K3's 1 op/cycle vector throughput
+cannot beat ~3.75 IPC scalar), so the constant-index scalar route is used here.

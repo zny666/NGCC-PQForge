@@ -20,14 +20,28 @@
 
 | 参数 | 接入源码 |
 | --- | --- |
-| Lore-SHAKE-L1 | [auxfunc_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L1_rvv.c)<br>[drng_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L1_rvv.c) |
-| Lore-SHAKE-L2 | [auxfunc_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L2_rvv.c)<br>[drng_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L2_rvv.c) |
-| Lore-SHAKE-L3 | [auxfunc_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L3_rvv.c)<br>[drng_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L3_rvv.c) |
-| Lore-SHAKE-L4 | [auxfunc_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L4_rvv.c)<br>[drng_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L4_rvv.c) |
+| Lore-SHAKE-L1 | [auxfunc_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L1_rvv.c)<br>[drng_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L1_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L2 | [auxfunc_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L2_rvv.c)<br>[drng_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L2_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L3 | [auxfunc_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L3_rvv.c)<br>[drng_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L3_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L4 | [auxfunc_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L4_rvv.c)<br>[drng_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L4_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
 | Lore-SM3-L1 | [auxfunc_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L1_rvv.c)<br>[drng_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L1_rvv.c) |
 | Lore-SM3-L2 | [auxfunc_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L2_rvv.c)<br>[drng_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L2_rvv.c) |
 | Lore-SM3-L3 | [auxfunc_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L3_rvv.c)<br>[drng_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L3_rvv.c) |
 | Lore-SM3-L4 | [auxfunc_Lore-SM3-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L4_rvv.c)<br>[drng_Lore-SM3-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L4_rvv.c) |
+
+## 第二轮：Lore-SHAKE 的 Keccak-f1600 常量下标展开
+
+第一轮只接了 SM3，对 **Lore-SHAKE 四个参数完全无效**（1.00–1.02×），因为它们走 SHAKE 而非 SM3。perf 画像显示 `keccak_permute` 占 Lore-SHAKE-L1 运行时的 **53.2%**。
+
+根因不是算法而是编译：参考 `keccak_permute` 在最内层循环里计算 `(x+4)%5`、`(x+1)%5`、`(2*x+3*y)%5`，gcc -O2 不展开这些循环，于是每次取 lane 都要付一次乘-shift 取模。实测 **786 周期/轮**，而常量下标的标量实现约 48 周期/轮。
+
+[gen_keccak19.py](../../../../vendor/ngcc-opt-rva23/kem-19/gen_keccak19.py) 生成 [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c)：把 24 轮全部展开，**每个下标、每个 rho 旋转量、每个轮常量都在生成期折叠**，发射为对 25 字状态的直线代码，gcc 得以寄存器驻留。置换语义仍是标准 Keccak-f1600（theta/rho/pi/chi/iota），RC 与 rho 表取自参考。
+
+微基准：参考 18580 周期/置换 → 优化 1106 周期，**16.80×**（46 周期/轮）。差分 1026 例（1000 组随机 25 字状态、全零、25 个单比特状态）逐位一致。
+
+[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) 只把 `keccak_permute` 的函数体换成一次内核调用，吸收/squeeze/填充与全部调用方逐字保留；四个 SHAKE 参数共用同一份 `fips202.c`（md5 一致）。Lore-SM3 四个参数不含 `fips202.c`，不受影响。
+
+**注意**：hash-15 的 `pqf_f1600` 不能复用——Litchi/Laurus 的置换是自定义的 Keccak 变体（先 iota、chi 用代数范式、theta 带 `theta[5][5]` 旋转表），与标准 Keccak-f1600 不同，差分直接不一致。`_shared/keccak/perm4.S` 是标准 Keccak 但为 4 路并行，已实测 0.80–0.90×（K3 向量吞吐 1 op/cycle 抵不过标量 3.75 IPC），故此处走常量下标标量路线。
 
 ## 性能数据
 
@@ -38,14 +52,14 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| Lore-SHAKE-L1 | 1.02× | 15 |
-| Lore-SHAKE-L2 | 1.00× | 15 |
-| Lore-SHAKE-L3 | 1.00× | 15 |
-| Lore-SHAKE-L4 | 1.00× | 15 |
-| Lore-SM3-L1 | 2.03× | 15 |
-| Lore-SM3-L2 | 1.43× | 15 |
-| Lore-SM3-L3 | 1.35× | 15 |
-| Lore-SM3-L4 | 1.33× | 15 |
+| Lore-SHAKE-L1 | 2.86× | 90 |
+| Lore-SHAKE-L2 | 1.48× | 90 |
+| Lore-SHAKE-L3 | 1.46× | 90 |
+| Lore-SHAKE-L4 | 1.29× | 90 |
+| Lore-SM3-L1 | 2.03× | 90 |
+| Lore-SM3-L2 | 1.44× | 90 |
+| Lore-SM3-L3 | 1.35× | 90 |
+| Lore-SM3-L4 | 1.37× | 90 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 

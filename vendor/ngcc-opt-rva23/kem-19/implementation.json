@@ -25,26 +25,42 @@
     "Lore-SHAKE-L1": {
       "replace": {
         "/auxfunc.c": "auxfunc_Lore-SHAKE-L1_rvv.c",
-        "/drng.c": "drng_Lore-SHAKE-L1_rvv.c"
-      }
+        "/drng.c": "drng_Lore-SHAKE-L1_rvv.c",
+        "/fips202.c": "fips202_lore_shake.c"
+      },
+      "add": [
+        "keccak19.c"
+      ]
     },
     "Lore-SHAKE-L2": {
       "replace": {
         "/auxfunc.c": "auxfunc_Lore-SHAKE-L2_rvv.c",
-        "/drng.c": "drng_Lore-SHAKE-L2_rvv.c"
-      }
+        "/drng.c": "drng_Lore-SHAKE-L2_rvv.c",
+        "/fips202.c": "fips202_lore_shake.c"
+      },
+      "add": [
+        "keccak19.c"
+      ]
     },
     "Lore-SHAKE-L3": {
       "replace": {
         "/auxfunc.c": "auxfunc_Lore-SHAKE-L3_rvv.c",
-        "/drng.c": "drng_Lore-SHAKE-L3_rvv.c"
-      }
+        "/drng.c": "drng_Lore-SHAKE-L3_rvv.c",
+        "/fips202.c": "fips202_lore_shake.c"
+      },
+      "add": [
+        "keccak19.c"
+      ]
     },
     "Lore-SHAKE-L4": {
       "replace": {
         "/auxfunc.c": "auxfunc_Lore-SHAKE-L4_rvv.c",
-        "/drng.c": "drng_Lore-SHAKE-L4_rvv.c"
-      }
+        "/drng.c": "drng_Lore-SHAKE-L4_rvv.c",
+        "/fips202.c": "fips202_lore_shake.c"
+      },
+      "add": [
+        "keccak19.c"
+      ]
     },
     "Lore-SM3-L1": {
       "replace": {
