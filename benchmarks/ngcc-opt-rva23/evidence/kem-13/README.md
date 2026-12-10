@@ -4,10 +4,10 @@
 
 - **决定**：部分 PROMOTE（1/3 参数达标：DKEM-512 = 3.01× pass；DKEM-128 = 2.17×、DKEM-256 = 2.27× 如实记录 below_target，完整 KAT 通过）。
 - **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/kem-13/`）。
-- **实测平台**：SpacemiT K3（k3-p213），VLEN=256，cpu2 绑核 @2.2GHz，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集。
+- **实测平台**：SpacemiT K3，VLEN=256，cpu2 绑核 @2.2GHz，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集。
 - **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
 - **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，完整 KAT + 逐样本正确性 + 确定性公开输出校验。
-- **归档**：149 成员、0.57MB，sha256 见 `archive.json`；宿主机 `~/pqforge-evidence-cache/rva23/dkem-1/`，板卡 k3-p213 `~/pqf-rva23-archive/dkem-1/`。
+- **归档**：149 成员、0.57MB，sha256 见 `archive.json`；存放于工作区外缓存。
 
 ## 结果（端到端墙钟加速比，确认运行）
 

@@ -4,13 +4,13 @@
 
 - **Decision**: PROMOTE (9/15 parameter sets meet the threshold: AES×5 all target (zvkned hardware CTR, 8.255–13.117×), SM3 128/256/384/512 pass; SM3-192 = 2.494× and SHAKE×5 at 1.077–1.352× reported as measured, below_target).
 - **Backend**: `RVA23_Assembly` (overlay: `vendor/ngcc-opt-rva23/kem-35/`).
-- **Measured platform**: SpacemiT K3 (k3-p212), VLEN=256, pinned to cpu2 @2.2GHz, kernel 6.18.3, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset (lacking Zacas/Zabha/Zicclsm).
+- **Measured platform**: SpacemiT K3, VLEN=256, pinned to cpu2 @2.2GHz, kernel 6.18.3, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset (lacking Zacas/Zabha/Zicclsm).
 - **Baseline**: frozen K3 reference modules in `benchmarks/data/rva23/performance.json` (hashes checked individually).
 - **Confirmation run**: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, complete KATs for each parameter set + per-sample correctness + deterministic public-output checks; no other compute load on the board. AES×5 was reconfirmed after the hardware CTR upgrade (`plan-aeshw.json`); SHAKE×5 was reconfirmed after the word-store squeeze/absorb + RVV matrix upgrade (`plan-shake.json`); SM3 rows retain the full 15-parameter confirmation run (`plan.json`).
 - **Archives** (complete evidence bundles are cached outside the workspace; see `archive.json`):
-  - All 15 parameter sets: 365 members, 13.1MB, sha256 `56f88a5057aa207abb1091a290ce93a06b9f74a97ba7e7c2358713f1cfdd3799`; host `~/pqforge-evidence-cache/rva23/scloud-plus/`, board `~/pqf-rva23-archive/scloud-plus-final/` (AES rows superseded by the new archive).
-  - AES×5 hardware upgrade: 187 members, 4.5MB, sha256 `95d85c17422995609062ffcefe6efa52f3f377892f18ed87ba2ab312115cb600`; host `~/pqforge-evidence-cache/rva23/scloud-plus-aeshw1/`, board `~/pqf-rva23-archive/scloud-plus-aeshw1/`.
-  - SHAKE×5 word-store upgrade: members/hashes in the third entry of `archive.json`; host `~/pqforge-evidence-cache/rva23/scloud-plus-shake1/`, board `~/pqf-rva23-archive/scloud-plus-shake1/`.
+  - All 15 parameter sets: 365 members, 13.1MB, sha256 `56f88a5057aa207abb1091a290ce93a06b9f74a97ba7e7c2358713f1cfdd3799`; kept in the out-of-workspace cache (AES rows superseded by the new archive).
+  - AES×5 hardware upgrade: 187 members, 4.5MB, sha256 `95d85c17422995609062ffcefe6efa52f3f377892f18ed87ba2ab312115cb600`; kept in the out-of-workspace cache.
+  - SHAKE×5 word-store upgrade: members/hashes in the third entry of `archive.json`; kept in the out-of-workspace cache.
 
 ## Results (End-to-End Wall-Clock Speedup, Confirmation Run)
 

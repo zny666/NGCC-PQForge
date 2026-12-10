@@ -4,10 +4,10 @@
 
 - **决定**：部分 PROMOTE（2/5 参数达标：POLARLAC-512 = 2.766×、POLARLAC-512-Star = 2.627×，均 pass；POLARLAC-128 = 2.252×、POLARLAC-256 = 2.166×、POLARLAC-Light = 2.160× 如实记录 below_target）。
 - **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/kem-30/`）。
-- **实测平台**：SpacemiT K3（k3-p212），VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm）。
+- **实测平台**：SpacemiT K3，VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm）。
 - **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
 - **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，逐参数完整 KAT + 逐样本正确性 + 确定性公开输出校验；板上无其他计算负载。全部 5 参数统一确认（含 polar 译码内核的最终模块）。
-- **归档**：完整证据包 187 成员、1.04MB，sha256 见 `archive.json`；宿主机 `~/pqforge-evidence-cache/rva23/polarlac-2/`，板卡 k3-p212 `~/pqf-rva23-archive/polarlac-2/`。早期 2 参数确认包 `polarlac-1/` 保留于缓存（被本次统一运行取代）。
+- **归档**：完整证据包 187 成员、1.04MB，sha256 见 `archive.json`；存放于工作区外缓存。早期 2 参数确认包 `polarlac-1/` 保留于缓存（被本次统一运行取代）。
 
 ## 结果（端到端墙钟加速比，确认运行）
 

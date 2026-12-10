@@ -4,10 +4,10 @@
 
 - **Decision**: PROMOTE (3/3 parameter sets confirmed to meet the threshold; complete KATs passed).
 - **Backend**: `RVA23_Assembly` (overlay: `vendor/ngcc-opt-rva23/kem-01/`).
-- **Measured platform**: SpacemiT K3 (k3-p212), VLEN=256, pinned to cpu2 @2.2GHz, kernel 6.18.3, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset (lacking Zacas/Zabha/Zicclsm; kernels do not depend on them).
+- **Measured platform**: SpacemiT K3, VLEN=256, pinned to cpu2 @2.2GHz, kernel 6.18.3, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset (lacking Zacas/Zabha/Zicclsm; kernels do not depend on them).
 - **Baseline**: frozen K3 reference modules in `benchmarks/data/rva23/performance.json` (hashes checked individually).
 - **Confirmation run**: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, complete KATs for each parameter set + per-sample correctness + deterministic public-output checks. No other compute load on the board during the run.
-- **Archive**: complete evidence bundle `evidence.tar.gz` (152 members, 595KB, sha256 `1159d92d9efcd1091e416dc78b359805ff99f882a33204c108811e6c4f98285c`). Stored in a cache outside the workspace under the ≤100KB/algorithm policy: host `~/pqforge-evidence-cache/rva23/aigis-enc-plus/`, board k3-p212 `~/pqf-rva23-archive/aigis-enc-1/`.
+- **Archive**: complete evidence bundle `evidence.tar.gz` (152 members, 595KB, sha256 `1159d92d9efcd1091e416dc78b359805ff99f882a33204c108811e6c4f98285c`). Stored in a cache outside the workspace under the ≤100KB/algorithm policy: the out-of-workspace cache.
 
 ## Results (End-to-End Wall-Clock Speedup, 30×3 Samples, Confirmation Run)
 

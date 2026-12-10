@@ -25,7 +25,7 @@ aarch64 template: `vendor/ngcc-opt-aarch64/kem-01/` (ntt_exact.S 287KB generated
 
 1. **step≥16 stages (64/32/16)**: vectorize j within a block. Broadcast scalar zeta; products require 32-bit intermediates:
    - Plan A (SEW=32, 8 lanes): vsext.vf2 → vmul(zeta) → Montgomery using vmul(QINV)/vmul(q)/vsub/vsra16 → vnclip back to 16. Many instructions, but direct.
-   - Plan B (SEW=16 + widening): vwmul.vx(zeta) → 32-bit product (LMUL=2 register pair); t=vmul(product low 16 bits, QINV); vwmul(t,q); vwsub; vsra16; vnclip. The 5-instruction Montgomery reduction in the jdk-pqc Kyber stub (vmulh+vmul×2+vmulh+vsub, R=2^16) is useful.
+   - Plan B (SEW=16 + widening): vwmul.vx(zeta) → 32-bit product (LMUL=2 register pair); t=vmul(product low 16 bits, QINV); vwmul(t,q); vwsub; vsra16; vnclip. The 5-instruction Montgomery reduction in a Kyber stub (vmulh+vmul×2+vmulh+vsub, R=2^16) is useful.
    - Start with plan A as a correctness baseline, then switch to B based on microbenchmarks.
 2. **step=8/4/2 stages**: lane utilization drops; use vlseg2/segment loads or slide rearrangement for strided butterflies, or scalar small stages (the aarch64 template also treats the final stage specially). Generate per-stage unrolled code (Python generator, following sm3.S).
 3. **Final stage step=1**: vlseg2e16 even/odd deinterleaving → two-vector butterflies + Barrett (vmulh 20159 form) → vsseg2e16 stores.

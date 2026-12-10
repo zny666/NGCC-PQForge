@@ -8,7 +8,7 @@
 
 后端与接口统一为 `Reference_Implementation / reference`。CSV 保留均值、中位数、P95、样本标准差、最小值、最大值和样本数，耗时单位 µs；未测量及受限项的耗时为空。
 
-环境：SpacemiT K3 Pico ITX (k3-p212, k3-p213)/Linux-6.18.3-generic-riscv64-with-glibc2.43，1 线程执行、single CPU, verified before exec。实验参数单独标识。
+环境：SpacemiT K3 Pico ITX/Linux-6.18.3-generic-riscv64-with-glibc2.43，1 线程执行、single CPU, verified before exec。实验参数单独标识。
 
 CSV 的 cycles 按 µs × 假定 2.2 GHz × 1000 估算，并非硬件计数器实测。频率及依据见[配置](../../overview-frequencies.json)。
 

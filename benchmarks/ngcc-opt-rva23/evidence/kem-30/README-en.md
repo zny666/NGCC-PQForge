@@ -4,10 +4,10 @@
 
 - **Decision**: partial PROMOTE (2/5 parameter sets meet the threshold: POLARLAC-512 = 2.766×, POLARLAC-512-Star = 2.627×, both pass; POLARLAC-128 = 2.252×, POLARLAC-256 = 2.166×, POLARLAC-Light = 2.160× reported as measured, below_target).
 - **Backend**: `RVA23_Assembly` (overlay: `vendor/ngcc-opt-rva23/kem-30/`).
-- **Measured platform**: SpacemiT K3 (k3-p212), VLEN=256, pinned to cpu2 @2.2GHz, kernel 6.18.3, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset (lacking Zacas/Zabha/Zicclsm).
+- **Measured platform**: SpacemiT K3, VLEN=256, pinned to cpu2 @2.2GHz, kernel 6.18.3, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset (lacking Zacas/Zabha/Zicclsm).
 - **Baseline**: frozen K3 reference modules in `benchmarks/data/rva23/performance.json` (hashes checked individually).
 - **Confirmation run**: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, complete KATs for each parameter set + per-sample correctness + deterministic public-output checks; no other compute load on the board. All 5 parameter sets were jointly confirmed (including final modules with the polar-decoding kernel).
-- **Archive**: complete evidence bundle, 187 members, 1.04MB; sha256 in `archive.json`; host `~/pqforge-evidence-cache/rva23/polarlac-2/`, board k3-p212 `~/pqf-rva23-archive/polarlac-2/`. The earlier 2-parameter confirmation bundle `polarlac-1/` remains in the cache (superseded by this joint run).
+- **Archive**: complete evidence bundle, 187 members, 1.04MB; sha256 in `archive.json`; kept in the out-of-workspace cache. The earlier 2-parameter confirmation bundle `polarlac-1/` remains in the cache (superseded by this joint run).
 
 ## Results (End-to-End Wall-Clock Speedup, Confirmation Run)
 

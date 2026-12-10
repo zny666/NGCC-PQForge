@@ -3,28 +3,27 @@
 [中文](OPTIMIZATION-PLAN.md)
 
 Date: 2026-12-06. Code location: `vendor/ngcc-opt-rva23/<id>/`; evidence location: `benchmarks/ngcc-opt-rva23/`.
-The methodology follows this repository's optimization conventions (`docs/en/optimization.md`) and jdk-pqc RISC-V optimization experience (`~/jdk-pqc/results/deep-opt-20261204/优化方法与修复问题报告.md`).
+The methodology follows this repository's optimization conventions (`docs/en/optimization.md`).
 
 ## 0. Goals and Hard Constraints
 
-- **Target platform**: physical K3 board `k3-p212` (SSH alias, key authentication), 8 cores @2.2GHz, VLEN=256 (`csrr vlenb` measured on board =32), kernel 6.18.3, native Bianbu gcc 15.2.0. The repository prohibits cross-compilation of reference/asm modules (CMakeLists.txt:122); **all official builds run natively on K3**.
+- **Target platform**: physical SpacemiT K3 board, 8 cores @2.2GHz, VLEN=256 (`csrr vlenb` measured on board =32), kernel 6.18.3, native Bianbu gcc 15.2.0. The repository prohibits cross-compilation of reference/asm modules (CMakeLists.txt:122); **all official builds run natively on K3**.
 - **Actual ISA** (measured from on-board /proc/cpuinfo): rv64gcv + zba/zbb/zbc/zbs + zvbb/zvbc/zvkb/zvkg/zvkned/zvknha/zvknhb/zvksed/zvksh/zvkt/zvfh and others. **No Zacas/Zabha** → not full RVA23U64. Constraints:
-  1. Optimized kernels must not depend on Zacas/Zabha (jdk-pqc lesson: amocas implied by `-mcpu` once caused a K3 startup segmentation fault).
+  1. Optimized kernels must not depend on Zacas/Zabha (amocas implied by `-mcpu` once caused a K3 startup segmentation fault).
   2. Measurement evidence must record the actual ISA string + deviations from RVA23U64, without claiming the full profile (see Phase 0.4 gate adaptation).
 - **K3-specific advantages** (correcting earlier understanding): `zvbc` (GF(2) carryless multiplication vclmul), `zvksed` (SM4), `zvknha/zvknhb` (SHA-256/512), `zvkned` (AES), `zvbb` (vrol/vror/vwsll/vbrev). Multivariate/code-based/SM4/AES/Keccak candidates all offer instruction-level opportunities.
 - **Acceptance criteria** (same as aarch64): identical parameters, interfaces, and deterministic inputs; end-to-end acceleration **≥2.5× passes, 3.5× expected**; KAT passes for all parameters + byte-level differential tests for all APIs + integer oracles; archive negative results as measured, without cherry-picking.
 
-## 1. Environment Facts (Verified)
+## 1. Build and Measurement Prerequisites
 
 | Item | Status |
 |---|---|
-| k3-p212 | Idle (load 2.0 comes from kernel vq threads in D state, not user workload); cpu2 `userspace` fixed frequency confirmed at 2.2GHz; 31G disk space remaining |
-| k3-p213 / 214 | 213 has workload; 214 Jenkins Spark fully loaded (load 27) → **use only 212**, recheck before every measurement |
+| Measurement machine | A single K3 board, exclusive during measurement; confirm no other high-load processes before measuring, pin cores and fix the frequency |
 | On-board compiler | gcc 15.2.0; compilation succeeds with `-march=rv64gcv_zvbb_zvbc_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvfh` |
-| On-board cmake | **Missing** → `python3 -m pip install --user cmake` (Python 3.14 + pip 25.1 available); asm overlays themselves use make/link_rules.mk |
-| Local cross GCC | `~/riscv_toolchain/toolchain/bin/riscv64-unknown-linux-gnu-gcc` (Xuantie 14.1.1), only for quick compilation smoke tests, not official artifacts |
-| Local QEMU | `~/riscv_toolchain/qemu/bin/qemu-riscv64` (Xuantie 8.2.94, zhijiang CPU); user mode requires `-r 6.8.5` (host kernel 5.4 hwprobe disables ext_v); used for cross-validation across VLEN 128/256/512/1024 correctness matrices. **zhijiang zvk* coverage remains to be verified**; K3 is authoritative for kernels using missing extensions |
-| Repository synchronization | rsync the worktree to the board (e.g. `~/zny-test/NGCC-PQForge/`); generate source hashes required for build receipts on board |
+| On-board cmake | The distribution image may not ship it → `python3 -m pip install --user cmake`; asm overlays themselves use make/link_rules.mk, only ctest needs cmake |
+| Cross-compilation | The repository forbids cross-compiling reference/asm modules (CMakeLists.txt:122); a cross toolchain may be used for quick smoke tests only, never for official artifacts |
+| QEMU cross-validation | Optional, for VLEN 128/256/512/1024 correctness matrices; verify the emulator's zvk* coverage first, and treat K3 measurement as authoritative for kernels using extensions it lacks |
+| Build receipts | Source hashes and compile commands are generated on the board and archived with the build artifacts |
 
 ## 2. Phase 0: Infrastructure Wiring (Before Any Candidate Optimization)
 
@@ -72,7 +71,7 @@ Current state: CMake already points riscv64 `PQFORGE_OPT_SOURCE` to this directo
 ## 4. Standard Per-Candidate Workflow (7 Steps, Publish Adopted Sources and Compact Evidence)
 
 1. **Baseline profiling**: native K3 reference build; use perf record (when permitted) or timing decomposition to locate hotspots; retain a baseline with `performance.py baseline --id <id> --parameter <p> --samples 30`.
-2. **Kernel design**: compare aarch64 asm templates + jdk-pqc RVV experience (5-instruction Montgomery reduction, per-stage generated "contiguous vs gather" decisions, byte planes avoiding unaligned accesses, explicitly independent temporaries for register aliases). Prefer VLEN-independent code (driven by vsetvli); declare mandatory VLEN=256 assumptions explicitly in implementation.json/README. **No Zacas/Zabha dependency**.
+2. **Kernel design**: compare aarch64 asm templates + RVV experience (5-instruction Montgomery reduction, per-stage generated "contiguous vs gather" decisions, byte planes avoiding unaligned accesses, explicitly independent temporaries for register aliases). Prefer VLEN-independent code (driven by vsetvli); declare mandatory VLEN=256 assumptions explicitly in implementation.json/README. **No Zacas/Zabha dependency**.
 3. **Overlay implementation**: `vendor/ngcc-opt-rva23/<id>/{implementation.json, asm/*.S, glue/*.c}`, preserving NGCC interfaces and parameter-specific replace mappings through overrides.
 4. **Build**: native K3 `rva23_optimization.py build` → build receipt (SHA-256 of all inputs, compilation commands, source snapshot, host information).
 5. **Correctness** (all checks must pass):

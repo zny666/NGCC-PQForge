@@ -4,10 +4,10 @@
 
 - **决定**：PROMOTE（3/3 参数达标确认，完整 KAT 通过）。
 - **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/kem-01/`）。
-- **实测平台**：SpacemiT K3（k3-p212），VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm；内核不依赖）。
+- **实测平台**：SpacemiT K3，VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm；内核不依赖）。
 - **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
 - **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，逐参数完整 KAT + 逐样本正确性 + 确定性公开输出校验。运行期间板上无其他计算负载。
-- **归档**：完整证据包 `evidence.tar.gz`（152 成员，595KB，sha256 `1159d92d9efcd1091e416dc78b359805ff99f882a33204c108811e6c4f98285c`）。按 ≤100KB/算法政策存放工作区外缓存：宿主机 `~/pqforge-evidence-cache/rva23/aigis-enc-plus/`，板卡 k3-p212 `~/pqf-rva23-archive/aigis-enc-1/`。
+- **归档**：完整证据包 `evidence.tar.gz`（152 成员，595KB，sha256 `1159d92d9efcd1091e416dc78b359805ff99f882a33204c108811e6c4f98285c`）。按 ≤100KB/算法政策存放工作区外缓存：存放于工作区外缓存。
 
 ## 结果（端到端墙钟加速比，30×3 样本，确认运行）
 

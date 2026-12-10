@@ -4,10 +4,10 @@
 
 - **决定**：PROMOTE（3/3 参数 target：CMultiURAG-128 = 38.6×、CMultiURAG-256 = 55.7×、CMultiURAG-512 = 21.1×，完整 KAT 通过）。
 - **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/kem-10/`）。
-- **实测平台**：SpacemiT K3（k3-p212），VLEN=256，cpu2 绑核 @2.2GHz，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集。
+- **实测平台**：SpacemiT K3，VLEN=256，cpu2 绑核 @2.2GHz，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集。
 - **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
 - **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，完整 KAT + 逐样本正确性 + 确定性公开输出校验。
-- **归档**：145 成员、2.2MB，sha256 见 `archive.json`；宿主机 `~/pqforge-evidence-cache/rva23/urag-1/`，板卡 k3-p212 `~/pqf-rva23-archive/urag-1/`。
+- **归档**：145 成员、2.2MB，sha256 见 `archive.json`；存放于工作区外缓存。
 
 ## 结果（端到端墙钟加速比，确认运行）
 

@@ -8,7 +8,7 @@
 
 Backend and API are consistently `Reference_Implementation / reference`. The CSV retains mean, median, P95, sample standard deviation, minimum, maximum, and sample counts, in µs. Unmeasured and restricted entries have blank timings.
 
-Environment: SpacemiT K3 Pico ITX (k3-p212, k3-p213)/Linux-6.18.3-generic-riscv64-with-glibc2.43, 1 worker threads, single CPU, verified before exec. Experimental parameters are marked separately.
+Environment: SpacemiT K3 Pico ITX/Linux-6.18.3-generic-riscv64-with-glibc2.43, 1 worker threads, single CPU, verified before exec. Experimental parameters are marked separately.
 
 CSV cycles are estimated as µs × an assumed 2.2 GHz × 1000, rather than measured with hardware counters. See the [configuration](../../overview-frequencies.json) for the frequency basis.
 

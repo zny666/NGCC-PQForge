@@ -4,7 +4,7 @@
 
 ## Measurement platform
 
-- 2× SpacemiT K3 Pico ITX (SSH: k3-p212, k3-p213), 8 cores @2.2GHz, `userspace` governor. Measurements are strictly pinned with `--cpu 2`, with affinity verified before execution and `scaling_cur_freq=2200000` checked before measurement.
+- 2× SpacemiT K3 Pico ITX , 8 cores @2.2GHz, `userspace` governor. Measurements are strictly pinned with `--cpu 2`, with affinity verified before execution and `scaling_cur_freq=2200000` checked before measurement.
 - VLEN=256 (on-board `csrr vlenb` measurement =32); kernel 6.18.3; native Bianbu gcc 15.2.0. Reference modules use `-O2` and default `-march=rv64gc` (no RVV auto-vectorization; purely scalar baseline).
 - See `evidence.environment` in `performance.json` for the actual ISA string and RVA23U64 deviations (`isa_profile: RVA23U64-subset`, missing Zacas/Zabha/Zicclsm; reference kernels do not depend on the missing extensions).
 - Timer: `CLOCK_MONOTONIC_RAW`, resolution 1 ns.
@@ -39,4 +39,4 @@
 - Repeated measurements for some parameters reuse fixed input cases and are not independent random inputs.
 - Very short operations may measure 0 ns; such values are retained as recorded and marked as timer-resolution limited (K3 resolution is 1 ns; this was not observed).
 - Both boards have the same model and configuration but are physically distinct. Comparisons across candidates measured on different boards may reflect individual board differences. See the corresponding algorithm evidence for the conditions of scalar/optimized controls.
-- Build receipts (input hashes, compilation commands, host): `receipts/k3-p21{2,3}-build.json`; module manifests: `receipts/k3-p21{2,3}-modules.json`. See `collection_origins_sha256` in `merge-report.json` for hashes of per-candidate collection directories. Complete process logs remain in caches outside the workspace (/tmp/k3-results).
+- Build receipts (input hashes, compilation commands, host): `receipts/k3-p21{2,3}-build.json`; module manifests: `receipts/k3-p21{2,3}-modules.json`. See `collection_origins_sha256` in `merge-report.json` for hashes of per-candidate collection directories. Complete process logs remain in caches outside the workspace .

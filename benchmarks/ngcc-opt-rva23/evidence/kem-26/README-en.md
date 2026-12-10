@@ -4,10 +4,10 @@
 
 - **Decision**: PROMOTE (4/4 parameter sets target: HQC-128 = 22.0×, HQC-256 = 30.2×, HQC-384 = 44.2×, HQC-512 = 58.8×; complete KATs passed).
 - **Backend**: `RVA23_Assembly` (overlay: `vendor/ngcc-opt-rva23/kem-26/`).
-- **Measured platform**: SpacemiT K3 (k3-p213), VLEN=256, pinned to cpu2 @2.2GHz, kernel 6.18.3, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset (lacking Zacas/Zabha/Zicclsm).
+- **Measured platform**: SpacemiT K3, VLEN=256, pinned to cpu2 @2.2GHz, kernel 6.18.3, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset (lacking Zacas/Zabha/Zicclsm).
 - **Baseline**: frozen K3 reference modules in `benchmarks/data/rva23/performance.json` (hashes checked individually).
 - **Confirmation run**: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, complete KATs for each parameter set + per-sample correctness + deterministic public-output checks; no other compute load on the board.
-- **Archive**: complete evidence bundle, 163 members, 2.1MB; sha256 in `archive.json`; host `~/pqforge-evidence-cache/rva23/hqc-1/`, board k3-p213 `~/pqf-rva23-archive/hqc-1/`.
+- **Archive**: complete evidence bundle, 163 members, 2.1MB; sha256 in `archive.json`; kept in the out-of-workspace cache.
 
 ## Results (End-to-End Wall-Clock Speedup, Confirmation Run)
 

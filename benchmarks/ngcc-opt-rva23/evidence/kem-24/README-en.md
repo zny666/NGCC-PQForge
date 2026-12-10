@@ -4,10 +4,10 @@
 
 - **Decision**: PROMOTE (3/3 parameter sets target: scabbard128 = 3.30×, scabbard256 = 5.02×, scabbard512 = 8.45×; complete KATs passed).
 - **Backend**: `RVA23_Assembly` (overlay: `vendor/ngcc-opt-rva23/kem-24/`).
-- **Measured platform**: SpacemiT K3 (k3-p212), VLEN=256, pinned to cpu2 @2.2GHz, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset.
+- **Measured platform**: SpacemiT K3, VLEN=256, pinned to cpu2 @2.2GHz, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset.
 - **Baseline**: frozen K3 reference modules in `benchmarks/data/rva23/performance.json` (hashes checked individually).
 - **Confirmation run**: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, complete KATs + per-sample correctness + deterministic public-output checks.
-- **Archive**: 150 members, 0.5MB; sha256 in `archive.json`; host `~/pqforge-evidence-cache/rva23/scabbard-1/`, board k3-p212 `~/pqf-rva23-archive/scabbard-1/`.
+- **Archive**: 150 members, 0.5MB; sha256 in `archive.json`; kept in the out-of-workspace cache.
 
 ## Results (End-to-End Wall-Clock Speedup, Confirmation Run)
 

@@ -4,10 +4,10 @@
 
 - **Decision**: PROMOTE (1/4 parameter sets meets the threshold: TRIKE-5 = 2.93× pass; TRIKE-2/7/9 = 1.58/1.33/1.94× below_target, reported as measured; complete KATs passed).
 - **Backend**: `RVA23_Assembly` (overlay: `vendor/ngcc-opt-rva23/kem-36/`).
-- **Measured platform**: SpacemiT K3 (k3-p212), VLEN=256, pinned to cpu2 @2.2GHz, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset.
+- **Measured platform**: SpacemiT K3, VLEN=256, pinned to cpu2 @2.2GHz, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset.
 - **Baseline**: frozen K3 reference modules in `benchmarks/data/rva23/performance.json` (hashes checked individually).
 - **Confirmation run**: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, complete KATs + per-sample correctness + deterministic public-output checks.
-- **Archive**: 168 members, 2.0MB; sha256 in `archive.json`; host `~/pqforge-evidence-cache/rva23/trike-1/`, board k3-p212 `~/pqf-rva23-archive/trike-1/`.
+- **Archive**: 168 members, 2.0MB; sha256 in `archive.json`; kept in the out-of-workspace cache.
 
 ## Results (End-to-End Wall-Clock Speedup, Confirmation Run)
 

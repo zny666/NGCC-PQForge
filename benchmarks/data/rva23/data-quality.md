@@ -4,7 +4,7 @@
 
 ## 测量平台
 
-- 2× SpacemiT K3 Pico ITX（SSH：k3-p212、k3-p213），8 核 @2.2GHz，`userspace` 调频器，测量严格绑核 `--cpu 2`（执行前核验亲和性），测前核验 `scaling_cur_freq=2200000`。
+- 2× SpacemiT K3 Pico ITX，8 核 @2.2GHz，`userspace` 调频器，测量严格绑核 `--cpu 2`（执行前核验亲和性），测前核验 `scaling_cur_freq=2200000`。
 - VLEN=256（板上 `csrr vlenb` 实测 =32）；kernel 6.18.3；原生 Bianbu gcc 15.2.0；参考模块以 `-O2` 默认 `-march=rv64gc` 构建（无 RVV 自动向量化，纯标量基线）。
 - 实际 ISA 字符串与 RVA23U64 差异见 `performance.json` 的 `evidence.environment`（`isa_profile: RVA23U64-subset`，缺 Zacas/Zabha/Zicclsm；参考内核不依赖缺失扩展）。
 - 计时器 `CLOCK_MONOTONIC_RAW`，分辨率 1 ns。
@@ -39,4 +39,4 @@
 - 部分参数的多次测量重复固定输入案例，不等同于独立随机输入。
 - 极短操作可能测得 0 ns，按实际记录保留并标记计时分辨率受限（K3 分辨率 1 ns，未观察到）。
 - 两板为同型号同配置，但非同一物理板；跨板候选间对比存在个体差异。算法内 scalar/优化对照的测量条件见对应 evidence。
-- 构建收据（输入哈希、编译命令、host）：`receipts/k3-p21{2,3}-build.json`、模块清单 `receipts/k3-p21{2,3}-modules.json`；逐候选采集目录哈希见 `merge-report.json` 的 `collection_origins_sha256`。完整过程日志留在工作区外缓存（/tmp/k3-results）。
+- 构建收据（输入哈希、编译命令、host）：`receipts/k3-p21{2,3}-build.json`、模块清单 `receipts/k3-p21{2,3}-modules.json`；逐候选采集目录哈希见 `merge-report.json` 的 `collection_origins_sha256`。完整过程日志留在工作区外缓存。

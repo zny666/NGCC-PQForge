@@ -4,10 +4,10 @@
 
 - **决定**：PROMOTE（4/4 参数达标：bag_piglet_128 = 2.81×、256 = 3.29×、384 = 3.24× pass，512 = 4.05× target，完整 KAT 通过）。
 - **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/kem-04/`）。
-- **实测平台**：SpacemiT K3（k3-p212），VLEN=256，cpu2 绑核 @2.2GHz，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集。
+- **实测平台**：SpacemiT K3，VLEN=256，cpu2 绑核 @2.2GHz，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集。
 - **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
 - **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，完整 KAT + 逐样本正确性 + 确定性公开输出校验。
-- **归档**：166 成员、0.9MB，sha256 见 `archive.json`；宿主机 `~/pqforge-evidence-cache/rva23/bag-2/`，板卡 k3-p212 `~/pqf-rva23-archive/bag-2/`。
+- **归档**：166 成员、0.9MB，sha256 见 `archive.json`；存放于工作区外缓存。
 
 ## 结果（端到端墙钟加速比，确认运行）
 

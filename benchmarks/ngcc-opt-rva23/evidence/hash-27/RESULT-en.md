@@ -4,10 +4,10 @@
 
 - **Decision**: PROMOTE (3/3 parameter sets pass: Vedak-512 = 2.91×, Vedak-768 = 2.95×, Vedak-1024 = 2.89×; complete KATs passed).
 - **Backend**: `RVA23_Assembly` (overlay: `vendor/ngcc-opt-rva23/hash-27/`).
-- **Measured platform**: SpacemiT K3 (k3-p213), VLEN=256, pinned to cpu2 @2.2GHz, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset.
+- **Measured platform**: SpacemiT K3, VLEN=256, pinned to cpu2 @2.2GHz, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset.
 - **Baseline**: frozen K3 reference modules in `benchmarks/data/rva23/performance.json` (hashes checked individually).
 - **Confirmation run**: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, complete KATs + per-sample correctness + deterministic public-output checks (clean rerun, no concurrent contention).
-- **Archive**: 147 members, 5.3MB; sha256 in `archive.json`; host `~/pqforge-evidence-cache/rva23/vedak-1/`, board k3-p213 `~/pqf-rva23-archive/vedak-1/`.
+- **Archive**: 147 members, 5.3MB; sha256 in `archive.json`; kept in the out-of-workspace cache.
 
 ## Results (End-to-End Wall-Clock Speedup, Confirmation Run)
 

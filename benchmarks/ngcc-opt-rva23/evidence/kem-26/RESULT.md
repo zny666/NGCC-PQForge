@@ -4,10 +4,10 @@
 
 - **决定**：PROMOTE（4/4 参数 target：HQC-128 = 22.0×、HQC-256 = 30.2×、HQC-384 = 44.2×、HQC-512 = 58.8×，完整 KAT 通过）。
 - **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/kem-26/`）。
-- **实测平台**：SpacemiT K3（k3-p213），VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm）。
+- **实测平台**：SpacemiT K3，VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm）。
 - **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
 - **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，逐参数完整 KAT + 逐样本正确性 + 确定性公开输出校验；板上无其他计算负载。
-- **归档**：完整证据包 163 成员、2.1MB，sha256 见 `archive.json`；宿主机 `~/pqforge-evidence-cache/rva23/hqc-1/`，板卡 k3-p213 `~/pqf-rva23-archive/hqc-1/`。
+- **归档**：完整证据包 163 成员、2.1MB，sha256 见 `archive.json`；存放于工作区外缓存。
 
 ## 结果（端到端墙钟加速比，确认运行）
 

@@ -4,10 +4,10 @@
 
 - **决定**：PROMOTE（3/3 参数 target：QSH-512 = 5.92×、QSH-768 = 6.38×、QSH-1024 = 6.23×，完整 KAT 通过）。三步优化：w=32 路径改 e32 + zvbb `vror.vi`（2.12→2.67×）；apply_plane 由 vrgather m8 改字面下标全展开（2.67→4.1×）；再改**不相交循环原位搬移**（4.1→6×）。
 - **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/hash-24/`）。
-- **实测平台**：SpacemiT K3（k3-p213），VLEN=256，cpu2 绑核 @2.2GHz，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集。
+- **实测平台**：SpacemiT K3，VLEN=256，cpu2 绑核 @2.2GHz，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集。
 - **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
 - **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，完整 KAT + 逐样本正确性 + 确定性公开输出校验。
-- **归档**：147 成员、5.3MB，sha256 见 `archive.json`；宿主机 `~/pqforge-evidence-cache/rva23/qsh-1/`，板卡 k3-p213 `~/pqf-rva23-archive/qsh-1/`。
+- **归档**：147 成员、5.3MB，sha256 见 `archive.json`；存放于工作区外缓存。
 
 ## 结果（端到端墙钟加速比，确认运行）
 

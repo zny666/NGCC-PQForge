@@ -3,33 +3,31 @@
 [English](OPTIMIZATION-PLAN-en.md)
 
 日期：2026-12-06。代码落点 `vendor/ngcc-opt-rva23/<id>/`，证据落点 `benchmarks/ngcc-opt-rva23/`。
-方法论沿用本仓库优化约定（`docs/zh/optimization.md`）与 jdk-pqc RISC-V 优化经验
-（`~/jdk-pqc/results/deep-opt-20261204/优化方法与修复问题报告.md`）。
+方法论沿用本仓库优化约定（`docs/zh/optimization.md`）。
 
 ## 0. 目标与硬性约束
 
-- **目标平台**：K3 真机 `k3-p212`（SSH 别名，密钥认证），8 核 @2.2GHz，VLEN=256（板上 `csrr vlenb` 实测 =32），
+- **目标平台**：SpacemiT K3 真机，8 核 @2.2GHz，VLEN=256（板上 `csrr vlenb` 实测 =32），
   kernel 6.18.3，原生 Bianbu gcc 15.2.0。仓库禁止 reference/asm 模块交叉编译（CMakeLists.txt:122），**正式构建全部在 K3 原生进行**。
 - **实际 ISA**（板上 /proc/cpuinfo 实测）：rv64gcv + zba/zbb/zbc/zbs + zvbb/zvbc/zvkb/zvkg/zvkned/zvknha/zvknhb/zvksed/zvksh/zvkt/zvfh 等。
   **无 Zacas/Zabha** → 非完整 RVA23U64。约束：
-  1. 优化内核不得依赖 Zacas/Zabha（jdk-pqc 教训：`-mcpu` 隐含 amocas 曾致 K3 启动段错误）；
+  1. 优化内核不得依赖 Zacas/Zabha（`-mcpu` 隐含 amocas 曾致 K3 启动段错误）；
   2. 测量证据如实记录实际 ISA 字符串 + 与 RVA23U64 的差异清单，不冒充完整 profile（见 Phase 0.4 门槛适配）。
 - **K3 独有优势**（相对旧认知修正）：有 `zvbc`（GF(2) 无进位乘 vclmul）、`zvksed`（SM4）、`zvknha/zvknhb`（SHA-256/512）、`zvkned`（AES）、`zvbb`（vrol/vror/vwsll/vbrev）。
   多变量/码基/SM4/AES/Keccak 类候选均有指令级命中点。
 - **验收口径**（沿用 aarch64）：同参数、同接口、同确定性输入；端到端加速 **≥2.5× 及格、3.5× 期望**；
   KAT 全参数通过 + 全 API 字节级差分 + 整数 oracle；负结果如实归档，不 cherry-pick。
 
-## 1. 环境事实（已核验）
+## 1. 构建与测量前提
 
 | 项 | 状态 |
 |---|---|
-| k3-p212 | 空闲（load 2.0 来自内核 vq D 态线程，非用户负载）；cpu2 `userspace` 定频 2.2GHz 已确认；磁盘余 31G |
-| k3-p213 / 214 | 213 有负载；214 Jenkins Spark 满载（load 27）→ **只用 212**，每次测量前复查 |
+| 测量机 | 单台 K3，测量期间独占；测量前确认无其他高负载进程，绑核并固定频率 |
 | 板上编译器 | gcc 15.2.0，`-march=rv64gcv_zvbb_zvbc_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvfh` 编译通过 |
-| 板上 cmake | **缺失** → `python3 -m pip install --user cmake`（Python 3.14 + pip 25.1 可用）；asm overlay 本身走 make/link_rules.mk |
-| 本地交叉 GCC | `~/riscv_toolchain/toolchain/bin/riscv64-unknown-linux-gnu-gcc`（Xuantie 14.1.1），仅用于快速编译冒烟，不出正式产物 |
-| 本地 QEMU | `~/riscv_toolchain/qemu/bin/qemu-riscv64`（玄铁 8.2.94，zhijiang CPU），user-mode 必须 `-r 6.8.5`（host kernel 5.4 hwprobe 禁用 ext_v）；用于 VLEN 128/256/512/1024 正确性矩阵交叉验证。**zhijiang 的 zvk* 覆盖待验证**，缺项时该内核以 K3 为准 |
-| 仓库同步 | rsync 工作树到板上（如 `~/zny-test/NGCC-PQForge/`），构建收据所需源哈希在板上生成 |
+| 板上 cmake | 发行版镜像可能不带 → `python3 -m pip install --user cmake`；asm overlay 本身走 make/link_rules.mk，只有 ctest 需要 cmake |
+| 交叉编译 | 仓库禁止 reference/asm 交叉编译（CMakeLists.txt:122）；交叉工具链只可用于快速冒烟，不出正式产物 |
+| QEMU 交叉验证 | 可选，用于 VLEN 128/256/512/1024 正确性矩阵；模拟器的 zvk* 覆盖须先验证，缺项时该内核以 K3 实测为准 |
+| 构建收据 | 源哈希与编译命令在板上生成，随构建产物归档 |
 
 ## 2. Phase 0：基础设施接线（先于任何候选优化）
 
@@ -80,7 +78,7 @@
 ## 4. 单候选标准工作流（7 步，提交采用源码与精简证据）
 
 1. **基线画像**：K3 原生 reference 构建；perf record（权限允许时）或计时分解定位热点；`performance.py baseline --id <id> --parameter <p> --samples 30` 留基线。
-2. **内核设计**：对照 aarch64 asm 模板 + jdk-pqc RVV 经验（Montgomery 5 指令归约、逐层"连续 vs gather"生成期决策、字节平面避免非对齐访存、寄存器别名显式独立 tmp）。
+2. **内核设计**：对照 aarch64 asm 模板 + RVV 经验（Montgomery 5 指令归约、逐层"连续 vs gather"生成期决策、字节平面避免非对齐访存、寄存器别名显式独立 tmp）。
    尽量写 VLEN 无关代码（vsetvli 驱动）；必须假设 VLEN=256 处在 implementation.json/README 显式声明。**不依赖 Zacas/Zabha**。
 3. **overlay 实现**：`vendor/ngcc-opt-rva23/<id>/{implementation.json, asm/*.S, glue/*.c}`，NGCC 原接口不变，replace 映射按参数 overrides。
 4. **构建**：K3 原生 `rva23_optimization.py build` → build receipt（全部输入 SHA-256、编译命令、源码快照、host 信息）。

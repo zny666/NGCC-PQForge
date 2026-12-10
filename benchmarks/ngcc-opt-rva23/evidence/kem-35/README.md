@@ -4,13 +4,13 @@
 
 - **决定**：PROMOTE（9/15 参数达标：AES×5 全部 target（zvkned 硬件 CTR，8.255–13.117×），SM3 128/256/384/512 pass；SM3-192 = 2.494× 与 SHAKE×5 1.077–1.352× 如实记录 below_target）。
 - **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/kem-35/`）。
-- **实测平台**：SpacemiT K3（k3-p212），VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm）。
+- **实测平台**：SpacemiT K3，VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm）。
 - **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
 - **确认运行**：`--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，逐参数完整 KAT + 逐样本正确性 + 确定性公开输出校验；板上无其他计算负载。AES×5 于硬件 CTR 升级后重新确认（`plan-aeshw.json`）；SHAKE×5 于字存储 squeeze/absorb + RVV 矩阵升级后重新确认（`plan-shake.json`）；SM3 行沿用全 15 参数确认运行（`plan.json`）。
 - **归档**（完整证据包存工作区外缓存，见 `archive.json`）：
-  - 全 15 参数：365 成员、13.1MB，sha256 `56f88a5057aa207abb1091a290ce93a06b9f74a97ba7e7c2358713f1cfdd3799`；宿主机 `~/pqforge-evidence-cache/rva23/scloud-plus/`，板卡 `~/pqf-rva23-archive/scloud-plus-final/`（AES 行已被新归档取代）。
-  - AES×5 硬件升级：187 成员、4.5MB，sha256 `95d85c17422995609062ffcefe6efa52f3f377892f18ed87ba2ab312115cb600`；宿主机 `~/pqforge-evidence-cache/rva23/scloud-plus-aeshw1/`，板卡 `~/pqf-rva23-archive/scloud-plus-aeshw1/`。
-  - SHAKE×5 字存储升级：成员/哈希见 `archive.json` 第三项；宿主机 `~/pqforge-evidence-cache/rva23/scloud-plus-shake1/`，板卡 `~/pqf-rva23-archive/scloud-plus-shake1/`。
+  - 全 15 参数：365 成员、13.1MB，sha256 `56f88a5057aa207abb1091a290ce93a06b9f74a97ba7e7c2358713f1cfdd3799`；存放于工作区外缓存（AES 行已被新归档取代）。
+  - AES×5 硬件升级：187 成员、4.5MB，sha256 `95d85c17422995609062ffcefe6efa52f3f377892f18ed87ba2ab312115cb600`；存放于工作区外缓存。
+  - SHAKE×5 字存储升级：成员/哈希见 `archive.json` 第三项；存放于工作区外缓存。
 
 ## 结果（端到端墙钟加速比，确认运行）
 
