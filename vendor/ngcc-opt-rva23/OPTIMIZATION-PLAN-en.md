@@ -219,3 +219,39 @@ macOS (M4 Pro, Apple allocator); RVA23 will be Linux/glibc on K3. Heap, stack an
 RSS semantics differ across OS and allocator, so **the two platforms' memory
 figures must not be presented as directly comparable**. Both READMEs and
 `environment.json` must state the platform and allocator basis.
+
+### 9.1 Parallel collection plan (verified against the board)
+
+All three metrics are **process-private** - heap uses a per-process mmap'd malloc
+record table, stack uses a private `mmap`'d 128 MiB stack, RSS reads
+`getrusage(RUSAGE_SELF)` - so parallel processes **do not corrupt each other's
+values**, and memory collection does not need timing accuracy. Four processes
+pinned to separate cores is viable.
+
+Measured on k3-p212:
+
+- **No NUMA** (single socket). The real topology trap is **heterogeneous
+  clusters**: `cpu0-7 = X100 @2.2GHz`, `cpu8-15 = A100 @1.8GHz`. **Never mix
+  clusters.**
+- **`vq0` runs on cpu6 and `vq1` on cpu7** (the two D-state kernel threads);
+  cpu7 carries ~939M interrupts versus ~255-380M on cpu0-6.
+- So **do not use cpu6/cpu7**, and avoid cpu1 (lgx). Recommended: **2/3/4/5**, or
+  **0/3/4/5** if cpu2 must stay free for timing.
+
+Required safeguards:
+
+- `memory.py`'s `timeout_plan` budgets from the timing CSVs; 4-way bandwidth
+  contention lengthens wall time and **marking a completable config as `timeout`
+  is data loss**. Inflate timeout budgets by at least the parallelism factor
+  (prefer more), or judge against CPU time.
+- Record parallelism and core assignment in `environment.json` for auditability.
+- Stack mode paints ~128 MiB per process (4 concurrent ~512 MiB resident; the
+  board has ~29 GB available) and is the dominant bandwidth consumer -
+  **stack mode can run at lower parallelism than heap/RSS mode**.
+- **Never overlap with timing runs**: bandwidth contention invalidates cpu2
+  timing even though the timing process is pinned. Schedule separately.
+- Keep `worker_threads` at 1: glibc per-thread arenas would change heap metrics.
+
+Additional macOS-only API to port: `runner.c` uses
+`pthread_get_stackaddr_np` / `pthread_get_stacksize_np`, which do not exist on
+Linux; use `pthread_getattr_np` + `pthread_attr_getstack`.
