@@ -179,3 +179,43 @@ different algorithms from the covered sm4th); kem-12 CTL-257-512 / CTL-769-1024
 ### Measured and excluded
 
 kem-14 DTRU-Prime: 0.996x, no gain.
+
+## 9. TODO: port memory/size collection to RVA23
+
+The aarch64 side now measures heap workspace, live heap, stack watermark, RSS and
+output sizes (`benchmarks/ngcc/memory/aarch64/`,
+`benchmarks/ngcc-opt-aarch64/memory/`, a 589-row combined table). **RVA23 has no
+equivalent data yet**; the capability needs porting.
+
+Blockers found by inspection:
+
+- `tools/memory.py` is **macOS ARM64 only**: around line 416 it hard-guards
+  `platform.system() != "Darwin" or platform.machine() not in ("arm64","aarch64")`,
+  builds probes with `clang -dynamiclib`, and around line 163 globs
+  `vendor/ngcc-opt-aarch64/*/implementation.json`.
+- `tools/memory/heap_darwin.c` (129 lines) uses macOS malloc introspection ->
+  needs a Linux/glibc equivalent (`mallinfo2` / `malloc_info`) for heap workspace
+  and live heap.
+- `tools/memory/stack_arm64.S` (18 lines) is an ARM64 stack-watermark probe ->
+  needs a RISC-V version.
+- `tools/memory/rss_calibration.c` (18 lines) uses `getrusage` and is portable,
+  but **`ru_maxrss` is bytes on macOS and KB on Linux**; units must be explicit.
+- `tools/memory/runner.c` (248 lines) is likely mostly portable; audit it.
+- `tools/generate_memory_comparison.py` defaults `--target` to aarch64 and
+  **hardcodes aarch64 paths** in the generated README/link text (around lines
+  285-306); make it target-aware.
+
+Deliverables: `benchmarks/ngcc/memory/rva23/` and
+`benchmarks/ngcc-opt-rva23/memory/` with
+modules/operations/sizes/samples/statuses/summary/comparison/environment and
+bilingual READMEs, wired into the root README and overview navigation the same
+way aarch64 is.
+
+Measurement discipline: k3-p212 only, cpu2 pinned, no concurrent load, full
+validated flow per configuration, timeouts recorded rather than hidden.
+
+**Basis difference that must be stated**: the aarch64 figures were collected on
+macOS (M4 Pro, Apple allocator); RVA23 will be Linux/glibc on K3. Heap, stack and
+RSS semantics differ across OS and allocator, so **the two platforms' memory
+figures must not be presented as directly comparable**. Both READMEs and
+`environment.json` must state the platform and allocator basis.

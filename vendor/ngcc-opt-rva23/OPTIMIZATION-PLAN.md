@@ -175,3 +175,22 @@ hash-11 Garnet（7：`Garnet_768.c`/`Garnet_1024.c` 与 4 个容量变体各自�
 ### 已实测排除
 
 kem-14 DTRU-Prime：0.996×，无收益。
+
+## 9. 待办：把内存/尺寸采集移植到 RVA23
+
+aarch64 侧已补充堆工作空间、存活堆、栈水位、RSS 与输出尺寸实测（`benchmarks/ngcc/memory/aarch64/`、`benchmarks/ngcc-opt-aarch64/memory/`，589 行合并大表）。**RVA23 侧目前没有对应数据**，需移植。
+
+已勘明的阻碍：
+
+- `tools/memory.py` 是 **macOS ARM64 专用**：约 416 行处硬校验 `platform.system() != "Darwin" or platform.machine() not in ("arm64","aarch64")`；用 `clang -dynamiclib` 构建探针；约 163 行 glob 的是 `vendor/ngcc-opt-aarch64/*/implementation.json`。
+- `tools/memory/heap_darwin.c`（129 行）走 macOS malloc  introspection → 需 Linux/glibc 等价实现（`mallinfo2` / `malloc_info`）来取堆工作空间与存活堆。
+- `tools/memory/stack_arm64.S`（18 行）是 ARM64 栈水位探针 → 需 RISC-V 版本。
+- `tools/memory/rss_calibration.c`（18 行）用 `getrusage`，可移植，但 **`ru_maxrss` 在 macOS 是字节、Linux 是 KB**，单位必须显式处理。
+- `tools/memory/runner.c`（248 行）预计大部分可移植，需审计。
+- `tools/generate_memory_comparison.py` 的 `--target` 默认 aarch64，且生成的 README/链接文本里**硬编码了 aarch64 路径**（约 285–306 行），需改为按 target 生成。
+
+交付物：`benchmarks/ngcc/memory/rva23/` 与 `benchmarks/ngcc-opt-rva23/memory/`，含 modules/operations/sizes/samples/statuses/summary/comparison/environment 与双语 README，并按 aarch64 同样方式接入根 README 与 overview 导航。
+
+测量纪律：只用 k3-p212、cpu2 绑核、无并发负载、每配置走完整验证流程、超时如实记录不隐藏。
+
+**必须写明的口径差异**：aarch64 数据采于 macOS（M4 Pro，Apple 分配器），RVA23 将是 K3 上的 Linux/glibc。堆、栈、RSS 的语义随操作系统与分配器不同，**两平台的内存数字不可直接比较**；两侧 README 与 `environment.json` 都要写清平台与分配器依据。
