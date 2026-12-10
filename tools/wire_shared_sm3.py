@@ -97,6 +97,32 @@ def replace_compress(src_text, cid):
     return src_text[:m.start()] + DECL + sig + body + src_text[end:]
 
 
+def add_glue(cid, rel, key, out):
+    """Replace one more source file, merging into implementation.json."""
+    base = OPT / cid
+    (base / "asm").mkdir(parents=True, exist_ok=True)
+    if not (base / "asm" / "sm3.S").exists():
+        (base / "asm" / "sm3.S").write_text(SM3_ASM % cid)
+    src = ROOT / "vendor/ngcc" / cid / rel
+    dst = base / "glue" / out
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text(replace_compress(src.read_text(), cid))
+    cfg_path = base / "implementation.json"
+    cfg = json.loads(cfg_path.read_text())
+    if "asm/sm3.S" not in cfg["assembly"]:
+        cfg["assembly"].append("asm/sm3.S")
+    for feat in ("v", "zvksh"):
+        if feat not in cfg["required_features"]:
+            cfg["required_features"].append(feat)
+    scopes = [cfg["default"]] if "default" in cfg else []
+    scopes += list(cfg.get("overrides", {}).values())
+    assert scopes, cid
+    for sc in scopes:
+        sc.setdefault("replace", {})[key] = "glue/" + out
+    cfg_path.write_text(json.dumps(cfg, indent=2) + "\n")
+    print(cid, key, "->", out)
+
+
 def add_drng(cid, rel):
     """Add the DRNG's own sm3_bit_compress copy to an existing (or new) overlay.
 
@@ -151,6 +177,7 @@ def unwire_drng(cid):
 
 
 DRNG_TARGETS = {
+    "kex-06": "API_PKC/API_PKC/Implementations/Reference_Implementation/MAMBA-NIKE-128/drng.c",
     "sign-34": "Implementations/Reference_Implementation/yuanyang-1024/drng.c",
     "kem-02": "Implementations/Reference_Implementation/Amoeba-1152/src/symmetric/drng.c",
     "kem-06": "Implementations/Reference_Implementation/BRA-128/drng.c",
@@ -179,7 +206,11 @@ TARGETS = {
 
 if __name__ == "__main__":
     argv = sys.argv[1:]
-    if argv and argv[0] == "--undrng":
+    if argv and argv[0] == "--aux":
+        for cid in argv[1:]:
+            rel = DRNG_TARGETS[cid].replace("/drng.c", "/auxfunc.c")
+            add_glue(cid, rel, "/auxfunc.c", "auxfunc.c")
+    elif argv and argv[0] == "--undrng":
         for cid in argv[1:]:
             unwire_drng(cid)
     elif argv and argv[0] == "--drng":

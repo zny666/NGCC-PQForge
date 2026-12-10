@@ -12,11 +12,11 @@ The adopted parameter coverage and source recipes are defined by [implementation
 
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| MAMBA-NIKE-128 | 8.35× | 15 |
-| MAMBA-NIKE-192 | 9.82× | 15 |
-| MAMBA-NIKE-256 | 8.15× | 15 |
-| MAMBA-NIKE-384 | 6.37× | 15 |
-| MAMBA-NIKE-512 | 6.75× | 15 |
+| MAMBA-NIKE-128 | 8.73x | 15 |
+| MAMBA-NIKE-192 | 10.24x | 15 |
+| MAMBA-NIKE-256 | 8.44x | 15 |
+| MAMBA-NIKE-384 | 6.45x | 15 |
+| MAMBA-NIKE-512 | 6.79x | 15 |
 
 End-to-end follows the repository convention for KEX: the per-sample sum of all
 protocol operations (`complete_protocol`, `init_a`, `init_b`, `pass_1`,
@@ -54,6 +54,26 @@ parameter sets (57 cases each: zero, all-max, all-one, impulse, alternating,
 40 random q-domain and 12 random full-16-bit inputs, cross-checked against both
 the reference Toom-4 and an independent schoolbook).
 
+## Completing the aarch64 port: wiring both SM3 copies
+
+The aarch64 kex-06 overlay replaces four sources (`auxfunc.c`, `drng.c`,
+`poly.c`, `nike.c`); the rva23 side previously replaced only `poly.c`. This
+candidate ships a contract-identical `sm3_bit_compress` in both `auxfunc.c` and
+`drng.c`, called from the real API (`KEX_AlgorithmInstance.c`), so both are now
+wired to [`_shared/sm3/hw_compress.S`](../../../../vendor/ngcc-opt-rva23/_shared/sm3/hw_compress.S)
+(zvksh draft encodings). Only the compress body is replaced; everything else is
+verbatim.
+
+Increment over the restored-interpolation version: MAMBA-NIKE-128 1.027x,
+192 1.032x, 256 1.038x, 384 1.011x, 512 1.002x. Full KAT 5/5 pass, paired
+`--qualify` 5/5 `target`. SM3 is only a small share of this protocol; the Toom
+convolution still dominates.
+
+**Measured and excluded**: splitting `pqf_nike_conv64_acc` into 2 disjoint m2 /
+4 disjoint m1 chains to hide load-to-use latency measures 0.94x / 0.85x, and
+m4 unroll-by-8 only 1.02x. The kernel is throughput-bound rather than
+latency-bound; at 0.321 cycles/MAC it is already near the m4 4-beat floor.
+
 ## Reproducibility defect found and fixed
 
 The overlay as first committed (`0ba276643`) **did not link**: `poly_rvv.c`
@@ -67,5 +87,5 @@ in this directory.
 emitted by `pqf_nike_eval7`, verified as described above, and re-measured with
 the full KAT and a paired `--qualify` run. The restored kernel is both
 reproducible and substantially faster than the unreproducible original
-(6.37-9.82x versus 2.13-2.96x end-to-end); the CSV rows for kex-06 have been
+(6.45-10.24x versus 2.13-2.96x end-to-end); the CSV rows for kex-06 have been
 replaced accordingly. The warning is withdrawn.

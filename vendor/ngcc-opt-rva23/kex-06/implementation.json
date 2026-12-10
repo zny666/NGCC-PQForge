@@ -9,14 +9,18 @@
     "MAMBA-NIKE-512"
   ],
   "assembly": [
-    "asm/nike.S"
+    "asm/nike.S",
+    "asm/sm3.S"
   ],
   "required_features": [
-    "v"
+    "v",
+    "zvksh"
   ],
   "default": {
     "replace": {
-      "/poly.c": "poly_rvv.c"
+      "/poly.c": "poly_rvv.c",
+      "/auxfunc.c": "glue/auxfunc.c",
+      "/drng.c": "glue/drng.c"
     }
   }
 }
