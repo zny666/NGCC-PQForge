@@ -26,10 +26,6 @@
 | Phoenix-SM3-192s | [sm3drng_Phoenix-SM3-192s.c](../../../../vendor/ngcc-opt-rva23/sign-19/sm3drng_Phoenix-SM3-192s.c) |
 | Phoenix-SM3-256f | [sm3drng_Phoenix-SM3-256f.c](../../../../vendor/ngcc-opt-rva23/sign-19/sm3drng_Phoenix-SM3-256f.c) |
 | Phoenix-SM3-256s | [sm3drng_Phoenix-SM3-256s.c](../../../../vendor/ngcc-opt-rva23/sign-19/sm3drng_Phoenix-SM3-256s.c) |
-| Phoenix-SM3-384f | [sm3drng_Phoenix-SM3-384f.c](../../../../vendor/ngcc-opt-rva23/sign-19/sm3drng_Phoenix-SM3-384f.c) |
-| Phoenix-SM3-384s | [sm3drng_Phoenix-SM3-384s.c](../../../../vendor/ngcc-opt-rva23/sign-19/sm3drng_Phoenix-SM3-384s.c) |
-| Phoenix-SM3-512f | [sm3drng_Phoenix-SM3-512f.c](../../../../vendor/ngcc-opt-rva23/sign-19/sm3drng_Phoenix-SM3-512f.c) |
-| Phoenix-SM3-512s | [sm3drng_Phoenix-SM3-512s.c](../../../../vendor/ngcc-opt-rva23/sign-19/sm3drng_Phoenix-SM3-512s.c) |
 
 ## 性能数据
 
@@ -40,13 +36,20 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| Phoenix-SM3-128f | 3.13× | 15 |
-| Phoenix-SM3-128s | 3.12× | 15 |
-| Phoenix-SM3-192f | 3.73× | 15 |
-| Phoenix-SM3-192s | 3.70× | 15 |
+| Phoenix-SM3-128f | 3.05× | 15 |
+| Phoenix-SM3-128s | 3.03× | 15 |
+| Phoenix-SM3-192f | 3.76× | 15 |
+| Phoenix-SM3-192s | 3.63× | 15 |
 | Phoenix-SM3-256f | 3.32× | 15 |
-| Phoenix-SM3-256s | 3.26× | 15 |
-
+| Phoenix-SM3-256s | 3.29× | 15 |
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
+
+## 参数范围更正：restricted 与 Wide-v1
+
+配置此前声明了 `Phoenix-SM3-384f/384s/512f/512s`，但它们在 `benchmarks/data/rva23/performance.json` 中是 **`restricted`**（`instance` 为 `null`），官方受限、不可采用；测量工具因此正确地跳过，本轮 10 个声明参数只测出 6 个。已把这 4 个参数及其胶水从配置与目录中移除。
+
+真正可采用的是同名 **`-PQForge-Wide-v1`** 变体（4 个模块，状态 `pass`，另加 `pqforge_sm3wide.c` 与 `-DALLOW_DEEP_TREES`）。它们**不能复用现有胶水**：其 `sm3_drng.c` 用的是另一套 API（`sm3_inc_init`/`sm3_inc_blocks`，状态为 32 字节数组，内部 `crypto_hashblocks_sm3`），与共享内核要求的 `sm3_bit_compress(unsigned int dgst[8], const unsigned char*, unsigned long long)` 契约不同。覆盖它们需要另写胶水，属后续工作。
+
+本轮 6 个参数完整 KAT 通过，端到端 3.03–3.74×（192f/192s 达 `target`）。
