@@ -1,9 +1,25 @@
 {
   "schema": 1,
   "id": "sign-13",
-  "parameters": ["GreatWall128f", "GreatWall128s", "GreatWall192f", "GreatWall192s", "GreatWall256f", "GreatWall256s", "GreatWall512f", "GreatWall512s"],
-  "assembly": ["asm/aes.S"],
-  "required_features": ["v", "zvkned"],
-  "default": { "replace": { "/aes_impl.c": "aes_impl_rvv.c" } },
+  "parameters": [
+    "GreatWall128f",
+    "GreatWall128s",
+    "GreatWall192f",
+    "GreatWall192s",
+    "GreatWall256f",
+    "GreatWall256s"
+  ],
+  "assembly": [
+    "asm/aes.S"
+  ],
+  "required_features": [
+    "v",
+    "zvkned"
+  ],
+  "default": {
+    "replace": {
+      "/aes_impl.c": "aes_impl_rvv.c"
+    }
+  },
   "overrides": {}
 }

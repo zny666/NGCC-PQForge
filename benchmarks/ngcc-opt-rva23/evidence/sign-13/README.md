@@ -18,7 +18,7 @@
 
 | 参数 | 接入源码 |
 | --- | --- |
-| GreatWall128f<br>GreatWall192f<br>GreatWall256f | [aes_impl_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-13/aes_impl_rvv.c) |
+| GreatWall128f<br>GreatWall128s<br>GreatWall192f<br>GreatWall192s<br>GreatWall256f<br>GreatWall256s | [aes_impl_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-13/aes_impl_rvv.c) |
 
 ## 性能数据
 
@@ -29,9 +29,17 @@
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
 | GreatWall128f | 3.25× | 15 |
-| GreatWall192f | 2.73× | 15 |
+| GreatWall128s | 5.77× | 15 |
+| GreatWall192f | 2.72× | 15 |
+| GreatWall192s | 6.36× | 15 |
 | GreatWall256f | 2.65× | 15 |
-
+| GreatWall256s | 7.02× | 15 |
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
+
+## 覆盖扩展与排除
+
+本轮把配置早已声明、但从未发布的 `GreatWall128s/192s/256s` 纳入测量与发布（+3 模块）。三个 "s" 变体收益显著：**5.77× / 6.36× / 7.02×，全部 `target`**——"s" 版的签名路径更依赖 AES-CTR 扩展，正是 `aes_impl_rvv.c` 替换的部分。
+
+**排除 `GreatWall512f` 与 `GreatWall512s`**：两者同样走 `aes_impl.c`，替换生效但实测仅 **1.01× / 1.00×**，即 512 级的瓶颈不在 AES。按既有纪律（如 DTRU-Prime 0.996× 排除），无收益的参数不计入采用覆盖，已从 `implementation.json` 与 CSV 移除。完整 KAT 8/8 通过（含被排除的两个）。
