@@ -6,14 +6,21 @@
 
 ## 优化方法
 
-- 参考 poly_convolution 用 **int64 递归 Toom-Cook-4** 算全整数积再折叠 mod x^n+1。因 q=2^13 整除 2^16，改为 **uint16 模 2^16 单层 Toom-Cook**（移植 aarch64 nike_mul 算法）：七点评估 {inf,2,1,-1,1/2,-1/2,0}（1/2 缩放 8 倍）→ 七个 64×64 schoolbook 块卷积（mod 2^16）→ 插值（Toom 除法用奇模逆元 3^-1=43691、9^-1=36409、15^-1=61167，/2、/4 用借位修正）→ 折叠 mod q。
-- **RVV 落地**（`asm/nike.S`，由验证正确的 uint16 C 内核经 gcc -O3 全 march 生成）：`pqf_nike_eval7`（七点评估移位加）、`pqf_nike_conv64_acc`（64×64 schoolbook 模 2^16 累加，e16 vmul.vx）、`pqf_nike_interp7`（插值，e16+宽化 e32 模逆元乘+窄化）。poly_rvv.c 复用 aarch64 平台中立胶水。
-- 关键正确性点：out 累加须用**计算后的高半 s0..s6**（非原始输入 h0..h6）；插值精度 mod 2^16 中间量高 3 位可有误差，但折叠 mod q=2^13 正确（差分 mod 2^13 逐位一致，mod 2^16 比较会误报）。
-- uint16（16 lane）替代 int64（1 lane）+ 更廉价运算，5/5 参数 4.47–7.29× target。
+- 参考 `poly_convolution` 用 **int64 递归 Toom-Cook-4** 算全整数积再折叠 mod x^n+1。因 q=2^13 整除 2^16，改为 **uint16 模 2^16 单层 Toom-Cook**（移植 aarch64 nike_mul 算法）：七点评估 {inf,2,1,-1,1/2,-1/2,0}（1/2 点缩放 8 倍）→ 七个点积由重叠的 64×64 schoolbook 块累加而成（mod 2^16 精确）→ 插值 → 折叠 mod q。
+- **RVV 落地**（`asm/nike.S`）：`pqf_nike_eval7`（七点评估，纯移位加，e16 m1）、`pqf_nike_conv64_acc`（64×64 schoolbook 模 2^16 累加，e16 m4 `vmul.vx`+`vadd.vv`）、`pqf_nike_interp7`（插值，e16 m2，对 2k 个积下标逐点求解并累加到 `out[i+j*k]`，相邻 j 的区间互相重叠）。`poly_rvv.c` 复用 aarch64 平台中立胶水。
+- **Toom 除法**：`/12` = `>>2` 后乘 3^-1=43691，`/18` = `>>1` 后乘 9^-1=36409，`/15` = 直接乘 15^-1=61167。e16 `vmul.vx` 本身就只保留低 16 位，**无需宽化到 e32 再窄化**。
+- **位预算**：每做一次 `/2` 就损失 1 个已知位，因此经过 `/12`、`/18`、`/15` 后各系数仍模 2^13 正确——正好是最终 `& (q-1)` 所需。中间量**不需要任何掩码**：≥13 位的部分永远不会再进入右移。
+- uint16（16 lane）替代 int64（1 lane）+ 更廉价运算，5/5 参数端到端 6.37–9.82×，全部 `target`。
 
 汇编入口：[asm/nike.S](../../../../vendor/ngcc-opt-rva23/kex-06/asm/nike.S)。
 
 配置声明的 ISA 要求：`v`。
+
+## 正确性验证
+
+- [tests/interp7_model.py](../../../../vendor/ngcc-opt-rva23/kex-06/tests/interp7_model.py)：插值代数的可执行规格（mod 2^16 模型），与精确整数 schoolbook 卷积折叠到 Z_8192[x]/(x^n+1) 逐位比对，n=256/512/1024，含满 16 位输入。
+- [tests/verify_conv.c](../../../../vendor/ngcc-opt-rva23/kex-06/tests/verify_conv.c) + [tests/run_verify.sh](../../../../vendor/ngcc-opt-rva23/kex-06/tests/run_verify.sh)：板上差分测试，5 个参数各 57 例（全零、全 8191、全 1、冲激、交替、40 例 q 域随机、12 例满 16 位随机），同时对照参考 Toom-4 与独立 schoolbook，全部 `ALL OK`。
+- 完整作者 KAT：5/5 `PASS`；配对 AB/BA `--qualify`（cpu2，3 批 × 5 样本）5/5 `target`。
 
 ## 参数与接入源码
 
@@ -23,28 +30,25 @@
 | --- | --- |
 | MAMBA-NIKE-128<br>MAMBA-NIKE-192<br>MAMBA-NIKE-256<br>MAMBA-NIKE-384<br>MAMBA-NIKE-512 | [poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-06/poly_rvv.c) |
 
-## ⚠ 已发布数据不可复现（HEAD 缺陷，待修）
+## 已修复的可复现性缺陷
 
-**当前提交的 overlay 无法链接**：`poly_rvv.c` 声明并调用 `pqf_nike_interp7`，但 `asm/nike.S` 只定义了 `pqf_nike_eval7`、`pqf_nike_conv64_acc`、`pqf_nike_conv64`、`pqf_nike_conv32`，**全仓库没有 `pqf_nike_interp7` 的定义**。以 harness 同款流程构建报 `undefined reference to pqf_nike_interp7`。
+首次提交的 overlay（commit `0ba276643`）**无法链接**：`poly_rvv.c` 声明并调用 `pqf_nike_interp7`，但全仓库没有该符号的定义（`git log --all -S` 确认从未被定义过），以 harness 同款流程构建报 `undefined reference to pqf_nike_interp7`。因此原先发布的 2.13–2.96× 端到端数据无法从提交源码复现，本目录曾就此挂出警示。
 
-该缺陷自引入 commit `0ba276643` 起即存在（`git log -S` 确认该符号从未被定义过），因此本目录表格中的 4.5–7.3× 与 CSV 中 kex-06 的 5 行**无法从当前提交源码复现**。
-
-修复需要补回 7 点 Toom-Cook 插值核（求值点为 `inf, 2, 1, -1, 1/2, -1/2, 0`，其中 `1/2` 点按 8 倍缩放），且需在 mod 2^16 下处理 `/12` 等非可逆除法——`poly_rvv.c` 的注释说明其依赖"仅一层 Toom、结果模 q = 2^13"的精确性论证。在补回并重新通过 KAT 与配对确认之前，**不应把本候选的数据视为已验证**。
+现已按 `pqf_nike_eval7` 实际使用的求值点顺序补回 `pqf_nike_interp7`，完成上述差分验证与完整 KAT，并重新做配对 `--qualify` 测量。补回后的内核**既可复现又明显快于原先不可复现的版本**（端到端 6.37–9.82× 对 2.13–2.96×），CSV 中 kex-06 的 35 行已相应替换，警示撤销。
 
 ## 性能数据
 
 [最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms。
 
-
-逐参数端到端均值收益（相对同平台参考基线，均值为分量均值之和的精确比值；逐操作中位数、P95 等统计见 [CSV](../../comparison.csv)）：
+逐参数端到端均值收益（相对同平台参考基线；KEX 端到端按仓库口径取各协议操作逐样本之和，即 `complete_protocol`+`init_a`+`init_b`+`pass_1`+`derive_a`+`derive_b`；逐操作中位数、P95 等统计见 [CSV](../../comparison.csv)）：
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| MAMBA-NIKE-128 | 2.13× | 15 |
-| MAMBA-NIKE-192 | 2.96× | 15 |
-| MAMBA-NIKE-256 | 2.90× | 15 |
-| MAMBA-NIKE-384 | 2.23× | 15 |
-| MAMBA-NIKE-512 | 2.31× | 15 |
+| MAMBA-NIKE-128 | 8.35× | 15 |
+| MAMBA-NIKE-192 | 9.82× | 15 |
+| MAMBA-NIKE-256 | 8.15× | 15 |
+| MAMBA-NIKE-384 | 6.37× | 15 |
+| MAMBA-NIKE-512 | 6.75× | 15 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 

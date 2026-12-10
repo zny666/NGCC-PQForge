@@ -2,7 +2,7 @@
 """Emit repo-format comparison.csv rows from a qualify run's raw samples.
 
 Statistics follow tools/benchmark_all.py: mean/median/stdev over pooled batches,
-p95 = sorted[ceil(N*0.95)-1].  For KEMs, end_to_end is the per-sample sum of the
+p95 = sorted[ceil(N*0.95)-1].  For KEMs and KEXs, end_to_end is the per-sample sum of the
 protocol operations, matching the harness' complete-flow definition.
 """
 import csv
@@ -12,8 +12,8 @@ import math
 import statistics
 import sys
 
-ALG = {"hash-06": "Cuishen", "kem-12": "CTL", "hash-19": "MoFang", "hash-09": "Eijen", "hash-14": "Laurus", "hash-15": "Litchi", "hash-12": "Iphe", "hash-30": "ZC-DM", "hash-31": "ZC-DMC", "hash-32": "ZC-EDMC", "kem-27": "NTRE", "kem-41": "ZEN", "kem-28": "OAEP-NTRU", "kem-02": "Amoeba", "kem-09": "CheetahKEM", "kem-21": "MAMBA-Viper", "kem-40": "YuanYang.KEM", "sign-02": "BiT", "sign-34": "YuanYang.DSA", "kem-14": "DTRU", "kem-06": "BRA", "kem-07": "BRQC", "kem-37": "TriQ-KEM", "kem-16": "HARE", "kem-23": "Mito"}
-CAT = {"hash-06": "hash", "kem-12": "kem", "hash-19": "hash", "hash-09": "hash", "hash-14": "hash", "hash-15": "hash", "hash-12": "hash", "hash-30": "hash", "hash-31": "hash", "hash-32": "hash", "kem-27": "kem", "kem-41": "kem", "kem-28": "kem", "kem-02": "kem", "kem-09": "kem", "kem-21": "kem", "kem-40": "kem", "sign-02": "sign", "sign-34": "sign", "kem-14": "kem", "kem-06": "kem", "kem-07": "kem", "kem-37": "kem", "kem-16": "kem", "kem-23": "kem"}
+ALG = {"hash-06": "Cuishen", "kem-12": "CTL", "hash-19": "MoFang", "hash-09": "Eijen", "hash-14": "Laurus", "hash-15": "Litchi", "hash-12": "Iphe", "hash-30": "ZC-DM", "hash-31": "ZC-DMC", "hash-32": "ZC-EDMC", "kem-27": "NTRE", "kem-41": "ZEN", "kem-28": "OAEP-NTRU", "kem-02": "Amoeba", "kem-09": "CheetahKEM", "kem-21": "MAMBA-Viper", "kem-40": "YuanYang.KEM", "sign-02": "BiT", "sign-34": "YuanYang.DSA", "kem-14": "DTRU", "kem-06": "BRA", "kem-07": "BRQC", "kem-37": "TriQ-KEM", "kem-16": "HARE", "kem-23": "Mito", "kex-06": "MAMBA-NIKE"}
+CAT = {"hash-06": "hash", "kem-12": "kem", "hash-19": "hash", "hash-09": "hash", "hash-14": "hash", "hash-15": "hash", "hash-12": "hash", "hash-30": "hash", "hash-31": "hash", "hash-32": "hash", "kem-27": "kem", "kem-41": "kem", "kem-28": "kem", "kem-02": "kem", "kem-09": "kem", "kem-21": "kem", "kem-40": "kem", "sign-02": "sign", "sign-34": "sign", "kem-14": "kem", "kem-06": "kem", "kem-07": "kem", "kem-37": "kem", "kem-16": "kem", "kem-23": "kem", "kex-06": "kex"}
 
 
 def rows_for(run_dir, cid):
