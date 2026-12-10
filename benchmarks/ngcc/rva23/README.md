@@ -10,4 +10,6 @@
 
 环境：SpacemiT K3 Pico ITX (k3-p212, k3-p213)/Linux-6.18.3-generic-riscv64-with-glibc2.43，1 线程执行、single CPU, verified before exec。实验参数单独标识。
 
+CSV 的 cycles 按 µs × 假定 2.2 GHz × 1000 估算，并非硬件计数器实测。频率及依据见[配置](../../overview-frequencies.json)。
+
 采样方法与限制见[数据质量说明](../../data/rva23/data-quality.md)。完整操作统计以 CSV 为入口。
