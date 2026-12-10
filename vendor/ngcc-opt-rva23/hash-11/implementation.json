@@ -2,7 +2,14 @@
   "schema": 1,
   "id": "hash-11",
   "parameters": [
-    "Garnet_512_Cap1024"
+    "Garnet_1024",
+    "Garnet_1024_DM4x4",
+    "Garnet_512_Cap1024",
+    "Garnet_512_Cap512",
+    "Garnet_512_Cap640",
+    "Garnet_512_Cap768",
+    "Garnet_512_Cap896",
+    "Garnet_768"
   ],
   "assembly": [
     "asm/garnet.S"
@@ -14,6 +21,43 @@
   "default": {
     "replace": {
       "/Garnet_512.c": "garnet512cap1024_rvv.c"
+    }
+  },
+  "overrides": {
+    "Garnet_512_Cap512": {
+      "replace": {
+        "/Garnet_512_512.c": "garnet_512_512_rvv.c"
+      }
+    },
+    "Garnet_512_Cap640": {
+      "replace": {
+        "/Garnet_512_640.c": "garnet_512_640_rvv.c"
+      }
+    },
+    "Garnet_512_Cap768": {
+      "replace": {
+        "/Garnet_512_768.c": "garnet_512_768_rvv.c"
+      }
+    },
+    "Garnet_512_Cap896": {
+      "replace": {
+        "/Garnet_512_896.c": "garnet_512_896_rvv.c"
+      }
+    },
+    "Garnet_768": {
+      "replace": {
+        "/Garnet_768.c": "garnet_768_rvv.c"
+      }
+    },
+    "Garnet_1024": {
+      "replace": {
+        "/Garnet_1024.c": "garnet_1024_rvv.c"
+      }
+    },
+    "Garnet_1024_DM4x4": {
+      "replace": {
+        "/Garnet_1024.c": "garnet_1024_rvv.c"
+      }
     }
   }
 }
