@@ -35,7 +35,7 @@ aarch64 模板：`vendor/ngcc-opt-aarch64/kem-01/`（ntt_exact.S 287KB 生成式
 
 1. **step≥16 层（64/32/16）**：块内 j 向量化。zeta 标量广播；乘积需 32-bit 中间量：
    - 方案 A（SEW=32，8 lane）：vsext.vf2 → vmul(zeta) → Montgomery 用 vmul(QINV)/vmul(q)/vsub/vsra16 → vnclip 回 16。指令多但直接。
-   - 方案 B（SEW=16 + widening）：vwmul.vx(zeta) → 32-bit 积（LMUL=2 寄存器对）；t=vmul(积低16, QINV)；vwmul(t,q)；vwsub；vsra16；vnclip。参考 jdk-pqc Kyber stub 的 5 指令 Montgomery（vmulh+vmul×2+vmulh+vsub，R=2^16）可借鉴。
+   - 方案 B（SEW=16 + widening）：vwmul.vx(zeta) → 32-bit 积（LMUL=2 寄存器对）；t=vmul(积低16, QINV)；vwmul(t,q)；vwsub；vsra16；vnclip。参考 Kyber stub 的 5 指令 Montgomery（vmulh+vmul×2+vmulh+vsub，R=2^16）可借鉴。
    - 建议先做方案 A 正确性基线，再按微基准切换 B。
 2. **step=8/4/2 层**：lane 利用率下降；用 vlseg2/段加载或 slide 重组做跨步蝶形，或小层标量（aarch64 模板对末层也是特殊处理）。生成式逐层展开（Python 生成器，参照 sm3.S 做法）。
 3. **末层 step=1**：vlseg2e16 偶奇解交织 → 两向量蝶形 + Barrett（vmulh 20159 形式）→ vsseg2e16 回写。
