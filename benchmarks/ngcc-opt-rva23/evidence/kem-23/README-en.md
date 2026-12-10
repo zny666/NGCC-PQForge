@@ -2,7 +2,7 @@
 
 [中文](<README.md>)
 
-- **Decision**: PROMOTE (9/9 parameter sets target: 4.74–8.40×; complete KATs passed).
+- **Decision**: PROMOTE (9/9 parameter sets target: 7.23–9.36×; complete KATs passed).
 - **Backend**: `RVA23_Assembly` (overlay: `vendor/ngcc-opt-rva23/kem-23/`).
 - **Measured platform**: SpacemiT K3 (k3-p213), VLEN=256, pinned to cpu2 @2.2GHz, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset.
 - **Baseline**: frozen K3 reference modules in `benchmarks/data/rva23/performance.json` (hashes checked individually).
@@ -13,15 +13,15 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| Mito-1-128 | pass | 5.10× | target |
-| Mito-1-256 | pass | 6.03× | target |
-| Mito-1-512 | pass | 8.20× | target |
-| Mito-1-E-128 | pass | 4.99× | target |
-| Mito-1-E-256 | pass | 6.67× | target |
-| Mito-1-E-512 | pass | 7.63× | target |
-| Mito-2-E-128 | pass | 5.63× | target |
-| Mito-2-E-256 | pass | 6.94× | target |
-| Mito-2-E-512 | pass | 8.68× | target |
+| Mito-1-128 | pass | 7.27x | target |
+| Mito-1-256 | pass | 7.24x | target |
+| Mito-1-512 | pass | 9.02x | target |
+| Mito-1-E-128 | pass | 7.23x | target |
+| Mito-1-E-256 | pass | 8.20x | target |
+| Mito-1-E-512 | pass | 8.46x | target |
+| Mito-2-E-128 | pass | 7.75x | target |
+| Mito-2-E-256 | pass | 8.22x | target |
+| Mito-2-E-512 | pass | 9.36x | target |
 
 ## Second round: shared hardware SM3 (incremental gain)
 
@@ -42,6 +42,25 @@ This candidate's original hot spot (GF(2^m)/gf2x etc.) was fixed in round one, b
 | Mito-2-E-512 | 8.42x | 8.68x | 1.032x | pass |
 
 Confirmation run `--qualify --samples 10 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, full KAT pass. The cumulative column is synced into this document's results table and the CSV; **the increment is this round's new gain** - the cumulative figure includes round one.
+
+## Third round: the second SM3 copy inside the DRNG (incremental gain)
+
+Round two only replaced `auxfunc.c`. This candidate ships a **second, contract-identical `sm3_bit_compress` inside `drng.c`**, and its DRNG is called from the real API (not only the KAT generator), so round two understated SM3's share. This round wires that copy to the same shared hardware kernel; the compatibility checks are exactly those of round two (same IV, same variant constants, same big-endian loading, same chaining, same signature), everything else verbatim.
+
+**Increment** (this round's cumulative / round two's published):
+
+| Parameter | Round 2 | Cumulative now | Increment | KAT |
+|---|---:|---:|---:|---|
+| Mito-1-128 | 5.10x | 7.27x | 1.425x | pass |
+| Mito-1-256 | 6.03x | 7.24x | 1.200x | pass |
+| Mito-1-512 | 8.20x | 9.02x | 1.101x | pass |
+| Mito-1-E-128 | 4.99x | 7.23x | 1.448x | pass |
+| Mito-1-E-256 | 6.67x | 8.20x | 1.230x | pass |
+| Mito-1-E-512 | 7.63x | 8.46x | 1.109x | pass |
+| Mito-2-E-128 | 5.63x | 7.75x | 1.376x | pass |
+| Mito-2-E-256 | 6.94x | 8.22x | 1.184x | pass |
+| Mito-2-E-512 | 8.68x | 9.36x | 1.078x | pass |
+Confirmation run `--qualify --batches 3 --workers 1 --cpu 2`, alternating AB/BA, 30 samples per side, full KAT pass. The cumulative column is synced into this document's results table and the CSV; **the increment is this round's new gain**.
 
 ## Components and Conclusions
 

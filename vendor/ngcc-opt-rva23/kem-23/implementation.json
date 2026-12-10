@@ -24,7 +24,8 @@
   "default": {
     "replace": {
       "/gf2x.c": "gf2x_rvv.c",
-      "/auxfunc.c": "glue/auxfunc.c"
+      "/auxfunc.c": "glue/auxfunc.c",
+      "/drng.c": "glue/drng.c"
     }
   }
 }

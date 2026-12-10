@@ -28,7 +28,7 @@ ZH_SECTION = """
 | 参数 | 第二轮 | 本轮累计 | 增量 | KAT |
 |---|---:|---:|---:|---|
 {rows}
-确认运行 `--qualify --samples {n} --batches 3 --workers 1 --cpu 2`，AB/BA 交替，完整 KAT 通过。累计值已同步到本文档顶部结果表与 CSV；**增量才是本轮的新增收益**。
+确认运行 `--qualify --batches 3 --workers 1 --cpu 2`，AB/BA 交替，每侧 {n} 个样本，完整 KAT 通过。累计值已同步到本文档顶部结果表与 CSV；**增量才是本轮的新增收益**。
 """
 
 EN_SECTION = """
@@ -41,7 +41,7 @@ Round two only replaced `auxfunc.c`. This candidate ships a **second, contract-i
 | Parameter | Round 2 | Cumulative now | Increment | KAT |
 |---|---:|---:|---:|---|
 {rows}
-Confirmation run `--qualify --samples {n} --batches 3 --workers 1 --cpu 2`, alternating AB/BA, full KAT pass. The cumulative column is synced into this document's results table and the CSV; **the increment is this round's new gain**.
+Confirmation run `--qualify --batches 3 --workers 1 --cpu 2`, alternating AB/BA, {n} samples per side, full KAT pass. The cumulative column is synced into this document's results table and the CSV; **the increment is this round's new gain**.
 """
 
 
@@ -83,6 +83,22 @@ def refresh_top(text, new, zh):
     return text[:i] + "\n".join(lines) + text[j:]
 
 
+def refresh_decision(text, new, zh):
+    """The decision line quotes round-one numbers; keep it in sync."""
+    i = text.index("- **决定**" if zh else "- **Decision**")
+    j = text.index("\n", i)
+    line = text[i:j]
+    unit = "×" if "×" in line else "x"
+    if "–" in line or "-" in line.split(":", 1)[-1].split(";")[0]:
+        lo, hi = min(v[0] for v in new.values()), max(v[0] for v in new.values())
+        line = re.sub(r"\d+\.\d+[–-]\d+\.\d+" + unit,
+                      "%.2f–%.2f%s" % (lo, hi, unit), line)
+    for k, (v, _, _) in new.items():
+        line = re.sub(re.escape(k) + r" = \d+\.\d+" + unit,
+                      "%s = %.2f%s" % (k, v, unit), line)
+    return text[:i] + line + text[j:]
+
+
 def emit(cid, run_dir):
     new = new_rows(run_dir, cid)
     n = sorted({v[2] for v in new.values()})
@@ -99,6 +115,7 @@ def emit(cid, run_dir):
                           new[k][0] / prev[k], "×" if zh else "x")
                        for k in sorted(new))
         t = refresh_top(t, new, zh)
+        t = refresh_decision(t, new, zh)
         sec = (ZH_SECTION if zh else EN_SECTION).format(rows=rows.rstrip("\n"), n=n[0])
         anchor = "\n## 组件与结论" if zh else "\n## Components"
         if anchor in t:

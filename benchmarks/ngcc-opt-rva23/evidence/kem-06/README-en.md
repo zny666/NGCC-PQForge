@@ -2,7 +2,7 @@
 
 [中文](<README.md>)
 
-- **Decision**: PROMOTE (3/3 parameter sets target: BRA-128 = 33.4×, BRA-256 = 42.8×, BRA-512 = 62.0×; complete KATs passed).
+- **Decision**: PROMOTE (3/3 parameter sets target: BRA-128 = 36.24×, BRA-256 = 46.86×, BRA-512 = 66.82×; complete KATs passed).
 - **Backend**: `RVA23_Assembly` (overlay: `vendor/ngcc-opt-rva23/kem-06/`).
 - **Measured platform**: SpacemiT K3 (k3-p213), VLEN=256, pinned to cpu2 @2.2GHz, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset.
 - **Baseline**: frozen K3 reference modules in `benchmarks/data/rva23/performance.json` (hashes checked individually).
@@ -13,9 +13,9 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| BRA-128 | pass | 34.08× | target |
-| BRA-256 | pass | 44.57× | target |
-| BRA-512 | pass | 63.44× | target |
+| BRA-128 | pass | 36.24x | target |
+| BRA-256 | pass | 46.86x | target |
+| BRA-512 | pass | 66.82x | target |
 
 ## Second round: shared hardware SM3 (incremental gain)
 
@@ -30,6 +30,19 @@ This candidate's original hot spot (GF(2^m)/gf2x etc.) was fixed in round one, b
 | BRA-512 | 61.91x | 63.44x | 1.025x | pass |
 
 Confirmation run `--qualify --samples 10 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, full KAT pass. The cumulative column is synced into this document's results table and the CSV; **the increment is this round's new gain** - the cumulative figure includes round one.
+
+## Third round: the second SM3 copy inside the DRNG (incremental gain)
+
+Round two only replaced `auxfunc.c`. This candidate ships a **second, contract-identical `sm3_bit_compress` inside `drng.c`**, and its DRNG is called from the real API (not only the KAT generator), so round two understated SM3's share. This round wires that copy to the same shared hardware kernel; the compatibility checks are exactly those of round two (same IV, same variant constants, same big-endian loading, same chaining, same signature), everything else verbatim.
+
+**Increment** (this round's cumulative / round two's published):
+
+| Parameter | Round 2 | Cumulative now | Increment | KAT |
+|---|---:|---:|---:|---|
+| BRA-128 | 34.08x | 36.24x | 1.064x | pass |
+| BRA-256 | 44.57x | 46.86x | 1.051x | pass |
+| BRA-512 | 63.44x | 66.82x | 1.053x | pass |
+Confirmation run `--qualify --batches 3 --workers 1 --cpu 2`, alternating AB/BA, 30 samples per side, full KAT pass. The cumulative column is synced into this document's results table and the CSV; **the increment is this round's new gain**.
 
 ## Components and Conclusions
 

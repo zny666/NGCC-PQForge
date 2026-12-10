@@ -2,7 +2,7 @@
 
 [English](<README-en.md>)
 
-- **决定**：PROMOTE（3/3 参数 target：BRA-128 = 33.4×、BRA-256 = 42.8×、BRA-512 = 62.0×，完整 KAT 通过）。
+- **决定**：PROMOTE（3/3 参数 target：BRA-128 = 36.24×、BRA-256 = 46.86×、BRA-512 = 66.82×，完整 KAT 通过）。
 - **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/kem-06/`）。
 - **实测平台**：SpacemiT K3（k3-p213），VLEN=256，cpu2 绑核 @2.2GHz，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集。
 - **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
@@ -13,9 +13,9 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| BRA-128 | pass | 34.08× | target |
-| BRA-256 | pass | 44.57× | target |
-| BRA-512 | pass | 63.44× | target |
+| BRA-128 | pass | 36.24× | target |
+| BRA-256 | pass | 46.86× | target |
+| BRA-512 | pass | 66.82× | target |
 
 ## 第二轮：接入共享硬件 SM3（增量收益）
 
@@ -30,6 +30,19 @@
 | BRA-512 | 61.91× | 63.44× | 1.025× | pass |
 
 确认运行 `--qualify --samples 10 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，完整 KAT 通过。累计值已同步到本文档顶部结果表与 CSV；**增量才是本轮的新增收益**，累计值包含第一轮成果。
+
+## 第三轮：DRNG 中的第二份 SM3（增量收益）
+
+第二轮只替换了 `auxfunc.c`。本候选在 `drng.c` 里还有**一份契约完全相同的 `sm3_bit_compress`**，而其 DRNG 被真实 API（不只是 KAT 生成器）调用，因此第二轮的测量低估了 SM3 的占比。本轮把 `drng.c` 的压缩体一并换成同一个共享硬件内核，兼容性核对项与第二轮完全一致（同 IV、同变体常量、同大端装载、同链式、同签名），其余逐字保留。
+
+**增量**（本轮累计 ÷ 第二轮已发布）：
+
+| 参数 | 第二轮 | 本轮累计 | 增量 | KAT |
+|---|---:|---:|---:|---|
+| BRA-128 | 34.08× | 36.24× | 1.064× | pass |
+| BRA-256 | 44.57× | 46.86× | 1.051× | pass |
+| BRA-512 | 63.44× | 66.82× | 1.053× | pass |
+确认运行 `--qualify --batches 3 --workers 1 --cpu 2`，AB/BA 交替，每侧 30 个样本，完整 KAT 通过。累计值已同步到本文档顶部结果表与 CSV；**增量才是本轮的新增收益**。
 
 ## 组件与结论
 

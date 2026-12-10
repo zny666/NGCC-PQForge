@@ -2,7 +2,7 @@
 
 [English](<README-en.md>)
 
-- **决定**：PROMOTE（9/9 参数 target：4.74–8.40×，完整 KAT 通过）。
+- **决定**：PROMOTE（9/9 参数 target：7.23–9.36×，完整 KAT 通过）。
 - **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/kem-23/`）。
 - **实测平台**：SpacemiT K3（k3-p213），VLEN=256，cpu2 绑核 @2.2GHz，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集。
 - **基线**：`benchmarks/data/rva23/performance.json` 冻结 K3 参考模块（哈希逐一核对）。
@@ -13,15 +13,15 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| Mito-1-128 | pass | 5.10× | target |
-| Mito-1-256 | pass | 6.03× | target |
-| Mito-1-512 | pass | 8.20× | target |
-| Mito-1-E-128 | pass | 4.99× | target |
-| Mito-1-E-256 | pass | 6.67× | target |
-| Mito-1-E-512 | pass | 7.63× | target |
-| Mito-2-E-128 | pass | 5.63× | target |
-| Mito-2-E-256 | pass | 6.94× | target |
-| Mito-2-E-512 | pass | 8.68× | target |
+| Mito-1-128 | pass | 7.27× | target |
+| Mito-1-256 | pass | 7.24× | target |
+| Mito-1-512 | pass | 9.02× | target |
+| Mito-1-E-128 | pass | 7.23× | target |
+| Mito-1-E-256 | pass | 8.20× | target |
+| Mito-1-E-512 | pass | 8.46× | target |
+| Mito-2-E-128 | pass | 7.75× | target |
+| Mito-2-E-256 | pass | 8.22× | target |
+| Mito-2-E-512 | pass | 9.36× | target |
 
 ## 第二轮：接入共享硬件 SM3（增量收益）
 
@@ -42,6 +42,25 @@
 | Mito-2-E-512 | 8.42× | 8.68× | 1.032× | pass |
 
 确认运行 `--qualify --samples 10 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，完整 KAT 通过。累计值已同步到本文档顶部结果表与 CSV；**增量才是本轮的新增收益**，累计值包含第一轮成果。
+
+## 第三轮：DRNG 中的第二份 SM3（增量收益）
+
+第二轮只替换了 `auxfunc.c`。本候选在 `drng.c` 里还有**一份契约完全相同的 `sm3_bit_compress`**，而其 DRNG 被真实 API（不只是 KAT 生成器）调用，因此第二轮的测量低估了 SM3 的占比。本轮把 `drng.c` 的压缩体一并换成同一个共享硬件内核，兼容性核对项与第二轮完全一致（同 IV、同变体常量、同大端装载、同链式、同签名），其余逐字保留。
+
+**增量**（本轮累计 ÷ 第二轮已发布）：
+
+| 参数 | 第二轮 | 本轮累计 | 增量 | KAT |
+|---|---:|---:|---:|---|
+| Mito-1-128 | 5.10× | 7.27× | 1.425× | pass |
+| Mito-1-256 | 6.03× | 7.24× | 1.200× | pass |
+| Mito-1-512 | 8.20× | 9.02× | 1.101× | pass |
+| Mito-1-E-128 | 4.99× | 7.23× | 1.448× | pass |
+| Mito-1-E-256 | 6.67× | 8.20× | 1.230× | pass |
+| Mito-1-E-512 | 7.63× | 8.46× | 1.109× | pass |
+| Mito-2-E-128 | 5.63× | 7.75× | 1.376× | pass |
+| Mito-2-E-256 | 6.94× | 8.22× | 1.184× | pass |
+| Mito-2-E-512 | 8.68× | 9.36× | 1.078× | pass |
+确认运行 `--qualify --batches 3 --workers 1 --cpu 2`，AB/BA 交替，每侧 30 个样本，完整 KAT 通过。累计值已同步到本文档顶部结果表与 CSV；**增量才是本轮的新增收益**。
 
 ## 组件与结论
 

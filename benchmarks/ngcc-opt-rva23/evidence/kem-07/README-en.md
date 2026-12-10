@@ -2,7 +2,7 @@
 
 [中文](<README.md>)
 
-- **Decision**: PROMOTE (3/3 parameter sets target: BRQC-128 = 74.6×, BRQC-256 = 24.4×, BRQC-512 = 58.6×; complete KATs passed).
+- **Decision**: PROMOTE (3/3 parameter sets target: BRQC-128 = 86.89×, BRQC-256 = 25.89×, BRQC-512 = 59.99×; complete KATs passed).
 - **Backend**: `RVA23_Assembly` (overlay: `vendor/ngcc-opt-rva23/kem-07/`).
 - **Measured platform**: SpacemiT K3 (k3-p212), VLEN=256, pinned to cpu2 @2.2GHz, kernel 6.18.3, Bianbu gcc 15.2.0, `CLOCK_MONOTONIC_RAW` at 1 ns. RVA23U64 subset (lacking Zacas/Zabha/Zicclsm).
 - **Baseline**: frozen K3 reference modules in `benchmarks/data/rva23/performance.json` (hashes checked individually).
@@ -13,9 +13,9 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| BRQC-128 | pass | 78.59× | target |
-| BRQC-256 | pass | 24.74× | target |
-| BRQC-512 | pass | 57.69× | target |
+| BRQC-128 | pass | 86.89x | target |
+| BRQC-256 | pass | 25.89x | target |
+| BRQC-512 | pass | 59.99x | target |
 
 ## Second round: shared hardware SM3 (incremental gain)
 
@@ -30,6 +30,19 @@ This candidate's original hot spot (GF(2^m)/gf2x etc.) was fixed in round one, b
 | BRQC-512 | 56.36x | 57.69x | 1.023x | pass |
 
 Confirmation run `--qualify --samples 10 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, full KAT pass. The cumulative column is synced into this document's results table and the CSV; **the increment is this round's new gain** - the cumulative figure includes round one.
+
+## Third round: the second SM3 copy inside the DRNG (incremental gain)
+
+Round two only replaced `auxfunc.c`. This candidate ships a **second, contract-identical `sm3_bit_compress` inside `drng.c`**, and its DRNG is called from the real API (not only the KAT generator), so round two understated SM3's share. This round wires that copy to the same shared hardware kernel; the compatibility checks are exactly those of round two (same IV, same variant constants, same big-endian loading, same chaining, same signature), everything else verbatim.
+
+**Increment** (this round's cumulative / round two's published):
+
+| Parameter | Round 2 | Cumulative now | Increment | KAT |
+|---|---:|---:|---:|---|
+| BRQC-128 | 78.59x | 86.89x | 1.106x | pass |
+| BRQC-256 | 24.74x | 25.89x | 1.047x | pass |
+| BRQC-512 | 57.69x | 59.99x | 1.040x | pass |
+Confirmation run `--qualify --batches 3 --workers 1 --cpu 2`, alternating AB/BA, 30 samples per side, full KAT pass. The cumulative column is synced into this document's results table and the CSV; **the increment is this round's new gain**.
 
 ## Components and Conclusions
 
