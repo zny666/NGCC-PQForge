@@ -127,6 +127,7 @@ protocol. They either miss the 2.5x acceptance bar or are a net loss, and are
 | ZC-1280/1536: RVV m8-gather permutation | 0.05x / 0.52x | Gather cost scales with LMUL, not vl. Scalar register residency instead gives 5.5-8.9x on 1536 (adopted). |
 | Eijen: m8 gather plus frequent m2/m8 vsetvli toggling | 1.15x | An m2 dual-bank layout (each sigma position vector comes from exactly one other) gives 2.54-2.60x (adopted). |
 | DTRU-Prime | 0.996x | No gain. |
+| kex-06 `pqf_nike_conv64_acc`: split b into 2 disjoint m2 / 4 disjoint m1 chains to hide load-to-use latency | 0.94x / 0.85x (chain split); m4 unroll-by-8 only 1.02x | Microbenchmark (200000 calls per variant, cpu2, all first passing a 4096-MAC correctness check): m4 single chain 1343 cycles/block, m2 two chains 1425, m1 four chains 1592, m4 unroll-4 1323, unroll-8 1316. The kernel is **throughput-bound, not latency-bound**, so shrinking LMUL only adds instructions. At 0.321 cycles/MAC it is already near the m4 4-beat floor; no substantive optimization point. |
 
 **Methodology distilled**: the large wins come where the reference itself is
 spill/memory-bound (MoFang 1059 cycles/round -> 12.7x, ZC-1536 586 -> 8.9x).
