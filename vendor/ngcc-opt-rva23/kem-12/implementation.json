@@ -2,7 +2,9 @@
   "schema": 1,
   "id": "kem-12",
   "parameters": [
-    "CTL-3329-2048"
+    "CTL-257-512",
+    "CTL-3329-2048",
+    "CTL-769-1024"
   ],
   "assembly": [
     "asm/ctl.S",
@@ -12,12 +14,10 @@
     "v",
     "zvksh"
   ],
-  "overrides": {
-    "CTL-3329-2048": {
-      "replace": {
-        "/ntru_solver.c": "glue/CTL-3329-2048/ntru_solver.c",
-        "/auxfunc.c": "glue/auxfunc.c"
-      }
+  "default": {
+    "replace": {
+      "/ntru_solver.c": "glue/ntru_solver.c",
+      "/auxfunc.c": "glue/auxfunc.c"
     }
   }
 }

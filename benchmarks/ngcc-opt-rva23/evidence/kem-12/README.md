@@ -25,7 +25,7 @@
 
 | 参数 | 接入源码 |
 | --- | --- |
-| CTL-3329-2048 | [glue/CTL-3329-2048/ntru_solver.c](../../../../vendor/ngcc-opt-rva23/kem-12/glue/CTL-3329-2048/ntru_solver.c) |
+| CTL-257-512<br>CTL-3329-2048<br>CTL-769-1024 | [glue/ntru_solver.c](../../../../vendor/ngcc-opt-rva23/kem-12/glue/ntru_solver.c)<br>[glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/kem-12/glue/auxfunc.c) |
 
 仅 CTL-3329-2048 的 n≥32 触发打包路径；CTL-257-512 / CTL-769-1024 维度较小，本轮不接入。替换由 `tests/make_overlays.py` 生成，改动共 127 行：2 行 include、11 处字面量拼写（14 个 Q 后缀）、3 个卷积内核。其余全部逐字保留。
 
@@ -50,16 +50,34 @@
 
 确认运行 `--qualify --samples 5 --batches 3 --workers 1 --cpu 2`（keygen 单样本约 5.5 s，沿用慢算法 3×5 口径），完整 KAT 通过。仍为 below_target：剩余耗时在 GMP 大整数范数下降，SM3 只占小部分。
 
+## 覆盖扩展:三个 CTL 参数集
+
+原先只覆盖 `CTL-3329-2048`。本轮补齐 `CTL-257-512` 与 `CTL-769-1024`。
+
+**不需要逐参数重新推导求解器常数**:三个参数目录下的 `ntru_solver.c`、`auxfunc.c`、`drng.c`、`fft.c`、`ng_poly.c` 在 CRLF 规范化后**逐字节相同**(只有 `keygen.c` 不同,而它不被替换)。现有胶水的改动也与参数无关——只是把 `Q` 字面量换成精确十六进制 long double(板上 gcc 15.2 无 builtin `__float128`,`-fext-numeric-literals` 仅 C++ 有效),并补 `<stdbool.h>`/`<stdint.h>`。函数名 `solve_ntru_3329_2048_clean` 是**参考自带的名字**,三份文件里都一样,不是胶水专属常数。
+
+因此把胶水从 `glue/CTL-3329-2048/` 移到 `glue/`,改用 `default.replace` 覆盖三个参数。
+
+**结果**:完整 KAT 3/3 通过。CTL-257-512 1.043×、CTL-769-1024 1.042×、CTL-3329-2048 1.203×(均为 below_target 的真实正增量)。剩余耗时在 GMP 大整数范数下降,SM3 与 Kronecker 求解器只占小部分。
+
 ## 性能数据
 
 [最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs。
 
 | 参数 | 操作 | 均值提升 | 状态 | N |
 | --- | --- | ---: | --- | ---: |
-| CTL-3329-2048 | keygen | 1.256× | below_target | 15 |
-| CTL-3329-2048 | encaps | 1.071× | below_target | 15 |
-| CTL-3329-2048 | decaps | 1.213× | below_target | 15 |
-| CTL-3329-2048 | **end_to_end** | **1.254×** | below_target | 15 |
+| CTL-257-512 | keygen | 1.043× | below_target | 15 |
+| CTL-257-512 | encaps | 1.062× | below_target | 15 |
+| CTL-257-512 | decaps | 1.028× | below_target | 15 |
+| CTL-257-512 | **end_to_end** | **1.043×** | below_target | 15 |
+| CTL-3329-2048 | keygen | 1.203× | below_target | 15 |
+| CTL-3329-2048 | encaps | 1.069× | below_target | 15 |
+| CTL-3329-2048 | decaps | 1.206× | below_target | 15 |
+| CTL-3329-2048 | **end_to_end** | **1.203×** | below_target | 15 |
+| CTL-769-1024 | keygen | 1.042× | below_target | 15 |
+| CTL-769-1024 | encaps | 1.073× | below_target | 15 |
+| CTL-769-1024 | decaps | 1.032× | below_target | 15 |
+| CTL-769-1024 | **end_to_end** | **1.042×** | below_target | 15 |
 
 **诚实记为 below_target**：为真实正收益且完整 KAT 通过，但未达 2.5× 门槛。aarch64 侧公布的 1.448× 是**相对上一轮已采用实现**的增量，且其 3.07× decaps 还包含本轮未移植的 NEON SM3/DRNG 批处理；本轮只移植 ISA 中立的 Kronecker 求解器部分，故对参考的净收益为 1.19×。
 
