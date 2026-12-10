@@ -46,7 +46,7 @@ Replacements are generated from the reference sources by `tests/make_overlays.py
 
 ## Verification
 
-- Independent microbenchmark (`tests/bench.c`): 200 random 25-word states, bit-exact between the RVV kernel and the reference F1600.
+- Independent microbenchmark (`tests/rva23/hash-15/bench.c`): 200 random 25-word states, bit-exact between the RVV kernel and the reference F1600.
 - Full KAT passed for all 4 parameters; paired measurement includes per-sample correctness and deterministic public-output checks.
 
 ## Performance

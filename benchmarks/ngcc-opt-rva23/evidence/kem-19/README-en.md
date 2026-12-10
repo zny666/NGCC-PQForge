@@ -52,7 +52,7 @@ tables.
 Microbenchmark: reference 18580 cycles/permutation -> optimized 1106,
 **16.80x** (46 cycles/round). Differential: 1026 cases (1000 random 25-word
 states, all-zero, 25 single-bit states), bit-exact -
-[tests/verify_f1600.c](../../../../vendor/ngcc-opt-rva23/kem-19/tests/verify_f1600.c).
+[tests/verify_f1600.c](../../../../tests/rva23/kem-19/verify_f1600.c).
 
 [fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)
 replaces only the body of `keccak_permute` with one kernel call; absorb,

@@ -49,8 +49,8 @@ DBL 有 3 套密钥 = 27 字，加上 S 盒与循环临时寄存器会超出 28 
 
 ## 验证
 
-- 独立 oracle（`tests/oracle.c`）：从已发布 `encrypt2`/`MessageExpansion2`/`MoFang_BC_2_DBL` 重新推导参考，300 组随机配对状态逐位一致。
-- 独立 oracle（`tests/oracle_dm.c`）：同法覆盖 `encrypt1`/`MessageExpansion1`，300 组随机状态逐位一致。
+- 独立 oracle（`tests/rva23/hash-19/oracle.c`）：从已发布 `encrypt2`/`MessageExpansion2`/`MoFang_BC_2_DBL` 重新推导参考，300 组随机配对状态逐位一致。
+- 独立 oracle（`tests/rva23/hash-19/oracle_dm.c`）：同法覆盖 `encrypt1`/`MessageExpansion1`，300 组随机状态逐位一致。
 - 完整 KAT 通过（6 参数）；配对测量含逐样本正确性与确定性公开输出校验。
 - 开发中定位并修正两处缺陷：`mul_row` 的 `t2^t0` 曾误写为 `t0^t1`（零密钥单轮测试暴露仅第 1 列出错）；密钥旋转曾按源索引而非目标索引。
 

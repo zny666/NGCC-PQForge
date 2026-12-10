@@ -27,7 +27,7 @@ aarch64 的 kex-06 overlay 替换 `auxfunc.c`、`drng.c`、`poly.c`、`nike.c` �
 ## 正确性验证
 
 - [tests/interp7_model.py](../../../../vendor/ngcc-opt-rva23/kex-06/tests/interp7_model.py)：插值代数的可执行规格（mod 2^16 模型），与精确整数 schoolbook 卷积折叠到 Z_8192[x]/(x^n+1) 逐位比对，n=256/512/1024，含满 16 位输入。
-- [tests/verify_conv.c](../../../../vendor/ngcc-opt-rva23/kex-06/tests/verify_conv.c) + [tests/run_verify.sh](../../../../vendor/ngcc-opt-rva23/kex-06/tests/run_verify.sh)：板上差分测试，5 个参数各 57 例（全零、全 8191、全 1、冲激、交替、40 例 q 域随机、12 例满 16 位随机），同时对照参考 Toom-4 与独立 schoolbook，全部 `ALL OK`。
+- [tests/verify_conv.c](../../../../tests/rva23/kex-06/verify_conv.c) + [tests/run_verify.sh](../../../../vendor/ngcc-opt-rva23/kex-06/tests/run_verify.sh)：板上差分测试，5 个参数各 57 例（全零、全 8191、全 1、冲激、交替、40 例 q 域随机、12 例满 16 位随机），同时对照参考 Toom-4 与独立 schoolbook，全部 `ALL OK`。
 - 完整作者 KAT：5/5 `PASS`；配对 AB/BA `--qualify`（cpu2，3 批 × 5 样本）5/5 `target`。
 
 ## 参数与接入源码

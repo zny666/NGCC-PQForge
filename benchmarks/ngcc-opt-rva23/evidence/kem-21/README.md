@@ -47,7 +47,7 @@
 
 - 完整 KAT 通过（5 参数）；配对测量含逐样本正确性与确定性公开输出校验。
 - 共享内核此前已对 NGCC 参考 `sm3_bit_compress` 做过差分校验（含变体常量）。
-- [tests/verify_arith.c](../../../../vendor/ngcc-opt-rva23/kem-21/tests/verify_arith.c) + [tests/run_verify.sh](../../../../vendor/ngcc-opt-rva23/kem-21/tests/run_verify.sh)：算术核差分，5 个参数集（K=2/3/4/7/9，q=4096/8192）各 1680 例，覆盖 `poly_mul`/`matvec`/`matTvec`/`dot` 的不相交与全部重叠别名路径（out 别名 a、b、s、A[0]），共 8400 例全部 `ALL OK`。测试对参考侧施加同样的别名，因为参考会先 `memset(out[i])` 再读 `A[i][j]`。
+- [tests/verify_arith.c](../../../../tests/rva23/kem-21/verify_arith.c) + [tests/run_verify.sh](../../../../vendor/ngcc-opt-rva23/kem-21/tests/run_verify.sh)：算术核差分，5 个参数集（K=2/3/4/7/9，q=4096/8192）各 1680 例，覆盖 `poly_mul`/`matvec`/`matTvec`/`dot` 的不相交与全部重叠别名路径（out 别名 a、b、s、A[0]），共 8400 例全部 `ALL OK`。测试对参考侧施加同样的别名，因为参考会先 `memset(out[i])` 再读 `A[i][j]`。
 
 ## 性能数据
 

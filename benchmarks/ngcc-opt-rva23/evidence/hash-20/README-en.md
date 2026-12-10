@@ -39,8 +39,8 @@ Assembly entry: [asm/mozi.S](../../../../vendor/ngcc-opt-rva23/hash-20/asm/mozi.
 
 ## Verification
 
-- [tests/verify_perm.c](../../../../vendor/ngcc-opt-rva23/hash-20/tests/verify_perm.c) + [tests/run_verify.sh](../../../../vendor/ngcc-opt-rva23/hash-20/tests/run_verify.sh): on-board differential against the reference `permutation` over 300 random 256-byte states, `ALL OK` for both 20 and 24 rounds, plus a cycles-per-round microbenchmark.
-- [tests/verify_api.c](../../../../vendor/ngcc-opt-rva23/hash-20/tests/verify_api.c) + [tests/run_verify_api.sh](../../../../vendor/ngcc-opt-rva23/hash-20/tests/run_verify_api.sh): **full-API** differential, 597 cases per source variant across all six (every partial-byte offset, six rate boundaries, 300 random lengths, eight XOF output lengths), all `ALL OK`.
+- [tests/verify_perm.c](../../../../tests/rva23/hash-20/verify_perm.c) + [tests/run_verify.sh](../../../../vendor/ngcc-opt-rva23/hash-20/tests/run_verify.sh): on-board differential against the reference `permutation` over 300 random 256-byte states, `ALL OK` for both 20 and 24 rounds, plus a cycles-per-round microbenchmark.
+- [tests/verify_api.c](../../../../tests/rva23/hash-20/verify_api.c) + [tests/run_verify_api.sh](../../../../vendor/ngcc-opt-rva23/hash-20/tests/run_verify_api.sh): **full-API** differential, 597 cases per source variant across all six (every partial-byte offset, six rate boundaries, 300 random lengths, eight XOF output lengths), all `ALL OK`.
 - Full author KAT: 10/10 parameters `pass`; the paired `--qualify` run includes per-sample correctness and deterministic public-output checks.
 - The exported signature and semantics of `permutation(unsigned char*, int)` are unchanged (it dispatches on roundNum to the 20/24-round kernels); `hash_sponge`, `CryptHash` and all padding logic are preserved verbatim.
 

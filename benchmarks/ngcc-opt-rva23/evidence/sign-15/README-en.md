@@ -49,7 +49,7 @@ e64m2 vector.
 layers measures 1.663x, **below** the full replacement's 1.798x, so the full
 version is adopted.
 
-Differential: [tests/verify_mul512.c](../../../../vendor/ngcc-opt-rva23/sign-15/tests/verify_mul512.c)
+Differential: [tests/verify_mul512.c](../../../../tests/rva23/sign-15/verify_mul512.c)
 + [tests/run_verify512.sh](../../../../vendor/ngcc-opt-rva23/sign-15/tests/run_verify512.sh),
 1200 cases (400 random sets including negative coefficients, all-zero, all-Q-1,
 all-one, plus c aliasing a and c aliasing b), all `ALL OK`. Full KAT 4/4 pass.

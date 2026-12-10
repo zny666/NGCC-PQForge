@@ -42,7 +42,7 @@ Replacements are generated from the reference sources by `tests/make_overlays.py
 ## Verification
 
 - Full KAT passed for all 3 parameters.
-- Differential (`tests/differential.c`): 3 parameters x 120 message bit lengths = 360 bit-exact comparisons, covering empty input, non-byte-aligned lengths, rate boundaries (rate-2/rate-1/rate/rate+1), the two-block boundary, and multi-block messages; it also checks that junk in the unused low bits of the last byte leaves the digest unchanged. Run on idle cpu3 so it does not perturb cpu2 timing.
+- Differential (`tests/rva23/hash-06/differential.c`): 3 parameters x 120 message bit lengths = 360 bit-exact comparisons, covering empty input, non-byte-aligned lengths, rate boundaries (rate-2/rate-1/rate/rate+1), the two-block boundary, and multi-block messages; it also checks that junk in the unused low bits of the last byte leaves the digest unchanged. Run on idle cpu3 so it does not perturb cpu2 timing.
 - Paired measurement includes per-sample correctness and deterministic public-output checks.
 - The pointer-double-buffer version passed KAT but was a performance loss and was reverted; the adopted version passes KAT.
 

@@ -37,7 +37,7 @@ All five parameters' reference `eijen_ref.c` files are **byte-identical** (match
 
 ## Verification
 
-- Independent oracle (`tests/oracle.c`): MixQuad/sigma/linear layer/16-round driver re-implemented from the reference, 300 random 32-word states bit-exact. Both the m8 and m2 versions passed.
+- Independent oracle (`tests/rva23/hash-09/oracle.c`): MixQuad/sigma/linear layer/16-round driver re-implemented from the reference, 300 random 32-word states bit-exact. Both the m8 and m2 versions passed.
 - Full KAT passed for all 5 parameters; paired measurement includes per-sample correctness and deterministic public-output checks.
 
 ## Performance

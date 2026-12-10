@@ -64,7 +64,7 @@ e16 m2, and `/12`, `/18`, `/15` all become shifts plus odd-inverse multiplies.
 
 - Full KAT passed (5 parameters); paired measurement includes per-sample correctness and deterministic public-output checks.
 - The shared kernel was previously differential-verified against the NGCC reference `sm3_bit_compress`, including the variant constants.
-- [tests/verify_arith.c](../../../../vendor/ngcc-opt-rva23/kem-21/tests/verify_arith.c) + [tests/run_verify.sh](../../../../vendor/ngcc-opt-rva23/kem-21/tests/run_verify.sh): arithmetic differential, 1680 cases per parameter set across all five (K=2/3/4/7/9, q=4096/8192), covering `poly_mul`/`matvec`/`matTvec`/`dot` disjoint and every aliased path (out aliasing a, b, s, A[0]) - 8400 cases, all `ALL OK`. The reference side is given the same aliasing, because it memsets `out[i]` before reading `A[i][j]`.
+- [tests/verify_arith.c](../../../../tests/rva23/kem-21/verify_arith.c) + [tests/run_verify.sh](../../../../vendor/ngcc-opt-rva23/kem-21/tests/run_verify.sh): arithmetic differential, 1680 cases per parameter set across all five (K=2/3/4/7/9, q=4096/8192), covering `poly_mul`/`matvec`/`matTvec`/`dot` disjoint and every aliased path (out aliasing a, b, s, A[0]) - 8400 cases, all `ALL OK`. The reference side is given the same aliasing, because it memsets `out[i]` before reading `A[i][j]`.
 
 ## Performance
 
