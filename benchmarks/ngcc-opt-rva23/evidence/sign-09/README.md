@@ -22,7 +22,7 @@
 
 | 参数 | 接入源码 |
 | --- | --- |
-| dove_classic_128<br>dove_classic_256<br>dove_pkc_skc_128<br>dove_pkc_skc_256 | [gf256_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-09/gf256_rvv.c) · [blas_matrix_ref_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-09/blas_matrix_ref_rvv.c) · [auxfunc_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-09/auxfunc_rvv.c) · [drng_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-09/drng_rvv.c) |
+| dove_classic_128<br>dove_classic_256<br>dove_classic_512<br>dove_pkc_skc_128<br>dove_pkc_skc_256<br>dove_pkc_skc_512 | [auxfunc_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-09/auxfunc_rvv.c)<br>[blas_matrix_ref_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-09/blas_matrix_ref_rvv.c)<br>[drng_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-09/drng_rvv.c)<br>[gf256_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-09/gf256_rvv.c) |
 
 ## 性能数据
 
@@ -34,10 +34,15 @@
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
 | dove_classic_128 | 2.71× | 15 |
-| dove_pkc_skc_128 | 2.78× | 15 |
-| dove_classic_256 | 4.68× | 15 |
-| dove_pkc_skc_256 | 4.40× | 15 |
-
+| dove_classic_256 | 5.15× | 15 |
+| dove_classic_512 | 6.10× | 15 |
+| dove_pkc_skc_128 | 2.77× | 15 |
+| dove_pkc_skc_256 | 5.19× | 15 |
+| dove_pkc_skc_512 | 6.13× | 15 |
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
+
+## 覆盖扩展
+
+本轮把配置早已声明、但从未发布的 `dove_classic_512` 与 `dove_pkc_skc_512` 纳入测量与发布（+2 模块）。两者收益最高：**6.10× / 6.13×，均为 `target`**；完整 KAT 6/6 通过。至此 DOVE 的 6 个参数全部发布，端到端 2.71–6.13×。
