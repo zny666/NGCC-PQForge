@@ -228,13 +228,13 @@ def generate(data_path, inventory_path, output):
                 if (field in row and old.get(field) and math.isclose(
                         float(old[field]), row[field], rel_tol=1e-14, abs_tol=0)):
                     row[field] = old[field]
-    cycles_enabled = architecture == "aarch64"
+    cycles_enabled = architecture in ("aarch64", "rva23")
     if cycles_enabled:
         config_path = Path(__file__).resolve().parents[1] / "benchmarks/overview-frequencies.json"
-        value = json.loads(config_path.read_text())["aarch64"]["frequency_ghz"]
+        value = json.loads(config_path.read_text())[architecture]["frequency_ghz"]
         frequency = Decimal(value) if value is not None else None
         if frequency is not None and (not frequency.is_finite() or frequency <= 0):
-            raise ValueError("Invalid ARM estimation frequency")
+            raise ValueError("Invalid estimation frequency for " + architecture)
         for row in rows:
             for metric in ("mean", "median"):
                 row[f"{metric}_cycles_estimated"] = estimated_cycles(
