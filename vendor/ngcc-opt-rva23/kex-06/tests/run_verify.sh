@@ -10,7 +10,7 @@ OPT=$ROOT/vendor/ngcc-opt-rva23/kex-06
 T=${TMPDIR:-/tmp}/pqf-nike-verify
 MARCH=rv64imafdcbv_zba_zbb_zbs_zvbb_zvkb_zvbc_zvl256b
 rm -rf "$T"; mkdir -p "$T"
-cp "$OPT/tests/verify_conv.c" "$T/"
+cp "$ROOT/tests/rva23/kex-06/verify_conv.c" "$T/"
 for P in MAMBA-NIKE-128 MAMBA-NIKE-192 MAMBA-NIKE-256 MAMBA-NIKE-384 MAMBA-NIKE-512; do
   mkdir -p "$T/$P"
   cp "$REF/$P/"*.h "$T/$P/"

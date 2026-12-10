@@ -11,7 +11,7 @@ OPT="$ROOT/vendor/ngcc-opt-rva23/kem-21"
 T=${TMPDIR:-/tmp}/pqf-viper-verify
 MARCH=rv64imafdcbv_zba_zbb_zbs_zvbb_zvkb_zvbc_zvl256b
 rm -rf "$T"; mkdir -p "$T"
-cp "$OPT/tests/verify_arith.c" "$OPT/asm/nike.S" "$T/"
+cp "$ROOT/tests/rva23/kem-21/verify_arith.c" "$OPT/asm/nike.S" "$T/"
 for P in MAMBA-Viper-128 MAMBA-Viper-192 MAMBA-Viper-256 MAMBA-Viper-384 MAMBA-Viper-512; do
   L=${P##*-}
   mkdir -p "$T/$P"

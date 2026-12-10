@@ -48,7 +48,7 @@ Bit budget: every `/2` costs one known bit, so after `/12`, `/18` and `/15` the
 coefficients are still correct modulo 2^13 - exactly what the final mask needs.
 No intermediate masking is required, because bits >= 13 never feed a right
 shift. `tests/interp7_model.py` is an executable specification of this algebra
-checked against an exact integer schoolbook; `tests/verify_conv.c` +
+checked against an exact integer schoolbook; `tests/rva23/kex-06/verify_conv.c` +
 `tests/run_verify.sh` run the differential test on the board for all five
 parameter sets (57 cases each: zero, all-max, all-one, impulse, alternating,
 40 random q-domain and 12 random full-16-bit inputs, cross-checked against both

@@ -27,8 +27,8 @@ The three parameters' reference `CryptHash_AlgorithmInstance.c` files are byte-i
 
 ## Verification
 
-- Independent oracle (`tests/oracle.c`): permutation over all round counts 0..5 x 400 random states, `pqf_iphe` x 200 states, and invalid counts 6..11 leaving state untouched; absorb over all word counts 0..23 x 300 random states, and invalid counts 24..29 leaving state untouched. All passed.
-- Differential (`tests/differential.c`): 3 parameters x 150 message bit lengths = 450 bit-exact comparisons, covering empty input, non-byte-aligned lengths, rate boundaries (rate-2/rate-1/rate/rate+1), the two-padding-block boundary, and multi-block messages. It also checks that injecting junk into the unused low bits of the last byte leaves the digest unchanged (no pad-bit leakage).
+- Independent oracle (`tests/rva23/hash-12/oracle.c`): permutation over all round counts 0..5 x 400 random states, `pqf_iphe` x 200 states, and invalid counts 6..11 leaving state untouched; absorb over all word counts 0..23 x 300 random states, and invalid counts 24..29 leaving state untouched. All passed.
+- Differential (`tests/rva23/hash-12/differential.c`): 3 parameters x 150 message bit lengths = 450 bit-exact comparisons, covering empty input, non-byte-aligned lengths, rate boundaries (rate-2/rate-1/rate/rate+1), the two-padding-block boundary, and multi-block messages. It also checks that injecting junk into the unused low bits of the last byte leaves the digest unchanged (no pad-bit leakage).
 - Full KAT passed for all 3 parameters.
 
 ## Performance

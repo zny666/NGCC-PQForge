@@ -16,7 +16,7 @@ core = t[t.index("static const uint64_t keccak_round_constants"):t.index("static
 core = core.replace("static void keccak_permute", "void ref_keccak_permute")
 pathlib.Path(sys.argv[2]).write_text("#include <stdint.h>\n#include <string.h>\n\n" + core)
 PY
-cp "$OPT/tests/verify_f1600.c" "$OPT/keccak19.c" "$T/"
+cp "$ROOT/tests/rva23/kem-19/verify_f1600.c" "$OPT/keccak19.c" "$T/"
 gcc -O2 -std=gnu11 -march=$MARCH -mtune=spacemit-x100 -o "$T/test" \
     "$T/verify_f1600.c" "$T/ref_perm.c" "$T/keccak19.c"
 taskset -c 2 "$T/test"

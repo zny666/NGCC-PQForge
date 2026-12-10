@@ -50,7 +50,7 @@ lwrdsa512 此前只接了 SM3（`auxfunc.c`/`drng.c`），`poly.c` 未替换。�
 
 **对照实验**：gcc -O2 其实已自动向量化参考的 `toom4_32`（反汇编 78 条向量指令），而 `schoolbook_8` 没有（0 条）。因此另做了一个"只替换 schoolbook_8、Toom 层保留参考"的变体：实测 1.663×，**低于**全替换的 1.798×，故采用全替换版本。
 
-差分：[tests/verify_mul512.c](../../../../vendor/ngcc-opt-rva23/sign-15/tests/verify_mul512.c) + [tests/run_verify512.sh](../../../../vendor/ngcc-opt-rva23/sign-15/tests/run_verify512.sh)，1200 例（400 组随机含负系数、全零、全 Q-1、全 1，以及 c 别名 a / c 别名 b 两种重叠），全部 `ALL OK`。完整 KAT 4/4 通过。
+差分：[tests/verify_mul512.c](../../../../tests/rva23/sign-15/verify_mul512.c) + [tests/run_verify512.sh](../../../../vendor/ngcc-opt-rva23/sign-15/tests/run_verify512.sh)，1200 例（400 组随机含负系数、全零、全 Q-1、全 1，以及 c 别名 a / c 别名 b 两种重叠），全部 `ALL OK`。完整 KAT 4/4 通过。
 
 lwrdsa512 由 1.55× 提升到 **1.798×**（增量 1.16×），仍为 `below_target`：SM3 硬件化后剩余耗时分散在采样、编码与乘法之间，乘法只占其中一部分。
 

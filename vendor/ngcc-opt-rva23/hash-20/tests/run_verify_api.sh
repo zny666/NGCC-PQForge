@@ -11,7 +11,7 @@ OPT="$ROOT/vendor/ngcc-opt-rva23/hash-20"
 T=${TMPDIR:-/tmp}/pqf-mozi-api
 MARCH=rv64imafdcbv_zba_zbb_zbs_zvbb_zvkb_zvbc_zvl256b
 rm -rf "$T"; mkdir -p "$T"
-cp "$OPT/tests/verify_api.c" "$OPT/glue/mozi_perm.c" "$T/"
+cp "$ROOT/tests/rva23/hash-20/verify_api.c" "$OPT/glue/mozi_perm.c" "$T/"
 for V in MOZI-384:384:160 MOZI-512:512:128 MOZI-768:768:152 MOZI-1024:1024:120 \
          MOZI-384-XOF:2048:160 MOZI-512-XOF:2048:128; do
   D=$(echo "$V" | cut -d: -f1); DB=$(echo "$V" | cut -d: -f2); RB=$(echo "$V" | cut -d: -f3)

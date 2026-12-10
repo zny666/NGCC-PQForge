@@ -36,7 +36,7 @@ Note this candidate's parameter labels follow the directory names (`Laurus-512` 
 
 ## Verification
 
-- Independent microbenchmark (hash-15 `tests/bench.c`): 200 random 25-word states, bit-exact; that kernel is the one used here.
+- Independent microbenchmark (hash-15 `tests/rva23/hash-15/bench.c`): 200 random 25-word states, bit-exact; that kernel is the one used here.
 - Full KAT passed for all 4 parameters; paired measurement includes per-sample correctness and deterministic public-output checks.
 
 ## Performance

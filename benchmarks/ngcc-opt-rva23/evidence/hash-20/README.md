@@ -39,8 +39,8 @@ MOZI-768/1024 走 **F-sponge**：末块域分隔 `state[rate] ^= 0x80` 与每次
 
 ## 验证
 
-- [tests/verify_perm.c](../../../../vendor/ngcc-opt-rva23/hash-20/tests/verify_perm.c) + [tests/run_verify.sh](../../../../vendor/ngcc-opt-rva23/hash-20/tests/run_verify.sh)：板上对参考 `permutation` 做 300 例随机 256 字节状态差分，20 轮与 24 轮均 `ALL OK`，并给出逐轮周期数微基准。
-- [tests/verify_api.c](../../../../vendor/ngcc-opt-rva23/hash-20/tests/verify_api.c) + [tests/run_verify_api.sh](../../../../vendor/ngcc-opt-rva23/hash-20/tests/run_verify_api.sh)：**整 API** 差分，6 个源变体各 597 例（每个部分字节偏移、6 个 rate 边界、300 个随机长度、8 种 XOF 输出长度），全部 `ALL OK`。
+- [tests/verify_perm.c](../../../../tests/rva23/hash-20/verify_perm.c) + [tests/run_verify.sh](../../../../vendor/ngcc-opt-rva23/hash-20/tests/run_verify.sh)：板上对参考 `permutation` 做 300 例随机 256 字节状态差分，20 轮与 24 轮均 `ALL OK`，并给出逐轮周期数微基准。
+- [tests/verify_api.c](../../../../tests/rva23/hash-20/verify_api.c) + [tests/run_verify_api.sh](../../../../vendor/ngcc-opt-rva23/hash-20/tests/run_verify_api.sh)：**整 API** 差分，6 个源变体各 597 例（每个部分字节偏移、6 个 rate 边界、300 个随机长度、8 种 XOF 输出长度），全部 `ALL OK`。
 - 完整作者 KAT：10/10 参数 `pass`；配对 `--qualify` 含逐样本正确性与确定性公开输出校验。
 - `permutation(unsigned char*, int)` 的导出签名与语义保持不变（按 roundNum 分派到 20/24 轮内核），`hash_sponge`、`CryptHash` 与全部填充逻辑逐字保留。
 
