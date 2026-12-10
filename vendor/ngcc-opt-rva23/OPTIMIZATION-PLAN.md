@@ -119,3 +119,27 @@
 - **M3**：P3 择机 + 完整 comparison.csv 与精简说明。
 
 每里程碑交付：当前采用 overlay 代码、最终 comparison 更新和必要说明，确认后提交。完整验证材料留在工作区外缓存。
+
+## 7. 已测量并排除的尝试（负结果，如实归档）
+
+下列尝试均在 K3 真机 cpu2 上按配对流程实测，未达 2.5× 及格线或为净负收益，**不采用**。
+源码与原始样本留在工作区外缓存 `~/pqf-rva23-rejected/`、`~/pqf-rva23-evidence/`。
+
+| 候选 / 尝试 | 实测端到端 | 结论与原因 |
+|---|---|---|
+| hash-16 LLH-256 / LLH-512：24 词全寄存器驻留标量置换（chi 用 4 个 scratch、线性层用奇偶校验 X=A^B^C^D 原地异或、4 个 6-循环置换与 SIGMA 旋转融合、按轮全展开折叠 RC） | 1.384× / 1.266× | 差分 501 例全过，但每轮约 152 条指令、IPC≈2.2，参考本身仅约 97 周期/轮。指令数已接近该结构的下界；RVV 路线被混合层的跨 lane 依赖堵死（m4 gather 实测约 43 周期、m8 约 146 周期）。LLH-768/1024 状态 288/384 字节，根本放不进 GPR。 |
+| sign-34 YuanYang.DSA：共享硬件 SM3 接入 auxfunc.c | 1.002–1.015× | SM3 不在其哈希 API 热点上。 |
+| sign-34 YuanYang.DSA：再把 drng.c 中同契约的第二份 sm3_bit_compress 一并接入 | 1.088–1.161×（sign 1.24–1.26×、verify 1.54–1.60×、keygen 1.00–1.08×） | 仍低于及格线。perf 画像（yuanyang-2048 基线）：keygen 占端到端主体，其开销是软件大整数库（bigint_mul_quadratic 21.5%、bigint_fast_normalize* 14.7%、bigint_add/sub/mul_scalar 约 5%）+ 浮点 FFT（sincosf32x 5.0%、llrintf32x 1.4%）+ NTT 约 15%，sm3_bit_compress 仅 11.2%。按 Amdahl，即使大整数快 3×，端到端上限约 1.4×。 |
+| hash-21/28/29/34 等：drng.c 中的 SM3 接入 | 0.85–1.10× | 这些候选的 SM3 只服务于 DRNG，不在哈希路径上，接入纯属开销。 |
+| sign-02 BiT：共享硬件 SM3 | 0.993–1.001× | 同上，SM3 非热点。 |
+| XRH：sbox 表达式树重算以消除 spill | 0.64× | 重算约 45 op/组 vs 原约 25 op，比参考的 L1 驻留 spill 更贵。**"消除 spill" 不等于更快**。 |
+| WChain：逐轮汇编内核 | 0.919× | 每轮 call/ret + callee-saved  spill 破坏了 gcc 的跨轮寄存器驻留。 |
+| Cuishen：融合轮内核 | 1.255× | 200 块 oracle 全过但收益不足。 |
+| Cuishen：key_schedule 指针化 | 0.856–0.914× | 破坏 gcc 寄存器提升，且 sizeof(m) 由 16 变 8。 |
+| Neulaser：以 2^32−5 折叠消除除法 | 0.996–1.075× | 200 万随机 uint64 验证等价，但参考的除法本就不是瓶颈。 |
+| ZC-1280/1536：RVV m8 gather 置换 | 0.05× / 0.52× | gather 代价随 LMUL 而非 vl 增长；改为标量寄存器驻留后 1536 达 5.5–8.9×（已采用）。 |
+| Eijen：m8 gather + m2/m8 频繁 vsetvli | 1.15× | 改为 m2 双 bank（sigma 每个位置向量恰好来自另一个）后 2.54–2.60×（已采用）。 |
+| DTRU-Prime | 0.996× | 无收益。 |
+
+**方法论沉淀**：收益大的场景是参考本身 spill/访存受限（MoFang 1059 周期/轮 → 12.7×、ZC-1536 586 → 8.9×）；
+若参考已被 gcc 编译到 IPC 2.5–3.8（Cuishen 27 周期/轮、ZC-1280 51 周期/轮、LLH 约 97 周期/轮），则标量重写空间很小。

@@ -12,7 +12,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 E = ROOT / "benchmarks/ngcc-opt-rva23/evidence"
 NAME = {"kem-27": "NTRE", "kem-41": "ZEN", "kem-28": "OAEP-NTRU", "kem-02": "Amoeba",
         "kem-09": "CheetahKEM", "kem-21": "MAMBA-Viper", "kem-40": "YuanYang.KEM",
-        "kem-14": "DTRU"}
+        "kem-14": "DTRU", "kem-06": "BRA", "kem-07": "BRQC", "kem-16": "HARE",
+        "kem-23": "Mito", "kem-37": "TriQ-KEM"}
 
 ZH = """# {name}（{cid}）RVA23 优化说明
 
@@ -30,7 +31,9 @@ ZH = """# {name}（{cid}）RVA23 优化说明
 - 消息大端装载、链式语义相同（`dgst[i] ^= A..H`）
 - 函数签名相同：`(unsigned int dgst[8], const unsigned char *msg, unsigned long long blocks)`
 
-因此**只替换 `sm3_bit_compress` 的函数体**为一次内核调用；`sm3_bit_init`、填充、`sm3_bit` 与全部调用方逐字保留。同一候选各参数共用同一份 `auxfunc.c`，故一份替换覆盖全部参数。
+因此**只替换 `sm3_bit_compress` 的函数体**为一次内核调用；`sm3_bit_init`、填充、`sm3_bit` 与全部调用方逐字保留。同一候选各参数共用同一份源文件，故一份替换覆盖全部参数。
+
+本候选在 `auxfunc.c` 之外，`drng.c` 里还有一份**契约完全相同的第二份** `sm3_bit_compress`，且其 DRNG 被真实 API（不只是 KAT 生成器）调用，因此两份一并接入。
 
 该内核在 kem-01 上已记录比参考软件 SM3 快 5.6×；本候选的端到端收益取决于 SM3 在其总耗时中的占比。
 
@@ -72,7 +75,9 @@ This candidate ships its own software SM3 compression `sm3_bit_compress`, used f
 - same big-endian message loading and chaining (`dgst[i] ^= A..H`)
 - same signature: `(unsigned int dgst[8], const unsigned char *msg, unsigned long long blocks)`
 
-So **only the body of `sm3_bit_compress` is replaced** with one kernel call; `sm3_bit_init`, padding, `sm3_bit` and every caller are preserved verbatim. All parameters of a candidate share one `auxfunc.c`, so one replacement covers them all.
+So **only the body of `sm3_bit_compress` is replaced** with one kernel call; `sm3_bit_init`, padding, `sm3_bit` and every caller are preserved verbatim. All parameters of a candidate share one source file, so one replacement covers them all.
+
+Besides `auxfunc.c`, this candidate ships a **second, contract-identical** `sm3_bit_compress` inside `drng.c`, and its DRNG is called from the real API (not only the KAT generator), so both copies are wired.
 
 The kernel is already recorded as 5.6x faster than the reference software SM3 on kem-01; this candidate's end-to-end gain depends on SM3's share of its total runtime.
 
@@ -114,7 +119,7 @@ def emit(cid, run_dir):
     assert rows and all(r[4] == "pass" for r in rows), (cid, rows)
     name = NAME[cid]
     src_rows = "".join(
-        "| %s | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/%s/glue/auxfunc.c) |\n" % (p, cid)
+        "| %s | [glue/auxfunc.c](../../../../vendor/ngcc-opt-rva23/%s/glue/auxfunc.c) + [glue/drng.c](../../../../vendor/ngcc-opt-rva23/%s/glue/drng.c) |\n" % (p, cid, cid)
         for p, _, _, _, _ in rows)
     zh_t = "| 参数 | 端到端均值提升 | 状态 | N |\n| --- | ---: | --- | ---: |\n" + "".join(
         "| %s | %.3f× | %s | %d |\n" % (p, v, s, n) for p, v, s, n, _ in rows)

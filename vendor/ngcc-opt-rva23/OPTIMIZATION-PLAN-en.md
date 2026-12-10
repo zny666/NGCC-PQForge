@@ -104,3 +104,31 @@ Current state: CMake already points riscv64 `PQFORGE_OPT_SOURCE` to this directo
 - **M3**: P3 as opportunities arise + complete comparison.csv and compact notes.
 
 Each milestone delivers current adopted overlay code, final comparison updates, and necessary explanations, committed after confirmation. Complete validation materials remain in a cache outside the workspace.
+
+## 7. Measured and excluded attempts (negative results, archived honestly)
+
+All of the following were measured on the K3 board, cpu2, through the paired
+protocol. They either miss the 2.5x acceptance bar or are a net loss, and are
+**not adopted**. Sources and raw samples stay in the out-of-workspace caches
+`~/pqf-rva23-rejected/` and `~/pqf-rva23-evidence/`.
+
+| Candidate / attempt | Measured end-to-end | Conclusion and reason |
+|---|---|---|
+| hash-16 LLH-256 / LLH-512: fully register-resident scalar permutation (24 state GPRs, chi in 4 scratch regs, linear layer via the in-place parity trick X=A^B^C^D, four 6-cycle permutations fused with the SIGMA rotations, rounds fully unrolled with RC folded) | 1.384x / 1.266x | 501 differential cases each pass, but the kernel needs ~152 instructions per round at IPC~2.2 while the reference itself runs ~97 cycles/round. The instruction count is already near the floor for this structure; the RVV route is blocked by the mix layer's cross-lane dependencies (measured vrgather: ~43 cycles at m4, ~146 at m8). LLH-768/1024 have 288/384-byte states that do not fit in GPRs at all. |
+| sign-34 YuanYang.DSA: shared hardware SM3 wired into auxfunc.c | 1.002-1.015x | SM3 is not on its hash-API hot path. |
+| sign-34 YuanYang.DSA: also wire the second, contract-identical sm3_bit_compress in drng.c | 1.088-1.161x (sign 1.24-1.26x, verify 1.54-1.60x, keygen 1.00-1.08x) | Still below the bar. perf on the yuanyang-2048 baseline: keygen dominates end-to-end and its cost is a software big-integer library (bigint_mul_quadratic 21.5%, bigint_fast_normalize* 14.7%, bigint_add/sub/mul_scalar ~5%) plus a floating-point FFT (sincosf32x 5.0%, llrintf32x 1.4%) and the NTTs (~15%); sm3_bit_compress is only 11.2%. By Amdahl, even a 3x bigint win caps end-to-end near 1.4x. |
+| hash-21/28/29/34 etc.: wire the SM3 inside drng.c | 0.85-1.10x | Their SM3 only serves the DRNG and is off the hash path, so the wiring is pure overhead. |
+| sign-02 BiT: shared hardware SM3 | 0.993-1.001x | Same: SM3 is not hot. |
+| XRH: recompute sbox expression trees to eliminate spills | 0.64x | Recomputation costs ~45 ops/group vs ~25 originally, more than the reference's L1-resident spills. **Eliminating spills is not the same as getting faster.** |
+| WChain: per-round assembly kernel | 0.919x | Per-round call/ret plus callee-saved spills defeat gcc's cross-round register residency. |
+| Cuishen: fused round kernel | 1.255x | Passes a 200-block oracle but the gain is insufficient. |
+| Cuishen: pointerize key_schedule | 0.856-0.914x | Defeats gcc register promotion, and sizeof(m) changes from 16 to 8. |
+| Neulaser: remove the division via a 2^32-5 fold | 0.996-1.075x | Verified equivalent over 2M random uint64, but the reference's division was never the bottleneck. |
+| ZC-1280/1536: RVV m8-gather permutation | 0.05x / 0.52x | Gather cost scales with LMUL, not vl. Scalar register residency instead gives 5.5-8.9x on 1536 (adopted). |
+| Eijen: m8 gather plus frequent m2/m8 vsetvli toggling | 1.15x | An m2 dual-bank layout (each sigma position vector comes from exactly one other) gives 2.54-2.60x (adopted). |
+| DTRU-Prime | 0.996x | No gain. |
+
+**Methodology distilled**: the large wins come where the reference itself is
+spill/memory-bound (MoFang 1059 cycles/round -> 12.7x, ZC-1536 586 -> 8.9x).
+When gcc already compiles the reference to IPC 2.5-3.8 (Cuishen 27 cycles/round,
+ZC-1280 51 cycles/round, LLH ~97 cycles/round), a scalar rewrite has little room.
