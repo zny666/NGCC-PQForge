@@ -103,7 +103,7 @@
 
 | 风险 | 对策 |
 |---|---|
-| 板卡共享被占 | 只用 212；每次测量前查负载（R/D 态用户进程），被占则暂停测量等待 |
+| 板卡共享被占 | 只用 212；**每次测量前查有没有别人的高负载进程，有则等待**（绑核不隔离内存带宽/LLC）；详见第 9.2 节 |
 | RVA23U64 发布门槛 vs K3 缺 Zacas/Zabha | Phase 0.4 最小适配 + 证据如实记录差异清单，README 显式声明 |
 | 板上无 cmake | pip --user 安装；asm 管线本身 make 驱动，ctest 才需 cmake |
 | zhijiang QEMU zvk* 覆盖未知 | Phase 0 验证；缺项内核正确性以 K3 为准，QEMU 仅跑覆盖到的 VLEN 矩阵 |
@@ -214,3 +214,27 @@ k3-p212 实测：
 - `worker_threads` 保持 1：glibc 多线程会开 per-thread arena，直接改变 heap 指标。
 
 另需移植的 macOS 专有 API：`runner.c` 用的 `pthread_get_stackaddr_np` / `pthread_get_stacksize_np` 在 Linux 上不存在，需换 `pthread_getattr_np` + `pthread_attr_getstack`。
+
+### 9.2 测量前置检查(强制)
+
+**每次上板测量前,先查 212 上有没有别人的高负载进程;有就等待,不要开测。** 绑核只保证自己不被调度到别的核,
+**不能隔离共享的内存带宽、LLC 和内存控制器**——别人在别的核上跑满,照样让本机计时失真。
+
+前置检查命令(在 k3-p212 上执行):
+
+```sh
+uptime                                                        # 负载趋势
+ps -eo user,pcpu,pmem,etime,comm --sort=-pcpu | awk 'NR>1 && $2>5'   # 谁在吃 CPU
+ps -eo user,pcpu --no-headers | awk '{n[$1]++;c[$1]+=$2} END{for(u in n) printf "%-12s %3d %6.1f%%\n",u,n[u],c[u]}' | sort -k3 -rn
+ps -eo pid,user,stat,pcpu,comm | awk '$3 ~ /^[RD]/ && $4>5'    # R/D 态高占用
+```
+
+判定与处置:
+
+- 只有自己的测量进程 + 系统守护进程(0% CPU)→ 可以开测。
+- 出现**其他用户**(如 lgx)的高占用进程,或不明高负载 → **等待**,周期性复查,不要抢占、不要 kill 别人的进程。
+- `vq0`/`vq1` 两个内核 D 态线程常驻(cpu6/cpu7),会给 uptime 贡献约 2.5 的负载,**属已知背景,不算占用**;
+  但它们所在核不要用于测量或并行采集。
+- 负载数字本身不足以判断:必须看**是谁的进程**。 uptime 高而全是自己的测量进程,是正常的。
+
+本规则同样适用于并行内存采集(见 9.1):并行只放大带宽争用,前置检查更不可省。

@@ -88,7 +88,7 @@ Current state: CMake already points riscv64 `PQFORGE_OPT_SOURCE` to this directo
 
 | Risk | Mitigation |
 |---|---|
-| Shared board becomes occupied | Use only 212; check workload (user processes in R/D state) before every measurement; pause and wait when occupied |
+| Shared board contention | Use 212 only; **before every measurement check for other people's high-load processes and wait if present** (core pinning does not isolate memory bandwidth/LLC); see section 9.2 |
 | RVA23U64 publication gate vs K3 missing Zacas/Zabha | Minimal Phase 0.4 adaptation + truthful deviation list in evidence and explicit README declaration |
 | No on-board cmake | Install via pip --user; asm pipeline itself uses make, only ctest needs cmake |
 | Unknown zhijiang QEMU zvk* coverage | Verify in Phase 0; K3 is authoritative for kernels using missing extensions; QEMU runs only covered VLEN matrices |
@@ -255,3 +255,34 @@ Required safeguards:
 Additional macOS-only API to port: `runner.c` uses
 `pthread_get_stackaddr_np` / `pthread_get_stacksize_np`, which do not exist on
 Linux; use `pthread_getattr_np` + `pthread_attr_getstack`.
+
+### 9.2 Mandatory pre-measurement check
+
+**Before every measurement on the board, check whether 212 has other people's
+high-load processes; if it does, wait instead of starting.** Pinning a core only
+guarantees your own placement - it does **not** isolate shared memory bandwidth,
+LLC or the memory controller. Someone else saturating another core still
+distorts your timings.
+
+Pre-flight commands (run on k3-p212):
+
+```sh
+uptime                                                        # load trend
+ps -eo user,pcpu,pmem,etime,comm --sort=-pcpu | awk 'NR>1 && $2>5'   # who is burning CPU
+ps -eo user,pcpu --no-headers | awk '{n[$1]++;c[$1]+=$2} END{for(u in n) printf "%-12s %3d %6.1f%%\n",u,n[u],c[u]}' | sort -k3 -rn
+ps -eo pid,user,stat,pcpu,comm | awk '$3 ~ /^[RD]/ && $4>5'    # R/D state hot processes
+```
+
+Decision and handling:
+
+- Only your own measurement processes plus idle system daemons (0% CPU) -> clear to measure.
+- **Another user's** hot processes (e.g. lgx), or unexplained high load -> **wait** and re-check
+  periodically. Do not preempt and do not kill anyone else's processes.
+- The `vq0`/`vq1` kernel D-state threads are resident on cpu6/cpu7 and contribute ~2.5 to uptime's
+  load. That is **known background, not contention** - but do not use those cores for measurement
+  or parallel collection.
+- The load number alone is not sufficient: you must see **whose** processes they are. A high uptime
+  caused entirely by your own measurement is normal.
+
+This applies equally to parallel memory collection (see 9.1): parallelism only amplifies bandwidth
+contention, so the pre-flight check matters more, not less.
