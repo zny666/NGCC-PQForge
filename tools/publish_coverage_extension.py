@@ -129,3 +129,10 @@ if __name__ == "__main__":
         print("%-9s %2d params, %3d CSV rows (total %d), pass/target %d, range %.2f-%.2f"
               % (cid, len(rows), n, total, npass,
                  min(r[1] for r in rows), max(r[1] for r in rows)))
+    # CI's publication job byte-compares a regenerated overview, so any CSV
+    # change must be followed by this or the check fails.
+    subprocess.run([sys.executable, str(ROOT / "tools/generate_benchmark_overview.py")],
+                   check=True, capture_output=True, text=True)
+    subprocess.run([sys.executable, str(ROOT / "tools/generate_benchmark_overview.py"),
+                    "--check"], check=True, capture_output=True, text=True)
+    print("overview regenerated and verified")

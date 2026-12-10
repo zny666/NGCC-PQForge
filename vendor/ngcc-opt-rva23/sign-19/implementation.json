@@ -7,11 +7,7 @@
     "Phoenix-SM3-192f",
     "Phoenix-SM3-192s",
     "Phoenix-SM3-256f",
-    "Phoenix-SM3-256s",
-    "Phoenix-SM3-384f",
-    "Phoenix-SM3-384s",
-    "Phoenix-SM3-512f",
-    "Phoenix-SM3-512s"
+    "Phoenix-SM3-256s"
   ],
   "assembly": [
     "asm/sm3.S"
@@ -52,26 +48,6 @@
     "Phoenix-SM3-256s": {
       "replace": {
         "/sm3_drng.c": "sm3drng_Phoenix-SM3-256s.c"
-      }
-    },
-    "Phoenix-SM3-384f": {
-      "replace": {
-        "/sm3_drng.c": "sm3drng_Phoenix-SM3-384f.c"
-      }
-    },
-    "Phoenix-SM3-384s": {
-      "replace": {
-        "/sm3_drng.c": "sm3drng_Phoenix-SM3-384s.c"
-      }
-    },
-    "Phoenix-SM3-512f": {
-      "replace": {
-        "/sm3_drng.c": "sm3drng_Phoenix-SM3-512f.c"
-      }
-    },
-    "Phoenix-SM3-512s": {
-      "replace": {
-        "/sm3_drng.c": "sm3drng_Phoenix-SM3-512s.c"
       }
     }
   }
