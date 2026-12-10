@@ -107,13 +107,22 @@ static void shift_row(aes_block_t state, unsigned int block_words) {
   }
 }
 
+/* bf8_modulus is 0x1B, so bf8_mul(x,0x02) is exactly xtime(x) and
+ * bf8_mul(x,0x03) is xtime(x)^x.  The reference's bit-serial bf8_mul costs
+ * ~48 scalar instructions per call and is 70% of the 384/512 runtime, where
+ * the cipher is 256-bit-block Rijndael and zvkned (128-bit block) cannot help.
+ * These four constants are the only multipliers mix_column ever uses. */
+#define PQF_XTIME(x) ((bf8_t)(((x) << 1) ^ (((x) >> 7) * 0x1B)))
+
 static void mix_column(aes_block_t state, unsigned int block_words) {
   for (unsigned int c = 0; c < block_words; c++) {
+    const bf8_t a0 = state[c][0], a1 = state[c][1], a2 = state[c][2], a3 = state[c][3];
+    const bf8_t x0 = PQF_XTIME(a0), x1 = PQF_XTIME(a1), x2 = PQF_XTIME(a2), x3 = PQF_XTIME(a3);
     bf8_t tmp[4];
-    tmp[0] = bf8_mul(state[c][0], 0x02) ^ bf8_mul(state[c][1], 0x03) ^ state[c][2] ^ state[c][3];
-    tmp[1] = state[c][0] ^ bf8_mul(state[c][1], 0x02) ^ bf8_mul(state[c][2], 0x03) ^ state[c][3];
-    tmp[2] = state[c][0] ^ state[c][1] ^ bf8_mul(state[c][2], 0x02) ^ bf8_mul(state[c][3], 0x03);
-    tmp[3] = bf8_mul(state[c][0], 0x03) ^ state[c][1] ^ state[c][2] ^ bf8_mul(state[c][3], 0x02);
+    tmp[0] = x0 ^ (x1 ^ a1) ^ a2 ^ a3;
+    tmp[1] = a0 ^ x1 ^ (x2 ^ a2) ^ a3;
+    tmp[2] = a0 ^ a1 ^ x2 ^ (x3 ^ a3);
+    tmp[3] = (x0 ^ a0) ^ a1 ^ a2 ^ x3;
 
     memcpy(state[c], tmp, sizeof(tmp));
   }
@@ -391,28 +400,19 @@ int generic_aes_ecb_encrypt(generic_aes_ecb_t* ctx, uint8_t* ciphertext, const u
   switch (ctx->seclvl) {
   case 256: {
     for (; blocks; --blocks, plaintext += AES_BLOCK_SIZE, ciphertext += AES_BLOCK_SIZE) {
-      aes_block_t state;
-      load_state(state, plaintext, AES_BLOCK_WORDS);
-      aes_encrypt(&ctx->round_keys, state, AES_BLOCK_WORDS, AES_ROUNDS_256);
-      store_state(ciphertext, state, AES_BLOCK_WORDS);
+      pqf_aes_enc_block(&ctx->round_keys.round_keys[0][0][0], AES_ROUNDS_256, plaintext, ciphertext, sizeof(aes_round_key_t));
     }
     break;
   }
   case 192: {
     for (; blocks; --blocks, plaintext += AES_BLOCK_SIZE, ciphertext += AES_BLOCK_SIZE) {
-      aes_block_t state;
-      load_state(state, plaintext, AES_BLOCK_WORDS);
-      aes_encrypt(&ctx->round_keys, state, AES_BLOCK_WORDS, AES_ROUNDS_192);
-      store_state(ciphertext, state, AES_BLOCK_WORDS);
+      pqf_aes_enc_block(&ctx->round_keys.round_keys[0][0][0], AES_ROUNDS_192, plaintext, ciphertext, sizeof(aes_round_key_t));
     }
     break;
   }
   case 128: {
     for (; blocks; --blocks, plaintext += AES_BLOCK_SIZE, ciphertext += AES_BLOCK_SIZE) {
-      aes_block_t state;
-      load_state(state, plaintext, AES_BLOCK_WORDS);
-      aes_encrypt(&ctx->round_keys, state, AES_BLOCK_WORDS, AES_ROUNDS_128);
-      store_state(ciphertext, state, AES_BLOCK_WORDS);
+      pqf_aes_enc_block(&ctx->round_keys.round_keys[0][0][0], AES_ROUNDS_128, plaintext, ciphertext, sizeof(aes_round_key_t));
     }
   }
   }
