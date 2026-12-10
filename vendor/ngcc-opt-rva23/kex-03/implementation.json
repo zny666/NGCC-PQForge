@@ -5,9 +5,28 @@
     "CreTAKE-K2K-PLAC128",
     "CreTAKE-K2K-PLAC256",
     "CreTAKE-K2K-PLAC512",
+    "CreTAKE-K2K-PLAC512Star",
     "CreTAKE-K2K-ZEN128",
     "CreTAKE-K2K-ZEN256",
-    "CreTAKE-K2K-ZEN512"
+    "CreTAKE-K2K-ZEN512",
+    "CreTAKE-K2S-PLAC128-BiT128",
+    "CreTAKE-K2S-PLAC256-BiT256",
+    "CreTAKE-K2S-PLAC512-BiT512",
+    "CreTAKE-K2S-ZEN128-BiT128",
+    "CreTAKE-K2S-ZEN256-BiT256",
+    "CreTAKE-K2S-ZEN512-BiT512",
+    "CreTAKE-S2K-BiT128-PLAC128",
+    "CreTAKE-S2K-BiT128-ZEN128",
+    "CreTAKE-S2K-BiT256-PLAC256",
+    "CreTAKE-S2K-BiT256-ZEN256",
+    "CreTAKE-S2K-BiT512-PLAC512",
+    "CreTAKE-S2K-BiT512-ZEN512",
+    "CreTAKE-S2S-BiT128-ePLAC128",
+    "CreTAKE-S2S-BiT128-eZEN128",
+    "CreTAKE-S2S-BiT256-ePLAC256",
+    "CreTAKE-S2S-BiT256-eZEN256",
+    "CreTAKE-S2S-BiT512-ePLAC512",
+    "CreTAKE-S2S-BiT512-eZEN512"
   ],
   "assembly": [
     "asm/sm3.S"
@@ -17,44 +36,9 @@
     "zvksh"
   ],
   "default": {
-    "replace": {}
-  },
-  "overrides": {
-    "CreTAKE-K2K-PLAC128": {
-      "replace": {
-        "/auxfunc.c": "auxfunc_CreTAKE-K2K-PLAC128_rvv.c",
-        "/drng.c": "drng_CreTAKE-K2K-PLAC128_rvv.c"
-      }
-    },
-    "CreTAKE-K2K-PLAC256": {
-      "replace": {
-        "/auxfunc.c": "auxfunc_CreTAKE-K2K-PLAC256_rvv.c",
-        "/drng.c": "drng_CreTAKE-K2K-PLAC256_rvv.c"
-      }
-    },
-    "CreTAKE-K2K-PLAC512": {
-      "replace": {
-        "/auxfunc.c": "auxfunc_CreTAKE-K2K-PLAC512_rvv.c",
-        "/drng.c": "drng_CreTAKE-K2K-PLAC512_rvv.c"
-      }
-    },
-    "CreTAKE-K2K-ZEN128": {
-      "replace": {
-        "/auxfunc.c": "auxfunc_CreTAKE-K2K-ZEN128_rvv.c",
-        "/drng.c": "drng_CreTAKE-K2K-ZEN128_rvv.c"
-      }
-    },
-    "CreTAKE-K2K-ZEN256": {
-      "replace": {
-        "/auxfunc.c": "auxfunc_CreTAKE-K2K-ZEN256_rvv.c",
-        "/drng.c": "drng_CreTAKE-K2K-ZEN256_rvv.c"
-      }
-    },
-    "CreTAKE-K2K-ZEN512": {
-      "replace": {
-        "/auxfunc.c": "auxfunc_CreTAKE-K2K-ZEN512_rvv.c",
-        "/drng.c": "drng_CreTAKE-K2K-ZEN512_rvv.c"
-      }
+    "replace": {
+      "/auxfunc.c": "auxfunc_protocol_rvv.c",
+      "/drng.c": "drng_protocol_rvv.c"
     }
   }
 }

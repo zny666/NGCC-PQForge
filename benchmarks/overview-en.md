@@ -19,9 +19,3 @@ Estimated cycles = mean µs × frequency GHz × 1000, rounded to an integer. ARM
 Inputs are each platform's reference and adopted optimized CSVs; see the [performance index](README-en.md). Each platform uses its own reference baseline, and sampling conditions may differ. The corresponding algorithm evidence documents describe paired gains and validation scope for specific changes.
 
 Generate with `python3 tools/generate_benchmark_overview.py`. `python3 tools/generate_optimized_comparison.py` also updates this CSV and guide.
-
-
-## Memory and size data
-
-The [AArch64 combined memory and size table](ngcc-opt-aarch64/memory/comparison.csv) provides resource usage and output lengths for both sides.
-See the [memory collection guide](../docs/en/memory-collection.md) for its methods.
