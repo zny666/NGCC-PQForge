@@ -26,6 +26,16 @@
 | MEGASCON-512 | [megascon_512_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-18/megascon_512_rvv.c) |
 | MEGASCON-768 | [megascon_768_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-18/megascon_768_rvv.c) |
 | MEGASCON-1024 | [megascon_1024_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-18/megascon_1024_rvv.c) |
+| MEGASCON-384-XOF-256<br>MEGASCON-384-XOF-1024<br>MEGASCON-384-XOF-2048 | [megascon_384_xof_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-18/megascon_384_xof_rvv.c) |
+| MEGASCON-512-XOF-256<br>MEGASCON-512-XOF-1024<br>MEGASCON-512-XOF-2048 | [megascon_512_xof_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-18/megascon_512_xof_rvv.c) |
+
+## 扩展覆盖：六个 XOF 参数
+
+原先只覆盖 MEGASCON-384/512/768/1024。两个 XOF 源目录（`MEGASCON-384-XOF`、`MEGASCON-512-XOF`）各构建三个输出长度（256/1024/2048），共 6 个模块。
+
+变换与已覆盖参数完全相同、且只有两处：加 `pqf_megascon_chichi`/`pqf_megascon_rowmix` 两个声明，把 `permute2048_scalar` 里的 `chichi_scalar`/`bitperm_scalar`/`row_mix_scalar` 三次标量调用换成这两个 asm 内核调用。XOF 文件与对应普通参数的首个实质代码差异在第 137 行（置换之后），故直接对 XOF 源文件施加同一变换即可，吸收/squeeze 尾部逐字保留：[megascon_384_xof_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-18/megascon_384_xof_rvv.c)、[megascon_512_xof_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-18/megascon_512_xof_rvv.c)。
+
+6 个 XOF 完整 KAT 通过；4 个达 `pass`（2.61–2.67×），两个 XOF-1024 为 2.47×（`below_target`）。
 
 ## 性能数据
 
@@ -36,10 +46,16 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| MEGASCON-384 | 2.73× | 15 |
-| MEGASCON-512 | 2.76× | 15 |
-| MEGASCON-768 | 2.58× | 15 |
-| MEGASCON-1024 | 2.71× | 15 |
+| MEGASCON-1024 | 2.60× | 15 |
+| MEGASCON-384 | 2.77× | 15 |
+| MEGASCON-384-XOF-1024 | 2.47× | 15 |
+| MEGASCON-384-XOF-2048 | 2.61× | 15 |
+| MEGASCON-384-XOF-256 | 2.65× | 15 |
+| MEGASCON-512 | 2.77× | 15 |
+| MEGASCON-512-XOF-1024 | 2.47× | 15 |
+| MEGASCON-512-XOF-2048 | 2.64× | 15 |
+| MEGASCON-512-XOF-256 | 2.67× | 15 |
+| MEGASCON-768 | 2.60× | 15 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
