@@ -13,3 +13,9 @@
 CSV 的 cycles 按 µs × 假定 4.5 GHz × 1000 估算，并非硬件计数器实测。频率及依据见[配置](../../overview-frequencies.json)。
 
 采样方法与限制见[数据质量说明](../../data/aarch64/data-quality.md)。完整操作统计以 CSV 为入口。
+
+
+## 内存与尺寸数据
+
+同平台的 [参考内存数据](../memory/aarch64/README.md) 与 [参考／优化合并表](../../ngcc-opt-aarch64/memory/comparison.csv)
+提供堆工作空间、存活堆、栈水位、原生 RSS 及输出长度。方法见 [内存采集](../../../docs/zh/memory-collection.md)。

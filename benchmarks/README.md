@@ -1,4 +1,4 @@
-# 性能结果
+# 时间、内存与尺寸基准
 
 [English](README-en.md)
 
@@ -16,7 +16,9 @@ benchmarks/
   ngcc/                       参考实现性能
     aarch64/                  本机参考表与 CSV
     rva23/                    SpacemiT K3 实测参考表与 CSV
-  ngcc-opt-aarch64/            AArch64 算法内核优化实测结果
+    memory/aarch64/           AArch64 参考内存、尺寸与样本
+  ngcc-opt-aarch64/            AArch64 优化时间基准
+    memory/                   内存与尺寸合并表、优化样本及汇总
   ngcc-opt-x86_64/             x86_64 优化目标，待实测
   ngcc-opt-rva23/              RVA23 优化实测结果
   data/
@@ -31,7 +33,8 @@ benchmarks/
 | AArch64 优化实测结果 | [CSV](ngcc-opt-aarch64/comparison.csv) · [说明](ngcc-opt-aarch64/README.md) | [vendor/ngcc-opt-aarch64](../vendor/ngcc-opt-aarch64) |
 | x86_64 优化状态 | [说明](ngcc-opt-x86_64/README.md) | [vendor/ngcc-opt-x86_64](../vendor/ngcc-opt-x86_64) |
 | RVA23 优化实测结果 | [CSV](ngcc-opt-rva23/comparison.csv) · [说明](ngcc-opt-rva23/README.md) | [vendor/ngcc-opt-rva23](../vendor/ngcc-opt-rva23) |
-| 原始样本与测量证据 | AArch64：[数据说明](data/aarch64/README.md) · [JSON](data/aarch64/performance.json) · [数据质量](data/aarch64/data-quality.md)；K3：[JSON](data/rva23/performance.json) · [数据质量](data/rva23/data-quality.md) | — |
+| AArch64 内存与尺寸 | [合并大表](ngcc-opt-aarch64/memory/comparison.csv) · [参考目录](ngcc/memory/aarch64/README.md) · [优化目录](ngcc-opt-aarch64/memory/README.md) | 两侧源码 |
+| 原始时间样本与测量证据 | AArch64：[数据说明](data/aarch64/README.md) · [JSON](data/aarch64/performance.json) · [数据质量](data/aarch64/data-quality.md)；K3：[JSON](data/rva23/performance.json) · [数据质量](data/rva23/data-quality.md) | — |
 
 算法名称与编号见 [全部候选索引](../vendor/CANDIDATES.md)，测量与生成命令见 [采集说明](../docs/zh/performance-collection.md)。
 
@@ -50,3 +53,13 @@ python3 tools/generate_performance_comparison.py
 通过 `python3 tools/generate_optimized_comparison.py` 更新优化 CSV 的周期估算列和三平台 Overview。优化发布保留采用源码、最终性能表和必要说明；采样运行目录、计划、日志、未采纳尝试、源码快照、系统头文件副本和前序归档保存在工作区外缓存中。
 
 各算法的优化方法、采用评估与实际验证范围见[AArch64 算法说明](ngcc-opt-aarch64/evidence)。
+
+
+## 内存与尺寸
+
+**[AArch64 合并大表](ngcc-opt-aarch64/memory/comparison.csv)** 在同一配置行提供参考与优化的内存、
+差值、案例数、状态、声明容量和实际长度范围。目录按实现组织：
+[参考数据](ngcc/memory/aarch64/README.md) · [优化与对比数据](ngcc-opt-aarch64/memory/README.md)。
+[测量说明](../docs/zh/memory-collection.md) 解释原生 RSS、堆、栈和尺寸口径，并提供复现命令。
+
+内存结果使用三个案例和独立的 native、heap、stack 模式。时间基准继续采用各自的计时案例与统计字段。

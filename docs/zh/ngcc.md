@@ -77,3 +77,10 @@ python3 tools/package_ngcc.py \
 ```
 
 分发包保存候选目录结构和包含二进制 SHA-256 的 `modules.json`，按架构分包。同一候选多次重建时，按旧到新传入构建记录，采用最后一份。模块仍依赖相应平台的系统库、OpenSSL/GMP。源码来源及许可证见 [vendor](../../vendor/README.md)，性能统计见 [性能采集](performance-collection.md)。
+
+
+## 模块内存与实际输出长度
+
+模块元数据提供声明容量，成功 API 返回实际长度。[内存与尺寸合并表](../../benchmarks/ngcc-opt-aarch64/memory/comparison.csv)
+分别记录公钥、私钥、密文、签名、共享秘密和摘要的适用字段；KEX 另保留双方密钥与每轮消息长度。
+字段口径与三案例验证流程见 [内存采集](memory-collection.md)。

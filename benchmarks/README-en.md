@@ -1,4 +1,4 @@
-# Performance results
+# Timing, memory and size benchmarks
 
 [中文](README.md)
 
@@ -16,7 +16,9 @@ benchmarks/
   ngcc/                       Reference implementation performance
     aarch64/                  Local reference table and CSV
     rva23/                    Reference table and CSV measured on SpacemiT K3
+    memory/aarch64/           AArch64 reference memory, sizes and samples
   ngcc-opt-aarch64/            Measured AArch64 algorithm kernel optimization results
+    memory/                   Combined memory and size table, optimized samples and summaries
   ngcc-opt-x86_64/             x86_64 optimization target, awaiting measurements
   ngcc-opt-rva23/              Measured RVA23 optimization results
   data/
@@ -31,7 +33,8 @@ benchmarks/
 | Measured AArch64 optimization results | [CSV](ngcc-opt-aarch64/comparison.csv) · [Notes](ngcc-opt-aarch64/README-en.md) | [vendor/ngcc-opt-aarch64](../vendor/ngcc-opt-aarch64) |
 | x86_64 optimization status | [Notes](ngcc-opt-x86_64/README-en.md) | [vendor/ngcc-opt-x86_64](../vendor/ngcc-opt-x86_64) |
 | Measured RVA23 optimization results | [CSV](ngcc-opt-rva23/comparison.csv) · [Notes](ngcc-opt-rva23/README-en.md) | [vendor/ngcc-opt-rva23](../vendor/ngcc-opt-rva23) |
-| Raw samples and measurement evidence | AArch64: [Data guide](data/aarch64/README-en.md) · [JSON](data/aarch64/performance.json) · [Data quality](data/aarch64/data-quality-en.md); K3: [JSON](data/rva23/performance.json) · [Data quality](data/rva23/data-quality-en.md) | — |
+| AArch64 memory and sizes | [Combined table](ngcc-opt-aarch64/memory/comparison.csv) · [Reference directory](ngcc/memory/aarch64/README-en.md) · [Optimized directory](ngcc-opt-aarch64/memory/README-en.md) | Both implementations |
+| Raw timing samples and measurement evidence | AArch64: [Data guide](data/aarch64/README-en.md) · [JSON](data/aarch64/performance.json) · [Data quality](data/aarch64/data-quality-en.md); K3: [JSON](data/rva23/performance.json) · [Data quality](data/rva23/data-quality-en.md) | — |
 
 See the [complete candidate index](../vendor/CANDIDATES-en.md) for algorithm names and IDs, and the [collection guide](../docs/en/performance-collection.md) for measurement and generation commands.
 
@@ -50,3 +53,14 @@ python3 tools/generate_performance_comparison.py
 Use `python3 tools/generate_optimized_comparison.py` to update cycle estimate columns in optimized CSV files and the three-platform Overview. Optimization publications retain adopted sources, final performance tables, and necessary notes. Sampling run directories, plans, logs, rejected attempts, source snapshots, system header copies, and earlier archives remain in caches outside the workspace.
 
 See the [AArch64 algorithm notes](ngcc-opt-aarch64/evidence) for each algorithm's optimization methods, adoption evaluation, and actual validation scope.
+
+
+## Memory and sizes
+
+The **[AArch64 combined table](ngcc-opt-aarch64/memory/comparison.csv)** provides reference and optimized memory,
+differences, cases, statuses, declared capacities and observed length ranges in each configuration row.
+Data follows the implementation layout: [reference](ngcc/memory/aarch64/README-en.md) and
+[optimized data with comparisons](ngcc-opt-aarch64/memory/README-en.md).
+The [measurement guide](../docs/en/memory-collection.md) defines native RSS, heap, stack and sizes and gives reproduction commands.
+
+Memory uses three cases and separate native, heap and stack modes. Timing datasets retain their own cases and statistical fields.

@@ -2,7 +2,7 @@
 
 [English](../en/architecture.md) · [文档目录](../README.md)
 
-PQForge 由核心 C 库、OpenSSL Provider、CLI、候选模块和验证/性能工具组成。候选源码以 `vendor/ngcc/` 为公共基线，架构目录保存独立优化覆盖。具体能力以当前构建选择和公开头文件为准。
+PQForge 由核心 C 库、OpenSSL Provider、CLI、候选模块，以及验证、时间与内存测评工具组成。候选源码以 `vendor/ngcc/` 为公共基线，架构目录保存独立优化覆盖。具体能力以当前构建选择和公开头文件为准。
 
 ## 两类调用路径
 
@@ -24,7 +24,7 @@ vendor/ngcc-opt-rva23/       RVA23 优化覆盖
 integrations/openssl/       OpenSSL Provider
 tools/                      CLI、构建、验证与采样
 tests/results/              功能及源码交付记录
-benchmarks/                 参考和采用性能、环境与算法说明
+benchmarks/                 参考和优化的时间、内存、尺寸、环境与算法说明
 docs/zh/、docs/en/          中英文使用文档
 ```
 
@@ -39,3 +39,12 @@ AArch64 的 NEON/AES、x86_64 的 AVX2/AES-NI、RVA23 的 RVV/密码扩展分别
 功能验证记录正常流程、异常输入和适用 KAT；性能记录实际 API、后端、输入规模、计时器、样本和构建对象。组件收益、完整流程收益与跨平台分布分别解释。验证收据绑定测试时的源码与模块摘要，详见 [NGCC](ngcc.md) 和 [性能采集](performance-collection.md)。
 
 当前提供 raw 密钥格式。自描述密钥容器、PEM/DER/PKCS#8、语言绑定、签名 Provider 与 TLS 组协商尚未提供。自有代码使用 Apache-2.0；上游许可按来源清单和各候选声明保留。
+
+
+## 时间、内存与尺寸数据
+
+时间基准按参考实现和目标架构存放。内存数据沿用这套实现层级：
+`benchmarks/ngcc/memory/<target>/` 保存参考模块、操作、尺寸及样本，
+`benchmarks/ngcc-opt-<target>/memory/` 保存优化侧样本和两侧合并对比。
+当前 AArch64 数据的入口为 [合并大表](../../benchmarks/ngcc-opt-aarch64/memory/comparison.csv)，
+采集方法与可重建数据流见 [内存说明](memory-collection.md)。

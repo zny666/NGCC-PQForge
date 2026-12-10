@@ -1,4 +1,4 @@
-# 参考实现性能
+# 参考实现基准
 
 [English](README-en.md)
 
@@ -11,3 +11,9 @@
 | RVA23（K3 实测） | SpacemiT K3，RVA23U64 子集、VLEN=256，cpu2 @2.2 GHz | [CSV](rva23/comparison.csv) · [说明](rva23/README.md) |
 
 参考结果包含全部参数的成功、排除与受限状态。优化实现及同接口 scalar 对照见 [性能入口](../README.md)，名称与候选编号见 [候选索引](../../vendor/CANDIDATES.md)。
+
+
+## 参考内存与尺寸
+
+[AArch64 参考内存目录](memory/aarch64/README.md) 保存模块峰值、操作级数据、尺寸与可重建样本。
+[合并大表](../ngcc-opt-aarch64/memory/comparison.csv) 对齐两侧实现；[测量说明](../../docs/zh/memory-collection.md) 提供字段口径与采集命令。

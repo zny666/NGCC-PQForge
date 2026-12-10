@@ -8,3 +8,9 @@
 源码来源与授权说明保存在 [vendor/](../vendor/README.md)，逐文件迁移记录见 [vendor/source-layout.json](../vendor/source-layout.json)。功能验证与交付证据见 [tests/results/](../tests/results/README.md)，性能数据见 [benchmarks/](../benchmarks/README.md)。
 
 本目录不保存阶段快照、优化排队状态或本机运行日志。
+
+
+## 内存数据来源
+
+内存结果的提交、探针与输入摘要保存在 [environment.json](../benchmarks/ngcc-opt-aarch64/memory/environment.json)，
+两侧可重建模式样本随各自 memory 目录发布。方法见 [内存采集](../docs/zh/memory-collection.md)。

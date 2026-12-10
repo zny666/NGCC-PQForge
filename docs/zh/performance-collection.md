@@ -68,3 +68,11 @@ python3 tools/check_evidence_size.py
 RVA23 环境须记录 `isa_profile`；K3 等子集平台使用 `RVA23U64-subset`，附完整 `isa_actual` 与 `isa_deviations`。平台要求见 [优化](optimization.md#rva23-与-k3)。
 
 优化发布保存当前采用源码、每参数一套最终性能数据和必要说明。各算法 evidence 仅保留中文版 `README.md` 与英文版 `README-en.md`，两版及所有参数和子目录合计最多 100,000 字节。完整样本、构建记录、源码快照、日志、二进制和未采纳尝试保存在工作区外缓存。生成优化数据及 CI 均检查证据大小；实际验证范围以对应算法说明为准。
+
+
+## 内存与尺寸采集
+
+[内存与尺寸合并大表](../../benchmarks/ngcc-opt-aarch64/memory/comparison.csv) 由独立的模式样本生成。
+`tools/memory.py` 使用 native、heap、stack 三种新进程测量三个案例；
+`tools/generate_memory_comparison.py` 从两侧 `memory/samples.json` 重建内存和尺寸 CSV。
+完整命令、计量单位和预算规则见 [内存采集说明](memory-collection.md)。

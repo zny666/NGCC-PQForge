@@ -4,7 +4,20 @@
 
 [Chinese / English documentation](docs/README.md)
 
-A post-quantum cryptography library providing algorithm sources, a unified C API, functional validation, performance collection, and an OpenSSL 3 Provider.
+A post-quantum cryptography library providing algorithm sources, a unified C API, functional validation, timing and memory measurement, size data, and an OpenSSL 3 Provider.
+
+<!-- memory-data:start -->
+## Memory and size data
+
+The repository provides measured AArch64 memory and sizes for reference and optimized implementations.
+The **[combined table](benchmarks/ngcc-opt-aarch64/memory/comparison.csv)** covers 589 reference configurations,
+with both sides' workspace heap, live heap, stack watermark, RSS, differences, cases, statuses,
+declared sizes and observed length ranges in each row.
+Current coverage: 1158/1173 complete implementation configurations, 578 complete pairs, 0 timeouts.
+Each configuration uses three cases and at most four test child processes; see the [memory collection guide](docs/en/memory-collection.md).
+
+[Reference memory](benchmarks/ngcc/memory/aarch64/README-en.md) · [Optimized memory and comparisons](benchmarks/ngcc-opt-aarch64/memory/README-en.md)
+<!-- memory-data:end -->
 
 The repository contains reference implementations for 119 NGCC candidates across x86, ARM, and RISC-V. Optimization coverage on each platform is shown below.
 
@@ -34,11 +47,11 @@ Coverage is the number of candidates with integrated optimized sources divided b
 
 | Category | Total candidates | Optimized implementations | Coverage |
 |---|---:|---:|---:|
-| Hash | 35 | 29 | 82.86% |
+| Hash | 35 | 30 | 85.71% |
 | KEM | 41 | 39 | 95.12% |
 | KEX | 9 | 8 | 88.89% |
 | Sign | 34 | 27 | 79.41% |
-| Total | 119 | 103 | 86.55% |
+| Total | 119 | 104 | 87.39% |
 
 ## Quick start
 
@@ -68,6 +81,7 @@ Algorithm sources are bundled with the repository. Their manifests retain source
 | OpenSSL Provider | [Integration guide](docs/en/provider.md), currently covering Scloud+ and Frost |
 | Functional validation and KATs | `tests/`, `tools/test_ngcc.py`, `tools/test_ngcc_kats.py`, [KAT policy](docs/en/ngcc.md#validation-and-kats) |
 | Performance tests and data | **[Three-platform Overview](benchmarks/overview.csv)** ([field guide](benchmarks/overview-en.md)), [complete AArch64 optimized CSV](benchmarks/ngcc-opt-aarch64/comparison.csv), [reference CSV for all 119 candidates](benchmarks/ngcc/aarch64/comparison.csv), [performance index](benchmarks/README-en.md), [collection guide](docs/en/performance-collection.md) |
+| Memory and sizes | **[Combined table](benchmarks/ngcc-opt-aarch64/memory/comparison.csv)** · [Reference data](benchmarks/ngcc/memory/aarch64/README-en.md) · [Optimized data and comparisons](benchmarks/ngcc-opt-aarch64/memory/README-en.md) · [Methods](docs/en/memory-collection.md) |
 | Implementation and backend design | [Architecture guide](docs/en/architecture.md) |
 | Selective builds | [Candidate, parameter, and backend selection](docs/en/build.md#select-candidates-parameters-and-backends) |
 | Contributing code, optimizations and repository maintenance | [Repository update and contribution rules](docs/en/update-rule.md) |
@@ -91,7 +105,7 @@ Running `baseline` without `--id` measures all reference candidates. Output goes
 
 `docs/` stores Chinese and English documentation under `zh/` and `en/`. In other directories, the default Markdown file is Chinese and its sibling `*-en.md` is English; each version links to the other language.
 
-The repository retains runnable sources, necessary build and test tools, usage documentation, current validation evidence, and published performance results. Investigation drafts, one-off repair experiments, full execution logs, local environment records, and invalid measurements stay in local caches outside the workspace. Algorithm provenance, frozen KATs, and inputs required to reproduce experiments remain with the sources.
+The repository retains runnable sources, necessary build and test tools, usage documentation, current validation evidence, and published timing, memory, and size results. Investigation drafts, one-off repair experiments, full execution logs, local environment records, and invalid measurements stay in local caches outside the workspace. Algorithm provenance, frozen KATs, and inputs required to reproduce experiments remain with the sources.
 
 `src/core/` handles common objects, dispatch, and interfaces. Optimization directories are subdivided by candidate ID and backend for x86_64, AArch64, and RVA23. See the [source directory guide](vendor/README-en.md) for the instruction extensions required by each backend.
 

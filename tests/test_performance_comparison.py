@@ -12,6 +12,23 @@ from generate_performance_comparison import generate, measured_target, optimized
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_reference_regeneration_retains_memory_navigation(self):
+        data, inventory = self.paths()
+        with tempfile.TemporaryDirectory() as output:
+            memory = Path(output) / "ngcc/memory/aarch64"
+            memory.mkdir(parents=True)
+            (memory / "samples.json").write_text("{}")
+            generate(data, inventory, output)
+            baseline = Path(output) / "ngcc/aarch64"
+            chinese = (baseline / "README.md").read_text()
+            english = (baseline / "README-en.md").read_text()
+            self.assertIn("../memory/aarch64/README.md", chinese)
+            self.assertIn("../memory/aarch64/README-en.md", english)
+            for text in (chinese, english):
+                self.assertIn("../../ngcc-opt-aarch64/memory/comparison.csv", text)
+                self.assertFalse(any(line.startswith("|") for line in text.splitlines()))
+                self.assertLess(len(text.splitlines()), 30)
+
     def paths(self):
         root = Path(__file__).resolve().parents[1]
         return root / "benchmarks/data/aarch64/performance.json", root / "metadata/ngcc/candidates.json"
