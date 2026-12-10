@@ -42,7 +42,8 @@
     "lwrdsa512": {
       "replace": {
         "/auxfunc.c": "auxfunc_lwrdsa512_rvv.c",
-        "/drng.c": "drng_lwrdsa512_rvv.c"
+        "/drng.c": "drng_lwrdsa512_rvv.c",
+        "/poly.c": "poly_lwrdsa512.c"
       }
     }
   }
