@@ -1,14 +1,78 @@
 {
   "schema": 1,
   "id": "hash-18",
-  "parameters": ["MEGASCON-384", "MEGASCON-512", "MEGASCON-768", "MEGASCON-1024"],
-  "assembly": ["asm/megascon.S"],
-  "required_features": ["v", "zvbb"],
-  "default": { "replace": {} },
+  "parameters": [
+    "MEGASCON-1024",
+    "MEGASCON-384",
+    "MEGASCON-384-XOF-1024",
+    "MEGASCON-384-XOF-2048",
+    "MEGASCON-384-XOF-256",
+    "MEGASCON-512",
+    "MEGASCON-512-XOF-1024",
+    "MEGASCON-512-XOF-2048",
+    "MEGASCON-512-XOF-256",
+    "MEGASCON-768"
+  ],
+  "assembly": [
+    "asm/megascon.S"
+  ],
+  "required_features": [
+    "v",
+    "zvbb"
+  ],
+  "default": {
+    "replace": {}
+  },
   "overrides": {
-    "MEGASCON-384": { "replace": { "/CryptHash_AlgorithmInstance.c": "megascon_384_rvv.c" } },
-    "MEGASCON-512": { "replace": { "/CryptHash_AlgorithmInstance.c": "megascon_512_rvv.c" } },
-    "MEGASCON-768": { "replace": { "/CryptHash_AlgorithmInstance.c": "megascon_768_rvv.c" } },
-    "MEGASCON-1024": { "replace": { "/CryptHash_AlgorithmInstance.c": "megascon_1024_rvv.c" } }
+    "MEGASCON-384": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "megascon_384_rvv.c"
+      }
+    },
+    "MEGASCON-512": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "megascon_512_rvv.c"
+      }
+    },
+    "MEGASCON-768": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "megascon_768_rvv.c"
+      }
+    },
+    "MEGASCON-1024": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "megascon_1024_rvv.c"
+      }
+    },
+    "MEGASCON-384-XOF-256": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "megascon_384_xof_rvv.c"
+      }
+    },
+    "MEGASCON-384-XOF-1024": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "megascon_384_xof_rvv.c"
+      }
+    },
+    "MEGASCON-384-XOF-2048": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "megascon_384_xof_rvv.c"
+      }
+    },
+    "MEGASCON-512-XOF-256": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "megascon_512_xof_rvv.c"
+      }
+    },
+    "MEGASCON-512-XOF-1024": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "megascon_512_xof_rvv.c"
+      }
+    },
+    "MEGASCON-512-XOF-2048": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "megascon_512_xof_rvv.c"
+      }
+    }
   }
 }

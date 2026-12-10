@@ -11,10 +11,37 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | Thunder-512 | [thunder_512_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-33/thunder_512_rvv.c) |
 | Thunder-768 | [thunder_768_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-33/thunder_768_rvv.c) |
 | Thunder-1024 | [thunder_1024_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-33/thunder_1024_rvv.c) |
+| Thunder-XOF-256<br>Thunder-XOF-384<br>Thunder-XOF-512 | [thunder_xof_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-33/thunder_xof_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| Thunder-512 | 3.33× | 15 |
-| Thunder-768 | 3.36× | 15 |
-| Thunder-1024 | 3.28× | 15 |
+| Thunder-1024 | 3.32x | 15 |
+| Thunder-512 | 3.37x | 15 |
+| Thunder-768 | 3.27x | 15 |
+| Thunder-XOF-256 | 1.52x | 15 |
+| Thunder-XOF-384 | 1.59x | 15 |
+| Thunder-XOF-512 | 1.59x | 15 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.
+
+## Coverage extension: the three XOF parameters
+
+Previously only Thunder-512/768/1024 were covered. The three XOF instances
+(Thunder-XOF-256/384/512) share **one identical**
+`CryptHash_AlgorithmInstance.c`, and its permutation region matches the
+Thunder-512 reference line for line apart from comments (the first substantive
+code difference is at line 162, after `permutation` ends). So the verified
+permutation region (`pi_step` constant-index unrolling plus the
+`pqf_thunder_pho/theta/chi` asm kernels) is spliced onto the XOF's own
+absorb/squeeze tail, giving
+[thunder_xof_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-33/thunder_xof_rvv.c)
+- one file covering all three parameters. The XOF tail is preserved byte for byte.
+
+The spliced file carries GBK/mojibake comment bytes from the reference, which
+the build tool cannot read as UTF-8. After confirming that **no non-ASCII
+character remains once comments are stripped**, the comments were normalized to
+UTF-8; code bytes are unchanged.
+
+All three XOF KATs pass; end-to-end 1.53-1.58x (`below_target`) because the XOF
+squeeze loop dilutes the permutation's share. The three plain parameters remain
+`pass` at 3.23-3.26x on the tool's median basis.
+

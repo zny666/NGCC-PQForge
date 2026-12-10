@@ -26,6 +26,15 @@
 | Thunder-512 | [thunder_512_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-33/thunder_512_rvv.c) |
 | Thunder-768 | [thunder_768_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-33/thunder_768_rvv.c) |
 | Thunder-1024 | [thunder_1024_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-33/thunder_1024_rvv.c) |
+| Thunder-XOF-256<br>Thunder-XOF-384<br>Thunder-XOF-512 | [thunder_xof_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-33/thunder_xof_rvv.c) |
+
+## 扩展覆盖：三个 XOF 参数
+
+原先只覆盖 Thunder-512/768/1024。三个 XOF 实例（Thunder-XOF-256/384/512）共用**同一份** `CryptHash_AlgorithmInstance.c`，且其置换段与 Thunder-512 的参考文件在注释以外**逐行相同**（首个实质代码差异在第 162 行，即 `permutation` 结束之后）。因此把已验证的置换段（`pi_step` 常量下标展开 + `pqf_thunder_pho/theta/chi` 三个 asm 内核）拼接到 XOF 自己的吸收/squeeze 尾部，得到 [thunder_xof_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-33/thunder_xof_rvv.c)，一份覆盖三个参数。XOF 尾部逐字节保留。
+
+拼接后文件含参考源码里的 GBK/ mojibake 注释字节，构建工具按 UTF-8 读取会失败；已确认**去掉注释后不含任何非 ASCII 字符**，再对注释做 UTF-8 规范化，代码字节不变。
+
+三个 XOF 完整 KAT 通过，端到端 1.53–1.58×（`below_target`）：XOF 的 squeeze 循环摊薄了置换占比。
 
 ## 性能数据
 
@@ -36,9 +45,12 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| Thunder-512 | 3.33× | 15 |
-| Thunder-768 | 3.36× | 15 |
-| Thunder-1024 | 3.28× | 15 |
+| Thunder-1024 | 3.32× | 15 |
+| Thunder-512 | 3.37× | 15 |
+| Thunder-768 | 3.27× | 15 |
+| Thunder-XOF-256 | 1.52× | 15 |
+| Thunder-XOF-384 | 1.59× | 15 |
+| Thunder-XOF-512 | 1.59× | 15 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
