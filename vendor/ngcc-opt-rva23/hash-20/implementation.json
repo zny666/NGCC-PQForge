@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "hash-20",
+  "parameters": [
+    "MOZI-1024",
+    "MOZI-384",
+    "MOZI-384-XOF-1024",
+    "MOZI-384-XOF-2048",
+    "MOZI-384-XOF-256",
+    "MOZI-512",
+    "MOZI-512-XOF-1024",
+    "MOZI-512-XOF-2048",
+    "MOZI-512-XOF-256",
+    "MOZI-768"
+  ],
+  "assembly": [
+    "asm/mozi.S"
+  ],
+  "required_features": [
+    "v"
+  ],
+  "overrides": {
+    "MOZI-384": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/CryptHash_MOZI-384.c"
+      },
+      "add": [
+        "glue/mozi_perm.c"
+      ]
+    },
+    "MOZI-512": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/CryptHash_MOZI-512.c"
+      },
+      "add": [
+        "glue/mozi_perm.c"
+      ]
+    },
+    "MOZI-768": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/CryptHash_MOZI-768.c"
+      },
+      "add": [
+        "glue/mozi_perm.c"
+      ]
+    },
+    "MOZI-1024": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/CryptHash_MOZI-1024.c"
+      },
+      "add": [
+        "glue/mozi_perm.c"
+      ]
+    },
+    "MOZI-384-XOF-256": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/CryptHash_MOZI-384-XOF.c"
+      },
+      "add": [
+        "glue/mozi_perm.c"
+      ]
+    },
+    "MOZI-384-XOF-1024": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/CryptHash_MOZI-384-XOF.c"
+      },
+      "add": [
+        "glue/mozi_perm.c"
+      ]
+    },
+    "MOZI-384-XOF-2048": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/CryptHash_MOZI-384-XOF.c"
+      },
+      "add": [
+        "glue/mozi_perm.c"
+      ]
+    },
+    "MOZI-512-XOF-256": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/CryptHash_MOZI-512-XOF.c"
+      },
+      "add": [
+        "glue/mozi_perm.c"
+      ]
+    },
+    "MOZI-512-XOF-1024": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/CryptHash_MOZI-512-XOF.c"
+      },
+      "add": [
+        "glue/mozi_perm.c"
+      ]
+    },
+    "MOZI-512-XOF-2048": {
+      "replace": {
+        "/CryptHash_AlgorithmInstance.c": "glue/CryptHash_MOZI-512-XOF.c"
+      },
+      "add": [
+        "glue/mozi_perm.c"
+      ]
+    }
+  }
+}
