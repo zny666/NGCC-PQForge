@@ -144,3 +144,34 @@
 
 **方法论沉淀**：收益大的场景是参考本身 spill/访存受限（MoFang 1059 周期/轮 → 12.7×、ZC-1536 586 → 8.9×）；
 若参考已被 gcc 编译到 IPC 2.5–3.8（Cuishen 27 周期/轮、ZC-1280 51 周期/轮、LLH 约 97 周期/轮），则标量重写空间很小。
+
+## 8. 覆盖面审计（按模块而非实例名）
+
+参数覆盖必须按 **`.so` 模块路径**判定，不能按实例名：`performance.json` 里存在同一模块挂多个实例名的情况（如 `MITO_1_128` 与 `Mito-1-128`、`UVW_KEM_128`、`NEV_AKE_*_ICCS`），也有**一个实例名对应多个模块**的情况（kem-40 的 `YuanYang-KEM` 同时对应 yuanyang-512/1024/2048 三个模块）。按实例名比对会产生大量假缺口。
+
+审计口径：`已覆盖模块 = {CSV 参数经 instance→module 映射得到的模块}`，缺口 = 该候选全部模块 − 已覆盖模块。另需单独比对 `implementation.json` 的 `parameters` 与 CSV 已发布参数——**配置已声明但从未发布**是一类独立缺口，只需构建+确认+发布，无需新代码。
+
+### 已关闭
+
+| 候选 | 新增模块 | 做法 |
+|---|---:|---|
+| kex-03 CreTAKE | 19 | 25 个实例的协议层 auxfunc.c/drng.c 规范化后逐字节相同，一对胶水经 `default.replace` 覆盖全部；推翻旧证据"K2S/S2K/S2S libc-bound 不纳入"的判断 |
+| hash-18 MEGASCON | 6 | XOF 源文件与普通参数的首个实质差异在置换之后，直接施加同一变换（2 个声明 + 3 标量调用换 2 asm 调用） |
+| hash-33 Thunder | 3 | 三个 XOF 共用一份实例文件，置换段与 Thunder-512 逐行相同，拼接已验证置换段 + XOF 自己的尾部 |
+
+### 假缺口（无需处理）
+
+kem-40（一个实例名对应 3 个已覆盖模块）、kem-23、kem-33、kem-38、hash-14、hash-19、kex-07、sign-07 的部分"缺口"均为实例别名。
+
+### 受阻：板上找不到与已发布 sha 匹配的参考模块
+
+hash-07 Dragon（6 个模块全不匹配，in-tree 重建产物亦不同）、sign-14 Lynxer、kem-38 UVW、sign-29 Tins512。
+**不得用不匹配的基线配对，也不得为此改动 `performance.json`**；hash-07 的 XOF 胶水已准备好但已回退。
+
+### 仍需新内核
+
+hash-11 Garnet（7：`Garnet_768.c`/`Garnet_1024.c` 与 4 个容量变体各自独立，且 dispatch 按 digest_len_bits 选择，替换 `Garnet_512.c` 对 768/1024 实例无效）、sign-05 的 ublockith/vistrutith（6：与已覆盖的 sm4th 不同算法）、kem-12 CTL-257-512 / CTL-769-1024（2：`ntru_solver.c` 的常数是逐参数推导的）。
+
+### 已实测排除
+
+kem-14 DTRU-Prime：0.996×，无收益。

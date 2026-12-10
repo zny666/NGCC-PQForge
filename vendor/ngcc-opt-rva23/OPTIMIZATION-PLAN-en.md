@@ -133,3 +133,49 @@ protocol. They either miss the 2.5x acceptance bar or are a net loss, and are
 spill/memory-bound (MoFang 1059 cycles/round -> 12.7x, ZC-1536 586 -> 8.9x).
 When gcc already compiles the reference to IPC 2.5-3.8 (Cuishen 27 cycles/round,
 ZC-1280 51 cycles/round, LLH ~97 cycles/round), a scalar rewrite has little room.
+
+## 8. Coverage audit (keyed on modules, not instance names)
+
+Parameter coverage must be judged by **`.so` module path**, not instance name:
+`performance.json` contains both one module under several instance names
+(`MITO_1_128` vs `Mito-1-128`, `UVW_KEM_128`, `NEV_AKE_*_ICCS`) and one instance
+name spanning several modules (kem-40's `YuanYang-KEM` maps to yuanyang-512/1024/2048).
+Comparing by instance name produces many false gaps.
+
+Audit basis: `covered modules = {modules reached from CSV parameters via the
+instance->module map}`; gap = all modules of the candidate minus covered.
+Separately compare `implementation.json`'s `parameters` against the published CSV
+parameters - **declared in config but never published** is a distinct gap class
+that needs only build + qualify + publish, no new code.
+
+### Closed
+
+| Candidate | New modules | Approach |
+|---|---:|---|
+| kex-03 CreTAKE | 19 | All 25 instances' protocol auxfunc.c/drng.c are byte-identical after normalization, so one glue pair via `default.replace` covers all; refutes the old evidence's "K2S/S2K/S2S are libc-bound, excluded" |
+| hash-18 MEGASCON | 6 | The XOF sources' first substantive difference from the plain parameter is after the permutation, so the same transformation applies directly (2 declarations + 3 scalar calls -> 2 asm calls) |
+| hash-33 Thunder | 3 | The three XOF share one instance file whose permutation region matches Thunder-512 line for line; splice the verified permutation onto the XOF's own tail |
+
+### False gaps (no action)
+
+kem-40 (one instance name spanning 3 already-covered modules), and alias-only
+"gaps" in kem-23, kem-33, kem-38, hash-14, hash-19, kex-07, sign-07.
+
+### Blocked: no reference module on the board matches the published sha
+
+hash-07 Dragon (all 6 modules differ; the in-tree rebuild differs too), sign-14
+Lynxer, kem-38 UVW, sign-29 Tins512.
+**Do not pair against a non-matching baseline, and do not modify
+`performance.json` to make it fit**; hash-07's XOF glue was prepared and reverted.
+
+### Still needs new kernels
+
+hash-11 Garnet (7: `Garnet_768.c`/`Garnet_1024.c` and four capacity variants are
+independent, and dispatch selects by digest_len_bits, so replacing `Garnet_512.c`
+does nothing for the 768/1024 instances); sign-05's ublockith/vistrutith (6:
+different algorithms from the covered sm4th); kem-12 CTL-257-512 / CTL-769-1024
+(2: `ntru_solver.c` constants are derived per parameter set).
+
+### Measured and excluded
+
+kem-14 DTRU-Prime: 0.996x, no gain.
