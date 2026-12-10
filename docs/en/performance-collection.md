@@ -68,3 +68,11 @@ The reference exporter verifies statuses and selection scope. The reference CSV 
 RVA23 environments must record `isa_profile`. Subset platforms such as K3 use `RVA23U64-subset`, with complete `isa_actual` and `isa_deviations`. See [Optimization](optimization.md#rva23-and-k3) for platform requirements.
 
 Optimization publication retains adopted sources, one final data set per parameter and necessary documentation. Each algorithm evidence directory contains only the Chinese `README.md` and English `README-en.md`, with a combined limit of 100,000 bytes across both languages, all parameters, and subdirectories. Full samples, build records, snapshots, logs, binaries and rejected attempts stay in caches outside the workspace. Generation and CI check evidence size. Validation claims follow the corresponding algorithm documentation.
+
+
+## Memory and size collection
+
+The [combined memory and size table](../../benchmarks/ngcc-opt-aarch64/memory/comparison.csv) is generated from independent mode samples.
+`tools/memory.py` measures three cases in fresh native, heap and stack processes;
+`tools/generate_memory_comparison.py` rebuilds memory and size CSVs from both sides' `memory/samples.json`.
+See [memory collection](memory-collection.md) for commands, units and budget rules.

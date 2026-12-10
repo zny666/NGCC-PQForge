@@ -4,7 +4,19 @@
 
 [中文 / English 文档](docs/README.md)
 
-后量子密码算法库，提供算法源码、统一 C 接口、功能验证、性能采集及 OpenSSL 3 Provider。
+后量子密码算法库，提供算法源码、统一 C 接口、功能验证、时间与内存测评、尺寸数据及 OpenSSL 3 Provider。
+
+<!-- memory-data:start -->
+## 内存与尺寸数据
+
+仓库提供 AArch64 参考和优化实现的内存与尺寸实测数据。
+**[合并大表](benchmarks/ngcc-opt-aarch64/memory/comparison.csv)** 覆盖 589 个参考配置，
+同一行列出两侧堆工作空间、存活堆、栈水位、RSS、差值、案例数、状态，以及声明尺寸与实际长度范围。
+当前 1158/1173 个实现配置完整通过，578 组完整配对，超时 0 个。
+每配置三个案例，最多四个测试子进程；具体测量口径见 [内存采集说明](docs/zh/memory-collection.md)。
+
+[参考内存目录](benchmarks/ngcc/memory/aarch64/README.md) · [优化与对比目录](benchmarks/ngcc-opt-aarch64/memory/README.md)
+<!-- memory-data:end -->
 
 仓库包含 119 个 NGCC 候选的参考实现，覆盖 x86、ARM、RISC-V 平台，各平台算法优化覆盖率如下：
 
@@ -34,11 +46,11 @@
 
 | 类别 | 候选总数 | 已有优化实现 | 覆盖率 |
 |---|---:|---:|---:|
-| Hash | 35 | 29 | 82.86% |
+| Hash | 35 | 30 | 85.71% |
 | KEM | 41 | 39 | 95.12% |
 | KEX | 9 | 8 | 88.89% |
 | Sign | 34 | 27 | 79.41% |
-| 合计 | 119 | 103 | 86.55% |
+| 合计 | 119 | 104 | 87.39% |
 
 ## 快速开始
 
@@ -68,6 +80,7 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 | OpenSSL Provider | [集成说明](docs/zh/provider.md)，当前覆盖 Scloud+ 和 Frost |
 | 功能验证与 KAT | `tests/`、`tools/test_ngcc.py`、`tools/test_ngcc_kats.py`、[KAT 口径](docs/zh/ngcc.md#验证与-kat) |
 | 性能测试与数据 | **[三平台 Overview](benchmarks/overview.csv)**（[字段说明](benchmarks/overview.md)）、[AArch64 优化完整 CSV](benchmarks/ngcc-opt-aarch64/comparison.csv)、[全部 119 个候选参考 CSV](benchmarks/ngcc/aarch64/comparison.csv)、[性能目录入口](benchmarks/README.md)、[采集说明](docs/zh/performance-collection.md) |
+| 内存与尺寸数据 | **[合并大表](benchmarks/ngcc-opt-aarch64/memory/comparison.csv)** · [参考目录](benchmarks/ngcc/memory/aarch64/README.md) · [优化与对比目录](benchmarks/ngcc-opt-aarch64/memory/README.md) · [测量说明](docs/zh/memory-collection.md) |
 | 实现与后端设计 | [架构说明](docs/zh/architecture.md) |
 | 按需构建 | [候选、参数与后端裁剪](docs/zh/build.md#选择候选参数与后端) |
 | 提交代码、算法优化与维护仓库 | [仓库更新与贡献规则](docs/zh/update-rule.md) |
@@ -91,7 +104,7 @@ python3 tools/performance.py baseline --samples auto
 
 `docs/` 按 `zh/` 与 `en/` 分目录保存中英文文档。其他目录中的 Markdown 默认文件为中文版，同目录的 `*-en.md` 为英文版；两版提供语言切换链接。
 
-仓库保留可运行源码、必要构建与测试工具、使用文档、最新验证证据和正式性能结果。排查草稿、一次性修复试验、完整运行日志、本机环境记录和失效测量保存在工作区外的本地缓存。算法来源、冻结 KAT 及复现实验必需的输入随源码保留。
+仓库保留可运行源码、必要构建与测试工具、使用文档、最新验证证据和正式时间、内存与尺寸结果。排查草稿、一次性修复试验、完整运行日志、本机环境记录和失效测量保存在工作区外的本地缓存。算法来源、冻结 KAT 及复现实验必需的输入随源码保留。
 
 `src/core/` 负责通用对象、调度和接口。优化目录按候选 ID 和后端继续细分，分别面向 x86_64、AArch64 和 RVA23。各后端所需指令扩展见 [源码目录说明](vendor/README.md)。
 

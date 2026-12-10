@@ -106,3 +106,9 @@ python3 tools/performance.py selected \
 ```
 
 CTest cases follow the actual build selection. See [NGCC](ngcc.md#validation-and-kats) for full-candidate flow and KAT validation, and [performance collection](performance-collection.md) for sampling and publication.
+
+
+## Memory collection tools
+
+Memory collection on macOS ARM64 reuses the official module builders and core library, with Apple Clang building heap and stack probes.
+Run build, calibration, size extraction and collection in order; see [memory collection](memory-collection.md) for commands and dependencies.

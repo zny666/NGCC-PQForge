@@ -14,6 +14,7 @@ This guide is for contributors submitting code, algorithm optimizations and docu
 | Public interfaces and ownership | [Native API](api.md), [module interface](ngcc.md), [public headers](../../include/pqforge/) |
 | Architecture coverage and hardware requirements | [Optimization](optimization.md), [AArch64 sources](../../vendor/ngcc-opt-aarch64/), [RVA23 sources](../../vendor/ngcc-opt-rva23/), [x86_64 sources](../../vendor/ngcc-opt-x86_64/) |
 | Published performance and fields | [Performance index](../../benchmarks/README-en.md), [collection and publication](performance-collection.md), [Overview guide](../../benchmarks/overview-en.md) |
+| Memory, sizes and resource comparisons | [Combined table](../../benchmarks/ngcc-opt-aarch64/memory/comparison.csv), [memory collection](memory-collection.md) |
 | Provenance, licenses and file fingerprints | [Source guide](../../vendor/README-en.md), [relocation manifest](../../vendor/source-layout.json) |
 
 Distinguish the author's historical layout from the current PQForge layout when reading retained upstream documentation. `vendor/ngcc/UPSTREAM-README.md` and historical candidate reports provide provenance. Current build instructions live in this repository's `docs/`; current performance entries live in `benchmarks/README.md`.
@@ -235,3 +236,26 @@ Use a debug build with `-DPQFORGE_SANITIZE=ON` for memory, length and ownership 
 - [ ] Build directories, full logs, binaries, personal environment details and rejected attempts remain outside the repository.
 
 Maintainers review and merge according to the PR's actual scope. Publication summaries describe completed results with corresponding records.
+
+
+## Publishing memory and sizes
+
+Store reference data in `benchmarks/ngcc/memory/<target>/` and optimized data with combined tables in `benchmarks/ngcc-opt-<target>/memory/`.
+Publish both sides' `samples.json`, the optimized side's `environment.json` and generated CSVs. Keep full logs and build products outside the repository.
+Rebuild the same combined table when confirmed configurations change, then synchronize the homepage, memory directory pages and documentation navigation:
+
+```sh
+python3 tools/generate_memory_comparison.py --source-root . --output-root .
+python3 tools/check_documentation.py --source-root .
+```
+
+The generator synchronizes homepage memory coverage and both directory pages. See [memory collection](memory-collection.md) for collection, pairing and units.
+
+Markdown retains methods, explanations, compact summaries and navigation; per-parameter results use CSV.
+`check_documentation.py` verifies local links, heading anchors, language pairs and table sizes.
+Run the corresponding regression tests after changing the checker or reference table generator:
+
+```sh
+python3 -m unittest discover -s tests -p test_documentation.py
+python3 -m unittest discover -s tests -p test_performance_comparison.py
+```

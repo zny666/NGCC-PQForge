@@ -2,7 +2,7 @@
 
 [中文](../zh/architecture.md) · [Documentation](../README.md)
 
-PQForge consists of a core C library, an OpenSSL Provider, CLI tools, candidate modules, and validation/performance tooling. `vendor/ngcc/` is the common candidate baseline; architecture directories hold independent overlays. Capabilities are determined by the current selection and public headers.
+PQForge consists of a core C library, an OpenSSL Provider, CLI tools, candidate modules, and validation, timing and memory measurement tools. `vendor/ngcc/` is the common candidate baseline; architecture directories hold independent overlays. Capabilities are determined by the current selection and public headers.
 
 ## Two calling paths
 
@@ -24,7 +24,7 @@ vendor/ngcc-opt-rva23/       RVA23 overlays
 integrations/openssl/       OpenSSL Provider
 tools/                      CLI, build, validation and sampling
 tests/results/              Functional and source-delivery records
-benchmarks/                 Reference/adopted performance and algorithm evidence
+benchmarks/                 Reference and optimized timing, memory, sizes and algorithm evidence
 docs/zh/, docs/en/          Chinese and English documentation
 ```
 
@@ -39,3 +39,12 @@ Public interfaces define ownership, buffer capacities, implicit rejection, rando
 Functional records cover normal flows, abnormal inputs and applicable KATs. Performance records identify actual APIs, backends, input sizes, timers, samples and build artifacts. Component gains, complete-flow gains and cross-platform distributions are interpreted separately. Validation receipts bind the source and module fingerprints used during testing; see [NGCC](ngcc.md) and [performance collection](performance-collection.md).
 
 Raw key formats are supported. Self-describing containers, PEM/DER/PKCS#8, language bindings, a signature Provider and TLS group negotiation are not provided. PQForge's own code uses Apache-2.0; upstream licenses remain as recorded in provenance manifests and candidate declarations.
+
+
+## Timing, memory and size data
+
+Timing datasets follow reference implementations and target architectures. Memory uses the same implementation hierarchy:
+`benchmarks/ngcc/memory/<target>/` stores reference modules, operations, sizes and samples;
+`benchmarks/ngcc-opt-<target>/memory/` stores optimized samples and combined comparisons.
+The current AArch64 entry is the [combined table](../../benchmarks/ngcc-opt-aarch64/memory/comparison.csv).
+See [memory collection](memory-collection.md) for methods and reproducible data flow.

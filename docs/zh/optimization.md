@@ -91,3 +91,10 @@ K3 确认测量使用 cpu2、2.2 GHz 定频、原生工具链和独立进程，�
 12. **CBD 采样无分支 popcount**：Kyber CBD（eta=6）逐比特 get_bit 累加可改 3 字节块（24-bit=2 系数）+ cpop（zbb）算 popcount(low6)-popcount(high6)，无分支；避免 bit-reservoir 循环的分支预测失败（曾致退化）。kem-08 BW_KEM 据此 1.73→2.45×。
 
 平台实际收益与验证范围见 [RVA23 结果](../../benchmarks/ngcc-opt-rva23/README.md)，单个算法方法见对应 evidence。平台探针记录指令可用性，组件测量记录局部耗时，完整流程收益通过对应 API 的端到端配对测量确认。
+
+
+## 资源用量与输出尺寸
+
+评估优化实现时，可以结合 [内存与尺寸合并表](../../benchmarks/ngcc-opt-aarch64/memory/comparison.csv)
+查看两侧堆工作空间、进程存活堆、栈水位、原生 RSS 和实际输出长度。
+表格按模块路径对齐配置，差值基于完整配对；采集和验证规则见 [内存说明](memory-collection.md)。

@@ -16,7 +16,7 @@
 
 ## 参数与接入源码
 
-逐参数覆盖直接选择对应 recipe；下表列出实际替换和新增文件，相同文件组合合并展示。包含路径与编译宏见配置。
+逐参数覆盖直接选择对应 recipe；CSV 明细列出实际替换和新增文件，相同文件组合合并展示。包含路径与编译宏见配置。
 
 | 参数 | 接入源码 |
 | --- | --- |
@@ -33,7 +33,7 @@
 
 ## 采用结果与验证范围
 
-下表为采用评估时的同参数配对变化；正值表示耗时降低，负值表示回退。当前采用实现的绝对耗时以最终 CSV 为准，组件收益与完整流程变化分别记录。
+CSV 明细为采用评估时的同参数配对变化；正值表示耗时降低，负值表示回退。当前采用实现的绝对耗时以最终 CSV 为准，组件收益与完整流程变化分别记录。
 
 | 参数 | 每侧样本数 | 完整流程均值降低 | 完整流程中位数降低 | 采用依据 |
 | --- | ---: | ---: | ---: | --- |
@@ -44,51 +44,14 @@
 | TRINE-512-Balanced | 6 | 34.929% | 34.888% | 配对测量 |
 | TRINE-512-ShortSig | 9 | 34.709% | 34.733% | 配对测量 |
 
-| 参数 | 组件 | 组件均值耗时降低 |
-| --- | --- | ---: |
-| TRINE-128-Balanced | `pqf_trine_combination_component` | 29.704% |
-| TRINE-128-Balanced | `pqf_trine_diag_component` | -22.752% |
-| TRINE-128-Balanced | `pqf_trine_mul_component` | 54.881% |
-| TRINE-128-Balanced | `pqf_trine_rect_component` | 82.284% |
-| TRINE-128-Balanced | `pqf_trine_transpose_component` | 11.218% |
-| TRINE-128-Balanced | `pqf_trine_vec_component` | -1.945% |
-| TRINE-128-ShortSig | `pqf_trine_combination_component` | 29.865% |
-| TRINE-128-ShortSig | `pqf_trine_diag_component` | -24.216% |
-| TRINE-128-ShortSig | `pqf_trine_mul_component` | 54.702% |
-| TRINE-128-ShortSig | `pqf_trine_rect_component` | 82.216% |
-| TRINE-128-ShortSig | `pqf_trine_transpose_component` | 15.035% |
-| TRINE-128-ShortSig | `pqf_trine_vec_component` | 0.615% |
-| TRINE-256-Balanced | `pqf_trine_combination_component` | 2.284% |
-| TRINE-256-Balanced | `pqf_trine_diag_component` | -40.521% |
-| TRINE-256-Balanced | `pqf_trine_mul_component` | -0.258% |
-| TRINE-256-Balanced | `pqf_trine_rect_component` | 80.697% |
-| TRINE-256-Balanced | `pqf_trine_transpose_component` | 0.740% |
-| TRINE-256-Balanced | `pqf_trine_vec_component` | -1.772% |
-| TRINE-256-ShortSig | `pqf_trine_combination_component` | -3.010% |
-| TRINE-256-ShortSig | `pqf_trine_diag_component` | -41.621% |
-| TRINE-256-ShortSig | `pqf_trine_mul_component` | 0.083% |
-| TRINE-256-ShortSig | `pqf_trine_rect_component` | 80.847% |
-| TRINE-256-ShortSig | `pqf_trine_transpose_component` | 0.373% |
-| TRINE-256-ShortSig | `pqf_trine_vec_component` | -1.774% |
-| TRINE-512-Balanced | `pqf_trine_combination_component` | 34.402% |
-| TRINE-512-Balanced | `pqf_trine_diag_component` | -42.205% |
-| TRINE-512-Balanced | `pqf_trine_mul_component` | 60.309% |
-| TRINE-512-Balanced | `pqf_trine_rect_component` | 76.826% |
-| TRINE-512-Balanced | `pqf_trine_transpose_component` | 13.241% |
-| TRINE-512-Balanced | `pqf_trine_vec_component` | 8.643% |
-| TRINE-512-ShortSig | `pqf_trine_combination_component` | 34.090% |
-| TRINE-512-ShortSig | `pqf_trine_diag_component` | -38.394% |
-| TRINE-512-ShortSig | `pqf_trine_mul_component` | 61.856% |
-| TRINE-512-ShortSig | `pqf_trine_rect_component` | 77.361% |
-| TRINE-512-ShortSig | `pqf_trine_transpose_component` | 12.801% |
-| TRINE-512-ShortSig | `pqf_trine_vec_component` | 8.507% |
+[逐参数明细 CSV](../../details/sign-30-components.csv) — 36 行，保留原表数值与精度。
 
 最终源码已完成构建与模块加载检查，候选完整流程性能采集已完成。按用户要求停止额外 API、ABI、KAT 与模型验证；既有记录按实际范围保留，本次采用不声明完整功能验证通过。 TRINE-512-Balanced 每侧采用 6 次，其余每侧 9 次；Balanced 的中止批次未纳入统计。
 
 完整样本、源码摘要、模块摘要与验证材料保存在工作区外：
 
-- `/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/trine-deep-matrix-r272`
-- `/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/trine-deep-matrix-r272/full-publication-evidence-08803cc0fb7b353716165060e6c33463c1c3ae5eb1ab083394c903a05c2af53e.json`
+- `<external-evidence-cache>/round2-resume/trine-deep-matrix-r272`
+- `<external-evidence-cache>/round2-resume/trine-deep-matrix-r272/full-publication-evidence-08803cc0fb7b353716165060e6c33463c1c3ae5eb1ab083394c903a05c2af53e.json`
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
 
@@ -110,7 +73,7 @@
 
 完整 API 配对对照 24 例通过，比较输出字节、长度、状态与 DRNG；2 组完整 KAT 通过。
 
-完整证据位于 `/Users/bytedance/Library/Caches/pqforge-arm-optimization/qube-pike-trine`：`final/sign-30/<parameter>/receipt.json`、`optimized/sign-30/sign-30.build.json`、`baseline.json`、`api-diff.json`、`kat.json`。源码、模块、KAT 与原始样本均绑定 SHA-256。
+完整证据位于 `<external-evidence-cache>/qube-pike-trine`：`final/sign-30/<parameter>/receipt.json`、`optimized/sign-30/sign-30.build.json`、`baseline.json`、`api-diff.json`、`kat.json`。源码、模块、KAT 与原始样本均绑定 SHA-256。
 
 
 ## 热点驱动的深入优化
@@ -126,7 +89,7 @@
 
 完整 API 配对 24 例及 2 组完整 KAT 通过；输出字节、长度、状态和 DRNG 对齐。倍数相对本轮开始时的已采用 AArch64 实现。Apple M4 Pro/macOS，单线程、未绑核，每侧三批交替顺序，正式测量串行，消息 56 字节。端到端为同一样本三项 API 耗时之和。最终 CSV 已替换为采用数据，cycle 按 4.5 GHz 估算。
 
-完整证据：`/Users/bytedance/Library/Caches/pqforge-arm-optimization/qube-pike-trine-deep` 中的 `baseline.json`、`final/sign-30/<parameter>/receipt.json`、`optimized/sign-30/sign-30.build.json`、`api-diff.json`、`kat.json` 与 `validation-bindings.json`，以 SHA-256 绑定源码、测试、模块、KAT 和原始样本。
+完整证据：`<external-evidence-cache>/qube-pike-trine-deep` 中的 `baseline.json`、`final/sign-30/<parameter>/receipt.json`、`optimized/sign-30/sign-30.build.json`、`api-diff.json`、`kat.json` 与 `validation-bindings.json`，以 SHA-256 绑定源码、测试、模块、KAT 和原始样本。
 
 
 ## 固定因子倒数内核优化
@@ -142,4 +105,4 @@
 
 完整 API 配对 24 例及 2 组完整 KAT 通过；输出字节、长度、状态和 DRNG 对齐。倍数相对本轮开始时的已采用 AArch64 实现。Apple M4 Pro/macOS，单线程、未绑核，每侧三批交替顺序，正式测量串行，消息 56 字节。端到端为同一样本三项 API 耗时之和。最终 CSV 已替换为采用数据，cycle 按 4.5 GHz 估算。
 
-完整证据：`/Users/bytedance/Library/Caches/pqforge-arm-optimization/trine-reciprocal-final` 中的 `baseline.json`、`final/sign-30/<parameter>/receipt.json`、`optimized/sign-30/sign-30.build.json`、`api-diff.json`、`kat.json` 与 `validation-bindings.json`，以 SHA-256 绑定源码、测试、模块、KAT 和原始样本。
+完整证据：`<external-evidence-cache>/trine-reciprocal-final` 中的 `baseline.json`、`final/sign-30/<parameter>/receipt.json`、`optimized/sign-30/sign-30.build.json`、`api-diff.json`、`kat.json` 与 `validation-bindings.json`，以 SHA-256 绑定源码、测试、模块、KAT 和原始样本。

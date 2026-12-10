@@ -13,3 +13,10 @@ Environment: Apple M4 Pro/macOS, 1 worker threads, not pinned. Experimental para
 CSV cycles are estimated as µs × an assumed 4.5 GHz × 1000, rather than measured with hardware counters. See the [configuration](../../overview-frequencies.json) for the frequency basis.
 
 See [data quality notes](../../data/aarch64/data-quality-en.md) for sampling methods and limitations. The CSV is the complete operation-statistics entry.
+
+
+## Memory and size data
+
+The same platform's [reference memory data](../memory/aarch64/README-en.md) and
+[combined reference/optimized table](../../ngcc-opt-aarch64/memory/comparison.csv) provide workspace heap,
+live heap, stack watermark, native RSS and output lengths. See [memory collection](../../../docs/en/memory-collection.md).

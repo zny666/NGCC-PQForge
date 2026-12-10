@@ -77,3 +77,11 @@ python3 tools/package_ngcc.py \
 ```
 
 Packages preserve candidate directories and include `modules.json` with binary SHA-256 digests. Packages are architecture specific. When rebuilding a candidate, pass build reports from oldest to newest; the final report takes precedence. Modules retain their platform runtime and OpenSSL/GMP dependencies. See [vendor](../../vendor/README-en.md) for provenance and licenses, and [performance collection](performance-collection.md) for statistics.
+
+
+## Module memory and observed output lengths
+
+Module metadata provides declared capacities, and successful API calls return observed lengths.
+The [combined memory and size table](../../benchmarks/ngcc-opt-aarch64/memory/comparison.csv) records applicable public key,
+secret key, ciphertext, signature, shared secret and digest fields; KEX also retains both parties' keys and message lengths per round.
+See [memory collection](memory-collection.md) for field definitions and three-case validation.

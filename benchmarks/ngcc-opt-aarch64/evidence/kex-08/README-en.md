@@ -34,52 +34,9 @@ The public NGCC API was measured with alternating pairs in the same process usin
 
 ## Field Component Performance
 
-Each of the two levels has 21 components, with exactly 9 groups per side. The table below is in ns/call and compares against the same published reference module. Timings for in-place square roots and inversion include input copying; component gains cannot be added together or treated directly as full protocol gains.
+Each of the two levels has 21 components, with exactly 9 groups per side. The CSV details is in ns/call and compares against the same published reference module. Timings for in-place square roots and inversion include input copying; component gains cannot be added together or treated directly as full protocol gains.
 
-| Level | Operation | Reference Wall-Time Mean | Adopted Wall-Time Mean | Mean Reduction | Median Reduction | CPU Mean Reduction | CPU Median Reduction |
-|---|---|---:|---:|---:|---:|---:|---:|
-| 128 | fp_mul | 13.305523 | 13.055378 | 1.880015% | 2.238053% | 1.687548% | 2.309469% |
-| 128 | fp_sqr | 12.797533 | 12.508182 | 2.260988% | 2.901520% | 1.844673% | 2.791262% |
-| 128 | fp_inv | 5087.827257 | 4492.187500 | 11.707154% | 10.322054% | 11.441687% | 10.218835% |
-| 128 | fp_sqrt | 5038.682400 | 4491.974826 | 10.850209% | 11.377050% | 10.863015% | 11.807975% |
-| 128 | fp_add | 3.930549 | 3.991160 | -1.542057% | -1.378881% | -1.593454% | -1.550388% |
-| 128 | fp_sub | 3.665005 | 3.724843 | -1.632690% | -1.364797% | -1.337638% | -1.659751% |
-| 128 | fp_neg | 3.224764 | 3.454700 | -7.130333% | -0.330390% | -4.107425% | -0.465116% |
-| 128 | fp_copy | 2.523282 | 2.561568 | -1.517310% | -1.579817% | -1.137124% | -1.219512% |
-| 128 | fp_select | 3.342241 | 3.295756 | 1.390835% | 0.504674% | 1.916288% | 0.465116% |
-| 128 | fp_swap | 10.665682 | 10.819826 | -1.445236% | -0.997525% | -0.556881% | -1.154401% |
-| 128 | fp_exp3div4 | 5088.939562 | 4448.879774 | 12.577469% | 12.383349% | 12.606393% | 12.574163% |
-| 128 | fp2_mul | 56.386736 | 45.594460 | 19.139741% | 18.405513% | 19.258590% | 18.415301% |
-| 128 | fp2_sqr | 34.619295 | 31.286101 | 9.628140% | 12.252433% | 10.538951% | 12.194056% |
-| 128 | fp2_inv | 5195.624457 | 4573.373372 | 11.976445% | 12.935598% | 12.053628% | 12.621905% |
-| 128 | fp2_sqrt | 10406.336046 | 9117.069987 | 12.389241% | 12.562720% | 12.483493% | 12.638141% |
-| 128 | fp2_add | 6.934626 | 5.920695 | 14.621282% | 15.464172% | 14.537877% | 15.418502% |
-| 128 | fp2_sub | 5.811900 | 5.191238 | 10.679149% | 10.724298% | 10.580607% | 10.933333% |
-| 128 | fp2_neg | 5.455512 | 4.681481 | 14.188052% | 14.338900% | 14.103759% | 13.927577% |
-| 128 | fp2_copy | 3.665358 | 3.439019 | 6.175078% | 7.511830% | 6.694367% | 7.949791% |
-| 128 | fp2_select | 4.514060 | 3.635337 | 19.466359% | 23.510088% | 20.995100% | 23.404255% |
-| 128 | fp2_swap | 11.777310 | 11.688093 | 0.757528% | 4.578426% | 2.207155% | 4.539559% |
-| 256 | fp_mul | 52.656670 | 53.286585 | -1.196268% | 0.268964% | -0.923623% | 1.527431% |
-| 256 | fp_sqr | 33.537830 | 32.707923 | 2.474540% | 2.962907% | 2.142785% | 2.053857% |
-| 256 | fp_inv | 18186.392578 | 17316.528320 | 4.783050% | 5.377350% | 4.870734% | 5.171205% |
-| 256 | fp_sqrt | 18356.422635 | 17210.141819 | 6.244576% | 6.502250% | 5.429539% | 6.269121% |
-| 256 | fp_add | 6.697976 | 6.782956 | -1.268735% | -0.762699% | -0.632751% | -0.928074% |
-| 256 | fp_sub | 5.344320 | 5.694282 | -6.548299% | 0.213018% | -4.090044% | 0.566572% |
-| 256 | fp_neg | 5.008767 | 4.913194 | 1.908106% | 2.258857% | 1.795393% | 2.409639% |
-| 256 | fp_copy | 3.437397 | 3.277956 | 4.638417% | 5.894782% | 4.705300% | 6.696429% |
-| 256 | fp_select | 4.013558 | 3.518848 | 12.325977% | 8.187064% | 12.436762% | 8.494208% |
-| 256 | fp_swap | 10.632411 | 10.480877 | 1.425202% | 1.694082% | 1.151631% | 1.461988% |
-| 256 | fp_exp3div4 | 18244.764865 | 17198.165365 | 5.736437% | 6.002706% | 5.809818% | 5.938625% |
-| 256 | fp2_mul | 136.698334 | 124.196723 | 9.145401% | 9.311854% | 9.213240% | 9.367287% |
-| 256 | fp2_sqr | 84.991099 | 80.954875 | 4.748997% | 4.184861% | 4.596781% | 3.926891% |
-| 256 | fp2_inv | 18392.379123 | 17354.125868 | 5.645019% | 5.697854% | 5.678282% | 5.564762% |
-| 256 | fp2_sqrt | 37090.273220 | 34727.692817 | 6.369811% | 6.393966% | 6.402597% | 6.275897% |
-| 256 | fp2_add | 12.379681 | 12.543148 | -1.320449% | -0.573549% | -0.919698% | -0.495663% |
-| 256 | fp2_sub | 9.635571 | 9.707272 | -0.744129% | -2.298316% | -0.563777% | -2.400000% |
-| 256 | fp2_neg | 9.094521 | 8.459586 | 6.981513% | 8.188659% | 7.214953% | 8.040201% |
-| 256 | fp2_copy | 4.573186 | 4.165931 | 8.905288% | 8.227732% | 8.919319% | 8.333333% |
-| 256 | fp2_select | 6.500880 | 4.166923 | 35.902174% | 35.137155% | 35.253881% | 34.844869% |
-| 256 | fp2_swap | 16.160192 | 15.516000 | 3.986290% | 4.002535% | 3.864328% | 3.897338% |
+[Per-parameter CSV](../../details/kex-08-field-operations.csv) — 42 rows, preserving the original values and precision.
 
 Some short operations regressed; adoption was determined by the paired full protocol results.
 
@@ -87,40 +44,7 @@ Some short operations regressed; adoption was determined by the paired full prot
 
 The fully integrated module was paired against the same reference module, with 9 groups per side for all measurements. Each encoding/decoding group used 65536 calls, each curve group used 4096 calls, and each batched-inversion group used 1024 input batches. Timings include input copying.
 
-| Level | Operation | Batch Length | Wall-Time Mean Reduction | Wall-Time Median Reduction | CPU Mean Reduction | CPU Median Reduction |
-|---|---|---:|---:|---:|---:|---:|
-| 128 | bundlefp2_inv | 1 | 11.996208% | 13.009918% | 11.937569% | 12.913263% |
-| 128 | fp2_batched_inv | 1 | 11.387069% | 11.504268% | 11.553733% | 11.866216% |
-| 128 | bundlefp2_inv | 13 | 91.060824% | 91.081521% | 91.064689% | 91.071455% |
-| 128 | fp2_batched_inv | 16 | 15.064688% | 15.341224% | 14.963198% | 15.514184% |
-| 128 | bundlefp2_inv | 5 | 80.466680% | 80.242244% | 80.476009% | 80.294072% |
-| 128 | fp2_batched_inv | 5 | 11.566304% | 11.449987% | 11.730676% | 11.521852% |
-| 128 | fp2_batched_inv | 64 | 18.103855% | 17.572296% | 18.157801% | 17.755216% |
-| 128 | fp2_batched_inv | 65 | 18.552498% | 18.388060% | 18.515517% | 18.307352% |
-| 128 | fp_encode | - | 68.572935% | 68.412627% | 68.507243% | 68.405797% |
-| 128 | fp_decode | - | 55.258598% | 55.064672% | 55.144886% | 54.888268% |
-| 128 | bundlexADD | 1 | 24.000298% | 24.398621% | 24.608069% | 24.370320% |
-| 128 | bundlexDBLADD | 1 | 28.294928% | 27.831295% | 27.674922% | 27.592458% |
-| 128 | bundlexDBLv2 | 1 | 25.544927% | 26.416133% | 25.088224% | 24.659965% |
-| 128 | bundlexADD | 13 | 22.614150% | 22.076436% | 22.485744% | 22.164184% |
-| 128 | bundlexDBLADD | 13 | 22.985583% | 22.912735% | 22.939753% | 22.798534% |
-| 128 | bundlexDBLv2 | 13 | 21.531831% | 22.261151% | 21.521160% | 22.072045% |
-| 256 | bundlefp2_inv | 1 | 5.865335% | 5.812744% | 5.782118% | 5.590851% |
-| 256 | fp2_batched_inv | 1 | 6.636011% | 4.035403% | 5.891004% | 4.143558% |
-| 256 | bundlefp2_inv | 14 | 91.579117% | 91.610130% | 91.591075% | 91.610607% |
-| 256 | fp2_batched_inv | 16 | 6.421076% | 6.735811% | 6.515805% | 6.284988% |
-| 256 | bundlefp2_inv | 5 | 79.317022% | 79.486397% | 79.376207% | 79.471648% |
-| 256 | fp2_batched_inv | 5 | 6.005477% | 6.170161% | 5.998903% | 6.357989% |
-| 256 | fp2_batched_inv | 64 | 0.819826% | 7.218531% | 6.528772% | 7.310670% |
-| 256 | fp2_batched_inv | 70 | 8.746296% | 8.310149% | 8.647183% | 8.270241% |
-| 256 | fp_encode | - | 79.894836% | 79.830751% | 79.948000% | 79.867921% |
-| 256 | fp_decode | - | 58.091755% | 58.218554% | 58.015377% | 57.994541% |
-| 256 | bundlexADD | 1 | 7.912324% | 8.217465% | 7.662310% | 7.420272% |
-| 256 | bundlexDBLADD | 1 | 9.233142% | 9.783407% | 9.194154% | 9.339955% |
-| 256 | bundlexDBLv2 | 1 | 9.713062% | 10.851830% | 9.953465% | 11.652340% |
-| 256 | bundlexADD | 14 | 8.358062% | 8.369214% | 8.704110% | 8.267965% |
-| 256 | bundlexDBLADD | 14 | 9.249403% | 8.504401% | 9.212042% | 8.452784% |
-| 256 | bundlexDBLv2 | 14 | 8.868479% | 9.875526% | 9.133210% | 9.848520% |
+[Per-parameter CSV](../../details/kex-08-batches.csv) — 32 rows, preserving the original values and precision.
 
 ## Output Checks and Validation Scope
 
@@ -154,7 +78,7 @@ clang -O2 -Iinclude -Itools tools/benchmark_niike_paired.c \
 The last three arguments are the starting order, global sample start index, and sample count. Seeds use the global index, and the tool saves raw wall/CPU measurements and public output digests after each completed pair. Build records include the actual serial `make -B -j1` commands, source snapshots, compiler options, and all input digests.
 
 Cache root outside the workspace:
-`/Users/bytedance/Library/Caches/pqforge-arm-optimization/niike-xrh-current/`。
+`<external-evidence-cache>/niike-xrh-current/`。
 
 - `niike-upper-build/`: frozen sources, full build records, and final modules.
 - `niike-components/upper-final/`: all final component samples, output checks, compilation records, and digests.

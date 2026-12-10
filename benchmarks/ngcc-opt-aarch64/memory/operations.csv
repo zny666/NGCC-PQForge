@@ -1,0 +1,1630 @@
+candidate_id,algorithm,parameter,module,type,implementation,status,operation,heap_workspace_peak_bytes,heap_workspace_peak_bytes_samples,heap_live_peak_bytes,heap_live_peak_bytes_samples,stack_touched_peak_bytes,stack_touched_peak_bytes_samples
+hash-01,AFS-TrEDM,AFS-TrEDM-1024,hash-01/lib/libAFS-TrEDM-1024.so,hash,optimized,pass,hash,0,3,317795,3,1536,3
+hash-01,AFS-TrEDM,AFS-TrEDM-512,hash-01/lib/libAFS-TrEDM-512.so,hash,optimized,pass,hash,0,3,317666,3,1536,3
+hash-01,AFS-TrEDM,AFS-TrEDM-768,hash-01/lib/libAFS-TrEDM-768.so,hash,optimized,pass,hash,0,3,317730,3,1536,3
+hash-02,AXIS: Advanced eXpandable Iterative Stream-based Hash,AXIS-1024,hash-02/lib/libAXIS-1024.so,hash,optimized,pass,hash,0,3,317790,3,1312,3
+hash-02,AXIS: Advanced eXpandable Iterative Stream-based Hash,AXIS-512,hash-02/lib/libAXIS-512.so,hash,optimized,pass,hash,0,3,317661,3,1312,3
+hash-02,AXIS: Advanced eXpandable Iterative Stream-based Hash,AXIS-768,hash-02/lib/libAXIS-768.so,hash,optimized,pass,hash,0,3,317725,3,1312,3
+hash-03,C Hash,CHash_1024,hash-03/lib/libCHash_1024.so,hash,optimized,pass,hash,0,3,317791,3,1024,3
+hash-03,C Hash,CHash_512,hash-03/lib/libCHash_512.so,hash,optimized,pass,hash,0,3,317662,3,1024,3
+hash-04,CHAMP,CHAMP-1024,hash-04/lib/libCHAMP-1024.so,hash,optimized,pass,hash,0,3,317791,3,2976,3
+hash-04,CHAMP,CHAMP-512,hash-04/lib/libCHAMP-512.so,hash,optimized,pass,hash,0,3,317662,3,1504,3
+hash-05,Cryptographic Hash Algorithm uHash,uHash-1024,hash-05/lib/libuHash-1024.so,hash,optimized,pass,hash,64,3,317855,3,2880,3
+hash-05,Cryptographic Hash Algorithm uHash,uHash-512,hash-05/lib/libuHash-512.so,hash,optimized,pass,hash,96,3,317758,3,2880,3
+hash-05,Cryptographic Hash Algorithm uHash,uHash-768,hash-05/lib/libuHash-768.so,hash,optimized,pass,hash,64,3,317790,3,2880,3
+hash-06,Cuishen,Cuishen-1024,hash-06/lib/libCuishen-1024.so,hash,optimized,pass,hash,0,3,317793,3,1360,3
+hash-06,Cuishen,Cuishen-512,hash-06/lib/libCuishen-512.so,hash,optimized,pass,hash,0,3,317664,3,1056,3
+hash-06,Cuishen,Cuishen-768,hash-06/lib/libCuishen-768.so,hash,optimized,pass,hash,0,3,317728,3,1360,3
+hash-07,Dragon Hash Family,Dragon-1024,hash-07/lib/libDragon-1024.so,hash,optimized,pass,hash,0,3,317792,3,432,3
+hash-07,Dragon Hash Family,Dragon-512,hash-07/lib/libDragon-512.so,hash,optimized,pass,hash,0,3,317663,3,432,3
+hash-07,Dragon Hash Family,Dragon-768,hash-07/lib/libDragon-768.so,hash,optimized,pass,hash,0,3,317727,3,432,3
+hash-07,Dragon Hash Family,Dragon-XOF-256,hash-07/lib/libDragon-XOF-256.so,hash,optimized,pass,hash,0,3,317859,3,448,3
+hash-07,Dragon Hash Family,Dragon-XOF-384,hash-07/lib/libDragon-XOF-384.so,hash,optimized,pass,hash,0,3,317827,3,432,3
+hash-07,Dragon Hash Family,Dragon-XOF-512,hash-07/lib/libDragon-XOF-512.so,hash,optimized,pass,hash,0,3,317795,3,448,3
+hash-08,Duet,Duet-1024,hash-08/lib/libDuet-1024.so,hash,optimized,pass,hash,0,3,317790,3,1744,3
+hash-08,Duet,Duet-512,hash-08/lib/libDuet-512.so,hash,optimized,pass,hash,0,3,317661,3,992,3
+hash-08,Duet,Duet-768,hash-08/lib/libDuet-768.so,hash,optimized,pass,hash,0,3,317725,3,1920,3
+hash-09,Eijen Hash Function,Eijen-1024,hash-09/lib/libEijen-1024.so,hash,optimized,pass,hash,0,3,317791,3,880,3
+hash-09,Eijen Hash Function,Eijen-256,hash-09/lib/libEijen-256.so,hash,optimized,pass,hash,0,3,317598,3,880,3
+hash-09,Eijen Hash Function,Eijen-384,hash-09/lib/libEijen-384.so,hash,optimized,pass,hash,0,3,317630,3,880,3
+hash-09,Eijen Hash Function,Eijen-512,hash-09/lib/libEijen-512.so,hash,optimized,pass,hash,0,3,317662,3,880,3
+hash-09,Eijen Hash Function,Eijen-768,hash-09/lib/libEijen-768.so,hash,optimized,pass,hash,0,3,317726,3,880,3
+hash-10,FEILIAN,FEILIAN1024,hash-10/lib/libFEILIAN1024.so,hash,optimized,pass,hash,128,3,317920,3,968,3
+hash-10,FEILIAN,FEILIAN512,hash-10/lib/libFEILIAN512.so,hash,optimized,pass,hash,0,3,317663,3,720,3
+hash-10,FEILIAN,FEILIAN768,hash-10/lib/libFEILIAN768.so,hash,optimized,pass,hash,0,3,317727,3,712,3
+hash-11,Garnet,Garnet_1024,hash-11/lib/libGarnet_1024.so,hash,optimized,pass,hash,312,3,318104,3,1016,3
+hash-11,Garnet,Garnet_1024_DM4x4,hash-11/lib/libGarnet_1024_DM4x4.so,hash,optimized,pass,hash,312,3,318110,3,1016,3
+hash-11,Garnet,Garnet_512_Cap1024,hash-11/lib/libGarnet_512_Cap1024.so,hash,optimized,pass,hash,312,3,317983,3,720,3
+hash-11,Garnet,Garnet_512_Cap512,hash-11/lib/libGarnet_512_Cap512.so,hash,optimized,pass,hash,312,3,317982,3,656,3
+hash-11,Garnet,Garnet_512_Cap640,hash-11/lib/libGarnet_512_Cap640.so,hash,optimized,pass,hash,312,3,317982,3,672,3
+hash-11,Garnet,Garnet_512_Cap768,hash-11/lib/libGarnet_512_Cap768.so,hash,optimized,pass,hash,312,3,317982,3,688,3
+hash-11,Garnet,Garnet_512_Cap896,hash-11/lib/libGarnet_512_Cap896.so,hash,optimized,pass,hash,312,3,317982,3,704,3
+hash-11,Garnet,Garnet_768,hash-11/lib/libGarnet_768.so,hash,optimized,pass,hash,312,3,318039,3,672,3
+hash-12,Iphe,Iphe-1024,hash-12/lib/libIphe-1024.so,hash,optimized,pass,hash,0,3,317790,3,1184,3
+hash-12,Iphe,Iphe-512,hash-12/lib/libIphe-512.so,hash,optimized,pass,hash,0,3,317661,3,1152,3
+hash-12,Iphe,Iphe-768,hash-12/lib/libIphe-768.so,hash,optimized,pass,hash,0,3,317725,3,1152,3
+hash-13,JuziHash,JuziHash-1024,hash-13/lib/libJuziHash-1024.so,hash,optimized,pass,hash,0,3,317794,3,1056,3
+hash-13,JuziHash,JuziHash-512,hash-13/lib/libJuziHash-512.so,hash,optimized,pass,hash,0,3,317665,3,928,3
+hash-14,Laurus,laurus_1024,hash-14/lib/libLaurus-1024.so,hash,optimized,pass,hash,0,3,317792,3,1152,3
+hash-14,Laurus,laurus_512,hash-14/lib/libLaurus-512.so,hash,optimized,pass,hash,0,3,317663,3,1088,3
+hash-14,Laurus,laurus_768,hash-14/lib/libLaurus-768.so,hash,optimized,pass,hash,0,3,317727,3,1072,3
+hash-14,Laurus,laurus_xof,hash-14/lib/libLaurus-XOF.so,hash,optimized,pass,hash,0,3,318047,3,1088,3
+hash-15,Litchi,litchi_1024,hash-15/lib/liblitchi_1024.so,hash,optimized,pass,hash,0,3,317792,3,1184,3
+hash-15,Litchi,litchi_512,hash-15/lib/liblitchi_512.so,hash,optimized,pass,hash,0,3,317663,3,1120,3
+hash-15,Litchi,litchi_768,hash-15/lib/liblitchi_768.so,hash,optimized,pass,hash,0,3,317727,3,1168,3
+hash-15,Litchi,litchi_xof,hash-15/lib/liblitchi_xof.so,hash,optimized,pass,hash,0,3,317791,3,1248,3
+hash-16,LLH,LLH-1024,hash-16/lib/libLLH-1024.so,hash,optimized,pass,hash,0,3,317789,3,1776,3
+hash-16,LLH,LLH-256,hash-16/lib/libLLH-256.so,hash,optimized,pass,hash,0,3,317596,3,600,3
+hash-16,LLH,LLH-512,hash-16/lib/libLLH-512.so,hash,optimized,pass,hash,0,3,317660,3,1200,3
+hash-16,LLH,LLH-768,hash-16/lib/libLLH-768.so,hash,optimized,pass,hash,0,3,317724,3,1712,3
+hash-17,MasterCube,MasterCube-1024,hash-17/lib/libMasterCube-1024.so,hash,optimized,pass,hash,0,3,317796,3,752,3
+hash-17,MasterCube,MasterCube-512,hash-17/lib/libMasterCube-512.so,hash,optimized,pass,hash,0,3,317667,3,752,3
+hash-17,MasterCube,MasterCube-768,hash-17/lib/libMasterCube-768.so,hash,optimized,pass,hash,0,3,317731,3,752,3
+hash-18,Megascon Hash Function,MEGASCON-1024,hash-18/lib/libMEGASCON-1024.so,hash,optimized,pass,hash,0,3,317794,3,736,3
+hash-18,Megascon Hash Function,MEGASCON-384,hash-18/lib/libMEGASCON-384.so,hash,optimized,pass,hash,0,3,317633,3,608,3
+hash-18,Megascon Hash Function,MEGASCON-384-XOF-1024,hash-18/lib/libMEGASCON-384-XOF-1024.so,hash,optimized,pass,hash,0,3,317802,3,624,3
+hash-18,Megascon Hash Function,MEGASCON-384-XOF-2048,hash-18/lib/libMEGASCON-384-XOF-2048.so,hash,optimized,pass,hash,0,3,318058,3,624,3
+hash-18,Megascon Hash Function,MEGASCON-384-XOF-256,hash-18/lib/libMEGASCON-384-XOF-256.so,hash,optimized,pass,hash,0,3,317609,3,624,3
+hash-18,Megascon Hash Function,MEGASCON-512,hash-18/lib/libMEGASCON-512.so,hash,optimized,pass,hash,0,3,317665,3,576,3
+hash-18,Megascon Hash Function,MEGASCON-512-XOF-1024,hash-18/lib/libMEGASCON-512-XOF-1024.so,hash,optimized,pass,hash,0,3,317802,3,592,3
+hash-18,Megascon Hash Function,MEGASCON-512-XOF-2048,hash-18/lib/libMEGASCON-512-XOF-2048.so,hash,optimized,pass,hash,0,3,318058,3,592,3
+hash-18,Megascon Hash Function,MEGASCON-512-XOF-256,hash-18/lib/libMEGASCON-512-XOF-256.so,hash,optimized,pass,hash,0,3,317609,3,592,3
+hash-18,Megascon Hash Function,MEGASCON-768,hash-18/lib/libMEGASCON-768.so,hash,optimized,pass,hash,0,3,317729,3,736,3
+hash-19,MoFang Hash Function,MoFang_1024,hash-19/lib/libMoFang-1024.so,hash,optimized,pass,hash,0,3,317792,3,832,3
+hash-19,MoFang Hash Function,MoFang_256,hash-19/lib/libMoFang-256.so,hash,optimized,pass,hash,0,3,317599,3,496,3
+hash-19,MoFang Hash Function,MoFang_256_XOF,hash-19/lib/libMoFang-256-XOF.so,hash,optimized,pass,hash,0,3,317603,3,832,3
+hash-19,MoFang Hash Function,MoFang_512,hash-19/lib/libMoFang-512.so,hash,optimized,pass,hash,0,3,317663,3,504,3
+hash-19,MoFang Hash Function,MoFang_768,hash-19/lib/libMoFang-768.so,hash,optimized,pass,hash,0,3,317727,3,832,3
+hash-19,MoFang Hash Function,MoFang_768_XOF,hash-19/lib/libMoFang-768-XOF.so,hash,optimized,pass,hash,0,3,317731,3,848,3
+hash-20,Mozi Hash Function,MOZI-1024,hash-20/lib/libMOZI-1024.so,hash,optimized,pass,hash,120,3,317910,3,640,3
+hash-20,Mozi Hash Function,MOZI-384,hash-20/lib/libMOZI-384.so,hash,optimized,pass,hash,160,3,317789,3,480,3
+hash-20,Mozi Hash Function,MOZI-384-XOF-1024,hash-20/lib/libMOZI-384-XOF-1024.so,hash,optimized,pass,hash,160,3,317958,3,704,3
+hash-20,Mozi Hash Function,MOZI-384-XOF-2048,hash-20/lib/libMOZI-384-XOF-2048.so,hash,optimized,pass,hash,160,3,318214,3,704,3
+hash-20,Mozi Hash Function,MOZI-384-XOF-256,hash-20/lib/libMOZI-384-XOF-256.so,hash,optimized,pass,hash,160,3,317765,3,704,3
+hash-20,Mozi Hash Function,MOZI-512,hash-20/lib/libMOZI-512.so,hash,optimized,pass,hash,128,3,317789,3,528,3
+hash-20,Mozi Hash Function,MOZI-512-XOF-1024,hash-20/lib/libMOZI-512-XOF-1024.so,hash,optimized,pass,hash,128,3,317926,3,752,3
+hash-20,Mozi Hash Function,MOZI-512-XOF-2048,hash-20/lib/libMOZI-512-XOF-2048.so,hash,optimized,pass,hash,128,3,318182,3,704,3
+hash-20,Mozi Hash Function,MOZI-512-XOF-256,hash-20/lib/libMOZI-512-XOF-256.so,hash,optimized,pass,hash,128,3,317733,3,752,3
+hash-20,Mozi Hash Function,MOZI-768,hash-20/lib/libMOZI-768.so,hash,optimized,pass,hash,152,3,317877,3,608,3
+hash-21,Neulaser,Neulaser-1024,hash-21/lib/libNeulaser-1024.so,hash,optimized,pass,hash,0,3,317794,3,1896,3
+hash-21,Neulaser,Neulaser-512,hash-21/lib/libNeulaser-512.so,hash,optimized,pass,hash,0,3,317665,3,1744,3
+hash-21,Neulaser,Neulaser-768,hash-21/lib/libNeulaser-768.so,hash,optimized,pass,hash,0,3,317729,3,1632,3
+hash-22,Pavelor: A Highly Secure Hash Algorithm for Software Implementation,Pavelor-1024,hash-22/lib/libPavelor-1024.so,hash,optimized,pass,hash,0,3,317793,3,784,3
+hash-22,Pavelor: A Highly Secure Hash Algorithm for Software Implementation,Pavelor-512,hash-22/lib/libPavelor-512.so,hash,optimized,pass,hash,0,3,317664,3,784,3
+hash-22,Pavelor: A Highly Secure Hash Algorithm for Software Implementation,Pavelor-768,hash-22/lib/libPavelor-768.so,hash,optimized,pass,hash,0,3,317728,3,784,3
+hash-23,QILIN,QILIN-1024,hash-23/lib/libQILIN-1024.so,hash,optimized,pass,hash,0,3,317791,3,1264,3
+hash-23,QILIN,QILIN-512,hash-23/lib/libQILIN-512.so,hash,optimized,pass,hash,0,3,317662,3,1264,3
+hash-23,QILIN,QILIN-768,hash-23/lib/libQILIN-768.so,hash,optimized,pass,hash,0,3,317726,3,1264,3
+hash-24,QuantaSylva Hash,QSH-1024,hash-24/lib/libQSH-1024.so,hash,optimized,pass,hash,0,3,317789,3,2920,3
+hash-24,QuantaSylva Hash,QSH-512,hash-24/lib/libQSH-512.so,hash,optimized,pass,hash,0,3,317660,3,2920,3
+hash-24,QuantaSylva Hash,QSH-768,hash-24/lib/libQSH-768.so,hash,optimized,pass,hash,0,3,317724,3,2920,3
+hash-25,TaiChi,TaiChi-1024,hash-25/lib/libTaiChi-1024.so,hash,optimized,pass,hash,0,3,317792,3,1312,3
+hash-25,TaiChi,TaiChi-512,hash-25/lib/libTaiChi-512.so,hash,optimized,pass,hash,0,3,317663,3,1248,3
+hash-25,TaiChi,TaiChi-768,hash-25/lib/libTaiChi-768.so,hash,optimized,pass,hash,0,3,317727,3,1280,3
+hash-26,The Hash Function CHIME,CHIME-1024,hash-26/lib/libCHIME-1024.so,hash,optimized,pass,hash,0,3,317791,3,560,3
+hash-26,The Hash Function CHIME,CHIME-512,hash-26/lib/libCHIME-512.so,hash,optimized,pass,hash,0,3,317662,3,400,3
+hash-27,The Vedak Hash Function Family,Vedak-1024,hash-27/lib/libVedak-1024.so,hash,optimized,pass,hash,64,3,317855,3,672,3
+hash-27,The Vedak Hash Function Family,Vedak-512,hash-27/lib/libVedak-512.so,hash,optimized,pass,hash,192,3,317854,3,672,3
+hash-27,The Vedak Hash Function Family,Vedak-768,hash-27/lib/libVedak-768.so,hash,optimized,pass,hash,128,3,317854,3,672,3
+hash-28,The XRH-1 Hash Function,XRH-1-1024,hash-28/lib/libXRH-1-1024.so,hash,optimized,pass,hash,0,3,317791,3,592,3
+hash-28,The XRH-1 Hash Function,XRH-1-512,hash-28/lib/libXRH-1-512.so,hash,optimized,pass,hash,0,3,317662,3,544,3
+hash-28,The XRH-1 Hash Function,XRH-1-768,hash-28/lib/libXRH-1-768.so,hash,optimized,pass,hash,0,3,317726,3,576,3
+hash-29,The XRH-2 Hash Function,XRH-2-1024,hash-29/lib/libXRH-2-1024.so,hash,optimized,pass,hash,0,3,317791,3,616,3
+hash-29,The XRH-2 Hash Function,XRH-2-512,hash-29/lib/libXRH-2-512.so,hash,optimized,pass,hash,0,3,317662,3,584,3
+hash-29,The XRH-2 Hash Function,XRH-2-768,hash-29/lib/libXRH-2-768.so,hash,optimized,pass,hash,0,3,317726,3,632,3
+hash-30,The ZC-DM Hash Function,ZC-DM-1280-1024,hash-30/lib/libZC-DM-1280-1024.so,hash,optimized,pass,hash,0,3,317796,3,720,3
+hash-30,The ZC-DM Hash Function,ZC-DM-1280-512,hash-30/lib/libZC-DM-1280-512.so,hash,optimized,pass,hash,0,3,317667,3,720,3
+hash-30,The ZC-DM Hash Function,ZC-DM-1280-768,hash-30/lib/libZC-DM-1280-768.so,hash,optimized,pass,hash,0,3,317731,3,720,3
+hash-30,The ZC-DM Hash Function,ZC-DM-1536-1024,hash-30/lib/libZC-DM-1536-1024.so,hash,optimized,pass,hash,0,3,317796,3,832,3
+hash-30,The ZC-DM Hash Function,ZC-DM-1536-512,hash-30/lib/libZC-DM-1536-512.so,hash,optimized,pass,hash,0,3,317667,3,832,3
+hash-30,The ZC-DM Hash Function,ZC-DM-1536-768,hash-30/lib/libZC-DM-1536-768.so,hash,optimized,pass,hash,0,3,317731,3,832,3
+hash-31,The ZC-DMC Hash Function,ZC-DMC-1280-1024,hash-31/lib/libZC-DMC-1280-1024.so,hash,optimized,pass,hash,0,3,317797,3,768,3
+hash-31,The ZC-DMC Hash Function,ZC-DMC-1280-512,hash-31/lib/libZC-DMC-1280-512.so,hash,optimized,pass,hash,0,3,317668,3,768,3
+hash-31,The ZC-DMC Hash Function,ZC-DMC-1280-768,hash-31/lib/libZC-DMC-1280-768.so,hash,optimized,pass,hash,0,3,317732,3,768,3
+hash-31,The ZC-DMC Hash Function,ZC-DMC-1536-1024,hash-31/lib/libZC-DMC-1536-1024.so,hash,optimized,pass,hash,0,3,317797,3,880,3
+hash-31,The ZC-DMC Hash Function,ZC-DMC-1536-512,hash-31/lib/libZC-DMC-1536-512.so,hash,optimized,pass,hash,0,3,317668,3,880,3
+hash-31,The ZC-DMC Hash Function,ZC-DMC-1536-768,hash-31/lib/libZC-DMC-1536-768.so,hash,optimized,pass,hash,0,3,317732,3,880,3
+hash-32,The ZC-EDMC Hash Function,ZC-EDMC-1280-1024,hash-32/lib/libZC-EDMC-1280-1024.so,hash,optimized,pass,hash,0,3,317798,3,768,3
+hash-32,The ZC-EDMC Hash Function,ZC-EDMC-1280-512,hash-32/lib/libZC-EDMC-1280-512.so,hash,optimized,pass,hash,0,3,317669,3,768,3
+hash-32,The ZC-EDMC Hash Function,ZC-EDMC-1280-768,hash-32/lib/libZC-EDMC-1280-768.so,hash,optimized,pass,hash,0,3,317733,3,768,3
+hash-32,The ZC-EDMC Hash Function,ZC-EDMC-1536-1024,hash-32/lib/libZC-EDMC-1536-1024.so,hash,optimized,pass,hash,0,3,317798,3,880,3
+hash-32,The ZC-EDMC Hash Function,ZC-EDMC-1536-512,hash-32/lib/libZC-EDMC-1536-512.so,hash,optimized,pass,hash,0,3,317669,3,880,3
+hash-32,The ZC-EDMC Hash Function,ZC-EDMC-1536-768,hash-32/lib/libZC-EDMC-1536-768.so,hash,optimized,pass,hash,0,3,317733,3,880,3
+hash-33,Thunder Hash Family,Thunder-1024,hash-33/lib/libThunder-1024.so,hash,optimized,pass,hash,0,3,317793,3,792,3
+hash-33,Thunder Hash Family,Thunder-512,hash-33/lib/libThunder-512.so,hash,optimized,pass,hash,0,3,317664,3,776,3
+hash-33,Thunder Hash Family,Thunder-768,hash-33/lib/libThunder-768.so,hash,optimized,pass,hash,0,3,317728,3,792,3
+hash-33,Thunder Hash Family,Thunder-XOF-256,hash-33/lib/libThunder-XOF-256.so,hash,optimized,pass,hash,0,3,317860,3,984,3
+hash-33,Thunder Hash Family,Thunder-XOF-384,hash-33/lib/libThunder-XOF-384.so,hash,optimized,pass,hash,0,3,317828,3,984,3
+hash-33,Thunder Hash Family,Thunder-XOF-512,hash-33/lib/libThunder-XOF-512.so,hash,optimized,pass,hash,0,3,317796,3,984,3
+hash-34,WChain Hash Function,WChain-V1-512,hash-34/lib/libWChain-V1-512.so,hash,optimized,pass,hash,0,3,317666,3,1040,3
+hash-34,WChain Hash Function,WChain-V2-1024,hash-34/lib/libWChain-V2-1024.so,hash,optimized,pass,hash,0,3,317795,3,2256,3
+hash-35,Wish Hash Function,Wish1024,hash-35/lib/libWish1024.so,hash,optimized,pass,hash,768,3,318557,3,996,3
+hash-35,Wish Hash Function,Wish512,hash-35/lib/libWish512.so,hash,optimized,pass,hash,384,3,318044,3,544,3
+kem-01,Aigis-Enc+,Aigis-enc1,kem-01/lib/libAigis-enc1.so,kem,optimized,pass,decaps,799,3,321370,3,12840,3
+kem-01,Aigis-Enc+,Aigis-enc1,kem-01/lib/libAigis-enc1.so,kem,optimized,pass,encaps,799,3,321370,3,11016,3
+kem-01,Aigis-Enc+,Aigis-enc1,kem-01/lib/libAigis-enc1.so,kem,optimized,pass,keygen,799,3,321370,3,6760,3
+kem-01,Aigis-Enc+,Aigis-enc2,kem-01/lib/libAigis-enc2.so,kem,optimized,pass,decaps,1567,3,325050,3,23984,3
+kem-01,Aigis-Enc+,Aigis-enc2,kem-01/lib/libAigis-enc2.so,kem,optimized,pass,encaps,1567,3,325050,3,20624,3
+kem-01,Aigis-Enc+,Aigis-enc2,kem-01/lib/libAigis-enc2.so,kem,optimized,pass,keygen,1567,3,325050,3,12208,3
+kem-01,Aigis-Enc+,Aigis-enc3,kem-01/lib/libAigis-enc3.so,kem,optimized,pass,decaps,1567,3,331258,3,46472,3
+kem-01,Aigis-Enc+,Aigis-enc3,kem-01/lib/libAigis-enc3.so,kem,optimized,pass,encaps,5316,3,335007,3,39240,3
+kem-01,Aigis-Enc+,Aigis-enc3,kem-01/lib/libAigis-enc3.so,kem,optimized,pass,keygen,5316,3,335007,3,22504,3
+kem-02,Amoeba,Amoeba128,kem-02/lib/libAmoeba128.so,kem,optimized,pass,decaps,1152,3,322353,3,21136,3
+kem-02,Amoeba,Amoeba128,kem-02/lib/libAmoeba128.so,kem,optimized,pass,encaps,1152,3,322353,3,20308,3
+kem-02,Amoeba,Amoeba128,kem-02/lib/libAmoeba128.so,kem,optimized,pass,keygen,1152,3,322353,3,11336,3
+kem-02,Amoeba,Amoeba192,kem-02/lib/libAmoeba192.so,kem,optimized,pass,decaps,1728,3,324615,3,28744,3
+kem-02,Amoeba,Amoeba192,kem-02/lib/libAmoeba192.so,kem,optimized,pass,encaps,1728,3,324615,3,27064,3
+kem-02,Amoeba,Amoeba192,kem-02/lib/libAmoeba192.so,kem,optimized,pass,keygen,1728,3,324615,3,15192,3
+kem-02,Amoeba,Amoeba256,kem-02/lib/libAmoeba256.so,kem,optimized,pass,decaps,2304,3,326883,3,36080,3
+kem-02,Amoeba,Amoeba256,kem-02/lib/libAmoeba256.so,kem,optimized,pass,encaps,2304,3,326883,3,34452,3
+kem-02,Amoeba,Amoeba256,kem-02/lib/libAmoeba256.so,kem,optimized,pass,keygen,2304,3,326883,3,18936,3
+kem-02,Amoeba,Amoeba384,kem-02/lib/libAmoeba384.so,kem,optimized,pass,decaps,3456,3,331419,3,52004,3
+kem-02,Amoeba,Amoeba384,kem-02/lib/libAmoeba384.so,kem,optimized,pass,encaps,3456,3,331419,3,49140,3
+kem-02,Amoeba,Amoeba384,kem-02/lib/libAmoeba384.so,kem,optimized,pass,keygen,3456,3,331419,3,26920,3
+kem-02,Amoeba,Amoeba512,kem-02/lib/libAmoeba512.so,kem,optimized,pass,decaps,4608,3,336740,3,67712,3
+kem-02,Amoeba,Amoeba512,kem-02/lib/libAmoeba512.so,kem,optimized,pass,encaps,4608,3,336740,3,64004,3
+kem-02,Amoeba,Amoeba512,kem-02/lib/libAmoeba512.so,kem,optimized,pass,keygen,4608,3,336740,3,34888,3
+kem-03,BAG-Loong,BAG-Loong-128,kem-03/lib/libBAG-Loong-128.so,kem,optimized,pass,decaps,620439,3,948640,3,3024,3
+kem-03,BAG-Loong,BAG-Loong-128,kem-03/lib/libBAG-Loong-128.so,kem,optimized,pass,encaps,620439,3,948640,3,2848,3
+kem-03,BAG-Loong,BAG-Loong-128,kem-03/lib/libBAG-Loong-128.so,kem,optimized,pass,keygen,619082,3,947283,3,2628,3
+kem-03,BAG-Loong,BAG-Loong-256,kem-03/lib/libBAG-Loong-256.so,kem,optimized,pass,decaps,1450418,3,1796271,3,4120,3
+kem-03,BAG-Loong,BAG-Loong-256,kem-03/lib/libBAG-Loong-256.so,kem,optimized,pass,encaps,1450418,3,1796271,3,2848,3
+kem-03,BAG-Loong,BAG-Loong-256,kem-03/lib/libBAG-Loong-256.so,kem,optimized,pass,keygen,1438623,3,1784476,3,2644,3
+kem-03,BAG-Loong,BAG-Loong-384,kem-03/lib/libBAG-Loong-384.so,kem,optimized,pass,decaps,1381701,3,1750963,3,4344,3
+kem-03,BAG-Loong,BAG-Loong-384,kem-03/lib/libBAG-Loong-384.so,kem,optimized,pass,encaps,1381701,3,1750963,3,2864,3
+kem-03,BAG-Loong,BAG-Loong-384,kem-03/lib/libBAG-Loong-384.so,kem,optimized,pass,keygen,1370241,3,1739503,3,2784,3
+kem-03,BAG-Loong,BAG-Loong-512,kem-03/lib/libBAG-Loong-512.so,kem,optimized,pass,decaps,2025133,3,2421648,3,4568,3
+kem-03,BAG-Loong,BAG-Loong-512,kem-03/lib/libBAG-Loong-512.so,kem,optimized,pass,encaps,2025133,3,2421648,3,2864,3
+kem-03,BAG-Loong,BAG-Loong-512,kem-03/lib/libBAG-Loong-512.so,kem,optimized,pass,keygen,2024689,3,2421204,3,2784,3
+kem-04,BAG-Piglet,bag_piglet_128,kem-04/lib/libbag_piglet_128.so,kem,optimized,pass,decaps,22816,3,342336,3,4576,3
+kem-04,BAG-Piglet,bag_piglet_128,kem-04/lib/libbag_piglet_128.so,kem,optimized,pass,encaps,17696,3,337216,3,3792,3
+kem-04,BAG-Piglet,bag_piglet_128,kem-04/lib/libbag_piglet_128.so,kem,optimized,pass,keygen,20227,3,339359,3,2980,3
+kem-04,BAG-Piglet,bag_piglet_256,kem-04/lib/libbag_piglet_256.so,kem,optimized,pass,decaps,72560,3,396161,3,14944,3
+kem-04,BAG-Piglet,bag_piglet_256,kem-04/lib/libbag_piglet_256.so,kem,optimized,pass,encaps,53984,3,377585,3,9360,3
+kem-04,BAG-Piglet,bag_piglet_256,kem-04/lib/libbag_piglet_256.so,kem,optimized,pass,keygen,43187,3,365488,3,3588,3
+kem-04,BAG-Piglet,bag_piglet_384,kem-04/lib/libbag_piglet_384.so,kem,optimized,pass,decaps,154271,3,481943,3,23296,3
+kem-04,BAG-Piglet,bag_piglet_384,kem-04/lib/libbag_piglet_384.so,kem,optimized,pass,encaps,108575,3,436247,3,13472,3
+kem-04,BAG-Piglet,bag_piglet_384,kem-04/lib/libbag_piglet_384.so,kem,optimized,pass,keygen,156011,3,481943,3,4272,3
+kem-04,BAG-Piglet,bag_piglet_512,kem-04/lib/libbag_piglet_512.so,kem,optimized,pass,decaps,601855,3,935004,3,36960,3
+kem-04,BAG-Piglet,bag_piglet_512,kem-04/lib/libbag_piglet_512.so,kem,optimized,pass,encaps,411343,3,744492,3,22208,3
+kem-04,BAG-Piglet,bag_piglet_512,kem-04/lib/libbag_piglet_512.so,kem,optimized,pass,keygen,604915,3,935004,3,5040,3
+kem-05,BIKE-MLThre,BIKE_v2_128,kem-05/lib/libBIKE_v2_128.so,kem,optimized,pass,decaps,599,3,324495,3,148230,3
+kem-05,BIKE-MLThre,BIKE_v2_128,kem-05/lib/libBIKE_v2_128.so,kem,optimized,pass,encaps,640,3,324536,3,12968,3
+kem-05,BIKE-MLThre,BIKE_v2_128,kem-05/lib/libBIKE_v2_128.so,kem,optimized,pass,keygen,712,3,324536,3,8728,3
+kem-05,BIKE-MLThre,BIKE_v2_256,kem-05/lib/libBIKE_v2_256.so,kem,optimized,pass,decaps,1127,3,339347,3,653416,3
+kem-05,BIKE-MLThre,BIKE_v2_256,kem-05/lib/libBIKE_v2_256.so,kem,optimized,pass,encaps,1127,3,339347,3,46688,3
+kem-05,BIKE-MLThre,BIKE_v2_256,kem-05/lib/libBIKE_v2_256.so,kem,optimized,pass,keygen,1199,3,339347,3,27168,3
+kem-05,BIKE-MLThre,BIKE_v2_512,kem-05/lib/libBIKE_v2_512.so,kem,optimized,pass,decaps,75072,3,467936,3,2386464,3
+kem-05,BIKE-MLThre,BIKE_v2_512,kem-05/lib/libBIKE_v2_512.so,kem,optimized,pass,encaps,75072,3,467936,3,169560,3
+kem-05,BIKE-MLThre,BIKE_v2_512,kem-05/lib/libBIKE_v2_512.so,kem,optimized,pass,keygen,2287,3,395079,3,96456,3
+kem-06,BRA,BRA-128,kem-06/lib/libBRA-128.so,kem,optimized,pass,decaps,40604,3,362606,3,18160,3
+kem-06,BRA,BRA-128,kem-06/lib/libBRA-128.so,kem,optimized,pass,encaps,31900,3,353902,3,13120,3
+kem-06,BRA,BRA-128,kem-06/lib/libBRA-128.so,kem,optimized,pass,keygen,23804,3,345806,3,4448,3
+kem-06,BRA,BRA-256,kem-06/lib/libBRA-256.so,kem,optimized,pass,decaps,53644,3,378282,3,26640,3
+kem-06,BRA,BRA-256,kem-06/lib/libBRA-256.so,kem,optimized,pass,encaps,42396,3,367034,3,18320,3
+kem-06,BRA,BRA-256,kem-06/lib/libBRA-256.so,kem,optimized,pass,keygen,31708,3,356346,3,5120,3
+kem-06,BRA,BRA-512,kem-06/lib/libBRA-512.so,kem,optimized,pass,decaps,73428,3,405456,3,50672,3
+kem-06,BRA,BRA-512,kem-06/lib/libBRA-512.so,kem,optimized,pass,encaps,57684,3,389712,3,33120,3
+kem-06,BRA,BRA-512,kem-06/lib/libBRA-512.so,kem,optimized,pass,keygen,43124,3,375152,3,6880,3
+kem-07,BRQC,BRQC-128,kem-07/lib/libBRQC-128.so,kem,optimized,pass,decaps,39916,3,365437,3,24352,3
+kem-07,BRQC,BRQC-128,kem-07/lib/libBRQC-128.so,kem,optimized,pass,encaps,31308,3,356829,3,14608,3
+kem-07,BRQC,BRQC-128,kem-07/lib/libBRQC-128.so,kem,optimized,pass,keygen,23372,3,348893,3,5248,3
+kem-07,BRQC,BRQC-256,kem-07/lib/libBRQC-256.so,kem,optimized,pass,decaps,80308,3,411407,3,42512,3
+kem-07,BRQC,BRQC-256,kem-07/lib/libBRQC-256.so,kem,optimized,pass,encaps,63516,3,394615,3,26112,3
+kem-07,BRQC,BRQC-256,kem-07/lib/libBRQC-256.so,kem,optimized,pass,keygen,47516,3,378615,3,6736,3
+kem-07,BRQC,BRQC-512,kem-07/lib/libBRQC-512.so,kem,optimized,pass,decaps,150228,3,494219,3,81808,3
+kem-07,BRQC,BRQC-512,kem-07/lib/libBRQC-512.so,kem,optimized,pass,encaps,118356,3,462347,3,49280,3
+kem-07,BRQC,BRQC-512,kem-07/lib/libBRQC-512.so,kem,optimized,pass,keygen,88532,3,432523,3,9936,3
+kem-08,BW-KEM,BW_KEM_C128,kem-08/lib/libBW_KEM_C128.so,kem,optimized,pass,decaps,535,3,321236,3,12164,3
+kem-08,BW-KEM,BW_KEM_C128,kem-08/lib/libBW_KEM_C128.so,kem,optimized,pass,encaps,535,3,321236,3,10968,3
+kem-08,BW-KEM,BW_KEM_C128,kem-08/lib/libBW_KEM_C128.so,kem,optimized,pass,keygen,535,3,321236,3,8328,3
+kem-08,BW-KEM,BW_KEM_C256,kem-08/lib/libBW_KEM_C256.so,kem,optimized,pass,decaps,535,3,324308,3,22848,3
+kem-08,BW-KEM,BW_KEM_C256,kem-08/lib/libBW_KEM_C256.so,kem,optimized,pass,encaps,535,3,324308,3,21504,3
+kem-08,BW-KEM,BW_KEM_C256,kem-08/lib/libBW_KEM_C256.so,kem,optimized,pass,keygen,535,3,324308,3,18116,3
+kem-08,BW-KEM,BW_KEM_C512,kem-08/lib/libBW_KEM_C512.so,kem,optimized,pass,decaps,1039,3,331116,3,43472,3
+kem-08,BW-KEM,BW_KEM_C512,kem-08/lib/libBW_KEM_C512.so,kem,optimized,pass,encaps,1039,3,331116,3,40672,3
+kem-08,BW-KEM,BW_KEM_C512,kem-08/lib/libBW_KEM_C512.so,kem,optimized,pass,keygen,1039,3,331116,3,33620,3
+kem-09,CheetahKEM,Cheetah128,kem-09/lib/libCheetah128.so,kem,optimized,pass,decaps,1951,3,323146,3,28652,3
+kem-09,CheetahKEM,Cheetah128,kem-09/lib/libCheetah128.so,kem,optimized,pass,encaps,1951,3,323146,3,22108,3
+kem-09,CheetahKEM,Cheetah128,kem-09/lib/libCheetah128.so,kem,optimized,pass,keygen,1951,3,323146,3,14476,3
+kem-09,CheetahKEM,Cheetah256,kem-09/lib/libCheetah256.so,kem,optimized,pass,decaps,7711,3,332490,3,54988,3
+kem-09,CheetahKEM,Cheetah256,kem-09/lib/libCheetah256.so,kem,optimized,pass,encaps,7711,3,332490,3,43148,3
+kem-09,CheetahKEM,Cheetah256,kem-09/lib/libCheetah256.so,kem,optimized,pass,keygen,7711,3,332490,3,32812,3
+kem-09,CheetahKEM,Cheetah384,kem-09/lib/libCheetah384.so,kem,optimized,pass,decaps,17311,3,346394,3,87068,3
+kem-09,CheetahKEM,Cheetah384,kem-09/lib/libCheetah384.so,kem,optimized,pass,encaps,17311,3,346394,3,69916,3
+kem-09,CheetahKEM,Cheetah384,kem-09/lib/libCheetah384.so,kem,optimized,pass,keygen,17311,3,346394,3,56876,3
+kem-09,CheetahKEM,Cheetah512,kem-09/lib/libCheetah512.so,kem,optimized,pass,decaps,30751,3,363914,3,124908,3
+kem-09,CheetahKEM,Cheetah512,kem-09/lib/libCheetah512.so,kem,optimized,pass,encaps,30751,3,363914,3,102444,3
+kem-09,CheetahKEM,Cheetah512,kem-09/lib/libCheetah512.so,kem,optimized,pass,keygen,30751,3,363914,3,86684,3
+kem-10,C-Multi-UR-AG,CMultiURAG-128,kem-10/lib/libCMultiURAG-128.so,kem,optimized,pass,decaps,113056,3,445877,3,43008,3
+kem-10,C-Multi-UR-AG,CMultiURAG-128,kem-10/lib/libCMultiURAG-128.so,kem,optimized,pass,encaps,100864,3,433685,3,24624,3
+kem-10,C-Multi-UR-AG,CMultiURAG-128,kem-10/lib/libCMultiURAG-128.so,kem,optimized,pass,keygen,48352,3,381173,3,5680,3
+kem-10,C-Multi-UR-AG,CMultiURAG-256,kem-10/lib/libCMultiURAG-256.so,kem,optimized,pass,decaps,169712,3,524351,3,96720,3
+kem-10,C-Multi-UR-AG,CMultiURAG-256,kem-10/lib/libCMultiURAG-256.so,kem,optimized,pass,encaps,153824,3,508463,3,49552,3
+kem-10,C-Multi-UR-AG,CMultiURAG-256,kem-10/lib/libCMultiURAG-256.so,kem,optimized,pass,keygen,81088,3,435727,3,7760,3
+kem-10,C-Multi-UR-AG,CMultiURAG-512,kem-10/lib/libCMultiURAG-512.so,kem,optimized,pass,decaps,504696,3,921172,3,251408,3
+kem-10,C-Multi-UR-AG,CMultiURAG-512,kem-10/lib/libCMultiURAG-512.so,kem,optimized,pass,encaps,460568,3,877044,3,138224,3
+kem-10,C-Multi-UR-AG,CMultiURAG-512,kem-10/lib/libCMultiURAG-512.so,kem,optimized,pass,keygen,242048,3,658524,3,13104,3
+kem-11,COMPASS-KEM,COMPASS-KEM-128,kem-11/lib/libCOMPASS-KEM-128.so,kem,optimized,pass,decaps,223,3,320767,3,9224,3
+kem-11,COMPASS-KEM,COMPASS-KEM-128,kem-11/lib/libCOMPASS-KEM-128.so,kem,optimized,pass,encaps,223,3,320767,3,8488,3
+kem-11,COMPASS-KEM,COMPASS-KEM-128,kem-11/lib/libCOMPASS-KEM-128.so,kem,optimized,pass,keygen,223,3,320767,3,6344,3
+kem-11,COMPASS-KEM,COMPASS-KEM-256,kem-11/lib/libCOMPASS-KEM-256.so,kem,optimized,pass,decaps,196,3,323492,3,19080,3
+kem-11,COMPASS-KEM,COMPASS-KEM-256,kem-11/lib/libCOMPASS-KEM-256.so,kem,optimized,pass,encaps,196,3,323492,3,17640,3
+kem-11,COMPASS-KEM,COMPASS-KEM-256,kem-11/lib/libCOMPASS-KEM-256.so,kem,optimized,pass,keygen,159,3,323455,3,14472,3
+kem-11,COMPASS-KEM,COMPASS-KEM-384,kem-11/lib/libCOMPASS-KEM-384.so,kem,optimized,pass,decaps,415,3,327295,3,25924,3
+kem-11,COMPASS-KEM,COMPASS-KEM-384,kem-11/lib/libCOMPASS-KEM-384.so,kem,optimized,pass,encaps,415,3,327295,3,23524,3
+kem-11,COMPASS-KEM,COMPASS-KEM-384,kem-11/lib/libCOMPASS-KEM-384.so,kem,optimized,pass,keygen,415,3,327295,3,17800,3
+kem-11,COMPASS-KEM,COMPASS-KEM-512,kem-11/lib/libCOMPASS-KEM-512.so,kem,optimized,pass,decaps,543,3,330495,3,37124,3
+kem-11,COMPASS-KEM,COMPASS-KEM-512,kem-11/lib/libCOMPASS-KEM-512.so,kem,optimized,pass,encaps,543,3,330495,3,33384,3
+kem-11,COMPASS-KEM,COMPASS-KEM-512,kem-11/lib/libCOMPASS-KEM-512.so,kem,optimized,pass,keygen,543,3,330495,3,27144,3
+kem-12,CTL Algorithm,CTL-257-512,kem-12/lib/libCTL-257-512.so,kem,optimized,pass,decaps,17061,3,338572,3,7968,3
+kem-12,CTL Algorithm,CTL-257-512,kem-12/lib/libCTL-257-512.so,kem,optimized,pass,encaps,2206,3,323717,3,3872,3
+kem-12,CTL Algorithm,CTL-257-512,kem-12/lib/libCTL-257-512.so,kem,optimized,pass,keygen,12478,3,333989,3,107924,3
+kem-12,CTL Algorithm,CTL-3329-2048,kem-12/lib/libCTL-3329-2048.so,kem,optimized,pass,decaps,458782,3,797391,3,128960,3
+kem-12,CTL Algorithm,CTL-3329-2048,kem-12/lib/libCTL-3329-2048.so,kem,optimized,pass,encaps,49183,3,387792,3,10704,3
+kem-12,CTL Algorithm,CTL-3329-2048,kem-12/lib/libCTL-3329-2048.so,kem,optimized,pass,keygen,2162703,3,2501312,3,130452,3
+kem-12,CTL Algorithm,CTL-769-1024,kem-12/lib/libCTL-769-1024.so,kem,optimized,pass,decaps,33989,3,359852,3,13792,3
+kem-12,CTL Algorithm,CTL-769-1024,kem-12/lib/libCTL-769-1024.so,kem,optimized,pass,encaps,4334,3,330197,3,5392,3
+kem-12,CTL Algorithm,CTL-769-1024,kem-12/lib/libCTL-769-1024.so,kem,optimized,pass,keygen,24766,3,350629,3,114068,3
+kem-13,DKEM (Ding Key Encapsulation),DKEM-128,kem-13/lib/libDKEM-128.so,kem,optimized,pass,decaps,95,3,320888,3,13264,3
+kem-13,DKEM (Ding Key Encapsulation),DKEM-128,kem-13/lib/libDKEM-128.so,kem,optimized,pass,encaps,95,3,320888,3,12416,3
+kem-13,DKEM (Ding Key Encapsulation),DKEM-128,kem-13/lib/libDKEM-128.so,kem,optimized,pass,keygen,95,3,320888,3,10112,3
+kem-13,DKEM (Ding Key Encapsulation),DKEM-256,kem-13/lib/libDKEM-256.so,kem,optimized,pass,decaps,95,3,323992,3,24032,3
+kem-13,DKEM (Ding Key Encapsulation),DKEM-256,kem-13/lib/libDKEM-256.so,kem,optimized,pass,encaps,95,3,323992,3,22384,3
+kem-13,DKEM (Ding Key Encapsulation),DKEM-256,kem-13/lib/libDKEM-256.so,kem,optimized,pass,keygen,95,3,323992,3,19136,3
+kem-13,DKEM (Ding Key Encapsulation),DKEM-512,kem-13/lib/libDKEM-512.so,kem,optimized,pass,decaps,324,3,331293,3,44608,3
+kem-13,DKEM (Ding Key Encapsulation),DKEM-512,kem-13/lib/libDKEM-512.so,kem,optimized,pass,encaps,196,3,331165,3,41344,3
+kem-13,DKEM (Ding Key Encapsulation),DKEM-512,kem-13/lib/libDKEM-512.so,kem,optimized,pass,keygen,159,3,331128,3,34704,3
+kem-14,DTRU,DTRU-1024,kem-14/lib/libDTRU-1024.so,kem,optimized,pass,decaps,2692,3,325182,3,16064,3
+kem-14,DTRU,DTRU-1024,kem-14/lib/libDTRU-1024.so,kem,optimized,pass,encaps,1311,3,323801,3,14528,3
+kem-14,DTRU,DTRU-1024,kem-14/lib/libDTRU-1024.so,kem,optimized,pass,keygen,0,3,322490,3,12544,3
+kem-14,DTRU,DTRU-1024-PACK_PK,kem-14/lib/libDTRU-1024-PACK_PK.so,kem,optimized,pass,decaps,2692,3,325130,3,31364,3
+kem-14,DTRU,DTRU-1024-PACK_PK,kem-14/lib/libDTRU-1024-PACK_PK.so,kem,optimized,pass,encaps,1311,3,323749,3,29828,3
+kem-14,DTRU,DTRU-1024-PACK_PK,kem-14/lib/libDTRU-1024-PACK_PK.so,kem,optimized,pass,keygen,0,3,322438,3,21048,3
+kem-14,DTRU,DTRU-1536,kem-14/lib/libDTRU-1536.so,kem,optimized,pass,decaps,4036,3,329054,3,22928,3
+kem-14,DTRU,DTRU-1536,kem-14/lib/libDTRU-1536.so,kem,optimized,pass,encaps,1183,3,326201,3,20704,3
+kem-14,DTRU,DTRU-1536,kem-14/lib/libDTRU-1536.so,kem,optimized,pass,keygen,0,3,325018,3,17680,3
+kem-14,DTRU,DTRU-1536-PACK_PK,kem-14/lib/libDTRU-1536-PACK_PK.so,kem,optimized,pass,decaps,4036,3,328972,3,45524,3
+kem-14,DTRU,DTRU-1536-PACK_PK,kem-14/lib/libDTRU-1536-PACK_PK.so,kem,optimized,pass,encaps,1183,3,326119,3,43300,3
+kem-14,DTRU,DTRU-1536-PACK_PK,kem-14/lib/libDTRU-1536-PACK_PK.so,kem,optimized,pass,keygen,0,3,324936,3,30488,3
+kem-14,DTRU,DTRU-2048,kem-14/lib/libDTRU-2048.so,kem,optimized,pass,decaps,5316,3,332510,3,30176,3
+kem-14,DTRU,DTRU-2048,kem-14/lib/libDTRU-2048.so,kem,optimized,pass,encaps,1567,3,328761,3,27328,3
+kem-14,DTRU,DTRU-2048,kem-14/lib/libDTRU-2048.so,kem,optimized,pass,keygen,0,3,327194,3,24352,3
+kem-14,DTRU,DTRU-2048-PACK_PK,kem-14/lib/libDTRU-2048-PACK_PK.so,kem,optimized,pass,decaps,5316,3,332398,3,59812,3
+kem-14,DTRU,DTRU-2048-PACK_PK,kem-14/lib/libDTRU-2048-PACK_PK.so,kem,optimized,pass,encaps,1567,3,328649,3,56964,3
+kem-14,DTRU,DTRU-2048-PACK_PK,kem-14/lib/libDTRU-2048-PACK_PK.so,kem,optimized,pass,keygen,0,3,327082,3,40824,3
+kem-14,DTRU,DTRU-648,kem-14/lib/libDTRU-648.so,kem,optimized,pass,decaps,1590,3,322212,3,10352,3
+kem-14,DTRU,DTRU-648,kem-14/lib/libDTRU-648.so,kem,optimized,pass,encaps,679,3,321301,3,9312,3
+kem-14,DTRU,DTRU-648,kem-14/lib/libDTRU-648.so,kem,optimized,pass,keygen,0,3,320622,3,8870,3
+kem-14,DTRU,DTRU-648-PACK_PK,kem-14/lib/libDTRU-648-PACK_PK.so,kem,optimized,pass,decaps,1590,3,322184,3,20708,3
+kem-14,DTRU,DTRU-648-PACK_PK,kem-14/lib/libDTRU-648-PACK_PK.so,kem,optimized,pass,encaps,679,3,321273,3,19668,3
+kem-14,DTRU,DTRU-648-PACK_PK,kem-14/lib/libDTRU-648-PACK_PK.so,kem,optimized,pass,keygen,0,3,320594,3,14440,3
+kem-14,DTRU,DTRU-768,kem-14/lib/libDTRU-768.so,kem,optimized,pass,decaps,2052,3,323325,3,12496,3
+kem-14,DTRU,DTRU-768,kem-14/lib/libDTRU-768.so,kem,optimized,pass,encaps,1183,3,322456,3,11280,3
+kem-14,DTRU,DTRU-768,kem-14/lib/libDTRU-768.so,kem,optimized,pass,keygen,0,3,321273,3,9380,3
+kem-14,DTRU,DTRU-768-PACK_PK,kem-14/lib/libDTRU-768-PACK_PK.so,kem,optimized,pass,decaps,2052,3,323289,3,24308,3
+kem-14,DTRU,DTRU-768-PACK_PK,kem-14/lib/libDTRU-768-PACK_PK.so,kem,optimized,pass,encaps,1183,3,322420,3,23092,3
+kem-14,DTRU,DTRU-768-PACK_PK,kem-14/lib/libDTRU-768-PACK_PK.so,kem,optimized,pass,keygen,0,3,321237,3,16024,3
+kem-14,DTRU,DTRU-Light,kem-14/lib/libDTRU-Light.so,kem,optimized,pass,decaps,1156,3,320767,3,9136,3
+kem-14,DTRU,DTRU-Light,kem-14/lib/libDTRU-Light.so,kem,optimized,pass,encaps,415,3,320026,3,7392,3
+kem-14,DTRU,DTRU-Light,kem-14/lib/libDTRU-Light.so,kem,optimized,pass,keygen,0,3,319611,3,6288,3
+kem-14,DTRU,DTRU-Prime,kem-14/lib/libDTRU-Prime.so,kem,optimized,pass,decaps,2850,3,325234,3,43776,3
+kem-14,DTRU,DTRU-Prime,kem-14/lib/libDTRU-Prime.so,kem,optimized,pass,encaps,847,3,323231,3,42064,3
+kem-14,DTRU,DTRU-Prime,kem-14/lib/libDTRU-Prime.so,kem,optimized,pass,keygen,0,3,322384,3,39728,3
+kem-15,FLIT,FLIT128_REF,kem-15/lib/libFLIT128_REF.so,kem,optimized,pass,decaps,287,3,320361,3,9560,3
+kem-15,FLIT,FLIT128_REF,kem-15/lib/libFLIT128_REF.so,kem,optimized,pass,encaps,287,3,320361,3,9048,3
+kem-15,FLIT,FLIT128_REF,kem-15/lib/libFLIT128_REF.so,kem,optimized,pass,keygen,287,3,320361,3,7384,3
+kem-15,FLIT,FLIT256_REF,kem-15/lib/libFLIT256_REF.so,kem,optimized,pass,decaps,671,3,323125,3,16600,3
+kem-15,FLIT,FLIT256_REF,kem-15/lib/libFLIT256_REF.so,kem,optimized,pass,encaps,671,3,323125,3,15576,3
+kem-15,FLIT,FLIT256_REF,kem-15/lib/libFLIT256_REF.so,kem,optimized,pass,keygen,671,3,323125,3,11864,3
+kem-15,FLIT,FLIT512_REF,kem-15/lib/libFLIT512_REF.so,kem,optimized,pass,decaps,1055,3,330427,3,30612,3
+kem-15,FLIT,FLIT512_REF,kem-15/lib/libFLIT512_REF.so,kem,optimized,pass,encaps,1055,3,330427,3,28000,3
+kem-15,FLIT,FLIT512_REF,kem-15/lib/libFLIT512_REF.so,kem,optimized,pass,keygen,1055,3,330427,3,20592,3
+kem-16,HARE,HARE-128-kr,kem-16/lib/libHARE-128-kr.so,kem,optimized,pass,decaps,9493,3,337051,3,83456,3
+kem-16,HARE,HARE-128-kr,kem-16/lib/libHARE-128-kr.so,kem,optimized,pass,encaps,5311,3,332869,3,71424,3
+kem-16,HARE,HARE-128-kr,kem-16/lib/libHARE-128-kr.so,kem,optimized,pass,keygen,5295,3,332853,3,61520,3
+kem-16,HARE,HARE-256-kr,kem-16/lib/libHARE-256-kr.so,kem,optimized,pass,decaps,23777,3,366419,3,207424,3
+kem-16,HARE,HARE-256-kr,kem-16/lib/libHARE-256-kr.so,kem,optimized,pass,encaps,13229,3,355871,3,177184,3
+kem-16,HARE,HARE-256-kr,kem-16/lib/libHARE-256-kr.so,kem,optimized,pass,keygen,13197,3,355839,3,152384,3
+kem-16,HARE,HARE-384-kr,kem-16/lib/libHARE-384-kr.so,kem,optimized,pass,decaps,47663,3,415442,3,414016,3
+kem-16,HARE,HARE-384-kr,kem-16/lib/libHARE-384-kr.so,kem,optimized,pass,encaps,26399,3,394178,3,353344,3
+kem-16,HARE,HARE-384-kr,kem-16/lib/libHARE-384-kr.so,kem,optimized,pass,keygen,26351,3,394130,3,303584,3
+kem-16,HARE,HARE-512-kr,kem-16/lib/libHARE-512-kr.so,kem,optimized,pass,decaps,78945,3,479715,3,685776,3
+kem-16,HARE,HARE-512-kr,kem-16/lib/libHARE-512-kr.so,kem,optimized,pass,encaps,43725,3,444495,3,585200,3
+kem-16,HARE,HARE-512-kr,kem-16/lib/libHARE-512-kr.so,kem,optimized,pass,keygen,43661,3,444431,3,502624,3
+kem-17,Hybrid Equivalent Punctured and Quasi-Cyclic,hep-qc-1,kem-17/lib/libhep-qc-1.so,kem,optimized,pass,decaps,571777,3,1749309,3,160544,3
+kem-17,Hybrid Equivalent Punctured and Quasi-Cyclic,hep-qc-1,kem-17/lib/libhep-qc-1.so,kem,optimized,pass,encaps,285888,3,1179772,3,59184,3
+kem-17,Hybrid Equivalent Punctured and Quasi-Cyclic,hep-qc-1,kem-17/lib/libhep-qc-1.so,kem,optimized,pass,keygen,1136833,3,2030717,3,138048,3
+kem-17,Hybrid Equivalent Punctured and Quasi-Cyclic,hep-qc-3,kem-17/lib/libhep-qc-3.so,kem,optimized,pass,decaps,1732419,3,4653194,3,331232,3
+kem-17,Hybrid Equivalent Punctured and Quasi-Cyclic,hep-qc-3,kem-17/lib/libhep-qc-3.so,kem,optimized,pass,encaps,866209,3,2925288,3,118432,3
+kem-17,Hybrid Equivalent Punctured and Quasi-Cyclic,hep-qc-3,kem-17/lib/libhep-qc-3.so,kem,optimized,pass,keygen,3451298,3,5510377,3,281408,3
+kem-17,Hybrid Equivalent Punctured and Quasi-Cyclic,hep-qc-5,kem-17/lib/libhep-qc-5.so,kem,optimized,pass,decaps,3704969,3,9587297,3,543616,3
+kem-17,Hybrid Equivalent Punctured and Quasi-Cyclic,hep-qc-5,kem-17/lib/libhep-qc-5.so,kem,optimized,pass,encaps,1852484,3,5889564,3,189168,3
+kem-17,Hybrid Equivalent Punctured and Quasi-Cyclic,hep-qc-5,kem-17/lib/libhep-qc-5.so,kem,optimized,pass,keygen,5545060,3,9582140,3,456960,3
+kem-17,Hybrid Equivalent Punctured and Quasi-Cyclic,hep-qc-7,kem-17/lib/libhep-qc-7.so,kem,optimized,pass,decaps,25288897,3,63564589,3,1931328,3
+kem-17,Hybrid Equivalent Punctured and Quasi-Cyclic,hep-qc-7,kem-17/lib/libhep-qc-7.so,kem,optimized,pass,encaps,12644448,3,38300364,3,642960,3
+kem-17,Hybrid Equivalent Punctured and Quasi-Cyclic,hep-qc-7,kem-17/lib/libhep-qc-7.so,kem,optimized,pass,keygen,37888128,3,63544044,3,1595664,3
+kem-18,LoongKEM,Loong128,kem-18/lib/libLoong128.so,kem,optimized,pass,decaps,103711,3,426104,3,206288,3
+kem-18,LoongKEM,Loong128,kem-18/lib/libLoong128.so,kem,optimized,pass,encaps,103711,3,426104,3,197904,3
+kem-18,LoongKEM,Loong128,kem-18/lib/libLoong128.so,kem,optimized,pass,keygen,103711,3,426104,3,190180,3
+kem-18,LoongKEM,Loong256,kem-18/lib/libLoong256.so,kem,optimized,pass,decaps,261151,3,589400,3,504736,3
+kem-18,LoongKEM,Loong256,kem-18/lib/libLoong256.so,kem,optimized,pass,encaps,261151,3,589400,3,486788,3
+kem-18,LoongKEM,Loong256,kem-18/lib/libLoong256.so,kem,optimized,pass,keygen,261151,3,589400,3,470560,3
+kem-18,LoongKEM,Loong384,kem-18/lib/libLoong384.so,kem,optimized,pass,decaps,456991,3,795080,3,883344,3
+kem-18,LoongKEM,Loong384,kem-18/lib/libLoong384.so,kem,optimized,pass,encaps,456991,3,795080,3,851824,3
+kem-18,LoongKEM,Loong384,kem-18/lib/libLoong384.so,kem,optimized,pass,keygen,456991,3,795080,3,823344,3
+kem-18,LoongKEM,Loong512,kem-18/lib/libLoong512.so,kem,optimized,pass,decaps,748831,3,1099808,3,1444352,3
+kem-18,LoongKEM,Loong512,kem-18/lib/libLoong512.so,kem,optimized,pass,encaps,748831,3,1099808,3,1393440,3
+kem-18,LoongKEM,Loong512,kem-18/lib/libLoong512.so,kem,optimized,pass,keygen,748831,3,1099808,3,1346992,3
+kem-19,Lore,Lore-SHAKE-L1,kem-19/lib/libLore-SHAKE-L1.so,kem,optimized,pass,decaps,0,3,321022,3,15904,3
+kem-19,Lore,Lore-SHAKE-L1,kem-19/lib/libLore-SHAKE-L1.so,kem,optimized,pass,encaps,0,3,321022,3,15200,3
+kem-19,Lore,Lore-SHAKE-L1,kem-19/lib/libLore-SHAKE-L1.so,kem,optimized,pass,keygen,0,3,321022,3,10736,3
+kem-19,Lore,Lore-SHAKE-L2,kem-19/lib/libLore-SHAKE-L2.so,kem,optimized,pass,decaps,0,3,351016,3,42992,3
+kem-19,Lore,Lore-SHAKE-L2,kem-19/lib/libLore-SHAKE-L2.so,kem,optimized,pass,encaps,26432,3,351016,3,112404,3
+kem-19,Lore,Lore-SHAKE-L2,kem-19/lib/libLore-SHAKE-L2.so,kem,optimized,pass,keygen,0,3,324584,3,34112,3
+kem-19,Lore,Lore-SHAKE-L3,kem-19/lib/libLore-SHAKE-L3.so,kem,optimized,pass,decaps,0,3,341690,3,64848,3
+kem-19,Lore,Lore-SHAKE-L3,kem-19/lib/libLore-SHAKE-L3.so,kem,optimized,pass,encaps,12288,3,341690,3,132864,3
+kem-19,Lore,Lore-SHAKE-L3,kem-19/lib/libLore-SHAKE-L3.so,kem,optimized,pass,keygen,0,3,329402,3,52608,3
+kem-19,Lore,Lore-SHAKE-L4,kem-19/lib/libLore-SHAKE-L4.so,kem,optimized,pass,decaps,0,3,371658,3,96256,3
+kem-19,Lore,Lore-SHAKE-L4,kem-19/lib/libLore-SHAKE-L4.so,kem,optimized,pass,encaps,36544,3,371658,3,157028,3
+kem-19,Lore,Lore-SHAKE-L4,kem-19/lib/libLore-SHAKE-L4.so,kem,optimized,pass,keygen,0,3,335114,3,77952,3
+kem-19,Lore,Lore-SM3-L1,kem-19/lib/libLore-SM3-L1.so,kem,optimized,pass,decaps,1107,3,322127,3,17344,3
+kem-19,Lore,Lore-SM3-L1,kem-19/lib/libLore-SM3-L1.so,kem,optimized,pass,encaps,1107,3,322127,3,16640,3
+kem-19,Lore,Lore-SM3-L1,kem-19/lib/libLore-SM3-L1.so,kem,optimized,pass,keygen,630,3,321650,3,11248,3
+kem-19,Lore,Lore-SM3-L2,kem-19/lib/libLore-SM3-L2.so,kem,optimized,pass,decaps,1302,3,362660,3,41984,3
+kem-19,Lore,Lore-SM3-L2,kem-19/lib/libLore-SM3-L2.so,kem,optimized,pass,encaps,39872,3,364454,3,40704,3
+kem-19,Lore,Lore-SM3-L2,kem-19/lib/libLore-SM3-L2.so,kem,optimized,pass,keygen,1206,3,325788,3,33184,3
+kem-19,Lore,Lore-SM3-L3,kem-19/lib/libLore-SM3-L3.so,kem,optimized,pass,decaps,95,3,341783,3,64848,3
+kem-19,Lore,Lore-SM3-L3,kem-19/lib/libLore-SM3-L3.so,kem,optimized,pass,encaps,12351,3,341751,3,132864,3
+kem-19,Lore,Lore-SM3-L3,kem-19/lib/libLore-SM3-L3.so,kem,optimized,pass,keygen,34,3,329434,3,52608,3
+kem-19,Lore,Lore-SM3-L4,kem-19/lib/libLore-SM3-L4.so,kem,optimized,pass,decaps,95,3,371751,3,96256,3
+kem-19,Lore,Lore-SM3-L4,kem-19/lib/libLore-SM3-L4.so,kem,optimized,pass,encaps,36607,3,371719,3,157028,3
+kem-19,Lore,Lore-SM3-L4,kem-19/lib/libLore-SM3-L4.so,kem,optimized,pass,keygen,34,3,335146,3,77952,3
+kem-20,MAMBA-Frost,MAMBA-Frost-128,kem-20/lib/libMAMBA-Frost-128.so,kem,optimized,pass,decaps,16452,3,351100,3,81512,3
+kem-20,MAMBA-Frost,MAMBA-Frost-128,kem-20/lib/libMAMBA-Frost-128.so,kem,optimized,pass,encaps,16452,3,351100,3,56584,3
+kem-20,MAMBA-Frost,MAMBA-Frost-128,kem-20/lib/libMAMBA-Frost-128.so,kem,optimized,pass,keygen,16452,3,351100,3,34464,3
+kem-20,MAMBA-Frost,MAMBA-Frost-192,kem-20/lib/libMAMBA-Frost-192.so,kem,optimized,pass,decaps,28228,3,376812,3,139880,3
+kem-20,MAMBA-Frost,MAMBA-Frost-192,kem-20/lib/libMAMBA-Frost-192.so,kem,optimized,pass,encaps,28228,3,376812,3,97384,3
+kem-20,MAMBA-Frost,MAMBA-Frost-192,kem-20/lib/libMAMBA-Frost-192.so,kem,optimized,pass,keygen,28228,3,376812,3,58800,3
+kem-20,MAMBA-Frost,MAMBA-Frost-256,kem-20/lib/libMAMBA-Frost-256.so,kem,optimized,pass,decaps,41284,3,410628,3,205272,3
+kem-20,MAMBA-Frost,MAMBA-Frost-256,kem-20/lib/libMAMBA-Frost-256.so,kem,optimized,pass,encaps,41284,3,410628,3,143224,3
+kem-20,MAMBA-Frost,MAMBA-Frost-256,kem-20/lib/libMAMBA-Frost-256.so,kem,optimized,pass,keygen,41284,3,410628,3,85776,3
+kem-20,MAMBA-Frost,MAMBA-Frost-384,kem-20/lib/libMAMBA-Frost-384.so,kem,optimized,pass,decaps,92612,3,502108,3,414056,3
+kem-20,MAMBA-Frost,MAMBA-Frost-384,kem-20/lib/libMAMBA-Frost-384.so,kem,optimized,pass,encaps,92612,3,502108,3,290120,3
+kem-20,MAMBA-Frost,MAMBA-Frost-384,kem-20/lib/libMAMBA-Frost-384.so,kem,optimized,pass,keygen,61764,3,471260,3,128096,3
+kem-20,MAMBA-Frost,MAMBA-Frost-512,kem-20/lib/libMAMBA-Frost-512.so,kem,optimized,pass,decaps,166468,3,635236,3,705008,3
+kem-20,MAMBA-Frost,MAMBA-Frost-512,kem-20/lib/libMAMBA-Frost-512.so,kem,optimized,pass,encaps,166468,3,635236,3,496272,3
+kem-20,MAMBA-Frost,MAMBA-Frost-512,kem-20/lib/libMAMBA-Frost-512.so,kem,optimized,pass,keygen,83268,3,552036,3,172528,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-128,kem-20/lib/libMAMBA-Frost-CC-128.so,kem,optimized,pass,decaps,16452,3,351103,3,81512,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-128,kem-20/lib/libMAMBA-Frost-CC-128.so,kem,optimized,pass,encaps,16452,3,351103,3,56584,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-128,kem-20/lib/libMAMBA-Frost-CC-128.so,kem,optimized,pass,keygen,16452,3,351103,3,34464,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-192,kem-20/lib/libMAMBA-Frost-CC-192.so,kem,optimized,pass,decaps,28228,3,376815,3,139880,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-192,kem-20/lib/libMAMBA-Frost-CC-192.so,kem,optimized,pass,encaps,28228,3,376815,3,97384,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-192,kem-20/lib/libMAMBA-Frost-CC-192.so,kem,optimized,pass,keygen,28228,3,376815,3,58800,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-256,kem-20/lib/libMAMBA-Frost-CC-256.so,kem,optimized,pass,decaps,41284,3,410631,3,205272,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-256,kem-20/lib/libMAMBA-Frost-CC-256.so,kem,optimized,pass,encaps,41284,3,410631,3,143224,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-256,kem-20/lib/libMAMBA-Frost-CC-256.so,kem,optimized,pass,keygen,41284,3,410631,3,85776,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-384,kem-20/lib/libMAMBA-Frost-CC-384.so,kem,optimized,pass,decaps,92612,3,516571,3,355128,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-384,kem-20/lib/libMAMBA-Frost-CC-384.so,kem,optimized,pass,encaps,92612,3,516571,3,246808,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-384,kem-20/lib/libMAMBA-Frost-CC-384.so,kem,optimized,pass,keygen,92612,3,516571,3,189792,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-512,kem-20/lib/libMAMBA-Frost-CC-512.so,kem,optimized,pass,decaps,166468,3,676839,3,543608,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-512,kem-20/lib/libMAMBA-Frost-CC-512.so,kem,optimized,pass,encaps,166468,3,676839,3,376728,3
+kem-20,MAMBA-Frost,MAMBA-Frost-CC-512,kem-20/lib/libMAMBA-Frost-CC-512.so,kem,optimized,pass,keygen,166468,3,676839,3,338928,3
+kem-21,MAMBA-Viper,MAMBA-Viper-128,kem-21/lib/libMAMBA-Viper-128.so,kem,optimized,pass,decaps,813,3,321149,3,15392,3
+kem-21,MAMBA-Viper,MAMBA-Viper-128,kem-21/lib/libMAMBA-Viper-128.so,kem,optimized,pass,encaps,813,3,321149,3,13936,3
+kem-21,MAMBA-Viper,MAMBA-Viper-128,kem-21/lib/libMAMBA-Viper-128.so,kem,optimized,pass,keygen,685,3,321021,3,10592,3
+kem-21,MAMBA-Viper,MAMBA-Viper-192,kem-21/lib/libMAMBA-Viper-192.so,kem,optimized,pass,decaps,1165,3,323029,3,24896,3
+kem-21,MAMBA-Viper,MAMBA-Viper-192,kem-21/lib/libMAMBA-Viper-192.so,kem,optimized,pass,encaps,1165,3,323029,3,22800,3
+kem-21,MAMBA-Viper,MAMBA-Viper-192,kem-21/lib/libMAMBA-Viper-192.so,kem,optimized,pass,keygen,1069,3,322933,3,17824,3
+kem-21,MAMBA-Viper,MAMBA-Viper-256,kem-21/lib/libMAMBA-Viper-256.so,kem,optimized,pass,decaps,1549,3,324845,3,32544,3
+kem-21,MAMBA-Viper,MAMBA-Viper-256,kem-21/lib/libMAMBA-Viper-256.so,kem,optimized,pass,encaps,1549,3,324845,3,32160,3
+kem-21,MAMBA-Viper,MAMBA-Viper-256,kem-21/lib/libMAMBA-Viper-256.so,kem,optimized,pass,keygen,1389,3,324685,3,26096,3
+kem-21,MAMBA-Viper,MAMBA-Viper-384,kem-21/lib/libMAMBA-Viper-384.so,kem,optimized,pass,decaps,2733,3,331005,3,69504,3
+kem-21,MAMBA-Viper,MAMBA-Viper-384,kem-21/lib/libMAMBA-Viper-384.so,kem,optimized,pass,encaps,2733,3,331005,3,69104,3
+kem-21,MAMBA-Viper,MAMBA-Viper-384,kem-21/lib/libMAMBA-Viper-384.so,kem,optimized,pass,keygen,2573,3,330845,3,60212,3
+kem-21,MAMBA-Viper,MAMBA-Viper-512,kem-21/lib/libMAMBA-Viper-512.so,kem,optimized,pass,decaps,3533,3,334893,3,104756,3
+kem-21,MAMBA-Viper,MAMBA-Viper-512,kem-21/lib/libMAMBA-Viper-512.so,kem,optimized,pass,encaps,3533,3,334893,3,104484,3
+kem-21,MAMBA-Viper,MAMBA-Viper-512,kem-21/lib/libMAMBA-Viper-512.so,kem,optimized,pass,keygen,3277,3,334637,3,93108,3
+kem-22,Mithril,Mithril-128,kem-22/lib/libMithril-128.so,kem,optimized,pass,decaps,239,3,320811,3,12592,3
+kem-22,Mithril,Mithril-128,kem-22/lib/libMithril-128.so,kem,optimized,pass,encaps,239,3,320811,3,11940,3
+kem-22,Mithril,Mithril-128,kem-22/lib/libMithril-128.so,kem,optimized,pass,keygen,239,3,320811,3,9280,3
+kem-22,Mithril,Mithril-256,kem-22/lib/libMithril-256.so,kem,optimized,pass,decaps,319,3,323275,3,20416,3
+kem-22,Mithril,Mithril-256,kem-22/lib/libMithril-256.so,kem,optimized,pass,encaps,319,3,323275,3,18560,3
+kem-22,Mithril,Mithril-256,kem-22/lib/libMithril-256.so,kem,optimized,pass,keygen,319,3,323275,3,14436,3
+kem-22,Mithril,Mithril-512,kem-22/lib/libMithril-512.so,kem,optimized,pass,decaps,575,3,328523,3,36512,3
+kem-22,Mithril,Mithril-512,kem-22/lib/libMithril-512.so,kem,optimized,pass,encaps,575,3,328523,3,32416,3
+kem-22,Mithril,Mithril-512,kem-22/lib/libMithril-512.so,kem,optimized,pass,keygen,575,3,328523,3,24100,3
+kem-23,Mito,MITO_1_128,kem-23/lib/libMito-1-128.so,kem,optimized,pass,decaps,11860,3,343275,3,78768,3
+kem-23,Mito,MITO_1_128,kem-23/lib/libMito-1-128.so,kem,optimized,pass,encaps,7884,3,339299,3,68864,3
+kem-23,Mito,MITO_1_128,kem-23/lib/libMito-1-128.so,kem,optimized,pass,keygen,1424,3,332839,3,61568,3
+kem-23,Mito,MITO_1_256,kem-23/lib/libMito-1-256.so,kem,optimized,pass,decaps,25716,3,373293,3,171312,3
+kem-23,Mito,MITO_1_256,kem-23/lib/libMito-1-256.so,kem,optimized,pass,encaps,17112,3,364689,3,149872,3
+kem-23,Mito,MITO_1_256,kem-23/lib/libMito-1-256.so,kem,optimized,pass,keygen,2288,3,349865,3,133360,3
+kem-23,Mito,MITO_1_512,kem-23/lib/libMito-1-512.so,kem,optimized,pass,decaps,80116,3,491105,3,533776,3
+kem-23,Mito,MITO_1_512,kem-23/lib/libMito-1-512.so,kem,optimized,pass,encaps,53328,3,464317,3,467024,3
+kem-23,Mito,MITO_1_512,kem-23/lib/libMito-1-512.so,kem,optimized,pass,keygen,4416,3,415405,3,414304,3
+kem-23,Mito,MITO_1_E_128,kem-23/lib/libMito-1-E-128.so,kem,optimized,pass,decaps,11284,3,342041,3,74928,3
+kem-23,Mito,MITO_1_E_128,kem-23/lib/libMito-1-E-128.so,kem,optimized,pass,encaps,7508,3,338265,3,65504,3
+kem-23,Mito,MITO_1_E_128,kem-23/lib/libMito-1-E-128.so,kem,optimized,pass,keygen,1424,3,332181,3,58592,3
+kem-23,Mito,MITO_1_E_256,kem-23/lib/libMito-1-E-256.so,kem,optimized,pass,decaps,24564,3,370775,3,163440,3
+kem-23,Mito,MITO_1_E_256,kem-23/lib/libMito-1-E-256.so,kem,optimized,pass,encaps,16328,3,362539,3,142960,3
+kem-23,Mito,MITO_1_E_256,kem-23/lib/libMito-1-E-256.so,kem,optimized,pass,keygen,2208,3,348419,3,127232,3
+kem-23,Mito,MITO_1_E_512,kem-23/lib/libMito-1-E-512.so,kem,optimized,pass,decaps,77236,3,484879,3,514576,3
+kem-23,Mito,MITO_1_E_512,kem-23/lib/libMito-1-E-512.so,kem,optimized,pass,encaps,51416,3,459059,3,450224,3
+kem-23,Mito,MITO_1_E_512,kem-23/lib/libMito-1-E-512.so,kem,optimized,pass,keygen,4448,3,412091,3,399424,3
+kem-23,Mito,MITO_2_E_128,kem-23/lib/libMito-2-E-128.so,kem,optimized,pass,decaps,13172,3,347801,3,81568,3
+kem-23,Mito,MITO_2_E_128,kem-23/lib/libMito-2-E-128.so,kem,optimized,pass,encaps,10452,3,345081,3,69728,3
+kem-23,Mito,MITO_2_E_128,kem-23/lib/libMito-2-E-128.so,kem,optimized,pass,keygen,1552,3,336181,3,64992,3
+kem-23,Mito,MITO_2_E_256,kem-23/lib/libMito-2-E-256.so,kem,optimized,pass,decaps,27284,3,380245,3,169088,3
+kem-23,Mito,MITO_2_E_256,kem-23/lib/libMito-2-E-256.so,kem,optimized,pass,encaps,21724,3,374685,3,144560,3
+kem-23,Mito,MITO_2_E_256,kem-23/lib/libMito-2-E-256.so,kem,optimized,pass,keygen,2336,3,355297,3,134176,3
+kem-23,Mito,MITO_2_E_512,kem-23/lib/libMito-2-E-512.so,kem,optimized,pass,decaps,82068,3,506185,3,508640,3
+kem-23,Mito,MITO_2_E_512,kem-23/lib/libMito-2-E-512.so,kem,optimized,pass,encaps,65492,3,489609,3,434800,3
+kem-23,Mito,MITO_2_E_512,kem-23/lib/libMito-2-E-512.so,kem,optimized,pass,keygen,4416,3,428533,3,402544,3
+kem-24,MORNING-Scabbard,scabbard128,kem-24/lib/libscabbard128.so,kem,optimized,pass,decaps,11826,3,331942,3,19472,3
+kem-24,MORNING-Scabbard,scabbard128,kem-24/lib/libscabbard128.so,kem,optimized,pass,encaps,11826,3,331942,3,18720,3
+kem-24,MORNING-Scabbard,scabbard128,kem-24/lib/libscabbard128.so,kem,optimized,pass,keygen,11826,3,331942,3,17952,3
+kem-24,MORNING-Scabbard,scabbard256,kem-24/lib/libscabbard256.so,kem,optimized,pass,decaps,20898,3,344014,3,38640,3
+kem-24,MORNING-Scabbard,scabbard256,kem-24/lib/libscabbard256.so,kem,optimized,pass,encaps,20898,3,344014,3,36992,3
+kem-24,MORNING-Scabbard,scabbard256,kem-24/lib/libscabbard256.so,kem,optimized,pass,keygen,20898,3,344014,3,35920,3
+kem-24,MORNING-Scabbard,scabbard512,kem-24/lib/libscabbard512.so,kem,optimized,pass,decaps,30848,3,358492,3,68818,3
+kem-24,MORNING-Scabbard,scabbard512,kem-24/lib/libscabbard512.so,kem,optimized,pass,encaps,30848,3,358492,3,65746,3
+kem-24,MORNING-Scabbard,scabbard512,kem-24/lib/libscabbard512.so,kem,optimized,pass,keygen,30848,3,358492,3,60370,3
+kem-25,NEV,NEV_1024_1409_ICCS,kem-25/lib/libNEV_1024_1409_ICCS.so,kem,optimized,pass,decaps,543,3,323554,3,18120,3
+kem-25,NEV,NEV_1024_1409_ICCS,kem-25/lib/libNEV_1024_1409_ICCS.so,kem,optimized,pass,encaps,543,3,323554,3,16760,3
+kem-25,NEV,NEV_1024_1409_ICCS,kem-25/lib/libNEV_1024_1409_ICCS.so,kem,optimized,pass,keygen,543,3,323554,3,19544,3
+kem-25,NEV,NEV_1024_3329_ICCS,kem-25/lib/libNEV_1024_3329_ICCS.so,kem,optimized,pass,decaps,1055,3,324834,3,16296,3
+kem-25,NEV,NEV_1024_3329_ICCS,kem-25/lib/libNEV_1024_3329_ICCS.so,kem,optimized,pass,encaps,1055,3,324834,3,14744,3
+kem-25,NEV,NEV_1024_3329_ICCS,kem-25/lib/libNEV_1024_3329_ICCS.so,kem,optimized,pass,keygen,1055,3,324834,3,15168,3
+kem-25,NEV,NEV_1024_769_C_ICCS,kem-25/lib/libNEV_1024_769_C_ICCS.so,kem,optimized,pass,decaps,511,3,322890,3,14960,3
+kem-25,NEV,NEV_1024_769_C_ICCS,kem-25/lib/libNEV_1024_769_C_ICCS.so,kem,optimized,pass,encaps,511,3,322890,3,12864,3
+kem-25,NEV,NEV_1024_769_C_ICCS,kem-25/lib/libNEV_1024_769_C_ICCS.so,kem,optimized,pass,keygen,415,3,322794,3,15264,3
+kem-25,NEV,NEV_1024_769_ICCS,kem-25/lib/libNEV_1024_769_ICCS.so,kem,optimized,pass,decaps,511,3,323061,3,16160,3
+kem-25,NEV,NEV_1024_769_ICCS,kem-25/lib/libNEV_1024_769_ICCS.so,kem,optimized,pass,encaps,511,3,323061,3,14912,3
+kem-25,NEV,NEV_1024_769_ICCS,kem-25/lib/libNEV_1024_769_ICCS.so,kem,optimized,pass,keygen,415,3,322965,3,15264,3
+kem-25,NEV,NEV_2048_1409_ICCS,kem-25/lib/libNEV_2048_1409_ICCS.so,kem,optimized,pass,decaps,991,3,329474,3,37880,3
+kem-25,NEV,NEV_2048_1409_ICCS,kem-25/lib/libNEV_2048_1409_ICCS.so,kem,optimized,pass,encaps,5444,3,333927,3,35160,3
+kem-25,NEV,NEV_2048_1409_ICCS,kem-25/lib/libNEV_2048_1409_ICCS.so,kem,optimized,pass,keygen,5444,3,333927,3,46320,3
+kem-25,NEV,NEV_2048_3329_ICCS,kem-25/lib/libNEV_2048_3329_ICCS.so,kem,optimized,pass,decaps,1503,3,331522,3,36184,3
+kem-25,NEV,NEV_2048_3329_ICCS,kem-25/lib/libNEV_2048_3329_ICCS.so,kem,optimized,pass,encaps,6212,3,336231,3,33080,3
+kem-25,NEV,NEV_2048_3329_ICCS,kem-25/lib/libNEV_2048_3329_ICCS.so,kem,optimized,pass,keygen,6212,3,336231,3,38984,3
+kem-25,NEV,NEV_2048_769_C_ICCS,kem-25/lib/libNEV_2048_769_C_ICCS.so,kem,optimized,pass,decaps,479,3,327697,3,33000,3
+kem-25,NEV,NEV_2048_769_C_ICCS,kem-25/lib/libNEV_2048_769_C_ICCS.so,kem,optimized,pass,encaps,4984,3,332202,3,28808,3
+kem-25,NEV,NEV_2048_769_C_ICCS,kem-25/lib/libNEV_2048_769_C_ICCS.so,kem,optimized,pass,keygen,4984,3,332202,3,38808,3
+kem-25,NEV,NEV_2048_769_ICCS,kem-25/lib/libNEV_2048_769_ICCS.so,kem,optimized,pass,decaps,479,3,328041,3,35400,3
+kem-25,NEV,NEV_2048_769_ICCS,kem-25/lib/libNEV_2048_769_ICCS.so,kem,optimized,pass,encaps,4984,3,332546,3,32904,3
+kem-25,NEV,NEV_2048_769_ICCS,kem-25/lib/libNEV_2048_769_ICCS.so,kem,optimized,pass,keygen,4984,3,332546,3,38808,3
+kem-25,NEV,NEV_512_1409_ICCS,kem-25/lib/libNEV_512_1409_ICCS.so,kem,optimized,pass,decaps,415,3,320689,3,8216,3
+kem-25,NEV,NEV_512_1409_ICCS,kem-25/lib/libNEV_512_1409_ICCS.so,kem,optimized,pass,encaps,415,3,320689,3,7544,3
+kem-25,NEV,NEV_512_1409_ICCS,kem-25/lib/libNEV_512_1409_ICCS.so,kem,optimized,pass,keygen,415,3,320689,3,7744,3
+kem-25,NEV,NEV_512_3329_ICCS,kem-25/lib/libNEV_512_3329_ICCS.so,kem,optimized,pass,decaps,927,3,321585,3,8308,3
+kem-25,NEV,NEV_512_3329_ICCS,kem-25/lib/libNEV_512_3329_ICCS.so,kem,optimized,pass,encaps,927,3,321585,3,7496,3
+kem-25,NEV,NEV_512_3329_ICCS,kem-25/lib/libNEV_512_3329_ICCS.so,kem,optimized,pass,keygen,927,3,321585,3,7384,3
+kem-25,NEV,NEV_512_769_C_ICCS,kem-25/lib/libNEV_512_769_C_ICCS.so,kem,optimized,pass,decaps,271,3,320231,3,6392,3
+kem-25,NEV,NEV_512_769_C_ICCS,kem-25/lib/libNEV_512_769_C_ICCS.so,kem,optimized,pass,encaps,271,3,320231,3,5352,3
+kem-25,NEV,NEV_512_769_C_ICCS,kem-25/lib/libNEV_512_769_C_ICCS.so,kem,optimized,pass,keygen,287,3,320247,3,6248,3
+kem-25,NEV,NEV_512_769_ICCS,kem-25/lib/libNEV_512_769_ICCS.so,kem,optimized,pass,decaps,271,3,320316,3,6984,3
+kem-25,NEV,NEV_512_769_ICCS,kem-25/lib/libNEV_512_769_ICCS.so,kem,optimized,pass,encaps,271,3,320316,3,6376,3
+kem-25,NEV,NEV_512_769_ICCS,kem-25/lib/libNEV_512_769_ICCS.so,kem,optimized,pass,keygen,287,3,320332,3,6248,3
+kem-26,NSS-HQC,HQC-128,kem-26/lib/libHQC-128.so,kem,optimized,pass,decaps,35406,3,365673,3,20640,3
+kem-26,NSS-HQC,HQC-128,kem-26/lib/libHQC-128.so,kem,optimized,pass,encaps,30253,3,360520,3,17520,3
+kem-26,NSS-HQC,HQC-128,kem-26/lib/libHQC-128.so,kem,optimized,pass,keygen,14757,3,345024,3,17760,3
+kem-26,NSS-HQC,HQC-256,kem-26/lib/libHQC-256.so,kem,optimized,pass,decaps,62315,3,402743,3,20656,3
+kem-26,NSS-HQC,HQC-256,kem-26/lib/libHQC-256.so,kem,optimized,pass,encaps,53263,3,393691,3,17552,3
+kem-26,NSS-HQC,HQC-256,kem-26/lib/libHQC-256.so,kem,optimized,pass,keygen,27281,3,367709,3,17792,3
+kem-26,NSS-HQC,HQC-384,kem-26/lib/libHQC-384.so,kem,optimized,pass,decaps,128164,3,495197,3,32128,3
+kem-26,NSS-HQC,HQC-384,kem-26/lib/libHQC-384.so,kem,optimized,pass,encaps,109641,3,476674,3,31632,3
+kem-26,NSS-HQC,HQC-384,kem-26/lib/libHQC-384.so,kem,optimized,pass,keygen,61341,3,428374,3,31840,3
+kem-26,NSS-HQC,HQC-512,kem-26/lib/libHQC-512.so,kem,optimized,pass,decaps,217841,3,621691,3,56000,3
+kem-26,NSS-HQC,HQC-512,kem-26/lib/libHQC-512.so,kem,optimized,pass,encaps,186443,3,590293,3,55424,3
+kem-26,NSS-HQC,HQC-512,kem-26/lib/libHQC-512.so,kem,optimized,pass,keygen,109017,3,512867,3,55664,3
+kem-27,NTRE Key Encapsulation Mechanism,NTRE-128,kem-27/lib/libNTRE-128.so,kem,optimized,pass,decaps,378,3,321955,3,8768,3
+kem-27,NTRE Key Encapsulation Mechanism,NTRE-128,kem-27/lib/libNTRE-128.so,kem,optimized,pass,encaps,378,3,321955,3,7872,3
+kem-27,NTRE Key Encapsulation Mechanism,NTRE-128,kem-27/lib/libNTRE-128.so,kem,optimized,pass,keygen,193,3,321770,3,7296,3
+kem-27,NTRE Key Encapsulation Mechanism,NTRE-256,kem-27/lib/libNTRE-256.so,kem,optimized,pass,decaps,662,3,326127,3,15440,3
+kem-27,NTRE Key Encapsulation Mechanism,NTRE-256,kem-27/lib/libNTRE-256.so,kem,optimized,pass,encaps,662,3,326127,3,13520,3
+kem-27,NTRE Key Encapsulation Mechanism,NTRE-256,kem-27/lib/libNTRE-256.so,kem,optimized,pass,keygen,355,3,325820,3,12480,3
+kem-27,NTRE Key Encapsulation Mechanism,NTRE-512,kem-27/lib/libNTRE-512.so,kem,optimized,pass,decaps,1103,3,332616,3,25712,3
+kem-27,NTRE Key Encapsulation Mechanism,NTRE-512,kem-27/lib/libNTRE-512.so,kem,optimized,pass,encaps,1103,3,332616,3,22304,3
+kem-27,NTRE Key Encapsulation Mechanism,NTRE-512,kem-27/lib/libNTRE-512.so,kem,optimized,pass,keygen,607,3,332120,3,20544,3
+kem-28,OAEP-NTRU,OAEP-NTRU-1296,kem-28/lib/libOAEP-NTRU-1296.so,kem,optimized,pass,decaps,355,3,327802,3,19600,3
+kem-28,OAEP-NTRU,OAEP-NTRU-1296,kem-28/lib/libOAEP-NTRU-1296.so,kem,optimized,pass,encaps,4930,3,332377,3,16048,3
+kem-28,OAEP-NTRU,OAEP-NTRU-1296,kem-28/lib/libOAEP-NTRU-1296.so,kem,optimized,pass,keygen,4930,3,332377,3,17636,3
+kem-28,OAEP-NTRU,OAEP-NTRU-2592,kem-28/lib/libOAEP-NTRU-2592.so,kem,optimized,pass,decaps,679,3,338038,3,37136,3
+kem-28,OAEP-NTRU,OAEP-NTRU-2592,kem-28/lib/libOAEP-NTRU-2592.so,kem,optimized,pass,encaps,9822,3,347181,3,30304,3
+kem-28,OAEP-NTRU,OAEP-NTRU-2592,kem-28/lib/libOAEP-NTRU-2592.so,kem,optimized,pass,keygen,9822,3,347181,3,33348,3
+kem-28,OAEP-NTRU,OAEP-NTRU-648,kem-28/lib/libOAEP-NTRU-648.so,kem,optimized,pass,decaps,193,3,322067,3,10816,3
+kem-28,OAEP-NTRU,OAEP-NTRU-648,kem-28/lib/libOAEP-NTRU-648.so,kem,optimized,pass,encaps,193,3,322067,3,8320,3
+kem-28,OAEP-NTRU,OAEP-NTRU-648,kem-28/lib/libOAEP-NTRU-648.so,kem,optimized,pass,keygen,0,3,321874,3,8720,3
+kem-29,Polar-KEM,PolarKEM-128,kem-29/lib/libPolarKEM-128.so,kem,optimized,pass,decaps,4127,3,325532,3,11728,3
+kem-29,Polar-KEM,PolarKEM-128,kem-29/lib/libPolarKEM-128.so,kem,optimized,pass,encaps,4127,3,325532,3,10816,3
+kem-29,Polar-KEM,PolarKEM-128,kem-29/lib/libPolarKEM-128.so,kem,optimized,pass,keygen,1007,3,322412,3,2208,3
+kem-29,Polar-KEM,PolarKEM-256,kem-29/lib/libPolarKEM-256.so,kem,optimized,pass,decaps,4127,3,329148,3,16416,3
+kem-29,Polar-KEM,PolarKEM-256,kem-29/lib/libPolarKEM-256.so,kem,optimized,pass,encaps,4127,3,329148,3,14904,3
+kem-29,Polar-KEM,PolarKEM-256,kem-29/lib/libPolarKEM-256.so,kem,optimized,pass,keygen,2031,3,327052,3,2208,3
+kem-29,Polar-KEM,PolarKEM-512,kem-29/lib/libPolarKEM-512.so,kem,optimized,pass,decaps,4127,3,336380,3,25592,3
+kem-29,Polar-KEM,PolarKEM-512,kem-29/lib/libPolarKEM-512.so,kem,optimized,pass,encaps,4127,3,336380,3,23700,3
+kem-29,Polar-KEM,PolarKEM-512,kem-29/lib/libPolarKEM-512.so,kem,optimized,pass,keygen,4079,3,336332,3,2532,3
+kem-30,PolarLAC,POLARLAC-128,kem-30/lib/libPOLARLAC-128.so,kem,optimized,pass,decaps,287,3,320592,3,14484,3
+kem-30,PolarLAC,POLARLAC-128,kem-30/lib/libPOLARLAC-128.so,kem,optimized,pass,encaps,287,3,320592,3,14032,3
+kem-30,PolarLAC,POLARLAC-128,kem-30/lib/libPOLARLAC-128.so,kem,optimized,pass,keygen,287,3,320592,3,12272,3
+kem-30,PolarLAC,POLARLAC-256,kem-30/lib/libPOLARLAC-256.so,kem,optimized,pass,decaps,543,3,323620,3,25568,3
+kem-30,PolarLAC,POLARLAC-256,kem-30/lib/libPOLARLAC-256.so,kem,optimized,pass,encaps,543,3,323620,3,24656,3
+kem-30,PolarLAC,POLARLAC-256,kem-30/lib/libPOLARLAC-256.so,kem,optimized,pass,keygen,543,3,323620,3,21056,3
+kem-30,PolarLAC,POLARLAC-512,kem-30/lib/libPOLARLAC-512.so,kem,optimized,pass,decaps,1055,3,329668,3,50224,3
+kem-30,PolarLAC,POLARLAC-512,kem-30/lib/libPOLARLAC-512.so,kem,optimized,pass,encaps,1055,3,329668,3,45336,3
+kem-30,PolarLAC,POLARLAC-512,kem-30/lib/libPOLARLAC-512.so,kem,optimized,pass,keygen,1055,3,329668,3,38072,3
+kem-30,PolarLAC,POLARLAC-512-Star,kem-30/lib/libPOLARLAC-512-Star.so,kem,optimized,pass,decaps,1399,3,331239,3,51296,3
+kem-30,PolarLAC,POLARLAC-512-Star,kem-30/lib/libPOLARLAC-512-Star.so,kem,optimized,pass,encaps,1399,3,331239,3,51092,3
+kem-30,PolarLAC,POLARLAC-512-Star,kem-30/lib/libPOLARLAC-512-Star.so,kem,optimized,pass,keygen,1399,3,331239,3,38896,3
+kem-30,PolarLAC,POLARLAC-Light,kem-30/lib/libPOLARLAC-Light.so,kem,optimized,pass,decaps,287,3,320562,3,13632,3
+kem-30,PolarLAC,POLARLAC-Light,kem-30/lib/libPOLARLAC-Light.so,kem,optimized,pass,encaps,287,3,320562,3,13488,3
+kem-30,PolarLAC,POLARLAC-Light,kem-30/lib/libPOLARLAC-Light.so,kem,optimized,pass,keygen,287,3,320562,3,11728,3
+kem-31,QIMEN-PIKE,NGCC-1,kem-31/lib/libNGCC-1.so,kem,optimized,pass,decaps,737280,3,2529422,3,453856,3
+kem-31,QIMEN-PIKE,NGCC-1,kem-31/lib/libNGCC-1.so,kem,optimized,pass,encaps,792,3,1792934,3,156624,3
+kem-31,QIMEN-PIKE,NGCC-1,kem-31/lib/libNGCC-1.so,kem,optimized,pass,keygen,1475360,3,1794414,3,464880,3
+kem-31,QIMEN-PIKE,NGCC-2,kem-31/lib/libNGCC-2.so,kem,optimized,pass,decaps,1931768,3,6112911,3,1145472,3
+kem-31,QIMEN-PIKE,NGCC-2,kem-31/lib/libNGCC-2.so,kem,optimized,pass,encaps,1184,3,4182327,3,256128,3
+kem-31,QIMEN-PIKE,NGCC-2,kem-31/lib/libNGCC-2.so,kem,optimized,pass,keygen,3864600,3,4184399,3,1161888,3
+kem-31,QIMEN-PIKE,NGCC-3,kem-31/lib/libNGCC-3.so,kem,optimized,pass,decaps,7667376,3,23319800,3,4409432,3
+kem-31,QIMEN-PIKE,NGCC-3,kem-31/lib/libNGCC-3.so,kem,optimized,pass,encaps,2376,3,15654800,3,515824,3
+kem-31,QIMEN-PIKE,NGCC-3,kem-31/lib/libNGCC-3.so,kem,optimized,pass,keygen,15336424,3,15658520,3,4441816,3
+kem-32,Quasi-Cyclic Twisted McEliece Key Encapsulation Mechanism,QCTM128,kem-32/lib/libQCTM128.so,kem,optimized,pass,decaps,16398851,3,19174839,3,3232,3
+kem-32,Quasi-Cyclic Twisted McEliece Key Encapsulation Mechanism,QCTM128,kem-32/lib/libQCTM128.so,kem,optimized,pass,encaps,22121,3,2798109,3,1536,3
+kem-32,Quasi-Cyclic Twisted McEliece Key Encapsulation Mechanism,QCTM128,kem-32/lib/libQCTM128.so,kem,optimized,pass,keygen,143296123,3,143974887,3,4368,3
+kem-33,QUBE,qube_128,kem-33/lib/libqube-128.so,kem,optimized,pass,decaps,8240,3,335708,3,31552,3
+kem-33,QUBE,qube_128,kem-33/lib/libqube-128.so,kem,optimized,pass,encaps,8240,3,335708,3,25252,3
+kem-33,QUBE,qube_128,kem-33/lib/libqube-128.so,kem,optimized,pass,keygen,8240,3,335708,3,17576,3
+kem-33,QUBE,qube_192,kem-33/lib/libqube-192.so,kem,optimized,pass,decaps,16440,3,353155,3,58208,3
+kem-33,QUBE,qube_192,kem-33/lib/libqube-192.so,kem,optimized,pass,encaps,16440,3,353155,3,45732,3
+kem-33,QUBE,qube_192,kem-33/lib/libqube-192.so,kem,optimized,pass,keygen,16440,3,353155,3,32260,3
+kem-33,QUBE,qube_256,kem-33/lib/libqube-256.so,kem,optimized,pass,decaps,32832,3,381804,3,93280,3
+kem-33,QUBE,qube_256,kem-33/lib/libqube-256.so,kem,optimized,pass,encaps,32832,3,381804,3,72368,3
+kem-33,QUBE,qube_256,kem-33/lib/libqube-256.so,kem,optimized,pass,keygen,32832,3,381804,3,50916,3
+kem-33,QUBE,qube_384,kem-33/lib/libqube-384.so,kem,optimized,pass,decaps,82987,3,462817,3,181952,3
+kem-33,QUBE,qube_384,kem-33/lib/libqube-384.so,kem,optimized,pass,encaps,65616,3,445446,3,140576,3
+kem-33,QUBE,qube_384,kem-33/lib/libqube-384.so,kem,optimized,pass,keygen,65616,3,445446,3,97972,3
+kem-33,QUBE,qube_512,kem-33/lib/libqube-512.so,kem,optimized,pass,decaps,135967,3,555654,3,295648,3
+kem-33,QUBE,qube_512,kem-33/lib/libqube-512.so,kem,optimized,pass,encaps,131168,3,550855,3,227824,3
+kem-33,QUBE,qube_512,kem-33/lib/libqube-512.so,kem,optimized,pass,keygen,131168,3,550855,3,158400,3
+kem-34,Rudraksh2,lwekem128,kem-34/lib/liblwekem128.so,kem,optimized,pass,decaps,799,3,321929,3,21088,3
+kem-34,Rudraksh2,lwekem128,kem-34/lib/liblwekem128.so,kem,optimized,pass,encaps,799,3,321929,3,19248,3
+kem-34,Rudraksh2,lwekem128,kem-34/lib/liblwekem128.so,kem,optimized,pass,keygen,799,3,321929,3,17892,3
+kem-34,Rudraksh2,lwekem256,kem-34/lib/liblwekem256.so,kem,optimized,pass,decaps,1567,3,326201,3,39744,3
+kem-34,Rudraksh2,lwekem256,kem-34/lib/liblwekem256.so,kem,optimized,pass,encaps,1567,3,326201,3,36256,3
+kem-34,Rudraksh2,lwekem256,kem-34/lib/liblwekem256.so,kem,optimized,pass,keygen,1567,3,326201,3,33300,3
+kem-34,Rudraksh2,lwekem512,kem-34/lib/liblwekem512.so,kem,optimized,pass,decaps,3359,3,334809,3,67296,3
+kem-34,Rudraksh2,lwekem512,kem-34/lib/liblwekem512.so,kem,optimized,pass,encaps,3359,3,334809,3,60144,3
+kem-34,Rudraksh2,lwekem512,kem-34/lib/liblwekem512.so,kem,optimized,pass,keygen,3359,3,334809,3,54484,3
+kem-35,Scloud+,Scloudplus-128-AES-packed10,kem-35/lib/libScloudplus-128-AES-packed10.so,kem,optimized,pass,decaps,0,3,337276,3,42792,3
+kem-35,Scloud+,Scloudplus-128-AES-packed10,kem-35/lib/libScloudplus-128-AES-packed10.so,kem,optimized,pass,encaps,0,3,337276,3,42792,3
+kem-35,Scloud+,Scloudplus-128-AES-packed10,kem-35/lib/libScloudplus-128-AES-packed10.so,kem,optimized,pass,keygen,0,3,337276,3,89696,3
+kem-35,Scloud+,Scloudplus-128-SHAKE-packed10,kem-35/lib/libScloudplus-128-SHAKE-packed10.so,kem,optimized,pass,decaps,0,3,337278,3,43568,3
+kem-35,Scloud+,Scloudplus-128-SHAKE-packed10,kem-35/lib/libScloudplus-128-SHAKE-packed10.so,kem,optimized,pass,encaps,0,3,337278,3,43568,3
+kem-35,Scloud+,Scloudplus-128-SHAKE-packed10,kem-35/lib/libScloudplus-128-SHAKE-packed10.so,kem,optimized,pass,keygen,0,3,337278,3,96528,3
+kem-35,Scloud+,Scloudplus-128-SM3-packed10,kem-35/lib/libScloudplus-128-SM3-packed10.so,kem,optimized,pass,decaps,6225,3,343501,3,50624,3
+kem-35,Scloud+,Scloudplus-128-SM3-packed10,kem-35/lib/libScloudplus-128-SM3-packed10.so,kem,optimized,pass,encaps,18359,3,355635,3,50624,3
+kem-35,Scloud+,Scloudplus-128-SM3-packed10,kem-35/lib/libScloudplus-128-SM3-packed10.so,kem,optimized,pass,keygen,18359,3,355635,3,97376,3
+kem-35,Scloud+,Scloudplus-192-AES-packed10,kem-35/lib/libScloudplus-192-AES-packed10.so,kem,optimized,pass,decaps,0,3,355569,3,80736,3
+kem-35,Scloud+,Scloudplus-192-AES-packed10,kem-35/lib/libScloudplus-192-AES-packed10.so,kem,optimized,pass,encaps,0,3,355569,3,80736,3
+kem-35,Scloud+,Scloudplus-192-AES-packed10,kem-35/lib/libScloudplus-192-AES-packed10.so,kem,optimized,pass,keygen,0,3,355569,3,145328,3
+kem-35,Scloud+,Scloudplus-192-SHAKE-packed10,kem-35/lib/libScloudplus-192-SHAKE-packed10.so,kem,optimized,pass,decaps,0,3,355571,3,80736,3
+kem-35,Scloud+,Scloudplus-192-SHAKE-packed10,kem-35/lib/libScloudplus-192-SHAKE-packed10.so,kem,optimized,pass,encaps,0,3,355571,3,80736,3
+kem-35,Scloud+,Scloudplus-192-SHAKE-packed10,kem-35/lib/libScloudplus-192-SHAKE-packed10.so,kem,optimized,pass,keygen,0,3,355571,3,154336,3
+kem-35,Scloud+,Scloudplus-192-SM3-packed10,kem-35/lib/libScloudplus-192-SM3-packed10.so,kem,optimized,pass,decaps,12710,3,368279,3,86256,3
+kem-35,Scloud+,Scloudplus-192-SM3-packed10,kem-35/lib/libScloudplus-192-SM3-packed10.so,kem,optimized,pass,encaps,34439,3,390008,3,86256,3
+kem-35,Scloud+,Scloudplus-192-SM3-packed10,kem-35/lib/libScloudplus-192-SM3-packed10.so,kem,optimized,pass,keygen,34439,3,390008,3,155552,3
+kem-35,Scloud+,Scloudplus-256-AES-packed10,kem-35/lib/libScloudplus-256-AES-packed10.so,kem,optimized,pass,decaps,0,3,371513,3,114176,3
+kem-35,Scloud+,Scloudplus-256-AES-packed10,kem-35/lib/libScloudplus-256-AES-packed10.so,kem,optimized,pass,encaps,0,3,371513,3,114176,3
+kem-35,Scloud+,Scloudplus-256-AES-packed10,kem-35/lib/libScloudplus-256-AES-packed10.so,kem,optimized,pass,keygen,0,3,371513,3,205888,3
+kem-35,Scloud+,Scloudplus-256-SHAKE-packed10,kem-35/lib/libScloudplus-256-SHAKE-packed10.so,kem,optimized,pass,decaps,0,3,371515,3,114176,3
+kem-35,Scloud+,Scloudplus-256-SHAKE-packed10,kem-35/lib/libScloudplus-256-SHAKE-packed10.so,kem,optimized,pass,encaps,0,3,371515,3,114176,3
+kem-35,Scloud+,Scloudplus-256-SHAKE-packed10,kem-35/lib/libScloudplus-256-SHAKE-packed10.so,kem,optimized,pass,keygen,0,3,371515,3,218480,3
+kem-35,Scloud+,Scloudplus-256-SM3-packed10,kem-35/lib/libScloudplus-256-SM3-packed10.so,kem,optimized,pass,decaps,17990,3,389503,3,121264,3
+kem-35,Scloud+,Scloudplus-256-SM3-packed10,kem-35/lib/libScloudplus-256-SM3-packed10.so,kem,optimized,pass,encaps,48959,3,420472,3,121264,3
+kem-35,Scloud+,Scloudplus-256-SM3-packed10,kem-35/lib/libScloudplus-256-SM3-packed10.so,kem,optimized,pass,keygen,48959,3,420472,3,219696,3
+kem-35,Scloud+,Scloudplus-384-AES-packed10,kem-35/lib/libScloudplus-384-AES-packed10.so,kem,optimized,pass,decaps,0,3,424684,3,195536,3
+kem-35,Scloud+,Scloudplus-384-AES-packed10,kem-35/lib/libScloudplus-384-AES-packed10.so,kem,optimized,pass,encaps,0,3,424684,3,195536,3
+kem-35,Scloud+,Scloudplus-384-AES-packed10,kem-35/lib/libScloudplus-384-AES-packed10.so,kem,optimized,pass,keygen,0,3,424684,3,321920,3
+kem-35,Scloud+,Scloudplus-384-SHAKE-packed10,kem-35/lib/libScloudplus-384-SHAKE-packed10.so,kem,optimized,pass,decaps,0,3,424686,3,195536,3
+kem-35,Scloud+,Scloudplus-384-SHAKE-packed10,kem-35/lib/libScloudplus-384-SHAKE-packed10.so,kem,optimized,pass,encaps,0,3,424686,3,195536,3
+kem-35,Scloud+,Scloudplus-384-SHAKE-packed10,kem-35/lib/libScloudplus-384-SHAKE-packed10.so,kem,optimized,pass,keygen,0,3,424686,3,339232,3
+kem-35,Scloud+,Scloudplus-384-SM3-packed10,kem-35/lib/libScloudplus-384-SM3-packed10.so,kem,optimized,pass,decaps,33697,3,458381,3,204336,3
+kem-35,Scloud+,Scloudplus-384-SM3-packed10,kem-35/lib/libScloudplus-384-SM3-packed10.so,kem,optimized,pass,encaps,99959,3,524643,3,204336,3
+kem-35,Scloud+,Scloudplus-384-SM3-packed10,kem-35/lib/libScloudplus-384-SM3-packed10.so,kem,optimized,pass,keygen,99959,3,524643,3,340336,3
+kem-35,Scloud+,Scloudplus-512-AES-packed10,kem-35/lib/libScloudplus-512-AES-packed10.so,kem,optimized,pass,decaps,0,3,471884,3,281120,3
+kem-35,Scloud+,Scloudplus-512-AES-packed10,kem-35/lib/libScloudplus-512-AES-packed10.so,kem,optimized,pass,encaps,0,3,471884,3,281120,3
+kem-35,Scloud+,Scloudplus-512-AES-packed10,kem-35/lib/libScloudplus-512-AES-packed10.so,kem,optimized,pass,keygen,0,3,471884,3,463376,3
+kem-35,Scloud+,Scloudplus-512-SHAKE-packed10,kem-35/lib/libScloudplus-512-SHAKE-packed10.so,kem,optimized,pass,decaps,0,3,471886,3,281120,3
+kem-35,Scloud+,Scloudplus-512-SHAKE-packed10,kem-35/lib/libScloudplus-512-SHAKE-packed10.so,kem,optimized,pass,encaps,0,3,471886,3,281120,3
+kem-35,Scloud+,Scloudplus-512-SHAKE-packed10,kem-35/lib/libScloudplus-512-SHAKE-packed10.so,kem,optimized,pass,keygen,0,3,471886,3,488128,3
+kem-35,Scloud+,Scloudplus-512-SM3-packed10,kem-35/lib/libScloudplus-512-SM3-packed10.so,kem,optimized,pass,decaps,48449,3,520333,3,292768,3
+kem-35,Scloud+,Scloudplus-512-SM3-packed10,kem-35/lib/libScloudplus-512-SM3-packed10.so,kem,optimized,pass,encaps,144119,3,616003,3,292768,3
+kem-35,Scloud+,Scloudplus-512-SM3-packed10,kem-35/lib/libScloudplus-512-SM3-packed10.so,kem,optimized,pass,keygen,144119,3,616003,3,488960,3
+kem-36,TRIKE,TRIKE-2,kem-36/lib/libTRIKE-2.so,kem,optimized,pass,decaps,64184,3,394012,3,4176,3
+kem-36,TRIKE,TRIKE-2,kem-36/lib/libTRIKE-2.so,kem,optimized,pass,encaps,58232,3,388060,3,3728,3
+kem-36,TRIKE,TRIKE-2,kem-36/lib/libTRIKE-2.so,kem,optimized,pass,keygen,52416,3,382244,3,3168,3
+kem-36,TRIKE,TRIKE-5,kem-36/lib/libTRIKE-5.so,kem,optimized,pass,decaps,214472,3,557612,3,31440,3
+kem-36,TRIKE,TRIKE-5,kem-36/lib/libTRIKE-5.so,kem,optimized,pass,encaps,161032,3,504172,3,21248,3
+kem-36,TRIKE,TRIKE-5,kem-36/lib/libTRIKE-5.so,kem,optimized,pass,keygen,156608,3,499748,3,20560,3
+kem-36,TRIKE,TRIKE-7,kem-36/lib/libTRIKE-7.so,kem,optimized,pass,decaps,297218,3,663381,3,55744,3
+kem-36,TRIKE,TRIKE-7,kem-36/lib/libTRIKE-7.so,kem,optimized,pass,encaps,232450,3,598613,3,37360,3
+kem-36,TRIKE,TRIKE-7,kem-36/lib/libTRIKE-7.so,kem,optimized,pass,keygen,209136,3,575299,3,36400,3
+kem-36,TRIKE,TRIKE-9,kem-36/lib/libTRIKE-9.so,kem,optimized,pass,decaps,530178,3,926725,3,87344,3
+kem-36,TRIKE,TRIKE-9,kem-36/lib/libTRIKE-9.so,kem,optimized,pass,encaps,409474,3,806021,3,58272,3
+kem-36,TRIKE,TRIKE-9,kem-36/lib/libTRIKE-9.so,kem,optimized,pass,keygen,377552,3,774099,3,57104,3
+kem-37,TriQ-KEM,TriQ-KEM-128,kem-37/lib/libTriQ-KEM-128.so,kem,optimized,pass,decaps,20912,3,346719,3,32368,3
+kem-37,TriQ-KEM,TriQ-KEM-128,kem-37/lib/libTriQ-KEM-128.so,kem,optimized,pass,encaps,20912,3,346719,3,26628,3
+kem-37,TriQ-KEM,TriQ-KEM-128,kem-37/lib/libTriQ-KEM-128.so,kem,optimized,pass,keygen,20912,3,346719,3,21048,3
+kem-37,TriQ-KEM,TriQ-KEM-256,kem-37/lib/libTriQ-KEM-256.so,kem,optimized,pass,decaps,63472,3,406293,3,87856,3
+kem-37,TriQ-KEM,TriQ-KEM-256,kem-37/lib/libTriQ-KEM-256.so,kem,optimized,pass,encaps,63472,3,406293,3,69268,3
+kem-37,TriQ-KEM,TriQ-KEM-256,kem-37/lib/libTriQ-KEM-256.so,kem,optimized,pass,keygen,63472,3,406293,3,51476,3
+kem-37,TriQ-KEM,TriQ-KEM-384,kem-37/lib/libTriQ-KEM-384.so,kem,optimized,pass,decaps,122592,3,489210,3,164848,3
+kem-37,TriQ-KEM,TriQ-KEM-384,kem-37/lib/libTriQ-KEM-384.so,kem,optimized,pass,encaps,122592,3,489210,3,128144,3
+kem-37,TriQ-KEM,TriQ-KEM-384,kem-37/lib/libTriQ-KEM-384.so,kem,optimized,pass,keygen,122592,3,489210,3,92948,3
+kem-37,TriQ-KEM,TriQ-KEM-512,kem-37/lib/libTriQ-KEM-512.so,kem,optimized,pass,decaps,197552,3,594261,3,262448,3
+kem-37,TriQ-KEM,TriQ-KEM-512,kem-37/lib/libTriQ-KEM-512.so,kem,optimized,pass,encaps,197552,3,594261,3,203200,3
+kem-37,TriQ-KEM,TriQ-KEM-512,kem-37/lib/libTriQ-KEM-512.so,kem,optimized,pass,keygen,197552,3,594261,3,145556,3
+kem-38,UVW Key Encapsulation Mechanism,UVW_KEM_128,kem-38/lib/libUVW-KEM-128.so,kem,optimized,pass,decaps,4618796,3,5145536,3,791776,3
+kem-38,UVW Key Encapsulation Mechanism,UVW_KEM_128,kem-38/lib/libUVW-KEM-128.so,kem,optimized,pass,encaps,371584,3,898324,3,10048,3
+kem-38,UVW Key Encapsulation Mechanism,UVW_KEM_128,kem-38/lib/libUVW-KEM-128.so,kem,optimized,pass,keygen,2777056,3,3303796,3,6048,3
+kem-38,UVW Key Encapsulation Mechanism,UVW_KEM_256,kem-38/lib/libUVW-KEM-256.so,kem,optimized,pass,decaps,24586978,3,25818517,3,1711280,3
+kem-38,UVW Key Encapsulation Mechanism,UVW_KEM_256,kem-38/lib/libUVW-KEM-256.so,kem,optimized,pass,encaps,1462112,3,2693651,3,15696,3
+kem-38,UVW Key Encapsulation Mechanism,UVW_KEM_256,kem-38/lib/libUVW-KEM-256.so,kem,optimized,pass,keygen,10946688,3,12178227,3,6080,3
+kem-38,UVW Key Encapsulation Mechanism,UVW_KEM_512,kem-38/lib/libUVW-KEM-512.so,kem,optimized,pass,decaps,93623858,3,97948255,3,587796,3
+kem-38,UVW Key Encapsulation Mechanism,UVW_KEM_512,kem-38/lib/libUVW-KEM-512.so,kem,optimized,pass,encaps,5827824,3,10152221,3,34896,3
+kem-38,UVW Key Encapsulation Mechanism,UVW_KEM_512,kem-38/lib/libUVW-KEM-512.so,kem,optimized,pass,keygen,43670325,3,47994722,3,9552,3
+kem-39,Weaver,WeaverKEM-128,kem-39/lib/libWeaverKEM-128.so,kem,optimized,pass,decaps,367,3,321277,3,22608,3
+kem-39,Weaver,WeaverKEM-128,kem-39/lib/libWeaverKEM-128.so,kem,optimized,pass,encaps,367,3,321277,3,21856,3
+kem-39,Weaver,WeaverKEM-128,kem-39/lib/libWeaverKEM-128.so,kem,optimized,pass,keygen,367,3,321277,3,20276,3
+kem-39,Weaver,WeaverKEM-256,kem-39/lib/libWeaverKEM-256.so,kem,optimized,pass,decaps,535,3,324053,3,28176,3
+kem-39,Weaver,WeaverKEM-256,kem-39/lib/libWeaverKEM-256.so,kem,optimized,pass,encaps,2692,3,326210,3,26720,3
+kem-39,Weaver,WeaverKEM-256,kem-39/lib/libWeaverKEM-256.so,kem,optimized,pass,keygen,2692,3,326210,3,23780,3
+kem-39,Weaver,WeaverKEM-512,kem-39/lib/libWeaverKEM-512.so,kem,optimized,pass,decaps,1183,3,331517,3,46112,3
+kem-39,Weaver,WeaverKEM-512,kem-39/lib/libWeaverKEM-512.so,kem,optimized,pass,encaps,5860,3,336194,3,42848,3
+kem-39,Weaver,WeaverKEM-512,kem-39/lib/libWeaverKEM-512.so,kem,optimized,pass,keygen,5860,3,336194,3,36724,3
+kem-40,YuanYang.KEM,YuanYang-KEM,kem-40/lib/libyuanyang-512.so,kem,optimized,pass,decaps,1414,3,321907,3,22304,3
+kem-40,YuanYang.KEM,YuanYang-KEM,kem-40/lib/libyuanyang-512.so,kem,optimized,pass,encaps,1540,3,322033,3,12016,3
+kem-40,YuanYang.KEM,YuanYang-KEM,kem-40/lib/libyuanyang-512.so,kem,optimized,pass,keygen,2552,3,323045,3,9696,3
+kem-40,YuanYang.KEM,YuanYang-KEM,kem-40/lib/libyuanyang-2048.so,kem,optimized,pass,decaps,5958,3,336356,3,70816,3
+kem-40,YuanYang.KEM,YuanYang-KEM,kem-40/lib/libyuanyang-2048.so,kem,optimized,pass,encaps,6724,3,337122,3,33632,3
+kem-40,YuanYang.KEM,YuanYang-KEM,kem-40/lib/libyuanyang-2048.so,kem,optimized,pass,keygen,9848,3,340246,3,34304,3
+kem-40,YuanYang.KEM,YuanYang-KEM,kem-40/lib/libyuanyang-1024.so,kem,optimized,pass,decaps,2822,3,326500,3,38432,3
+kem-40,YuanYang.KEM,YuanYang-KEM,kem-40/lib/libyuanyang-1024.so,kem,optimized,pass,encaps,3204,3,326882,3,19200,3
+kem-40,YuanYang.KEM,YuanYang-KEM,kem-40/lib/libyuanyang-1024.so,kem,optimized,pass,keygen,4712,3,328390,3,17888,3
+kem-41,ZEN,ZEN_128,kem-41/lib/libZEN_128.so,kem,optimized,pass,decaps,479,3,320469,3,9040,3
+kem-41,ZEN,ZEN_128,kem-41/lib/libZEN_128.so,kem,optimized,pass,encaps,479,3,320469,3,8000,3
+kem-41,ZEN,ZEN_128,kem-41/lib/libZEN_128.so,kem,optimized,pass,keygen,351,3,320341,3,9056,3
+kem-41,ZEN,ZEN_256,kem-41/lib/libZEN_256.so,kem,optimized,pass,decaps,287,3,322737,3,11248,3
+kem-41,ZEN,ZEN_256,kem-41/lib/libZEN_256.so,kem,optimized,pass,encaps,287,3,322737,3,8912,3
+kem-41,ZEN,ZEN_256,kem-41/lib/libZEN_256.so,kem,optimized,pass,keygen,543,3,322993,3,11808,3
+kem-41,ZEN,ZEN_512,kem-41/lib/libZEN_512.so,kem,optimized,pass,decaps,799,3,328171,3,21632,3
+kem-41,ZEN,ZEN_512,kem-41/lib/libZEN_512.so,kem,optimized,pass,encaps,4984,3,332356,3,15600,3
+kem-41,ZEN,ZEN_512,kem-41/lib/libZEN_512.so,kem,optimized,pass,keygen,4984,3,332356,3,22604,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-128,kex-01/lib/libADKEX-128.so,kex,optimized,pass,derive_a,95,3,333274,3,16736,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-128,kex-01/lib/libADKEX-128.so,kex,optimized,pass,derive_b,0,3,333179,3,640,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-128,kex-01/lib/libADKEX-128.so,kex,optimized,pass,init_a,0,3,333179,3,128,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-128,kex-01/lib/libADKEX-128.so,kex,optimized,pass,init_b,95,3,333274,3,10176,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-128,kex-01/lib/libADKEX-128.so,kex,optimized,pass,pass_1,95,3,333274,3,12640,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-128,kex-01/lib/libADKEX-128.so,kex,optimized,pass,pass_2,95,3,333274,3,16768,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-256,kex-01/lib/libADKEX-256.so,kex,optimized,pass,derive_a,95,3,348090,3,30640,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-256,kex-01/lib/libADKEX-256.so,kex,optimized,pass,derive_b,0,3,347995,3,640,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-256,kex-01/lib/libADKEX-256.so,kex,optimized,pass,init_a,0,3,347995,3,128,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-256,kex-01/lib/libADKEX-256.so,kex,optimized,pass,init_b,95,3,348090,3,19200,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-256,kex-01/lib/libADKEX-256.so,kex,optimized,pass,pass_1,95,3,348090,3,22608,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-256,kex-01/lib/libADKEX-256.so,kex,optimized,pass,pass_2,95,3,348090,3,30672,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-512,kex-01/lib/libADKEX-512.so,kex,optimized,pass,derive_a,324,3,381151,3,58032,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-512,kex-01/lib/libADKEX-512.so,kex,optimized,pass,derive_b,95,3,380922,3,4560,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-512,kex-01/lib/libADKEX-512.so,kex,optimized,pass,init_a,0,3,380827,3,128,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-512,kex-01/lib/libADKEX-512.so,kex,optimized,pass,init_b,159,3,380986,3,34768,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-512,kex-01/lib/libADKEX-512.so,kex,optimized,pass,pass_1,196,3,381023,3,41648,3
+kex-01,ADKEX (Authenticated Ding Key Exchange),ADKEX-512,kex-01/lib/libADKEX-512.so,kex,optimized,pass,pass_2,324,3,381151,3,58000,3
+kex-02,AFS-KEX,AFS_KEX_C128,kex-02/lib/libAFS_KEX_C128.so,kex,optimized,pass,derive_a,0,3,335266,3,128,3
+kex-02,AFS-KEX,AFS_KEX_C128,kex-02/lib/libAFS_KEX_C128.so,kex,optimized,pass,derive_b,0,3,335266,3,128,3
+kex-02,AFS-KEX,AFS_KEX_C128,kex-02/lib/libAFS_KEX_C128.so,kex,optimized,pass,init_a,535,3,335801,3,20920,3
+kex-02,AFS-KEX,AFS_KEX_C128,kex-02/lib/libAFS_KEX_C128.so,kex,optimized,pass,init_b,535,3,335801,3,21428,3
+kex-02,AFS-KEX,AFS_KEX_C128,kex-02/lib/libAFS_KEX_C128.so,kex,optimized,pass,pass_1,535,3,335801,3,11296,3
+kex-02,AFS-KEX,AFS_KEX_C128,kex-02/lib/libAFS_KEX_C128.so,kex,optimized,pass,pass_2,535,3,335801,3,12128,3
+kex-02,AFS-KEX,AFS_KEX_C128,kex-02/lib/libAFS_KEX_C128.so,kex,optimized,pass,pass_3,535,3,335801,3,17552,3
+kex-02,AFS-KEX,AFS_KEX_C128,kex-02/lib/libAFS_KEX_C128.so,kex,optimized,pass,pass_4,535,3,335801,3,13984,3
+kex-02,AFS-KEX,AFS_KEX_C256,kex-02/lib/libAFS_KEX_C256.so,kex,optimized,pass,derive_a,0,3,351778,3,128,3
+kex-02,AFS-KEX,AFS_KEX_C256,kex-02/lib/libAFS_KEX_C256.so,kex,optimized,pass,derive_b,0,3,351778,3,128,3
+kex-02,AFS-KEX,AFS_KEX_C256,kex-02/lib/libAFS_KEX_C256.so,kex,optimized,pass,init_a,535,3,352313,3,43156,3
+kex-02,AFS-KEX,AFS_KEX_C256,kex-02/lib/libAFS_KEX_C256.so,kex,optimized,pass,init_b,535,3,352313,3,42848,3
+kex-02,AFS-KEX,AFS_KEX_C256,kex-02/lib/libAFS_KEX_C256.so,kex,optimized,pass,pass_1,535,3,352313,3,21632,3
+kex-02,AFS-KEX,AFS_KEX_C256,kex-02/lib/libAFS_KEX_C256.so,kex,optimized,pass,pass_2,535,3,352313,3,23200,3
+kex-02,AFS-KEX,AFS_KEX_C256,kex-02/lib/libAFS_KEX_C256.so,kex,optimized,pass,pass_3,535,3,352313,3,34016,3
+kex-02,AFS-KEX,AFS_KEX_C256,kex-02/lib/libAFS_KEX_C256.so,kex,optimized,pass,pass_4,535,3,352313,3,28640,3
+kex-02,AFS-KEX,AFS_KEX_C512,kex-02/lib/libAFS_KEX_C512.so,kex,optimized,pass,derive_a,0,3,386402,3,128,3
+kex-02,AFS-KEX,AFS_KEX_C512,kex-02/lib/libAFS_KEX_C512.so,kex,optimized,pass,derive_b,0,3,386402,3,128,3
+kex-02,AFS-KEX,AFS_KEX_C512,kex-02/lib/libAFS_KEX_C512.so,kex,optimized,pass,init_a,1039,3,387441,3,83556,3
+kex-02,AFS-KEX,AFS_KEX_C512,kex-02/lib/libAFS_KEX_C512.so,kex,optimized,pass,init_b,1039,3,387441,3,83248,3
+kex-02,AFS-KEX,AFS_KEX_C512,kex-02/lib/libAFS_KEX_C512.so,kex,optimized,pass,pass_1,1039,3,387441,3,40800,3
+kex-02,AFS-KEX,AFS_KEX_C512,kex-02/lib/libAFS_KEX_C512.so,kex,optimized,pass,pass_2,1039,3,387441,3,44000,3
+kex-02,AFS-KEX,AFS_KEX_C512,kex-02/lib/libAFS_KEX_C512.so,kex,optimized,pass,pass_3,1039,3,387441,3,65584,3
+kex-02,AFS-KEX,AFS_KEX_C512,kex-02/lib/libAFS_KEX_C512.so,kex,optimized,pass,pass_4,1039,3,387441,3,54896,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC128,kex-03/lib/libCreTAKE-K2K-PLAC128.so,kex,optimized,pass,derive_a,478,3,330641,3,21968,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC128,kex-03/lib/libCreTAKE-K2K-PLAC128.so,kex,optimized,pass,derive_b,0,3,330163,3,128,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC128,kex-03/lib/libCreTAKE-K2K-PLAC128.so,kex,optimized,pass,init_a,287,3,330450,3,12496,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC128,kex-03/lib/libCreTAKE-K2K-PLAC128.so,kex,optimized,pass,init_b,287,3,330450,3,12480,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC128,kex-03/lib/libCreTAKE-K2K-PLAC128.so,kex,optimized,pass,pass_1,478,3,330641,3,17444,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC128,kex-03/lib/libCreTAKE-K2K-PLAC128.so,kex,optimized,pass,pass_2,1347,3,331510,3,19568,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC256,kex-03/lib/libCreTAKE-K2K-PLAC256.so,kex,optimized,pass,derive_a,870,3,343335,3,40528,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC256,kex-03/lib/libCreTAKE-K2K-PLAC256.so,kex,optimized,pass,derive_b,0,3,342465,3,128,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC256,kex-03/lib/libCreTAKE-K2K-PLAC256.so,kex,optimized,pass,init_a,543,3,343008,3,21280,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC256,kex-03/lib/libCreTAKE-K2K-PLAC256.so,kex,optimized,pass,init_b,543,3,343008,3,21264,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC256,kex-03/lib/libCreTAKE-K2K-PLAC256.so,kex,optimized,pass,pass_1,870,3,343335,3,30352,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC256,kex-03/lib/libCreTAKE-K2K-PLAC256.so,kex,optimized,pass,pass_2,2663,3,345128,3,35024,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC512,kex-03/lib/libCreTAKE-K2K-PLAC512.so,kex,optimized,pass,derive_a,1654,3,367159,3,100864,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC512,kex-03/lib/libCreTAKE-K2K-PLAC512.so,kex,optimized,pass,derive_b,0,3,365505,3,128,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC512,kex-03/lib/libCreTAKE-K2K-PLAC512.so,kex,optimized,pass,init_a,1055,3,366560,3,38168,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC512,kex-03/lib/libCreTAKE-K2K-PLAC512.so,kex,optimized,pass,init_b,1055,3,366560,3,38152,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC512,kex-03/lib/libCreTAKE-K2K-PLAC512.so,kex,optimized,pass,pass_1,1654,3,367159,3,56120,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC512,kex-03/lib/libCreTAKE-K2K-PLAC512.so,kex,optimized,pass,pass_2,5358,3,370863,3,80440,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC512Star,kex-03/lib/libCreTAKE-K2K-PLAC512Star.so,kex,optimized,pass,derive_a,1756,3,374207,3,114912,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC512Star,kex-03/lib/libCreTAKE-K2K-PLAC512Star.so,kex,optimized,pass,derive_b,0,3,372451,3,128,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC512Star,kex-03/lib/libCreTAKE-K2K-PLAC512Star.so,kex,optimized,pass,init_a,1399,3,373850,3,42032,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC512Star,kex-03/lib/libCreTAKE-K2K-PLAC512Star.so,kex,optimized,pass,init_b,1399,3,373850,3,42016,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC512Star,kex-03/lib/libCreTAKE-K2K-PLAC512Star.so,kex,optimized,pass,pass_1,1756,3,374207,3,65332,3
+kex-03,CreTAKE,CreTAKE-K2K-PLAC512Star,kex-03/lib/libCreTAKE-K2K-PLAC512Star.so,kex,optimized,pass,pass_2,6443,3,378894,3,93008,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN128,kex-03/lib/libCreTAKE-K2K-ZEN128.so,kex,optimized,pass,derive_a,479,3,329252,3,21792,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN128,kex-03/lib/libCreTAKE-K2K-ZEN128.so,kex,optimized,pass,derive_b,0,3,328773,3,128,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN128,kex-03/lib/libCreTAKE-K2K-ZEN128.so,kex,optimized,pass,init_a,351,3,329124,3,10704,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN128,kex-03/lib/libCreTAKE-K2K-ZEN128.so,kex,optimized,pass,init_b,351,3,329124,3,10688,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN128,kex-03/lib/libCreTAKE-K2K-ZEN128.so,kex,optimized,pass,pass_1,479,3,329252,3,15968,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN128,kex-03/lib/libCreTAKE-K2K-ZEN128.so,kex,optimized,pass,pass_2,1709,3,330482,3,18912,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN256,kex-03/lib/libCreTAKE-K2K-ZEN256.so,kex,optimized,pass,derive_a,736,3,340415,3,30432,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN256,kex-03/lib/libCreTAKE-K2K-ZEN256.so,kex,optimized,pass,derive_b,0,3,339679,3,128,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN256,kex-03/lib/libCreTAKE-K2K-ZEN256.so,kex,optimized,pass,init_a,543,3,340222,3,18320,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN256,kex-03/lib/libCreTAKE-K2K-ZEN256.so,kex,optimized,pass,init_b,543,3,340222,3,18304,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN256,kex-03/lib/libCreTAKE-K2K-ZEN256.so,kex,optimized,pass,pass_1,736,3,340415,3,22432,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN256,kex-03/lib/libCreTAKE-K2K-ZEN256.so,kex,optimized,pass,pass_2,2745,3,342424,3,23936,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN512,kex-03/lib/libCreTAKE-K2K-ZEN512.so,kex,optimized,pass,derive_a,1388,3,362886,3,65936,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN512,kex-03/lib/libCreTAKE-K2K-ZEN512.so,kex,optimized,pass,derive_b,0,3,361498,3,128,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN512,kex-03/lib/libCreTAKE-K2K-ZEN512.so,kex,optimized,pass,init_a,4984,3,366482,3,40080,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN512,kex-03/lib/libCreTAKE-K2K-ZEN512.so,kex,optimized,pass,init_b,4984,3,366482,3,40064,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN512,kex-03/lib/libCreTAKE-K2K-ZEN512.so,kex,optimized,pass,pass_1,4984,3,366482,3,48144,3
+kex-03,CreTAKE,CreTAKE-K2K-ZEN512,kex-03/lib/libCreTAKE-K2K-ZEN512.so,kex,optimized,pass,pass_2,9900,3,371398,3,54880,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC128-BiT128,kex-03/lib/libCreTAKE-K2S-PLAC128-BiT128.so,kex,optimized,pass,derive_a,703,3,335923,3,29968,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC128-BiT128,kex-03/lib/libCreTAKE-K2S-PLAC128-BiT128.so,kex,optimized,pass,derive_b,0,3,335220,3,128,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC128-BiT128,kex-03/lib/libCreTAKE-K2S-PLAC128-BiT128.so,kex,optimized,pass,init_a,287,3,335507,3,12480,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC128-BiT128,kex-03/lib/libCreTAKE-K2S-PLAC128-BiT128.so,kex,optimized,pass,init_b,703,3,335923,3,16960,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC128-BiT128,kex-03/lib/libCreTAKE-K2S-PLAC128-BiT128.so,kex,optimized,pass,pass_1,287,3,335507,3,12852,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC128-BiT128,kex-03/lib/libCreTAKE-K2S-PLAC128-BiT128.so,kex,optimized,pass,pass_2,2313,3,337533,3,46384,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC256-BiT256,kex-03/lib/libCreTAKE-K2S-PLAC256-BiT256.so,kex,optimized,pass,derive_a,7436,3,362376,3,97580,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC256-BiT256,kex-03/lib/libCreTAKE-K2S-PLAC256-BiT256.so,kex,optimized,pass,derive_b,0,3,354940,3,128,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC256-BiT256,kex-03/lib/libCreTAKE-K2S-PLAC256-BiT256.so,kex,optimized,pass,init_a,543,3,355483,3,21264,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC256-BiT256,kex-03/lib/libCreTAKE-K2S-PLAC256-BiT256.so,kex,optimized,pass,init_b,4356,3,359296,3,64140,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC256-BiT256,kex-03/lib/libCreTAKE-K2S-PLAC256-BiT256.so,kex,optimized,pass,pass_1,543,3,355483,3,21312,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC256-BiT256,kex-03/lib/libCreTAKE-K2S-PLAC256-BiT256.so,kex,optimized,pass,pass_2,10640,3,365580,3,162668,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC512-BiT512,kex-03/lib/libCreTAKE-K2S-PLAC512-BiT512.so,kex,optimized,pass,derive_a,21968,3,416321,3,194892,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC512-BiT512,kex-03/lib/libCreTAKE-K2S-PLAC512-BiT512.so,kex,optimized,pass,derive_b,0,3,394353,3,128,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC512-BiT512,kex-03/lib/libCreTAKE-K2S-PLAC512-BiT512.so,kex,optimized,pass,init_a,1055,3,395408,3,38152,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC512-BiT512,kex-03/lib/libCreTAKE-K2S-PLAC512-BiT512.so,kex,optimized,pass,init_b,10180,3,404533,3,127692,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC512-BiT512,kex-03/lib/libCreTAKE-K2S-PLAC512-BiT512.so,kex,optimized,pass,pass_1,1055,3,395408,3,38200,3
+kex-03,CreTAKE,CreTAKE-K2S-PLAC512-BiT512,kex-03/lib/libCreTAKE-K2S-PLAC512-BiT512.so,kex,optimized,pass,pass_2,29140,3,423493,3,324780,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN128-BiT128,kex-03/lib/libCreTAKE-K2S-ZEN128-BiT128.so,kex,optimized,pass,derive_a,703,3,335126,3,29808,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN128-BiT128,kex-03/lib/libCreTAKE-K2S-ZEN128-BiT128.so,kex,optimized,pass,derive_b,0,3,334423,3,128,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN128-BiT128,kex-03/lib/libCreTAKE-K2S-ZEN128-BiT128.so,kex,optimized,pass,init_a,351,3,334774,3,10688,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN128-BiT128,kex-03/lib/libCreTAKE-K2S-ZEN128-BiT128.so,kex,optimized,pass,init_b,703,3,335126,3,17284,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN128-BiT128,kex-03/lib/libCreTAKE-K2S-ZEN128-BiT128.so,kex,optimized,pass,pass_1,351,3,334774,3,10736,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN128-BiT128,kex-03/lib/libCreTAKE-K2S-ZEN128-BiT128.so,kex,optimized,pass,pass_2,2398,3,336821,3,46096,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN256-BiT256,kex-03/lib/libCreTAKE-K2S-ZEN256-BiT256.so,kex,optimized,pass,derive_a,6750,3,360093,3,97228,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN256-BiT256,kex-03/lib/libCreTAKE-K2S-ZEN256-BiT256.so,kex,optimized,pass,derive_b,0,3,353343,3,128,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN256-BiT256,kex-03/lib/libCreTAKE-K2S-ZEN256-BiT256.so,kex,optimized,pass,init_a,543,3,353886,3,18304,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN256-BiT256,kex-03/lib/libCreTAKE-K2S-ZEN256-BiT256.so,kex,optimized,pass,init_b,4356,3,357699,3,64140,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN256-BiT256,kex-03/lib/libCreTAKE-K2S-ZEN256-BiT256.so,kex,optimized,pass,pass_1,543,3,353886,3,18352,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN256-BiT256,kex-03/lib/libCreTAKE-K2S-ZEN256-BiT256.so,kex,optimized,pass,pass_2,10123,3,363466,3,162156,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN512-BiT512,kex-03/lib/libCreTAKE-K2S-ZEN512-BiT512.so,kex,optimized,pass,derive_a,19922,3,411098,3,194220,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN512-BiT512,kex-03/lib/libCreTAKE-K2S-ZEN512-BiT512.so,kex,optimized,pass,derive_b,0,3,391176,3,128,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN512-BiT512,kex-03/lib/libCreTAKE-K2S-ZEN512-BiT512.so,kex,optimized,pass,init_a,4984,3,396160,3,40064,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN512-BiT512,kex-03/lib/libCreTAKE-K2S-ZEN512-BiT512.so,kex,optimized,pass,init_b,10180,3,401356,3,127692,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN512-BiT512,kex-03/lib/libCreTAKE-K2S-ZEN512-BiT512.so,kex,optimized,pass,pass_1,1311,3,392487,3,40112,3
+kex-03,CreTAKE,CreTAKE-K2S-ZEN512-BiT512,kex-03/lib/libCreTAKE-K2S-ZEN512-BiT512.so,kex,optimized,pass,pass_2,27436,3,418612,3,323756,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT128-PLAC128,kex-03/lib/libCreTAKE-S2K-BiT128-PLAC128.so,kex,optimized,pass,derive_a,550,3,334936,3,19552,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT128-PLAC128,kex-03/lib/libCreTAKE-S2K-BiT128-PLAC128.so,kex,optimized,pass,derive_b,0,3,334386,3,128,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT128-PLAC128,kex-03/lib/libCreTAKE-S2K-BiT128-PLAC128.so,kex,optimized,pass,init_a,703,3,335089,3,17284,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT128-PLAC128,kex-03/lib/libCreTAKE-S2K-BiT128-PLAC128.so,kex,optimized,pass,init_b,287,3,334673,3,12480,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT128-PLAC128,kex-03/lib/libCreTAKE-S2K-BiT128-PLAC128.so,kex,optimized,pass,pass_1,735,3,335121,3,43888,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT128-PLAC128,kex-03/lib/libCreTAKE-S2K-BiT128-PLAC128.so,kex,optimized,pass,pass_2,703,3,335089,3,27952,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT128-ZEN128,kex-03/lib/libCreTAKE-S2K-BiT128-ZEN128.so,kex,optimized,pass,derive_a,550,3,334294,3,17248,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT128-ZEN128,kex-03/lib/libCreTAKE-S2K-BiT128-ZEN128.so,kex,optimized,pass,derive_b,0,3,333744,3,128,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT128-ZEN128,kex-03/lib/libCreTAKE-S2K-BiT128-ZEN128.so,kex,optimized,pass,init_a,703,3,334447,3,16960,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT128-ZEN128,kex-03/lib/libCreTAKE-S2K-BiT128-ZEN128.so,kex,optimized,pass,init_b,351,3,334095,3,10688,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT128-ZEN128,kex-03/lib/libCreTAKE-S2K-BiT128-ZEN128.so,kex,optimized,pass,pass_1,735,3,334479,3,43504,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT128-ZEN128,kex-03/lib/libCreTAKE-S2K-BiT128-ZEN128.so,kex,optimized,pass,pass_2,703,3,334447,3,27856,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT256-PLAC256,kex-03/lib/libCreTAKE-S2K-BiT256-PLAC256.so,kex,optimized,pass,derive_a,1124,3,354332,3,38432,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT256-PLAC256,kex-03/lib/libCreTAKE-S2K-BiT256-PLAC256.so,kex,optimized,pass,derive_b,0,3,353208,3,128,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT256-PLAC256,kex-03/lib/libCreTAKE-S2K-BiT256-PLAC256.so,kex,optimized,pass,init_a,4356,3,357564,3,64140,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT256-PLAC256,kex-03/lib/libCreTAKE-S2K-BiT256-PLAC256.so,kex,optimized,pass,init_b,543,3,353751,3,21264,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT256-PLAC256,kex-03/lib/libCreTAKE-S2K-BiT256-PLAC256.so,kex,optimized,pass,pass_1,4876,3,358084,3,158188,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT256-PLAC256,kex-03/lib/libCreTAKE-S2K-BiT256-PLAC256.so,kex,optimized,pass,pass_2,4876,3,358084,3,93196,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT256-ZEN256,kex-03/lib/libCreTAKE-S2K-BiT256-ZEN256.so,kex,optimized,pass,derive_a,1124,3,353046,3,31824,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT256-ZEN256,kex-03/lib/libCreTAKE-S2K-BiT256-ZEN256.so,kex,optimized,pass,derive_b,0,3,351922,3,128,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT256-ZEN256,kex-03/lib/libCreTAKE-S2K-BiT256-ZEN256.so,kex,optimized,pass,init_a,4356,3,356278,3,64140,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT256-ZEN256,kex-03/lib/libCreTAKE-S2K-BiT256-ZEN256.so,kex,optimized,pass,init_b,543,3,352465,3,18304,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT256-ZEN256,kex-03/lib/libCreTAKE-S2K-BiT256-ZEN256.so,kex,optimized,pass,pass_1,4702,3,356624,3,157452,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT256-ZEN256,kex-03/lib/libCreTAKE-S2K-BiT256-ZEN256.so,kex,optimized,pass,pass_2,4702,3,356624,3,93036,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT512-PLAC512,kex-03/lib/libCreTAKE-S2K-BiT512-PLAC512.so,kex,optimized,pass,derive_a,2340,3,393169,3,77328,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT512-PLAC512,kex-03/lib/libCreTAKE-S2K-BiT512-PLAC512.so,kex,optimized,pass,derive_b,0,3,390829,3,128,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT512-PLAC512,kex-03/lib/libCreTAKE-S2K-BiT512-PLAC512.so,kex,optimized,pass,init_a,10180,3,401009,3,127692,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT512-PLAC512,kex-03/lib/libCreTAKE-S2K-BiT512-PLAC512.so,kex,optimized,pass,init_b,1055,3,391884,3,38152,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT512-PLAC512,kex-03/lib/libCreTAKE-S2K-BiT512-PLAC512.so,kex,optimized,pass,pass_1,14288,3,405117,3,315884,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT512-PLAC512,kex-03/lib/libCreTAKE-S2K-BiT512-PLAC512.so,kex,optimized,pass,pass_2,14288,3,405117,3,185868,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT512-ZEN512,kex-03/lib/libCreTAKE-S2K-BiT512-ZEN512.so,kex,optimized,pass,derive_a,2340,3,390610,3,68496,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT512-ZEN512,kex-03/lib/libCreTAKE-S2K-BiT512-ZEN512.so,kex,optimized,pass,derive_b,0,3,388270,3,128,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT512-ZEN512,kex-03/lib/libCreTAKE-S2K-BiT512-ZEN512.so,kex,optimized,pass,init_a,10180,3,398450,3,127692,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT512-ZEN512,kex-03/lib/libCreTAKE-S2K-BiT512-ZEN512.so,kex,optimized,pass,init_b,4984,3,393254,3,40064,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT512-ZEN512,kex-03/lib/libCreTAKE-S2K-BiT512-ZEN512.so,kex,optimized,pass,pass_1,13778,3,402048,3,314412,3
+kex-03,CreTAKE,CreTAKE-S2K-BiT512-ZEN512,kex-03/lib/libCreTAKE-S2K-BiT512-ZEN512.so,kex,optimized,pass,pass_2,13778,3,402048,3,185548,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT128-ePLAC128,kex-03/lib/libCreTAKE-S2S-BiT128-ePLAC128.so,kex,optimized,pass,derive_a,703,3,337026,3,32208,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT128-ePLAC128,kex-03/lib/libCreTAKE-S2S-BiT128-ePLAC128.so,kex,optimized,pass,derive_b,0,3,336323,3,128,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT128-ePLAC128,kex-03/lib/libCreTAKE-S2S-BiT128-ePLAC128.so,kex,optimized,pass,init_a,703,3,337026,3,17284,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT128-ePLAC128,kex-03/lib/libCreTAKE-S2S-BiT128-ePLAC128.so,kex,optimized,pass,init_b,703,3,337026,3,17284,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT128-ePLAC128,kex-03/lib/libCreTAKE-S2S-BiT128-ePLAC128.so,kex,optimized,pass,pass_1,735,3,337058,3,43824,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT128-ePLAC128,kex-03/lib/libCreTAKE-S2S-BiT128-ePLAC128.so,kex,optimized,pass,pass_2,735,3,337058,3,45520,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT128-eZEN128,kex-03/lib/libCreTAKE-S2S-BiT128-eZEN128.so,kex,optimized,pass,derive_a,703,3,336896,3,31824,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT128-eZEN128,kex-03/lib/libCreTAKE-S2S-BiT128-eZEN128.so,kex,optimized,pass,derive_b,0,3,336193,3,128,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT128-eZEN128,kex-03/lib/libCreTAKE-S2S-BiT128-eZEN128.so,kex,optimized,pass,init_a,703,3,336896,3,16960,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT128-eZEN128,kex-03/lib/libCreTAKE-S2S-BiT128-eZEN128.so,kex,optimized,pass,init_b,703,3,336896,3,17284,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT128-eZEN128,kex-03/lib/libCreTAKE-S2S-BiT128-eZEN128.so,kex,optimized,pass,pass_1,735,3,336928,3,43472,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT128-eZEN128,kex-03/lib/libCreTAKE-S2S-BiT128-eZEN128.so,kex,optimized,pass,pass_2,735,3,336928,3,45456,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT256-ePLAC256,kex-03/lib/libCreTAKE-S2S-BiT256-ePLAC256.so,kex,optimized,pass,derive_a,4876,3,363301,3,102380,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT256-ePLAC256,kex-03/lib/libCreTAKE-S2S-BiT256-ePLAC256.so,kex,optimized,pass,derive_b,0,3,358425,3,128,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT256-ePLAC256,kex-03/lib/libCreTAKE-S2S-BiT256-ePLAC256.so,kex,optimized,pass,init_a,4356,3,362781,3,64140,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT256-ePLAC256,kex-03/lib/libCreTAKE-S2S-BiT256-ePLAC256.so,kex,optimized,pass,init_b,4356,3,362781,3,64140,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT256-ePLAC256,kex-03/lib/libCreTAKE-S2S-BiT256-ePLAC256.so,kex,optimized,pass,pass_1,2316,3,360741,3,158124,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT256-ePLAC256,kex-03/lib/libCreTAKE-S2S-BiT256-ePLAC256.so,kex,optimized,pass,pass_2,4876,3,363301,3,161068,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT256-eZEN256,kex-03/lib/libCreTAKE-S2S-BiT256-eZEN256.so,kex,optimized,pass,derive_a,4702,3,362865,3,101644,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT256-eZEN256,kex-03/lib/libCreTAKE-S2S-BiT256-eZEN256.so,kex,optimized,pass,derive_b,0,3,358163,3,128,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT256-eZEN256,kex-03/lib/libCreTAKE-S2S-BiT256-eZEN256.so,kex,optimized,pass,init_a,4356,3,362519,3,64140,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT256-eZEN256,kex-03/lib/libCreTAKE-S2S-BiT256-eZEN256.so,kex,optimized,pass,init_b,4356,3,362519,3,64140,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT256-eZEN256,kex-03/lib/libCreTAKE-S2S-BiT256-eZEN256.so,kex,optimized,pass,pass_1,2654,3,360817,3,157388,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT256-eZEN256,kex-03/lib/libCreTAKE-S2S-BiT256-eZEN256.so,kex,optimized,pass,pass_2,4702,3,362865,3,160908,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT512-ePLAC512,kex-03/lib/libCreTAKE-S2S-BiT512-ePLAC512.so,kex,optimized,pass,derive_a,14288,3,414899,3,205836,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT512-ePLAC512,kex-03/lib/libCreTAKE-S2S-BiT512-ePLAC512.so,kex,optimized,pass,derive_b,0,3,400611,3,128,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT512-ePLAC512,kex-03/lib/libCreTAKE-S2S-BiT512-ePLAC512.so,kex,optimized,pass,init_a,10180,3,410791,3,127692,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT512-ePLAC512,kex-03/lib/libCreTAKE-S2S-BiT512-ePLAC512.so,kex,optimized,pass,init_b,10180,3,410791,3,127692,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT512-ePLAC512,kex-03/lib/libCreTAKE-S2S-BiT512-ePLAC512.so,kex,optimized,pass,pass_1,4428,3,405039,3,315788,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT512-ePLAC512,kex-03/lib/libCreTAKE-S2S-BiT512-ePLAC512.so,kex,optimized,pass,pass_2,14288,3,414899,3,322412,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT512-eZEN512,kex-03/lib/libCreTAKE-S2S-BiT512-eZEN512.so,kex,optimized,pass,derive_a,13778,3,413878,3,204364,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT512-eZEN512,kex-03/lib/libCreTAKE-S2S-BiT512-eZEN512.so,kex,optimized,pass,derive_b,0,3,400100,3,128,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT512-eZEN512,kex-03/lib/libCreTAKE-S2S-BiT512-eZEN512.so,kex,optimized,pass,init_a,10180,3,410280,3,127692,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT512-eZEN512,kex-03/lib/libCreTAKE-S2S-BiT512-eZEN512.so,kex,optimized,pass,init_b,10180,3,410280,3,127692,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT512-eZEN512,kex-03/lib/libCreTAKE-S2S-BiT512-eZEN512.so,kex,optimized,pass,pass_1,5112,3,405212,3,314316,3
+kex-03,CreTAKE,CreTAKE-S2S-BiT512-eZEN512,kex-03/lib/libCreTAKE-S2S-BiT512-eZEN512.so,kex,optimized,pass,pass_2,13778,3,413878,3,322092,3
+kex-04,DKEX (Ding Key Exchange),DKEX-128,kex-04/lib/libDKEX-128.so,kex,optimized,pass,derive_a,0,3,355418,3,640,3
+kex-04,DKEX (Ding Key Exchange),DKEX-128,kex-04/lib/libDKEX-128.so,kex,optimized,pass,derive_b,0,3,355418,3,36528,3
+kex-04,DKEX (Ding Key Exchange),DKEX-128,kex-04/lib/libDKEX-128.so,kex,optimized,pass,init_a,0,3,355418,3,38688,3
+kex-04,DKEX (Ding Key Exchange),DKEX-128,kex-04/lib/libDKEX-128.so,kex,optimized,pass,init_b,0,3,355418,3,38688,3
+kex-04,DKEX (Ding Key Exchange),DKEX-128,kex-04/lib/libDKEX-128.so,kex,optimized,pass,pass_1,95,3,355513,3,11520,3
+kex-04,DKEX (Ding Key Exchange),DKEX-128,kex-04/lib/libDKEX-128.so,kex,optimized,pass,pass_2,0,3,355418,3,58128,3
+kex-04,DKEX (Ding Key Exchange),DKEX-128,kex-04/lib/libDKEX-128.so,kex,optimized,pass,pass_3,0,3,355418,3,56720,3
+kex-04,DKEX (Ding Key Exchange),DKEX-256,kex-04/lib/libDKEX-256.so,kex,optimized,pass,derive_a,0,3,390674,3,640,3
+kex-04,DKEX (Ding Key Exchange),DKEX-256,kex-04/lib/libDKEX-256.so,kex,optimized,pass,derive_b,0,3,390674,3,93216,3
+kex-04,DKEX (Ding Key Exchange),DKEX-256,kex-04/lib/libDKEX-256.so,kex,optimized,pass,init_a,0,3,390674,3,98128,3
+kex-04,DKEX (Ding Key Exchange),DKEX-256,kex-04/lib/libDKEX-256.so,kex,optimized,pass,init_b,0,3,390674,3,98128,3
+kex-04,DKEX (Ding Key Exchange),DKEX-256,kex-04/lib/libDKEX-256.so,kex,optimized,pass,pass_1,95,3,390769,3,21824,3
+kex-04,DKEX (Ding Key Exchange),DKEX-256,kex-04/lib/libDKEX-256.so,kex,optimized,pass,pass_2,0,3,390674,3,134240,3
+kex-04,DKEX (Ding Key Exchange),DKEX-256,kex-04/lib/libDKEX-256.so,kex,optimized,pass,pass_3,0,3,390674,3,131552,3
+kex-04,DKEX (Ding Key Exchange),DKEX-512,kex-04/lib/libDKEX-512.so,kex,optimized,pass,derive_a,95,3,407761,3,4560,3
+kex-04,DKEX (Ding Key Exchange),DKEX-512,kex-04/lib/libDKEX-512.so,kex,optimized,pass,derive_b,95,3,407761,3,93216,3
+kex-04,DKEX (Ding Key Exchange),DKEX-512,kex-04/lib/libDKEX-512.so,kex,optimized,pass,init_a,0,3,407666,3,98128,3
+kex-04,DKEX (Ding Key Exchange),DKEX-512,kex-04/lib/libDKEX-512.so,kex,optimized,pass,init_b,0,3,407666,3,98128,3
+kex-04,DKEX (Ding Key Exchange),DKEX-512,kex-04/lib/libDKEX-512.so,kex,optimized,pass,pass_1,159,3,407825,3,37360,3
+kex-04,DKEX (Ding Key Exchange),DKEX-512,kex-04/lib/libDKEX-512.so,kex,optimized,pass,pass_2,95,3,407761,3,137632,3
+kex-04,DKEX (Ding Key Exchange),DKEX-512,kex-04/lib/libDKEX-512.so,kex,optimized,pass,pass_3,95,3,407761,3,134912,3
+kex-05,Loom,LoomKEX-128,kex-05/lib/libLoomKEX-128.so,kex,optimized,pass,derive_a,5722,3,356151,3,57456,3
+kex-05,Loom,LoomKEX-128,kex-05/lib/libLoomKEX-128.so,kex,optimized,pass,derive_b,2657,3,353086,3,512,3
+kex-05,Loom,LoomKEX-128,kex-05/lib/libLoomKEX-128.so,kex,optimized,pass,init_a,5192,3,355621,3,40432,3
+kex-05,Loom,LoomKEX-128,kex-05/lib/libLoomKEX-128.so,kex,optimized,pass,init_b,5192,3,355621,3,40432,3
+kex-05,Loom,LoomKEX-128,kex-05/lib/libLoomKEX-128.so,kex,optimized,pass,pass_1,3024,3,353453,3,20452,3
+kex-05,Loom,LoomKEX-128,kex-05/lib/libLoomKEX-128.so,kex,optimized,pass,pass_2,3024,3,353453,3,22688,3
+kex-05,Loom,LoomKEX-128,kex-05/lib/libLoomKEX-128.so,kex,optimized,pass,pass_3,5722,3,356151,3,112784,3
+kex-05,Loom,LoomKEX-128,kex-05/lib/libLoomKEX-128.so,kex,optimized,pass,pass_4,5722,3,356151,3,112816,3
+kex-05,Loom,LoomKEX-256,kex-05/lib/libLoomKEX-256.so,kex,optimized,pass,derive_a,10074,3,386939,3,83712,3
+kex-05,Loom,LoomKEX-256,kex-05/lib/libLoomKEX-256.so,kex,optimized,pass,derive_b,4609,3,381474,3,512,3
+kex-05,Loom,LoomKEX-256,kex-05/lib/libLoomKEX-256.so,kex,optimized,pass,init_a,8520,3,385385,3,62464,3
+kex-05,Loom,LoomKEX-256,kex-05/lib/libLoomKEX-256.so,kex,optimized,pass,init_b,8520,3,385385,3,62464,3
+kex-05,Loom,LoomKEX-256,kex-05/lib/libLoomKEX-256.so,kex,optimized,pass,pass_1,5312,3,382177,3,24116,3
+kex-05,Loom,LoomKEX-256,kex-05/lib/libLoomKEX-256.so,kex,optimized,pass,pass_2,5312,3,382177,3,28256,3
+kex-05,Loom,LoomKEX-256,kex-05/lib/libLoomKEX-256.so,kex,optimized,pass,pass_3,10074,3,386939,3,174432,3
+kex-05,Loom,LoomKEX-256,kex-05/lib/libLoomKEX-256.so,kex,optimized,pass,pass_4,10074,3,386939,3,174480,3
+kex-05,Loom,LoomKEX-512,kex-05/lib/libLoomKEX-512.so,kex,optimized,pass,derive_a,21594,3,461195,3,162720,3
+kex-05,Loom,LoomKEX-512,kex-05/lib/libLoomKEX-512.so,kex,optimized,pass,derive_b,9665,3,449266,3,448,3
+kex-05,Loom,LoomKEX-512,kex-05/lib/libLoomKEX-512.so,kex,optimized,pass,init_a,16968,3,456569,3,124160,3
+kex-05,Loom,LoomKEX-512,kex-05/lib/libLoomKEX-512.so,kex,optimized,pass,init_b,16968,3,456569,3,124160,3
+kex-05,Loom,LoomKEX-512,kex-05/lib/libLoomKEX-512.so,kex,optimized,pass,pass_1,10976,3,450577,3,37044,3
+kex-05,Loom,LoomKEX-512,kex-05/lib/libLoomKEX-512.so,kex,optimized,pass,pass_2,10872,3,450473,3,45856,3
+kex-05,Loom,LoomKEX-512,kex-05/lib/libLoomKEX-512.so,kex,optimized,pass,pass_3,21594,3,461195,3,346256,3
+kex-05,Loom,LoomKEX-512,kex-05/lib/libLoomKEX-512.so,kex,optimized,pass,pass_4,21594,3,461195,3,346288,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-128,kex-06/lib/libMAMBA-NIKE-128.so,kex,optimized,pass,derive_a,0,3,329857,3,2208,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-128,kex-06/lib/libMAMBA-NIKE-128.so,kex,optimized,pass,derive_b,0,3,329857,3,34032,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-128,kex-06/lib/libMAMBA-NIKE-128.so,kex,optimized,pass,init_a,0,3,329857,3,29264,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-128,kex-06/lib/libMAMBA-NIKE-128.so,kex,optimized,pass,init_b,0,3,329857,3,29264,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-128,kex-06/lib/libMAMBA-NIKE-128.so,kex,optimized,pass,pass_1,0,3,329857,3,46512,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-192,kex-06/lib/libMAMBA-NIKE-192.so,kex,optimized,pass,derive_a,0,3,330369,3,2208,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-192,kex-06/lib/libMAMBA-NIKE-192.so,kex,optimized,pass,derive_b,0,3,330369,3,34160,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-192,kex-06/lib/libMAMBA-NIKE-192.so,kex,optimized,pass,init_a,0,3,330369,3,29264,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-192,kex-06/lib/libMAMBA-NIKE-192.so,kex,optimized,pass,init_b,0,3,330369,3,29264,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-192,kex-06/lib/libMAMBA-NIKE-192.so,kex,optimized,pass,pass_1,0,3,330369,3,46640,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-256,kex-06/lib/libMAMBA-NIKE-256.so,kex,optimized,pass,derive_a,0,3,330369,3,2208,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-256,kex-06/lib/libMAMBA-NIKE-256.so,kex,optimized,pass,derive_b,0,3,330369,3,34160,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-256,kex-06/lib/libMAMBA-NIKE-256.so,kex,optimized,pass,init_a,0,3,330369,3,29264,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-256,kex-06/lib/libMAMBA-NIKE-256.so,kex,optimized,pass,init_b,0,3,330369,3,29264,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-256,kex-06/lib/libMAMBA-NIKE-256.so,kex,optimized,pass,pass_1,0,3,330369,3,46640,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-384,kex-06/lib/libMAMBA-NIKE-384.so,kex,optimized,pass,derive_a,0,3,344241,3,4256,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-384,kex-06/lib/libMAMBA-NIKE-384.so,kex,optimized,pass,derive_b,0,3,344241,3,68272,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-384,kex-06/lib/libMAMBA-NIKE-384.so,kex,optimized,pass,init_a,0,3,344241,3,57936,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-384,kex-06/lib/libMAMBA-NIKE-384.so,kex,optimized,pass,init_b,0,3,344241,3,57936,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-384,kex-06/lib/libMAMBA-NIKE-384.so,kex,optimized,pass,pass_1,0,3,344241,3,93040,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-512,kex-06/lib/libMAMBA-NIKE-512.so,kex,optimized,pass,derive_a,0,3,344289,3,4256,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-512,kex-06/lib/libMAMBA-NIKE-512.so,kex,optimized,pass,derive_b,0,3,344289,3,68272,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-512,kex-06/lib/libMAMBA-NIKE-512.so,kex,optimized,pass,init_a,0,3,344289,3,57936,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-512,kex-06/lib/libMAMBA-NIKE-512.so,kex,optimized,pass,init_b,0,3,344289,3,57936,3
+kex-06,MAMBA-NIKE,MAMBA-NIKE-512,kex-06/lib/libMAMBA-NIKE-512.so,kex,optimized,pass,pass_1,0,3,344289,3,93040,3
+kex-07,NEV-AKE,NEV_AKE_1024_1409_ICCS,kex-07/lib/libNEV_AKE_1024_1409.so,kex,optimized,pass,derive_a,543,3,338690,3,26520,3
+kex-07,NEV-AKE,NEV_AKE_1024_1409_ICCS,kex-07/lib/libNEV_AKE_1024_1409.so,kex,optimized,pass,derive_b,0,3,338147,3,128,3
+kex-07,NEV-AKE,NEV_AKE_1024_1409_ICCS,kex-07/lib/libNEV_AKE_1024_1409.so,kex,optimized,pass,init_a,543,3,338690,3,19592,3
+kex-07,NEV-AKE,NEV_AKE_1024_1409_ICCS,kex-07/lib/libNEV_AKE_1024_1409.so,kex,optimized,pass,init_b,543,3,338690,3,19592,3
+kex-07,NEV-AKE,NEV_AKE_1024_1409_ICCS,kex-07/lib/libNEV_AKE_1024_1409.so,kex,optimized,pass,pass_1,543,3,338690,3,19784,3
+kex-07,NEV-AKE,NEV_AKE_1024_1409_ICCS,kex-07/lib/libNEV_AKE_1024_1409.so,kex,optimized,pass,pass_2,543,3,338690,3,23992,3
+kex-07,NEV-AKE,NEV_AKE_1024_769_C_ICCS,kex-07/lib/libNEV_AKE_1024_769_C.so,kex,optimized,pass,derive_a,511,3,336114,3,20840,3
+kex-07,NEV-AKE,NEV_AKE_1024_769_C_ICCS,kex-07/lib/libNEV_AKE_1024_769_C.so,kex,optimized,pass,derive_b,0,3,335603,3,128,3
+kex-07,NEV-AKE,NEV_AKE_1024_769_C_ICCS,kex-07/lib/libNEV_AKE_1024_769_C.so,kex,optimized,pass,init_a,415,3,336018,3,15216,3
+kex-07,NEV-AKE,NEV_AKE_1024_769_C_ICCS,kex-07/lib/libNEV_AKE_1024_769_C.so,kex,optimized,pass,init_b,415,3,336018,3,15216,3
+kex-07,NEV-AKE,NEV_AKE_1024_769_C_ICCS,kex-07/lib/libNEV_AKE_1024_769_C.so,kex,optimized,pass,pass_1,511,3,336114,3,15408,3
+kex-07,NEV-AKE,NEV_AKE_1024_769_C_ICCS,kex-07/lib/libNEV_AKE_1024_769_C.so,kex,optimized,pass,pass_2,543,3,336146,3,20792,3
+kex-07,NEV-AKE,NEV_AKE_1024_769_ICCS,kex-07/lib/libNEV_AKE_1024_769.so,kex,optimized,pass,derive_a,511,3,336932,3,23704,3
+kex-07,NEV-AKE,NEV_AKE_1024_769_ICCS,kex-07/lib/libNEV_AKE_1024_769.so,kex,optimized,pass,derive_b,0,3,336421,3,128,3
+kex-07,NEV-AKE,NEV_AKE_1024_769_ICCS,kex-07/lib/libNEV_AKE_1024_769.so,kex,optimized,pass,init_a,415,3,336836,3,15216,3
+kex-07,NEV-AKE,NEV_AKE_1024_769_ICCS,kex-07/lib/libNEV_AKE_1024_769.so,kex,optimized,pass,init_b,415,3,336836,3,15216,3
+kex-07,NEV-AKE,NEV_AKE_1024_769_ICCS,kex-07/lib/libNEV_AKE_1024_769.so,kex,optimized,pass,pass_1,511,3,336932,3,15408,3
+kex-07,NEV-AKE,NEV_AKE_1024_769_ICCS,kex-07/lib/libNEV_AKE_1024_769.so,kex,optimized,pass,pass_2,543,3,336964,3,21416,3
+kex-07,NEV-AKE,NEV_AKE_2048_1409_ICCS,kex-07/lib/libNEV_AKE_2048_1409.so,kex,optimized,pass,derive_a,991,3,359490,3,54456,3
+kex-07,NEV-AKE,NEV_AKE_2048_1409_ICCS,kex-07/lib/libNEV_AKE_2048_1409.so,kex,optimized,pass,derive_b,0,3,358499,3,128,3
+kex-07,NEV-AKE,NEV_AKE_2048_1409_ICCS,kex-07/lib/libNEV_AKE_2048_1409.so,kex,optimized,pass,init_a,196,3,358695,3,46384,3
+kex-07,NEV-AKE,NEV_AKE_2048_1409_ICCS,kex-07/lib/libNEV_AKE_2048_1409.so,kex,optimized,pass,init_b,196,3,358695,3,46384,3
+kex-07,NEV-AKE,NEV_AKE_2048_1409_ICCS,kex-07/lib/libNEV_AKE_2048_1409.so,kex,optimized,pass,pass_1,991,3,359490,3,46656,3
+kex-07,NEV-AKE,NEV_AKE_2048_1409_ICCS,kex-07/lib/libNEV_AKE_2048_1409.so,kex,optimized,pass,pass_2,1055,3,359554,3,49336,3
+kex-07,NEV-AKE,NEV_AKE_2048_769_C_ICCS,kex-07/lib/libNEV_AKE_2048_769_C.so,kex,optimized,pass,derive_a,479,3,353889,3,44952,3
+kex-07,NEV-AKE,NEV_AKE_2048_769_C_ICCS,kex-07/lib/libNEV_AKE_2048_769_C.so,kex,optimized,pass,derive_b,0,3,353410,3,128,3
+kex-07,NEV-AKE,NEV_AKE_2048_769_C_ICCS,kex-07/lib/libNEV_AKE_2048_769_C.so,kex,optimized,pass,init_a,799,3,354209,3,38856,3
+kex-07,NEV-AKE,NEV_AKE_2048_769_C_ICCS,kex-07/lib/libNEV_AKE_2048_769_C.so,kex,optimized,pass,init_b,799,3,354209,3,38856,3
+kex-07,NEV-AKE,NEV_AKE_2048_769_C_ICCS,kex-07/lib/libNEV_AKE_2048_769_C.so,kex,optimized,pass,pass_1,799,3,354209,3,39128,3
+kex-07,NEV-AKE,NEV_AKE_2048_769_C_ICCS,kex-07/lib/libNEV_AKE_2048_769_C.so,kex,optimized,pass,pass_2,543,3,353953,3,44792,3
+kex-07,NEV-AKE,NEV_AKE_2048_769_ICCS,kex-07/lib/libNEV_AKE_2048_769.so,kex,optimized,pass,derive_a,479,3,355527,3,50680,3
+kex-07,NEV-AKE,NEV_AKE_2048_769_ICCS,kex-07/lib/libNEV_AKE_2048_769.so,kex,optimized,pass,derive_b,0,3,355048,3,128,3
+kex-07,NEV-AKE,NEV_AKE_2048_769_ICCS,kex-07/lib/libNEV_AKE_2048_769.so,kex,optimized,pass,init_a,799,3,355847,3,38856,3
+kex-07,NEV-AKE,NEV_AKE_2048_769_ICCS,kex-07/lib/libNEV_AKE_2048_769.so,kex,optimized,pass,init_b,799,3,355847,3,38856,3
+kex-07,NEV-AKE,NEV_AKE_2048_769_ICCS,kex-07/lib/libNEV_AKE_2048_769.so,kex,optimized,pass,pass_1,799,3,355847,3,39128,3
+kex-07,NEV-AKE,NEV_AKE_2048_769_ICCS,kex-07/lib/libNEV_AKE_2048_769.so,kex,optimized,pass,pass_2,543,3,355591,3,46024,3
+kex-07,NEV-AKE,NEV_AKE_512_1409_ICCS,kex-07/lib/libNEV_AKE_512_1409.so,kex,optimized,pass,derive_a,415,3,328385,3,12488,3
+kex-07,NEV-AKE,NEV_AKE_512_1409_ICCS,kex-07/lib/libNEV_AKE_512_1409.so,kex,optimized,pass,derive_b,0,3,327970,3,128,3
+kex-07,NEV-AKE,NEV_AKE_512_1409_ICCS,kex-07/lib/libNEV_AKE_512_1409.so,kex,optimized,pass,init_a,415,3,328385,3,7792,3
+kex-07,NEV-AKE,NEV_AKE_512_1409_ICCS,kex-07/lib/libNEV_AKE_512_1409.so,kex,optimized,pass,init_b,415,3,328385,3,7792,3
+kex-07,NEV-AKE,NEV_AKE_512_1409_ICCS,kex-07/lib/libNEV_AKE_512_1409.so,kex,optimized,pass,pass_1,415,3,328385,3,7952,3
+kex-07,NEV-AKE,NEV_AKE_512_1409_ICCS,kex-07/lib/libNEV_AKE_512_1409.so,kex,optimized,pass,pass_2,415,3,328385,3,11780,3
+kex-07,NEV-AKE,NEV_AKE_512_769_C_ICCS,kex-07/lib/libNEV_AKE_512_769_C.so,kex,optimized,pass,derive_a,271,3,326975,3,9512,3
+kex-07,NEV-AKE,NEV_AKE_512_769_C_ICCS,kex-07/lib/libNEV_AKE_512_769_C.so,kex,optimized,pass,derive_b,0,3,326704,3,128,3
+kex-07,NEV-AKE,NEV_AKE_512_769_C_ICCS,kex-07/lib/libNEV_AKE_512_769_C.so,kex,optimized,pass,init_a,287,3,326991,3,6296,3
+kex-07,NEV-AKE,NEV_AKE_512_769_C_ICCS,kex-07/lib/libNEV_AKE_512_769_C.so,kex,optimized,pass,init_b,287,3,326991,3,6296,3
+kex-07,NEV-AKE,NEV_AKE_512_769_C_ICCS,kex-07/lib/libNEV_AKE_512_769_C.so,kex,optimized,pass,pass_1,287,3,326991,3,6456,3
+kex-07,NEV-AKE,NEV_AKE_512_769_C_ICCS,kex-07/lib/libNEV_AKE_512_769_C.so,kex,optimized,pass,pass_2,287,3,326991,3,9480,3
+kex-07,NEV-AKE,NEV_AKE_512_769_ICCS,kex-07/lib/libNEV_AKE_512_769.so,kex,optimized,pass,derive_a,271,3,327385,3,10952,3
+kex-07,NEV-AKE,NEV_AKE_512_769_ICCS,kex-07/lib/libNEV_AKE_512_769.so,kex,optimized,pass,derive_b,0,3,327114,3,128,3
+kex-07,NEV-AKE,NEV_AKE_512_769_ICCS,kex-07/lib/libNEV_AKE_512_769.so,kex,optimized,pass,init_a,287,3,327401,3,6296,3
+kex-07,NEV-AKE,NEV_AKE_512_769_ICCS,kex-07/lib/libNEV_AKE_512_769.so,kex,optimized,pass,init_b,287,3,327401,3,6296,3
+kex-07,NEV-AKE,NEV_AKE_512_769_ICCS,kex-07/lib/libNEV_AKE_512_769.so,kex,optimized,pass,pass_1,287,3,327401,3,6456,3
+kex-07,NEV-AKE,NEV_AKE_512_769_ICCS,kex-07/lib/libNEV_AKE_512_769.so,kex,optimized,pass,pass_2,287,3,327401,3,9832,3
+kex-08,NIIKE,NIIKE-lv128,kex-08/lib/libNIIKE-lv128.so,kex,optimized,pass,derive_a,223600,3,550232,3,454824,3
+kex-08,NIIKE,NIIKE-lv128,kex-08/lib/libNIIKE-lv128.so,kex,optimized,pass,derive_b,223600,3,550232,3,454824,3
+kex-08,NIIKE,NIIKE-lv128,kex-08/lib/libNIIKE-lv128.so,kex,optimized,pass,init_a,223600,3,550232,3,454424,3
+kex-08,NIIKE,NIIKE-lv128,kex-08/lib/libNIIKE-lv128.so,kex,optimized,pass,init_b,223600,3,550232,3,454424,3
+kex-08,NIIKE,NIIKE-lv256,kex-08/lib/libNIIKE-lv256.so,kex,optimized,pass,derive_a,939456,3,1276096,3,1720592,3
+kex-08,NIIKE,NIIKE-lv256,kex-08/lib/libNIIKE-lv256.so,kex,optimized,pass,derive_b,939456,3,1276096,3,1720592,3
+kex-08,NIIKE,NIIKE-lv256,kex-08/lib/libNIIKE-lv256.so,kex,optimized,pass,init_a,939456,3,1276096,3,1719872,3
+kex-08,NIIKE,NIIKE-lv256,kex-08/lib/libNIIKE-lv256.so,kex,optimized,pass,init_b,939456,3,1276096,3,1719872,3
+kex-09,TriQ-KEX,TriQ-KEX-128,kex-09/lib/libTriQ-KEX-128.so,kex,optimized,pass,derive_a,36954,3,422614,3,27008,3
+kex-09,TriQ-KEX,TriQ-KEX-128,kex-09/lib/libTriQ-KEX-128.so,kex,optimized,pass,derive_b,36954,3,422614,3,2288,3
+kex-09,TriQ-KEX,TriQ-KEX-128,kex-09/lib/libTriQ-KEX-128.so,kex,optimized,pass,init_a,20912,3,406572,3,14896,3
+kex-09,TriQ-KEX,TriQ-KEX-128,kex-09/lib/libTriQ-KEX-128.so,kex,optimized,pass,init_b,20912,3,406572,3,15220,3
+kex-09,TriQ-KEX,TriQ-KEX-128,kex-09/lib/libTriQ-KEX-128.so,kex,optimized,pass,pass_1,20912,3,406572,3,20800,3
+kex-09,TriQ-KEX,TriQ-KEX-128,kex-09/lib/libTriQ-KEX-128.so,kex,optimized,pass,pass_2,20912,3,406572,3,27120,3
+kex-09,TriQ-KEX,TriQ-KEX-256,kex-09/lib/libTriQ-KEX-256.so,kex,optimized,pass,derive_a,112946,3,638008,3,76372,3
+kex-09,TriQ-KEX,TriQ-KEX-256,kex-09/lib/libTriQ-KEX-256.so,kex,optimized,pass,derive_b,112946,3,638008,3,2400,3
+kex-09,TriQ-KEX,TriQ-KEX-256,kex-09/lib/libTriQ-KEX-256.so,kex,optimized,pass,init_a,63472,3,588534,3,38320,3
+kex-09,TriQ-KEX,TriQ-KEX-256,kex-09/lib/libTriQ-KEX-256.so,kex,optimized,pass,init_b,63472,3,588534,3,38320,3
+kex-09,TriQ-KEX,TriQ-KEX-256,kex-09/lib/libTriQ-KEX-256.so,kex,optimized,pass,pass_1,63472,3,588534,3,56976,3
+kex-09,TriQ-KEX,TriQ-KEX-256,kex-09/lib/libTriQ-KEX-256.so,kex,optimized,pass,pass_2,63472,3,588534,3,76176,3
+kex-09,TriQ-KEX,TriQ-KEX-384,kex-09/lib/libTriQ-KEX-384.so,kex,optimized,pass,derive_a,219718,3,940783,3,143152,3
+kex-09,TriQ-KEX,TriQ-KEX-384,kex-09/lib/libTriQ-KEX-384.so,kex,optimized,pass,derive_b,219718,3,940783,3,2836,3
+kex-09,TriQ-KEX,TriQ-KEX-384,kex-09/lib/libTriQ-KEX-384.so,kex,optimized,pass,init_a,122592,3,843657,3,69856,3
+kex-09,TriQ-KEX,TriQ-KEX-384,kex-09/lib/libTriQ-KEX-384.so,kex,optimized,pass,init_b,122592,3,843657,3,70180,3
+kex-09,TriQ-KEX,TriQ-KEX-384,kex-09/lib/libTriQ-KEX-384.so,kex,optimized,pass,pass_1,122592,3,843657,3,106388,3
+kex-09,TriQ-KEX,TriQ-KEX-384,kex-09/lib/libTriQ-KEX-384.so,kex,optimized,pass,pass_2,122592,3,843657,3,143588,3
+kex-09,TriQ-KEX,TriQ-KEX-512,kex-09/lib/libTriQ-KEX-512.so,kex,optimized,pass,derive_a,354738,3,1323544,3,227776,3
+kex-09,TriQ-KEX,TriQ-KEX-512,kex-09/lib/libTriQ-KEX-512.so,kex,optimized,pass,derive_b,354738,3,1323544,3,2624,3
+kex-09,TriQ-KEX,TriQ-KEX-512,kex-09/lib/libTriQ-KEX-512.so,kex,optimized,pass,init_a,197552,3,1166358,3,109440,3
+kex-09,TriQ-KEX,TriQ-KEX-512,kex-09/lib/libTriQ-KEX-512.so,kex,optimized,pass,init_b,197552,3,1166358,3,109764,3
+kex-09,TriQ-KEX,TriQ-KEX-512,kex-09/lib/libTriQ-KEX-512.so,kex,optimized,pass,pass_1,197552,3,1166358,3,168628,3
+kex-09,TriQ-KEX,TriQ-KEX-512,kex-09/lib/libTriQ-KEX-512.so,kex,optimized,pass,pass_2,197552,3,1166358,3,228212,3
+sign-01,Aigis-Sig+,Aigis-sig1,sign-01/lib/libAigis-sig1.so,sign,optimized,pass,keygen,127,3,323404,3,35712,3
+sign-01,Aigis-Sig+,Aigis-sig1,sign-01/lib/libAigis-sig1.so,sign,optimized,pass,sign,991,3,324268,3,77240,3
+sign-01,Aigis-Sig+,Aigis-sig1,sign-01/lib/libAigis-sig1.so,sign,optimized,pass,verify,183,3,323460,3,47464,3
+sign-01,Aigis-Sig+,Aigis-sig2,sign-01/lib/libAigis-sig2.so,sign,optimized,pass,keygen,127,3,329010,3,84704,3
+sign-01,Aigis-Sig+,Aigis-sig2,sign-01/lib/libAigis-sig2.so,sign,optimized,pass,sign,1119,3,330002,3,154056,3
+sign-01,Aigis-Sig+,Aigis-sig2,sign-01/lib/libAigis-sig2.so,sign,optimized,pass,verify,215,3,329098,3,100728,3
+sign-01,Aigis-Sig+,Aigis-sig3,sign-01/lib/libAigis-sig3.so,sign,optimized,pass,keygen,223,3,340395,3,211920,3
+sign-01,Aigis-Sig+,Aigis-sig3,sign-01/lib/libAigis-sig3.so,sign,optimized,pass,sign,2372,3,342544,3,337048,3
+sign-01,Aigis-Sig+,Aigis-sig3,sign-01/lib/libAigis-sig3.so,sign,optimized,pass,verify,2372,3,342544,3,238120,3
+sign-02,BIT: Bimodal Triangular distribution based lattice signatures,BiT-128,sign-02/lib/libBiT-128.so,sign,optimized,pass,keygen,0,3,321931,3,15392,3
+sign-02,BIT: Bimodal Triangular distribution based lattice signatures,BiT-128,sign-02/lib/libBiT-128.so,sign,optimized,pass,sign,0,3,321931,3,49672,3
+sign-02,BIT: Bimodal Triangular distribution based lattice signatures,BiT-128,sign-02/lib/libBiT-128.so,sign,optimized,pass,verify,0,3,321931,3,18880,3
+sign-02,BIT: Bimodal Triangular distribution based lattice signatures,BiT-256,sign-02/lib/libBiT-256.so,sign,optimized,pass,keygen,0,3,326427,3,30304,3
+sign-02,BIT: Bimodal Triangular distribution based lattice signatures,BiT-256,sign-02/lib/libBiT-256.so,sign,optimized,pass,sign,0,3,326427,3,95208,3
+sign-02,BIT: Bimodal Triangular distribution based lattice signatures,BiT-256,sign-02/lib/libBiT-256.so,sign,optimized,pass,verify,0,3,326427,3,37552,3
+sign-02,BIT: Bimodal Triangular distribution based lattice signatures,BiT-512,sign-02/lib/libBiT-512.so,sign,optimized,pass,keygen,0,3,338317,3,103072,3
+sign-02,BIT: Bimodal Triangular distribution based lattice signatures,BiT-512,sign-02/lib/libBiT-512.so,sign,optimized,pass,sign,0,3,338317,3,292408,3
+sign-02,BIT: Bimodal Triangular distribution based lattice signatures,BiT-512,sign-02/lib/libBiT-512.so,sign,optimized,pass,verify,0,3,338317,3,145696,3
+sign-03,CEDRUS+C,CEDRUSC-160f,sign-03/lib/libCEDRUSC-160f.so,sign,optimized,pass,keygen,0,3,337468,3,5280,3
+sign-03,CEDRUS+C,CEDRUSC-160f,sign-03/lib/libCEDRUSC-160f.so,sign,optimized,pass,sign,189,3,337657,3,4672,3
+sign-03,CEDRUS+C,CEDRUSC-160f,sign-03/lib/libCEDRUSC-160f.so,sign,optimized,pass,verify,189,3,337657,3,3424,3
+sign-03,CEDRUS+C,CEDRUSC-160s,sign-03/lib/libCEDRUSC-160s.so,sign,optimized,pass,keygen,0,3,327116,3,4560,3
+sign-03,CEDRUS+C,CEDRUSC-160s,sign-03/lib/libCEDRUSC-160s.so,sign,optimized,pass,sign,182,3,327298,3,4112,3
+sign-03,CEDRUS+C,CEDRUSC-160s,sign-03/lib/libCEDRUSC-160s.so,sign,optimized,pass,verify,182,3,327298,3,2896,3
+sign-03,CEDRUS+C,CEDRUSC-256f,sign-03/lib/libCEDRUSC-256f.so,sign,optimized,pass,keygen,0,3,361276,3,9040,3
+sign-03,CEDRUS+C,CEDRUSC-256f,sign-03/lib/libCEDRUSC-256f.so,sign,optimized,pass,sign,242,3,361518,3,7136,3
+sign-03,CEDRUS+C,CEDRUSC-256f,sign-03/lib/libCEDRUSC-256f.so,sign,optimized,pass,verify,242,3,361518,3,6416,3
+sign-03,CEDRUS+C,CEDRUSC-256s,sign-03/lib/libCEDRUSC-256s.so,sign,optimized,pass,keygen,0,3,341832,3,6864,3
+sign-03,CEDRUS+C,CEDRUSC-256s,sign-03/lib/libCEDRUSC-256s.so,sign,optimized,pass,sign,234,3,342066,3,5552,3
+sign-03,CEDRUS+C,CEDRUSC-256s,sign-03/lib/libCEDRUSC-256s.so,sign,optimized,pass,verify,234,3,342066,3,4192,3
+sign-03,CEDRUS+C,CEDRUSC-384f,sign-03/lib/libCEDRUSC-384f.so,sign,optimized,pass,keygen,79,3,393891,3,16084,3
+sign-03,CEDRUS+C,CEDRUSC-384f,sign-03/lib/libCEDRUSC-384f.so,sign,optimized,pass,sign,315,3,394127,3,12224,3
+sign-03,CEDRUS+C,CEDRUSC-384f,sign-03/lib/libCEDRUSC-384f.so,sign,optimized,pass,verify,315,3,394127,3,11936,3
+sign-03,CEDRUS+C,CEDRUSC-384s,sign-03/lib/libCEDRUSC-384s.so,sign,optimized,pass,keygen,79,3,379475,3,18688,3
+sign-03,CEDRUS+C,CEDRUSC-384s,sign-03/lib/libCEDRUSC-384s.so,sign,optimized,pass,sign,302,3,379698,3,14080,3
+sign-03,CEDRUS+C,CEDRUSC-384s,sign-03/lib/libCEDRUSC-384s.so,sign,optimized,pass,verify,302,3,379698,3,11552,3
+sign-03,CEDRUS+C,CEDRUSC-512f,sign-03/lib/libCEDRUSC-512f.so,sign,optimized,pass,keygen,95,3,439535,3,25140,3
+sign-03,CEDRUS+C,CEDRUSC-512f,sign-03/lib/libCEDRUSC-512f.so,sign,optimized,pass,sign,376,3,439816,3,18272,3
+sign-03,CEDRUS+C,CEDRUSC-512f,sign-03/lib/libCEDRUSC-512f.so,sign,optimized,pass,verify,376,3,439816,3,17216,3
+sign-03,CEDRUS+C,CEDRUSC-512s,sign-03/lib/libCEDRUSC-512s.so,sign,optimized,pass,keygen,95,3,416227,3,24960,3
+sign-03,CEDRUS+C,CEDRUSC-512s,sign-03/lib/libCEDRUSC-512s.so,sign,optimized,pass,sign,371,3,416503,3,18304,3
+sign-03,CEDRUS+C,CEDRUSC-512s,sign-03/lib/libCEDRUSC-512s.so,sign,optimized,pass,verify,371,3,416503,3,15552,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-160f,sign-04/lib/libCEDRUSALPHA-160f.so,sign,optimized,pass,keygen,0,3,337080,3,4720,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-160f,sign-04/lib/libCEDRUSALPHA-160f.so,sign,optimized,pass,sign,188,3,337268,3,4048,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-160f,sign-04/lib/libCEDRUSALPHA-160f.so,sign,optimized,pass,verify,188,3,337268,3,3456,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-160s,sign-04/lib/libCEDRUSALPHA-160s.so,sign,optimized,pass,keygen,0,3,327960,3,4240,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-160s,sign-04/lib/libCEDRUSALPHA-160s.so,sign,optimized,pass,sign,182,3,328142,3,3664,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-160s,sign-04/lib/libCEDRUSALPHA-160s.so,sign,optimized,pass,verify,182,3,328142,3,2928,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-256f,sign-04/lib/libCEDRUSALPHA-256f.so,sign,optimized,pass,keygen,0,3,361028,3,8752,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-256f,sign-04/lib/libCEDRUSALPHA-256f.so,sign,optimized,pass,sign,243,3,361271,3,6800,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-256f,sign-04/lib/libCEDRUSALPHA-256f.so,sign,optimized,pass,verify,243,3,361271,3,6608,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-256s,sign-04/lib/libCEDRUSALPHA-256s.so,sign,optimized,pass,keygen,0,3,343300,3,7440,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-256s,sign-04/lib/libCEDRUSALPHA-256s.so,sign,optimized,pass,sign,233,3,343533,3,5856,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-256s,sign-04/lib/libCEDRUSALPHA-256s.so,sign,optimized,pass,verify,233,3,343533,3,4528,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-384f,sign-04/lib/libCEDRUSALPHA-384f.so,sign,optimized,pass,keygen,79,3,394083,3,16340,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-384f,sign-04/lib/libCEDRUSALPHA-384f.so,sign,optimized,pass,sign,311,3,394315,3,12144,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-384f,sign-04/lib/libCEDRUSALPHA-384f.so,sign,optimized,pass,verify,311,3,394315,3,11856,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-384s,sign-04/lib/libCEDRUSALPHA-384s.so,sign,optimized,pass,keygen,79,3,378579,3,17504,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-384s,sign-04/lib/libCEDRUSALPHA-384s.so,sign,optimized,pass,sign,307,3,378807,3,13088,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-384s,sign-04/lib/libCEDRUSALPHA-384s.so,sign,optimized,pass,verify,307,3,378807,3,10864,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-512f,sign-04/lib/libCEDRUSALPHA-512f.so,sign,optimized,pass,keygen,95,3,445507,3,26128,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-512f,sign-04/lib/libCEDRUSALPHA-512f.so,sign,optimized,pass,sign,387,3,445799,3,18944,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-512f,sign-04/lib/libCEDRUSALPHA-512f.so,sign,optimized,pass,verify,387,3,445799,3,18736,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-512s,sign-04/lib/libCEDRUSALPHA-512s.so,sign,optimized,pass,keygen,95,3,416067,3,24816,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-512s,sign-04/lib/libCEDRUSALPHA-512s.so,sign,optimized,pass,sign,377,3,416349,3,18064,3
+sign-04,CEDRUSɑ,CEDRUSALPHA-512s,sign-04/lib/libCEDRUSALPHA-512s.so,sign,optimized,pass,verify,377,3,416349,3,15632,3
+sign-05,Chinith,sm4th_d3_128f_loose,sign-05/lib/libsm4th_d3_128f_loose.so,sign,optimized,pass,keygen,0,3,324331,3,1248,3
+sign-05,Chinith,sm4th_d3_128f_loose,sign-05/lib/libsm4th_d3_128f_loose.so,sign,optimized,pass,sign,1240950,3,1565281,3,164992,3
+sign-05,Chinith,sm4th_d3_128f_loose,sign-05/lib/libsm4th_d3_128f_loose.so,sign,optimized,pass,verify,1202259,3,1526590,3,179392,3
+sign-05,Chinith,sm4th_d3_128f_tight,sign-05/lib/libsm4th_d3_128f_tight.so,sign,optimized,pass,keygen,0,3,329471,3,1248,3
+sign-05,Chinith,sm4th_d3_128f_tight,sign-05/lib/libsm4th_d3_128f_tight.so,sign,optimized,pass,sign,1655554,3,1985025,3,245552,3
+sign-05,Chinith,sm4th_d3_128f_tight,sign-05/lib/libsm4th_d3_128f_tight.so,sign,optimized,pass,verify,1677165,3,2006636,3,269136,3
+sign-05,Chinith,sm4th_d3_128s_loose,sign-05/lib/libsm4th_d3_128s_loose.so,sign,optimized,pass,keygen,0,3,322663,3,1248,3
+sign-05,Chinith,sm4th_d3_128s_loose,sign-05/lib/libsm4th_d3_128s_loose.so,sign,optimized,pass,sign,8907794,3,9230457,3,164992,3
+sign-05,Chinith,sm4th_d3_128s_loose,sign-05/lib/libsm4th_d3_128s_loose.so,sign,optimized,pass,verify,8626505,3,8949168,3,179392,3
+sign-05,Chinith,sm4th_d3_128s_tight,sign-05/lib/libsm4th_d3_128s_tight.so,sign,optimized,pass,keygen,0,3,326783,3,1248,3
+sign-05,Chinith,sm4th_d3_128s_tight,sign-05/lib/libsm4th_d3_128s_tight.so,sign,optimized,pass,sign,13323042,3,13649825,3,245552,3
+sign-05,Chinith,sm4th_d3_128s_tight,sign-05/lib/libsm4th_d3_128s_tight.so,sign,optimized,pass,verify,13539167,3,13865950,3,269136,3
+sign-05,Chinith,sm4th_em_d2_128f_loose,sign-05/lib/libsm4th_em_d2_128f_loose.so,sign,optimized,pass,keygen,0,3,322542,3,1248,3
+sign-05,Chinith,sm4th_em_d2_128f_loose,sign-05/lib/libsm4th_em_d2_128f_loose.so,sign,optimized,pass,sign,830338,3,1152880,3,51112,3
+sign-05,Chinith,sm4th_em_d2_128f_loose,sign-05/lib/libsm4th_em_d2_128f_loose.so,sign,optimized,pass,verify,837459,3,1160001,3,66680,3
+sign-05,Chinith,sm4th_em_d2_128f_tight,sign-05/lib/libsm4th_em_d2_128f_tight.so,sign,optimized,pass,keygen,0,3,327060,3,1248,3
+sign-05,Chinith,sm4th_em_d2_128f_tight,sign-05/lib/libsm4th_em_d2_128f_tight.so,sign,optimized,pass,sign,1195964,3,1523024,3,76224,3
+sign-05,Chinith,sm4th_em_d2_128f_tight,sign-05/lib/libsm4th_em_d2_128f_tight.so,sign,optimized,pass,verify,1265581,3,1592641,3,101040,3
+sign-05,Chinith,sm4th_em_d2_128s_loose,sign-05/lib/libsm4th_em_d2_128s_loose.so,sign,optimized,pass,keygen,0,3,321428,3,1248,3
+sign-05,Chinith,sm4th_em_d2_128s_loose,sign-05/lib/libsm4th_em_d2_128s_loose.so,sign,optimized,pass,sign,5973336,3,6294764,3,51112,3
+sign-05,Chinith,sm4th_em_d2_128s_loose,sign-05/lib/libsm4th_em_d2_128s_loose.so,sign,optimized,pass,verify,6043721,3,6365149,3,66680,3
+sign-05,Chinith,sm4th_em_d2_128s_tight,sign-05/lib/libsm4th_em_d2_128s_tight.so,sign,optimized,pass,keygen,0,3,325166,3,1248,3
+sign-05,Chinith,sm4th_em_d2_128s_tight,sign-05/lib/libsm4th_em_d2_128s_tight.so,sign,optimized,pass,sign,9678538,3,10003704,3,76224,3
+sign-05,Chinith,sm4th_em_d2_128s_tight,sign-05/lib/libsm4th_em_d2_128s_tight.so,sign,optimized,pass,verify,10257823,3,10582989,3,101040,3
+sign-05,Chinith,ublockith_d3_256f,sign-05/lib/libublockith_d3_256f.so,sign,optimized,pass,keygen,0,3,349225,3,1400,3
+sign-05,Chinith,ublockith_d3_256f,sign-05/lib/libublockith_d3_256f.so,sign,optimized,pass,sign,6966642,3,7315867,3,208536,3
+sign-05,Chinith,ublockith_d3_256f,sign-05/lib/libublockith_d3_256f.so,sign,optimized,pass,verify,6301099,3,6650324,3,150040,3
+sign-05,Chinith,ublockith_d3_256s,sign-05/lib/libublockith_d3_256s.so,sign,optimized,pass,keygen,0,3,341813,3,1400,3
+sign-05,Chinith,ublockith_d3_256s,sign-05/lib/libublockith_d3_256s.so,sign,optimized,pass,sign,14162254,3,14504067,3,208520,3
+sign-05,Chinith,ublockith_d3_256s,sign-05/lib/libublockith_d3_256s.so,sign,optimized,pass,verify,12226455,3,12568268,3,150040,3
+sign-05,Chinith,ublockith_em_d3_256f,sign-05/lib/libublockith_em_d3_256f.so,sign,optimized,pass,keygen,0,3,342700,3,1400,3
+sign-05,Chinith,ublockith_em_d3_256f,sign-05/lib/libublockith_em_d3_256f.so,sign,optimized,pass,sign,1889242,3,2231942,3,208456,3
+sign-05,Chinith,ublockith_em_d3_256f,sign-05/lib/libublockith_em_d3_256f.so,sign,optimized,pass,verify,1420715,3,1763415,3,149992,3
+sign-05,Chinith,ublockith_em_d3_256s,sign-05/lib/libublockith_em_d3_256s.so,sign,optimized,pass,keygen,0,3,336728,3,1400,3
+sign-05,Chinith,ublockith_em_d3_256s,sign-05/lib/libublockith_em_d3_256s.so,sign,optimized,pass,sign,12928846,3,13265574,3,208456,3
+sign-05,Chinith,ublockith_em_d3_256s,sign-05/lib/libublockith_em_d3_256s.so,sign,optimized,pass,verify,12177303,3,12514031,3,149992,3
+sign-05,Chinith,vistrutith_d3_512f,sign-05/lib/libvistrutith_d3_512f.so,sign,optimized,pass,keygen,0,3,424586,3,1344,3
+sign-05,Chinith,vistrutith_d3_512f,sign-05/lib/libvistrutith_d3_512f.so,sign,optimized,pass,sign,6996498,3,7421084,3,134640,3
+sign-05,Chinith,vistrutith_d3_512f,sign-05/lib/libvistrutith_d3_512f.so,sign,optimized,pass,verify,5763147,3,6187733,3,133384,3
+sign-05,Chinith,vistrutith_d3_512s,sign-05/lib/libvistrutith_d3_512s.so,sign,optimized,pass,keygen,0,3,400802,3,1344,3
+sign-05,Chinith,vistrutith_d3_512s,sign-05/lib/libvistrutith_d3_512s.so,sign,optimized,pass,sign,51003994,3,51404796,3,134640,3
+sign-05,Chinith,vistrutith_d3_512s,sign-05/lib/libvistrutith_d3_512s.so,sign,optimized,pass,verify,48928803,3,49329605,3,133384,3
+sign-06,COMPASS-SIG,COMPASS-SIG-128,sign-06/lib/libCOMPASS-SIG-128.so,sign,optimized,pass,keygen,1407,3,323650,3,36228,3
+sign-06,COMPASS-SIG,COMPASS-SIG-128,sign-06/lib/libCOMPASS-SIG-128.so,sign,optimized,pass,sign,31711,3,355074,3,73556,3
+sign-06,COMPASS-SIG,COMPASS-SIG-128,sign-06/lib/libCOMPASS-SIG-128.so,sign,optimized,pass,verify,575,3,354882,3,35008,3
+sign-06,COMPASS-SIG,COMPASS-SIG-256,sign-06/lib/libCOMPASS-SIG-256.so,sign,optimized,pass,keygen,2527,3,329906,3,96644,3
+sign-06,COMPASS-SIG,COMPASS-SIG-256,sign-06/lib/libCOMPASS-SIG-256.so,sign,optimized,pass,sign,60671,3,390290,3,178068,3
+sign-06,COMPASS-SIG,COMPASS-SIG-256,sign-06/lib/libCOMPASS-SIG-256.so,sign,optimized,pass,verify,575,3,390098,3,91440,3
+sign-06,COMPASS-SIG,COMPASS-SIG-384,sign-06/lib/libCOMPASS-SIG-384.so,sign,optimized,pass,keygen,3487,3,337298,3,130436,3
+sign-06,COMPASS-SIG,COMPASS-SIG-384,sign-06/lib/libCOMPASS-SIG-384.so,sign,optimized,pass,sign,47455,3,384434,3,249316,3
+sign-06,COMPASS-SIG,COMPASS-SIG-384,sign-06/lib/libCOMPASS-SIG-384.so,sign,optimized,pass,verify,575,3,384466,3,123392,3
+sign-06,COMPASS-SIG,COMPASS-SIG-512,sign-06/lib/libCOMPASS-SIG-512.so,sign,optimized,pass,keygen,4351,3,343170,3,189828,3
+sign-06,COMPASS-SIG,COMPASS-SIG-512,sign-06/lib/libCOMPASS-SIG-512.so,sign,optimized,pass,sign,40351,3,383202,3,351876,3
+sign-06,COMPASS-SIG,COMPASS-SIG-512,sign-06/lib/libCOMPASS-SIG-512.so,sign,optimized,pass,verify,575,3,383362,3,178976,3
+sign-07,CS,CS_128,sign-07/lib/libCS-128.so,sign,optimized,pass,keygen,116,3,322058,3,27632,3
+sign-07,CS,CS_128,sign-07/lib/libCS-128.so,sign,optimized,pass,sign,5975,3,327917,3,54256,3
+sign-07,CS,CS_128,sign-07/lib/libCS-128.so,sign,optimized,pass,verify,204,3,322146,3,34736,3
+sign-07,CS,CS_256,sign-07/lib/libCS-256.so,sign,optimized,pass,keygen,159,3,326581,3,52848,3
+sign-07,CS,CS_256,sign-07/lib/libCS-256.so,sign,optimized,pass,sign,11863,3,338285,3,107584,3
+sign-07,CS,CS_256,sign-07/lib/libCS-256.so,sign,optimized,pass,verify,253,3,326675,3,69024,3
+sign-07,CS,CS_512,sign-07/lib/libCS-512.so,sign,optimized,pass,keygen,287,3,335888,3,124752,3
+sign-07,CS,CS_512,sign-07/lib/libCS-512.so,sign,optimized,pass,sign,17495,3,353096,3,219952,3
+sign-07,CS,CS_512,sign-07/lib/libCS-512.so,sign,optimized,pass,verify,445,3,336046,3,150496,3
+sign-08,DARTS,DARTS128,sign-08/lib/libDARTS128.so,sign,optimized,pass,keygen,1183,3,322820,3,33296,3
+sign-08,DARTS,DARTS128,sign-08/lib/libDARTS128.so,sign,optimized,pass,sign,15903,3,337540,3,103892,3
+sign-08,DARTS,DARTS128,sign-08/lib/libDARTS128.so,sign,optimized,pass,verify,3596,3,325233,3,45040,3
+sign-08,DARTS,DARTS256,sign-08/lib/libDARTS256.so,sign,optimized,pass,keygen,1183,3,326292,3,55824,3
+sign-08,DARTS,DARTS256,sign-08/lib/libDARTS256.so,sign,optimized,pass,sign,15903,3,341012,3,155748,3
+sign-08,DARTS,DARTS256,sign-08/lib/libDARTS256.so,sign,optimized,pass,verify,6860,3,331969,3,72816,3
+sign-08,DARTS,DARTS512,sign-08/lib/libDARTS512.so,sign,optimized,pass,keygen,1183,3,335255,3,111184,3
+sign-08,DARTS,DARTS512,sign-08/lib/libDARTS512.so,sign,optimized,pass,sign,31775,3,365847,3,308628,3
+sign-08,DARTS,DARTS512,sign-08/lib/libDARTS512.so,sign,optimized,pass,verify,14252,3,348324,3,142384,3
+sign-09,DOVE,dove_classic_128,sign-09/lib/libdove_classic_128.so,sign,optimized,pass,keygen,95721,3,798033,3,2628,3
+sign-09,DOVE,dove_classic_128,sign-09/lib/libdove_classic_128.so,sign,optimized,pass,sign,88700,3,791012,3,49256,3
+sign-09,DOVE,dove_classic_128,sign-09/lib/libdove_classic_128.so,sign,optimized,pass,verify,38464,3,740776,3,2304,3
+sign-09,DOVE,dove_classic_256,sign-09/lib/libdove_classic_256.so,sign,optimized,pass,keygen,1651601,3,5945765,3,2756,3
+sign-09,DOVE,dove_classic_256,sign-09/lib/libdove_classic_256.so,sign,optimized,pass,sign,631824,3,4925988,3,49976,3
+sign-09,DOVE,dove_classic_256,sign-09/lib/libdove_classic_256.so,sign,optimized,pass,verify,284064,3,4578228,3,2576,3
+sign-09,DOVE,dove_classic_512,sign-09/lib/libdove_classic_512.so,sign,optimized,pass,keygen,4806841,3,48139589,3,2848,3
+sign-09,DOVE,dove_classic_512,sign-09/lib/libdove_classic_512.so,sign,optimized,pass,sign,4615584,3,47948332,3,51240,3
+sign-09,DOVE,dove_classic_512,sign-09/lib/libdove_classic_512.so,sign,optimized,pass,verify,2079624,3,45412372,3,3136,3
+sign-09,DOVE,dove_pkc_skc_128,sign-09/lib/libdove_pkc_skc_128.so,sign,optimized,pass,keygen,95721,3,456997,3,2564,3
+sign-09,DOVE,dove_pkc_skc_128,sign-09/lib/libdove_pkc_skc_128.so,sign,optimized,pass,sign,92753,3,454029,3,49384,3
+sign-09,DOVE,dove_pkc_skc_128,sign-09/lib/libdove_pkc_skc_128.so,sign,optimized,pass,verify,44497,3,405773,3,2320,3
+sign-09,DOVE,dove_pkc_skc_256,sign-09/lib/libdove_pkc_skc_256.so,sign,optimized,pass,keygen,678752,3,1443620,3,2644,3
+sign-09,DOVE,dove_pkc_skc_256,sign-09/lib/libdove_pkc_skc_256.so,sign,optimized,pass,sign,663472,3,1428340,3,49752,3
+sign-09,DOVE,dove_pkc_skc_256,sign-09/lib/libdove_pkc_skc_256.so,sign,optimized,pass,verify,314833,3,1079701,3,2576,3
+sign-09,DOVE,dove_pkc_skc_512,sign-09/lib/libdove_pkc_skc_512.so,sign,optimized,pass,keygen,4806841,3,10187293,3,2816,3
+sign-09,DOVE,dove_pkc_skc_512,sign-09/lib/libdove_pkc_skc_512.so,sign,optimized,pass,sign,4753032,3,10133484,3,51272,3
+sign-09,DOVE,dove_pkc_skc_512,sign-09/lib/libdove_pkc_skc_512.so,sign,optimized,pass,verify,2235193,3,7615645,3,3456,3
+sign-10,Facto-DSA,Facto-DSA-128,sign-10/lib/libFacto-DSA-128.so,sign,optimized,pass,keygen,28556,3,389267,3,2792,3
+sign-10,Facto-DSA,Facto-DSA-128,sign-10/lib/libFacto-DSA-128.so,sign,optimized,pass,sign,261,3,360972,3,8544,3
+sign-10,Facto-DSA,Facto-DSA-128,sign-10/lib/libFacto-DSA-128.so,sign,optimized,pass,verify,6160,3,366871,3,2272,3
+sign-10,Facto-DSA,Facto-DSA-256,sign-10/lib/libFacto-DSA-256.so,sign,optimized,pass,keygen,131348,3,917575,3,3000,3
+sign-10,Facto-DSA,Facto-DSA-256,sign-10/lib/libFacto-DSA-256.so,sign,optimized,pass,sign,261,3,786488,3,22992,3
+sign-10,Facto-DSA,Facto-DSA-256,sign-10/lib/libFacto-DSA-256.so,sign,optimized,pass,verify,28560,3,814787,3,2368,3
+sign-10,Facto-DSA,Facto-DSA-512,sign-10/lib/libFacto-DSA-512.so,sign,optimized,pass,keygen,776262,3,6830089,3,3240,3
+sign-10,Facto-DSA,Facto-DSA-512,sign-10/lib/libFacto-DSA-512.so,sign,optimized,pass,sign,261,3,6054088,3,93472,3
+sign-10,Facto-DSA,Facto-DSA-512,sign-10/lib/libFacto-DSA-512.so,sign,optimized,pass,verify,183040,3,6236867,3,2560,3
+sign-11,FlexTree,Flextree-160f,sign-11/lib/libFlextree-160f.so,sign,optimized,pass,keygen,0,3,336329,3,10880,3
+sign-11,FlexTree,Flextree-160f,sign-11/lib/libFlextree-160f.so,sign,optimized,pass,sign,188820,3,525149,3,12720,3
+sign-11,FlexTree,Flextree-160f,sign-11/lib/libFlextree-160f.so,sign,optimized,pass,verify,116,3,336445,3,9408,3
+sign-11,FlexTree,Flextree-160s,sign-11/lib/libFlextree-160s.so,sign,optimized,pass,keygen,0,3,327237,3,4464,3
+sign-11,FlexTree,Flextree-160s,sign-11/lib/libFlextree-160s.so,sign,optimized,pass,sign,1697140,3,2024377,3,6784,3
+sign-11,FlexTree,Flextree-160s,sign-11/lib/libFlextree-160s.so,sign,optimized,pass,verify,116,3,327353,3,6992,3
+sign-11,FlexTree,Flextree-256f,sign-11/lib/libFlextree-256f.so,sign,optimized,pass,keygen,0,3,364585,3,9392,3
+sign-11,FlexTree,Flextree-256f,sign-11/lib/libFlextree-256f.so,sign,optimized,pass,sign,1081568,3,1446153,3,10064,3
+sign-11,FlexTree,Flextree-256f,sign-11/lib/libFlextree-256f.so,sign,optimized,pass,verify,152,3,364737,3,14928,3
+sign-11,FlexTree,Flextree-256s,sign-11/lib/libFlextree-256s.so,sign,optimized,pass,keygen,0,3,343149,3,7232,3
+sign-11,FlexTree,Flextree-256s,sign-11/lib/libFlextree-256s.so,sign,optimized,pass,sign,5201312,3,5544461,3,9472,3
+sign-11,FlexTree,Flextree-256s,sign-11/lib/libFlextree-256s.so,sign,optimized,pass,verify,152,3,343301,3,11920,3
+sign-11,FlexTree,Flextree-384f,sign-11/lib/libFlextree-384f.so,sign,optimized,pass,keygen,0,3,391221,3,16880,3
+sign-11,FlexTree,Flextree-384f,sign-11/lib/libFlextree-384f.so,sign,optimized,pass,sign,6895440,3,7286661,3,14432,3
+sign-11,FlexTree,Flextree-384f,sign-11/lib/libFlextree-384f.so,sign,optimized,pass,verify,200,3,391421,3,25872,3
+sign-11,FlexTree,Flextree-384s,sign-11/lib/libFlextree-384s.so,sign,optimized,pass,keygen,0,3,378005,3,19712,3
+sign-11,FlexTree,Flextree-384s,sign-11/lib/libFlextree-384s.so,sign,optimized,pass,sign,24047088,3,24425093,3,16272,3
+sign-11,FlexTree,Flextree-384s,sign-11/lib/libFlextree-384s.so,sign,optimized,pass,verify,200,3,378205,3,20640,3
+sign-11,FlexTree,Flextree-512f,sign-11/lib/libFlextree-512f.so,sign,optimized,pass,keygen,0,3,435217,3,25936,3
+sign-11,FlexTree,Flextree-512f,sign-11/lib/libFlextree-512f.so,sign,optimized,pass,sign,23285952,3,23721169,3,20528,3
+sign-11,FlexTree,Flextree-512f,sign-11/lib/libFlextree-512f.so,sign,optimized,pass,verify,248,3,435465,3,34416,3
+sign-11,FlexTree,Flextree-512s,sign-11/lib/libFlextree-512s.so,sign,optimized,pass,keygen,0,3,412869,3,25968,3
+sign-11,FlexTree,Flextree-512s,sign-11/lib/libFlextree-512s.so,sign,optimized,pass,sign,54946624,3,55359493,3,20544,3
+sign-11,FlexTree,Flextree-512s,sign-11/lib/libFlextree-512s.so,sign,optimized,pass,verify,248,3,413117,3,30912,3
+sign-12,Galas Signature Scheme,Galas-160F,sign-12/lib/libGalas-160F.so,sign,optimized,pass,keygen,60,3,323638,3,2512,3
+sign-12,Galas Signature Scheme,Galas-160F,sign-12/lib/libGalas-160F.so,sign,optimized,pass,sign,3798898,3,4122476,3,7584,3
+sign-12,Galas Signature Scheme,Galas-160F,sign-12/lib/libGalas-160F.so,sign,optimized,pass,verify,624176,3,3712554,3,7056,3
+sign-12,Galas Signature Scheme,Galas-160S,sign-12/lib/libGalas-160S.so,sign,optimized,pass,keygen,60,3,322486,3,2512,3
+sign-12,Galas Signature Scheme,Galas-160S,sign-12/lib/libGalas-160S.so,sign,optimized,pass,sign,6154098,3,6476524,3,7584,3
+sign-12,Galas Signature Scheme,Galas-160S,sign-12/lib/libGalas-160S.so,sign,optimized,pass,verify,2069287,3,5156513,3,7056,3
+sign-12,Galas Signature Scheme,Galas-256F,sign-12/lib/libGalas-256F.so,sign,optimized,pass,keygen,96,3,333708,3,2512,3
+sign-12,Galas Signature Scheme,Galas-256F,sign-12/lib/libGalas-256F.so,sign,optimized,pass,sign,11159826,3,11493438,3,7584,3
+sign-12,Galas Signature Scheme,Galas-256F,sign-12/lib/libGalas-256F.so,sign,optimized,pass,verify,1015568,3,10786364,3,7056,3
+sign-12,Galas Signature Scheme,Galas-256S,sign-12/lib/libGalas-256S.so,sign,optimized,pass,keygen,96,3,329872,3,2512,3
+sign-12,Galas Signature Scheme,Galas-256S,sign-12/lib/libGalas-256S.so,sign,optimized,pass,sign,23232786,3,23562562,3,7584,3
+sign-12,Galas Signature Scheme,Galas-256S,sign-12/lib/libGalas-256S.so,sign,optimized,pass,verify,9067667,3,18834627,3,7056,3
+sign-12,Galas Signature Scheme,Galas-384F,sign-12/lib/libGalas-384F.so,sign,optimized,pass,keygen,144,3,351254,3,2512,3
+sign-12,Galas Signature Scheme,Galas-384F,sign-12/lib/libGalas-384F.so,sign,optimized,pass,sign,36173202,3,36524312,3,7584,3
+sign-12,Galas Signature Scheme,Galas-384F,sign-12/lib/libGalas-384F.so,sign,optimized,pass,verify,1878467,3,34080073,3,7056,3
+sign-12,Galas Signature Scheme,Galas-384S,sign-12/lib/libGalas-384S.so,sign,optimized,pass,keygen,144,3,345654,3,2512,3
+sign-12,Galas Signature Scheme,Galas-384S,sign-12/lib/libGalas-384S.so,sign,optimized,pass,sign,61916562,3,62262072,3,7584,3
+sign-12,Galas Signature Scheme,Galas-384S,sign-12/lib/libGalas-384S.so,sign,optimized,pass,verify,18976323,3,51172329,3,7056,3
+sign-12,Galas Signature Scheme,Galas-512F,sign-12/lib/libGalas-512F.so,sign,optimized,pass,keygen,192,3,377398,3,2512,3
+sign-12,Galas Signature Scheme,Galas-512F,sign-12/lib/libGalas-512F.so,sign,optimized,pass,sign,82616850,3,82994056,3,7584,3
+sign-12,Galas Signature Scheme,Galas-512F,sign-12/lib/libGalas-512F.so,sign,optimized,pass,verify,3359667,3,79234345,3,7056,3
+sign-12,Galas Signature Scheme,Galas-512S,sign-12/lib/libGalas-512S.so,sign,optimized,pass,keygen,192,3,367498,3,2512,3
+sign-12,Galas Signature Scheme,Galas-512S,sign-12/lib/libGalas-512S.so,sign,optimized,pass,sign,132669970,3,133037276,3,7584,3
+sign-12,Galas Signature Scheme,Galas-512S,sign-12/lib/libGalas-512S.so,sign,optimized,pass,verify,35928755,3,111793533,3,7056,3
+sign-13,GreatWall Signature Algorithm,GreatWall128f,sign-13/lib/libGreatWall128f.so,sign,optimized,pass,keygen,49,3,321054,3,2852,3
+sign-13,GreatWall Signature Algorithm,GreatWall128f,sign-13/lib/libGreatWall128f.so,sign,optimized,pass,sign,406972,3,727977,3,77560,3
+sign-13,GreatWall Signature Algorithm,GreatWall128f,sign-13/lib/libGreatWall128f.so,sign,optimized,pass,verify,259571,3,580576,3,77240,3
+sign-13,GreatWall Signature Algorithm,GreatWall128s,sign-13/lib/libGreatWall128s.so,sign,optimized,pass,keygen,49,3,320416,3,2852,3
+sign-13,GreatWall Signature Algorithm,GreatWall128s,sign-13/lib/libGreatWall128s.so,sign,optimized,pass,sign,2896702,3,3217069,3,77560,3
+sign-13,GreatWall Signature Algorithm,GreatWall128s,sign-13/lib/libGreatWall128s.so,sign,optimized,pass,verify,1815413,3,2135780,3,77240,3
+sign-13,GreatWall Signature Algorithm,GreatWall192f,sign-13/lib/libGreatWall192f.so,sign,optimized,pass,keygen,56,3,325705,3,2608,3
+sign-13,GreatWall Signature Algorithm,GreatWall192f,sign-13/lib/libGreatWall192f.so,sign,optimized,pass,sign,1012700,3,1338349,3,183712,3
+sign-13,GreatWall Signature Algorithm,GreatWall192f,sign-13/lib/libGreatWall192f.so,sign,optimized,pass,verify,644107,3,969756,3,183376,3
+sign-13,GreatWall Signature Algorithm,GreatWall192s,sign-13/lib/libGreatWall192s.so,sign,optimized,pass,keygen,56,3,324497,3,2608,3
+sign-13,GreatWall Signature Algorithm,GreatWall192s,sign-13/lib/libGreatWall192s.so,sign,optimized,pass,sign,9465636,3,9790077,3,183712,3
+sign-13,GreatWall Signature Algorithm,GreatWall192s,sign-13/lib/libGreatWall192s.so,sign,optimized,pass,verify,5926739,3,6251180,3,183376,3
+sign-13,GreatWall Signature Algorithm,GreatWall256f,sign-13/lib/libGreatWall256f.so,sign,optimized,pass,keygen,64,3,331993,3,2528,3
+sign-13,GreatWall Signature Algorithm,GreatWall256f,sign-13/lib/libGreatWall256f.so,sign,optimized,pass,sign,1919068,3,2250997,3,261712,3
+sign-13,GreatWall Signature Algorithm,GreatWall256f,sign-13/lib/libGreatWall256f.so,sign,optimized,pass,verify,1218691,3,1550620,3,261424,3
+sign-13,GreatWall Signature Algorithm,GreatWall256s,sign-13/lib/libGreatWall256s.so,sign,optimized,pass,keygen,64,3,329969,3,2528,3
+sign-13,GreatWall Signature Algorithm,GreatWall256s,sign-13/lib/libGreatWall256s.so,sign,optimized,pass,sign,15777908,3,16107813,3,261712,3
+sign-13,GreatWall Signature Algorithm,GreatWall256s,sign-13/lib/libGreatWall256s.so,sign,optimized,pass,verify,9879707,3,10209612,3,261424,3
+sign-13,GreatWall Signature Algorithm,GreatWall512f,sign-13/lib/libGreatWall512f.so,sign,optimized,pass,keygen,97,3,375710,3,3008,3
+sign-13,GreatWall Signature Algorithm,GreatWall512f,sign-13/lib/libGreatWall512f.so,sign,optimized,pass,sign,8585948,3,8961561,3,893416,3
+sign-13,GreatWall Signature Algorithm,GreatWall512f,sign-13/lib/libGreatWall512f.so,sign,optimized,pass,verify,5440227,3,5815840,3,892952,3
+sign-13,GreatWall Signature Algorithm,GreatWall512s,sign-13/lib/libGreatWall512s.so,sign,optimized,pass,keygen,97,3,367910,3,3332,3
+sign-13,GreatWall Signature Algorithm,GreatWall512s,sign-13/lib/libGreatWall512s.so,sign,optimized,pass,sign,75687012,3,76054825,3,893416,3
+sign-13,GreatWall Signature Algorithm,GreatWall512s,sign-13/lib/libGreatWall512s.so,sign,optimized,pass,verify,47375467,3,47743280,3,892952,3
+sign-14,Lynxer,Lynxer-160f,sign-14/lib/libLynxer-160f.so,sign,optimized,pass,keygen,512,3,323928,3,166884,3
+sign-14,Lynxer,Lynxer-160f,sign-14/lib/libLynxer-160f.so,sign,optimized,pass,sign,404888,3,728304,3,179744,3
+sign-14,Lynxer,Lynxer-160f,sign-14/lib/libLynxer-160f.so,sign,optimized,pass,verify,234423,3,557839,3,179184,3
+sign-14,Lynxer,Lynxer-160s,sign-14/lib/libLynxer-160s.so,sign,optimized,pass,keygen,512,3,322734,3,166884,3
+sign-14,Lynxer,Lynxer-160s,sign-14/lib/libLynxer-160s.so,sign,optimized,pass,sign,3304142,3,3626364,3,179744,3
+sign-14,Lynxer,Lynxer-160s,sign-14/lib/libLynxer-160s.so,sign,optimized,pass,verify,1876995,3,2199217,3,179184,3
+sign-14,Lynxer,Lynxer-256f,sign-14/lib/libLynxer-256f.so,sign,optimized,pass,keygen,512,3,333272,3,167092,3
+sign-14,Lynxer,Lynxer-256f,sign-14/lib/libLynxer-256f.so,sign,optimized,pass,sign,910568,3,1243328,3,186800,3
+sign-14,Lynxer,Lynxer-256f,sign-14/lib/libLynxer-256f.so,sign,optimized,pass,verify,527327,3,860087,3,185552,3
+sign-14,Lynxer,Lynxer-256s,sign-14/lib/libLynxer-256s.so,sign,optimized,pass,keygen,512,3,330366,3,167092,3
+sign-14,Lynxer,Lynxer-256s,sign-14/lib/libLynxer-256s.so,sign,optimized,pass,sign,9238702,3,9568556,3,186800,3
+sign-14,Lynxer,Lynxer-256s,sign-14/lib/libLynxer-256s.so,sign,optimized,pass,verify,5036223,3,5366077,3,185552,3
+sign-14,Lynxer,Lynxer-384f,sign-14/lib/libLynxer-384f.so,sign,optimized,pass,keygen,512,3,352348,3,166900,3
+sign-14,Lynxer,Lynxer-384f,sign-14/lib/libLynxer-384f.so,sign,optimized,pass,sign,1984060,3,2335896,3,206832,3
+sign-14,Lynxer,Lynxer-384f,sign-14/lib/libLynxer-384f.so,sign,optimized,pass,verify,1179359,3,1531195,3,205888,3
+sign-14,Lynxer,Lynxer-384s,sign-14/lib/libLynxer-384s.so,sign,optimized,pass,keygen,512,3,345734,3,166900,3
+sign-14,Lynxer,Lynxer-384s,sign-14/lib/libLynxer-384s.so,sign,optimized,pass,sign,17807430,3,18152652,3,206832,3
+sign-14,Lynxer,Lynxer-384s,sign-14/lib/libLynxer-384s.so,sign,optimized,pass,verify,10405199,3,10750421,3,205888,3
+sign-14,Lynxer,Lynxer-512f,sign-14/lib/libLynxer-512f.so,sign,optimized,pass,keygen,512,3,379394,3,167572,3
+sign-14,Lynxer,Lynxer-512f,sign-14/lib/libLynxer-512f.so,sign,optimized,pass,sign,3282889,3,3661771,3,239056,3
+sign-14,Lynxer,Lynxer-512f,sign-14/lib/libLynxer-512f.so,sign,optimized,pass,verify,1969119,3,2348001,3,236096,3
+sign-14,Lynxer,Lynxer-512s,sign-14/lib/libLynxer-512s.so,sign,optimized,pass,keygen,512,3,367182,3,167572,3
+sign-14,Lynxer,Lynxer-512s,sign-14/lib/libLynxer-512s.so,sign,optimized,pass,sign,31649630,3,32016300,3,239056,3
+sign-14,Lynxer,Lynxer-512s,sign-14/lib/libLynxer-512s.so,sign,optimized,pass,verify,18548063,3,18914733,3,236096,3
+sign-15,MORNING-ATLAS,lwrdsa128,sign-15/lib/liblwrdsa128.so,sign,optimized,pass,keygen,871,3,323941,3,60272,3
+sign-15,MORNING-ATLAS,lwrdsa128,sign-15/lib/liblwrdsa128.so,sign,optimized,pass,sign,975,3,324045,3,103696,3
+sign-15,MORNING-ATLAS,lwrdsa128,sign-15/lib/liblwrdsa128.so,sign,optimized,pass,verify,975,3,324149,3,66352,3
+sign-15,MORNING-ATLAS,lwrdsa192,sign-15/lib/liblwrdsa192.so,sign,optimized,pass,keygen,871,3,327033,3,109392,3
+sign-15,MORNING-ATLAS,lwrdsa192,sign-15/lib/liblwrdsa192.so,sign,optimized,pass,sign,975,3,327137,3,175376,3
+sign-15,MORNING-ATLAS,lwrdsa192,sign-15/lib/liblwrdsa192.so,sign,optimized,pass,verify,975,3,327241,3,117520,3
+sign-15,MORNING-ATLAS,lwrdsa256,sign-15/lib/liblwrdsa256.so,sign,optimized,pass,keygen,871,3,329924,3,111008,3
+sign-15,MORNING-ATLAS,lwrdsa256,sign-15/lib/liblwrdsa256.so,sign,optimized,pass,sign,975,3,330028,3,200096,3
+sign-15,MORNING-ATLAS,lwrdsa256,sign-15/lib/liblwrdsa256.so,sign,optimized,pass,verify,975,3,330132,3,122208,3
+sign-15,MORNING-ATLAS,lwrdsa512,sign-15/lib/liblwrdsa512.so,sign,optimized,pass,keygen,2551,3,344773,3,252048,3
+sign-15,MORNING-ATLAS,lwrdsa512,sign-15/lib/liblwrdsa512.so,sign,optimized,pass,sign,2655,3,344877,3,430224,3
+sign-15,MORNING-ATLAS,lwrdsa512,sign-15/lib/liblwrdsa512.so,sign,optimized,pass,verify,2655,3,344981,3,274512,3
+sign-16,Octarine,Octarine-128,sign-16/lib/libOctarine-128.so,sign,optimized,pass,keygen,799,3,324675,3,47456,3
+sign-16,Octarine,Octarine-128,sign-16/lib/libOctarine-128.so,sign,optimized,pass,sign,799,3,324675,3,72480,3
+sign-16,Octarine,Octarine-128,sign-16/lib/libOctarine-128.so,sign,optimized,pass,verify,799,3,324675,3,68576,3
+sign-16,Octarine,Octarine-256,sign-16/lib/libOctarine-256.so,sign,optimized,pass,keygen,799,3,330760,3,85348,3
+sign-16,Octarine,Octarine-256,sign-16/lib/libOctarine-256.so,sign,optimized,pass,sign,799,3,330760,3,126884,3
+sign-16,Octarine,Octarine-256,sign-16/lib/libOctarine-256.so,sign,optimized,pass,verify,799,3,330760,3,115220,3
+sign-16,Octarine,Octarine-512,sign-16/lib/libOctarine-512.so,sign,optimized,pass,keygen,799,3,350008,3,198820,3
+sign-16,Octarine,Octarine-512,sign-16/lib/libOctarine-512.so,sign,optimized,pass,sign,799,3,350008,3,287972,3
+sign-16,Octarine,Octarine-512,sign-16/lib/libOctarine-512.so,sign,optimized,pass,verify,799,3,350008,3,253988,3
+sign-17,OPS Digital Signature Algorithm,OPSsig-128,sign-17/lib/libOPSsig-128.so,sign,optimized,pass,keygen,5220,3,333503,3,53876,3
+sign-17,OPS Digital Signature Algorithm,OPSsig-128,sign-17/lib/libOPSsig-128.so,sign,optimized,pass,sign,2157,3,330440,3,98240,3
+sign-17,OPS Digital Signature Algorithm,OPSsig-128,sign-17/lib/libOPSsig-128.so,sign,optimized,pass,verify,5220,3,333503,3,51812,3
+sign-17,OPS Digital Signature Algorithm,OPSsig-256,sign-17/lib/libOPSsig-256.so,sign,optimized,pass,keygen,6884,3,338406,3,78452,3
+sign-17,OPS Digital Signature Algorithm,OPSsig-256,sign-17/lib/libOPSsig-256.so,sign,optimized,pass,sign,3396,3,334918,3,152256,3
+sign-17,OPS Digital Signature Algorithm,OPSsig-256,sign-17/lib/libOPSsig-256.so,sign,optimized,pass,verify,6884,3,338406,3,75632,3
+sign-17,OPS Digital Signature Algorithm,OPSsig-512,sign-17/lib/libOPSsig-512.so,sign,optimized,pass,keygen,13540,3,359735,3,154228,3
+sign-17,OPS Digital Signature Algorithm,OPSsig-512,sign-17/lib/libOPSsig-512.so,sign,optimized,pass,sign,5476,3,351671,3,302784,3
+sign-17,OPS Digital Signature Algorithm,OPSsig-512,sign-17/lib/libOPSsig-512.so,sign,optimized,pass,verify,13540,3,359735,3,147440,3
+sign-18,Origami,Origami-128,sign-18/lib/libOrigami-128.so,sign,optimized,pass,keygen,11904,3,332567,3,5040,3
+sign-18,Origami,Origami-128,sign-18/lib/libOrigami-128.so,sign,optimized,pass,sign,208735,3,529398,3,26224,3
+sign-18,Origami,Origami-128,sign-18/lib/libOrigami-128.so,sign,optimized,pass,verify,8992,3,329655,3,19504,3
+sign-18,Origami,Origami-256,sign-18/lib/libOrigami-256.so,sign,optimized,pass,keygen,74691,3,407742,3,10768,3
+sign-18,Origami,Origami-256,sign-18/lib/libOrigami-256.so,sign,optimized,pass,sign,6918087,3,7251138,3,47668,3
+sign-18,Origami,Origami-256,sign-18/lib/libOrigami-256.so,sign,optimized,pass,verify,38087,3,371138,3,104112,3
+sign-18,Origami,Origami-384,sign-18/lib/libOrigami-384.so,sign,optimized,pass,keygen,139471,3,485942,3,16580,3
+sign-18,Origami,Origami-384,sign-18/lib/libOrigami-384.so,sign,optimized,pass,sign,15430399,3,15776870,3,71300,3
+sign-18,Origami,Origami-384,sign-18/lib/libOrigami-384.so,sign,optimized,pass,verify,63999,3,410470,3,255520,3
+sign-18,Origami,Origami-512,sign-18/lib/libOrigami-512.so,sign,optimized,pass,keygen,179311,3,534054,3,20308,3
+sign-18,Origami,Origami-512,sign-18/lib/libOrigami-512.so,sign,optimized,pass,sign,12531775,3,12886518,3,85600,3
+sign-18,Origami,Origami-512,sign-18/lib/libOrigami-512.so,sign,optimized,pass,verify,80987,3,435730,3,370928,3
+sign-19,Phoenix,Phoenix-SHAKE-128f,sign-19/lib/libPhoenix-SHAKE-128f.so,sign,optimized,pass,keygen,0,3,331308,3,4176,3
+sign-19,Phoenix,Phoenix-SHAKE-128f,sign-19/lib/libPhoenix-SHAKE-128f.so,sign,optimized,pass,sign,60,3,331368,3,4560,3
+sign-19,Phoenix,Phoenix-SHAKE-128f,sign-19/lib/libPhoenix-SHAKE-128f.so,sign,optimized,pass,verify,60,3,331368,3,6048,3
+sign-19,Phoenix,Phoenix-SHAKE-128s,sign-19/lib/libPhoenix-SHAKE-128s.so,sign,optimized,pass,keygen,0,3,323896,3,3664,3
+sign-19,Phoenix,Phoenix-SHAKE-128s,sign-19/lib/libPhoenix-SHAKE-128s.so,sign,optimized,pass,sign,60,3,323956,3,4192,3
+sign-19,Phoenix,Phoenix-SHAKE-128s,sign-19/lib/libPhoenix-SHAKE-128s.so,sign,optimized,pass,verify,60,3,323956,3,5248,3
+sign-19,Phoenix,Phoenix-SHAKE-192f,sign-19/lib/libPhoenix-SHAKE-192f.so,sign,optimized,pass,keygen,0,3,348452,3,5936,3
+sign-19,Phoenix,Phoenix-SHAKE-192f,sign-19/lib/libPhoenix-SHAKE-192f.so,sign,optimized,pass,sign,60,3,348512,3,6080,3
+sign-19,Phoenix,Phoenix-SHAKE-192f,sign-19/lib/libPhoenix-SHAKE-192f.so,sign,optimized,pass,verify,60,3,348512,3,8960,3
+sign-19,Phoenix,Phoenix-SHAKE-192s,sign-19/lib/libPhoenix-SHAKE-192s.so,sign,optimized,pass,keygen,0,3,331018,3,4640,3
+sign-19,Phoenix,Phoenix-SHAKE-192s,sign-19/lib/libPhoenix-SHAKE-192s.so,sign,optimized,pass,sign,60,3,331078,3,5728,3
+sign-19,Phoenix,Phoenix-SHAKE-192s,sign-19/lib/libPhoenix-SHAKE-192s.so,sign,optimized,pass,verify,60,3,331078,3,7136,3
+sign-19,Phoenix,Phoenix-SHAKE-256f,sign-19/lib/libPhoenix-SHAKE-256f.so,sign,optimized,pass,keygen,0,3,362640,3,7136,3
+sign-19,Phoenix,Phoenix-SHAKE-256f,sign-19/lib/libPhoenix-SHAKE-256f.so,sign,optimized,pass,sign,60,3,362700,3,8656,3
+sign-19,Phoenix,Phoenix-SHAKE-256f,sign-19/lib/libPhoenix-SHAKE-256f.so,sign,optimized,pass,verify,60,3,362700,3,14528,3
+sign-19,Phoenix,Phoenix-SHAKE-256s,sign-19/lib/libPhoenix-SHAKE-256s.so,sign,optimized,pass,keygen,0,3,342352,3,5840,3
+sign-19,Phoenix,Phoenix-SHAKE-256s,sign-19/lib/libPhoenix-SHAKE-256s.so,sign,optimized,pass,sign,60,3,342412,3,6672,3
+sign-19,Phoenix,Phoenix-SHAKE-256s,sign-19/lib/libPhoenix-SHAKE-256s.so,sign,optimized,pass,verify,60,3,342412,3,9264,3
+sign-19,Phoenix,Phoenix-SHAKE-384f,sign-19/lib/libPhoenix-SHAKE-384f.so,sign,optimized,pass,keygen,0,3,406272,3,11776,3
+sign-19,Phoenix,Phoenix-SHAKE-384f,sign-19/lib/libPhoenix-SHAKE-384f.so,sign,optimized,pass,sign,60,3,406332,3,10432,3
+sign-19,Phoenix,Phoenix-SHAKE-384f,sign-19/lib/libPhoenix-SHAKE-384f.so,sign,optimized,pass,verify,60,3,406332,3,17760,3
+sign-19,Phoenix,Phoenix-SHAKE-384s,sign-19/lib/libPhoenix-SHAKE-384s.so,sign,optimized,pass,keygen,0,3,372556,3,10064,3
+sign-19,Phoenix,Phoenix-SHAKE-384s,sign-19/lib/libPhoenix-SHAKE-384s.so,sign,optimized,pass,sign,60,3,372616,3,10480,3
+sign-19,Phoenix,Phoenix-SHAKE-384s,sign-19/lib/libPhoenix-SHAKE-384s.so,sign,optimized,pass,verify,60,3,372616,3,16760,3
+sign-19,Phoenix,Phoenix-SHAKE-512f,sign-19/lib/libPhoenix-SHAKE-512f.so,sign,optimized,pass,keygen,0,3,456380,3,15896,3
+sign-19,Phoenix,Phoenix-SHAKE-512f,sign-19/lib/libPhoenix-SHAKE-512f.so,sign,optimized,pass,sign,60,3,456440,3,13536,3
+sign-19,Phoenix,Phoenix-SHAKE-512f,sign-19/lib/libPhoenix-SHAKE-512f.so,sign,optimized,pass,verify,60,3,456440,3,28424,3
+sign-19,Phoenix,Phoenix-SHAKE-512s,sign-19/lib/libPhoenix-SHAKE-512s.so,sign,optimized,pass,keygen,0,3,416402,3,18376,3
+sign-19,Phoenix,Phoenix-SHAKE-512s,sign-19/lib/libPhoenix-SHAKE-512s.so,sign,optimized,pass,sign,60,3,416462,3,13920,3
+sign-19,Phoenix,Phoenix-SHAKE-512s,sign-19/lib/libPhoenix-SHAKE-512s.so,sign,optimized,pass,verify,60,3,416462,3,29512,3
+sign-19,Phoenix,Phoenix-SM3-128f,sign-19/lib/libPhoenix-SM3-128f.so,sign,optimized,pass,keygen,0,3,331306,3,5664,3
+sign-19,Phoenix,Phoenix-SM3-128f,sign-19/lib/libPhoenix-SM3-128f.so,sign,optimized,pass,sign,60,3,331366,3,6272,3
+sign-19,Phoenix,Phoenix-SM3-128f,sign-19/lib/libPhoenix-SM3-128f.so,sign,optimized,pass,verify,60,3,331366,3,6256,3
+sign-19,Phoenix,Phoenix-SM3-128s,sign-19/lib/libPhoenix-SM3-128s.so,sign,optimized,pass,keygen,0,3,323894,3,5152,3
+sign-19,Phoenix,Phoenix-SM3-128s,sign-19/lib/libPhoenix-SM3-128s.so,sign,optimized,pass,sign,60,3,323954,3,5904,3
+sign-19,Phoenix,Phoenix-SM3-128s,sign-19/lib/libPhoenix-SM3-128s.so,sign,optimized,pass,verify,60,3,323954,3,5440,3
+sign-19,Phoenix,Phoenix-SM3-192f,sign-19/lib/libPhoenix-SM3-192f.so,sign,optimized,pass,keygen,0,3,348450,3,7632,3
+sign-19,Phoenix,Phoenix-SM3-192f,sign-19/lib/libPhoenix-SM3-192f.so,sign,optimized,pass,sign,60,3,348510,3,7808,3
+sign-19,Phoenix,Phoenix-SM3-192f,sign-19/lib/libPhoenix-SM3-192f.so,sign,optimized,pass,verify,60,3,348510,3,9648,3
+sign-19,Phoenix,Phoenix-SM3-192s,sign-19/lib/libPhoenix-SM3-192s.so,sign,optimized,pass,keygen,0,3,331016,3,6144,3
+sign-19,Phoenix,Phoenix-SM3-192s,sign-19/lib/libPhoenix-SM3-192s.so,sign,optimized,pass,sign,60,3,331076,3,7456,3
+sign-19,Phoenix,Phoenix-SM3-192s,sign-19/lib/libPhoenix-SM3-192s.so,sign,optimized,pass,verify,60,3,331076,3,7680,3
+sign-19,Phoenix,Phoenix-SM3-256f,sign-19/lib/libPhoenix-SM3-256f.so,sign,optimized,pass,keygen,0,3,362638,3,9360,3
+sign-19,Phoenix,Phoenix-SM3-256f,sign-19/lib/libPhoenix-SM3-256f.so,sign,optimized,pass,sign,60,3,362698,3,10368,3
+sign-19,Phoenix,Phoenix-SM3-256f,sign-19/lib/libPhoenix-SM3-256f.so,sign,optimized,pass,verify,60,3,362698,3,15232,3
+sign-19,Phoenix,Phoenix-SM3-256s,sign-19/lib/libPhoenix-SM3-256s.so,sign,optimized,pass,keygen,0,3,342350,3,7392,3
+sign-19,Phoenix,Phoenix-SM3-256s,sign-19/lib/libPhoenix-SM3-256s.so,sign,optimized,pass,sign,60,3,342410,3,8384,3
+sign-19,Phoenix,Phoenix-SM3-256s,sign-19/lib/libPhoenix-SM3-256s.so,sign,optimized,pass,verify,60,3,342410,3,9968,3
+sign-19,Phoenix,Phoenix-SM3-384f-PQForge-Wide-v1,sign-19/lib/libPhoenix-SM3-384f-PQForge-Wide-v1.so,sign,optimized,pass,keygen,0,3,406286,3,15328,3
+sign-19,Phoenix,Phoenix-SM3-384f-PQForge-Wide-v1,sign-19/lib/libPhoenix-SM3-384f-PQForge-Wide-v1.so,sign,optimized,pass,sign,60,3,406346,3,11920,3
+sign-19,Phoenix,Phoenix-SM3-384f-PQForge-Wide-v1,sign-19/lib/libPhoenix-SM3-384f-PQForge-Wide-v1.so,sign,optimized,pass,verify,60,3,406346,3,18896,3
+sign-19,Phoenix,Phoenix-SM3-384s-PQForge-Wide-v1,sign-19/lib/libPhoenix-SM3-384s-PQForge-Wide-v1.so,sign,optimized,pass,keygen,0,3,372570,3,12704,3
+sign-19,Phoenix,Phoenix-SM3-384s-PQForge-Wide-v1,sign-19/lib/libPhoenix-SM3-384s-PQForge-Wide-v1.so,sign,optimized,pass,sign,60,3,372630,3,10112,3
+sign-19,Phoenix,Phoenix-SM3-384s-PQForge-Wide-v1,sign-19/lib/libPhoenix-SM3-384s-PQForge-Wide-v1.so,sign,optimized,pass,verify,60,3,372630,3,17680,3
+sign-19,Phoenix,Phoenix-SM3-512f-PQForge-Wide-v1,sign-19/lib/libPhoenix-SM3-512f-PQForge-Wide-v1.so,sign,optimized,pass,keygen,0,3,456394,3,21408,3
+sign-19,Phoenix,Phoenix-SM3-512f-PQForge-Wide-v1,sign-19/lib/libPhoenix-SM3-512f-PQForge-Wide-v1.so,sign,optimized,pass,sign,60,3,456454,3,16096,3
+sign-19,Phoenix,Phoenix-SM3-512f-PQForge-Wide-v1,sign-19/lib/libPhoenix-SM3-512f-PQForge-Wide-v1.so,sign,optimized,pass,verify,60,3,456454,3,29376,3
+sign-19,Phoenix,Phoenix-SM3-512s-PQForge-Wide-v1,sign-19/lib/libPhoenix-SM3-512s-PQForge-Wide-v1.so,sign,optimized,pass,keygen,0,3,416416,3,24848,3
+sign-19,Phoenix,Phoenix-SM3-512s-PQForge-Wide-v1,sign-19/lib/libPhoenix-SM3-512s-PQForge-Wide-v1.so,sign,optimized,pass,sign,60,3,416476,3,18336,3
+sign-19,Phoenix,Phoenix-SM3-512s-PQForge-Wide-v1,sign-19/lib/libPhoenix-SM3-512s-PQForge-Wide-v1.so,sign,optimized,pass,verify,60,3,416476,3,30464,3
+sign-20,Qing Luan,QingLuan-128,sign-20/lib/libQingLuan-128.so,sign,optimized,pass,keygen,4054,3,340419,3,2368,3
+sign-20,Qing Luan,QingLuan-128,sign-20/lib/libQingLuan-128.so,sign,optimized,pass,sign,89635,3,426000,3,3424,3
+sign-20,Qing Luan,QingLuan-128,sign-20/lib/libQingLuan-128.so,sign,optimized,pass,verify,52950,3,389315,3,2432,3
+sign-20,Qing Luan,QingLuan-256,sign-20/lib/libQingLuan-256.so,sign,optimized,pass,keygen,15502,3,407503,3,2592,3
+sign-20,Qing Luan,QingLuan-256,sign-20/lib/libQingLuan-256.so,sign,optimized,pass,sign,354599,3,746600,3,4304,3
+sign-20,Qing Luan,QingLuan-256,sign-20/lib/libQingLuan-256.so,sign,optimized,pass,verify,209550,3,601551,3,3840,3
+sign-20,Qing Luan,QingLuan-384,sign-20/lib/libQingLuan-384.so,sign,optimized,pass,keygen,33448,3,516247,3,2800,3
+sign-20,Qing Luan,QingLuan-384,sign-20/lib/libQingLuan-384.so,sign,optimized,pass,sign,781415,3,1264214,3,5280,3
+sign-20,Qing Luan,QingLuan-384,sign-20/lib/libQingLuan-384.so,sign,optimized,pass,verify,462254,3,945053,3,5232,3
+sign-20,Qing Luan,QingLuan-512,sign-20/lib/libQingLuan-512.so,sign,optimized,pass,keygen,58703,3,669485,3,3024,3
+sign-20,Qing Luan,QingLuan-512,sign-20/lib/libQingLuan-512.so,sign,optimized,pass,sign,1384441,3,1995223,3,6544,3
+sign-20,Qing Luan,QingLuan-512,sign-20/lib/libQingLuan-512.so,sign,optimized,pass,verify,819149,3,1429931,3,6624,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-160f,sign-21/lib/libReSolveD-alpha-160f.so,sign,optimized,pass,keygen,318904,3,643459,3,2308,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-160f,sign-21/lib/libReSolveD-alpha-160f.so,sign,optimized,pass,sign,715682,3,1040237,3,7744,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-160f,sign-21/lib/libReSolveD-alpha-160f.so,sign,optimized,pass,verify,382710,3,707265,3,6768,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-160s,sign-21/lib/libReSolveD-alpha-160s.so,sign,optimized,pass,keygen,318904,3,641915,3,2308,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-160s,sign-21/lib/libReSolveD-alpha-160s.so,sign,optimized,pass,sign,3517692,3,3840703,3,7744,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-160s,sign-21/lib/libReSolveD-alpha-160s.so,sign,optimized,pass,verify,1884995,3,2208006,3,6768,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-256f,sign-21/lib/libReSolveD-alpha-256f.so,sign,optimized,pass,keygen,822070,3,1157803,3,2308,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-256f,sign-21/lib/libReSolveD-alpha-256f.so,sign,optimized,pass,sign,1726202,3,2061935,3,7888,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-256f,sign-21/lib/libReSolveD-alpha-256f.so,sign,optimized,pass,verify,947687,3,1283420,3,6768,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-256s,sign-21/lib/libReSolveD-alpha-256s.so,sign,optimized,pass,keygen,822070,3,1153844,3,2308,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-256s,sign-21/lib/libReSolveD-alpha-256s.so,sign,optimized,pass,sign,9924853,3,10256627,3,7888,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-256s,sign-21/lib/libReSolveD-alpha-256s.so,sign,optimized,pass,verify,5056959,3,5388733,3,6768,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-384f,sign-21/lib/libReSolveD-alpha-384f.so,sign,optimized,pass,keygen,1823884,3,2182280,3,3216,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-384f,sign-21/lib/libReSolveD-alpha-384f.so,sign,optimized,pass,sign,3855136,3,4214084,3,8064,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-384f,sign-21/lib/libReSolveD-alpha-384f.so,sign,optimized,pass,verify,2103686,3,2462634,3,6768,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-384s,sign-21/lib/libReSolveD-alpha-384s.so,sign,optimized,pass,keygen,1823884,3,2173386,3,3216,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-384s,sign-21/lib/libReSolveD-alpha-384s.so,sign,optimized,pass,sign,18815776,3,19165830,3,8064,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-384s,sign-21/lib/libReSolveD-alpha-384s.so,sign,optimized,pass,verify,10451279,3,10801333,3,6768,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-512f,sign-21/lib/libReSolveD-alpha-512f.so,sign,optimized,pass,keygen,3246445,3,3637112,3,2308,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-512f,sign-21/lib/libReSolveD-alpha-512f.so,sign,optimized,pass,sign,6692079,3,7082746,3,8256,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-512f,sign-21/lib/libReSolveD-alpha-512f.so,sign,optimized,pass,verify,3742413,3,4133080,3,6768,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-512s,sign-21/lib/libReSolveD-alpha-512s.so,sign,optimized,pass,keygen,3246445,3,3620740,3,2308,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-512s,sign-21/lib/libReSolveD-alpha-512s.so,sign,optimized,pass,sign,33889519,3,34263814,3,8256,3
+sign-21,ReSolveD-ɑ,ReSolveD-alpha-512s,sign-21/lib/libReSolveD-alpha-512s.so,sign,optimized,pass,verify,18629983,3,19004278,3,6768,3
+sign-22,Rhyme,Rhyme-SHAKE-128,sign-22/lib/libRhyme-SHAKE-128.so,sign,optimized,pass,keygen,1436048,3,1770615,3,66184,3
+sign-22,Rhyme,Rhyme-SHAKE-128,sign-22/lib/libRhyme-SHAKE-128.so,sign,optimized,pass,sign,10752,3,1367271,3,107328,3
+sign-22,Rhyme,Rhyme-SHAKE-128,sign-22/lib/libRhyme-SHAKE-128.so,sign,optimized,pass,verify,0,3,1356519,3,21040,3
+sign-22,Rhyme,Rhyme-SHAKE-256,sign-22/lib/libRhyme-SHAKE-256.so,sign,optimized,pass,keygen,4391952,3,4743959,3,130696,3
+sign-22,Rhyme,Rhyme-SHAKE-256,sign-22/lib/libRhyme-SHAKE-256.so,sign,optimized,pass,sign,20992,3,4247815,3,213920,3
+sign-22,Rhyme,Rhyme-SHAKE-256,sign-22/lib/libRhyme-SHAKE-256.so,sign,optimized,pass,verify,0,3,4226823,3,41648,3
+sign-22,Rhyme,Rhyme-SHAKE-384,sign-22/lib/libRhyme-SHAKE-384.so,sign,optimized,pass,keygen,6816240,3,7196695,3,247480,3
+sign-22,Rhyme,Rhyme-SHAKE-384,sign-22/lib/libRhyme-SHAKE-384.so,sign,optimized,pass,sign,29184,3,6250535,3,363328,3
+sign-22,Rhyme,Rhyme-SHAKE-384,sign-22/lib/libRhyme-SHAKE-384.so,sign,optimized,pass,verify,0,3,6221351,3,63120,3
+sign-22,Rhyme,Rhyme-SHAKE-512,sign-22/lib/libRhyme-SHAKE-512.so,sign,optimized,pass,keygen,18293904,3,18680791,3,259720,3
+sign-22,Rhyme,Rhyme-SHAKE-512,sign-22/lib/libRhyme-SHAKE-512.so,sign,optimized,pass,sign,41472,3,17066311,3,427072,3
+sign-22,Rhyme,Rhyme-SHAKE-512,sign-22/lib/libRhyme-SHAKE-512.so,sign,optimized,pass,verify,0,3,17024839,3,82832,3
+sign-22,Rhyme,Rhyme-SM3-128,sign-22/lib/libRhyme-SM3-128.so,sign,optimized,pass,keygen,1294560,3,1629125,3,82704,3
+sign-22,Rhyme,Rhyme-SM3-128,sign-22/lib/libRhyme-SM3-128.so,sign,optimized,pass,sign,151584,3,1525189,3,128608,3
+sign-22,Rhyme,Rhyme-SM3-128,sign-22/lib/libRhyme-SM3-128.so,sign,optimized,pass,verify,2944,3,1517381,3,41520,3
+sign-22,Rhyme,Rhyme-SM3-256,sign-22/lib/libRhyme-SM3-256.so,sign,optimized,pass,keygen,4862032,3,5214037,3,147328,3
+sign-22,Rhyme,Rhyme-SM3-256,sign-22/lib/libRhyme-SM3-256.so,sign,optimized,pass,sign,563168,3,4903525,3,231524,3
+sign-22,Rhyme,Rhyme-SM3-256,sign-22/lib/libRhyme-SM3-256.so,sign,optimized,pass,verify,7712,3,4890245,3,57136,3
+sign-22,Rhyme,Rhyme-SM3-384,sign-22/lib/libRhyme-SM3-384.so,sign,optimized,pass,keygen,6940980,3,7321433,3,264420,3
+sign-22,Rhyme,Rhyme-SM3-384,sign-22/lib/libRhyme-SM3-384.so,sign,optimized,pass,sign,422240,3,6781445,3,378948,3
+sign-22,Rhyme,Rhyme-SM3-384,sign-22/lib/libRhyme-SM3-384.so,sign,optimized,pass,verify,14272,3,6766533,3,76916,3
+sign-22,Rhyme,Rhyme-SM3-512,sign-22/lib/libRhyme-SM3-512.so,sign,optimized,pass,keygen,18587664,3,18974549,3,276660,3
+sign-22,Rhyme,Rhyme-SM3-512,sign-22/lib/libRhyme-SM3-512.so,sign,optimized,pass,sign,723712,3,17885541,3,438976,3
+sign-22,Rhyme,Rhyme-SM3-512,sign-22/lib/libRhyme-SM3-512.so,sign,optimized,pass,verify,15328,3,17859237,3,90864,3
+sign-23,Shuttle,SHUTTLE-128,sign-23/lib/libSHUTTLE-128.so,sign,optimized,pass,keygen,2535,3,324805,3,40288,3
+sign-23,Shuttle,SHUTTLE-128,sign-23/lib/libSHUTTLE-128.so,sign,optimized,pass,sign,1223,3,323493,3,109888,3
+sign-23,Shuttle,SHUTTLE-128,sign-23/lib/libSHUTTLE-128.so,sign,optimized,pass,verify,2535,3,324805,3,55584,3
+sign-23,Shuttle,SHUTTLE-256,sign-23/lib/libSHUTTLE-256.so,sign,optimized,pass,keygen,3911,3,329495,3,62304,3
+sign-23,Shuttle,SHUTTLE-256,sign-23/lib/libSHUTTLE-256.so,sign,optimized,pass,sign,2183,3,327767,3,169136,3
+sign-23,Shuttle,SHUTTLE-256,sign-23/lib/libSHUTTLE-256.so,sign,optimized,pass,verify,3911,3,329495,3,80672,3
+sign-23,Shuttle,SHUTTLE-512,sign-23/lib/libSHUTTLE-512.so,sign,optimized,pass,keygen,7303,3,340591,3,124000,3
+sign-23,Shuttle,SHUTTLE-512,sign-23/lib/libSHUTTLE-512.so,sign,optimized,pass,sign,3847,3,337135,3,335200,3
+sign-23,Shuttle,SHUTTLE-512,sign-23/lib/libSHUTTLE-512.so,sign,optimized,pass,verify,7303,3,340591,3,156512,3
+sign-24,Sigurd,Sigurd128_REF,sign-24/lib/libSigurd-128.so,sign,optimized,pass,keygen,367463,3,748057,3,60118,3
+sign-24,Sigurd,Sigurd128_REF,sign-24/lib/libSigurd-128.so,sign,optimized,pass,sign,656335,3,1036929,3,34296,3
+sign-24,Sigurd,Sigurd128_REF,sign-24/lib/libSigurd-128.so,sign,optimized,pass,verify,6403135,3,6783729,3,165240,3
+sign-24,Sigurd,Sigurd256_REF,sign-24/lib/libSigurd-256.so,sign,optimized,pass,keygen,1952859,3,2408145,3,303900,3
+sign-24,Sigurd,Sigurd256_REF,sign-24/lib/libSigurd-256.so,sign,optimized,pass,sign,3319615,3,3774901,3,63616,3
+sign-24,Sigurd,Sigurd256_REF,sign-24/lib/libSigurd-256.so,sign,optimized,pass,verify,28190391,3,28645677,3,320720,3
+sign-24,Sigurd,Sigurd512_REF,sign-24/lib/libSigurd-512.so,sign,optimized,pass,keygen,12902913,3,13715670,3,321804,3
+sign-24,Sigurd,Sigurd512_REF,sign-24/lib/libSigurd-512.so,sign,optimized,pass,sign,24756057,3,25568814,3,243184,3
+sign-24,Sigurd,Sigurd512_REF,sign-24/lib/libSigurd-512.so,sign,optimized,pass,verify,125904369,3,126717126,3,1741576,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level1-eff_compressed,sign-25/lib/libSQISign2Dsquare-Level1-eff_compressed.so,sign,optimized,pass,keygen,230494,3,548528,3,27360,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level1-eff_compressed,sign-25/lib/libSQISign2Dsquare-Level1-eff_compressed.so,sign,optimized,pass,sign,477322,3,795356,3,44864,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level1-eff_compressed,sign-25/lib/libSQISign2Dsquare-Level1-eff_compressed.so,sign,optimized,pass,verify,471458,3,789492,3,23648,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level1-eff_uncompressed,sign-25/lib/libSQISign2Dsquare-Level1-eff_uncompressed.so,sign,optimized,pass,keygen,230494,3,548809,3,26072,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level1-eff_uncompressed,sign-25/lib/libSQISign2Dsquare-Level1-eff_uncompressed.so,sign,optimized,pass,sign,477658,3,795973,3,34424,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level1-eff_uncompressed,sign-25/lib/libSQISign2Dsquare-Level1-eff_uncompressed.so,sign,optimized,pass,verify,471482,3,789797,3,22164,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level1-sec_compressed,sign-25/lib/libSQISign2Dsquare-Level1-sec_compressed.so,sign,optimized,pass,keygen,305656,3,623721,3,33616,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level1-sec_compressed,sign-25/lib/libSQISign2Dsquare-Level1-sec_compressed.so,sign,optimized,pass,sign,622394,3,940459,3,54960,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level1-sec_compressed,sign-25/lib/libSQISign2Dsquare-Level1-sec_compressed.so,sign,optimized,pass,verify,615538,3,933603,3,29152,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level1-sec_uncompressed,sign-25/lib/libSQISign2Dsquare-Level1-sec_uncompressed.so,sign,optimized,pass,keygen,305656,3,624020,3,32176,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level1-sec_uncompressed,sign-25/lib/libSQISign2Dsquare-Level1-sec_uncompressed.so,sign,optimized,pass,sign,622578,3,940942,3,42128,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level1-sec_uncompressed,sign-25/lib/libSQISign2Dsquare-Level1-sec_uncompressed.so,sign,optimized,pass,verify,615570,3,933934,3,27300,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level2-eff_compressed,sign-25/lib/libSQISign2Dsquare-Level2-eff_compressed.so,sign,optimized,pass,keygen,359824,3,677972,3,33632,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level2-eff_compressed,sign-25/lib/libSQISign2Dsquare-Level2-eff_compressed.so,sign,optimized,pass,sign,731346,3,1049494,3,54976,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level2-eff_compressed,sign-25/lib/libSQISign2Dsquare-Level2-eff_compressed.so,sign,optimized,pass,verify,723634,3,1041782,3,29168,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level2-eff_uncompressed,sign-25/lib/libSQISign2Dsquare-Level2-eff_uncompressed.so,sign,optimized,pass,keygen,359824,3,678325,3,32176,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level2-eff_uncompressed,sign-25/lib/libSQISign2Dsquare-Level2-eff_uncompressed.so,sign,optimized,pass,sign,731722,3,1050223,3,42340,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level2-eff_uncompressed,sign-25/lib/libSQISign2Dsquare-Level2-eff_uncompressed.so,sign,optimized,pass,verify,723666,3,1042167,3,27300,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level2-sec_compressed,sign-25/lib/libSQISign2Dsquare-Level2-sec_compressed.so,sign,optimized,pass,keygen,447376,3,765555,3,39984,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level2-sec_compressed,sign-25/lib/libSQISign2Dsquare-Level2-sec_compressed.so,sign,optimized,pass,sign,913434,3,1231613,3,65136,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level2-sec_compressed,sign-25/lib/libSQISign2Dsquare-Level2-sec_compressed.so,sign,optimized,pass,verify,905370,3,1223549,3,34752,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level2-sec_uncompressed,sign-25/lib/libSQISign2Dsquare-Level2-sec_uncompressed.so,sign,optimized,pass,keygen,447376,3,765926,3,38272,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level2-sec_uncompressed,sign-25/lib/libSQISign2Dsquare-Level2-sec_uncompressed.so,sign,optimized,pass,sign,913698,3,1232248,3,49776,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level2-sec_uncompressed,sign-25/lib/libSQISign2Dsquare-Level2-sec_uncompressed.so,sign,optimized,pass,verify,905402,3,1223952,3,32288,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level3-eff_compressed,sign-25/lib/libSQISign2Dsquare-Level3-eff_compressed.so,sign,optimized,pass,keygen,919480,3,1237964,3,52824,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level3-eff_compressed,sign-25/lib/libSQISign2Dsquare-Level3-eff_compressed.so,sign,optimized,pass,sign,1900940,3,2219424,3,85640,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level3-eff_compressed,sign-25/lib/libSQISign2Dsquare-Level3-eff_compressed.so,sign,optimized,pass,verify,1889092,3,2207576,3,46024,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level3-eff_uncompressed,sign-25/lib/libSQISign2Dsquare-Level3-eff_uncompressed.so,sign,optimized,pass,keygen,919480,3,1238539,3,51280,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level3-eff_uncompressed,sign-25/lib/libSQISign2Dsquare-Level3-eff_uncompressed.so,sign,optimized,pass,sign,1901564,3,2220623,3,65904,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level3-eff_uncompressed,sign-25/lib/libSQISign2Dsquare-Level3-eff_uncompressed.so,sign,optimized,pass,verify,1889132,3,2208191,3,43488,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level3-sec_compressed,sign-25/lib/libSQISign2Dsquare-Level3-sec_compressed.so,sign,optimized,pass,keygen,1058338,3,1376859,3,59184,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level3-sec_compressed,sign-25/lib/libSQISign2Dsquare-Level3-sec_compressed.so,sign,optimized,pass,sign,2144988,3,2463509,3,95840,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level3-sec_compressed,sign-25/lib/libSQISign2Dsquare-Level3-sec_compressed.so,sign,optimized,pass,verify,2132508,3,2451029,3,51616,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level3-sec_uncompressed,sign-25/lib/libSQISign2Dsquare-Level3-sec_uncompressed.so,sign,optimized,pass,keygen,1058338,3,1377446,3,57472,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level3-sec_uncompressed,sign-25/lib/libSQISign2Dsquare-Level3-sec_uncompressed.so,sign,optimized,pass,sign,2145508,3,2464616,3,73696,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level3-sec_uncompressed,sign-25/lib/libSQISign2Dsquare-Level3-sec_uncompressed.so,sign,optimized,pass,verify,2132556,3,2451664,3,48800,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level5-eff_compressed,sign-25/lib/libSQISign2Dsquare-Level5-eff_compressed.so,sign,optimized,pass,keygen,3673850,3,3993252,3,104032,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level5-eff_compressed,sign-25/lib/libSQISign2Dsquare-Level5-eff_compressed.so,sign,optimized,pass,sign,7399214,3,7718616,3,167424,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level5-eff_compressed,sign-25/lib/libSQISign2Dsquare-Level5-eff_compressed.so,sign,optimized,pass,verify,7376206,3,7695608,3,91056,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level5-eff_uncompressed,sign-25/lib/libSQISign2Dsquare-Level5-eff_uncompressed.so,sign,optimized,pass,keygen,3673850,3,3994397,3,100912,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level5-eff_uncompressed,sign-25/lib/libSQISign2Dsquare-Level5-eff_uncompressed.so,sign,optimized,pass,sign,7400118,3,7720665,3,128080,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level5-eff_uncompressed,sign-25/lib/libSQISign2Dsquare-Level5-eff_uncompressed.so,sign,optimized,pass,verify,7376278,3,7696825,3,85968,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level5-sec_compressed,sign-25/lib/libSQISign2Dsquare-Level5-sec_compressed.so,sign,optimized,pass,keygen,4086204,3,4405694,3,110360,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level5-sec_compressed,sign-25/lib/libSQISign2Dsquare-Level5-sec_compressed.so,sign,optimized,pass,sign,8196326,3,8515816,3,177608,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level5-sec_compressed,sign-25/lib/libSQISign2Dsquare-Level5-sec_compressed.so,sign,optimized,pass,verify,8172062,3,8491552,3,96632,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level5-sec_uncompressed,sign-25/lib/libSQISign2Dsquare-Level5-sec_uncompressed.so,sign,optimized,pass,keygen,4086204,3,4406893,3,107112,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level5-sec_uncompressed,sign-25/lib/libSQISign2Dsquare-Level5-sec_uncompressed.so,sign,optimized,pass,sign,8197566,3,8518255,3,135864,3
+sign-25,SQIsign2D2,SQISign2Dsquare-Level5-sec_uncompressed,sign-25/lib/libSQISign2Dsquare-Level5-sec_uncompressed.so,sign,optimized,pass,verify,8172142,3,8492831,3,91288,3
+sign-26,SQIsign2D-push1/2,SQIsign2D-lvl1,sign-26/lib/libSQIsign2D-lvl1.so,sign,optimized,pass,keygen,7856,3,326064,3,71248,3
+sign-26,SQIsign2D-push1/2,SQIsign2D-lvl1,sign-26/lib/libSQIsign2D-lvl1.so,sign,optimized,pass,sign,323512,3,642976,3,58720,3
+sign-26,SQIsign2D-push1/2,SQIsign2D-lvl1,sign-26/lib/libSQIsign2D-lvl1.so,sign,optimized,pass,verify,293711,3,923839,3,51536,3
+sign-26,SQIsign2D-push1/2,SQIsign2D-lvl2,sign-26/lib/libSQIsign2D-lvl2.so,sign,optimized,pass,keygen,11384,3,329912,3,152792,3
+sign-26,SQIsign2D-push1/2,SQIsign2D-lvl2,sign-26/lib/libSQIsign2D-lvl2.so,sign,optimized,pass,sign,690320,3,1010536,3,93112,3
+sign-26,SQIsign2D-push1/2,SQIsign2D-lvl2,sign-26/lib/libSQIsign2D-lvl2.so,sign,optimized,pass,verify,654719,3,1646847,3,83752,3
+sign-26,SQIsign2D-push1/2,SQIsign2D-lvl3,sign-26/lib/libSQIsign2D-lvl3.so,sign,optimized,pass,keygen,14272,3,333131,3,261672,3
+sign-26,SQIsign2D-push1/2,SQIsign2D-lvl3,sign-26/lib/libSQIsign2D-lvl3.so,sign,optimized,pass,sign,1246848,3,1568027,3,132632,3
+sign-26,SQIsign2D-push1/2,SQIsign2D-lvl3,sign-26/lib/libSQIsign2D-lvl3.so,sign,optimized,pass,verify,1204959,3,2748506,3,121112,3
+sign-26,SQIsign2D-push1/2,SQIsign2D-lvl4,sign-26/lib/libSQIsign2D-lvl4.so,sign,optimized,pass,keygen,30544,3,350775,3,1105248,3
+sign-26,SQIsign2D-push1/2,SQIsign2D-lvl4,sign-26/lib/libSQIsign2D-lvl4.so,sign,optimized,pass,sign,5203528,3,5528455,3,311792,3
+sign-26,SQIsign2D-push1/2,SQIsign2D-lvl4,sign-26/lib/libSQIsign2D-lvl4.so,sign,optimized,pass,verify,5134967,3,10613238,3,278112,3
+sign-27,SQIsignTriangle,SQIsignTriangle_lvl1,sign-27/lib/libSQIsignTriangle_lvl1.so,sign,optimized,pass,keygen,31088,3,349254,3,42528,3
+sign-27,SQIsignTriangle,SQIsignTriangle_lvl1,sign-27/lib/libSQIsignTriangle_lvl1.so,sign,optimized,pass,sign,38740,3,356906,3,47024,3
+sign-27,SQIsignTriangle,SQIsignTriangle_lvl1,sign-27/lib/libSQIsignTriangle_lvl1.so,sign,optimized,pass,verify,5131,3,323297,3,38064,3
+sign-27,SQIsignTriangle,SQIsignTriangle_lvl2,sign-27/lib/libSQIsignTriangle_lvl2.so,sign,optimized,pass,keygen,37152,3,355469,3,52448,3
+sign-27,SQIsignTriangle,SQIsignTriangle_lvl2,sign-27/lib/libSQIsignTriangle_lvl2.so,sign,optimized,pass,sign,46199,3,364516,3,57216,3
+sign-27,SQIsignTriangle,SQIsignTriangle_lvl2,sign-27/lib/libSQIsignTriangle_lvl2.so,sign,optimized,pass,verify,11078,3,329395,3,47328,3
+sign-27,SQIsignTriangle,SQIsignTriangle_lvl5,sign-27/lib/libSQIsignTriangle_lvl5.so,sign,optimized,pass,keygen,58864,3,377646,3,77592,3
+sign-27,SQIsignTriangle,SQIsignTriangle_lvl5,sign-27/lib/libSQIsignTriangle_lvl5.so,sign,optimized,pass,sign,75696,3,394478,3,83144,3
+sign-27,SQIsignTriangle,SQIsignTriangle_lvl5,sign-27/lib/libSQIsignTriangle_lvl5.so,sign,optimized,pass,verify,13415,3,332197,3,70504,3
+sign-27,SQIsignTriangle,SQIsignTriangle_lvl6,sign-27/lib/libSQIsignTriangle_lvl6.so,sign,optimized,pass,keygen,122448,3,442474,3,150232,3
+sign-27,SQIsignTriangle,SQIsignTriangle_lvl6,sign-27/lib/libSQIsignTriangle_lvl6.so,sign,optimized,pass,sign,151704,3,471730,3,157896,3
+sign-27,SQIsignTriangle,SQIsignTriangle_lvl6,sign-27/lib/libSQIsignTriangle_lvl6.so,sign,optimized,pass,verify,38815,3,358841,3,137896,3
+sign-28,SYDO,sydo_160f,sign-28/lib/libsydo_160f.so,sign,optimized,pass,keygen,255,3,324766,3,2224,3
+sign-28,SYDO,sydo_160f,sign-28/lib/libsydo_160f.so,sign,optimized,pass,sign,2047491,3,2372002,3,17056,3
+sign-28,SYDO,sydo_160f,sign-28/lib/libsydo_160f.so,sign,optimized,pass,verify,1535176,3,1859687,3,9536,3
+sign-28,SYDO,sydo_160s,sign-28/lib/libsydo_160s.so,sign,optimized,pass,keygen,255,3,323470,3,2224,3
+sign-28,SYDO,sydo_160s,sign-28/lib/libsydo_160s.so,sign,optimized,pass,sign,4402685,3,4725900,3,17056,3
+sign-28,SYDO,sydo_160s,sign-28/lib/libsydo_160s.so,sign,optimized,pass,verify,3037583,3,3360798,3,9536,3
+sign-28,SYDO,sydo_256f,sign-28/lib/libsydo_256f.so,sign,optimized,pass,keygen,366,3,335909,3,2224,3
+sign-28,SYDO,sydo_256f,sign-28/lib/libsydo_256f.so,sign,optimized,pass,sign,4535821,3,4871364,3,17056,3
+sign-28,SYDO,sydo_256f,sign-28/lib/libsydo_256f.so,sign,optimized,pass,verify,3224598,3,3560141,3,9536,3
+sign-28,SYDO,sydo_256s,sign-28/lib/libsydo_256s.so,sign,optimized,pass,keygen,366,3,332749,3,2548,3
+sign-28,SYDO,sydo_256s,sign-28/lib/libsydo_256s.so,sign,optimized,pass,sign,10761738,3,11094121,3,17056,3
+sign-28,SYDO,sydo_256s,sign-28/lib/libsydo_256s.so,sign,optimized,pass,verify,7858206,3,8190589,3,9536,3
+sign-28,SYDO,sydo_512f,sign-28/lib/libsydo_512f.so,sign,optimized,pass,keygen,654,3,386683,3,2548,3
+sign-28,SYDO,sydo_512f,sign-28/lib/libsydo_512f.so,sign,optimized,pass,sign,16428883,3,16814912,3,17060,3
+sign-28,SYDO,sydo_512f,sign-28/lib/libsydo_512f.so,sign,optimized,pass,verify,11185004,3,11571033,3,9616,3
+sign-28,SYDO,sydo_512s,sign-28/lib/libsydo_512s.so,sign,optimized,pass,keygen,654,3,375639,3,2224,3
+sign-28,SYDO,sydo_512s,sign-28/lib/libsydo_512s.so,sign,optimized,pass,sign,41332557,3,41707542,3,17060,3
+sign-28,SYDO,sydo_512s,sign-28/lib/libsydo_512s.so,sign,optimized,pass,verify,31027195,3,31402180,3,9616,3
+sign-29,Tins,Tins128,sign-29/lib/libTins128.so,sign,optimized,pass,keygen,116,3,321014,3,25216,3
+sign-29,Tins,Tins128,sign-29/lib/libTins128.so,sign,optimized,pass,sign,12042224,3,12363122,3,1612928,3
+sign-29,Tins,Tins128,sign-29/lib/libTins128.so,sign,optimized,pass,verify,8896512,3,9217410,3,1710800,3
+sign-29,Tins,Tins256,sign-29/lib/libTins256.so,sign,optimized,pass,keygen,116,3,330821,3,85424,3
+sign-29,Tins,Tins256,sign-29/lib/libTins256.so,sign,optimized,pass,sign,31952222,3,32282927,3,6428736,3
+sign-29,Tins,Tins256,sign-29/lib/libTins256.so,sign,optimized,pass,verify,28311526,3,28642231,3,6620448,3
+sign-29,Tins,Tins512,sign-29/lib/libTins512.so,sign,optimized,pass,keygen,133,3,369174,3,323720,3
+sign-29,Tins,Tins512,sign-29/lib/libTins512.so,sign,optimized,pass,sign,135528391,3,135897432,3,518224,3
+sign-29,Tins,Tins512,sign-29/lib/libTins512.so,sign,optimized,pass,verify,135913414,3,136282455,3,517248,3
+sign-30,TRINE,TRINE-128-Balanced,sign-30/lib/libTRINE-128-Balanced.so,sign,optimized,pass,keygen,124227,3,460961,3,7456,3
+sign-30,TRINE,TRINE-128-Balanced,sign-30/lib/libTRINE-128-Balanced.so,sign,optimized,pass,sign,6369460,3,6706194,3,11872,3
+sign-30,TRINE,TRINE-128-Balanced,sign-30/lib/libTRINE-128-Balanced.so,sign,optimized,pass,verify,6375139,3,6711873,3,11968,3
+sign-30,TRINE,TRINE-128-ShortSig,sign-30/lib/libTRINE-128-ShortSig.so,sign,optimized,pass,keygen,236031,3,619177,3,7636,3
+sign-30,TRINE,TRINE-128-ShortSig,sign-30/lib/libTRINE-128-ShortSig.so,sign,optimized,pass,sign,3217331,3,3600477,3,11696,3
+sign-30,TRINE,TRINE-128-ShortSig,sign-30/lib/libTRINE-128-ShortSig.so,sign,optimized,pass,verify,3291619,3,3674765,3,11664,3
+sign-30,TRINE,TRINE-256-Balanced,sign-30/lib/libTRINE-256-Balanced.so,sign,optimized,pass,keygen,614367,3,1039749,3,23168,3
+sign-30,TRINE,TRINE-256-Balanced,sign-30/lib/libTRINE-256-Balanced.so,sign,optimized,pass,sign,86009309,3,86434691,3,34792,3
+sign-30,TRINE,TRINE-256-Balanced,sign-30/lib/libTRINE-256-Balanced.so,sign,optimized,pass,verify,86080276,3,86505658,3,35160,3
+sign-30,TRINE,TRINE-256-ShortSig,sign-30/lib/libTRINE-256-ShortSig.so,sign,optimized,pass,keygen,1286367,3,1994005,3,23184,3
+sign-30,TRINE,TRINE-256-ShortSig,sign-30/lib/libTRINE-256-ShortSig.so,sign,optimized,pass,sign,39446544,3,40154182,3,34488,3
+sign-30,TRINE,TRINE-256-ShortSig,sign-30/lib/libTRINE-256-ShortSig.so,sign,optimized,pass,verify,39920756,3,40628394,3,34536,3
+sign-31,TSUOV,TSUOV_128,sign-31/lib/libTSUOV_128.so,sign,optimized,pass,keygen,2682,3,321922,3,17056,3
+sign-31,TSUOV,TSUOV_128,sign-31/lib/libTSUOV_128.so,sign,optimized,pass,sign,2682,3,321922,3,64080,3
+sign-31,TSUOV,TSUOV_128,sign-31/lib/libTSUOV_128.so,sign,optimized,pass,verify,2682,3,321922,3,24288,3
+sign-31,TSUOV,TSUOV_256,sign-31/lib/libTSUOV_256.so,sign,optimized,pass,keygen,8961,3,331140,3,62288,3
+sign-31,TSUOV,TSUOV_256,sign-31/lib/libTSUOV_256.so,sign,optimized,pass,sign,8961,3,331140,3,205776,3
+sign-31,TSUOV,TSUOV_256,sign-31/lib/libTSUOV_256.so,sign,optimized,pass,verify,8961,3,331140,3,85632,3
+sign-31,TSUOV,TSUOV_512,sign-31/lib/libTSUOV_512.so,sign,optimized,pass,keygen,31823,3,373742,3,215344,3
+sign-31,TSUOV,TSUOV_512,sign-31/lib/libTSUOV_512.so,sign,optimized,pass,sign,31823,3,373742,3,474480,3
+sign-31,TSUOV,TSUOV_512,sign-31/lib/libTSUOV_512.so,sign,optimized,pass,verify,31823,3,373742,3,225968,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-128,sign-33/lib/libvdoo_128.so,sign,optimized,pass,keygen,0,3,991262,3,62944,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-128,sign-33/lib/libvdoo_128.so,sign,optimized,pass,sign,264,3,991526,3,13424,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-128,sign-33/lib/libvdoo_128.so,sign,optimized,pass,verify,264,3,991526,3,1440,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-256,sign-33/lib/libvdoo_256.so,sign,optimized,pass,keygen,0,3,8995405,3,382752,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-256,sign-33/lib/libvdoo_256.so,sign,optimized,pass,sign,550,3,8995955,3,32196,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-256,sign-33/lib/libvdoo_256.so,sign,optimized,pass,verify,550,3,8995955,3,25284,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-512,sign-33/lib/libvdoo_512.so,sign,optimized,pass,keygen,0,3,41021685,3,910752,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-512,sign-33/lib/libvdoo_512.so,sign,optimized,pass,sign,805,3,41022490,3,89068,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-512,sign-33/lib/libvdoo_512.so,sign,optimized,pass,verify,805,3,41022490,3,51263,3
+sign-34,YuanYang.DSA,yuanyang-1024,sign-34/lib/libyuanyang-1024.so,sign,optimized,pass,keygen,1048576,3,1400097,3,512032,3
+sign-34,YuanYang.DSA,yuanyang-1024,sign-34/lib/libyuanyang-1024.so,sign,optimized,pass,sign,2299,3,353820,3,552632,3
+sign-34,YuanYang.DSA,yuanyang-1024,sign-34/lib/libyuanyang-1024.so,sign,optimized,pass,verify,2299,3,353820,3,20896,3
+sign-34,YuanYang.DSA,yuanyang-2048,sign-34/lib/libyuanyang-2048.so,sign,optimized,pass,keygen,33554432,3,33940383,3,1103952,3
+sign-34,YuanYang.DSA,yuanyang-2048,sign-34/lib/libyuanyang-2048.so,sign,optimized,pass,sign,4657,3,390608,3,1218200,3
+sign-34,YuanYang.DSA,yuanyang-2048,sign-34/lib/libyuanyang-2048.so,sign,optimized,pass,verify,4657,3,390608,3,41376,3
+sign-34,YuanYang.DSA,yuanyang-512,sign-34/lib/libyuanyang-512.so,sign,optimized,pass,keygen,1048576,3,1382995,3,236496,3
+sign-34,YuanYang.DSA,yuanyang-512,sign-34/lib/libyuanyang-512.so,sign,optimized,pass,sign,1135,3,335554,3,277208,3
+sign-34,YuanYang.DSA,yuanyang-512,sign-34/lib/libyuanyang-512.so,sign,optimized,pass,verify,1135,3,335554,3,10656,3

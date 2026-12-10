@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from check_documentation import check, heading_anchors, link_targets
+from check_documentation import check, heading_anchors, link_targets, large_tables
 from update_documentation_hashes import update
 
 
@@ -16,6 +16,18 @@ def digest(path):
 
 
 class DocumentationTest(unittest.TestCase):
+    def test_table_limit_counts_the_last_row_and_ignores_code_examples(self):
+        header = "| Parameter | Value |\n|---|---|\n"
+        rows = "".join(f"| p{i} | {i} |\n" for i in range(21))
+        self.assertEqual(large_tables(header + rows + "\n"), [
+            {"line": 1, "rows": 21, "columns": 2}])
+        self.assertEqual(large_tables(header + rows.rsplit("\n", 2)[0] + "\n"), [])
+        self.assertEqual(large_tables("```md\n" + header + rows + "```\n"), [])
+
+    def test_adjacent_small_tables_remain_separate(self):
+        table = "| Parameter | Value |\n|---|---|\n" + "| p | 1 |\n" * 12
+        self.assertEqual(large_tables(table + table), [])
+
     def test_literal_notation_and_examples_are_not_links(self):
         text = """# Example
 `h = Laurus[c,fid](M, |h|)`

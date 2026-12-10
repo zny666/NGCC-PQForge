@@ -89,3 +89,10 @@ The following findings come from existing board checks and require revalidation 
 10. **Remote execution:** persist long-running board processes and logs so SSH disconnections do not lose samples. Verify complete samples and module digests on resume.
 
 See [RVA23 results](../../benchmarks/ngcc-opt-rva23/README-en.md) for measured gains and validation scope, and algorithm evidence for individual methods. Platform probes record instruction availability, component measurements record local timings, and paired end-to-end measurements of the corresponding API establish complete-workflow gains.
+
+
+## Resource usage and output sizes
+
+Use the [combined memory and size table](../../benchmarks/ngcc-opt-aarch64/memory/comparison.csv)
+to inspect both sides' workspace heap, process live heap, stack watermark, native RSS and output lengths.
+Configurations align by module path, and differences use complete pairs. See [memory collection](memory-collection.md) for collection and validation rules.

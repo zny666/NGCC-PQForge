@@ -14,6 +14,7 @@
 | 公共接口与所有权 | [原生 API](api.md)、[通用模块接口](ngcc.md)、[公开头文件](../../include/pqforge/) |
 | 架构优化覆盖与硬件要求 | [优化接入](optimization.md)、[AArch64 源码](../../vendor/ngcc-opt-aarch64/)、[RVA23 源码](../../vendor/ngcc-opt-rva23/)、[x86_64 源码](../../vendor/ngcc-opt-x86_64/) |
 | 正式性能结果与字段 | [性能目录](../../benchmarks/README.md)、[采集与发布](performance-collection.md)、[Overview 字段说明](../../benchmarks/overview.md) |
+| 内存、尺寸与资源对比 | [合并大表](../../benchmarks/ngcc-opt-aarch64/memory/comparison.csv)、[内存采集](memory-collection.md) |
 | 上游来源、许可与文件摘要 | [源码说明](../../vendor/README.md)、[目录迁移清单](../../vendor/source-layout.json) |
 
 阅读上游保留文档时，区分作者的历史目录与 PQForge 当前目录。`vendor/ngcc/UPSTREAM-README.md` 和候选里的历史报告用于追溯；当前构建命令以本仓库 `docs/` 为准，当前性能入口以 `benchmarks/README.md` 为准。
@@ -235,3 +236,26 @@ cmake --build /tmp/pqforge-consumer
 - [ ] 构建目录、完整日志、二进制、个人环境信息和未采纳尝试留在仓库外。
 
 维护者按 PR 的实际范围审查与合并；发布摘要列出已完成结果及对应验证记录。
+
+
+## 内存与尺寸发布
+
+参考数据放入 `benchmarks/ngcc/memory/<target>/`，优化数据和合并表放入 `benchmarks/ngcc-opt-<target>/memory/`。
+发布两侧 `samples.json`、优化侧 `environment.json` 及生成的 CSV；完整日志和构建产物保存在仓库外。
+更新确认后的配置时，重建同一张合并表，再同步首页、两侧 memory 说明和文档导航：
+
+```sh
+python3 tools/generate_memory_comparison.py --source-root . --output-root .
+python3 tools/check_documentation.py --source-root .
+```
+
+表格生成器同步首页内存覆盖数字和两侧目录说明。采集、完整配对与单位规则见 [内存说明](memory-collection.md)。
+
+Markdown 保留方法、解释、精简汇总和导航，逐参数结果使用 CSV。
+`check_documentation.py` 同时检查本地链接、标题锚点、语言配对和表格长度。
+调整检查器或参考表生成器后，运行相应回归测试：
+
+```sh
+python3 -m unittest discover -s tests -p test_documentation.py
+python3 -m unittest discover -s tests -p test_performance_comparison.py
+```

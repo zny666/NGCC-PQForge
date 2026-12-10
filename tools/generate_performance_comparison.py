@@ -271,6 +271,13 @@ def generate(data_path, inventory_path, output):
              "完整操作统计以 CSV 为入口。", ""]
     english += [f"See [data quality notes](../../data/{architecture}/data-quality.md) "
                 "for sampling methods and limitations. The CSV is the complete operation-statistics entry.", ""]
+    if (Path(output) / "ngcc/memory" / architecture / "samples.json").is_file():
+        text += [f"内存与尺寸：[参考数据](../memory/{architecture}/README.md) · "
+                 f"[合并大表](../../ngcc-opt-{architecture}/memory/comparison.csv) · "
+                 "[测量说明](../../../docs/zh/memory-collection.md)。", ""]
+        english += [f"Memory and sizes: [reference data](../memory/{architecture}/README.md) · "
+                    f"[combined table](../../ngcc-opt-{architecture}/memory/comparison.csv) · "
+                    "[methods](../../../docs/en/memory-collection.md).", ""]
     write_document_pair(baseline / "README.md", "\n".join(text), "\n".join(english))
     remove_comparison_markdown(baseline)
     return {"candidates": 119, "profiles": len(profiles), "operation_rows": len(rows),

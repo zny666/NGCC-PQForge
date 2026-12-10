@@ -106,3 +106,9 @@ python3 tools/performance.py selected \
 ```
 
 CTest 根据实际构建生成测试。全候选正常流程和 KAT 的验证口径见 [NGCC](ngcc.md#验证与-kat)，采样与数据发布见 [性能采集](performance-collection.md)。
+
+
+## 内存采集工具
+
+macOS ARM64 的内存采集复用官方模块构建器和核心库，使用 Apple Clang 构建堆与栈探针。
+按构建、校准、尺寸读取和采集顺序执行；命令与依赖见 [内存采集说明](memory-collection.md)。

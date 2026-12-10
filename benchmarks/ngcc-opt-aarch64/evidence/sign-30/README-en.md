@@ -33,7 +33,7 @@ The [final performance table](../../comparison.csv) and [final CSV](../../compar
 
 ## Adoption Results and Validation Scope
 
-The tables show paired changes for matching parameter sets during adoption evaluation; positive values indicate shorter runtimes and negative values indicate regressions. Absolute timings for the currently adopted implementation are recorded in the final CSV. Component gains and end-to-end changes are reported separately.
+The CSV details show paired changes for matching parameter sets during adoption evaluation; positive values indicate shorter runtimes and negative values indicate regressions. Absolute timings for the currently adopted implementation are recorded in the final CSV. Component gains and end-to-end changes are reported separately.
 
 | Parameter Set | Samples per Side | End-to-End Mean Reduction | End-to-End Median Reduction | Adoption Basis |
 | --- | ---: | ---: | ---: | --- |
@@ -44,51 +44,14 @@ The tables show paired changes for matching parameter sets during adoption evalu
 | TRINE-512-Balanced | 6 | 34.929% | 34.888% | Paired Measurements |
 | TRINE-512-ShortSig | 9 | 34.709% | 34.733% | Paired Measurements |
 
-| Parameter Set | Component | Component Mean Time Reduction |
-| --- | --- | ---: |
-| TRINE-128-Balanced | `pqf_trine_combination_component` | 29.704% |
-| TRINE-128-Balanced | `pqf_trine_diag_component` | -22.752% |
-| TRINE-128-Balanced | `pqf_trine_mul_component` | 54.881% |
-| TRINE-128-Balanced | `pqf_trine_rect_component` | 82.284% |
-| TRINE-128-Balanced | `pqf_trine_transpose_component` | 11.218% |
-| TRINE-128-Balanced | `pqf_trine_vec_component` | -1.945% |
-| TRINE-128-ShortSig | `pqf_trine_combination_component` | 29.865% |
-| TRINE-128-ShortSig | `pqf_trine_diag_component` | -24.216% |
-| TRINE-128-ShortSig | `pqf_trine_mul_component` | 54.702% |
-| TRINE-128-ShortSig | `pqf_trine_rect_component` | 82.216% |
-| TRINE-128-ShortSig | `pqf_trine_transpose_component` | 15.035% |
-| TRINE-128-ShortSig | `pqf_trine_vec_component` | 0.615% |
-| TRINE-256-Balanced | `pqf_trine_combination_component` | 2.284% |
-| TRINE-256-Balanced | `pqf_trine_diag_component` | -40.521% |
-| TRINE-256-Balanced | `pqf_trine_mul_component` | -0.258% |
-| TRINE-256-Balanced | `pqf_trine_rect_component` | 80.697% |
-| TRINE-256-Balanced | `pqf_trine_transpose_component` | 0.740% |
-| TRINE-256-Balanced | `pqf_trine_vec_component` | -1.772% |
-| TRINE-256-ShortSig | `pqf_trine_combination_component` | -3.010% |
-| TRINE-256-ShortSig | `pqf_trine_diag_component` | -41.621% |
-| TRINE-256-ShortSig | `pqf_trine_mul_component` | 0.083% |
-| TRINE-256-ShortSig | `pqf_trine_rect_component` | 80.847% |
-| TRINE-256-ShortSig | `pqf_trine_transpose_component` | 0.373% |
-| TRINE-256-ShortSig | `pqf_trine_vec_component` | -1.774% |
-| TRINE-512-Balanced | `pqf_trine_combination_component` | 34.402% |
-| TRINE-512-Balanced | `pqf_trine_diag_component` | -42.205% |
-| TRINE-512-Balanced | `pqf_trine_mul_component` | 60.309% |
-| TRINE-512-Balanced | `pqf_trine_rect_component` | 76.826% |
-| TRINE-512-Balanced | `pqf_trine_transpose_component` | 13.241% |
-| TRINE-512-Balanced | `pqf_trine_vec_component` | 8.643% |
-| TRINE-512-ShortSig | `pqf_trine_combination_component` | 34.090% |
-| TRINE-512-ShortSig | `pqf_trine_diag_component` | -38.394% |
-| TRINE-512-ShortSig | `pqf_trine_mul_component` | 61.856% |
-| TRINE-512-ShortSig | `pqf_trine_rect_component` | 77.361% |
-| TRINE-512-ShortSig | `pqf_trine_transpose_component` | 12.801% |
-| TRINE-512-ShortSig | `pqf_trine_vec_component` | 8.507% |
+[Per-parameter CSV](../../details/sign-30-components.csv) — 36 rows, preserving the original values and precision.
 
 The final sources passed build and module-loading checks, and end-to-end performance collection for the candidate is complete. Additional API, ABI, KAT, and model validation stopped at the user's request; existing records retain their actual scope, and this adoption does not claim full functional validation. TRINE-512-Balanced used 6 samples per side; the others used 9 per side. The interrupted Balanced batch was excluded from the statistics.
 
 Full samples, source digests, module digests, and validation materials are stored outside the workspace:
 
-- `/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/trine-deep-matrix-r272`
-- `/Users/bytedance/Library/Caches/pqforge-arm-optimization/round2-resume/trine-deep-matrix-r272/full-publication-evidence-08803cc0fb7b353716165060e6c33463c1c3ae5eb1ab083394c903a05c2af53e.json`
+- `<external-evidence-cache>/round2-resume/trine-deep-matrix-r272`
+- `<external-evidence-cache>/round2-resume/trine-deep-matrix-r272/full-publication-evidence-08803cc0fb7b353716165060e6c33463c1c3ae5eb1ab083394c903a05c2af53e.json`
 
 This directory publishes only the README files; raw samples and machine-readable run records are stored in a cache outside the workspace.
 
@@ -110,7 +73,7 @@ Ratios compare with the published AArch64 implementation at task start. Apple M4
 
 Full paired API comparisons passed 24 cases checking output bytes, lengths, statuses and DRNG; all 2 full parameter-specific KATs passed.
 
-Complete evidence is retained at `/Users/bytedance/Library/Caches/pqforge-arm-optimization/qube-pike-trine`: `final/sign-30/<parameter>/receipt.json`, `optimized/sign-30/sign-30.build.json`, `baseline.json`, `api-diff.json` and `kat.json`. SHA-256 binds sources, modules, KAT artifacts and raw samples.
+Complete evidence is retained at `<external-evidence-cache>/qube-pike-trine`: `final/sign-30/<parameter>/receipt.json`, `optimized/sign-30/sign-30.build.json`, `baseline.json`, `api-diff.json` and `kat.json`. SHA-256 binds sources, modules, KAT artifacts and raw samples.
 
 
 ## Profile-driven deeper optimization
@@ -126,7 +89,7 @@ Passed 2,472 arithmetic and 3,576 ASan/UBSan guarded comparisons. Each parameter
 
 Passed 24 full paired API comparisons and 2 full KATs, matching output bytes, lengths, statuses and DRNG state. Ratios compare with the adopted AArch64 implementation at task start. Apple M4 Pro/macOS, one thread, no CPU pinning, three alternating-order batches per side, serial formal measurements and 56-byte messages. End-to-end sums three API times within each sample. Adopted results replace the final CSV values; cycles are estimated at 4.5 GHz.
 
-Complete evidence at `/Users/bytedance/Library/Caches/pqforge-arm-optimization/qube-pike-trine-deep` includes `baseline.json`, `final/sign-30/<parameter>/receipt.json`, `optimized/sign-30/sign-30.build.json`, `api-diff.json`, `kat.json` and `validation-bindings.json`; SHA-256 binds sources, tests, modules, KATs and raw samples.
+Complete evidence at `<external-evidence-cache>/qube-pike-trine-deep` includes `baseline.json`, `final/sign-30/<parameter>/receipt.json`, `optimized/sign-30/sign-30.build.json`, `api-diff.json`, `kat.json` and `validation-bindings.json`; SHA-256 binds sources, tests, modules, KATs and raw samples.
 
 
 ## Constant-factor reciprocal kernels
@@ -142,4 +105,4 @@ Exhaustive all-factor/all-multiplicand NEON comparisons passed (TRINE-256-Balanc
 
 Passed 24 full paired API comparisons and 2 full KATs, matching output bytes, lengths, statuses and DRNG state. Ratios compare with the adopted AArch64 implementation at task start. Apple M4 Pro/macOS, one thread, no CPU pinning, three alternating-order batches per side, serial formal measurements and 56-byte messages. End-to-end sums three API times within each sample. Adopted results replace the final CSV values; cycles are estimated at 4.5 GHz.
 
-Complete evidence at `/Users/bytedance/Library/Caches/pqforge-arm-optimization/trine-reciprocal-final` includes `baseline.json`, `final/sign-30/<parameter>/receipt.json`, `optimized/sign-30/sign-30.build.json`, `api-diff.json`, `kat.json` and `validation-bindings.json`; SHA-256 binds sources, tests, modules, KATs and raw samples.
+Complete evidence at `<external-evidence-cache>/trine-reciprocal-final` includes `baseline.json`, `final/sign-30/<parameter>/receipt.json`, `optimized/sign-30/sign-30.build.json`, `api-diff.json`, `kat.json` and `validation-bindings.json`; SHA-256 binds sources, tests, modules, KATs and raw samples.
