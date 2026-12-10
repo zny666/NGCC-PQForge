@@ -76,47 +76,62 @@ void permutation(unsigned char *state, int roundNum){
 /// @param[in] output_len_bits The length of digest in BITS (should be equal to hash)
 /// @param[out] output The base address of digest
 /// @return 0 for success, 1 for error
+static void pqf_mozi_xor_rate(unsigned char *state, const unsigned char *blk, int rate)
+{
+    int j;
+    for (j = 0; j + 8 <= rate; j += 8) {
+        ULL a, b;
+        memcpy(&a, state + j, 8);
+        memcpy(&b, blk + j, 8);
+        a ^= b;
+        memcpy(state + j, &a, 8);
+    }
+    for (; j < rate; j++) state[j] ^= blk[j];
+}
+
 int hash_Fsponge(int hash, int rate, const unsigned char *input, ULL input_len_bits, int output_len_bits, unsigned char *output){
     if (rate != 120 || hash != 128){
         printf("Invalid rate or hash length\n");
         return 1;
     }
     unsigned char state[256];
-    unsigned char IV[256];
-    memset(IV, 0, sizeof(IV));
-    memcpy(state, IV, sizeof(IV));
-    // padding
-    ULL padded_input_len_bits = ((input_len_bits + rate*8) / (rate*8)) * rate*8;
-    ULL padded_input_len = padded_input_len_bits / 8;
-    unsigned char *padded_input = (unsigned char *)malloc(padded_input_len);
-    memset(padded_input, 0, padded_input_len);
+    memset(state, 0, sizeof(state));
     ULL full_bytes = input_len_bits / 8;
     int remaining_bits = input_len_bits % 8;
-    memcpy(padded_input, input, full_bytes);
+    unsigned char pad;
     if (remaining_bits > 0) {
         unsigned char mask = 0xFF << (8 - remaining_bits);
-        padded_input[full_bytes] = input[full_bytes] & mask;
-        padded_input[full_bytes] |= 0x80 >> remaining_bits; // padding with 0x80
+        pad = (unsigned char)((input[full_bytes] & mask) | (0x80 >> remaining_bits));
     } else {
-        padded_input[full_bytes] = 0x80; // padding with 0x80
+        pad = 0x80;
     }
+    /* The reference's block count is floor(full_bytes/rate) + 1 for every input
+       length, so no padded copy of the message is needed. */
+    ULL whole = full_bytes / (ULL)rate;
+    ULL rest = full_bytes - whole * (ULL)rate;
+    unsigned char tail[256];
     // absorbing phase
-    int blocks = padded_input_len / rate;
     unsigned char forward[256];
     memset(forward, 0, sizeof(forward));
-    for (int i = 0; i < blocks; i++) {
-        for (int j = 0; j < rate; j++) {
-            state[j] ^= padded_input[i * rate + j];
-        }
-        if (i == blocks - 1) {
-            state[rate] ^= 0x80; // domain separation
-        }
+    for (ULL i = 0; i < whole; i++) {
+        pqf_mozi_xor_rate(state, input + i * rate, rate);
         memcpy(forward + rate, state + rate, 256 - rate);
         permutation(state, 24);
         // feedforward
         for (int j = rate; j < 256; j++) {
             state[j] ^= forward[j];
         }
+    }
+    memset(tail, 0, sizeof(tail));
+    if (rest) memcpy(tail, input + whole * rate, (size_t)rest);
+    tail[rest] = pad;
+    pqf_mozi_xor_rate(state, tail, rate);
+    state[rate] ^= 0x80; // domain separation
+    memcpy(forward + rate, state + rate, 256 - rate);
+    permutation(state, 24);
+    // feedforward
+    for (int j = rate; j < 256; j++) {
+        state[j] ^= forward[j];
     }
     // squeezing phase
     for (int i = 0; i < hash; i ++){
