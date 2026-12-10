@@ -107,11 +107,8 @@ Each milestone delivers current adopted overlay code, final comparison updates, 
 
 ## 7. Measured and excluded attempts (negative results, archived honestly)
 
-All of the following were measured on the K3 board, cpu2, through the paired
-protocol. They either miss the 2.5x acceptance bar or are a net loss, and are
-**not adopted**. Sources and raw samples stay in the out-of-workspace caches
-`~/pqf-rva23-rejected/` and `~/pqf-rva23-evidence/`.
-
+All of the following were measured on the K3 board through the paired protocol. They either miss the 2.5x acceptance bar or are a net loss, and are
+**not adopted**. 
 | Candidate / attempt | Measured end-to-end | Conclusion and reason |
 |---|---|---|
 | hash-16 LLH-256 / LLH-512: fully register-resident scalar permutation (24 state GPRs, chi in 4 scratch regs, linear layer via the in-place parity trick X=A^B^C^D, four 6-cycle permutations fused with the SIGMA rotations, rounds fully unrolled with RC folded) | 1.384x / 1.266x | 501 differential cases each pass, but the kernel needs ~152 instructions per round at IPC~2.2 while the reference itself runs ~97 cycles/round. The instruction count is already near the floor for this structure; the RVV route is blocked by the mix layer's cross-lane dependencies (measured vrgather: ~43 cycles at m4, ~146 at m8). LLH-768/1024 have 288/384-byte states that do not fit in GPRs at all. |
@@ -211,16 +208,13 @@ modules/operations/sizes/samples/statuses/summary/comparison/environment and
 bilingual READMEs, wired into the root README and overview navigation the same
 way aarch64 is.
 
-Measurement discipline: k3-p212 only, cpu2 pinned, no concurrent load, full
-validated flow per configuration, timeouts recorded rather than hidden.
-
 **Basis difference that must be stated**: the aarch64 figures were collected on
 macOS (M4 Pro, Apple allocator); RVA23 will be Linux/glibc on K3. Heap, stack and
 RSS semantics differ across OS and allocator, so **the two platforms' memory
 figures must not be presented as directly comparable**. Both READMEs and
 `environment.json` must state the platform and allocator basis.
 
-### 9.1 Parallel collection plan (verified against the board)
+### 9.1 Parallel collection plan
 
 All three metrics are **process-private** - heap uses a per-process mmap'd malloc
 record table, stack uses a private `mmap`'d 128 MiB stack, RSS reads
@@ -228,15 +222,9 @@ record table, stack uses a private `mmap`'d 128 MiB stack, RSS reads
 values**, and memory collection does not need timing accuracy. Four processes
 pinned to separate cores is viable.
 
-Measured on k3-p212:
-
-- **No NUMA** (single socket). The real topology trap is **heterogeneous
-  clusters**: `cpu0-7 = X100 @2.2GHz`, `cpu8-15 = A100 @1.8GHz`. **Never mix
-  clusters.**
-- **`vq0` runs on cpu6 and `vq1` on cpu7** (the two D-state kernel threads);
-  cpu7 carries ~939M interrupts versus ~255-380M on cpu0-6.
-- So **do not use cpu6/cpu7**, and avoid cpu1 (lgx). Recommended: **2/3/4/5**, or
-  **0/3/4/5** if cpu2 must stay free for timing.
+Core-selection constraints (determine from the target machine's actual topology;
+not fixed here): choose cores within one cluster, do not mix heterogeneous
+clusters, and avoid cores already occupied by other load or kernel threads.
 
 Required safeguards:
 
@@ -245,11 +233,11 @@ Required safeguards:
   is data loss**. Inflate timeout budgets by at least the parallelism factor
   (prefer more), or judge against CPU time.
 - Record parallelism and core assignment in `environment.json` for auditability.
-- Stack mode paints ~128 MiB per process (4 concurrent ~512 MiB resident; the
-  board has ~29 GB available) and is the dominant bandwidth consumer -
+- Stack mode paints ~128 MiB per process (4 concurrent ~512 MiB resident) and
+  is the dominant bandwidth consumer -
   **stack mode can run at lower parallelism than heap/RSS mode**.
-- **Never overlap with timing runs**: bandwidth contention invalidates cpu2
-  timing even though the timing process is pinned. Schedule separately.
+- **Never overlap with timing runs**: bandwidth contention invalidates timing
+  even though the timing process is pinned. Schedule separately.
 - Keep `worker_threads` at 1: glibc per-thread arenas would change heap metrics.
 
 Additional macOS-only API to port: `runner.c` uses

@@ -122,8 +122,7 @@
 
 ## 7. 已测量并排除的尝试（负结果，如实归档）
 
-下列尝试均在 K3 真机 cpu2 上按配对流程实测，未达 2.5× 及格线或为净负收益，**不采用**。
-源码与原始样本留在工作区外缓存 `~/pqf-rva23-rejected/`、`~/pqf-rva23-evidence/`。
+下列尝试均在 K3 真机上按配对流程实测，未达 2.5× 及格线或为净负收益，**不采用**。
 
 | 候选 / 尝试 | 实测端到端 | 结论与原因 |
 |---|---|---|
@@ -191,26 +190,20 @@ aarch64 侧已补充堆工作空间、存活堆、栈水位、RSS 与输出尺�
 
 交付物：`benchmarks/ngcc/memory/rva23/` 与 `benchmarks/ngcc-opt-rva23/memory/`，含 modules/operations/sizes/samples/statuses/summary/comparison/environment 与双语 README，并按 aarch64 同样方式接入根 README 与 overview 导航。
 
-测量纪律：只用 k3-p212、cpu2 绑核、无并发负载、每配置走完整验证流程、超时如实记录不隐藏。
-
 **必须写明的口径差异**：aarch64 数据采于 macOS（M4 Pro，Apple 分配器），RVA23 将是 K3 上的 Linux/glibc。堆、栈、RSS 的语义随操作系统与分配器不同，**两平台的内存数字不可直接比较**；两侧 README 与 `environment.json` 都要写清平台与分配器依据。
 
-### 9.1 并行采集方案（已核对板子实况）
+### 9.1 并行采集方案
 
 三个量都是**进程私有**的——heap 走本进程 mmap 的 malloc 记录表、stack 走私有 `mmap` 的 128 MiB 栈、RSS 取 `getrusage(RUSAGE_SELF)`——所以多进程并行**不会互相污染数值**，而内存采集本身不需要计时准确。可以 4 进程各绑一核并行。
 
-k3-p212 实测：
-
-- **无 NUMA**（单 socket）。真正的拓扑陷阱是**异构双簇**：`cpu0–7 = X100 @2.2GHz`，`cpu8–15 = A100 @1.8GHz`。**绝不可混簇**。
-- **`vq0` 在 cpu6、`vq1` 在 cpu7**（即那 two 个 D 态内核线程）；cpu7 的中断计数约 939M，而 cpu0–6 约 255–380M。
-- 因此**不要用 cpu6/cpu7**，并避开 cpu1（lgx）。推荐 **2/3/4/5**；若要给计时留着 cpu2，则用 **0/3/4/5**。
+选核约束(按目标机实际拓扑确定,不在此固定):同一簇内选核,避免异构簇混用;避开已被其他负载或内核线程占据的核。
 
 必须的护栏：
 
 - `memory.py` 的 `timeout_plan` 从计时 CSV 推算预算；4 路带宽争用会拉长墙钟，**把本可跑完的配置判成 `timeout` 就是数据丢失**。超时预算至少按并行度放大（建议更宽），或改用 CPU 时间判定。
 - 并行度与核分配写入 `environment.json`，保证可审计。
-- stack 模式每进程涂满约 128 MiB（4 并发约 512 MiB 常驻；板子可用约 29 GB），是主要带宽消耗源——**stack 模式的并行度可低于 heap/RSS 模式**。
-- **绝不与计时运行重叠**：即使计时进程绑核，带宽争用照样让 cpu2 计时失真。内存采集单独排期。
+- stack 模式每进程涂满约 128 MiB(4 并发约 512 MiB 常驻),是主要带宽消耗源——**stack 模式的并行度可低于 heap/RSS 模式**。
+- **绝不与计时运行重叠**:即使计时进程绑核,带宽争用照样让计时失真。内存采集单独排期。
 - `worker_threads` 保持 1：glibc 多线程会开 per-thread arena，直接改变 heap 指标。
 
 另需移植的 macOS 专有 API：`runner.c` 用的 `pthread_get_stackaddr_np` / `pthread_get_stacksize_np` 在 Linux 上不存在，需换 `pthread_getattr_np` + `pthread_attr_getstack`。
