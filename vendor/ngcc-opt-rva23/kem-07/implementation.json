@@ -18,7 +18,8 @@
   "default": {
     "replace": {
       "/rbc_elt.c": "rbc_elt_rvv.c",
-      "/auxfunc.c": "glue/auxfunc.c"
+      "/auxfunc.c": "glue/auxfunc.c",
+      "/drng.c": "glue/drng.c"
     }
   }
 }
