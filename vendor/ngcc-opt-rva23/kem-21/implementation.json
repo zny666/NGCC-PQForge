@@ -9,6 +9,7 @@
     "MAMBA-Viper-512"
   ],
   "assembly": [
+    "asm/nike.S",
     "asm/sm3.S"
   ],
   "required_features": [
@@ -17,7 +18,8 @@
   ],
   "default": {
     "replace": {
-      "/auxfunc.c": "glue/auxfunc.c"
+      "/auxfunc.c": "glue/auxfunc.c",
+      "/viper_arith.c": "glue/viper_arith.c"
     }
   }
 }
