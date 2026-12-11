@@ -11,28 +11,54 @@ The documented KATs and performance measurements cover correctness and elapsed t
 | Parameter | Source recipe |
 | --- | --- |
 | sm4th_d3_128f_loose | [fields_sm4th_d3_128f_loose.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_d3_128f_loose.c)<br>[sm4_core_sbox.c](../../../../vendor/ngcc-opt-rva23/sign-05/sm4_core_sbox.c) |
-| sm4th_d3_128f_tight | [fields_sm4th_d3_128f_tight.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_d3_128f_tight.c)<br>[sm4_core_sbox.c](../../../../vendor/ngcc-opt-rva23/sign-05/sm4_core_sbox.c) |
 | sm4th_d3_128s_loose | [fields_sm4th_d3_128s_loose.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_d3_128s_loose.c) |
 | sm4th_d3_128s_tight | [fields_sm4th_d3_128s_tight.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_d3_128s_tight.c) |
 | sm4th_em_d2_128f_loose | [fields_sm4th_em_d2_128f_loose.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128f_loose.c)<br>[sm4_core_sbox.c](../../../../vendor/ngcc-opt-rva23/sign-05/sm4_core_sbox.c) |
 | sm4th_em_d2_128f_tight | [fields_sm4th_em_d2_128f_tight.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128f_tight.c)<br>[sm4_core_sbox.c](../../../../vendor/ngcc-opt-rva23/sign-05/sm4_core_sbox.c) |
 | sm4th_em_d2_128s_loose | [fields_sm4th_em_d2_128s_loose.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128s_loose.c) |
-| sm4th_em_d2_128s_tight | [fields_sm4th_em_d2_128s_tight.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128s_tight.c) |
 | ublockith_d3_256f<br>ublockith_d3_256s<br>ublockith_em_d3_256f<br>ublockith_em_d3_256s | [fields_clmul.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_clmul.c)<br>[glue/ublockith_auxfunc.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_auxfunc.c)<br>[glue/ublockith_drng.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_drng.c) |
+
+End-to-end mean speedup against the same-platform reference baseline (ratio of the sums of operation means; per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)):
+
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
 | ublockith_d3_256f | 3.31x | 90 |
 | ublockith_d3_256s | 1.58x | 90 |
 | ublockith_em_d3_256f | 2.99x | 90 |
-| ublockith_em_d3_256s | 1.54x | 90 |
-| sm4th_d3_128f_loose | 2.13× | 15 |
-| sm4th_d3_128f_tight | 1.00× | 15 |
-| sm4th_d3_128s_loose | 2.19× | 15 |
-| sm4th_d3_128s_tight | 1.00× | 15 |
-| sm4th_em_d2_128f_loose | 2.20× | 15 |
-| sm4th_em_d2_128f_tight | 1.00× | 15 |
-| sm4th_em_d2_128s_loose | 2.21× | 15 |
-| sm4th_em_d2_128s_tight | 0.95× | 15 |
+| ublockith_em_d3_256s | 1.55x | 90 |
+| sm4th_em_d2_128f_loose | 12.26x | 15 |
+| sm4th_d3_128f_loose | 3.26x | 15 |
+| sm4th_em_d2_128f_tight | 1.00x | 15 |
+| sm4th_d3_128s_loose | 2.19x | 15 |
+| sm4th_d3_128s_tight | 1.00x | 15 |
+| sm4th_em_d2_128s_loose | 2.21x | 15 |
+
+### Baseline correction and exclusions
+
+The S-box round's qualification run for `sm4th_d3_128f_loose/tight` (cache
+`sign-05-qualify2`) used baseline modules that **do not match the verified
+reference**: that run's baseline was 14057.3 ms (loose) and 5068.9 ms (tight),
+while the reference table and a fresh rebuild measured on board 212 both give
+4678 ms and 1690 ms - **exactly 3.00x slower**. The same run's
+`sm4th_em_d2_128f` baselines match the reference table exactly (3248.2 vs
+3249.6 ms, 99.4 vs 99.1 ms). The previously recorded d3 loose **9.78x** and d3
+tight **1.00x** were therefore computed against a wrong baseline and are
+corrected here to **3.26x** and **0.33x**. The optimized-side timings in the CSV
+were always correct and are unchanged.
+
+Under the rule that parameters with no gain or a net loss are not counted as
+adopted coverage (as with sign-13 GreatWall512 at 1.01x and DTRU-Prime at
+0.996x), **two net-negative parameters are removed**:
+
+| Removed parameter | vs verified reference | Reason |
+| --- | ---: | --- |
+| sm4th_d3_128f_tight | 0.33x | the S-box replacement makes the tight variant 3x slower (its reference already takes a table path) |
+| sm4th_em_d2_128s_tight | 0.95x | net loss |
+
+Their recipe files are deleted from the overlay (the layout check requires every
+`.c` to be referenced by the config; they remain recoverable from git history).
+`sm4th_d3_128s_tight` and `sm4th_em_d2_128f_tight` are 1.00x (neutral, no gain) and
+keep the previous round's honest archiving; they are not changed here.
 
 ## Second round: four ublockith parameters adopted (carry-less multiply + hardware SM3)
 
@@ -69,7 +95,7 @@ Results (90 samples/side, official `--qualify`, full KAT 4/4):
 | ublockith_d3_256f | 3.31x | pass |
 | ublockith_em_d3_256f | 2.99x | pass |
 | ublockith_d3_256s | 1.58x | below_target |
-| ublockith_em_d3_256s | 1.54x | below_target |
+| ublockith_em_d3_256s | 1.55x | below_target |
 
 The `s` variants do more signing work relative to the field arithmetic, so their
 gain is lower than the `f` variants; recorded as measured.

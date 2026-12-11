@@ -13,8 +13,8 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | MasterCube-1024 | [mcube_1024_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-17/mcube_1024_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| MasterCube-1024 | 5.25× | 90 |
-| MasterCube-512 | 5.22× | 90 |
-| MasterCube-768 | 5.24× | 90 |
+| MasterCube-1024 | 5.28× | 90 |
+| MasterCube-512 | 5.32× | 90 |
+| MasterCube-768 | 5.32× | 90 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.

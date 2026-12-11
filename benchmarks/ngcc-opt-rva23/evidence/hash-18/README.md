@@ -9,7 +9,7 @@
 - Megascon 为 2048 位状态置换海绵哈希，State2048 = uint64 w[8][4]。每轮 chichi（chi 型非线性）+ bitperm（行置换）+ row_mix（循环 rotl 混合）+ add_constant。perf 剖面：`permute2048_scalar` 占 **94%**（self）。
 - **chichi + bitperm 融合**（`asm/megascon.S` `pqf_megascon_chichi`）：chichi 为 `x^(~y&z)` 型布尔层，4 列相互独立 → e64 m1（vl=4）按列向量化，zvbb `vandn`（a&~b）+ `vxor` 组合；bitperm 是 BIT_PERM[8] 的**整行字置换**（非比特级），直接把 chichi 输出行 r 存到目标行 BIT_PERM[r]，省去独立 bitperm 遍。8 行输入常驻寄存器后再写出，保证读原始值。
 - **row_mix 向量化**（`pqf_megascon_rowmix`）：每行 4 字循环混合 `x[k]=t[k]^rotl(t[k+1],A)^rotl(t[k+2],B)^rotl(t[k+3],C)^rotl(t[k],D)`，8 行旋转常量各异 → 按行作 lane（e64 m2，vl=8），zvbb `vror.vv` 以逐 lane 旋转量一次完成 8 行；4 列经跨步加载（stride 32）取入寄存器，预计算 (64-A)&63 等旋转量表。
-- 仅 chichi 融合时 ~1.17×（row_mix 仍占 ~80%）；加入 row_mix 向量化后升至 ~2.7×（4/4 pass）。row_mix 是主要收益来源。
+- 仅 chichi 融合时 ~1.17×（row_mix 仍占 ~80%）；加入 row_mix 向量化后升至 ~2.9×（4/4 pass）。row_mix 是主要收益来源。
 - 完整 KAT 通过（4 参数），chichi/row_mix 各 5000 组随机状态差分匹配参考。
 
 汇编入口：[asm/megascon.S](../../../../vendor/ngcc-opt-rva23/hash-18/asm/megascon.S)。
@@ -35,7 +35,7 @@
 
 变换与已覆盖参数完全相同、且只有两处：加 `pqf_megascon_chichi`/`pqf_megascon_rowmix` 两个声明，把 `permute2048_scalar` 里的 `chichi_scalar`/`bitperm_scalar`/`row_mix_scalar` 三次标量调用换成这两个 asm 内核调用。XOF 文件与对应普通参数的首个实质代码差异在第 137 行（置换之后），故直接对 XOF 源文件施加同一变换即可，吸收/squeeze 尾部逐字保留：[megascon_384_xof_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-18/megascon_384_xof_rvv.c)、[megascon_512_xof_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-18/megascon_512_xof_rvv.c)。
 
-6 个 XOF 完整 KAT 通过；4 个达 `pass`（2.61–2.67×），两个 XOF-1024 为 2.47×（`below_target`）。
+6 个 XOF 完整 KAT 通过，全部达 `pass`（2.77–3.09×）；连同 4 个普通参数共 **10/10 pass**（2.77–3.20×）。
 
 ## 性能数据
 
@@ -46,16 +46,16 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| MEGASCON-1024 | 2.60× | 15 |
-| MEGASCON-384 | 2.77× | 15 |
-| MEGASCON-384-XOF-1024 | 2.47× | 15 |
-| MEGASCON-384-XOF-2048 | 2.61× | 15 |
-| MEGASCON-384-XOF-256 | 2.65× | 15 |
-| MEGASCON-512 | 2.77× | 15 |
-| MEGASCON-512-XOF-1024 | 2.47× | 15 |
-| MEGASCON-512-XOF-2048 | 2.64× | 15 |
-| MEGASCON-512-XOF-256 | 2.67× | 15 |
-| MEGASCON-768 | 2.60× | 15 |
+| MEGASCON-1024 | 2.95× | 15 |
+| MEGASCON-384 | 3.19× | 15 |
+| MEGASCON-384-XOF-1024 | 2.83× | 15 |
+| MEGASCON-384-XOF-2048 | 2.77× | 15 |
+| MEGASCON-384-XOF-256 | 3.04× | 15 |
+| MEGASCON-512 | 3.20× | 15 |
+| MEGASCON-512-XOF-1024 | 2.85× | 15 |
+| MEGASCON-512-XOF-2048 | 2.79× | 15 |
+| MEGASCON-512-XOF-256 | 3.09× | 15 |
+| MEGASCON-768 | 2.93× | 15 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 

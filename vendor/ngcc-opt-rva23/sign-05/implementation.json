@@ -3,13 +3,11 @@
   "id": "sign-05",
   "parameters": [
     "sm4th_d3_128f_loose",
-    "sm4th_d3_128f_tight",
     "sm4th_d3_128s_loose",
     "sm4th_d3_128s_tight",
     "sm4th_em_d2_128f_loose",
     "sm4th_em_d2_128f_tight",
     "sm4th_em_d2_128s_loose",
-    "sm4th_em_d2_128s_tight",
     "ublockith_d3_256f",
     "ublockith_d3_256s",
     "ublockith_em_d3_256f",
@@ -31,12 +29,6 @@
     "sm4th_d3_128f_loose": {
       "replace": {
         "/fields.c": "fields_sm4th_d3_128f_loose.c",
-        "/sm4_core.c": "sm4_core_sbox.c"
-      }
-    },
-    "sm4th_d3_128f_tight": {
-      "replace": {
-        "/fields.c": "fields_sm4th_d3_128f_tight.c",
         "/sm4_core.c": "sm4_core_sbox.c"
       }
     },
@@ -65,11 +57,6 @@
     "sm4th_em_d2_128s_loose": {
       "replace": {
         "/fields.c": "fields_sm4th_em_d2_128s_loose.c"
-      }
-    },
-    "sm4th_em_d2_128s_tight": {
-      "replace": {
-        "/fields.c": "fields_sm4th_em_d2_128s_tight.c"
       }
     },
     "ublockith_d3_256f": {

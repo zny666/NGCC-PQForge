@@ -8,7 +8,7 @@
 
 - FlexTree 为基于 WOTS/PORS 的哈希签名。perf：sm3_bit_compress 占 81%（WOTS 链、PORS、DRNG 海量 SM3）。
 - **硬件 SM3**（`asm/sm3.S`，zvksh）：替换 auxfunc/drng 的 sm3_bit_compress 体为 pqf_sm3_hw_compress。aarch64 用四路 NEON SM3（1.59–2.18×），K3 zvksh 硬件压缩更优。
-- 完整 KAT 通过。采用 160f 约 2.75×（pass）、160s 约 3.94×（target），SM3 硬件化主导。256s 因 212 重建基线 API 正确性校验失败（基线问题，非优化）未纳入；384/512 基线缺失未测。
+- 完整 KAT 通过。采用 160f 约 2.75×（pass）、160s 约 3.94×（target），SM3 硬件化主导。256s 未纳入属**采样预算延后**，不是基线问题：旧记录称"212 重建基线 API 正确性校验失败"，现 `pqforge-ngcc test libFlextree-256s.so` 返回 `RESULT sign-11 Flextree-256s PASS`（该失败已随全量 `--rebuild` 消失）；384/512 的参考与优化模块在板上亦齐全，旧记录"基线缺失"不成立。256s 参考单流程 7.16 s，用 `--qualify --samples 3 --batches 1` 约 35 s 即可确认。
 
 汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-rva23/sign-11/asm/sm3.S)。
 

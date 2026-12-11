@@ -9,7 +9,7 @@
 - Chinith（SM4th/EM）为基于 SM4 的 MPC 签名。perf + 反汇编核实真热点：**bf8_inv_sm4（GF(2^8) 求逆 in^254，11 次比特串行 mul/square）占 ~79%**，经 sm4_norm_inv_from_norm_prover 在签名/验签重建逆值时调用；标准 SM4 轮（zvksed 可覆盖）仅 <2%。
 - **GF8 逆 LUT + RVV 寄存器查表**（`asm/sbox.S` pqf_bf8_inv1，`fields_*.c`）：用参考实现预计算 256 项 GF8 逆 LUT，以 RVV vrgather 查表替换比特串行求逆。表/索引/目的统一 e8 m8 且互不重叠、避开 v0。
 - 覆盖 8 个 bf8_inv_sm4 参数（sm4th_d3_128* + sm4th_em_d2_128*）；vistrutith 用不同模数 bf8_inv、ublockith 无 bf8_inv，不适用。
-- **SM4 S-box 整体查表（`asm/sbox.S` pqf_sm4_sbox4 + `sm4_core_sbox.c`）**：loose 变体的主要热点位于 **SM4_T_non_lin_sub 的代数 S-box**（sm4_compute_sbox = affine(bf8_inv_sm4(affine(x)))，pqf_bf8_inv1 58.9% + sm4_affine_byte 30%）。预计算标准 256 字节 SM4 S-box 表，把 SM4_T_non_lin_sub 的 4 个字节 S-box 用**单次 vrgather**（一次加载表、gather 4 字节）替换 affine+inv+affine（每字节 ~48 op → ~4 op）。记录的 **loose 变体 d3 加速从 2.13× 提高至 9.78×，em 从 2.20× 提高至 12.25×**。tight 变体参考实现已使用 REF_USE_LOOKUP_TABLES 查表，测量约 1.0×。
+- **SM4 S-box 整体查表（`asm/sbox.S` pqf_sm4_sbox4 + `sm4_core_sbox.c`）**：loose 变体的主要热点位于 **SM4_T_non_lin_sub 的代数 S-box**（sm4_compute_sbox = affine(bf8_inv_sm4(affine(x)))，pqf_bf8_inv1 58.9% + sm4_affine_byte 30%）。预计算标准 256 字节 SM4 S-box 表，把 SM4_T_non_lin_sub 的 4 个字节 S-box 用**单次 vrgather**（一次加载表、gather 4 字节）替换 affine+inv+affine（每字节 ~48 op → ~4 op）。相对已核验参考基线，**loose 变体 d3 从 2.13× 提高至 3.26×，em 从 2.20× 提高至 12.26×**。tight 变体的参考实现本身已走查表路径，S-box 替换无收益（见下"基线口径更正"）。
 - SM4 S-box 整体查表的完整流程测量覆盖 128f 的 4 个参数；128s 保留 bf8_inv LUT 的已采用结果，基线单样本约 144 s。
 - 完整 KAT 通过（128f 4 参数）。
 
@@ -57,13 +57,11 @@
 | 参数 | 接入源码 |
 | --- | --- |
 | sm4th_d3_128f_loose | [fields_sm4th_d3_128f_loose.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_d3_128f_loose.c)<br>[sm4_core_sbox.c](../../../../vendor/ngcc-opt-rva23/sign-05/sm4_core_sbox.c) |
-| sm4th_d3_128f_tight | [fields_sm4th_d3_128f_tight.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_d3_128f_tight.c)<br>[sm4_core_sbox.c](../../../../vendor/ngcc-opt-rva23/sign-05/sm4_core_sbox.c) |
 | sm4th_d3_128s_loose | [fields_sm4th_d3_128s_loose.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_d3_128s_loose.c) |
 | sm4th_d3_128s_tight | [fields_sm4th_d3_128s_tight.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_d3_128s_tight.c) |
 | sm4th_em_d2_128f_loose | [fields_sm4th_em_d2_128f_loose.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128f_loose.c)<br>[sm4_core_sbox.c](../../../../vendor/ngcc-opt-rva23/sign-05/sm4_core_sbox.c) |
 | sm4th_em_d2_128f_tight | [fields_sm4th_em_d2_128f_tight.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128f_tight.c)<br>[sm4_core_sbox.c](../../../../vendor/ngcc-opt-rva23/sign-05/sm4_core_sbox.c) |
 | sm4th_em_d2_128s_loose | [fields_sm4th_em_d2_128s_loose.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128s_loose.c) |
-| sm4th_em_d2_128s_tight | [fields_sm4th_em_d2_128s_tight.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128s_tight.c) |
 | ublockith_d3_256f<br>ublockith_d3_256s<br>ublockith_em_d3_256f<br>ublockith_em_d3_256s | [fields_clmul.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_clmul.c)<br>[glue/ublockith_auxfunc.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_auxfunc.c)<br>[glue/ublockith_drng.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_drng.c) |
 
 ## 性能数据
@@ -78,14 +76,25 @@
 | ublockith_d3_256f | 3.31× | 90 |
 | ublockith_d3_256s | 1.58× | 90 |
 | ublockith_em_d3_256f | 2.99× | 90 |
-| ublockith_em_d3_256s | 1.54× | 90 |
-| sm4th_em_d2_128f_loose | 12.25× | 15 |
-| sm4th_d3_128f_loose | 9.78× | 15 |
-| sm4th_d3_128f_tight | 1.00× | 15 |
-| sm4th_em_d2_128f_tight | 1.01× | 15 |
+| ublockith_em_d3_256s | 1.55× | 90 |
+| sm4th_em_d2_128f_loose | 12.26× | 15 |
+| sm4th_d3_128f_loose | 3.26× | 15 |
+| sm4th_em_d2_128f_tight | 1.00× | 15 |
 | sm4th_d3_128s_loose | 2.19× | 15 |
 | sm4th_d3_128s_tight | 1.00× | 15 |
 | sm4th_em_d2_128s_loose | 2.21× | 15 |
-| sm4th_em_d2_128s_tight | 0.95× | 15 |
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
+
+## 基线口径更正与排除
+
+`sm4th_d3_128f_loose/tight` 的 S-box 轮确认运行（缓存 `sign-05-qualify2`）所用基线模块**与已核验参考不符**：该轮基线 loose 14057.3 ms、tight 5068.9 ms，而参考表与 212 上的重建参考实测均为 loose 4678 ms、tight 1690 ms，**恰好慢 3.00×**；同轮 `sm4th_em_d2_128f` 的基线则与参考表完全吻合（3248.2 vs 3249.6 ms、99.4 vs 99.1 ms）。因此该页旧记录的 d3 loose **9.78×**、d3 tight **1.00×** 是相对错误基线算出的，现按已核验参考更正为 **3.26×** 与 **0.33×**（CSV 中的优化侧耗时一直是对的，未改动）。
+
+按"无收益/净负参数不计入采用覆盖"的纪律（同 sign-13 GreatWall512 的 1.01×、DTRU-Prime 的 0.996×），**移除两个净负参数**：
+
+| 移除参数 | 相对已核验参考 | 原因 |
+| --- | ---: | --- |
+| sm4th_d3_128f_tight | 0.33× | S-box 替换使 tight 变体净负 3×（参考本身已走查表路径） |
+| sm4th_em_d2_128s_tight | 0.95× | 净负 |
+
+两者的 recipe 文件已从 overlay 删除（布局校验要求每个 `.c` 都被配置引用；文件可在 git 历史中恢复）。`sm4th_d3_128s_tight` 与 `sm4th_em_d2_128f_tight` 为 1.00×（中性、无收益），沿用上一轮的如实归档，未在本轮改动。

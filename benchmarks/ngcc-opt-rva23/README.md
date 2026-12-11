@@ -8,6 +8,10 @@
 CSV 为当前采用性能的唯一完整数据表，保留各操作和完整流程的均值、中位数、P95、标准差、范围及样本数。
 同一候选、参数和接口存在多次采用测量时，选择有效完整流程均值较低的整组结果，并同步对应源码与证据。
 各操作保留同一采用实现的统计；具体收益以 CSV 和 Overview 为准。
+[evidence](evidence/) 各页收益表中的数字一律以本 CSV 为唯一口径同步（参考侧取 `benchmarks/ngcc/rva23/comparison.csv`，
+比值为两侧分量均值之和的精确比值）；页面正文保留历轮探索值时均标注样本数，便于区分。
+两块 K3 测量板同型号、同 `userspace` 调频器钉在 2.2 GHz、同内核与工具链，按同一平台基础合并；
+参考侧重建实测与已发布参考值一致（sign-05 tight/loose 差 0.2% 以内、sign-13 GreatWall512s 差 0.07%）。
 
 实测平台为 SpacemiT K3，RVA23U64 子集、VLEN=256，cpu2 绑核、记录频率 2.2 GHz，
 kernel 6.18.3，Bianbu GCC 15.2.0，单线程使用 CLOCK_MONOTONIC_RAW。

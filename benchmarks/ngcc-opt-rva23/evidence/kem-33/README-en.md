@@ -15,10 +15,10 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | qube-512 | [auxfunc_qube-512_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/auxfunc_qube-512_rvv.c)<br>[drng_qube-512_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-33/drng_qube-512_rvv.c)<br>[gf8_qube-512.c](../../../../vendor/ngcc-opt-rva23/kem-33/gf8_qube-512.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| qube-256 | 3.17× | 15 |
-| qube-192 | 2.85× | 15 |
-| qube-128 | 2.57× | 15 |
-| qube-384 | 2.39× | 15 |
-| qube-512 | 2.37× | 15 |
+| qube-256 | 3.68× | 15 |
+| qube-192 | 3.23× | 15 |
+| qube-128 | 2.78× | 15 |
+| qube-384 | 2.76× | 15 |
+| qube-512 | 2.77× | 15 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.

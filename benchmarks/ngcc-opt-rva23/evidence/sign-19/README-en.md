@@ -16,12 +16,12 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | Phoenix-SM3-256s | [sm3drng_Phoenix-SM3-256s.c](../../../../vendor/ngcc-opt-rva23/sign-19/sm3drng_Phoenix-SM3-256s.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| Phoenix-SM3-128f | 3.05x | 15 |
+| Phoenix-SM3-128f | 3.09x | 15 |
 | Phoenix-SM3-128s | 3.03x | 15 |
 | Phoenix-SM3-192f | 3.76x | 15 |
 | Phoenix-SM3-192s | 3.63x | 15 |
 | Phoenix-SM3-256f | 3.32x | 15 |
-| Phoenix-SM3-256s | 3.29x | 15 |
+| Phoenix-SM3-256s | 3.26x | 15 |
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.
 
 ## Parameter scope correction: restricted vs Wide-v1

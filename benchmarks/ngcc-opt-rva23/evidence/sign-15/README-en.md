@@ -14,10 +14,10 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | lwrdsa512 | [auxfunc_lwrdsa512_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-15/auxfunc_lwrdsa512_rvv.c)<br>[drng_lwrdsa512_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-15/drng_lwrdsa512_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| lwrdsa128 | 2.01x | 15 |
-| lwrdsa192 | 2.46x | 15 |
-| lwrdsa256 | 1.61x | 15 |
-| lwrdsa512 | 1.78x | 15 |
+| lwrdsa128 | 1.96x | 15 |
+| lwrdsa192 | 2.74x | 15 |
+| lwrdsa256 | 1.41x | 15 |
+| lwrdsa512 | 1.89x | 15 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.
 
@@ -46,7 +46,7 @@ e64m2 vector.
 **Control experiment**: gcc -O2 already auto-vectorizes the reference's
 `toom4_32` (78 vector instructions in the disassembly) but not `schoolbook_8`
 (0). A variant replacing only `schoolbook_8` and keeping the reference Toom
-layers measures 1.663x, **below** the full replacement's 1.798x, so the full
+layers measures 1.663x, **below** the full replacement's 1.89x, so the full
 version is adopted.
 
 Differential: [tests/verify_mul512.c](../../../../tests/rva23/sign-15/verify_mul512.c)
@@ -54,6 +54,6 @@ Differential: [tests/verify_mul512.c](../../../../tests/rva23/sign-15/verify_mul
 1200 cases (400 random sets including negative coefficients, all-zero, all-Q-1,
 all-one, plus c aliasing a and c aliasing b), all `ALL OK`. Full KAT 4/4 pass.
 
-lwrdsa512 improves from 1.55x to **1.798x** (increment 1.16x), still
+lwrdsa512 improves from 1.55x to **1.89x**, still
 `below_target`: after hardware SM3 the remaining time is spread across
 sampling, encoding and multiplication.

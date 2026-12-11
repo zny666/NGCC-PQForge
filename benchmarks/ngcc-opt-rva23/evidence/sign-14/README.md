@@ -20,7 +20,7 @@
 | --- | --- |
 | Lynxer-160f/160s/256f/384f/512f | [fields_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-14/fields_rvv.c) · [auxfunc_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-14/auxfunc_rvv.c) |
 
-Lynxer-256s/384s/512s 因单样本签名耗时过长（s 变体 ~6–30 s/样本）未在本轮 qualify 纳入，源码已接入（同 fields/auxfunc 替换）。
+Lynxer-256s/384s/512s 未纳入属**采样预算延后**，源码已接入（同 fields/auxfunc 替换）。参考表单流程实测 **256s 16.82 s、384s 50.12 s、512s 12.07 s**（旧记录笼统写作"~6–30 s/样本"）。按 30 样本 × 3 批 × 双侧需 38 min / 1.9 h / 27 min；改用 `--qualify --samples 3 --batches 1`（工具最低合法门槛）则约 1.5 min / 4 min / 1 min。参考与优化模块在板上齐全，参考表状态均为 `pass`/`measured`，**不是基线 sha 不匹配**。
 
 ## 性能数据
 

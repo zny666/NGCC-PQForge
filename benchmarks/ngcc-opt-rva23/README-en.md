@@ -10,6 +10,13 @@ standard deviations, ranges, and sample counts. When multiple adopted measuremen
 candidate, parameter, and API, the complete group with the lower valid end-to-end mean is selected together
 with its corresponding source and evidence. Operation statistics remain paired with that implementation.
 See the CSV and Overview for current gains.
+Gain tables in the [evidence](evidence/) pages are synced to this CSV as the single source of truth
+(the reference side comes from `benchmarks/ngcc/rva23/comparison.csv`; the ratio is the exact quotient of
+the sums of operation means). Earlier exploratory values kept in page prose are labelled with their sample
+counts so they can be told apart.
+The two K3 measurement boards are the same model, pinned to 2.2 GHz by the `userspace` governor, with the
+same kernel and toolchain, and are merged as one platform: a fresh reference rebuild reproduces the
+published reference values (within 0.2% for sign-05 tight/loose, 0.07% for sign-13 GreatWall512s).
 
 Measurements use SpacemiT K3, an RVA23U64 subset with VLEN=256, pinned to cpu2 at a recorded 2.2 GHz,
 kernel 6.18.3, Bianbu GCC 15.2.0, and single-thread CLOCK_MONOTONIC_RAW timing.

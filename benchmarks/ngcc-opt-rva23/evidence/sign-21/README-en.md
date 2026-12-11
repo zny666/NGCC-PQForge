@@ -29,9 +29,9 @@ Declared ISA requirements: `v`, `zvkned`, `zvksh`. Full author KAT 8/8 pass; pai
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
 | ReSolveD-alpha-160f | 7.95x | 15 |
-| ReSolveD-alpha-160s | 20.66x | 15 |
-| ReSolveD-alpha-256f | 17.15x | 15 |
-| ReSolveD-alpha-256s | 32.86x | 15 |
+| ReSolveD-alpha-160s | 20.69x | 15 |
+| ReSolveD-alpha-256f | 17.24x | 15 |
+| ReSolveD-alpha-256s | 32.88x | 15 |
 | ReSolveD-alpha-384f | 3.57x | 15 |
 | ReSolveD-alpha-384s | 3.96x | 15 |
 | ReSolveD-alpha-512f | 1.47x | 15 |

@@ -57,12 +57,12 @@ alignment ledger, but no failure appeared in this run.
 | Garnet_768 | [garnet_768_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-11/garnet_768_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| Garnet_1024 | 1.87x | 90 |
+| Garnet_1024 | 1.89x | 90 |
 | Garnet_1024_DM4x4 | 1.88x | 90 |
-| Garnet_512_Cap1024 | 1.95x | 90 |
-| Garnet_512_Cap512 | 2.74x | 90 |
-| Garnet_512_Cap640 | 2.72x | 90 |
-| Garnet_512_Cap768 | 2.73x | 90 |
-| Garnet_512_Cap896 | 2.72x | 90 |
-| Garnet_768 | 2.21x | 90 |
+| Garnet_512_Cap1024 | 2.07x | 90 |
+| Garnet_512_Cap512 | 2.90x | 90 |
+| Garnet_512_Cap640 | 2.86x | 90 |
+| Garnet_512_Cap768 | 2.88x | 90 |
+| Garnet_512_Cap896 | 2.87x | 90 |
+| Garnet_768 | 2.40x | 90 |
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.

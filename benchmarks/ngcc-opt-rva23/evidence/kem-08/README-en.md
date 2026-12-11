@@ -13,7 +13,7 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | BW_KEM_C512 | [auxfunc_BW_KEM_C512_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-08/auxfunc_BW_KEM_C512_rvv.c)<br>[drng_BW_KEM_C512_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-08/drng_BW_KEM_C512_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| BW_KEM_C128 | 1.73× | 15 |
+| BW_KEM_C128 | 2.44× | 15 |
 | BW_KEM_C256 | 2.03× | 15 |
 | BW_KEM_C512 | 2.35× | 15 |
 

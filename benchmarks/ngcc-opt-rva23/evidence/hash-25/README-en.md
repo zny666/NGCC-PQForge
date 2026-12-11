@@ -13,8 +13,8 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | TaiChi-1024 | [taichi_1024_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-25/taichi_1024_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| TaiChi-512 | 2.57× | 15 |
-| TaiChi-768 | 2.83× | 15 |
-| TaiChi-1024 | 2.81× | 15 |
+| TaiChi-512 | 2.90× | 15 |
+| TaiChi-768 | 3.24× | 15 |
+| TaiChi-1024 | 3.17× | 15 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.

@@ -13,8 +13,8 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | lwekem512 | [auxfunc_lwekem512_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-34/auxfunc_lwekem512_rvv.c)<br>[drng_lwekem512_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-34/drng_lwekem512_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| lwekem128 | 3.26× | 15 |
-| lwekem256 | 3.22× | 15 |
-| lwekem512 | 3.94× | 15 |
+| lwekem128 | 3.18× | 15 |
+| lwekem256 | 3.24× | 15 |
+| lwekem512 | 3.92× | 15 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.
