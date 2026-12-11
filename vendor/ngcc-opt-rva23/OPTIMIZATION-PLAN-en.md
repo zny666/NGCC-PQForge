@@ -64,7 +64,7 @@ Current state: CMake already points riscv64 `PQFORGE_OPT_SOURCE` to this directo
 ### Avoid (With Reasons)
 - Related-source sign-25/26/27, kem-31, kex-08: scalar GMP big-integer operations, poor RVV benefit.
 - kem-32 QCTM: irregular Goppa decoding and no aarch64 template (reference keygen is expensive at 187s, but ROI is poor).
-- kem-38/sign-32 UVW, TRINE-512: explicitly excluded by `metadata/ngcc/performance-policy.json`.
+- sign-32 UVW signature: `metadata/ngcc/performance-policy.json` sets `performance_collection: false`, retaining source and functional integration only. sign-30's TRINE-512-Balanced/ShortSig are `temporary: true` high-runtime deferrals. **kem-38 UVW-KEM is not on the policy exclusion list** (an earlier revision wrongly grouped it with sign-32).
 - kex-02/03/05/09: KEM-composition protocol wrappers; optimize the underlying KEM.
 - Sub-millisecond lightweight candidates (kem-08/09/13 and others): low ROI, defer.
 
@@ -130,6 +130,8 @@ All of the following were measured on the K3 board through the paired protocol. 
 | sign-28 SYDO: profile analysis (no paired measurement; judged infeasible, not implemented) | `aes_encrypt_words` 27.5%, `xor_shifted*` 22.3%, `folded_h_at` 11.4% | The main AES path is **Rijndael-256 (256-bit block)**; zvkned only does 128-bit blocks, and `pqf_aes_enc_block` measures just 0.70% (same cause as sign-21's 384 parameters). The GF(2^128) layer handles only 2-9 u64 per call, shorter than a vector group; `folded_h_at` is only pointer arithmetic and its share comes from the inner lambda_bytes=16/24/32 byte XORs. What remains vectorisable is too small to justify a port, so it was not taken as a target this phase. |
 | sign-05 ublockith: 4-way Ballet ARX vectorisation (lane = block, `vrol`/`vbrev8`, round keys broadcast) | 103.8 ms vs 99.8 ms (zero gain); Ballet profile share 43.27% -> 43.29% | K3's vector unit retires ~1 op/cycle against ~3.75 scalar IPC, and ARX has the same instruction count per lane either way, so 4-way parallelism is an equal-throughput substitution. Same cause as `_shared/keccak/perm4.S` at 0.80-0.90x. **On this core the gain comes from fewer instructions per element (bit-serial -> clmul), not lane parallelism alone.** Reverted. |
 | kex-06 `pqf_nike_conv64_acc`: split b into 2 disjoint m2 / 4 disjoint m1 chains to hide load-to-use latency | 0.94x / 0.85x (chain split); m4 unroll-by-8 only 1.02x | Microbenchmark (200000 calls per variant, cpu2, all first passing a 4096-MAC correctness check): m4 single chain 1343 cycles/block, m2 two chains 1425, m1 four chains 1592, m4 unroll-4 1323, unroll-8 1316. The kernel is **throughput-bound, not latency-bound**, so shrinking LMUL only adds instructions. At 0.321 cycles/MAC it is already near the m4 4-beat floor; no substantive optimization point. |
+| sign-05 `sm4th_d3_128f_tight`: whole-SM4-S-box table lookup (`sm4_core_sbox.c`) | **0.33x** (removed from adopted coverage) | The tight variant's reference already takes a table path, so the S-box replacement is a 3x net loss. The old evidence page recorded 1.00x because that round's d3_128f qualify baseline modules were **exactly 3.00x slower** than the verified reference (loose 14057 vs 4678 ms, tight 5069 vs 1690 ms; the same round's em_d2_128f baselines match exactly). A fresh reference rebuild measured on board 212 reproduces the reference-table values, so the numbers are corrected against the true baseline and the parameter is removed. |
+| sign-05 `sm4th_em_d2_128s_tight`: bf8_inv LUT | **0.95x** (removed from adopted coverage) | Net loss; not counted as adopted coverage under the standing rule. |
 
 **Methodology distilled**: the large wins come where the reference itself is
 spill/memory-bound (MoFang 1059 cycles/round -> 12.7x, ZC-1536 586 -> 8.9x).
@@ -157,6 +159,7 @@ that needs only build + qualify + publish, no new code.
 | kex-03 CreTAKE | 19 | All 25 instances' protocol auxfunc.c/drng.c are byte-identical after normalization, so one glue pair via `default.replace` covers all; refutes the old evidence's "K2S/S2K/S2S are libc-bound, excluded" |
 | hash-18 MEGASCON | 6 | The XOF sources' first substantive difference from the plain parameter is after the permutation, so the same transformation applies directly (2 declarations + 3 scalar calls -> 2 asm calls) |
 | hash-33 Thunder | 3 | The three XOF share one instance file whose permutation region matches Thunder-512 line for line; splice the verified permutation onto the XOF's own tail |
+| sign-13 GreatWall | 2 | 512f/s measured only 1.01x/1.00x when just single-block AES was replaced and were excluded; hardware-accelerating the bit-serial `REF_CLMUL64` and `ref_gf_mul` brings them to 5.71x/3.68x, so the declaration and publication are restored. All eight parameters share byte-identical `block.h`/`block_impl.h`/`owf_proof.c`, so one generated header pair covers them all |
 
 ### False gaps (no action)
 
@@ -165,18 +168,39 @@ kem-40 (one instance name spanning 3 already-covered modules), and alias-only
 
 ### Blocked: no reference module on the board matches the published sha
 
-hash-07 Dragon (all 6 modules differ; the in-tree rebuild differs too), sign-14
-Lynxer, kem-38 UVW, sign-29 Tins512.
+hash-07 Dragon (all 6 modules differ; the in-tree rebuild differs too, leaving 3 XOF
+parameters uncovered).
 **Do not pair against a non-matching baseline, and do not modify
 `performance.json` to make it fit**; hash-07's XOF glue was prepared and reverted.
 
+An earlier revision also listed sign-14 Lynxer, kem-38 UVW, sign-29 Tins512 and
+sign-11 Flextree-256s here. **All four have been verified not to be blocked**: their
+reference and optimized modules are present on the board, every corresponding
+reference-table parameter is `pass`/`measured`, and
+`pqforge-ngcc test libFlextree-256s.so` now returns
+`RESULT sign-11 Flextree-256s PASS` (the recorded rebuild-validation failure
+disappeared with the full `--rebuild`). They belong to the sampling-budget
+deferral below, not to a baseline problem.
+
+### Deferred on sampling budget (declared, sources wired, unpublished)
+
+7 parameters: kem-38 UVW-KEM-256/512, sign-11 Flextree-256s, sign-14
+Lynxer-256s/384s/512s, sign-29 Tins512. Reference flows run 7.16-127.70 s, so at
+30 samples x 3 batches x both sides they cost 16 min-4.8 h each and were skipped in
+earlier rounds.
+**`--qualify` only hard-requires `samples>=3 / batches>=1 / workers=1 / no
+--skip-kat`**, and the archive tool checks only `qualification_run` and
+`workers==1`, so `--samples 3 --batches 1` is a legitimate qualification run at
+1/30 the measurement cost (~20 min for all seven, plus KAT).
+kem-38's old evidence page claimed "~170 s per sample for 256/512"; the reference
+table actually shows UVW-KEM-256 at **17.49 s** (only 512 is 127.70 s), so 256 was
+misjudged.
+
 ### Still needs new kernels
 
-hash-11 Garnet (7: `Garnet_768.c`/`Garnet_1024.c` and four capacity variants are
-independent, and dispatch selects by digest_len_bits, so replacing `Garnet_512.c`
-does nothing for the 768/1024 instances); sign-05's ublockith/vistrutith (6:
-different algorithms from the covered sm4th); kem-12 CTL-257-512 / CTL-769-1024
-(2: `ntru_solver.c` constants are derived per parameter set).
+sign-05's vistrutith_d3_512f/512s (2: different algorithms from the covered
+sm4th/ublockith). hash-11 Garnet (8/8) and kem-12 CTL-257-512/769-1024 (3/3) were
+closed in later rounds; the entries here in an earlier revision are stale.
 
 ### Measured and excluded
 

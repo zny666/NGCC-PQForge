@@ -13,8 +13,8 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | Duet-1024 | [duet_1024_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-08/duet_1024_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| Duet-512 | 3.52× | 15 |
-| Duet-768 | 4.58× | 15 |
-| Duet-1024 | 4.62× | 15 |
+| Duet-512 | 3.64× | 15 |
+| Duet-768 | 4.64× | 15 |
+| Duet-1024 | 4.74× | 15 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.

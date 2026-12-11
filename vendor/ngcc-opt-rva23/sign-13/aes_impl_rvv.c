@@ -1,5 +1,8 @@
 #include <stdint.h>
 extern void pqf_aes_enc_block(const uint8_t* keys_base, int rounds, const uint8_t* in, uint8_t* out, int stride);
+extern void pqf_aes128_key_expand(uint8_t* out, const uint8_t* key);
+#define BLOCK_H 1
+#include "block_rvv.h"
 #include "aes.h"
 
 #include <assert.h>
@@ -68,30 +71,31 @@ static void mix_columns_nb(uint8_t* state, size_t nb)
 	}
 }
 
-static void rijndael_key_expand(uint8_t* expanded, const uint8_t* key, size_t nb, size_t nk, size_t nr)
+static uint32_t sub_word(uint32_t x)
+{
+	return (uint32_t)aes_sbox[x & 0xff]
+		| ((uint32_t)aes_sbox[(x >> 8) & 0xff] << 8)
+		| ((uint32_t)aes_sbox[(x >> 16) & 0xff] << 16)
+		| ((uint32_t)aes_sbox[x >> 24] << 24);
+}
+
+static void rijndael_key_expand(uint32_t* expanded, const uint8_t* key, size_t nb, size_t nk, size_t nr)
 {
 	memcpy(expanded, key, 4 * nk);
 
 	uint8_t rcon = 1;
 	const size_t words = nb * (nr + 1);
 	for (size_t i = nk; i < words; ++i) {
-		uint8_t temp[4];
-		memcpy(temp, expanded + 4 * (i - 1), sizeof(temp));
+		uint32_t temp = expanded[i - 1];
 
 		if (i % nk == 0) {
-			const uint8_t first = temp[0];
-			temp[0] = (uint8_t)(aes_sbox[temp[1]] ^ rcon);
-			temp[1] = aes_sbox[temp[2]];
-			temp[2] = aes_sbox[temp[3]];
-			temp[3] = aes_sbox[first];
+			temp = sub_word((temp >> 8) | (temp << 24)) ^ rcon;
 			rcon = xtime(rcon);
 		} else if (nk > 6 && i % nk == 4) {
-			for (size_t j = 0; j < 4; ++j)
-				temp[j] = aes_sbox[temp[j]];
+			temp = sub_word(temp);
 		}
 
-		for (size_t j = 0; j < 4; ++j)
-			expanded[4 * i + j] = expanded[4 * (i - nk) + j] ^ temp[j];
+		expanded[i] = expanded[i - nk] ^ temp;
 	}
 }
 
@@ -124,27 +128,35 @@ static void rijndael_round_bytes(
 
 block128 aes_add_counter_to_iv_portable(block128 iv, uint32_t ctr)
 {
-	uint8_t bytes[16];
-	memcpy(bytes, &iv, sizeof(bytes));
+	/* The reference walks the 16 bytes from the least significant end; that is
+	 * a big-endian 128-bit add of ctr, so it goes one word at a time. */
+	uint32_t words[4];
+	memcpy(words, &iv, sizeof(words));
 
 	uint32_t carry = ctr;
-	for (int i = 15; i >= 0 && carry; --i) {
-		const uint32_t sum = (uint32_t)bytes[i] + (carry & 0xffu);
-		bytes[i] = (uint8_t)sum;
-		carry = (carry >> 8) + (sum >> 8);
+	for (int i = 3; i >= 0 && carry; --i) {
+		const uint32_t v = __builtin_bswap32(words[i]);
+		const uint32_t sum = v + carry;
+		carry = sum < v;
+		words[i] = __builtin_bswap32(sum);
 	}
 
 	block128 out;
-	memcpy(&out, bytes, sizeof(out));
+	memcpy(&out, words, sizeof(out));
 	return out;
 }
 
 void aes_keygen(aes_round_keys* round_keys, block_secpar key)
 {
-	uint8_t expanded[16 * (AES_ROUNDS + 1)];
+	uint32_t expanded[4 * (AES_ROUNDS + 1)];
+#if SECURITY_PARAM == 128
+	/* nb=4, nk=4, nr=10 is exactly AES-128, so vaeskf1.vi applies. */
+	pqf_aes128_key_expand((uint8_t*)expanded, (const uint8_t*)&key);
+#else
 	rijndael_key_expand(expanded, (const uint8_t*)&key, 4, SECURITY_PARAM / 32, AES_ROUNDS);
+#endif
 	for (size_t round = 0; round <= AES_ROUNDS; ++round)
-		memcpy(&round_keys->keys[round], expanded + 16 * round, 16);
+		memcpy(&round_keys->keys[round], expanded + 4 * round, 16);
 }
 
 void aes_encrypt_block_portable(
@@ -167,18 +179,18 @@ void aes_round_function_portable(
 
 void rijndael192_keygen(rijndael192_round_keys* round_keys, block192 key)
 {
-	uint8_t expanded[24 * (RIJNDAEL192_ROUNDS + 1)];
+	uint32_t expanded[6 * (RIJNDAEL192_ROUNDS + 1)];
 	rijndael_key_expand(expanded, (const uint8_t*)&key, 6, 6, RIJNDAEL192_ROUNDS);
 	for (size_t round = 0; round <= RIJNDAEL192_ROUNDS; ++round)
-		memcpy(&round_keys->keys[round], expanded + 24 * round, 24);
+		memcpy(&round_keys->keys[round], expanded + 6 * round, 24);
 }
 
 void rijndael256_keygen(rijndael256_round_keys* round_keys, block256 key)
 {
-	uint8_t expanded[32 * (RIJNDAEL256_ROUNDS + 1)];
+	uint32_t expanded[8 * (RIJNDAEL256_ROUNDS + 1)];
 	rijndael_key_expand(expanded, (const uint8_t*)&key, 8, 8, RIJNDAEL256_ROUNDS);
 	for (size_t round = 0; round <= RIJNDAEL256_ROUNDS; ++round)
-		memcpy(&round_keys->keys[round], expanded + 32 * round, 32);
+		memcpy(&round_keys->keys[round], expanded + 8 * round, 32);
 }
 
 void rijndael192_encrypt_block(

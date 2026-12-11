@@ -31,10 +31,10 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| COMPASS-KEM-128 | 5.05x | 90 |
-| COMPASS-KEM-256 | 5.33x | 90 |
-| COMPASS-KEM-384 | 4.75x | 90 |
-| COMPASS-KEM-512 | 4.94x | 90 |
+| COMPASS-KEM-128 | 5.16x | 90 |
+| COMPASS-KEM-256 | 5.41x | 90 |
+| COMPASS-KEM-384 | 4.78x | 90 |
+| COMPASS-KEM-512 | 4.90x | 90 |
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, full KAT per parameter plus per-sample correctness and deterministic public-output checks. 4/4 parameters reach target.
 
 Component gains (keygen / encaps / decaps): 128 = 5.25x/5.03x/4.90x, 256 = 5.45x/5.33x/5.23x, 384 = 4.96x/4.75x/4.56x, 512 = 5.07x/4.97x/4.80x. The increment over the previously adopted implementation (hardware SM3 only) is 1.37-1.65x.

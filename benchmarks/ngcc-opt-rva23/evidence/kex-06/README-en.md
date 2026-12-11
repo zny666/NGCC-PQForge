@@ -12,11 +12,11 @@ The adopted parameter coverage and source recipes are defined by [implementation
 
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| MAMBA-NIKE-128 | 8.73x | 15 |
-| MAMBA-NIKE-192 | 10.24x | 15 |
-| MAMBA-NIKE-256 | 8.44x | 15 |
+| MAMBA-NIKE-128 | 8.49x | 15 |
+| MAMBA-NIKE-192 | 10.22x | 15 |
+| MAMBA-NIKE-256 | 8.50x | 15 |
 | MAMBA-NIKE-384 | 6.45x | 15 |
-| MAMBA-NIKE-512 | 6.79x | 15 |
+| MAMBA-NIKE-512 | 6.75x | 15 |
 
 End-to-end follows the repository convention for KEX: the per-sample sum of all
 protocol operations (`complete_protocol`, `init_a`, `init_b`, `pass_1`,

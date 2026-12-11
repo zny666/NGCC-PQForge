@@ -9,8 +9,8 @@
 - QUBE 为码基 KEM（5 参数 qube-128/192/256/384/512）。perf：gf_carryless_mul（GF8 carry-less 乘）21% + sm3_bit_compress 20.5%。
 - **硬件 SM3**（`asm/sm3.S`，zvksh）：替换 auxfunc/drng 的 sm3_bit_compress。
 - **GF8 carry-less clmul**（`gf8_*.c`）：gf_carryless_mul 是完整 8×8→16 位 carry-less 乘（c[0..1]），参考用窗口化常数时间 ~30 op；改用标量 zbc `clmul` 一条指令（march 缺 zbc 故 `.insn r 0x33,0x1,0x5` 编码），全 65536 输入差分匹配。
-- **gf2x 剩余热点 RVV 化**（`gf2x_rvv.c` + `pqf_gf2x_rvv.c`）：perf 优化版发现 always_inline 后剩余 ring_mul_by_support 56.84%（循环移位异或 mod x^N-1，N=13109–135851 非字对齐）。RVV 内核 pqf_xor_shifted 用「线性移位 + 折叠」：cyclic_shift(dense,shift) = (dense<<shift) ^ ((dense<<shift)>>N)，先把 dense<<shift 向量写入临时缓冲，再向量折叠 mod x^N-1（tmp[j] ^ tmp[j+N/64]>>N%64 | tmp[j+N/64+1]<<(64-N%64)），e64m8 处理。全 N（13109/41651/135851）300 组随机差分匹配标量。qube-256 3.17→3.66×，384/512 由 below_target 升 pass。
-- 完整 KAT 通过（5 参数）。端到端约 2.8–3.7×（qube-256 target，余 pass）。
+- **gf2x 剩余热点 RVV 化**（`gf2x_rvv.c` + `pqf_gf2x_rvv.c`）：perf 优化版发现 always_inline 后剩余 ring_mul_by_support 56.84%（循环移位异或 mod x^N-1，N=13109–135851 非字对齐）。RVV 内核 pqf_xor_shifted 用「线性移位 + 折叠」：cyclic_shift(dense,shift) = (dense<<shift) ^ ((dense<<shift)>>N)，先把 dense<<shift 向量写入临时缓冲，再向量折叠 mod x^N-1（tmp[j] ^ tmp[j+N/64]>>N%64 | tmp[j+N/64+1]<<(64-N%64)），e64m8 处理。全 N（13109/41651/135851）300 组随机差分匹配标量。qube-256 3.17→3.68×，384/512 由 below_target 升 pass。
+- 完整 KAT 通过（5 参数）。端到端 2.76–3.68×（qube-256 target，余 4 个 pass）。
 
 汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-rva23/kem-33/asm/sm3.S)。
 
@@ -37,7 +37,7 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| qube-256 | 3.66× | 15 |
+| qube-256 | 3.68× | 15 |
 | qube-192 | 3.23× | 15 |
 | qube-512 | 2.78× | 15 |
 | qube-128 | 2.78× | 15 |

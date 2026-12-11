@@ -13,8 +13,8 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | FEILIAN1024 | [feilian_1024_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-10/feilian_1024_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| FEILIAN512 | 2.99× | 15 |
-| FEILIAN768 | 2.95× | 15 |
-| FEILIAN1024 | 2.90× | 15 |
+| FEILIAN512 | 3.67× | 15 |
+| FEILIAN768 | 3.13× | 15 |
+| FEILIAN1024 | 3.15× | 15 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.

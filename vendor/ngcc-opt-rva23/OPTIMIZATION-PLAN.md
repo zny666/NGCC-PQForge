@@ -71,7 +71,7 @@
 ### 避开（及原因）
 - 同源系 sign-25/26/27、kem-31、kex-08：GMP 大整数标量运算，RVV 收益差。
 - kem-32 QCTM：Goppa 译码不规则、无 aarch64 模板（参考 keygen 187s 虽重但 ROI 差）。
-- kem-38/sign-32 UVW、TRINE-512：`metadata/ngcc/performance-policy.json` 明确排除。
+- sign-32 UVW 签名：`metadata/ngcc/performance-policy.json` 设 `performance_collection: false`，仅保留源码与功能集成。sign-30 的 TRINE-512-Balanced/ShortSig 为 `temporary: true` 的高耗时暂排。**kem-38 UVW-KEM 不在策略排除名单内**（旧版本此处误将其与 sign-32 并列）。
 - kex-02/03/05/09：KEM 组合协议壳，优化应落在底层 KEM。
 - 亚毫秒轻量级（kem-08/09/13 等）：ROI 低，后置。
 
@@ -144,6 +144,8 @@
 | sign-28 SYDO：画像分析（未做配对测量，判定不可行后未实现） | `aes_encrypt_words` 27.5%、`xor_shifted*` 22.3%、`folded_h_at` 11.4% | 主 AES 路径是 **Rijndael-256（256 位块）**，zvkned 只做 128 位块，`pqf_aes_enc_block` 实测仅占 0.70%（与 sign-21 的 384 参数同因）。GF(2^128) 层每次只处理 2–9 个 u64，短于一个向量组；`folded_h_at` 本身只是指针算术，其占比来自内层 lambda_bytes=16/24/32 的字节异或。剩余可向量化的量级不足以支撑一次移植，故不列入本阶段目标。 |
 | sign-05 ublockith：Ballet ARX 4 路向量化（lane=块，`vrol`/`vbrev8`，轮密钥标量广播） | 103.8 ms vs 99.8 ms（零收益），Ballet 画像占比 43.27%→43.29% | K3 向量约 1 op/cycle、标量约 3.75 IPC；ARX 每 lane 指令数在两种形式下相同，4 路并行只是等吞吐替换。与 `_shared/keccak/perm4.S` 的 0.80–0.90× 同源。**此核上收益来自每元素指令数下降（比特串行→clmul），不是单纯 lane 并行。** 已回退。 |
 | kex-06 `pqf_nike_conv64_acc`：把 b 拆成 2 条 m2 / 4 条 m1 互不重叠链以隐藏 load-to-use 延迟 | 0.94× / 0.85×（链拆分）；m4 展开 8 次仅 1.02× | 微基准（200000 次/变体，cpu2，全部先过 4096 MAC 正确性）：m4 单链 1343 周期/块，m2 双链 1425，m1 四链 1592，m4 展开 4 次 1323、展开 8 次 1316。该内核是**吞吐受限而非延迟受限**，缩小 LMUL 只会增加指令数。0.321 周期/MAC 已接近 m4 每拍 4 beat 的下界，无实质优化点。 |
+| sign-05 `sm4th_d3_128f_tight`：SM4 S-box 整体查表（`sm4_core_sbox.c`） | **0.33×**（已从采用覆盖移除） | tight 变体的参考本身已走查表路径，S-box 替换净负 3×。旧证据页记为 1.00×，是因为该轮 qualify 的 d3_128f 基线模块比已核验参考慢 **恰好 3.00×**（loose 14057 vs 4678 ms、tight 5069 vs 1690 ms；同轮 em_d2_128f 基线则完全吻合）。212 上重建参考实测复现了参考表值，故按真实基线更正并移除。 |
+| sign-05 `sm4th_em_d2_128s_tight`：bf8_inv LUT | **0.95×**（已从采用覆盖移除） | 净负，按纪律不计入采用覆盖。 |
 
 **方法论沉淀**：收益大的场景是参考本身 spill/访存受限（MoFang 1059 周期/轮 → 12.7×、ZC-1536 586 → 8.9×）；
 若参考已被 gcc 编译到 IPC 2.5–3.8（Cuishen 27 周期/轮、ZC-1280 51 周期/轮、LLH 约 97 周期/轮），则标量重写空间很小。
@@ -161,6 +163,7 @@
 | kex-03 CreTAKE | 19 | 25 个实例的协议层 auxfunc.c/drng.c 规范化后逐字节相同，一对胶水经 `default.replace` 覆盖全部；推翻旧证据"K2S/S2K/S2S libc-bound 不纳入"的判断 |
 | hash-18 MEGASCON | 6 | XOF 源文件与普通参数的首个实质差异在置换之后，直接施加同一变换（2 个声明 + 3 标量调用换 2 asm 调用） |
 | hash-33 Thunder | 3 | 三个 XOF 共用一份实例文件，置换段与 Thunder-512 逐行相同，拼接已验证置换段 + XOF 自己的尾部 |
+| sign-13 GreatWall | 2 | 512f/s 上一轮只换 AES 单块加密时仅 1.01×/1.00× 被排除；本轮把比特串行 `REF_CLMUL64` 与 `ref_gf_mul` 硬件化后达 5.71×/3.68×，恢复声明并发布。八个参数的 `block.h`/`block_impl.h`/`owf_proof.c` 逐字节相同，一对生成头文件覆盖全部 |
 
 ### 假缺口（无需处理）
 
@@ -168,12 +171,26 @@ kem-40（一个实例名对应 3 个已覆盖模块）、kem-23、kem-33、kem-3
 
 ### 受阻：板上找不到与已发布 sha 匹配的参考模块
 
-hash-07 Dragon（6 个模块全不匹配，in-tree 重建产物亦不同）、sign-14 Lynxer、kem-38 UVW、sign-29 Tins512。
+hash-07 Dragon（6 个模块全不匹配，in-tree 重建产物亦不同；3 个 XOF 参数因此未覆盖）。
 **不得用不匹配的基线配对，也不得为此改动 `performance.json`**；hash-07 的 XOF 胶水已准备好但已回退。
+
+旧版本此处还列了 sign-14 Lynxer、kem-38 UVW、sign-29 Tins512 与 sign-11 Flextree-256s，**均已核实不成立**：
+四者的参考模块与优化模块在板上齐全，参考表中对应参数状态全为 `pass`/`measured`；
+`pqforge-ngcc test libFlextree-256s.so` 现返回 `RESULT sign-11 Flextree-256s PASS`（旧记录的重建基线校验失败已随全量 `--rebuild` 消失）。
+它们属于下面的采样预算问题，不是基线问题。
+
+### 采样预算延后（配置已声明、源码已接入、未发布）
+
+7 个参数：kem-38 UVW-KEM-256/512、sign-11 Flextree-256s、sign-14 Lynxer-256s/384s/512s、sign-29 Tins512。
+参考单流程 7.16–127.70 s，按 30 样本 × 3 批 × 双侧估算需 16 min–4.8 h/参数，故历轮未纳入。
+**`--qualify` 的硬门槛只有 `samples≥3 / batches≥1 / workers=1 / 不得 --skip-kat`**，归档工具只校验 `qualification_run` 与 `workers==1`，
+因此 `--samples 3 --batches 1` 是合法确认运行，测量成本降到 1/30（7 个合计约 20 min，KAT 另计）。
+kem-38 旧证据页称"256/512 基线单样本 ~170 s"，实测参考表 UVW-KEM-256 仅 **17.49 s**（512 才是 127.70 s），256 属误判。
 
 ### 仍需新内核
 
-hash-11 Garnet（7：`Garnet_768.c`/`Garnet_1024.c` 与 4 个容量变体各自独立，且 dispatch 按 digest_len_bits 选择，替换 `Garnet_512.c` 对 768/1024 实例无效）、sign-05 的 ublockith/vistrutith（6：与已覆盖的 sm4th 不同算法）、kem-12 CTL-257-512 / CTL-769-1024（2：`ntru_solver.c` 的常数是逐参数推导的）。
+sign-05 的 vistrutith_d3_512f/512s（2：与已覆盖的 sm4th/ublockith 不同算法）。
+hash-11 Garnet（8/8）与 kem-12 CTL-257-512/769-1024（3/3）已在后续轮次补齐，旧版本此处的条目已过期。
 
 ### 已实测排除
 

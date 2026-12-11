@@ -7,19 +7,48 @@
     "GreatWall192f",
     "GreatWall192s",
     "GreatWall256f",
-    "GreatWall256s"
+    "GreatWall256s",
+    "GreatWall512f",
+    "GreatWall512s"
   ],
   "assembly": [
-    "asm/aes.S"
+    "asm/aes.S",
+    "asm/aes_keyexpand.S",
+    "asm/sm3.S"
   ],
   "required_features": [
     "v",
-    "zvkned"
+    "zbc",
+    "zvkned",
+    "zvksh"
   ],
   "default": {
     "replace": {
-      "/aes_impl.c": "aes_impl_rvv.c"
-    }
+      "/api.c": "api_rvv.c",
+      "/aes.c": "aes_rvv.c",
+      "/faest.c": "faest_rvv.c",
+      "/greatwall.c": "greatwall_rvv.c",
+      "/greatwall_impl.c": "greatwall_impl_rvv.c",
+      "/owf_proof.c": "owf_proof_rvv.c",
+      "/polynomials.c": "polynomials_rvv.c",
+      "/polynomials_impl.c": "polynomials_impl_rvv.c",
+      "/prgs.c": "prgs_rvv.c",
+      "/quicksilver.c": "quicksilver_rvv.c",
+      "/small_vole.c": "small_vole_rvv.c",
+      "/universal_hash.c": "universal_hash_rvv.c",
+      "/vector_com.c": "vector_com_rvv.c",
+      "/vole_check.c": "vole_check_rvv.c",
+      "/vole_commit.c": "vole_commit_rvv.c",
+      "/aes_impl.c": "aes_impl_rvv.c",
+      "/auxfunc.c": "glue/auxfunc.c",
+      "/drng.c": "glue/drng.c"
+    },
+    "include_dirs": [
+      "."
+    ],
+    "add": [
+      "clmul_rvv.c"
+    ]
   },
   "overrides": {}
 }

@@ -11,8 +11,8 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | Dragon-512<br>Dragon-768<br>Dragon-1024 | [dragon_inline.c](../../../../vendor/ngcc-opt-rva23/hash-07/dragon_inline.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| Dragon-512 | 4.19× | 15 |
-| Dragon-768 | 4.06× | 15 |
-| Dragon-1024 | 3.77× | 15 |
+| Dragon-512 | 5.04× | 15 |
+| Dragon-768 | 5.39× | 15 |
+| Dragon-1024 | 4.78× | 15 |
 
 Update/phi marked always_inline so gcc register-resident unrolls the 16-round ARX (zbb ror), eliminating per-Update call/load/store overhead. aarch64-inspired scalar approach (RVV column vectorization gave only 1.29x). Source-specific notes in the paired Chinese document.

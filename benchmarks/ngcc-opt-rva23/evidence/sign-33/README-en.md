@@ -34,9 +34,9 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| vdoo_128 | 1.95x | 30 |
+| vdoo_128 | 1.89x | 30 |
 | vdoo_256 | 2.40x | 30 |
-| vdoo_512 | 2.49x | 30 |
+| vdoo_512 | 2.53x | 30 |
 Confirmation run: `--qualify --samples 10 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, full KAT per parameter plus per-sample correctness and deterministic public-output checks. **10x3 samples rather than 30x3**: the vdoo_512 reference flow is about 104 s, so 30x3 on both sides would take hours of board time. N is recorded per parameter in the CSV.
 
 Component gains: keygen 2.83x/2.45x/2.57x, sign 1.08x/1.01x/1.01x, verify 1.00x. Keygen dominates the flow and sign/verify do not touch the replaced madd paths, so the end-to-end gain is set by keygen. vdoo_128/256 are honestly recorded as below_target and vdoo_512 as pass.

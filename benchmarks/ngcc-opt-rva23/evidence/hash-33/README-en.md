@@ -14,12 +14,12 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | Thunder-XOF-256<br>Thunder-XOF-384<br>Thunder-XOF-512 | [thunder_xof_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-33/thunder_xof_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| Thunder-1024 | 3.32x | 15 |
-| Thunder-512 | 3.37x | 15 |
-| Thunder-768 | 3.27x | 15 |
-| Thunder-XOF-256 | 1.52x | 15 |
-| Thunder-XOF-384 | 1.59x | 15 |
-| Thunder-XOF-512 | 1.59x | 15 |
+| Thunder-1024 | 3.64x | 15 |
+| Thunder-512 | 3.72x | 15 |
+| Thunder-768 | 3.89x | 15 |
+| Thunder-XOF-256 | 1.62x | 15 |
+| Thunder-XOF-384 | 1.68x | 15 |
+| Thunder-XOF-512 | 1.73x | 15 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.
 
@@ -41,7 +41,7 @@ the build tool cannot read as UTF-8. After confirming that **no non-ASCII
 character remains once comments are stripped**, the comments were normalized to
 UTF-8; code bytes are unchanged.
 
-All three XOF KATs pass; end-to-end 1.53-1.58x (`below_target`) because the XOF
+All three XOF KATs pass; end-to-end 1.62-1.73x (`below_target`) because the XOF
 squeeze loop dilutes the permutation's share. The three plain parameters remain
 `pass` at 3.23-3.26x on the tool's median basis.
 

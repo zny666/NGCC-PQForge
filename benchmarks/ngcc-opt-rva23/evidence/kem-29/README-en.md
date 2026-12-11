@@ -12,7 +12,7 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
 | PolarKEM-128 | 3.77× | 15 |
-| PolarKEM-512 | 3.61× | 15 |
+| PolarKEM-512 | 3.63× | 15 |
 | PolarKEM-256 | 3.48× | 15 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.

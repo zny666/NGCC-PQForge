@@ -43,9 +43,9 @@
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
 | ReSolveD-alpha-160f | 7.95× | 15 |
-| ReSolveD-alpha-160s | 20.66× | 15 |
-| ReSolveD-alpha-256f | 17.15× | 15 |
-| ReSolveD-alpha-256s | 32.86× | 15 |
+| ReSolveD-alpha-160s | 20.69× | 15 |
+| ReSolveD-alpha-256f | 17.24× | 15 |
+| ReSolveD-alpha-256s | 32.88× | 15 |
 | ReSolveD-alpha-384f | 3.57× | 15 |
 | ReSolveD-alpha-384s | 3.96× | 15 |
 | ReSolveD-alpha-512f | 1.47× | 15 |

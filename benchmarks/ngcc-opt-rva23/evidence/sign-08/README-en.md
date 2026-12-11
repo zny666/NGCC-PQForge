@@ -13,8 +13,8 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | DARTS512 | [auxfunc_DARTS512_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-08/auxfunc_DARTS512_rvv.c)<br>[drng_DARTS512_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-08/drng_DARTS512_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| DARTS128 | 1.83× | 15 |
-| DARTS256 | 2.56× | 15 |
-| DARTS512 | 2.32× | 15 |
+| DARTS128 | 2.10× | 15 |
+| DARTS256 | 2.83× | 15 |
+| DARTS512 | 2.63× | 15 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.

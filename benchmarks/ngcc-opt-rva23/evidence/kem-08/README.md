@@ -9,7 +9,7 @@
 - BW_KEM 为格基 KEM（3 参数 BW_KEM_C128/256/512）。perf：sm3_bit_compress 占 20%，poly_cbd_eta1 3.5%。
 - **硬件 SM3**（`asm/sm3.S`，zvksh）：替换 auxfunc/drng 的 sm3_bit_compress。
 - **CBD 采样无分支 popcount**（`cbd_*.c`）：perf 优化版发现剩余 poly_cbd_eta1 19.88%（Kyber CBD，eta=6 逐比特 get_bit 累加）。eta=6 改用 3 字节块（24-bit = 2 系数）+ `__builtin_popcount`（zbb cpop）计算 `popcount(low6)-popcount(high6)`，无分支（避免 reservoir 循环分支预测失败）。
-- 完整 KAT 通过（3 参数）。端到端约 2.03–2.45×（below_target），SM3 硬件化 + CBD popcount 双重收益，剩余 NTT/Montgomery。
+- 完整 KAT 通过（3 参数）。端到端 2.04–2.44×（3/3 below_target），SM3 硬件化 + CBD popcount 双重收益，剩余 NTT/Montgomery。
 
 汇编入口：[asm/sm3.S](../../../../vendor/ngcc-opt-rva23/kem-08/asm/sm3.S)。
 

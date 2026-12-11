@@ -11,7 +11,7 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | Tins128<br>Tins256 | [auxfunc_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-29/auxfunc_rvv.c) · [drng_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-29/drng_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| Tins256 | 2.94× | 15 |
-| Tins128 | 2.77× | 15 |
+| Tins256 | 2.92× | 15 |
+| Tins128 | 2.79× | 15 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.

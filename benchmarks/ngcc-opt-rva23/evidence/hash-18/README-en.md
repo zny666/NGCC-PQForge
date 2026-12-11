@@ -16,16 +16,16 @@ The adopted parameter coverage and source recipes are defined by [implementation
 | MEGASCON-512-XOF-256<br>MEGASCON-512-XOF-1024<br>MEGASCON-512-XOF-2048 | [megascon_512_xof_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-18/megascon_512_xof_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| MEGASCON-1024 | 2.60x | 15 |
-| MEGASCON-384 | 2.77x | 15 |
-| MEGASCON-384-XOF-1024 | 2.47x | 15 |
-| MEGASCON-384-XOF-2048 | 2.61x | 15 |
-| MEGASCON-384-XOF-256 | 2.65x | 15 |
-| MEGASCON-512 | 2.77x | 15 |
-| MEGASCON-512-XOF-1024 | 2.47x | 15 |
-| MEGASCON-512-XOF-2048 | 2.64x | 15 |
-| MEGASCON-512-XOF-256 | 2.67x | 15 |
-| MEGASCON-768 | 2.60x | 15 |
+| MEGASCON-1024 | 2.95x | 15 |
+| MEGASCON-384 | 3.19x | 15 |
+| MEGASCON-384-XOF-1024 | 2.83x | 15 |
+| MEGASCON-384-XOF-2048 | 2.77x | 15 |
+| MEGASCON-384-XOF-256 | 3.04x | 15 |
+| MEGASCON-512 | 3.20x | 15 |
+| MEGASCON-512-XOF-1024 | 2.85x | 15 |
+| MEGASCON-512-XOF-2048 | 2.79x | 15 |
+| MEGASCON-512-XOF-256 | 3.09x | 15 |
+| MEGASCON-768 | 2.93x | 15 |
 
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.
 
@@ -46,5 +46,4 @@ XOF source leaves the absorb/squeeze tail verbatim:
 [megascon_384_xof_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-18/megascon_384_xof_rvv.c),
 [megascon_512_xof_rvv.c](../../../../vendor/ngcc-opt-rva23/hash-18/megascon_512_xof_rvv.c).
 
-All 6 XOF KATs pass; 4 reach `pass` (2.61-2.67x) and the two XOF-1024 are 2.47x
-(`below_target`).
+All 6 XOF KATs pass and all reach `pass` (2.77-3.09x); with the 4 plain parameters that is 10/10 `pass` (2.77-3.20x). An earlier revision recorded the two XOF-1024 at 2.47x (`below_target`); the numbers here are synced to the authoritative [CSV](../../comparison.csv).
