@@ -27,7 +27,8 @@
         "/auxfunc.c": "auxfunc_Lore-SHAKE-L1_rvv.c",
         "/drng.c": "drng_Lore-SHAKE-L1_rvv.c",
         "/fips202.c": "fips202_lore_shake.c",
-        "/toomcook.c": "toomcook_rvv.c"
+        "/toomcook.c": "toomcook_rvv.c",
+        "/poly.c": "poly_rvv.c"
       },
       "add": [
         "keccak19.c"
@@ -70,21 +71,24 @@
       "replace": {
         "/auxfunc.c": "auxfunc_Lore-SM3-L1_rvv.c",
         "/drng.c": "drng_Lore-SM3-L1_rvv.c",
-        "/toomcook.c": "toomcook_rvv.c"
+        "/toomcook.c": "toomcook_rvv.c",
+        "/poly.c": "poly_rvv.c"
       }
     },
     "Lore-SM3-L2": {
       "replace": {
         "/auxfunc.c": "auxfunc_Lore-SM3-L2_rvv.c",
         "/drng.c": "drng_Lore-SM3-L2_rvv.c",
-        "/toomcook.c": "toomcook_rvv.c"
+        "/toomcook.c": "toomcook_rvv.c",
+        "/poly.c": "poly_rvv.c"
       }
     },
     "Lore-SM3-L3": {
       "replace": {
         "/auxfunc.c": "auxfunc_Lore-SM3-L3_rvv.c",
         "/drng.c": "drng_Lore-SM3-L3_rvv.c",
-        "/toomcook.c": "toomcook_rvv.c"
+        "/toomcook.c": "toomcook_rvv.c",
+        "/poly.c": "poly_rvv.c"
       }
     },
     "Lore-SM3-L4": {
