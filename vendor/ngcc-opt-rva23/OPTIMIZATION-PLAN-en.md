@@ -176,69 +176,71 @@ different algorithms from the covered sm4th); kem-12 CTL-257-512 / CTL-769-1024
 
 kem-14 DTRU-Prime: 0.996x, no gain.
 
-## 9. TODO: port memory/size collection to RVA23
+## 9. Memory/size collection ported to RVA23
 
-The aarch64 side now measures heap workspace, live heap, stack watermark, RSS and
-output sizes (`benchmarks/ngcc/memory/aarch64/`,
-`benchmarks/ngcc-opt-aarch64/memory/`, a 589-row combined table). **RVA23 has no
-equivalent data yet**; the capability needs porting.
+Data lives in `benchmarks/ngcc/memory/rva23/` and `benchmarks/ngcc-opt-rva23/memory/`:
+a 589-row combined table of reference configurations, 1079 implementation configurations
+(1070 complete passes), 490 complete pairs, 0 timeouts and 0 failures.
+See the [memory collection guide](../../docs/en/memory-collection.md) for basis and commands.
 
-Blockers found by inspection:
+### 9.1 Probe port
 
-- `tools/memory.py` is **macOS ARM64 only**: around line 416 it hard-guards
-  `platform.system() != "Darwin" or platform.machine() not in ("arm64","aarch64")`,
-  builds probes with `clang -dynamiclib`, and around line 163 globs
-  `vendor/ngcc-opt-aarch64/*/implementation.json`.
-- `tools/memory/heap_darwin.c` (129 lines) uses macOS malloc introspection ->
-  needs a Linux/glibc equivalent (`mallinfo2` / `malloc_info`) for heap workspace
-  and live heap.
-- `tools/memory/stack_arm64.S` (18 lines) is an ARM64 stack-watermark probe ->
-  needs a RISC-V version.
-- `tools/memory/rss_calibration.c` (18 lines) uses `getrusage` and is portable,
-  but **`ru_maxrss` is bytes on macOS and KB on Linux**; units must be explicit.
-- `tools/memory/runner.c` (248 lines) is likely mostly portable; audit it.
-- `tools/generate_memory_comparison.py` defaults `--target` to aarch64 and
-  **hardcodes aarch64 paths** in the generated README/link text (around lines
-  285-306); make it target-aware.
+- **Heap**: Linux uses `LD_PRELOAD` symbol interposition (`tools/memory/heap_linux.c`).
+  Link-time `--wrap` cannot see allocations made inside a dlopen'ed module, so interposition
+  is required. Semantics match the Darwin probe: **requested live bytes**, epoch-scoped
+  workspace peak plus process live peak. `dlsym` itself allocates, so a static arena
+  bootstraps resolution without recursion. glibc-internal allocations that bypass the PLT
+  (stdio buffers, locale) are outside the tracer's scope; macOS zone interposition does see them.
+- **Stack**: `tools/memory/stack_riscv.S` paints the stack. Linux has no
+  `pthread_get_stackaddr_np`, so the base comes directly from the mmap region already
+  passed to `pthread_attr_setstack`.
+- **RSS (measured defect)**: Linux `getrusage(RUSAGE_SELF).ru_maxrss` **inherits the parent's
+  high-water mark across fork+exec**, attributing the collector's own memory to every child
+  (native readings were polluted to 22.9 MB). It now reads `VmHWM` from `/proc/self/status`
+  (true value 3.0 MB). Writing 5 to `clear_refs` lowers `VmHWM` but not `getrusage`, so it
+  cannot serve as the fix. The unit difference (bytes on macOS, kB on Linux) is handled explicitly.
 
-Deliverables: `benchmarks/ngcc/memory/rva23/` and
-`benchmarks/ngcc-opt-rva23/memory/` with
-modules/operations/sizes/samples/statuses/summary/comparison/environment and
-bilingual READMEs, wired into the root README and overview navigation the same
-way aarch64 is.
+### 9.2 Tool changes
 
-**Basis difference that must be stated**: the aarch64 figures were collected on
-macOS (M4 Pro, Apple allocator); RVA23 will be Linux/glibc on K3. Heap, stack and
-RSS semantics differ across OS and allocator, so **the two platforms' memory
-figures must not be presented as directly comparable**. Both READMEs and
-`environment.json` must state the platform and allocator basis.
+`tools/memory.py` selects probes and the injection variable by host, and adds `--cores`
+(one child per core), `--timeout-scale` (inflate wall-clock budgets), `--commit` (working
+copies without `.git`), and `--skip-reference/--skip-optimized/--skip-core`. `plan` gained
+parameter-name canonicalization (`BIKE_v2_*`, underscore/hyphen, the `_ICCS` suffix,
+identical parameter names disambiguated by module, and sign-19's `-PQForge-Wide-v1` mapping
+to the timing table's experimental entries rather than the officially restricted ones).
+`tools/generate_memory_comparison.py` is target-aware; the homepage memory block holds one
+subsection per target, so publishing one target leaves the other's figures intact.
 
-### 9.1 Parallel collection plan
+### 9.3 Collection basis
 
-All three metrics are **process-private** - heap uses a per-process mmap'd malloc
-record table, stack uses a private `mmap`'d 128 MiB stack, RSS reads
-`getrusage(RUSAGE_SELF)` - so parallel processes **do not corrupt each other's
-values**, and memory collection does not need timing accuracy. Four processes
-pinned to separate cores is viable.
+- Four child processes, one per core within a single CPU cluster, budgets inflated 4x for
+  parallelism. Memory collection does not need timing accuracy but never overlaps timing runs.
+  `worker_threads` stays 1.
+- Three cases per configuration; six **reference-only** configurations whose single flow takes
+  183-2309 s record one case (no optimized counterpart, so no paired difference depends on
+  them). `requested_samples` reports this per configuration.
+- The nine configurations already excluded/restricted by the reference performance policy keep
+  the same status on both sides.
+- The reference side was fully rebuilt with `--rebuild`: an audit found 91 of 119 candidates
+  reusing older binaries, i.e. not built from the same tree as the optimized side.
+- **kem-12**: riscv64 gcc has no `__float128` builtin and rejects the `Q` floating-literal
+  suffix in `ntru_solver.c`. `vendor/ngcc` is hash-pinned by `upstream.json`, so neither the
+  submission sources nor the harness Makefiles may be edited in tree. The build therefore used
+  an out-of-tree copy with a value-preserving `Q -> L` normalization
+  (`tools/compat/riscv/quadmath.h` already maps `__float128` onto `long double`, the same IEEE
+  binary128 format on LP64D; only a digit followed by Q is rewritten, so identifiers such as
+  `PI_Q` and `NTRU_Q` are untouched). KAT 3/3 pass; the normalization diff and source hashes are
+  recorded in `environment.json` under `reference_build_notes`.
 
-Core-selection constraints (determine from the target machine's actual topology;
-not fixed here): choose cores within one cluster, do not mix heterogeneous
-clusters, and avoid cores already occupied by other load or kernel threads.
+### 9.4 Results and non-comparability
 
-Required safeguards:
+All 490 complete pairs match **per case** on public output checksums and observed output sizes.
+Heap workspace: 36 reduced / 454 unchanged / 0 increased. Stack watermark: 243 / 182 / 65.
+RSS: 193 reduced / 19 unchanged / 278 increased - the optimized modules' unrolled kernels and
+constant tables add code/constant residency. Recorded as measured, without cherry-picking
+favourable metrics.
 
-- `memory.py`'s `timeout_plan` budgets from the timing CSVs; 4-way bandwidth
-  contention lengthens wall time and **marking a completable config as `timeout`
-  is data loss**. Inflate timeout budgets by at least the parallelism factor
-  (prefer more), or judge against CPU time.
-- Record parallelism and core assignment in `environment.json` for auditability.
-- Stack mode paints ~128 MiB per process (4 concurrent ~512 MiB resident) and
-  is the dominant bandwidth consumer -
-  **stack mode can run at lower parallelism than heap/RSS mode**.
-- **Never overlap with timing runs**: bandwidth contention invalidates timing
-  even though the timing process is pinned. Schedule separately.
-- Keep `worker_threads` at 1: glibc per-thread arenas would change heap metrics.
-
-Additional macOS-only API to port: `runner.c` uses
-`pthread_get_stackaddr_np` / `pthread_get_stacksize_np`, which do not exist on
-Linux; use `pthread_getattr_np` + `pthread_attr_getstack`.
+The aarch64 figures were collected on macOS (Apple zone allocator); RVA23 uses Linux/glibc.
+**Absolute byte counts are not comparable across targets**; only reference-versus-optimized
+differences within one target are meaningful. Both READMEs and `environment.json` state the
+platform and allocator basis.

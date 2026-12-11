@@ -22,6 +22,18 @@ APPLICABLE = {"kem": LENGTHS[:3] + ("ss_bytes",),
               "kex": ("pk_bytes", "sk_bytes", "pk_b_bytes", "sk_b_bytes", "ss_bytes"),
               "hash": ("digest_bytes",)}
 IDENTITY = ("candidate_id", "algorithm", "parameter", "module", "type")
+TARGET_ORDER = ("aarch64", "rva23")
+PLATFORM = {
+    "aarch64": ("AArch64", "macOS ARM64，Apple 区分配器",
+                "macOS ARM64 with the Apple zone allocator",
+                "每配置三个案例，最多四个测试子进程",
+                "Each configuration uses three cases and at most four test child processes"),
+    "rva23": ("RVA23", "Linux riscv64，glibc 分配器",
+              "Linux riscv64 with the glibc allocator",
+              "子进程按核绑定并行采集；每配置三个案例，个别极慢的仅参考配置记一个案例",
+              "Child processes are pinned one per core; each configuration uses three cases, "
+              "except a few very slow reference-only configurations which record one"),
+}
 
 
 def load(path):
@@ -122,6 +134,9 @@ def import_archive(archive, inventory):
     env["input_sha256"] = {n: digest(archive / n) for n in (
         "raw-measurements.json", "declared-sizes.csv", "environment.json",
         "excluded-and-restricted.json")}
+    if (archive / "timeout-plan.json").is_file():
+        env["timeout_plan"] = load(archive / "timeout-plan.json")
+        env["input_sha256"]["timeout-plan.json"] = digest(archive / "timeout-plan.json")
     env["inventory_sha256"] = digest(inventory)
     env.setdefault("timeout_seconds", 35)
     sources = {b: {"schema": 1, "implementation": b, "commit": env["commit"],
@@ -214,6 +229,13 @@ def size_row(rec):
 
 def publish_navigation(sources, root, target, comparisons):
     directories = memory_directories(root, target)
+    cases_zh = ("每配置使用三个案例，native、heap、stack 分别采集；" if target == "aarch64" else
+                "每配置默认三个案例，个别极慢的仅参考配置记一个案例（见 environment.json），"
+                "native、heap、stack 分别采集；")
+    cases_en = ("Each configuration uses three cases measured separately in native, heap and stack modes."
+                if target == "aarch64" else
+                "Each configuration uses three cases by default; a few very slow reference-only "
+                "configurations record one (see environment.json). Modes are measured separately.")
     pairs = sum(r["complete_pair"] for r in comparisons)
     total = sum(len(src["configurations"]) for src in sources.values())
     passes = sum(r["status"] == "pass" for src in sources.values() for r in src["configurations"])
@@ -232,6 +254,7 @@ def publish_navigation(sources, root, target, comparisons):
 本目录记录 {count} 个{'参考' if ref else '优化'}模块，其中 {passed} 个完成全部案例与三种模式。
 合并表覆盖 {len(comparisons)} 个参考配置，包含两侧内存、差值、案例数、状态、声明尺寸与实际长度范围。
 当前 {passes}/{total} 个实现配置完整通过，完整配对 {pairs} 组，超时 {timeouts} 个。
+采集平台为 {PLATFORM[target][1]}；不同目标的操作系统分配器不同，绝对字节数不可跨目标直接比较。
 
 | 文件 | 内容 |
 |---|---|
@@ -248,6 +271,7 @@ This directory contains {count} {'reference' if ref else 'optimized'} modules; {
 The combined table covers {len(comparisons)} reference configurations with both sides' memory, differences,
 case counts, statuses, declared sizes and observed length ranges.
 Current coverage: {passes}/{total} complete implementation configurations, {pairs} complete pairs, {timeouts} timeouts.
+Collected on {PLATFORM[target][2]}; allocators differ between targets, so absolute byte counts are not comparable across them.
 
 | File | Contents |
 |---|---|
@@ -271,48 +295,70 @@ Current coverage: {passes}/{total} complete implementation configurations, {pair
 [{'优化与对比目录' if ref else '参考目录'}]({other}/README.md) · [{'参考时间基准' if ref else '优化时间基准'}]({'../../' + target if ref else '..'}/README.md)
 
 字节字段单位为 byte；降低比例使用 0–100 的百分数。空白表示缺测或不适用，已测零保留为 0。
-每配置使用三个案例，native、heap、stack 分别采集；差值和降低比例按完整配对计算。
+{cases_zh}差值和降低比例按完整配对计算。
 """
         en += f"""
 
 [{'Optimized and comparison directory' if ref else 'Reference directory'}]({other}/README-en.md) · [{'Reference timing' if ref else 'Optimized timing'}]({'../../' + target if ref else '..'}/README-en.md)
 
 Byte fields use bytes; reduction percentages use the 0–100 scale. Blank means missing or not applicable; measured zero is 0.
-Each configuration uses three cases measured separately in native, heap and stack modes. Differences and reductions use complete pairs.
+{cases_en} Differences and reductions use complete pairs.
 """
         (directory / "README.md").write_text(zh)
         (directory / "README-en.md").write_text(en)
-    if target == "aarch64":
-        sections = {
-            "README.md": f"""## 内存与尺寸数据
+    label, zh_platform, en_platform, zh_cases, en_cases = PLATFORM[target]
+    extra_zh = ("\nAArch64 与 RVA23 数据来自不同操作系统分配器，绝对字节数不可跨目标直接比较。"
+                if target != "aarch64" else "")
+    extra_en = ("\nAArch64 and RVA23 figures come from different operating-system allocators; "
+                "absolute byte counts are not comparable across targets."
+                if target != "aarch64" else "")
+    sections = {
+        "README.md": f"""## 内存与尺寸数据（{label}）
 
-仓库提供 AArch64 参考和优化实现的内存与尺寸实测数据。
-**[合并大表](benchmarks/ngcc-opt-aarch64/memory/comparison.csv)** 覆盖 {len(comparisons)} 个参考配置，
+仓库提供 {label} 参考和优化实现的内存与尺寸实测数据（{zh_platform}）。
+**[合并大表](benchmarks/ngcc-opt-{target}/memory/comparison.csv)** 覆盖 {len(comparisons)} 个参考配置，
 同一行列出两侧堆工作空间、存活堆、栈水位、RSS、差值、案例数、状态，以及声明尺寸与实际长度范围。
 当前 {passes}/{total} 个实现配置完整通过，{pairs} 组完整配对，超时 {timeouts} 个。
-每配置三个案例，最多四个测试子进程；具体测量口径见 [内存采集说明](docs/zh/memory-collection.md)。
+{zh_cases}；具体测量口径见 [内存采集说明](docs/zh/memory-collection.md)。{extra_zh}
 
-[参考内存目录](benchmarks/ngcc/memory/aarch64/README.md) · [优化与对比目录](benchmarks/ngcc-opt-aarch64/memory/README.md)
+[参考内存目录](benchmarks/ngcc/memory/{target}/README.md) · [优化与对比目录](benchmarks/ngcc-opt-{target}/memory/README.md)
 """,
-            "README-en.md": f"""## Memory and size data
+        "README-en.md": f"""## Memory and size data ({label})
 
-The repository provides measured AArch64 memory and sizes for reference and optimized implementations.
-The **[combined table](benchmarks/ngcc-opt-aarch64/memory/comparison.csv)** covers {len(comparisons)} reference configurations,
+The repository provides measured {label} memory and sizes for reference and optimized implementations ({en_platform}).
+The **[combined table](benchmarks/ngcc-opt-{target}/memory/comparison.csv)** covers {len(comparisons)} reference configurations,
 with both sides' workspace heap, live heap, stack watermark, RSS, differences, cases, statuses,
 declared sizes and observed length ranges in each row.
 Current coverage: {passes}/{total} complete implementation configurations, {pairs} complete pairs, {timeouts} timeouts.
-Each configuration uses three cases and at most four test child processes; see the [memory collection guide](docs/en/memory-collection.md).
+{en_cases}; see the [memory collection guide](docs/en/memory-collection.md).{extra_en}
 
-[Reference memory](benchmarks/ngcc/memory/aarch64/README-en.md) · [Optimized memory and comparisons](benchmarks/ngcc-opt-aarch64/memory/README-en.md)
+[Reference memory](benchmarks/ngcc/memory/{target}/README-en.md) · [Optimized memory and comparisons](benchmarks/ngcc-opt-{target}/memory/README-en.md)
 """}
-        for name, section in sections.items():
-            path = root / name
-            if path.exists():
-                text = path.read_text()
-                text = re.sub(r"<!-- memory-data:start -->.*?<!-- memory-data:end -->",
-                              "<!-- memory-data:start -->\n" + section + "<!-- memory-data:end -->",
-                              text, flags=re.S)
-                path.write_text(text)
+    for name, section in sections.items():
+        path = root / name
+        if path.exists():
+            path.write_text(splice_root_section(path.read_text(), target, section))
+
+
+def splice_root_section(text, target, section):
+    """Keep one subsection per target inside the shared memory-data block."""
+    outer = re.search(r"<!-- memory-data:start -->(.*?)<!-- memory-data:end -->", text, flags=re.S)
+    if not outer:
+        return text
+    body = outer.group(1)
+    parts = dict(re.findall(
+        r"<!-- memory-data:([a-z0-9]+):start -->(.*?)<!-- memory-data:\1:end -->", body, flags=re.S))
+    if not parts:
+        parts["aarch64"] = body
+    parts[target] = section
+    order = [t for t in TARGET_ORDER if t in parts]
+    order += sorted(t for t in parts if t not in order)
+    blocks = []
+    for t in order:
+        body_t = parts[t].strip("\n")
+        blocks.append(f"<!-- memory-data:{t}:start -->\n{body_t}\n<!-- memory-data:{t}:end -->")
+    inner = "\n\n".join(blocks)
+    return text[:outer.start(1)] + "\n" + inner + "\n" + text[outer.end(1):]
 
 
 def publish(sources, env, root, target):

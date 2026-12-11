@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <unistd.h>
+#include "rss_peak.h"
 
 typedef struct {
     const char *name;
@@ -102,11 +103,6 @@ static __attribute__((noinline)) int calibrate_stack(Test *t, unsigned arg) {
 }
 static void *run(void *arg) {
     Test *t = arg;
-    if (t->mode == 2) {
-        unsigned char *top = pthread_get_stackaddr_np(pthread_self());
-        size_t size = pthread_get_stacksize_np(pthread_self());
-        t->stack_low = top - size + 16384;
-    }
 #define RUN(n,f,a) do { t->error = measure(t,n,f,a); if(t->error) return NULL; } while(0)
     if (!t->ctx) {
         RUN("noop", noop, 0);
@@ -200,8 +196,9 @@ int main(int argc, char **argv) {
     /* Stack mode uses a private stack; native RSS never paints any stack. */
     if (t->mode == 2) {
         const size_t stack_size = 128u * 1024 * 1024;
-        void *stack = mmap(NULL, stack_size, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANON, -1, 0);
+        void *stack = mmap(NULL, stack_size, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0);
         if (stack == MAP_FAILED) return 6;
+        t->stack_low = (unsigned char *)stack + 16384;
         pthread_attr_t attr; pthread_attr_init(&attr);
         pthread_attr_setstack(&attr, stack, stack_size);
         pthread_t thread;
@@ -218,7 +215,7 @@ int main(int argc, char **argv) {
         }
         run(t);
     }
-    struct rusage usage; getrusage(RUSAGE_SELF, &usage);
+    size_t rss_peak = pqf_peak_rss_bytes();
     printf("{\"schema\":1,\"validation\":\"%s\",\"result\":%d,\"mode\":",
            t->error ? "fail" : "pass", t->error);
     json_string(argv[2]);
@@ -226,11 +223,11 @@ int main(int argc, char **argv) {
     printf(",\"algorithm\":"); json_string(t->info.algorithm);
     printf(",\"parameter\":"); json_string(t->info.instance);
     printf(",\"backend\":"); json_string(t->info.variant);
-    printf(",\"type\":%u,\"rss_peak_bytes\":%ld,\"io_capacity_bytes\":%zu,"
+    printf(",\"type\":%u,\"rss_peak_bytes\":%zu,\"io_capacity_bytes\":%zu,"
            "\"pk_bytes\":%zu,\"sk_bytes\":%zu,\"ct_bytes\":%zu,\"signature_capacity_bytes\":%zu,"
            "\"signature_bytes\":%zu,\"ss_bytes\":%zu,\"digest_bytes\":%zu,"
            "\"pk_b_bytes\":%zu,\"sk_b_bytes\":%zu,\"public_checksum\":\"%016llx\",\"operations\":[",
-           t->info.type, usage.ru_maxrss, t->io_bytes, t->pk.length, t->sk.length, t->ct.length,
+           t->info.type, rss_peak, t->io_bytes, t->pk.length, t->sk.length, t->ct.length,
            t->info.signature_bytes, t->sig.length, t->ss.length, t->digest.length,
            t->pkb.length, t->skb.length, (unsigned long long)checksum(t));
     for (unsigned j = 0; j < t->count; ++j) {

@@ -15,6 +15,8 @@ Reference results include successful, excluded, and restricted statuses for all 
 
 ## Reference memory and sizes
 
-The [AArch64 reference memory directory](memory/aarch64/README-en.md) stores module peaks, operations, sizes and rebuildable samples.
-The [combined table](../ngcc-opt-aarch64/memory/comparison.csv) aligns both implementations;
+Reference memory directories are separated by target: [AArch64](memory/aarch64/README-en.md) · [RVA23](memory/rva23/README-en.md).
+They store module peaks, operations, sizes and rebuildable samples.
+The combined tables ([AArch64](../ngcc-opt-aarch64/memory/comparison.csv) · [RVA23](../ngcc-opt-rva23/memory/comparison.csv)) align both implementations;
 the [measurement guide](../../docs/en/memory-collection.md) defines fields and collection commands.
+The two targets use different operating-system allocators, so absolute byte counts are not comparable across them.

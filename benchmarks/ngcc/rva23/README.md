@@ -13,3 +13,5 @@
 CSV 的 cycles 按 µs × 假定 2.2 GHz × 1000 估算，并非硬件计数器实测。频率及依据见[配置](../../overview-frequencies.json)。
 
 采样方法与限制见[数据质量说明](../../data/rva23/data-quality.md)。完整操作统计以 CSV 为入口。
+
+内存与尺寸：[参考数据](../memory/rva23/README.md) · [合并大表](../../ngcc-opt-rva23/memory/comparison.csv) · [测量说明](../../../docs/zh/memory-collection.md)。

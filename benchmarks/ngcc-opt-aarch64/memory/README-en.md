@@ -6,6 +6,7 @@ This directory contains 584 optimized modules; 578 completed every case and mode
 The combined table covers 589 reference configurations with both sides' memory, differences,
 case counts, statuses, declared sizes and observed length ranges.
 Current coverage: 1158/1173 complete implementation configurations, 578 complete pairs, 0 timeouts.
+Collected on macOS ARM64 with the Apple zone allocator; allocators differ between targets, so absolute byte counts are not comparable across them.
 
 | File | Contents |
 |---|---|

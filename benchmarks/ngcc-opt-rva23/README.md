@@ -20,3 +20,10 @@ ISA 证据须记录 RVA23U64 子集、实际 ISA 字符串及缺失扩展，优�
 
 原始样本、构建和运行记录、源码与二进制快照保存在工作区外缓存。
 每候选 evidence 目录最多 100,000 字节；检查命令为 `python3 tools/check_evidence_size.py`。
+
+## 内存与尺寸数据
+
+**[合并大表](memory/comparison.csv)** 在每个配置行列出参考与优化的内存、尺寸、状态及差值。
+[memory 目录](memory/README.md) 保存优化模块与操作数据、两侧尺寸明细、状态、汇总和可重建样本。
+[参考内存目录](../ngcc/memory/rva23/README.md) 提供参考侧数据；方法见 [内存采集](../../docs/zh/memory-collection.md)。
+内存采集在 Linux/glibc 上进行，与 AArch64 的 macOS/Apple 分配器数据不可直接比较绝对字节数。
