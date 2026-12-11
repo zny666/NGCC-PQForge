@@ -160,6 +160,8 @@ that needs only build + qualify + publish, no new code.
 | hash-18 MEGASCON | 6 | The XOF sources' first substantive difference from the plain parameter is after the permutation, so the same transformation applies directly (2 declarations + 3 scalar calls -> 2 asm calls) |
 | hash-33 Thunder | 3 | The three XOF share one instance file whose permutation region matches Thunder-512 line for line; splice the verified permutation onto the XOF's own tail |
 | sign-13 GreatWall | 2 | 512f/s measured only 1.01x/1.00x when just single-block AES was replaced and were excluded; hardware-accelerating the bit-serial `REF_CLMUL64` and `ref_gf_mul` brings them to 5.71x/3.68x, so the declaration and publication are restored. All eight parameters share byte-identical `block.h`/`block_impl.h`/`owf_proof.c`, so one generated header pair covers them all |
+| sign-11 FlexTree | 6 | 256s's recorded "rebuild baseline API validation failure" is disproved (`test` now returns PASS), and 256f/384f/384s/512f/512s's "missing baseline" never held; all eight parameters' auxfunc/drng are byte-identical so the glue is copied per name. Measured with the legitimate 3x1 qualification threshold: 256s 4.08x and the other five 3.93-4.28x, **6/6 target** |
+| kem-38 / sign-14 / sign-29 | 6 | UVW-KEM-256/512, Lynxer-256s/384s/512s and Tins512 were deferred as "too slow per sample" (kem-38 overstated 256 by 10x). With `--samples 3 --batches 1` all are measured: the three Lynxer and Tins512 reach pass, UVW-KEM's two are honestly below_target at 1.65x/1.81x |
 
 ### False gaps (no action)
 
@@ -170,6 +172,21 @@ kem-40 (one instance name spanning 3 already-covered modules), and alias-only
 
 hash-07 Dragon (all 6 modules differ; the in-tree rebuild differs too, leaving 3 XOF
 parameters uncovered).
+
+**sign-19 Phoenix-SM3-384f/384s/512f/512s-PQForge-Wide-v1 (4): no KAT vectors, not
+adoptable.** `kat.sha256` has only 20 entries (10 SHAKE + 10 official SM3 names) and
+the tree contains no `KAT_SIG_*.txt` at all, so verification relies entirely on the
+manifest. Wide-v1 has no entry, so the harness falls back to looking for a reference
+file and reports `NOKAT`. All four measured `failed / full parameter KAT failed`
+this round, yet the modules themselves run (384f keygen 73 ms, sign 2038 ms, verify
+39 ms) - **a missing-vector problem, not a code problem**. Their `pass` status in
+`performance.json` only means the reference measurement ran, not that KAT vectors
+exist. aarch64 likewise never published them and its README calls them "the four
+failed Wide variants". The official same-named `Phoenix-SM3-384f/384s/512f/512s`
+are `restricted` (instance null) and equally unadoptable. A `gen_sm3wide.py` bridge
+was written this round (big-endian 40-byte state <-> the shared kernel's host-order
+`dgst[8]`, IV/Tj matching standard SM3) and reverted together with the config once
+the absence of vectors was confirmed.
 **Do not pair against a non-matching baseline, and do not modify
 `performance.json` to make it fit**; hash-07's XOF glue was prepared and reverted.
 
@@ -182,25 +199,42 @@ reference-table parameter is `pass`/`measured`, and
 disappeared with the full `--rebuild`). They belong to the sampling-budget
 deferral below, not to a baseline problem.
 
-### Deferred on sampling budget (declared, sources wired, unpublished)
+### Deferred on sampling budget -> all closed with 3x1
 
-7 parameters: kem-38 UVW-KEM-256/512, sign-11 Flextree-256s, sign-14
-Lynxer-256s/384s/512s, sign-29 Tins512. Reference flows run 7.16-127.70 s, so at
-30 samples x 3 batches x both sides they cost 16 min-4.8 h each and were skipped in
-earlier rounds.
+The original 7 parameters (kem-38 UVW-KEM-256/512, sign-11 Flextree-256s, sign-14
+Lynxer-256s/384s/512s, sign-29 Tins512) have reference flows of 7.16-127.70 s, so at
+30 samples x 3 batches x both sides they cost 16 min-4.8 h each and were deferred.
 **`--qualify` only hard-requires `samples>=3 / batches>=1 / workers=1 / no
 --skip-kat`**, and the archive tool checks only `qualification_run` and
 `workers==1`, so `--samples 3 --batches 1` is a legitimate qualification run at
-1/30 the measurement cost (~20 min for all seven, plus KAT).
+1/30 the measurement cost. All seven are now measured and published:
+Flextree-256s **4.08x target**, Lynxer-384s 3.00x, Tins512 2.94x, Lynxer-256s
+2.84x, Lynxer-512s 2.55x (all pass), UVW-KEM-512 1.81x and UVW-KEM-256 1.65x
+(positive but honestly `below_target`). Full KAT passes; baselines agree with the
+reference table to within 1%.
 kem-38's old evidence page claimed "~170 s per sample for 256/512"; the reference
 table actually shows UVW-KEM-256 at **17.49 s** (only 512 is 127.70 s), so 256 was
 misjudged.
 
+The same approach then closed sign-11's remaining 5 parameters
+(256f/384f/384s/512f/512s), **all target at 3.93x-4.28x**, so all eight Flextree
+parameters are published. Their reference auxfunc.c/drng.c are byte-identical, so
+the glue is just copied per parameter name; no new code.
+
 ### Still needs new kernels
 
-sign-05's vistrutith_d3_512f/512s (2: different algorithms from the covered
-sm4th/ublockith). hash-11 Garnet (8/8) and kem-12 CTL-257-512/769-1024 (3/3) were
-closed in later rounds; the entries here in an earlier revision are stale.
+sign-05's vistrutith_d3_512f/512s (2: GF(2^512) with modulus
+x^512+x^8+x^5+x^2+1, unlike ublockith's GF(2^256)). `gen_fields_vistrutith.py`
+replaces bf512_mul's 512 bit-serial iterations (each an 8-limb shift, conditional
+fold, mask and XOR - about 12800 instructions) with an 8x8 clmul schoolbook plus
+two word-wise folds (taps {0,2,5,8}; 2*8 < 512 so two folds necessarily clear the
+high part), one fold for bf512_mul_64, and the already-verified two-fold forms for
+bf64/bf8. auxfunc/drng are byte-identical to ublockith's and reused directly.
+Differential-verified on **150016 cases**; 512f measures **1.90x** (positive,
+`below_target`).
+
+hash-11 Garnet (8/8) and kem-12 CTL-257-512/769-1024 (3/3) were closed in later
+rounds; the entries here in an earlier revision are stale.
 
 ### Measured and excluded
 

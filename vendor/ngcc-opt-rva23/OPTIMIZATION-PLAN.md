@@ -164,6 +164,8 @@
 | hash-18 MEGASCON | 6 | XOF 源文件与普通参数的首个实质差异在置换之后，直接施加同一变换（2 个声明 + 3 标量调用换 2 asm 调用） |
 | hash-33 Thunder | 3 | 三个 XOF 共用一份实例文件，置换段与 Thunder-512 逐行相同，拼接已验证置换段 + XOF 自己的尾部 |
 | sign-13 GreatWall | 2 | 512f/s 上一轮只换 AES 单块加密时仅 1.01×/1.00× 被排除；本轮把比特串行 `REF_CLMUL64` 与 `ref_gf_mul` 硬件化后达 5.71×/3.68×，恢复声明并发布。八个参数的 `block.h`/`block_impl.h`/`owf_proof.c` 逐字节相同，一对生成头文件覆盖全部 |
+| sign-11 FlexTree | 6 | 256s 旧称「重建基线 API 校验失败」已证伪（现 `test` 返回 PASS），256f/384f/384s/512f/512s 旧称「基线缺失」亦不成立；八参数 auxfunc/drng 逐字节相同，胶水按名复制。用 3×1 合法确认门槛测完，256s 4.08×、其余五个 3.93–4.28×，**6/6 target** |
+| kem-38 / sign-14 / sign-29 | 6 | UVW-KEM-256/512、Lynxer-256s/384s/512s、Tins512 历轮以「单样本耗时过长」延后（kem-38 对 256 高估 10×）。改用 `--samples 3 --batches 1` 后全部测完：Lynxer 三个与 Tins512 达 pass，UVW-KEM 两个 1.65×/1.81× 如实 below_target |
 
 ### 假缺口（无需处理）
 
@@ -172,6 +174,16 @@ kem-40（一个实例名对应 3 个已覆盖模块）、kem-23、kem-33、kem-3
 ### 受阻：板上找不到与已发布 sha 匹配的参考模块
 
 hash-07 Dragon（6 个模块全不匹配，in-tree 重建产物亦不同；3 个 XOF 参数因此未覆盖）。
+
+**sign-19 Phoenix-SM3-384f/384s/512f/512s-PQForge-Wide-v1（4）：无 KAT 向量，不可采用。**
+`kat.sha256` 只有 20 条（SHAKE 10 + SM3 官方名 10），全树亦无任何 `KAT_SIG_*.txt`，校验完全依赖 manifest；
+Wide-v1 无条目，harness 退回找参考文件并报 `NOKAT`。本轮实测四个全部 `failed / full parameter KAT failed`，
+但模块本身跑通（384f keygen 73 ms、sign 2038 ms、verify 39 ms），说明**不是代码问题而是缺向量**。
+`performance.json` 里其参考状态为 `pass` 只代表基线测量跑通，不代表有 KAT 向量。
+aarch64 侧同样未发布这四个，其 README 明确称之为「四个失败 Wide 变体」。
+官方同名 `Phoenix-SM3-384f/384s/512f/512s` 则是 `restricted`（instance 为 null），同样不可采用。
+本轮曾写好 `gen_sm3wide.py` 桥接（大端 40 字节状态 ↔ 共享内核 `dgst[8]` 主机字序，IV/Tj 与标准 SM3 一致），
+确认不可采用后已连同配置一并回退。
 **不得用不匹配的基线配对，也不得为此改动 `performance.json`**；hash-07 的 XOF 胶水已准备好但已回退。
 
 旧版本此处还列了 sign-14 Lynxer、kem-38 UVW、sign-29 Tins512 与 sign-11 Flextree-256s，**均已核实不成立**：
@@ -179,17 +191,26 @@ hash-07 Dragon（6 个模块全不匹配，in-tree 重建产物亦不同；3 个
 `pqforge-ngcc test libFlextree-256s.so` 现返回 `RESULT sign-11 Flextree-256s PASS`（旧记录的重建基线校验失败已随全量 `--rebuild` 消失）。
 它们属于下面的采样预算问题，不是基线问题。
 
-### 采样预算延后（配置已声明、源码已接入、未发布）
+### 采样预算延后 → 已用 3×1 全部补齐
 
-7 个参数：kem-38 UVW-KEM-256/512、sign-11 Flextree-256s、sign-14 Lynxer-256s/384s/512s、sign-29 Tins512。
-参考单流程 7.16–127.70 s，按 30 样本 × 3 批 × 双侧估算需 16 min–4.8 h/参数，故历轮未纳入。
+原 7 个参数（kem-38 UVW-KEM-256/512、sign-11 Flextree-256s、sign-14 Lynxer-256s/384s/512s、sign-29 Tins512）
+参考单流程 7.16–127.70 s，按 30 样本 × 3 批 × 双侧需 16 min–4.8 h/参数，故历轮延后。
 **`--qualify` 的硬门槛只有 `samples≥3 / batches≥1 / workers=1 / 不得 --skip-kat`**，归档工具只校验 `qualification_run` 与 `workers==1`，
-因此 `--samples 3 --batches 1` 是合法确认运行，测量成本降到 1/30（7 个合计约 20 min，KAT 另计）。
+因此 `--samples 3 --batches 1` 是合法确认运行，测量成本降到 1/30。本轮据此全部测完并发布：
+Flextree-256s **4.08× target**、Lynxer-384s 3.00×、Tins512 2.94×、Lynxer-256s 2.84×、Lynxer-512s 2.55×（均 pass），
+UVW-KEM-512 1.81×、UVW-KEM-256 1.65×（正增量，如实 `below_target`）。完整 KAT 全过，基线与参考表吻合（差 <1%）。
 kem-38 旧证据页称"256/512 基线单样本 ~170 s"，实测参考表 UVW-KEM-256 仅 **17.49 s**（512 才是 127.70 s），256 属误判。
+
+同一手法接着补齐了 sign-11 其余 5 个参数（256f/384f/384s/512f/512s），**全部 target（3.93×–4.28×）**，
+八个 Flextree 参数全部发布；其参考 auxfunc.c/drng.c 逐字节相同，胶水按参数命名复制即可，无新代码。
 
 ### 仍需新内核
 
-sign-05 的 vistrutith_d3_512f/512s（2：与已覆盖的 sm4th/ublockith 不同算法）。
+sign-05 的 vistrutith_d3_512f/512s（2：GF(2^512) 模数 x^512+x^8+x^5+x^2+1，与 ublockith 的 GF(2^256) 不同）。
+本轮已写 `gen_fields_vistrutith.py`：bf512_mul 的 512 轮比特串行（每轮 8 字移位+条件折叠+AND+XOR，约 12800 op）
+换成 8×8 clmul 教科书乘 + 两次字级折叠（抽头 {0,2,5,8}，2×8<512 故两次必清零），bf512_mul_64 一次折叠，
+bf64/bf8 复用 ublockith 已验证的两折叠式；auxfunc/drng 与 ublockith 逐字节相同直接复用。
+差分 **150016 例全匹配**，512f 实测 **1.90×**（正增量，`below_target`）。
 hash-11 Garnet（8/8）与 kem-12 CTL-257-512/769-1024（3/3）已在后续轮次补齐，旧版本此处的条目已过期。
 
 ### 已实测排除
