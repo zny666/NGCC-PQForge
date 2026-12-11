@@ -11,7 +11,9 @@
     "ublockith_d3_256f",
     "ublockith_d3_256s",
     "ublockith_em_d3_256f",
-    "ublockith_em_d3_256s"
+    "ublockith_em_d3_256s",
+    "vistrutith_d3_512f",
+    "vistrutith_d3_512s"
   ],
   "assembly": [
     "asm/sbox.S",
@@ -94,6 +96,26 @@
         "ublockith_em_d3_256s/fields.c": "fields_clmul.c",
         "ublockith_em_d3_256s/auxfunc.c": "glue/ublockith_auxfunc.c",
         "ublockith_em_d3_256s/drng.c": "glue/ublockith_drng.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "vistrutith_d3_512f": {
+      "replace": {
+        "vistrutith_d3_512f/fields.c": "fields_vistrutith_d3_512f.c",
+        "vistrutith_d3_512f/auxfunc.c": "glue/ublockith_auxfunc.c",
+        "vistrutith_d3_512f/drng.c": "glue/ublockith_drng.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "vistrutith_d3_512s": {
+      "replace": {
+        "vistrutith_d3_512s/fields.c": "fields_vistrutith_d3_512s.c",
+        "vistrutith_d3_512s/auxfunc.c": "glue/ublockith_auxfunc.c",
+        "vistrutith_d3_512s/drng.c": "glue/ublockith_drng.c"
       },
       "include_dirs": [
         "."
