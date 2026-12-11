@@ -22,3 +22,13 @@ depend on absent extensions. The current K3 reference conditions lack Zacas/Zabh
 
 Raw samples, build/run records, and source/binary snapshots remain in the external cache.
 Each candidate evidence directory is limited to 100,000 bytes. Check with `python3 tools/check_evidence_size.py`.
+
+## Memory and size data
+
+The **[combined table](memory/comparison.csv)** lists reference and optimized memory, sizes, statuses and
+differences in each configuration row. The [memory directory](memory/README-en.md) holds optimized module and
+operation data, both sides' size details, statuses, summaries and rebuildable samples.
+The [reference memory directory](../ngcc/memory/rva23/README-en.md) holds the reference side;
+see [memory collection](../../docs/en/memory-collection.md) for methods.
+Memory is collected on Linux/glibc, so absolute byte counts are not comparable with the AArch64
+macOS/Apple-allocator figures.

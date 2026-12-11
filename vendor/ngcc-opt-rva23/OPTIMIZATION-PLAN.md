@@ -173,35 +173,56 @@ hash-11 Garnet（7：`Garnet_768.c`/`Garnet_1024.c` 与 4 个容量变体各自�
 
 kem-14 DTRU-Prime：0.996×，无收益。
 
-## 9. 待办：把内存/尺寸采集移植到 RVA23
+## 9. 内存/尺寸采集已移植到 RVA23
 
-aarch64 侧已补充堆工作空间、存活堆、栈水位、RSS 与输出尺寸实测（`benchmarks/ngcc/memory/aarch64/`、`benchmarks/ngcc-opt-aarch64/memory/`，589 行合并大表）。**RVA23 侧目前没有对应数据**，需移植。
+数据落点 `benchmarks/ngcc/memory/rva23/` 与 `benchmarks/ngcc-opt-rva23/memory/`，
+合并大表 589 行参考配置、1079 个实现配置（1070 个完整通过）、490 组完整配对，0 超时 0 失败。
+口径与命令见 [内存采集说明](../../docs/zh/memory-collection.md)。
 
-已勘明的阻碍：
+### 9.1 探针移植
 
-- `tools/memory.py` 是 **macOS ARM64 专用**：约 416 行处硬校验 `platform.system() != "Darwin" or platform.machine() not in ("arm64","aarch64")`；用 `clang -dynamiclib` 构建探针；约 163 行 glob 的是 `vendor/ngcc-opt-aarch64/*/implementation.json`。
-- `tools/memory/heap_darwin.c`（129 行）走 macOS malloc  introspection → 需 Linux/glibc 等价实现（`mallinfo2` / `malloc_info`）来取堆工作空间与存活堆。
-- `tools/memory/stack_arm64.S`（18 行）是 ARM64 栈水位探针 → 需 RISC-V 版本。
-- `tools/memory/rss_calibration.c`（18 行）用 `getrusage`，可移植，但 **`ru_maxrss` 在 macOS 是字节、Linux 是 KB**，单位必须显式处理。
-- `tools/memory/runner.c`（248 行）预计大部分可移植，需审计。
-- `tools/generate_memory_comparison.py` 的 `--target` 默认 aarch64，且生成的 README/链接文本里**硬编码了 aarch64 路径**（约 285–306 行），需改为按 target 生成。
+- **堆**：Linux 用 `LD_PRELOAD` 符号插桩（`tools/memory/heap_linux.c`）。链接期 `--wrap`
+  捕获不到 dlopen 模块内部的分配，必须插桩。语义与 Darwin 探针一致：跟踪**请求的存活字节**，
+  epoch 作用域工作空间峰值 + 进程存活峰值；`dlsym` 自身会分配，用静态 arena 自举防递归。
+  glibc 内部不经 PLT 的分配（stdio 缓冲、locale）不在追踪范围，macOS 区插桩则可见。
+- **栈**：`tools/memory/stack_riscv.S` 涂栈探针。Linux 无 `pthread_get_stackaddr_np`，
+  栈基址改由 `pthread_attr_setstack` 已知的 mmap 区间直接传入。
+- **RSS（实测缺陷）**：Linux `getrusage(RUSAGE_SELF).ru_maxrss` 会跨 fork+exec
+  **继承父进程高水位**，把采集器自身内存计入每个子进程（实测 native 被污染成 22.9 MB）。
+  改读 `/proc/self/status` 的 `VmHWM`（真实值 3.0 MB）。`clear_refs` 写 5 只降 `VmHWM`，
+  不影响 `getrusage`，故不能用作修复。单位差异（macOS 字节 / Linux kB）一并显式处理。
 
-交付物：`benchmarks/ngcc/memory/rva23/` 与 `benchmarks/ngcc-opt-rva23/memory/`，含 modules/operations/sizes/samples/statuses/summary/comparison/environment 与双语 README，并按 aarch64 同样方式接入根 README 与 overview 导航。
+### 9.2 工具改动
 
-**必须写明的口径差异**：aarch64 数据采于 macOS（M4 Pro，Apple 分配器），RVA23 将是 K3 上的 Linux/glibc。堆、栈、RSS 的语义随操作系统与分配器不同，**两平台的内存数字不可直接比较**；两侧 README 与 `environment.json` 都要写清平台与分配器依据。
+`tools/memory.py` 按宿主自动选探针与注入变量，新增 `--cores` 逐核绑定、`--timeout-scale`
+放大墙钟预算、`--commit`（工作副本无 `.git` 时）、`--skip-reference/--skip-optimized/--skip-core`；
+`plan` 补参数名归一（`BIKE_v2_*`、下划线/连字符、`_ICCS` 后缀、同名参数按模块名区分、
+sign-19 的 `-PQForge-Wide-v1` 对应计时表的实验条目而非官方受限参数）。
+`tools/generate_memory_comparison.py` 改为目标感知，首页内存区块按目标分段，
+发布一个目标不覆盖另一个目标的数字。
 
-### 9.1 并行采集方案
+### 9.3 采集口径
 
-三个量都是**进程私有**的——heap 走本进程 mmap 的 malloc 记录表、stack 走私有 `mmap` 的 128 MiB 栈、RSS 取 `getrusage(RUSAGE_SELF)`——所以多进程并行**不会互相污染数值**，而内存采集本身不需要计时准确。可以 4 进程各绑一核并行。
+- 4 个子进程各绑一核、同一 CPU 簇内，预算按并行度放大 4 倍；内存采集不要求计时精度，
+  但绝不与计时运行重叠。`worker_threads` 保持 1。
+- 每配置 3 案例；6 个**仅有参考侧**且单次流程 183–2309 s 的配置记 1 案例
+  （无优化对照，不影响任何配对差值），`requested_samples` 逐配置如实记录。
+- 9 个参考性能政策已排除/受限的配置沿用同一状态，两侧一致。
+- 参考侧全量 `--rebuild`：审计发现 119 个候选中 91 个在复用旧二进制，与优化侧不同源。
+- **kem-12**：riscv64 gcc 无 `__float128` 内建类型，拒绝 `ntru_solver.c` 的 `Q` 浮点后缀。
+  `vendor/ngcc` 由 `upstream.json` 哈希 pinned，源码与 harness Makefile 均不可改，
+  故在仓库外副本做保值的 `Q→L` 归一（`tools/compat/riscv/quadmath.h` 已把 `__float128`
+  映射到 `long double`，在 LP64D 上同为 IEEE binary128；只匹配数字后紧跟的 Q，
+  `PI_Q`/`NTRU_Q` 等标识符不受影响）。KAT 3/3 通过，归一化 diff 与源码哈希记入
+  `environment.json` 的 `reference_build_notes`。
 
-选核约束(按目标机实际拓扑确定,不在此固定):同一簇内选核,避免异构簇混用;避开已被其他负载或内核线程占据的核。
+### 9.4 结果与不可比性
 
-必须的护栏：
+490 组完整配对的公开输出校验值与实际输出尺寸**逐案例全部一致**。
+堆工作空间 36 降 / 454 不变 / 0 升；栈水位 243 降 / 182 不变 / 65 升；
+RSS 193 降 / 19 不变 / 278 升——优化模块的展开内核与常量表增加了代码/常量驻留，
+如实记录，不挑选有利指标。
 
-- `memory.py` 的 `timeout_plan` 从计时 CSV 推算预算；4 路带宽争用会拉长墙钟，**把本可跑完的配置判成 `timeout` 就是数据丢失**。超时预算至少按并行度放大（建议更宽），或改用 CPU 时间判定。
-- 并行度与核分配写入 `environment.json`，保证可审计。
-- stack 模式每进程涂满约 128 MiB(4 并发约 512 MiB 常驻),是主要带宽消耗源——**stack 模式的并行度可低于 heap/RSS 模式**。
-- **绝不与计时运行重叠**:即使计时进程绑核,带宽争用照样让计时失真。内存采集单独排期。
-- `worker_threads` 保持 1：glibc 多线程会开 per-thread arena，直接改变 heap 指标。
-
-另需移植的 macOS 专有 API：`runner.c` 用的 `pthread_get_stackaddr_np` / `pthread_get_stacksize_np` 在 Linux 上不存在，需换 `pthread_getattr_np` + `pthread_attr_getstack`。
+aarch64 数据采于 macOS（Apple 区分配器），RVA23 为 Linux/glibc。
+**两目标的绝对字节数不可直接比较**，只有同一目标内的参考与优化差值有意义；
+两侧 README 与 `environment.json` 均已写明平台与分配器依据。

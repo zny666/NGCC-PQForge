@@ -13,3 +13,5 @@ Environment: SpacemiT K3 Pico ITX/Linux-6.18.3-generic-riscv64-with-glibc2.43, 1
 CSV cycles are estimated as µs × an assumed 2.2 GHz × 1000, rather than measured with hardware counters. See the [configuration](../../overview-frequencies.json) for the frequency basis.
 
 See [data quality notes](../../data/rva23/data-quality-en.md) for sampling methods and limitations. The CSV is the complete operation-statistics entry.
+
+Memory and sizes: [reference data](../memory/rva23/README-en.md) · [combined table](../../ngcc-opt-rva23/memory/comparison.csv) · [methods](../../../docs/en/memory-collection.md).

@@ -7,9 +7,10 @@
 A post-quantum cryptography library providing algorithm sources, a unified C API, functional validation, timing and memory measurement, size data, and an OpenSSL 3 Provider.
 
 <!-- memory-data:start -->
-## Memory and size data
+<!-- memory-data:aarch64:start -->
+## Memory and size data (AArch64)
 
-The repository provides measured AArch64 memory and sizes for reference and optimized implementations.
+The repository provides measured AArch64 memory and sizes for reference and optimized implementations (macOS ARM64 with the Apple zone allocator).
 The **[combined table](benchmarks/ngcc-opt-aarch64/memory/comparison.csv)** covers 589 reference configurations,
 with both sides' workspace heap, live heap, stack watermark, RSS, differences, cases, statuses,
 declared sizes and observed length ranges in each row.
@@ -17,6 +18,21 @@ Current coverage: 1158/1173 complete implementation configurations, 578 complete
 Each configuration uses three cases and at most four test child processes; see the [memory collection guide](docs/en/memory-collection.md).
 
 [Reference memory](benchmarks/ngcc/memory/aarch64/README-en.md) · [Optimized memory and comparisons](benchmarks/ngcc-opt-aarch64/memory/README-en.md)
+<!-- memory-data:aarch64:end -->
+
+<!-- memory-data:rva23:start -->
+## Memory and size data (RVA23)
+
+The repository provides measured RVA23 memory and sizes for reference and optimized implementations (Linux riscv64 with the glibc allocator).
+The **[combined table](benchmarks/ngcc-opt-rva23/memory/comparison.csv)** covers 589 reference configurations,
+with both sides' workspace heap, live heap, stack watermark, RSS, differences, cases, statuses,
+declared sizes and observed length ranges in each row.
+Current coverage: 1070/1079 complete implementation configurations, 490 complete pairs, 0 timeouts.
+Child processes are pinned one per core; each configuration uses three cases, except a few very slow reference-only configurations which record one; see the [memory collection guide](docs/en/memory-collection.md).
+AArch64 and RVA23 figures come from different operating-system allocators; absolute byte counts are not comparable across targets.
+
+[Reference memory](benchmarks/ngcc/memory/rva23/README-en.md) · [Optimized memory and comparisons](benchmarks/ngcc-opt-rva23/memory/README-en.md)
+<!-- memory-data:rva23:end -->
 <!-- memory-data:end -->
 
 The repository contains reference implementations for 119 NGCC candidates across x86, ARM, and RISC-V. Optimization coverage on each platform is shown below.

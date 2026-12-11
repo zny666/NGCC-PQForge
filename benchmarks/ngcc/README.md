@@ -15,5 +15,8 @@
 
 ## 参考内存与尺寸
 
-[AArch64 参考内存目录](memory/aarch64/README.md) 保存模块峰值、操作级数据、尺寸与可重建样本。
-[合并大表](../ngcc-opt-aarch64/memory/comparison.csv) 对齐两侧实现；[测量说明](../../docs/zh/memory-collection.md) 提供字段口径与采集命令。
+参考内存目录按目标分开：[AArch64](memory/aarch64/README.md) · [RVA23](memory/rva23/README.md)，
+保存模块峰值、操作级数据、尺寸与可重建样本。
+合并大表（[AArch64](../ngcc-opt-aarch64/memory/comparison.csv) · [RVA23](../ngcc-opt-rva23/memory/comparison.csv)）对齐两侧实现；
+[测量说明](../../docs/zh/memory-collection.md) 提供字段口径与采集命令。
+两个目标使用不同操作系统分配器，绝对字节数不可跨目标直接比较。

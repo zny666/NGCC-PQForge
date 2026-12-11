@@ -7,15 +7,30 @@
 后量子密码算法库，提供算法源码、统一 C 接口、功能验证、时间与内存测评、尺寸数据及 OpenSSL 3 Provider。
 
 <!-- memory-data:start -->
-## 内存与尺寸数据
+<!-- memory-data:aarch64:start -->
+## 内存与尺寸数据（AArch64）
 
-仓库提供 AArch64 参考和优化实现的内存与尺寸实测数据。
+仓库提供 AArch64 参考和优化实现的内存与尺寸实测数据（macOS ARM64，Apple 区分配器）。
 **[合并大表](benchmarks/ngcc-opt-aarch64/memory/comparison.csv)** 覆盖 589 个参考配置，
 同一行列出两侧堆工作空间、存活堆、栈水位、RSS、差值、案例数、状态，以及声明尺寸与实际长度范围。
 当前 1158/1173 个实现配置完整通过，578 组完整配对，超时 0 个。
 每配置三个案例，最多四个测试子进程；具体测量口径见 [内存采集说明](docs/zh/memory-collection.md)。
 
 [参考内存目录](benchmarks/ngcc/memory/aarch64/README.md) · [优化与对比目录](benchmarks/ngcc-opt-aarch64/memory/README.md)
+<!-- memory-data:aarch64:end -->
+
+<!-- memory-data:rva23:start -->
+## 内存与尺寸数据（RVA23）
+
+仓库提供 RVA23 参考和优化实现的内存与尺寸实测数据（Linux riscv64，glibc 分配器）。
+**[合并大表](benchmarks/ngcc-opt-rva23/memory/comparison.csv)** 覆盖 589 个参考配置，
+同一行列出两侧堆工作空间、存活堆、栈水位、RSS、差值、案例数、状态，以及声明尺寸与实际长度范围。
+当前 1070/1079 个实现配置完整通过，490 组完整配对，超时 0 个。
+子进程按核绑定并行采集；每配置三个案例，个别极慢的仅参考配置记一个案例；具体测量口径见 [内存采集说明](docs/zh/memory-collection.md)。
+AArch64 与 RVA23 数据来自不同操作系统分配器，绝对字节数不可跨目标直接比较。
+
+[参考内存目录](benchmarks/ngcc/memory/rva23/README.md) · [优化与对比目录](benchmarks/ngcc-opt-rva23/memory/README.md)
+<!-- memory-data:rva23:end -->
 <!-- memory-data:end -->
 
 仓库包含 119 个 NGCC 候选的参考实现，覆盖 x86、ARM、RISC-V 平台，各平台算法优化覆盖率如下：

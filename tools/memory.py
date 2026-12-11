@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""macOS ARM64 memory collection. Keep builds, checkpoints and logs in --cache."""
+"""Reference/optimized memory collection. Keep builds, checkpoints and logs in --cache.
+
+Supported hosts: macOS ARM64 (clang, DYLD_INSERT_LIBRARIES zone interposition) and
+Linux riscv64 (gcc, LD_PRELOAD symbol interposition). The two heap probes share the
+same accounting but not the same allocator, so their byte counts are not directly
+comparable across targets.
+"""
 import argparse
 import concurrent.futures
 import csv
@@ -17,13 +23,44 @@ import tempfile
 import time
 
 
+def profile():
+    system, machine = platform.system(), platform.machine()
+    if system == "Darwin" and machine in ("arm64", "aarch64"):
+        return {"target": "aarch64", "cc": "clang", "builder": "arm_optimization",
+                "opt_dir": "ngcc-opt-aarch64", "heap_source": "heap_darwin.c",
+                "heap_library": "libpqmem.dylib", "stack_asm": "stack_arm64.S",
+                "inject": "DYLD_INSERT_LIBRARIES",
+                "heap_flags": ["-O2", "-dynamiclib"],
+                "version_flag": "--version"}
+    if system == "Linux" and machine == "riscv64":
+        return {"target": "rva23", "cc": "gcc", "builder": "rva23_optimization",
+                "opt_dir": "ngcc-opt-rva23", "heap_source": "heap_linux.c",
+                "heap_library": "libpqmem.so", "stack_asm": "stack_riscv.S",
+                "inject": "LD_PRELOAD",
+                "heap_flags": ["-O2", "-shared", "-fPIC"],
+                "version_flag": "--version"}
+    raise SystemExit("Probes support macOS ARM64 and Linux riscv64 only")
+
+
+def canon(name):
+    """Module metadata and the timing CSVs spell some parameters differently.
+    sign-19's -PQForge-Wide-v1 modules are the timing CSV's （实验） entries; the
+    plain names are the officially restricted ones, so the marker must survive."""
+    name = name.replace("-PQForge-Wide-v1", "（实验）").replace("（实验）", "exp")
+    s = re.sub(r"[^a-z0-9]", "", name.lower())
+    for marker, plain in (("bikev2", "bike"), ("wchainv1", "wchain"), ("wchainv2", "wchain")):
+        s = s.replace(marker, plain)
+    return s[:-3] if s.endswith("ref") else s
+
+
 def timeout_plan(args):
     """Budget the runner's whole validated flow, including the extra signature verify."""
     inputs = {"reference": args.timing_reference, "optimized": args.timing_optimized}
     timings = {k: list(csv.DictReader(v.open())) for k, v in inputs.items()}
     configs = [r for r in csv.DictReader(args.statuses.open()) if r["status"] == "timeout"]
     weights = {"kem": {"keygen": 1, "encaps": 1, "decaps": 1},
-               "sign": {"keygen": 1, "sign": 1, "verify": 2}}
+               "sign": {"keygen": 1, "sign": 1, "verify": 2},
+               "hash": {"hash": 2}}
     rows = []
     for config in configs:
         kind, cid, parameter = (config[k] for k in ("implementation", "candidate_id", "parameter"))
@@ -35,6 +72,13 @@ def timeout_plan(args):
             aliases.add(parameter.lower().replace("-", "_"))
         selected = [r for r in timings[kind] if r["candidate_id"] == cid
                     and r["parameter"] in aliases and r.get("status", "pass") == "pass"]
+        if not selected:
+            keys = {canon(parameter)}
+            stem = Path(config.get("module", "")).stem
+            if stem:
+                keys.add(canon(stem[3:] if stem.startswith("lib") else stem))
+            selected = [r for r in timings[kind] if r["candidate_id"] == cid
+                        and canon(r["parameter"]) in keys and r.get("status", "pass") == "pass"]
         if not selected:
             raise ValueError(f"No matching timing for {kind}/{cid}/{parameter}")
         by_op = {r["operation"]: r for r in selected}
@@ -115,7 +159,8 @@ def atomic(path, data):
 
 def environment():
     env = dict(os.environ)
-    env.pop("DYLD_INSERT_LIBRARIES", None)
+    for key in ("DYLD_INSERT_LIBRARIES", "LD_PRELOAD"):
+        env.pop(key, None)
     for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
               "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS"):
         env[k] = "1"
@@ -148,41 +193,46 @@ def positive(value):
 
 def build(args):
     repo, cache = args.repo, args.cache
-    run_logged([sys.executable, repo / "tools/build_ngcc.py", "--source",
-                repo / "vendor/ngcc", "--output", cache / "reference-reports",
-                "--workers", args.workers, "--jobs", "1", "--module-output",
-                cache / "reference-modules"], cache, "build-reference")
+    prof = args.profile
+    if not args.skip_reference:
+        run_logged([sys.executable, repo / "tools/build_ngcc.py", "--source",
+                    repo / "vendor/ngcc", "--output", cache / "reference-reports",
+                    "--workers", args.workers, "--jobs", "1", "--module-output",
+                    cache / "reference-modules"], cache, "build-reference")
     sys.path.insert(0, str(repo / "tools"))
-    arm = importlib.import_module("arm_optimization")
+    builder = importlib.import_module(prof["builder"])
     def optimized(path):
         cid = path.parent.name
         # Use official builder; keep build concurrency distinct from collection.
-        receipt = arm.build(cid, None, cache / "optimized-work" / cid,
-                            cache / "optimized-reports", 1, cache / "optimized-modules")
+        receipt = builder.build(cid, None, cache / "optimized-work" / cid,
+                                cache / "optimized-reports", 1, cache / "optimized-modules")
         return {"id": cid, "modules": len(receipt["modules"]), "status": "pass"}
-    paths = sorted((repo / "vendor/ngcc-opt-aarch64").glob("*/implementation.json"))
-    if not paths:
-        raise ValueError("No optimized implementation manifests")
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        receipts = list(pool.map(optimized, paths))
-    atomic(cache / "optimized-build-statuses.json", receipts)
-    cmake = ["cmake", "-S", repo, "-B", args.build_dir,
-             "-DCMAKE_BUILD_TYPE=Release", "-DPQFORGE_CANDIDATES=", "-DPQFORGE_PROVIDER=OFF"]
-    if args.openssl_root:
-        cmake.append("-DOPENSSL_ROOT_DIR=" + str(args.openssl_root))
-    run_logged(cmake, cache, "configure-core")
-    run_logged(["cmake", "--build", args.build_dir, "--parallel", "2"], cache, "build-core")
+    if not args.skip_optimized:
+        paths = sorted((repo / "vendor" / prof["opt_dir"]).glob("*/implementation.json"))
+        if not paths:
+            raise ValueError("No optimized implementation manifests")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+            receipts = list(pool.map(optimized, paths))
+        atomic(cache / "optimized-build-statuses.json", receipts)
+    if not args.skip_core:
+        cmake = ["cmake", "-S", repo, "-B", args.build_dir,
+                 "-DCMAKE_BUILD_TYPE=Release", "-DPQFORGE_CANDIDATES=", "-DPQFORGE_PROVIDER=OFF"]
+        if args.openssl_root:
+            cmake.append("-DOPENSSL_ROOT_DIR=" + str(args.openssl_root))
+        run_logged(cmake, cache, "configure-core")
+        run_logged(["cmake", "--build", args.build_dir, "--parallel", "2"], cache, "build-core")
     probes = Path(__file__).resolve().parent / "memory"
     lib = args.build_dir / "lib"
-    run_logged(["clang", "-O2", "-dynamiclib", probes / "heap_darwin.c",
-                "-o", cache / "libpqmem.dylib"], cache, "build-heap")
-    run_logged(["clang", "-O2", "-I" + str(repo / "include"), probes / "runner.c",
-                probes / "stack_arm64.S", "-L" + str(lib), "-lpqforge",
+    cc = prof["cc"]
+    run_logged([cc] + prof["heap_flags"] + [probes / prof["heap_source"],
+                "-o", cache / prof["heap_library"]], cache, "build-heap")
+    run_logged([cc, "-O2", "-I" + str(repo / "include"), probes / "runner.c",
+                probes / prof["stack_asm"], "-L" + str(lib), "-lpqforge",
                 "-Wl,-rpath," + str(lib), "-o", cache / "memory_runner"], cache, "build-runner")
-    run_logged(["clang", "-O2", probes / "rss_calibration.c", "-o",
+    run_logged([cc, "-O2", probes / "rss_calibration.c", "-o",
                 cache / "rss_calibration"], cache, "build-rss-calibration")
     atomic(cache / "probe-build.json", {"runner_sha256": sha(cache / "memory_runner"),
-           "heap_sha256": sha(cache / "libpqmem.dylib"),
+           "heap_sha256": sha(cache / prof["heap_library"]),
            "probe_source_sha256": {p.name: sha(p) for p in sorted(probes.iterdir()) if p.is_file()}})
 
 
@@ -200,12 +250,14 @@ def validate_sample(data, module, mode, case):
         raise ValueError("Operation failure or heap tracker overflow")
 
 
-def collect_one(args, kind, module):
+def collect_one(args, kind, module, slot=0):
     relative = "/".join(module.parts[-3:])
     name = kind + "__" + relative.replace("/", "__")
     checkpoint = args.cache / "profiles" / (name + ".json")
     limits = getattr(args, "timeout_overrides", {}).get(
         (kind, relative), {mode: args.timeout for mode in ("native", "heap", "stack")})
+    if args.timeout_scale != 1:
+        limits = {m: max(1, math.ceil(v * args.timeout_scale)) for m, v in limits.items()}
     identity = {"implementation": kind, "module": relative, "module_sha256": sha(module),
                 "runner_sha256": sha(args.runner), "heap_sha256": sha(args.heap_library),
                 "cases": args.cases, "timeout": limits}
@@ -254,8 +306,10 @@ def collect_one(args, kind, module):
                 continue
             env = environment()
             if mode == "heap":
-                env["DYLD_INSERT_LIBRARIES"] = str(args.heap_library)
+                env[args.profile["inject"]] = str(args.heap_library)
             command = [str(args.runner), str(module), mode, str(case)]
+            if args.cores:
+                command = ["taskset", "-c", str(args.cores[slot % len(args.cores)])] + command
             prefix = args.cache / "logs" / f"{name}.{case}.{mode}"
             try:
                 started = time.monotonic()
@@ -325,22 +379,57 @@ def collect(args):
             (kind, "/".join(path.parts[-3:])) for kind, path in tasks)) != set(args.timeout_overrides):
         raise ValueError("Timeout plan contains missing or scope-excluded modules")
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        results = list(pool.map(lambda item: collect_one(args, *item), tasks))
+        results = list(pool.map(lambda item: collect_one(args, item[0], item[1], item[2]),
+                                [(kind, path, i) for i, (kind, path) in enumerate(tasks)]))
     atomic(args.cache / "raw-measurements.json", results)
     atomic(args.cache / "excluded-and-restricted.json", exclusion_rows)
     revision = subprocess.run(["git", "-C", str(args.repo), "rev-parse", "HEAD"],
                               capture_output=True, text=True)
-    compiler = subprocess.run(["clang", "--version"], capture_output=True, text=True)
-    atomic(args.cache / "environment.json", {
-        "commit": revision.stdout.strip() if revision.returncode == 0 else "unknown",
+    compiler = subprocess.run([args.profile["cc"], args.profile["version_flag"]],
+                              capture_output=True, text=True)
+    flags = "See build receipts and logs; not inferred by collector"
+    report = args.cache / "reference-reports" / "build.json"
+    if report.exists():
+        flags = json.loads(report.read_text()).get("cflags", flags)
+    env = {
+        "commit": args.commit or (revision.stdout.strip() if revision.returncode == 0 else "unknown"),
         "host": platform.platform(), "cpu": platform.machine(),
         "compiler": compiler.stdout.splitlines()[0] if compiler.returncode == 0 else "unknown",
         "workers": args.workers, "samples": args.cases, "message_bytes": 56,
         "timeout_seconds": args.timeout, "native_rss_scope": "fresh process entire validated flow",
         "measurement_binary_sha256": sha(args.runner),
         "heap_probe_binary_sha256": sha(args.heap_library),
-        "reference_build_flags": "See build receipts and logs; not inferred by collector",
-        "measurement_compile_flags": "See probe-build.json / build-runner logs"})
+        "reference_build_flags": flags,
+        "measurement_compile_flags": "See probe-build.json / build-runner logs"}
+    if args.cores:
+        env["pinned_cores"] = args.cores
+        env["timeout_scale"] = args.timeout_scale
+        env["parallelism_note"] = ("Memory collection is not a timing measurement; child processes "
+                                   "are pinned one per core. Wall-clock limits are scaled by "
+                                   "--timeout-scale so contention cannot cause spurious timeouts.")
+    if args.profile["target"] == "rva23":
+        env["heap_probe_method"] = "LD_PRELOAD symbol interposition of the glibc allocator"
+        env["allocator"] = "glibc malloc"
+        env["cross_target_comparability"] = (
+            "aarch64 figures were collected on macOS with the Apple zone allocator; "
+            "rva23 figures use Linux/glibc. Absolute bytes are not comparable across targets.")
+        for path, key in (("/proc/cpuinfo", "cpuinfo"), ("/sys/devices/system/cpu/cpu0/isa", "isa")):
+            p = Path(path)
+            if p.exists():
+                text = p.read_text(errors="replace")
+                env[key] = text.strip()[:4096] if key == "isa" else "\n".join(
+                    sorted({l.strip() for l in text.splitlines()
+                            if l.startswith(("isa", "mmu", "uarch", "mvendorid", "marchid", "mimpid"))}))
+    notes = args.cache / "reference-build-notes.json"
+    if notes.exists():
+        env["reference_build_notes"] = json.loads(notes.read_text())
+    notes = args.cache / "collection-notes.json"
+    if notes.exists():
+        env["collection_notes"] = json.loads(notes.read_text())
+    probes = args.cache / "probe-build.json"
+    if probes.exists():
+        env["probe_source_sha256"] = json.loads(probes.read_text()).get("probe_source_sha256", {})
+    atomic(args.cache / "environment.json", env)
     if args.timeout_plan:
         atomic(args.cache / "timeout-plan.json", json.loads(args.timeout_plan.read_text()))
     print(json.dumps({"configurations": len(results),
@@ -404,6 +493,13 @@ def main():
     p.add_argument("--scope-file", type=Path)
     p.add_argument("--retry-failed", action="store_true")
     p.add_argument("--openssl-root", type=Path)
+    p.add_argument("--cores", help="Comma-separated CPU list; one child process per core, round robin")
+    p.add_argument("--timeout-scale", type=float, default=1.0,
+                   help="Multiply every wall-clock limit; use >= parallelism when sharing cores")
+    p.add_argument("--commit", help="Record this revision when the working copy has no .git")
+    p.add_argument("--skip-reference", action="store_true")
+    p.add_argument("--skip-optimized", action="store_true")
+    p.add_argument("--skip-core", action="store_true")
     args = p.parse_args()
     if args.action == "plan":
         if not all((args.timing_reference, args.timing_optimized, args.statuses, args.plan_output)):
@@ -413,12 +509,14 @@ def main():
     if args.only_plan and not args.timeout_plan:
         p.error("--only-plan requires --timeout-plan")
     args.timeout_overrides = read_timeout_plan(args.timeout_plan) if args.timeout_plan else {}
-    if platform.system() != "Darwin" or platform.machine() not in ("arm64", "aarch64"):
-        p.error("Probes currently support macOS ARM64 only")
+    if args.timeout_scale < 1:
+        p.error("--timeout-scale must be >= 1")
+    args.profile = profile()
+    args.cores = [c.strip() for c in args.cores.split(",") if c.strip()] if args.cores else []
     args.repo, args.cache = args.repo.resolve(), args.cache.resolve()
     for key, default in (("build_dir", "core-build"), ("reference_modules", "reference-modules"),
                          ("optimized_modules", "optimized-modules"), ("runner", "memory_runner"),
-                         ("heap_library", "libpqmem.dylib")):
+                         ("heap_library", args.profile["heap_library"])):
         setattr(args, key, (getattr(args, key) or args.cache / default).resolve())
     args.cache.mkdir(parents=True, exist_ok=True)
     (args.cache / "logs").mkdir(exist_ok=True)
@@ -426,9 +524,12 @@ def main():
         for mode in ("native", "heap", "stack"):
             env = environment()
             if mode == "heap":
-                env["DYLD_INSERT_LIBRARIES"] = str(args.heap_library)
-            r = subprocess.run([str(args.runner), "calibrate", mode, "0"], cwd=args.cache,
-                               env=env, capture_output=True, text=True, timeout=args.timeout)
+                env[args.profile["inject"]] = str(args.heap_library)
+            command = [str(args.runner), "calibrate", mode, "0"]
+            if args.cores:
+                command = ["taskset", "-c", args.cores[0]] + command
+            r = subprocess.run(command, cwd=args.cache, env=env, capture_output=True,
+                               text=True, timeout=math.ceil(args.timeout * args.timeout_scale))
             (args.cache / ("calibrate-" + mode + ".stdout")).write_text(r.stdout)
             (args.cache / ("calibrate-" + mode + ".stderr")).write_text(r.stderr)
             data = parse_record(r.stdout)
