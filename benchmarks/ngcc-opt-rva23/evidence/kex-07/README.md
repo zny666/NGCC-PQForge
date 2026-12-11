@@ -30,21 +30,34 @@
 
 新画像：`ntt` 27.8% + `invntt` 8.2% = 36%，硬件 SM3 19.1% + `sm3_bit` 5.2%，`poly_tobytes` 5.5%，`poly_mont2_inverse` 4.8%。NTT 在 ntt.c 里按 PARAM_Q（641/769/1409/3329）分成四套 `#if` 变体，步长 32/16/8 适合块内连续向量化，步长 4/2/1 需跨块（段加载或跨步加载）才能填满向量组。
 
+## 第三轮：NTT / 逆 NTT 向量化
+
+第二轮后画像：`ntt` 27.8% + `invntt` 8.2% = 36%。9 个已发布参数全部走 PARAM_Q 769（NTT_DIM=128）或 1409（NTT_DIM=64）两个分支，二者结构完全相同，只差 NTT_DIM、末尾缩放 f 与 Barrett 常数，因此一份向量化实现同时覆盖两者；641/3329 分支原样保留。
+
+[gen_ntt07.py](../../../../vendor/ngcc-opt-rva23/kex-07/gen_ntt07.py) 生成 [ntt_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/ntt_rvv.c)：
+
+- len ≥ 8 时块内沿 j 连续向量化（两半都连续，zeta 作标量）。
+- len = 4/2/1 时一个块窄于一个向量组，改为**跨块**：固定 j 时各块操作数按 2*len 跨步，各块 zeta 是连续 zetas 项（逆 NTT 用负跨步加载）。把 64/128/256 次单 lane 迭代变成满组迭代。
+- Montgomery 与多项式层同一套九指令高低半积对，SEW=16。
+- Barrett 扩宽计算 `((int32)v*a + round) >> S` 再用 `vnsrl` 移位 0 复现 int16 截断；S 对 q=1409 为 25、q=769 为 24，`round = 1<<(S-1)`、`v = ((1<<S)+q/2)/q`，与两个分支的常数逐字一致。
+
+逐参数增量（90 样本/侧，官方 `--qualify`）：q=769 六个参数 **+13.3% 至 +19.6%**，q=1409 三个参数 +0.8% 至 +3.2%（NTT_DIM=64 且流程中 NTT 占比较小）。**9/9 全部正收益，无回退**。端到端 2.11–3.08×，4/9 pass，其余如实记为 below_target。
+
 ## 参数与接入源码
 
 逐参数覆盖直接选择对应 recipe；下表列出实际替换文件，相同文件组合合并展示。包含路径与编译宏见配置。
 
 | 参数 | 接入源码 |
 | --- | --- |
-| NEV_AKE_1024_1409 | [auxfunc_NEV_AKE_1024_1409_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_1024_1409_rvv.c)<br>[drng_NEV_AKE_1024_1409_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_1024_1409_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
-| NEV_AKE_1024_769 | [auxfunc_NEV_AKE_1024_769_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_1024_769_rvv.c)<br>[drng_NEV_AKE_1024_769_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_1024_769_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
-| NEV_AKE_1024_769_C | [auxfunc_NEV_AKE_1024_769_C_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_1024_769_C_rvv.c)<br>[drng_NEV_AKE_1024_769_C_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_1024_769_C_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
-| NEV_AKE_2048_1409 | [auxfunc_NEV_AKE_2048_1409_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_2048_1409_rvv.c)<br>[drng_NEV_AKE_2048_1409_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_2048_1409_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
-| NEV_AKE_2048_769 | [auxfunc_NEV_AKE_2048_769_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_2048_769_rvv.c)<br>[drng_NEV_AKE_2048_769_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_2048_769_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
-| NEV_AKE_2048_769_C | [auxfunc_NEV_AKE_2048_769_C_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_2048_769_C_rvv.c)<br>[drng_NEV_AKE_2048_769_C_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_2048_769_C_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
-| NEV_AKE_512_1409 | [auxfunc_NEV_AKE_512_1409_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_512_1409_rvv.c)<br>[drng_NEV_AKE_512_1409_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_512_1409_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
-| NEV_AKE_512_769 | [auxfunc_NEV_AKE_512_769_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_512_769_rvv.c)<br>[drng_NEV_AKE_512_769_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_512_769_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
-| NEV_AKE_512_769_C | [auxfunc_NEV_AKE_512_769_C_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_512_769_C_rvv.c)<br>[drng_NEV_AKE_512_769_C_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_512_769_C_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
+| NEV_AKE_1024_1409 | [auxfunc_NEV_AKE_1024_1409_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_1024_1409_rvv.c)<br>[drng_NEV_AKE_1024_1409_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_1024_1409_rvv.c)<br>[ntt_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/ntt_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
+| NEV_AKE_1024_769 | [auxfunc_NEV_AKE_1024_769_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_1024_769_rvv.c)<br>[drng_NEV_AKE_1024_769_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_1024_769_rvv.c)<br>[ntt_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/ntt_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
+| NEV_AKE_1024_769_C | [auxfunc_NEV_AKE_1024_769_C_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_1024_769_C_rvv.c)<br>[drng_NEV_AKE_1024_769_C_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_1024_769_C_rvv.c)<br>[ntt_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/ntt_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
+| NEV_AKE_2048_1409 | [auxfunc_NEV_AKE_2048_1409_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_2048_1409_rvv.c)<br>[drng_NEV_AKE_2048_1409_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_2048_1409_rvv.c)<br>[ntt_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/ntt_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
+| NEV_AKE_2048_769 | [auxfunc_NEV_AKE_2048_769_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_2048_769_rvv.c)<br>[drng_NEV_AKE_2048_769_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_2048_769_rvv.c)<br>[ntt_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/ntt_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
+| NEV_AKE_2048_769_C | [auxfunc_NEV_AKE_2048_769_C_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_2048_769_C_rvv.c)<br>[drng_NEV_AKE_2048_769_C_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_2048_769_C_rvv.c)<br>[ntt_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/ntt_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
+| NEV_AKE_512_1409 | [auxfunc_NEV_AKE_512_1409_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_512_1409_rvv.c)<br>[drng_NEV_AKE_512_1409_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_512_1409_rvv.c)<br>[ntt_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/ntt_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
+| NEV_AKE_512_769 | [auxfunc_NEV_AKE_512_769_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_512_769_rvv.c)<br>[drng_NEV_AKE_512_769_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_512_769_rvv.c)<br>[ntt_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/ntt_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
+| NEV_AKE_512_769_C | [auxfunc_NEV_AKE_512_769_C_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/auxfunc_NEV_AKE_512_769_C_rvv.c)<br>[drng_NEV_AKE_512_769_C_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/drng_NEV_AKE_512_769_C_rvv.c)<br>[ntt_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/ntt_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kex-07/poly_rvv.c) |
 
 ## 性能数据
 
@@ -55,17 +68,15 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| NEV_AKE_1024_1409 | 2.50× | 90 |
-| NEV_AKE_1024_769 | 2.05× | 90 |
-| NEV_AKE_1024_769_C | 1.99× | 90 |
-| NEV_AKE_2048_1409 | 3.06× | 90 |
-| NEV_AKE_2048_769 | 2.65× | 90 |
-| NEV_AKE_2048_769_C | 2.56× | 90 |
-| NEV_AKE_512_1409 | 2.35× | 90 |
-| NEV_AKE_512_769 | 1.88× | 90 |
-| NEV_AKE_512_769_C | 1.80× | 90 |
-
-逐参数 complete_protocol 均值收益（相对同平台参考基线）：
+| NEV_AKE_1024_1409 | 2.56× | 90 |
+| NEV_AKE_1024_769 | 2.38× | 90 |
+| NEV_AKE_1024_769_C | 2.38× | 90 |
+| NEV_AKE_2048_1409 | 3.08× | 90 |
+| NEV_AKE_2048_769 | 3.00× | 90 |
+| NEV_AKE_2048_769_C | 3.00× | 90 |
+| NEV_AKE_512_1409 | 2.43× | 90 |
+| NEV_AKE_512_769 | 2.14× | 90 |
+| NEV_AKE_512_769_C | 2.11× | 90 |逐参数 complete_protocol 均值收益（相对同平台参考基线）：
 
 | 参数 | complete_protocol 均值提升 | N |
 | --- | ---: | ---: |
