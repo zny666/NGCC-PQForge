@@ -2,10 +2,10 @@
 
 [中文](README.md) · [Methods and reproduction](../../../docs/en/memory-collection.md) · [Combined table](comparison.csv)
 
-This directory contains 490 optimized modules; 490 completed every case and mode.
+This directory contains 503 optimized modules; 503 completed every case and mode.
 The combined table covers 589 reference configurations with both sides' memory, differences,
 case counts, statuses, declared sizes and observed length ranges.
-Current coverage: 1070/1079 complete implementation configurations, 490 complete pairs, 0 timeouts.
+Current coverage: 1083/1092 complete implementation configurations, 503 complete pairs, 0 timeouts.
 Collected on Linux riscv64 with the glibc allocator; allocators differ between targets, so absolute byte counts are not comparable across them.
 
 | File | Contents |

@@ -5,7 +5,7 @@
 This directory contains 589 reference modules; 580 completed every case and mode.
 The combined table covers 589 reference configurations with both sides' memory, differences,
 case counts, statuses, declared sizes and observed length ranges.
-Current coverage: 1070/1079 complete implementation configurations, 490 complete pairs, 0 timeouts.
+Current coverage: 1083/1092 complete implementation configurations, 503 complete pairs, 0 timeouts.
 Collected on Linux riscv64 with the glibc allocator; allocators differ between targets, so absolute byte counts are not comparable across them.
 
 | File | Contents |

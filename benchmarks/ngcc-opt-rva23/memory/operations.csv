@@ -1068,9 +1068,6 @@ sign-04,CEDRUSɑ,CEDRUSALPHA-512s,sign-04/lib/libCEDRUSALPHA-512s.so,sign,optimi
 sign-05,Chinith,sm4th_d3_128f_loose,sign-05/lib/libsm4th_d3_128f_loose.so,sign,optimized,pass,keygen,0,3,295243,3,2096,3
 sign-05,Chinith,sm4th_d3_128f_loose,sign-05/lib/libsm4th_d3_128f_loose.so,sign,optimized,pass,sign,1240950,3,1536193,3,163656,3
 sign-05,Chinith,sm4th_d3_128f_loose,sign-05/lib/libsm4th_d3_128f_loose.so,sign,optimized,pass,verify,1170003,3,1465246,3,178312,3
-sign-05,Chinith,sm4th_d3_128f_tight,sign-05/lib/libsm4th_d3_128f_tight.so,sign,optimized,pass,keygen,0,3,300383,3,2096,3
-sign-05,Chinith,sm4th_d3_128f_tight,sign-05/lib/libsm4th_d3_128f_tight.so,sign,optimized,pass,sign,1655554,3,1955937,3,244704,3
-sign-05,Chinith,sm4th_d3_128f_tight,sign-05/lib/libsm4th_d3_128f_tight.so,sign,optimized,pass,verify,1643955,3,1944338,3,268208,3
 sign-05,Chinith,sm4th_d3_128s_loose,sign-05/lib/libsm4th_d3_128s_loose.so,sign,optimized,pass,keygen,0,3,293575,3,2096,3
 sign-05,Chinith,sm4th_d3_128s_loose,sign-05/lib/libsm4th_d3_128s_loose.so,sign,optimized,pass,sign,8907794,3,9201369,3,163656,3
 sign-05,Chinith,sm4th_d3_128s_loose,sign-05/lib/libsm4th_d3_128s_loose.so,sign,optimized,pass,verify,8364105,3,8657680,3,178312,3
@@ -1086,9 +1083,24 @@ sign-05,Chinith,sm4th_em_d2_128f_tight,sign-05/lib/libsm4th_em_d2_128f_tight.so,
 sign-05,Chinith,sm4th_em_d2_128s_loose,sign-05/lib/libsm4th_em_d2_128s_loose.so,sign,optimized,pass,keygen,0,3,292346,3,2096,3
 sign-05,Chinith,sm4th_em_d2_128s_loose,sign-05/lib/libsm4th_em_d2_128s_loose.so,sign,optimized,pass,sign,5973336,3,6265682,3,51168,3
 sign-05,Chinith,sm4th_em_d2_128s_loose,sign-05/lib/libsm4th_em_d2_128s_loose.so,sign,optimized,pass,verify,5781321,3,6073667,3,66848,3
-sign-05,Chinith,sm4th_em_d2_128s_tight,sign-05/lib/libsm4th_em_d2_128s_tight.so,sign,optimized,pass,keygen,0,3,296084,3,2096,3
-sign-05,Chinith,sm4th_em_d2_128s_tight,sign-05/lib/libsm4th_em_d2_128s_tight.so,sign,optimized,pass,sign,9940244,3,10236328,3,77088,3
-sign-05,Chinith,sm4th_em_d2_128s_tight,sign-05/lib/libsm4th_em_d2_128s_tight.so,sign,optimized,pass,verify,9995237,3,10291321,3,101952,3
+sign-05,Chinith,ublockith_d3_256f,sign-05/lib/libublockith_d3_256f.so,sign,optimized,pass,keygen,0,3,320133,3,1720,3
+sign-05,Chinith,ublockith_d3_256f,sign-05/lib/libublockith_d3_256f.so,sign,optimized,pass,sign,6966642,3,7286775,3,208632,3
+sign-05,Chinith,ublockith_d3_256f,sign-05/lib/libublockith_d3_256f.so,sign,optimized,pass,verify,6267889,3,6588022,3,151192,3
+sign-05,Chinith,ublockith_d3_256s,sign-05/lib/libublockith_d3_256s.so,sign,optimized,pass,keygen,0,3,312721,3,1720,3
+sign-05,Chinith,ublockith_d3_256s,sign-05/lib/libublockith_d3_256s.so,sign,optimized,pass,sign,14162254,3,14474975,3,208632,3
+sign-05,Chinith,ublockith_d3_256s,sign-05/lib/libublockith_d3_256s.so,sign,optimized,pass,verify,11439378,3,11752099,3,151192,3
+sign-05,Chinith,ublockith_em_d3_256f,sign-05/lib/libublockith_em_d3_256f.so,sign,optimized,pass,keygen,0,3,313614,3,1752,3
+sign-05,Chinith,ublockith_em_d3_256f,sign-05/lib/libublockith_em_d3_256f.so,sign,optimized,pass,sign,1889242,3,2202856,3,208552,3
+sign-05,Chinith,ublockith_em_d3_256f,sign-05/lib/libublockith_em_d3_256f.so,sign,optimized,pass,verify,1387505,3,1701119,3,151256,3
+sign-05,Chinith,ublockith_em_d3_256s,sign-05/lib/libublockith_em_d3_256s.so,sign,optimized,pass,keygen,0,3,307642,3,1752,3
+sign-05,Chinith,ublockith_em_d3_256s,sign-05/lib/libublockith_em_d3_256s.so,sign,optimized,pass,sign,12928846,3,13236488,3,208552,3
+sign-05,Chinith,ublockith_em_d3_256s,sign-05/lib/libublockith_em_d3_256s.so,sign,optimized,pass,verify,11652573,3,11960215,3,151256,3
+sign-05,Chinith,vistrutith_d3_512f,sign-05/lib/libvistrutith_d3_512f.so,sign,optimized,pass,keygen,0,3,395496,3,1200,3
+sign-05,Chinith,vistrutith_d3_512f,sign-05/lib/libvistrutith_d3_512f.so,sign,optimized,pass,sign,6996498,3,7391994,3,103032,3
+sign-05,Chinith,vistrutith_d3_512f,sign-05/lib/libvistrutith_d3_512f.so,sign,optimized,pass,verify,5697201,3,6092697,3,102136,3
+sign-05,Chinith,vistrutith_d3_512s,sign-05/lib/libvistrutith_d3_512s.so,sign,optimized,pass,keygen,0,3,371712,3,1200,3
+sign-05,Chinith,vistrutith_d3_512s,sign-05/lib/libvistrutith_d3_512s.so,sign,optimized,pass,sign,51003994,3,51375706,3,103032,3
+sign-05,Chinith,vistrutith_d3_512s,sign-05/lib/libvistrutith_d3_512s.so,sign,optimized,pass,verify,47879817,3,48251529,3,102136,3
 sign-06,COMPASS-SIG,COMPASS-SIG-128,sign-06/lib/libCOMPASS-SIG-128.so,sign,optimized,pass,keygen,26693,3,319840,3,35248,3
 sign-06,COMPASS-SIG,COMPASS-SIG-128,sign-06/lib/libCOMPASS-SIG-128.so,sign,optimized,pass,sign,56357,3,375200,3,72128,3
 sign-06,COMPASS-SIG,COMPASS-SIG-128,sign-06/lib/libCOMPASS-SIG-128.so,sign,optimized,pass,verify,26981,3,401344,3,34416,3
@@ -1152,9 +1164,24 @@ sign-11,FlexTree,Flextree-160f,sign-11/lib/libFlextree-160f.so,sign,optimized,pa
 sign-11,FlexTree,Flextree-160s,sign-11/lib/libFlextree-160s.so,sign,optimized,pass,keygen,0,3,298137,3,3616,3
 sign-11,FlexTree,Flextree-160s,sign-11/lib/libFlextree-160s.so,sign,optimized,pass,sign,1697140,3,1995277,3,3744,3
 sign-11,FlexTree,Flextree-160s,sign-11/lib/libFlextree-160s.so,sign,optimized,pass,verify,296,3,298433,3,5488,3
+sign-11,FlexTree,Flextree-256f,sign-11/lib/libFlextree-256f.so,sign,optimized,pass,keygen,0,3,335485,3,8400,3
+sign-11,FlexTree,Flextree-256f,sign-11/lib/libFlextree-256f.so,sign,optimized,pass,sign,1081568,3,1417053,3,6384,3
+sign-11,FlexTree,Flextree-256f,sign-11/lib/libFlextree-256f.so,sign,optimized,pass,verify,380,3,335865,3,13280,3
 sign-11,FlexTree,Flextree-256s,sign-11/lib/libFlextree-256s.so,sign,optimized,pass,keygen,0,3,314049,3,6368,3
 sign-11,FlexTree,Flextree-256s,sign-11/lib/libFlextree-256s.so,sign,optimized,pass,sign,5201312,3,5515361,3,5536,3
 sign-11,FlexTree,Flextree-256s,sign-11/lib/libFlextree-256s.so,sign,optimized,pass,verify,380,3,314429,3,10256,3
+sign-11,FlexTree,Flextree-384f,sign-11/lib/libFlextree-384f.so,sign,optimized,pass,keygen,3859,3,365980,3,13904,3
+sign-11,FlexTree,Flextree-384f,sign-11/lib/libFlextree-384f.so,sign,optimized,pass,sign,6895699,3,7257820,3,10000,3
+sign-11,FlexTree,Flextree-384f,sign-11/lib/libFlextree-384f.so,sign,optimized,pass,verify,3859,3,365980,3,24256,3
+sign-11,FlexTree,Flextree-384s,sign-11/lib/libFlextree-384s.so,sign,optimized,pass,keygen,4675,3,353580,3,16704,3
+sign-11,FlexTree,Flextree-384s,sign-11/lib/libFlextree-384s.so,sign,optimized,pass,sign,24047347,3,24396252,3,11824,3
+sign-11,FlexTree,Flextree-384s,sign-11/lib/libFlextree-384s.so,sign,optimized,pass,verify,4675,3,353580,3,18976,3
+sign-11,FlexTree,Flextree-512f,sign-11/lib/libFlextree-512f.so,sign,optimized,pass,keygen,6723,3,412840,3,22960,3
+sign-11,FlexTree,Flextree-512f,sign-11/lib/libFlextree-512f.so,sign,optimized,pass,sign,23286275,3,23692392,3,16032,3
+sign-11,FlexTree,Flextree-512f,sign-11/lib/libFlextree-512f.so,sign,optimized,pass,verify,6723,3,412840,3,32848,3
+sign-11,FlexTree,Flextree-512s,sign-11/lib/libFlextree-512s.so,sign,optimized,pass,keygen,6659,3,390428,3,23024,3
+sign-11,FlexTree,Flextree-512s,sign-11/lib/libFlextree-512s.so,sign,optimized,pass,sign,54946947,3,55330716,3,16080,3
+sign-11,FlexTree,Flextree-512s,sign-11/lib/libFlextree-512s.so,sign,optimized,pass,verify,6659,3,390428,3,29296,3
 sign-12,Galas Signature Scheme,Galas-160F,sign-12/lib/libGalas-160F.so,sign,optimized,pass,keygen,60,3,294532,3,3440,3
 sign-12,Galas Signature Scheme,Galas-160F,sign-12/lib/libGalas-160F.so,sign,optimized,pass,sign,3798898,3,4093370,3,8512,3
 sign-12,Galas Signature Scheme,Galas-160F,sign-12/lib/libGalas-160F.so,sign,optimized,pass,verify,624176,3,3683448,3,7872,3
@@ -1179,24 +1206,30 @@ sign-12,Galas Signature Scheme,Galas-512F,sign-12/lib/libGalas-512F.so,sign,opti
 sign-12,Galas Signature Scheme,Galas-512S,sign-12/lib/libGalas-512S.so,sign,optimized,pass,keygen,192,3,338392,3,3440,3
 sign-12,Galas Signature Scheme,Galas-512S,sign-12/lib/libGalas-512S.so,sign,optimized,pass,sign,132669970,3,133008170,3,8512,3
 sign-12,Galas Signature Scheme,Galas-512S,sign-12/lib/libGalas-512S.so,sign,optimized,pass,verify,35928755,3,111764427,3,7872,3
-sign-13,GreatWall Signature Algorithm,GreatWall128f,sign-13/lib/libGreatWall128f.so,sign,optimized,pass,keygen,136,3,292041,3,2176,3
-sign-13,GreatWall Signature Algorithm,GreatWall128f,sign-13/lib/libGreatWall128f.so,sign,optimized,pass,sign,407344,3,699249,3,77552,3
-sign-13,GreatWall Signature Algorithm,GreatWall128f,sign-13/lib/libGreatWall128f.so,sign,optimized,pass,verify,259672,3,551577,3,77376,3
-sign-13,GreatWall Signature Algorithm,GreatWall128s,sign-13/lib/libGreatWall128s.so,sign,optimized,pass,keygen,136,3,291403,3,2176,3
-sign-13,GreatWall Signature Algorithm,GreatWall128s,sign-13/lib/libGreatWall128s.so,sign,optimized,pass,sign,2897074,3,3188341,3,77552,3
-sign-13,GreatWall Signature Algorithm,GreatWall128s,sign-13/lib/libGreatWall128s.so,sign,optimized,pass,verify,1815514,3,2106781,3,77376,3
-sign-13,GreatWall Signature Algorithm,GreatWall192f,sign-13/lib/libGreatWall192f.so,sign,optimized,pass,keygen,150,3,296699,3,2304,3
-sign-13,GreatWall Signature Algorithm,GreatWall192f,sign-13/lib/libGreatWall192f.so,sign,optimized,pass,sign,1013104,3,1309653,3,185080,3
-sign-13,GreatWall Signature Algorithm,GreatWall192f,sign-13/lib/libGreatWall192f.so,sign,optimized,pass,verify,644216,3,940765,3,184808,3
-sign-13,GreatWall Signature Algorithm,GreatWall192s,sign-13/lib/libGreatWall192s.so,sign,optimized,pass,keygen,150,3,295491,3,2304,3
-sign-13,GreatWall Signature Algorithm,GreatWall192s,sign-13/lib/libGreatWall192s.so,sign,optimized,pass,sign,9466040,3,9761381,3,185080,3
-sign-13,GreatWall Signature Algorithm,GreatWall192s,sign-13/lib/libGreatWall192s.so,sign,optimized,pass,verify,5926848,3,6222189,3,184808,3
-sign-13,GreatWall Signature Algorithm,GreatWall256f,sign-13/lib/libGreatWall256f.so,sign,optimized,pass,keygen,166,3,302995,3,2448,3
-sign-13,GreatWall Signature Algorithm,GreatWall256f,sign-13/lib/libGreatWall256f.so,sign,optimized,pass,sign,1919504,3,2222333,3,263736,3
-sign-13,GreatWall Signature Algorithm,GreatWall256f,sign-13/lib/libGreatWall256f.so,sign,optimized,pass,verify,1218808,3,1521637,3,263400,3
-sign-13,GreatWall Signature Algorithm,GreatWall256s,sign-13/lib/libGreatWall256s.so,sign,optimized,pass,keygen,166,3,300971,3,2448,3
-sign-13,GreatWall Signature Algorithm,GreatWall256s,sign-13/lib/libGreatWall256s.so,sign,optimized,pass,sign,15778344,3,16079149,3,263720,3
-sign-13,GreatWall Signature Algorithm,GreatWall256s,sign-13/lib/libGreatWall256s.so,sign,optimized,pass,verify,9879824,3,10180629,3,263400,3
+sign-13,GreatWall Signature Algorithm,GreatWall128f,sign-13/lib/libGreatWall128f.so,sign,optimized,pass,keygen,136,3,292041,3,1280,3
+sign-13,GreatWall Signature Algorithm,GreatWall128f,sign-13/lib/libGreatWall128f.so,sign,optimized,pass,sign,407344,3,699249,3,77440,3
+sign-13,GreatWall Signature Algorithm,GreatWall128f,sign-13/lib/libGreatWall128f.so,sign,optimized,pass,verify,259672,3,551577,3,77264,3
+sign-13,GreatWall Signature Algorithm,GreatWall128s,sign-13/lib/libGreatWall128s.so,sign,optimized,pass,keygen,136,3,291403,3,1280,3
+sign-13,GreatWall Signature Algorithm,GreatWall128s,sign-13/lib/libGreatWall128s.so,sign,optimized,pass,sign,2897074,3,3188341,3,77440,3
+sign-13,GreatWall Signature Algorithm,GreatWall128s,sign-13/lib/libGreatWall128s.so,sign,optimized,pass,verify,1815514,3,2106781,3,77264,3
+sign-13,GreatWall Signature Algorithm,GreatWall192f,sign-13/lib/libGreatWall192f.so,sign,optimized,pass,keygen,150,3,296699,3,1344,3
+sign-13,GreatWall Signature Algorithm,GreatWall192f,sign-13/lib/libGreatWall192f.so,sign,optimized,pass,sign,1013104,3,1309653,3,185016,3
+sign-13,GreatWall Signature Algorithm,GreatWall192f,sign-13/lib/libGreatWall192f.so,sign,optimized,pass,verify,644216,3,940765,3,184744,3
+sign-13,GreatWall Signature Algorithm,GreatWall192s,sign-13/lib/libGreatWall192s.so,sign,optimized,pass,keygen,150,3,295491,3,1344,3
+sign-13,GreatWall Signature Algorithm,GreatWall192s,sign-13/lib/libGreatWall192s.so,sign,optimized,pass,sign,9466040,3,9761381,3,185016,3
+sign-13,GreatWall Signature Algorithm,GreatWall192s,sign-13/lib/libGreatWall192s.so,sign,optimized,pass,verify,5926848,3,6222189,3,184744,3
+sign-13,GreatWall Signature Algorithm,GreatWall256f,sign-13/lib/libGreatWall256f.so,sign,optimized,pass,keygen,166,3,302995,3,1488,3
+sign-13,GreatWall Signature Algorithm,GreatWall256f,sign-13/lib/libGreatWall256f.so,sign,optimized,pass,sign,1919504,3,2222333,3,263760,3
+sign-13,GreatWall Signature Algorithm,GreatWall256f,sign-13/lib/libGreatWall256f.so,sign,optimized,pass,verify,1218808,3,1521637,3,263424,3
+sign-13,GreatWall Signature Algorithm,GreatWall256s,sign-13/lib/libGreatWall256s.so,sign,optimized,pass,keygen,166,3,300971,3,1488,3
+sign-13,GreatWall Signature Algorithm,GreatWall256s,sign-13/lib/libGreatWall256s.so,sign,optimized,pass,sign,15778344,3,16079149,3,263744,3
+sign-13,GreatWall Signature Algorithm,GreatWall256s,sign-13/lib/libGreatWall256s.so,sign,optimized,pass,verify,9879824,3,10180629,3,263424,3
+sign-13,GreatWall Signature Algorithm,GreatWall512f,sign-13/lib/libGreatWall512f.so,sign,optimized,pass,keygen,296,3,346809,3,2128,3
+sign-13,GreatWall Signature Algorithm,GreatWall512f,sign-13/lib/libGreatWall512f.so,sign,optimized,pass,sign,8586768,3,8933281,3,898432,3
+sign-13,GreatWall Signature Algorithm,GreatWall512f,sign-13/lib/libGreatWall512f.so,sign,optimized,pass,verify,5440440,3,5786953,3,898016,3
+sign-13,GreatWall Signature Algorithm,GreatWall512s,sign-13/lib/libGreatWall512s.so,sign,optimized,pass,keygen,296,3,339009,3,2128,3
+sign-13,GreatWall Signature Algorithm,GreatWall512s,sign-13/lib/libGreatWall512s.so,sign,optimized,pass,sign,75687832,3,76026545,3,898432,3
+sign-13,GreatWall Signature Algorithm,GreatWall512s,sign-13/lib/libGreatWall512s.so,sign,optimized,pass,verify,47375680,3,47714393,3,898016,3
 sign-14,Lynxer,Lynxer-160f,sign-14/lib/libLynxer-160f.so,sign,optimized,pass,keygen,31135,3,325447,3,165600,3
 sign-14,Lynxer,Lynxer-160f,sign-14/lib/libLynxer-160f.so,sign,optimized,pass,sign,407296,3,701608,3,173312,3
 sign-14,Lynxer,Lynxer-160f,sign-14/lib/libLynxer-160f.so,sign,optimized,pass,verify,244667,3,538979,3,172720,3
@@ -1395,6 +1428,12 @@ sign-31,TSUOV,TSUOV_256,sign-31/lib/libTSUOV_256.so,sign,optimized,pass,verify,8
 sign-31,TSUOV,TSUOV_512,sign-31/lib/libTSUOV_512.so,sign,optimized,pass,keygen,31893,3,344704,3,215264,3
 sign-31,TSUOV,TSUOV_512,sign-31/lib/libTSUOV_512.so,sign,optimized,pass,sign,31893,3,344704,3,529216,3
 sign-31,TSUOV,TSUOV_512,sign-31/lib/libTSUOV_512.so,sign,optimized,pass,verify,31893,3,344704,3,227632,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-128,sign-33/lib/libvdoo_128.so,sign,optimized,pass,keygen,0,3,962176,3,62608,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-128,sign-33/lib/libvdoo_128.so,sign,optimized,pass,sign,264,3,962440,3,4464,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-128,sign-33/lib/libvdoo_128.so,sign,optimized,pass,verify,264,3,962440,3,2320,3
 sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-256,sign-33/lib/libvdoo_256.so,sign,optimized,pass,keygen,0,3,8966319,3,379456,3
 sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-256,sign-33/lib/libvdoo_256.so,sign,optimized,pass,sign,550,3,8966869,3,11216,3
 sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-256,sign-33/lib/libvdoo_256.so,sign,optimized,pass,verify,550,3,8966869,3,25472,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-512,sign-33/lib/libvdoo_512.so,sign,optimized,pass,keygen,0,3,40992599,3,906016,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-512,sign-33/lib/libvdoo_512.so,sign,optimized,pass,sign,805,3,40993404,3,64176,3
+sign-33,VDOO: Vinegar-Diagonal-Oil-Oil,VDOO-512,sign-33/lib/libvdoo_512.so,sign,optimized,pass,verify,805,3,40993404,3,51408,3

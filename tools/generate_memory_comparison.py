@@ -131,6 +131,8 @@ def import_archive(archive, inventory):
     flags = env.get("reference_build_flags", "")
     prefix = re.search(r"(/[^\s]+?)/tools/compat/", flags)
     env["reference_build_flags"] = flags.replace(prefix.group(1), "<repo>") if prefix else flags
+    for pass_info in env.get("collection_passes", {}).values():
+        pass_info.pop("cache", None)
     env["input_sha256"] = {n: digest(archive / n) for n in (
         "raw-measurements.json", "declared-sizes.csv", "environment.json",
         "excluded-and-restricted.json")}

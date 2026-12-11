@@ -252,8 +252,12 @@ kem-14 DTRU-Prime: 0.996x, no gain.
 ## 9. Memory/size collection ported to RVA23
 
 Data lives in `benchmarks/ngcc/memory/rva23/` and `benchmarks/ngcc-opt-rva23/memory/`:
-a 589-row combined table of reference configurations, 1079 implementation configurations
-(1070 complete passes), 490 complete pairs, 0 timeouts and 0 failures.
+a 589-row combined table of reference configurations, 1092 implementation configurations
+(1083 complete passes), 503 complete pairs, 0 timeouts and 0 failures.
+(Refreshed after Phases 74-76: sign-13's eight parameters re-collected, sign-05 gained
+4 ublockith + 2 vistrutith and dropped 2 net-negative tight parameters, sign-11 gained
+5 Flextree, and sign-33's previously missed vdoo_128/512 were added; optimized side
+490 -> **503, aligned with performance coverage candidate by candidate**.)
 See the [memory collection guide](../../docs/en/memory-collection.md) for basis and commands.
 
 ### 9.1 Probe port
@@ -307,9 +311,9 @@ subsection per target, so publishing one target leaves the other's figures intac
 
 ### 9.4 Results and non-comparability
 
-All 490 complete pairs match **per case** on public output checksums and observed output sizes.
-Heap workspace: 36 reduced / 454 unchanged / 0 increased. Stack watermark: 243 / 182 / 65.
-RSS: 193 reduced / 19 unchanged / 278 increased - the optimized modules' unrolled kernels and
+All 503 complete pairs match **per case** on public output checksums and observed output sizes.
+Heap workspace: 36 reduced / 467 unchanged / 0 increased. Stack watermark: 253 / 180 / 70.
+RSS: 195 reduced / 20 unchanged / 288 increased - the optimized modules' unrolled kernels and
 constant tables add code/constant residency. Recorded as measured, without cherry-picking
 favourable metrics.
 
