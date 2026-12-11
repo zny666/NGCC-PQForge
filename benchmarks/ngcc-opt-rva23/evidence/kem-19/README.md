@@ -20,14 +20,14 @@
 
 | 参数 | 接入源码 |
 | --- | --- |
-| Lore-SHAKE-L1 | [auxfunc_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L1_rvv.c)<br>[drng_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L1_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
-| Lore-SHAKE-L2 | [auxfunc_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L2_rvv.c)<br>[drng_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L2_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
-| Lore-SHAKE-L3 | [auxfunc_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L3_rvv.c)<br>[drng_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L3_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
-| Lore-SHAKE-L4 | [auxfunc_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L4_rvv.c)<br>[drng_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L4_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
-| Lore-SM3-L1 | [auxfunc_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L1_rvv.c)<br>[drng_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L1_rvv.c) |
-| Lore-SM3-L2 | [auxfunc_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L2_rvv.c)<br>[drng_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L2_rvv.c) |
-| Lore-SM3-L3 | [auxfunc_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L3_rvv.c)<br>[drng_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L3_rvv.c) |
-| Lore-SM3-L4 | [auxfunc_Lore-SM3-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L4_rvv.c)<br>[drng_Lore-SM3-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L4_rvv.c) |
+| Lore-SHAKE-L1 | [auxfunc_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L1_rvv.c)<br>[drng_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L1_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L2 | [auxfunc_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L2_rvv.c)<br>[drng_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L2_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L3 | [auxfunc_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L3_rvv.c)<br>[drng_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L3_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L4 | [auxfunc_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L4_rvv.c)<br>[drng_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L4_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SM3-L1 | [auxfunc_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L1_rvv.c)<br>[drng_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L1_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
+| Lore-SM3-L2 | [auxfunc_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L2_rvv.c)<br>[drng_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L2_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
+| Lore-SM3-L3 | [auxfunc_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L3_rvv.c)<br>[drng_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L3_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
+| Lore-SM3-L4 | [auxfunc_Lore-SM3-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L4_rvv.c)<br>[drng_Lore-SM3-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L4_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
 
 ## 第二轮：Lore-SHAKE 的 Keccak-f1600 常量下标展开
 
@@ -43,6 +43,20 @@
 
 **注意**：hash-15 的 `pqf_f1600` 不能复用——Litchi/Laurus 的置换是自定义的 Keccak 变体（先 iota、chi 用代数范式、theta 带 `theta[5][5]` 旋转表），与标准 Keccak-f1600 不同，差分直接不一致。`_shared/keccak/perm4.S` 是标准 Keccak 但为 4 路并行，已实测 0.80–0.90×（K3 向量吞吐 1 op/cycle 抵不过标量 3.75 IPC），故此处走常量下标标量路线。
 
+## 第三轮：Toom-Cook 基例 karatsuba_simple 向量化
+
+接完 SM3 与 Keccak 后，perf 显示 Lore-SHAKE-L3 的 **79.65% 落在 `karatsuba_simple`**——Toom-Cook 4 路的基例乘法。它是 9 个 int16 乘累加，内层 j 循环覆盖 `KARATSUBA_N/4 = LORE_N/16 = 32` 个连续元素，恰好是 VLEN=256 下一个 e16m2 组。
+
+`OVERFLOWING_MUL(X,Y)` 就是 `(int16_t)((int32_t)X*Y)`，即回绕 16 位乘法，`vmul.vx` 逐位一致；累加器的加法同样是 int16 回绕。[gen_toomcook.py](../../../../vendor/ngcc-opt-rva23/kem-19/gen_toomcook.py) 生成 [toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)，**只替换这一个内层循环**：a 侧的和（acc1+acc2、acc1+acc3 等）在 j 上不变，提到循环外；b 侧四个分段与五个派生和用向量加载/相加；9 个乘累加各是一次 load + vmul.vx + vadd + store。
+
+其余部分——评估点、7 次子乘法、含 int64 移位的插值、`poly_mul_acc` 的归约——逐字保留参考。`toomcook.c` 在 8 个参数间逐字节相同，一份胶水覆盖全部。
+
+相对上一轮采用实现的增量：SHAKE-L2 3.38×、L3 3.55×、L4 3.37×，SM3-L2 2.71×、L3 2.96×、L4 2.73×；两个 L1 基本不变（0.99×，其流程由 Keccak/SM3 主导，karatsuba 占比小）。端到端 6/8 参数达标（target），SHAKE-L1 为 pass，SM3-L1 如实记为 below_target。
+
+### 已定位但尚未移植的剩余点
+
+L3 新画像：`karatsuba_simple` 26.1%（其余为四个修正循环与 memset）、`basemul4` 22.8%、Keccak 9.4% + squeeze 7.0%、`ntt` 6.5%。Lore 的 `montgomery_reduce` 是 q=257 / QINV=-255，可用与 kem-11 相同的 9 指令高低半积形式；`barrett_reduce` 是两次 `(t&0xFF)-(t>>8)` 折叠，6 条 e16 指令。`basemul4` 每次只处理 4 个系数，需跨实例向量化（调用方 `poly_mul_ntt` 的实例在内存中连续，步长 4），并用 int32 累加保留参考的 `c[7]` 语义。
+
 ## 性能数据
 
 [最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms。
@@ -52,15 +66,14 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| Lore-SHAKE-L1 | 2.86× | 90 |
-| Lore-SHAKE-L2 | 1.48× | 90 |
-| Lore-SHAKE-L3 | 1.46× | 90 |
-| Lore-SHAKE-L4 | 1.29× | 90 |
-| Lore-SM3-L1 | 2.03× | 90 |
-| Lore-SM3-L2 | 1.44× | 90 |
-| Lore-SM3-L3 | 1.35× | 90 |
-| Lore-SM3-L4 | 1.37× | 90 |
-
+| Lore-SHAKE-L1 | 2.85× | 90 |
+| Lore-SHAKE-L2 | 5.00× | 90 |
+| Lore-SHAKE-L3 | 5.18× | 90 |
+| Lore-SHAKE-L4 | 4.34× | 90 |
+| Lore-SM3-L1 | 2.02× | 90 |
+| Lore-SM3-L2 | 3.90× | 90 |
+| Lore-SM3-L3 | 3.99× | 90 |
+| Lore-SM3-L4 | 3.75× | 90 |
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。

@@ -8,25 +8,24 @@ The adopted parameter coverage and source recipes are defined by [implementation
 
 | Parameter | Source recipe |
 | --- | --- |
-| Lore-SHAKE-L1 | [auxfunc_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L1_rvv.c)<br>[drng_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L1_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
-| Lore-SHAKE-L2 | [auxfunc_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L2_rvv.c)<br>[drng_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L2_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
-| Lore-SHAKE-L3 | [auxfunc_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L3_rvv.c)<br>[drng_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L3_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
-| Lore-SHAKE-L4 | [auxfunc_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L4_rvv.c)<br>[drng_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L4_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c) + [keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
-| Lore-SM3-L1 | [auxfunc_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L1_rvv.c)<br>[drng_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L1_rvv.c) |
-| Lore-SM3-L2 | [auxfunc_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L2_rvv.c)<br>[drng_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L2_rvv.c) |
-| Lore-SM3-L3 | [auxfunc_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L3_rvv.c)<br>[drng_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L3_rvv.c) |
-| Lore-SM3-L4 | [auxfunc_Lore-SM3-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L4_rvv.c)<br>[drng_Lore-SM3-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L4_rvv.c) |
+| Lore-SHAKE-L1 | [auxfunc_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L1_rvv.c)<br>[drng_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L1_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L2 | [auxfunc_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L2_rvv.c)<br>[drng_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L2_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L3 | [auxfunc_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L3_rvv.c)<br>[drng_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L3_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L4 | [auxfunc_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L4_rvv.c)<br>[drng_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L4_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SM3-L1 | [auxfunc_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L1_rvv.c)<br>[drng_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L1_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
+| Lore-SM3-L2 | [auxfunc_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L2_rvv.c)<br>[drng_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L2_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
+| Lore-SM3-L3 | [auxfunc_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L3_rvv.c)<br>[drng_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L3_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
+| Lore-SM3-L4 | [auxfunc_Lore-SM3-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L4_rvv.c)<br>[drng_Lore-SM3-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L4_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
-| Lore-SHAKE-L1 | 2.86× | 90 |
-| Lore-SHAKE-L2 | 1.48× | 90 |
-| Lore-SHAKE-L3 | 1.46× | 90 |
-| Lore-SHAKE-L4 | 1.29× | 90 |
-| Lore-SM3-L1 | 2.03× | 90 |
-| Lore-SM3-L2 | 1.44× | 90 |
-| Lore-SM3-L3 | 1.35× | 90 |
-| Lore-SM3-L4 | 1.37× | 90 |
-
+| Lore-SHAKE-L1 | 2.85x | 90 |
+| Lore-SHAKE-L2 | 5.00x | 90 |
+| Lore-SHAKE-L3 | 5.18x | 90 |
+| Lore-SHAKE-L4 | 4.34x | 90 |
+| Lore-SM3-L1 | 2.02x | 90 |
+| Lore-SM3-L2 | 3.90x | 90 |
+| Lore-SM3-L3 | 3.99x | 90 |
+| Lore-SM3-L4 | 3.75x | 90 |
 Source-specific optimization notes are available in the paired Chinese document. The published tables retain the adopted implementation's measurements; raw samples and machine-readable build/run records remain in the external evidence cache.
 
 ## Second round: constant-index unrolled Keccak-f1600 for Lore-SHAKE
@@ -69,3 +68,43 @@ Keccak variant (iota first, chi in algebraic normal form, theta with a
 fails immediately. `_shared/keccak/perm4.S` is standard Keccak but 4-way
 parallel, already measured at 0.80-0.90x (K3's 1 op/cycle vector throughput
 cannot beat ~3.75 IPC scalar), so the constant-index scalar route is used here.
+
+## Third round: vectorising the Toom-Cook base case karatsuba_simple
+
+After SM3 and Keccak were wired, perf put **79.65% of Lore-SHAKE-L3 in
+`karatsuba_simple`**, the base-case multiplication of the 4-way Toom-Cook. It is
+nine int16 multiply-accumulates whose inner j loop spans
+`KARATSUBA_N/4 = LORE_N/16 = 32` contiguous elements - exactly one e16m2 group
+at VLEN=256.
+
+`OVERFLOWING_MUL(X,Y)` is `(int16_t)((int32_t)X*Y)`, a wrapping 16-bit multiply,
+so `vmul.vx` reproduces it bit for bit, and the accumulator additions wrap at
+int16 too. [gen_toomcook.py](../../../../vendor/ngcc-opt-rva23/kem-19/gen_toomcook.py)
+generates [toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)
+and replaces **only that inner loop**: the a-side sums (acc1+acc2, acc1+acc3,
+...) are invariant in j and hoisted out; the four b segments and five derived
+sums are vector loads/adds; each of the nine multiply-accumulates is one
+load + vmul.vx + vadd + store.
+
+Everything else - the evaluation points, the seven sub-multiplications, the
+interpolation with its int64 shifts, and `poly_mul_acc`'s reduction - is the
+reference verbatim. `toomcook.c` is byte-identical across all eight parameters,
+so one glue file covers them.
+
+Increment over the previously adopted implementation: SHAKE-L2 3.38x, L3 3.55x,
+L4 3.37x; SM3-L2 2.71x, L3 2.96x, L4 2.73x. Both L1 parameters are essentially
+unchanged (0.99x) because their flow is dominated by Keccak/SM3 and karatsuba is
+a small share. End to end, 6/8 parameters reach target, SHAKE-L1 is pass, and
+SM3-L1 is honestly recorded as below_target. Full author KAT 8/8 pass; paired
+`--qualify` on cpu2, 90 samples per side.
+
+### Remaining points located but not yet ported
+
+The new L3 profile: `karatsuba_simple` 26.1% (the rest being its four correction
+loops and memsets), `basemul4` 22.8%, Keccak 9.4% plus squeeze 7.0%, `ntt` 6.5%.
+Lore's `montgomery_reduce` uses q=257 / QINV=-255 and can take the same
+nine-instruction high/low product form as kem-11; `barrett_reduce` is two
+`(t&0xFF)-(t>>8)` folds, six e16 instructions. `basemul4` handles only four
+coefficients per call, so it needs vectorising across instances (the caller
+`poly_mul_ntt` keeps them contiguous with stride 4) with int32 accumulation to
+preserve the reference's `c[7]` semantics.
