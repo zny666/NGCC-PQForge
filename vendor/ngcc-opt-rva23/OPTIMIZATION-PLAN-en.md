@@ -223,15 +223,24 @@ the glue is just copied per parameter name; no new code.
 
 ### Still needs new kernels
 
-sign-05's vistrutith_d3_512f/512s (2: GF(2^512) with modulus
-x^512+x^8+x^5+x^2+1, unlike ublockith's GF(2^256)). `gen_fields_vistrutith.py`
-replaces bf512_mul's 512 bit-serial iterations (each an 8-limb shift, conditional
-fold, mask and XOR - about 12800 instructions) with an 8x8 clmul schoolbook plus
-two word-wise folds (taps {0,2,5,8}; 2*8 < 512 so two folds necessarily clear the
-high part), one fold for bf512_mul_64, and the already-verified two-fold forms for
-bf64/bf8. auxfunc/drng are byte-identical to ublockith's and reused directly.
-Differential-verified on **150016 cases**; 512f measures **1.90x** (positive,
-`below_target`).
+sign-05's vistrutith_d3_512f/512s **were adopted this round**:
+`gen_fields_vistrutith.py` replaces bf512_mul's 512 bit-serial iterations (each an
+8-limb shift, conditional fold, mask and XOR - about 12800 instructions) with an
+8x8 clmul schoolbook plus two word-wise folds (modulus x^512+x^8+x^5+x^2+1, taps
+{0,2,5,8}; 2*8 < 512 so two folds necessarily clear), one fold for bf512_mul_64,
+and ublockith's already-verified two-fold forms for bf64/bf8. auxfunc/drng are
+byte-identical to ublockith's and reused directly. Differential-verified on
+**150016 cases**, full KAT 2/2, measured **512f 1.90x / 512s 1.69x** (both
+positive, honestly `below_target`). The gain is below ublockith's f variants
+because vistrutith spends more of its remaining time in convert_to_vole, Ballet
+and SM3; field multiplication is not the 59.5% share it was for ublockith.
+
+**All twelve measurable sign-05 parameters are now published** (6 sm4th +
+4 ublockith + 2 vistrutith; the two net-negative tight parameters are excluded).
+Of the remaining uncovered parameters, sign-19's 10 SHAKE variants, the 4
+restricted official SM3-384/512 names and the 4 Wide-v1 variants are all judged
+infeasible (above). Of sign-30 TRINE's 6, two are policy-deferred and the rest
+need a new GF(4093) matrix kernel with roughly 6 h of KAT cost; not started.
 
 hash-11 Garnet (8/8) and kem-12 CTL-257-512/769-1024 (3/3) were closed in later
 rounds; the entries here in an earlier revision are stale.

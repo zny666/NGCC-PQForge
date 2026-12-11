@@ -17,6 +17,7 @@ The documented KATs and performance measurements cover correctness and elapsed t
 | sm4th_em_d2_128f_tight | [fields_sm4th_em_d2_128f_tight.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128f_tight.c)<br>[sm4_core_sbox.c](../../../../vendor/ngcc-opt-rva23/sign-05/sm4_core_sbox.c) |
 | sm4th_em_d2_128s_loose | [fields_sm4th_em_d2_128s_loose.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128s_loose.c) |
 | ublockith_d3_256f<br>ublockith_d3_256s<br>ublockith_em_d3_256f<br>ublockith_em_d3_256s | [fields_clmul.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_clmul.c)<br>[glue/ublockith_auxfunc.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_auxfunc.c)<br>[glue/ublockith_drng.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_drng.c) |
+| vistrutith_d3_512f<br>vistrutith_d3_512s | [fields_vistrutith_d3_512f.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512f.c) · [fields_vistrutith_d3_512s.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512s.c)<br>[glue/ublockith_auxfunc.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_auxfunc.c) · [glue/ublockith_drng.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_drng.c) |
 
 End-to-end mean speedup against the same-platform reference baseline (ratio of the sums of operation means; per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)):
 
@@ -32,6 +33,8 @@ End-to-end mean speedup against the same-platform reference baseline (ratio of t
 | sm4th_d3_128s_loose | 2.19x | 15 |
 | sm4th_d3_128s_tight | 1.00x | 15 |
 | sm4th_em_d2_128s_loose | 2.21x | 15 |
+| vistrutith_d3_512f | 1.90x | 3 |
+| vistrutith_d3_512s | 1.69x | 3 |
 
 ### Baseline correction and exclusions
 
@@ -117,11 +120,56 @@ the earlier 0.80-0.90x for `_shared/keccak/perm4.S`. **On this core the gain com
 from fewer instructions per element (bit-serial -> clmul), not from lane
 parallelism alone.**
 
+## Third round: two vistrutith parameters adopted (GF(2^512) carry-less multiply)
+
+vistrutith's `bf512_mul` is **bit-serial over 512 iterations**, each an 8-limb
+shift, a conditional modulus fold on the top bit, an 8-limb mask and an 8-limb
+XOR - about 12800 instructions per multiply. `bf512_mul_64`, `bf64_mul` and
+`bf8_mul` are the same over 64/64/8 iterations.
+
+[gen_fields_vistrutith.py](../../../../vendor/ngcc-opt-rva23/sign-05/gen_fields_vistrutith.py)
+emits [fields_vistrutith_d3_512f.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512f.c)
+and [fields_vistrutith_d3_512s.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512s.c):
+
+- `bf512_mul`: 8x8 limb `clmul`+`clmulh` schoolbook (128 instructions) plus **two
+  word-wise folds**. Modulus x^512+x^8+x^5+x^2+1, taps {0,2,5,8}; H has degree
+  <= 510 so H*m reaches 518, and the second fold's high part has <= 7 bits with
+  7+8 < 512, so it necessarily clears.
+- `bf512_mul_64`: product degree <= 574, H degree <= 62 and H*m <= 70, so **one
+  fold** suffices.
+- `bf64_mul`/`bf8_mul`: reuse ublockith's already-verified two-fold forms (top 4
+  and top 3 bits).
+- `bf512_mul_bit` and the `bf512_sq_bit*` XOR networks are already optimal and are
+  retained verbatim.
+
+The two parameters' reference fields.c differ **only in the comment naming the
+parameter**, so the generator emits one file each preserving its own comment.
+`auxfunc.c`/`drng.c` are **byte-identical to ublockith's** and reuse
+[glue/ublockith_auxfunc.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_auxfunc.c)
+and [glue/ublockith_drng.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_drng.c)
+(hardware SM3).
+
+Differential-verified on **150016 cases** (30000 random tuples x 5 functions, plus
+all-zero/all-one/single-bit/top-bit edges x 64 multipliers). Full KAT 2/2.
+`--qualify --samples 3 --batches 1 --workers 1 --cpu 2`:
+
+| Parameter | End-to-end | Status |
+| --- | ---: | --- |
+| vistrutith_d3_512f | 1.90x | below_target |
+| vistrutith_d3_512s | 1.69x | below_target |
+
+The gain is lower than ublockith's f variants (3.31x/2.99x) because vistrutith
+spends more of its remaining time in `convert_to_vole`, Ballet and SM3; field
+multiplication is not the 59.5% share it was for ublockith. Both are positive and
+recorded honestly as `below_target`. The 512s reference flow is 389.7 s, hence the
+3x1 threshold rather than 30x3.
+
 ### Not yet ported
 
 `convert_to_vole` 15.7%, the remaining 12.3% of `bf256_mul` (reduction and call
 overhead), Ballet 56% (judged not worthwhile above), `pqf_sm3_hw_compress` 5.6%.
-The two vistrutith parameters use GF(2^512) (modulus x^512+x^8+x^5+x^2+1) and
-GF(2^8) with a different fields.c, so they need their own kernel; the 512s
-reference flow is about 584 s, making measurement expensive.
+**The two vistrutith parameters were adopted in the third round** (above); the
+earlier note that they "need their own kernel, 512s reference flow about 584 s" is
+superseded - the measured reference flows are 48.9 s (512f) and 389.7 s (512s),
+so the 3x1 qualification threshold suffices.
 

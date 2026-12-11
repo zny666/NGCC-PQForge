@@ -8,7 +8,7 @@
 
 - Chinith（SM4th/EM）为基于 SM4 的 MPC 签名。perf + 反汇编核实真热点：**bf8_inv_sm4（GF(2^8) 求逆 in^254，11 次比特串行 mul/square）占 ~79%**，经 sm4_norm_inv_from_norm_prover 在签名/验签重建逆值时调用；标准 SM4 轮（zvksed 可覆盖）仅 <2%。
 - **GF8 逆 LUT + RVV 寄存器查表**（`asm/sbox.S` pqf_bf8_inv1，`fields_*.c`）：用参考实现预计算 256 项 GF8 逆 LUT，以 RVV vrgather 查表替换比特串行求逆。表/索引/目的统一 e8 m8 且互不重叠、避开 v0。
-- 覆盖 8 个 bf8_inv_sm4 参数（sm4th_d3_128* + sm4th_em_d2_128*）；vistrutith 用不同模数 bf8_inv、ublockith 无 bf8_inv，不适用。
+- 覆盖 8 个 bf8_inv_sm4 参数（sm4th_d3_128* + sm4th_em_d2_128*）；vistrutith 用不同模数 bf8_inv、ublockith 无 bf8_inv，该路径不适用（vistrutith 另由第三轮的 GF(2^512) clmul 覆盖）。
 - **SM4 S-box 整体查表（`asm/sbox.S` pqf_sm4_sbox4 + `sm4_core_sbox.c`）**：loose 变体的主要热点位于 **SM4_T_non_lin_sub 的代数 S-box**（sm4_compute_sbox = affine(bf8_inv_sm4(affine(x)))，pqf_bf8_inv1 58.9% + sm4_affine_byte 30%）。预计算标准 256 字节 SM4 S-box 表，把 SM4_T_non_lin_sub 的 4 个字节 S-box 用**单次 vrgather**（一次加载表、gather 4 字节）替换 affine+inv+affine（每字节 ~48 op → ~4 op）。相对已核验参考基线，**loose 变体 d3 从 2.13× 提高至 3.26×，em 从 2.20× 提高至 12.26×**。tight 变体的参考实现本身已走查表路径，S-box 替换无收益（见下"基线口径更正"）。
 - SM4 S-box 整体查表的完整流程测量覆盖 128f 的 4 个参数；128s 保留 bf8_inv LUT 的已采用结果，基线单样本约 144 s。
 - 完整 KAT 通过（128f 4 参数）。
@@ -48,7 +48,29 @@
 
 ### 尚未移植
 
-`convert_to_vole` 15.7%、`bf256_mul` 剩余 12.3%（约减与调用开销）、Ballet 56%（见上，判定不划算）、`pqf_sm3_hw_compress` 5.6%。vistrutith 两个参数用 GF(2^512)（模数 x^512+x^8+x^5+x^2+1）与 GF(2^8)，fields.c 与 ublockith 不同，需另写；其 512s 参考单流程约 584 s，测量成本高。
+`convert_to_vole` 15.7%、`bf256_mul` 剩余 12.3%（约减与调用开销）、Ballet 56%（见上，判定不划算）、`pqf_sm3_hw_compress` 5.6%。**vistrutith 两个参数已在第三轮接入**（见上），旧记录「需另写、512s 参考单流程约 584 s」已过期：实测参考流程 512f 48.9 s、512s 389.7 s，用 3×1 门槛即可确认。
+
+## 第三轮：vistrutith 两个参数接入（GF(2^512) 无进位乘法）
+
+vistrutith 的 `bf512_mul` 是 **512 轮比特串行**，每轮做 8 字移位、按最高位条件折叠模数、8 字掩码与 8 字异或——约 12800 条指令一次乘法；`bf512_mul_64`/`bf64_mul`/`bf8_mul` 同构（64/64/8 轮）。
+
+[gen_fields_vistrutith.py](../../../../vendor/ngcc-opt-rva23/sign-05/gen_fields_vistrutith.py) 生成 [fields_vistrutith_d3_512f.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512f.c) 与 [fields_vistrutith_d3_512s.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512s.c)：
+
+- `bf512_mul`：8×8 limb `clmul`+`clmulh` 教科书乘（128 条指令）+ **两次字级折叠**。模数 x^512+x^8+x^5+x^2+1，抽头 {0,2,5,8}；H 次数 ≤510 故 H·m 达 518，第二次折叠的高位 ≤7 比特且 7+8<512，必然清零。
+- `bf512_mul_64`：积次数 ≤574，H 次数 ≤62、H·m ≤70，**一次折叠**即可。
+- `bf64_mul`/`bf8_mul`：复用 ublockith 已验证的两折叠式（顶 4 / 顶 3 比特）。
+- `bf512_mul_bit` 与 `bf512_sq_bit*` 的异或网络本已最优，逐字保留。
+
+两参数的参考 fields.c **仅注释里的参数名不同**，生成器各出一份保留各自注释。`auxfunc.c`/`drng.c` 与 ublockith **逐字节相同**，直接复用 [glue/ublockith_auxfunc.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_auxfunc.c) 与 [glue/ublockith_drng.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_drng.c)（硬件 SM3）。
+
+差分验证 **150016 例全匹配**（30000 组随机 × 5 个函数 + 全零/全一/单比特/最高位边界 × 64 个乘数）。完整 KAT 2/2 通过。`--qualify --samples 3 --batches 1 --workers 1 --cpu 2`：
+
+| 参数 | 端到端 | 状态 |
+| --- | ---: | --- |
+| vistrutith_d3_512f | 1.90× | below_target |
+| vistrutith_d3_512s | 1.69× | below_target |
+
+收益低于 ublockith 的 f 变体（3.31×/2.99×），因为 vistrutith 的剩余耗时更多分布在 `convert_to_vole`、Ballet 与 SM3 上，域乘法占比没到 ublockith 的 59.5%。两者均为正增量，如实记为 `below_target`。512s 参考单流程 389.7 s，故用 3×1 门槛而非 30×3。
 
 ## 参数与接入源码
 
@@ -63,6 +85,7 @@
 | sm4th_em_d2_128f_tight | [fields_sm4th_em_d2_128f_tight.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128f_tight.c)<br>[sm4_core_sbox.c](../../../../vendor/ngcc-opt-rva23/sign-05/sm4_core_sbox.c) |
 | sm4th_em_d2_128s_loose | [fields_sm4th_em_d2_128s_loose.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128s_loose.c) |
 | ublockith_d3_256f<br>ublockith_d3_256s<br>ublockith_em_d3_256f<br>ublockith_em_d3_256s | [fields_clmul.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_clmul.c)<br>[glue/ublockith_auxfunc.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_auxfunc.c)<br>[glue/ublockith_drng.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_drng.c) |
+| vistrutith_d3_512f<br>vistrutith_d3_512s | [fields_vistrutith_d3_512f.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512f.c) · [fields_vistrutith_d3_512s.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512s.c)<br>[glue/ublockith_auxfunc.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_auxfunc.c) · [glue/ublockith_drng.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_drng.c) |
 
 ## 性能数据
 
@@ -83,6 +106,8 @@
 | sm4th_d3_128s_loose | 2.19× | 15 |
 | sm4th_d3_128s_tight | 1.00× | 15 |
 | sm4th_em_d2_128s_loose | 2.21× | 15 |
+| vistrutith_d3_512f | 1.90× | 3 |
+| vistrutith_d3_512s | 1.69× | 3 |
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
 

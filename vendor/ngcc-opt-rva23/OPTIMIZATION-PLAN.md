@@ -206,11 +206,16 @@ kem-38 旧证据页称"256/512 基线单样本 ~170 s"，实测参考表 UVW-KEM
 
 ### 仍需新内核
 
-sign-05 的 vistrutith_d3_512f/512s（2：GF(2^512) 模数 x^512+x^8+x^5+x^2+1，与 ublockith 的 GF(2^256) 不同）。
-本轮已写 `gen_fields_vistrutith.py`：bf512_mul 的 512 轮比特串行（每轮 8 字移位+条件折叠+AND+XOR，约 12800 op）
-换成 8×8 clmul 教科书乘 + 两次字级折叠（抽头 {0,2,5,8}，2×8<512 故两次必清零），bf512_mul_64 一次折叠，
+sign-05 的 vistrutith_d3_512f/512s **本轮已接入**：`gen_fields_vistrutith.py` 把 bf512_mul 的 512 轮比特串行
+（每轮 8 字移位+条件折叠+AND+XOR，约 12800 op）换成 8×8 clmul 教科书乘 + 两次字级折叠
+（模数 x^512+x^8+x^5+x^2+1，抽头 {0,2,5,8}，2×8<512 故两次必清零），bf512_mul_64 一次折叠，
 bf64/bf8 复用 ublockith 已验证的两折叠式；auxfunc/drng 与 ublockith 逐字节相同直接复用。
-差分 **150016 例全匹配**，512f 实测 **1.90×**（正增量，`below_target`）。
+差分 **150016 例全匹配**，完整 KAT 2/2，实测 **512f 1.90× / 512s 1.69×**（均正增量，如实 `below_target`）。
+收益低于 ublockith 的 f 变体，因为 vistrutith 剩余耗时更多在 convert_to_vole/Ballet/SM3，域乘法占比不及 ublockith 的 59.5%。
+
+**至此 sign-05 全部 12 个可测参数均已发布**（6 sm4th + 4 ublockith + 2 vistrutith；另 2 个 tight 净负已排除）。
+剩余未覆盖参数中，sign-19 SHAKE ×10 与官方受限 SM3-384/512 ×4、Wide-v1 ×4 均已判定不可行（见上），
+sign-30 TRINE ×6 中 2 个策略暂排、其余需 GF(4093) 矩阵新内核且 KAT 成本约 6 h，尚未动手。
 hash-11 Garnet（8/8）与 kem-12 CTL-257-512/769-1024（3/3）已在后续轮次补齐，旧版本此处的条目已过期。
 
 ### 已实测排除

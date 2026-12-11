@@ -4,7 +4,7 @@
 
 [Complete CSV](comparison.csv) · [Three-platform Overview](../overview-en.md) · [Candidate index](../../vendor/CANDIDATES-en.md)
 
-The adopted implementations cover 104 candidates, 501 parameters, and 1988 operation rows.
+The adopted implementations cover 104 candidates, 503 parameters, and 1996 operation rows.
 The CSV is the complete adopted performance table, retaining operation and end-to-end means, medians, P95,
 standard deviations, ranges, and sample counts. When multiple adopted measurements exist for the same
 candidate, parameter, and API, the complete group with the lower valid end-to-end mean is selected together
