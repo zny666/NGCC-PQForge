@@ -15,8 +15,13 @@
   ],
   "default": {
     "replace": {
-      "/auxfunc.c": "auxfunc_rvv.c",
-      "/drng.c": "drng_rvv.c"
-    }
+      "/auxfunc.c": "xof_rvv.c",
+      "/drng.c": "drng_rvv.c",
+      "/ntt.c": "ntt_rvv.c",
+      "/poly.c": "poly_inline.c"
+    },
+    "include_dirs": [
+      "."
+    ]
   }
 }
