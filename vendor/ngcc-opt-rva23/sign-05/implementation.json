@@ -9,13 +9,20 @@
     "sm4th_em_d2_128f_loose",
     "sm4th_em_d2_128f_tight",
     "sm4th_em_d2_128s_loose",
-    "sm4th_em_d2_128s_tight"
+    "sm4th_em_d2_128s_tight",
+    "ublockith_d3_256f",
+    "ublockith_d3_256s",
+    "ublockith_em_d3_256f",
+    "ublockith_em_d3_256s"
   ],
   "assembly": [
-    "asm/sbox.S"
+    "asm/sbox.S",
+    "asm/sm3.S"
   ],
   "required_features": [
-    "v"
+    "v",
+    "zbc",
+    "zvksh"
   ],
   "default": {
     "replace": {}
@@ -64,6 +71,46 @@
       "replace": {
         "/fields.c": "fields_sm4th_em_d2_128s_tight.c"
       }
+    },
+    "ublockith_d3_256f": {
+      "replace": {
+        "ublockith_d3_256f/fields.c": "fields_clmul.c",
+        "ublockith_d3_256f/auxfunc.c": "glue/ublockith_auxfunc.c",
+        "ublockith_d3_256f/drng.c": "glue/ublockith_drng.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "ublockith_d3_256s": {
+      "replace": {
+        "ublockith_d3_256s/fields.c": "fields_clmul.c",
+        "ublockith_d3_256s/auxfunc.c": "glue/ublockith_auxfunc.c",
+        "ublockith_d3_256s/drng.c": "glue/ublockith_drng.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "ublockith_em_d3_256f": {
+      "replace": {
+        "ublockith_em_d3_256f/fields.c": "fields_clmul.c",
+        "ublockith_em_d3_256f/auxfunc.c": "glue/ublockith_auxfunc.c",
+        "ublockith_em_d3_256f/drng.c": "glue/ublockith_drng.c"
+      },
+      "include_dirs": [
+        "."
+      ]
+    },
+    "ublockith_em_d3_256s": {
+      "replace": {
+        "ublockith_em_d3_256s/fields.c": "fields_clmul.c",
+        "ublockith_em_d3_256s/auxfunc.c": "glue/ublockith_auxfunc.c",
+        "ublockith_em_d3_256s/drng.c": "glue/ublockith_drng.c"
+      },
+      "include_dirs": [
+        "."
+      ]
     }
   }
 }

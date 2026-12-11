@@ -23,7 +23,7 @@ SOURCE = ROOT / "vendor/ngcc"
 OPT = ROOT / "vendor/ngcc-opt-rva23"
 BACKEND = "RVA23_Assembly"
 # Extensions the overlay kernels may rely on beyond the vendor compiler default.
-MARCH_ADDITIONS = ("zvbc", "zvkb", "zvkg", "zvkned", "zvknha", "zvknhb")
+MARCH_ADDITIONS = ("zbc", "zvbc", "zvkb", "zvkg", "zvkned", "zvknha", "zvknhb")
 
 
 # Profile/hint extensions the vendor compiler default may carry that Linux does
