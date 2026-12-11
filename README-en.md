@@ -27,7 +27,7 @@ The repository provides measured RVA23 memory and sizes for reference and optimi
 The **[combined table](benchmarks/ngcc-opt-rva23/memory/comparison.csv)** covers 589 reference configurations,
 with both sides' workspace heap, live heap, stack watermark, RSS, differences, cases, statuses,
 declared sizes and observed length ranges in each row.
-Current coverage: 1070/1079 complete implementation configurations, 490 complete pairs, 0 timeouts.
+Current coverage: 1083/1092 complete implementation configurations, 503 complete pairs, 0 timeouts.
 Child processes are pinned one per core; each configuration uses three cases, except a few very slow reference-only configurations which record one; see the [memory collection guide](docs/en/memory-collection.md).
 AArch64 and RVA23 figures come from different operating-system allocators; absolute byte counts are not comparable across targets.
 
