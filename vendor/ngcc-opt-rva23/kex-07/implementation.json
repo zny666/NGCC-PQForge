@@ -20,61 +20,72 @@
     "zvksh"
   ],
   "default": {
-    "replace": {}
+    "replace": {
+      "/poly.c": "poly_rvv.c"
+    }
   },
   "overrides": {
     "NEV_AKE_1024_1409": {
       "replace": {
         "/auxfunc.c": "auxfunc_NEV_AKE_1024_1409_rvv.c",
-        "/drng.c": "drng_NEV_AKE_1024_1409_rvv.c"
+        "/drng.c": "drng_NEV_AKE_1024_1409_rvv.c",
+        "/poly.c": "poly_rvv.c"
       }
     },
     "NEV_AKE_1024_769": {
       "replace": {
         "/auxfunc.c": "auxfunc_NEV_AKE_1024_769_rvv.c",
-        "/drng.c": "drng_NEV_AKE_1024_769_rvv.c"
+        "/drng.c": "drng_NEV_AKE_1024_769_rvv.c",
+        "/poly.c": "poly_rvv.c"
       }
     },
     "NEV_AKE_1024_769_C": {
       "replace": {
         "/auxfunc.c": "auxfunc_NEV_AKE_1024_769_C_rvv.c",
-        "/drng.c": "drng_NEV_AKE_1024_769_C_rvv.c"
+        "/drng.c": "drng_NEV_AKE_1024_769_C_rvv.c",
+        "/poly.c": "poly_rvv.c"
       }
     },
     "NEV_AKE_2048_1409": {
       "replace": {
         "/auxfunc.c": "auxfunc_NEV_AKE_2048_1409_rvv.c",
-        "/drng.c": "drng_NEV_AKE_2048_1409_rvv.c"
+        "/drng.c": "drng_NEV_AKE_2048_1409_rvv.c",
+        "/poly.c": "poly_rvv.c"
       }
     },
     "NEV_AKE_2048_769": {
       "replace": {
         "/auxfunc.c": "auxfunc_NEV_AKE_2048_769_rvv.c",
-        "/drng.c": "drng_NEV_AKE_2048_769_rvv.c"
+        "/drng.c": "drng_NEV_AKE_2048_769_rvv.c",
+        "/poly.c": "poly_rvv.c"
       }
     },
     "NEV_AKE_2048_769_C": {
       "replace": {
         "/auxfunc.c": "auxfunc_NEV_AKE_2048_769_C_rvv.c",
-        "/drng.c": "drng_NEV_AKE_2048_769_C_rvv.c"
+        "/drng.c": "drng_NEV_AKE_2048_769_C_rvv.c",
+        "/poly.c": "poly_rvv.c"
       }
     },
     "NEV_AKE_512_1409": {
       "replace": {
         "/auxfunc.c": "auxfunc_NEV_AKE_512_1409_rvv.c",
-        "/drng.c": "drng_NEV_AKE_512_1409_rvv.c"
+        "/drng.c": "drng_NEV_AKE_512_1409_rvv.c",
+        "/poly.c": "poly_rvv.c"
       }
     },
     "NEV_AKE_512_769": {
       "replace": {
         "/auxfunc.c": "auxfunc_NEV_AKE_512_769_rvv.c",
-        "/drng.c": "drng_NEV_AKE_512_769_rvv.c"
+        "/drng.c": "drng_NEV_AKE_512_769_rvv.c",
+        "/poly.c": "poly_rvv.c"
       }
     },
     "NEV_AKE_512_769_C": {
       "replace": {
         "/auxfunc.c": "auxfunc_NEV_AKE_512_769_C_rvv.c",
-        "/drng.c": "drng_NEV_AKE_512_769_C_rvv.c"
+        "/drng.c": "drng_NEV_AKE_512_769_C_rvv.c",
+        "/poly.c": "poly_rvv.c"
       }
     }
   }
