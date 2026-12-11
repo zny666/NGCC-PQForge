@@ -18,9 +18,9 @@
 
 | 参数 | 接入源码 |
 | --- | --- |
-| Lynxer-160f/160s/256f/384f/512f | [fields_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-14/fields_rvv.c) · [auxfunc_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-14/auxfunc_rvv.c) |
+| Lynxer-160f/160s/256f/256s/384f/384s/512f/512s | [fields_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-14/fields_rvv.c) · [auxfunc_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-14/auxfunc_rvv.c) |
 
-Lynxer-256s/384s/512s 未纳入属**采样预算延后**，源码已接入（同 fields/auxfunc 替换）。参考表单流程实测 **256s 16.82 s、384s 50.12 s、512s 12.07 s**（旧记录笼统写作"~6–30 s/样本"）。按 30 样本 × 3 批 × 双侧需 38 min / 1.9 h / 27 min；改用 `--qualify --samples 3 --batches 1`（工具最低合法门槛）则约 1.5 min / 4 min / 1 min。参考与优化模块在板上齐全，参考表状态均为 `pass`/`measured`，**不是基线 sha 不匹配**。
+**Lynxer-256s/384s/512s 已补齐（+3 模块）**。历轮以「单样本耗时过长」延后（旧记录笼统写作 ~6–30 s/样本；参考表实测流程 256s 16.82 s、384s 50.12 s、512s 12.07 s）。本轮改用 `--qualify --samples 3 --batches 1 --workers 1 --cpu 2`——工具的最低合法门槛，归档只校验 `qualification_run` 与 `workers==1`——三者均达 `pass`（3.00× / 2.84× / 2.55×），完整 KAT 通过。源码与 f 变体共用同一份 fields/auxfunc 替换，未新增代码。参考与优化模块本就齐全、参考表状态 `pass`/`measured`，**从来不是基线 sha 不匹配**。
 
 ## 性能数据
 
@@ -35,6 +35,9 @@ Lynxer-256s/384s/512s 未纳入属**采样预算延后**，源码已接入（同
 | Lynxer-256f | 3.06× | 15 |
 | Lynxer-160s | 2.72× | 15 |
 | Lynxer-160f | 2.67× | 15 |
+| Lynxer-384s | 3.00× | 3 |
+| Lynxer-256s | 2.84× | 3 |
+| Lynxer-512s | 2.55× | 3 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 

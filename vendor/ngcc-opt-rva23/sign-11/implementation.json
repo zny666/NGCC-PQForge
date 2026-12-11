@@ -4,7 +4,12 @@
   "parameters": [
     "Flextree-160f",
     "Flextree-160s",
-    "Flextree-256s"
+    "Flextree-256s",
+    "Flextree-256f",
+    "Flextree-384f",
+    "Flextree-384s",
+    "Flextree-512f",
+    "Flextree-512s"
   ],
   "assembly": [
     "asm/sm3.S"
@@ -33,6 +38,36 @@
       "replace": {
         "/auxfunc.c": "auxfunc_Flextree-256s_rvv.c",
         "/drng.c": "drng_Flextree-256s_rvv.c"
+      }
+    },
+    "Flextree-256f": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Flextree-256f_rvv.c",
+        "/drng.c": "drng_Flextree-256f_rvv.c"
+      }
+    },
+    "Flextree-384f": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Flextree-384f_rvv.c",
+        "/drng.c": "drng_Flextree-384f_rvv.c"
+      }
+    },
+    "Flextree-384s": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Flextree-384s_rvv.c",
+        "/drng.c": "drng_Flextree-384s_rvv.c"
+      }
+    },
+    "Flextree-512f": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Flextree-512f_rvv.c",
+        "/drng.c": "drng_Flextree-512f_rvv.c"
+      }
+    },
+    "Flextree-512s": {
+      "replace": {
+        "/auxfunc.c": "auxfunc_Flextree-512s_rvv.c",
+        "/drng.c": "drng_Flextree-512s_rvv.c"
       }
     }
   }
