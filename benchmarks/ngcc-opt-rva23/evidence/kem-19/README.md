@@ -20,13 +20,13 @@
 
 | 参数 | 接入源码 |
 | --- | --- |
-| Lore-SHAKE-L1 | [auxfunc_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L1_rvv.c)<br>[drng_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L1_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/poly_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
-| Lore-SHAKE-L2 | [auxfunc_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L2_rvv.c)<br>[drng_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L2_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
-| Lore-SHAKE-L3 | [auxfunc_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L3_rvv.c)<br>[drng_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L3_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L1 | [auxfunc_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L1_rvv.c)<br>[basemul_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/basemul_rvv.c)<br>[drng_Lore-SHAKE-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L1_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/poly_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L2 | [auxfunc_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L2_rvv.c)<br>[basemul_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/basemul_rvv.c)<br>[drng_Lore-SHAKE-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L2_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
+| Lore-SHAKE-L3 | [auxfunc_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L3_rvv.c)<br>[basemul_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/basemul_rvv.c)<br>[drng_Lore-SHAKE-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L3_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
 | Lore-SHAKE-L4 | [auxfunc_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SHAKE-L4_rvv.c)<br>[drng_Lore-SHAKE-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SHAKE-L4_rvv.c)<br>[fips202_lore_shake.c](../../../../vendor/ngcc-opt-rva23/kem-19/fips202_lore_shake.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c)<br>[keccak19.c](../../../../vendor/ngcc-opt-rva23/kem-19/keccak19.c) |
-| Lore-SM3-L1 | [auxfunc_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L1_rvv.c)<br>[drng_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L1_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/poly_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
-| Lore-SM3-L2 | [auxfunc_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L2_rvv.c)<br>[drng_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L2_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/poly_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
-| Lore-SM3-L3 | [auxfunc_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L3_rvv.c)<br>[drng_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L3_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/poly_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
+| Lore-SM3-L1 | [auxfunc_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L1_rvv.c)<br>[basemul_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/basemul_rvv.c)<br>[drng_Lore-SM3-L1_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L1_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/poly_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
+| Lore-SM3-L2 | [auxfunc_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L2_rvv.c)<br>[basemul_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/basemul_rvv.c)<br>[drng_Lore-SM3-L2_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L2_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/poly_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
+| Lore-SM3-L3 | [auxfunc_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L3_rvv.c)<br>[basemul_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/basemul_rvv.c)<br>[drng_Lore-SM3-L3_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L3_rvv.c)<br>[poly_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/poly_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
 | Lore-SM3-L4 | [auxfunc_Lore-SM3-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/auxfunc_Lore-SM3-L4_rvv.c)<br>[drng_Lore-SM3-L4_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/drng_Lore-SM3-L4_rvv.c)<br>[toomcook_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/toomcook_rvv.c) |
 
 ## 第二轮：Lore-SHAKE 的 Keccak-f1600 常量下标展开
@@ -67,6 +67,29 @@ L1 两个参数的新画像里 `poly_sparse_mul_modt` 居首（SHAKE-L1 32.5%、
 
 逐参数实测（90 样本/侧，官方 `--qualify`）：SHAKE-L1 **+8.1%**、SM3-L1 **+6.5%**、SM3-L2 +3.4%、SM3-L3 +1.0%，SHAKE-L2/L3/L4 中性（±0.2%），**SM3-L4 -2.3%**。故只在 SHAKE-L1、SM3-L1/L2/L3 四个参数接入，其余保留参考 `poly.c`——不按候选整体采用，避免把负收益计入。
 
+## 第五轮：basemul4 跨实例向量化
+
+第四轮后画像：`basemul4` 22.8%、`karatsuba_simple` 26.1%（其余为修正循环与 memset）、Keccak 9.4% + squeeze 7.0%、`ntt` 6.5%。
+
+`poly_mul_ntt` 调用 `basemul4` 共 128 次（64 轮 × 两半），**实例 m 的系数就在偏移 4*m 处**，四个系数平面按 8 字节跨步，因此实例可直接跨步加载向量化，无需转置。实例 m 的 zeta 是 `zetas[64+m/2]`、奇数 m 取负，先展开成 128 项表，每块连续加载。
+
+[basemul_rvv.c](../../../../vendor/ngcc-opt-rva23/kem-19/basemul_rvv.c)：Montgomery 用与多项式层相同的九指令高低半积对（q=257、QINV=-255），与参考的 int64 表达式及其 int32/int16 截断逐位一致。参考的 `c[7]` 用 int32 累加（任意输入下四个 fqmul 结果之和不保证落在 int16），故对角线用**扩宽加法 `vwadd.wv` 累加到 e32**，只在输出时窄化。
+
+LORE_N=512 的 L1/L2/L3（6 个参数）走 basemul4；**L4 是 N=768/basemul6，保留参考 `poly_mul_ntt`**。
+
+结果：SHAKE-L1 从 pass 升为 **target**，7/8 参数达标。
+
+| 参数 | 第四轮 | 第五轮 |
+| --- | ---: | ---: |
+| Lore-SHAKE-L1 | 3.09× | 3.65× |
+| Lore-SHAKE-L2 | 5.02× | 6.10× |
+| Lore-SHAKE-L3 | 5.16× | 6.38× |
+| Lore-SM3-L1 | 2.14× | 2.33× |
+| Lore-SM3-L2 | 3.98× | 4.56× |
+| Lore-SM3-L3 | 4.00× | 4.66× |
+
+L4 两个参数未接入本轮内核，数值变化在测量噪声内。
+
 ## 性能数据
 
 [最终 CSV](../../comparison.csv)保存当前采用实现的逐操作耗时及样本数。CSV 耗时单位为 µs，展示表为 ms。
@@ -76,13 +99,12 @@ L1 两个参数的新画像里 `poly_sparse_mul_modt` 居首（SHAKE-L1 32.5%、
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| Lore-SHAKE-L1 | 3.09× | 90 |
-| Lore-SHAKE-L2 | 5.02× | 90 |
-| Lore-SHAKE-L3 | 5.16× | 90 |
-| Lore-SHAKE-L4 | 4.34× | 90 |
-| Lore-SM3-L1 | 2.14× | 90 |
-| Lore-SM3-L2 | 3.98× | 90 |
-| Lore-SM3-L3 | 4.00× | 90 |
-| Lore-SM3-L4 | 3.72× | 90 |验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
-
+| Lore-SHAKE-L1 | 3.65× | 90 |
+| Lore-SHAKE-L2 | 6.10× | 90 |
+| Lore-SHAKE-L3 | 6.38× | 90 |
+| Lore-SHAKE-L4 | 4.35× | 90 |
+| Lore-SM3-L1 | 2.33× | 90 |
+| Lore-SM3-L2 | 4.56× | 90 |
+| Lore-SM3-L3 | 4.66× | 90 |
+| Lore-SM3-L4 | 3.67× | 90 |
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
