@@ -129,8 +129,8 @@
     "/tmp/k3-results/213/sign-33/performance.json": "eb3f210e63bd8a2c66d761a82d886c9d1b167090552a10df0d1560af7232cd8b"
   },
   "build_reports_sha256": {
-    "/tmp/k3-results/receipts/k3-board1-build.json": "922a62369bae2163b7a90b375ebb3471f2f83e483c8ccec3b01a57259c571ae0",
-    "/tmp/k3-results/receipts/k3-board2-build.json": "8a547b5ef2b065b99715237286bf266a85f927063089016d5f47f8ba7302453a",
+    "/tmp/k3-results/receipts/k3-board1-build.json": "916214527bf0a4ecb942a41be2aa6f6e694e4acc7c1fc24880f477b50a9a6142",
+    "/tmp/k3-results/receipts/k3-board2-build.json": "061565a54a3307d8993c581b58b100699ca65be583f58adf189130048b17a7bf",
     "/tmp/k3-results/receipts/k3-board1-modules.json": "1b7a04c42317b8b5817da59585c7dd42842b7ce646266b7c59e1ef5175d9c962",
     "/tmp/k3-results/receipts/k3-board2-modules.json": "713a2677519b1f5dbe6e1b57d2062f4161534897e6c886c80c43435f100c35cc"
   },
@@ -162,6 +162,7 @@
     "compiler": "gcc (Bianbu 15.2.0-16ubuntu1bb5) 15.2.0",
     "timer": "CLOCK_MONOTONIC_RAW",
     "timer_resolution_ns": 1,
-    "collection": "per-candidate performance.py baseline --samples auto --cpu 2, sharded across two idle K3 boards; samples 3..30 per parameter (15 s phase budget, minimum 3)"
+    "collection": "per-candidate performance.py baseline --samples auto --cpu 2, sharded across two idle K3 boards; samples 3..30 per parameter (15 s phase budget, minimum 3)",
+    "build_reports_sanitized": "Digests for the build receipts describe the published, identifier-sanitized copies; absolute board paths and hostnames were replaced with placeholders and generic board labels. Measurement data is unchanged."
   }
 }
