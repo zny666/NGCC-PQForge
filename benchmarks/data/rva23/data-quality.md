@@ -39,4 +39,4 @@
 - 部分参数的多次测量重复固定输入案例，不等同于独立随机输入。
 - 极短操作可能测得 0 ns，按实际记录保留并标记计时分辨率受限（K3 分辨率 1 ns，未观察到）。
 - 两板为同型号同配置，但非同一物理板；跨板候选间对比存在个体差异。算法内 scalar/优化对照的测量条件见对应 evidence。
-- 构建收据（输入哈希、编译命令、host）：`receipts/k3-p21{2,3}-build.json`、模块清单 `receipts/k3-p21{2,3}-modules.json`；逐候选采集目录哈希见 `merge-report.json` 的 `collection_origins_sha256`。完整过程日志留在工作区外缓存。
+- 构建收据（输入哈希、编译命令、host）：`receipts/k3-board-190{2,3}-build.json`、模块清单 `receipts/k3-board-190{2,3}-modules.json`；逐候选采集目录哈希见 `merge-report.json` 的 `collection_origins_sha256`。完整过程日志留在工作区外缓存。
