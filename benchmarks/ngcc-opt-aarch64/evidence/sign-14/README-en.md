@@ -19,7 +19,7 @@ Per-parameter end-to-end mean gain against the same platform's **unoptimized ref
 | Lynxer-512f | 5.76x | 9 |
 | Lynxer-512s | 1.33x | 9 |
 
-All eight parameters meet **>=1.5x end-to-end WALL mean and median** against the frozen task-start optimized AArch64 implementation.
+In the adoption evaluation, all eight parameters met **>=1.5x end-to-end WALL mean and median** against the frozen task-start optimized AArch64 implementation; the table above instead uses the unoptimized reference.
 
 ## Final Results
 

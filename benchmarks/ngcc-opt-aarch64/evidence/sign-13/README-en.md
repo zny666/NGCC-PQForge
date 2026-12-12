@@ -19,7 +19,7 @@ Per-parameter end-to-end mean gain against the same platform's **unoptimized ref
 | GreatWall512f | 1.61x | 9 |
 | GreatWall512s | 0.92x | 9 |
 
-All eight parameters exceed 1.5x end-to-end WALL mean and median speedup against the frozen adopted implementation. The denominator is the already optimized AArch64 code adopted at task start. Both sides were rebuilt using the same build tool. Each parameter has three paired batches of three samples per side, totaling nine samples per side.
+In the adoption evaluation, all eight parameters exceeded 1.5x end-to-end WALL mean and median speedup against the frozen adopted implementation. That denominator is the already optimized AArch64 code adopted at task start, not the unoptimized reference used in the table above. Both sides were rebuilt using the same build tool. Each parameter has three paired batches of three samples per side, totaling nine samples per side.
 
 ## Optimization
 

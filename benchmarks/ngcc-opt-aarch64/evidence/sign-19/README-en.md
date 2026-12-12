@@ -27,7 +27,7 @@ Per-parameter end-to-end mean gain against the same platform's **unoptimized ref
 | Phoenix-SM3-256f | 0.44x | 9 |
 | Phoenix-SM3-256s | 0.44x | 9 |
 
-The baseline is the adopted AArch64 optimization at task start, frozen and built before candidate edits. The formal scope comprises SHAKE-128/192/256/384/512 f/s and SM3-128/192/256 f/s: 16 parameters. Each must achieve at least 1.5x in both end-to-end WALL mean and median for `keygen + sign + verify`.
+For the adoption evaluation reported below, the baseline is the adopted AArch64 optimization at task start, frozen and built before candidate edits; the table above instead uses the unoptimized reference. The formal scope comprises SHAKE-128/192/256/384/512 f/s and SM3-128/192/256 f/s: 16 parameters. Each must achieve at least 1.5x in both end-to-end WALL mean and median for `keygen + sign + verify`.
 
 ## Implementation
 

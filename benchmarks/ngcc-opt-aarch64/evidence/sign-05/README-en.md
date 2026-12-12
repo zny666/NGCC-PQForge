@@ -25,7 +25,7 @@ Per-parameter end-to-end mean gain against the same platform's **unoptimized ref
 | vistrutith_d3_512f | 25.43x | 9 |
 | vistrutith_d3_512s | 25.49x | 3 |
 
-All 14 parameter sets meet the 1.5x target for both end-to-end WALL mean and median against the frozen task-start optimized AArch64 baseline.
+In the adoption evaluation, all 14 parameter sets met the 1.5x target for both end-to-end WALL mean and median against the frozen task-start optimized AArch64 baseline; the table above instead uses the unoptimized reference.
 
 ## Integrated Optimization
 
@@ -43,7 +43,7 @@ The [configuration](../../../../vendor/ngcc-opt-aarch64/sign-05/implementation.j
 
 Apple M4 Pro, arm64, macOS 26.5.1. A single worker runs serially under `python3 tools/quiet_command.py --cores 4 --duty 1 -- ...`; the build uses one compiler job. Thirteen parameters have three paired batches with three samples per side per batch. At the user's request, Vistrutith 512s retains only the first complete paired batch, with three samples per side. Messages are 56 bytes, with alternating baseline/optimized batch order.
 
-End-to-end time is key generation + signing + verification. Mean speedup divides the two end-to-end WALL means; median speedup divides the end-to-end WALL medians. The denominator is the task-start optimized module frozen in `baseline.json`.
+End-to-end time is key generation + signing + verification. In the adoption evaluation, mean speedup divides the two end-to-end WALL means and median speedup divides the end-to-end WALL medians, with the task-start optimized module frozen in `baseline.json` as the denominator. The canonical table above instead divides by the unoptimized reference, using the ratio of the sums of per-operation means.
 
 | Parameter | Samples per Side | WALL Mean Speedup | WALL Median Speedup |
 | --- | ---: | ---: | ---: |
