@@ -2,6 +2,27 @@
 
 [English](README-en.md)
 
+## 端到端结果
+
+[最终 CSV](../../comparison.csv) 保存当前采纳实现的逐操作耗时与样本数，单位为 µs。
+
+逐参数端到端均值收益，相对同平台**无优化参考基线**，为分量均值之和的精确比值（逐操作中位数、P95 等统计见 [CSV](../../comparison.csv)）。N 为优化侧样本数。
+
+| 参数 | 端到端均值提升 | N |
+| --- | ---: | ---: |
+| DTRU-1024 | 1.26x | 90 |
+| DTRU-1024-PACK_PK | 1.07x | 90 |
+| DTRU-1536 | 1.17x | 90 |
+| DTRU-1536-PACK_PK | 1.13x | 90 |
+| DTRU-2048 | 1.35x | 90 |
+| DTRU-2048-PACK_PK | 1.12x | 90 |
+| DTRU-648 | 1.40x | 90 |
+| DTRU-648-PACK_PK | 1.11x | 90 |
+| DTRU-768 | 1.72x | 90 |
+| DTRU-768-PACK_PK | 0.89x | 90 |
+| DTRU-Light | 1.19x | 90 |
+| DTRU-Prime | 1.07x | 90 |
+
 本目录说明当前 AArch64 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/kem-14/implementation.json) 定义；单线程性能在 Apple M4 Pro/macOS 上采集。
 
 ## 优化方法

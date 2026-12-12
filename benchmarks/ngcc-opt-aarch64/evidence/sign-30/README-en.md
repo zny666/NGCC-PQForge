@@ -2,6 +2,19 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| TRINE-128-Balanced | 1.43x | 9 |
+| TRINE-128-ShortSig | 1.56x | 9 |
+| TRINE-256-Balanced | 0.59x | 9 |
+| TRINE-256-ShortSig | 0.60x | 9 |
+
 This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-30/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
 
 ## Optimization Method
@@ -60,7 +73,7 @@ This directory publishes only the README files; raw samples and machine-readable
 
 Building on existing NEON matrix operations, canonical products and dot products of up to 81 terms use SQDMULH reciprocal multiplication and one masked subtraction. Inputs stay below 2³¹ and the quotient underestimates by at most one. Constant-time row operations use NEON scaling, masked addition and multiply-subtract. The variable-time RREF actually used for rank, inverse and left/right kernels uses the same row kernels, preserving pivot search, swap order and zero-factor branches. Noncanonical inputs retain the scalar semantics. Diagonal scaling also uses fewer reduction steps.
 
-| Parameter | End-to-end mean speedup | Median speedup | Samples per side |
+| Parameter | Incremental mean speedup | Incremental median speedup | Samples per side |
 | --- | ---: | ---: | ---: |
 | TRINE-256-Balanced | 1.056× | 1.050× | 9 |
 | TRINE-256-ShortSig | 1.050× | 1.090× | 9 |
@@ -82,7 +95,7 @@ Row multiply-subtract uses 16-bit Montgomery arithmetic: q=4093, R=65536, R mod 
 
 Passed 2,472 arithmetic and 3,576 ASan/UBSan guarded comparisons. Each parameter also exhaustively tested all factors and multiplicands with a=0, a=q−1, mixed a and in-place a=b. Rows were padded to a multiple of eight so every element used the NEON path, totaling 67,190,688 lane comparisons per parameter. Observed h∈[−2046,2291] and d∈[−2291,6138].
 
-| Parameter | End-to-end mean speedup | Median speedup | Samples per side |
+| Parameter | Incremental mean speedup | Incremental median speedup | Samples per side |
 | --- | ---: | ---: | ---: |
 | TRINE-256-Balanced | 1.245× | 1.265× | 9 |
 | TRINE-256-ShortSig | 1.194× | 1.197× | 9 |
@@ -98,7 +111,7 @@ Constant-factor row multiply-subtract uses a 16-bit rounded reciprocal: k=round(
 
 Exhaustive all-factor/all-multiplicand NEON comparisons passed (TRINE-256-Balanced: 83,988,360 / TRINE-256-ShortSig: 83,988,360), covering a=0, a=q−1, mixed a and in-place aliasing; scaling candidates additionally exhausted every factor/field-element combination. Each parameter also passed 1236 matrix arithmetic and 1788 ASan/UBSan guarded comparisons. Observed h∈[−2291,2291] and d∈[−2291,6383].
 
-| Parameter | End-to-end mean speedup | Median speedup | Samples per side |
+| Parameter | Incremental mean speedup | Incremental median speedup | Samples per side |
 | --- | ---: | ---: | ---: |
 | TRINE-256-Balanced | 1.168× | 1.245× | 9 |
 | TRINE-256-ShortSig | 1.238× | 1.244× | 9 |

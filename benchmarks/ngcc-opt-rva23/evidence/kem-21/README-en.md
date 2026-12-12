@@ -72,11 +72,11 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| MAMBA-Viper-128 | 4.147x | target | 90 |
-| MAMBA-Viper-192 | 3.773x | target | 90 |
-| MAMBA-Viper-256 | 4.061x | target | 90 |
-| MAMBA-Viper-384 | 4.278x | target | 90 |
-| MAMBA-Viper-512 | 4.478x | target | 90 |
+| MAMBA-Viper-128 | 4.13x | target | 90 |
+| MAMBA-Viper-192 | 3.79x | target | 90 |
+| MAMBA-Viper-256 | 4.07x | target | 90 |
+| MAMBA-Viper-384 | 4.25x | target | 90 |
+| MAMBA-Viper-512 | 4.45x | target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, full KAT 5/5 pass, 90 samples per side. **5/5 parameters reach `target` (>= 3.5x)**, end-to-end 3.773-4.478x. Round one (SM3 only) was 1.247-1.275x (below_target); the round-two Toom arithmetic core adds roughly 3.0-3.6x.
 

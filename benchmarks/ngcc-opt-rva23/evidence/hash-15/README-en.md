@@ -55,10 +55,10 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| litchi_512 | 4.631x | target | 90 |
-| litchi_768 | 4.547x | target | 90 |
-| litchi_1024 | 4.572x | target | 90 |
-| litchi_xof | 4.506x | target | 90 |
+| litchi_512 | 4.85x | target | 90 |
+| litchi_768 | 4.83x | target | 90 |
+| litchi_1024 | 5.03x | target | 90 |
+| litchi_xof | 4.93x | target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`, alternating AB/BA.
 

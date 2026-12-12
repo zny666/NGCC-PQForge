@@ -2,6 +2,21 @@
 
 [English](README-en.md)
 
+## 端到端结果
+
+[最终 CSV](../../comparison.csv) 保存当前采纳实现的逐操作耗时与样本数，单位为 µs。
+
+逐参数端到端均值收益，相对同平台**无优化参考基线**，为分量均值之和的精确比值（逐操作中位数、P95 等统计见 [CSV](../../comparison.csv)）。N 为优化侧样本数。
+
+| 参数 | 端到端均值提升 | N |
+| --- | ---: | ---: |
+| sydo_160f | 0.94x | 9 |
+| sydo_160s | 0.88x | 9 |
+| sydo_256f | 1.06x | 9 |
+| sydo_256s | 1.06x | 9 |
+| sydo_512f | 0.76x | 9 |
+| sydo_512s | 0.56x | 9 |
+
 本目录说明当前 AArch64 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-28/implementation.json) 定义；单线程性能在 Apple M4 Pro/macOS 上采集。
 
 ## 优化方法

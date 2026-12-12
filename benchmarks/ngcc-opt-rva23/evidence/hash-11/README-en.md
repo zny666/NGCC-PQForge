@@ -2,6 +2,23 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| Garnet_1024 | 1.89x | 90 |
+| Garnet_1024_DM4x4 | 1.87x | 90 |
+| Garnet_512_Cap1024 | 2.07x | 90 |
+| Garnet_512_Cap512 | 2.90x | 90 |
+| Garnet_512_Cap640 | 2.86x | 90 |
+| Garnet_512_Cap768 | 2.88x | 90 |
+| Garnet_512_Cap896 | 2.87x | 90 |
+| Garnet_768 | 2.40x | 90 |
+
 The adopted parameter coverage and source recipes are defined by [implementation.json](../../../../vendor/ngcc-opt-rva23/hash-11/implementation.json). The [final performance CSV](../../comparison.csv) contains operation means, distributions, and measured sample counts. See the [platform notes](../../README-en.md) for measurement conditions and validation scope.
 
 ## Coverage extension: seven parameter sets

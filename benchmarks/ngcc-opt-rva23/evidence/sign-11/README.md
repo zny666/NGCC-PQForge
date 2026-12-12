@@ -33,14 +33,14 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| Flextree-160f | 2.46× | 15 |
-| Flextree-160s | 3.90× | 15 |
-| Flextree-384f | 4.28× | 3 |
-| Flextree-512f | 4.28× | 3 |
-| Flextree-384s | 4.20× | 3 |
-| Flextree-256s | 4.08× | 3 |
-| Flextree-512s | 4.03× | 3 |
-| Flextree-256f | 3.93× | 3 |
+| Flextree-160f | 2.46x | 15 |
+| Flextree-160s | 3.90x | 15 |
+| Flextree-384f | 4.28x | 3 |
+| Flextree-512f | 4.28x | 3 |
+| Flextree-384s | 4.20x | 3 |
+| Flextree-256s | 4.08x | 3 |
+| Flextree-512s | 4.03x | 3 |
+| Flextree-256f | 3.93x | 3 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 

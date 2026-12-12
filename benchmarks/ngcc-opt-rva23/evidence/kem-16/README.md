@@ -13,10 +13,10 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| HARE-128-kr | pass | 3.72× | pass |
-| HARE-256-kr | pass | 3.79× | target |
-| HARE-384-kr | pass | 5.57× | target |
-| HARE-512-kr | pass | 5.22× | target |
+| HARE-128-kr | pass | 3.72x | target |
+| HARE-256-kr | pass | 3.83x | target |
+| HARE-384-kr | pass | 5.57x | target |
+| HARE-512-kr | pass | 5.22x | target |
 
 ## 第二轮：接入共享硬件 SM3（增量收益）
 

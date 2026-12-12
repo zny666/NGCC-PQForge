@@ -40,14 +40,14 @@ aarch64 用 FEAT_AES+FEAT_PMULL+FEAT_SHA3；K3 以 zbc/zvkned/zvksh 落地同一
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| GreatWall128f | 21.33× | 90 |
-| GreatWall128s | 20.60× | 90 |
-| GreatWall192f | 14.78× | 90 |
-| GreatWall192s | 21.02× | 90 |
-| GreatWall256f | 17.39× | 90 |
-| GreatWall256s | 25.56× | 90 |
-| GreatWall512f | 5.71× | 90 |
-| GreatWall512s | 3.68× | 90 |
+| GreatWall128f | 21.33x | 90 |
+| GreatWall128s | 20.60x | 90 |
+| GreatWall192f | 14.78x | 90 |
+| GreatWall192s | 21.02x | 90 |
+| GreatWall256f | 17.39x | 90 |
+| GreatWall256s | 25.56x | 90 |
+| GreatWall512f | 5.71x | 90 |
+| GreatWall512s | 3.68x | 90 |
 
 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，**8/8 全部 `target`**，完整 KAT 8/8 PASS。验证口径与测量条件见[性能入口说明](../../README.md)。
 

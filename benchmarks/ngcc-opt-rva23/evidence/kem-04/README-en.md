@@ -13,10 +13,10 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| bag_piglet_128 | pass | 2.81× | pass |
-| bag_piglet_256 | pass | 3.29× | pass |
-| bag_piglet_384 | pass | 3.24× | pass |
-| bag_piglet_512 | pass | 4.05× | target |
+| bag_piglet_128 | pass | 2.82x | pass |
+| bag_piglet_256 | pass | 3.28x | pass |
+| bag_piglet_384 | pass | 3.21x | pass |
+| bag_piglet_512 | pass | 4.06x | target |
 
 ## Components and Conclusions
 

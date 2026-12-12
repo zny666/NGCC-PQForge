@@ -33,10 +33,10 @@
 
 | 参数 | 端到端 | 状态 |
 | --- | ---: | --- |
-| ublockith_d3_256f | 3.31× | pass |
-| ublockith_em_d3_256f | 2.99× | pass |
-| ublockith_d3_256s | 1.58× | below_target |
-| ublockith_em_d3_256s | 1.54× | below_target |
+| ublockith_d3_256f | 3.31x | pass |
+| ublockith_em_d3_256f | 2.99x | pass |
+| ublockith_d3_256s | 1.58x | below_target |
+| ublockith_em_d3_256s | 1.55x | below_target |
 
 `s` 变体的签名工作量相对域运算更大，故收益低于 `f`，如实记录。
 
@@ -77,8 +77,8 @@ clmul 化后重新剖面，发现 `bf512_mul` 已降到 **0.17%**，而 `aes_sub
 
 | 参数 | 端到端 | 状态 |
 | --- | ---: | --- |
-| vistrutith_d3_512f | 41.17× | target |
-| vistrutith_d3_512s | 39.63× | target |
+| vistrutith_d3_512f | 41.17x | target |
+| vistrutith_d3_512s | 39.63x | target |
 
 **Karatsuba 被否决**：`bf512_mul` 仅占 0.17%，Amdahl 上限 1.0017×；且指令核算显示 RISC-V 上 Karatsuba 反而更贵——ARM `vmull_p64` 一条出 128 位，RISC-V 需 `clmul`+`clmulh` 两条，27 次基乘的 Karatsuba 加分裂/合并 XOR 约 298 op，高于 8×8 教科书约 272 op。**基乘越便宜，Karatsuba 的 XOR 开销越不划算。**
 
@@ -108,18 +108,18 @@ clmul 化后重新剖面，发现 `bf512_mul` 已降到 **0.17%**，而 `aes_sub
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| ublockith_d3_256f | 3.31× | 90 |
-| ublockith_d3_256s | 1.58× | 90 |
-| ublockith_em_d3_256f | 2.99× | 90 |
-| ublockith_em_d3_256s | 1.55× | 90 |
-| sm4th_em_d2_128f_loose | 12.26× | 15 |
-| sm4th_d3_128f_loose | 3.26× | 15 |
-| sm4th_em_d2_128f_tight | 1.00× | 15 |
-| sm4th_d3_128s_loose | 2.19× | 15 |
-| sm4th_d3_128s_tight | 1.00× | 15 |
-| sm4th_em_d2_128s_loose | 2.21× | 15 |
-| vistrutith_d3_512f | 41.17× | 3 |
-| vistrutith_d3_512s | 39.63× | 3 |
+| ublockith_d3_256f | 3.31x | 90 |
+| ublockith_d3_256s | 1.58x | 90 |
+| ublockith_em_d3_256f | 2.99x | 90 |
+| ublockith_em_d3_256s | 1.55x | 90 |
+| sm4th_em_d2_128f_loose | 12.26x | 15 |
+| sm4th_d3_128f_loose | 3.26x | 15 |
+| sm4th_em_d2_128f_tight | 1.00x | 15 |
+| sm4th_d3_128s_loose | 2.19x | 15 |
+| sm4th_d3_128s_tight | 1.00x | 15 |
+| sm4th_em_d2_128s_loose | 2.21x | 15 |
+| vistrutith_d3_512f | 41.17x | 3 |
+| vistrutith_d3_512s | 39.63x | 3 |
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
 

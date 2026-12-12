@@ -2,6 +2,16 @@
 
 [中文](README.md) · [Final CSV](../../comparison.csv) · [Source configuration](../../../../vendor/ngcc-opt-aarch64/kem-32/implementation.json)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| QCTM128 | 1.62x | 15 |
+
 Systematization expands each original matrix row into 19 cyclic rotations. The adopted implementation extracts, rotates, and stores 19-bit blocks, handling 64-bit word crossings and final-word padding explicitly. A contiguous allocation holds 97,109 rows; the original base remains available for release after row-pointer swaps. Stack word arrays and forward elimination compute block ranks while preserving rank values and pivot-search order. Systematic elimination reuses the 16 XOR combinations of each four pivot rows, selecting at most five combinations for 19 pivots. AdvSIMD assembly performs full-word XOR with exact tails.
 
 | Operation | Reference mean (ms) | Optimized mean (ms) | Time reduction |

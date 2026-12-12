@@ -2,6 +2,12 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+This candidate has 25 parameter sets, above the Markdown large-table limit; per-parameter values are in the [final CSV](../../comparison.csv). Caliber: exact ratio of the sums of per-operation means against the same platform's unoptimized reference baseline.
+
+Median mean gain 1.47x, range 1.24x--2.32x.
+
 This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/kex-03/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
 
 ## Optimization Method

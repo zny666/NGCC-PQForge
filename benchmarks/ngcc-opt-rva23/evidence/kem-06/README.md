@@ -13,9 +13,9 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| BRA-128 | pass | 36.24× | target |
-| BRA-256 | pass | 46.86× | target |
-| BRA-512 | pass | 66.82× | target |
+| BRA-128 | pass | 36.28x | target |
+| BRA-256 | pass | 46.86x | target |
+| BRA-512 | pass | 66.86x | target |
 
 ## 第二轮：接入共享硬件 SM3（增量收益）
 

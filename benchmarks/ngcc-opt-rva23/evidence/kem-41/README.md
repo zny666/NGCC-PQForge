@@ -41,9 +41,9 @@
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| ZEN_128 | 1.814× | below_target | 90 |
-| ZEN_256 | 1.531× | below_target | 90 |
-| ZEN_512 | 1.577× | below_target | 90 |
+| ZEN_128 | 1.82x | below_target | 90 |
+| ZEN_256 | 1.52x | below_target | 90 |
+| ZEN_512 | 1.58x | below_target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替。**诚实记为 below_target**：为真实正收益且 KAT 通过，但未达 2.5× 门槛——SM3 只占本候选总耗时的一部分，其余为 NTT/多项式或大整数运算。
 

@@ -13,9 +13,9 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| Mithril-128 | pass | 3.08× | pass |
-| Mithril-256 | pass | 3.11× | pass |
-| Mithril-512 | pass | 3.16× | pass |
+| Mithril-128 | pass | 3.08x | pass |
+| Mithril-256 | pass | 3.17x | pass |
+| Mithril-512 | pass | 3.10x | pass |
 
 ## 组件与结论
 

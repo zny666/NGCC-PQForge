@@ -13,8 +13,8 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| CHash_512 | pass | 5.47× | target |
-| CHash_1024 | pass | 5.49× | target |
+| CHash_512 | pass | 5.49x | target |
+| CHash_1024 | pass | 5.47x | target |
 
 ## Components and Conclusions
 

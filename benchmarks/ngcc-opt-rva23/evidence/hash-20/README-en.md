@@ -50,16 +50,16 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | KAT | N |
 | --- | ---: | --- | --- | ---: |
-| MOZI-1024 | 5.266x | target | pass | 90 |
-| MOZI-384 | 5.367x | target | pass | 90 |
-| MOZI-384-XOF-1024 | 4.062x | target | pass | 90 |
-| MOZI-384-XOF-2048 | 4.391x | target | pass | 90 |
-| MOZI-384-XOF-256 | 4.692x | target | pass | 90 |
-| MOZI-512 | 5.458x | target | pass | 90 |
-| MOZI-512-XOF-1024 | 4.088x | target | pass | 90 |
-| MOZI-512-XOF-2048 | 4.289x | target | pass | 90 |
-| MOZI-512-XOF-256 | 4.761x | target | pass | 90 |
-| MOZI-768 | 5.442x | target | pass | 90 |
+| MOZI-1024 | 6.42x | target | pass | 90 |
+| MOZI-384 | 6.42x | target | pass | 90 |
+| MOZI-384-XOF-1024 | 4.75x | target | pass | 90 |
+| MOZI-384-XOF-2048 | 4.64x | target | pass | 90 |
+| MOZI-384-XOF-256 | 5.47x | target | pass | 90 |
+| MOZI-512 | 6.30x | target | pass | 90 |
+| MOZI-512-XOF-1024 | 4.71x | target | pass | 90 |
+| MOZI-512-XOF-2048 | 4.71x | target | pass | 90 |
+| MOZI-512-XOF-256 | 6.55x | target | pass | 90 |
+| MOZI-768 | 6.14x | target | pass | 90 |
 
 Confirmation run `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`, alternating AB/BA, 90 samples per side, 56-byte message. 10/10 parameters reach `target` (>= 3.5x). XOF-2048 needs three permutations, so its multiple is slightly below the single-permutation instances.
 

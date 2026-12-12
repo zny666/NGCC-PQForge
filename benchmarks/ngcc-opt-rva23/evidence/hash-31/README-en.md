@@ -39,12 +39,12 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| ZC-DMC-1280-512 | 1.359x | below_target | 90 |
-| ZC-DMC-1280-768 | 1.374x | below_target | 90 |
-| ZC-DMC-1280-1024 | 1.371x | below_target | 90 |
-| ZC-DMC-1536-512 | 8.437x | target | 90 |
-| ZC-DMC-1536-768 | 8.764x | target | 90 |
-| ZC-DMC-1536-1024 | 8.947x | target | 90 |
+| ZC-DMC-1280-512 | 1.67x | below_target | 90 |
+| ZC-DMC-1280-768 | 1.58x | below_target | 90 |
+| ZC-DMC-1280-1024 | 1.52x | below_target | 90 |
+| ZC-DMC-1536-512 | 8.59x | target | 90 |
+| ZC-DMC-1536-768 | 8.83x | target | 90 |
+| ZC-DMC-1536-1024 | 9.06x | target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`, alternating AB/BA.
 

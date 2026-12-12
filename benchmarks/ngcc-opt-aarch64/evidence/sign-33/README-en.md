@@ -2,9 +2,21 @@
 
 [中文](README.md) · [Adopted CSV](../../comparison.csv) · [Source configuration](../../../../vendor/ngcc-opt-aarch64/sign-33/implementation.json)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| vdoo_128 | 3.13x | 5 |
+| vdoo_256 | 19.95x | 15 |
+| vdoo_512 | 38.42x | 15 |
+
 Key generation for vdoo_256 and vdoo_512 uses 256-coefficient tiles and reuses finite-field lookup tables. A four-output assembly reduction uses 32-byte tiles, sharing each source load and nibble extraction across four outputs; EOR3 combines lookup products with accumulators. Triangular and rectangular matrix operations, transposed matrix multiplication and the S transform use this kernel. Remaining outputs and byte tails use the single-output kernel. Generating S/T and their inverses replaces four scalar triangular inverse/product routines with contiguous row-vector updates using the existing tower-field lookup assembly; results are stored once in column-major order. Bytewise RNG call order is retained. GF(16) retains its existing generator.
 
-| Parameter | End-to-end mean speedup | Median speedup | Samples per side |
+| Parameter | Incremental mean speedup | Incremental median speedup | Samples per side |
 | --- | ---: | ---: | ---: |
 | vdoo_256 | 1.606× | 1.555× | 15 |
 | vdoo_512 | 1.431× | 1.392× | 15 |

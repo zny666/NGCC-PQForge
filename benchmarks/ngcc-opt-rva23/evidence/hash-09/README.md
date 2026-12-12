@@ -46,11 +46,11 @@
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| Eijen-256 | 2.586× | pass | 90 |
-| Eijen-384 | 2.580× | pass | 90 |
-| Eijen-512 | 2.596× | pass | 90 |
-| Eijen-768 | 2.562× | pass | 90 |
-| Eijen-1024 | 2.541× | pass | 90 |
+| Eijen-256 | 3.13x | pass | 90 |
+| Eijen-384 | 3.20x | pass | 90 |
+| Eijen-512 | 3.17x | pass | 90 |
+| Eijen-768 | 3.19x | pass | 90 |
+| Eijen-1024 | 3.15x | pass | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`，AB/BA 交替。全部达到 2.5× 门槛，未达 3.5× target。
 

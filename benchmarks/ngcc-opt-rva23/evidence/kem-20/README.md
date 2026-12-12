@@ -13,11 +13,11 @@
 
 | 参数 | e2e | 参数 | e2e |
 |---|---:|---|---:|
-| MAMBA-Frost-128 | 18.52× | MAMBA-Frost-CC-128 | 17.40× |
-| MAMBA-Frost-192 | 19.15× | MAMBA-Frost-CC-192 | 18.01× |
-| MAMBA-Frost-256 | 20.29× | MAMBA-Frost-CC-256 | 19.02× |
-| MAMBA-Frost-384 | 27.08× | MAMBA-Frost-CC-384 | 25.03× |
-| MAMBA-Frost-512 | 16.74× | MAMBA-Frost-CC-512 | 17.82× |
+| MAMBA-Frost-128 | 18.50x | MAMBA-Frost-CC-128 | 17.33x |
+| MAMBA-Frost-192 | 19.19x | MAMBA-Frost-CC-192 | 17.98x |
+| MAMBA-Frost-256 | 20.34x | MAMBA-Frost-CC-256 | 18.99x |
+| MAMBA-Frost-384 | 27.01x | MAMBA-Frost-CC-384 | 24.99x |
+| MAMBA-Frost-512 | 16.73x | MAMBA-Frost-CC-512 | 17.79x |
 
 （全部 KAT pass、target。）
 

@@ -2,6 +2,29 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| sm4th_d3_128f_loose | 12.22x | 9 |
+| sm4th_d3_128f_tight | 2.91x | 9 |
+| sm4th_d3_128s_loose | 13.78x | 9 |
+| sm4th_d3_128s_tight | 0.73x | 9 |
+| sm4th_em_d2_128f_loose | 15.42x | 9 |
+| sm4th_em_d2_128f_tight | 0.74x | 9 |
+| sm4th_em_d2_128s_loose | 13.28x | 9 |
+| sm4th_em_d2_128s_tight | 0.53x | 9 |
+| ublockith_d3_256f | 1.11x | 9 |
+| ublockith_d3_256s | 0.68x | 9 |
+| ublockith_em_d3_256f | 0.90x | 9 |
+| ublockith_em_d3_256s | 0.70x | 9 |
+| vistrutith_d3_512f | 25.43x | 9 |
+| vistrutith_d3_512s | 25.49x | 3 |
+
 All 14 parameter sets meet the 1.5x target for both end-to-end WALL mean and median against the frozen task-start optimized AArch64 baseline.
 
 ## Integrated Optimization

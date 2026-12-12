@@ -2,6 +2,30 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| Scloudplus-128-AES-packed10 | 17.01x | 90 |
+| Scloudplus-128-SHAKE-packed10 | 2.24x | 90 |
+| Scloudplus-128-SM3-packed10 | 2.62x | 90 |
+| Scloudplus-192-AES-packed10 | 14.09x | 90 |
+| Scloudplus-192-SHAKE-packed10 | 2.18x | 90 |
+| Scloudplus-192-SM3-packed10 | 2.71x | 90 |
+| Scloudplus-256-AES-packed10 | 15.76x | 90 |
+| Scloudplus-256-SHAKE-packed10 | 2.30x | 90 |
+| Scloudplus-256-SM3-packed10 | 2.73x | 90 |
+| Scloudplus-384-AES-packed10 | 15.26x | 90 |
+| Scloudplus-384-SHAKE-packed10 | 2.26x | 90 |
+| Scloudplus-384-SM3-packed10 | 2.73x | 90 |
+| Scloudplus-512-AES-packed10 | 15.87x | 90 |
+| Scloudplus-512-SHAKE-packed10 | 2.38x | 90 |
+| Scloudplus-512-SM3-packed10 | 3.00x | 90 |
+
 This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/kem-35/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
 
 ## Optimization Method

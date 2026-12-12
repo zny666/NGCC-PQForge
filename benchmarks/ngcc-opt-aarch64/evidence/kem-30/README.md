@@ -2,6 +2,20 @@
 
 [English](README-en.md)
 
+## 端到端结果
+
+[最终 CSV](../../comparison.csv) 保存当前采纳实现的逐操作耗时与样本数，单位为 µs。
+
+逐参数端到端均值收益，相对同平台**无优化参考基线**，为分量均值之和的精确比值（逐操作中位数、P95 等统计见 [CSV](../../comparison.csv)）。N 为优化侧样本数。
+
+| 参数 | 端到端均值提升 | N |
+| --- | ---: | ---: |
+| POLARLAC-128 | 1.83x | 90 |
+| POLARLAC-256 | 1.99x | 90 |
+| POLARLAC-512 | 2.82x | 90 |
+| POLARLAC-512-Star | 2.55x | 90 |
+| POLARLAC-Light | 1.72x | 90 |
+
 本目录说明当前 AArch64 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/kem-30/implementation.json) 定义；单线程性能在 Apple M4 Pro/macOS 上采集。
 
 ## 优化方法

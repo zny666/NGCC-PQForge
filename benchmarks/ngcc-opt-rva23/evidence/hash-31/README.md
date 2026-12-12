@@ -39,12 +39,12 @@
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| ZC-DMC-1280-512 | 1.359× | below_target | 90 |
-| ZC-DMC-1280-768 | 1.374× | below_target | 90 |
-| ZC-DMC-1280-1024 | 1.371× | below_target | 90 |
-| ZC-DMC-1536-512 | 8.437× | target | 90 |
-| ZC-DMC-1536-768 | 8.764× | target | 90 |
-| ZC-DMC-1536-1024 | 8.947× | target | 90 |
+| ZC-DMC-1280-512 | 1.67x | below_target | 90 |
+| ZC-DMC-1280-768 | 1.58x | below_target | 90 |
+| ZC-DMC-1280-1024 | 1.52x | below_target | 90 |
+| ZC-DMC-1536-512 | 8.59x | target | 90 |
+| ZC-DMC-1536-768 | 8.83x | target | 90 |
+| ZC-DMC-1536-1024 | 9.06x | target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`，AB/BA 交替。
 

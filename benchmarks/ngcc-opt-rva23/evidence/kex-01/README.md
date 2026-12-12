@@ -13,9 +13,9 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| ADKEX-128 | pass | 2.26× | below_target |
-| ADKEX-256 | pass | 2.39× | below_target |
-| ADKEX-512 | pass | 3.05× | pass |
+| ADKEX-128 | pass | 2.26x | below_target |
+| ADKEX-256 | pass | 2.36x | below_target |
+| ADKEX-512 | pass | 3.06x | pass |
 
 ## 组件与结论
 

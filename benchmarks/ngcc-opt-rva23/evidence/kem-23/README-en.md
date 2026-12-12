@@ -13,15 +13,15 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| Mito-1-128 | pass | 7.27x | target |
+| Mito-1-128 | pass | 7.25x | target |
 | Mito-1-256 | pass | 7.24x | target |
 | Mito-1-512 | pass | 9.02x | target |
-| Mito-1-E-128 | pass | 7.23x | target |
+| Mito-1-E-128 | pass | 7.22x | target |
 | Mito-1-E-256 | pass | 8.20x | target |
-| Mito-1-E-512 | pass | 8.46x | target |
-| Mito-2-E-128 | pass | 7.75x | target |
+| Mito-1-E-512 | pass | 8.47x | target |
+| Mito-2-E-128 | pass | 7.73x | target |
 | Mito-2-E-256 | pass | 8.22x | target |
-| Mito-2-E-512 | pass | 9.36x | target |
+| Mito-2-E-512 | pass | 9.35x | target |
 
 ## Second round: shared hardware SM3 (incremental gain)
 

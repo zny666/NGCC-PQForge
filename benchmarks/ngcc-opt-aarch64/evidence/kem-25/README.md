@@ -2,6 +2,27 @@
 
 [English](README-en.md)
 
+## 端到端结果
+
+[最终 CSV](../../comparison.csv) 保存当前采纳实现的逐操作耗时与样本数，单位为 µs。
+
+逐参数端到端均值收益，相对同平台**无优化参考基线**，为分量均值之和的精确比值（逐操作中位数、P95 等统计见 [CSV](../../comparison.csv)）。N 为优化侧样本数。
+
+| 参数 | 端到端均值提升 | N |
+| --- | ---: | ---: |
+| NEV_1024_1409_ICCS | 1.57x | 90 |
+| NEV_1024_3329_ICCS | 1.61x | 90 |
+| NEV_1024_769_C_ICCS | 1.46x | 90 |
+| NEV_1024_769_ICCS | 1.32x | 90 |
+| NEV_2048_1409_ICCS | 1.33x | 90 |
+| NEV_2048_3329_ICCS | 1.69x | 90 |
+| NEV_2048_769_C_ICCS | 1.49x | 90 |
+| NEV_2048_769_ICCS | 1.35x | 90 |
+| NEV_512_1409_ICCS | 1.63x | 90 |
+| NEV_512_3329_ICCS | 1.60x | 90 |
+| NEV_512_769_C_ICCS | 0.91x | 90 |
+| NEV_512_769_ICCS | 1.38x | 90 |
+
 本目录说明当前 AArch64 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/kem-25/implementation.json) 定义；单线程性能在 Apple M4 Pro/macOS 上采集。
 
 ## 优化方法

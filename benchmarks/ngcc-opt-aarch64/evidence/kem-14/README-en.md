@@ -2,6 +2,27 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| DTRU-1024 | 1.26x | 90 |
+| DTRU-1024-PACK_PK | 1.07x | 90 |
+| DTRU-1536 | 1.17x | 90 |
+| DTRU-1536-PACK_PK | 1.13x | 90 |
+| DTRU-2048 | 1.35x | 90 |
+| DTRU-2048-PACK_PK | 1.12x | 90 |
+| DTRU-648 | 1.40x | 90 |
+| DTRU-648-PACK_PK | 1.11x | 90 |
+| DTRU-768 | 1.72x | 90 |
+| DTRU-768-PACK_PK | 0.89x | 90 |
+| DTRU-Light | 1.19x | 90 |
+| DTRU-Prime | 1.07x | 90 |
+
 This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/kem-14/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
 
 ## Optimization Method

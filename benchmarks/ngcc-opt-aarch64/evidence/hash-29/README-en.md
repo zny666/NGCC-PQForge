@@ -2,6 +2,18 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| XRH-2-1024 | 1.15x | 90 |
+| XRH-2-512 | 2.43x | 90 |
+| XRH-2-768 | 1.51x | 90 |
+
 Covers `XRH-2-512`, `XRH-2-768`, and `XRH-2-1024`. The [integration manifest](../../../../vendor/ngcc-opt-aarch64/hash-29/implementation.json) selects each source file; the [adopted sources](../../../../vendor/ngcc-opt-aarch64/hash-29/) preserve the public interfaces.
 
 ## Implementation

@@ -67,12 +67,12 @@ hash-30（ZC-DM）、hash-31（ZC-DMC）、hash-32（ZC-EDMC）的 `ZuD1280-plai
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| ZC-DM-1280-512 | 1.180× | below_target | 90 |
-| ZC-DM-1280-768 | 1.254× | below_target | 90 |
-| ZC-DM-1280-1024 | 1.350× | below_target | 90 |
-| ZC-DM-1536-512 | 5.463× | target | 90 |
-| ZC-DM-1536-768 | 6.959× | target | 90 |
-| ZC-DM-1536-1024 | 8.192× | target | 90 |
+| ZC-DM-1280-512 | 2.68x | pass | 90 |
+| ZC-DM-1280-768 | 1.95x | below_target | 90 |
+| ZC-DM-1280-1024 | 1.72x | below_target | 90 |
+| ZC-DM-1536-512 | 6.46x | target | 90 |
+| ZC-DM-1536-768 | 7.80x | target | 90 |
+| ZC-DM-1536-1024 | 8.56x | target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`，AB/BA 交替。
 

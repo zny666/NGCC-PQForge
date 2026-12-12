@@ -13,10 +13,10 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| HQC-128 | pass | 22.0× | target |
-| HQC-256 | pass | 30.2× | target |
-| HQC-384 | pass | 44.2× | target |
-| HQC-512 | pass | 58.8× | target |
+| HQC-128 | pass | 22.05x | target |
+| HQC-256 | pass | 30.22x | target |
+| HQC-384 | pass | 44.21x | target |
+| HQC-512 | pass | 58.74x | target |
 
 ## Components and Conclusions
 

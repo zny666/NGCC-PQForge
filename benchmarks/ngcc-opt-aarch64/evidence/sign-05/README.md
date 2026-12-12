@@ -2,6 +2,29 @@
 
 [English](README-en.md)
 
+## 端到端结果
+
+[最终 CSV](../../comparison.csv) 保存当前采纳实现的逐操作耗时与样本数，单位为 µs。
+
+逐参数端到端均值收益，相对同平台**无优化参考基线**，为分量均值之和的精确比值（逐操作中位数、P95 等统计见 [CSV](../../comparison.csv)）。N 为优化侧样本数。
+
+| 参数 | 端到端均值提升 | N |
+| --- | ---: | ---: |
+| sm4th_d3_128f_loose | 12.22x | 9 |
+| sm4th_d3_128f_tight | 2.91x | 9 |
+| sm4th_d3_128s_loose | 13.78x | 9 |
+| sm4th_d3_128s_tight | 0.73x | 9 |
+| sm4th_em_d2_128f_loose | 15.42x | 9 |
+| sm4th_em_d2_128f_tight | 0.74x | 9 |
+| sm4th_em_d2_128s_loose | 13.28x | 9 |
+| sm4th_em_d2_128s_tight | 0.53x | 9 |
+| ublockith_d3_256f | 1.11x | 9 |
+| ublockith_d3_256s | 0.68x | 9 |
+| ublockith_em_d3_256f | 0.90x | 9 |
+| ublockith_em_d3_256s | 0.70x | 9 |
+| vistrutith_d3_512f | 25.43x | 9 |
+| vistrutith_d3_512s | 25.49x | 3 |
+
 全部 14 个参数相对任务开始时冻结的已优化 AArch64 基线，端到端 WALL 均值和中位数加速比均达到 1.5x。
 
 ## 集成优化

@@ -2,6 +2,23 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| Lore-SHAKE-L1 | 1.55x | 30 |
+| Lore-SHAKE-L2 | 1.17x | 30 |
+| Lore-SHAKE-L3 | 1.12x | 30 |
+| Lore-SHAKE-L4 | 1.06x | 30 |
+| Lore-SM3-L1 | 1.71x | 30 |
+| Lore-SM3-L2 | 1.56x | 30 |
+| Lore-SM3-L3 | 2.05x | 30 |
+| Lore-SM3-L4 | 2.61x | 30 |
+
 This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/kem-19/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
 
 ## Optimization Method

@@ -2,6 +2,19 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| Origami-128 | 1.42x | 9 |
+| Origami-256 | 0.48x | 9 |
+| Origami-384 | 0.97x | 9 |
+| Origami-512 | 1.01x | 9 |
+
 This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-18/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
 
 ## Optimization Method
@@ -35,7 +48,7 @@ Each per-parameter overlay selects its corresponding recipe directly. The table 
 
 The baseline is the AArch64 implementation adopted at the start of this optimization. Three alternating paired batches collect three samples per side per batch with a 56-byte message. Each API operation uses one thread; end-to-end time sums keygen, sign, and verify. All four sets exceed 1.5× in both WALL mean and median.
 
-| Parameter | Samples per side | Mean speedup | Median speedup |
+| Parameter | Samples per side | Mean speedup | Incremental median speedup |
 | --- | ---: | ---: | ---: |
 | Origami-128 | 9 | 2.6032× | 2.5123× |
 | Origami-256 | 9 | 3.1196× | 3.3747× |

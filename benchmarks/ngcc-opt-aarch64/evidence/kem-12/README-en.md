@@ -2,9 +2,21 @@
 
 [中文](README.md) · [Adopted CSV](../../comparison.csv)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| CTL-257-512 | 1.13x | 90 |
+| CTL-3329-2048 | 0.59x | 15 |
+| CTL-769-1024 | 1.07x | 90 |
+
 Building on exact norm reuse, symmetric squares and fused row updates, integer negacyclic convolution at n≥32 uses signed balanced Kronecker packing. Radix width follows the maximum input bit lengths, ceil(log2 n) and guard bits so every convolution coefficient has magnitude below half a radix. One GMP integer multiplication is decoded into balanced digits and folded modulo x^n+1; squaring reuses one packed input. Small-coefficient Babai row updates also use exact packed convolution followed by scaling and subtraction. Small dimensions, overlap and allocation failure retain existing paths. Floating-point order and stopping conditions remain unchanged.
 
-| Parameter | End-to-end mean speedup | Median speedup | Samples per side |
+| Parameter | Incremental mean speedup | Incremental median speedup | Samples per side |
 | --- | ---: | ---: | ---: |
 | CTL-3329-2048 | 1.448× | 1.420× | 15 |
 

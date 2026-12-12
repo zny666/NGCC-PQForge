@@ -55,11 +55,11 @@
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| MAMBA-Viper-128 | 4.147× | target | 90 |
-| MAMBA-Viper-192 | 3.773× | target | 90 |
-| MAMBA-Viper-256 | 4.061× | target | 90 |
-| MAMBA-Viper-384 | 4.278× | target | 90 |
-| MAMBA-Viper-512 | 4.478× | target | 90 |
+| MAMBA-Viper-128 | 4.13x | target | 90 |
+| MAMBA-Viper-192 | 3.79x | target | 90 |
+| MAMBA-Viper-256 | 4.07x | target | 90 |
+| MAMBA-Viper-384 | 4.25x | target | 90 |
+| MAMBA-Viper-512 | 4.45x | target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替，完整 KAT 5/5 通过，每侧 90 个样本。**5/5 参数达 `target`（≥3.5×）**，端到端 3.773–4.478×。第一轮仅接 SM3 时为 1.247–1.275×（below_target），第二轮的 Toom 算术核带来约 3.0–3.6× 的增量。
 

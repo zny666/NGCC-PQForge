@@ -16,16 +16,16 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| Scloudplus-128-AES-packed10 | pass | 13.117× | target |
-| Scloudplus-192-AES-packed10 | pass | 9.904× | target |
-| Scloudplus-256-AES-packed10 | pass | 9.893× | target |
-| Scloudplus-384-AES-packed10 | pass | 8.466× | target |
-| Scloudplus-512-AES-packed10 | pass | 8.255× | target |
-| Scloudplus-128-SM3-packed10 | pass | 3.019× | pass |
-| Scloudplus-192-SM3-packed10 | pass | 2.494× | below_target |
-| Scloudplus-256-SM3-packed10 | pass | 2.783× | pass |
-| Scloudplus-384-SM3-packed10 | pass | 2.604× | pass |
-| Scloudplus-512-SM3-packed10 | pass | 2.630× | pass |
+| Scloudplus-128-AES-packed10 | pass | 13.13x | target |
+| Scloudplus-192-AES-packed10 | pass | 9.83x | target |
+| Scloudplus-256-AES-packed10 | pass | 9.90x | target |
+| Scloudplus-384-AES-packed10 | pass | 8.47x | target |
+| Scloudplus-512-AES-packed10 | pass | 8.27x | target |
+| Scloudplus-128-SM3-packed10 | pass | 2.99x | pass |
+| Scloudplus-192-SM3-packed10 | pass | 2.58x | pass |
+| Scloudplus-256-SM3-packed10 | pass | 2.81x | pass |
+| Scloudplus-384-SM3-packed10 | pass | 2.59x | pass |
+| Scloudplus-512-SM3-packed10 | pass | 2.66x | pass |
 | Scloudplus-{128..512}-SHAKE-packed10 | pass | 1.077–1.352× | below_target |
 
 ## 组件与结论

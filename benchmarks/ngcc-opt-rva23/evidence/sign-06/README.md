@@ -2,6 +2,19 @@
 
 [English](<README-en.md>)
 
+## 端到端结果
+
+[最终 CSV](../../comparison.csv) 保存当前采纳实现的逐操作耗时与样本数，单位为 µs。
+
+逐参数端到端均值收益，相对同平台**无优化参考基线**，为分量均值之和的精确比值（逐操作中位数、P95 等统计见 [CSV](../../comparison.csv)）。N 为优化侧样本数。
+
+| 参数 | 端到端均值提升 | N |
+| --- | ---: | ---: |
+| COMPASS-SIG-128 | 2.79x | 90 |
+| COMPASS-SIG-256 | 2.91x | 90 |
+| COMPASS-SIG-384 | 2.43x | 90 |
+| COMPASS-SIG-512 | 2.47x | 90 |
+
 - **决定**：PROMOTE（3/4 参数达标（128/256/384：2.52–3.01×）；512=2.492× 差 0.3% 如实记录 below_target）。
 - **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/sign-06/`）。
 - **实测平台**：SpacemiT K3，VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm）。

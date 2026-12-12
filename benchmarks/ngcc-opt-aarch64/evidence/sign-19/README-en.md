@@ -2,6 +2,31 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| Phoenix-SHAKE-128f | 0.64x | 9 |
+| Phoenix-SHAKE-128s | 0.73x | 9 |
+| Phoenix-SHAKE-192f | 0.80x | 9 |
+| Phoenix-SHAKE-192s | 0.73x | 9 |
+| Phoenix-SHAKE-256f | 0.77x | 9 |
+| Phoenix-SHAKE-256s | 0.69x | 9 |
+| Phoenix-SHAKE-384f | 0.69x | 9 |
+| Phoenix-SHAKE-384s | 0.65x | 9 |
+| Phoenix-SHAKE-512f | 0.57x | 9 |
+| Phoenix-SHAKE-512s | 0.62x | 9 |
+| Phoenix-SM3-128f | 0.49x | 9 |
+| Phoenix-SM3-128s | 0.50x | 9 |
+| Phoenix-SM3-192f | 0.53x | 9 |
+| Phoenix-SM3-192s | 0.37x | 9 |
+| Phoenix-SM3-256f | 0.44x | 9 |
+| Phoenix-SM3-256s | 0.44x | 9 |
+
 The baseline is the adopted AArch64 optimization at task start, frozen and built before candidate edits. The formal scope comprises SHAKE-128/192/256/384/512 f/s and SM3-128/192/256 f/s: 16 parameters. Each must achieve at least 1.5x in both end-to-end WALL mean and median for `keygen + sign + verify`.
 
 ## Implementation
@@ -49,7 +74,7 @@ The other eight configurations are SM3-384f/s, SM3-512f/s, and their four `-PQFo
 
 All 16 pass the formal 3x3 measurements with nine samples per side and the raw-record/complete-closure audit. Mean speedups span 1.8590–2.6830x; medians span 1.7400–2.8192x. Every parameter exceeds both 1.5x thresholds. Each row maps to cached `final-<parameter>/receipt.json`.
 
-| Parameter | E2E WALL Mean Speedup | E2E WALL Median Speedup |
+| Parameter | Incremental WALL mean speedup | Incremental WALL median speedup |
 | --- | ---: | ---: |
 | Phoenix-SHAKE-128f | 2.2633x | 2.3056x |
 | Phoenix-SHAKE-128s | 2.6076x | 2.4999x |

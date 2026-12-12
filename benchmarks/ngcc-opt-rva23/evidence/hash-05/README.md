@@ -13,9 +13,9 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| uHash-512 | pass | 4.69× | target |
-| uHash-768 | pass | 4.79× | target |
-| uHash-1024 | pass | 4.94× | target |
+| uHash-512 | pass | 4.68x | target |
+| uHash-768 | pass | 4.54x | target |
+| uHash-1024 | pass | 5.05x | target |
 
 ## 组件与结论
 

@@ -13,9 +13,9 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| Pavelor-512 | pass | 9.52× | target |
-| Pavelor-768 | pass | 9.45× | target |
-| Pavelor-1024 | pass | 11.85× | target |
+| Pavelor-512 | pass | 9.70x | target |
+| Pavelor-768 | pass | 9.57x | target |
+| Pavelor-1024 | pass | 11.77x | target |
 
 ## Components and Conclusions
 

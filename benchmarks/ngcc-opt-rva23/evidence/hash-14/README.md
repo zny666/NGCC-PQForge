@@ -45,10 +45,10 @@
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| Laurus-512 | 4.502× | target | 90 |
-| Laurus-768 | 4.500× | target | 90 |
-| Laurus-1024 | 4.501× | target | 90 |
-| Laurus-XOF | 4.516× | target | 90 |
+| Laurus-512 | 4.76x | target | 90 |
+| Laurus-768 | 4.79x | target | 90 |
+| Laurus-1024 | 4.83x | target | 90 |
+| Laurus-XOF | 4.59x | target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`，AB/BA 交替。本候选此前从未在 K3 上尝试过优化。
 

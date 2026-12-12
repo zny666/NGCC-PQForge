@@ -2,6 +2,31 @@
 
 [English](README-en.md)
 
+## 端到端结果
+
+[最终 CSV](../../comparison.csv) 保存当前采纳实现的逐操作耗时与样本数，单位为 µs。
+
+逐参数端到端均值收益，相对同平台**无优化参考基线**，为分量均值之和的精确比值（逐操作中位数、P95 等统计见 [CSV](../../comparison.csv)）。N 为优化侧样本数。
+
+| 参数 | 端到端均值提升 | N |
+| --- | ---: | ---: |
+| Phoenix-SHAKE-128f | 0.64x | 9 |
+| Phoenix-SHAKE-128s | 0.73x | 9 |
+| Phoenix-SHAKE-192f | 0.80x | 9 |
+| Phoenix-SHAKE-192s | 0.73x | 9 |
+| Phoenix-SHAKE-256f | 0.77x | 9 |
+| Phoenix-SHAKE-256s | 0.69x | 9 |
+| Phoenix-SHAKE-384f | 0.69x | 9 |
+| Phoenix-SHAKE-384s | 0.65x | 9 |
+| Phoenix-SHAKE-512f | 0.57x | 9 |
+| Phoenix-SHAKE-512s | 0.62x | 9 |
+| Phoenix-SM3-128f | 0.49x | 9 |
+| Phoenix-SM3-128s | 0.50x | 9 |
+| Phoenix-SM3-192f | 0.53x | 9 |
+| Phoenix-SM3-192s | 0.37x | 9 |
+| Phoenix-SM3-256f | 0.44x | 9 |
+| Phoenix-SM3-256s | 0.44x | 9 |
+
 本轮基线为任务开始时已采用的 AArch64 优化实现，先冻结、构建，再修改候选。正式范围是 SHAKE-128/192/256/384/512 的 f/s 与 SM3-128/192/256 的 f/s，共 16 项。目标是每项 `keygen + sign + verify` 的端到端 WALL 均值和中位数均达到基线的 1.5 倍加速。
 
 ## 实现

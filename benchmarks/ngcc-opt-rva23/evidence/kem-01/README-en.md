@@ -13,9 +13,9 @@
 
 | Parameter set | KAT | e2e wall | e2e cpu | Status |
 |---|---|---|---|---|
-| Aigis-enc1 | pass | 2.820× | 2.796× | pass |
-| Aigis-enc2 | pass | 2.518× | 2.507× | pass |
-| Aigis-enc3 | pass | 2.529× | 2.524× | pass |
+| Aigis-enc1 | pass | 2.84x | 2.796× | pass |
+| Aigis-enc2 | pass | 2.49x | 2.507× | below_target |
+| Aigis-enc3 | pass | 2.52x | 2.524× | pass |
 
 ## Optimization Components
 

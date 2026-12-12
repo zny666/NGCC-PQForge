@@ -46,11 +46,11 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| Eijen-256 | 2.586x | pass | 90 |
-| Eijen-384 | 2.580x | pass | 90 |
-| Eijen-512 | 2.596x | pass | 90 |
-| Eijen-768 | 2.562x | pass | 90 |
-| Eijen-1024 | 2.541x | pass | 90 |
+| Eijen-256 | 3.13x | pass | 90 |
+| Eijen-384 | 3.20x | pass | 90 |
+| Eijen-512 | 3.17x | pass | 90 |
+| Eijen-768 | 3.19x | pass | 90 |
+| Eijen-1024 | 3.15x | pass | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`, alternating AB/BA. All clear the 2.5x threshold; none reaches the 3.5x target.
 

@@ -13,9 +13,9 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| CMultiURAG-128 | pass | 38.6× | target |
-| CMultiURAG-256 | pass | 55.7× | target |
-| CMultiURAG-512 | pass | 21.1× | target |
+| CMultiURAG-128 | pass | 38.50x | target |
+| CMultiURAG-256 | pass | 55.43x | target |
+| CMultiURAG-512 | pass | 21.17x | target |
 
 ## Components and Conclusions
 

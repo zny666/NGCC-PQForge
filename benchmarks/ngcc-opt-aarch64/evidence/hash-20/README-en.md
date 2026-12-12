@@ -2,6 +2,25 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| MOZI-1024 | 4.46x | 90 |
+| MOZI-384 | 4.62x | 90 |
+| MOZI-384-XOF-1024 | 4.61x | 90 |
+| MOZI-384-XOF-2048 | 4.72x | 90 |
+| MOZI-384-XOF-256 | 5.90x | 90 |
+| MOZI-512 | 4.40x | 90 |
+| MOZI-512-XOF-1024 | 3.74x | 90 |
+| MOZI-512-XOF-2048 | 3.40x | 90 |
+| MOZI-512-XOF-256 | 4.14x | 90 |
+| MOZI-768 | 4.22x | 90 |
+
 This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/hash-20/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
 
 ## Optimization Method

@@ -2,6 +2,23 @@
 
 [English](README-en.md)
 
+## 端到端结果
+
+[最终 CSV](../../comparison.csv) 保存当前采纳实现的逐操作耗时与样本数，单位为 µs。
+
+逐参数端到端均值收益，相对同平台**无优化参考基线**，为分量均值之和的精确比值（逐操作中位数、P95 等统计见 [CSV](../../comparison.csv)）。N 为优化侧样本数。
+
+| 参数 | 端到端均值提升 | N |
+| --- | ---: | ---: |
+| Galas-160F | 8.53x | 5 |
+| Galas-160S | 3.12x | 5 |
+| Galas-256F | 11.07x | 5 |
+| Galas-256S | 2.53x | 5 |
+| Galas-384F | 12.75x | 5 |
+| Galas-384S | 3.61x | 5 |
+| Galas-512F | 16.99x | 5 |
+| Galas-512S | 4.51x | 5 |
+
 本目录说明当前 AArch64 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-12/implementation.json) 定义；单线程性能在 Apple M4 Pro/macOS 上采集。
 
 ## 优化方法

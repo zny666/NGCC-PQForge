@@ -2,6 +2,21 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| sydo_160f | 0.94x | 9 |
+| sydo_160s | 0.88x | 9 |
+| sydo_256f | 1.06x | 9 |
+| sydo_256s | 1.06x | 9 |
+| sydo_512f | 0.76x | 9 |
+| sydo_512s | 0.56x | 9 |
+
 This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-28/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
 
 ## Optimization Method
@@ -35,7 +50,7 @@ Each per-parameter overlay selects its corresponding recipe directly. The table 
 
 The baseline is the AArch64 implementation adopted at the start of this optimization. Three alternating paired batches contain three samples per side, using a 56-byte message and one thread per API operation. End-to-end time sums keygen, sign, and verify. All six WALL mean and median speedups exceed 1.5×.
 
-| Parameter | Samples per side | Mean speedup | Median speedup |
+| Parameter | Samples per side | Mean speedup | Incremental median speedup |
 | --- | ---: | ---: | ---: |
 | sydo_160f | 9 | 5.1683× | 5.2878× |
 | sydo_160s | 9 | 5.5307× | 5.5018× |

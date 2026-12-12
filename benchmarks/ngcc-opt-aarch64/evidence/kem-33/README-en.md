@@ -2,6 +2,20 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| qube-128 | 1.21x | 90 |
+| qube-192 | 1.21x | 90 |
+| qube-256 | 0.56x | 90 |
+| qube-384 | 0.45x | 90 |
+| qube-512 | 0.68x | 90 |
+
 This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/kem-33/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
 
 ## Optimization Method
@@ -33,7 +47,7 @@ This directory publishes only the README files; raw samples and machine-readable
 
 Sparse ring multiplication splits circular rotation into two contiguous spans and accumulates with NEON 64-bit shifts and XORs, preserving the final-word mask and duplicate-support XOR semantics.
 
-| Parameter | End-to-end mean speedup | Median speedup | Samples per side |
+| Parameter | Incremental mean speedup | Incremental median speedup | Samples per side |
 | --- | ---: | ---: | ---: |
 | qube-512 | 2.054× | 2.112× | 90 |
 | qube-384 | 1.794× | 1.799× | 90 |

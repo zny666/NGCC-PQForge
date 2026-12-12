@@ -2,6 +2,25 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| MEGASCON-1024 | 2.95x | 15 |
+| MEGASCON-384 | 3.19x | 15 |
+| MEGASCON-384-XOF-1024 | 2.83x | 15 |
+| MEGASCON-384-XOF-2048 | 2.77x | 15 |
+| MEGASCON-384-XOF-256 | 3.04x | 15 |
+| MEGASCON-512 | 3.20x | 15 |
+| MEGASCON-512-XOF-1024 | 2.85x | 15 |
+| MEGASCON-512-XOF-2048 | 2.79x | 15 |
+| MEGASCON-512-XOF-256 | 3.09x | 15 |
+| MEGASCON-768 | 2.93x | 15 |
+
 The adopted parameter coverage and source recipes are defined by [implementation.json](../../../../vendor/ngcc-opt-rva23/hash-18/implementation.json). The [final performance CSV](../../comparison.csv) contains operation means, distributions, and measured sample counts. See the [platform notes](../../README-en.md) for measurement conditions and validation scope.
 
 ## Adopted parameters, source recipes and results

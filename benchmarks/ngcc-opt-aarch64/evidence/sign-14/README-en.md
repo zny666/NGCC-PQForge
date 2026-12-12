@@ -2,6 +2,23 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| Lynxer-160f | 2.99x | 9 |
+| Lynxer-160s | 2.72x | 9 |
+| Lynxer-256f | 4.11x | 9 |
+| Lynxer-256s | 3.92x | 9 |
+| Lynxer-384f | 1.46x | 9 |
+| Lynxer-384s | 1.12x | 9 |
+| Lynxer-512f | 5.76x | 9 |
+| Lynxer-512s | 1.33x | 9 |
+
 All eight parameters meet **>=1.5x end-to-end WALL mean and median** against the frozen task-start optimized AArch64 implementation.
 
 ## Final Results

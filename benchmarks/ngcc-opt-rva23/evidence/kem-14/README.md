@@ -49,17 +49,17 @@
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| DTRU-1024 | 1.301× | below_target | 90 |
-| DTRU-1024-PACK_PK | 1.312× | below_target | 90 |
-| DTRU-1536 | 1.353× | below_target | 90 |
-| DTRU-1536-PACK_PK | 1.271× | below_target | 90 |
-| DTRU-2048 | 1.347× | below_target | 90 |
-| DTRU-2048-PACK_PK | 1.267× | below_target | 90 |
-| DTRU-648 | 1.281× | below_target | 90 |
-| DTRU-648-PACK_PK | 1.284× | below_target | 90 |
-| DTRU-768 | 1.367× | below_target | 90 |
-| DTRU-768-PACK_PK | 1.327× | below_target | 90 |
-| DTRU-Light | 1.226× | below_target | 90 |
+| DTRU-1024 | 1.30x | below_target | 90 |
+| DTRU-1024-PACK_PK | 1.31x | below_target | 90 |
+| DTRU-1536 | 1.35x | below_target | 90 |
+| DTRU-1536-PACK_PK | 1.26x | below_target | 90 |
+| DTRU-2048 | 1.34x | below_target | 90 |
+| DTRU-2048-PACK_PK | 1.27x | below_target | 90 |
+| DTRU-648 | 1.28x | below_target | 90 |
+| DTRU-648-PACK_PK | 1.28x | below_target | 90 |
+| DTRU-768 | 1.36x | below_target | 90 |
+| DTRU-768-PACK_PK | 1.32x | below_target | 90 |
+| DTRU-Light | 1.23x | below_target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替。**诚实记为 below_target**：为真实正收益且 KAT 通过，但未达 2.5× 门槛——SM3 只占本候选总耗时的一部分，其余为 NTT/多项式或大整数运算。
 

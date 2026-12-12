@@ -52,9 +52,9 @@ K3 上 gcc 15.2 对参考的编译质量已经很高：实测共享后每轮约 
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| Cuishen-512 | 1.282× | below_target | 90 |
-| Cuishen-768 | 1.256× | below_target | 90 |
-| Cuishen-1024 | 1.337× | below_target | 90 |
+| Cuishen-512 | 1.58x | below_target | 90 |
+| Cuishen-768 | 1.58x | below_target | 90 |
+| Cuishen-1024 | 1.69x | below_target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`，AB/BA 交替。**诚实记为 below_target**：为真实正收益且 KAT 通过，但未达 2.5× 门槛。
 

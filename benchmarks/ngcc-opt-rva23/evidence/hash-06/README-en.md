@@ -52,9 +52,9 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| Cuishen-512 | 1.282x | below_target | 90 |
-| Cuishen-768 | 1.256x | below_target | 90 |
-| Cuishen-1024 | 1.337x | below_target | 90 |
+| Cuishen-512 | 1.58x | below_target | 90 |
+| Cuishen-768 | 1.58x | below_target | 90 |
+| Cuishen-1024 | 1.69x | below_target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`, alternating AB/BA. **Honestly recorded as below_target**: a real positive gain with passing KAT, but short of the 2.5x threshold.
 

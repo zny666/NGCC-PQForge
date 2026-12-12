@@ -2,9 +2,24 @@
 
 [中文](README.md) · [Adopted CSV](../../comparison.csv)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| dove_classic_128 | 0.57x | 9 |
+| dove_classic_256 | 3.75x | 15 |
+| dove_classic_512 | 2.64x | 15 |
+| dove_pkc_skc_128 | 0.47x | 9 |
+| dove_pkc_skc_256 | 1.42x | 15 |
+| dove_pkc_skc_512 | 1.94x | 15 |
+
 Building on existing matrix panels, classic Pi2 reuse and SM3 assembly, GF(256) nibble register tables use ASIMD PMULL. Nibble products and their ×16 products have bounded degree permitting one 0x1b fold; arbitrary GF(256) multiplication retains full reduction. The 256 parameters use eight rows ×32 bytes, and 512 uses four rows ×64 bytes, sharing nibble extraction. Boundary data is zero-padded before the accumulation loop to avoid copies and spills inside that loop. Classic-256 Pi3 key generation caches the Tᵗ tables across all 96 Pi3 matrices, caches Bₖ by k1, and fuses both products before storing. Table preparation drops from 192 sets to 11, using 960 KiB additional scratch space with the ordinary matrix path on allocation failure. Lookups stay in registers. Overlap, allocation failure and DOVE128 retain the existing path.
 
-| Parameter | End-to-end mean speedup | Median speedup | Samples per side |
+| Parameter | Incremental mean speedup | Incremental median speedup | Samples per side |
 | --- | ---: | ---: | ---: |
 | dove_classic_256 | 1.634× | 1.699× | 15 |
 | dove_classic_512 | 1.228× | 1.198× | 15 |

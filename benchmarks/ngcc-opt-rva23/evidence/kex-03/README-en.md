@@ -2,6 +2,12 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+This candidate has 25 parameter sets, above the Markdown large-table limit; per-parameter values are in the [final CSV](../../comparison.csv). Caliber: exact ratio of the sums of per-operation means against the same platform's unoptimized reference baseline.
+
+Median mean gain 2.04x, range 1.67x--2.61x.
+
 This directory describes the adopted RVA23 implementation. Parameter coverage and source integration are defined by [implementation.json](../../../../vendor/ngcc-opt-rva23/kex-03/implementation.json); single-threaded performance was collected on SpacemiT K3 (RVA23U64 subset, VLEN=256).
 
 ## Method

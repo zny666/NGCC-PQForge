@@ -35,7 +35,7 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 | Parameter | End-to-end mean speedup | N |
 | --- | ---: | ---: |
 | vdoo_128 | 1.89x | 30 |
-| vdoo_256 | 2.40x | 30 |
+| vdoo_256 | 2.41x | 30 |
 | vdoo_512 | 2.53x | 30 |
 Confirmation run: `--qualify --samples 10 --batches 3 --workers 1 --cpu 2`, alternating AB/BA, full KAT per parameter plus per-sample correctness and deterministic public-output checks. **10x3 samples rather than 30x3**: the vdoo_512 reference flow is about 104 s, so 30x3 on both sides would take hours of board time. N is recorded per parameter in the CSV.
 

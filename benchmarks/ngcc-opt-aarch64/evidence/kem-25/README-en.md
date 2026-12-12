@@ -2,6 +2,27 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| NEV_1024_1409_ICCS | 1.57x | 90 |
+| NEV_1024_3329_ICCS | 1.61x | 90 |
+| NEV_1024_769_C_ICCS | 1.46x | 90 |
+| NEV_1024_769_ICCS | 1.32x | 90 |
+| NEV_2048_1409_ICCS | 1.33x | 90 |
+| NEV_2048_3329_ICCS | 1.69x | 90 |
+| NEV_2048_769_C_ICCS | 1.49x | 90 |
+| NEV_2048_769_ICCS | 1.35x | 90 |
+| NEV_512_1409_ICCS | 1.63x | 90 |
+| NEV_512_3329_ICCS | 1.60x | 90 |
+| NEV_512_769_C_ICCS | 0.91x | 90 |
+| NEV_512_769_ICCS | 1.38x | 90 |
+
 This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/kem-25/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
 
 ## Optimization Method

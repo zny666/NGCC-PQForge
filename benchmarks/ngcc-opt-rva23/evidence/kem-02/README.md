@@ -41,11 +41,11 @@
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| Amoeba128 | 2.287× | below_target | 90 |
-| Amoeba192 | 2.258× | below_target | 90 |
-| Amoeba256 | 2.057× | below_target | 90 |
-| Amoeba384 | 1.961× | below_target | 90 |
-| Amoeba512 | 1.812× | below_target | 90 |
+| Amoeba128 | 2.27x | below_target | 90 |
+| Amoeba192 | 2.26x | below_target | 90 |
+| Amoeba256 | 2.06x | below_target | 90 |
+| Amoeba384 | 1.98x | below_target | 90 |
+| Amoeba512 | 1.82x | below_target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替。**诚实记为 below_target**：为真实正收益且 KAT 通过，但未达 2.5× 门槛——SM3 只占本候选总耗时的一部分，其余为 NTT/多项式或大整数运算。
 

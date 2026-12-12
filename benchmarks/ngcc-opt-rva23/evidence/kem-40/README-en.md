@@ -41,9 +41,9 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| yuanyang-1024 | 1.225x | below_target | 90 |
-| yuanyang-2048 | 1.214x | below_target | 90 |
-| yuanyang-512 | 1.300x | below_target | 90 |
+| yuanyang-1024 | 1.23x | below_target | 90 |
+| yuanyang-2048 | 1.22x | below_target | 90 |
+| yuanyang-512 | 1.29x | below_target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`, alternating AB/BA. **Honestly recorded as below_target**: a real positive gain with passing KAT, but short of the 2.5x threshold - SM3 is only part of this candidate's runtime, the rest being NTT/polynomial or big-integer work.
 

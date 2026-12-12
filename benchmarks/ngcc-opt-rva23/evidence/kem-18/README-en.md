@@ -13,10 +13,10 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| Loong128 | pass | 2.61× | pass |
-| Loong256 | pass | 2.51× | pass |
-| Loong384 | pass | 2.99× | pass |
-| Loong512 | pass | 2.84× | pass |
+| Loong128 | pass | 2.65x | pass |
+| Loong256 | pass | 2.54x | pass |
+| Loong384 | pass | 3.00x | pass |
+| Loong512 | pass | 2.85x | pass |
 
 ## Components and Conclusions
 

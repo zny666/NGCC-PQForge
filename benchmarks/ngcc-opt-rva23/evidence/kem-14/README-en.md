@@ -49,17 +49,17 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| DTRU-1024 | 1.301x | below_target | 90 |
-| DTRU-1024-PACK_PK | 1.312x | below_target | 90 |
-| DTRU-1536 | 1.353x | below_target | 90 |
-| DTRU-1536-PACK_PK | 1.271x | below_target | 90 |
-| DTRU-2048 | 1.347x | below_target | 90 |
-| DTRU-2048-PACK_PK | 1.267x | below_target | 90 |
-| DTRU-648 | 1.281x | below_target | 90 |
-| DTRU-648-PACK_PK | 1.284x | below_target | 90 |
-| DTRU-768 | 1.367x | below_target | 90 |
-| DTRU-768-PACK_PK | 1.327x | below_target | 90 |
-| DTRU-Light | 1.226x | below_target | 90 |
+| DTRU-1024 | 1.30x | below_target | 90 |
+| DTRU-1024-PACK_PK | 1.31x | below_target | 90 |
+| DTRU-1536 | 1.35x | below_target | 90 |
+| DTRU-1536-PACK_PK | 1.26x | below_target | 90 |
+| DTRU-2048 | 1.34x | below_target | 90 |
+| DTRU-2048-PACK_PK | 1.27x | below_target | 90 |
+| DTRU-648 | 1.28x | below_target | 90 |
+| DTRU-648-PACK_PK | 1.28x | below_target | 90 |
+| DTRU-768 | 1.36x | below_target | 90 |
+| DTRU-768-PACK_PK | 1.32x | below_target | 90 |
+| DTRU-Light | 1.23x | below_target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`, alternating AB/BA. **Honestly recorded as below_target**: a real positive gain with passing KAT, but short of the 2.5x threshold - SM3 is only part of this candidate's runtime, the rest being NTT/polynomial or big-integer work.
 

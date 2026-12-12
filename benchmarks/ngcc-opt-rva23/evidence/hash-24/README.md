@@ -13,9 +13,9 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| QSH-512 | pass | 5.92× | target |
-| QSH-768 | pass | 6.38× | target |
-| QSH-1024 | pass | 6.23× | target |
+| QSH-512 | pass | 6.00x | target |
+| QSH-768 | pass | 6.49x | target |
+| QSH-1024 | pass | 6.26x | target |
 
 ## 组件与结论
 

@@ -40,10 +40,10 @@
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| Cheetah128 | 1.618× | below_target | 90 |
-| Cheetah256 | 1.745× | below_target | 90 |
-| Cheetah384 | 2.326× | below_target | 90 |
-| Cheetah512 | 2.426× | below_target | 90 |
+| Cheetah128 | 1.62x | below_target | 90 |
+| Cheetah256 | 1.75x | below_target | 90 |
+| Cheetah384 | 2.32x | below_target | 90 |
+| Cheetah512 | 2.44x | below_target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替。**诚实记为 below_target**：为真实正收益且 KAT 通过，但未达 2.5× 门槛——SM3 只占本候选总耗时的一部分，其余为 NTT/多项式或大整数运算。
 

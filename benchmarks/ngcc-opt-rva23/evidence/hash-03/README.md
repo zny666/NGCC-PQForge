@@ -13,8 +13,8 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| CHash_512 | pass | 5.47× | target |
-| CHash_1024 | pass | 5.49× | target |
+| CHash_512 | pass | 5.49x | target |
+| CHash_1024 | pass | 5.47x | target |
 
 ## 组件与结论
 

@@ -37,9 +37,9 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| Iphe-512 | 10.363x | target | 90 |
-| Iphe-768 | 9.041x | target | 90 |
-| Iphe-1024 | 8.983x | target | 90 |
+| Iphe-512 | 11.87x | target | 90 |
+| Iphe-768 | 10.14x | target | 90 |
+| Iphe-1024 | 10.10x | target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`, alternating AB/BA. Component level: the 12-round permutation microbenchmark is 13.6x over an independently re-implemented reference. The aarch64 confirmation for the same method was 9.42x/9.12x/8.54x; the K3 port lands in the same range.
 

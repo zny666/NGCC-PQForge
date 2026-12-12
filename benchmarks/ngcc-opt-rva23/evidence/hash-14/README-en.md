@@ -45,10 +45,10 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| Laurus-512 | 4.502x | target | 90 |
-| Laurus-768 | 4.500x | target | 90 |
-| Laurus-1024 | 4.501x | target | 90 |
-| Laurus-XOF | 4.516x | target | 90 |
+| Laurus-512 | 4.76x | target | 90 |
+| Laurus-768 | 4.79x | target | 90 |
+| Laurus-1024 | 4.83x | target | 90 |
+| Laurus-XOF | 4.59x | target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`, alternating AB/BA. This candidate had never been attempted on K3 before.
 

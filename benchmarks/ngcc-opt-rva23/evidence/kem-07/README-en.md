@@ -13,9 +13,9 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| BRQC-128 | pass | 86.89x | target |
-| BRQC-256 | pass | 25.89x | target |
-| BRQC-512 | pass | 59.99x | target |
+| BRQC-128 | pass | 86.45x | target |
+| BRQC-256 | pass | 25.92x | target |
+| BRQC-512 | pass | 60.24x | target |
 
 ## Second round: shared hardware SM3 (incremental gain)
 

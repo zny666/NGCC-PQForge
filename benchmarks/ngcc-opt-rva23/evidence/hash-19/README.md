@@ -60,12 +60,12 @@ DBL 有 3 套密钥 = 27 字，加上 S 盒与循环临时寄存器会超出 28 
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| MoFang-256 | 10.378× | target | 90 |
-| MoFang-512 | 9.580× | target | 90 |
-| MoFang-256-XOF | 8.859× | target | 90 |
-| MoFang-768 | 12.705× | target | 90 |
-| MoFang-1024 | 12.159× | target | 90 |
-| MoFang-768-XOF | 10.009× | target | 90 |
+| MoFang-256 | 11.31x | target | 90 |
+| MoFang-512 | 10.37x | target | 90 |
+| MoFang-256-XOF | 9.67x | target | 90 |
+| MoFang-768 | 13.60x | target | 90 |
+| MoFang-1024 | 12.62x | target | 90 |
+| MoFang-768-XOF | 10.90x | target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`，AB/BA 交替。
 

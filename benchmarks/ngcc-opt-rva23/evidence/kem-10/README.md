@@ -13,9 +13,9 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| CMultiURAG-128 | pass | 38.6× | target |
-| CMultiURAG-256 | pass | 55.7× | target |
-| CMultiURAG-512 | pass | 21.1× | target |
+| CMultiURAG-128 | pass | 38.50x | target |
+| CMultiURAG-256 | pass | 55.43x | target |
+| CMultiURAG-512 | pass | 21.17x | target |
 
 ## 组件与结论
 

@@ -41,9 +41,9 @@
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| yuanyang-1024 | 1.225× | below_target | 90 |
-| yuanyang-2048 | 1.214× | below_target | 90 |
-| yuanyang-512 | 1.300× | below_target | 90 |
+| yuanyang-1024 | 1.23x | below_target | 90 |
+| yuanyang-2048 | 1.22x | below_target | 90 |
+| yuanyang-512 | 1.29x | below_target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替。**诚实记为 below_target**：为真实正收益且 KAT 通过，但未达 2.5× 门槛——SM3 只占本候选总耗时的一部分，其余为 NTT/多项式或大整数运算。
 

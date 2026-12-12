@@ -2,6 +2,18 @@
 
 [English](<README-en.md>)
 
+## 端到端结果
+
+[最终 CSV](../../comparison.csv) 保存当前采纳实现的逐操作耗时与样本数，单位为 µs。
+
+逐参数端到端均值收益，相对同平台**无优化参考基线**，为分量均值之和的精确比值（逐操作中位数、P95 等统计见 [CSV](../../comparison.csv)）。N 为优化侧样本数。
+
+| 参数 | 端到端均值提升 | N |
+| --- | ---: | ---: |
+| Aigis-sig1 | 2.62x | 90 |
+| Aigis-sig2 | 2.83x | 90 |
+| Aigis-sig3 | 3.06x | 90 |
+
 - **决定**：PROMOTE（3/3 参数达标（2.65–3.06×，完整 KAT））。
 - **后端**：`RVA23_Assembly`（overlay：`vendor/ngcc-opt-rva23/sign-01/`）。
 - **实测平台**：SpacemiT K3，VLEN=256，cpu2 绑核 @2.2GHz，kernel 6.18.3，Bianbu gcc 15.2.0，`CLOCK_MONOTONIC_RAW` 1 ns。RVA23U64 子集（缺 Zacas/Zabha/Zicclsm）。

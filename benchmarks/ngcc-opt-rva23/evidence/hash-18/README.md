@@ -46,16 +46,16 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| MEGASCON-1024 | 2.95× | 15 |
-| MEGASCON-384 | 3.19× | 15 |
-| MEGASCON-384-XOF-1024 | 2.83× | 15 |
-| MEGASCON-384-XOF-2048 | 2.77× | 15 |
-| MEGASCON-384-XOF-256 | 3.04× | 15 |
-| MEGASCON-512 | 3.20× | 15 |
-| MEGASCON-512-XOF-1024 | 2.85× | 15 |
-| MEGASCON-512-XOF-2048 | 2.79× | 15 |
-| MEGASCON-512-XOF-256 | 3.09× | 15 |
-| MEGASCON-768 | 2.93× | 15 |
+| MEGASCON-1024 | 2.95x | 15 |
+| MEGASCON-384 | 3.19x | 15 |
+| MEGASCON-384-XOF-1024 | 2.83x | 15 |
+| MEGASCON-384-XOF-2048 | 2.77x | 15 |
+| MEGASCON-384-XOF-256 | 3.04x | 15 |
+| MEGASCON-512 | 3.20x | 15 |
+| MEGASCON-512-XOF-1024 | 2.85x | 15 |
+| MEGASCON-512-XOF-2048 | 2.79x | 15 |
+| MEGASCON-512-XOF-256 | 3.09x | 15 |
+| MEGASCON-768 | 2.93x | 15 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 

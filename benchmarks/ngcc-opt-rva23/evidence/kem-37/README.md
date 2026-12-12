@@ -13,10 +13,10 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| TriQ-KEM-128 | pass | 5.21× | target |
-| TriQ-KEM-256 | pass | 6.70× | target |
-| TriQ-KEM-384 | pass | 6.79× | target |
-| TriQ-KEM-512 | pass | 7.44× | target |
+| TriQ-KEM-128 | pass | 5.22x | target |
+| TriQ-KEM-256 | pass | 6.70x | target |
+| TriQ-KEM-384 | pass | 6.83x | target |
+| TriQ-KEM-512 | pass | 7.43x | target |
 
 ## 第二轮：接入共享硬件 SM3（增量收益）
 

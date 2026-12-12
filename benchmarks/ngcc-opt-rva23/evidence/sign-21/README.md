@@ -42,14 +42,14 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| ReSolveD-alpha-160f | 7.95× | 15 |
-| ReSolveD-alpha-160s | 20.69× | 15 |
-| ReSolveD-alpha-256f | 17.24× | 15 |
-| ReSolveD-alpha-256s | 32.88× | 15 |
-| ReSolveD-alpha-384f | 3.57× | 15 |
-| ReSolveD-alpha-384s | 3.96× | 15 |
-| ReSolveD-alpha-512f | 1.47× | 15 |
-| ReSolveD-alpha-512s | 1.43× | 15 |
+| ReSolveD-alpha-160f | 7.95x | 15 |
+| ReSolveD-alpha-160s | 20.69x | 15 |
+| ReSolveD-alpha-256f | 17.24x | 15 |
+| ReSolveD-alpha-256s | 32.88x | 15 |
+| ReSolveD-alpha-384f | 3.57x | 15 |
+| ReSolveD-alpha-384s | 3.96x | 15 |
+| ReSolveD-alpha-512f | 1.47x | 15 |
+| ReSolveD-alpha-512s | 1.45x | 15 |
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。

@@ -41,9 +41,9 @@
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| OAEP-NTRU-1296 | 1.574× | below_target | 90 |
-| OAEP-NTRU-2592 | 1.785× | below_target | 90 |
-| OAEP-NTRU-648 | 1.454× | below_target | 90 |
+| OAEP-NTRU-1296 | 1.57x | below_target | 90 |
+| OAEP-NTRU-2592 | 1.78x | below_target | 90 |
+| OAEP-NTRU-648 | 1.46x | below_target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`，AB/BA 交替。**诚实记为 below_target**：为真实正收益且 KAT 通过，但未达 2.5× 门槛——SM3 只占本候选总耗时的一部分，其余为 NTT/多项式或大整数运算。
 

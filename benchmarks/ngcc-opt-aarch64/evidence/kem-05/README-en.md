@@ -2,9 +2,21 @@
 
 [中文](README.md) · [Adopted CSV](../../comparison.csv) · [Source configuration](../../../../vendor/ngcc-opt-aarch64/kem-05/implementation.json)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| BIKE_v2_128 | 27.03x | 90 |
+| BIKE_v2_256 | 97.25x | 15 |
+| BIKE_v2_512 | 138.77x | 15 |
+
 For BIKE_v2_256 and BIKE_v2_512, sparse multiplication uses contiguous-span word rotations. Extended Euclid inversion tracks degree bounds for both coefficient polynomials and updates only their active word spans, retaining cyclic rotation as a fallback at the ring boundary. Decoder counting splits each cyclic shift into two contiguous spans and accumulates all position counts with NEON. uint16 counters cover DV=273 in the 512 parameter. Threshold metrics and the main flip decision share the same per-iteration counts; masked flips skip unselected positions. Syndrome update timing, model inputs, threshold policy and iteration order are retained. The 128 parameter retains its existing source paths.
 
-| Parameter | End-to-end mean speedup | Median speedup | Samples per side |
+| Parameter | Incremental mean speedup | Incremental median speedup | Samples per side |
 | --- | ---: | ---: | ---: |
 | BIKE_v2_256 | 1.148× | 1.168× | 15 |
 | BIKE_v2_512 | 1.299× | 1.260× | 15 |

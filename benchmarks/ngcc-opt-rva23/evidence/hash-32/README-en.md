@@ -39,12 +39,12 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| ZC-EDMC-1280-512 | 1.211x | below_target | 90 |
-| ZC-EDMC-1280-768 | 1.212x | below_target | 90 |
-| ZC-EDMC-1280-1024 | 1.273x | below_target | 90 |
-| ZC-EDMC-1536-512 | 5.501x | target | 90 |
-| ZC-EDMC-1536-768 | 6.747x | target | 90 |
-| ZC-EDMC-1536-1024 | 7.873x | target | 90 |
+| ZC-EDMC-1280-512 | 2.70x | pass | 90 |
+| ZC-EDMC-1280-768 | 1.97x | below_target | 90 |
+| ZC-EDMC-1280-1024 | 1.60x | below_target | 90 |
+| ZC-EDMC-1536-512 | 6.67x | target | 90 |
+| ZC-EDMC-1536-768 | 7.49x | target | 90 |
+| ZC-EDMC-1536-1024 | 8.27x | target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`, alternating AB/BA.
 

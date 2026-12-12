@@ -99,12 +99,12 @@ L4 两个参数未接入本轮内核，数值变化在测量噪声内。
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| Lore-SHAKE-L1 | 3.65× | 90 |
-| Lore-SHAKE-L2 | 6.10× | 90 |
-| Lore-SHAKE-L3 | 6.38× | 90 |
-| Lore-SHAKE-L4 | 4.35× | 90 |
-| Lore-SM3-L1 | 2.33× | 90 |
-| Lore-SM3-L2 | 4.56× | 90 |
-| Lore-SM3-L3 | 4.66× | 90 |
-| Lore-SM3-L4 | 3.67× | 90 |
+| Lore-SHAKE-L1 | 3.66x | 90 |
+| Lore-SHAKE-L2 | 6.08x | 90 |
+| Lore-SHAKE-L3 | 6.39x | 90 |
+| Lore-SHAKE-L4 | 4.35x | 90 |
+| Lore-SM3-L1 | 2.33x | 90 |
+| Lore-SM3-L2 | 4.57x | 90 |
+| Lore-SM3-L3 | 4.66x | 90 |
+| Lore-SM3-L4 | 3.69x | 90 |
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。

@@ -2,6 +2,30 @@
 
 [English](README-en.md)
 
+## 端到端结果
+
+[最终 CSV](../../comparison.csv) 保存当前采纳实现的逐操作耗时与样本数，单位为 µs。
+
+逐参数端到端均值收益，相对同平台**无优化参考基线**，为分量均值之和的精确比值（逐操作中位数、P95 等统计见 [CSV](../../comparison.csv)）。N 为优化侧样本数。
+
+| 参数 | 端到端均值提升 | N |
+| --- | ---: | ---: |
+| Scloudplus-128-AES-packed10 | 17.01x | 90 |
+| Scloudplus-128-SHAKE-packed10 | 2.24x | 90 |
+| Scloudplus-128-SM3-packed10 | 2.62x | 90 |
+| Scloudplus-192-AES-packed10 | 14.09x | 90 |
+| Scloudplus-192-SHAKE-packed10 | 2.18x | 90 |
+| Scloudplus-192-SM3-packed10 | 2.71x | 90 |
+| Scloudplus-256-AES-packed10 | 15.76x | 90 |
+| Scloudplus-256-SHAKE-packed10 | 2.30x | 90 |
+| Scloudplus-256-SM3-packed10 | 2.73x | 90 |
+| Scloudplus-384-AES-packed10 | 15.26x | 90 |
+| Scloudplus-384-SHAKE-packed10 | 2.26x | 90 |
+| Scloudplus-384-SM3-packed10 | 2.73x | 90 |
+| Scloudplus-512-AES-packed10 | 15.87x | 90 |
+| Scloudplus-512-SHAKE-packed10 | 2.38x | 90 |
+| Scloudplus-512-SM3-packed10 | 3.00x | 90 |
+
 本目录说明当前 AArch64 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-aarch64/kem-35/implementation.json) 定义；单线程性能在 Apple M4 Pro/macOS 上采集。
 
 ## 优化方法

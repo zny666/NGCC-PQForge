@@ -13,9 +13,9 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| scabbard128 | pass | 3.30× | target |
-| scabbard256 | pass | 5.02× | target |
-| scabbard512 | pass | 8.45× | target |
+| scabbard128 | pass | 3.27x | pass |
+| scabbard256 | pass | 5.05x | target |
+| scabbard512 | pass | 8.43x | target |
 
 ## 组件与结论
 

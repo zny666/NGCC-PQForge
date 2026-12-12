@@ -13,8 +13,8 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| Wish512 | pass | 87.3× | target |
-| Wish1024 | pass | 164.9× | target |
+| Wish512 | pass | 84.32x | target |
+| Wish1024 | pass | 174.29x | target |
 
 ## Components and Conclusions
 

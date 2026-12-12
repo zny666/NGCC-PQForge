@@ -38,14 +38,14 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| CEDRUSALPHA-160f | 3.96× | 15 |
-| CEDRUSALPHA-160s | 3.99× | 15 |
-| CEDRUSALPHA-256f | 4.16× | 15 |
-| CEDRUSALPHA-256s | 4.07× | 15 |
-| CEDRUSALPHA-384f | 4.32× | 15 |
-| CEDRUSALPHA-384s | 4.25× | 15 |
-| CEDRUSALPHA-512f | 4.33× | 15 |
-| CEDRUSALPHA-512s | 4.28× | 15 |
+| CEDRUSALPHA-160f | 3.96x | 15 |
+| CEDRUSALPHA-160s | 3.99x | 15 |
+| CEDRUSALPHA-256f | 4.16x | 15 |
+| CEDRUSALPHA-256s | 4.07x | 15 |
+| CEDRUSALPHA-384f | 4.32x | 15 |
+| CEDRUSALPHA-384s | 4.25x | 15 |
+| CEDRUSALPHA-512f | 4.33x | 15 |
+| CEDRUSALPHA-512s | 4.28x | 15 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 

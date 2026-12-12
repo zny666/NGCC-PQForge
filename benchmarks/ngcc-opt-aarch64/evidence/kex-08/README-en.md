@@ -2,6 +2,17 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| NIIKE-lv128 | 1.22x | 9 |
+| NIIKE-lv256 | 1.05x | 9 |
+
 The adopted implementation covers `NIIKE-lv128` and `NIIKE-lv256`. Parameter integration is defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/kex-08/implementation.json).
 
 ## Adopted Method

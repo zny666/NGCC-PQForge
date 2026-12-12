@@ -2,6 +2,12 @@
 
 [English](README-en.md)
 
+## 端到端结果
+
+该候选有 25 个参数集，超过 Markdown 大表限制，逐参数数值见[最终 CSV](../../comparison.csv)。口径：相对同平台无优化参考基线，分量均值之和的精确比值。
+
+均值提升中位数 2.04x，范围 1.67x--2.61x。
+
 本目录说明当前 RVA23 采用实现。参数与源码接入由 [implementation.json](../../../../vendor/ngcc-opt-rva23/kex-03/implementation.json) 定义；单线程性能在 SpacemiT K3（RVA23U64 子集，VLEN=256）上采集。
 
 ## 优化方法

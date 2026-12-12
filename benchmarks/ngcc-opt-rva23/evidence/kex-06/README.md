@@ -52,11 +52,11 @@ aarch64 的 kex-06 overlay 替换 `auxfunc.c`、`drng.c`、`poly.c`、`nike.c` �
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| MAMBA-NIKE-128 | 8.49× | 15 |
-| MAMBA-NIKE-192 | 10.22× | 15 |
-| MAMBA-NIKE-256 | 8.50× | 15 |
-| MAMBA-NIKE-384 | 6.45× | 15 |
-| MAMBA-NIKE-512 | 6.75× | 15 |
+| MAMBA-NIKE-128 | 8.49x | 15 |
+| MAMBA-NIKE-192 | 10.22x | 15 |
+| MAMBA-NIKE-256 | 8.50x | 15 |
+| MAMBA-NIKE-384 | 6.46x | 15 |
+| MAMBA-NIKE-512 | 6.75x | 15 |
 
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 

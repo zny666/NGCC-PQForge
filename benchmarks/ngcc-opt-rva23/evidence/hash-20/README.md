@@ -50,16 +50,16 @@ MOZI-768/1024 走 **F-sponge**：末块域分隔 `state[rate] ^= 0x80` 与每次
 
 | 参数 | 端到端均值提升 | 状态 | KAT | N |
 | --- | ---: | --- | --- | ---: |
-| MOZI-1024 | 5.266× | target | pass | 90 |
-| MOZI-384 | 5.367× | target | pass | 90 |
-| MOZI-384-XOF-1024 | 4.062× | target | pass | 90 |
-| MOZI-384-XOF-2048 | 4.391× | target | pass | 90 |
-| MOZI-384-XOF-256 | 4.692× | target | pass | 90 |
-| MOZI-512 | 5.458× | target | pass | 90 |
-| MOZI-512-XOF-1024 | 4.088× | target | pass | 90 |
-| MOZI-512-XOF-2048 | 4.289× | target | pass | 90 |
-| MOZI-512-XOF-256 | 4.761× | target | pass | 90 |
-| MOZI-768 | 5.442× | target | pass | 90 |
+| MOZI-1024 | 6.42x | target | pass | 90 |
+| MOZI-384 | 6.42x | target | pass | 90 |
+| MOZI-384-XOF-1024 | 4.75x | target | pass | 90 |
+| MOZI-384-XOF-2048 | 4.64x | target | pass | 90 |
+| MOZI-384-XOF-256 | 5.47x | target | pass | 90 |
+| MOZI-512 | 6.30x | target | pass | 90 |
+| MOZI-512-XOF-1024 | 4.71x | target | pass | 90 |
+| MOZI-512-XOF-2048 | 4.71x | target | pass | 90 |
+| MOZI-512-XOF-256 | 6.55x | target | pass | 90 |
+| MOZI-768 | 6.14x | target | pass | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`，AB/BA 交替，每侧 90 个样本，56 字节消息。10/10 参数达 `target`（≥3.5×）。XOF-2048 需三次置换，故倍数略低于单次置换的实例。
 

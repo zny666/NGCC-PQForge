@@ -41,9 +41,9 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| ZEN_128 | 1.814x | below_target | 90 |
-| ZEN_256 | 1.531x | below_target | 90 |
-| ZEN_512 | 1.577x | below_target | 90 |
+| ZEN_128 | 1.82x | below_target | 90 |
+| ZEN_256 | 1.52x | below_target | 90 |
+| ZEN_512 | 1.58x | below_target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`, alternating AB/BA. **Honestly recorded as below_target**: a real positive gain with passing KAT, but short of the 2.5x threshold - SM3 is only part of this candidate's runtime, the rest being NTT/polynomial or big-integer work.
 

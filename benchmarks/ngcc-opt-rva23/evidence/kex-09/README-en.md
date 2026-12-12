@@ -13,10 +13,10 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| TriQ-KEX-128 | pass | 3.82× | target |
-| TriQ-KEX-256 | pass | 5.54× | target |
-| TriQ-KEX-384 | pass | 4.67× | target |
-| TriQ-KEX-512 | pass | 6.27× | target |
+| TriQ-KEX-128 | pass | 3.82x | target |
+| TriQ-KEX-256 | pass | 5.53x | target |
+| TriQ-KEX-384 | pass | 4.67x | target |
+| TriQ-KEX-512 | pass | 6.11x | target |
 
 ## Components and Conclusions
 

@@ -55,10 +55,10 @@ Litchi 与 Laurus 的 `F1600_StatePermute` **功能完全相同**（RC 表、the
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| litchi_512 | 4.631× | target | 90 |
-| litchi_768 | 4.547× | target | 90 |
-| litchi_1024 | 4.572× | target | 90 |
-| litchi_xof | 4.506× | target | 90 |
+| litchi_512 | 4.85x | target | 90 |
+| litchi_768 | 4.83x | target | 90 |
+| litchi_1024 | 5.03x | target | 90 |
+| litchi_xof | 4.93x | target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`，AB/BA 交替。
 

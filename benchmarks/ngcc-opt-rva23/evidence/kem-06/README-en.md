@@ -13,9 +13,9 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| BRA-128 | pass | 36.24x | target |
+| BRA-128 | pass | 36.28x | target |
 | BRA-256 | pass | 46.86x | target |
-| BRA-512 | pass | 66.82x | target |
+| BRA-512 | pass | 66.86x | target |
 
 ## Second round: shared hardware SM3 (incremental gain)
 

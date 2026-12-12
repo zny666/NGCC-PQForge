@@ -13,11 +13,11 @@
 
 | Parameter set | KAT | e2e | Status |
 |---|---|---:|---|
-| POLARLAC-128 | pass | 2.252× | below_target |
-| POLARLAC-256 | pass | 2.166× | below_target |
-| POLARLAC-512 | pass | 2.766× | pass |
-| POLARLAC-512-Star | pass | 2.627× | pass |
-| POLARLAC-Light | pass | 2.160× | below_target |
+| POLARLAC-128 | pass | 2.25x | below_target |
+| POLARLAC-256 | pass | 2.16x | below_target |
+| POLARLAC-512 | pass | 2.74x | pass |
+| POLARLAC-512-Star | pass | 2.59x | pass |
+| POLARLAC-Light | pass | 2.17x | below_target |
 
 ## Components and Conclusions
 

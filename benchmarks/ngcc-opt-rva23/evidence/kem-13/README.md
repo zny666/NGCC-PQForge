@@ -13,9 +13,9 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| DKEM-128 | pass | 2.17× | below_target |
-| DKEM-256 | pass | 2.27× | below_target |
-| DKEM-512 | pass | 3.01× | pass |
+| DKEM-128 | pass | 2.18x | below_target |
+| DKEM-256 | pass | 2.26x | below_target |
+| DKEM-512 | pass | 3.00x | pass |
 
 ## 组件与结论
 

@@ -60,12 +60,12 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| MoFang-256 | 10.378x | target | 90 |
-| MoFang-512 | 9.580x | target | 90 |
-| MoFang-256-XOF | 8.859x | target | 90 |
-| MoFang-768 | 12.705x | target | 90 |
-| MoFang-1024 | 12.159x | target | 90 |
-| MoFang-768-XOF | 10.009x | target | 90 |
+| MoFang-256 | 11.31x | target | 90 |
+| MoFang-512 | 10.37x | target | 90 |
+| MoFang-256-XOF | 9.67x | target | 90 |
+| MoFang-768 | 13.60x | target | 90 |
+| MoFang-1024 | 12.62x | target | 90 |
+| MoFang-768-XOF | 10.90x | target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`, alternating AB/BA.
 

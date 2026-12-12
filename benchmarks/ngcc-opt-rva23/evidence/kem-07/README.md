@@ -13,9 +13,9 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| BRQC-128 | pass | 86.89× | target |
-| BRQC-256 | pass | 25.89× | target |
-| BRQC-512 | pass | 59.99× | target |
+| BRQC-128 | pass | 86.45x | target |
+| BRQC-256 | pass | 25.92x | target |
+| BRQC-512 | pass | 60.24x | target |
 
 ## 第二轮：接入共享硬件 SM3（增量收益）
 

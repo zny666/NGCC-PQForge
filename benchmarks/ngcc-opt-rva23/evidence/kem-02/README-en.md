@@ -41,11 +41,11 @@ The [final CSV](../../comparison.csv) holds per-operation timings and sample cou
 
 | Parameter | End-to-end mean speedup | Status | N |
 | --- | ---: | --- | ---: |
-| Amoeba128 | 2.287x | below_target | 90 |
-| Amoeba192 | 2.258x | below_target | 90 |
-| Amoeba256 | 2.057x | below_target | 90 |
-| Amoeba384 | 1.961x | below_target | 90 |
-| Amoeba512 | 1.812x | below_target | 90 |
+| Amoeba128 | 2.27x | below_target | 90 |
+| Amoeba192 | 2.26x | below_target | 90 |
+| Amoeba256 | 2.06x | below_target | 90 |
+| Amoeba384 | 1.98x | below_target | 90 |
+| Amoeba512 | 1.82x | below_target | 90 |
 
 Confirmation run: `--qualify --samples 30 --batches 3 --workers 1 --cpu 2`, alternating AB/BA. **Honestly recorded as below_target**: a real positive gain with passing KAT, but short of the 2.5x threshold - SM3 is only part of this candidate's runtime, the rest being NTT/polynomial or big-integer work.
 

@@ -33,12 +33,12 @@
 
 | 参数 | 端到端均值提升 | N |
 | --- | ---: | ---: |
-| dove_classic_128 | 2.71× | 15 |
-| dove_classic_256 | 5.15× | 15 |
-| dove_classic_512 | 6.10× | 15 |
-| dove_pkc_skc_128 | 2.77× | 15 |
-| dove_pkc_skc_256 | 5.19× | 15 |
-| dove_pkc_skc_512 | 6.13× | 15 |
+| dove_classic_128 | 2.70x | 15 |
+| dove_classic_256 | 5.15x | 15 |
+| dove_classic_512 | 6.11x | 15 |
+| dove_pkc_skc_128 | 2.78x | 15 |
+| dove_pkc_skc_256 | 5.20x | 15 |
+| dove_pkc_skc_512 | 6.13x | 15 |
 验证口径与测量条件见[性能入口说明](../../README.md)。本页依据当前接入源码说明方法；单独的完整 API/KAT 验证结论以对应缓存记录为准。
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。

@@ -2,6 +2,25 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| MAMBA-Frost-128 | 11.01x | 90 |
+| MAMBA-Frost-192 | 11.55x | 90 |
+| MAMBA-Frost-256 | 12.74x | 90 |
+| MAMBA-Frost-384 | 13.81x | 90 |
+| MAMBA-Frost-512 | 9.41x | 90 |
+| MAMBA-Frost-CC-128 | 10.42x | 90 |
+| MAMBA-Frost-CC-192 | 11.57x | 90 |
+| MAMBA-Frost-CC-256 | 12.97x | 90 |
+| MAMBA-Frost-CC-384 | 14.03x | 90 |
+| MAMBA-Frost-CC-512 | 11.67x | 90 |
+
 This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/kem-20/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
 
 ## Optimization Method

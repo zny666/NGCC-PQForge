@@ -37,9 +37,9 @@
 
 | 参数 | 端到端均值提升 | 状态 | N |
 | --- | ---: | --- | ---: |
-| Iphe-512 | 10.363× | target | 90 |
-| Iphe-768 | 9.041× | target | 90 |
-| Iphe-1024 | 8.983× | target | 90 |
+| Iphe-512 | 11.87x | target | 90 |
+| Iphe-768 | 10.14x | target | 90 |
+| Iphe-1024 | 10.10x | target | 90 |
 
 确认运行 `--qualify --samples 30 --batches 3 --workers 1 --cpu 2 --hash-repetitions 64`，AB/BA 交替。组件级：12 轮置换微基准相对参考 13.6×（同口径独立重实现）。aarch64 同方法确认值为 9.42×/9.12×/8.54×，K3 移植后收益相当。
 

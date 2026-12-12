@@ -13,8 +13,8 @@
 
 | 参数 | KAT | e2e | 状态 |
 |---|---|---:|---|
-| CHAMP-512 | pass | 3.03× | pass |
-| CHAMP-1024 | pass | 3.63× | target |
+| CHAMP-512 | pass | 3.01x | pass |
+| CHAMP-1024 | pass | 3.63x | target |
 
 ## 组件与结论
 

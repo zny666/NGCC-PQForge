@@ -2,6 +2,23 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| GreatWall128f | 1.21x | 9 |
+| GreatWall128s | 1.46x | 9 |
+| GreatWall192f | 2.40x | 9 |
+| GreatWall192s | 2.65x | 9 |
+| GreatWall256f | 3.20x | 9 |
+| GreatWall256s | 2.59x | 9 |
+| GreatWall512f | 1.61x | 9 |
+| GreatWall512s | 0.92x | 9 |
+
 All eight parameters exceed 1.5x end-to-end WALL mean and median speedup against the frozen adopted implementation. The denominator is the already optimized AArch64 code adopted at task start. Both sides were rebuilt using the same build tool. Each parameter has three paired batches of three samples per side, totaling nine samples per side.
 
 ## Optimization

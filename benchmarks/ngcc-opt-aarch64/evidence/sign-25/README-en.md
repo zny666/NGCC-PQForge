@@ -2,6 +2,31 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| SQISign2Dsquare-Level1-eff_compressed | 0.28x | 9 |
+| SQISign2Dsquare-Level1-eff_uncompressed | 1.00x | 90 |
+| SQISign2Dsquare-Level1-sec_compressed | 0.25x | 9 |
+| SQISign2Dsquare-Level1-sec_uncompressed | 1.02x | 90 |
+| SQISign2Dsquare-Level2-eff_compressed | 0.20x | 9 |
+| SQISign2Dsquare-Level2-eff_uncompressed | 0.98x | 90 |
+| SQISign2Dsquare-Level2-sec_compressed | 1.00x | 90 |
+| SQISign2Dsquare-Level2-sec_uncompressed | 0.99x | 90 |
+| SQISign2Dsquare-Level3-eff_compressed | 0.24x | 9 |
+| SQISign2Dsquare-Level3-eff_uncompressed | 0.98x | 90 |
+| SQISign2Dsquare-Level3-sec_compressed | 0.99x | 90 |
+| SQISign2Dsquare-Level3-sec_uncompressed | 0.98x | 90 |
+| SQISign2Dsquare-Level5-eff_compressed | 0.29x | 9 |
+| SQISign2Dsquare-Level5-eff_uncompressed | 0.99x | 90 |
+| SQISign2Dsquare-Level5-sec_compressed | 1.03x | 90 |
+| SQISign2Dsquare-Level5-sec_uncompressed | 1.00x | 90 |
+
 This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/sign-25/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
 
 ## Optimization Method

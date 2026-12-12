@@ -2,9 +2,22 @@
 
 [中文](README.md) · [Adopted CSV](../../comparison.csv) · [Source configuration](../../../../vendor/ngcc-opt-aarch64/kem-17/implementation.json)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| hep-qc-1 | 2.10x | 30 |
+| hep-qc-3 | 2.01x | 30 |
+| hep-qc-5 | 3.02x | 15 |
+| hep-qc-7 | 3.29x | 15 |
+
 For hep-qc-5 and hep-qc-7, PMULL/Karatsuba multiplication uses a 16-word leaf threshold and accumulates product diagonals in SIMD registers to reduce intermediate memory traffic, retaining the original modular reduction and tail mask. Column permutation generates complete 64-bit words row by row with four-way unrolled bit gathering, using one row of scratch instead of a second full matrix. Long XOF outputs reuse their prefix to refresh the state, retaining the submitted 26-byte refresh width and remaining context contents. Three-block SM3 inputs use dedicated zero-block assembly when their last two blocks are all zero. Small-output XOF calls on 208-byte contexts additionally identify the fixed final block and use 64 assembly rounds with a preexpanded message schedule. The specialization compares all 64 bytes before activation; unmatched inputs retain general compression. Binary matrix multiplication caches the 16 GF(2) combinations of four input rows in 64-word panels and shares them across output rows, reducing repeated input scans. Existing nonzero output accumulation is retained; overlapping input/output uses the original routine. Other parameters retain their existing recipes.
 
-| Parameter | End-to-end mean speedup | Median speedup | Samples per side |
+| Parameter | Incremental mean speedup | Incremental median speedup | Samples per side |
 | --- | ---: | ---: | ---: |
 | hep-qc-5 | 1.172× | 1.210× | 15 |
 | hep-qc-7 | 1.191× | 1.226× | 15 |

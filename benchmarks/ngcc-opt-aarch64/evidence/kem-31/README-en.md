@@ -2,6 +2,18 @@
 
 [中文](README.md)
 
+## End-to-end results
+
+The [final CSV](../../comparison.csv) holds per-operation timings and sample counts for the adopted implementation; CSV times are µs.
+
+Per-parameter end-to-end mean gain against the same platform's **unoptimized reference baseline**, as the exact ratio of the sums of per-operation means (per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)). N is the optimized-side sample count.
+
+| Parameter | End-to-end mean speedup | N |
+| --- | ---: | ---: |
+| NGCC-1 | 1.03x | 30 |
+| NGCC-2 | 0.98x | 90 |
+| NGCC-3 | 0.17x | 90 |
+
 This directory documents the currently adopted AArch64 implementation. Parameter sets and source integration are defined in [implementation.json](../../../../vendor/ngcc-opt-aarch64/kem-31/implementation.json); single-threaded performance was measured on Apple M4 Pro/macOS.
 
 ## Optimization Method
@@ -70,7 +82,7 @@ This directory publishes only the README files; raw samples and machine-readable
 
 The submitted 13×59 / 26×60-bit Montgomery representations and exact lazy outputs are preserved. NGCC-3 uses AArch64 multiplication with two carry chains and caches the low 13 input limbs. Squaring retains the submitted implementation; exponentiation and encoding conversions use the same multiplication.
 
-| Parameter | End-to-end mean speedup | Median speedup | Samples per side |
+| Parameter | Incremental mean speedup | Incremental median speedup | Samples per side |
 | --- | ---: | ---: | ---: |
 | NGCC-3 | 1.048× | 1.044× | 90 |
 
