@@ -230,10 +230,25 @@ sign-05's vistrutith_d3_512f/512s **were adopted this round**:
 {0,2,5,8}; 2*8 < 512 so two folds necessarily clear), one fold for bf512_mul_64,
 and ublockith's already-verified two-fold forms for bf64/bf8. auxfunc/drng are
 byte-identical to ublockith's and reused directly. Differential-verified on
-**150016 cases**, full KAT 2/2, measured **512f 1.90x / 512s 1.69x** (both
-positive, honestly `below_target`). The gain is below ublockith's f variants
-because vistrutith spends more of its remaining time in convert_to_vole, Ballet
-and SM3; field multiplication is not the 59.5% share it was for ublockith.
+**150016 cases**, full KAT 2/2, initially 512f 1.90x / 512s 1.69x.
+
+**Karatsuba was then rejected and the AES round targeted instead.** Re-profiling
+put `bf512_mul` at **0.17%** (Amdahl cap 1.0017x) while `aes_sub_bytes` 42.25% +
+`aes_mix_columns` 11.04% + `aes_shift_rows` 3.12% = 56.4%. Call-chain check:
+`vistrutah_gf8_square_x8`/`gf8_mul_x8` are called only from `sbox_x8`, which is
+called only from `aes_sub_bytes`, and most `bf8_mul` calls sit inside
+`aes_mix_columns` --- **the apparent 39.6% GF(2^8) headroom was the internal
+implementation of a software AES round**. The reference `aes_round` is exactly
+`vaesem.vs` and `aes_final_round` exactly `vaesef.vs` (standard AES S-box, affine
+constant 0x63). `gen_vistrutah.py` + `asm/vistrutah_aes.S` replace two function
+bodies; differential-verified on **100008 cases**, KAT passes, giving
+**512f 41.17x / 512s 39.63x, both target**.
+
+Instruction accounting yields a further rule: Karatsuba is actually dearer on
+RISC-V --- ARM's `vmull_p64` yields 128 bits in one instruction while RISC-V needs
+`clmul`+`clmulh`, so a 27-multiply Karatsuba decomposition plus split/combine xors
+costs about 298 operations against about 272 for the 8x8 schoolbook. **The cheaper
+the base multiply, the less Karatsuba pays.**
 
 **All twelve measurable sign-05 parameters are now published** (6 sm4th +
 4 ublockith + 2 vistrutith; the two net-negative tight parameters are excluded).

@@ -17,7 +17,7 @@ The documented KATs and performance measurements cover correctness and elapsed t
 | sm4th_em_d2_128f_tight | [fields_sm4th_em_d2_128f_tight.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128f_tight.c)<br>[sm4_core_sbox.c](../../../../vendor/ngcc-opt-rva23/sign-05/sm4_core_sbox.c) |
 | sm4th_em_d2_128s_loose | [fields_sm4th_em_d2_128s_loose.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128s_loose.c) |
 | ublockith_d3_256f<br>ublockith_d3_256s<br>ublockith_em_d3_256f<br>ublockith_em_d3_256s | [fields_clmul.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_clmul.c)<br>[glue/ublockith_auxfunc.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_auxfunc.c)<br>[glue/ublockith_drng.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_drng.c) |
-| vistrutith_d3_512f<br>vistrutith_d3_512s | [fields_vistrutith_d3_512f.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512f.c) · [fields_vistrutith_d3_512s.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512s.c)<br>[glue/ublockith_auxfunc.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_auxfunc.c) · [glue/ublockith_drng.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_drng.c) |
+| vistrutith_d3_512f<br>vistrutith_d3_512s | [fields_vistrutith_d3_512f.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512f.c) · [fields_vistrutith_d3_512s.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512s.c) · [vistrutah_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-05/vistrutah_rvv.c)<br>[glue/ublockith_auxfunc.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_auxfunc.c) · [glue/ublockith_drng.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_drng.c) |
 
 End-to-end mean speedup against the same-platform reference baseline (ratio of the sums of operation means; per-operation medians, P95 and other statistics are in the [CSV](../../comparison.csv)):
 
@@ -33,8 +33,8 @@ End-to-end mean speedup against the same-platform reference baseline (ratio of t
 | sm4th_d3_128s_loose | 2.19x | 15 |
 | sm4th_d3_128s_tight | 1.00x | 15 |
 | sm4th_em_d2_128s_loose | 2.21x | 15 |
-| vistrutith_d3_512f | 1.90x | 3 |
-| vistrutith_d3_512s | 1.69x | 3 |
+| vistrutith_d3_512f | 41.17x | 3 |
+| vistrutith_d3_512s | 39.63x | 3 |
 
 ### Baseline correction and exclusions
 
@@ -153,10 +153,46 @@ Differential-verified on **150016 cases** (30000 random tuples x 5 functions, pl
 all-zero/all-one/single-bit/top-bit edges x 64 multipliers). Full KAT 2/2.
 `--qualify --samples 3 --batches 1 --workers 1 --cpu 2`:
 
+### Third-round follow-up: hardware AES rounds (zvkned), 1.90x -> 41.17x
+
+Re-profiling after the carry-less rewrite put `bf512_mul` at **0.17%**, while
+`aes_sub_bytes` 42.25% + `aes_mix_columns` 11.04% + `aes_shift_rows` 3.12% =
+**56.4%**, plus `vistrutah_gf8_square_x8` 23.48% and `bf8_mul` 16.14%.
+
+**The apparent 39.6% GF(2^8) headroom was not an independent target.** Call-chain
+check: `vistrutah_gf8_square_x8` and `vistrutah_gf8_mul_x8` are called only from
+`vistrutah_sbox_x8`, which is called only from `aes_sub_bytes`; and most
+`bf8_mul` calls sit inside `aes_mix_columns` (eight per round, by 0x02/0x03).
+They are all the internal implementation of a software AES round.
+
+The reference `aes_round` is SubBytes+ShiftRows+MixColumns+AddRoundKey on a
+16-byte state, i.e. exactly `vaesem.vs`; `aes_final_round` is exactly
+`vaesef.vs`. The S-box is the standard AES one (affine constant `0x63`, field
+x^8+x^4+x^3+x+1), implemented as a bitsliced algebraic inversion chain (x^254,
+eight bytes per uint64).
+
+[gen_vistrutah.py](../../../../vendor/ngcc-opt-rva23/sign-05/gen_vistrutah.py)
+splices `vistrutah.c` (560 -> 547 lines; the diff is two function bodies plus
+declarations) calling
+[asm/vistrutah_aes.S](../../../../vendor/ngcc-opt-rva23/sign-05/asm/vistrutah_aes.S).
+Differential-verified on **100008 cases**; full KAT passes.
+
 | Parameter | End-to-end | Status |
 | --- | ---: | --- |
-| vistrutith_d3_512f | 1.90x | below_target |
-| vistrutith_d3_512s | 1.69x | below_target |
+| vistrutith_d3_512f | 41.17x | target |
+| vistrutith_d3_512s | 39.63x | target |
+
+**Karatsuba was rejected**: `bf512_mul` is 0.17% of the flow, an Amdahl cap of
+1.0017x; and instruction accounting shows Karatsuba is actually dearer on RISC-V
+--- ARM's `vmull_p64` yields 128 bits in one instruction while RISC-V needs
+`clmul`+`clmulh`, so a 27-multiply Karatsuba decomposition plus split/combine
+xors costs about 298 operations against about 272 for the 8x8 schoolbook.
+**The cheaper the base multiply, the less Karatsuba pays.**
+
+For 512s the baseline samples are reused from the earlier qualification run
+(reference module sha256 verified byte-identical); only the optimized side was
+re-measured (3 samples). The KAT was re-run for the new overlay and passes. The
+512s reference flow is 389.7 s, hence the 3x1 threshold.
 
 The gain is lower than ublockith's f variants (3.31x/2.99x) because vistrutith
 spends more of its remaining time in `convert_to_vole`, Ballet and SM3; field

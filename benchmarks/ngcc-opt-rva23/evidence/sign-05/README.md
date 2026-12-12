@@ -65,12 +65,24 @@ vistrutith 的 `bf512_mul` 是 **512 轮比特串行**，每轮做 8 字移位�
 
 差分验证 **150016 例全匹配**（30000 组随机 × 5 个函数 + 全零/全一/单比特/最高位边界 × 64 个乘数）。完整 KAT 2/2 通过。`--qualify --samples 3 --batches 1 --workers 1 --cpu 2`：
 
+### 第三轮补充：AES 轮硬件化（zvkned），1.90× → 41.17×
+
+clmul 化后重新剖面，发现 `bf512_mul` 已降到 **0.17%**，而 `aes_sub_bytes` 42.25% + `aes_mix_columns` 11.04% + `aes_shift_rows` 3.12% = **56.4%**，另有 `vistrutah_gf8_square_x8` 23.48% 与 `bf8_mul` 16.14%。
+
+**关键判断：那 39.6% 的“GF(2^8) 热点”不是独立目标。** 调用链核实：`vistrutah_gf8_square_x8` 与 `vistrutah_gf8_mul_x8` 只被 `vistrutah_sbox_x8` 调用，而 `sbox_x8` 只被 `aes_sub_bytes` 调用；`bf8_mul` 的调用绝大多数在 `aes_mix_columns` 内（每轮 8 次，乘 0x02/0x03）。所以它们全是**软件 AES 轮的内部实现**。
+
+参考 `aes_round` = SubBytes+ShiftRows+MixColumns+AddRoundKey（16 字节状态），**精确等于 `vaesem.vs` 一条指令**；`aes_final_round` 等于 `vaesef.vs`。S-box 是标准 AES（仿射常量 `0x63`，域 x^8+x^4+x^3+x+1），参考用 bitsliced 代数求逆链（x^254，每 uint64 并行 8 字节）。
+
+[gen_vistrutah.py](../../../../vendor/ngcc-opt-rva23/sign-05/gen_vistrutah.py) 拼接 `vistrutah.c`（560→547 行，diff 仅两个函数体加声明），调用 [asm/vistrutah_aes.S](../../../../vendor/ngcc-opt-rva23/sign-05/asm/vistrutah_aes.S)。差分 **100008 例全匹配**，完整 KAT 通过。
+
 | 参数 | 端到端 | 状态 |
 | --- | ---: | --- |
-| vistrutith_d3_512f | 1.90× | below_target |
-| vistrutith_d3_512s | 1.69× | below_target |
+| vistrutith_d3_512f | 41.17× | target |
+| vistrutith_d3_512s | 39.63× | target |
 
-收益低于 ublockith 的 f 变体（3.31×/2.99×），因为 vistrutith 的剩余耗时更多分布在 `convert_to_vole`、Ballet 与 SM3 上，域乘法占比没到 ublockith 的 59.5%。两者均为正增量，如实记为 `below_target`。512s 参考单流程 389.7 s，故用 3×1 门槛而非 30×3。
+**Karatsuba 被否决**：`bf512_mul` 仅占 0.17%，Amdahl 上限 1.0017×；且指令核算显示 RISC-V 上 Karatsuba 反而更贵——ARM `vmull_p64` 一条出 128 位，RISC-V 需 `clmul`+`clmulh` 两条，27 次基乘的 Karatsuba 加分裂/合并 XOR 约 298 op，高于 8×8 教科书约 272 op。**基乘越便宜，Karatsuba 的 XOR 开销越不划算。**
+
+512s 的基线样本复用先前同一次确认运行（参考模块 sha256 逐字节一致，已核验），仅重测优化侧 3 样本；KAT 为本次新 overlay 重新跑过并 PASS。512s 参考单流程 389.7 s，故用 3×1 门槛。
 
 ## 参数与接入源码
 
@@ -85,7 +97,7 @@ vistrutith 的 `bf512_mul` 是 **512 轮比特串行**，每轮做 8 字移位�
 | sm4th_em_d2_128f_tight | [fields_sm4th_em_d2_128f_tight.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128f_tight.c)<br>[sm4_core_sbox.c](../../../../vendor/ngcc-opt-rva23/sign-05/sm4_core_sbox.c) |
 | sm4th_em_d2_128s_loose | [fields_sm4th_em_d2_128s_loose.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_sm4th_em_d2_128s_loose.c) |
 | ublockith_d3_256f<br>ublockith_d3_256s<br>ublockith_em_d3_256f<br>ublockith_em_d3_256s | [fields_clmul.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_clmul.c)<br>[glue/ublockith_auxfunc.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_auxfunc.c)<br>[glue/ublockith_drng.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_drng.c) |
-| vistrutith_d3_512f<br>vistrutith_d3_512s | [fields_vistrutith_d3_512f.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512f.c) · [fields_vistrutith_d3_512s.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512s.c)<br>[glue/ublockith_auxfunc.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_auxfunc.c) · [glue/ublockith_drng.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_drng.c) |
+| vistrutith_d3_512f<br>vistrutith_d3_512s | [fields_vistrutith_d3_512f.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512f.c) · [fields_vistrutith_d3_512s.c](../../../../vendor/ngcc-opt-rva23/sign-05/fields_vistrutith_d3_512s.c) · [vistrutah_rvv.c](../../../../vendor/ngcc-opt-rva23/sign-05/vistrutah_rvv.c)<br>[glue/ublockith_auxfunc.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_auxfunc.c) · [glue/ublockith_drng.c](../../../../vendor/ngcc-opt-rva23/sign-05/glue/ublockith_drng.c) |
 
 ## 性能数据
 
@@ -106,8 +118,8 @@ vistrutith 的 `bf512_mul` 是 **512 轮比特串行**，每轮做 8 字移位�
 | sm4th_d3_128s_loose | 2.19× | 15 |
 | sm4th_d3_128s_tight | 1.00× | 15 |
 | sm4th_em_d2_128s_loose | 2.21× | 15 |
-| vistrutith_d3_512f | 1.90× | 3 |
-| vistrutith_d3_512s | 1.69× | 3 |
+| vistrutith_d3_512f | 41.17× | 3 |
+| vistrutith_d3_512s | 39.63× | 3 |
 
 本目录仅发布 README；原始样本与机器可读运行记录保存在工作区外缓存。
 

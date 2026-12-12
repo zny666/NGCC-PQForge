@@ -210,8 +210,11 @@ sign-05 的 vistrutith_d3_512f/512s **本轮已接入**：`gen_fields_vistrutith
 （每轮 8 字移位+条件折叠+AND+XOR，约 12800 op）换成 8×8 clmul 教科书乘 + 两次字级折叠
 （模数 x^512+x^8+x^5+x^2+1，抽头 {0,2,5,8}，2×8<512 故两次必清零），bf512_mul_64 一次折叠，
 bf64/bf8 复用 ublockith 已验证的两折叠式；auxfunc/drng 与 ublockith 逐字节相同直接复用。
-差分 **150016 例全匹配**，完整 KAT 2/2，实测 **512f 1.90× / 512s 1.69×**（均正增量，如实 `below_target`）。
-收益低于 ublockith 的 f 变体，因为 vistrutith 剩余耗时更多在 convert_to_vole/Ballet/SM3，域乘法占比不及 ublockith 的 59.5%。
+差分 **150016 例全匹配**，完整 KAT 2/2，初测 512f 1.90× / 512s 1.69×。
+
+**后续否定 Karatsuba 并改打 AES 轮**：重新剖面显示 `bf512_mul` 已降到 **0.17%**（Amdahl 上限 1.0017×），而 `aes_sub_bytes` 42.25% + `aes_mix_columns` 11.04% + `aes_shift_rows` 3.12% = 56.4%。调用链核实：`vistrutah_gf8_square_x8`/`gf8_mul_x8` 只被 `sbox_x8` 调用、`sbox_x8` 只被 `aes_sub_bytes` 调用，`bf8_mul` 绝大多数调用在 `aes_mix_columns` 内——**那 39.6% 的“GF(2^8) 热点”其实是软件 AES 轮的内部实现**。参考 `aes_round` 精确等于 `vaesem.vs`、`aes_final_round` 等于 `vaesef.vs`（S-box 为标准 AES，仿射常量 0x63）。`gen_vistrutah.py` + `asm/vistrutah_aes.S` 替换两个函数体，差分 **100008 例全匹配**，KAT 通过，**512f 41.17× / 512s 39.63×，均 target**。
+
+指令核算另得一条结论：RISC-V 上 Karatsuba 反而更贵——ARM `vmull_p64` 一条出 128 位，RISC-V 需 `clmul`+`clmulh` 两条，27 次基乘的 Karatsuba 加分裂/合并 XOR 约 298 op，高于 8×8 教科书约 272 op。**基乘越便宜，Karatsuba 的 XOR 开销越不划算。**
 
 **至此 sign-05 全部 12 个可测参数均已发布**（6 sm4th + 4 ublockith + 2 vistrutith；另 2 个 tight 净负已排除）。
 剩余未覆盖参数中，sign-19 SHAKE ×10 与官方受限 SM3-384/512 ×4、Wide-v1 ×4 均已判定不可行（见上），

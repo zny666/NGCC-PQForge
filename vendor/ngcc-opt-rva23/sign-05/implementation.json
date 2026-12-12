@@ -17,12 +17,14 @@
   ],
   "assembly": [
     "asm/sbox.S",
-    "asm/sm3.S"
+    "asm/sm3.S",
+    "asm/vistrutah_aes.S"
   ],
   "required_features": [
     "v",
     "zbc",
-    "zvksh"
+    "zvksh",
+    "zvkned"
   ],
   "default": {
     "replace": {}
@@ -105,7 +107,8 @@
       "replace": {
         "vistrutith_d3_512f/fields.c": "fields_vistrutith_d3_512f.c",
         "vistrutith_d3_512f/auxfunc.c": "glue/ublockith_auxfunc.c",
-        "vistrutith_d3_512f/drng.c": "glue/ublockith_drng.c"
+        "vistrutith_d3_512f/drng.c": "glue/ublockith_drng.c",
+        "vistrutith_d3_512f/utils_vistrutah/vistrutah.c": "vistrutah_rvv.c"
       },
       "include_dirs": [
         "."
@@ -115,7 +118,8 @@
       "replace": {
         "vistrutith_d3_512s/fields.c": "fields_vistrutith_d3_512s.c",
         "vistrutith_d3_512s/auxfunc.c": "glue/ublockith_auxfunc.c",
-        "vistrutith_d3_512s/drng.c": "glue/ublockith_drng.c"
+        "vistrutith_d3_512s/drng.c": "glue/ublockith_drng.c",
+        "vistrutith_d3_512s/utils_vistrutah/vistrutah.c": "vistrutah_rvv.c"
       },
       "include_dirs": [
         "."
