@@ -6,6 +6,28 @@
 
 后量子密码算法库，提供算法源码、统一 C 接口、功能验证、时间与内存测评、尺寸数据及 OpenSSL 3 Provider。
 
+## 论文
+
+本仓库是以下论文的公开制品：
+
+> Ningyue Zhang, Chenghao Chen, Yubo Zhao, Zhiliang An, Dawu Gu, Chi Zhang, and Pei Cao.
+> **PQForge: Unified Implementation, Benchmarking, and Optimization of NGCC Post-Quantum Candidates on ARM and RISC-V.**
+> Cryptology ePrint Archive, Paper 2026/3496, 2026.
+> <https://eprint.iacr.org/2026/3496> · 短链 <https://ia.cr/2026/3496>
+
+论文中每一张已发表表格都由本仓库的 CSV 经已提交脚本生成；论文附录 A 列出全部 576 个
+已发表参数集在两个平台上的优化前后时间与加速比。
+
+```bibtex
+@misc{cryptoeprint:2026/3496,
+  author       = {Ningyue Zhang and Chenghao Chen and Yubo Zhao and Zhiliang An and Dawu Gu and Chi Zhang and Pei Cao},
+  title        = {{PQForge}: Unified Implementation, Benchmarking, and Optimization of {NGCC} Post-Quantum Candidates on {ARM} and {RISC}-V},
+  howpublished = {Cryptology {ePrint} Archive, Paper 2026/3496},
+  year         = {2026},
+  url          = {https://eprint.iacr.org/2026/3496}
+}
+```
+
 <!-- memory-data:start -->
 <!-- memory-data:aarch64:start -->
 ## 内存与尺寸数据（AArch64）

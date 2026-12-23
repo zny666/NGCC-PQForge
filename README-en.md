@@ -6,6 +6,29 @@
 
 A post-quantum cryptography library providing algorithm sources, a unified C API, functional validation, timing and memory measurement, size data, and an OpenSSL 3 Provider.
 
+## Paper
+
+This repository is the public artifact for the paper
+
+> Ningyue Zhang, Chenghao Chen, Yubo Zhao, Zhiliang An, Dawu Gu, Chi Zhang, and Pei Cao.
+> **PQForge: Unified Implementation, Benchmarking, and Optimization of NGCC Post-Quantum Candidates on ARM and RISC-V.**
+> Cryptology ePrint Archive, Paper 2026/3496, 2026.
+> <https://eprint.iacr.org/2026/3496> · short link <https://ia.cr/2026/3496>
+
+Every published table in the paper is generated from the CSVs in this repository by
+committed scripts, and Appendix A of the paper lists all 576 published parameter sets
+with before/after times and speedups on both targets.
+
+```bibtex
+@misc{cryptoeprint:2026/3496,
+  author       = {Ningyue Zhang and Chenghao Chen and Yubo Zhao and Zhiliang An and Dawu Gu and Chi Zhang and Pei Cao},
+  title        = {{PQForge}: Unified Implementation, Benchmarking, and Optimization of {NGCC} Post-Quantum Candidates on {ARM} and {RISC}-V},
+  howpublished = {Cryptology {ePrint} Archive, Paper 2026/3496},
+  year         = {2026},
+  url          = {https://eprint.iacr.org/2026/3496}
+}
+```
+
 <!-- memory-data:start -->
 <!-- memory-data:aarch64:start -->
 ## Memory and size data (AArch64)
