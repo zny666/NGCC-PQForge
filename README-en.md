@@ -87,17 +87,13 @@ Output goes to the system temporary directory by default. The [collection guide]
 <!-- memory-data:aarch64:start -->
 ## Memory and size data (AArch64)
 
-Heap workspace, live heap, stack watermark and resident set, measured for reference and optimized implementations (macOS ARM64 with the Apple zone allocator); 1158 of 1173 configurations complete, 578 paired.
-
-[Combined table](benchmarks/ngcc-opt-aarch64/memory/comparison.csv) · [Reference data](benchmarks/ngcc/memory/aarch64/README-en.md) · [Optimized data and comparisons](benchmarks/ngcc-opt-aarch64/memory/README-en.md) · [Method](docs/en/memory-collection.md)
+Heap workspace, live heap, stack watermark and resident set; 1158 of 1173 configurations complete, 578 paired.
 <!-- memory-data:aarch64:end -->
 
 <!-- memory-data:rva23:start -->
 ## Memory and size data (RVA23)
 
-Heap workspace, live heap, stack watermark and resident set, measured for reference and optimized implementations (Linux riscv64 with the glibc allocator); 1083 of 1092 configurations complete, 503 paired.
-
-[Combined table](benchmarks/ngcc-opt-rva23/memory/comparison.csv) · [Reference data](benchmarks/ngcc/memory/rva23/README-en.md) · [Optimized data and comparisons](benchmarks/ngcc-opt-rva23/memory/README-en.md) · [Method](docs/en/memory-collection.md)
+Heap workspace, live heap, stack watermark and resident set; 1083 of 1092 configurations complete, 503 paired.
 <!-- memory-data:rva23:end -->
 <!-- memory-data:end -->
 

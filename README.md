@@ -87,17 +87,13 @@ python3 tools/performance.py baseline --samples auto
 <!-- memory-data:aarch64:start -->
 ## 内存与尺寸数据（AArch64）
 
-参考与优化实现的堆工作区、活堆、栈水位与常驻集实测（macOS ARM64，Apple 区分配器），1158/1173 个配置完整，578 组配对。
-
-[合并大表](benchmarks/ngcc-opt-aarch64/memory/comparison.csv) · [参考数据](benchmarks/ngcc/memory/aarch64/README.md) · [优化数据与对比](benchmarks/ngcc-opt-aarch64/memory/README.md) · [测量方法](docs/zh/memory-collection.md)
+堆工作区、活堆、栈水位与常驻集；1158/1173 个配置完整，578 组配对。
 <!-- memory-data:aarch64:end -->
 
 <!-- memory-data:rva23:start -->
 ## 内存与尺寸数据（RVA23）
 
-参考与优化实现的堆工作区、活堆、栈水位与常驻集实测（Linux riscv64，glibc 分配器），1083/1092 个配置完整，503 组配对。
-
-[合并大表](benchmarks/ngcc-opt-rva23/memory/comparison.csv) · [参考数据](benchmarks/ngcc/memory/rva23/README.md) · [优化数据与对比](benchmarks/ngcc-opt-rva23/memory/README.md) · [测量方法](docs/zh/memory-collection.md)
+堆工作区、活堆、栈水位与常驻集；1083/1092 个配置完整，503 组配对。
 <!-- memory-data:rva23:end -->
 <!-- memory-data:end -->
 

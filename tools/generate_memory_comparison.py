@@ -317,15 +317,11 @@ Byte fields use bytes; reduction percentages use the 0–100 scale. Blank means 
     sections = {
         "README.md": f"""## 内存与尺寸数据（{label}）
 
-参考与优化实现的堆工作区、活堆、栈水位与常驻集实测（{zh_platform}），{passes}/{total} 个配置完整，{pairs} 组配对。
-
-[合并大表](benchmarks/ngcc-opt-{target}/memory/comparison.csv) · [参考数据](benchmarks/ngcc/memory/{target}/README.md) · [优化数据与对比](benchmarks/ngcc-opt-{target}/memory/README.md) · [测量方法](docs/zh/memory-collection.md)
+堆工作区、活堆、栈水位与常驻集；{passes}/{total} 个配置完整，{pairs} 组配对。
 """,
         "README-en.md": f"""## Memory and size data ({label})
 
-Heap workspace, live heap, stack watermark and resident set, measured for reference and optimized implementations ({en_platform}); {passes} of {total} configurations complete, {pairs} paired.
-
-[Combined table](benchmarks/ngcc-opt-{target}/memory/comparison.csv) · [Reference data](benchmarks/ngcc/memory/{target}/README-en.md) · [Optimized data and comparisons](benchmarks/ngcc-opt-{target}/memory/README-en.md) · [Method](docs/en/memory-collection.md)
+Heap workspace, live heap, stack watermark and resident set; {passes} of {total} configurations complete, {pairs} paired.
 """}
     for name, section in sections.items():
         path = root / name
