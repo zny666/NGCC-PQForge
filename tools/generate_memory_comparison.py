@@ -317,24 +317,15 @@ Byte fields use bytes; reduction percentages use the 0–100 scale. Blank means 
     sections = {
         "README.md": f"""## 内存与尺寸数据（{label}）
 
-仓库提供 {label} 参考和优化实现的内存与尺寸实测数据（{zh_platform}）。
-**[合并大表](benchmarks/ngcc-opt-{target}/memory/comparison.csv)** 覆盖 {len(comparisons)} 个参考配置，
-同一行列出两侧堆工作空间、存活堆、栈水位、RSS、差值、案例数、状态，以及声明尺寸与实际长度范围。
-当前 {passes}/{total} 个实现配置完整通过，{pairs} 组完整配对，超时 {timeouts} 个。
-{zh_cases}；具体测量口径见 [内存采集说明](docs/zh/memory-collection.md)。{extra_zh}
+参考与优化实现的堆工作区、活堆、栈水位与常驻集实测（{zh_platform}），{passes}/{total} 个配置完整，{pairs} 组配对。
 
-[参考内存目录](benchmarks/ngcc/memory/{target}/README.md) · [优化与对比目录](benchmarks/ngcc-opt-{target}/memory/README.md)
+[合并大表](benchmarks/ngcc-opt-{target}/memory/comparison.csv) · [参考数据](benchmarks/ngcc/memory/{target}/README.md) · [优化数据与对比](benchmarks/ngcc-opt-{target}/memory/README.md) · [测量方法](docs/zh/memory-collection.md)
 """,
         "README-en.md": f"""## Memory and size data ({label})
 
-The repository provides measured {label} memory and sizes for reference and optimized implementations ({en_platform}).
-The **[combined table](benchmarks/ngcc-opt-{target}/memory/comparison.csv)** covers {len(comparisons)} reference configurations,
-with both sides' workspace heap, live heap, stack watermark, RSS, differences, cases, statuses,
-declared sizes and observed length ranges in each row.
-Current coverage: {passes}/{total} complete implementation configurations, {pairs} complete pairs, {timeouts} timeouts.
-{en_cases}; see the [memory collection guide](docs/en/memory-collection.md).{extra_en}
+Heap workspace, live heap, stack watermark and resident set, measured for reference and optimized implementations ({en_platform}); {passes} of {total} configurations complete, {pairs} paired.
 
-[Reference memory](benchmarks/ngcc/memory/{target}/README-en.md) · [Optimized memory and comparisons](benchmarks/ngcc-opt-{target}/memory/README-en.md)
+[Combined table](benchmarks/ngcc-opt-{target}/memory/comparison.csv) · [Reference data](benchmarks/ngcc/memory/{target}/README-en.md) · [Optimized data and comparisons](benchmarks/ngcc-opt-{target}/memory/README-en.md) · [Method](docs/en/memory-collection.md)
 """}
     for name, section in sections.items():
         path = root / name
