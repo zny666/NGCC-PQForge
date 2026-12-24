@@ -66,7 +66,8 @@ build/pqforge ngcc test vendor/ngcc/kem-01/lib/libAigis-enc1.so
 | 示例 | [C 示例](examples/kem.c)、[OpenSSL EVP 示例](examples/evp.c) |
 | OpenSSL Provider | [集成指南](docs/zh/provider.md)，覆盖 Scloud+ 与 Frost |
 | KAT 与功能测试 | `tests/`、[KAT 策略](docs/zh/ngcc.md#验证与-kat) |
-| 时间数据 | [三平台总览](benchmarks/overview.csv)（[字段说明](benchmarks/overview.md)）、[性能索引](benchmarks/README.md)、[采集指南](docs/zh/performance-collection.md) |
+| 性能数据（时间） | [三平台总览](benchmarks/overview.csv)（[字段说明](benchmarks/overview.md)）、[性能索引](benchmarks/README.md)、[采集指南](docs/zh/performance-collection.md) |
+| 内存与尺寸数据 | AArch64：[合并大表](benchmarks/ngcc-opt-aarch64/memory/comparison.csv)、[参考数据](benchmarks/ngcc/memory/aarch64/README.md)、[优化数据](benchmarks/ngcc-opt-aarch64/memory/README.md) · RVA23：[合并大表](benchmarks/ngcc-opt-rva23/memory/comparison.csv)、[参考数据](benchmarks/ngcc/memory/rva23/README.md)、[优化数据](benchmarks/ngcc-opt-rva23/memory/README.md) · [测量方法](docs/zh/memory-collection.md) |
 | 架构与设计 | [架构指南](docs/zh/architecture.md) |
 | 选择性构建 | [候选、参数与后端选择](docs/zh/build.md#选择候选参数与后端) |
 | 参与贡献 | [更新与贡献规则](docs/zh/update-rule.md) |

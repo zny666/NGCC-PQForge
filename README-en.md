@@ -66,7 +66,8 @@ Sources are bundled. Their manifests keep source commits, author notices and inp
 | Examples | [C example](examples/kem.c), [OpenSSL EVP example](examples/evp.c) |
 | OpenSSL Provider | [Integration guide](docs/en/provider.md), covering Scloud+ and Frost |
 | KATs and functional tests | `tests/`, [KAT policy](docs/en/ngcc.md#validation-and-kats) |
-| Timing | [Three-platform overview](benchmarks/overview.csv) ([field guide](benchmarks/overview-en.md)), [performance index](benchmarks/README-en.md), [collection guide](docs/en/performance-collection.md) |
+| Performance (timing) | [Three-platform overview](benchmarks/overview.csv) ([field guide](benchmarks/overview-en.md)), [performance index](benchmarks/README-en.md), [collection guide](docs/en/performance-collection.md) |
+| Memory and sizes | AArch64: [combined table](benchmarks/ngcc-opt-aarch64/memory/comparison.csv), [reference](benchmarks/ngcc/memory/aarch64/README-en.md), [optimized](benchmarks/ngcc-opt-aarch64/memory/README-en.md) · RVA23: [combined table](benchmarks/ngcc-opt-rva23/memory/comparison.csv), [reference](benchmarks/ngcc/memory/rva23/README-en.md), [optimized](benchmarks/ngcc-opt-rva23/memory/README-en.md) · [Method](docs/en/memory-collection.md) |
 | Architecture and design | [Architecture guide](docs/en/architecture.md) |
 | Selective builds | [Candidate, parameter and backend selection](docs/en/build.md#select-candidates-parameters-and-backends) |
 | Contributing | [Update and contribution rules](docs/en/update-rule.md) |
